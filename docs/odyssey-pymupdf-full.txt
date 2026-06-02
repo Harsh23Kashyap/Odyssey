@@ -1,0 +1,1549 @@
+Pages: 15
+
+--- Page 1 ---
+
+Odyssey: An End-to-End System for Pareto-Optimal
+Serverless Query Processing
+Shengda Zhu∗
+Shyam Jesalpura∗
+The University of Edinburgh
+Edinburgh, UK
+Amir Shaikhha
+The University of Edinburgh
+Edinburgh, UK
+Antonio Barbalace
+The University of Edinburgh
+Edinburgh, UK
+Boris Grot
+The University of Edinburgh
+Edinburgh, UK
+Abstract
+Running data analytics queries on serverless (FaaS) workers
+has been shown to be cost- and performance-efficient for a
+variety of real-world scenarios, including intermittent query
+arrival patterns and sudden load spikes that overwhelm a de-
+ployed cluster of VMs. Alas, existing serverless data analytics
+works focus primarily on the serverless execution engine and
+naively assume that a "good" query execution plan somehow
+exists. Meanwhile, even simple analytics queries on server-
+less have a huge space of possible plans, with vast differences
+in both performance and cost among plans.
+This paper introduces Odyssey, an end-to-end serverless-
+native data analytics pipeline that integrates a query planner,
+cost model and execution engine. Odyssey automatically gen-
+erates and evaluates serverless query plans, utilizing state
+space pruning heuristics and a novel search algorithm to
+identify Pareto-optimal plans that balance cost and perfor-
+mance with low latency even for complex queries. Our eval-
+uations demonstrate that Odyssey accurately predicts both
+monetary cost and latency, and consistently outperforms
+AWS Athena on cost and/or latency.
+1
+Introduction
+The cloud data analytics market is booming due to increasing
+data volume and demand for online processing [25]. Run-
+ning data analytics on VM clusters is cost- and performance-
+effective under predictable load, but is cost inefficient un-
+der transient load and has poor performance under sudden
+load spikes. Query-as-a-Service (QaaS) solutions like Ama-
+zon Athena [3] or Google BigQuery [2] seemingly address
+these concerns. These black-box engines take a query and
+a dataset as an input and output results along with a bill.
+However, QaaS fails to provide either cost- or performance-
+predictability, making it impossible for users to reason about
+either.
+Recent work has identified an opportunity in overcom-
+ing the limitations of existing VM-based and QaaS offerings
+for executing data analytics queries using the serverless (i.e.,
+∗Both authors contributed equally to this research.
+FaaS) paradigm [26, 31]. In the serverless model, jobs are de-
+ployed on light-weight stateless workers that are launched
+on-demand by the cloud provider. The cloud provider is
+fully responsible for scaling worker instances based on real-
+time load, while users are billed only for the CPU time and
+memory usage of the workers running their code. This com-
+bination of features is highly desired by users who value
+deployment simplicity, extreme elasticity and pay-per-use
+billing of serverless. Alas, today’s serverless frameworks
+are not without limitations, which include a lack of direct
+function-to-function communication (requiring the use of
+intermediate storage) as well as the high cost of serverless
+workers per unit of runtime as compared to VMs [22].
+Recent works have demonstrated that data analytics us-
+ing serverless workers offers a viable alternative to VMs
+and QaaS engines for scenarios that include intermittent
+query arrivals or when a load spike overwhelms a VM clus-
+ter [16, 26, 30, 31]. However, the focus of prior work has been
+on the serverless execution engine, which needs to launch
+the serverless workers upon query arrival, optimize data
+shuffle operations for the stateless workers, and deal with
+stragglers. In doing so, they assume that a serverless query
+plan is already provided to the engine. Such a plan defines
+the sequence of query operators, referred to as stages in this
+work (e.g., scans for reading data, joins for combining tables),
+along with the resources allocated to each stage. Notably, the
+serverless query plans in these papers were manually pro-
+duced or manually adapted from a conventional query plan
+with no indication as to their cost- or performance efficiency.
+We find that the serverless environment offers a vast land-
+scape of potential query plans even for simple queries, with
+massive cost and performance differences across various
+plans. These differences are shaped by parameters that in-
+clude the number of serverless workers, the capabilities of
+each worker, the number of partitions for intermediate data,
+and the implementation of individual operators. Moreover,
+in contrast to traditional DBMS systems (where a fixed set
+of resources is typically provisioned for all of the stages of
+a given query) the elastic nature of serverless presents an
+opportunity to tailor the resources for each individual query
+1
+arXiv:2510.24307v2  [cs.DB]  29 Oct 2025
+
+
+--- Page 2 ---
+
+stage. Such per-stage specialization further increases the
+space of possible query plans. For instance, in AWS Lambda,
+on TPC-H Query 4 with a 1TB dataset, there are over a mil-
+lion potential query plans; the difference between the fastest
+and the slowest query plan is over 50x, while the cost differ-
+ence between the most- and least-expensive is over 1000x.
+A key challenge in serverless analytics is not just iden-
+tifying an optimal plan from a cost and performance per-
+spective, but doing so with low latency since planning time
+is part of the end-to-end latency experienced by the user.
+This challenge is exacerbated by the need to process never-
+seen-before queries on arbitrary-sized datasets, rendering
+a-priori profiling as suggested by recent work [21] impracti-
+cal. An additional complication in assessing potential query
+plans stems from the fact that today’s FaaS infrastructure
+carries significant performance variability stemming from
+cold starts and storage contention; if not accounted for at
+query planning time, the efficiency of a selected plan can
+deviate from the estimate by a significant amount and render
+the selected plan sub-optimal. To the best of our knowledge,
+none of these issues have been addressed by prior work.
+We introduce the Serverless qUery Planner and ExecutoR
+(Odyssey), an end-to-end data analytics pipeline designed
+specifically for serverless environments. It combines a query
+planner, cost model, and execution engine to efficiently pro-
+cess complex SQL queries. When a query arrives, Odyssey’s
+planner explores the space of potential query plans, con-
+sidering aspects such as the number of workers per stage,
+worker size, and storage type. To estimate the cost and la-
+tency of considered plans, the planner consults a query-
+agnostic cost model, which accounts for runtime variability
+due to cold starts and storage contention. Once a plan from
+the cost/performance Pareto frontier produced by the plan-
+ner is chosen, it is executed by Odyssey’s execution engine,
+which maximizes performance by overlapping compilation
+of later stages with interpreted execution of earlier stages.
+In order to efficiently navigate the vast plan space, we
+introduce a set of serverless-specific heuristics that signifi-
+cantly reduce the number of configurations that need to be
+considered per each query stage. The remaining configura-
+tions are then fed to a novel algorithm that traverses the
+query stage by stage, eliminating all but the Pareto-optimal
+plans up to that stage. The algorithm reduces the state space
+of considered plans from exponential in the number of stages
+to approximately a constant, thereby enabling optimal plan
+selection with low latency and high memory efficiency.
+We evaluate Odyssey on a set of TPC-H queries with
+dataset sizes of up to 10TB. We find that Odyssey can predict
+Pareto-optimal points on the cost-performance curve, and
+that these predictions are accurate when compared to actual
+executions. The time required by the planner to enumerate
+and prune the search space is under 5% of the total execution
+time and is on-par with AWS Athena, a state-of-practice
+QaaS. Moreover, the preferred configurations identified by
+Figure 1. Basic end-to-end query processing flow.
+Odyssey are superior to AWS Athena in terms of cost and/or
+performance.
+To summarize, this paper demonstrates the following:
+• Serverless presents a vast optimization space of query
+plans with huge cost-performance trade-offs.
+• Odyssey can automatically construct and evaluate the
+space of serverless plans for a SQL query, identify the
+pareto-optimal plans, and execute them. To perform these
+steps efficiently, Odyssey deploys (1) a novel state prun-
+ing approach for rapid identification of cost/performance
+Pareto-optimal plans; (2) a query-agnostic cost model that
+takes into account performance variability inherent in the
+serverless environment; and (3) a hybrid execution strat-
+egy that hides compilation latency of operators for later
+stages with interpreted execution of earlier stages.
+• Evaluation on TPC-H queries with datasets up to 10TB
+reveals that Odyssey can quickly and accurately predict
+Pareto-optimal configurations that consistently outper-
+form AWS Athena in terms of cost, performance or both.
+To encourage further research and reproducibility, we plan
+to open source Odyssey upon publication.
+2
+Motivation
+2.1
+Query processing basics
+Modern data analytics rely on a query execution framework
+to parse the incoming query, choose the preferred plan from
+a set of potential plans, execute it and return the results to
+the user. This process, shown in Fig. 1, consists of three major
+components: (1) the query planner takes an input SQL query
+and data statistics to generate a search space of semantically
+equivalent plans. From this space, it selects one plan, typi-
+cally optimizing for latency, cost, or a joint cost-performance
+trade-off; (2) for each plan considered by the planner, the cost
+model estimates the execution time and monetary cost based
+on the available resources including the number of work-
+ers, CPU, memory, network bandwidth, etc. It enables the
+planner to reason about cost-performance trade-offs across
+candidate plans; (3) the execution engine executes the chosen
+query plan on available workers. It implements the query
+operators (e.g., scans for reading data, joins for combining ta-
+bles) while orchestrating workers, managing data movement,
+and producing the final results in the correct order.
+2.2
+Query processing in the cloud
+Cloud query processing has evolved due to growing data vol-
+umes and fluctuating query loads, pushing businesses toward
+2
+
+
+--- Page 3 ---
+
+Figure 2. Cost and performance spectrum of query plans
+for TPC-H Q4 on 1TB dataset.
+analytics frameworks that run on VM clusters [18, 27]. While
+clusters of VMs provide predictable performance when prop-
+erly sized, they struggle in several common scenarios. Unex-
+pected load spikes overwhelm clusters as autoscaling delays
+can exceed a minute, degrading user experience. Fluctuating
+workloads with burst-idle patterns reduce cost efficiency
+since VMs are billed regardless of utilization. Sporadic query
+needs, such as occasional analysis by scientists or small busi-
+nesses, make VM cluster deployment difficult to justify given
+management overhead and expertise requirements.
+Query-as-a-Service (QaaS) offerings like AWS Athena and
+Google BigQuery present black-box alternative for these
+situations, allowing users to execute SQL queries on hosted
+data. However, the opaque nature of QaaS creates uncertainty
+about performance and cost expectations [31], potentially
+failing to meet users’ needs on either front.
+2.3
+Serverless to the rescue?
+The inherent limitations of VM-based clusters and opaque
+QaaS offerings emphasize the need for a query processing
+framework that can rapidly scale resource in response to a
+shift in demand while providing ease of management and
+cost efficiency. Prior work has shown that serverless comput-
+ing can fit this bill with competitive cost and performance
+for intermittent query processing loads 1 [16, 26, 30, 31].
+Serverless computing has several strengths that makes it
+attractive for data analytics. Serverless workers are highly
+scalable and exhibit very low startup times on the order of
+seconds rather than a minute or more for VMs [1, 13, 30]
+– a combination that makes serverless an extremely elastic
+compute resource and perfect for low-latency intermittent
+processing. Additionally, serverless workers are billed per-
+invocation according to the amount of CPU time and memory
+used, which eliminates expenses at idle periods.
+Alas, these advantages do not come without limitations.
+Serverless workers are stateless in nature and come with
+1Effectiveness of serverless is not limited to intermittent queries, but current
+cloud pricing models make it unattractive for continuous query execution.
+limited per-worker CPU and memory capacity (e.g., in AWS
+Lambda [5], 1-6 cores and 128MB-10GB of memory).
+Prior works on using today’s serverless offerings for com-
+plex data analytics have focused on the serverless execu-
+tion engines and/or task schedulers , which can execute a
+given query plan in a way that exploits the strengths of
+the serverless workers while working around their limita-
+tions [26, 31, 34]. Notably, these works lack a query planner
+and a cost model to enable automated generation and assess-
+ment of potential query plans. Instead, a "good" query plan
+was assumed to exist for a given query, which in practice
+means using hand-assembled or hand-tuned plans specifying
+the number of workers and other parameters – a strategy
+that is not viable in a meaningful deployment.
+A recent paper has demonstrated a more complete system
+that includes a cost model that helps determine the preferred
+number of workers per query stage [21]. However, it relies
+on query-specific profiling along with manually-specified
+parameters. These aspects mandate a-priori knowledge and
+profiling of queries and rely on the user to find parameters
+that are critical to cost/performance; both aspects simply not
+viable in a practical cloud deployment.
+3
+Challenges in Serverless Query Pipeline
+Planning and executing complex SQL queries efficiently for
+a serverless environment without query-specific profiling
+or manual tuning is challenging. These challenges differ
+significantly from traditional VM-based systems and span
+from query planning to reliable cost prediction in a noisy
+environment. We next discuss these challenges in detail.
+3.1
+Gigantic search space
+A primary challenge in serverless query processing lies in
+navigating the vast and complex optimization space to create
+an optimal query plan. Since the planning time is part of
+the total execution time experienced by the user; the space
+exploration must be completed with latency that is a small
+fraction of the execution time.
+To illustrate the vast optimization space inherent in a
+serverless environment, Fig. 2 visualizes a sampled space of
+serverless query plans for a single stage join query TPC-H
+Q4 (on 1TB dataset) on AWS Lambda with S3 storage. The
+figure shows that the query’s cost (on the X-axis) and la-
+tency (on the Y-axis) can vary significantly depending on the
+query plan. After judiciously discretizing the search space
+(e.g., only considering meaningful memory sizes for each
+worker, sensible numbers of workers for each query stage
+etc), the total number of configurations exceeds a million
+with over 1000x difference in cost and over 50x in latency.
+The cost and performance difference in serverless query
+plans is driven by a multitude of parameters. The extreme
+elasticity of serverless allows scaling from one to thousands
+of workers, each with configurable CPU and memory. The
+3
+
+
+--- Page 4 ---
+
+need for storage between query stages further expands the
+space, with choices like storage types and number of par-
+titions of intermediate data. To fully exploit the flexibility
+offered by serverless, these decisions should be made per
+query stage, causing the number of query plans to grow
+exponentially with the number of stages in a query. For com-
+plex queries, we observe that merely enumerating all of the
+possible query plans takes minutes and can exceed server
+memory capacity Section 7.4.1, as possible plans can easily
+surpass a billion.
+3.2
+Dealing with arbitrary queries
+We identify two major challenges in efficient planning and
+execution of queries that are unknown beforehand. The first
+challenge is estimating latency and cost of query plans for un-
+seen queries and the second is achieving high-performance
+execution without hand-optimized code.
+Planning for arbitrary queries. To navigate the vast
+search space of possible plans, an accurate cost model is
+required. Prior work in the serverless analytics space relied
+on query- and dataset-specific cost models by profiling indi-
+vidual queries [21]. Such an approach requires re-profiling
+and rebuilding the model for every new query and dataset
+size [21]. Designing a query-agnostic cost model for server-
+less substrate is a challenge given the variety and complexity
+of potential queries.
+Executing arbitrary queries. Specializing the source code
+to use query-specific optimizations can unlock significant
+performance gains [28, 35]. Prior works [26, 31] relied on
+hand-written query plans for serverless query execution;
+however, this approach is not viable in practice. In query
+processing systems, two main techniques have emerged
+for high-performance query execution engines: interpreted
+execution [15, 35] and just-in-time (JIT) compiled execu-
+tion [28, 32]. The two approaches have different trade-offs
+depending on the query [23]. Short-running queries prefer in-
+terpreted execution to elide compilation time; long-running
+queries amortize compilation over query execution. Choos-
+ing one of these approaches over the other is a challenge
+as the relative performance depends on the query and data
+characteristics, which are only known at runtime.
+3.3
+Planning for the variabilities in execution
+To navigate the massive search space, a cost model is re-
+quired to estimate the performance and monetary cost of
+a query plan without actually executing it. Creating such a
+cost model for serverless analytics is challenging because
+queries are unknown beforehand and the environment has
+unique performance dynamics. Unlike traditional VM-based
+systems, serverless workers are ephemeral and lack direct
+function-to-function communication. These characteristics
+introduce variability in end-to-end execution that mush be
+accounted for by the cost model for accurate prediction. Two
+specific sources of variability are dominant in serverless:
+Figure 3. Overall design of Odyssey.
+Cold starts: A serverless worker may experience a "cold
+start" if a new instance needs to be created. Even when work-
+ers are reused along the query processing pipeline, ignoring
+cold starts in the cost model causes query latency predictions
+to deviate from reality by more than 35%.
+Storage stragglers: Due to the lack of direct function-to-
+function communication, serverless workers must communi-
+cate through a storage service that comes with a high degree
+of performance unpredictability due to contention and strag-
+glers [8]. While runtime techniques such as retries can help,
+they cannot fully eliminate storage-layer variability. When
+omitted from the cost model, storage stragglers cause query
+latency predictions to deviate from reality by over 40%.
+Prior works have proposed runtime techniques to mitigate
+cold starts and storage stragglers[26, 31], but we find these
+do not fully eliminate variability. Ignoring these variabilities
+at planning time leads to execution plans that are over 2x
+more costly than when using a variability-aware cost model.
+4
+Design Overview
+We introduce Odyssey, an end-to-end system for serverless
+query planning and execution that tackles the challenges
+presented in Section 3. The system consists of three main
+components: the Serverless (SL) Planner, the SL Cost Model,
+and the SL Execution Engine as illustrated in Fig. 3.
+SL Planner is designed to identify Pareto-optimal plans for
+serverless query execution, balancing cost and performance.
+As it operates on the query execution critical path, it must
+produce SL execution plans quickly. To solve the gigantic
+search space challenge (Section 3.1), we introduce Intelligent
+Plan Explorer (IPE) which combines serverless-aware heuris-
+tics for reducing the search space with a novel algorithm for
+rapid search space exploration (Section 5.1).
+SL Cost Model is a query-agnostic function (Section 3.2)
+that estimates the execution time and monetary cost of each
+plan variant without actual execution. A key challenge is cap-
+turing runtime variability—especially cold starts and storage-
+layer effects (Section 3.3)—which strongly impact both per-
+formance and cost (Section 5.2).
+4
+
+
+--- Page 5 ---
+
+SL Execution Engine is responsible for running the plan
+chosen by the SL Planner, which specifies operators, worker
+counts, CPU core allocations, and intermediate storage types.
+The engine employs a hybrid strategy that combines inter-
+preted and compiled execution (Section 3.2), hiding com-
+pilation latency behind interpreted early stages to achieve
+near-compiled performance without start-up delays.
+The complete Odyssey pipeline leverages the above com-
+ponents to process analytics queries as follows. The Stock
+Planner first takes an input query and generates an Operator
+Ordering Plan. This logical plan is then passed to the IPE,
+which prunes and explores the space of candidate SL exe-
+cution plans. For each plan variant, the SL Cost Model esti-
+mates execution time and monetary cost, enabling the IPE to
+identify Pareto-optimal SL Plans. From the Pareto-optimal
+set, the IPE automatically selects the plan that best aligns
+the user’s cost-performance preferences. Finally, the SL Ex-
+ecution Engine receives the chosen SL Plan, generates the
+necessary code, and executes the query using a combination
+of interpreted operators and JIT-compiled operators.
+5
+Odyssey Details
+5.1
+SL Planner
+The SL Planner takes an input query and produces Pareto-
+Optimal frontier of SL execution plans. We first obtain the
+logical ordering of query operators using a standard stock
+planner (HyperDB [28]). This stock planner estimates cardi-
+nality (input data sizes) for each stage from a representative
+data sample. Our contribution lies in the next step: given
+this logical plan, Intelligent Plan Explorer explores candidate
+SL execution plans by varying parameters such as worker
+count per stage. For each candidate plan, the SL Cost Model
+estimates its execution time and monetary cost, effectively
+turning plan selection into an optimization problem: identify-
+ing the set of plans with the best cost/performance trade-off.
+We first formalize this optimization problem, then present
+key insights that motivate a novel algorithm for efficiently
+producing the Pareto frontier. To further reduce search over-
+head, we add serverless-aware heuristics that prune the
+search space at each query stage and integrate them into the
+algorithm to efficiently discover the Pareto frontier.
+5.1.1
+The Challenge: Exponential Configuration Space.
+Consider a query divided into𝑛stages. The planner considers
+the following set of parameters, for each stage 𝑖∈[1,𝑛]:
+• Number of workers (w𝑖)
+• Worker size (memory capacity and number of cores) (m𝑖)
+• Number of partitions used to split workers’ output (p𝑖)
+• Storage service type for intermediate data (s𝑖)
+Let |V𝑖| = |w𝑖×m𝑖×p𝑖×s𝑖| be the number of configurations
+for stage𝑖. A complete query configuration requires selecting
+options for all stages, resulting in a total of |Ω| = Î𝑛
+𝑖=1 |V𝑖|
+configurations. This product grows exponentially with the
+number of stages (𝑛), making an exhaustive search (evaluat-
+ing each combination using the cost model from Section 5.2)
+computationally infeasible for complex queries.
+The optimization problem is thus formally stated as: Given
+the exponentially-large space Ωof possible configurations for
+a given query, find the set of configurations P(Ω) that lie on
+the cost-performance Pareto frontier.
+5.1.2
+Controlling Space Complexity. This exponential
+growth is caused by inter-stage dependencies– a preferred
+configuration for one stage depends on choices made in all of
+the previous stages. We address this challenge by leveraging
+two key insights that constrain these dependencies.
+• Insight 1: Worker size has no bearing on configura-
+tions of other stages: The size of a producer worker (i.e.,
+number of cores and memory allocation) does not influ-
+ence the output it produces, nor the number of partitions
+into which the output is split. Consequently, worker size
+in a given stage has no effect on preferred configurations
+in the next stage, or further downstream, making worker
+size a stage-confined effect.
+• Insight 2: Worker count only directly affects config-
+urations of the adjacent stages: The worker count in
+stage 𝑖only directly affects its neighbor stages: stage 𝑖−1,
+which must produce its outputs, and stage 𝑖+ 1, which
+consumes its outputs. This property makes worker count
+a neighbor-confined effect. Similarly, the choice of inter-
+mediate storage is neighbor-confined: the type of storage
+used by a producer stage 𝑖impacts only the cost and per-
+formance of that stage and its immediate consumer stage.
+These insights enable us to decompose the global optimiza-
+tion problem into manageable sub-problems at the granu-
+larity of individual stages (via stage-confined effects) and
+adjacent stage pairs (via neighbor-confined effects), thus dra-
+matically reducing the search space and enabling fast Pareto
+frontier generation without sacrificing global optimality.
+5.1.3
+State Space Pruning Heuristics. Building on this
+decomposition, we first apply the following heuristics to
+prune the search space for each query stage:
+• H1: Cardinality constraints: Each stage enforces mini-
+mum and maximum input data sizes per worker to avoid
+excessive parallelism (leading to under-utilized workers)
+and prevent worker memory overflow (due to oversized in-
+puts). The cardinality constraints thus bound the number
+of workers per stage to [𝑤𝑚𝑖𝑛,𝑤𝑚𝑎𝑥].
+• H2: Exponentially sampled worker count: Within
+the range from H1, candidate worker counts are sampled
+exponentially:[𝑤𝑚𝑖𝑛,𝑤𝑚𝑖𝑛+21,𝑤𝑚𝑖𝑛+22, . . . ] up to 𝑤𝑚𝑎𝑥.
+This effectively reduces the search space with negligible
+impact on identifying preferred configurations.
+5
+
+
+--- Page 6 ---
+
+Algorithm 1 Stage Configuration Space Generation
+1: Input: Card - estimated input data size of stage 𝑖
+2: Output: 𝑉- configuration space for stage 𝑖
+3: procedure GenStageSpace(Card)
+4:
+𝑊←ApplyHeuristics(𝐻1, 𝐻2, Card)
+⊲𝑊: worker counts
+5:
+𝑀←ApplyHeuristics(𝐻3, 𝐻4)
+⊲𝑀: worker sizes
+6:
+𝑆←{S3_Standard, S3_Onezone, . . .}
+⊲𝑆: storage type
+7:
+𝑉←{(𝑤𝑖,𝑠𝑖) : 𝒎𝑖| 𝑤𝑖∈𝑊,𝑠𝑖∈𝑆, 𝒎𝑖⊂𝑀}
+⊲Map: 𝒎𝑖
+grouped by (𝑤𝑖,𝑠𝑖) key, denotes all valid worker sizes
+8:
+𝑉.constraint ←“𝑝𝑖= 𝑤𝑖+1”
+⊲Partition unset, 𝐻5
+9:
+return 𝑉
+10: end procedure
+• H3: Integral core allocation: Each worker is allocated
+an integer number of CPU cores; fractional cores cause
+unbalanced data distribution and idle resources. In AWS
+Lambda, the memory size requested determines the num-
+ber of cores allocated [5], with each core corresponding
+to 1770 MB of memory.
+• H4: Maximizing computing utilization: When dis-
+tributing the input dataset or intermediate data to workers,
+we assign data so that number of partitions per worker
+is a multiple of its number of cores. This eliminates idle
+cores and improves resource usage.
+• H5: Partition alignment: Matches the number of data
+partitions in stage 𝑖to the worker count in stage 𝑖+ 1,
+ensuring even data distribution. If the partition count is
+lower or higher than the next stage’s worker count, dif-
+ferences in the amount of intermediate data produced per
+worker can create stragglers, degrading query latency.
+With these heuristics, Odyssey incrementally builds the feasi-
+ble configuration space for each stage. Algorithm 1 presents
+the pseudocode for this stage-space generation, forming the
+foundation for our full optimization algorithm.
+5.1.4
+Incremental Pareto Boundary Search. While heuris-
+tics reduce the search space, they cannot fully address its ex-
+ponential growth, which is a crucial issue for complex many-
+stage queries. To address this issue, we introduce the Incre-
+mental Pareto Boundary Search algorithm, which constructs
+the global cost-performance Pareto frontier by traversing
+query stages sequentially, generating locally Pareto-optimal
+configurations as it proceeds. At each stage, the algorithm
+takes the locally Pareto-optimal configurations carried over
+from the previous stage, extends them with current-stage pa-
+rameters (e.g., worker counts after applying heuristics), and
+prunes configurations that cannot be part of the global fron-
+tier. This incremental pruning transforms the exponential
+search space into one with size bounded by the local fron-
+tier, independent of the number of stages. This enables both
+space- and time-efficient global Pareto frontier generation.
+Algorithm 2 outlines the full algorithm. Line 8 ensures
+that configurations with neighbor-confined effects maintain
+Algorithm 2 Incremental Pareto Boundary Search
+1: Input: Card[] - estimated data sizes for stages [1..𝑁]
+2: Output: Global Pareto-optimal query execution plans
+3: procedure IncrementalSearch(Card[])
+4:
+prunedSpace[0] ←{∅}
+5:
+for 𝑖←1 to 𝑁do
+6:
+stageSpace ←GenStageSpace(Card[𝑖])
+7:
+prunedSpace[𝑖] ←∅
+8:
+for each {(𝑤𝑖,𝑠𝑖) : 𝒎𝑖} ∈stageSpace do
+9:
+localSpace ←∅
+10:
+for each plan𝑖−1 ∈prunedSpace[𝑖−1] do
+11:
+plan𝑖−1.Partition = 𝑤𝑖
+12:
+plan𝑖←plan𝑖−1 + StageConfigs(𝑤𝑖,𝑚𝑖,𝑠𝑖)
+13:
+localSpace.𝑈𝑛𝑖𝑜𝑛(plan𝑖)
+14:
+end for
+15:
+prunedLocalSpace ←P(localSpace)
+16:
+prunedSpace[𝑖].𝑈𝑛𝑖𝑜𝑛((prunedLocalSpace)
+17:
+end for
+18:
+end for
+19:
+globalParetoFrontier ←P(prunedSpace[𝑁])
+20:
+return globalParetoFrontier
+21: end procedure
+Figure 4. Neighbor-confined effects and local Pareto frontier.
+their own local Pareto frontier until passed to the next stage,
+while line 16 performs the local pruning.
+Fig. 4 shows a detailed example of this pruning. Fig. 4a
+illustrates how the choice of worker count at stage 2 (𝑤2)
+constrains feasible configurations at stage 1. Given a fixed
+𝑤2, the remaining configuration space for stage 1—including
+worker count, worker size, and storage type—can be enu-
+merated and evaluated using the cost model to yield a local
+Pareto frontier conditioned on 𝑤2. Configurations outside
+this frontier are pruned, as illustrated in Fig. 4b.
+5.2
+Cost model
+In Odyssey, Execution time and monetary cost of a given plan
+are estimated by Time Model and Money Model, respectively.
+The planner uses these two estimates to find the pareto
+frontier of plans.
+5.2.1
+Time model. The time model is built via a one-
+time offline calibration process to capture compute and stor-
+age infrastructure performance characteristics. It has three
+main components: (1) operator component, (2) cloud plat-
+form component, and (3) storage service component. This
+6
+
+
+--- Page 7 ---
+
+query-agnostic, compartmentalized design enables easy in-
+tegration of new operators or migration across storage ser-
+vices/cloud environments. For brevity, we give only a high-
+level overview here; full details appear in the Appendix.
+Operator Component calculates the time cost for each
+operator (e.g., scan, join, aggregation). The calculation is
+based on the input data cardinality, the operator’s complexity,
+and the allocated CPU and memory resources.
+Cloud Platform Component addresses the cold start chal-
+lenge (Section 3.3) by modeling the real-world overheads of
+the specific serverless platform (AWS Lambda). It accounts
+for provider-specific behaviors, most notably cold start de-
+lays and network bandwidth patterns. Our empirical analysis
+shows that even with immediate reuse, over 10% of workers
+can experience cold starts at scales of 500 or more. We model
+this behavior to statistically account for cold starts during
+cost prediction and evaluate the modeling in Section 7.7.
+Storage Service Component component tackles the stor-
+age straggler challenge (Section 3.3) by estimating the time
+taken to read and write intermediate data. It factors in the
+volume of data, the number of concurrent I/O requests, and
+service-specific limitations like rate throttling. Notably, this
+involves measuring response latency at various levels of
+request concurrency to capture effects like elevated read
+latency and rate throttling that occur at high throughput .
+These measurements are then incorporated directly into the
+cost model and evaluated in Section 7.7.
+5.2.2
+Money model. The money model is a function that
+takes the execution plan and returns the cost of executing
+the plan. The combined total cost is the sum of the cost per
+stage. For a given stage, the cost of executing the stage is a
+sum of Worker Cost and Storage Cost. Worker Cost represents
+worker costs based on execution time, memory size, and
+invocation fees, which vary depending on the cloud provider
+selected. Meanwhile, Storage Cost encompasses storage costs
+determined by the number of read/write operations, data
+volume, and the specific storage service utilized, with dif-
+ferent storage types (e.g., object storage, file storage, block
+storage) carrying distinct pricing structures.
+5.3
+Query Execution
+After the SL planner selects an SL Plan using the cost model,
+the SL Execution Engine executes the selected plan. To mini-
+mize the execution time, Odyssey employs a hybrid execu-
+tion strategy whose objective is to balance the performance
+benefit of compiled (as opposed to interpreted) operators
+used in each stage with the latency overhead of compilation.
+Our hybrid execution engine starts executing the initial
+stages of a query using interpreted operators that are slower
+than compiled ones but require no compilation. While these
+early stages run, the code for later stages is generated, com-
+piled, and uploaded, allowing the engine to transition to the
+higher-performance compiled code without stalling.
+To improve performance and reduce cost, the execution
+engine uses several operator-level optimizations:
+• Scan: reads Parquet file metadata to fetch only necessary
+column chunks in parallel, and coalesces contiguous reads
+into single requests to reduce overhead [29]. It also limits
+concurrent I/O per worker to mitigate S3 throttling.
+• Join: implements a partitioned hash join where data is par-
+titioned based on the join key. To minimize write requests,
+partitions are combined into a single file with accompany-
+ing metadata that allows the join stage to fetch only the
+required partitions in parallel.
+• Aggregation: split into local and global sub-operators.
+Workers first compute partial aggregates in parallel, store
+them to S3, these are then collected and aggregated by a
+global aggregation stage.
+Additionally, Odyssey incorporates proven techniques from
+prior systems, such as mitigating storage stragglers through
+redundant requests [26, 31], and combining small writes into
+larger chunks to reduce requests [26, 31].
+5.4
+Deployment Model
+Odyssey’s deployment mirrors the convenience of a Query-
+as-a-Service (QaaS) model, where users submit queries to
+run on cloud data and are billed only for the execution
+time. However, Odyssey enhances this by presenting a set of
+Pareto-optimal plans that illustrate the trade-offs between
+cost and performance. The system provides two ways to
+select a plan: users can either interactively choose a specific
+cost-performance point from a Pareto curve or pre-define a
+preference (such as "lowest latency"), enabling the system to
+automatically select and execute the most suitable option.
+6
+Experimental Setup
+Platform.
+We prototype Odyssey in AWS, using AWS
+Lambda for compute. For storing intermediate results be-
+tween query stages, the planner consider standard S3 as well
+as S3 One Zone, with the choice made independently for
+each stage.
+All experiments are run in AWS Region us-west-2. We
+note that the concepts and techniques proposed in this work
+are general and can be applied to any cloud FaaS platform.
+Workload. Our evaluation is based on varied and represen-
+tative [23] TPC-H queries:
+Q1,6: scan-heavy without join.
+Q4,12,14,19: single-stage join involving different tables.
+Q5,9,16: multi-stage join with low-cardinality aggregation.
+Q3,10,18: multi-stage join with high-cardinality aggregation.
+Prior work has shown that Q1,6,3,9,18 (all part of our
+evaluation) represent key performance challenges in TPC-H,
+and a system that performs well on them will also perform
+well across the entire TPC-H suite [17] .
+7
+
+
+--- Page 8 ---
+
+The TPC-H queries that we exclude have elements un-
+supported by our code generation pipeline; this is purely
+an engineering effort with no anticipated effect on the over-
+all trends. Of these queries, the majority focus on join pro-
+cessing and resemble Q3 and Q9. A smaller subset contain
+high-cardinality aggregation, similar to Q18.
+Dataset. For the experiments, we use the dataset from the
+TPC-H benchmark suite with scale factors (SF) of 100, 1000,
+and 10000. The SF in TPC-H is a parameter that determines
+the size of the dataset in GBs. The data is stored in AWS S3
+as partitioned Parquet [6] files of each less than 1GB size
+in a separate directory per file along with the respective
+metadata. We use GZIP compression and plain encoding
+for the Parquet files. GZIP compression typically delivers
+good compression ratios, which helps reduce the amount
+of data transferred. Meanwhile, plain encoding makes the
+resource-intensive decompression process fast.
+Comparison points. We are not aware of any prior serverless-
+native pipeline for complex analytics query processing, mak-
+ing direct and fair comparison with Odyssey difficult. Exist-
+ing research either focuses exclusively on the execution en-
+gine without addressing query planning [26, 31], or lacks sup-
+port for complex, multi-stage queries on large datasets [19],
+or targets a radically different serverless substrate than what
+is offered in today’s clouds [21]. On the commercial side,
+a number of systems claim to be "serverless" but in reality
+run on provisioned VMs. For instance, both Snowflake[12]
+and Databricks[11] require the user to provision a baseline
+set of resources and a maximum degree to which they can
+scale, with charges incurred as long as the provisioned re-
+sources are deployed, making these platforms unattractive
+for intermittent query arrival patterns that are naturally
+accommodated by serverless-native execution.
+The closest systems to the true serverless execution model
+that we target are AWS Athena [3] and Google BigQuery [2].
+Both are QaaS systems that allows users to run SQL queries
+on data stored in, respectively, S3 and Google Cloud Storage,
+and run queries on-demand using pay-as-you-go billing with
+no resources provisioned by the user. We compare to AWS
+Athena, since Odyssey also runs on AWS.
+Methodology. For all experiments, we perform three runs
+and report the results (latency or/and cost) based on the
+median run in terms of latency. The latencies are reported as
+end-to-end query execution times, including query planning
+and actual execution time. The cost of executing the queries
+is based on AWS pricing at the time experiments were run.
+7
+Evaluation
+7.1
+Efficacy of Odyssey on TPC-H Q4
+We begin our evaluation of Odyssey with TPC-H Query 4 at
+SF 1K (1 TB dataset). This multi-stage query performs filtered
+table scans followed by a join and aggregation. While simple,
+this query is representative and straightforward to analyze.
+Knee Point
+Figure 5. Pareto frontier predicted by Odyssey, actual mea-
+surements for selected configs and Athena for Q4 at SF 1K.
+Fig. 5 illustrates the Pareto frontier for Q4, where the fastest
+configurations are also the most expensive. In the figure,
+the fastest yet most expensive configuration appears at the
+bottom-right, while the cheapest yet slowest lies at the top-
+left. We refer to the configuration that balances cost and
+performance as the knee-point configuration.
+Fig. 6 shows the knee-point configuration chosen by Odyssey.
+Notably, it uses different storage services for intermediate
+data exchanges–S3 Standard for the high-cardinality first
+stage and faster S3 OneZone for the subsequent stage.
+To verify Odyssey’s cost and latency prediction accu-
+racy, we selected five Pareto frontier configurations (blue
+dots in Fig. 5) and executed them on AWS Lambda using
+Odyssey’s Execution Engine. Results validate Odyssey’s pre-
+dictions: Predicted and actual costs differed by less than
+10%, and latencies by under 20%, demonstrating Odyssey’s
+accurate estimation.
+We observe that actual cost and latency are generally
+slightly higher than predicted due to stragglers from both
+workers and storage. On the worker side, stragglers arise
+from cold starts (Section 3.3); their incidence varies across
+runs, and while the cost model accounts for them proba-
+bilistically, high variance makes exact prediction difficult. In
+Fig. 5, all executed configurations except the slowest experi-
+ence cold starts–the slowest configuration uses the fewest
+workers, reducing its exposure to cold-start delays. On the
+storage side, stragglers primarily arise from S3 rate throttling
+which becomes more likely as worker counts increase. Both
+cold starts and S3 throttling are modeled probabilistically as
+they tend to increase execution latency and, correspondingly,
+cost in serverless pay-as-you-go environments.
+Compared to AWS Athena, Odyssey shows significant
+advantages. All of the evaluated configurations in Odyssey
+outperform Athena in performance, with the slowest config-
+uration on Odyssey’s Pareto frontier being 30% faster and
+40% cheaper than Athena. A Odyssey configuration costing
+the same as Athena achieves 66% lower latency. In fact, more
+than half of the Pareto-optimal configurations predicted by
+Odyssey outperform Athena in both cost and performance.
+8
+
+
+--- Page 9 ---
+
+Figure 6. Knee-point configuration for Q4 at SF 1K.
+Figure 7. Predicted and actual query knee-points vs Athena
+7.2
+Efficacy of Odyssey on All Queries
+We extend our evaluation to all supported TPC-H queries
+at SF 1K. Fig. 7 shows a query-by-query comparison at the
+predicted knee-points of Odyssey’s Pareto frontiers. Across
+all queries, predictions closely match actual measurements,
+with average deviations of 5% for cost (max 13%) and 15% for
+latency (max 25%). Prediction accuracy is generally higher
+for scan and simple join queries, owing to their simpler,
+fewer-stage structure, versus complex join-heavy queries.
+Nevertheless, Odyssey maintains high prediction accuracy
+even for the most complex cases (e.g., Q9, comprising 10
+stages, 5 of which are joins).
+When compared to AWS Athena, Odyssey’s knee-point
+configurations consistently deliver much lower latency for all
+but one queries (Q16, where Odyssey is slightly slower). For
+cost, we find that Odyssey’s advantage for knee-point con-
+figurations declines with increasing query complexity and
+exceeds Athena’s cost for the most complex queries (e.g., Q3,
+Q5, Q9). We believe that Odyssey’s higher cost is due to signif-
+icant inter-stage data movement in complex queries, which
+in Odyssey incurs more S3 requests and longer processing
+times, both of which increase cost. In contrast, Athena’s pric-
+ing model charges only for the size of scanned input data,
+ignoring inter-stage data movement.
+7.3
+Odyssey at Different Scale Factors
+We next study Odyssey’s efficacy at different scale factors.
+We focus on join-dominated queries as they are more chal-
+lenging to predict, as discussed in the previous section. We
+first focus on Q4 at SF100 (i.e., 10x smaller dataset than dis-
+cussed thus far). As shown in Fig. 8a, Odyssey achieves excel-
+lent accuracy in predicting the Pareto frontier. Except for the
+least-expensive configuration, all other configurations have
+very good alignment between predicted and actual latency
+and cost. For the outlier configuration, the actual latency is
+12% faster than predicted. This discrepancy arises because
+our cost model tries to account for potential cold start delays
+(Section 3.3). However, the smaller number of workers in this
+configuration did not experience any cold starts, resulting
+in faster execution than predicted.
+Athena performs well at the smaller scale factor. Nonethe-
+less, Odyssey finds four configurations with lower cost and
+two with better latency. One of these configurations beats
+Athena in both latency (by 40%) and cost (by 12%).
+At SF 10K, Fig. 8b shows that Odyssey identifies a Pareto
+frontier, with predicted points closely matching actual mea-
+surements. At this scale, Odyssey opts for more workers,
+which increases runtime variance due to cold starts and
+storage. As a result, deviation between predicted and actual
+values rises up to 13% for latency and 15% for cost.
+Interestingly, Athena failed to complete Q4 at SF 10K
+despite multiple attempts. To compare with Athena at SF
+10K, we study TPC-H Q14, another join-dominated query.
+Athena successfully completes this one, with results in Fig. 8c.
+Overall, Athena’s efficiency is strikingly poor compared to
+Odyssey. The fastest configuration of Odyssey is 7x faster
+and 1.8x cheaper than Athena, while Odyssey’s cheapest
+configuration is 4x faster and 2.4x cheaper than Athena. All
+Pareto-optimal configurations predicted by Odyssey outper-
+form Athena in both dimensions, demonstrating Odyssey’s
+superior efficiency and cost-effectiveness for large datasets.
+7.4
+Odyssey’s Planner Efficiency
+We evaluate the efficacy of Odyssey’s query Planner on two
+fronts: (1) its ability to reduce the search space via Incremen-
+tal Pareto Boundary Search, and (2) low planning latency.
+7.4.1
+Search space reduction. We compare search space
+size and planning time for all queries at SF 1000 (Fig. 9) using
+Incremental Pareto Boundary Search (Section 5.1.4) versus
+exhaustive search, with both approaches use heuristics from
+Section 5.1.3. Without the algorithm, every candidate plan
+must be evaluated exhaustively. Experiments ran on an AWS
+EC2 c6a.8xlarge instance (32 vCPUs, 64GB RAM). While
+exhaustive search requires a large server, Incremental Pareto
+Boundary Search is lightweight enough to run on Lambda,
+making its cost negligible relative to query execution.
+Fig. 9a shows that exhaustive search space grows expo-
+nentially with the number of stages, exceeding 10 billion
+configurations for 10 stages and causing out-of-memory er-
+rors. In contrast, Incremental Pareto Boundary Search sta-
+bilizes around 1,000 configurations, independent of stage
+count, confirming our analysis in Section 5.1.4.
+9
+
+
+--- Page 10 ---
+
+(a) Query 4, SF 100
+(b) Query 4, SF 10k
+(c) Query 14, SF 10K
+Figure 8. Pareto frontier predicted by Odyssey, actual measurements for selected configs and Athena at SF 100 and 10K.
+Athena failed to complete Q4 at SF 10K. Hence, this data point is omitted, and Q14 (similar to Q4) is included instead at SF 10K.
+Figure 9. Space and time efficacy of Incremental Pareto
+Boundary Search. For queries with >7 stages, the search
+space size exceeds 10 billion and overflows server memory.
+Figure 10. Odyssey compared to Ditto at worker count cho-
+sen by Odyssey at SF 1K. Q4: 542 workers; Q9: 1506 workers.
+We further confirmed that the Pareto-optimal configu-
+rations identified by Incremental Pareto Boundary Search
+are consistent with those found via the exhaustive search.
+Results omitted for brevity.
+7.4.2
+Planning time. Fig. 9b shows the planning time for
+all queries at SF 1K (1TB dataset). Odyssey’s planner demon-
+strates consistently low planning time across all queries. The
+maximum planning time of 713ms is observed on the most
+complex query, Q9. Planning time grows linearly with the
+number of query stages but remains low overall, as the search
+space is pruned after each stage, limiting its size (see Sec-
+tion 5.1.4). For all evaluated queries, the planning overhead
+represents less than 5% of the total execution time.
+For context, we measured Athena’s planning times on
+the same queries and found it to be in the 100-700ms range,
+which is comparable to Odyssey, thus indicating that Odyssey
+achieves production grade efficiency.
+Odyssey
+Figure 11. Odyssey compared to Ditto across worker config-
+urations (Q4, SF 1K). Note that y-axis starts from 4 seconds.
+7.5
+Comparison with a Query-Specific Planner
+As discussed in Section 3.2, Ditto profiles individual queries
+to build a query- and dataset-specific cost model. Its query-
+specific planner presents a valuable comparison for Odyssey’s
+query-agnostic approach, which requires no re-profiling.
+In Ditto, once the query-specific cost model is built, users
+specify the total number of workers, which the system then
+partitions across stages for cost-performance efficient exe-
+cution. For comparison, we adapted Ditto to AWS Lambda,
+denoted as Ditto†. Since Ditto cannot select worker sizes,
+we empirically found workers with 5 cores to yield the best
+performance and used this fixed size in our adaptation. For
+fairness, we configured Odyssey to also use 5-core workers
+for all stages, with S3 Standard as the storage backend.
+For a given query, Odyssey’s planner selects the total
+worker count (W) at the knee point, which we provide to
+Ditto†. Ditto† partitions this pool across stages per its model,
+while Odyssey performs its own allocation. Queries are run
+under both configurations independently. Fig. 10 compares
+Q4 and Q9 at SF1K, showing similar latencies and costs,
+with trends representative of other queries. Notably, despite
+making completely independent stage allocation decisions,
+Odyssey matches Ditto†’s efficiency without query-specific
+profiling that Ditto relies on.
+We further vary W supplied to Ditto† to evaluate the ef-
+fect of total worker count (Fig. 11, Q4 at SF1K). The point
+𝑊= 542, automatically identified by Odyssey, yields the
+same cost-performance trade-off for Ditto† as for Odyssey,
+10
+
+
+--- Page 11 ---
+
+Figure 12. Query latency breakdown by execution strategy.
+confirming the optimality of Odyssey’s knee-point selec-
+tion. Values of W away from this optimum quickly result in
+rapidly diminishing cost and/or performance, highlighting
+the importance of selecting the correct worker count. Ditto†,
+however, cannot determine this value automatically, instead
+relying on the user to provide it and offering no strategy for
+selecting worker sizes or storage types.
+In summary, Odyssey’s query-agnostic cost model deliv-
+ers the same cost-performance trade-offs as Ditto’s query-
+specific, profile-guided approach—despite Ditto requiring
+Odyssey’s worker-count input to achieve this efficiency. By
+eliminating per-query profiling and autonomously selecting
+the optimal worker count, Odyssey requires far less planning
+overhead, making it more practical for diverse workloads.
+7.6
+Hybrid Execution Engine Efficacy
+We next evaluate the efficacy of a hybrid query execution
+strategy, as discussed in Section 5.3. Fig. 12 shows latency
+breakdown at the knee points produced by Odyssey for
+Q4 and Q9 at SF 1K, using three strategies: compiled-only,
+interpreted-only, and hybrid. The breakdown distinguishes
+execution time (actual query runtime) from compile-and-
+deploy time (time to compile operators and deploy to AWS
+Lambda).
+For execution latency, compiled-only strategy is fastest,
+while interpreted-only is slowest, reflecting the efficiency of
+compiled code. However, compile-and-deploy overhead can
+offset these gains, particularly for simple queries (e.g., Q4) or
+small datasets with short overall runtimes. Odyssey’s hybrid
+strategy mitigates this by using pre-deployed interpreted
+operators in the initial scan stage. By the time scanning
+finishes, subsequent stages have been compiled and deployed,
+effectively hiding compile latency from the critical path.
+While the benefit is modest for long-running queries dom-
+inated by execution time, the hybrid approach consistently
+avoids performance regressions and improves responsive-
+ness for short-running queries. By overlapping compilation
+with interpreted execution, Odyssey achieves near-compiled
+performance without the upfront compilation cost.
+7.7
+Modeling Cold Starts and S3 Throttling
+Lastly, we evaluate the impact of modeling variability from
+cold starts and S3 throttling in our cost model. Fig. 13 shows
+actual values and prediction errors on TPC-H Q9 knee points
+Figure 13. Actual knee-points and prediction error for Q9
+at SF 1K using different cost model variants. “–” indicates
+exclusion of cold start and S3 throttling parameters.
+at SF 1K using four cost model variants: excluding cold starts,
+excluding throttling, excluding both, and the full model with
+all parameters. Since model variants produce different Pareto
+frontiers, the selected configuration differs across models.
+For cost, ignoring cold starts and S3 throttling yield con-
+figurations up to 2x more expensive (Fig. 13a). The planner,
+unaware of these bottlenecks, over-provisions parallelism,
+leading to more stragglers and higher cost. For latency, the
+full model achieves the lowest prediction error (<20%), while
+omitting cold start and throttling modeling increases er-
+rors by up to 5x. Cold-started workers are a key factor–e.g.,
+Q9’s full model run used 1506 workers, including 44 cold
+starts; ignoring these outliers underestimates latency. Inter-
+estingly, actual latencies at predicted knee points remain
+similar across models, as all chosen configurations include
+cold-started workers. Cost prediction errors are generally
+smaller than latency errors, as latency is more sensitive to
+stragglers, consistent with prior findings.
+In summary, modeling cold starts and S3 throttling is cru-
+cial for accurate prediction and cost-efficient query planning
+in serverless environments.
+8
+Related Work
+Distributed query engines. Distributed query engines
+such as PrestoDB, Trino, and SparkSQL [7, 9, 14] are de-
+signed for VM clusters. Unlike Odyssey, their query plan-
+ners are architected to efficiently exploit long-running VM
+clusters rather than transient serverless functions. However,
+serverless environments differ significantly from VM-based
+clusters:they offer high elasticity and fast startup times, have
+limited memory per worker, and do now allow direct worker-
+to-worker communication. These differences necessitate a
+serverless-specific planner and cost model.
+Hybrid serverless and VM-based query engines. Recent
+works have explored using serverless to supplement VM-
+based query processing. For instance, Cackle [30] combines
+VMs and serverless functions: queries run on cost-effective
+VMs by default, but during load spikes, excess queries are
+offloaded to serverless workers. Pixel [16] uses serverless
+functions as a virtual accelerator for existing distributed
+11
+
+
+--- Page 12 ---
+
+query engines whereby individual tasks, like filters or aggre-
+gates, can be offloaded to serverless.
+Data movement in serverless. Prior works have sought to
+address the data movement challenge in serverless. Klimovic
+et al. propose Pocket [24], an elastic and fully managed
+ephemeral data store for serverless analytics. Boxer [33] en-
+ables function communication via standard TCP/IP protocols
+and shows how this can facilitate data processing on server-
+less platforms. Ustiugov et al. propose XDT [20], an API-
+preserving method for high-performance direct function-to-
+function data transfers. These techniques are orthogonal to
+our work and can be accounted for in Odyssey’s cost model.
+Cost model for serverless analytics. Astra [19] proposes
+a cost-model-based approach for advising serverless con-
+figurations for map-reduce jobs. While effective for simple
+jobs (e.g., WordCount or Sort) with one mapper, one or more
+reducers, and small datasets, it does not scale to complex
+SQL queries. In contrast, Odyssey targets multi-stage query
+pipelines on datasets up to 10TB, providing a serverless-
+native planner and cost model, along with a robust execution
+engine that handles both worker and storage stragglers.
+9
+Conclusion
+Serverless data analytics present new challenges but also
+novel degrees of freedom compared to traditional analytics
+execution environments, resulting in a complex optimization
+space with vast cost and performance implications. This
+work introduces Odyssey, a serverless-native end-to-end
+data analytics pipeline that integrates a query planner, cost
+model and execution engine. Odyssey is able to map the vast
+space of possible plans for a given query, rapidly identify the
+Pareto-optimal plans using its planner and cost model, and
+efficiently execute the chosen plan via its execution engine.
+References
+[1] 2024.
+AMI
+types
+-
+Amazon
+Elastic
+Compute
+Cloud.
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/
+ComponentsAMIs.html#storage-for-the-root-device
+[Online;
+accessed 13. Aug. 2025].
+[2] 2024. BigQuery: From data warehouse to a unified, AI-ready data
+platform. https://cloud.google.com/bigquery [Online; accessed 13.
+Aug. 2025].
+[3] 2024. Interactive SQL - Amazon Athena - AWS. https://aws.amazon.
+com/athena [Online; accessed 13. Aug. 2025].
+[4] 2024. Lambda scaling behavior - AWS Lambda.
+https://docs.aws.
+amazon.com/lambda/latest/dg/scaling-behavior.html [Online; ac-
+cessed 13. Aug. 2025].
+[5] 2024. Memory and computing power - AWS Lambda. https://docs.aws.
+amazon.com/lambda/latest/operatorguide/computing-power.html
+[Online; accessed 13. Aug. 2025].
+[6] 2024. Parquet. https://parquet.apache.org [Online; accessed 13. Aug.
+2025].
+[7] 2024. Presto: Free, Open-Source SQL Query Engine for any Data.
+https://prestodb.io [Online; accessed 13. Aug. 2025].
+[8] 2024.
+Reduce throttling at the service level.
+https:
+//docs.aws.amazon.com/athena/latest/ug/performance-tuning-
+s3-throttling-reduce-throttling-at-the-service-level.html
+[Online;
+accessed 13. Aug. 2025].
+[9] 2024. Trino, a query engine that runs at ludicrous speed.
+https:
+//trino.io/ [Online; accessed 13. Aug. 2025].
+[10] 2024.
+Understanding
+Lambda
+function
+scaling
+-
+AWS
+Lambda.
+https://docs.aws.amazon.com/lambda/latest/dg/lambda-
+concurrency.html [Online; accessed 13. Aug. 2025].
+[11] 2025.
+Booting Databricks VMs 7x Faster for Serverless Com-
+pute. https://www.databricks.com/blog/booting-databricks-vms-7x-
+faster-serverless-compute [Online; accessed 13. Aug. 2025].
+[12] 2025.
+Understanding compute cost | Snowflake Documenta-
+tion. https://docs.snowflake.com/en/user-guide/cost-understanding-
+compute [Online; accessed 13. Aug. 2025].
+[13] Alexandru Agache, Marc Brooker, Alexandra Iordache, Anthony
+Liguori, Rolf Neugebauer, Phil Piwonka, and Diana-Maria Popa. 2020.
+Firecracker: Lightweight Virtualization for Serverless Applications.
+In 17th USENIX Symposium on Networked Systems Design and Imple-
+mentation (NSDI 20). USENIX Association, Santa Clara, CA, 419–434.
+https://www.usenix.org/conference/nsdi20/presentation/agache
+[14] Michael Armbrust, Reynold S. Xin, Cheng Lian, Yin Huai, Davies Liu,
+Joseph K. Bradley, Xiangrui Meng, Tomer Kaftan, Michael J. Franklin,
+Ali Ghodsi, and Matei Zaharia. 2015. Spark SQL: Relational Data Pro-
+cessing in Spark. In Proceedings of the 2015 ACM SIGMOD International
+Conference on Management of Data, Melbourne, Victoria, Australia, May
+31 - June 4, 2015, Timos K. Sellis, Susan B. Davidson, and Zachary G.
+Ives (Eds.). ACM, 1383–1394. doi:10.1145/2723372.2742797
+[15] Alexander Behm, Shoumik Palkar, Utkarsh Agarwal, Timothy Arm-
+strong, David Cashman, Ankur Dave, Todd Greenstein, Shant Hov-
+sepian, Ryan Johnson, Arvind Sai Krishnan, Paul Leventis, Ala
+Luszczak, Prashanth Menon, Mostafa Mokhtar, Gene Pang, Sameer
+Paranjpye, Greg Rahn, Bart Samwel, Tom van Bussel, Herman Van
+Hovell, Maryann Xue, Reynold Xin, and Matei Zaharia. 2022. Photon:
+A Fast Query Engine for Lakehouse Systems. In SIGMOD ’22: Interna-
+tional Conference on Management of Data, Philadelphia, PA, USA, June
+12 - 17, 2022, Zachary G. Ives, Angela Bonifati, and Amr El Abbadi
+(Eds.). ACM, 2326–2339. doi:10.1145/3514221.3526054
+[16] Haoqiong Bian, Tiannan Sha, and Anastasia Ailamaki. 2023. Using
+Cloud Functions as Accelerator for Elastic Data Analytics. 1, 2 (2023),
+161:1–161:27. doi:10.1145/3589306
+[17] Peter Boncz, Thomas Neumann, and Orri Erling. 2013. TPC-H An-
+alyzed: Hidden Messages and Lessons Learned from an Influential
+Benchmark. In Revised Selected Papers of the 5th TPC Technology Con-
+ference on Performance Characterization and Benchmarking - Volume
+8391. Springer-Verlag, Berlin, Heidelberg, 61–76. doi:10.1007/978-3-
+319-04936-6_5
+[18] Benoit Dageville, Thierry Cruanes, Marcin Zukowski, Vadim Antonov,
+Artin Avanes, Jon Bock, Jonathan Claybaugh, Daniel Engovatov, Mar-
+tin Hentschel, Jiansheng Huang, Allison W. Lee, Ashish Motivala,
+Abdul Q. Munir, Steven Pelley, Peter Povinec, Greg Rahn, Spyri-
+don Triantafyllis, and Philipp Unterbrunner. 2016. The Snowflake
+Elastic Data Warehouse. In Proceedings of the 2016 International
+Conference on Management of Data (New York, NY, USA, 2016-06-
+14) (SIGMOD ’16). Association for Computing Machinery, 215–226.
+doi:10.1145/2882903.2903741
+[19] Jananie Jarachanthan, Li Chen, Fei Xu, and Bo Li. 2021.
+Astra:
+Autonomous Serverless Analytics with Cost-Efficiency and QoS-
+Awareness. In 2021 IEEE International Parallel and Distributed Process-
+ing Symposium (IPDPS). 756–765. doi:10.1109/IPDPS49936.2021.00085
+[20] Shyam Jesalpura, Dmitrii Ustiugov, Michal Baczun, Bora A. Malper,
+Rustem Feyzkhanov, Edouard Bugnion, Marios Kogias, and Boris
+Grot. 2025. Shattering the Ephemeral Storage Cost Barrier for Data-
+Intensive Serverless Workflows. In Proceedings of the 3rd Workshop
+on SErverless Systems, Applications and MEthodologies (Rotterdam,
+Netherlands) (SESAME’ 25). Association for Computing Machinery,
+New York, NY, USA, 33–41. doi:10.1145/3721465.3721866
+12
+
+
+--- Page 13 ---
+
+[21] Chao Jin, Zili Zhang, Xingyu Xiang, Songyun Zou, Gang Huang,
+Xuanzhe Liu, and Xin Jin. 2023. Ditto: Efficient Serverless Analyt-
+ics with Elastic Parallelism. In Proceedings of the ACM SIGCOMM
+2023 Conference (New York, NY, USA) (ACM SIGCOMM ’23). Asso-
+ciation for Computing Machinery, New York, NY, USA, 406–419.
+doi:10.1145/3603269.3604816
+[22] Eric Jonas, Johann Schleier-Smith, Vikram Sreekanti, Chia-Che Tsai,
+Anurag Khandelwal, Qifan Pu, Vaishaal Shankar, Joao Carreira, Karl
+Krauth, Neeraja Yadwadkar, Joseph E. Gonzalez, Raluca Ada Popa, Ion
+Stoica, and David A. Patterson. 2019. Cloud Programming Simplified:
+A Berkeley View on Serverless Computing. arXiv:1902.03383 [cs.OS]
+https://arxiv.org/abs/1902.03383
+[23] Timo Kersten, Viktor Leis, Alfons Kemper, Thomas Neumann, Andrew
+Pavlo, and Peter Boncz. 2018. Everything you always wanted to know
+about compiled and vectorized queries but were afraid to ask. Proc.
+VLDB Endow. 11, 13 (Sept. 2018), 2209–2222.
+[24] Ana Klimovic, Yawen Wang, Patrick Stuedi, Animesh Trivedi, Jonas
+Pfefferle, and Christos Kozyrakis. 2018. Pocket: Elastic Ephemeral Stor-
+age for Serverless Analytics. In 13th USENIX Symposium on Operating
+Systems Design and Implementation (OSDI 18). USENIX Association,
+Carlsbad, CA, 427–444. https://www.usenix.org/conference/osdi18/
+presentation/klimovic
+[25] Spherical Insights Llp. 2024. Global Cloud Analytics Market Size To
+Exceed USD 186.9 Billion By 2033 | CAGR Of 21.12%. Yahoo Finance
+(June 2024). https://finance.yahoo.com/news/global-cloud-analytics-
+market-size-140000550.html?guccounter=1
+[26] Ingo Müller, Renato Marroquín, and Gustavo Alonso. 2020. Lambada:
+Interactive Data Analytics on Cold Data Using Serverless Cloud In-
+frastructure. In Proceedings of the 2020 ACM SIGMOD International
+Conference on Management of Data (New York, NY, USA, 2020-05-
+31) (SIGMOD ’20). Association for Computing Machinery, 115–130.
+doi:10.1145/3318464.3389758
+[27] Vikram Nathan, Vikramank Singh, Zhengchun Liu, Mohammad Rah-
+man, Andreas Kipf, Dominik Horn, Davide Pagano, Gaurav Saxena,
+Balakrishnan Narayanaswamy, and Tim Kraska. 2024. Intelligent
+Scaling in Amazon Redshift. In Companion of the 2024 International
+Conference on Management of Data (New York, NY, USA, 2024-06-09)
+(SIGMOD/PODS ’24). Association for Computing Machinery, 269–279.
+doi:10.1145/3626246.3653394
+[28] Thomas Neumann. 2011. Efficiently compiling efficient query plans
+for modern hardware. Proc. VLDB Endow. 4, 9 (June 2011), 539–550.
+doi:10.14778/2002938.2002940
+[29] Pedro Pedreira, Orri Erling, Masha Basmanova, Kevin Wilfong, Laith
+Sakka, Krishna Pai, Wei He, and Biswapesh Chattopadhyay. 2022.
+Velox: meta’s unified execution engine. Proc. VLDB Endow. 15, 12 (Aug.
+2022), 3372–3384. doi:10.14778/3554821.3554829
+[30] Matthew Perron, Raul Castro Fernandez, David DeWitt, Michael Ca-
+farella, and Samuel Madden. 2023. Cackle: Analytical Workload Cost
+and Performance Stability With Elastic Pools. 1, 4 (2023), 233:1–233:25.
+doi:10.1145/3626720
+[31] Matthew Perron, Raul Castro Fernandez, David DeWitt, and Samuel
+Madden. 2019. Starling: A Scalable Query Engine on Cloud Function
+Services. arXiv:1911.11727 [cs] doi:10.48550/arXiv.1911.11727
+[32] Amir Shaikhha, Yannis Klonatos, Lionel Parreaux, Lewis Brown, Mo-
+hammad Dashti, and Christoph Koch. 2016. How to Architect a Query
+Compiler. In Proceedings of the 2016 International Conference on Man-
+agement of Data, SIGMOD Conference 2016, San Francisco, CA, USA,
+June 26 - July 01, 2016, Fatma Özcan, Georgia Koutrika, and Sam
+Madden (Eds.). ACM, 1907–1922. doi:10.1145/2882903.2915244
+[33] Michal Wawrzoniak, Ingo Müller, Gustavo Alonso, and Rodrigo
+Bruno. 2021.
+Boxer: Data Analytics on Network-enabled Server-
+less Platforms. In Conference on Innovative Data Systems Research.
+https://api.semanticscholar.org/CorpusID:231204388
+[34] Hong Zhang, Yupeng Tang, Anurag Khandelwal, Jingrong Chen, and
+Ion Stoica. 2021. Caerus: NIMBLE Task Scheduling for Serverless
+Analytics. In 18th USENIX Symposium on Networked Systems Design
+and Implementation (NSDI 21). USENIX Association, 653–669. https:
+//www.usenix.org/conference/nsdi21/presentation/zhang-hong
+[35] Marcin Zukowski, Peter A. Boncz, Niels Nes, and Sándor Héman. 2005.
+MonetDB/X100 - A DBMS In The CPU Cache. IEEE Data Eng. Bull. 28
+(2005), 17–22. https://api.semanticscholar.org/CorpusID:18052553
+13
+
+
+--- Page 14 ---
+
+Appendix
+Detailed cost model
+Section 5.3 provided a high-level introduction to the cost
+model utilized by Odyssey, outlining its role in estimating ex-
+ecution time and monetary cost to guide the optimizer in se-
+lecting Pareto-optimal query plans. This Appendix provides
+a comprehensive, detailed formulation which was omitted
+from the main text due to space constraints.
+As discussed in Section 5.3.1, there are three components
+of the cost model: (1) the operator component (2) the com-
+pute platform component (3) the storage service component.
+Together, these components enable Odysseyto accurately
+estimate execution time and monetary costs across different
+configurations. To distinguish the terms corresponding to
+each component, we color code them using following colors:
+• Cyan for the operator component
+• Purple for the compute platform component
+• Teal for the storage service component.
+The cost model computes execution time at a worker gran-
+ularity. To estimate the total query execution time, the com-
+plete query plan is traversed, combining the execution times
+of individual workers based on their dependencies and par-
+allelism to generate an accurate end-to-end execution time
+prediction.
+Time model
+The time model is a function that takes the execution plan
+and returns the execution time. For a given stage, the exe-
+cution time taken by the worker is given by the following
+equation:
+𝑡𝑤𝑜𝑟𝑘𝑒𝑟= 𝑡𝑖𝑛𝑣+ 𝑡𝑓𝑒𝑡𝑐ℎ_𝑝𝑟𝑜𝑐𝑒𝑠𝑠+ 𝑡𝑜𝑢𝑡𝑝𝑢𝑡
+(1)
+All terms in this equation, as well as in subsequent equa-
+tions, are defined in detail in Tables 1 & 2.
+Invocation. The time taken by the driver to invoke the
+workers is given by the following equation:
+𝑡𝑖𝑛𝑣= 𝑐𝑙𝑖𝑒𝑛𝑡𝐼𝑛𝑣𝐷𝑒𝑙𝑎𝑦(𝑊) + 𝑝𝑟𝑜𝑣𝑖𝑑𝑒𝑟𝐼𝑛𝑣𝐷𝑒𝑙𝑎𝑦(𝑊)
+(2)
+The time taken by the client and provider to invoke the
+workers is given by the following equations:
+𝑐𝑙𝑖𝑒𝑛𝑡𝐼𝑛𝑣𝐷𝑒𝑙𝑎𝑦(𝑊) =
+𝑊
+𝑐𝑙𝑖𝑒𝑛𝑡𝐼𝑛𝑣𝑅𝑎𝑡𝑒
+(3)
+𝑝𝑟𝑜𝑣𝑖𝑑𝑒𝑟𝐼𝑛𝑣𝐷𝑒𝑙𝑎𝑦(𝑊) = 40 + 𝑅𝑒𝐿𝑈(𝑊−1000) ∗10𝑚𝑠(4)
+Here, 𝑅𝑒𝐿𝑈(𝑥) = 𝑚𝑎𝑥(0,𝑥). When the number of workers
+is less than the default total concurrency limit of the 1000 [10],
+40ms is the time taken by the provider to invoke the work-
+ers. Once the limit is surpassed, the provider allocates 1000
+workers every 10 seconds, i.e., 10ms per worker [4].
+Read + Process data. The allocated data to a worker is
+split into chunks. The fetch data and process data tasks are
+interleaved. Hence, the time depends on the slower of the
+two tasks. If fetch takes longer than the process, the process
+time is hidden and vice versa.
+𝑡𝑓𝑒𝑡𝑐ℎ_𝑝𝑟𝑜𝑐𝑒𝑠𝑠= 𝑚𝑎𝑥(𝑡𝑓𝑒𝑡𝑐ℎ,𝑡𝑝𝑟𝑜𝑐𝑒𝑠𝑠)
+(5)
+𝑡𝑓𝑒𝑡𝑐ℎdepends on the latency (time to the first byte) of the
+external storage and the bandwidth of the worker. As per
+our measurements, AWS Lambda workers can fetch the data
+from storage at 300 MB/s for the first 150MB and 70 MB/s
+for the subsequent data.
+𝑡𝑓𝑒𝑡𝑐ℎ= 𝐿𝑎𝑡𝑠𝑡𝑜𝑟𝑎𝑔𝑒+
+(
+150
+300 + 𝑑𝑖𝑛𝑝𝑢𝑡−150
+70
+if 𝑑𝑖𝑛𝑝𝑢𝑡> 150
+𝑑𝑖𝑛𝑝𝑢𝑡
+300
+if 𝑑𝑖𝑛𝑝𝑢𝑡<= 150
+(6)
+𝑡𝑝𝑟𝑜𝑐𝑒𝑠𝑠= 𝑡𝑑𝑒𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠+ 𝑡𝑝𝑟𝑜𝑐𝑒𝑠𝑠_𝑜𝑝
+(7)
+𝑡𝑑𝑒𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠depends on the algorithm used, compression
+ratio, size of the data, and the number of cores available.
+𝑡𝑝𝑟𝑜𝑐𝑒𝑠𝑠_𝑜𝑝depends on the operator being executed, the size
+of the data, and the number of cores available.
+Output. The time taken by the workers to compress and
+store the output to storage.
+𝑡𝑜𝑢𝑡𝑝𝑢𝑡= 𝑡𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠+ 𝑡𝑠𝑡𝑜𝑟𝑒
+(8)
+𝑡𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠depends on the algorithm used, compression ra-
+tio, size of the data, and the number of cores available. 𝑡𝑠𝑡𝑜𝑟𝑒
+is identical to 𝑡𝑓𝑒𝑡𝑐ℎwith 𝑑𝑜𝑢𝑡𝑝𝑢𝑡being the size of the output
+data.
+Storage latency: Storage latency (𝐿𝑎𝑡𝑠𝑡𝑜𝑟𝑎𝑔𝑒) is a compo-
+nent in our cost model that accounts for the time it takes
+to initiate data transfer from external storage services. This
+latency varies based on several factors including request con-
+currency, data size, and service-specific throttling policies.
+𝐿𝑎𝑡𝑠𝑡𝑜𝑟𝑎𝑔𝑒= 𝑏𝑎𝑠𝑒𝐿𝑎𝑡𝑒𝑛𝑐𝑦+ 𝑡ℎ𝑟𝑜𝑡𝑡𝑙𝑒𝑑𝐿𝑎𝑡𝑒𝑛𝑐𝑦
+(9)
+Where 𝑏𝑎𝑠𝑒𝐿𝑎𝑡𝑒𝑛𝑐𝑦represents the minimum time required
+to initiate a data transfer from the storage service under
+normal conditions, and 𝑡ℎ𝑟𝑜𝑡𝑡𝑙𝑒𝑑𝐿𝑎𝑡𝑒𝑛𝑐𝑦accounts for addi-
+tional delays that occur only when the service experiences
+high request volumes (above 5500 according to our experi-
+ments). Throttled latency is given by:
+LatThrottled =
+
+
+𝑎× 𝑒𝑏×
+ TotalReqPerSec
+5500
+−1
+
+if TotalReqPerSec > 5500
+0
+otherwise
+(10)
+Where 𝑎and 𝑏are constants determined through empirical
+measurements of the storage service’s throttling behavior.
+In our experiments with AWS S3, we found 𝑎= 0.65 and
+𝑏= 0.66 provide accurate predictions of throttling-induced
+latency.
+TotalReqPerSec represents the total number of requests
+per second made to the storage service during the execution
+of stage. This model captures the non-linear increase in la-
+tency that occurs when storage services apply throttling un-
+der high request rates, which is a critical factor in accurately
+14
+
+
+--- Page 15 ---
+
+Term
+Time Taken for
+𝑡𝑤𝑜𝑟𝑘𝑒𝑟
+Entire process by the worker.
+𝑡𝑖𝑛𝑣
+Driver to invoke the workers.
+𝑡𝑓𝑒𝑡𝑐ℎ_𝑝𝑟𝑜𝑐𝑒𝑠𝑠
+Maximum duration to fetch or process
+data.
+𝑡𝑜𝑢𝑡𝑝𝑢𝑡
+Workers to compress/store data to exter-
+nal storage.
+𝑐𝑙𝑖𝑒𝑛𝑡𝐼𝑛𝑣𝐷𝑒𝑙𝑎𝑦(𝑊)
+Client to invoke 𝑊workers.
+𝑝𝑟𝑜𝑣𝐼𝑛𝑣𝐷𝑒𝑙𝑎𝑦(𝑊)
+Provider to invoke 𝑊workers.
+𝑡𝑓𝑒𝑡𝑐ℎ
+Workers to fetch the data.
+𝑡𝑝𝑟𝑜𝑐𝑒𝑠𝑠
+Workers to process the data, including
+decompression & processing operations.
+𝑡𝑑𝑒𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠
+Workers to decompress data.
+𝑡𝑝𝑟𝑜𝑐𝑒𝑠𝑠_𝑜𝑝
+Workers to perform the operation on the
+data.
+𝑡𝑐𝑜𝑚𝑝𝑟𝑒𝑠𝑠
+Workers to compress the output data be-
+fore storing.
+𝑡𝑠𝑡𝑜𝑟𝑒
+Workers to store data to external storage.
+Table 1. Definitions of time consumption terms
+Term
+Definition
+𝑊
+Number of workers.
+𝑐𝑙𝑖𝑒𝑛𝑡𝐼𝑛𝑣𝑅𝑎𝑡𝑒
+The rate at which the client can invoke
+the workers.
+𝑁𝑟𝑒𝑞𝑠
+Number of read requests made by the
+workers.
+𝐿𝑎𝑡𝑠𝑡𝑜𝑟𝑎𝑔𝑒
+Latency of the external storage.
+𝑑𝑖𝑛𝑝𝑢𝑡
+Size of the input data to be fetched by
+the workers.
+Table 2. Definitions of additional terms
+predicting execution times for data-intensive serverless ana-
+lytics workloads.
+Monetary model
+The money model is a function that takes the execution plan
+and returns the cost of executing the plan. The combined
+total cost is the sum of the cost per stage. For a given stage,
+the cost of executing the stage is given by the following
+equation:
+𝑐𝑠𝑡𝑎𝑔𝑒= 𝑐𝑤𝑜𝑟𝑘𝑒𝑟𝑠+ 𝑐𝑠𝑡𝑜𝑟𝑎𝑔𝑒
+(11)
+Where 𝑐𝑤𝑜𝑟𝑘𝑒𝑟is the cost of the workers and 𝑐𝑠𝑡𝑜𝑟𝑎𝑔𝑒is the
+cost of the cloud storage. The cost of workers is given by the
+below:
+𝑐𝑤𝑜𝑟𝑘𝑒𝑟=
+𝑊
+∑︁
+𝑖=1
+𝑐𝑤𝑜𝑟𝑘𝑒𝑟_𝑖𝑛𝑣+ 𝑐𝑤𝑜𝑟𝑘𝑒𝑟_𝑑𝑢𝑟𝑎𝑡𝑖𝑜𝑛∗𝑡𝑤𝑜𝑟𝑘𝑒𝑟∗𝑆𝑖𝑧𝑒𝑤𝑜𝑟𝑘𝑒𝑟
+(12)
+Where𝑐𝑤𝑜𝑟𝑘𝑒𝑟_𝑖𝑛𝑣is the cost of invoking a worker,𝑐𝑤𝑜𝑟𝑘𝑒𝑟_𝑑𝑢𝑟𝑎𝑡𝑖𝑜𝑛
+is the cost of a worker per second per GB of memory, 𝑡𝑤𝑜𝑟𝑘𝑒𝑟
+is the time taken by the worker to execute the stage,𝑆𝑖𝑧𝑒𝑤𝑜𝑟𝑘𝑒𝑟
+is the memory allocated to the worker and 𝑊is the number
+of workers. The cost of storage is given by the following
+equation:
+𝑐𝑠𝑡𝑜𝑟𝑎𝑔𝑒=
+𝑁𝑟
+∑︁
+𝑖=1
+𝑐𝑠𝑡𝑜𝑟𝑎𝑔𝑒_𝑟𝑒𝑞+
+𝑁𝑤
+∑︁
+𝑖=1
+𝑐𝑠𝑡𝑜𝑟𝑎𝑔𝑒_𝑟𝑒𝑞+𝑑𝑜𝑢𝑡𝑝𝑢𝑡∗𝑐𝑠𝑡𝑜𝑟𝑎𝑔𝑒_𝑑𝑎𝑡𝑎_𝑤𝑟𝑖𝑡𝑒
+(13)
+Where𝑐𝑠𝑡𝑜𝑟𝑎𝑔𝑒_𝑟𝑒𝑞is the cost of a request to storage,𝑐𝑠𝑡𝑜𝑟𝑎𝑔𝑒_𝑑𝑎𝑡𝑎_𝑤𝑟𝑖𝑡𝑒
+is the cost GB of data written to storage, 𝑑𝑜𝑢𝑡𝑝𝑢𝑡is the size of
+the output data in GB and 𝑁𝑤and 𝑁𝑟is the number of write
+and read requests made to storage respectively.
+15
+
