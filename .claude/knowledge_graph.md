@@ -15,13 +15,13 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 
 | From | To | Relationship |
 |------|-----|-------------|
-| docs/odyssey_learner_parts.py | docs/odyssey_diagrams.py | imports SVG functions into section HTML |
-| docs/build_odyssey_learner.py | docs/odyssey_learner_parts.py | calls all_sections() for article body |
-| docs/build_odyssey_learner.py | docs/odyssey_diagrams.py | injects all_diagram_css() into head |
-| docs/build_odyssey_learner.py | docs/ui-docs-odyssey-learner.html | read_template() preserves head/tail; overwrites article |
-| docs/build_odyssey_learner.py | ~/.claude/skills/ui/SKILL.md | extract_infra() pulls WYSIWYG edit bar + toolbar |
-| docs/ui-docs-odyssey-learner.html | docs/odyssey_learner_parts.py | generated output; do not hand-edit article long-term |
-| docs/odyssey-pymupdf-full.txt | docs/Odyssey Serverless Query Processing.pdf | PyMuPDF extraction of paper text |
+| docs/build/odyssey_learner_parts.py | docs/build/odyssey_diagrams.py | imports SVG functions into section HTML |
+| docs/build/build_odyssey_learner.py | docs/build/odyssey_learner_parts.py | calls all_sections() for article body |
+| docs/build/build_odyssey_learner.py | docs/build/odyssey_diagrams.py | injects all_diagram_css() into head |
+| docs/build/build_odyssey_learner.py | docs/output/ui-docs-odyssey-learner.html | read_template() preserves head/tail; overwrites article |
+| docs/build/build_odyssey_learner.py | ~/.claude/skills/ui/SKILL.md | extract_infra() pulls WYSIWYG edit bar + toolbar |
+| docs/output/ui-docs-odyssey-learner.html | docs/build/odyssey_learner_parts.py | generated output; do not hand-edit article long-term |
+| docs/source/odyssey-pymupdf-full.txt | docs/source/Odyssey Serverless Query Processing.pdf | PyMuPDF extraction of paper text |
 | HANDOFF.md | all modules | session continuation; open questions and gotchas |
 | .cursor/rules/commit-messages.mdc | git commits | agent rule: no "cloud" or "cursor" in messages |
 
@@ -42,7 +42,7 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 **Purpose:** Repo entry point; how to open learner and rebuild.  
 **Key Elements:** open HTML path, build command  
 **Dependencies:** imports from: none | used by: GitHub visitors  
-**Core Logic:** Points to `docs/ui-docs-odyssey-learner.html` and `python3.13 build_odyssey_learner.py`.  
+**Core Logic:** Points to `docs/output/ui-docs-odyssey-learner.html` and `python3.13 build_odyssey_learner.py`.  
 **Patterns:** procedural  
 **Importance:** MEDIUM  
 **Indexed:** 2026-06-02
@@ -79,12 +79,12 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 
 ## Module: docs — build pipeline
 
-### docs/build_odyssey_learner.py
+### docs/build/build_odyssey_learner.py
 **Language:** python  
 **Purpose:** Entry point that merges Python-generated article content with HTML shell, CSS, JS, and UI-skill WYSIWYG infrastructure.  
 **Key Elements:** main, read_template, extract_infra, repair_download_edits, EXTRA_CSS, EXTRA_JS  
 **Dependencies:** imports from: odyssey_learner_parts, odyssey_diagrams, ~/.claude/skills/ui/SKILL.md, existing HTML | used by: rebuild workflow  
-**Core Logic:** Parses existing HTML at `<article>` boundaries. Replaces inner sections via all_sections(). Injects learner CSS, diagram CSS, mobile tooltip JS (via rfind on last `</body>`), and edit toolbar from UI skill. Repairs corrupted downloadEdits() strings from older builds.  
+**Core Logic:** Parses existing HTML at `docs/output/ui-docs-odyssey-learner.html` `<article>` boundaries. Writes rebuilt HTML to `docs/output/`. Replaces inner sections via all_sections(). Injects learner CSS, diagram CSS, mobile tooltip JS (via rfind on last `</body>`), and edit toolbar from UI skill.  
 **Patterns:** procedural  
 **Importance:** HIGH  
 **Indexed:** 2026-06-02
@@ -119,7 +119,7 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 
 ---
 
-### docs/odyssey_learner_parts.py
+### docs/build/odyssey_learner_parts.py
 **Language:** python  
 **Purpose:** All learner section content: HTML fragments, hover glossary terms, ELI5 boxes, example boxes, section functions.  
 **Key Elements:** t, eli5, exbox, all_sections, section_* , ~25 term constants (PARETO, WORKER, LAMBDA, etc.)  
@@ -166,7 +166,7 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 
 ---
 
-### docs/odyssey_diagrams.py
+### docs/build/odyssey_diagrams.py
 **Language:** python  
 **Purpose:** SVG diagram functions and shared diagram CSS for the learner.  
 **Key Elements:** fig, svg_* (18 diagrams), all_diagram_css  
@@ -211,7 +211,7 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 
 ## Module: docs — learner output
 
-### docs/ui-docs-odyssey-learner.html
+### docs/output/ui-docs-odyssey-learner.html
 **Language:** other (HTML/CSS/JS)  
 **Purpose:** Shippable interactive Docs-themed learner; open directly in browser.  
 **Key Elements:** #article sections, .sidebar-link nav, #search, #progress, #ui-toolbar, #ui-edit-bar, WYSIWYG scripts  
@@ -232,14 +232,14 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 
 ## Module: docs — source materials
 
-### docs/Odyssey Serverless Query Processing.pdf
+### docs/source/Odyssey Serverless Query Processing.pdf
 **Language:** other  
 **Purpose:** Source paper PDF (15 pages). Authors: Zhu, Jesalpura, Shaikhha, Barbalace, Grot (Edinburgh).  
 **Dependencies:** imports from: none | used by: odyssey-pymupdf-full.txt, learner content accuracy  
 **Importance:** HIGH  
 **Indexed:** 2026-06-02
 
-### docs/odyssey-pymupdf-full.txt
+### docs/source/odyssey-pymupdf-full.txt
 **Language:** markdown/text  
 **Purpose:** Full PyMuPDF text extraction (~1550 lines). Searchable reference for paper quotes and section lookup.  
 **Key Elements:** 15 page markers, abstract, sections 1–8+  
@@ -326,15 +326,15 @@ Concept map for the **research system** (not just this repo). Use when extending
 ## Commands (verified)
 
 ```bash
-cd "/Users/harshkashyap/Projects/University of Edinburgh/docs"
+cd "/Users/harshkashyap/Projects/University of Edinburgh/docs/build"
 /opt/homebrew/bin/python3.13 build_odyssey_learner.py
 
-open "/Users/harshkashyap/Projects/University of Edinburgh/docs/ui-docs-odyssey-learner.html"
+open "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/ui-docs-odyssey-learner.html"
 ```
 
 ## Future work (from HANDOFF)
 
 1. Fix HTML title/search encoding (`�` chars).
 2. Optional diagrams for Glossary/Summary sections.
-3. Clean up untracked PDF artifact in docs/.
+3. Optional: delete `docs/archive/` bad PDF export.
 4. Commit HANDOFF.md and knowledge graph when ready (respect commit-messages rule).

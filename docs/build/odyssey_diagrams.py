@@ -430,6 +430,159 @@ def svg_worker_lambda_thread():
   </svg>''')
 
 
+def svg_datafusion_arch():
+    return fig("Diagram: DataFusion query pipeline. SQL becomes logical then physical plans; TableProvider + object_store supply Parquet bytes from S3.", '''
+  <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg">
+    <rect width="640" height="260" fill="#FAFBFC"/>
+    <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Apache DataFusion architecture (simplified)</text>
+    <rect x="40" y="44" width="100" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB"/><text x="90" y="66" text-anchor="middle" font-size="9" font-weight="600" fill="#1E40AF">SQL / DataFrame</text>
+    <path d="M140 62 H170" stroke="#6B7280" marker-end="url(#arrDF)"/>
+    <rect x="170" y="44" width="110" height="36" rx="6" fill="#E0E7FF" stroke="#4F46E5"/><text x="225" y="66" text-anchor="middle" font-size="9" fill="#3730A3">LogicalPlan</text>
+    <path d="M280 62 H310" stroke="#6B7280" marker-end="url(#arrDF)"/>
+    <rect x="310" y="44" width="120" height="36" rx="6" fill="#EDE9FE" stroke="#7C3AED"/><text x="370" y="66" text-anchor="middle" font-size="9" fill="#5B21B6">Physical ExecutionPlan</text>
+    <path d="M430 62 H460" stroke="#6B7280" marker-end="url(#arrDF)"/>
+    <rect x="460" y="44" width="140" height="36" rx="6" fill="#DCFCE7" stroke="#16A34A"/><text x="530" y="66" text-anchor="middle" font-size="9" fill="#166534">Arrow RecordBatches</text>
+    <rect x="80" y="110" width="480" height="56" rx="8" fill="#FFF" stroke="#D97706" stroke-width="1.5"/>
+    <text x="320" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">SessionContext</text>
+    <text x="320" y="148" text-anchor="middle" font-size="8" fill="#78350F">catalog + config + register_object_store(s3://) + register_table / register_parquet</text>
+    <rect x="60" y="190" width="200" height="48" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="160" y="210" text-anchor="middle" font-size="9" font-weight="600" fill="#92400E">TableProvider / ListingTable</text>
+    <text x="160" y="226" text-anchor="middle" font-size="8" fill="#78350F">schema + scan() + pushdown hints</text>
+    <rect x="380" y="190" width="200" height="48" rx="6" fill="#F0F9FF" stroke="#7DD3FC"/>
+    <text x="480" y="210" text-anchor="middle" font-size="9" font-weight="600" fill="#0369A1">object_store crate</text>
+    <text x="480" y="226" text-anchor="middle" font-size="8" fill="#0C4A6E">GET byte ranges from S3 (pull reads)</text>
+    <path d="M260 214 H380" stroke="#6B7280" stroke-dasharray="4 2" marker-end="url(#arrDF)"/>
+    <defs><marker id="arrDF" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6B7280"/></marker></defs>
+  </svg>''')
+
+
+def svg_parquet_arrow():
+    return fig("Diagram: On disk Parquet has row groups and column chunks; DataFusion decodes into in-memory Arrow columns (zero-copy friendly).", '''
+  <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+    <text x="160" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#374151">Parquet file on S3</text>
+    <rect x="30" y="34" width="260" height="170" rx="8" fill="#FFF" stroke="#D97706" stroke-width="1.5"/>
+    <text x="50" y="54" font-size="8" fill="#92400E">PAR1 magic</text>
+    <rect x="50" y="62" width="50" height="40" rx="3" fill="#FEF3C7" stroke="#F59E0B"/><text x="75" y="86" text-anchor="middle" font-size="7" fill="#92400E">RG1 col A</text>
+    <rect x="110" y="62" width="50" height="40" rx="3" fill="#FEF3C7" stroke="#F59E0B"/><text x="135" y="86" text-anchor="middle" font-size="7" fill="#92400E">RG1 col B</text>
+    <rect x="50" y="108" width="50" height="40" rx="3" fill="#FFEDD5" stroke="#FB923C"/><text x="75" y="132" text-anchor="middle" font-size="7" fill="#9A3412">RG2 col A</text>
+    <rect x="110" y="108" width="50" height="40" rx="3" fill="#FFEDD5" stroke="#FB923C"/><text x="135" y="132" text-anchor="middle" font-size="7" fill="#9A3412">RG2 col B</text>
+    <rect x="170" y="150" width="100" height="28" rx="3" fill="#FDE68A" stroke="#EAB308"/><text x="220" y="168" text-anchor="middle" font-size="7" fill="#713F12">Footer metadata (Thrift)</text>
+    <text x="50" y="188" font-size="8" fill="#92400E">Reader starts at footer: min/max stats, offsets</text>
+    <path d="M300 120 H340" stroke="#16A34A" stroke-width="2" marker-end="url(#arrPA)"/>
+    <text x="320" y="112" text-anchor="middle" font-size="8" fill="#16A34A">decode</text>
+    <text x="470" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#374151">Arrow in memory</text>
+    <rect x="350" y="34" width="260" height="170" rx="8" fill="#FFF" stroke="#2563EB" stroke-width="1.5"/>
+    <rect x="370" y="58" width="200" height="28" rx="4" fill="#DBEAFE"/><text x="470" y="76" text-anchor="middle" font-size="8" fill="#1E40AF">Column A (contiguous array)</text>
+    <rect x="370" y="94" width="200" height="28" rx="4" fill="#DBEAFE"/><text x="470" y="112" text-anchor="middle" font-size="8" fill="#1E40AF">Column B (contiguous array)</text>
+    <rect x="370" y="130" width="200" height="28" rx="4" fill="#DBEAFE"/><text x="470" y="148" text-anchor="middle" font-size="8" fill="#1E40AF">Column C (contiguous array)</text>
+    <text x="470" y="180" text-anchor="middle" font-size="8" fill="#6B7280">RecordBatch = set of columns DataFusion operators consume</text>
+    <defs><marker id="arrPA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#16A34A"/></marker></defs>
+  </svg>''')
+
+
+def svg_s3_query_flow():
+    return fig("Diagram: S3 Parquet query flow — register object store, register table, run SQL. Odyssey does the same pattern at Lambda scale with many workers.", '''
+  <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+    <rect x="30" y="50" width="90" height="40" rx="20" fill="#FF9900" stroke="#EA580C"/><text x="75" y="74" text-anchor="middle" font-size="9" fill="#FFF" font-weight="600">S3 bucket</text>
+    <text x="75" y="38" text-anchor="middle" font-size="8" fill="#9A3412">Parquet files</text>
+    <path d="M120 70 H160" stroke="#6B7280" marker-end="url(#arrS3)"/>
+    <text x="140" y="62" text-anchor="middle" font-size="7" fill="#6B7280">GET ranges</text>
+    <rect x="160" y="45" width="120" height="50" rx="6" fill="#EFF6FF" stroke="#2563EB"/><text x="220" y="68" text-anchor="middle" font-size="8" font-weight="600" fill="#1E40AF">register_object_store</text><text x="220" y="82" text-anchor="middle" font-size="7" fill="#3B82F6">s3:// prefix</text>
+    <path d="M280 70 H320" stroke="#6B7280" marker-end="url(#arrS3)"/>
+    <rect x="320" y="45" width="120" height="50" rx="6" fill="#F0FDF4" stroke="#16A34A"/><text x="380" y="68" text-anchor="middle" font-size="8" font-weight="600" fill="#166534">register_parquet</text><text x="380" y="82" text-anchor="middle" font-size="7" fill="#15803D">table name + path</text>
+    <path d="M440 70 H480" stroke="#6B7280" marker-end="url(#arrS3)"/>
+    <rect x="480" y="45" width="130" height="50" rx="6" fill="#EDE9FE" stroke="#7C3AED"/><text x="545" y="68" text-anchor="middle" font-size="8" font-weight="600" fill="#5B21B6">ctx.sql("SELECT...")</text><text x="545" y="82" text-anchor="middle" font-size="7" fill="#6D28D9">predicate pushdown</text>
+    <rect x="120" y="120" width="400" height="56" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="320" y="142" text-anchor="middle" font-size="9" fill="#78350F">Odyssey link: same Parquet-on-S3 stack, but planner picks worker count/memory per stage</text>
+    <text x="320" y="160" text-anchor="middle" font-size="8" fill="#92400E">DataFusion = learn the engine layer; Odyssey paper = learn the serverless planning layer on top</text>
+    <defs><marker id="arrS3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6B7280"/></marker></defs>
+  </svg>''')
+
+
+def svg_object_store_ops():
+    return fig("Diagram: Object store operations. DataFusion pulls data with ranged GETs; writes use PUT. Listing discovers files.", '''
+  <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+    <text x="320" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">object_store API (S3 backend)</text>
+    <rect x="40" y="40" width="160" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="120" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#1E40AF">GET (pull / read)</text>
+    <text x="120" y="78" text-anchor="middle" font-size="8" fill="#3B82F6">Byte range: bytes 0-3 for PAR1 magic</text>
+    <text x="120" y="92" text-anchor="middle" font-size="8" fill="#3B82F6">Tail range: last 8KB for Parquet footer</text>
+    <text x="120" y="104" text-anchor="middle" font-size="8" fill="#3B82F6">Chunk range: column data only</text>
+    <rect x="240" y="40" width="160" height="70" rx="8" fill="#F0FDF4" stroke="#16A34A"/>
+    <text x="320" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">PUT (push / write)</text>
+    <text x="320" y="78" text-anchor="middle" font-size="8" fill="#15803D">Upload query output files</text>
+    <text x="320" y="92" text-anchor="middle" font-size="8" fill="#15803D">Write intermediate shuffle to S3</text>
+    <text x="320" y="104" text-anchor="middle" font-size="8" fill="#15803D">Odyssey stage outputs = many PUTs</text>
+    <rect x="440" y="40" width="160" height="70" rx="8" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="520" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">LIST (discover)</text>
+    <text x="520" y="78" text-anchor="middle" font-size="8" fill="#78350F">Find all .parquet under prefix</text>
+    <text x="520" y="92" text-anchor="middle" font-size="8" fill="#78350F">Expensive at huge directories</text>
+    <text x="520" y="104" text-anchor="middle" font-size="8" fill="#78350F">DataFusion can cache LIST results</text>
+    <rect x="80" y="130" width="480" height="70" rx="8" fill="#FFF" stroke="#9CA3AF"/>
+    <text x="320" y="152" text-anchor="middle" font-size="9" fill="#374151">No FUSE mount — every read is an explicit HTTP request to S3</text>
+    <text x="320" y="170" text-anchor="middle" font-size="8" fill="#6B7280">register_object_store("s3://", AmazonS3(...)) wires URL prefix → implementation</text>
+    <text x="320" y="186" text-anchor="middle" font-size="8" fill="#DC2626">Odyssey models S3 latency + throttling because these GETs dominate serverless cost</text>
+  </svg>''')
+
+
+def svg_parquet_footer_detail():
+    return fig("Diagram: Parquet on-disk layout. Footer-first read is why remote S3 queries can still be fast.", '''
+  <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+    <text x="320" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#374151">Parquet file byte layout</text>
+    <rect x="40" y="36" width="560" height="32" rx="4" fill="#FEF3C7" stroke="#F59E0B"/><text x="320" y="56" text-anchor="middle" font-size="9" fill="#92400E">PAR1 magic (4 bytes)</text>
+    <rect x="40" y="76" width="560" height="80" rx="4" fill="#FFF" stroke="#D97706"/>
+    <text x="60" y="96" font-size="9" font-weight="600" fill="#92400E">Row Group 1</text>
+    <rect x="60" y="104" width="70" height="40" rx="3" fill="#FDE68A"/><text x="95" y="128" text-anchor="middle" font-size="7">col A chunk</text>
+    <rect x="140" y="104" width="70" height="40" rx="3" fill="#FDE68A"/><text x="175" y="128" text-anchor="middle" font-size="7">col B chunk</text>
+    <rect x="220" y="104" width="70" height="40" rx="3" fill="#FDE68A"/><text x="255" y="128" text-anchor="middle" font-size="7">col C chunk</text>
+    <text x="60" y="168" font-size="8" fill="#78350F">Each chunk = pages (dictionary + data), compressed (GZIP in Odyssey eval)</text>
+    <rect x="40" y="164" width="560" height="50" rx="4" fill="#FFFBEB" stroke="#FB923C"/>
+    <text x="60" y="184" font-size="9" font-weight="600" fill="#9A3412">Row Group 2 ...</text>
+    <rect x="40" y="222" width="400" height="36" rx="4" fill="#FDE047" stroke="#CA8A04"/><text x="240" y="244" text-anchor="middle" font-size="9" fill="#713F12">FileMetadata (Thrift): schema, row group offsets, column statistics</text>
+    <rect x="450" y="222" width="80" height="36" rx="4" fill="#FEF08A"/><text x="490" y="244" text-anchor="middle" font-size="8" fill="#854D0E">metadata len</text>
+    <rect x="540" y="222" width="60" height="36" rx="4" fill="#FEF3C7"/><text x="570" y="244" text-anchor="middle" font-size="8" fill="#92400E">PAR1</text>
+    <path d="M520 270 L520 258" stroke="#16A34A" stroke-width="2" marker-end="url(#arrPF)"/>
+    <text x="530" y="278" font-size="8" fill="#16A34A">read footer FIRST</text>
+    <defs><marker id="arrPF" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#16A34A"/></marker></defs>
+  </svg>''')
+
+
+def svg_sql_query_timeline():
+    return fig("Diagram: What happens when you run one SQL query in DataFusion (step by step).", '''
+  <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">
+    <text x="320" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">One SQL query end-to-end</text>
+    <rect x="30" y="34" width="580" height="28" rx="4" fill="#DBEAFE"/><text x="50" y="52" font-size="8" fill="#1E40AF">1. ctx.sql("SELECT ... FROM lineitem WHERE ...")</text>
+    <rect x="30" y="68" width="580" height="28" rx="4" fill="#E0E7FF"/><text x="50" y="86" font-size="8" fill="#3730A3">2. SQL parser (sqlparser-rs) → LogicalPlan: Scan → Filter → Aggregate</text>
+    <rect x="30" y="102" width="580" height="28" rx="4" fill="#EDE9FE"/><text x="50" y="120" font-size="8" fill="#5B21B6">3. Optimizer: push filter into scan, prune columns (projection pushdown)</text>
+    <rect x="30" y="136" width="580" height="28" rx="4" fill="#F3E8FF"/><text x="50" y="154" font-size="8" fill="#6B21A8">4. Physical planner: ParquetExec + FilterExec + AggregateExec tree</text>
+    <rect x="30" y="170" width="580" height="28" rx="4" fill="#FFEDD5"/><text x="50" y="188" font-size="8" fill="#9A3412">5. LIST s3://bucket/tpch/lineitem/ → discover .parquet files</text>
+    <rect x="30" y="204" width="580" height="28" rx="4" fill="#FEF3C7"/><text x="50" y="222" font-size="8" fill="#92400E">6. GET footer metadata per file → read min/max stats per row group</text>
+    <rect x="30" y="238" width="580" height="28" rx="4" fill="#DCFCE7"/><text x="50" y="256" font-size="8" fill="#166534">7. GET only needed column chunks → decompress GZIP → Arrow RecordBatch</text>
+    <rect x="30" y="272" width="580" height="28" rx="4" fill="#BBF7D0"/><text x="50" y="290" font-size="8" fill="#15803D">8. Run filter/join/agg kernels on Arrow columns → stream results to client</text>
+    <rect x="30" y="306" width="580" height="24" rx="4" fill="#FEE2E2"/><text x="50" y="322" font-size="8" fill="#991B1B">Odyssey adds: pick how many parallel Lambdas do steps 5-8 per stage + shuffle between stages</text>
+  </svg>''')
+
+
+def svg_datafusion_odyssey_stack():
+    return fig("Diagram: Two-layer stack. DataFusion = engine inside one process. Odyssey = planner + many Lambdas around that engine pattern.", '''
+  <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+    <text x="320" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">Where DataFusion ends and Odyssey begins</text>
+    <rect x="40" y="40" width="560" height="90" rx="10" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+    <text x="320" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#5B21B6">ODYSSEY LAYER (paper focus)</text>
+    <text x="320" y="80" text-anchor="middle" font-size="9" fill="#6D28D9">SL Planner: Pareto search over worker count, memory, partitions, S3 storage class</text>
+    <text x="320" y="96" text-anchor="middle" font-size="9" fill="#6D28D9">Cost model: cold starts, S3 throttle, Lambda invoke limits</text>
+    <text x="320" y="112" text-anchor="middle" font-size="9" fill="#6D28D9">Deploy: user picks knee point on cost/latency curve</text>
+    <rect x="40" y="150" width="560" height="110" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="320" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">DATAFUSION / ENGINE LAYER (professor prep)</text>
+    <text x="320" y="190" text-anchor="middle" font-size="9" fill="#1D4ED8">SQL → LogicalPlan → ExecutionPlan</text>
+    <text x="320" y="206" text-anchor="middle" font-size="9" fill="#1D4ED8">TableProvider + object_store + Parquet → Arrow</text>
+    <text x="320" y="222" text-anchor="middle" font-size="9" fill="#1D4ED8">Scan / Join / Aggregate operators, predicate pushdown</text>
+    <text x="320" y="246" text-anchor="middle" font-size="9" fill="#1D4ED8">Odyssey SL engine uses same operator types; DataFusion teaches the vocabulary</text>
+    <rect x="40" y="268" width="560" height="0" fill="none"/>
+    <text x="320" y="268" text-anchor="middle" font-size="8" fill="#6B7280">S3 Parquet files (TPC-H) — shared storage layer both systems read</text>
+  </svg>''')
+
+
 def all_diagram_css():
     return """
     .diagram-wrap { margin: 24px 0; border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; background: #FAFBFC; }

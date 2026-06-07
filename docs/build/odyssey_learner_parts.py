@@ -6,8 +6,10 @@ from odyssey_diagrams import (
     svg_hybrid_timeline, svg_operators_flow, svg_pipeline_flow,
     svg_eval_bars, svg_search_space_bars, svg_q4_stages,
     svg_comparison_matrix, svg_h5_alignment, svg_worker_lambda_thread,
+    svg_datafusion_arch, svg_parquet_arrow, svg_s3_query_flow,
+    svg_object_store_ops, svg_parquet_footer_detail, svg_sql_query_timeline,
+    svg_datafusion_odyssey_stack,
 )
-
 def t(label, means, example):
     return (
         f'<span class="term" tabindex="0" role="button" aria-label="{label}: hover for definition">'
@@ -27,6 +29,24 @@ def eli5(text):
 def exbox(title, html):
     return f'''<div class="example-box">
   <div class="example-label">Concrete example</div>
+  <h4>{title}</h4>
+  {html}
+</div>'''
+
+def recap(title, html):
+    return f'''<div class="callout success">
+  <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+  <div><strong>{title}</strong>{html}</div>
+</div>'''
+
+def plain(title, html):
+    return f'''<div class="callout warning">
+  <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+  <div><strong>{title}</strong>{html}</div>
+</div>'''
+
+def answerbox(title, html):
+    return f'''<div class="check-box" style="margin-top:12px">
   <h4>{title}</h4>
   {html}
 </div>'''
@@ -57,6 +77,19 @@ STOCK = t("Stock planner", "Off-the-shelf logical planner (HyperDB) that orders 
 INTERP = t("Interpreted execution", "Run generic operator code immediately without compiling. Slower per row, zero compile wait.", "Like following a recipe card line-by-line - start cooking instantly.")
 VM = t("VM cluster", "A fixed pool of virtual machines running a database engine 24/7. You pay even when idle.", "A Spark cluster with 20 nodes always on: great at 9am Monday, expensive at 3am Sunday.")
 FaaS = t("FaaS", "Function-as-a-Service: run short-lived code snippets (functions) that scale automatically.", "AWS Lambda, Google Cloud Functions - upload a function, cloud invokes it per request.")
+ARROW = t("Apache Arrow", "In-memory columnar format: each column is a contiguous array. DataFusion processes queries as Arrow RecordBatches.", "After reading Parquet from S3, bytes decode into Arrow columns that filter/join kernels run on directly.")
+PARQUET = t("Apache Parquet", "On-disk columnar file format: data grouped into row groups and column chunks with footer metadata for pruning.", "TPC-H tables in Odyssey eval are GZIP Parquet on S3; each Lambda reads one partition file.")
+DATAFUSION = t("Apache DataFusion", "Embeddable Rust SQL query engine over Arrow. Parses SQL, optimizes plans, reads Parquet/CSV/JSON via TableProvider.", "Like a database core you can embed: SessionContext.sql() on local or S3 paths.")
+OBJECT_STORE = t("Object store", "Abstraction for remote files (S3, GCS, Azure). DataFusion uses the object_store crate for byte-range GET/PUT instead of local disk.", "register_object_store('s3://', AmazonS3(...)) lets DataFusion pull Parquet footer + column chunks from S3.")
+TABLE_PROVIDER = t("TableProvider", "DataFusion trait for a queryable table: exposes schema and returns an ExecutionPlan when scanned.", "ListingTable is the built-in provider for Parquet directories on S3 or local paths.")
+SESSION_CTX = t("SessionContext", "DataFusion entry point: holds catalog, config, registered tables, and object stores for one query session.", "ctx = SessionContext(); ctx.register_parquet('t', 's3://bucket/path/'); ctx.sql('SELECT ...')")
+LOGICAL_PLAN = t("LogicalPlan", "Tree of relational operators (scan, filter, join, aggregate) before execution details are chosen.", "SQL becomes LogicalPlan first; optimizer rewrites it before physical planning.")
+EXEC_PLAN = t("ExecutionPlan", "Physical operator tree that actually runs: ParquetExec, FilterExec, HashJoinExec, etc.", "TableProvider.scan() returns the leaf ExecutionPlan; parent nodes combine child batches.")
+LISTING_TABLE = t("ListingTable", "Built-in TableProvider that discovers Parquet/CSV/JSON files under a path (local or s3://).", "register_parquet('lineitem', 's3://bucket/tpch/lineitem/') creates a ListingTable under the hood.")
+RECORD_BATCH = t("RecordBatch", "One chunk of Arrow data: a set of column arrays with the same row count.", "A scan streams many RecordBatches; each batch might be 8192 rows.")
+ROW_GROUP = t("Row group", "Horizontal partition inside a Parquet file; each row group has column chunks for every column.", "File with 1M rows might have 10 row groups of 100k rows each.")
+PUSHDOWN = t("Predicate pushdown", "Optimizer moves filters closer to the data source so fewer bytes are read.", "WHERE shipdate < '1998-09-02' pushed into ParquetExec skips row groups whose stats prove no match.")
+LIST_OP = t("LIST operation", "Object store API call to discover file paths under a prefix (like ls on a bucket folder).", "ListingTable LISTs s3://bucket/tpch/lineitem/ to find all .parquet files before planning.")
 
 def section_start():
     return f'''
@@ -104,8 +137,8 @@ def section_foundations():
             </tbody>
           </table>
           {svg_worker_lambda_thread()}
-          {exbox("Same query stage, three levels", "<p><strong>Stage:</strong> join orders to customers on 400 GB intermediate data.</p><ul><li><strong>200 {WORKER}s</strong> = 200 {LAMBDA} invocations, each handling ~2 GB</li><li>Each {LAMBDA} has <strong>4 GB RAM</strong> = <strong>2 {CORE}s</strong> (heuristic H3)</li><li>Inside each {LAMBDA}, the engine may use <strong>2 {THREAD}s</strong> (one per core) to decompress Parquet and probe the hash table in parallel</li><li><strong>Bill:</strong> 200 Lambdas x 30 sec x 4 GB - not 200 x 2 threads separately</li></ul>")}
-          {exbox("Common mix-ups", "<ul><li><strong>'1000 threads'</strong> in a VM database often means 1000 OS threads on fixed machines. In Odyssey papers, <strong>'1000 workers'</strong> usually means <strong>1000 Lambdas</strong>.</li><li><strong>More workers</strong> speeds up a stage until {THROTTLE} or coordination overhead hurts (diminishing returns).</li><li><strong>More threads per worker</strong> helps only until you run out of {CORE}s in that Lambda - you cannot assign 8 threads to a 2-core Lambda and expect 8x speed.</li><li><strong>Lambda is not the query</strong> - it is the runtime box. The {PLAN} decides how many boxes and how big each one is.</li></ul>")}
+          {exbox("Same query stage, three levels", f"<p><strong>Stage:</strong> join orders to customers on 400 GB intermediate data.</p><ul><li><strong>200 {WORKER}s</strong> = 200 {LAMBDA} invocations, each handling ~2 GB</li><li>Each {LAMBDA} has <strong>4 GB RAM</strong> = <strong>2 {CORE}s</strong> (heuristic H3)</li><li>Inside each {LAMBDA}, the engine may use <strong>2 {THREAD}s</strong> (one per core) to decompress Parquet and probe the hash table in parallel</li><li><strong>Bill:</strong> 200 Lambdas x 30 sec x 4 GB - not 200 x 2 threads separately</li></ul>")}
+          {exbox("Common mix-ups", f"<ul><li><strong>'1000 threads'</strong> in a VM database often means 1000 OS threads on fixed machines. In Odyssey papers, <strong>'1000 workers'</strong> usually means <strong>1000 Lambdas</strong>.</li><li><strong>More workers</strong> speeds up a stage until {THROTTLE} or coordination overhead hurts (diminishing returns).</li><li><strong>More threads per worker</strong> helps only until you run out of {CORE}s in that Lambda - you cannot assign 8 threads to a 2-core Lambda and expect 8x speed.</li><li><strong>Lambda is not the query</strong> - it is the runtime box. The {PLAN} decides how many boxes and how big each one is.</li></ul>")}
           <div class="callout info">
             <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
             <div><strong>Memory hook:</strong> {WORKER} count = horizontal scale (many Lambdas). {THREAD} count = vertical scale (inside one Lambda). Odyssey's {PLAN} optimizes the horizontal choice per {STAGE}; heuristics H3-H4 handle vertical alignment to {CORE}s.</div>
@@ -127,7 +160,7 @@ def section_landscape():
             </tbody>
           </table>
           {svg_landscape_three()}
-          {exbox("Why prior serverless papers weren't enough", "<p><strong>Starling / Lambada:</strong> great engines, but someone hand-wrote the {PLAN}. Like having a fast car with no GPS.</p><p><strong>Ditto:</strong> has a planner, but must <em>profile each query first</em> (run experiments to learn its behavior). Odyssey uses one {AGNOSTIC} model for all queries.</p>")}
+          {exbox("Why prior serverless papers weren't enough", f"<p><strong>Starling / Lambada:</strong> great engines, but someone hand-wrote the {PLAN}. Like having a fast car with no GPS.</p><p><strong>Ditto:</strong> has a planner, but must <em>profile each query first</em> (run experiments to learn its behavior). Odyssey uses one {AGNOSTIC} model for all queries.</p>")}
         </section>'''
 
 def section_problem():
@@ -138,7 +171,7 @@ def section_problem():
           <h3 id="problem-space">Challenge 1: Gigantic search space</h3>
           <p>Each {STAGE} chooses: {WORKER} count, {WORKER} memory/{CORE}s, {PARTITION} count, storage type. Multiply across stages = exponential blow-up.</p>
           {svg_exponential_search()}
-          {exbox("Toy example: 2-stage query", "<p>Stage 1: pick {WORKER}s {{10, 100, 1000}} x memory {{2GB, 8GB}} x storage {{Standard, OneZone}} = <strong>12</strong> options.</p><p>Stage 2: same = <strong>12</strong> options.</p><p>Total combined plans = 12 x 12 = <strong>144</strong>. Real TPC-H Q4 on 1 TB: <strong>1,000,000+</strong>. Ten-stage query: <strong>billions</strong>.</p>")}
+          {exbox("Toy example: 2-stage query", f"<p>Stage 1: pick {WORKER}s {{10, 100, 1000}} x memory {{2GB, 8GB}} x storage {{Standard, OneZone}} = <strong>12</strong> options.</p><p>Stage 2: same = <strong>12</strong> options.</p><p>Total combined plans = 12 x 12 = <strong>144</strong>. Real TPC-H Q4 on 1 TB: <strong>1,000,000+</strong>. Ten-stage query: <strong>billions</strong>.</p>")}
           <h3 id="problem-arbitrary">Challenge 2: Arbitrary queries</h3>
           <p>Cloud users submit ad-hoc SQL on unknown dataset sizes. Re-profiling every query (Ditto-style) doesn't scale. Need {AGNOSTIC} estimates + {JIT} vs interpreted choice.</p>
           {exbox("Why profiling fails in practice", "<p>New analyst runs: <code>SELECT ... FROM sales_2024 JOIN customers ...</code> on Tuesday.</p><p>Profiling approach: run the query multiple times Monday to learn costs. <strong>Impractical</strong> - you don't know tomorrow's query or dataset size in advance.</p><p>Odyssey: offline calibration once, then estimates any query from cardinality + operator type.</p>")}
@@ -147,7 +180,7 @@ def section_problem():
             {svg_serverless_shuffle()}
             {svg_cold_start_s3()}
           </div>
-          {exbox("Cold start + S3 in plain numbers", "<ul><li>{COLD}: ignoring it causes <strong>&gt;35%</strong> latency prediction error</li><li>{THROTTLE}: ignoring it causes <strong>&gt;40%</strong> latency error</li><li>Together ignored: plans can be <strong>2x more expensive</strong> than reality-aware planning</li><li>Example: Q9 knee plan uses <strong>1506</strong> workers; <strong>44</strong> hit cold starts - if model ignores cold starts, it underestimates time</li></ul>")}
+          {exbox("Cold start + S3 in plain numbers", f"<ul><li>{COLD}: ignoring it causes <strong>&gt;35%</strong> latency prediction error</li><li>{THROTTLE}: ignoring it causes <strong>&gt;40%</strong> latency error</li><li>Together ignored: plans can be <strong>2x more expensive</strong> than reality-aware planning</li><li>Example: Q9 knee plan uses <strong>1506</strong> workers; <strong>44</strong> hit cold starts - if model ignores cold starts, it underestimates time</li></ul>")}
         </section>'''
 
 def section_architecture():
@@ -160,7 +193,7 @@ def section_architecture():
             <div class="comp-box"><h4>SL Cost Model</h4><p>{AGNOSTIC} time + money; models {COLD} and {THROTTLE}.</p></div>
             <div class="comp-box"><h4>SL Execution Engine</h4><p>Hybrid interpreted + {JIT}; optimized scan/join/agg on {LAMBDA} + S3.</p></div>
           </div>
-          {exbox("Walkthrough: TPC-H Q4 arrives", "<ol><li>{STOCK} outputs 3 {STAGE}s: filtered scans, join, aggregation + {CARD} estimates</li><li>{IPE} tries ~1000 serverless configs, cost model scores each</li><li>User picks {KNEE} point on Pareto curve (or 'fastest')</li><li>Engine runs Stage 1 interpreted while compiling Stage 2-3 in background</li><li>Results returned; total planning ~400-700 ms</li></ol>")}
+          {exbox("Walkthrough: TPC-H Q4 arrives", f"<ol><li>{STOCK} outputs 3 {STAGE}s: filtered scans, join, aggregation + {CARD} estimates</li><li>{IPE} tries ~1000 serverless configs, cost model scores each</li><li>User picks {KNEE} point on Pareto curve (or 'fastest')</li><li>Engine runs Stage 1 interpreted while compiling Stage 2-3 in background</li><li>Results returned; total planning ~400-700 ms</li></ol>")}
           <svg class="arch-svg" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg">
             <rect x="20" y="70" width="100" height="60" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
             <text x="70" y="105" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">SQL</text>
@@ -214,7 +247,7 @@ def section_planner():
             {svg_pareto_frontier_detail()}
           </div>
           {svg_search_space_bars()}
-          {exbox("Exhaustive vs Incremental (paper Section 7.4.1)", "<p><strong>Exhaustive:</strong> 10 {STAGE}s => <strong>10 billion+</strong> configs, out of memory on EC2.</p><p><strong>Incremental:</strong> prune after each stage => stays ~<strong>1,000</strong> configs regardless of stage count. Same {PARETO} answers verified against exhaustive where feasible.</p>")}
+          {exbox("Exhaustive vs Incremental (paper Section 7.4.1)", f"<p><strong>Exhaustive:</strong> 10 {STAGE}s => <strong>10 billion+</strong> configs, out of memory on EC2.</p><p><strong>Incremental:</strong> prune after each stage => stays ~<strong>1,000</strong> configs regardless of stage count. Same {PARETO} answers verified against exhaustive where feasible.</p>")}
           <div class="code-wrapper">
             <pre class="code-block"># Simplified Incremental Pareto Search
 for each stage i from 1 to N:
@@ -241,14 +274,14 @@ def section_cost_model():
             <div id="tab-time" class="tab-panel active">
               <p>Per worker: <code>t = invoke + max(fetch, process) + write</code></p>
               {svg_worker_time()}
-              {exbox("Time model example (one {WORKER} / one {LAMBDA})", "<ul><li><strong>Invoke:</strong> 40 ms base + extra if &gt;1000 {WORKER}s (AWS scales 1000 Lambdas per 10 sec)</li><li><strong>Fetch:</strong> S3 latency + bandwidth (300 MB/s first 150 MB, then 70 MB/s)</li><li><strong>Process:</strong> decompress GZIP Parquet + run operator (scan/join) using {THREAD}s on available {CORE}s</li><li><strong>Write:</strong> compress + upload intermediate results to S3</li></ul>")}
+              {exbox(f"Time model example (one {WORKER} / one {LAMBDA})", f"<ul><li><strong>Invoke:</strong> 40 ms base + extra if &gt;1000 {WORKER}s (AWS scales 1000 Lambdas per 10 sec)</li><li><strong>Fetch:</strong> S3 latency + bandwidth (300 MB/s first 150 MB, then 70 MB/s)</li><li><strong>Process:</strong> decompress GZIP Parquet + run operator (scan/join) using {THREAD}s on available {CORE}s</li><li><strong>Write:</strong> compress + upload intermediate results to S3</li></ul>")}
             </div>
             <div id="tab-money" class="tab-panel">
               <p><code>cost_stage = cost_lambdas + cost_s3</code></p>
-              {exbox("Money example", "<p>Stage with <strong>200</strong> Lambdas, 4 GB, <strong>30 sec</strong> each:</p><ul><li>Lambda: 200 x (invocation fee + 30s x 4GB x $/GB-sec)</li><li>S3: 200 writes + 200 reads next stage + GB stored</li></ul><p>Odyssey sums all {STAGE}s for total query cost <em>before</em> execution.</p>")}
+              {exbox("Money example", f"<p>Stage with <strong>200</strong> Lambdas, 4 GB, <strong>30 sec</strong> each:</p><ul><li>Lambda: 200 x (invocation fee + 30s x 4GB x $/GB-sec)</li><li>S3: 200 writes + 200 reads next stage + GB stored</li></ul><p>Odyssey sums all {STAGE}s for total query cost <em>before</em> execution.</p>")}
             </div>
             <div id="tab-var" class="tab-panel">
-              {exbox("Why variability modeling matters (Q9, SF1K)", "<p>Four model variants tested. Ignoring {COLD} + {THROTTLE}:</p><ul><li>Can pick configs <strong>2x more expensive</strong></li><li>Latency prediction error up to <strong>5x</strong></li></ul><p>Full model: latency error &lt;20% at {KNEE} point.</p>")}
+              {exbox("Why variability modeling matters (Q9, SF1K)", f"<p>Four model variants tested. Ignoring {COLD} + {THROTTLE}:</p><ul><li>Can pick configs <strong>2x more expensive</strong></li><li>Latency prediction error up to <strong>5x</strong></li></ul><p>Full model: latency error &lt;20% at {KNEE} point.</p>")}
             </div>
           </div>
         </section>'''
@@ -293,7 +326,7 @@ def section_evaluation():
           {eli5("They ran lots of homework problems (TPC-H) on datasets from medium (100 GB) to huge (10 TB) and checked: does the calculator guess right? Is it faster/cheaper than Athena? Does planning stay quick?")}
           <p><strong>Setup:</strong> {LAMBDA} + S3 us-west-2, TPC-H queries, {SF} 100/1000/10000, vs AWS Athena (median of 3 runs).</p>
           {svg_eval_bars()}
-          {exbox("Headline results you should remember", "<ul><li><strong>Q4 @ 1 TB:</strong> predictions within 10% cost, 20% latency; slowest Pareto plan still <strong>30% faster & 40% cheaper</strong> than Athena</li><li><strong>All queries @ 1 TB:</strong> avg 5% cost / 15% latency error; beats Athena on latency except Q16</li><li><strong>10 TB Q4:</strong> Athena <strong>failed</strong>; on Q14 Odyssey up to <strong>7x faster, 1.8x cheaper</strong></li><li><strong>Planner:</strong> max 713 ms (Q9, 10 {STAGE}s); matches Athena planning 100-700 ms</li><li><strong>vs Ditto:</strong> same trade-offs without per-query profiling</li></ul>")}
+          {exbox("Headline results you should remember", f"<ul><li><strong>Q4 @ 1 TB:</strong> predictions within 10% cost, 20% latency; slowest Pareto plan still <strong>30% faster & 40% cheaper</strong> than Athena</li><li><strong>All queries @ 1 TB:</strong> avg 5% cost / 15% latency error; beats Athena on latency except Q16</li><li><strong>10 TB Q4:</strong> Athena <strong>failed</strong>; on Q14 Odyssey up to <strong>7x faster, 1.8x cheaper</strong></li><li><strong>Planner:</strong> max 713 ms (Q9, 10 {STAGE}s); matches Athena planning 100-700 ms</li><li><strong>vs Ditto:</strong> same trade-offs without per-query profiling</li></ul>")}
           <table class="docs-table">
             <thead><tr><th>Experiment</th><th>Concrete outcome</th></tr></thead>
             <tbody>
@@ -319,7 +352,7 @@ def section_comparisons():
             </tbody>
           </table>
           {svg_comparison_matrix()}
-          {exbox("When Athena looks cheaper on complex queries", "<p>Athena bills mostly for <strong>input scan size</strong>, not intermediate S3 traffic between {STAGE}s.</p><p>Odyssey on Q9 moves lots of data through S3 between joins => higher <strong>request + storage</strong> cost even if faster.</p><p>Trade-off: Odyssey gives <strong>control + predictability</strong>; Athena gives simplicity.</p>")}
+          {exbox("When Athena looks cheaper on complex queries", f"<p>Athena bills mostly for <strong>input scan size</strong>, not intermediate S3 traffic between {STAGE}s.</p><p>Odyssey on Q9 moves lots of data through S3 between joins => higher <strong>request + storage</strong> cost even if faster.</p><p>Trade-off: Odyssey gives <strong>control + predictability</strong>; Athena gives simplicity.</p>")}
         </section>'''
 
 def section_glossary():
@@ -332,6 +365,17 @@ def section_glossary():
             <dt>{LAMBDA}</dt><dd>AWS FaaS container running operator code. Stateless, billed by GB-seconds. One Lambda ~= one worker in this paper.</dd>
             <dt>{THREAD}</dt><dd>In-process parallelism inside one {WORKER}. Shares memory with sibling threads on the same {CORE}s. Distinct from worker count.</dd>
             <dt>{CORE}</dt><dd>CPU capacity tied to Lambda memory (~1770 MB/core). Heuristics H3-H4 pick integral cores and align partitions.</dd>
+            <dt>{DATAFUSION}</dt><dd>Rust SQL engine over Arrow; SessionContext + TableProvider + object_store. See DataFusion prep section.</dd>
+            <dt>{PARQUET}</dt><dd>On-disk columnar format with row groups and footer metadata; Odyssey TPC-H tables use GZIP Parquet on S3.</dd>
+            <dt>{ARROW}</dt><dd>In-memory columnar batches; decode target after reading Parquet.</dd>
+            <dt>{OBJECT_STORE}</dt><dd>S3/GCS abstraction for byte-range reads; register with DataFusion via register_object_store.</dd>
+            <dt>{TABLE_PROVIDER}</dt><dd>DataFusion table interface; ListingTable wraps Parquet directories.</dd>
+            <dt>{SESSION_CTX}</dt><dd>DataFusion entry point: catalog, object stores, register_parquet, ctx.sql().</dd>
+            <dt>{LOGICAL_PLAN}</dt><dd>Relational operator tree before physical execution.</dd>
+            <dt>{EXEC_PLAN}</dt><dd>Physical operator tree: ParquetExec, FilterExec, HashJoinExec, etc.</dd>
+            <dt>{RECORD_BATCH}</dt><dd>Arrow batch of column arrays; unit operators stream.</dd>
+            <dt>{ROW_GROUP}</dt><dd>Horizontal partition inside a Parquet file.</dd>
+            <dt>{PUSHDOWN}</dt><dd>Optimizer moves filters into scan to read fewer bytes.</dd>
             <dt>{PARETO}</dt><dd>See hover tip. Multiple plans on the frontier; none dominates another on both axes.</dd>
             <dt>{KNEE}</dt><dd>Balanced plan on that curve - Odyssey can auto-select it.</dd>
             <dt>{STAGE}</dt><dd>Scan, join, or aggregation step with its own Lambda fleet settings.</dd>
@@ -371,9 +415,11 @@ def section_summary():
         </section>'''
 
 def all_sections():
+    from odyssey_datafusion_section import section_datafusion_prep
     return (
         section_start()
         + section_foundations()
+        + section_datafusion_prep()
         + section_landscape()
         + section_problem()
         + section_architecture()

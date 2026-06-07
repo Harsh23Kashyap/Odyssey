@@ -8,11 +8,11 @@ Build study materials for the Odyssey serverless query processing paper (Univers
 ## Current state
 
 - **Done:**
-  - Full paper text extracted via PyMuPDF → `docs/odyssey-pymupdf-full.txt`
-  - Interactive Docs-themed learner: `docs/ui-docs-odyssey-learner.html` (~1900 lines, ~169KB)
-  - Content generator: `docs/odyssey_learner_parts.py` (12 sections, ELI5 boxes, hover terms, concrete examples)
-  - SVG diagrams: `docs/odyssey_diagrams.py` (17 diagram functions)
-  - Build script: `docs/build_odyssey_learner.py` (merges content + UI infra from `~/.claude/skills/ui/SKILL.md`)
+  - Full paper text extracted via PyMuPDF → `docs/source/odyssey-pymupdf-full.txt`
+  - Interactive Docs-themed learner: `docs/output/ui-docs-odyssey-learner.html`
+  - Content generator: `docs/build/odyssey_learner_parts.py` (sections, ELI5, hover terms, DataFusion guide)
+  - SVG diagrams: `docs/build/odyssey_diagrams.py`
+  - Build script: `docs/build/build_odyssey_learner.py` (merges content + UI infra from `~/.claude/skills/ui/SKILL.md`)
   - Sections: Start, Building Blocks (Worker/Lambda/Thread), Landscape, Problem, Architecture, Planner, Cost Model, Execution, Pipeline, Evaluation, Comparisons, Glossary, Summary
   - Fixed footer bug: JS leaked as visible text because `EXTRA_JS` was injected at first `</body>` inside `downloadEdits()` string; fixed with `rfind` + `repair_download_edits()`
   - Files organized into `docs/` via file-organiser
@@ -21,7 +21,7 @@ Build study materials for the Odyssey serverless query processing paper (Univers
   - Email draft to Professor Grot humanized using formal voice profile (not sent from this session — user has copy in chat)
 
 - **In progress:**
-  - Untracked file in `docs/`: `Odyssey Learner ------� Serverless Query Processing Explained.pdf` (likely a bad browser/export artifact; not in git)
+  - None (bad PDF export moved to `docs/archive/`)
 
 - **Blocked:**
   - None.
@@ -30,7 +30,7 @@ Build study materials for the Odyssey serverless query processing paper (Univers
 
 | Decision | Why | Alternatives rejected |
 |----------|-----|----------------------|
-| All Odyssey assets under `docs/` | User asked to consolidate into one folder | Flat root (messy) |
+| `docs/` split into source/build/output/archive | User asked for full file-organiser restructure | Flat `docs/` (messy) |
 | Python 3.13 for build/PyMuPDF | Python 3.14 pip broken on this machine | 3.14 |
 | Content in `.py` + build script, not hand-edited HTML | Rebuildable, versionable sections | Edit HTML directly |
 | `rfind('</body>')` for JS injection | First `</body>` is inside `downloadEdits()` string | Global `replace('</body>')` (broke page) |
@@ -40,7 +40,7 @@ Build study materials for the Odyssey serverless query processing paper (Univers
 ## Open questions
 
 - [ ] Unknown: Did user send the Professor Grot email? — matters for follow-up timing
-- [ ] Hypothesis: Untracked PDF in `docs/` is disposable export — worth deleting or adding to `.gitignore` if user keeps re-exporting
+- [ ] Optional: delete `docs/archive/` bad PDF if no longer needed
 - [ ] Hunch: Title encoding still shows `�` in some HTML meta/search strings — evidence: prior build noted corrupted chars; not fixed yet
 
 ## Blockers & dependencies
@@ -53,7 +53,7 @@ Build study materials for the Odyssey serverless query processing paper (Univers
 ## Environment
 
 - **Branch:** main (tracks origin/main)
-- **Uncommitted changes:** 1 untracked file in `docs/` (corrupted-name PDF export)
+- **Uncommitted changes:** file reorganisation (source/build/output/archive layout)
 - **Recent commits:** `93ff29c first commit`
 - **Build status:** passing (build script runs cleanly)
 - **Test status:** not run (no test suite)
@@ -78,18 +78,18 @@ Build study materials for the Odyssey serverless query processing paper (Univers
 
 ```bash
 # Open learner
-open "/Users/harshkashyap/Projects/University of Edinburgh/docs/ui-docs-odyssey-learner.html"
+open "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/ui-docs-odyssey-learner.html"
 
 # Rebuild learner (use 3.13, not 3.14)
-cd "/Users/harshkashyap/Projects/University of Edinburgh/docs"
+cd "/Users/harshkashyap/Projects/University of Edinburgh/docs/build"
 /opt/homebrew/bin/python3.13 build_odyssey_learner.py
 
 # Re-extract PDF text (if paper updated)
 cd "/Users/harshkashyap/Projects/University of Edinburgh"
 .venv-reader/bin/python3 -c "
 import pymupdf
-doc = pymupdf.open('docs/Odyssey Serverless Query Processing.pdf')
-open('docs/odyssey-pymupdf-full.txt','w').write(chr(10).join(p.get_text() for p in doc))
+doc = pymupdf.open('docs/source/Odyssey Serverless Query Processing.pdf')
+open('docs/source/odyssey-pymupdf-full.txt','w').write(chr(10).join(p.get_text() for p in doc))
 "
 
 # Git status
@@ -102,12 +102,13 @@ git log -3 --oneline
 
 | File | Why It Matters |
 |------|---------------|
-| `docs/ui-docs-odyssey-learner.html` | Shippable interactive learner (open in browser) |
-| `docs/odyssey_learner_parts.py` | All section content, ELI5, hover terms, examples |
-| `docs/odyssey_diagrams.py` | SVG diagram functions + diagram CSS |
-| `docs/build_odyssey_learner.py` | Rebuilds HTML from parts + UI skill infra |
-| `docs/odyssey-pymupdf-full.txt` | Full paper text (~1550 lines) for reference/search |
-| `docs/Odyssey Serverless Query Processing.pdf` | Source paper (arXiv 2510.24307v2) |
+| `docs/output/ui-docs-odyssey-learner.html` | Shippable interactive learner (open in browser) |
+| `docs/build/odyssey_learner_parts.py` | All section content, ELI5, hover terms, examples |
+| `docs/build/odyssey_diagrams.py` | SVG diagram functions + diagram CSS |
+| `docs/build/build_odyssey_learner.py` | Rebuilds HTML into `docs/output/` |
+| `docs/build/odyssey_datafusion_section.py` | Self-contained DataFusion meeting-prep section |
+| `docs/source/odyssey-pymupdf-full.txt` | Full paper text for reference/search |
+| `docs/source/Odyssey Serverless Query Processing.pdf` | Source paper (arXiv 2510.24307v2) |
 | `README.md` | Repo entry point |
 | `.cursor/rules/commit-messages.mdc` | Commit message wording rule |
 | `.gitignore` | Excludes `.venv-reader/`, `__pycache__/` |
@@ -132,7 +133,7 @@ git log -3 --oneline
 
 ## Next steps
 
-1. Delete or ignore the untracked `docs/Odyssey Learner ------� ...pdf` artifact — verify: `git status` shows clean tree
+1. Commit docs reorganisation (source/build/output/archive) if desired — verify: `git status` reflects new layout
 2. Fix HTML title/search encoding (`�` chars) in `build_odyssey_learner.py` head repair — verify: browser tab title reads correctly
 3. Send Professor Grot email (humanized version in chat) if not sent yet — verify: user confirmation
 4. Optional: add Glossary concept-map or Summary cheat-sheet SVG (user asked for more diagrams earlier; two sections still light) — verify: diagrams render in rebuilt HTML

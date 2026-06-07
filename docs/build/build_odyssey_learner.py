@@ -6,7 +6,8 @@ from odyssey_learner_parts import all_sections
 from odyssey_diagrams import all_diagram_css
 
 ROOT = Path(__file__).parent
-OUT = ROOT / "ui-docs-odyssey-learner.html"
+DOCS = ROOT.parent
+OUT = DOCS / "output" / "ui-docs-odyssey-learner.html"
 SKILL = Path.home() / ".claude/skills/ui/SKILL.md"
 
 EXTRA_CSS = """
@@ -150,6 +151,17 @@ def read_template() -> str:
             head = head.replace('topics', 'topics...')
             if EXTRA_CSS.strip() not in head:
                 head = head.replace('</style>', EXTRA_CSS + all_diagram_css() + '\n  </style>')
+            if '#datafusion-prep' not in head:
+                head = head.replace(
+                    '<a href="#foundations" class="sidebar-link nested">Workers &amp; Threads</a>\n',
+                    '<a href="#foundations" class="sidebar-link nested">Workers &amp; Threads</a>\n'
+                    '        <div class="sidebar-section-title">Meeting prep</div>\n'
+                    '        <a href="#datafusion-prep" class="sidebar-link">DataFusion (full course)</a>\n'
+                    '        <a href="#df-checklist" class="sidebar-link nested">E. Professor\'s pointers</a>\n'
+                    '        <a href="#df-zero" class="sidebar-link nested">A. Start here</a>\n'
+                    '        <a href="#df-prof-answers" class="sidebar-link nested">Homework answers</a>\n'
+                    '        <a href="#df-meeting-cheat" class="sidebar-link nested">Meeting script</a>\n',
+                )
             tail = repair_download_edits(tail)
             return head, tail
     raise SystemExit('Could not parse existing HTML template')
