@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 .DS_Store
 target/
+datafusion-demo/data/generated/**
+!datafusion-demo/data/generated/.gitkeep
+datafusion-demo/benchmarks/results/**
+!datafusion-demo/benchmarks/results/.gitkeep
+datafusion-demo/benchmarks/explain/**
+!datafusion-demo/benchmarks/explain/.gitkeep

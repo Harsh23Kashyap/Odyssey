@@ -459,6 +459,21 @@ ctx.sql("""
             </tbody>
           </table>
 
+          <h3 id="df-research-plan">9.5 Meeting update — DataFusion cost-model task</h3>
+          <p>The follow-up work is to treat {DATAFUSION} as the execution engine behind Odyssey, then calibrate Odyssey's cost model for it. Keep the planner algorithm, replace the custom engine where possible, and measure how DataFusion behaves for the operator fragments the planner may choose.</p>
+          {exbox("Correct mental model", f"<p>{DATAFUSION} is the fast execution backend: it can run scans, filters, joins, aggregations, sorts, and partitions once given a plan fragment. It is <strong>not</strong> the Odyssey planner. Ballista has its own distributed planner, but the recommended starting point is smaller: run local DataFusion operators, measure them, and fit the constants Odyssey needs.</p>")}
+          <table class="docs-table">
+            <thead><tr><th>Term</th><th>Meaning</th><th>How to measure first</th></tr></thead>
+            <tbody>
+              <tr><td><strong>T0 spawn</strong></td><td>Time to start a worker / Lambda</td><td>Ignore locally first; add when testing Lambda</td></tr>
+              <tr><td><strong>T1 fetch</strong></td><td>Input read time from local disk or S3</td><td>Bytes read vs time; S3 only changes this term initially</td></tr>
+              <tr><td><strong>T2 process</strong></td><td>Operator runtime after data is available</td><td>Benchmark scan, filter, group by, join, sort across data sizes</td></tr>
+              <tr><td><strong>T3 write</strong></td><td>Output write time</td><td>Bytes written vs time</td></tr>
+            </tbody>
+          </table>
+          {plain("First benchmark loop", "<ol><li>Generate local Parquet or Arrow files at multiple sizes.</li><li>Run one simple DataFusion query per operator: scan, filter, group by, then join and sort.</li><li>Record runtime in CSV or JSON.</li><li>Fit the simplest model first, usually linear or piecewise linear.</li><li>Repeat with fixed core counts: start with one core, then vary cores after the one-core model works.</li></ol>")}
+          {recap("Research task takeaway", f"<p>The first useful deliverable is not a full distributed system. It is a small benchmark harness plus plots showing how {DATAFUSION} runtime changes with operator type, data size, and core count. Those constants become the DataFusion-backed cost model for Odyssey.</p>")}
+
           <h3 id="df-mistakes">10. Things people get wrong (read before the meeting)</h3>
           <p>These come up often when reading DataFusion docs quickly. Know the right column before the meeting.</p>
           <table class="docs-table">

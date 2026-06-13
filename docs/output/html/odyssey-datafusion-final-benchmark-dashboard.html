@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odyssey DataFusion Final Benchmark Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+    :root {
+      --font-scale: 1;
+      --bg: #F6F8FB;
+      --card: #FFFFFF;
+      --card-soft: #FBFCFF;
+      --ink: #111827;
+      --muted: #647084;
+      --line: #E6EAF1;
+      --line-strong: #CBD5E1;
+      --blue: #1F6FEB;
+      --green: #0E9F6E;
+      --amber: #C87811;
+      --red: #D14343;
+      --code: #101828;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 24px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% -8%, rgba(31, 111, 235, 0.10), transparent 34%),
+        radial-gradient(circle at 92% 6%, rgba(14, 159, 110, 0.08), transparent 30%),
+        linear-gradient(180deg, #FFFFFF 0%, var(--bg) 360px);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      z-index: 0;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, 0.45) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 72%);
+    }
+    #ui-content { position: relative; z-index: 1; }
+    a { color: inherit; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 48px;
+      align-items: center;
+      padding: 72px 56px 40px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.96), rgba(248,250,252,0.86)),
+        radial-gradient(circle at 70% 20%, rgba(31,111,235,0.10), transparent 42%);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.68);
+    }
+    .eyebrow { display: inline-flex; align-items: center; width: fit-content; margin: 0 0 16px; color: #1D4ED8; background: rgba(219, 234, 254, 0.78); border: 1px solid #BFDBFE; border-radius: 999px; padding: 7px 12px; font-size: calc(12px * var(--font-scale)); font-weight: 800; letter-spacing: 0.10em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 780px; font-size: calc(56px * var(--font-scale)); line-height: 1.02; letter-spacing: -0.055em; }
+    h2 { margin: 0 0 8px; font-size: calc(32px * var(--font-scale)); line-height: 1.15; }
+    h3 { margin: 0; font-size: calc(20px * var(--font-scale)); line-height: 1.2; letter-spacing: -0.015em; }
+    .lead { max-width: 760px; color: var(--muted); font-size: calc(19px * var(--font-scale)); line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .hero-actions a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 11px 17px; font-weight: 700; background: rgba(255,255,255,0.86); box-shadow: var(--shadow-sm); transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+    .hero-actions a:hover { transform: translateY(-1px); border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+    .hero-actions a:first-child { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .hero-figure { border: 1px solid rgba(203, 213, 225, 0.78); border-radius: 30px; padding: 26px; background: rgba(255,255,255,0.74); box-shadow: var(--shadow-md); }
+    .svg-title { fill: var(--ink); font-weight: 800; font-size: calc(18px * var(--font-scale)); }
+    .svg-small { fill: var(--muted); font-size: calc(12px * var(--font-scale)); }
+    .section-tabs { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px; padding: 14px 56px; background: rgba(255,255,255,0.80); border-bottom: 1px solid rgba(226,232,240,0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.035); }
+    .section-tabs button { border: 1px solid transparent; background: transparent; border-radius: 999px; padding: 9px 15px; cursor: pointer; font-weight: 700; color: var(--muted); font-size: calc(14px * var(--font-scale)); transition: all 180ms ease; }
+    .section-tabs button:hover { color: var(--ink); background: #F1F5F9; }
+    .section-tabs button.active { color: #FFFFFF; background: linear-gradient(135deg, #111827, #334155); border-color: #111827; box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14); }
+    .dashboard-section { display: none; padding: 40px 56px 56px; animation: softIn 280ms ease both; }
+    .dashboard-section.active { display: block; }
+    @keyframes softIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .section-lead { margin: 0 0 24px; color: var(--muted); max-width: 980px; }
+    .status-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .status-strip div, .metric-card, .trend-card, .panel, .conclusion-grid article { background: rgba(255,255,255,0.92); border: 1px solid rgba(226,232,240,0.92); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    .status-strip div { padding: 18px; }
+    .status-strip span, .metric-card span, .trend-card span, .conclusion-grid span { display: block; color: var(--muted); font-size: calc(12px * var(--font-scale)); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .status-strip strong { display: block; margin-top: 6px; font-size: calc(16px * var(--font-scale)); }
+    .metric-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .metric-card { padding: 20px; transition: transform 180ms ease, box-shadow 180ms ease; }
+    .metric-card:hover, .trend-card:hover, .conclusion-grid article:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .metric-card strong { display: block; font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: calc(34px * var(--font-scale)); line-height: 1.1; margin: 10px 0; letter-spacing: -0.04em; }
+    .metric-card em { display: block; font-style: normal; color: var(--muted); font-size: calc(13px * var(--font-scale)); }
+    .metric-card.accent { border-color: #BFDBFE; background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%); }
+    .trend-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .trend-card { padding: 18px; background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%); transition: transform 180ms ease, box-shadow 180ms ease; }
+    .trend-card strong { display: block; margin: 8px 0 2px; font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: calc(24px * var(--font-scale)); }
+    .trend-card em { display: block; font-style: normal; color: var(--muted); }
+    .trend-card p { margin: 10px 0 0; color: var(--muted); font-size: calc(13px * var(--font-scale)); }
+    .panel { padding: 24px; margin-bottom: 18px; }
+    .wide { grid-column: 1 / -1; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .panel-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .panel-head p { margin: 6px 0 0; color: var(--muted); }
+    .chart-panel svg { width: 100%; height: auto; border-radius: 18px; background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%); }
+    .chart-grid { stroke: #E8EDF5; stroke-width: 1; }
+    .axis-line { stroke: #94A3B8; stroke-width: 1.5; }
+    .axis-label, .axis-title, .bar-label, .bar-value { fill: #64748B; font-size: calc(13px * var(--font-scale)); }
+    .bar-label { fill: #0F172A; font-weight: 700; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: calc(13px * var(--font-scale)); }
+    .legend-item span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; background: #FFFFFF; }
+    th, td { border-bottom: 1px solid var(--line); padding: 12px 14px; text-align: left; vertical-align: top; font-size: calc(14px * var(--font-scale)); }
+    tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+    tbody tr:hover td, tbody tr:hover th { background: #F8FAFC; }
+    th { color: var(--muted); font-size: calc(12px * var(--font-scale)); text-transform: uppercase; letter-spacing: 0.06em; background: #F8FAFC; position: sticky; top: 0; z-index: 1; }
+    .heatmap-table td { min-width: 132px; }
+    .heatmap-table td span { display: block; color: var(--muted); font-size: calc(12px * var(--font-scale)); }
+    .missing { color: var(--muted); background: #F8FAFC; }
+    .heat-0 { background: #EFFCF6; }
+    .heat-1 { background: #DDF7EA; }
+    .heat-2 { background: #FFF4D6; }
+    .heat-3 { background: #FFE4C7; }
+    .heat-4 { background: #FFD7D7; }
+    .range-track { position: relative; height: 16px; background: #E2E8F0; border-radius: 999px; min-width: 260px; }
+    .range-line { position: absolute; top: 6px; height: 4px; background: #94A3B8; border-radius: 999px; }
+    .range-dot { position: absolute; top: 2px; width: 12px; height: 12px; border-radius: 50%; transform: translateX(-50%); border: 2px solid #FFFFFF; }
+    .range-dot.median { background: var(--blue); }
+    .range-dot.p95 { background: var(--amber); }
+    .donut-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center; }
+    .donut { width: 220px; height: 220px; }
+    .donut-value { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: calc(34px * var(--font-scale)); fill: var(--ink); }
+    .donut-label { fill: var(--muted); font-size: calc(13px * var(--font-scale)); }
+    .donut-legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .donut-legend li { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; }
+    .donut-legend span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .donut-legend em { font-style: normal; color: var(--muted); }
+    .conclusion-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .conclusion-grid article { padding: 22px; transition: transform 180ms ease, box-shadow 180ms ease; }
+    .conclusion-grid strong { display: block; margin: 8px 0; font-size: calc(20px * var(--font-scale)); }
+    .conclusion-grid p { margin: 0; color: var(--muted); }
+    .code-wrapper { position: relative; margin-top: 12px; }
+    .code-block { margin: 0; padding: 14px 72px 14px 16px; color: #E5E7EB; background: var(--code); border-radius: 10px; overflow-x: auto; white-space: pre; font-size: calc(13px * var(--font-scale)); }
+    .copy-btn { position: absolute; top: 8px; right: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #FFFFFF; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+    .code-label { margin: 6px 0 0; color: var(--muted); font-size: calc(12px * var(--font-scale)); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+    @media (max-width: 980px) {
+      .hero, .two-col, .status-strip, .metric-grid, .trend-grid, .conclusion-grid { grid-template-columns: 1fr; }
+      .dashboard-section, .hero, .section-tabs { padding-left: 20px; padding-right: 20px; }
+      .section-tabs { overflow-x: auto; }
+      h1 { font-size: calc(42px * var(--font-scale)); }
+    }
+    @media print {
+      #ui-toolbar, #ui-editor-modal, #ui-edit-bar, .section-tabs, .copy-btn { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .dashboard-section { display: block !important; padding: 20px 0; }
+      .panel, .metric-card, .trend-card, .status-strip div, .conclusion-grid article { page-break-inside: avoid; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+    <main id="ui-content">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Odyssey cost-model groundwork · local DataFusion benchmark study</p>
+          <h1>Final DataFusion benchmark dashboard</h1>
+          <p class="lead">A shareable, evidence-based HTML dashboard covering local Parquet execution, the new supplemental measurements, 10M-row focused runs, and the next steps toward Odyssey planner cost coefficients.</p>
+          <div class="hero-actions">
+            <a href="#core-performance">Core performance</a>
+            <a href="#advanced-analysis">Advanced analysis</a>
+            <a href="#conclusions">Conclusions</a>
+          </div>
+        </div>
+        <div class="hero-figure" aria-label="DataFusion pipeline figure">
+          <svg viewBox="0 0 520 360" role="img">
+            <defs>
+              <linearGradient id="flowBlue" x1="0" x2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#0891B2"/></linearGradient>
+            </defs>
+            <rect x="24" y="28" width="130" height="70" rx="14" fill="#EFF6FF" stroke="#93C5FD"/>
+            <text x="89" y="58" text-anchor="middle" class="svg-title">Parquet</text>
+            <text x="89" y="80" text-anchor="middle" class="svg-small">1K to 10M rows</text>
+            <rect x="196" y="28" width="130" height="70" rx="14" fill="#F0FDF4" stroke="#86EFAC"/>
+            <text x="261" y="58" text-anchor="middle" class="svg-title">DataFusion</text>
+            <text x="261" y="80" text-anchor="middle" class="svg-small">operators</text>
+            <rect x="368" y="28" width="130" height="70" rx="14" fill="#FFF7ED" stroke="#FDBA74"/>
+            <text x="433" y="58" text-anchor="middle" class="svg-title">Analysis</text>
+            <text x="433" y="80" text-anchor="middle" class="svg-small">cost signals</text>
+            <path d="M154 63H196" stroke="url(#flowBlue)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M326 63H368" stroke="url(#flowBlue)" stroke-width="4" stroke-linecap="round"/>
+            <g opacity="0.92">
+              <rect x="56" y="148" width="44" height="142" rx="6" fill="#2563EB"/>
+              <rect x="128" y="198" width="44" height="92" rx="6" fill="#059669"/>
+              <rect x="200" y="96" width="44" height="194" rx="6" fill="#D97706"/>
+              <rect x="272" y="228" width="44" height="62" rx="6" fill="#7C3AED"/>
+              <rect x="344" y="116" width="44" height="174" rx="6" fill="#DC2626"/>
+              <rect x="416" y="70" width="44" height="220" rx="6" fill="#0891B2"/>
+            </g>
+            <polyline points="78,258 150,232 222,160 294,246 366,180 438,120" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7">
+              <animate attributeName="stroke-dashoffset" from="80" to="0" dur="4s" repeatCount="indefinite"/>
+            </polyline>
+          </svg>
+        </div>
+      </header>
+
+      <nav class="section-tabs" aria-label="Dashboard sections">
+        <button data-target="overview" class="active">Overview</button>
+        <button data-target="core-performance">Core Performance</button>
+        <button data-target="scalability">Scalability</button>
+        <button data-target="advanced-analysis">Advanced Analysis</button>
+        <button data-target="conclusions">Conclusions</button>
+      </nav>
+
+      <section id="overview" class="dashboard-section active">
+        <div class="status-strip">
+          <div><span>Scope</span><strong>Local DataFusion over Parquet</strong></div>
+          <div><span>Storage backend</span><strong>Local disk only</strong></div>
+          <div><span>Runtime context</span><strong>One local process · 12 logical CPUs · thread env not pinned</strong></div>
+          <div><span>New extension</span><strong>82 small pairs · 38 focused 10M pairs</strong></div>
+        </div>
+        <div class="metric-grid">
+        <article class="metric-card">
+          <span>All small</span>
+          <strong>274</strong>
+          <em>5.79 ms median · 22.83 ms P95</em>
+        </article>
+        
+        <article class="metric-card">
+          <span>Selected medium</span>
+          <strong>90</strong>
+          <em>35.74 ms median · 268.53 ms P95</em>
+        </article>
+        
+        <article class="metric-card">
+          <span>Full medium</span>
+          <strong>210</strong>
+          <em>32.66 ms median · 278.79 ms P95</em>
+        </article>
+        
+        <article class="metric-card">
+          <span>Full large</span>
+          <strong>130</strong>
+          <em>76.96 ms median · 448.77 ms P95</em>
+        </article>
+        
+        <article class="metric-card accent">
+          <span>Focused 10M</span>
+          <strong>38</strong>
+          <em>1128.40 ms median · 3504.61 ms P95</em>
+        </article>
+    </div>
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h3>What Is Measured And What Is Not</h3><p>This keeps the dashboard academically honest: measured data appears as charts; invalid or missing concepts are renamed or listed as future work.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table"><thead><tr><th>Prompt item</th><th>Status</th><th>How it appears here</th></tr></thead><tbody><tr><td>Growth curves</td><td>Measured</td><td>Rows from 1K to 10M for valid DataFusion operations where datasets exist.</td></tr><tr><td>Log-scale runtime</td><td>Measured transform</td><td>Uses log10 of measured median runtime.</td></tr><tr><td>Index speedup</td><td>Renamed</td><td>No B-tree index in DataFusion/Parquet; dashboard uses projection, predicate, ordered-sort, and row-group evidence instead.</td></tr><tr><td>JOIN comparison</td><td>Measured</td><td>INNER JOIN and LEFT JOIN measured. RIGHT/FULL joins remain future unless needed.</td></tr><tr><td>Join algorithms</td><td>Future work</td><td>DataFusion physical plan can show HashJoinExec, but this harness does not force nested-loop/hash/merge choices.</td></tr><tr><td>UNION vs UNION ALL</td><td>Measured</td><td>Added `union_distinct_baseline` and `union_all_baseline`.</td></tr><tr><td>CPU/memory utilization</td><td>Future work</td><td>Current runner records logical CPUs and thread env, not live process telemetry.</td></tr><tr><td>10M rows</td><td>Measured subset</td><td>Focused 10M scan/filter/group-by/sort/join/aggregate/union subset generated and run.</td></tr></tbody></table>
+        </div>
+      </section>
+    
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h3>Dataset And Run Overview</h3><p>Local benchmark runs now cover smoke/small, medium, large, supplemental query gaps, and a focused 10M extension.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table"><thead><tr><th>Run</th><th>Rows</th><th>Pairs</th><th>Datasets</th><th>Queries</th><th>Counted input</th><th>Median</th><th>P95</th><th>Failures</th></tr></thead><tbody><tr><td>All small</td><td>10k rows plus smoke</td><td>274</td><td>22</td><td>39</td><td>0.136 GiB</td><td>5.79 ms</td><td>22.83 ms</td><td>0</td></tr><tr><td>Selected medium</td><td>100k rows, selected shapes</td><td>90</td><td>7</td><td>38</td><td>0.684 GiB</td><td>35.74 ms</td><td>268.53 ms</td><td>0</td></tr><tr><td>Full medium</td><td>100k rows, full medium manifest</td><td>210</td><td>17</td><td>39</td><td>2.314 GiB</td><td>32.66 ms</td><td>278.79 ms</td><td>0</td></tr><tr><td>Full large</td><td>1M rows</td><td>130</td><td>12</td><td>38</td><td>8.199 GiB</td><td>76.96 ms</td><td>448.77 ms</td><td>0</td></tr><tr><td>Focused 10M</td><td>10M rows, focused extension</td><td>38</td><td>5</td><td>13</td><td>11.561 GiB</td><td>1128.40 ms</td><td>3504.61 ms</td><td>0</td></tr></tbody></table>
+        </div>
+      </section>
+    
+      </section>
+
+      <section id="core-performance" class="dashboard-section">
+        <h2>Core Performance</h2>
+        <p class="section-lead">These are the main professor/team graphs: runtime growth, log-scale growth, throughput, union comparison, join comparison, and aggregation overhead.</p>
+        
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Execution Time vs Number of Rows</h3>
+            <p>One line per measured DataFusion operation. Missing cells mean that operation was not valid for that row-scale dataset shape.</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 980 430" role="img" aria-label="Execution Time vs Number of Rows">
+          <text x="72" y="22" class="axis-title">Median execution time (ms)</text>
+          <line x1="72.0" y1="48" x2="72.0" y2="368" class="chart-grid"/><text x="72.0" y="406" class="axis-label" text-anchor="middle">1K</text><line x1="293.0" y1="48" x2="293.0" y2="368" class="chart-grid"/><text x="293.0" y="406" class="axis-label" text-anchor="middle">10K</text><line x1="514.0" y1="48" x2="514.0" y2="368" class="chart-grid"/><text x="514.0" y="406" class="axis-label" text-anchor="middle">100K</text><line x1="735.0" y1="48" x2="735.0" y2="368" class="chart-grid"/><text x="735.0" y="406" class="axis-label" text-anchor="middle">1M</text><line x1="956.0" y1="48" x2="956.0" y2="368" class="chart-grid"/><text x="956.0" y="406" class="axis-label" text-anchor="middle">10M</text><line x1="72" y1="368.0" x2="956" y2="368.0" class="chart-grid"/><line x1="72" y1="288.0" x2="956" y2="288.0" class="chart-grid"/><line x1="72" y1="208.0" x2="956" y2="208.0" class="chart-grid"/><line x1="72" y1="128.0" x2="956" y2="128.0" class="chart-grid"/><line x1="72" y1="48.0" x2="956" y2="48.0" class="chart-grid"/>
+          <line x1="72" y1="368" x2="956" y2="368" class="axis-line"/>
+          <line x1="72" y1="48" x2="72" y2="368" class="axis-line"/>
+          <polyline points="72.0,367.9 293.0,367.6 514.0,361.8 735.0,361.8 956.0,313.3" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="293.0" cy="367.6" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="514.0" cy="361.8" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="735.0" cy="361.8" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="956.0" cy="313.3" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><polyline points="293.0,367.7 514.0,367.5 735.0,365.2" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="293.0" cy="367.7" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><circle cx="514.0" cy="367.5" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><circle cx="735.0" cy="365.2" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><polyline points="72.0,367.9 293.0,367.6 514.0,361.6 735.0,359.6 956.0,279.9" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="293.0" cy="367.6" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="514.0" cy="361.6" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="735.0" cy="359.6" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="956.0" cy="279.9" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><polyline points="72.0,367.9 293.0,367.6 514.0,361.8 735.0,361.2 956.0,301.3" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="293.0" cy="367.6" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="514.0" cy="361.8" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="735.0" cy="361.2" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="956.0" cy="301.3" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><polyline points="72.0,367.9 293.0,367.8 514.0,367.0 735.0,365.3 956.0,323.0" fill="none" stroke="#DB2777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="293.0" cy="367.8" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="514.0" cy="367.0" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="735.0" cy="365.3" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="956.0" cy="323.0" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><polyline points="72.0,367.9 293.0,367.8 956.0,325.7" fill="none" stroke="#0891B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><circle cx="293.0" cy="367.8" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><circle cx="956.0" cy="325.7" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><polyline points="72.0,367.9 293.0,367.9 514.0,367.6 735.0,366.5 956.0,338.8" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="293.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="514.0" cy="367.6" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="735.0" cy="366.5" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="956.0" cy="338.8" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><polyline points="72.0,367.9 293.0,367.8 514.0,367.2 735.0,366.0 956.0,335.2" fill="none" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="293.0" cy="367.8" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="514.0" cy="367.2" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="735.0" cy="366.0" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="956.0" cy="335.2" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><polyline points="72.0,367.9 293.0,367.5 514.0,359.0 735.0,336.4 956.0,48.0" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="293.0" cy="367.5" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="514.0" cy="359.0" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="735.0" cy="336.4" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="956.0" cy="48.0" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><polyline points="72.0,367.9 293.0,367.9 514.0,367.7 735.0,366.6" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="293.0" cy="367.9" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="514.0" cy="367.7" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="735.0" cy="366.6" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+        </svg>
+        <div class="legend"><span class="legend-item"><span style="background:#2563EB"></span>SELECT / full scan</span><span class="legend-item"><span style="background:#059669"></span>SELECT projection</span><span class="legend-item"><span style="background:#D97706"></span>WHERE numeric filter</span><span class="legend-item"><span style="background:#7C3AED"></span>WHERE boolean filter</span><span class="legend-item"><span style="background:#DB2777"></span>INNER JOIN</span><span class="legend-item"><span style="background:#0891B2"></span>LEFT JOIN</span><span class="legend-item"><span style="background:#EA580C"></span>GROUP BY count</span><span class="legend-item"><span style="background:#4F46E5"></span>GROUP BY sum</span><span class="legend-item"><span style="background:#DC2626"></span>ORDER BY</span><span class="legend-item"><span style="background:#16A34A"></span>DISTINCT</span></div>
+      </section>
+    
+        
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Log-Scale Execution Time vs Number of Rows</h3>
+            <p>Same measured values with log10 runtime. This reveals complexity patterns hidden by sort and scan tails.</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 980 430" role="img" aria-label="Log-Scale Execution Time vs Number of Rows">
+          <text x="72" y="22" class="axis-title">log10 median execution time</text>
+          <line x1="72.0" y1="48" x2="72.0" y2="368" class="chart-grid"/><text x="72.0" y="406" class="axis-label" text-anchor="middle">1K</text><line x1="293.0" y1="48" x2="293.0" y2="368" class="chart-grid"/><text x="293.0" y="406" class="axis-label" text-anchor="middle">10K</text><line x1="514.0" y1="48" x2="514.0" y2="368" class="chart-grid"/><text x="514.0" y="406" class="axis-label" text-anchor="middle">100K</text><line x1="735.0" y1="48" x2="735.0" y2="368" class="chart-grid"/><text x="735.0" y="406" class="axis-label" text-anchor="middle">1M</text><line x1="956.0" y1="48" x2="956.0" y2="368" class="chart-grid"/><text x="956.0" y="406" class="axis-label" text-anchor="middle">10M</text><line x1="72" y1="368.0" x2="956" y2="368.0" class="chart-grid"/><line x1="72" y1="288.0" x2="956" y2="288.0" class="chart-grid"/><line x1="72" y1="208.0" x2="956" y2="208.0" class="chart-grid"/><line x1="72" y1="128.0" x2="956" y2="128.0" class="chart-grid"/><line x1="72" y1="48.0" x2="956" y2="48.0" class="chart-grid"/>
+          <line x1="72" y1="368" x2="956" y2="368" class="axis-line"/>
+          <line x1="72" y1="48" x2="72" y2="368" class="axis-line"/>
+          <polyline points="72.0,366.2 293.0,297.4 514.0,192.5 735.0,192.4 956.0,112.7" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="366.2" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="293.0" cy="297.4" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="514.0" cy="192.5" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="735.0" cy="192.4" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="956.0" cy="112.7" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><polyline points="293.0,308.7 514.0,284.4 735.0,221.5" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="293.0" cy="308.7" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><circle cx="514.0" cy="284.4" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><circle cx="735.0" cy="221.5" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><polyline points="72.0,349.4 293.0,290.3 514.0,191.4 735.0,181.2 956.0,95.2" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="349.4" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="293.0" cy="290.3" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="514.0" cy="191.4" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="735.0" cy="181.2" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="956.0" cy="95.2" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><polyline points="72.0,357.6 293.0,291.1 514.0,192.2 735.0,189.3 956.0,105.4" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="357.6" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="293.0" cy="291.1" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="514.0" cy="192.2" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="735.0" cy="189.3" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="956.0" cy="105.4" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><polyline points="72.0,356.6 293.0,313.1 514.0,258.1 735.0,223.1 956.0,119.8" fill="none" stroke="#DB2777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="356.6" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="293.0" cy="313.1" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="514.0" cy="258.1" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="735.0" cy="223.1" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="956.0" cy="119.8" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><polyline points="72.0,351.2 293.0,320.3 956.0,122.1" fill="none" stroke="#0891B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="351.2" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><circle cx="293.0" cy="320.3" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><circle cx="956.0" cy="122.1" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><polyline points="72.0,357.8 293.0,336.5 514.0,295.3 735.0,244.8 956.0,135.7" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="357.8" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="293.0" cy="336.5" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="514.0" cy="295.3" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="735.0" cy="244.8" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="956.0" cy="135.7" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><polyline points="72.0,356.3 293.0,326.1 514.0,269.0 735.0,233.2 956.0,131.4" fill="none" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="356.3" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="293.0" cy="326.1" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="514.0" cy="269.0" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="735.0" cy="233.2" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="956.0" cy="131.4" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><polyline points="72.0,356.7 293.0,285.1 514.0,178.9 735.0,132.8 956.0,48.0" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="356.7" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="293.0" cy="285.1" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="514.0" cy="178.9" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="735.0" cy="132.8" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="956.0" cy="48.0" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><polyline points="72.0,368.0 293.0,343.3 514.0,298.0 735.0,245.7" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="368.0" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="293.0" cy="343.3" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="514.0" cy="298.0" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="735.0" cy="245.7" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+        </svg>
+        <div class="legend"><span class="legend-item"><span style="background:#2563EB"></span>SELECT / full scan</span><span class="legend-item"><span style="background:#059669"></span>SELECT projection</span><span class="legend-item"><span style="background:#D97706"></span>WHERE numeric filter</span><span class="legend-item"><span style="background:#7C3AED"></span>WHERE boolean filter</span><span class="legend-item"><span style="background:#DB2777"></span>INNER JOIN</span><span class="legend-item"><span style="background:#0891B2"></span>LEFT JOIN</span><span class="legend-item"><span style="background:#EA580C"></span>GROUP BY count</span><span class="legend-item"><span style="background:#4F46E5"></span>GROUP BY sum</span><span class="legend-item"><span style="background:#DC2626"></span>ORDER BY</span><span class="legend-item"><span style="background:#16A34A"></span>DISTINCT</span></div>
+      </section>
+    
+        
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Query Throughput vs Number of Rows</h3>
+            <p>Throughput is computed as 1000 divided by measured mean runtime in milliseconds.</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 980 430" role="img" aria-label="Query Throughput vs Number of Rows">
+          <text x="72" y="22" class="axis-title">Queries per second</text>
+          <line x1="72.0" y1="48" x2="72.0" y2="368" class="chart-grid"/><text x="72.0" y="406" class="axis-label" text-anchor="middle">1K</text><line x1="293.0" y1="48" x2="293.0" y2="368" class="chart-grid"/><text x="293.0" y="406" class="axis-label" text-anchor="middle">10K</text><line x1="514.0" y1="48" x2="514.0" y2="368" class="chart-grid"/><text x="514.0" y="406" class="axis-label" text-anchor="middle">100K</text><line x1="735.0" y1="48" x2="735.0" y2="368" class="chart-grid"/><text x="735.0" y="406" class="axis-label" text-anchor="middle">1M</text><line x1="956.0" y1="48" x2="956.0" y2="368" class="chart-grid"/><text x="956.0" y="406" class="axis-label" text-anchor="middle">10M</text><line x1="72" y1="368.0" x2="956" y2="368.0" class="chart-grid"/><line x1="72" y1="288.0" x2="956" y2="288.0" class="chart-grid"/><line x1="72" y1="208.0" x2="956" y2="208.0" class="chart-grid"/><line x1="72" y1="128.0" x2="956" y2="128.0" class="chart-grid"/><line x1="72" y1="48.0" x2="956" y2="48.0" class="chart-grid"/>
+          <line x1="72" y1="368" x2="956" y2="368" class="axis-line"/>
+          <line x1="72" y1="48" x2="72" y2="368" class="axis-line"/>
+          <polyline points="72.0,84.9 293.0,322.6 514.0,365.4 735.0,365.4 956.0,367.7" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="84.9" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="293.0" cy="322.6" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="514.0" cy="365.4" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="735.0" cy="365.4" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="956.0" cy="367.7" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><polyline points="293.0,305.7 514.0,336.6 735.0,362.5" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="293.0" cy="305.7" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><circle cx="514.0" cy="336.6" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><circle cx="735.0" cy="362.5" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><polyline points="72.0,183.2 293.0,330.7 514.0,365.5 735.0,366.1 956.0,367.8" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="183.2" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="293.0" cy="330.7" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="514.0" cy="365.5" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="735.0" cy="366.1" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="956.0" cy="367.8" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><polyline points="72.0,137.2 293.0,329.9 514.0,365.4 735.0,365.6 956.0,367.8" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="137.2" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="293.0" cy="329.9" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="514.0" cy="365.4" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="735.0" cy="365.6" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="956.0" cy="367.8" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><polyline points="72.0,142.0 293.0,298.7 514.0,352.3 735.0,361.9 956.0,367.6" fill="none" stroke="#DB2777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="142.0" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="293.0" cy="298.7" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="514.0" cy="352.3" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="735.0" cy="361.9" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="956.0" cy="367.6" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><polyline points="72.0,179.1 293.0,281.7 956.0,367.6" fill="none" stroke="#0891B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="179.1" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><circle cx="293.0" cy="281.7" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><circle cx="956.0" cy="367.6" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><polyline points="72.0,139.8 293.0,235.7 514.0,325.1 735.0,357.2 956.0,367.4" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="139.8" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="293.0" cy="235.7" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="514.0" cy="325.1" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="735.0" cy="357.2" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="956.0" cy="367.4" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><polyline points="72.0,143.4 293.0,268.5 514.0,346.9 735.0,360.2 956.0,367.5" fill="none" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="143.4" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="293.0" cy="268.5" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="514.0" cy="346.9" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="735.0" cy="360.2" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="956.0" cy="367.5" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><polyline points="72.0,142.9 293.0,335.3 514.0,366.2 735.0,367.5 956.0,368.0" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="142.9" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="293.0" cy="335.3" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="514.0" cy="366.2" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="735.0" cy="367.5" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="956.0" cy="368.0" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><polyline points="72.0,48.0 293.0,207.4 514.0,321.4 735.0,356.8" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="48.0" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="293.0" cy="207.4" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="514.0" cy="321.4" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="735.0" cy="356.8" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+        </svg>
+        <div class="legend"><span class="legend-item"><span style="background:#2563EB"></span>SELECT / full scan</span><span class="legend-item"><span style="background:#059669"></span>SELECT projection</span><span class="legend-item"><span style="background:#D97706"></span>WHERE numeric filter</span><span class="legend-item"><span style="background:#7C3AED"></span>WHERE boolean filter</span><span class="legend-item"><span style="background:#DB2777"></span>INNER JOIN</span><span class="legend-item"><span style="background:#0891B2"></span>LEFT JOIN</span><span class="legend-item"><span style="background:#EA580C"></span>GROUP BY count</span><span class="legend-item"><span style="background:#4F46E5"></span>GROUP BY sum</span><span class="legend-item"><span style="background:#DC2626"></span>ORDER BY</span><span class="legend-item"><span style="background:#16A34A"></span>DISTINCT</span></div>
+      </section>
+    
+        <div class="two-col">
+          
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h3>UNION vs UNION ALL</h3>
+            <p>UNION ALL avoids duplicate elimination. UNION includes duplicate removal and can be slower at scale.</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 980 420" role="img" aria-label="UNION vs UNION ALL">
+          <text x="250" y="60" class="bar-label" text-anchor="end">Union all</text><rect x="260" y="42" width="1.2" height="18" rx="3" fill="#2563EB"/><text x="269.242987450661" y="57" class="bar-value">3.05 ms</text><text x="250" y="88" class="bar-label" text-anchor="end">Union all</text><rect x="260" y="70" width="2.0" height="18" rx="3" fill="#059669"/><text x="270.0441745631668" y="85" class="bar-value">5.01 ms</text><text x="250" y="116" class="bar-label" text-anchor="end">Union all</text><rect x="260" y="98" width="428.7" height="18" rx="3" fill="#D97706"/><text x="696.714611620087" y="113" class="bar-value">1050.43 ms</text><text x="250" y="144" class="bar-label" text-anchor="end">Union with duplicate elimination</text><rect x="260" y="126" width="1.3" height="18" rx="3" fill="#7C3AED"/><text x="269.25986539981903" y="141" class="bar-value">3.09 ms</text><text x="250" y="172" class="bar-label" text-anchor="end">Union with duplicate elimination</text><rect x="260" y="154" width="2.8" height="18" rx="3" fill="#DB2777"/><text x="270.82786295559345" y="169" class="bar-value">6.93 ms</text><text x="250" y="200" class="bar-label" text-anchor="end">Union with duplicate elimination</text><rect x="260" y="182" width="688.0" height="18" rx="3" fill="#0891B2"/><text x="956.0" y="197" class="bar-value">1685.72 ms</text>
+        </svg>
+      </section>
+    
+          
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h3>JOIN Comparison</h3>
+            <p>INNER JOIN and LEFT JOIN over the same fact/dimension shape.</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 980 420" role="img" aria-label="JOIN Comparison">
+          <text x="250" y="60" class="bar-label" text-anchor="end">Fact-to-dimension join</text><rect x="260" y="42" width="1.1" height="18" rx="3" fill="#2563EB"/><text x="269.0693305004592" y="57" class="bar-value">2.45 ms</text><text x="250" y="88" class="bar-label" text-anchor="end">Fact-to-dimension join</text><rect x="260" y="70" width="3.5" height="18" rx="3" fill="#059669"/><text x="271.5073497145943" y="85" class="bar-value">8.04 ms</text><text x="250" y="116" class="bar-label" text-anchor="end">Fact-to-dimension join</text><rect x="260" y="98" width="15.8" height="18" rx="3" fill="#D97706"/><text x="283.7683260009056" y="113" class="bar-value">36.14 ms</text><text x="250" y="144" class="bar-label" text-anchor="end">Fact-to-dimension join</text><rect x="260" y="126" width="41.0" height="18" rx="3" fill="#7C3AED"/><text x="308.96861935284744" y="141" class="bar-value">93.90 ms</text><text x="250" y="172" class="bar-label" text-anchor="end">Fact-to-dimension join</text><rect x="260" y="154" width="688.0" height="18" rx="3" fill="#DB2777"/><text x="956.0" y="169" class="bar-value">1576.93 ms</text><text x="250" y="200" class="bar-label" text-anchor="end">Fact-to-dimension left join</text><rect x="260" y="182" width="1.2" height="18" rx="3" fill="#0891B2"/><text x="269.2391745247184" y="197" class="bar-value">2.84 ms</text><text x="250" y="228" class="bar-label" text-anchor="end">Fact-to-dimension left join</text><rect x="260" y="210" width="2.9" height="18" rx="3" fill="#EA580C"/><text x="270.8883894019022" y="225" class="bar-value">6.62 ms</text><text x="250" y="256" class="bar-label" text-anchor="end">Fact-to-dimension left join</text><rect x="260" y="238" width="646.7" height="18" rx="3" fill="#4F46E5"/><text x="914.7043441549647" y="253" class="bar-value">1482.28 ms</text>
+        </svg>
+      </section>
+    
+        </div>
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h3>Aggregation Cost</h3><p>Global aggregates and group-by aggregates are separated so COUNT/SUM/AVG overhead is visible.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table"><thead><tr><th>Operation</th><th>Rows</th><th>Pairs</th><th>Median</th><th>P95</th><th>Throughput</th></tr></thead><tbody><tr><td>Count all rows</td><td>1K</td><td>5</td><td>1.15 ms</td><td>1.34 ms</td><td>877.01 qps</td></tr><tr><td>Count all rows</td><td>10K</td><td>17</td><td>1.12 ms</td><td>1.40 ms</td><td>887.02 qps</td></tr><tr><td>Count all rows</td><td>10M</td><td>5</td><td>2.21 ms</td><td>3.66 ms</td><td>394.51 qps</td></tr><tr><td>Global average</td><td>1K</td><td>4</td><td>1.50 ms</td><td>1.94 ms</td><td>638.63 qps</td></tr><tr><td>Global average</td><td>10K</td><td>15</td><td>3.48 ms</td><td>3.75 ms</td><td>287.62 qps</td></tr><tr><td>Global average</td><td>10M</td><td>4</td><td>168.23 ms</td><td>199.27 ms</td><td>5.51 qps</td></tr><tr><td>Global sum</td><td>1K</td><td>4</td><td>1.62 ms</td><td>1.96 ms</td><td>607.73 qps</td></tr><tr><td>Global sum</td><td>10K</td><td>16</td><td>3.46 ms</td><td>3.72 ms</td><td>284.95 qps</td></tr><tr><td>Global sum</td><td>10M</td><td>4</td><td>405.25 ms</td><td>480.48 ms</td><td>2.36 qps</td></tr><tr><td>Groupby Count</td><td>1K</td><td>3</td><td>2.37 ms</td><td>2.92 ms</td><td>401.47 qps</td></tr><tr><td>Groupby Count</td><td>10K</td><td>9</td><td>4.25 ms</td><td>4.55 ms</td><td>232.79 qps</td></tr><tr><td>Groupby Count</td><td>100K</td><td>13</td><td>13.08 ms</td><td>14.69 ms</td><td>75.48 qps</td></tr><tr><td>Groupby Count</td><td>1M</td><td>5</td><td>51.93 ms</td><td>59.24 ms</td><td>19.03 qps</td></tr><tr><td>Groupby Count</td><td>10M</td><td>3</td><td>1022.31 ms</td><td>1074.84 ms</td><td>1.01 qps</td></tr><tr><td>Groupby Sum</td><td>1K</td><td>3</td><td>2.47 ms</td><td>2.88 ms</td><td>395.07 qps</td></tr><tr><td>Groupby Sum</td><td>10K</td><td>9</td><td>5.64 ms</td><td>5.95 ms</td><td>175.04 qps</td></tr><tr><td>Groupby Sum</td><td>100K</td><td>13</td><td>26.82 ms</td><td>28.39 ms</td><td>37.11 qps</td></tr><tr><td>Groupby Sum</td><td>1M</td><td>5</td><td>71.27 ms</td><td>80.60 ms</td><td>13.73 qps</td></tr><tr><td>Groupby Sum</td><td>10M</td><td>3</td><td>1148.51 ms</td><td>1274.25 ms</td><td>0.88 qps</td></tr></tbody></table>
+        </div>
+      </section>
+    
+      </section>
+
+      <section id="scalability" class="dashboard-section">
+        <h2>Scalability And Complexity</h2>
+        <p class="section-lead">This section turns raw timings into scale ratios, normalized costs, trend fits, and model checks.</p>
+        
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Scalability Ratio: Time at 10M Rows / Time at 1M Rows</h3>
+            <p>Only operations with both 1M and focused 10M measurements are shown.</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 980 420" role="img" aria-label="Scalability Ratio: Time at 10M Rows / Time at 1M Rows">
+          <text x="250" y="60" class="bar-label" text-anchor="end">Groupby Count</text><rect x="260" y="42" width="688.0" height="18" rx="3" fill="#2563EB"/><text x="956.0" y="57" class="bar-value">19.68x</text><text x="250" y="88" class="bar-label" text-anchor="end">Fact-to-dimension join</text><rect x="260" y="70" width="586.9" height="18" rx="3" fill="#059669"/><text x="854.9479208387158" y="85" class="bar-value">16.79x</text><text x="250" y="116" class="bar-label" text-anchor="end">Groupby Sum</text><rect x="260" y="98" width="563.2" height="18" rx="3" fill="#D97706"/><text x="831.2299813275088" y="113" class="bar-value">16.11x</text><text x="250" y="144" class="bar-label" text-anchor="end">Numeric filter</text><rect x="260" y="126" width="366.0" height="18" rx="3" fill="#7C3AED"/><text x="633.976040119135" y="141" class="bar-value">10.47x</text><text x="250" y="172" class="bar-label" text-anchor="end">Full sort</text><rect x="260" y="154" width="354.3" height="18" rx="3" fill="#DB2777"/><text x="622.3109273597618" y="169" class="bar-value">10.14x</text><text x="250" y="200" class="bar-label" text-anchor="end">Boolean filter</text><rect x="260" y="182" width="345.2" height="18" rx="3" fill="#0891B2"/><text x="613.219238701253" y="197" class="bar-value">9.88x</text><text x="250" y="228" class="bar-label" text-anchor="end">Full table scan</text><rect x="260" y="210" width="308.4" height="18" rx="3" fill="#EA580C"/><text x="576.3963705179874" y="225" class="bar-value">8.82x</text>
+        </svg>
+      </section>
+    
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div>
+            <h3>R trend analysis</h3>
+            <p>Log(row count) is fitted against log(runtime). R2 shows how much of the runtime movement is explained by row scale alone.</p>
+          </div>
+        </div>
+        <div class="trend-grid">
+            <article class="trend-card">
+              <span>Global average</span>
+              <strong>R2 0.994</strong>
+              <em>slope 0.52 · sublinear</em>
+              <p>10M residual: 5.364%</p>
+            </article>
+            
+            <article class="trend-card">
+              <span>Global sum</span>
+              <strong>R2 0.987</strong>
+              <em>slope 0.62 · sublinear</em>
+              <p>10M residual: 10.095%</p>
+            </article>
+            
+            <article class="trend-card">
+              <span>Fact-to-dimension left join</span>
+              <strong>R2 0.986</strong>
+              <em>slope 0.70 · sublinear</em>
+              <p>10M residual: 11.681%</p>
+            </article>
+            
+            <article class="trend-card">
+              <span>Union with duplicate elimination</span>
+              <strong>R2 0.985</strong>
+              <em>slope 0.71 · sublinear</em>
+              <p>10M residual: 12.528%</p>
+            </article>
+            
+            <article class="trend-card">
+              <span>Union all</span>
+              <strong>R2 0.973</strong>
+              <em>slope 0.67 · sublinear</em>
+              <p>10M residual: 15.975%</p>
+            </article>
+            
+            <article class="trend-card">
+              <span>Fact-to-dimension join</span>
+              <strong>R2 0.963</strong>
+              <em>slope 0.67 · sublinear</em>
+              <p>10M residual: 80.435%</p>
+            </article>
+            </div>
+      </section>
+    
+        
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Log-Log Trend Slope</h3>
+            <p>Slope is the fitted exponent from log(runtime) against log(rows). Around 1 means near-linear growth; above 1 means runtime grows faster than row count.</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 980 420" role="img" aria-label="Log-Log Trend Slope">
+          <text x="250" y="60" class="bar-label" text-anchor="end">Global average</text><rect x="260" y="42" width="394.6" height="18" rx="3" fill="#2563EB"/><text x="662.6308404867382" y="57" class="bar-value">0.52</text><text x="250" y="88" class="bar-label" text-anchor="end">Global sum</text><rect x="260" y="70" width="467.4" height="18" rx="3" fill="#059669"/><text x="735.3686775074164" y="85" class="bar-value">0.62</text><text x="250" y="116" class="bar-label" text-anchor="end">Fact-to-dimension left join</text><rect x="260" y="98" width="530.1" height="18" rx="3" fill="#D97706"/><text x="798.1270129221385" y="113" class="bar-value">0.70</text><text x="250" y="144" class="bar-label" text-anchor="end">Union with duplicate elimination</text><rect x="260" y="126" width="535.1" height="18" rx="3" fill="#7C3AED"/><text x="803.0726733358748" y="141" class="bar-value">0.71</text><text x="250" y="172" class="bar-label" text-anchor="end">Union all</text><rect x="260" y="154" width="502.4" height="18" rx="3" fill="#DB2777"/><text x="770.4103622493021" y="169" class="bar-value">0.67</text><text x="250" y="200" class="bar-label" text-anchor="end">Fact-to-dimension join</text><rect x="260" y="182" width="503.8" height="18" rx="3" fill="#0891B2"/><text x="771.7933684759414" y="197" class="bar-value">0.67</text><text x="250" y="228" class="bar-label" text-anchor="end">Groupby Sum</text><rect x="260" y="210" width="485.0" height="18" rx="3" fill="#EA580C"/><text x="753.0116163408745" y="225" class="bar-value">0.64</text><text x="250" y="256" class="bar-label" text-anchor="end">Wide projection</text><rect x="260" y="238" width="389.5" height="18" rx="3" fill="#4F46E5"/><text x="657.4771638776056" y="253" class="bar-value">0.52</text><text x="250" y="284" class="bar-label" text-anchor="end">Count all rows</text><rect x="260" y="266" width="58.6" height="18" rx="3" fill="#DC2626"/><text x="326.55882004969044" y="281" class="bar-value">0.08</text><text x="250" y="312" class="bar-label" text-anchor="end">Groupby Count</text><rect x="260" y="294" width="479.0" height="18" rx="3" fill="#16A34A"/><text x="747.0251212682888" y="309" class="bar-value">0.64</text><text x="250" y="340" class="bar-label" text-anchor="end">Full sort</text><rect x="260" y="322" width="688.0" height="18" rx="3" fill="#2563EB"/><text x="956.0" y="337" class="bar-value">0.91</text><text x="250" y="368" class="bar-label" text-anchor="end">Distinct Key</text><rect x="260" y="350" width="368.4" height="18" rx="3" fill="#059669"/><text x="636.3522148168597" y="365" class="bar-value">0.49</text>
+        </svg>
+      </section>
+    
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h3>Regression Trend Detail</h3><p>This is a simple data-science check, not a trained planner model. It tells us which operations are ready for first-pass coefficients and which ones need repeat runs.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table"><thead><tr><th>Operation</th><th>Points</th><th>Rows</th><th>Slope</th><th>R2</th><th>Trend</th><th>Fitted 10M</th><th>Measured 10M</th><th>10M residual</th><th>Gate</th></tr></thead><tbody><tr><td>Global average</td><td>3</td><td>1K, 10K, 10M</td><td>0.524</td><td>0.994</td><td>sublinear</td><td>159.66 ms</td><td>168.23 ms</td><td>5.4%</td><td>needs one repeat run before fitting</td></tr><tr><td>Global sum</td><td>3</td><td>1K, 10K, 10M</td><td>0.620</td><td>0.987</td><td>sublinear</td><td>368.09 ms</td><td>405.25 ms</td><td>10.1%</td><td>needs one repeat run before fitting</td></tr><tr><td>Fact-to-dimension left join</td><td>3</td><td>1K, 10K, 10M</td><td>0.703</td><td>0.986</td><td>sublinear</td><td>1327.24 ms</td><td>1482.28 ms</td><td>11.7%</td><td>needs one repeat run before fitting</td></tr><tr><td>Union with duplicate elimination</td><td>3</td><td>1K, 10K, 10M</td><td>0.710</td><td>0.985</td><td>sublinear</td><td>1498.05 ms</td><td>1685.72 ms</td><td>12.5%</td><td>needs one repeat run before fitting</td></tr><tr><td>Union all</td><td>3</td><td>1K, 10K, 10M</td><td>0.667</td><td>0.973</td><td>sublinear</td><td>905.73 ms</td><td>1050.43 ms</td><td>16.0%</td><td>needs one repeat run before fitting</td></tr><tr><td>Fact-to-dimension join</td><td>5</td><td>1K, 10K, 100K, 1M, 10M</td><td>0.668</td><td>0.963</td><td>sublinear</td><td>873.96 ms</td><td>1576.93 ms</td><td>80.4%</td><td>needs one repeat run before fitting</td></tr><tr><td>Groupby Sum</td><td>5</td><td>1K, 10K, 100K, 1M, 10M</td><td>0.644</td><td>0.952</td><td>sublinear</td><td>608.54 ms</td><td>1148.51 ms</td><td>88.7%</td><td>needs one repeat run before fitting</td></tr><tr><td>Wide projection</td><td>3</td><td>10K, 100K, 1M</td><td>0.517</td><td>0.939</td><td>sublinear</td><td>270.65 ms</td><td>not measured</td><td>not measured</td><td>needs one repeat run before fitting</td></tr><tr><td>Count all rows</td><td>3</td><td>1K, 10K, 10M</td><td>0.078</td><td>0.929</td><td>flat or metadata-heavy</td><td>2.15 ms</td><td>2.21 ms</td><td>2.9%</td><td>needs one repeat run before fitting</td></tr><tr><td>Groupby Count</td><td>5</td><td>1K, 10K, 100K, 1M, 10M</td><td>0.636</td><td>0.916</td><td>sublinear</td><td>436.73 ms</td><td>1022.31 ms</td><td>134.1%</td><td>needs one repeat run before fitting</td></tr><tr><td>Full sort</td><td>5</td><td>1K, 10K, 100K, 1M, 10M</td><td>0.913</td><td>0.990</td><td>near linear</td><td>11724.50 ms</td><td>11209.07 ms</td><td>-4.4%</td><td>usable as a first cost-model feature</td></tr><tr><td>Distinct Key</td><td>4</td><td>1K, 10K, 100K, 1M</td><td>0.489</td><td>0.977</td><td>sublinear</td><td>131.69 ms</td><td>not measured</td><td>not measured</td><td>usable as a first cost-model feature</td></tr><tr><td>Numeric filter</td><td>5</td><td>1K, 10K, 100K, 1M, 10M</td><td>0.732</td><td>0.964</td><td>sublinear</td><td>2857.62 ms</td><td>3086.01 ms</td><td>8.0%</td><td>usable as a first cost-model feature</td></tr><tr><td>Boolean filter</td><td>5</td><td>1K, 10K, 100K, 1M, 10M</td><td>0.719</td><td>0.952</td><td>sublinear</td><td>2306.10 ms</td><td>2335.77 ms</td><td>1.3%</td><td>usable as a first cost-model feature</td></tr><tr><td>Full table scan</td><td>5</td><td>1K, 10K, 100K, 1M, 10M</td><td>0.726</td><td>0.945</td><td>sublinear</td><td>2072.13 ms</td><td>1917.59 ms</td><td>-7.5%</td><td>usable as a first cost-model feature</td></tr></tbody></table>
+        </div>
+      </section>
+    
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div>
+            <h3>Relative Cost Heatmap</h3>
+            <p>Cells show measured median runtime and throughput. Darker cells are slower relative to the maximum measured cell.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="heatmap-table">
+            <thead><tr><th>Operation</th><th>1K</th><th>10K</th><th>100K</th><th>1M</th><th>10M</th></tr></thead>
+            <tbody><tr><th>SELECT / full scan</th><td class="heat heat-0"><strong>1.89 ms</strong><span>497.91 qps</span></td><td class="heat heat-0"><strong>12.37 ms</strong><span>79.93 qps</span></td><td class="heat heat-0"><strong>216.59 ms</strong><span>4.61 qps</span></td><td class="heat heat-0"><strong>217.32 ms</strong><span>4.57 qps</span></td><td class="heat heat-0"><strong>1917.59 ms</strong><span>0.50 qps</span></td></tr><tr><th>SELECT projection</th><td class="missing">not run</td><td class="heat heat-0"><strong>9.08 ms</strong><span>109.61 qps</span></td><td class="heat heat-0"><strong>17.64 ms</strong><span>55.29 qps</span></td><td class="heat heat-0"><strong>98.13 ms</strong><span>9.74 qps</span></td><td class="missing">not run</td></tr><tr><th>WHERE numeric filter</th><td class="heat heat-0"><strong>2.99 ms</strong><span>325.04 qps</span></td><td class="heat heat-0"><strong>15.00 ms</strong><span>65.67 qps</span></td><td class="heat heat-0"><strong>223.21 ms</strong><span>4.48 qps</span></td><td class="heat heat-0"><strong>294.72 ms</strong><span>3.38 qps</span></td><td class="heat heat-1"><strong>3086.01 ms</strong><span>0.34 qps</span></td></tr><tr><th>WHERE boolean filter</th><td class="heat heat-0"><strong>2.39 ms</strong><span>405.96 qps</span></td><td class="heat heat-0"><strong>14.69 ms</strong><span>67.10 qps</span></td><td class="heat heat-0"><strong>218.35 ms</strong><span>4.58 qps</span></td><td class="heat heat-0"><strong>236.48 ms</strong><span>4.25 qps</span></td><td class="heat heat-1"><strong>2335.77 ms</strong><span>0.44 qps</span></td></tr><tr><th>INNER JOIN</th><td class="heat heat-0"><strong>2.45 ms</strong><span>397.54 qps</span></td><td class="heat heat-0"><strong>8.04 ms</strong><span>121.92 qps</span></td><td class="heat heat-0"><strong>36.14 ms</strong><span>27.57 qps</span></td><td class="heat heat-0"><strong>93.90 ms</strong><span>10.70 qps</span></td><td class="heat heat-0"><strong>1576.93 ms</strong><span>0.64 qps</span></td></tr><tr><th>LEFT JOIN</th><td class="heat heat-0"><strong>2.84 ms</strong><span>332.20 qps</span></td><td class="heat heat-0"><strong>6.62 ms</strong><span>151.85 qps</span></td><td class="missing">not run</td><td class="missing">not run</td><td class="heat heat-0"><strong>1482.28 ms</strong><span>0.65 qps</span></td></tr><tr><th>GROUP BY count</th><td class="heat heat-0"><strong>2.37 ms</strong><span>401.47 qps</span></td><td class="heat heat-0"><strong>4.25 ms</strong><span>232.79 qps</span></td><td class="heat heat-0"><strong>13.08 ms</strong><span>75.48 qps</span></td><td class="heat heat-0"><strong>51.93 ms</strong><span>19.03 qps</span></td><td class="heat heat-0"><strong>1022.31 ms</strong><span>1.01 qps</span></td></tr><tr><th>GROUP BY sum</th><td class="heat heat-0"><strong>2.47 ms</strong><span>395.07 qps</span></td><td class="heat heat-0"><strong>5.64 ms</strong><span>175.04 qps</span></td><td class="heat heat-0"><strong>26.82 ms</strong><span>37.11 qps</span></td><td class="heat heat-0"><strong>71.27 ms</strong><span>13.73 qps</span></td><td class="heat heat-0"><strong>1148.51 ms</strong><span>0.88 qps</span></td></tr><tr><th>ORDER BY</th><td class="heat heat-0"><strong>2.44 ms</strong><span>395.95 qps</span></td><td class="heat heat-0"><strong>17.30 ms</strong><span>57.57 qps</span></td><td class="heat heat-0"><strong>314.47 ms</strong><span>3.18 qps</span></td><td class="heat heat-0"><strong>1105.73 ms</strong><span>0.90 qps</span></td><td class="heat heat-4"><strong>11209.07 ms</strong><span>0.09 qps</span></td></tr><tr><th>DISTINCT</th><td class="heat heat-0"><strong>1.80 ms</strong><span>562.88 qps</span></td><td class="heat heat-0"><strong>3.52 ms</strong><span>282.55 qps</span></td><td class="heat heat-0"><strong>12.16 ms</strong><span>81.91 qps</span></td><td class="heat heat-0"><strong>50.63 ms</strong><span>19.67 qps</span></td><td class="missing">not run</td></tr><tr><th>UNION ALL</th><td class="heat heat-0"><strong>3.05 ms</strong><span>322.66 qps</span></td><td class="heat heat-0"><strong>5.01 ms</strong><span>199.62 qps</span></td><td class="missing">not run</td><td class="missing">not run</td><td class="heat heat-0"><strong>1050.43 ms</strong><span>1.00 qps</span></td></tr><tr><th>UNION</th><td class="heat heat-0"><strong>3.09 ms</strong><span>326.04 qps</span></td><td class="heat heat-0"><strong>6.93 ms</strong><span>135.50 qps</span></td><td class="missing">not run</td><td class="missing">not run</td><td class="heat heat-0"><strong>1685.72 ms</strong><span>0.59 qps</span></td></tr><tr><th>COUNT(*)</th><td class="heat heat-0"><strong>1.15 ms</strong><span>877.01 qps</span></td><td class="heat heat-0"><strong>1.12 ms</strong><span>887.02 qps</span></td><td class="missing">not run</td><td class="missing">not run</td><td class="heat heat-0"><strong>2.21 ms</strong><span>394.51 qps</span></td></tr><tr><th>SUM()</th><td class="heat heat-0"><strong>1.62 ms</strong><span>607.73 qps</span></td><td class="heat heat-0"><strong>3.46 ms</strong><span>284.95 qps</span></td><td class="missing">not run</td><td class="missing">not run</td><td class="heat heat-0"><strong>405.25 ms</strong><span>2.36 qps</span></td></tr><tr><th>AVG()</th><td class="heat heat-0"><strong>1.50 ms</strong><span>638.63 qps</span></td><td class="heat heat-0"><strong>3.48 ms</strong><span>287.62 qps</span></td><td class="missing">not run</td><td class="missing">not run</td><td class="heat heat-0"><strong>168.23 ms</strong><span>5.51 qps</span></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    
+        
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Normalized Cost Graph</h3>
+            <p>Each operation is divided by the scan baseline for the same row bucket where available. Scan is 1x.</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 980 430" role="img" aria-label="Normalized Cost Graph">
+          <text x="72" y="22" class="axis-title">Multiple of scan baseline</text>
+          <line x1="72.0" y1="48" x2="72.0" y2="368" class="chart-grid"/><text x="72.0" y="406" class="axis-label" text-anchor="middle">1K</text><line x1="293.0" y1="48" x2="293.0" y2="368" class="chart-grid"/><text x="293.0" y="406" class="axis-label" text-anchor="middle">10K</text><line x1="514.0" y1="48" x2="514.0" y2="368" class="chart-grid"/><text x="514.0" y="406" class="axis-label" text-anchor="middle">100K</text><line x1="735.0" y1="48" x2="735.0" y2="368" class="chart-grid"/><text x="735.0" y="406" class="axis-label" text-anchor="middle">1M</text><line x1="956.0" y1="48" x2="956.0" y2="368" class="chart-grid"/><text x="956.0" y="406" class="axis-label" text-anchor="middle">10M</text><line x1="72" y1="368.0" x2="956" y2="368.0" class="chart-grid"/><line x1="72" y1="288.0" x2="956" y2="288.0" class="chart-grid"/><line x1="72" y1="208.0" x2="956" y2="208.0" class="chart-grid"/><line x1="72" y1="128.0" x2="956" y2="128.0" class="chart-grid"/><line x1="72" y1="48.0" x2="956" y2="48.0" class="chart-grid"/>
+          <line x1="72" y1="368" x2="956" y2="368" class="axis-line"/>
+          <line x1="72" y1="48" x2="72" y2="368" class="axis-line"/>
+          <polyline points="72.0,313.3 293.0,313.3 514.0,313.3 735.0,313.3 956.0,313.3" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="313.3" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="293.0" cy="313.3" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="514.0" cy="313.3" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="735.0" cy="313.3" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><circle cx="956.0" cy="313.3" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><polyline points="293.0,327.8 514.0,363.5 735.0,343.3" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="293.0" cy="327.8" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><circle cx="514.0" cy="363.5" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><circle cx="735.0" cy="343.3" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><polyline points="72.0,281.3 293.0,301.6 514.0,311.6 735.0,293.8 956.0,279.9" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="281.3" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="293.0" cy="301.6" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="514.0" cy="311.6" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="735.0" cy="293.8" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><circle cx="956.0" cy="279.9" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><polyline points="72.0,298.8 293.0,303.0 514.0,312.8 735.0,308.4 956.0,301.3" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="298.8" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="293.0" cy="303.0" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="514.0" cy="312.8" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="735.0" cy="308.4" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><circle cx="956.0" cy="301.3" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/><polyline points="72.0,296.9 293.0,332.4 514.0,358.9 735.0,344.3 956.0,323.0" fill="none" stroke="#DB2777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="296.9" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="293.0" cy="332.4" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="514.0" cy="358.9" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="735.0" cy="344.3" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><circle cx="956.0" cy="323.0" r="4" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/><polyline points="72.0,285.7 293.0,338.7 956.0,325.7" fill="none" stroke="#0891B2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="285.7" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><circle cx="293.0" cy="338.7" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><circle cx="956.0" cy="325.7" r="4" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/><polyline points="72.0,299.2 293.0,349.2 514.0,364.7 735.0,354.9 956.0,338.8" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="299.2" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="293.0" cy="349.2" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="514.0" cy="364.7" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="735.0" cy="354.9" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><circle cx="956.0" cy="338.8" r="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><polyline points="72.0,296.3 293.0,343.0 514.0,361.2 735.0,350.0 956.0,335.2" fill="none" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="296.3" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="293.0" cy="343.0" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="514.0" cy="361.2" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="735.0" cy="350.0" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><circle cx="956.0" cy="335.2" r="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/><polyline points="72.0,297.1 293.0,291.4 514.0,288.5 735.0,89.5 956.0,48.0" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="297.1" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="293.0" cy="291.4" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="514.0" cy="288.5" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="735.0" cy="89.5" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><circle cx="956.0" cy="48.0" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/><polyline points="72.0,315.9 293.0,352.4 514.0,364.9 735.0,355.2" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72.0" cy="315.9" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="293.0" cy="352.4" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="514.0" cy="364.9" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/><circle cx="735.0" cy="355.2" r="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+        </svg>
+        <div class="legend"><span class="legend-item"><span style="background:#2563EB"></span>SELECT / full scan</span><span class="legend-item"><span style="background:#059669"></span>SELECT projection</span><span class="legend-item"><span style="background:#D97706"></span>WHERE numeric filter</span><span class="legend-item"><span style="background:#7C3AED"></span>WHERE boolean filter</span><span class="legend-item"><span style="background:#DB2777"></span>INNER JOIN</span><span class="legend-item"><span style="background:#0891B2"></span>LEFT JOIN</span><span class="legend-item"><span style="background:#EA580C"></span>GROUP BY count</span><span class="legend-item"><span style="background:#4F46E5"></span>GROUP BY sum</span><span class="legend-item"><span style="background:#DC2626"></span>ORDER BY</span><span class="legend-item"><span style="background:#16A34A"></span>DISTINCT</span></div>
+      </section>
+    
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h3>Theory vs Measured Reality</h3><p>Complexity expectations are useful, but DataFusion/Parquet behavior also depends on column count, compression, row groups, selectivity, and output size.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table"><thead><tr><th>Operation</th><th>Expected shape</th><th>Measured signal</th></tr></thead><tbody><tr><td>Scan</td><td>O(N) over selected columns</td><td>10M scan is 8.82x the 1M scan, close to linear but affected by local read/cache behavior.</td></tr><tr><td>ORDER BY</td><td>O(N log N)</td><td>10M full sort is 10.14x the 1M sort and remains the largest measured runtime.</td></tr><tr><td>GROUP BY</td><td>O(N) plus hash/aggregation state</td><td>10M grouped count is 19.68x the 1M grouped count in this synthetic shape.</td></tr><tr><td>JOIN</td><td>Hash join-like equi-join in DataFusion physical plans</td><td>10M inner join is 16.79x the 1M inner join.</td></tr><tr><td>UNION</td><td>UNION ALL is append-like; UNION adds duplicate elimination</td><td>Both are measured; duplicate elimination is shown separately instead of assumed.</td></tr></tbody></table>
+        </div>
+      </section>
+    
+      </section>
+
+      <section id="advanced-analysis" class="dashboard-section">
+        <h2>Advanced Analysis</h2>
+        <p class="section-lead">Distribution, tail behavior, cost shares, and slowest rows give the cost model its guardrails.</p>
+        <div class="two-col">
+          
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Cost Breakdown By Operator Chain</h3>
+            <p>Share of summed pair-level median runtime across measured local and supplemental rows.</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 220 220" class="donut" role="img" aria-label="Cost breakdown donut">
+            <circle cx="110" cy="110" r="76" fill="none" stroke="#E5E7EB" stroke-width="24"/>
+            <circle cx="110" cy="110" r="76" fill="none" stroke="#2563EB" stroke-width="24" stroke-dasharray="183.22 294.31" stroke-dashoffset="-0.00" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="76" fill="none" stroke="#059669" stroke-width="24" stroke-dasharray="106.45 371.07" stroke-dashoffset="-183.22" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="76" fill="none" stroke="#D97706" stroke-width="24" stroke-dasharray="70.68 406.84" stroke-dashoffset="-289.67" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="76" fill="none" stroke="#7C3AED" stroke-width="24" stroke-dasharray="47.88 429.64" stroke-dashoffset="-360.35" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="76" fill="none" stroke="#DB2777" stroke-width="24" stroke-dasharray="26.95 450.57" stroke-dashoffset="-408.23" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="76" fill="none" stroke="#0891B2" stroke-width="24" stroke-dasharray="17.31 460.21" stroke-dashoffset="-435.18" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="76" fill="none" stroke="#EA580C" stroke-width="24" stroke-dasharray="13.65 463.87" stroke-dashoffset="-452.49" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="76" fill="none" stroke="#4F46E5" stroke-width="24" stroke-dasharray="11.39 466.14" stroke-dashoffset="-466.14" transform="rotate(-90 110 110)"/>
+            <text x="110" y="106" text-anchor="middle" class="donut-value">8</text>
+            <text x="110" y="128" text-anchor="middle" class="donut-label">chains</text>
+          </svg>
+          <ul class="donut-legend"><li><span style="background:#2563EB"></span><strong>Scan -&gt; Filter</strong><em>32.5%</em></li><li><span style="background:#059669"></span><strong>Scan</strong><em>18.9%</em></li><li><span style="background:#D97706"></span><strong>Scan -&gt; Sort</strong><em>12.6%</em></li><li><span style="background:#7C3AED"></span><strong>Scan -&gt; Group By</strong><em>8.5%</em></li><li><span style="background:#DB2777"></span><strong>Scan -&gt; Union -&gt; Distinct</strong><em>4.8%</em></li><li><span style="background:#0891B2"></span><strong>Scan -&gt; Join</strong><em>3.1%</em></li><li><span style="background:#EA580C"></span><strong>Scan -&gt; Aggregate</strong><em>2.4%</em></li><li><span style="background:#4F46E5"></span><strong>Scan -&gt; Filter -&gt; Union All</strong><em>2.0%</em></li></ul>
+        </div>
+      </section>
+    
+          
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Top Scalability Risks</h3>
+            <p>Highest 10M/1M ratios among operations with both row scales.</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 980 420" role="img" aria-label="Top Scalability Risks">
+          <text x="250" y="60" class="bar-label" text-anchor="end">Groupby Count</text><rect x="260" y="42" width="688.0" height="18" rx="3" fill="#2563EB"/><text x="956.0" y="57" class="bar-value">19.68x</text><text x="250" y="88" class="bar-label" text-anchor="end">Fact-to-dimension join</text><rect x="260" y="70" width="586.9" height="18" rx="3" fill="#059669"/><text x="854.9479208387158" y="85" class="bar-value">16.79x</text><text x="250" y="116" class="bar-label" text-anchor="end">Groupby Sum</text><rect x="260" y="98" width="563.2" height="18" rx="3" fill="#D97706"/><text x="831.2299813275088" y="113" class="bar-value">16.11x</text><text x="250" y="144" class="bar-label" text-anchor="end">Numeric filter</text><rect x="260" y="126" width="366.0" height="18" rx="3" fill="#7C3AED"/><text x="633.976040119135" y="141" class="bar-value">10.47x</text><text x="250" y="172" class="bar-label" text-anchor="end">Full sort</text><rect x="260" y="154" width="354.3" height="18" rx="3" fill="#DB2777"/><text x="622.3109273597618" y="169" class="bar-value">10.14x</text><text x="250" y="200" class="bar-label" text-anchor="end">Boolean filter</text><rect x="260" y="182" width="345.2" height="18" rx="3" fill="#0891B2"/><text x="613.219238701253" y="197" class="bar-value">9.88x</text><text x="250" y="228" class="bar-label" text-anchor="end">Full table scan</text><rect x="260" y="210" width="308.4" height="18" rx="3" fill="#EA580C"/><text x="576.3963705179874" y="225" class="bar-value">8.82x</text>
+        </svg>
+      </section>
+    
+        </div>
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div>
+            <h3>Execution Time Distribution</h3>
+            <p>Range line shows min-to-max median runtime. Blue dot is median; amber dot is P95.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Operation</th><th>Range</th><th>Median</th><th>P95</th><th>Max</th><th>CV</th></tr></thead>
+            <tbody>
+            <tr>
+              <th>Full sort</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.02%;width:99.98%"></span><span class="range-dot median" style="left:2.81%"></span><span class="range-dot p95" style="left:2.84%"></span></div></td>
+              <td>314.47 ms</td><td>318.32 ms</td><td>11209.07 ms</td><td>0.017</td>
+            </tr>
+            
+            <tr>
+              <th>Numeric filter</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.03%;width:34.84%"></span><span class="range-dot median" style="left:1.93%"></span><span class="range-dot p95" style="left:1.94%"></span></div></td>
+              <td>216.32 ms</td><td>217.79 ms</td><td>3908.43 ms</td><td>0.020</td>
+            </tr>
+            
+            <tr>
+              <th>Full table scan</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.01%;width:30.31%"></span><span class="range-dot median" style="left:1.71%"></span><span class="range-dot p95" style="left:1.90%"></span></div></td>
+              <td>192.21 ms</td><td>212.72 ms</td><td>3399.00 ms</td><td>0.031</td>
+            </tr>
+            
+            <tr>
+              <th>Boolean filter</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.02%;width:22.65%"></span><span class="range-dot median" style="left:1.92%"></span><span class="range-dot p95" style="left:1.96%"></span></div></td>
+              <td>215.10 ms</td><td>220.24 ms</td><td>2541.28 ms</td><td>0.029</td>
+            </tr>
+            
+            <tr>
+              <th>Groupby Sum</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.02%;width:18.02%"></span><span class="range-dot median" style="left:0.23%"></span><span class="range-dot p95" style="left:0.23%"></span></div></td>
+              <td>25.83 ms</td><td>26.17 ms</td><td>2021.62 ms</td><td>0.032</td>
+            </tr>
+            
+            <tr>
+              <th>Union with duplicate elimination</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.03%;width:16.88%"></span><span class="range-dot median" style="left:0.06%"></span><span class="range-dot p95" style="left:0.08%"></span></div></td>
+              <td>6.93 ms</td><td>8.48 ms</td><td>1894.50 ms</td><td>0.118</td>
+            </tr>
+            
+            <tr>
+              <th>Fact-to-dimension join</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.02%;width:14.05%"></span><span class="range-dot median" style="left:0.32%"></span><span class="range-dot p95" style="left:0.34%"></span></div></td>
+              <td>36.14 ms</td><td>37.79 ms</td><td>1576.93 ms</td><td>0.058</td>
+            </tr>
+            
+            <tr>
+              <th>Fact-to-dimension left join</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.03%;width:13.20%"></span><span class="range-dot median" style="left:0.06%"></span><span class="range-dot p95" style="left:0.06%"></span></div></td>
+              <td>6.62 ms</td><td>6.72 ms</td><td>1482.28 ms</td><td>0.091</td>
+            </tr>
+            
+            <tr>
+              <th>Union all</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.03%;width:11.77%"></span><span class="range-dot median" style="left:0.05%"></span><span class="range-dot p95" style="left:0.05%"></span></div></td>
+              <td>5.13 ms</td><td>5.41 ms</td><td>1321.96 ms</td><td>0.058</td>
+            </tr>
+            
+            <tr>
+              <th>Filter then sort</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.03%;width:9.87%"></span><span class="range-dot median" style="left:2.83%"></span><span class="range-dot p95" style="left:2.84%"></span></div></td>
+              <td>317.35 ms</td><td>318.79 ms</td><td>1110.00 ms</td><td>0.017</td>
+            </tr>
+            
+            <tr>
+              <th>Groupby Count</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.02%;width:9.19%"></span><span class="range-dot median" style="left:0.11%"></span><span class="range-dot p95" style="left:0.12%"></span></div></td>
+              <td>12.50 ms</td><td>12.91 ms</td><td>1031.77 ms</td><td>0.050</td>
+            </tr>
+            
+            <tr>
+              <th>Global sum</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.01%;width:5.02%"></span><span class="range-dot median" style="left:0.03%"></span><span class="range-dot p95" style="left:0.03%"></span></div></td>
+              <td>3.46 ms</td><td>3.72 ms</td><td>563.97 ms</td><td>0.077</td>
+            </tr>
+            
+            <tr>
+              <th>String filter</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.03%;width:3.97%"></span><span class="range-dot median" style="left:1.89%"></span><span class="range-dot p95" style="left:1.94%"></span></div></td>
+              <td>212.14 ms</td><td>217.32 ms</td><td>448.77 ms</td><td>0.017</td>
+            </tr>
+            
+            <tr>
+              <th>Sort Ordered</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.13%;width:2.32%"></span><span class="range-dot median" style="left:1.29%"></span><span class="range-dot p95" style="left:1.30%"></span></div></td>
+              <td>144.70 ms</td><td>146.10 ms</td><td>274.86 ms</td><td>0.010</td>
+            </tr>
+            
+            <tr>
+              <th>Filter, sort, then limit</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.04%;width:2.11%"></span><span class="range-dot median" style="left:2.07%"></span><span class="range-dot p95" style="left:2.11%"></span></div></td>
+              <td>232.28 ms</td><td>236.59 ms</td><td>240.79 ms</td><td>0.013</td>
+            </tr>
+            
+            <tr>
+              <th>Topk</th>
+              <td><div class="range-track"><span class="range-line" style="left:0.03%;width:2.07%"></span><span class="range-dot median" style="left:2.06%"></span><span class="range-dot p95" style="left:2.09%"></span></div></td>
+              <td>231.30 ms</td><td>234.11 ms</td><td>234.43 ms</td><td>0.022</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h3>Slowest Query/Dataset Pairs</h3><p>These are the rows a planner cost model must not underestimate.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table"><thead><tr><th>Run</th><th>Benchmark</th><th>Dataset</th><th>Chain</th><th>Columns</th><th>Median</th><th>P95</th></tr></thead><tbody><tr><td>Full large</td><td>WHERE numeric filter</td><td>large_projection_1m_100c</td><td>scan -&gt; filter</td><td>100</td><td>1296.45 ms</td><td>1358.98 ms</td></tr><tr><td>Full large</td><td>SELECT / full scan</td><td>large_projection_1m_100c</td><td>scan</td><td>100</td><td>1207.38 ms</td><td>1271.79 ms</td></tr><tr><td>Full large</td><td>filter_sort</td><td>large_sort_random_1m</td><td>scan -&gt; filter -&gt; sort</td><td>20</td><td>1110.00 ms</td><td>1163.95 ms</td></tr><tr><td>Full large</td><td>ORDER BY</td><td>large_sort_random_1m</td><td>scan -&gt; sort</td><td>20</td><td>1105.73 ms</td><td>1153.93 ms</td></tr><tr><td>Full large</td><td>WHERE numeric filter</td><td>large_projection_1m_50c</td><td>scan -&gt; filter</td><td>50</td><td>643.75 ms</td><td>702.70 ms</td></tr><tr><td>Full medium</td><td>SELECT / full scan</td><td>medium_projection_100k_250c</td><td>scan</td><td>250</td><td>628.63 ms</td><td>710.49 ms</td></tr><tr><td>Full large</td><td>SELECT / full scan</td><td>large_projection_1m_50c</td><td>scan</td><td>50</td><td>628.61 ms</td><td>646.46 ms</td></tr><tr><td>Full medium</td><td>WHERE numeric filter</td><td>medium_projection_100k_250c</td><td>scan -&gt; filter</td><td>250</td><td>538.78 ms</td><td>542.69 ms</td></tr><tr><td>Full large</td><td>filter_string</td><td>large_join_fact_1m</td><td>scan -&gt; filter</td><td>25</td><td>448.77 ms</td><td>459.06 ms</td></tr><tr><td>Full large</td><td>WHERE numeric filter</td><td>large_join_fact_1m</td><td>scan -&gt; filter</td><td>25</td><td>422.60 ms</td><td>455.02 ms</td></tr><tr><td>Full large</td><td>SELECT / full scan</td><td>large_join_fact_1m</td><td>scan</td><td>25</td><td>416.15 ms</td><td>500.39 ms</td></tr><tr><td>Full large</td><td>WHERE numeric filter</td><td>large_scan_1m_25c</td><td>scan -&gt; filter</td><td>25</td><td>392.57 ms</td><td>423.56 ms</td></tr></tbody></table>
+        </div>
+      </section>
+    
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h3>Resource Utilization Status</h3><p>CPU and memory telemetry are not shown as fake charts. The current runner records machine/thread context but not live resource usage.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table"><thead><tr><th>Metric</th><th>Current status</th><th>Next step</th></tr></thead><tbody><tr><td>Logical CPU count</td><td>Recorded in results; current local runs report 12 logical CPUs.</td><td>Keep in all model rows.</td></tr><tr><td>Thread configuration</td><td>Rayon and Tokio env vars are recorded; current values were not pinned.</td><td>Run a repeatability pass with explicit thread settings if needed.</td></tr><tr><td>CPU utilization</td><td>Not collected yet.</td><td>Add a sampler around runner execution before making CPU graphs.</td></tr><tr><td>Memory usage</td><td>Not collected yet.</td><td>Add peak RSS or OS process sampling before making memory graphs.</td></tr></tbody></table>
+        </div>
+      </section>
+    
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h3>MLOps Gates For The Cost Model</h3><p>These checks keep the benchmark work useful when it becomes a planner model.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table"><thead><tr><th>Gate</th><th>Accept</th><th>Block</th></tr></thead><tbody><tr><td>Trend fit</td><td>R2 &gt;= 0.90 with at least four row-scale points.</td><td>R2 below 0.75 or fewer than three points stays exploratory.</td></tr><tr><td>10M residual</td><td>Measured 10M runtime is within 25% of the fitted trend.</td><td>Residual above 25% needs another run or a separate feature.</td></tr><tr><td>Tail risk</td><td>P95 model is tracked beside median model.</td><td>Median-only estimates cannot drive planner guardrails.</td></tr><tr><td>Repeatability</td><td>CV stays below the chosen threshold for the operator family.</td><td>High CV rows need reruns before fitting.</td></tr><tr><td>Backend scope</td><td>Local, MinIO, and S3 are fitted as separate backend terms.</td><td>Do not mix local disk rows with object-store rows without a backend feature.</td></tr></tbody></table>
+        </div>
+      </section>
+    
+      </section>
+
+      <section id="conclusions" class="dashboard-section">
+        <h2>Conclusions And Next Work</h2>
+        <div class="conclusion-grid">
+          <article><span>Fastest stable pattern</span><strong>COUNT / narrow projections</strong><p>Global count stays very small because the engine can answer it efficiently from Parquet metadata and minimal decode work.</p></article>
+          <article><span>Worst scaling pattern</span><strong>ORDER BY</strong><p>Focused 10M full sort reaches 11209.07 ms median and remains the clearest tail-risk operation.</p></article>
+          <article><span>Planner lesson</span><strong>No single row coefficient</strong><p>Input bytes, columns, sort shape, join shape, group cardinality, compression, row groups, and chain effects need separate features.</p></article>
+          <article><span>Storage lesson</span><strong>S3 is next, not assumed</strong><p>This dashboard is local-only. MinIO and S3 runs should add object fetch/write terms after local processing constants are fitted.</p></article>
+        </div>
+        
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h3>Recommended Next Experiments</h3><p>These steps turn this dashboard into planner-ready coefficients.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table"><thead><tr><th>Step</th><th>Action</th><th>Verification</th></tr></thead><tbody><tr><td>1</td><td>Fit local median and P95 models from `dashboard_results_with_supplemental.csv`.</td><td>Predicted-vs-actual table with median absolute percentage error.</td></tr><tr><td>2</td><td>Repeat local runs with explicit thread settings.</td><td>Same benchmark IDs, recorded thread env, lower run-to-run uncertainty.</td></tr><tr><td>3</td><td>Run MinIO backend once implemented.</td><td>Separate local execution from object-store transfer and request costs.</td></tr><tr><td>4</td><td>Run S3 backend after MinIO.</td><td>Validate real object-store behavior and update Odyssey cost terms.</td></tr><tr><td>5</td><td>Map TPC-H fragments to benchmark features.</td><td>Show which query fragments the fitted model supports.</td></tr></tbody></table>
+        </div>
+      </section>
+    
+        <section class="panel wide">
+          <div class="panel-head"><div><h3>Reproducible Commands</h3><p>Copy-paste commands for regenerating the final dashboard data.</p></div></div>
+          
+      <div class="code-wrapper">
+        <pre class="code-block">cd &quot;datafusion-demo&quot; &amp;&amp; python3.11 scripts/combine_benchmark_analysis.py</pre>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <p class="code-label">Regenerate combined dashboard data</p>
+    
+          
+      <div class="code-wrapper">
+        <pre class="code-block">python3.11 &quot;docs/build/build_datafusion_final_dashboard.py&quot;</pre>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <p class="code-label">Rebuild this HTML dashboard</p>
+    
+          
+      <div class="code-wrapper">
+        <pre class="code-block">open &quot;docs/output/html/odyssey-datafusion-final-benchmark-dashboard.html&quot;</pre>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <p class="code-label">Open dashboard</p>
+    
+        </section>
+      </section>
+    </main>
+    
+
+
+  <!-- WYSIWYG Edit Bar (hidden by default) -->
+<div id="ui-edit-bar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:10000;
+  padding:10px 20px;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  flex-direction:column;gap:8px;font-family:system-ui,sans-serif;
+  box-shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);border-bottom:1px solid rgba(0,0,0,0.06);">
+  <!-- Row 1: Status + Actions -->
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      <span style="color:#1A2B3D;font-size:13px;font-weight:600;">Edit Mode</span>
+      <span style="color:#6B7B8D;font-size:12px;">Click any text to edit directly</span>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button onclick="openSourceEditor()" style="padding:5px 12px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#374151;">Source</button>
+      <button onclick="saveEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#34C759;color:#FFFFFF;">Save</button>
+      <button onclick="downloadEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#007AFF;color:#FFFFFF;">Download</button>
+      <button onclick="cancelEdits()" style="padding:5px 12px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#374151;">Cancel</button>
+    </div>
+  </div>
+  <!-- Row 2: Formatting Tools -->
+  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+    <!-- Undo/Redo -->
+    <button onclick="document.execCommand('undo')" title="Undo" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+    </button>
+    <button onclick="document.execCommand('redo')" title="Redo" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Bold / Italic -->
+    <button onclick="document.execCommand('bold')" title="Bold" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-weight:800;font-size:14px;">B</button>
+    <button onclick="document.execCommand('italic')" title="Italic" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-style:italic;font-size:14px;font-family:serif;">I</button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Font Size (use CSS approach for wider range) -->
+    <button onclick="changeFontSize(-2)" title="Decrease font size (selected text)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:11px;font-weight:700;">A-</button>
+    <button onclick="changeFontSize(2)" title="Increase font size (selected text)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:16px;font-weight:700;">A+</button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Text Align -->
+    <button onclick="document.execCommand('justifyLeft')" title="Align left" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h16"/></svg>
+    </button>
+    <button onclick="document.execCommand('justifyCenter')" title="Align center" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M6 12h12M4 18h16"/></svg>
+    </button>
+    <button onclick="document.execCommand('justifyRight')" title="Align right" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M9 12h12M5 18h16"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Text Color -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('text-color-panel')" title="Text color" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;">
+        <span style="font-size:13px;font-weight:700;line-height:1;">A</span>
+        <div style="width:14px;height:3px;background:linear-gradient(90deg,#FF3B30,#007AFF,#34C759);border-radius:1px;"></div>
+      </button>
+      <div id="text-color-panel" style="display:none;position:absolute;top:32px;left:0;background:#FFFFFF;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.15);border:1px solid rgba(0,0,0,0.08);z-index:10001;grid-template-columns:repeat(4,1fr);gap:4px;">
+        <button onclick="applyColor('#1A2B3D')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#1A2B3D;cursor:pointer;"></button>
+        <button onclick="applyColor('#007AFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#007AFF;cursor:pointer;"></button>
+        <button onclick="applyColor('#34C759')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#34C759;cursor:pointer;"></button>
+        <button onclick="applyColor('#FF9500')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#FF9500;cursor:pointer;"></button>
+        <button onclick="applyColor('#FF3B30')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#FF3B30;cursor:pointer;"></button>
+        <button onclick="applyColor('#AF52DE')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#AF52DE;cursor:pointer;"></button>
+        <button onclick="applyColor('#6B7B8D')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#6B7B8D;cursor:pointer;"></button>
+        <button onclick="applyColor('#FFFFFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid #555;background:#FFFFFF;cursor:pointer;"></button>
+      </div>
+    </div>
+    <!-- Background Color -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('bg-color-panel')" title="Background color" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+      </button>
+      <div id="bg-color-panel" style="display:none;position:absolute;top:32px;left:0;background:#FFFFFF;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:10001;grid-template-columns:repeat(4,1fr);gap:4px;">
+        <button onclick="applyBgColor('#E8F4FD')" style="width:24px;height:24px;border-radius:50%;border:2px solid #007AFF;background:#E8F4FD;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#E8FFF5')" style="width:24px;height:24px;border-radius:50%;border:2px solid #34C759;background:#E8FFF5;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#FFF8E1')" style="width:24px;height:24px;border-radius:50%;border:2px solid #FF9500;background:#FFF8E1;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#FFF0F1')" style="width:24px;height:24px;border-radius:50%;border:2px solid #FF3B30;background:#FFF0F1;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#F3EEFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid #AF52DE;background:#F3EEFF;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#F5F6F8')" style="width:24px;height:24px;border-radius:50%;border:2px solid #9CA3AF;background:#F5F6F8;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#FFFFFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid #D1D5DB;background:#FFFFFF;cursor:pointer;"></button>
+        <button onclick="applyBgColor('transparent')" style="width:24px;height:24px;border-radius:50%;border:2px solid #555;background:repeating-conic-gradient(#555 0% 25%,transparent 0% 50%) 50%/8px 8px;cursor:pointer;" title="None"></button>
+      </div>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Font Family -->
+    <select onchange="applyFont(this.value);this.selectedIndex=0;" style="height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.06);color:#CDD6F4;font-size:12px;padding:0 8px;cursor:pointer;outline:none;">
+      <option value="" disabled selected>Font</option>
+      <option value="'Helvetica Neue',Helvetica,Arial,sans-serif">System</option>
+      <option value="'SF Mono',SFMono-Regular,Menlo,monospace">Mono</option>
+      <option value="Georgia,'Times New Roman',serif">Serif</option>
+    </select>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Insert Badge -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('badge-panel')" title="Insert badge" style="height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;padding:0 8px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Badge
+      </button>
+      <div id="badge-panel" style="display:none;position:absolute;top:32px;left:0;background:#FFFFFF;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:10001;flex-direction:column;gap:4px;min-width:120px;">
+        <button onclick="insertBadge('NEW','#34C759')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#34C759;color:#FFF;font-size:11px;font-weight:700;">NEW</button>
+        <button onclick="insertBadge('WIP','#1A2B3D')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#1A2B3D;color:#FFF;font-size:11px;font-weight:700;">WIP</button>
+        <button onclick="insertBadge('DONE','#007AFF')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#007AFF;color:#FFF;font-size:11px;font-weight:700;">DONE</button>
+        <button onclick="insertBadge('CRITICAL','#FF3B30')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#FF3B30;color:#FFF;font-size:11px;font-weight:700;">CRITICAL</button>
+        <button onclick="insertBadge('REVIEW','#AF52DE')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#AF52DE;color:#FFF;font-size:11px;font-weight:700;">REVIEW</button>
+      </div>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Duplicate / Delete -->
+    <button onclick="duplicateBlock()" title="Duplicate block" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+    <button onclick="deleteBlock()" title="Delete block" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.06);cursor:pointer;color:#FF6B6B;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Border/Radius -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('border-panel')" title="Border &amp; radius" style="height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;padding:0 8px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Border
+      </button>
+      <div id="border-panel" style="display:none;position:absolute;top:32px;right:0;background:#FFFFFF;border-radius:8px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:10001;flex-direction:column;gap:8px;min-width:180px;">
+        <label style="color:#CDD6F4;font-size:11px;display:flex;align-items:center;gap:8px;">Border <input type="range" min="0" max="4" value="0" oninput="adjustBorder('width',this.value);this.nextElementSibling.textContent=this.value+'px'" style="flex:1;accent-color:#89B4FA;"><span style="color:#6C7086;font-size:11px;min-width:24px;">0px</span></label>
+        <label style="color:#CDD6F4;font-size:11px;display:flex;align-items:center;gap:8px;">Radius <input type="range" min="0" max="20" value="0" oninput="adjustBorder('radius',this.value);this.nextElementSibling.textContent=this.value+'px'" style="flex:1;accent-color:#89B4FA;"><span style="color:#6C7086;font-size:11px;min-width:24px;">0px</span></label>
+        <div style="display:flex;gap:4px;margin-top:4px;">
+          <button onclick="adjustBorder('color','#1A2B3D')" style="width:20px;height:20px;border-radius:50%;border:none;background:#1A2B3D;cursor:pointer;"></button>
+          <button onclick="adjustBorder('color','#007AFF')" style="width:20px;height:20px;border-radius:50%;border:none;background:#007AFF;cursor:pointer;"></button>
+          <button onclick="adjustBorder('color','#D1D5DB')" style="width:20px;height:20px;border-radius:50%;border:none;background:#D1D5DB;cursor:pointer;"></button>
+          <button onclick="adjustBorder('color','#FF3B30')" style="width:20px;height:20px;border-radius:50%;border:none;background:#FF3B30;cursor:pointer;"></button>
+        </div>
+      </div>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Underline / Strikethrough -->
+    <button onclick="document.execCommand('underline')" title="Underline (Ctrl+U)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:14px;text-decoration:underline;font-weight:600;">U</button>
+    <button onclick="document.execCommand('strikethrough')" title="Strikethrough" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:14px;text-decoration:line-through;font-weight:600;">S</button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Heading Level -->
+    <select onchange="applyHeading(this.value);this.selectedIndex=0;" title="Heading level" style="height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.06);color:#CDD6F4;font-size:12px;padding:0 8px;cursor:pointer;outline:none;">
+      <option value="" disabled selected>H</option>
+      <option value="p">Paragraph</option>
+      <option value="h1">H1</option>
+      <option value="h2">H2</option>
+      <option value="h3">H3</option>
+      <option value="h4">H4</option>
+    </select>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Insert Link -->
+    <button onclick="insertLink()" title="Insert link (Ctrl+K)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    </button>
+    <!-- Lists -->
+    <button onclick="document.execCommand('insertUnorderedList')" title="Bullet list" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/></svg>
+    </button>
+    <button onclick="document.execCommand('insertOrderedList')" title="Numbered list" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/><text x="2" y="8" font-size="7" fill="currentColor" stroke="none" font-weight="700">1</text><text x="2" y="14" font-size="7" fill="currentColor" stroke="none" font-weight="700">2</text><text x="2" y="20" font-size="7" fill="currentColor" stroke="none" font-weight="700">3</text></svg>
+    </button>
+    <!-- Divider -->
+    <button onclick="document.execCommand('insertHTML',false,'<hr style=&quot;border:none;border-top:2px solid #E5E7EB;margin:16px 0;&quot;>')" title="Insert divider" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12h18"/></svg>
+    </button>
+    <!-- Text Transform -->
+    <button onclick="cycleTextTransform()" title="Text transform (UPPER / lower / Capitalize)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:12px;font-weight:700;">Aa</button>
+  </div>
+</div>
+<div id="ui-editor-modal" style="display:none;position:fixed;inset:0;z-index:10001;
+  background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  font-family:system-ui,sans-serif;">
+  <div style="position:absolute;inset:16px;background:#1E1E2E;border-radius:12px;
+    display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,0.4);">
+    <div style="display:flex;align-items:center;justify-content:space-between;
+      padding:12px 16px;background:#181825;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <div style="display:flex;gap:2px;">
+        <button onclick="switchEditorTab('content')" id="tab-content"
+          style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;
+          cursor:pointer;background:rgba(255,255,255,0.1);color:#CDD6F4;">Content</button>
+        <button onclick="switchEditorTab('styles')" id="tab-styles"
+          style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;
+          cursor:pointer;background:transparent;color:#6C7086;">Styles</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="saveSource()" style="padding:6px 14px;border-radius:6px;border:none;
+          font-size:13px;font-weight:600;cursor:pointer;background:#A6E3A1;color:#1E1E2E;">Apply</button>
+        <button onclick="closeSourceEditor()" style="padding:6px 14px;border-radius:6px;border:none;
+          font-size:13px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.06);
+          color:#CDD6F4;">Back</button>
+      </div>
+    </div>
+    <div style="flex:1;position:relative;overflow:hidden;">
+      <textarea id="editor-area" spellcheck="false" style="width:100%;height:100%;
+        resize:none;border:none;outline:none;padding:16px 16px 16px 56px;
+        font-family:'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;
+        line-height:1.6;background:#1E1E2E;color:#CDD6F4;tab-size:2;
+        white-space:pre;overflow:auto;box-sizing:border-box;"></textarea>
+      <div id="editor-lines" style="position:absolute;top:0;left:0;width:44px;height:100%;
+        padding:16px 8px 16px 0;text-align:right;font-family:'SF Mono',SFMono-Regular,Menlo,
+        Consolas,monospace;font-size:13px;line-height:1.6;color:#45475A;
+        pointer-events:none;overflow:hidden;background:#181825;
+        border-right:1px solid rgba(255,255,255,0.05);user-select:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Toolbar -->
+<div id="ui-toolbar" style="position:fixed;bottom:16px;right:16px;z-index:9999;
+  display:flex;align-items:center;gap:2px;background:rgba(0,0,0,0.06);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:4px 6px;
+  border-radius:100px;font-family:system-ui,sans-serif;user-select:none;
+  cursor:grab;touch-action:none;transition:bottom 0.3s cubic-bezier(0.25,0.46,0.45,0.94),
+  top 0.3s cubic-bezier(0.25,0.46,0.45,0.94),left 0.3s cubic-bezier(0.25,0.46,0.45,0.94),
+  right 0.3s cubic-bezier(0.25,0.46,0.45,0.94);">
+  <button onclick="adjSize(-0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;" title="Smaller text">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
+  </button>
+  <span id="size-label" style="font-size:11px;font-weight:600;min-width:32px;text-align:center;opacity:0.5;pointer-events:none;">100%</span>
+  <button onclick="adjSize(0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;" title="Larger text">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <div style="width:1px;height:16px;background:currentColor;opacity:0.15;margin:0 2px;"></div>
+  <button onclick="openEditor()" id="edit-btn" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;" title="Edit page (Ctrl+E)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  </button>
+  <div style="width:1px;height:16px;background:currentColor;opacity:0.15;margin:0 2px;"></div>
+  <div style="padding:0 4px;cursor:grab;opacity:0.3;display:flex;align-items:center;" title="Drag to reposition">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="6" cy="22" r="2"/><circle cx="14" cy="22" r="2"/></svg>
+  </div>
+</div>
+
+<script>
+// --- Font scale ---
+let fs = parseFloat(localStorage.getItem('ui-font-scale') || '1');
+document.documentElement.style.setProperty('--font-scale', fs);
+document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+
+function adjSize(d) {
+  fs = Math.max(0.5, Math.min(2.5, +(fs + d).toFixed(1)));
+  document.documentElement.style.setProperty('--font-scale', fs);
+  document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+  localStorage.setItem('ui-font-scale', fs);
+}
+
+// --- Draggable + corner snap ---
+(function() {
+  const el = document.getElementById('ui-toolbar');
+  let dragging = false, startX, startY, elX, elY;
+  const M = 16;
+  const saved = JSON.parse(localStorage.getItem('ui-toolbar-pos') || 'null');
+  if (saved) applyPos(saved);
+  function applyPos(p) {
+    el.style.transition = 'none';
+    el.style.top = p.top != null ? p.top + 'px' : 'auto';
+    el.style.bottom = p.bottom != null ? p.bottom + 'px' : 'auto';
+    el.style.left = p.left != null ? p.left + 'px' : 'auto';
+    el.style.right = p.right != null ? p.right + 'px' : 'auto';
+    void el.offsetHeight;
+    el.style.transition = '';
+  }
+  function snapToCorner() {
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const pos = {};
+    if (cy < innerHeight / 2) { pos.top = M; pos.bottom = null; } else { pos.bottom = M; pos.top = null; }
+    if (cx < innerWidth / 2) { pos.left = M; pos.right = null; } else { pos.right = M; pos.left = null; }
+    el.style.transition = 'all 0.3s cubic-bezier(0.25,0.46,0.45,0.94)';
+    applyPos(pos);
+    localStorage.setItem('ui-toolbar-pos', JSON.stringify(pos));
+  }
+  el.addEventListener('pointerdown', function(e) {
+    if (e.target.tagName === 'BUTTON') return;
+    dragging = true; el.style.cursor = 'grabbing'; el.style.transition = 'none';
+    const r = el.getBoundingClientRect();
+    startX = e.clientX; startY = e.clientY; elX = r.left; elY = r.top;
+    el.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointermove', function(e) {
+    if (!dragging) return;
+    el.style.top = (elY + e.clientY - startY) + 'px'; el.style.bottom = 'auto';
+    el.style.left = (elX + e.clientX - startX) + 'px'; el.style.right = 'auto';
+  });
+  window.addEventListener('pointerup', function() { if (!dragging) return; dragging = false; el.style.cursor = 'grab'; snapToCorner(); });
+})();
+
+// --- WYSIWYG Editor (primary) ---
+let isEditing = false, editSnapshot = '', lastFocusedBlock = null;
+
+function openEditor() {
+  if (isEditing) { cancelEdits(); return; }
+  isEditing = true;
+  const content = document.getElementById('ui-content');
+  editSnapshot = content.innerHTML;
+  content.contentEditable = 'true';
+  content.style.outline = '2px dashed rgba(166,227,161,0.3)';
+  content.style.outlineOffset = '-2px';
+  document.getElementById('ui-edit-bar').style.display = 'flex';
+  document.getElementById('edit-btn').style.background = 'rgba(166,227,161,0.2)';
+  content.addEventListener('click', trackFocusedBlock);
+  // Fix for Keynote: ensure active slide accepts pointer events
+  content.querySelectorAll('.slide').forEach(s => { s.style.pointerEvents = 'all'; });
+}
+
+function trackFocusedBlock(e) {
+  lastFocusedBlock = e.target.closest('div,section,article,li,tr,p,h1,h2,h3,h4,h5,h6');
+}
+
+function saveEdits() {
+  const content = document.getElementById('ui-content');
+  content.contentEditable = 'false';
+  content.style.outline = ''; content.style.outlineOffset = '';
+  content.removeEventListener('click', trackFocusedBlock);
+  document.getElementById('ui-edit-bar').style.display = 'none';
+  document.getElementById('edit-btn').style.background = 'transparent';
+  editSnapshot = ''; isEditing = false;
+}
+
+function cancelEdits() {
+  const content = document.getElementById('ui-content');
+  content.innerHTML = editSnapshot;
+  content.contentEditable = 'false';
+  content.style.outline = ''; content.style.outlineOffset = '';
+  content.removeEventListener('click', trackFocusedBlock);
+  document.getElementById('ui-edit-bar').style.display = 'none';
+  document.getElementById('edit-btn').style.background = 'transparent';
+  isEditing = false;
+}
+
+function downloadEdits() {
+  const content = document.getElementById('ui-content');
+  const styleEl = document.querySelector('head style');
+  const html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' + document.title + '</title>\n<style>\n' + (styleEl ? styleEl.textContent : '') + '\n</style>\n</head>\n<body>\n' + content.innerHTML + '\n</body>\n</html>';
+  const blob = new Blob([html], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = (document.title || 'page').replace(/[^a-z0-9-]/gi, '-').toLowerCase() + '.html';
+  a.click(); URL.revokeObjectURL(url);
+}
+
+// --- Formatting helpers ---
+function togglePanel(id) {
+  const panel = document.getElementById(id);
+  const visible = panel.style.display !== 'none';
+  document.querySelectorAll('[id$="-panel"]').forEach(p => p.style.display = 'none');
+  if (!visible) panel.style.display = (id === 'badge-panel' || id === 'border-panel') ? 'flex' : 'grid';
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('[id$="-panel"]') && !e.target.closest('[onclick*="togglePanel"]'))
+    document.querySelectorAll('[id$="-panel"]').forEach(p => p.style.display = 'none');
+});
+
+function applyColor(hex) { document.execCommand('foreColor', false, hex); togglePanel('text-color-panel'); }
+function applyBgColor(hex) { document.execCommand('hiliteColor', false, hex); togglePanel('bg-color-panel'); }
+function applyFont(family) { document.execCommand('fontName', false, family); }
+function applyHeading(tag) { document.execCommand('formatBlock', false, '<' + tag + '>'); }
+
+function insertLink() {
+  const url = prompt('Enter URL:');
+  if (url) document.execCommand('createLink', false, url);
+}
+
+function cycleTextTransform() {
+  const sel = window.getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) return;
+  const text = sel.toString();
+  let transformed;
+  if (text === text.toLowerCase()) transformed = text.toUpperCase();
+  else if (text === text.toUpperCase()) transformed = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+  else transformed = text.toLowerCase();
+  document.execCommand('insertText', false, transformed);
+}
+
+function changeFontSize(delta) {
+  const sel = window.getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) return;
+  try {
+    const range = sel.getRangeAt(0);
+    const span = document.createElement('span');
+    const parent = sel.anchorNode.parentElement;
+    const current = parseFloat(getComputedStyle(parent).fontSize) || 16;
+    span.style.fontSize = Math.max(8, Math.min(120, current + delta)) + 'px';
+    range.surroundContents(span);
+  } catch(e) {
+    // Fallback for cross-element selections: use execCommand fontSize
+    const size = delta > 0 ? '5' : '2';
+    document.execCommand('fontSize', false, size);
+  }
+}
+
+function insertBadge(text, color) {
+  const html = '<span style="display:inline-block;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding:2px 8px;border-radius:100px;background:' + color + ';color:#FFFFFF;">' + text + '</span>&nbsp;';
+  document.execCommand('insertHTML', false, html);
+  togglePanel('badge-panel');
+}
+
+function duplicateBlock() {
+  const block = lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+  if (block && block.closest('#ui-content')) {
+    const clone = block.cloneNode(true);
+    block.parentNode.insertBefore(clone, block.nextSibling);
+  }
+}
+
+let deletedBlock = null;
+function deleteBlock() {
+  const block = lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+  if (block && block.closest('#ui-content') && block !== document.getElementById('ui-content')) {
+    deletedBlock = { el: block.cloneNode(true), parent: block.parentNode, next: block.nextSibling };
+    block.remove();
+  }
+}
+
+let borderTarget = null;
+document.getElementById('ui-content')?.addEventListener('click', function(e) {
+  if (isEditing) borderTarget = e.target.closest('div,section,article,span,p,h1,h2,h3,h4,h5,h6,table,li');
+});
+function adjustBorder(prop, value) {
+  const el = borderTarget || lastFocusedBlock;
+  if (!el) return;
+  if (prop === 'width') el.style.border = value + 'px solid ' + (el.style.borderColor || '#D1D5DB');
+  if (prop === 'radius') el.style.borderRadius = value + 'px';
+  if (prop === 'color') el.style.borderColor = value;
+}
+
+// --- Source Editor (secondary) ---
+let editorTab = 'content', editorContentCache = '', editorStylesCache = '';
+
+function openSourceEditor() {
+  const content = document.getElementById('ui-content');
+  const styleEl = document.querySelector('head style');
+  editorContentCache = content.innerHTML;
+  editorStylesCache = styleEl ? styleEl.textContent : '';
+  editorTab = 'content';
+  document.getElementById('editor-area').value = editorContentCache;
+  updateEditorTabs(); updateLineNumbers();
+  document.getElementById('ui-editor-modal').style.display = 'block';
+}
+function closeSourceEditor() { document.getElementById('ui-editor-modal').style.display = 'none'; }
+function switchEditorTab(tab) {
+  const area = document.getElementById('editor-area');
+  if (editorTab === 'content') editorContentCache = area.value; else editorStylesCache = area.value;
+  editorTab = tab; area.value = tab === 'content' ? editorContentCache : editorStylesCache;
+  updateEditorTabs(); updateLineNumbers();
+}
+function updateEditorTabs() {
+  document.getElementById('tab-content').style.background = editorTab === 'content' ? 'rgba(255,255,255,0.1)' : 'transparent';
+  document.getElementById('tab-content').style.color = editorTab === 'content' ? '#CDD6F4' : '#6C7086';
+  document.getElementById('tab-styles').style.background = editorTab === 'styles' ? 'rgba(255,255,255,0.1)' : 'transparent';
+  document.getElementById('tab-styles').style.color = editorTab === 'styles' ? '#CDD6F4' : '#6C7086';
+}
+function updateLineNumbers() {
+  const area = document.getElementById('editor-area');
+  document.getElementById('editor-lines').innerHTML = Array.from({length: area.value.split('\n').length}, (_, i) => i + 1).join('<br>');
+}
+function saveSource() {
+  const area = document.getElementById('editor-area');
+  if (editorTab === 'content') editorContentCache = area.value; else editorStylesCache = area.value;
+  document.getElementById('ui-content').innerHTML = editorContentCache;
+  const styleEl = document.querySelector('head style');
+  if (styleEl) styleEl.textContent = editorStylesCache;
+  closeSourceEditor();
+}
+document.getElementById('editor-area').addEventListener('keydown', function(e) {
+  if (e.key === 'Tab') { e.preventDefault(); const s = this.selectionStart; this.value = this.value.substring(0, s) + '  ' + this.value.substring(this.selectionEnd); this.selectionStart = this.selectionEnd = s + 2; updateLineNumbers(); }
+});
+document.getElementById('editor-area').addEventListener('input', updateLineNumbers);
+document.getElementById('editor-area').addEventListener('scroll', function() { document.getElementById('editor-lines').scrollTop = this.scrollTop; });
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'e') { e.preventDefault(); openEditor(); }
+      if (e.key === 'Escape') {
+        if (typeof isEditing !== 'undefined' && isEditing) { cancelEdits(); return; }
+        const modal = document.getElementById('ui-editor-modal');
+        if (modal && modal.style.display !== 'none') { closeSourceEditor(); return; }
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === '0') { e.preventDefault(); fs = 1; adjSize(0); }
+    });
+
+</script>
+
+  <script>
+    function copyCode(btn) {
+      const code = btn.previousElementSibling.textContent;
+      navigator.clipboard.writeText(code);
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:-2px"><polyline points="20 6 9 17 4 12"/></svg> Copied';
+      setTimeout(() => btn.innerHTML = orig, 2000);
+    }
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const group = tab.closest('.tab-group');
+        group.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        group.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        group.querySelector('#' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    const sections = document.querySelectorAll('h2[id], h3[id]');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          sidebarLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+          document.querySelectorAll('.right-rail-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progress').style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+    });
+
+    document.getElementById('search').addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('#article section').forEach(sec => {
+        sec.style.display = !q || sec.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); document.getElementById('search').focus(); }
+    });
+
+    const h2s = document.querySelectorAll('.docs-content h2[id], .docs-content h3[id]');
+    const rail = document.getElementById('right-rail-links');
+    h2s.forEach(h => {
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.className = 'right-rail-link' + (h.tagName === 'H3' ? ' nested' : '');
+      a.textContent = h.textContent;
+      a.style.paddingLeft = h.tagName === 'H3' ? '24px' : '12px';
+      rail.appendChild(a);
+    });
+  </script>
+<script>
+    // Mobile-friendly floating tooltip for terms
+    (function() {
+      let floatTip = document.getElementById('term-float-tip');
+      if (!floatTip) {
+        floatTip = document.createElement('div');
+        floatTip.id = 'term-float-tip';
+        document.body.appendChild(floatTip);
+      }
+      document.querySelectorAll('.term').forEach(el => {
+        const show = () => {
+          const tip = el.querySelector('.term-tip');
+          if (!tip) return;
+          floatTip.innerHTML = tip.innerHTML;
+          floatTip.style.display = 'block';
+          const r = el.getBoundingClientRect();
+          let left = r.left + r.width/2 - 160;
+          left = Math.max(8, Math.min(left, window.innerWidth - 328));
+          floatTip.style.left = left + 'px';
+          floatTip.style.top = Math.max(8, r.top - floatTip.offsetHeight - 12) + 'px';
+        };
+        const hide = () => { floatTip.style.display = 'none'; };
+        el.addEventListener('mouseenter', show);
+        el.addEventListener('focus', show);
+        el.addEventListener('mouseleave', hide);
+        el.addEventListener('blur', hide);
+        el.addEventListener('touchstart', (e) => { e.preventDefault(); show(); }, {passive:false});
+      });
+      document.addEventListener('touchstart', (e) => {
+        if (!e.target.closest('.term')) floatTip.style.display = 'none';
+      });
+    })();
+</script>
+
+<script>
+document.querySelectorAll('.section-tabs button').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.section-tabs button').forEach(item => item.classList.remove('active'));
+    document.querySelectorAll('.dashboard-section').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.target).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+if (typeof copyCode !== 'function') {
+  function copyCode(btn) {
+    const code = btn.previousElementSibling.textContent;
+    navigator.clipboard.writeText(code);
+    const original = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = original, 1600);
+  }
+}
+</script>
+</body>
+</html>

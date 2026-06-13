@@ -1,0 +1,150 @@
+{
+  "accuracy": {
+    "test": {
+      "mae_ms": 118.26003,
+      "mape_pct": 75.903277,
+      "p95_abs_error_ms": 202.720993,
+      "r2_log": 0.814432,
+      "rmse_ms": 824.827726
+    },
+    "train": {
+      "mae_ms": 73.361948,
+      "mape_pct": 126.751091,
+      "p95_abs_error_ms": 215.128484,
+      "r2_log": 0.770532,
+      "rmse_ms": 278.437736
+    }
+  },
+  "aggregation_cost": -0.222365558014,
+  "alpha": 1.0,
+  "column_cost": 0.308201995482,
+  "compression_costs": {
+    "none": 0.0,
+    "snappy": 0.820761313444,
+    "zstd": 0.449762735211
+  },
+  "dataset_shape_costs": {
+    "groupby_skew": 0.0,
+    "join_fact": 0.198425852127,
+    "mixed": 0.059424913926,
+    "numeric_narrow": -0.18842727091,
+    "numeric_wide": 0.255228002544,
+    "sort_ordered": 0.659267939407,
+    "sort_random": 0.556056403418,
+    "string_heavy": 0.141432070246
+  },
+  "feature_transforms": {
+    "log1p": [
+      "column_count",
+      "parquet_size_bytes",
+      "plan_node_count",
+      "row_count",
+      "row_group_count"
+    ],
+    "one_hot_categorical_features": [
+      "compression_type",
+      "dataset_shape"
+    ],
+    "standardized_numeric_features": [
+      "row_count",
+      "parquet_size_bytes",
+      "column_count",
+      "row_group_count",
+      "filter_count",
+      "aggregation_count",
+      "sort_count",
+      "join_count",
+      "operator_depth",
+      "plan_node_count"
+    ]
+  },
+  "filter_cost": 1.044325735783,
+  "intercept": -2.877559570687,
+  "join_cost": 0.849417014698,
+  "model_type": "ridge_regression",
+  "model_version": "planner_coefficients_v1",
+  "numeric_standardization": {
+    "aggregation_count": {
+      "mean": 0.442253521127,
+      "stddev": 0.496654149462
+    },
+    "column_count": {
+      "mean": 2.918108259665,
+      "stddev": 0.511296834701
+    },
+    "filter_count": {
+      "mean": 0.384507042254,
+      "stddev": 0.48647854702
+    },
+    "join_count": {
+      "mean": 0.071830985915,
+      "stddev": 0.258207853052
+    },
+    "operator_depth": {
+      "mean": 2.640845070423,
+      "stddev": 1.06507653164
+    },
+    "parquet_size_bytes": {
+      "mean": 14.672542038838,
+      "stddev": 2.629550036781
+    },
+    "plan_node_count": {
+      "mean": 1.730086510714,
+      "stddev": 0.626417967496
+    },
+    "row_count": {
+      "mean": 10.58885206647,
+      "stddev": 2.463071312194
+    },
+    "row_group_count": {
+      "mean": 1.755358409801,
+      "stddev": 0.80490022686
+    },
+    "sort_count": {
+      "mean": 0.269014084507,
+      "stddev": 0.443447298835
+    }
+  },
+  "operator_depth_cost": -0.617483426189,
+  "parquet_size_cost": -0.037601741106,
+  "plan_node_cost": 0.239868003392,
+  "prediction_inverse": "median_runtime_ms = expm1(predicted_log_runtime)",
+  "row_cost": 0.467957413273,
+  "row_group_cost": 0.240863137846,
+  "runtime_multipliers": {
+    "aggregation_per_operator": 0.800623,
+    "column_count_per_10x": 2.033303,
+    "filter_per_operator": 2.841482,
+    "join_per_operator": 2.338283,
+    "parquet_size_per_10x": 0.917061,
+    "row_count_per_10x": 2.937362,
+    "sort_per_operator": 2.101881
+  },
+  "sort_cost": 0.742832790301,
+  "source_rows": 888,
+  "standardized_coefficients": {
+    "aggregation_count": -0.110438777085,
+    "column_count": 0.157582704739,
+    "compression_type=snappy": 0.820761313444,
+    "compression_type=zstd": 0.449762735211,
+    "dataset_shape=join_fact": 0.198425852127,
+    "dataset_shape=mixed": 0.059424913926,
+    "dataset_shape=numeric_narrow": -0.18842727091,
+    "dataset_shape=numeric_wide": 0.255228002544,
+    "dataset_shape=sort_ordered": 0.659267939407,
+    "dataset_shape=sort_random": 0.556056403418,
+    "dataset_shape=string_heavy": 0.141432070246,
+    "filter_count": 0.508042066559,
+    "intercept": 2.196396976396,
+    "join_count": 0.219326143711,
+    "operator_depth": -0.657667105911,
+    "parquet_size_bytes": -0.098875659708,
+    "plan_node_count": 0.150257627152,
+    "row_count": 1.15261247996,
+    "row_group_count": 0.193870794294,
+    "sort_count": 0.329407194345
+  },
+  "target": "log1p(median_runtime_ms)",
+  "test_rows": 178,
+  "training_rows": 710
+}

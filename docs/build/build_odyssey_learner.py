@@ -7,7 +7,7 @@ from odyssey_diagrams import all_diagram_css
 
 ROOT = Path(__file__).parent
 DOCS = ROOT.parent
-OUT = DOCS / "output" / "ui-docs-odyssey-learner.html"
+OUT = DOCS / "output" / "html" / "ui-docs-odyssey-learner.html"
 SKILL = Path.home() / ".claude/skills/ui/SKILL.md"
 
 EXTRA_CSS = """
@@ -146,9 +146,19 @@ def read_template() -> str:
         if a != -1 and b != -1:
             head = text[:a + len('<article class="docs-content" id="article">')]
             tail = text[b:]
-            # Fix title encoding
-            head = head.replace('Odyssey Learner ', 'Odyssey Learner -')
-            head = head.replace('topics', 'topics...')
+            head = re.sub(
+                r'<title>.*?</title>',
+                '<title>Odyssey Learner - Serverless Query Processing Explained</title>',
+                head,
+                count=1,
+                flags=re.DOTALL,
+            )
+            head = re.sub(
+                r'placeholder="[^"]*"',
+                'placeholder="Search topics... (press /)"',
+                head,
+                count=1,
+            )
             if EXTRA_CSS.strip() not in head:
                 head = head.replace('</style>', EXTRA_CSS + all_diagram_css() + '\n  </style>')
             if '#datafusion-prep' not in head:
@@ -199,6 +209,7 @@ def main():
     if 'id="ui-toolbar"' not in result:
         result = result.replace('</body>', infra + '\n</body>')
 
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(result, encoding='utf-8')
     print(f'Wrote {OUT} ({len(result)} bytes)')
 
