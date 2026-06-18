@@ -1,5 +1,5 @@
 # Codebase Knowledge Graph
-> Last updated: 2026-06-14 | Entries: 49 | Modules: 8
+> Last updated: 2026-06-18 | Entries: 49 | Modules: 8
 
 Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2). Combines an interactive HTML learner, Python build pipeline, paper PDF/text, a Rust DataFusion demo, and project docs. User (Harsh) may contribute to the research project with Professor Boris Grot.
 
@@ -51,7 +51,8 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 | docs/build/evaluate_cost_model_predictions.py | docs/output/reports/cost_model_predictions.csv | predicts every benchmark row from saved planner coefficients |
 | docs/build/evaluate_cost_model_predictions.py | docs/output/reports/prediction_accuracy_report.md | reports MAE/RMSE/R2 and largest prediction misses |
 | docs/build/evaluate_cost_model_predictions.py | docs/output/reports/prediction_scatter_*.svg | writes predicted-vs-actual scatter plots |
-| docs/build/build_dashboard_v2.py | docs/output/html/dashboard_v2.html | creates focused six-panel planner dashboard |
+| docs/build/build_dashboard_v2.py | docs/output/html/dashboard_v2.html | creates dashboard v2 baseline; current HTML has direct final-report edits |
+| docs/output/html/dashboard_v2.html | docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf | printed with Chrome headless for final shareable PDF |
 | HANDOFF.md | all modules | session continuation; open questions and gotchas |
 | .cursor/rules/commit-messages.mdc | git commits | agent rule: no "cloud" or "cursor" in messages |
 
@@ -67,7 +68,7 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 
 **DataFusion cost-model direction:** transcript note → benchmark local DataFusion operators over Parquet/Arrow → fit T0/T1/T2/T3 constants → plug calibrated model into Odyssey planner.
 
-**Local benchmark pipeline:** `datasets_manifest.yaml` → `generate_benchmark_data.py` → generated Parquet → `benchmark_queries.json` → `benchmark_runner.rs` → per-run outputs → `analyze_benchmark_results.py` → `combine_benchmark_analysis.py` → final report + canvas.
+**Local benchmark pipeline:** `datasets_manifest.yaml` → `generate_benchmark_data.py` → generated Parquet → `benchmark_queries.json` → `benchmark_runner.rs` → per-run outputs → `analyze_benchmark_results.py` → `combine_benchmark_analysis.py` → final report + review artifact.
 
 **Local cost-model pipeline:** benchmark `results.csv` + explain plans → `build_cost_model_training_dataset.py` → `cost_model_training_dataset.csv` → `analyze_cost_model_feature_importance.py` + `fit_cost_model_v1.py` → coefficients/reports → `evaluate_cost_model_predictions.py` → prediction diagnostics → `build_dashboard_v2.py`.
 
@@ -359,14 +360,14 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 **Indexed:** 2026-06-13
 
 ### docs/output/html/dashboard_v2.html
-**Language:** other (HTML/CSS/JS)  
-**Purpose:** Focused dashboard for the first planner model review.  
-**Key Elements:** Runtime vs Rows, Runtime vs Input Size, Feature Importance Ranking, Predicted vs Actual Runtime, Top 10 Slowest Queries, Odyssey Planner Recommendations  
-**Dependencies:** imports from: build_dashboard_v2.py outputs and UI toolbar infra | used by: team/professor discussion of cost-model readiness  
-**Core Logic:** Compact dark dashboard with inline SVG charts and tables. Contains only the six requested sections and ends with “Recommended planner coefficients and next steps.”  
-**Patterns:** static dashboard, inline SVG  
+**Language:** html/css  
+**Purpose:** Final direct-edited HTML source for the Odyssey DataFusion benchmark review PDF.  
+**Key Elements:** local benchmark summary, glossary/context, methodology, coverage, runtime scaling, operator evidence, driver analysis, cost breakdown, predictions, appendix tables, print CSS  
+**Dependencies:** imports from: build_dashboard_v2.py baseline and combined benchmark outputs | used by: `docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf`  
+**Core Logic:** Static report with inline SVG charts and tables. The final version was humanized directly in HTML, stripped of web/editor/source artifacts, and given print CSS that avoids forced page jumps while keeping appendix tables visible. Treat this file as the current source of truth unless edits are back-ported into the builder.  
+**Patterns:** static report, inline SVG, print stylesheet  
 **Importance:** HIGH  
-**Indexed:** 2026-06-14
+**Indexed:** 2026-06-18
 
 ### docs/output/reports/cost_model_training_dataset.csv
 **Language:** csv  
