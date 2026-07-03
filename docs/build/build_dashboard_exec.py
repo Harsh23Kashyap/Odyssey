@@ -46,32 +46,164 @@ REMOVE_TABLE_HEADERS = {
 
 DOCUMENT_INTRO = ""
 
-REPORT_CONCLUSION = """
-<div class="report-conclusion">
-  <p>112× sort growth · 14.3× under-predicted → split operator coefs, sort guardrail, shape flags, local codec recal.</p>
-</div>
+REPORT_CONCLUSION = ""
+
+EXECUTIVE_SUMMARY_PAGE = """
+<section id="executive-summary" class="paper-section exec-summary-page">
+  <div class="exec-summary">
+    <header class="exec-summary-header">
+      <p class="exec-summary-eyebrow">Odyssey DataFusion · local benchmark review</p>
+      <h2>Executive summary</h2>
+      <p class="exec-summary-deck">Synthesizing the preceding sections for <strong>local, single-node DataFusion</strong> on the 704-pair synthetic Parquet pack: planner fit, runtime drivers, and coefficient changes to test before trusting 10M-row templates—not claims about production clusters or unseen SQL.</p>
+    </header>
+    <div class="exec-summary-grid">
+      <article class="exec-summary-block">
+        <h3>What was evaluated</h3>
+        <p><strong>Odyssey</strong> is the Edinburgh serverless-SQL research planner; execution uses <strong>local Apache DataFusion</strong> on <strong>synthetic Parquet</strong> from the <code>datafusion-demo</code> benchmark matrix. We timed <strong>704 query×dataset executions</strong> in four campaigns (all-small 274, selected-medium 90, full-medium 210, full-large 130). The cost model CSV has <strong>888 rows</strong>—those 704 plus 184 smoke/supplemental runs—one per run_id×benchmark_id×dataset_name in <code>cost_model_training_dataset.csv</code>. Ridge regression on log1p(runtime) with an <strong>80/20 deterministic hash split</strong> (710 train / 178 test) produces coefficients in <code>planner_coefficients_v1.json</code>; charts audit test-split error, not a separate benchmark campaign.</p>
+      </article>
+      <article class="exec-summary-block">
+        <h3>What was learned</h3>
+        <p>On the <strong>178-row held-out</strong> test split, medians repeat and most predictions land within <strong>10&nbsp;ms</strong>. The ridge model's <strong>variance explained</strong> is <strong>81.4% (R²)</strong> on held-out rows with <strong>118.3&nbsp;ms MAE</strong>—for this template mix only. Queries are execution-bound here (planning &lt;1&nbsp;ms), but <strong>tail latency</strong> widens at <strong>full-large (10M-row)</strong>: <strong>P95 448.8&nbsp;ms</strong> vs <strong>19.6&nbsp;ms</strong> pack median; <strong>sort_full</strong> small→large growth is <strong>112×</strong> vs <strong>13.28×</strong> pack median step.</p>
+      </article>
+      <article class="exec-summary-block">
+        <h3>Biggest planner weaknesses</h3>
+        <p>In-pack failures concentrate on sort-heavy templates above <strong>1M rows</strong>: a shared scan/sort <strong>coefficient</strong> underestimates sort as it rises <strong>314&nbsp;ms → 11.21&nbsp;s</strong> at <strong>10M</strong>; <strong>sort_full@10M</strong> under-predicts by <strong>14.3×</strong> on its held-out row. The ridge model also shows a wrong-signed aggregation coefficient (−0.22), a global 0.52 log-log slope vs ~0.91 per-template sort slopes, and ~5× under-prediction on <strong>projection_wide</strong>—not demonstrated beyond this matrix or above 10M rows.</p>
+      </article>
+      <article class="exec-summary-block">
+        <h3>Biggest runtime predictors</h3>
+        <p>Among pairs in this pack, <strong>row count and Parquet bytes</strong> correlate strongest (Pearson r&nbsp;0.74–0.81); operator type (sort, scan, filter) beats chain depth (r&nbsp;0.13). Layout effects appear on templates that vary width and row groups: <strong>column width</strong> explains more residual error than row-group count; codec rates (<strong>1.99&nbsp;ms/MiB uncompressed</strong> vs <strong>8.97&nbsp;ms/MiB Snappy</strong>) apply only to codecs represented in the benchmark tables.</p>
+      </article>
+      <article class="exec-summary-block exec-summary-block--wide">
+        <h3>Recommended engineering improvements</h3>
+        <p>Prototype in the planner, then re-benchmark on this pack: split scan/sort coefficients above <strong>1M rows</strong>; raise sort/filter weights and fix aggregation sign on <strong>10M-row</strong> templates; export row count, column width, and codec <strong>catalog statistics</strong> for in-pack Parquet shapes; replace the global growth slope with per-template sort slopes; add a tail multiplier when <strong>P95÷median &gt;2×</strong> on sort/join pairs; gate <strong>sort_full@10M</strong> when under-prediction factor <strong>(predicted÷actual) &gt;14.3×</strong>. Re-validate before distributed or production rollout.</p>
+      </article>
+      <article class="exec-summary-block exec-summary-block--wide">
+        <h3>Expected impact</h3>
+        <p>Should tighten costing for sub-second in-pack templates and reduce the multi-second misses that inflate <strong>RMSE to 7× MAE</strong> on held-out rows—primarily <strong>sort_full</strong> and <strong>filter_numeric@10M</strong> tail latency. Catalog-statistics-aware shape and codec terms should help <strong>projection_wide</strong>-class layouts seen here. No claim that these changes generalize beyond single-node local runs, this Parquet matrix, or scales above <strong>10M rows</strong> without a fresh benchmark pass.</p>
+      </article>
+      <article class="exec-summary-block exec-summary-block--wide">
+        <h3>Continuing this work</h3>
+        <p>Re-run benchmarks in <code>datafusion-demo/</code>, then <code>docs/build/build_cost_model_training_dataset.py</code> → <code>fit_cost_model_v1.py</code> → <code>evaluate_cost_model_predictions.py</code> → <code>build_dashboard_exec.py</code>. Coefficients: <code>docs/output/reports/planner_coefficients_v1.json</code>. Definitions and campaign table: <code>docs/output/reports/datafusion-local-benchmark-final-analysis.md</code>. Templates: <code>datafusion-demo/benchmarks/benchmark_queries.json</code>.</p>
+      </article>
+    </div>
+  </div>
+</section>
 """
 
-HERO_SUBTITLE = "Planner cost model · local benchmarks"
+HERO_SUBTITLE = (
+    "Odyssey (Edinburgh serverless SQL) planner audit on local Apache DataFusion—a columnar "
+    "query engine. Synthetic Parquet templates are timed; ridge regression fits planner weights "
+    "to predict log(runtime) from plan features; error is scored on a held-out 20% split of the "
+    "same CSV rows."
+)
 
 HERO_SCOPE = (
-    "704 pairs · 11.33&nbsp;GiB · 0 fails — sort@10M is the planner risk. "
-    "Coverage → fit → held-out."
+    "<strong>Pack:</strong> 704 timed query×dataset executions in four published scale campaigns "
+    "(all-small, selected-medium, full-medium, full-large) over 11.33&nbsp;GiB on one node, zero runtime failures, "
+    "≤10M rows per dataset. "
+    "<strong>Model:</strong> 888 rows in <code>cost_model_training_dataset.csv</code>—the 704 campaign rows plus "
+    "184 smoke and supplemental runs; one row per run_id×benchmark_id×dataset_name; ridge on log1p(median_runtime_ms), "
+    "80/20 train–test split via stable hash (<code>fit_cost_model_v1.py</code>). "
+    "<strong>Scope:</strong> this matrix only—not distributed execution, remote storage, concurrency, or ad hoc SQL."
 )
+
+GLOSSARY_TERMS: list[tuple[str, str]] = [
+    ("MAE", "Mean Absolute Error"),
+    ("RMSE", "Root Mean Squared Error"),
+    ("Held-out", "Data not used during model training"),
+    ("P95", "95th percentile runtime"),
+    ("Operator depth", "Number of execution operators in a query plan"),
+    ("Catalog statistics", "Metadata about datasets used by the planner"),
+    ("Coefficient", "Weight assigned by the planner cost model"),
+    ("Runtime cliff", "Point where execution time increases disproportionately"),
+    ("Tail latency", "Slowest-running queries beyond normal execution time"),
+    ("Variance explained", "Percentage of runtime behavior captured by the model"),
+]
+
+
+def render_report_glossary() -> str:
+    items = "".join(
+        f"<div class=\"glossary-item\"><dt>{term}</dt><dd>{definition}</dd></div>"
+        for term, definition in GLOSSARY_TERMS
+    )
+    return (
+        '<div class="report-glossary">'
+        '<p class="glossary-heading">Terms</p>'
+        f'<dl class="glossary-list">{items}</dl>'
+        "</div>"
+    )
 
 # One-line purpose under each section h2 (also stored per group).
 SECTION_PURPOSES: dict[str, str] = {
-    "coverage": "Query-shape mix in the 704-pair pack",
-    "scale": "Where runtime and growth cliff",
-    "data-profile": "Dataset signals that predict cost",
-    "operator": "Per-operator scaling knees",
-    "shape-storage": "Physical layout vs runtime",
-    "stability": "Repeatability and tail spread",
-    "cost-model": "Fitted planner weights",
-    "predictions": "Held-out error",
-    "execution-diagnostics": "Planning vs execution split",
-    "prediction-deep-dive": "Error shape and bias",
-    "evidence-appendix": "Slopes and operator mix",
+    "coverage": "Operator depth (execution operators per query plan) in each timed pair",
+    "scale": "Where median runtime hits a runtime cliff toward 10M-row full-large",
+    "data-profile": "Which dataset features correlate strongest with runtime",
+    "operator": "How each operator type scales with row count",
+    "shape-storage": "Whether Parquet layout explains residual error",
+    "stability": "Whether medians repeat and tails widen run to run",
+    "cost-model": "Ridge coefficients and per-template runtime waterfalls",
+    "predictions": "Prediction error on held-out (non-training) rows from the CSV split",
+    "execution-diagnostics": "Whether time is spent planning or executing",
+    "prediction-deep-dive": "Where signed error concentrates by shape and runtime band",
+    "evidence-appendix": "Per-operator growth slopes versus one global coefficient",
+}
+
+# One- or two-sentence bridges at section open (section_id → text). No new metrics.
+SECTION_BRIDGES: dict[str, str] = {
+    "coverage": (
+        "Each pair is one benchmark_id (query template, e.g. <code>sort_full</code>) × dataset_name "
+        "(synthetic Parquet file) × run_id (scale campaign), timed once. "
+        "Suffix <code>@10M</code> means the 10M-row full-large tier. "
+        "Excluded combinations are incompatible query×dataset pairs removed before execution—not runtime failures."
+    ),
+    "scale": (
+        "With pack composition known, the next question is how runtime and step-to-step "
+        "growth change as row count rises toward the 10M-row full-large tier. "
+        "Charts plot one point per scale campaign (all-small through full-large)."
+    ),
+    "data-profile": (
+        "Scale cliffs imply cardinality matters; here we rank shape and compression "
+        "features by Pearson r (linear correlation with runtime; 1&nbsp;=&nbsp;perfect, 0&nbsp;=&nbsp;none)."
+    ),
+    "operator": (
+        "Row count and bytes set baseline cost; operator charts show which plan "
+        "operators concentrate that cost as scale increases."
+    ),
+    "shape-storage": (
+        "Correlations miss layout effects—column width and row-group structure test "
+        "whether physical Parquet shape explains residual prediction error (actual minus predicted)."
+    ),
+    "stability": (
+        "Before trusting coefficients, we check whether medians repeat across "
+        "local runs and where P95 tail latency widens. "
+        "Run-to-run variation is coefficient of variation (std÷mean) across repeated "
+        "iterations within each timed pair—lower is more stable."
+    ),
+    "cost-model": (
+        "Ridge weights come from the 710-row train split. Each waterfall card is one benchmark_id at a "
+        "fixed dataset and scale: bars are term contributions in ms that sum to the model's estimated runtime; "
+        "compare that total to measured actual—large gaps are under-prediction. Negative bars subtract predicted "
+        "cost (e.g. a negative aggregation coefficient discounts group-by). Feature-importance bars show how much "
+        "R² drops when a feature is shuffled—larger drop means the model relies more on that input."
+    ),
+    "predictions": (
+        "Held-out (data not used during model training) here means the 178-row test split "
+        "(20% hash of the 888 CSV rows)—same campaigns as train, not a fresh benchmark run."
+    ),
+    "execution-diagnostics": (
+        "Headline error can hide whether planning or execution dominates wall time (total elapsed); "
+        "these splits show where to allocate coefficient weight."
+    ),
+    "prediction-deep-dive": (
+        "Aggregate MAE and R² can mask shape bias—signed error (predicted − actual) "
+        "shows whether the model systematically under- or over-predicts. "
+        "Factor = predicted÷actual (&lt;1 under-predicts, &gt;1 over-predicts)."
+    ),
+    "evidence-appendix": (
+        "Log-log slope is the exponent in a power-law fit of runtime vs row count (1.0&nbsp;=&nbsp;linear, "
+        "&gt;1&nbsp;=&nbsp;super-linear). Merged slopes pool templates in this pack. Operator-chain labels "
+        "(e.g. Scan → Filter) are the physical plan sequence for each timed query."
+    ),
 }
 
 # labels, purpose, insight, engineering, recommendation, layout
@@ -122,7 +254,7 @@ PRINT_BREAK_BEFORE: tuple[str, ...] = (
 )
 
 # Hard breaks before appendix-style sections (keeps tail pages from stacking).
-PRINT_BREAK_BEFORE_ALWAYS: frozenset[str] = frozenset()
+PRINT_BREAK_BEFORE_ALWAYS: frozenset[str] = frozenset({"executive-summary"})
 
 # Side-by-side section cards on the 12-col page grid (span 6 = half width).
 SECTION_GRID_SPAN: dict[str, int] = {
@@ -136,9 +268,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
         (
             ["Query complexity coverage by operator count"],
             SECTION_PURPOSES["coverage"],
-            "416 depth-2 · 63 depth-1 · 1,558 shapes excluded",
-            "Depth-2 chains dominate the pack; depth-1 coverage is thin.",
-            "Weight depth-2; treat depth 4+ as OOD",
+            "416 two-operator templates · 63 single-operator · 1,558 unsupported shape×scale combos dropped before timing",
+            "Depth counts operators per predefined template; depth-2 is 59% of the 704 timed pairs—depth-1 (9%) is thin evidence.",
+            "For costing validation, prioritize two-operator templates (416 pairs) in this pack; treat 4+-operator templates (173) and depth-1 (63) as out-of-distribution—operator depth counts execution operators in the plan, not SQL clauses.",
             "coverage-row",
         ),
     ],
@@ -149,9 +281,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
                 "95th percentile runtime by local run",
             ],
             SECTION_PURPOSES["scale"],
-            "P95 448.8&nbsp;ms cliff vs 19.6&nbsp;ms pack · sort 112× vs 13.28× median growth",
-            "Runtime cliffs at full-large; sort drives tail growth.",
-            "Tier baselines · P95 guardrail · super-linear sort coef",
+            "Full-large tier (10M rows in-pack): P95 448.8&nbsp;ms vs 19.6&nbsp;ms pack median · sort_full step growth 112× vs 13.28× median step",
+            "On the four local scale tiers, medians stay sub-100&nbsp;ms until full-large; sort_full drives the runtime cliff—not observed beyond 10M rows.",
+            "For templates that reach full-large in this pack, add a cost tier at the P95 runtime cliff (448.8&nbsp;ms vs 19.6&nbsp;ms pack median) and refit sort with super-linear growth (112× sort_full step). Re-benchmark before applying to larger scales or clusters.",
             "pair",
         ),
         (
@@ -159,9 +291,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
                 "Runtime vs input size",
                 "Growth distribution, large vs small",
             ],
-            "",
-            "",
-            "",
+            "Per-pair growth between consecutive scale tiers in the four campaigns",
+            "Input-size scatter uses row count and Parquet bytes per timed pair; growth chart compares each template's step ratio to the pack median (13.28× small→large)",
+            "Growth is measured only between tiers present in all-small → selected-medium → full-medium → full-large—not beyond 10M rows.",
             "",
             "pair",
         ),
@@ -174,9 +306,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
                 "Compression|Rows|Median|95th percentile|ms / 1M rows|ms / MiB",
             ],
             SECTION_PURPOSES["data-profile"],
-            "Cardinality r 0.74–0.81 · depth 0.13 · uncompressed 1.99&nbsp;ms/MiB vs snappy 8.97",
-            "Cardinality and bytes dominate; codec choice shifts cost.",
-            "Catalog shape + cardinality · store codec metadata",
+            "Row count and Parquet bytes lead in-pack (Pearson r 0.74–0.81); operator depth r 0.13 · uncompressed 1.99&nbsp;ms/MiB vs Snappy 8.97&nbsp;ms/MiB on benchmark codecs",
+            "Correlations are within this 704-pair matrix; cardinality and bytes dominate planner error for local Parquet scans. ms/MiB rates apply to codecs in the compression table only.",
+            "For tables shaped like this pack's Parquet files, export row-count and byte catalog statistics into the planner; persist codec metadata so local scans bill near 1.99&nbsp;ms/MiB (uncompressed) and 8.97&nbsp;ms/MiB (Snappy) as measured here—not for unseen codecs or remote I/O.",
             "chart-table-aside",
         ),
     ],
@@ -187,9 +319,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
                 "Relative operator cost, full large median",
             ],
             SECTION_PURPOSES["operator"],
-            "Sort 314&nbsp;ms → 11.21&nbsp;s · ORDER BY ~5× scan@10M · depth-1 noise / depth-2 mass",
-            "Sort and scan scale super-linearly; depth is a weak signal.",
-            "Split scan/sort above 1M · cost operators not chain depth",
+            "Sort median 314&nbsp;ms → 11.21&nbsp;s at 10M on in-pack templates · ORDER BY ~5× scan at 10M · depth-1 sparse (63 pairs), depth-2 is pack mass",
+            "Super-linear sort/scan growth appears between pack scale tiers; operator-chain depth alone is a weak signal (r 0.13)—conclusions tie to named templates, not arbitrary SQL.",
+            "Above 1M rows in this pack, split scan and sort coefficients—the shared coef underestimates sort-heavy templates where sort rises 314&nbsp;ms → 11.21&nbsp;s and ORDER BY ~5× scan at 10M. Validate on new templates before broad planner rollout.",
             "pair",
         ),
         (
@@ -197,9 +329,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
                 "Rows processed per second by benchmark",
                 "Median runtime by operator depth",
             ],
-            "",
-            "",
-            "",
+            "Throughput and depth summaries across the 888 timed rows",
+            "Rows/sec = row_count ÷ median_runtime_ms per pair; depth chart aggregates by operator_depth from the query matrix",
+            "Chart labels are benchmark_id (query template names)—throughput varies by template identity more than depth alone; depth medians echo the weak r≈0.13 signal in data-profile.",
             "",
             "pair",
         ),
@@ -208,9 +340,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
         (
             ["Column width vs runtime", "Row groups vs runtime"],
             SECTION_PURPOSES["shape-storage"],
-            "Wide projection ~5× under-predict · row groups r=0.74 &lt; width/sort",
-            "Physical width beats row-group count for prediction error.",
-            "Column-width multiplier in catalog stats",
+            "projection_wide under-predicts by ~5× on held-out rows · row-group r 0.74 but weaker than column width and sort in this pack",
+            "Residual error on layout-varying templates favors bytes-per-row (column width) over row-group count—tested on synthetic Parquet shapes in the matrix.",
+            "For projection_wide-class templates in this pack, apply a column-width multiplier from catalog stats before runtime estimate; row-group count alone is weaker here. Re-measure if production schemas differ from benchmark shapes.",
             "pair",
         ),
     ],
@@ -218,9 +350,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
         (
             ["95th percentile vs median runtime", "Run-to-run variation distribution"],
             SECTION_PURPOSES["stability"],
-            "Fat tails on sort/join · 302 pairs in tightest-variation bucket",
-            "Sort/join tails are wide; medians are repeatable.",
-            "Fit medians; tail margin on sort/join only",
+            "sort/join templates show fat P95 tail latency · 302 pairs in the tightest run-to-run variation bucket",
+            "Medians are repeatable on this single-node pack; tail latency concentrates on sort/join—not proven under cluster load or concurrency.",
+            "Calibrate coefficients on median runtimes from local repeats; add a tail-margin multiplier only on sort/join pairs with wide P95 spread—not on the 302 pairs in the tightest bucket.",
             "pair",
         ),
     ],
@@ -237,9 +369,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
                 "Coefficient|Value",
             ],
             SECTION_PURPOSES["cost-model"],
-            "sort_full 14.3× · filter 3.91&nbsp;s @ coef 1.04 · bytes −0.038 · agg −0.22",
-            "Sort and filter coefs dominate; aggregation coef is wrong-signed.",
-            "10M floors on sort/filter/scan · raise sort/filter · fix aggregation coef",
+            "sort_full under-predicts 14.3× on held-out row · filter_numeric 3.91&nbsp;s at coef 1.04 · bytes −0.038 · aggregation −0.22 (wrong sign on in-pack fit)",
+            "Ridge coefficients (planner cost-model weights) come from the train split; sort and filter dominate, but negative aggregation discounts groupby_count.",
+            "On 10M-row instances of sort_full, filter_numeric, and scan templates in this pack, enforce row floors, raise sort/filter coefs driving multi-second actuals, and flip aggregation from −0.22. Re-fit and re-holdout after changes—coefs are not portable without re-benchmarking.",
             "waterfall-chart-table",
         ),
     ],
@@ -252,9 +384,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
                 "Benchmark|Dataset|Actual|Predicted|Abs error",
             ],
             SECTION_PURPOSES["predictions"],
-            "Most rows &lt;10&nbsp;ms error · RMSE 7× MAE · sort_full 14.3× · 4/7 worst filter_numeric@10M",
-            "Model is strong sub-second; sort@10M is the failure mode.",
-            "Ship sub-second plans · gate sort@10M · denylist template×scale outliers",
+            "Most test-split rows &lt;10&nbsp;ms |error| · RMSE 7× MAE (sort_full@10M, filter_numeric@10M tails) · sort_full 14.3× factor · 4/7 worst test rows are filter_numeric@10M",
+            "Strong on sub-second templates in the 178-row test split; failures cluster on sort_full and filter_numeric at 10M (factor = predicted÷actual).",
+            "On test-split rows only: auto-approve when |error|&lt;10&nbsp;ms on sub-second actuals; manual review when sort_full@10M factor&gt;14.3×; flag recurring filter_numeric@10M outliers. Re-split or re-benchmark before trusting new templates.",
             "pair-table-pair",
         ),
     ],
@@ -268,9 +400,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
                 "Benchmark|Dataset|Planning / execution|Planning|Execution",
             ],
             SECTION_PURPOSES["execution-diagnostics"],
-            "Execution-bound · operator type &gt; cardinality · sort_random high P95÷median · planning &lt;1&nbsp;ms",
-            "Queries are execution-bound; planning overhead is negligible.",
-            "Coef execution ops · P95÷median &gt;2× → tail margin",
+            "Execution-bound on local node (planning &lt;1&nbsp;ms) · operator type &gt; cardinality in-pack · sort_random high P95÷median",
+            "On this single-machine pack, wall time is execution—not planning—so coef weight belongs on execution operators.",
+            "Weight execution operators, not planning (&lt;1&nbsp;ms here); multiply predicted cost by a tail factor when P95÷median&gt;2× on pairs like sort_random in this pack. Re-check if planning overhead rises on distributed or federated plans.",
             "triple-table-pair",
         ),
     ],
@@ -283,9 +415,9 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
                 "Actual runtime band|Rows|Median absolute error|95th-percentile absolute error|Max absolute error",
             ],
             SECTION_PURPOSES["prediction-deep-dive"],
-            "3:1 under-predict past ±50&nbsp;ms · string_heavy 4× · test≈train · 1–5&nbsp;s band drives RMSE",
-            "Under-predict bias on slow shapes; RMSE driven by the 1–5&nbsp;s band.",
-            "Bias-up sort/filter shapes · linear &lt;100&nbsp;ms · super-linear &gt;1&nbsp;s",
+            "3:1 under-predict past ±50&nbsp;ms signed error in-pack · string_heavy 4× factor · test-split error matches train-split · 1–5&nbsp;s actual band drives RMSE",
+            "Slow shapes (e.g. string_heavy) are under-predicted in this matrix; RMSE inflation comes from the 1–5&nbsp;s band, not sub-100&nbsp;ms rows.",
+            "For sort/filter templates with signed error beyond ±50&nbsp;ms in this pack, add upward bias; keep linear costing below 100&nbsp;ms actual; use super-linear terms above 1&nbsp;s where the 1–5&nbsp;s band dominates RMSE. Validate on shapes not in the benchmark table.",
             "pair-table-pair",
         ),
     ],
@@ -293,32 +425,32 @@ SECTION_GROUPS: dict[str, list[GroupSpec]] = {
         (
             ["Merged growth slopes", "Cost breakdown by operator chain"],
             SECTION_PURPOSES["evidence-appendix"],
-            "Sort slope 0.91 vs global 0.52 · mix 32.5% scan-filter / 12.6% scan-sort",
-            "Per-operator slopes differ; a global coef hides sort.",
-            "Per-template sort slope — not global coef",
+            "Per-template sort log-log slope 0.91 vs fitted global 0.52 in-pack · mix 32.5% scan-filter / 12.6% scan-sort chains",
+            "Merged regressions on this pack show heterogeneous slopes—a single global exponent mis-prices sort-heavy chains in the matrix.",
+            "Store per-template sort slopes (~0.91 for sort_full in this pack) instead of global 0.52 for chains like scan-filter (32.5%) and scan-sort (12.6%) represented here. Re-merge slopes after adding templates outside the current mix.",
             "evidence-stack",
         ),
     ],
 }
 
 KPI_EXPLANATIONS: dict[str, str] = {
-    "Local runs": "",
-    "Measured pairs": "1,558 excluded",
-    "Training rows": "Held-out R² &gt; train",
-    "Runtime failures / skips": "",
-    "Input processed": "",
-    "Median runtime": "~625× to worst pair",
-    "95th percentile runtime": "Tail at full-large",
-    "Max runtime": "sort_random@10M",
-    "Median growth": "Sort ~8× above median",
-    "95th percentile growth": "vs 112× sort",
-    "Full sort growth": "Dedicated coef",
-    "Excluded combinations": "&gt;2× pair count",
-    "Training variance explained": "RMSE 825&nbsp;ms tail",
-    "Held-out variance explained": "Slow templates only",
-    "Mean absolute error": "sort_full +10.43&nbsp;s",
-    "Root mean squared error": "7× MAE",
-    "95th-percentile absolute error": "",
+    "Local runs": "Four published campaigns: all-small, selected-medium, full-medium, full-large",
+    "Measured pairs": "704 campaign timings (274+90+210+130); CSV also has 184 smoke/supplemental rows",
+    "Training rows": "888 CSV rows total; ridge model uses 710 train / 178 test",
+    "Runtime failures / skips": "0 failures; 0 skipped in completed runs",
+    "Input processed": "Parquet bytes summed across 704 campaign pairs",
+    "Median runtime": "Median of the 704 pair-level medians",
+    "95th percentile runtime": "P95 of pair medians (19.6 ms)—not the slowest query",
+    "Max runtime": "Slowest pair median in the pack (sort_random@10M, 11.21 s)",
+    "Median growth": "Median runtime ratio small→full-large across pairs",
+    "95th percentile growth": "P95 ratio small→full-large across pairs",
+    "Full sort growth": "sort_full template: small→full-large step (112×)",
+    "Excluded combinations": "Query×dataset pairs incompatible with template rules (not failures)",
+    "Training variance explained": "Variance explained (R²) on train split",
+    "Held-out variance explained": "Variance explained on held-out rows",
+    "Mean absolute error": "MAE on held-out rows",
+    "Root mean squared error": "RMSE on held-out rows",
+    "95th-percentile absolute error": "P95 |error| on held-out rows",
 }
 
 
@@ -360,9 +492,10 @@ def patch_print_css(css: str) -> str:
         "        color: #111827 !important;\n"
         "        font-size: 20pt !important;",
         ".section-title h2 {\n"
-        "        margin: 0 0 1mm !important;\n"
+        "        margin: 0 !important;\n"
         "        color: #111827 !important;\n"
-        "        font-size: 15pt !important;",
+        "        font-size: 15pt !important;\n"
+        "        line-height: 1.06 !important;",
     )
     css = css.replace(
         ".insight-grid, .research-notes-grid, .driver-notes, .waterfall-grid {\n"
@@ -394,7 +527,7 @@ def patch_print_css(css: str) -> str:
         "      }",
         ".section-title {\n"
         "        display: block !important;\n"
-        "        margin-bottom: 1.5mm !important;\n"
+        "        margin-bottom: 0.25mm !important;\n"
         "        break-after: avoid !important;\n"
         "      }",
     )
@@ -410,12 +543,54 @@ def patch_print_css(css: str) -> str:
         "      }",
         "svg.review-chart, .paper-section svg {\n"
         "        width: 100% !important;\n"
-        "        max-height: 34mm !important;\n"
+        "        max-height: 48mm !important;\n"
         "        margin: 0.5mm 0 !important;\n"
-        "        border: 1px solid #E2E8F0 !important;\n"
-        "        border-radius: 4px !important;\n"
-        "        background: #FFFFFF !important;\n"
+        "        border: 0 !important;\n"
+        "        border-radius: 0 !important;\n"
+        "        background: transparent !important;\n"
         "        break-inside: auto !important;\n"
+        "      }",
+    )
+    css = css.replace(
+        ".table-wrap, .table-scroll {\n"
+        "        overflow: visible !important;\n"
+        "        border: 1px solid #CBD5E1 !important;\n"
+        "        border-radius: 6px !important;\n"
+        "        break-inside: auto !important;\n"
+        "      }",
+        ".table-wrap, .table-scroll {\n"
+        "        overflow: visible !important;\n"
+        "        border: 0 !important;\n"
+        "        border-radius: 0 !important;\n"
+        "        break-inside: auto !important;\n"
+        "      }",
+    )
+    css = css.replace(
+        ".mini-cards article,\n"
+        "      .study-note,\n"
+        "      .insight-card,\n"
+        "      .research-note,\n"
+        "      .driver-note,\n"
+        "      .journey-timeline article,\n"
+        "      .waterfall-card,\n"
+        "      .file-card {\n"
+        "        background: #FFFFFF !important;\n"
+        "        box-shadow: none !important;\n"
+        "        border: 1px solid #CBD5E1 !important;\n"
+        "        break-inside: avoid !important;\n"
+        "      }",
+        ".mini-cards article,\n"
+        "      .study-note,\n"
+        "      .insight-card,\n"
+        "      .research-note,\n"
+        "      .driver-note,\n"
+        "      .journey-timeline article,\n"
+        "      .waterfall-card,\n"
+        "      .file-card {\n"
+        "        background: transparent !important;\n"
+        "        box-shadow: none !important;\n"
+        "        border: 0 !important;\n"
+        "        break-inside: avoid !important;\n"
         "      }",
     )
     css = css.replace(
@@ -541,25 +716,255 @@ def extract_style(html: str) -> str:
       --grid-cols: 12;
       --grid-gutter: 8px;
       --dash-gap: var(--grid-gutter);
-      --viz-cluster-gap: 4px;
+      --viz-cluster-gap: 3px;
       --section-inner-gap: var(--grid-gutter);
-      --section-outer-gap: calc(var(--grid-gutter) * 2.25);
+      --section-outer-gap: calc(var(--grid-gutter) * 2);
+      --surface-subtle: #F8FAFC;
+      --surface-tint: #F1F5F9;
+      --divider-soft: #E8EDF3;
       --section-gap: var(--section-inner-gap);
-      --chart-h-1: 220px;
-      --chart-h-2: 200px;
-      --chart-h-3: 172px;
-      --chart-h-4: 158px;
-      --chart-h-pair: 200px;
+      --chart-h-1: 300px;
+      --chart-h-2: 272px;
+      --chart-h-3: 236px;
+      --chart-h-4: 212px;
+      --chart-h-pair: 272px;
+      --chart-h-scatter: 300px;
+      --chart-h-waterfall: 236px;
       --type-hero: clamp(30px, 3.6vw, 42px);
-      --type-section: calc(22px * var(--font-scale));
-      --type-kpi-value: clamp(24px, 3vw, 34px);
-      --type-chart-title: calc(12.5px * var(--font-scale));
-      --type-purpose: calc(10px * var(--font-scale));
-      --type-narrative: calc(10px * var(--font-scale));
-      --type-narrative-label: calc(8px * var(--font-scale));
-      --type-kpi-label: calc(9px * var(--font-scale));
-      --type-kpi-footnote: calc(8.5px * var(--font-scale));
+      --type-section: calc(20px * var(--font-scale));
+      --type-subtitle: calc(10.5px * var(--font-scale));
+      --type-eyebrow: calc(8.5px * var(--font-scale));
+      --type-body: calc(10px * var(--font-scale));
+      --type-body-sm: calc(9px * var(--font-scale));
+      --type-kpi-value: calc(26px * var(--font-scale));
+      --type-chart-title: calc(11px * var(--font-scale));
+      --type-chart-axis: calc(9px * var(--font-scale));
+      --type-chart-value: calc(9px * var(--font-scale));
+      --type-caption: calc(8.5px * var(--font-scale));
+      --tracking-tight: -0.03em;
+      --tracking-eyebrow: 0.06em;
+      --line-tight: 1.25;
+      --line-body: 1.4;
+      --line-prose: 1.42;
+      /* Legacy aliases */
+      --type-purpose: var(--type-subtitle);
+      --type-narrative: var(--type-body);
+      --type-narrative-label: var(--type-eyebrow);
+      --type-kpi-label: var(--type-eyebrow);
+      --type-kpi-footnote: var(--type-body-sm);
       --kpi-card-h: 74px;
+    }
+    /* Typography system — single scale for labels, titles, body, charts, tables */
+    #ui-content .eyebrow,
+    #ui-content .kpi-row-label,
+    #ui-content .kpi-deck .kpi-label,
+    #ui-content .narrative-label,
+    #ui-content table.dash-table thead th,
+    #ui-content .exec-summary-eyebrow,
+    #ui-content .exec-summary-block h3 {
+      font-size: var(--type-eyebrow) !important;
+      font-weight: 600 !important;
+      letter-spacing: var(--tracking-eyebrow) !important;
+      text-transform: uppercase !important;
+      line-height: var(--line-tight) !important;
+      color: #64748B !important;
+    }
+    #ui-content .narrative-label {
+      color: #94A3B8 !important;
+    }
+    #ui-content .narrative-block--recommendation .narrative-label,
+    #ui-content .exec-summary-block h3 {
+      color: #2563EB !important;
+    }
+    #ui-content .review-hero h1 {
+      font-size: var(--type-hero) !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.04em !important;
+      line-height: 1.06 !important;
+      color: #0F172A !important;
+    }
+    #ui-content .section-title h2,
+    #ui-content .exec-summary-header h2 {
+      font-size: var(--type-section) !important;
+      font-weight: 700 !important;
+      letter-spacing: var(--tracking-tight) !important;
+      line-height: 1.08 !important;
+      color: #0F172A !important;
+    }
+    #ui-content .review-hero p:last-child,
+    #ui-content .section-purpose,
+    #ui-content .section-title .section-lead,
+    #ui-content .section-bridge,
+    #ui-content .exec-scope p,
+    #ui-content .exec-summary-deck {
+      font-size: var(--type-subtitle) !important;
+      font-weight: 500 !important;
+      line-height: var(--line-body) !important;
+      color: #64748B !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+    }
+    #ui-content .exec-summary-block code,
+    #ui-content .exec-scope code {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 0.92em;
+      font-weight: 500;
+    }
+    #ui-content .glossary-heading {
+      font-size: var(--type-eyebrow) !important;
+      font-weight: 600 !important;
+      letter-spacing: var(--tracking-eyebrow) !important;
+      text-transform: uppercase !important;
+      color: #64748B !important;
+    }
+    #ui-content .glossary-item {
+      font-size: var(--type-body-sm) !important;
+      line-height: var(--line-tight) !important;
+    }
+    #ui-content .section-bridge {
+      color: #64748B !important;
+    }
+    #ui-content .narrative-text,
+    #ui-content .exec-summary-block p,
+    #ui-content table.dash-table tbody td {
+      font-size: var(--type-body) !important;
+      font-weight: 400 !important;
+      line-height: var(--line-prose) !important;
+      color: #475569 !important;
+    }
+    #ui-content .narrative-block--insights .narrative-text {
+      font-weight: 600 !important;
+      color: #334155 !important;
+    }
+    #ui-content .narrative-block--engineering .narrative-text {
+      color: #64748B !important;
+    }
+    #ui-content .narrative-block--recommendation .narrative-text {
+      font-weight: 500 !important;
+      color: #1E3A5F !important;
+    }
+    #ui-content .exec-summary-block p {
+      color: #334155 !important;
+    }
+    #ui-content .exec-summary-block p strong {
+      color: #0F172A !important;
+      font-weight: 600 !important;
+    }
+    #ui-content .dashboard-scope p,
+    #ui-content .report-conclusion p {
+      font-size: var(--type-subtitle) !important;
+      font-weight: 500 !important;
+      line-height: var(--line-body) !important;
+      color: #475569 !important;
+    }
+    #ui-content .report-conclusion p {
+      color: #0F172A !important;
+    }
+    #ui-content .evidence-layout .donut-value,
+    #ui-content .evidence-donut-row .donut-value {
+      font-size: var(--type-kpi-value) !important;
+      font-weight: 700 !important;
+      letter-spacing: var(--tracking-tight) !important;
+      color: #0F172A !important;
+    }
+    #ui-content .evidence-layout .donut-label,
+    #ui-content .evidence-donut-row .donut-label {
+      font-size: var(--type-eyebrow) !important;
+      font-weight: 600 !important;
+      letter-spacing: var(--tracking-eyebrow) !important;
+      text-transform: uppercase !important;
+      color: #64748B !important;
+    }
+    #ui-content .evidence-layout .donut-legend li,
+    #ui-content .evidence-donut-row .donut-legend li {
+      font-size: var(--type-body) !important;
+      font-weight: 400 !important;
+      line-height: var(--line-tight) !important;
+      color: #475569 !important;
+    }
+    #ui-content .evidence-layout .donut-legend strong,
+    #ui-content .evidence-donut-row .donut-legend strong {
+      font-weight: 600 !important;
+      color: #334155 !important;
+    }
+    #ui-content .waterfall-row span,
+    #ui-content .waterfall-row code {
+      font-size: var(--type-body-sm) !important;
+      font-weight: 500 !important;
+      line-height: var(--line-tight) !important;
+      color: #64748B !important;
+    }
+    #ui-content .kpi-deck .mini-cards article .kpi-value {
+      font-size: var(--type-kpi-value) !important;
+      font-weight: 700 !important;
+      letter-spacing: var(--tracking-tight) !important;
+      font-variant-numeric: tabular-nums;
+      color: #0F172A !important;
+    }
+    #ui-content .kpi-deck .mini-cards article .kpi-footnote {
+      font-size: var(--type-body-sm) !important;
+      font-weight: 500 !important;
+      color: #94A3B8 !important;
+    }
+    #ui-content .waterfall-card h3,
+    #ui-content .paper-section h3 {
+      font-size: var(--type-chart-title) !important;
+      font-weight: 600 !important;
+      letter-spacing: var(--tracking-tight) !important;
+      line-height: var(--line-tight) !important;
+      color: #0F172A !important;
+      text-transform: none !important;
+    }
+    #ui-content .waterfall-card p {
+      font-size: var(--type-body-sm) !important;
+      font-weight: 400 !important;
+      line-height: var(--line-body) !important;
+      color: #64748B !important;
+    }
+    #ui-content .viz-caption {
+      margin: 2px 0 0;
+      font-size: var(--type-caption) !important;
+      font-weight: 500 !important;
+      line-height: var(--line-tight) !important;
+      color: #94A3B8 !important;
+      text-align: left;
+    }
+    #ui-content .viz-group-charts svg text.axis-title {
+      font-size: var(--type-chart-title) !important;
+      font-weight: 600 !important;
+      fill: #0F172A !important;
+    }
+    #ui-content .viz-group-charts svg text.bar-label,
+    #ui-content .viz-group-charts svg text.axis-tick,
+    #ui-content .viz-group-charts svg text.axis-note {
+      font-size: var(--type-chart-axis) !important;
+      font-weight: 500 !important;
+      fill: #64748B !important;
+    }
+    #ui-content .viz-group-charts svg text.bar-value {
+      font-size: var(--type-chart-value) !important;
+      font-weight: 600 !important;
+      fill: #0F172A !important;
+      font-family: 'IBM Plex Mono', monospace !important;
+    }
+    #ui-content table.dash-table th.col-text,
+    #ui-content table.dash-table td.col-text {
+      text-align: left !important;
+      font-weight: 500 !important;
+    }
+    #ui-content table.dash-table th.col-num,
+    #ui-content table.dash-table td.col-num {
+      text-align: right !important;
+      font-family: 'IBM Plex Mono', monospace !important;
+      font-variant-numeric: tabular-nums !important;
+      font-weight: 500 !important;
+    }
+    #ui-content table.dash-table .val-emphasis {
+      font-weight: 700 !important;
+      color: #0F172A !important;
+    }
+    #ui-content table.dash-table td.col-num .val-emphasis {
+      color: #B45309 !important;
     }
     .dash-grid {
       display: grid;
@@ -581,31 +986,50 @@ def extract_style(html: str) -> str:
     .col-10 { grid-column: span 10; min-width: 0; }
     .col-11 { grid-column: span 11; min-width: 0; }
     .col-12 { grid-column: span 12; min-width: 0; }
+    svg.review-chart,
+    .paper-section svg,
+    .scatter-chart {
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .insight-card,
+    .research-note,
+    .driver-note,
+    .journey-timeline article,
+    .waterfall-card,
+    .file-card {
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    .table-wrap:not(.dash-table-wrap) {
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+    }
     #ui-content { min-height: 0; }
     .review-hero {
-      padding: 18px 20px 10px !important;
+      padding: 14px 16px 8px !important;
       gap: 10px !important;
-      border-bottom-width: 1px !important;
+      border-bottom: 0 !important;
     }
     .review-hero h1 {
-      font-size: var(--type-hero) !important;
-      line-height: 1.06 !important;
-      letter-spacing: -0.04em !important;
-      font-weight: 700 !important;
+      margin: 0 !important;
     }
     .review-hero p:last-child {
       margin: 4px 0 0 !important;
-      font-size: calc(13px * var(--font-scale)) !important;
-      color: var(--muted) !important;
     }
     .hero-band {
       display: grid;
       grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
       gap: var(--grid-gutter);
-      padding: 0 20px 14px;
+      padding: 0 16px 12px;
       margin-bottom: var(--section-outer-gap);
-      border-bottom: 1px solid #E2E8F0;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-bottom: 0;
+      background: transparent;
     }
     .hero-band .kpi-deck,
     .hero-band .exec-scope {
@@ -616,38 +1040,68 @@ def extract_style(html: str) -> str:
       gap: var(--grid-gutter) !important;
     }
     .exec-scope {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border: 1px solid #E2E8F0;
-      border-radius: 6px;
-      background: #F8FAFC;
+      margin-top: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
     }
     .exec-scope p {
       margin: 0;
+    }
+    .report-glossary {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--divider-soft);
+    }
+    .glossary-heading {
+      margin: 0 0 4px;
+    }
+    .glossary-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px 14px;
+      margin: 0;
+    }
+    .glossary-item {
+      margin: 0;
+      min-width: 0;
+      line-height: var(--line-tight);
+    }
+    .glossary-item dt {
+      display: inline;
+      margin: 0;
+      font-weight: 600;
       color: #475569;
-      font-size: calc(11.5px * var(--font-scale));
-      line-height: 1.4;
+    }
+    .glossary-item dt::after {
+      content: " — ";
+      font-weight: 400;
+      color: #94A3B8;
+    }
+    .glossary-item dd {
+      display: inline;
+      margin: 0;
+      color: #64748B;
     }
     .eyebrow {
       margin: 0 0 4px !important;
-      font-size: calc(11px * var(--font-scale)) !important;
     }
     .dashboard-scope {
       grid-column: 1 / -1;
       margin: 0;
-      padding: 7px 10px;
-      border: 1px solid #E5E7EB;
-      border-radius: 6px;
-      background: #FAFAFA;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
     }
     .dashboard-scope.scope-span-6 {
       grid-column: span 6;
     }
     .dashboard-scope p {
       margin: 0;
-      color: var(--muted);
       line-height: 1.45;
-      font-size: calc(12px * var(--font-scale));
     }
     .evidence-donut-row .donut-wrap {
       display: grid;
@@ -655,10 +1109,10 @@ def extract_style(html: str) -> str:
       gap: 12px;
       align-items: center;
       margin: 0;
-      padding: 12px 14px;
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      background: #FFFFFF;
+      padding: 4px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
       min-height: var(--chart-h-2);
       box-sizing: border-box;
       width: 100%;
@@ -673,35 +1127,74 @@ def extract_style(html: str) -> str:
     .report-conclusion {
       grid-column: 1 / -1;
       margin: 0;
-      padding: 11px 14px;
-      border: 1px solid #BFDBFE;
-      border-left: 4px solid #2563EB;
-      border-radius: 10px;
-      background: #EFF6FF;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      padding: 10px 0 10px 14px;
+      border: 0;
+      border-left: 3px solid #2563EB;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
     }
     .report-conclusion p {
       margin: 0;
-      color: var(--ink);
       line-height: 1.45;
-      font-size: calc(12px * var(--font-scale));
+    }
+    .exec-summary-page {
+      grid-column: span 12;
+    }
+    .exec-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 100%;
+    }
+    .exec-summary-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--divider-soft);
+    }
+    .exec-summary-eyebrow {
+      margin: 0;
+    }
+    .exec-summary-header h2 {
+      margin: 0;
+    }
+    .exec-summary-deck {
+      margin: 2px 0 0;
+      max-width: 72ch;
+    }
+    .exec-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+      align-items: start;
+    }
+    .exec-summary-block h3 {
+      margin: 0 0 4px;
+    }
+    .exec-summary-block p {
+      margin: 0;
+    }
+    .exec-summary-block--wide {
+      grid-column: 1 / -1;
     }
     .paper-body.paper-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: var(--section-outer-gap);
       align-items: start;
-      padding: 12px 20px 20px !important;
+      padding: 8px 16px 14px !important;
     }
     .paper-section {
       margin: 0 !important;
-      padding: 0 !important;
-      border-radius: 10px !important;
-      border: 1px solid #CBD5E1 !important;
-      background: #FAFBFC !important;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+      padding: 0 0 4px !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
       grid-column: span 12;
-      overflow: hidden;
+      overflow: visible;
     }
     .paper-section.section-span-6 {
       grid-column: span 6;
@@ -710,19 +1203,14 @@ def extract_style(html: str) -> str:
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 0 20px 2px !important;
+      padding: 0 16px 2px !important;
     }
     .section-header-block .kpi-deck {
       padding: 0 !important;
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .kpi-row-label {
       margin: 0 0 4px;
-      color: var(--muted);
-      font-size: var(--type-kpi-label);
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
     }
     .kpi-deck .kpi-row .mini-cards {
       display: grid !important;
@@ -756,22 +1244,17 @@ def extract_style(html: str) -> str:
       height: var(--kpi-card-h) !important;
       min-height: var(--kpi-card-h) !important;
       max-height: var(--kpi-card-h) !important;
-      padding: 8px 10px !important;
-      border-radius: 8px !important;
+      padding: 8px 2px !important;
+      border-radius: 0 !important;
       box-shadow: none !important;
-      border: 1px solid rgba(100, 116, 139, 0.14) !important;
-      background: #FFFFFF !important;
+      border: 0 !important;
+      background: transparent !important;
       overflow: hidden;
     }
     .kpi-deck .mini-cards article .kpi-label {
       grid-area: label;
       margin: 0 0 4px !important;
-      font-size: var(--type-kpi-label) !important;
-      font-weight: 600 !important;
-      letter-spacing: 0.06em !important;
-      text-transform: uppercase !important;
-      color: var(--muted) !important;
-      line-height: 1.2 !important;
+      line-height: var(--line-tight) !important;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -780,13 +1263,7 @@ def extract_style(html: str) -> str:
       grid-area: value;
       align-self: end;
       margin: 0 !important;
-      font-size: var(--type-kpi-value) !important;
-      font-weight: 700 !important;
-      letter-spacing: -0.03em !important;
-      font-variant-numeric: tabular-nums;
-      font-feature-settings: "tnum" 1;
       line-height: 1 !important;
-      color: #0F172A !important;
       text-align: left;
       white-space: nowrap;
       overflow: hidden;
@@ -795,12 +1272,9 @@ def extract_style(html: str) -> str:
     .kpi-deck .mini-cards article .kpi-footnote {
       grid-area: footnote;
       margin: 0 !important;
-      padding-top: 4px !important;
-      border-top: 1px solid rgba(100, 116, 139, 0.1);
-      font-size: var(--type-kpi-footnote) !important;
-      font-weight: 500;
-      line-height: 1.2 !important;
-      color: #94A3B8 !important;
+      padding-top: 3px !important;
+      border-top: 0;
+      line-height: var(--line-tight) !important;
       min-height: calc(1.2em + 4px);
       white-space: nowrap;
       overflow: hidden;
@@ -816,28 +1290,24 @@ def extract_style(html: str) -> str:
     }
     .section-title h2 {
       margin: 0 !important;
-      font-size: var(--type-section) !important;
-      line-height: 1.1 !important;
-      letter-spacing: -0.035em !important;
-      font-weight: 700 !important;
-      color: #0F172A !important;
     }
     .section-purpose,
     .section-title .section-lead {
-      margin: 4px 0 0;
-      color: #64748B;
-      font-size: var(--type-purpose);
-      font-weight: 500;
-      line-height: 1.35;
+      margin: 2px 0 0;
     }
     .section-header-block {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      padding: 11px 14px 10px 16px;
-      background: linear-gradient(90deg, #EFF6FF 0%, #F8FAFC 55%, #FAFBFC 100%);
-      border-bottom: 1px solid #E2E8F0;
-      border-left: 4px solid #2563EB;
+      gap: 2px;
+      padding: 0 2px 4px;
+      background: transparent;
+      border-bottom: 0;
+      border-left: 0;
+    }
+    .section-bridge {
+      grid-column: 1 / -1;
+      margin: 0 0 2px;
+      padding: 0 2px;
     }
     .section-flow {
       display: flex;
@@ -849,7 +1319,7 @@ def extract_style(html: str) -> str:
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: var(--section-inner-gap);
       align-items: start;
-      padding: 0 12px 12px;
+      padding: 0 0 4px;
     }
     .section-grid > .section-header-block,
     .section-grid > .section-title,
@@ -858,9 +1328,9 @@ def extract_style(html: str) -> str:
       grid-column: 1 / -1;
     }
     .section-grid > .section-header-block {
-      margin-left: -12px;
-      margin-right: -12px;
-      width: calc(100% + 24px);
+      margin-left: 0;
+      margin-right: 0;
+      width: 100%;
     }
     .viz-group.viz-panel.section-panel {
       gap: var(--section-inner-gap);
@@ -970,12 +1440,12 @@ def extract_style(html: str) -> str:
     .section-narrative {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       margin: 0;
-      padding: 8px 9px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 6px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
     }
     .section-narrative--strip {
       display: grid;
@@ -1052,8 +1522,8 @@ def extract_style(html: str) -> str:
     }
     .cost-model-layout .cost-model-tail > figure.col-8,
     .cost-model-layout .cost-model-tail > .col-8.chart-block {
-      height: var(--chart-h-1);
-      min-height: var(--chart-h-1);
+      height: var(--chart-h-scatter);
+      min-height: var(--chart-h-scatter);
     }
     .cost-model-layout .cost-model-tail > .table-block.col-4,
     .cost-model-layout .cost-model-tail > figure.col-4 {
@@ -1065,10 +1535,10 @@ def extract_style(html: str) -> str:
       gap: 10px;
       align-items: center;
       margin: 0;
-      padding: 10px 12px;
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      background: #FFFFFF;
+      padding: 4px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
       height: 100%;
       min-height: var(--chart-h-2);
       box-sizing: border-box;
@@ -1080,26 +1550,18 @@ def extract_style(html: str) -> str:
       aspect-ratio: 1;
       justify-self: center;
     }
-    .evidence-layout .donut-value {
-      font-size: calc(22px * var(--font-scale)) !important;
-    }
-    .evidence-layout .donut-label {
-      font-size: calc(10px * var(--font-scale)) !important;
-    }
     .evidence-layout .donut-legend {
       gap: 4px;
     }
     .evidence-layout .donut-legend li {
       grid-template-columns: 8px minmax(0, 1fr) auto;
       gap: 6px;
-      font-size: calc(10px * var(--font-scale));
     }
     .evidence-layout .donut-legend li span {
       width: 8px;
       height: 8px;
     }
     .evidence-layout .donut-legend strong {
-      font-weight: 600;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -1110,54 +1572,27 @@ def extract_style(html: str) -> str:
       gap: 2px;
     }
     .narrative-block + .narrative-block {
-      padding-top: 6px;
-      border-top: 1px solid #E2E8F0;
+      padding-top: 0;
+      border-top: 0;
     }
     .narrative-label {
       margin: 0;
-      font-size: var(--type-narrative-label);
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #94A3B8;
-      line-height: 1.2;
     }
     .narrative-text {
       margin: 0;
-      font-size: var(--type-narrative);
-      line-height: 1.4;
-      color: #475569;
-      font-weight: 400;
-    }
-    .narrative-block--insights .narrative-text {
-      font-size: calc(10.5px * var(--font-scale));
-      font-weight: 500;
-      color: #334155;
-    }
-    .narrative-block--engineering .narrative-text {
-      font-size: var(--type-narrative);
-      color: #64748B;
     }
     .narrative-block--recommendation {
-      padding: 6px 8px 6px 10px;
+      padding: 6px 0 6px 12px;
       margin-top: 2px;
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
+      background: transparent;
+      border: 0;
       border-left: 3px solid #3B82F6;
-      border-radius: 4px;
+      border-radius: 0;
     }
     .narrative-block--recommendation + .narrative-block,
     .narrative-block + .narrative-block--recommendation {
       border-top: 0;
       padding-top: 0;
-    }
-    .narrative-block--recommendation .narrative-label {
-      color: #2563EB;
-    }
-    .narrative-block--recommendation .narrative-text {
-      color: #1E3A5F;
-      font-weight: 500;
-      font-size: calc(10px * var(--font-scale));
     }
     .slide-callout,
     .slide-headline,
@@ -1180,10 +1615,10 @@ def extract_style(html: str) -> str:
       margin: 0;
       padding: 0;
       min-width: 0;
-      border: 1px solid rgba(100, 116, 139, 0.14);
-      border-radius: 8px;
-      background: #FFFFFF;
-      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
     }
     figure.chart-block svg,
     .viz-group .chart-block svg,
@@ -1223,8 +1658,8 @@ def extract_style(html: str) -> str:
     .viz-group-charts.panel-stack .dash-grid.chart-row-3 > figure.col-4,
     .viz-group-charts.panel-stack .chart-row-3 > figure.chart-block,
     .viz-group-charts.panel-stack .chart-row-3 > .chart-block {
-      height: var(--chart-h-3);
-      min-height: var(--chart-h-3);
+      height: var(--chart-h-scatter);
+      min-height: var(--chart-h-scatter);
     }
     .viz-group-charts.chart-grid-4 > figure.chart-block,
     .viz-group-charts.chart-grid-4 > .chart-block,
@@ -1257,6 +1692,31 @@ def extract_style(html: str) -> str:
       height: var(--chart-h-1);
       min-height: var(--chart-h-1);
     }
+    figure.chart-block:has(svg.scatter-chart),
+    .dash-grid.chart-row > figure.col-6:has(svg.scatter-chart) {
+      height: var(--chart-h-scatter);
+      min-height: var(--chart-h-scatter);
+    }
+    figure.chart-block:has(svg[aria-label*="Rows processed"]) {
+      height: 340px;
+      min-height: 340px;
+    }
+    .paper-section.section-span-6 .dash-grid.chart-row > figure.chart-block,
+    .paper-section.section-span-6 .viz-group-charts.chart-row > figure.chart-block,
+    .paper-section.section-span-6 .dash-grid.chart-row > figure.col-6 {
+      height: var(--chart-h-scatter);
+      min-height: var(--chart-h-scatter);
+    }
+    .viz-aside > .panel-body .dash-grid.chart-row > figure.chart-block,
+    .viz-aside > .col-8.panel-body .dash-grid.chart-row > figure.chart-block,
+    .viz-aside > .col-8.panel-body .viz-group-charts .chart-row > figure.chart-block {
+      height: var(--chart-h-scatter);
+      min-height: var(--chart-h-scatter);
+    }
+    .data-profile-layout .profile-chart > figure.chart-block {
+      height: var(--chart-h-1);
+      min-height: var(--chart-h-1);
+    }
     .viz-group-charts.evidence-layout > figure.chart-block .donut-wrap {
       flex: 1 1 auto;
       height: auto;
@@ -1269,21 +1729,17 @@ def extract_style(html: str) -> str:
       flex: 0 0 auto;
     }
     .waterfall-card {
-      padding: 8px !important;
+      padding: 4px 0 8px !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
     }
     .waterfall-card h3 {
       margin: 0 0 3px !important;
-      font-size: var(--type-chart-title) !important;
-      font-weight: 600 !important;
-      letter-spacing: -0.02em !important;
-      line-height: 1.2 !important;
-      color: #0F172A !important;
     }
     .waterfall-card p {
       margin: 0 0 5px !important;
-      font-size: calc(9.5px * var(--font-scale)) !important;
-      color: #64748B !important;
-      line-height: 1.3 !important;
     }
     .viz-group-charts.panel-stack {
       display: flex;
@@ -1308,7 +1764,7 @@ def extract_style(html: str) -> str:
     }
     .waterfall-grid .waterfall-card {
       height: 100%;
-      min-height: var(--chart-h-4);
+      min-height: var(--chart-h-waterfall);
       display: flex;
       flex-direction: column;
     }
@@ -1365,9 +1821,9 @@ def extract_style(html: str) -> str:
     }
     .table-block .dash-table-wrap {
       overflow: hidden;
-      border: 1px solid rgba(100, 116, 139, 0.14);
-      border-radius: 8px;
-      background: #FFFFFF;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
       box-shadow: none;
     }
     .table-block .dash-table-wrap .table-wrap {
@@ -1381,33 +1837,23 @@ def extract_style(html: str) -> str:
       border-collapse: separate;
       border-spacing: 0;
       background: #FFFFFF;
-      font-size: calc(11px * var(--font-scale));
     }
     table.dash-table thead th {
       padding: 7px 10px;
-      border-bottom: 1px solid #E2E8F0;
-      background: #F8FAFC;
-      color: #64748B;
-      font-size: calc(9px * var(--font-scale));
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      line-height: 1.25;
+      border-bottom: 1px solid var(--divider-soft);
+      background: var(--surface-subtle);
       vertical-align: bottom;
     }
     table.dash-table tbody td {
       padding: 6px 10px;
-      border-bottom: 1px solid #F1F5F9;
-      color: #334155;
-      font-size: calc(11px * var(--font-scale));
-      line-height: 1.35;
+      border-bottom: 1px solid #F4F6F8;
       vertical-align: top;
     }
     table.dash-table tbody tr:last-child td {
       border-bottom: 0;
     }
     table.dash-table tbody tr:nth-child(even) td {
-      background: #F1F5F9;
+      background: var(--surface-tint);
     }
     table.dash-table tbody tr:nth-child(odd) td {
       background: #FFFFFF;
@@ -1423,7 +1869,6 @@ def extract_style(html: str) -> str:
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum" 1;
       font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: calc(10.5px * var(--font-scale));
       white-space: nowrap;
     }
     table.dash-table td.col-text {
@@ -1441,16 +1886,11 @@ def extract_style(html: str) -> str:
     table.dash-table td.col-num .val-emphasis {
       color: #B45309;
     }
-    .panel-lead table.dash-table {
-      font-size: calc(10px * var(--font-scale));
-    }
     .panel-lead table.dash-table thead th {
-      font-size: calc(8px * var(--font-scale));
       padding: 5px 7px;
     }
     .panel-lead table.dash-table tbody td {
       padding: 4px 7px;
-      font-size: calc(9.5px * var(--font-scale));
     }
     @media screen and (max-width: 1100px) {
       .dashboard-scope.scope-span-6,
@@ -1509,15 +1949,31 @@ def extract_style(html: str) -> str:
       :root {
         --grid-gutter: 1.5mm;
         --dash-gap: var(--grid-gutter);
-        --viz-cluster-gap: 1mm;
-        --section-inner-gap: 1.75mm;
-        --section-outer-gap: 2.75mm;
+        --viz-cluster-gap: 0.75mm;
+        --section-inner-gap: 1.25mm;
+        --section-outer-gap: 2mm;
         --section-gap: var(--section-inner-gap);
-        --chart-h-1: 28mm;
-        --chart-h-2: 25mm;
-        --chart-h-3: 25mm;
-        --chart-h-4: 21mm;
-        --chart-h-pair: 25mm;
+        --chart-h-1: 42mm;
+        --chart-h-2: 36mm;
+        --chart-h-3: 32mm;
+        --chart-h-4: 28mm;
+        --chart-h-pair: 36mm;
+        --chart-h-scatter: 44mm;
+        --chart-h-waterfall: 32mm;
+        --type-hero: 17pt;
+        --type-section: 15pt;
+        --type-subtitle: 7pt;
+        --type-eyebrow: 5.5pt;
+        --type-body: 6.5pt;
+        --type-body-sm: 6pt;
+        --type-kpi-value: 11pt;
+        --type-chart-title: 8.5pt;
+        --type-chart-axis: 6pt;
+        --type-chart-value: 6pt;
+        --type-caption: 5.5pt;
+        --tracking-eyebrow: 0.06em;
+        --line-body: 1.3;
+        --line-prose: 1.32;
       }
       #paper-content, #ui-content { min-height: 0 !important; }
       #ui-toolbar { display: none !important; }
@@ -1530,14 +1986,14 @@ def extract_style(html: str) -> str:
         break-after: avoid !important;
         border-bottom: 0 !important;
       }
-      .review-hero h1 { font-size: 17pt !important; line-height: 1.06 !important; margin-bottom: 0.5mm !important; }
-      .review-hero p { font-size: 7.5pt !important; margin: 0 !important; color: #64748B !important; }
-      .eyebrow { margin-bottom: 0.5mm !important; font-size: 7pt !important; }
+      .review-hero h1 { line-height: 1.06 !important; margin-bottom: 0.5mm !important; }
+      .review-hero p { margin: 0 !important; }
+      .eyebrow { margin-bottom: 0.5mm !important; }
       .hero-band {
-        padding: 0 0 1.5mm !important;
+        padding: 0 0 2mm !important;
         margin-bottom: var(--section-outer-gap) !important;
-        border-bottom: 1px solid #E2E8F0 !important;
-        background: #fff !important;
+        border-bottom: 0 !important;
+        background: transparent !important;
         break-after: avoid !important;
         page-break-after: avoid !important;
         display: grid !important;
@@ -1559,65 +2015,56 @@ def extract_style(html: str) -> str:
         height: auto !important;
         min-height: 15mm !important;
         max-height: none !important;
-        padding: 1.25mm 1.75mm !important;
-        border-radius: 2px !important;
-        border: 1px solid #E2E8F0 !important;
+        padding: 1.25mm 0.5mm !important;
+        border-radius: 0 !important;
+        border: 0 !important;
         box-shadow: none !important;
+        background: transparent !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         overflow: visible !important;
       }
       .kpi-deck .mini-cards article .kpi-label {
-        font-size: 5.5pt !important;
         margin: 0 0 0.5mm !important;
-        letter-spacing: 0.06em !important;
-        text-transform: uppercase !important;
         line-height: 1.15 !important;
       }
       .kpi-deck .mini-cards article .kpi-value {
-        font-size: 11pt !important;
         margin: 0 !important;
-        color: #0F172A !important;
-        font-weight: 700 !important;
-        letter-spacing: -0.02em !important;
         line-height: 1.05 !important;
         text-align: left !important;
-        font-variant-numeric: tabular-nums !important;
         align-self: end !important;
         overflow: visible !important;
         text-overflow: clip !important;
       }
       .kpi-deck .mini-cards article .kpi-footnote {
-        font-size: 5pt !important;
         line-height: 1.15 !important;
         margin: 0 !important;
-        padding-top: 0.4mm !important;
+        padding-top: 0.35mm !important;
         min-height: 0 !important;
-        color: #94A3B8 !important;
-        border-top: 1px solid rgba(100, 116, 139, 0.1) !important;
+        border-top: 0 !important;
         overflow: visible !important;
         text-overflow: clip !important;
       }
-      .kpi-row-label { font-size: 5.5pt !important; margin-bottom: 0.5mm !important; }
+      .kpi-row-label { margin-bottom: 0.5mm !important; }
       .exec-scope {
         margin-top: 1mm !important;
-        padding: 1mm 1.5mm !important;
-        border: 1px solid #E2E8F0 !important;
-        border-radius: 2px !important;
-        background: #F8FAFC !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
       }
       .exec-scope p {
-        font-size: 7pt !important;
         line-height: 1.3 !important;
-        color: #475569 !important;
       }
-      .dashboard-scope,       .evidence-slopes > figure.col-12 {
-        height: 24mm !important;
-        min-height: 24mm !important;
+      .dashboard-scope.scope-span-6 { grid-column: span 6 !important; }
+      .dash-grid.evidence-slopes > figure.col-12,
+      .evidence-slopes > figure.col-12 {
+        height: var(--chart-h-1) !important;
+        min-height: var(--chart-h-1) !important;
       }
       .evidence-donut-row > figure.col-12,
       .evidence-donut-row .donut-wrap {
-        min-height: 22mm !important;
+        min-height: 30mm !important;
       }
       .report-conclusion {
         margin-top: var(--section-inner-gap) !important;
@@ -1625,41 +2072,44 @@ def extract_style(html: str) -> str:
         page-break-inside: avoid !important;
       }
       .dashboard-scope p, .report-conclusion p {
-        font-size: 7.5pt !important;
         line-height: 1.3 !important;
       }
       .section-lead {
-        font-size: 7pt !important;
-        margin: 0.25mm 0 0 !important;
-        line-height: 1.15 !important;
-        color: #64748B !important;
+        margin: 0.15mm 0 0 !important;
+        line-height: 1.12 !important;
       }
       .section-purpose {
-        font-size: 6.5pt !important;
-        margin: 0.35mm 0 0 !important;
-        line-height: 1.25 !important;
-        color: #64748B !important;
+        margin: 0.15mm 0 0 !important;
+        line-height: 1.15 !important;
       }
       .section-header-block {
-        padding: 1.5mm 2mm 1.25mm 2.5mm !important;
-        margin-left: -1.5mm !important;
-        margin-right: -1.5mm !important;
-        width: calc(100% + 3mm) !important;
-        background: linear-gradient(90deg, #EFF6FF 0%, #F8FAFC 55%, #FAFBFC 100%) !important;
-        border-bottom: 1px solid #E2E8F0 !important;
-        border-left: 1.25mm solid #2563EB !important;
-        gap: 0.35mm !important;
+        padding: 0 0 0.5mm !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        background: transparent !important;
+        border-bottom: 0 !important;
+        border-left: 0 !important;
+        gap: 0.15mm !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         break-after: avoid-page !important;
         page-break-after: avoid !important;
       }
+      .section-bridge {
+        grid-column: 1 / -1 !important;
+        margin: 0 0 0.5mm !important;
+        padding: 0 !important;
+        line-height: 1.28 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
       .section-narrative {
-        padding: 1.25mm 1.5mm !important;
-        gap: 1mm !important;
-        background: #F8FAFC !important;
-        border: 1px solid #E2E8F0 !important;
-        border-radius: 2px !important;
+        padding: 0 !important;
+        gap: 1.25mm !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
       }
       .section-narrative--strip {
         display: grid !important;
@@ -1670,8 +2120,8 @@ def extract_style(html: str) -> str:
       .section-narrative--strip .narrative-block + .narrative-block {
         padding-top: 0 !important;
         border-top: 0 !important;
-        padding-left: 1.5mm !important;
-        border-left: 1px solid #E2E8F0 !important;
+        padding-left: 0 !important;
+        border-left: 0 !important;
       }
       .section-narrative--strip .narrative-block:first-child {
         padding-left: 0 !important;
@@ -1684,19 +2134,19 @@ def extract_style(html: str) -> str:
       .paper-section.section-span-6 .section-narrative--strip .narrative-block + .narrative-block {
         padding-left: 0 !important;
         border-left: 0 !important;
-        padding-top: 0.5mm !important;
-        border-top: 1px solid #E2E8F0 !important;
+        padding-top: 0 !important;
+        border-top: 0 !important;
       }
       .narrative-block + .narrative-block {
-        padding-top: 0.75mm !important;
-        border-top: 1px solid #E2E8F0 !important;
+        padding-top: 0 !important;
+        border-top: 0 !important;
       }
       .narrative-block--recommendation {
-        padding: 1mm 1.25mm 1mm 1.5mm !important;
-        background: #EFF6FF !important;
-        border: 1px solid #BFDBFE !important;
-        border-left: 2px solid #3B82F6 !important;
-        border-radius: 2px !important;
+        padding: 0.5mm 0 0.5mm 1.5mm !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-left: 0.75mm solid #3B82F6 !important;
+        border-radius: 0 !important;
       }
       .narrative-block--recommendation + .narrative-block,
       .narrative-block + .narrative-block--recommendation {
@@ -1704,33 +2154,15 @@ def extract_style(html: str) -> str:
         padding-top: 0 !important;
       }
       .narrative-label {
-        font-size: 5pt !important;
         letter-spacing: 0.07em !important;
         margin: 0 !important;
-        color: #94A3B8 !important;
       }
       .narrative-text {
-        font-size: 6.5pt !important;
         line-height: 1.3 !important;
-        color: #475569 !important;
-        font-weight: 400 !important;
-      }
-      .narrative-block--insights .narrative-text {
-        font-size: 7pt !important;
-        font-weight: 500 !important;
-        color: #334155 !important;
-      }
-      .narrative-block--engineering .narrative-text {
-        font-size: 6.5pt !important;
-        color: #64748B !important;
-      }
-      .narrative-block--recommendation .narrative-label {
-        color: #2563EB !important;
+        margin: 0 !important;
       }
       .narrative-block--recommendation .narrative-text {
-        color: #1E3A5F !important;
-        font-weight: 500 !important;
-        font-size: 6.5pt !important;
+        line-height: 1.35 !important;
       }
       .paper-body.paper-grid {
         display: grid !important;
@@ -1740,27 +2172,16 @@ def extract_style(html: str) -> str:
       }
       .paper-section {
         margin: 0 !important;
-        padding: 0 !important;
+        padding: 0 0 1mm !important;
         break-inside: auto !important;
         page-break-inside: auto !important;
-        border: 1px solid #CBD5E1 !important;
-        border-radius: 2px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
         box-shadow: none !important;
-        background: #FAFBFC !important;
-        overflow: hidden !important;
+        background: transparent !important;
+        overflow: visible !important;
       }
       __PRINT_SECTION_BREAKS__
-      #scale .viz-group-charts.chart-row > figure.chart-block,
-      #scale .dash-grid.chart-row > figure.col-6,
-      #operator .viz-group-charts.chart-row > figure.chart-block,
-      #operator .dash-grid.chart-row > figure.col-6 {
-        height: 24mm !important;
-        min-height: 24mm !important;
-      }
-      #coverage .dash-grid.chart-single > figure.col-12 {
-        height: 24mm !important;
-        min-height: 24mm !important;
-      }
       #data-profile .viz-group-charts.data-profile-layout {
         break-inside: auto !important;
         page-break-inside: auto !important;
@@ -1777,13 +2198,27 @@ def extract_style(html: str) -> str:
         max-height: none !important;
         overflow: visible !important;
       }
-      .hero-band .kpi-deck .mini-cards article .kpi-value {
-        font-size: 10pt !important;
-      }
       .hero-band .kpi-deck { gap: 1mm !important; }
       .hero-band .exec-scope {
         margin-top: 1mm !important;
         padding: 0.75mm 1.25mm !important;
+      }
+      .report-glossary {
+        margin-top: 0.5mm !important;
+        padding-top: 0.5mm !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .glossary-heading {
+        margin-bottom: 0.5mm !important;
+      }
+      .glossary-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.35mm 2.5mm !important;
+      }
+      .glossary-item {
+        font-size: 5.85pt !important;
+        line-height: 1.18 !important;
       }
       .paper-section.section-span-6 { grid-column: span 6 !important; }
       .paper-section.section-span-6 {
@@ -1796,12 +2231,12 @@ def extract_style(html: str) -> str:
         gap: var(--section-inner-gap) !important;
       }
       .section-grid {
-        padding: 0 1.5mm 1.5mm !important;
+        padding: 0 0 0.75mm !important;
       }
       .section-grid > .section-header-block {
-        margin-left: -1.5mm !important;
-        margin-right: -1.5mm !important;
-        width: calc(100% + 3mm) !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
       }
       .section-header-block + .viz-panel.viz-aside,
       .section-header-block + .viz-panel > .viz-aside {
@@ -1809,11 +2244,15 @@ def extract_style(html: str) -> str:
         page-break-before: avoid !important;
       }
       .section-title {
-        margin-bottom: 0.5mm !important;
+        margin-bottom: 0 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         break-after: avoid !important;
         page-break-after: avoid !important;
+      }
+      .section-title h2 {
+        margin: 0 !important;
+        line-height: 1.06 !important;
       }
       .section-title .section-lead {
         break-before: avoid !important;
@@ -1886,8 +2325,8 @@ def extract_style(html: str) -> str:
       }
       .cost-model-layout .cost-model-tail > figure.col-8,
       .cost-model-layout .cost-model-tail > .col-8.chart-block {
-        height: 32mm !important;
-        min-height: 32mm !important;
+        height: var(--chart-h-scatter) !important;
+        min-height: var(--chart-h-scatter) !important;
       }
       .cost-model-layout .cost-model-tail > .table-block.col-4 .dash-table-wrap {
         height: 100% !important;
@@ -1903,7 +2342,6 @@ def extract_style(html: str) -> str:
         page-break-inside: avoid !important;
       }
       #execution-diagnostics table.dash-table {
-        font-size: 4.75pt !important;
         table-layout: fixed !important;
         width: 100% !important;
       }
@@ -1977,6 +2415,7 @@ def extract_style(html: str) -> str:
         page-break-before: avoid !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
+        margin-top: 0.5mm !important;
       }
       .viz-aside > .panel-lead .table-wrap {
         max-height: none !important;
@@ -2080,10 +2519,10 @@ def extract_style(html: str) -> str:
         flex-direction: column !important;
         margin: 0 !important;
         padding: 0 !important;
-        border: 1px solid #E2E8F0 !important;
-        border-radius: 2px !important;
-        background: #FFFFFF !important;
-        overflow: hidden !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        overflow: visible !important;
       }
       figure.chart-block svg,
       .viz-group .chart-block svg,
@@ -2118,8 +2557,8 @@ def extract_style(html: str) -> str:
       .viz-group-charts.panel-stack .dash-grid.chart-row-3 > figure.col-4,
       .viz-group-charts.panel-stack .chart-row-3 > figure.chart-block,
       .viz-group-charts.panel-stack .chart-row-3 > .chart-block {
-        height: var(--chart-h-3) !important;
-        min-height: var(--chart-h-3) !important;
+        height: var(--chart-h-scatter) !important;
+        min-height: var(--chart-h-scatter) !important;
       }
       .viz-group-charts.chart-grid-4 > figure.chart-block,
       .viz-group-charts.chart-grid-4 > .chart-block,
@@ -2144,6 +2583,27 @@ def extract_style(html: str) -> str:
         height: var(--chart-h-1) !important;
         min-height: var(--chart-h-1) !important;
       }
+      .viz-aside > .panel-body .dash-grid.chart-row > figure.chart-block,
+      .viz-aside > .col-8.panel-body .dash-grid.chart-row > figure.chart-block,
+      .viz-aside > .col-8.panel-body .viz-group-charts .chart-row > figure.chart-block {
+        height: var(--chart-h-scatter) !important;
+        min-height: var(--chart-h-scatter) !important;
+      }
+      figure.chart-block:has(svg.scatter-chart),
+      .dash-grid.chart-row > figure.col-6:has(svg.scatter-chart) {
+        height: var(--chart-h-scatter) !important;
+        min-height: var(--chart-h-scatter) !important;
+      }
+      .paper-section.section-span-6 .dash-grid.chart-row > figure.chart-block,
+      .paper-section.section-span-6 .viz-group-charts.chart-row > figure.chart-block,
+      .paper-section.section-span-6 .dash-grid.chart-row > figure.col-6 {
+        height: var(--chart-h-scatter) !important;
+        min-height: var(--chart-h-scatter) !important;
+      }
+      figure.chart-block:has(svg[aria-label*="Rows processed"]) {
+        height: 54mm !important;
+        min-height: 54mm !important;
+      }
       .viz-group-charts.evidence-layout > figure.chart-block .donut-wrap {
         flex: 1 1 auto !important;
         height: auto !important;
@@ -2151,25 +2611,28 @@ def extract_style(html: str) -> str:
       }
       .viz-group-charts.evidence-layout .donut-wrap {
         height: 100% !important;
-        min-height: var(--chart-h-2) !important;
+        min-height: var(--chart-h-1) !important;
       }
       .waterfall-grid .waterfall-card {
-        min-height: var(--chart-h-4) !important;
+        min-height: var(--chart-h-waterfall) !important;
         height: 100% !important;
       }
       .slide-headline { display: none !important; }
       .slide-action { display: none !important; }
-      .section-title h2 { font-size: 15pt !important; margin-bottom: 0 !important; line-height: 1.08 !important; color: #0F172A !important; }
+      .section-title h2 { margin: 0 !important; line-height: 1.06 !important; }
       .waterfall-card {
-        padding: 1.25mm !important;
+        padding: 0.5mm 0 1mm !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
-      .waterfall-card h3 { font-size: 8.5pt !important; margin: 0 0 0.35mm !important; font-weight: 600 !important; color: #0F172A !important; }
-      .waterfall-card p { font-size: 6pt !important; margin: 0 0 0.75mm !important; color: #64748B !important; line-height: 1.2 !important; }
+      .waterfall-card h3 { margin: 0 0 0.35mm !important; }
+      .waterfall-card p { margin: 0 0 0.75mm !important; line-height: 1.2 !important; }
       .waterfall-row { margin-bottom: 0.5mm !important; }
       .waterfall-track { height: 7px !important; }
-      .waterfall-row span, .waterfall-row code { font-size: 6pt !important; }
       .paper-section svg.donut {
         max-height: none !important;
         margin: 0 !important;
@@ -2221,9 +2684,10 @@ def extract_style(html: str) -> str:
         grid-template-columns: 24mm minmax(0, 1fr) !important;
         gap: 2mm !important;
         margin: 0 !important;
-        padding: 1.5mm 2mm !important;
-        border: 1px solid #E2E8F0 !important;
-        border-radius: 2px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
         height: 100% !important;
       }
       .evidence-layout .donut {
@@ -2236,7 +2700,6 @@ def extract_style(html: str) -> str:
       .evidence-layout .donut-legend li {
         grid-template-columns: 2mm minmax(0, 1fr) auto !important;
         gap: 1mm !important;
-        font-size: 5.5pt !important;
         line-height: 1.2 !important;
       }
       .evidence-layout .donut-legend li span {
@@ -2254,12 +2717,9 @@ def extract_style(html: str) -> str:
       }
       .table-panel table {
         table-layout: auto !important;
-        font-size: 5.5pt !important;
       }
       .table-panel th {
-        font-size: 5pt !important;
         white-space: nowrap !important;
-        letter-spacing: -0.01em !important;
         padding: 0.5px 2px !important;
       }
       .table-panel td {
@@ -2277,8 +2737,8 @@ def extract_style(html: str) -> str:
       .viz-stack-aside .viz-group-charts.chart-row-3 > .chart-block,
       .viz-stack-below .dash-grid.chart-row-3 > figure.col-4,
       .viz-stack-below .viz-group-charts.chart-row-3 > figure.chart-block {
-        height: var(--chart-h-3) !important;
-        min-height: var(--chart-h-3) !important;
+        height: var(--chart-h-scatter) !important;
+        min-height: var(--chart-h-scatter) !important;
       }
       .viz-stack-below .dash-grid.chart-row > figure.col-6,
       .viz-stack-below .viz-group-charts.chart-row > figure.chart-block {
@@ -2288,22 +2748,16 @@ def extract_style(html: str) -> str:
       .viz-stack-below .table-panel {
         margin-top: 0 !important;
       }
-      table { font-size: 6pt !important; table-layout: auto !important; }
+      table { table-layout: auto !important; }
       table.dash-table {
         border-collapse: separate !important;
         border-spacing: 0 !important;
-        font-size: 6pt !important;
       }
       table.dash-table thead th {
         padding: 1mm 1.5mm !important;
         border: 0 !important;
         border-bottom: 1px solid #E2E8F0 !important;
         background: #F8FAFC !important;
-        color: #64748B !important;
-        font-size: 5pt !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.05em !important;
-        text-transform: uppercase !important;
         white-space: nowrap !important;
         line-height: 1.15 !important;
       }
@@ -2311,8 +2765,6 @@ def extract_style(html: str) -> str:
         padding: 0.75mm 1.5mm !important;
         border: 0 !important;
         border-bottom: 1px solid #F1F5F9 !important;
-        color: #334155 !important;
-        font-size: 5.5pt !important;
         line-height: 1.2 !important;
         word-break: normal !important;
         overflow-wrap: normal !important;
@@ -2363,15 +2815,13 @@ def extract_style(html: str) -> str:
         color: #B45309 !important;
       }
       .table-block .dash-table-wrap {
-        border: 1px solid #E2E8F0 !important;
-        border-radius: 2px !important;
-        background: #FFFFFF !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
         overflow: hidden !important;
       }
       th {
-        font-size: 5pt !important;
         white-space: nowrap !important;
-        letter-spacing: -0.01em !important;
         padding: 0.5px 2px !important;
         line-height: 1.15 !important;
       }
@@ -2382,9 +2832,6 @@ def extract_style(html: str) -> str:
         overflow-wrap: normal !important;
         hyphens: none !important;
       }
-      .viz-aside > .panel-lead table {
-        font-size: 5.5pt !important;
-      }
       .viz-aside > .panel-lead th {
         white-space: normal !important;
       }
@@ -2394,14 +2841,56 @@ def extract_style(html: str) -> str:
         height: auto !important;
       }
       .report-conclusion {
-        padding: 1.5mm 2mm 1.5mm 2.5mm !important;
-        border: 1px solid #BFDBFE !important;
-        border-left: 1.25mm solid #2563EB !important;
-        border-radius: 2px !important;
-        background: #EFF6FF !important;
+        padding: 1mm 0 1mm 2.5mm !important;
+        border: 0 !important;
+        border-left: 0.75mm solid #2563EB !important;
+        border-radius: 0 !important;
+        background: transparent !important;
         margin-top: var(--section-inner-gap) !important;
       }
-      .dashboard-scope, .report-conclusion { background: #EFF6FF !important; }
+      #executive-summary {
+        break-before: page !important;
+        page-break-before: always !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .exec-summary {
+        gap: 2.5mm !important;
+      }
+      .exec-summary-header {
+        gap: 0.5mm !important;
+        padding-bottom: 1.25mm !important;
+        border-bottom: 1px solid #E2E8F0 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      .exec-summary-eyebrow {
+        margin: 0 !important;
+      }
+      .exec-summary-header h2 {
+        margin: 0 !important;
+        line-height: 1.06 !important;
+      }
+      .exec-summary-deck {
+        line-height: 1.3 !important;
+        margin: 0.25mm 0 0 !important;
+        max-width: none !important;
+      }
+      .exec-summary-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 2mm 3mm !important;
+      }
+      .exec-summary-block h3 {
+        margin: 0 0 0.5mm !important;
+      }
+      .exec-summary-block p {
+        line-height: 1.32 !important;
+      }
+      .exec-summary-block--wide {
+        grid-column: 1 / -1 !important;
+      }
+      .dashboard-scope { background: transparent !important; }
     }
     """
     extra = extra.replace("__PRINT_SECTION_BREAKS__", page_breaks)
@@ -2657,6 +3146,9 @@ def parse_kpi_article(article: str) -> tuple[str, str, str]:
     if value_match:
         value = (value_match.group(1) or value_match.group(2) or "").strip()
     footnote = foot_match.group(1).strip() if foot_match else ""
+    if not footnote:
+        span_match = re.search(r"<span>([^<]*)</span>", article)
+        footnote = span_match.group(1).strip() if span_match else ""
     return label, value, footnote
 
 
@@ -2669,6 +3161,17 @@ def render_kpi_article(label: str, value: str, footnote: str = "") -> str:
         f'<p class="kpi-footnote">{foot}</p>'
         f"</article>"
     )
+
+
+def normalize_kpi_article_html(article: str) -> str:
+    if 'class="kpi-card"' in article and 'class="kpi-label"' in article:
+        return article
+    label, value, footnote = parse_kpi_article(article)
+    if not label or not value:
+        return article
+    if not footnote:
+        footnote = KPI_EXPLANATIONS.get(label, "")
+    return render_kpi_article(label, value, footnote)
 
 
 def parse_kpi_articles(mini_cards_html: str) -> dict[str, str]:
@@ -2689,7 +3192,11 @@ def build_kpi_deck(rows: list[tuple[str, list[str]]], articles: dict[str, str]) 
     parts: list[str] = ['<div class="kpi-deck">']
     used: set[str] = set()
     for row_label, labels in rows:
-        cards = "".join(articles[label] for label in labels if label in articles)
+        cards = "".join(
+            normalize_kpi_article_html(articles[label])
+            for label in labels
+            if label in articles
+        )
         for label in labels:
             used.add(label)
         if not cards:
@@ -2701,7 +3208,9 @@ def build_kpi_deck(rows: list[tuple[str, list[str]]], articles: dict[str, str]) 
             f'<div class="{cols_class}">{cards}</div></div>'
         )
     orphans = "".join(
-        article for label, article in articles.items() if label not in used
+        normalize_kpi_article_html(article)
+        for label, article in articles.items()
+        if label not in used
     )
     if orphans:
         orphan_count = orphans.count('class="kpi-card"')
@@ -2714,7 +3223,7 @@ def build_kpi_deck(rows: list[tuple[str, list[str]]], articles: dict[str, str]) 
 
 
 def restructure_mini_cards(html_chunk: str, rows: list[tuple[str, list[str]]]) -> str:
-    match = re.search(r'<div class="mini-cards">.*?</div>', html_chunk, re.S)
+    match = re.search(r'<div class="mini-cards[^"]*">.*?</div>', html_chunk, re.S)
     if not match:
         return html_chunk
     articles = parse_kpi_articles(match.group(0))
@@ -3122,6 +3631,12 @@ def render_viz_group(
     return f'<div class="{" ".join(classes)}"><div class="panel-body">{charts}</div></div>'
 
 
+def render_section_bridge(text: str) -> str:
+    if not text.strip():
+        return ""
+    return f'<p class="section-bridge">{text.strip()}</p>'
+
+
 def apply_viz_groups(section_html: str, section_id: str) -> str:
     groups = SECTION_GROUPS.get(section_id)
     if not groups:
@@ -3147,7 +3662,9 @@ def apply_viz_groups(section_html: str, section_id: str) -> str:
             section_html, "mini-cards"
         )
         if mini_html:
-            mini_cards = restructure_mini_cards(mini_html, PREDICTION_KPI_ROWS) + "\n"
+            mini_cards = inject_kpi_explanations(
+                restructure_mini_cards(mini_html, PREDICTION_KPI_ROWS)
+            ) + "\n"
 
     open_tag_match = re.match(
         r'(<section id="[^"]+"[^>]*>)',
@@ -3182,6 +3699,9 @@ def apply_viz_groups(section_html: str, section_id: str) -> str:
         grid_parts.append(
             f'<div class="section-header-block">{"".join(header_bits)}</div>'
         )
+    bridge_html = render_section_bridge(SECTION_BRIDGES.get(section_id, ""))
+    if bridge_html:
+        grid_parts.append(bridge_html)
     grid_parts.append("".join(rendered))
     grid_parts.append("</div>")
 
@@ -3368,26 +3888,20 @@ def inject_section_intro(section_html: str, section_id: str) -> str:
 
 def inject_kpi_explanations(html_chunk: str) -> str:
     def process_article(match: re.Match[str]) -> str:
-        article = match.group(0)
-        label, value, footnote = parse_kpi_article(article)
-        if not label or not value:
-            return article
-        if not footnote:
-            footnote = KPI_EXPLANATIONS.get(label, "")
-        return render_kpi_article(label, value, footnote)
+        return normalize_kpi_article_html(match.group(0))
 
     def process_mini_cards(match: re.Match[str]) -> str:
-        inner = match.group(1)
+        opening, inner, closing = match.group(1), match.group(2), match.group(3)
         processed = re.sub(
             r"<article[^>]*>.*?</article>",
             process_article,
             inner,
             flags=re.S,
         )
-        return f'<div class="mini-cards">{processed}</div>'
+        return f"{opening}{processed}{closing}"
 
     return re.sub(
-        r'<div class="mini-cards">(.*?)</div>',
+        r'(<div class="mini-cards[^"]*">)(.*?)(</div>)',
         process_mini_cards,
         html_chunk,
         flags=re.S,
@@ -3456,7 +3970,7 @@ def patch_hero_subtitle(header: str) -> str:
 def extract_header(html: str) -> str:
     hero = re.search(r'<header class="hero review-hero">.*?</header>', html, re.S)
     mini = re.search(
-        r'<div class="mini-cards">.*?</div>\s*(?=<div class="paper-body)',
+        r'<div class="mini-cards[^"]*">.*?</div>\s*(?=<div class="paper-body)',
         html,
         re.S,
     )
@@ -3464,11 +3978,13 @@ def extract_header(html: str) -> str:
         raise ValueError("Could not extract hero or mini-cards from dashboard_v2.html")
     kpi_deck = restructure_mini_cards(mini.group(0), HERO_KPI_ROWS)
     scope = f'<div class="exec-scope"><p>{HERO_SCOPE}</p></div>'
+    glossary = render_report_glossary()
     return (
         patch_hero_subtitle(hero.group(0))
         + '\n<div class="hero-band">'
         + kpi_deck
         + scope
+        + glossary
         + "</div>"
     )
 
@@ -3496,7 +4012,7 @@ def build_brief(html: str) -> str:
             sections.append(processed)
     header = inject_kpi_explanations(extract_header(html))
     body = enhance_dashboard_tables(
-        inject_kpi_explanations("\n".join(sections) + REPORT_CONCLUSION)
+        inject_kpi_explanations("\n".join(sections) + EXECUTIVE_SUMMARY_PAGE)
     )
 
     return f"""<!DOCTYPE html>

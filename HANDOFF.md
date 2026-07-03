@@ -1,145 +1,137 @@
 # Handoff
-> Written: 2026-06-18 08:54 | Branch: main | Dir: /Users/harshkashyap/Projects/University of Edinburgh
+> Written: 2026-06-26 20:10 | Branch: main | Dir: /Users/harshkashyap/Projects/University of Edinburgh
 
 ## Goal
-Finish and preserve the Odyssey DataFusion benchmark review artifact: a human-written, PDF-ready report built from local DataFusion benchmark results and the first explainable planner cost model. The current shareable artifact is the PDF at `docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf`, generated from `docs/output/html/dashboard_v2.html`.
+Maintain two shareable DataFusion benchmark artifacts for Professor Boris Grot's group: the full **Benchmark Analysis** report (`dashboard_v2.html` → 38-page PDF) and the shorter **executive Cost Model Brief** (`dashboard_exec.html` → 7-page PDF). The exec brief is built from `dashboard_v2.html` via `build_dashboard_exec.py` — source of truth for layout, narrative, typography, and print CSS. Benchmark numbers and narrative content must not change unless the user explicitly requests a data refresh.
 
 ## Current state
-- **Done:**
-  - `docs/output/html/dashboard_v2.html` was directly edited, per user instruction, without regenerating from `docs/build/build_dashboard_v2.py`.
-  - Visible HTML/web/editor artifacts were removed from the output report: toolbar/edit controls, source path note, command snippets, sticky navigation, collapsible details, and prompt-audit wording.
-  - The report prose was humanized repeatedly. Removed formulaic labels such as `Measured.`, `Result.`, `Planner note.`, `Planner impact:`, `Bottom line`, `Metric Decoder`, `Final Review Canvas`, `dashboard`, `canvas`, and other AI-looking phrasing.
-  - Source-visible class/id names in `dashboard_v2.html` were cleaned where possible, for example using report/paper terminology instead of `ui-*`, `raw-details`, or generated-artifact names.
-  - Print CSS in `dashboard_v2.html` was fixed after the user reported text skipping to later pages and too much empty space.
-  - The project PDF was regenerated from the cleaned HTML, with appendix tables expanded, and validated.
-- **In progress:** None.
+- **Done (this extended session):**
+  - **Visual simplification** — Removed nested borders/boxes on cards, tables, SVGs; whitespace + subtle row backgrounds only. `patch_print_css()` stops v2 print rules re-adding borders.
+  - **Chart sizing** — Raised `--chart-h-*` tokens (screen + print); removed 24mm print caps on scale/operator/coverage; taller scatter, side-by-side, and aside charts; Rows processed chart gets extra print height.
+  - **Section header tightening** — Less padding/gap on `.section-header-block`, `.section-purpose`, print equivalents.
+  - **Recommendation rewrite** — All `SECTION_GROUPS` recommendation strings rewritten as concrete engineering actions with existing metrics. `REPORT_CONCLUSION` cleared (no duplicate closing box).
+  - **Executive summary page** — `EXECUTIVE_SUMMARY_PAGE` section (`#executive-summary`) appended at end; `PRINT_BREAK_BEFORE_ALWAYS` includes it; PDF page 7 is synthesis deck.
+  - **Narrative flow** — `SECTION_BRIDGES` dict (10 bridges from scale onward); injected via `render_section_bridge()` after header block; `HERO_SCOPE` reframed as pack → drivers → operators → fit → error → actions.
+  - **Typography consistency audit** — Unified design system in `extract_style()`: `:root` type tokens + `#ui-content` rules for chart titles, section titles, subtitles, KPI labels, table headers/values, recommendation boxes, captions, exec summary. Print typography driven by token overrides in `@media print :root` (removed ~40 scattered print `font-size` rules). Regenerated HTML + 7-page PDF; visual QA on pages 1–3 and 7.
+  - **Earlier session (already on main at `b5f6e0f`):** 12-column grid, KPI print clipping fix, stacked chart→insight→table panels, cost-model waterfall layout, evidence appendix layout.
+- **In progress:** None — typography audit complete; outputs regenerated locally.
 - **Blocked:** None.
 
 ## Decisions made
 | Decision | Why | Alternatives rejected |
 |----------|-----|----------------------|
-| Edit `docs/output/html/dashboard_v2.html` directly | User explicitly said not to change the Python builder for the final humanization pass | Regenerating from `docs/build/build_dashboard_v2.py`, which would overwrite direct prose polish |
-| Keep benchmark numbers, charts, and tables unchanged | The user wanted presentation/prose cleanup, not a data change | Recomputing or simplifying benchmark results |
-| Remove HTML-specific UI and source clues | The PDF is intended for sharing externally and should not look like a web/dashboard export | Leaving controls hidden only in print CSS |
-| Relax print page breaks instead of shrinking all content aggressively | Forced breaks caused text to jump and produced empty/half-empty pages | Keeping `break-before: page` for every section |
-| Print with Chrome headless using `--no-pdf-header-footer` | Removes Chrome date/title/file-path headers and footers from the shared PDF | Browser default print output with file path footer |
-| Leave `docs/build/build_dashboard_v2.py` dirty but not rebuilt | Earlier source changes are part of the broader dashboard work, but the final user request was direct HTML-only | Trying to reconcile builder and HTML during final PDF polish |
+| `build_dashboard_exec.py` as exec brief source of truth | Regenerates layout/CSS/narrative from v2 without hand-editing 3k+ lines HTML | Continuing to hand-edit `dashboard_exec.html` only |
+| `#ui-content` typography tokens + print `:root` overrides | Single design system for screen and PDF; one place to change sizes | Per-component print `font-size` rules (inconsistent, hard to audit) |
+| Eyebrow token for KPI labels, table headers, narrative labels | Visual hierarchy: uppercase small labels vs sentence-case titles/body | Mixed sizes (8px panel-lead tables, 4.75pt diagnostics exception) |
+| `SECTION_BRIDGES` after section headers | Story arc without duplicating metrics in recommendations | Longer recommendation boxes only |
+| Executive summary as final page (page 7) | CTO sign-off synthesizing prior sections | Inline conclusion strip only (`REPORT_CONCLUSION` removed) |
+| Section order: coverage → … → evidence → executive-summary | Logical flow from pack composition to actions | Original v2 section order unchanged in source HTML |
+| Visual simplification (no nested borders) | Cleaner exec PDF; v2 print patches had re-added borders on SVGs/tables | Keeping card chrome from v2 |
+| Commit only builder + exec HTML + exec PDF when user asks | QA PNGs and `tmp/` are local review artifacts | `git add .` |
 
 ## Open questions
-- [ ] Unknown: Whether the user wants the direct HTML polish back-ported into `docs/build/build_dashboard_v2.py`. This matters because rebuilding from the Python script will overwrite the current direct HTML edits.
-- [ ] Unknown: Whether the email to Professor Grot and Shyam was sent with the final 25-page PDF.
-- [ ] Hunch: The PDF is now acceptable for sharing, but a final human visual pass in Preview is still worth doing because charts and long tables are visually dense.
+- [ ] Unknown: Whether user wants uncommitted session work committed and pushed — matters for sharing with Professor Grot.
+- [ ] Unknown: Whether 7-page exec brief should compress to 6 pages — matters for email attachment size.
+- [ ] Unknown: Whether `Odyssey DataFusion Benchmark Appendix.pdf` (untracked) should be added to repo or kept local.
+- [ ] Hunch: Hero KPI footnote labels on page 1 may still overlap slightly — layout/spacing pass, not typography.
+- [ ] Unknown: Whether full `dashboard_v2.html` polish should be back-ported into `build_dashboard_v2.py` — rebuilding v2 would overwrite direct HTML edits.
 
 ## Blockers & dependencies
 | What | Who/Where | Status |
 |------|-----------|--------|
-| Final send decision | User | Not confirmed |
-| Back-porting HTML prose into builder | User/next agent | Optional, not requested |
-| MinIO/S3 benchmark runs | Future project work | Not started |
+| Professor Grot / Shyam send decision | User | Not confirmed |
+| Benchmark Appendix PDF inclusion | User | Untracked locally |
+| Commit + push of typography/narrative session | User | Uncommitted locally |
+| MinIO/S3 benchmark runs | Future work | Not started |
 
 ## Environment
-- **Branch:** main
-- **Uncommitted changes:** `docs/build/build_dashboard_v2.py`, `docs/output/html/dashboard_v2.html`, and `docs/output/reports/datafusion-local-benchmark-final-analysis.md` are modified. `HANDOFF.md` is being refreshed in this handoff step.
-- **Recent commits:** `cc829b1 feat: add datafusion benchmark cost model dashboard`; `3a662f7 Fix DataFusion error in main.rs and update explain logic`; `3637e31 Add handoff doc and codebase knowledge graph for future sessions.`; `93ff29c first commit`.
-- **Build status:** Combined benchmark analysis and dashboard builder were run successfully earlier. Final PDF was printed directly from the edited HTML into `docs/output/pdf/`.
-- **Test status:** No formal test suite. Checks run: `ReadLints` on edited HTML, focused text scans for AI/web artifacts, `pdfinfo`, `pdftotext -layout`, `pdftoppm` render checks for representative pages.
-- **Active processes:** None known. Chrome print jobs appeared as aborted background tasks only because the process was killed after the PDF had already been written and validated.
+- **Branch:** main (last pushed `b5f6e0f`; local commits ahead with uncommitted changes)
+- **Uncommitted changes:** Modified — `docs/build/build_dashboard_exec.py`, `docs/output/html/dashboard_exec.html`, `docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf`, `HANDOFF.md`, `.claude/knowledge_graph.md`. Untracked — QA PNGs (`docs/output/html/pdf-page-*.png`, `grid-check-*.png`), `tmp/`, `.claude/brainstorm-history.md`, `docs/output/pdf/Odyssey DataFusion Benchmark Appendix.pdf`
+- **Recent commits:** `b5f6e0f feat(docs): Add polished executive DataFusion cost model brief`; `bd627a4 Update DataFusion benchmark review PDF`; `cc829b1 feat: add datafusion benchmark cost model dashboard`
+- **Build status:** `python3 docs/build/build_dashboard_exec.py` exits 0
+- **Test status:** No formal test suite. Visual QA via Chrome headless PDF + `pdftoppm` at 144dpi. `pdfinfo` reports **7 pages** for Cost Model Brief.
+- **Active processes:** None
 
 ## What worked
-- Directly editing `docs/output/html/dashboard_v2.html` was the fastest way to preserve user-requested humanized wording without fighting the generator.
-- Focused `rg` scans worked well for catching obvious AI/web artifact phrases: `dashboard`, `canvas`, `Metric Decoder`, `Bottom line`, `Measured.`, `Result.`, `Planner note.`, `WYSIWYG`, `Live controls`, command snippets, and `<details>`.
-- The PDF page issue was caused by print CSS:
-  - `.review-hero { break-after: page; }`
-  - `.mini-cards { break-after: page; }`
-  - `.paper-section:nth-of-type(n+2) { break-before: page; }`
-- Removing those forced breaks reduced the PDF from 33 pages to 25 pages. Expanding appendix tables increased the final project PDF to 38 pages with the supporting tables visible.
-- `--no-pdf-header-footer` removed Chrome's default date/title/path/page footer.
-- `pdftotext -layout` page density is a quick way to detect blank pages before visual review.
-- `pdftoppm` rendered pages 1, 12, 25 for visual inspection; the final render no longer showed Chrome headers/footers.
+- `#ui-content` + CSS custom properties: screen and print share one typography block; print only overrides token values in `:root`.
+- `SECTION_BRIDGES` + `render_section_bridge()` for narrative bridges between sections.
+- `EXECUTIVE_SUMMARY_PAGE` as static HTML constant in builder — edit synthesis copy without touching v2.
+- `extract_style()` append pattern: v2 base CSS unchanged on disk; all exec-specific rules live in Python `extra` string.
+- `pdftoppm -png -r 144 -f N -l N` for page-by-page typography/layout QA.
+- Chrome headless `--no-pdf-header-footer` for clean PDFs.
+- Scoped KPI normalization to `.kpi-deck .mini-cards` only (avoids converting waterfall `<article>` cards).
 
 ## What didn't work
-- Relying on print CSS that forced every section to start on a new page caused large empty areas and text skipping to later pages.
-- Chrome headless writes the PDF quickly but can keep noisy updater processes/logs alive. Killing the leftover Chrome parent after output is written is safe if `pdfinfo` confirms the file exists.
-- The shell `ps -p ...` check unexpectedly hit a shell wrapper/alias issue and printed `grep` usage. Do not rely on that check; use task completion, `pdfinfo`, and file validation instead.
-- Rebuilding `dashboard_v2.html` from `docs/build/build_dashboard_v2.py` after direct polish would lose the final direct edits unless the builder is updated first.
+- Orphaned CSS during typography refactor (section title rules detached from selector) — fixed by restoring `#ui-content .section-title h2` block before regenerating.
+- Empty CSS rule blocks left after stripping font-size — removed before commit.
+- `git commit -m "$(cat <<'EOF'...)"` hung in agent shell — use `-F` file or short `-m`.
+- Browser MCP cannot open `file://` URLs — use `pdftoppm` or local HTTP server.
+- Forced page breaks on diagnostics/deep-dive left half-empty pages — removed from `PRINT_BREAK_BEFORE_ALWAYS`.
+- Per-table font exceptions (`#execution-diagnostics` 4.75pt, `.panel-lead` smaller sizes) fought the design system — removed in typography pass.
 
 ## Commands
 ```bash
-# Regenerate combined local benchmark analysis
-cd "/Users/harshkashyap/Projects/University of Edinburgh/datafusion-demo"
-python3.11 scripts/combine_benchmark_analysis.py
-
-# Rebuild generated dashboard from Python builder
-# Warning: this overwrites direct edits in docs/output/html/dashboard_v2.html.
+# Regenerate executive brief HTML (source of truth: docs/build/build_dashboard_exec.py)
 cd "/Users/harshkashyap/Projects/University of Edinburgh"
-python3.11 "docs/build/build_dashboard_v2.py"
+python3 docs/build/build_dashboard_exec.py
 
-# Print current HTML to the final Desktop PDF without browser header/footer
-cd "/Users/harshkashyap/Projects/University of Edinburgh"
-tmpdir="$(mktemp -d)" && "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+# Print exec brief to PDF (no Chrome header/footer)
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless=new \
   --disable-gpu \
-  --no-first-run \
   --no-pdf-header-footer \
-  --user-data-dir="$tmpdir" \
+  --print-to-pdf="/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf" \
+  "file:///Users/harshkashyap/Projects/University%20of%20Edinburgh/docs/output/html/dashboard_exec.html"
+
+# Validate PDF
+pdfinfo "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf"
+pdftoppm -png -r 144 -f 1 -l 7 "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf" "docs/output/html/pdf-page"
+
+# Regenerate full benchmark analysis dashboard (overwrites direct v2 HTML edits)
+python3 docs/build/build_dashboard_v2.py
+
+# Print full analysis PDF (38-page artifact)
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new \
+  --disable-gpu \
+  --no-pdf-header-footer \
   --print-to-pdf="/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf" \
-  "file:///Users/harshkashyap/Projects/University%20of%20Edinburgh/docs/output/html/dashboard_v2.html"; \
-status=$?; rm -rf "$tmpdir"; exit $status
+  "file:///Users/harshkashyap/Projects/University%20of%20Edinburgh/docs/output/html/dashboard_v2.html"
 
-# Inspect final PDF
-pdfinfo "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf"
-
-# Check per-page text density
-python3.11 - <<'PY'
-import subprocess
-from pathlib import Path
-pdf = Path('/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf')
-text = subprocess.check_output(['pdftotext', '-layout', str(pdf), '-'], text=True, errors='replace')
-for i, page in enumerate(text.split('\f'), start=1):
-    stripped = ''.join(page.split())
-    if stripped:
-        print(f'page {i:02d}: {len(stripped)} chars')
-    elif i < len(text.split('\f')):
-        print(f'page {i:02d}: EMPTY')
-PY
-
-# Render representative pages for visual checks
-outdir="$(mktemp -d)"
-pdftoppm -png -f 1 -l 1 "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf" "$outdir/page"
-pdftoppm -png -f 35 -l 38 "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf" "$outdir/page"
-echo "$outdir"
-
-# Git state
-git status --short
-git diff --stat
+# Combined benchmark data refresh (if numbers need updating)
+cd "/Users/harshkashyap/Projects/University of Edinburgh/datafusion-demo"
+python3 scripts/combine_benchmark_analysis.py
 ```
 
 ## Key files
 | File | Why It Matters |
 |------|---------------|
-| `docs/output/html/dashboard_v2.html` | Final direct-edited HTML source for the PDF. Do not regenerate unless builder changes are intentionally back-ported. |
-| `docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf` | Final shareable PDF, regenerated after print CSS and expanded-appendix fixes. |
-| `docs/build/build_dashboard_v2.py` | Original generator for dashboard v2; currently not fully in sync with final direct HTML polish. |
-| `docs/output/reports/datafusion-local-benchmark-final-analysis.md` | Source benchmark analysis report for the dashboard narrative and numbers. |
-| `datafusion-demo/scripts/combine_benchmark_analysis.py` | Combines benchmark runs into the report data package. |
-| `.claude/knowledge_graph.md` | Persistent repo knowledge; updated with the final dashboard/PDF state. |
-| `~/.claude/memory/expert/odyssey_datafusion_dashboard_pdf_polish.md` | Cross-session memory note for the final HTML/PDF polish workflow. |
-| `.cursor/rules/commit-messages.mdc` | Commit messages must avoid the forbidden words listed there. |
+| `docs/build/build_dashboard_exec.py` | Exec brief builder: `SECTION_GROUPS`, `SECTION_BRIDGES`, `EXECUTIVE_SUMMARY_PAGE`, grid layouts, typography tokens, print CSS |
+| `docs/output/html/dashboard_exec.html` | Generated exec brief — regenerate, do not hand-edit |
+| `docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf` | 7-page CTO brief PDF (typography-unified) |
+| `docs/output/html/dashboard_v2.html` | Full analysis HTML (upstream for exec brief; direct-edited 38-page artifact) |
+| `docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf` | Full 38-page analysis PDF |
+| `docs/build/build_dashboard_v2.py` | Generator for v2 baseline charts/data |
+| `.claude/knowledge_graph.md` | Repo knowledge graph — exec pipeline, typography tokens, section arc |
+| `~/.claude/memory/expert/odyssey_datafusion_dashboard_exec_brief.md` | Cross-session exec brief build/print notes |
+| `.cursor/rules/commit-messages.mdc` | Forbidden words in commit messages (includes "cloud", "cursor") |
 
 ## External links
 None.
 
 ## Memory snapshot
-- `odyssey_datafusion_arrow_prep.md` — older expert note covering the DataFusion setup and benchmark pipeline before the final dashboard/PDF polish.
-- `odyssey_datafusion_dashboard_pdf_polish.md` — new expert note for the final shareable report cleanup and PDF print validation.
+- `odyssey_datafusion_dashboard_exec_brief.md` — exec brief builder, grid layouts, PDF print command, visual QA loop.
+- `odyssey_datafusion_dashboard_pdf_polish.md` — full `dashboard_v2.html` direct-edit and 38-page PDF polish (earlier session).
+- `odyssey_datafusion_arrow_prep.md` — benchmark pipeline and DataFusion demo context.
 
 ## Persistent context
 - Knowledge graph: `.claude/knowledge_graph.md`
-- Approach notes: None found.
-- Design specs: `docs/output/html/dashboard_v2.html` is the current design artifact.
-- Memory index: `/Users/harshkashyap/.claude/memory/expert/INDEX.md`
+- Approach notes: None.
+- Design specs: `build_dashboard_exec.py` — grid (`--grid-cols`, `--grid-gutter`), chart heights (`--chart-h-*`), typography (`--type-hero` … `--type-caption`), KPI (`--kpi-card-h`)
+- Memory index: `~/.claude/memory/expert/INDEX.md`
 
 ## Next steps
-1. Open `docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf` in Preview and skim page transitions — verify: no large blank gaps, no Chrome path/footer, no clipped charts, appendix tables visible.
-2. Decide whether to back-port the final direct HTML edits into `docs/build/build_dashboard_v2.py` — verify: rebuilding does not reintroduce AI/web wording or forced page breaks.
-3. If sharing externally, attach the project PDF to the email for Professor Grot and Shyam — verify: attachment opens as the 38-page A4 PDF generated after expanding appendix tables.
+1. If user wants to ship: commit `build_dashboard_exec.py`, `dashboard_exec.html`, Cost Model Brief PDF — verify: `git status` clean for deliverables; commit message avoids forbidden words per `.cursor/rules/commit-messages.mdc`.
+2. Open regenerated PDF in Preview — verify: typography hierarchy consistent (eyebrows uppercase, section titles 15pt print, recommendations blue label), 7 pages, no Chrome footer.
+3. Optional: tighten hero KPI footnote overlap on page 1 via grid/padding in `.kpi-deck` print rules — verify: `pdftoppm` page 1 footnotes not clipped/overlapping.
+4. Decide exec vs full PDF for Professor Grot email — verify: attach intended PDF only.
