@@ -6,12 +6,15 @@ target/
 
 # QA / temp previews (never in output/html)
 tmp/
-docs/output/html/**/*.png
-docs/output/previews/
+Level1/tmp/
+Level1/docs/output/html/**/*.png
+Level1/docs/output/previews/
+Level2/docs/output/html/**/*.png
+Level2/tmp/
 
-datafusion-demo/data/generated/**
-!datafusion-demo/data/generated/.gitkeep
-datafusion-demo/benchmarks/results/**
-!datafusion-demo/benchmarks/results/.gitkeep
-datafusion-demo/benchmarks/explain/**
-!datafusion-demo/benchmarks/explain/.gitkeep
+Level1/datafusion-demo/data/generated/**
+!Level1/datafusion-demo/data/generated/.gitkeep
+Level1/datafusion-demo/benchmarks/results/**
+!Level1/datafusion-demo/benchmarks/results/.gitkeep
+Level1/datafusion-demo/benchmarks/explain/**
+!Level1/datafusion-demo/benchmarks/explain/.gitkeep

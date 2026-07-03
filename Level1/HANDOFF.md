@@ -1,5 +1,5 @@
 # Handoff
-> Written: 2026-06-26 20:10 | Branch: main | Dir: /Users/harshkashyap/Projects/University of Edinburgh
+> Written: 2026-06-26 20:10 | Branch: main | Dir: /Users/harshkashyap/Projects/University of Edinburgh/Level1
 
 ## Goal
 Maintain two shareable DataFusion benchmark artifacts for Professor Boris Grot's group: the full **Benchmark Analysis** report (`dashboard_v2.html` → 38-page PDF) and the shorter **executive Cost Model Brief** (`dashboard_exec.html` → 7-page PDF). The exec brief is built from `dashboard_v2.html` via `build_dashboard_exec.py` — source of truth for layout, narrative, typography, and print CSS. Benchmark numbers and narrative content must not change unless the user explicitly requests a data refresh.
@@ -77,7 +77,7 @@ Maintain two shareable DataFusion benchmark artifacts for Professor Boris Grot's
 ## Commands
 ```bash
 # Regenerate executive brief HTML (source of truth: docs/build/dashboard/build_dashboard_exec.py)
-cd "/Users/harshkashyap/Projects/University of Edinburgh"
+cd "/Users/harshkashyap/Projects/University of Edinburgh/Level1"
 python3 docs/build/dashboard/build_dashboard_exec.py
 
 # Print exec brief to PDF (no Chrome header/footer)
@@ -85,12 +85,12 @@ python3 docs/build/dashboard/build_dashboard_exec.py
   --headless=new \
   --disable-gpu \
   --no-pdf-header-footer \
-  --print-to-pdf="/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf" \
+  --print-to-pdf="/Users/harshkashyap/Projects/University of Edinburgh/Level1/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf" \
   "file:///Users/harshkashyap/Projects/University%20of%20Edinburgh/docs/output/html/dashboards/dashboard_exec.html"
 
 # Validate PDF
-pdfinfo "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf"
-pdftoppm -png -r 144 -f 1 -l 7 "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf" "tmp/pdfs/exec-brief/page"
+pdfinfo "/Users/harshkashyap/Projects/University of Edinburgh/Level1/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf"
+pdftoppm -png -r 144 -f 1 -l 7 "/Users/harshkashyap/Projects/University of Edinburgh/Level1/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf" "tmp/pdfs/exec-brief/page"
 
 # Keynote deck + PDF previews (writes to tmp/pdfs/keynote-review/)
 python3 docs/build/keynote/build_keynote_brief.py
@@ -110,11 +110,11 @@ python3 docs/build/dashboard/build_dashboard_v2.py
   --headless=new \
   --disable-gpu \
   --no-pdf-header-footer \
-  --print-to-pdf="/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf" \
+  --print-to-pdf="/Users/harshkashyap/Projects/University of Edinburgh/Level1/docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf" \
   "file:///Users/harshkashyap/Projects/University%20of%20Edinburgh/docs/output/html/dashboards/dashboard_v2.html"
 
 # Combined benchmark data refresh (if numbers need updating)
-cd "/Users/harshkashyap/Projects/University of Edinburgh/datafusion-demo"
+cd "/Users/harshkashyap/Projects/University of Edinburgh/Level1/datafusion-demo"
 python3 scripts/combine_benchmark_analysis.py
 ```
 
