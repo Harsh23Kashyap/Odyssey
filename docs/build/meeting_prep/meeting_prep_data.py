@@ -24,7 +24,7 @@ DASHBOARD_V2_SECTION_IDS = [
     "evidence-appendix",
 ]
 
-DASHBOARD_V2_BASE = "dashboard_v2.html"
+DASHBOARD_V2_BASE = "../dashboards/dashboard_v2.html"
 
 EXPERIMENTS = [
     {
@@ -127,7 +127,7 @@ EXPERIMENTS = [
         "id": "exp-training-dataset",
         "title": "Cost-model training CSV",
         "why": "Engineer planner features from benchmark rows + EXPLAIN plans.",
-        "script": "python3 docs/build/build_cost_model_training_dataset.py",
+        "script": "python3 docs/build/cost_model/build_cost_model_training_dataset.py",
         "inputs": "All **/results.csv success rows, benchmark_queries.json",
         "outputs": "cost_model_training_dataset.csv (888 rows, 17 columns)",
         "findings": "Row scales 1K–10M; plan nodes extracted from physical EXPLAIN.",
@@ -139,7 +139,7 @@ EXPERIMENTS = [
         "id": "exp-ridge-v1",
         "title": "Ridge model v1 fit",
         "why": "First explainable Odyssey planner runtime baseline on log1p(runtime).",
-        "script": "python3 docs/build/fit_cost_model_v1.py",
+        "script": "python3 docs/build/cost_model/fit_cost_model_v1.py",
         "inputs": "cost_model_training_dataset.csv",
         "outputs": "planner_coefficients_v1.json, cost_model_report.md",
         "findings": "Test R² log 0.814; aggregation coef wrong sign (−0.22).",
@@ -151,7 +151,7 @@ EXPERIMENTS = [
         "id": "exp-predictions",
         "title": "Prediction evaluation",
         "why": "Score every row; surface tail misses for meeting discussion.",
-        "script": "python3 docs/build/evaluate_cost_model_predictions.py",
+        "script": "python3 docs/build/cost_model/evaluate_cost_model_predictions.py",
         "inputs": "training CSV + planner_coefficients_v1.json",
         "outputs": "cost_model_predictions.csv, scatter SVGs, prediction_accuracy_report.md",
         "findings": "RMSE 7× MAE on holdout — dominated by 10M sort tail.",
@@ -617,7 +617,7 @@ SCRIPTS = [
     },
     {
         "id": "script-training-dataset",
-        "path": "docs/build/build_cost_model_training_dataset.py",
+        "path": "docs/build/cost_model/build_cost_model_training_dataset.py",
         "purpose": "Build 888-row feature CSV from all successful benchmark rows.",
         "keyFunctions": ["collect_successful_rows", "plan_node_count", "build_training_rows"],
         "inputs": "**/results.csv, benchmark_queries.json",
@@ -627,7 +627,7 @@ SCRIPTS = [
     },
     {
         "id": "script-feature-importance",
-        "path": "docs/build/analyze_cost_model_feature_importance.py",
+        "path": "docs/build/cost_model/analyze_cost_model_feature_importance.py",
         "purpose": "Univariate R² + permutation importance ranking.",
         "keyFunctions": ["permutation_importance", "simple_linear_r2"],
         "inputs": "cost_model_training_dataset.csv",
@@ -637,7 +637,7 @@ SCRIPTS = [
     },
     {
         "id": "script-fit-v1",
-        "path": "docs/build/fit_cost_model_v1.py",
+        "path": "docs/build/cost_model/fit_cost_model_v1.py",
         "purpose": "Ridge regression on log1p(runtime); export planner coefficients.",
         "keyFunctions": ["ridge_fit", "encode_rows", "coefficient_json"],
         "inputs": "cost_model_training_dataset.csv",
@@ -647,7 +647,7 @@ SCRIPTS = [
     },
     {
         "id": "script-predictions",
-        "path": "docs/build/evaluate_cost_model_predictions.py",
+        "path": "docs/build/cost_model/evaluate_cost_model_predictions.py",
         "purpose": "Predict all rows; scatter SVGs; largest-error tables.",
         "keyFunctions": ["predict_ms", "svg_scatter", "metrics"],
         "inputs": "training CSV + planner_coefficients_v1.json",
@@ -657,17 +657,17 @@ SCRIPTS = [
     },
     {
         "id": "script-dashboard-v2",
-        "path": "docs/build/build_dashboard_v2.py",
+        "path": "docs/build/dashboard/build_dashboard_v2.py",
         "purpose": "Full 20-section planner audit dashboard HTML.",
         "keyFunctions": ["all_dashboard_data", "build", "svg_operator_scaling"],
         "inputs": "combined CSVs, cost model reports, predictions",
-        "outputs": "docs/output/html/dashboard_v2.html",
+        "outputs": "docs/output/html/dashboards/dashboard_v2.html",
         "upstream": ["script-combine", "script-predictions", "script-fit-v1"],
         "downstream": ["script-dashboard-exec"],
     },
     {
         "id": "script-dashboard-exec",
-        "path": "docs/build/build_dashboard_exec.py",
+        "path": "docs/build/dashboard/build_dashboard_exec.py",
         "purpose": "7-page exec brief from v2 — strips notes, adds glossary + exec summary.",
         "keyFunctions": ["extract_section", "render_section_bridge", "EXECUTIVE_SUMMARY_PAGE"],
         "inputs": "dashboard_v2.html",
@@ -676,18 +676,8 @@ SCRIPTS = [
         "downstream": [],
     },
     {
-        "id": "script-final-dashboard",
-        "path": "docs/build/build_datafusion_final_dashboard.py",
-        "purpose": "Tabbed interactive benchmark performance dashboard.",
-        "keyFunctions": ["svg_line_chart", "heatmap", "build"],
-        "inputs": "combined local-scale-analysis CSVs + scale10m summary",
-        "outputs": "odyssey-datafusion-final-benchmark-dashboard.html",
-        "upstream": ["script-combine"],
-        "downstream": [],
-    },
-    {
         "id": "script-odyssey-learner",
-        "path": "docs/build/build_odyssey_learner.py",
+        "path": "docs/build/learner/build_odyssey_learner.py",
         "purpose": "Interactive Odyssey paper learner HTML.",
         "keyFunctions": ["read_template", "all_sections"],
         "inputs": "odyssey_learner_parts.py, odyssey_diagrams.py",
@@ -697,7 +687,7 @@ SCRIPTS = [
     },
     {
         "id": "script-learner-parts",
-        "path": "docs/build/odyssey_learner_parts.py",
+        "path": "docs/build/learner/odyssey_learner_parts.py",
         "purpose": "Section content registry for Odyssey paper learner.",
         "keyFunctions": ["SECTIONS", "glossary_entries"],
         "inputs": "Paper excerpts, meeting notes",
@@ -707,7 +697,7 @@ SCRIPTS = [
     },
     {
         "id": "script-odyssey-diagrams",
-        "path": "docs/build/odyssey_diagrams.py",
+        "path": "docs/build/learner/odyssey_diagrams.py",
         "purpose": "SVG diagram builders for learner and dashboards.",
         "keyFunctions": ["pipeline_svg", "timing_waterfall_svg"],
         "inputs": "Theme tokens, section metadata",
@@ -717,7 +707,7 @@ SCRIPTS = [
     },
     {
         "id": "script-odyssey-section",
-        "path": "docs/build/odyssey_datafusion_section.py",
+        "path": "docs/build/learner/odyssey_datafusion_section.py",
         "purpose": "Shared HTML section fragments for DataFusion benchmark docs.",
         "keyFunctions": ["render_benchmark_section", "matrix_table"],
         "inputs": "Combined analysis CSVs",
@@ -799,7 +789,7 @@ MEETING_TOPICS = [
     {
         "id": "dashboards",
         "title": "Dashboards to show",
-        "sayThis": "dashboard_v2.html for full narrative (20 sections); dashboard_exec.html for 7-page PDF brief; final-benchmark-dashboard for interactive curves.",
+        "sayThis": "dashboard_v2.html for full narrative (20 sections); dashboard_exec.html for 7-page PDF brief.",
         "showHtmlId": "paper-content",
         "qa": [
             {

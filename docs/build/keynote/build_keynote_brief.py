@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+BUILD = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BUILD / "meeting_prep"))
 from meeting_prep_data import HERO_STATS
 from meeting_prep_zero_primer import CHART_DECODER, EXPLAIN_DECODE, WORKED_MEDIAN
 
@@ -167,9 +169,8 @@ REAL_EXAMPLES: dict[str, str] = {
     "ridge_step": "1M rows + 1 sort op + snappy → model outputs log(784) → expm1 → <strong>784 ms</strong> predicted",
 }
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "docs/output/html/ui-keynote-odyssey-datafusion-benchmark.html"
-OUT_ALIAS = ROOT / "docs/output/html/keynote-odyssey-benchmark.html"
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "docs/output/html/decks/ui-keynote-odyssey-datafusion-benchmark.html"
 DECK_SLIDE_COUNT = 17
 CHART_ORDER = [
     "coverage",
@@ -2501,7 +2502,7 @@ def keynote_js(n_slides: int) -> str:
   banner.innerHTML = '<div><strong>Stale keynote file loaded</strong> — this tab has '
     + slides.length + ' slides (expected ' + expected + ').<br><br>'
     + 'Close this tab. Reopen the regenerated file and hard-refresh (Cmd+Shift+R).'
-    + '<code>docs/output/html/ui-keynote-odyssey-datafusion-benchmark.html</code></div>';
+    + '<code>docs/output/html/decks/ui-keynote-odyssey-datafusion-benchmark.html</code></div>';
   document.body.prepend(banner);
 }})();
 
@@ -2701,10 +2702,8 @@ def main() -> None:
         if token in html_out:
             raise SystemExit(f"Forbidden rehearsal token in deck: {token!r}")
     OUT.write_text(html_out, encoding="utf-8")
-    OUT_ALIAS.write_text(html_out, encoding="utf-8")
     print(f"Wrote {OUT} ({len(html_out)} bytes, {n} slides)")
-    print(f"Wrote {OUT_ALIAS} (alias for cache-bust)")
-    export = ROOT / "docs/build/export_keynote_pdf.py"
+    export = ROOT / "docs/build/keynote/export_keynote_pdf.py"
     if export.is_file():
         subprocess.run([sys.executable, str(export)], check=False)
 

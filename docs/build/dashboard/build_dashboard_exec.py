@@ -6,9 +6,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "docs/output/html/dashboard_v2.html"
-EXEC_OUT = ROOT / "docs/output/html/dashboard_exec.html"
+ROOT = Path(__file__).resolve().parents[3]
+SRC = ROOT / "docs/output/html/dashboards/dashboard_v2.html"
+EXEC_OUT = ROOT / "docs/output/html/dashboards/dashboard_exec.html"
 
 SECTION_IDS = [
     "coverage",
@@ -83,7 +83,7 @@ EXECUTIVE_SUMMARY_PAGE = """
       </article>
       <article class="exec-summary-block exec-summary-block--wide">
         <h3>Continuing this work</h3>
-        <p>Re-run benchmarks in <code>datafusion-demo/</code>, then <code>docs/build/build_cost_model_training_dataset.py</code> → <code>fit_cost_model_v1.py</code> → <code>evaluate_cost_model_predictions.py</code> → <code>build_dashboard_exec.py</code>. Coefficients: <code>docs/output/reports/planner_coefficients_v1.json</code>. Definitions and campaign table: <code>docs/output/reports/datafusion-local-benchmark-final-analysis.md</code>. Templates: <code>datafusion-demo/benchmarks/benchmark_queries.json</code>.</p>
+        <p>Re-run benchmarks in <code>datafusion-demo/</code>, then <code>docs/build/cost_model/build_cost_model_training_dataset.py</code> → <code>fit_cost_model_v1.py</code> → <code>evaluate_cost_model_predictions.py</code> → <code>build_dashboard_exec.py</code>. Coefficients: <code>docs/output/reports/planner_coefficients_v1.json</code>. Definitions and campaign table: <code>docs/output/reports/datafusion-local-benchmark-final-analysis.md</code>. Templates: <code>datafusion-demo/benchmarks/benchmark_queries.json</code>.</p>
       </article>
     </div>
   </div>

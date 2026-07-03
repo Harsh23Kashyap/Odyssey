@@ -1,12 +1,12 @@
 # Codebase Knowledge Graph
-> Last updated: 2026-06-18 | Entries: 49 | Modules: 8
+> Last updated: 2026-06-26 | Entries: 52 | Modules: 8
 
 Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2). Combines an interactive HTML learner, Python build pipeline, paper PDF/text, a Rust DataFusion demo, and project docs. User (Harsh) may contribute to the research project with Professor Boris Grot.
 
 ## Table of Contents
 - [Module: root](#module-root) (4 files)
-- [Module: docs — build pipeline](#module-docs--build-pipeline) (9 files)
-- [Module: docs — generated outputs](#module-docs--generated-outputs) (11 files)
+- [Module: docs — build pipeline](#module-docs--build-pipeline) (10 files)
+- [Module: docs — generated outputs](#module-docs--generated-outputs) (13 files)
 - [Module: docs — source materials](#module-docs--source-materials) (4 files)
 - [Module: docs — task tracking](#module-docs--task-tracking) (2 files)
 - [Module: datafusion-demo](#module-datafusion-demo) (11 files)
@@ -52,6 +52,9 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 | docs/build/evaluate_cost_model_predictions.py | docs/output/reports/prediction_accuracy_report.md | reports MAE/RMSE/R2 and largest prediction misses |
 | docs/build/evaluate_cost_model_predictions.py | docs/output/reports/prediction_scatter_*.svg | writes predicted-vs-actual scatter plots |
 | docs/build/build_dashboard_v2.py | docs/output/html/dashboard_v2.html | creates dashboard v2 baseline; current HTML has direct final-report edits |
+| docs/output/html/dashboard_v2.html | docs/build/build_dashboard_exec.py | upstream HTML input for exec brief section extraction |
+| docs/build/build_dashboard_exec.py | docs/output/html/dashboard_exec.html | slices v2 by section, applies 12-col grid layouts and print CSS |
+| docs/output/html/dashboard_exec.html | docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf | 7-page CTO brief printed with Chrome headless |
 | docs/output/html/dashboard_v2.html | docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf | printed with Chrome headless for final shareable PDF |
 | HANDOFF.md | all modules | session continuation; open questions and gotchas |
 | .cursor/rules/commit-messages.mdc | git commits | agent rule: no "cloud" or "cursor" in messages |
@@ -72,7 +75,14 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 
 **Local cost-model pipeline:** benchmark `results.csv` + explain plans → `build_cost_model_training_dataset.py` → `cost_model_training_dataset.csv` → `analyze_cost_model_feature_importance.py` + `fit_cost_model_v1.py` → coefficients/reports → `evaluate_cost_model_predictions.py` → prediction diagnostics → `build_dashboard_v2.py`.
 
+**Executive brief pipeline:** `dashboard_v2.html` → `build_dashboard_exec.py` → `dashboard_exec.html` → Chrome headless → `Odyssey DataFusion Cost Model Brief.pdf` (7 pages). Builder owns layout, narrative bridges, executive summary page, and unified typography via `#ui-content` CSS tokens. Do not hand-edit exec HTML long-term.
+
 **Task tracking:** use `docs/tasks/odyssey-datafusion-cost-model-tasks.md` as the tickable checklist for this research thread.
+
+**Exec brief section order (story arc):** coverage → scale → data-profile → operator → shape-storage + stability (half-width) → cost-model → predictions → execution-diagnostics → prediction-deep-dive → evidence-appendix → executive-summary (page 7, always page-break before).
+
+**Exec brief typography tokens** (in `extract_style()` `:root`, mirrored in `@media print`):
+`--type-hero`, `--type-section`, `--type-subtitle`, `--type-eyebrow`, `--type-body`, `--type-body-sm`, `--type-kpi-value`, `--type-chart-title`, `--type-chart-axis`, `--type-chart-value`, `--type-caption`. All applied via `#ui-content` selectors for eyebrows, section titles, KPIs, tables, charts (SVG text), narratives, waterfalls, exec summary.
 
 ---
 
@@ -91,12 +101,12 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 ### HANDOFF.md
 **Language:** markdown  
 **Purpose:** Forward-looking session handoff: goal, state, decisions, blockers, commands, next steps.  
-**Key Elements:** git state, known bugs, Professor Grot outreach, build commands  
+**Key Elements:** exec brief pipeline, typography system, git state, uncommitted work, build/print commands  
 **Dependencies:** imports from: none | used by: future agent sessions  
-**Core Logic:** Captures what is done, what failed before (footer JS leak, Python 3.14), and open items (encoding fix, untracked PDF artifact).  
+**Core Logic:** Captures Odyssey/DataFusion benchmark deliverables, builder as source of truth, session decisions (grid, narrative, typography), and open items (commit, Professor Grot send).  
 **Patterns:** procedural  
 **Importance:** HIGH  
-**Indexed:** 2026-06-02
+**Indexed:** 2026-06-26
 
 ### .gitignore
 **Language:** config  
@@ -313,11 +323,42 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 **Language:** python  
 **Purpose:** Generates the focused six-panel dashboard requested for planner review.  
 **Key Elements:** svg_line_runtime_rows, svg_scatter, svg_feature_bars, top_slowest, build  
-**Dependencies:** imports from: cost_model_training_dataset.csv, cost_model_predictions.csv, feature_importance_report.md, ui-docs HTML infra | used by: dashboard_v2.html  
+**Dependencies:** imports from: cost_model_training_dataset.csv, cost_model_predictions.csv, feature_importance_report.md, ui-docs HTML infra | used by: dashboard_v2.html, build_dashboard_exec.py (via v2 HTML)  
 **Core Logic:** Builds only runtime-vs-rows, runtime-vs-input, feature ranking, predicted-vs-actual, top slowest, and planner recommendations. Ends with the required final line.  
 **Patterns:** static HTML builder, inline SVG dashboard  
 **Importance:** HIGH  
 **Indexed:** 2026-06-14
+
+### docs/build/build_dashboard_exec.py
+**Language:** python  
+**Purpose:** Builds the executive Cost Model Brief by slicing `dashboard_v2.html` into sectioned panels with 12-column grid, narrative flow, typography system, and print-tuned CSS.  
+**Key Elements:** SECTION_GROUPS, SECTION_BRIDGES, EXECUTIVE_SUMMARY_PAGE, HERO_SCOPE, dash_grid_row, render_viz_group, render_section_bridge, extract_style, patch_print_css, apply_viz_groups, build_brief  
+**Dependencies:** imports from: docs/output/html/dashboard_v2.html | used by: dashboard_exec.html, Cost Model Brief PDF  
+**Core Logic:** Extracts sections by id, strips prose and viz captions, maps charts/tables to layout keys (pair, pair-table-pair, waterfall-chart-table, evidence-stack), injects KPI decks and 3-column narrative strips with engineering recommendations, appends executive summary as final page. `extract_style()` patches v2 CSS and appends grid/chart-height tokens plus `#ui-content` typography (`--type-hero` through `--type-caption`) with print `:root` overrides. Section bridges injected after headers via `SECTION_BRIDGES`.  
+**Patterns:** static HTML transformer, layout compiler, design-token CSS injection  
+**Importance:** HIGH  
+**Indexed:** 2026-06-26
+
+#### extract_style()
+**Purpose:** Pull v2 `<style>`, patch print rules, append exec grid/typography/print CSS.  
+**Returns:** Full CSS string with `__PRINT_SECTION_BREAKS__` placeholder filled  
+**Called by:** build_brief
+
+#### render_section_bridge()
+**Purpose:** Emit `.section-bridge` paragraph when `SECTION_BRIDGES` has text for section_id.  
+**Called by:** apply_viz_groups (after section header block)
+
+#### dash_grid_row()
+**Purpose:** Emit a `.dash-grid` row with explicit 12-column spans per child.  
+**Params:** items list, spans list, optional extra_classes  
+**Returns:** HTML div with col-N children  
+**Called by:** build_charts_markup, render_viz_group
+
+#### render_viz_group()
+**Purpose:** Assemble one viz panel from SECTION_GROUPS spec (charts, narrative, tables).  
+**Params:** labels, blocks dict, purpose, insight strings, layout key, section_id  
+**Returns:** HTML for one `.viz-group` panel  
+**Called by:** apply_viz_groups
 
 ---
 
@@ -363,11 +404,31 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 **Language:** html/css  
 **Purpose:** Final direct-edited HTML source for the Odyssey DataFusion benchmark review PDF.  
 **Key Elements:** local benchmark summary, glossary/context, methodology, coverage, runtime scaling, operator evidence, driver analysis, cost breakdown, predictions, appendix tables, print CSS  
-**Dependencies:** imports from: build_dashboard_v2.py baseline and combined benchmark outputs | used by: `docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf`  
-**Core Logic:** Static report with inline SVG charts and tables. The final version was humanized directly in HTML, stripped of web/editor/source artifacts, and given print CSS that avoids forced page jumps while keeping appendix tables visible. Treat this file as the current source of truth unless edits are back-ported into the builder.  
+**Dependencies:** imports from: build_dashboard_v2.py baseline and combined benchmark outputs | used by: Benchmark Analysis PDF, build_dashboard_exec.py  
+**Core Logic:** Static report with inline SVG charts and tables. The final version was humanized directly in HTML, stripped of web/editor/source artifacts, and given print CSS that avoids forced page jumps while keeping appendix tables visible. Also the upstream input for the executive brief builder.  
 **Patterns:** static report, inline SVG, print stylesheet  
 **Importance:** HIGH  
 **Indexed:** 2026-06-18
+
+### docs/output/html/dashboard_exec.html
+**Language:** html/css  
+**Purpose:** Generated executive Cost Model Brief HTML (CTO-facing, 7 print pages).  
+**Key Elements:** hero KPI deck, section bridges, 12-col dash-grid panels, narrative strips (insights/engineering/recommendation), cost-model waterfalls, predictions tables, evidence appendix, executive summary page  
+**Dependencies:** imports from: build_dashboard_exec.py, dashboard_v2.html | used by: Cost Model Brief PDF  
+**Core Logic:** Regenerated by `python3 docs/build/build_dashboard_exec.py`. Typography unified under `#ui-content` design tokens; visual simplification (no nested card borders); taller chart heights via `--chart-h-*`. Do not hand-edit; change the builder instead.  
+**Patterns:** static report, generated layout, design-system CSS  
+**Importance:** HIGH  
+**Indexed:** 2026-06-26
+
+### docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf
+**Language:** other (PDF)  
+**Purpose:** Shareable 7-page A4 executive brief printed from dashboard_exec.html.  
+**Key Elements:** planner cost model summary, fitted weights, held-out error, diagnostics appendix  
+**Dependencies:** imports from: dashboard_exec.html via Chrome headless | used by: external sharing  
+**Core Logic:** Print with `--no-pdf-header-footer`. Validate with pdfinfo (7 pages) and pdftoppm visual pass.  
+**Patterns:** print artifact  
+**Importance:** HIGH  
+**Indexed:** 2026-06-26
 
 ### docs/output/reports/cost_model_training_dataset.csv
 **Language:** csv  

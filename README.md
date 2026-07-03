@@ -6,27 +6,35 @@ Interactive learner and notes for the Odyssey serverless query processing paper 
 
 ```
 docs/
-├── source/     Paper PDF + extracted text
-│   └── meeting-notes/  Cleaned research meeting transcripts
-├── build/      Python build pipeline
+├── source/     Paper PDF + meeting transcripts
+├── build/      Python build pipeline (see docs/build/README.md)
+│   ├── cost_model/
+│   ├── dashboard/
+│   ├── keynote/
+│   ├── learner/
+│   └── meeting_prep/
 ├── output/     Generated artifacts
-│   ├── html/   HTML learner and explainers
-│   └── reports/ Markdown reports
-├── tasks/      Research checklists and next-step trackers
-└── archive/    Discarded exports (not used by build)
+│   ├── html/
+│   │   ├── dashboards/  dashboard_v2 + dashboard_exec
+│   │   ├── decks/       Keynote + meeting prep
+│   │   └── learners/    Odyssey paper learner
+│   ├── pdf/    Shareable PDF exports
+│   └── reports/ Markdown, CSV, JSON, SVG
+└── tasks/      Research checklists and next-step trackers
 ```
 
 ## Open the learner
 
-`docs/output/html/ui-docs-odyssey-learner.html`
+`docs/output/html/learners/ui-docs-odyssey-learner.html`
 
 Includes a **DataFusion prep** section for meeting prep.
 
-## Shareable benchmark dashboard
+## Shareable benchmark dashboards
 
-`docs/output/html/odyssey-datafusion-final-benchmark-dashboard.html`
+- Full analysis: `docs/output/html/dashboards/dashboard_v2.html` (38-page PDF source)
+- Executive brief: `docs/output/html/dashboards/dashboard_exec.html` (7-page PDF source)
 
-This is the final team-facing DataFusion benchmark dashboard. It includes local-run scope, row-scale growth curves, log-scale runtime, throughput, heatmaps, union and join comparisons, aggregation cost, R2 trend analysis, MLOps model gates, 10M-row focused measurements, caveats, and next experiments.
+`dashboard_v2.html` includes local-run scope, row-scale growth curves, log-scale runtime, throughput, heatmaps, union and join comparisons, aggregation cost, R² trend analysis, MLOps model gates, 10M-row focused measurements, caveats, and next experiments.
 
 ## DataFusion Research Direction
 
@@ -63,7 +71,8 @@ Results are written to timestamped folders under tiered subfolders like `datafus
 ## Rebuild
 
 ```bash
-cd docs/build && python3.13 build_odyssey_learner.py
+cd docs/build/learner && python3.13 build_odyssey_learner.py
 
-python3.11 docs/build/build_datafusion_final_dashboard.py
+python3 docs/build/dashboard/build_dashboard_v2.py
+python3 docs/build/dashboard/build_dashboard_exec.py
 ```

@@ -139,7 +139,7 @@ STORY_CHAPTERS: list[dict] = [
             },
             {
                 "title": "Act 6 — Build planner features",
-                "file": "docs/build/build_cost_model_training_dataset.py",
+                "file": "docs/build/cost_model/build_cost_model_training_dataset.py",
                 "story": (
                     "Walks every successful <code>results.csv</code>, counts plan nodes from EXPLAIN, "
                     "emits <code>cost_model_training_dataset.csv</code> — 888 rows, 17 feature columns."
@@ -148,8 +148,8 @@ STORY_CHAPTERS: list[dict] = [
             {
                 "title": "Act 7 — Fit and score the model",
                 "files": [
-                    "docs/build/fit_cost_model_v1.py → planner_coefficients_v1.json",
-                    "docs/build/evaluate_cost_model_predictions.py → cost_model_predictions.csv",
+                    "docs/build/cost_model/fit_cost_model_v1.py → planner_coefficients_v1.json",
+                    "docs/build/cost_model/evaluate_cost_model_predictions.py → cost_model_predictions.csv",
                 ],
                 "story": (
                     "Ridge regression on log1p(runtime). 710 train / 178 test via deterministic hash. "
@@ -159,8 +159,8 @@ STORY_CHAPTERS: list[dict] = [
             {
                 "title": "Act 8 — Publish the story as HTML",
                 "files": [
-                    "docs/build/build_dashboard_v2.py → dashboard_v2.html (full 20 sections)",
-                    "docs/build/build_dashboard_exec.py → dashboard_exec.html (7-page exec brief)",
+                    "docs/build/dashboard/build_dashboard_v2.py → dashboard_v2.html (full 20 sections)",
+                    "docs/build/dashboard/build_dashboard_exec.py → dashboard_exec.html (7-page exec brief)",
                 ],
                 "story": "Charts and tables you see in the browser are generated — not hand-edited.",
             },
@@ -230,13 +230,13 @@ STORY_CHAPTERS: list[dict] = [
         "artifacts": [
             {
                 "name": "dashboard_exec.html",
-                "path": "docs/output/html/dashboard_exec.html",
+                "path": "docs/output/html/dashboards/dashboard_exec.html",
                 "when": "Professor meeting — 7-page executive brief",
                 "built_by": "build_dashboard_exec.py (extracts from v2)",
             },
             {
                 "name": "dashboard_v2.html",
-                "path": "docs/output/html/dashboard_v2.html",
+                "path": "docs/output/html/dashboards/dashboard_v2.html",
                 "when": "Deep dive — full 20-section analysis",
                 "built_by": "build_dashboard_v2.py",
             },
@@ -426,10 +426,10 @@ FILE_MAP: list[dict] = [
     {"path": "datafusion-demo/src/bin/benchmark_runner.rs", "role": "Times every compatible pair", "when": "Core measurement"},
     {"path": "datafusion-demo/scripts/analyze_benchmark_results.py", "role": "One-run summary", "when": "After each runner folder"},
     {"path": "datafusion-demo/scripts/combine_benchmark_analysis.py", "role": "Merges campaigns → final MD", "when": "After all core runs"},
-    {"path": "docs/build/build_cost_model_training_dataset.py", "role": "888-row feature CSV", "when": "After results exist"},
-    {"path": "docs/build/fit_cost_model_v1.py", "role": "Ridge fit → JSON coefficients", "when": "After training CSV"},
-    {"path": "docs/build/evaluate_cost_model_predictions.py", "role": "Scatter plots + error tables", "when": "After coefficients"},
-    {"path": "docs/build/build_dashboard_v2.py", "role": "Full analysis HTML", "when": "Regenerate all charts"},
-    {"path": "docs/build/build_dashboard_exec.py", "role": "7-page exec brief", "when": "After v2 rebuild"},
-    {"path": "docs/build/build_meeting_prep_learner.py", "role": "This story document", "when": "You are reading it now"},
+    {"path": "docs/build/cost_model/build_cost_model_training_dataset.py", "role": "888-row feature CSV", "when": "After results exist"},
+    {"path": "docs/build/cost_model/fit_cost_model_v1.py", "role": "Ridge fit → JSON coefficients", "when": "After training CSV"},
+    {"path": "docs/build/cost_model/evaluate_cost_model_predictions.py", "role": "Scatter plots + error tables", "when": "After coefficients"},
+    {"path": "docs/build/dashboard/build_dashboard_v2.py", "role": "Full analysis HTML", "when": "Regenerate all charts"},
+    {"path": "docs/build/dashboard/build_dashboard_exec.py", "role": "7-page exec brief", "when": "After v2 rebuild"},
+    {"path": "docs/build/meeting_prep/build_meeting_prep_learner.py", "role": "This story document", "when": "You are reading it now"},
 ]

@@ -5,9 +5,8 @@ from pathlib import Path
 from odyssey_learner_parts import all_sections
 from odyssey_diagrams import all_diagram_css
 
-ROOT = Path(__file__).parent
-DOCS = ROOT.parent
-OUT = DOCS / "output" / "html" / "ui-docs-odyssey-learner.html"
+DOCS = Path(__file__).resolve().parents[2]
+OUT = DOCS / "output" / "html" / "learners" / "ui-docs-odyssey-learner.html"
 SKILL = Path.home() / ".claude/skills/ui/SKILL.md"
 
 EXTRA_CSS = """

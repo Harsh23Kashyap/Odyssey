@@ -3,6 +3,12 @@ __pycache__/
 *.pyc
 .DS_Store
 target/
+
+# QA / temp previews (never in output/html)
+tmp/
+docs/output/html/**/*.png
+docs/output/previews/
+
 datafusion-demo/data/generated/**
 !datafusion-demo/data/generated/.gitkeep
 datafusion-demo/benchmarks/results/**

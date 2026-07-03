@@ -7,8 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-HTML = ROOT / "docs/output/html/ui-keynote-odyssey-datafusion-benchmark.html"
+ROOT = Path(__file__).resolve().parents[3]
+HTML = ROOT / "docs/output/html/decks/ui-keynote-odyssey-datafusion-benchmark.html"
 PDF = ROOT / "docs/output/pdf/Odyssey DataFusion Keynote.pdf"
 PREVIEW_DIR = ROOT / "tmp/pdfs/keynote-review"
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")

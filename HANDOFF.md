@@ -13,7 +13,10 @@ Maintain two shareable DataFusion benchmark artifacts for Professor Boris Grot's
   - **Executive summary page** — `EXECUTIVE_SUMMARY_PAGE` section (`#executive-summary`) appended at end; `PRINT_BREAK_BEFORE_ALWAYS` includes it; PDF page 7 is synthesis deck.
   - **Narrative flow** — `SECTION_BRIDGES` dict (10 bridges from scale onward); injected via `render_section_bridge()` after header block; `HERO_SCOPE` reframed as pack → drivers → operators → fit → error → actions.
   - **Typography consistency audit** — Unified design system in `extract_style()`: `:root` type tokens + `#ui-content` rules for chart titles, section titles, subtitles, KPI labels, table headers/values, recommendation boxes, captions, exec summary. Print typography driven by token overrides in `@media print :root` (removed ~40 scattered print `font-size` rules). Regenerated HTML + 7-page PDF; visual QA on pages 1–3 and 7.
-  - **Earlier session (already on main at `b5f6e0f`):** 12-column grid, KPI print clipping fix, stacked chart→insight→table panels, cost-model waterfall layout, evidence appendix layout.
+- **Done (repo cleanup 2026-07-03):**
+  - Removed ~6.6 GB regeneratable artifacts: `datafusion-demo/target/`, all `data/generated/*.parquet`, QA PNGs from `html/`, `tmp/`, stale drafts (`keynote-professor-grot.html`, `dashboard_exec_nogloss.html`, `tmp-nogloss.pdf`, loose `docs/Odyssey DataFusion Benchmark Analysis.pdf`).
+  - Consolidated keynote to single HTML output; extended `.gitignore` for `tmp/`, `docs/output/html/*.png`, `__pycache__/`.
+  - Benchmark results CSVs under `datafusion-demo/benchmarks/results/` retained (~15 MB).
 - **In progress:** None — typography audit complete; outputs regenerated locally.
 - **Blocked:** None.
 
@@ -27,7 +30,9 @@ Maintain two shareable DataFusion benchmark artifacts for Professor Boris Grot's
 | Executive summary as final page (page 7) | CTO sign-off synthesizing prior sections | Inline conclusion strip only (`REPORT_CONCLUSION` removed) |
 | Section order: coverage → … → evidence → executive-summary | Logical flow from pack composition to actions | Original v2 section order unchanged in source HTML |
 | Visual simplification (no nested borders) | Cleaner exec PDF; v2 print patches had re-added borders on SVGs/tables | Keeping card chrome from v2 |
-| Commit only builder + exec HTML + exec PDF when user asks | QA PNGs and `tmp/` are local review artifacts | `git add .` |
+| Commit only builder + exec HTML + exec PDF when user asks | QA PNGs and `tmp/` are local review artifacts (gitignored) | `git add .` |
+| Visual QA PNGs under `tmp/` only | Keeps `docs/output/html/` deliverable-only; `.gitignore` blocks PNG clutter | Writing previews into `html/` |
+| Single keynote HTML output | `ui-keynote-odyssey-datafusion-benchmark.html` is canonical; duplicate alias removed | Dual `keynote-odyssey-benchmark.html` copy |
 
 ## Open questions
 - [ ] Unknown: Whether user wants uncommitted session work committed and pushed — matters for sharing with Professor Grot.
@@ -46,9 +51,9 @@ Maintain two shareable DataFusion benchmark artifacts for Professor Boris Grot's
 
 ## Environment
 - **Branch:** main (last pushed `b5f6e0f`; local commits ahead with uncommitted changes)
-- **Uncommitted changes:** Modified — `docs/build/build_dashboard_exec.py`, `docs/output/html/dashboard_exec.html`, `docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf`, `HANDOFF.md`, `.claude/knowledge_graph.md`. Untracked — QA PNGs (`docs/output/html/pdf-page-*.png`, `grid-check-*.png`), `tmp/`, `.claude/brainstorm-history.md`, `docs/output/pdf/Odyssey DataFusion Benchmark Appendix.pdf`
+- **Uncommitted changes:** Modified — `build_keynote_brief.py`, `.gitignore`, `HANDOFF.md`, `docs/output/README.md`, deleted tracked `keynote-odyssey-benchmark.html`. Untracked — `docs/output/pdf/Odyssey DataFusion Benchmark Appendix.pdf`, `docs/build/meeting_prep/build_meeting_prep_learner.py`. Parquet and `target/` removed locally (regenerate via commands below).
 - **Recent commits:** `b5f6e0f feat(docs): Add polished executive DataFusion cost model brief`; `bd627a4 Update DataFusion benchmark review PDF`; `cc829b1 feat: add datafusion benchmark cost model dashboard`
-- **Build status:** `python3 docs/build/build_dashboard_exec.py` exits 0
+- **Build status:** `python3 docs/build/dashboard/build_dashboard_exec.py` exits 0
 - **Test status:** No formal test suite. Visual QA via Chrome headless PDF + `pdftoppm` at 144dpi. `pdfinfo` reports **7 pages** for Cost Model Brief.
 - **Active processes:** None
 
@@ -71,9 +76,9 @@ Maintain two shareable DataFusion benchmark artifacts for Professor Boris Grot's
 
 ## Commands
 ```bash
-# Regenerate executive brief HTML (source of truth: docs/build/build_dashboard_exec.py)
+# Regenerate executive brief HTML (source of truth: docs/build/dashboard/build_dashboard_exec.py)
 cd "/Users/harshkashyap/Projects/University of Edinburgh"
-python3 docs/build/build_dashboard_exec.py
+python3 docs/build/dashboard/build_dashboard_exec.py
 
 # Print exec brief to PDF (no Chrome header/footer)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
@@ -81,14 +86,24 @@ python3 docs/build/build_dashboard_exec.py
   --disable-gpu \
   --no-pdf-header-footer \
   --print-to-pdf="/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf" \
-  "file:///Users/harshkashyap/Projects/University%20of%20Edinburgh/docs/output/html/dashboard_exec.html"
+  "file:///Users/harshkashyap/Projects/University%20of%20Edinburgh/docs/output/html/dashboards/dashboard_exec.html"
 
 # Validate PDF
 pdfinfo "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf"
-pdftoppm -png -r 144 -f 1 -l 7 "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf" "docs/output/html/pdf-page"
+pdftoppm -png -r 144 -f 1 -l 7 "/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf" "tmp/pdfs/exec-brief/page"
+
+# Keynote deck + PDF previews (writes to tmp/pdfs/keynote-review/)
+python3 docs/build/keynote/build_keynote_brief.py
+python3 docs/build/keynote/export_keynote_pdf.py
+
+# Regenerate Parquet after wipe (smoke preset)
+python3.11 datafusion-demo/scripts/generate_benchmark_data.py --preset smoke --max-bytes 10GB
+
+# Rust benchmark (rebuilds target/)
+cd datafusion-demo && cargo run --bin benchmark_runner -- --dataset-preset smoke --phase 1 --warmups 1 --iterations 3
 
 # Regenerate full benchmark analysis dashboard (overwrites direct v2 HTML edits)
-python3 docs/build/build_dashboard_v2.py
+python3 docs/build/dashboard/build_dashboard_v2.py
 
 # Print full analysis PDF (38-page artifact)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
@@ -96,7 +111,7 @@ python3 docs/build/build_dashboard_v2.py
   --disable-gpu \
   --no-pdf-header-footer \
   --print-to-pdf="/Users/harshkashyap/Projects/University of Edinburgh/docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf" \
-  "file:///Users/harshkashyap/Projects/University%20of%20Edinburgh/docs/output/html/dashboard_v2.html"
+  "file:///Users/harshkashyap/Projects/University%20of%20Edinburgh/docs/output/html/dashboards/dashboard_v2.html"
 
 # Combined benchmark data refresh (if numbers need updating)
 cd "/Users/harshkashyap/Projects/University of Edinburgh/datafusion-demo"
@@ -106,12 +121,14 @@ python3 scripts/combine_benchmark_analysis.py
 ## Key files
 | File | Why It Matters |
 |------|---------------|
-| `docs/build/build_dashboard_exec.py` | Exec brief builder: `SECTION_GROUPS`, `SECTION_BRIDGES`, `EXECUTIVE_SUMMARY_PAGE`, grid layouts, typography tokens, print CSS |
-| `docs/output/html/dashboard_exec.html` | Generated exec brief — regenerate, do not hand-edit |
+| `docs/build/dashboard/build_dashboard_exec.py` | Exec brief builder: `SECTION_GROUPS`, `SECTION_BRIDGES`, `EXECUTIVE_SUMMARY_PAGE`, grid layouts, typography tokens, print CSS |
+| `docs/output/html/dashboards/dashboard_exec.html` | Generated exec brief — regenerate, do not hand-edit |
 | `docs/output/pdf/Odyssey DataFusion Cost Model Brief.pdf` | 7-page CTO brief PDF (typography-unified) |
-| `docs/output/html/dashboard_v2.html` | Full analysis HTML (upstream for exec brief; direct-edited 38-page artifact) |
+| `docs/output/html/dashboards/dashboard_v2.html` | Full analysis HTML (upstream for exec brief; direct-edited 38-page artifact) |
 | `docs/output/pdf/Odyssey DataFusion Benchmark Analysis.pdf` | Full 38-page analysis PDF |
-| `docs/build/build_dashboard_v2.py` | Generator for v2 baseline charts/data |
+| `docs/output/html/decks/ui-keynote-odyssey-datafusion-benchmark.html` | Canonical keynote deck HTML |
+| `docs/build/keynote/export_keynote_pdf.py` | Keynote PDF + `tmp/pdfs/keynote-review/` PNG previews |
+| `docs/build/dashboard/build_dashboard_v2.py` | Generator for v2 baseline charts/data |
 | `.claude/knowledge_graph.md` | Repo knowledge graph — exec pipeline, typography tokens, section arc |
 | `~/.claude/memory/expert/odyssey_datafusion_dashboard_exec_brief.md` | Cross-session exec brief build/print notes |
 | `.cursor/rules/commit-messages.mdc` | Forbidden words in commit messages (includes "cloud", "cursor") |

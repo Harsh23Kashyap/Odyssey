@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Odyssey DataFusion — Zero to Hero Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+      --font-scale: 1;
+      --bg: #FFFFFF;
+      --sidebar-bg: #F9FAFB;
+      --code-bg: #F6F8FA;
+      --inline-code-bg: #F0F2F5;
+      --border: #E5E7EB;
+      --text: #1F2937;
+      --text-secondary: #6B7280;
+      --text-tertiary: #9CA3AF;
+      --link: #2563EB;
+      --link-hover: #1D4ED8;
+      --accent: #2563EB;
+      --success: #16A34A;
+      --warning: #D97706;
+      --danger: #DC2626;
+      --tip: #7C3AED;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .docs-header {
+      height: 64px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .docs-header .logo {
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-wrap { position: relative; max-width: 320px; flex: 1; margin: 0 24px; }
+    .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .search {
+      width: 100%;
+      padding: 8px 16px 8px 36px;
+      font-size: calc(14px * var(--font-scale));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text);
+      outline: none;
+    }
+    .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .progress-bar {
+      height: 3px;
+      background: var(--border);
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      z-index: 99;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.2s;
+    }
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 200px;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: calc(100vh - 64px);
+    }
+    .sidebar {
+      position: sticky;
+      top: 67px;
+      height: calc(100vh - 67px);
+      overflow-y: auto;
+      padding: 24px 0;
+      border-right: 1px solid var(--border);
+      background: var(--sidebar-bg);
+    }
+    .sidebar-section-title {
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      padding: 8px 24px;
+      margin-top: 16px;
+    }
+    .sidebar-link {
+      display: block;
+      padding: 6px 24px;
+      font-size: calc(14px * var(--font-scale));
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .sidebar-link:hover { color: var(--text); }
+    .sidebar-link.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      font-weight: 500;
+      background: rgba(37,99,235,0.04);
+    }
+    .sidebar-link.nested { padding-left: 40px; font-size: calc(13px * var(--font-scale)); }
+    .docs-content { max-width: 720px; padding: 40px; }
+    .right-rail {
+      position: sticky;
+      top: 80px;
+      padding: 40px 20px 40px 0;
+      font-size: calc(13px * var(--font-scale));
+      align-self: start;
+    }
+    .right-rail-title {
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      margin-bottom: 12px;
+    }
+    .right-rail-link {
+      display: block;
+      padding: 4px 0 4px 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-left: 2px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .right-rail-link:hover { color: var(--text); }
+    .right-rail-link.active { color: var(--accent); border-left-color: var(--accent); }
+    .breadcrumb {
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    h1 {
+      font-size: calc(40px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+    h2 {
+      font-size: calc(32px * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 48px 0 16px;
+      scroll-margin-top: 80px;
+    }
+    h3 {
+      font-size: calc(25px * var(--font-scale));
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 32px 0 12px;
+      scroll-margin-top: 80px;
+    }
+    h4 {
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 600;
+      margin: 24px 0 8px;
+    }
+    p { margin: 0 0 16px; max-width: 720px; }
+    ul, ol { margin: 0 0 16px; padding-left: 24px; }
+    li { margin-bottom: 8px; }
+    a { color: var(--link); }
+    a:hover { color: var(--link-hover); }
+    code {
+      font-family: 'JetBrains Mono', 'SF Mono', monospace;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 500;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: #EFF6FF;
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+    }
+    .badge.green { background: #F0FDF4; color: var(--success); border-color: #BBF7D0; }
+    .badge.purple { background: #F5F3FF; color: var(--tip); border-color: #DDD6FE; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 32px 0;
+      align-items: center;
+    }
+    .stat-card {
+      background: var(--sidebar-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-card .num {
+      font-size: calc(32px * var(--font-scale));
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .stat-card .label {
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .callout {
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      display: flex;
+      gap: 12px;
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+    }
+    .callout-icon { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; }
+    .callout.info { background: #EFF6FF; border: 1px solid #BFDBFE; }
+    .callout.success { background: #F0FDF4; border: 1px solid #BBF7D0; }
+    .callout.warning { background: #FFFBEB; border: 1px solid #FDE68A; }
+    .callout.tip { background: #F5F3FF; border: 1px solid #DDD6FE; }
+    .callout.danger { background: #FEF2F2; border: 1px solid #FECACA; }
+    .docs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(14px * var(--font-scale));
+      margin: 24px 0;
+    }
+    .docs-table th {
+      text-align: left;
+      padding: 10px 16px;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border);
+      background: var(--sidebar-bg);
+    }
+    .docs-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid #F3F4F6;
+      vertical-align: top;
+    }
+    .code-wrapper { position: relative; margin: 24px 0; }
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid #E2E5EB;
+      border-radius: 8px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: calc(13px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text);
+      margin: 0;
+      white-space: pre;
+    }
+    .code-wrapper:hover .copy-btn { opacity: 1; }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: calc(11px * var(--font-scale));
+      font-weight: 500;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .step { display: flex; gap: 16px; margin: 24px 0; }
+    .step-number {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent); color: #FFF;
+      font-size: calc(14px * var(--font-scale)); font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-content { flex: 1; }
+    .step-title { font-size: calc(18px * var(--font-scale)); font-weight: 600; margin-bottom: 8px; }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .comp-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      background: #FFFFFF;
+    }
+    .comp-box h4 { margin-top: 0; color: var(--accent); }
+    .check-box {
+      background: var(--sidebar-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 32px 0;
+    }
+    .check-box h4 { margin-top: 0; }
+    .page-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      gap: 16px;
+    }
+    .page-nav-link {
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      max-width: 45%;
+      transition: border-color 0.15s;
+    }
+    .page-nav-link:hover { border-color: var(--accent); }
+    .page-nav-label { font-size: calc(12px * var(--font-scale)); color: var(--text-secondary); }
+    .page-nav-title { font-size: calc(16px * var(--font-scale)); font-weight: 600; color: var(--text); }
+    .arch-svg { width: 100%; margin: 24px 0; border: 1px solid var(--border); border-radius: 12px; background: #FAFBFC; }
+    .tabs { border-bottom: 1px solid var(--border); display: flex; gap: 0; margin: 24px 0 0; }
+    .tab {
+      padding: 10px 16px;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-panel { display: none; padding: 24px 0; }
+    .tab-panel.active { display: block; }
+    .glossary dt { font-weight: 600; margin-top: 16px; }
+    .glossary dd { margin: 4px 0 0; color: var(--text-secondary); }
+    @media (max-width: 1280px) { .right-rail { display: none; } .docs-layout { grid-template-columns: 260px 1fr; } }
+    @media (max-width: 768px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .hero-grid, .comp-grid { grid-template-columns: 1fr; }
+      .docs-content { padding: 24px 16px; }
+    }
+    @media print {
+      #ui-toolbar, #ui-editor-modal, #ui-edit-bar, .progress-bar, .search-wrap { display: none !important; }
+      body { max-width: 100% !important; margin: 0 !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      h2, h3 { page-break-after: avoid; }
+      .card, .callout, .comp-box, .docs-table { page-break-inside: avoid; }
+      .sidebar, .right-rail { display: none; }
+      .docs-layout { grid-template-columns: 1fr; }
+      button, .copy-btn { display: none !important; }
+    }
+
+    details.accordion {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    details.accordion > summary {
+      cursor: pointer;
+      padding: 14px 18px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.accordion > summary::-webkit-details-marker { display: none; }
+    details.accordion > summary::after {
+      content: '';
+      width: 8px; height: 8px;
+      border-right: 2px solid var(--text-secondary);
+      border-bottom: 2px solid var(--text-secondary);
+      transform: rotate(45deg);
+      transition: transform 0.15s;
+      flex-shrink: 0;
+    }
+    details.accordion[open] > summary::after { transform: rotate(-135deg); }
+    details.accordion[open] > summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--sidebar-bg);
+    }
+    details.accordion .accordion-body {
+      padding: 16px 18px 18px;
+      font-size: calc(14px * var(--font-scale));
+    }
+    details.accordion.nested {
+      margin: 8px 0 0;
+      border-radius: 8px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 600;
+      text-decoration: none;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: var(--accent);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .pill-link:hover { background: #DBEAFE; border-color: #93C5FD; color: var(--link-hover); }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 24px 0 32px;
+    }
+    .kpi-row .stat-card.tone-success .num { color: var(--success); }
+    .kpi-row .stat-card.tone-info .num { color: var(--tip); }
+    .section-nav {
+      width: 100%;
+      max-width: 360px;
+      margin-bottom: 24px;
+      padding: 10px 14px;
+      font-size: calc(14px * var(--font-scale));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+    .section-nav:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .pipeline-svg {
+      width: 100%;
+      margin: 24px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FAFBFC;
+      overflow-x: auto;
+    }
+    .pipeline-svg svg { display: block; max-width: 100%; height: auto; }
+    .pipeline-svg .pipe-box {
+      fill: #FFFFFF;
+      stroke: #2563EB;
+      stroke-width: 1.5;
+    }
+    .pipeline-svg .pipe-label {
+      font-size: 10px;
+      fill: #1F2937;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .pipeline-svg .pipe-edge {
+      stroke: #9CA3AF;
+      stroke-width: 1.5;
+      fill: none;
+      marker-end: url(#pipe-arrow);
+    }
+    .mini-bar-chart {
+      width: 100%;
+      max-height: 200px;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FAFBFC;
+      padding: 8px;
+    }
+    .mini-bar-chart .bar-label {
+      font-size: 10px;
+      fill: #6B7280;
+    }
+    .mini-bar-chart .bar-value {
+      font-size: 9px;
+      fill: #374151;
+    }
+    .scale-line-chart {
+      width: 100%;
+      margin: 24px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FAFBFC;
+      padding: 8px;
+    }
+    .topic-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 16px 0;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .topic-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--sidebar-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: calc(17px * var(--font-scale));
+      font-weight: 600;
+    }
+    .topic-card-body { padding: 20px; }
+    .comp-grid.results-grid { grid-template-columns: repeat(2, 1fr); }
+    .story-lead {
+      font-size: calc(18px * var(--font-scale));
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0 0 24px;
+      max-width: 720px;
+    }
+    .eli5 {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #F59E0B;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.65;
+      color: #78350F;
+    }
+    .eli5-label {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #B45309;
+      margin-bottom: 8px;
+    }
+    .character-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
+      background: var(--sidebar-bg);
+    }
+    .character-card h4 { margin: 0 0 8px; font-size: calc(17px * var(--font-scale)); }
+    .character-card .role {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .act-card {
+      border-left: 3px solid var(--accent);
+      padding: 12px 0 12px 20px;
+      margin: 20px 0;
+    }
+    .act-card h4 { margin: 0 0 8px; }
+    .act-card .file-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .timeline {
+      border-left: 2px solid var(--border);
+      margin: 24px 0;
+      padding-left: 24px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -31px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #FFFFFF;
+    }
+    .timeline-item strong { display: block; margin-bottom: 4px; }
+    .exec-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+    .exec-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--sidebar-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .exec-card-header h3 { margin: 0; font-size: calc(18px * var(--font-scale)); }
+    .exec-card-body { padding: 20px; }
+    .exec-card-body dl { margin: 12px 0 0; }
+    .exec-card-body dt {
+      font-weight: 600;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+    .exec-card-body dd { margin: 4px 0 0; }
+    .remember-box {
+      background: #EFF6FF;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: calc(14px * var(--font-scale));
+    }
+    .read-order { margin: 16px 0; padding-left: 20px; }
+    .read-order li { margin-bottom: 8px; }
+    .villain-box {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+    .villain-box h4 { margin: 0 0 8px; color: #DC2626; }
+    .study-schedule {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 24px 0;
+    }
+    .study-schedule table { margin: 0; }
+    .section-template {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 32px 0;
+      background: #FFFFFF;
+    }
+    .section-template h3 {
+      margin: 0 0 16px;
+      font-size: calc(20px * var(--font-scale));
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meeting-line-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid #16A34A;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: calc(14px * var(--font-scale));
+    }
+    .quiz-box {
+      background: #F5F3FF;
+      border: 1px solid #DDD6FE;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: calc(14px * var(--font-scale));
+    }
+    .worked-example {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .worked-example .example-label {
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .chart-decoder-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 16px 0;
+      overflow: hidden;
+    }
+    .chart-decoder-card .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--sidebar-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .chart-decoder-card .chart-header h4 { margin: 0; }
+    .chart-decoder-card .chart-body { padding: 16px; }
+    .chart-decoder-card dl { margin: 0; }
+    .chart-decoder-card dt {
+      font-weight: 600;
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+    .chart-decoder-card dd { margin: 2px 0 0; font-size: calc(14px * var(--font-scale)); }
+    .quote-pill {
+      display: inline-block;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: calc(13px * var(--font-scale));
+      font-weight: 600;
+      color: #1D4ED8;
+      margin-top: 8px;
+    }
+    .part-header {
+      margin: 48px 0 24px;
+      padding-top: 24px;
+      border-top: 2px solid var(--border);
+    }
+    .part-header h2 { margin: 0 0 8px; }
+    .part-header p { margin: 0; color: var(--text-secondary); }
+    @media (max-width: 768px) {
+      .kpi-row { grid-template-columns: 1fr 1fr; }
+      .comp-grid.results-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <main id="ui-content">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <header class="docs-header">
+      <a href="#intro" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        DataFusion Guide
+      </a>
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="search" id="search" placeholder="Search the guide… (press /)" aria-label="Search">
+      </div>
+      <span class="badge">local benchmark</span>
+    </header>
+
+    <div class="docs-layout">
+      <nav class="sidebar" id="sidebar">
+        <div class="sidebar-section-title">Guide</div>
+        <a href="#intro" class="sidebar-link">Start + 10-hour plan</a>
+        <div class="sidebar-section-title">Part 0</div>
+        <a href="#why-exists" class="sidebar-link nested">A. Why this project exists</a>
+        <a href="#vocab-30" class="sidebar-link nested">B. 30 words you will hear constantly</a>
+        <a href="#vocab-disambig" class="sidebar-link nested">B2. Words that confuse people</a>
+        <div class="sidebar-section-title">Part 1</div>
+        <a href="#parquet-basics" class="sidebar-link nested">C. Parquet in one page</a>
+        <a href="#manifest-yaml" class="sidebar-link nested">D. datasets_manifest.yaml — field by field</a>
+        <a href="#shape-types" class="sidebar-link nested">E. Shape types — what columns get generated</a>
+        <a href="#generate-parquet" class="sidebar-link nested">F. Creating Parquet — step by step</a>
+        <a href="#presets-scales" class="sidebar-link nested">G. Presets and scales</a>
+        <div class="sidebar-section-title">Part 2</div>
+        <a href="#operators" class="sidebar-link nested">H. Operators explained</a>
+        <a href="#queries-json" class="sidebar-link nested">I. benchmark_queries.json anatomy</a>
+        <a href="#phase1" class="sidebar-link nested">J. Phase 1 — single-operator queries</a>
+        <a href="#phase2" class="sidebar-link nested">K. Phase 2 — two-operator chains</a>
+        <a href="#phase3" class="sidebar-link nested">L. Phase 3 — triplets (three operators)</a>
+        <a href="#phase4" class="sidebar-link nested">M. Phase 4 — four+ operator chains</a>
+        <a href="#compatibility" class="sidebar-link nested">N. Compatibility and exclusions</a>
+        <div class="sidebar-section-title">Part 3</div>
+        <a href="#runner" class="sidebar-link nested">O. benchmark_runner.rs — warmups and iterations</a>
+        <a href="#results-csv" class="sidebar-link nested">P. results.csv — column decoder</a>
+        <a href="#worked-median" class="sidebar-link nested">Q. Worked example — median, P95, variation</a>
+        <a href="#explain-walkthrough" class="sidebar-link nested">R. EXPLAIN — logical vs physical plan</a>
+        <a href="#analyze-outputs" class="sidebar-link nested">S. analyze_benchmark_results.py outputs</a>
+        <a href="#campaigns" class="sidebar-link nested">T. Campaign timeline — smoke to 10M</a>
+        <div class="sidebar-section-title">Part 4</div>
+        <a href="#median-mean" class="sidebar-link nested">U. Median vs mean</a>
+        <a href="#p95-tails" class="sidebar-link nested">V. P95 and tail latency</a>
+        <a href="#growth-ratio" class="sidebar-link nested">W. Growth ratio</a>
+        <a href="#correlation" class="sidebar-link nested">X. Pearson correlation (r)</a>
+        <a href="#model-metrics" class="sidebar-link nested">Y. R², MAE, RMSE, variance explained</a>
+        <div class="sidebar-section-title">Part 5</div>
+        <a href="#training-csv" class="sidebar-link nested">Z. Training CSV — 888 rows</a>
+        <a href="#ridge-model" class="sidebar-link nested">AA. Ridge cost model v1</a>
+        <a href="#v2-vs-exec" class="sidebar-link nested">AB. dashboard_v2 vs dashboard_exec</a>
+        <a href="#chart-decoder" class="sidebar-link nested">AC. Chart decoder — every exec section</a>
+        <div class="sidebar-section-title">Part 6</div>
+        <a href="#meeting-script" class="sidebar-link nested">AD. Five-minute meeting script</a>
+        <a href="#file-map" class="sidebar-link nested">AF. File map — pipeline order</a>
+        <div class="sidebar-section-title">Meeting</div>
+        <a href="#meeting-faq" class="sidebar-link">Professor FAQ</a>
+      </nav>
+
+      <article class="docs-content" id="article">
+        <nav class="breadcrumb"><a href="#intro">Zero to hero</a> <span style="color:#D1D5DB">/</span> Odyssey DataFusion</nav>
+        <select class="section-nav" id="section-nav" aria-label="Jump to section"><option value="intro">Start here</option><option value="part0">Part 0 — Absolute basics (~45 min)</option><option value="why-exists">A. Why this project exists</option><option value="vocab-30">B. 30 words you will hear constantly</option><option value="vocab-disambig">B2. Words that confuse people</option><option value="part1">Part 1 — How Parquet files are created (~2 h)</option><option value="parquet-basics">C. Parquet in one page</option><option value="manifest-yaml">D. datasets_manifest.yaml — field by field</option><option value="shape-types">E. Shape types — what columns get generated</option><option value="generate-parquet">F. Creating Parquet — step by step</option><option value="presets-scales">G. Presets and scales</option><option value="part2">Part 2 — How queries are defined (~2 h)</option><option value="operators">H. Operators explained</option><option value="queries-json">I. benchmark_queries.json anatomy</option><option value="phase1">J. Phase 1 — single-operator queries</option><option value="phase2">K. Phase 2 — two-operator chains</option><option value="phase3">L. Phase 3 — triplets (three operators)</option><option value="phase4">M. Phase 4 — four+ operator chains</option><option value="compatibility">N. Compatibility and exclusions</option><option value="part3">Part 3 — How timing works (~2.5 h)</option><option value="runner">O. benchmark_runner.rs — warmups and iterations</option><option value="results-csv">P. results.csv — column decoder</option><option value="worked-median">Q. Worked example — median, P95, variation</option><option value="explain-walkthrough">R. EXPLAIN — logical vs physical plan</option><option value="analyze-outputs">S. analyze_benchmark_results.py outputs</option><option value="campaigns">T. Campaign timeline — smoke to 10M</option><option value="part4">Part 4 — Statistics for the meeting (~1.5 h)</option><option value="median-mean">U. Median vs mean</option><option value="p95-tails">V. P95 and tail latency</option><option value="growth-ratio">W. Growth ratio</option><option value="correlation">X. Pearson correlation (r)</option><option value="model-metrics">Y. R², MAE, RMSE, variance explained</option><option value="part5">Part 5 — Model and dashboards (~1.5 h)</option><option value="training-csv">Z. Training CSV — 888 rows</option><option value="ridge-model">AA. Ridge cost model v1</option><option value="v2-vs-exec">AB. dashboard_v2 vs dashboard_exec</option><option value="chart-decoder">AC. Chart decoder — every exec section</option><option value="part6">Part 6 — Meeting (~30 min)</option><option value="meeting-script">AD. Five-minute meeting script</option><option value="file-map">AF. File map — pipeline order</option><option value="meeting-faq">Professor FAQ</option></select>
+        
+        <section id="intro">
+          <div class="hero-meta">
+            <span class="badge">Zero to hero</span>
+            <span class="badge green">Read top to bottom</span>
+            <span class="badge purple">10-hour meeting prep</span>
+          </div>
+          <h1>Odyssey DataFusion — complete guide from scratch</h1>
+          <p class="story-lead">
+            You do not need prior knowledge. This document explains every term, every file, every statistic,
+            and every chart — using <strong>real examples from this repo</strong>. Read in order before your meeting.
+          </p>
+          <div class="kpi-row"><div class="stat-card"><div class="num">704</div><div class="label">Campaign pairs</div></div><div class="stat-card tone-info"><div class="num">888</div><div class="label">Model training rows</div></div><div class="stat-card tone-success"><div class="num">81.4%</div><div class="label">Held-out R² (log)</div></div><div class="stat-card tone-success"><div class="num">0</div><div class="label">Runtime failures</div></div></div>
+          <div class="callout info"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong>Open side-by-side</strong><p style="margin:8px 0 0">Keep <a href="../dashboards/dashboard_exec.html">dashboard_exec.html</a> open while reading Part 5 (charts) and Part 6 (meeting).</p></div></div>
+          <h2>10-hour study plan</h2>
+          <p>Meeting in ~10 hours? Follow this schedule:</p>
+          
+          <div class="study-schedule">
+            <table class="docs-table">
+              <thead><tr><th>Hour</th><th>Parts</th><th>Goal</th></tr></thead>
+              <tbody><tr><td>Hour 1</td><td>0 + 1 (C–D)</td><td>Understand manifest and Parquet</td></tr><tr><td>Hour 2</td><td>1 (E–G)</td><td>Know every shape and scale</td></tr><tr><td>Hour 3</td><td>2 (H–K)</td><td>Operators and phases 1–2</td></tr><tr><td>Hour 4</td><td>2 (L–N) + 3 (O)</td><td>Triplets, chains, runner</td></tr><tr><td>Hour 5</td><td>3 (P–Q)</td><td>results.csv + worked median/P95</td></tr><tr><td>Hour 6</td><td>3 (R–T)</td><td>EXPLAIN + campaigns</td></tr><tr><td>Hour 7</td><td>4 (U–Y)</td><td>All statistics</td></tr><tr><td>Hour 8</td><td>5 (Z–AB)</td><td>Cost model + dashboards</td></tr><tr><td>Hour 9</td><td>5 (AC)</td><td>Every chart, one by one</td></tr><tr><td>Hour 10</td><td>6 + rehearse</td><td>Script + open dashboard_exec.html side-by-side</td></tr></tbody>
+            </table>
+          </div>
+          <h2>Document parts</h2>
+          <ol class="read-order"><li><a href="#part0">Part 0 — Absolute basics (~45 min)</a></li><li><a href="#part1">Part 1 — How Parquet files are created (~2 h)</a></li><li><a href="#part2">Part 2 — How queries are defined (~2 h)</a></li><li><a href="#part3">Part 3 — How timing works (~2.5 h)</a></li><li><a href="#part4">Part 4 — Statistics for the meeting (~1.5 h)</a></li><li><a href="#part5">Part 5 — Model and dashboards (~1.5 h)</a></li><li><a href="#part6">Part 6 — Meeting (~30 min)</a></li></ol>
+          <div class="pipeline-svg"><svg class="pipeline-svg" viewBox="0 0 1232 126" width="100%" role="img" aria-label="Benchmark to dashboard pipeline"><defs><marker id="pipe-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#9CA3AF"/></marker></defs><path class="pipe-edge" d="M120.0,63.0 L148.0,63.0 L148.0,63.0 L176.0,63.0"/><path class="pipe-edge" d="M276.0,63.0 L304.0,63.0 L304.0,63.0 L332.0,63.0"/><path class="pipe-edge" d="M432.0,63.0 L460.0,63.0 L460.0,63.0 L488.0,63.0"/><path class="pipe-edge" d="M588.0,63.0 L616.0,63.0 L616.0,38.0 L644.0,38.0"/><path class="pipe-edge" d="M744.0,38.0 L772.0,38.0 L772.0,38.0 L800.0,38.0"/><path class="pipe-edge" d="M588.0,63.0 L616.0,63.0 L616.0,88.0 L644.0,88.0"/><path class="pipe-edge" d="M744.0,88.0 L772.0,88.0 L772.0,88.0 L800.0,88.0"/><path class="pipe-edge" d="M900.0,88.0 L928.0,88.0 L928.0,63.0 L956.0,63.0"/><path class="pipe-edge" d="M900.0,38.0 L1006.0,38.0 L1006.0,63.0 L1112.0,63.0"/><path class="pipe-edge" d="M1056.0,63.0 L1084.0,63.0 L1084.0,63.0 L1112.0,63.0"/><rect class="pipe-box" x="20.0" y="45.0" width="100" height="36" rx="4"/><text class="pipe-label" x="70.0" y="67.0" text-anchor="middle">manifest.yaml</text><rect class="pipe-box" x="176.0" y="45.0" width="100" height="36" rx="4"/><text class="pipe-label" x="226.0" y="67.0" text-anchor="middle">generate_data</text><rect class="pipe-box" x="332.0" y="45.0" width="100" height="36" rx="4"/><text class="pipe-label" x="382.0" y="67.0" text-anchor="middle">Parquet</text><rect class="pipe-box" x="488.0" y="45.0" width="100" height="36" rx="4"/><text class="pipe-label" x="538.0" y="67.0" text-anchor="middle">benchmark_runner</text><rect class="pipe-box" x="644.0" y="20.0" width="100" height="36" rx="4"/><text class="pipe-label" x="694.0" y="42.0" text-anchor="middle">analyze_run</text><rect class="pipe-box" x="644.0" y="70.0" width="100" height="36" rx="4"/><text class="pipe-label" x="694.0" y="92.0" text-anchor="middle">training CSV</text><rect class="pipe-box" x="800.0" y="20.0" width="100" height="36" rx="4"/><text class="pipe-label" x="850.0" y="42.0" text-anchor="middle">combine_runs</text><rect class="pipe-box" x="800.0" y="70.0" width="100" height="36" rx="4"/><text class="pipe-label" x="850.0" y="92.0" text-anchor="middle">fit_cost_v1</text><rect class="pipe-box" x="956.0" y="45.0" width="100" height="36" rx="4"/><text class="pipe-label" x="1006.0" y="67.0" text-anchor="middle">evaluate</text><rect class="pipe-box" x="1112.0" y="45.0" width="100" height="36" rx="4"/><text class="pipe-label" x="1162.0" y="67.0" text-anchor="middle">dashboard_v2</text></svg></div>
+          <div class="callout warning"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><strong>Read this first</strong><p style="margin:8px 0 0">The word <strong>pair</strong> means two things in this project. See section B2 before continuing.</p></div></div>
+        </section>
+        <section id="part0">
+          <div class="part-header">
+            <h2>Part 0 — Absolute basics (~45 min)</h2>
+          </div>
+          
+          <div class="section-template" id="why-exists">
+            <h3>A. Why this project exists</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Odyssey is a dispatcher that must guess delivery time before sending vans. You drove one van (DataFusion) on a test track (your laptop disk) and wrote down times.</p></div>
+            <p><strong>Odyssey</strong> is the Edinburgh serverless SQL planner (research paper). Before it spawns AWS Lambda workers and reads from S3, it needs numbers for how long SQL operators take.</p><p>Your job: <strong>measure</strong> Apache DataFusion on synthetic Parquet tables locally. Not Lambda yet — the meeting agreed <em>local first</em>.</p><p>Headline: <strong>704</strong> timed pairs, <strong>0</strong> failures, ridge model explains <strong>81%</strong> log-variance — except <code>sort_full</code> at 10M rows (14.3× under-prediction).</p>
+            
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> We built a local measurement foundation for Odyssey&#x27;s planner — not the planner itself.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What did you measure — Odyssey or DataFusion?</div>
+          </div>
+          <div class="section-template" id="vocab-30">
+            <h3>B. 30 words you will hear constantly</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Like learning kitchen terms before cooking — scan, filter, pair, median.</p></div>
+            <p>Bookmark this table. The word <strong>pair</strong> is overloaded — see disambiguation below.</p>
+            
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>Word</th><th>Plain meaning</th></tr></thead>
+            <tbody><tr><td>benchmark_id</td><td>Query template name, e.g. filter_boolean</td></tr><tr><td>dataset_name</td><td>Parquet file name, e.g. large_filter_mixed_1m</td></tr><tr><td>query×dataset pair</td><td>One timed run = template + file</td></tr><tr><td>run_id / campaign</td><td>One benchmark batch folder, e.g. all-small-local</td></tr><tr><td>operator</td><td>Plan step: scan, filter, sort, join, group_by</td></tr><tr><td>phase</td><td>Complexity level 1–4 in benchmark_queries.json</td></tr><tr><td>compatible</td><td>Query can run on this dataset shape</td></tr><tr><td>excluded</td><td>Skipped before run — not a failure</td></tr><tr><td>median_execution_ms</td><td>Middle timed run in milliseconds</td></tr><tr><td>EXPLAIN</td><td>Text file showing logical + physical query plan</td></tr><tr><td>held-out</td><td>178 test rows not used to fit the model</td></tr><tr><td>coefficient</td><td>Weight in the cost formula</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> A pair is one query on one dataset — not the same as phase-2 operator pairs.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What is the difference between excluded and failed?</div>
+          </div>
+          <div class="section-template" id="vocab-disambig">
+            <h3>B2. Words that confuse people</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Same word, different recipes — always check which meaning.</p></div>
+            
+            
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>Term</th><th>Means</th><th>Example</th></tr></thead>
+            <tbody><tr><td>Query×dataset pair</td><td>One timed run: one SQL template on one Parquet file</td><td>filter_boolean × large_filter_mixed_1m → one row in results.csv</td></tr><tr><td>Phase-2 two-operator query</td><td>SQL chain with two operator types after scan (phase field = 2 in JSON)</td><td>filter_project = scan → filter → projection</td></tr><tr><td>Phase-3 triplet</td><td>Three operators in the chain after scan</td><td>filter_groupby_sort</td></tr><tr><td>Phase-4 chain</td><td>Four or more operators in the chain</td><td>filter_join_groupby_sort</td></tr><tr><td>Parquet row group</td><td>Chunk of rows stored together inside one .parquet file (I/O unit)</td><td>row_group_size: 5000 in manifest</td></tr><tr><td>GROUP BY operator</td><td>SQL aggregation step that collapses rows by key</td><td>SELECT group_key, SUM(metric) GROUP BY group_key</td></tr><tr><td>group_key column</td><td>A data column used for grouping (not the SQL operator itself)</td><td>category_0042 in mixed-shape datasets</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> When I say 704 pairs, I mean 704 query×dataset timings.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What is a phase-3 triplet?</div>
+          </div>
+        </section>
+        <section id="part1">
+          <div class="part-header">
+            <h2>Part 1 — How Parquet files are created (~2 h)</h2>
+          </div>
+          
+          <div class="section-template" id="parquet-basics">
+            <h3>C. Parquet in one page</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Parquet is a spreadsheet saved in a compressed columnar format — good for analytics.</p></div>
+            <p><strong>Row</strong> = one record. <strong>Column</strong> = one field across all rows.</p><p><strong>Compression</strong> (snappy, zstd, none) = how bytes are squeezed on disk.</p><p><strong>Row group</strong> = a chunk of rows stored together; DataFusion reads one group at a time.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">ASCII layout</div>
+            
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">file.parquet
+├── row group 1 (rows 0–4999)
+├── row group 2 (rows 5000–9999)
+└── metadata (column types, offsets)</pre>
+          </div>
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> We use synthetic Parquet — controlled row counts and shapes.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What is a row group?</div>
+          </div>
+          <div class="section-template" id="manifest-yaml">
+            <h3>D. datasets_manifest.yaml — field by field</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">A casting call listing every fake table: how many rows, columns, and what shape.</p></div>
+            <p>File: <code>datafusion-demo/benchmarks/datasets_manifest.yaml</code> (JSON-compatible YAML).</p><p>Each entry in <code>datasets[]</code> becomes one <code>.parquet</code> file.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">Real manifest entry</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>datafusion-demo/benchmarks/datasets_manifest.yaml</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">{&quot;name&quot;: &quot;small_filter_mixed_10k&quot;, &quot;preset&quot;: &quot;small&quot;, &quot;rows&quot;: 10000, &quot;columns&quot;: 10, &quot;shape&quot;: &quot;mixed&quot;, &quot;compression&quot;: &quot;snappy&quot;, &quot;row_group_size&quot;: 5000, &quot;operator&quot;: &quot;filter&quot;}</pre>
+          </div>
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>Field</th><th>What it controls</th></tr></thead>
+            <tbody><tr><td>name</td><td>Output filename: {name}.parquet</td></tr><tr><td>preset</td><td>Scale bucket: smoke, small, medium, large, scale10m</td></tr><tr><td>rows</td><td>How many rows to generate</td></tr><tr><td>columns</td><td>How many columns</td></tr><tr><td>shape</td><td>Which column generator (mixed, sort_random, …)</td></tr><tr><td>compression</td><td>snappy | zstd | none</td></tr><tr><td>row_group_size</td><td>Rows per Parquet row group</td></tr><tr><td>operator</td><td>Hint for which queries this dataset targets</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> The manifest is the menu of synthetic tables — 60 dataset definitions.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What does shape: mixed add to the table?</div>
+          </div>
+          <div class="section-template" id="shape-types">
+            <h3>E. Shape types — what columns get generated</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Shape is the recipe for column content — skewed keys vs random sort keys.</p></div>
+            <p>Implemented in <code>generate_benchmark_data.py</code> function <code>build_batch()</code>.</p>
+            
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>Shape</th><th>Special columns added</th><th>Used for</th></tr></thead>
+            <tbody><tr><td>numeric_narrow / numeric_wide</td><td>id + metric_XXXX columns</td><td>Scan, projection</td></tr><tr><td>mixed</td><td>group_key (string), flag (bool), metrics</td><td>Filter, group_by</td></tr><tr><td>string_heavy</td><td>Many string columns</td><td>String predicates</td></tr><tr><td>sort_random</td><td>sort_key random integers</td><td>Sort benchmarks</td></tr><tr><td>sort_ordered</td><td>sort_key = row id (pre-sorted)</td><td>Cheap vs expensive sort</td></tr><tr><td>groupby_skew</td><td>group_key zipf-skewed</td><td>Heavy-hitter aggregates</td></tr><tr><td>join_fact</td><td>join_key + dimension file</td><td>Join queries</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Each shape exists so specific SQL operators have the columns they need.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Which shape do you need for sort_full?</div>
+          </div>
+          <div class="section-template" id="generate-parquet">
+            <h3>F. Creating Parquet — step by step</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Run a factory script: manifest in → Parquet files out.</p></div>
+            <p>1. Read manifest → 2. For each dataset spec, generate Arrow batches → 3. Write <code>datafusion-demo/data/generated/{name}.parquet</code> → 4. Write metadata.jsonl summary.</p><p>Join datasets also get a <code>{name}_dimension.parquet</code> side table.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">Output file</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>datafusion-demo/data/generated/small_filter_mixed_10k.parquet</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">10,000 rows × 10 columns, mixed shape, snappy compression</pre>
+          </div>
+            
+          <div class="code-wrapper">
+            <pre class="code-block">cd datafusion-demo
+python3 scripts/generate_benchmark_data.py --preset all-small --max-bytes 10GB</pre>
+            <button class="copy-btn" onclick="copyCode(this)" type="button">Copy</button>
+          </div>
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> We generated Parquet from the manifest — no real customer data.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What script writes the Parquet files?</div>
+          </div>
+          <div class="section-template" id="presets-scales">
+            <h3>G. Presets and scales</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Toy cars (1K rows) → city cars (10K) → trucks (1M) → warehouse (10M).</p></div>
+            <p>Dataset names encode scale: <code>_10k</code>, <code>_100k</code>, <code>_1m</code>, <code>_10m</code>.</p>
+            
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>Preset</th><th>Typical rows</th><th>Purpose</th></tr></thead>
+            <tbody><tr><td>smoke</td><td>1,000</td><td>Prove harness works (64 pairs)</td></tr><tr><td>all-small / small</td><td>10,000</td><td>First full matrix (274 pairs)</td></tr><tr><td>selected-medium / medium</td><td>100,000</td><td>Medium scale campaigns</td></tr><tr><td>large</td><td>1,000,000</td><td>Full-large campaign (130 pairs)</td></tr><tr><td>scale10m</td><td>10,000,000</td><td>Sort stress test (38 pairs)</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Four published campaigns plus smoke, supplemental, and 10M extension.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> How many rows in large_sort_random_1m?</div>
+          </div>
+        </section>
+        <section id="part2">
+          <div class="part-header">
+            <h2>Part 2 — How queries are defined (~2 h)</h2>
+          </div>
+          
+          <div class="section-template" id="operators">
+            <h3>H. Operators explained</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Assembly line steps on data: read → filter → compute → sort.</p></div>
+            <p><strong>scan</strong> — read Parquet. <strong>filter</strong> — WHERE clause. <strong>projection</strong> — SELECT specific columns. <strong>group_by</strong> — aggregate. <strong>sort</strong> — ORDER BY. <strong>join</strong> — combine two tables.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">filter_boolean SQL</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>datafusion-demo/benchmarks/benchmark_queries.json</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">SELECT * FROM bench WHERE flag = true</pre>
+          </div>
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> We benchmark operator chains, not ad-hoc user SQL.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What operator does GROUP BY map to?</div>
+          </div>
+          <div class="section-template" id="queries-json">
+            <h3>I. benchmark_queries.json anatomy</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">A cookbook of 45 SQL recipes with rules for which table each recipe can use.</p></div>
+            <p>45 query templates in <code>datafusion-demo/benchmarks/benchmark_queries.json</code>.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">filter_boolean entry</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>datafusion-demo/benchmarks/benchmark_queries.json</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">&quot;benchmark_id&quot;: &quot;filter_boolean&quot;, &quot;phase&quot;: 1,
+&quot;operator_chain&quot;: [&quot;scan&quot;, &quot;filter&quot;],
+&quot;dataset_selector&quot;: {&quot;shapes_any&quot;: [&quot;mixed&quot;]},
+&quot;required_columns&quot;: [&quot;flag&quot;],
+&quot;sql_template&quot;: &quot;SELECT * FROM bench WHERE flag = true&quot;</pre>
+          </div>
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>JSON field</th><th>Purpose</th></tr></thead>
+            <tbody><tr><td>benchmark_id</td><td>Unique query name</td></tr><tr><td>phase</td><td>1=single op, 2=two-op, 3=triplet, 4=chain</td></tr><tr><td>operator_chain</td><td>Operators in execution order</td></tr><tr><td>dataset_selector</td><td>Which shapes/columns are required</td></tr><tr><td>requires_dimension</td><td>true if join needs dim table</td></tr><tr><td>sql_template</td><td>SQL with bench/fact/dim aliases</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> 39 executable IDs; compatibility rules skip bad query×dataset combos.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What does dataset_selector do?</div>
+          </div>
+          <div class="section-template" id="phase1">
+            <h3>J. Phase 1 — single-operator queries</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">One move after reading the table — just filter, or just sort.</p></div>
+            <p>Phase 1 tests one operator after scan: scan_full, filter_boolean, sort_full, groupby_count, etc.</p><p>~150 pairs at all-small in phase 1 alone.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">scan_full</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>benchmark_queries.json</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">&quot;operator_chain&quot;: [&quot;scan&quot;], &quot;sql_template&quot;: &quot;SELECT * FROM bench&quot;</pre>
+          </div>
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Phase 1 isolates single operators — 63 pairs at depth 1 in the 704 pack.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Name one phase-1 query.</div>
+          </div>
+          <div class="section-template" id="phase2">
+            <h3>K. Phase 2 — two-operator chains</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Two-step recipe: filter then sort, or filter then project.</p></div>
+            <p>Often called <strong>pairs</strong> in phase terminology — two operators after scan.</p><p>Examples: filter_project, filter_sort, join_groupby, distinct_sort.</p><p>416 of 704 timed pairs are depth-2 — the bulk of evidence.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">filter_sort</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>benchmark_queries.json</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">&quot;operator_chain&quot;: [&quot;scan&quot;, &quot;filter&quot;, &quot;sort&quot;],
+&quot;sql_template&quot;: &quot;SELECT * FROM bench WHERE metric_0003 &gt; 500 ORDER BY sort_key&quot;</pre>
+          </div>
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Depth-2 templates are 59% of our timed pairs.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> How many operators in filter_sort chain?</div>
+          </div>
+          <div class="section-template" id="phase3">
+            <h3>L. Phase 3 — triplets (three operators)</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Three-step recipe: filter → group → sort.</p></div>
+            <p>Examples: filter_groupby_sort, filter_project_groupby, scan_filter_join.</p><p>172 timed pairs at depth 3 in the 704 pack.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">filter_groupby_sort</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>benchmark_queries.json</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">&quot;operator_chain&quot;: [&quot;scan&quot;, &quot;filter&quot;, &quot;group_by&quot;, &quot;sort&quot;],
+SQL aggregates then orders results.</pre>
+          </div>
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Triplets test realistic multi-step plans.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Give an example phase-3 benchmark_id.</div>
+          </div>
+          <div class="section-template" id="phase4">
+            <h3>M. Phase 4 — four+ operator chains</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Full meal prep — filter, join, aggregate, sort in one query.</p></div>
+            <p>Examples: filter_join_groupby_sort, project_filter_join_groupby.</p><p>173 pairs at depth 4+ — hardest templates, thinnest per-template evidence.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">filter_join_groupby_sort</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>benchmark_queries.json</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">Four or more operators — join + aggregate + sort patterns.</pre>
+          </div>
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> 4+ operator chains are out-of-distribution for sparse training.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Why are phase-4 templates harder to cost?</div>
+          </div>
+          <div class="section-template" id="compatibility">
+            <h3>N. Compatibility and exclusions</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">You cannot sort by sort_key if the table has no sort_key column — skip, don't crash.</p></div>
+            <p><code>sort_full</code> requires <code>sort_random</code> shape datasets.</p><p><code>filter_boolean</code> requires <code>mixed</code> shape with a <code>flag</code> column.</p><p><strong>1,558</strong> query×dataset combinations excluded by design. <strong>0</strong> runtime failures.</p><p>Excluded pairs go to <code>excluded_incompatible.jsonl</code> — not failures.jsonl.</p>
+            
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Grey matrix cells are shape mismatches we never executed.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Excluded vs failed — which did we have?</div>
+          </div>
+        </section>
+        <section id="part3">
+          <div class="part-header">
+            <h2>Part 3 — How timing works (~2.5 h)</h2>
+          </div>
+          
+          <div class="section-template" id="runner">
+            <h3>O. benchmark_runner.rs — warmups and iterations</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Practice laps don't count; then run 10 timed laps and record each.</p></div>
+            <p>Rust binary: <code>datafusion-demo/src/bin/benchmark_runner.rs</code>.</p><p>For each compatible query×dataset: warm up N times (discarded), then time M iterations.</p><p>Default: 3 warmups, 10 measured iterations. Records planning_ms separately.</p>
+            
+            
+          <div class="code-wrapper">
+            <pre class="code-block">cargo run --bin benchmark_runner -- \
+  --dataset-preset large --phase 1,2,3,4 \
+  --warmups 3 --iterations 10</pre>
+            <button class="copy-btn" onclick="copyCode(this)" type="button">Copy</button>
+          </div>
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Every pair is warmed up then repeated — we use the median of timed runs.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Are warmups included in median?</div>
+          </div>
+          <div class="section-template" id="results-csv">
+            <h3>P. results.csv — column decoder</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">One spreadsheet row per query×dataset pair with all stats filled in.</p></div>
+            <p>Example row: scan_full on large_scan_narrow_1m — 1M rows, median 58.6 ms.</p><p>File: <code>benchmarks/results/large/20260613T120325Z-large-local/results.csv</code></p>
+            
+          <div class="worked-example">
+            <div class="example-label">Key values from real row</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>results.csv</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">benchmark_id=scan_full, dataset_name=large_scan_narrow_1m,
+rows=1000000, median_execution_ms=58.60, p95_execution_ms=67.91,
+coefficient_of_variation=0.060, planning_ms=0.34, success=true</pre>
+          </div>
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+            <tbody><tr><td>run_id</td><td>Campaign folder name, e.g. 20260613T120325Z-large-local</td></tr><tr><td>benchmark_id</td><td>Query template id from benchmark_queries.json, e.g. scan_full</td></tr><tr><td>dataset_name</td><td>Parquet dataset id from manifest, e.g. large_scan_narrow_1m</td></tr><tr><td>phase</td><td>Query complexity phase 1–4</td></tr><tr><td>operator_chain</td><td>Operators in order, e.g. scan|filter</td></tr><tr><td>operator_count</td><td>Length of operator_chain</td></tr><tr><td>sql_text</td><td>Actual SQL executed</td></tr><tr><td>rows</td><td>Row count in the Parquet file</td></tr><tr><td>columns</td><td>Column count in the Parquet file</td></tr><tr><td>input_bytes</td><td>Parquet file size read</td></tr><tr><td>warmup_count</td><td>Discarded practice runs (default 3)</td></tr><tr><td>iteration_count</td><td>Timed runs used for stats (default 10)</td></tr><tr><td>planning_ms</td><td>Time to build the query plan (usually &amp;lt;1 ms locally)</td></tr><tr><td>median_execution_ms</td><td>Middle value of timed iterations — headline runtime</td></tr><tr><td>mean_execution_ms</td><td>Average of timed iterations</td></tr><tr><td>stddev_execution_ms</td><td>Spread of timed iterations</td></tr><tr><td>p95_execution_ms</td><td>95th percentile of timed iterations (tail)</td></tr><tr><td>coefficient_of_variation</td><td>stddev ÷ mean — lower = more repeatable</td></tr><tr><td>success</td><td>true if query completed without error</td></tr><tr><td>skip_reason</td><td>Empty if ran; otherwise why incompatible</td></tr><tr><td>explain_path</td><td>Path to EXPLAIN text file for this pair</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> results.csv is one row per successful pair — 130 rows in the large campaign.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Which column is the headline runtime?</div>
+          </div>
+          <div class="section-template" id="worked-median">
+            <h3>Q. Worked example — median, P95, variation</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Ten race times: line them up, pick the middle — that's median.</p></div>
+            <p>Pair: <code>scan_full</code> on <code>large_scan_narrow_1m</code>.</p><p><strong>Warmups (discarded):</strong> 64.05, 61.98, 56.92 ms</p><p><strong>10 measured times (ms):</strong> 60.84, 67.91, 58.12, 57.21, 57.79, 62.1, 65.7, 58.49, 58.54, 58.66</p><p><strong>Sorted:</strong> 57.21, 57.79, 58.12, 58.49, 58.54, 58.66, 60.84, 62.1, 65.7, 67.91</p><p><strong>Median</strong> (average of 5th and 6th) = <strong>58.6 ms</strong></p><p><strong>P95</strong> (95th percentile of 10) = <strong>67.91 ms</strong></p><p><strong>Mean</strong> = 60.54 ms, <strong>stddev</strong> = 3.65 ms</p><p><strong>CV</strong> (coefficient of variation) = stddev ÷ mean = <strong>0.06</strong></p>
+            
+          <div class="worked-example">
+            <div class="example-label">Source</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>datafusion-demo/benchmarks/results/large/20260613T120325Z-large-local/iterations.csv</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">is_warmup=false rows only for median/P95</pre>
+          </div>
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> We report median because one slow iteration doesn&#x27;t dominate.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> How do you compute median from 10 numbers?</div>
+          </div>
+          <div class="section-template" id="explain-walkthrough">
+            <h3>R. EXPLAIN — logical vs physical plan</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Recipe card (logical) vs actual kitchen steps (physical).</p></div>
+            <p>After each successful pair, runner saves <code>explain/{benchmark_id}__{dataset_name}.explain.txt</code>.</p><p><strong>logical_plan</strong> — what the SQL means. <strong>physical_plan</strong> — what DataFusion runs (FilterExec, DataSourceExec, …).</p><p>Cost model counts nodes in the physical plan for features.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">SELECT * FROM bench WHERE flag = true</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>datafusion-demo/benchmarks/results/large/20260613T120325Z-large-local/explain/filter_boolean__large_filter_mixed_1m.explain.txt</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">logical_plan: Filter: bench.flag — What the SQL means — keep rows where flag is true.
+logical_plan: TableScan: bench projection=[...] — Read the Parquet table; list which columns are needed.
+physical_plan: FilterExec: flag@2 — Runtime filter operator applied to column index 2 (flag).
+physical_plan: DataSourceExec: file_groups={12 groups: [...]} — Reads Parquet in 12 byte-range chunks (row groups).</pre>
+          </div>
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> EXPLAIN shows the plan we count for cost-model features.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What is FilterExec?</div>
+          </div>
+          <div class="section-template" id="analyze-outputs">
+            <h3>S. analyze_benchmark_results.py outputs</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Report card for one campaign folder — summaries by phase and operator.</p></div>
+            <p>Run after each benchmark folder. Produces phase_summary.csv, primitive_operator_summary.csv, top_slowest.csv.</p><p><code>pair_count</code> in primitive summary = how many query×dataset rows contain that SQL primitive.</p>
+            
+          <div class="worked-example">
+            <div class="example-label">primitive_operator_summary.csv (large run)</div>
+            <p style="margin:0 0 8px;font-size:calc(13px * var(--font-scale))"><code>benchmarks/results/large/.../primitive_operator_summary.csv</code></p>
+            <pre class="code-block" style="margin:0;white-space:pre-wrap">WHERE/FILTER: pair_count=55, median_of_median_ms=118.0
+ORDER BY/SORT: pair_count=36, max_median_ms=1110.0 (sort_full)</pre>
+          </div>
+            
+          <div class="code-wrapper">
+            <pre class="code-block">python3 scripts/analyze_benchmark_results.py benchmarks/results/large/20260613T120325Z-large-local</pre>
+            <button class="copy-btn" onclick="copyCode(this)" type="button">Copy</button>
+          </div>
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Analyze summarizes one run; combine merges all campaigns.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What does pair_count mean in primitive summary?</div>
+          </div>
+          <div class="section-template" id="campaigns">
+            <h3>T. Campaign timeline — smoke to 10M</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Level 1 tutorial → final boss fight at 10 million rows.</p></div>
+            <p>Results live under <code>datafusion-demo/benchmarks/results/{tier}/{run-id}/</code>.</p>
+            
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>Campaign</th><th>Rows</th><th>Pairs</th><th>Median</th><th>Folder tier</th></tr></thead>
+            <tbody><tr><td>Smoke</td><td>1K</td><td>64</td><td>~5 ms</td><td>smoke/</td></tr><tr><td>All-small</td><td>10K</td><td>274</td><td>5.79 ms</td><td>small/</td></tr><tr><td>Selected medium</td><td>100K</td><td>90</td><td>35.7 ms</td><td>medium/</td></tr><tr><td>Full medium</td><td>100K</td><td>210</td><td>32.7 ms</td><td>medium/</td></tr><tr><td>Full large</td><td>1M</td><td>130</td><td>77.0 ms</td><td>large/</td></tr><tr><td>Supplemental</td><td>10K</td><td>82</td><td>—</td><td>supplemental/</td></tr><tr><td>Scale 10M</td><td>10M</td><td>38</td><td>—</td><td>scale10m/</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> 704 pairs = four core published campaigns; 888 training rows adds smoke/supplemental.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Where is the large run stored?</div>
+          </div>
+        </section>
+        <section id="part4">
+          <div class="part-header">
+            <h2>Part 4 — Statistics for the meeting (~1.5 h)</h2>
+          </div>
+          
+          <div class="section-template" id="median-mean">
+            <h3>U. Median vs mean</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Median = middle student score; mean = average — one outlier skews mean more.</p></div>
+            <p>We use <strong>median_execution_ms</strong> as the headline because one bad iteration shouldn't dominate.</p><p>Mean is still stored for diagnostics.</p>
+            
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Medians repeat across iterations; that&#x27;s why we trust them.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Why median over mean for benchmarking?</div>
+          </div>
+          <div class="section-template" id="p95-tails">
+            <h3>V. P95 and tail latency</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">P95 = slowest 5% of runs — worst case you might quote to a user.</p></div>
+            <p>Pack median overall: <strong>17.9 ms</strong>. Pack P95: <strong>19.6 ms</strong> at typical scale.</p><p>At full-large: P95 hits <strong>448.8 ms</strong> while median is much lower — tails widen.</p>
+            
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> P95÷median widens at large scale — plan for tails on sort/join.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What does P95 mean?</div>
+          </div>
+          <div class="section-template" id="growth-ratio">
+            <h3>W. Growth ratio</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">How many times slower when rows 10× or 100× bigger.</p></div>
+            <p><strong>Pack median growth</strong> small→large: <strong>13.28×</strong>.</p><p><strong>sort_full growth</strong>: <strong>112×</strong> — sort explodes faster than typical queries.</p>
+            
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Sort grows 112× vs pack median 13× — one coefficient cannot fit both.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What is growth ratio?</div>
+          </div>
+          <div class="section-template" id="correlation">
+            <h3>X. Pearson correlation (r)</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">How much two things move together — 1 = perfect, 0 = unrelated.</p></div>
+            <p>row_count and input_bytes: r ≈ 0.74–0.81 with runtime.</p><p>operator_depth alone: r ≈ 0.13 — weak alone.</p>
+            
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Rows necessary but not sufficient — sort breaks the pattern at scale.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Which feature correlates strongest?</div>
+          </div>
+          <div class="section-template" id="model-metrics">
+            <h3>Y. R², MAE, RMSE, variance explained</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">R² = how much of the timing puzzle the formula solves. MAE = typical miss in ms.</p></div>
+            <p><strong>R² on log-runtime (holdout):</strong> 81.4% — fit quality for typical queries.</p><p><strong>MAE:</strong> 118.3 ms average error on held-out rows.</p><p><strong>RMSE:</strong> 824 ms — inflated by sort tail (7× MAE).</p><p><strong>Variance explained</strong> = R² as a percentage — same idea.</p><p><strong>Worst miss:</strong> sort_full@10M — actual 11,209 ms, predicted 784 ms (14.3× under).</p><p>Negative aggregation coefficient (−0.22) is a correlated-feature artifact — don't cite sign alone.</p>
+            
+            
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Trust R² on log-runtime; watch RMSE for tail catastrophes.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Why is RMSE much larger than MAE?</div>
+          </div>
+        </section>
+        <section id="part5">
+          <div class="part-header">
+            <h2>Part 5 — Model and dashboards (~1.5 h)</h2>
+          </div>
+          
+          <div class="section-template" id="training-csv">
+            <h3>Z. Training CSV — 888 rows</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Spreadsheet of features (row count, sort nodes, …) → target runtime for the formula to learn.</p></div>
+            <p><code>docs/build/cost_model/build_cost_model_training_dataset.py</code> walks every results.csv, counts EXPLAIN plan nodes, emits cost_model_training_dataset.csv.</p><p>888 rows = 704 campaign pairs + 184 smoke/supplemental. Split: 710 train / 178 test (hash).</p>
+            
+            
+          <div class="code-wrapper">
+            <pre class="code-block">python3 docs/build/cost_model/build_cost_model_training_dataset.py</pre>
+            <button class="copy-btn" onclick="copyCode(this)" type="button">Copy</button>
+          </div>
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> 888 training rows; 704 is the published campaign count.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Why 888 vs 704?</div>
+          </div>
+          <div class="section-template" id="ridge-model">
+            <h3>AA. Ridge cost model v1</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Weighted sum of features predicting log(time) — each weight is a named coefficient.</p></div>
+            <p><code>fit_cost_model_v1.py</code> → <code>planner_coefficients_v1.json</code>.</p><p>Target: log1p(median_runtime_ms). row_count is the dominant feature.</p><p><code>evaluate_cost_model_predictions.py</code> scores held-out rows and builds scatter data.</p>
+            
+            
+          <div class="code-wrapper">
+            <pre class="code-block">python3 docs/build/cost_model/fit_cost_model_v1.py
+python3 docs/build/cost_model/evaluate_cost_model_predictions.py</pre>
+            <button class="copy-btn" onclick="copyCode(this)" type="button">Copy</button>
+          </div>
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Ridge v1 is a baseline — sort at 10M is the known gap.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What is the target variable?</div>
+          </div>
+          <div class="section-template" id="v2-vs-exec">
+            <h3>AB. dashboard_v2 vs dashboard_exec</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Textbook (v2) vs executive summary pamphlet (exec).</p></div>
+            <p><code>build_dashboard_v2.py</code> → 20 sections with methodology, journey, implications.</p><p><code>build_dashboard_exec.py</code> → 12 evidence sections + executive summary page for Professor Grot.</p><p>Regenerate v2 first, then exec.</p>
+            
+            
+          <div class="code-wrapper">
+            <pre class="code-block">python3 docs/build/dashboard/build_dashboard_v2.py
+python3 docs/build/dashboard/build_dashboard_exec.py</pre>
+            <button class="copy-btn" onclick="copyCode(this)" type="button">Copy</button>
+          </div>
+            
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Open dashboard_exec.html in the meeting; v2 for deep questions.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> Which dashboard for a 5-minute meeting?</div>
+          </div>
+          <div class="section-template" id="chart-decoder">
+            <h3>AC. Chart decoder — every exec section</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Legend for every graph — what x is, what y is, what to say.</p></div>
+            <p>Open <a href="dashboard_exec.html">dashboard_exec.html</a> side-by-side while reading.</p>
+            
+            
+            
+            
+          <div class="chart-decoder-card" id="chart-coverage">
+            <div class="chart-header">
+              <h4>Dataset and operator coverage</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#coverage" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Operator depth (1, 2, 3, 4+ operators in chain)</dd>
+                <dt>Y-axis</dt><dd>Count of successful query×dataset pairs</dd>
+                <dt>One point</dt><dd>Bar height = how many timed pairs used that operator depth</dd>
+              </dl>
+              <div class="quote-pill">Quote: 416 two-operator pairs — 59% of 704</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> 704 timed pairs; grey matrix cells are shape mismatches that were never run.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-scale">
+            <div class="chart-header">
+              <h4>Scale analysis</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#scale" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Campaign (all-small → full-large)</dd>
+                <dt>Y-axis</dt><dd>Median runtime (ms) or P95 (ms)</dd>
+                <dt>One point</dt><dd>Each dot = median across all pairs in that campaign</dd>
+              </dl>
+              <div class="quote-pill">Quote: Pack median 5.8 ms → 77.0 ms small to large</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Runtime climbs non-linearly; sort peels away at full-large.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-data-profile">
+            <div class="chart-header">
+              <h4>Top runtime drivers</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#data-profile" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Dataset feature (row_count, bytes, …)</dd>
+                <dt>Y-axis</dt><dd>Pearson correlation r with runtime</dd>
+                <dt>One point</dt><dd>Bar length = how strongly feature predicts runtime</dd>
+              </dl>
+              <div class="quote-pill">Quote: row_count r ≈ 0.74–0.81</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Rows and bytes dominate; operator depth alone is weak.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-operator">
+            <div class="chart-header">
+              <h4>Operator analysis</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#operator" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Scale campaign</dd>
+                <dt>Y-axis</dt><dd>Median runtime (ms) per operator type</dd>
+                <dt>One point</dt><dd>Each line = one operator family (scan, sort, filter, …)</dd>
+              </dl>
+              <div class="quote-pill">Quote: sort_full 112× growth vs pack 13.28×</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Sort scales differently — one global coefficient fails.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-shape-storage">
+            <div class="chart-header">
+              <h4>Shape and storage</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#shape-storage" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Column width or row-group size</dd>
+                <dt>Y-axis</dt><dd>Runtime (ms) or residual error</dd>
+                <dt>One point</dt><dd>Each dot = one query×dataset pair</dd>
+              </dl>
+              <div class="quote-pill">Quote: Column width explains more residual error than row groups</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Parquet layout matters after row count is accounted for.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-stability">
+            <div class="chart-header">
+              <h4>Benchmark quality and tails</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#stability" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Median runtime or pair category</dd>
+                <dt>Y-axis</dt><dd>P95 runtime or coefficient of variation</dd>
+                <dt>One point</dt><dd>Shows whether medians repeat and tails widen</dd>
+              </dl>
+              <div class="quote-pill">Quote: P95 448.8 ms at full-large vs pack median 19.6 ms</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Medians are stable; quote P95 carefully at large scale.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-cost-model">
+            <div class="chart-header">
+              <h4>Cost breakdown</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#cost-model" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Cost term (row_cost, sort_cost, …)</dd>
+                <dt>Y-axis</dt><dd>Contribution in milliseconds</dd>
+                <dt>One point</dt><dd>Waterfall bars sum to predicted runtime for one template</dd>
+              </dl>
+              <div class="quote-pill">Quote: Held-out R² log 81.4%</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Coefficients are readable; compare bar sum to measured actual.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-predictions">
+            <div class="chart-header">
+              <h4>Predicted vs actual</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#predictions" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Actual median runtime (log or linear scale)</dd>
+                <dt>Y-axis</dt><dd>Predicted runtime</dd>
+                <dt>One point</dt><dd>Log scale — each dot is one held-out row (n=178)</dd>
+              </dl>
+              <div class="quote-pill">Quote: MAE 118.3 ms on holdout</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Tight cluster except red tail — sort at 10M.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-execution-diagnostics">
+            <div class="chart-header">
+              <h4>Planning vs execution</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#execution-diagnostics" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Planning time (ms)</dd>
+                <dt>Y-axis</dt><dd>Execution time (ms)</dd>
+                <dt>One point</dt><dd>Each dot = one pair; shows where wall clock goes</dd>
+              </dl>
+              <div class="quote-pill">Quote: Planning &amp;lt;1 ms locally</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Almost all time is execution — coefficients belong on operators.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-prediction-deep-dive">
+            <div class="chart-header">
+              <h4>Where predictions miss</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#prediction-deep-dive" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Signed error bucket (predicted − actual)</dd>
+                <dt>Y-axis</dt><dd>Count of pairs</dd>
+                <dt>One point</dt><dd>Each bar counts test queries by how far off the model was</dd>
+              </dl>
+              <div class="quote-pill">Quote: sort_full@10M factor ≈ 0.07 (severe under)</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Under-prediction clusters on sort-heavy wide scans at 10M.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-evidence-appendix">
+            <div class="chart-header">
+              <h4>Benchmark evidence</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#evidence-appendix" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>Query template or operator chain</dd>
+                <dt>Y-axis</dt><dd>Log-log growth slope</dd>
+                <dt>One point</dt><dd>Compare per-template slope to global 0.52</dd>
+              </dl>
+              <div class="quote-pill">Quote: Sort template slope ~0.91</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Global slope understates sort — motivates per-template coefficients.</div>
+            </div>
+          </div>
+          <div class="chart-decoder-card" id="chart-executive-summary">
+            <div class="chart-header">
+              <h4>Summary</h4>
+              <a class="pill-link" href="../dashboards/dashboard_exec.html#executive-summary" target="_blank" rel="noopener">Open in exec brief</a>
+            </div>
+            <div class="chart-body">
+              <dl>
+                <dt>X-axis</dt><dd>N/A — synthesis page</dd>
+                <dt>Y-axis</dt><dd>N/A — KPI cards</dd>
+                <dt>One point</dt><dd>One-page bullets after all evidence</dd>
+              </dl>
+              <div class="quote-pill">Quote: 704 pairs, 0 failures, 81.4% R², sort@10M is the gap</div>
+              <div class="meeting-line-box" style="margin-top:12px"><strong>Say:</strong> Open this page if you only have two minutes.</div>
+            </div>
+          </div>
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Each chart answers one question — use the quote numbers below.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What does the scale chart x-axis show?</div>
+          </div>
+        </section>
+        <section id="part6">
+          <div class="part-header">
+            <h2>Part 6 — Meeting (~30 min)</h2>
+          </div>
+          
+          <div class="section-template" id="meeting-script">
+            <h3>AD. Five-minute meeting script</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Timed speech notes — headline, evidence, model, caveats, ask.</p></div>
+            
+            
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>Time</th><th>Topic</th><th>Say this</th></tr></thead>
+            <tbody><tr><td>30 sec</td><td>Headline</td><td>704 pairs, zero failures, ridge v1 explains 81% log variance — sort at 10M is the known gap.</td></tr><tr><td>90 sec</td><td>Evidence</td><td>Open exec dashboard: scale + operator sections — sort 112× vs median 13×.</td></tr><tr><td>90 sec</td><td>Model</td><td>cost-model + predictions — coefficients are readable; tail miss is sort_full@10M.</td></tr><tr><td>60 sec</td><td>Caveats</td><td>Local disk only, synthetic data, hash holdout not fresh runs, aggregation sign wrong.</td></tr><tr><td>30 sec</td><td>Ask</td><td>Permission for MinIO repeat + split sort coefficient above 1M rows.</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> 704 pairs, zero failures, 81% log R² — sort@10M is the known gap.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What do you ask permission for at the end?</div>
+          </div>
+          <div class="section-template" id="file-map">
+            <h3>AF. File map — pipeline order</h3>
+            <div class="eli5"><div class="eli5-label">Plain English</div><p style="margin:0">Table of contents for the repo — read top to bottom.</p></div>
+            
+            
+            
+            
+          <table class="docs-table">
+            <thead><tr><th>Path</th><th>Role</th><th>When</th></tr></thead>
+            <tbody><tr><td>datafusion-demo/benchmarks/datasets_manifest.yaml</td><td>Cast list of synthetic tables</td><td>Before any generate or run</td></tr><tr><td>datafusion-demo/benchmarks/benchmark_queries.json</td><td>Cast list of SQL templates</td><td>Before benchmark_runner</td></tr><tr><td>datafusion-demo/benchmarks/RUNBOOK.md</td><td>Human commands for each campaign</td><td>Re-running or extending matrix</td></tr><tr><td>datafusion-demo/scripts/generate_benchmark_data.py</td><td>Writes Parquet from manifest</td><td>New scale or new shapes</td></tr><tr><td>datafusion-demo/src/bin/benchmark_runner.rs</td><td>Times every compatible pair</td><td>Core measurement</td></tr><tr><td>datafusion-demo/scripts/analyze_benchmark_results.py</td><td>One-run summary</td><td>After each runner folder</td></tr><tr><td>datafusion-demo/scripts/combine_benchmark_analysis.py</td><td>Merges campaigns → final MD</td><td>After all core runs</td></tr><tr><td>docs/build/cost_model/build_cost_model_training_dataset.py</td><td>888-row feature CSV</td><td>After results exist</td></tr><tr><td>docs/build/cost_model/fit_cost_model_v1.py</td><td>Ridge fit → JSON coefficients</td><td>After training CSV</td></tr><tr><td>docs/build/cost_model/evaluate_cost_model_predictions.py</td><td>Scatter plots + error tables</td><td>After coefficients</td></tr><tr><td>docs/build/dashboard/build_dashboard_v2.py</td><td>Full analysis HTML</td><td>Regenerate all charts</td></tr><tr><td>docs/build/dashboard/build_dashboard_exec.py</td><td>7-page exec brief</td><td>After v2 rebuild</td></tr><tr><td>docs/build/meeting_prep/build_meeting_prep_learner.py</td><td>This story document</td><td>You are reading it now</td></tr></tbody>
+          </table>
+            
+            <div class="meeting-line-box"><strong>In the meeting, say:</strong> Everything traceable from manifest to dashboard HTML.</div>
+            <div class="quiz-box"><strong>Check yourself:</strong> What script builds dashboard_exec.html?</div>
+          </div>
+        </section>
+        <section id="meeting-faq">
+          <div class="part-header">
+            <h2>AE. Professor FAQ</h2>
+            <p>Topic-by-topic answers after you finish Parts 0–5.</p>
+          </div>
+          <div class="topic-card" id="topic-overview"><div class="topic-card-header"><span>Opening (30 seconds)</span><a class="pill-link" href="../dashboards/dashboard_exec.html#story" target="_blank" rel="noopener">Show #story</a></div><div class="topic-card-body"><div class="callout success"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Say this</strong><p style="margin:8px 0 0">We built a local DataFusion measurement foundation for Odyssey&#x27;s planner: 704 timed query×dataset pairs, zero failures, and a first explainable ridge cost model with 81% log R² on holdout — but sort at 10M rows exposes a 14× tail miss we need to fix before object-store runs.</p></div></div><details class="accordion nested"><summary>They might ask: What is Odyssey vs what did you build?</summary><div class="accordion-body"><p>Odyssey is the Edinburgh serverless SQL planner (paper). I benchmarked DataFusion as the execution engine and fitted local runtime coefficients — not the planner itself.</p></div></details><details class="accordion nested"><summary>They might ask: Is the cost model done?</summary><div class="accordion-body"><p>v1 baseline exists — not production-calibrated. MinIO/S3 and sort-tail fixes are next.</p></div></details></div></div><div class="topic-card" id="topic-benchmark-campaign"><div class="topic-card-header"><span>Benchmark campaign</span><a class="pill-link" href="../dashboards/dashboard_exec.html#benchmark-journey" target="_blank" rel="noopener">Show #benchmark-journey</a></div><div class="topic-card-body"><div class="callout success"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Say this</strong><p style="margin:8px 0 0">Four scale campaigns from 10K to 1M rows plus a focused 10M extension. 45 queries across four operator-depth phases. Excluded pairs are shape mismatches, not failures.</p></div></div><details class="accordion nested"><summary>They might ask: Why 888 training rows but 704 campaign pairs?</summary><div class="accordion-body"><p>888 includes 184 smoke and supplemental runs in the training CSV; 704 is the four core published campaigns.</p></div></details><details class="accordion nested"><summary>They might ask: Why 39 queries not 52?</summary><div class="accordion-body"><p>Human matrix documents 52; 39 are implemented in benchmark_queries.json with compatibility selectors.</p></div></details></div></div><div class="topic-card" id="topic-cost-model"><div class="topic-card-header"><span>Cost model</span><a class="pill-link" href="../dashboards/dashboard_exec.html#cost-model" target="_blank" rel="noopener">Show #cost-model</a></div><div class="topic-card-body"><div class="callout success"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Say this</strong><p style="margin:8px 0 0">Ridge on log1p(runtime), 710 train / 178 test. Row count dominates; sort needs a separate tail term — sort_full@10M actual 11.2 s vs predicted 0.78 s.</p></div></div><details class="accordion nested"><summary>They might ask: Why negative aggregation coefficient?</summary><div class="accordion-body"><p>Correlated features in ridge — row count, bytes, and group-by overlap. Sign should not be read in isolation.</p></div></details><details class="accordion nested"><summary>They might ask: What error metric should we trust?</summary><div class="accordion-body"><p>R² on log-runtime for fit quality; MAE for typical miss; watch RMSE for tail catastrophes.</p></div></details></div></div><div class="topic-card" id="topic-dashboards"><div class="topic-card-header"><span>Dashboards to show</span><a class="pill-link" href="../dashboards/dashboard_exec.html#paper-content" target="_blank" rel="noopener">Show #paper-content</a></div><div class="topic-card-body"><div class="callout success"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Say this</strong><p style="margin:8px 0 0">dashboard_v2.html for full narrative (20 sections); dashboard_exec.html for 7-page PDF brief.</p></div></div><details class="accordion nested"><summary>They might ask: Which PDF for Professor Grot?</summary><div class="accordion-body"><p>Cost Model Brief (7 pp) for exec summary; Benchmark Analysis (38 pp) for full evidence.</p></div></details></div></div><div class="topic-card" id="topic-next-steps"><div class="topic-card-header"><span>Next steps</span><a class="pill-link" href="../dashboards/dashboard_exec.html#implications" target="_blank" rel="noopener">Show #implications</a></div><div class="topic-card-body"><div class="callout success"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Say this</strong><p style="margin:8px 0 0">Split sort/scan coefficients above 1M rows; rerun for repeatability; repeat matrix on MinIO then S3 to separate T1/T3 from T2; then wire constants into Odyssey planner.</p></div></div><details class="accordion nested"><summary>They might ask: When Lambda?</summary><div class="accordion-body"><p>After local T2 stable and object-store terms fitted — meeting agreed local-first sequencing.</p></div></details></div></div>
+        </section>
+      </article>
+
+      <aside class="right-rail" id="right-rail">
+        <div class="right-rail-title">On this page</div>
+        <div id="right-rail-links"></div>
+      </aside>
+    </div>
+  </main>
+
+<!-- WYSIWYG Edit Bar (hidden by default) -->
+<div id="ui-edit-bar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:10000;
+  padding:10px 20px;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  flex-direction:column;gap:8px;font-family:system-ui,sans-serif;
+  box-shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);border-bottom:1px solid rgba(0,0,0,0.06);">
+  <!-- Row 1: Status + Actions -->
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      <span style="color:#1A2B3D;font-size:13px;font-weight:600;">Edit Mode</span>
+      <span style="color:#6B7B8D;font-size:12px;">Click any text to edit directly</span>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button onclick="openSourceEditor()" style="padding:5px 12px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#374151;">Source</button>
+      <button onclick="saveEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#34C759;color:#FFFFFF;">Save</button>
+      <button onclick="downloadEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#007AFF;color:#FFFFFF;">Download</button>
+      <button onclick="cancelEdits()" style="padding:5px 12px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#374151;">Cancel</button>
+    </div>
+  </div>
+  <!-- Row 2: Formatting Tools -->
+  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+    <!-- Undo/Redo -->
+    <button onclick="document.execCommand('undo')" title="Undo" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+    </button>
+    <button onclick="document.execCommand('redo')" title="Redo" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Bold / Italic -->
+    <button onclick="document.execCommand('bold')" title="Bold" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-weight:800;font-size:14px;">B</button>
+    <button onclick="document.execCommand('italic')" title="Italic" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-style:italic;font-size:14px;font-family:serif;">I</button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Font Size (use CSS approach for wider range) -->
+    <button onclick="changeFontSize(-2)" title="Decrease font size (selected text)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:11px;font-weight:700;">A-</button>
+    <button onclick="changeFontSize(2)" title="Increase font size (selected text)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:16px;font-weight:700;">A+</button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Text Align -->
+    <button onclick="document.execCommand('justifyLeft')" title="Align left" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h16"/></svg>
+    </button>
+    <button onclick="document.execCommand('justifyCenter')" title="Align center" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M6 12h12M4 18h16"/></svg>
+    </button>
+    <button onclick="document.execCommand('justifyRight')" title="Align right" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M9 12h12M5 18h16"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Text Color -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('text-color-panel')" title="Text color" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;">
+        <span style="font-size:13px;font-weight:700;line-height:1;">A</span>
+        <div style="width:14px;height:3px;background:linear-gradient(90deg,#FF3B30,#007AFF,#34C759);border-radius:1px;"></div>
+      </button>
+      <div id="text-color-panel" style="display:none;position:absolute;top:32px;left:0;background:#FFFFFF;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.15);border:1px solid rgba(0,0,0,0.08);z-index:10001;grid-template-columns:repeat(4,1fr);gap:4px;">
+        <button onclick="applyColor('#1A2B3D')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#1A2B3D;cursor:pointer;"></button>
+        <button onclick="applyColor('#007AFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#007AFF;cursor:pointer;"></button>
+        <button onclick="applyColor('#34C759')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#34C759;cursor:pointer;"></button>
+        <button onclick="applyColor('#FF9500')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#FF9500;cursor:pointer;"></button>
+        <button onclick="applyColor('#FF3B30')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#FF3B30;cursor:pointer;"></button>
+        <button onclick="applyColor('#AF52DE')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#AF52DE;cursor:pointer;"></button>
+        <button onclick="applyColor('#6B7B8D')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#6B7B8D;cursor:pointer;"></button>
+        <button onclick="applyColor('#FFFFFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid #555;background:#FFFFFF;cursor:pointer;"></button>
+      </div>
+    </div>
+    <!-- Background Color -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('bg-color-panel')" title="Background color" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+      </button>
+      <div id="bg-color-panel" style="display:none;position:absolute;top:32px;left:0;background:#FFFFFF;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:10001;grid-template-columns:repeat(4,1fr);gap:4px;">
+        <button onclick="applyBgColor('#E8F4FD')" style="width:24px;height:24px;border-radius:50%;border:2px solid #007AFF;background:#E8F4FD;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#E8FFF5')" style="width:24px;height:24px;border-radius:50%;border:2px solid #34C759;background:#E8FFF5;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#FFF8E1')" style="width:24px;height:24px;border-radius:50%;border:2px solid #FF9500;background:#FFF8E1;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#FFF0F1')" style="width:24px;height:24px;border-radius:50%;border:2px solid #FF3B30;background:#FFF0F1;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#F3EEFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid #AF52DE;background:#F3EEFF;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#F5F6F8')" style="width:24px;height:24px;border-radius:50%;border:2px solid #9CA3AF;background:#F5F6F8;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#FFFFFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid #D1D5DB;background:#FFFFFF;cursor:pointer;"></button>
+        <button onclick="applyBgColor('transparent')" style="width:24px;height:24px;border-radius:50%;border:2px solid #555;background:repeating-conic-gradient(#555 0% 25%,transparent 0% 50%) 50%/8px 8px;cursor:pointer;" title="None"></button>
+      </div>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Font Family -->
+    <select onchange="applyFont(this.value);this.selectedIndex=0;" style="height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.06);color:#CDD6F4;font-size:12px;padding:0 8px;cursor:pointer;outline:none;">
+      <option value="" disabled selected>Font</option>
+      <option value="'Helvetica Neue',Helvetica,Arial,sans-serif">System</option>
+      <option value="'SF Mono',SFMono-Regular,Menlo,monospace">Mono</option>
+      <option value="Georgia,'Times New Roman',serif">Serif</option>
+    </select>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Insert Badge -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('badge-panel')" title="Insert badge" style="height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;padding:0 8px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Badge
+      </button>
+      <div id="badge-panel" style="display:none;position:absolute;top:32px;left:0;background:#FFFFFF;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:10001;flex-direction:column;gap:4px;min-width:120px;">
+        <button onclick="insertBadge('NEW','#34C759')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#34C759;color:#FFF;font-size:11px;font-weight:700;">NEW</button>
+        <button onclick="insertBadge('WIP','#1A2B3D')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#1A2B3D;color:#FFF;font-size:11px;font-weight:700;">WIP</button>
+        <button onclick="insertBadge('DONE','#007AFF')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#007AFF;color:#FFF;font-size:11px;font-weight:700;">DONE</button>
+        <button onclick="insertBadge('CRITICAL','#FF3B30')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#FF3B30;color:#FFF;font-size:11px;font-weight:700;">CRITICAL</button>
+        <button onclick="insertBadge('REVIEW','#AF52DE')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#AF52DE;color:#FFF;font-size:11px;font-weight:700;">REVIEW</button>
+      </div>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Duplicate / Delete -->
+    <button onclick="duplicateBlock()" title="Duplicate block" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+    <button onclick="deleteBlock()" title="Delete block" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.06);cursor:pointer;color:#FF6B6B;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Border/Radius -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('border-panel')" title="Border &amp; radius" style="height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;padding:0 8px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Border
+      </button>
+      <div id="border-panel" style="display:none;position:absolute;top:32px;right:0;background:#FFFFFF;border-radius:8px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:10001;flex-direction:column;gap:8px;min-width:180px;">
+        <label style="color:#CDD6F4;font-size:11px;display:flex;align-items:center;gap:8px;">Border <input type="range" min="0" max="4" value="0" oninput="adjustBorder('width',this.value);this.nextElementSibling.textContent=this.value+'px'" style="flex:1;accent-color:#89B4FA;"><span style="color:#6C7086;font-size:11px;min-width:24px;">0px</span></label>
+        <label style="color:#CDD6F4;font-size:11px;display:flex;align-items:center;gap:8px;">Radius <input type="range" min="0" max="20" value="0" oninput="adjustBorder('radius',this.value);this.nextElementSibling.textContent=this.value+'px'" style="flex:1;accent-color:#89B4FA;"><span style="color:#6C7086;font-size:11px;min-width:24px;">0px</span></label>
+        <div style="display:flex;gap:4px;margin-top:4px;">
+          <button onclick="adjustBorder('color','#1A2B3D')" style="width:20px;height:20px;border-radius:50%;border:none;background:#1A2B3D;cursor:pointer;"></button>
+          <button onclick="adjustBorder('color','#007AFF')" style="width:20px;height:20px;border-radius:50%;border:none;background:#007AFF;cursor:pointer;"></button>
+          <button onclick="adjustBorder('color','#D1D5DB')" style="width:20px;height:20px;border-radius:50%;border:none;background:#D1D5DB;cursor:pointer;"></button>
+          <button onclick="adjustBorder('color','#FF3B30')" style="width:20px;height:20px;border-radius:50%;border:none;background:#FF3B30;cursor:pointer;"></button>
+        </div>
+      </div>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Underline / Strikethrough -->
+    <button onclick="document.execCommand('underline')" title="Underline (Ctrl+U)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:14px;text-decoration:underline;font-weight:600;">U</button>
+    <button onclick="document.execCommand('strikethrough')" title="Strikethrough" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:14px;text-decoration:line-through;font-weight:600;">S</button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Heading Level -->
+    <select onchange="applyHeading(this.value);this.selectedIndex=0;" title="Heading level" style="height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.06);color:#CDD6F4;font-size:12px;padding:0 8px;cursor:pointer;outline:none;">
+      <option value="" disabled selected>H</option>
+      <option value="p">Paragraph</option>
+      <option value="h1">H1</option>
+      <option value="h2">H2</option>
+      <option value="h3">H3</option>
+      <option value="h4">H4</option>
+    </select>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Insert Link -->
+    <button onclick="insertLink()" title="Insert link (Ctrl+K)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    </button>
+    <!-- Lists -->
+    <button onclick="document.execCommand('insertUnorderedList')" title="Bullet list" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/></svg>
+    </button>
+    <button onclick="document.execCommand('insertOrderedList')" title="Numbered list" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/><text x="2" y="8" font-size="7" fill="currentColor" stroke="none" font-weight="700">1</text><text x="2" y="14" font-size="7" fill="currentColor" stroke="none" font-weight="700">2</text><text x="2" y="20" font-size="7" fill="currentColor" stroke="none" font-weight="700">3</text></svg>
+    </button>
+    <!-- Divider -->
+    <button onclick="document.execCommand('insertHTML',false,'<hr style=&quot;border:none;border-top:2px solid #E5E7EB;margin:16px 0;&quot;>')" title="Insert divider" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12h18"/></svg>
+    </button>
+    <!-- Text Transform -->
+    <button onclick="cycleTextTransform()" title="Text transform (UPPER / lower / Capitalize)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:12px;font-weight:700;">Aa</button>
+  </div>
+</div>
+<div id="ui-editor-modal" style="display:none;position:fixed;inset:0;z-index:10001;
+  background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  font-family:system-ui,sans-serif;">
+  <div style="position:absolute;inset:16px;background:#1E1E2E;border-radius:12px;
+    display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,0.4);">
+    <div style="display:flex;align-items:center;justify-content:space-between;
+      padding:12px 16px;background:#181825;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <div style="display:flex;gap:2px;">
+        <button onclick="switchEditorTab('content')" id="tab-content"
+          style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;
+          cursor:pointer;background:rgba(255,255,255,0.1);color:#CDD6F4;">Content</button>
+        <button onclick="switchEditorTab('styles')" id="tab-styles"
+          style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;
+          cursor:pointer;background:transparent;color:#6C7086;">Styles</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="saveSource()" style="padding:6px 14px;border-radius:6px;border:none;
+          font-size:13px;font-weight:600;cursor:pointer;background:#A6E3A1;color:#1E1E2E;">Apply</button>
+        <button onclick="closeSourceEditor()" style="padding:6px 14px;border-radius:6px;border:none;
+          font-size:13px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.06);
+          color:#CDD6F4;">Back</button>
+      </div>
+    </div>
+    <div style="flex:1;position:relative;overflow:hidden;">
+      <textarea id="editor-area" spellcheck="false" style="width:100%;height:100%;
+        resize:none;border:none;outline:none;padding:16px 16px 16px 56px;
+        font-family:'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;
+        line-height:1.6;background:#1E1E2E;color:#CDD6F4;tab-size:2;
+        white-space:pre;overflow:auto;box-sizing:border-box;"></textarea>
+      <div id="editor-lines" style="position:absolute;top:0;left:0;width:44px;height:100%;
+        padding:16px 8px 16px 0;text-align:right;font-family:'SF Mono',SFMono-Regular,Menlo,
+        Consolas,monospace;font-size:13px;line-height:1.6;color:#45475A;
+        pointer-events:none;overflow:hidden;background:#181825;
+        border-right:1px solid rgba(255,255,255,0.05);user-select:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Toolbar -->
+<div id="ui-toolbar" style="position:fixed;bottom:16px;right:16px;z-index:9999;
+  display:flex;align-items:center;gap:2px;background:rgba(0,0,0,0.06);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:4px 6px;
+  border-radius:100px;font-family:system-ui,sans-serif;user-select:none;
+  cursor:grab;touch-action:none;transition:bottom 0.3s cubic-bezier(0.25,0.46,0.45,0.94),
+  top 0.3s cubic-bezier(0.25,0.46,0.45,0.94),left 0.3s cubic-bezier(0.25,0.46,0.45,0.94),
+  right 0.3s cubic-bezier(0.25,0.46,0.45,0.94);">
+  <button onclick="adjSize(-0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;" title="Smaller text">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
+  </button>
+  <span id="size-label" style="font-size:11px;font-weight:600;min-width:32px;text-align:center;opacity:0.5;pointer-events:none;">100%</span>
+  <button onclick="adjSize(0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;" title="Larger text">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <div style="width:1px;height:16px;background:currentColor;opacity:0.15;margin:0 2px;"></div>
+  <button onclick="openEditor()" id="edit-btn" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;" title="Edit page (Ctrl+E)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  </button>
+  <div style="width:1px;height:16px;background:currentColor;opacity:0.15;margin:0 2px;"></div>
+  <div style="padding:0 4px;cursor:grab;opacity:0.3;display:flex;align-items:center;" title="Drag to reposition">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="6" cy="22" r="2"/><circle cx="14" cy="22" r="2"/></svg>
+  </div>
+</div>
+
+<script>
+// --- Font scale ---
+let fs = parseFloat(localStorage.getItem('ui-font-scale') || '1');
+document.documentElement.style.setProperty('--font-scale', fs);
+document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+
+function adjSize(d) {
+  fs = Math.max(0.5, Math.min(2.5, +(fs + d).toFixed(1)));
+  document.documentElement.style.setProperty('--font-scale', fs);
+  document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+  localStorage.setItem('ui-font-scale', fs);
+}
+
+// --- Draggable + corner snap ---
+(function() {
+  const el = document.getElementById('ui-toolbar');
+  let dragging = false, startX, startY, elX, elY;
+  const M = 16;
+  const saved = JSON.parse(localStorage.getItem('ui-toolbar-pos') || 'null');
+  if (saved) applyPos(saved);
+  function applyPos(p) {
+    el.style.transition = 'none';
+    el.style.top = p.top != null ? p.top + 'px' : 'auto';
+    el.style.bottom = p.bottom != null ? p.bottom + 'px' : 'auto';
+    el.style.left = p.left != null ? p.left + 'px' : 'auto';
+    el.style.right = p.right != null ? p.right + 'px' : 'auto';
+    void el.offsetHeight;
+    el.style.transition = '';
+  }
+  function snapToCorner() {
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const pos = {};
+    if (cy < innerHeight / 2) { pos.top = M; pos.bottom = null; } else { pos.bottom = M; pos.top = null; }
+    if (cx < innerWidth / 2) { pos.left = M; pos.right = null; } else { pos.right = M; pos.left = null; }
+    el.style.transition = 'all 0.3s cubic-bezier(0.25,0.46,0.45,0.94)';
+    applyPos(pos);
+    localStorage.setItem('ui-toolbar-pos', JSON.stringify(pos));
+  }
+  el.addEventListener('pointerdown', function(e) {
+    if (e.target.tagName === 'BUTTON') return;
+    dragging = true; el.style.cursor = 'grabbing'; el.style.transition = 'none';
+    const r = el.getBoundingClientRect();
+    startX = e.clientX; startY = e.clientY; elX = r.left; elY = r.top;
+    el.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointermove', function(e) {
+    if (!dragging) return;
+    el.style.top = (elY + e.clientY - startY) + 'px'; el.style.bottom = 'auto';
+    el.style.left = (elX + e.clientX - startX) + 'px'; el.style.right = 'auto';
+  });
+  window.addEventListener('pointerup', function() { if (!dragging) return; dragging = false; el.style.cursor = 'grab'; snapToCorner(); });
+})();
+
+// --- WYSIWYG Editor (primary) ---
+let isEditing = false, editSnapshot = '', lastFocusedBlock = null;
+
+function openEditor() {
+  if (isEditing) { cancelEdits(); return; }
+  isEditing = true;
+  const content = document.getElementById('ui-content');
+  editSnapshot = content.innerHTML;
+  content.contentEditable = 'true';
+  content.style.outline = '2px dashed rgba(166,227,161,0.3)';
+  content.style.outlineOffset = '-2px';
+  document.getElementById('ui-edit-bar').style.display = 'flex';
+  document.getElementById('edit-btn').style.background = 'rgba(166,227,161,0.2)';
+  content.addEventListener('click', trackFocusedBlock);
+  // Fix for Keynote: ensure active slide accepts pointer events
+  content.querySelectorAll('.slide').forEach(s => { s.style.pointerEvents = 'all'; });
+}
+
+function trackFocusedBlock(e) {
+  lastFocusedBlock = e.target.closest('div,section,article,li,tr,p,h1,h2,h3,h4,h5,h6');
+}
+
+function saveEdits() {
+  const content = document.getElementById('ui-content');
+  content.contentEditable = 'false';
+  content.style.outline = ''; content.style.outlineOffset = '';
+  content.removeEventListener('click', trackFocusedBlock);
+  document.getElementById('ui-edit-bar').style.display = 'none';
+  document.getElementById('edit-btn').style.background = 'transparent';
+  editSnapshot = ''; isEditing = false;
+}
+
+function cancelEdits() {
+  const content = document.getElementById('ui-content');
+  content.innerHTML = editSnapshot;
+  content.contentEditable = 'false';
+  content.style.outline = ''; content.style.outlineOffset = '';
+  content.removeEventListener('click', trackFocusedBlock);
+  document.getElementById('ui-edit-bar').style.display = 'none';
+  document.getElementById('edit-btn').style.background = 'transparent';
+  isEditing = false;
+}
+
+function downloadEdits() {
+  const content = document.getElementById('ui-content');
+  const styleEl = document.querySelector('head style');
+  const html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' + document.title + '</title>\n<style>\n' + (styleEl ? styleEl.textContent : '') + '\n</style>\n</head>\n<body>\n' + content.innerHTML + '\n</body>\n</html>';
+  const blob = new Blob([html], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = (document.title || 'page').replace(/[^a-z0-9-]/gi, '-').toLowerCase() + '.html';
+  a.click(); URL.revokeObjectURL(url);
+}
+
+// --- Formatting helpers ---
+function togglePanel(id) {
+  const panel = document.getElementById(id);
+  const visible = panel.style.display !== 'none';
+  document.querySelectorAll('[id$="-panel"]').forEach(p => p.style.display = 'none');
+  if (!visible) panel.style.display = (id === 'badge-panel' || id === 'border-panel') ? 'flex' : 'grid';
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('[id$="-panel"]') && !e.target.closest('[onclick*="togglePanel"]'))
+    document.querySelectorAll('[id$="-panel"]').forEach(p => p.style.display = 'none');
+});
+
+function applyColor(hex) { document.execCommand('foreColor', false, hex); togglePanel('text-color-panel'); }
+function applyBgColor(hex) { document.execCommand('hiliteColor', false, hex); togglePanel('bg-color-panel'); }
+function applyFont(family) { document.execCommand('fontName', false, family); }
+function applyHeading(tag) { document.execCommand('formatBlock', false, '<' + tag + '>'); }
+
+function insertLink() {
+  const url = prompt('Enter URL:');
+  if (url) document.execCommand('createLink', false, url);
+}
+
+function cycleTextTransform() {
+  const sel = window.getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) return;
+  const text = sel.toString();
+  let transformed;
+  if (text === text.toLowerCase()) transformed = text.toUpperCase();
+  else if (text === text.toUpperCase()) transformed = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+  else transformed = text.toLowerCase();
+  document.execCommand('insertText', false, transformed);
+}
+
+function changeFontSize(delta) {
+  const sel = window.getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) return;
+  try {
+    const range = sel.getRangeAt(0);
+    const span = document.createElement('span');
+    const parent = sel.anchorNode.parentElement;
+    const current = parseFloat(getComputedStyle(parent).fontSize) || 16;
+    span.style.fontSize = Math.max(8, Math.min(120, current + delta)) + 'px';
+    range.surroundContents(span);
+  } catch(e) {
+    // Fallback for cross-element selections: use execCommand fontSize
+    const size = delta > 0 ? '5' : '2';
+    document.execCommand('fontSize', false, size);
+  }
+}
+
+function insertBadge(text, color) {
+  const html = '<span style="display:inline-block;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding:2px 8px;border-radius:100px;background:' + color + ';color:#FFFFFF;">' + text + '</span>&nbsp;';
+  document.execCommand('insertHTML', false, html);
+  togglePanel('badge-panel');
+}
+
+function duplicateBlock() {
+  const block = lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+  if (block && block.closest('#ui-content')) {
+    const clone = block.cloneNode(true);
+    block.parentNode.insertBefore(clone, block.nextSibling);
+  }
+}
+
+let deletedBlock = null;
+function deleteBlock() {
+  const block = lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+  if (block && block.closest('#ui-content') && block !== document.getElementById('ui-content')) {
+    deletedBlock = { el: block.cloneNode(true), parent: block.parentNode, next: block.nextSibling };
+    block.remove();
+  }
+}
+
+let borderTarget = null;
+document.getElementById('ui-content')?.addEventListener('click', function(e) {
+  if (isEditing) borderTarget = e.target.closest('div,section,article,span,p,h1,h2,h3,h4,h5,h6,table,li');
+});
+function adjustBorder(prop, value) {
+  const el = borderTarget || lastFocusedBlock;
+  if (!el) return;
+  if (prop === 'width') el.style.border = value + 'px solid ' + (el.style.borderColor || '#D1D5DB');
+  if (prop === 'radius') el.style.borderRadius = value + 'px';
+  if (prop === 'color') el.style.borderColor = value;
+}
+
+// --- Source Editor (secondary) ---
+let editorTab = 'content', editorContentCache = '', editorStylesCache = '';
+
+function openSourceEditor() {
+  const content = document.getElementById('ui-content');
+  const styleEl = document.querySelector('head style');
+  editorContentCache = content.innerHTML;
+  editorStylesCache = styleEl ? styleEl.textContent : '';
+  editorTab = 'content';
+  document.getElementById('editor-area').value = editorContentCache;
+  updateEditorTabs(); updateLineNumbers();
+  document.getElementById('ui-editor-modal').style.display = 'block';
+}
+function closeSourceEditor() { document.getElementById('ui-editor-modal').style.display = 'none'; }
+function switchEditorTab(tab) {
+  const area = document.getElementById('editor-area');
+  if (editorTab === 'content') editorContentCache = area.value; else editorStylesCache = area.value;
+  editorTab = tab; area.value = tab === 'content' ? editorContentCache : editorStylesCache;
+  updateEditorTabs(); updateLineNumbers();
+}
+function updateEditorTabs() {
+  document.getElementById('tab-content').style.background = editorTab === 'content' ? 'rgba(255,255,255,0.1)' : 'transparent';
+  document.getElementById('tab-content').style.color = editorTab === 'content' ? '#CDD6F4' : '#6C7086';
+  document.getElementById('tab-styles').style.background = editorTab === 'styles' ? 'rgba(255,255,255,0.1)' : 'transparent';
+  document.getElementById('tab-styles').style.color = editorTab === 'styles' ? '#CDD6F4' : '#6C7086';
+}
+function updateLineNumbers() {
+  const area = document.getElementById('editor-area');
+  document.getElementById('editor-lines').innerHTML = Array.from({length: area.value.split('\n').length}, (_, i) => i + 1).join('<br>');
+}
+function saveSource() {
+  const area = document.getElementById('editor-area');
+  if (editorTab === 'content') editorContentCache = area.value; else editorStylesCache = area.value;
+  document.getElementById('ui-content').innerHTML = editorContentCache;
+  const styleEl = document.querySelector('head style');
+  if (styleEl) styleEl.textContent = editorStylesCache;
+  closeSourceEditor();
+}
+document.getElementById('editor-area').addEventListener('keydown', function(e) {
+  if (e.key === 'Tab') { e.preventDefault(); const s = this.selectionStart; this.value = this.value.substring(0, s) + '  ' + this.value.substring(this.selectionEnd); this.selectionStart = this.selectionEnd = s + 2; updateLineNumbers(); }
+});
+document.getElementById('editor-area').addEventListener('input', updateLineNumbers);
+document.getElementById('editor-area').addEventListener('scroll', function() { document.getElementById('editor-lines').scrollTop = this.scrollTop; });
+</script>
+
+  <script>
+
+    function copyCode(btn) {
+      const code = btn.previousElementSibling.textContent;
+      navigator.clipboard.writeText(code);
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:-2px"><polyline points="20 6 9 17 4 12"/></svg> Copied';
+      setTimeout(() => btn.innerHTML = orig, 2000);
+    }
+
+    const sections = document.querySelectorAll('#article > section, .section-template');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          sidebarLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+          document.querySelectorAll('.right-rail-link').forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+          });
+          const nav = document.getElementById('section-nav');
+          if (nav && nav.value !== id) nav.value = id;
+        }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    sections.forEach(s => sectionObserver.observe(s));
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progress').style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+    });
+
+    document.getElementById('search').addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      sections.forEach(sec => {
+        sec.style.display = !q || sec.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    document.getElementById('section-nav').addEventListener('change', e => {
+      const el = document.getElementById(e.target.value);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
+        e.preventDefault();
+        document.getElementById('search').focus();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'e') {
+        e.preventDefault();
+        if (typeof openEditor === 'function') openEditor();
+      }
+      if (e.key === 'Escape') {
+        if (typeof isEditing !== 'undefined' && isEditing) { cancelEdits(); return; }
+        const modal = document.getElementById('ui-editor-modal');
+        if (modal && modal.style.display !== 'none') { closeSourceEditor(); return; }
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === '0') {
+        e.preventDefault();
+        if (typeof fs !== 'undefined' && typeof adjSize === 'function') { fs = 1; adjSize(0); }
+      }
+    });
+
+    const h2s = document.querySelectorAll('.section-template[id], #intro, #meeting-faq, .part-header h2');
+    const rail = document.getElementById('right-rail-links');
+    h2s.forEach(h => {
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.className = 'right-rail-link';
+      a.textContent = h.textContent;
+      a.style.paddingLeft = h.tagName === 'H3' ? '24px' : '12px';
+      rail.appendChild(a);
+    });
+
+  </script>
+</body>
+</html>

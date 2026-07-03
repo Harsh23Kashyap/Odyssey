@@ -805,12 +805,12 @@ PRIMER_PARTS: list[dict] = [
                 "title": "Z. Training CSV — 888 rows",
                 "analogy": "Spreadsheet of features (row count, sort nodes, …) → target runtime for the formula to learn.",
                 "paragraphs": [
-                    "<code>docs/build/build_cost_model_training_dataset.py</code> walks every results.csv, "
+                    "<code>docs/build/cost_model/build_cost_model_training_dataset.py</code> walks every results.csv, "
                     "counts EXPLAIN plan nodes, emits cost_model_training_dataset.csv.",
                     "888 rows = 704 campaign pairs + 184 smoke/supplemental. Split: 710 train / 178 test (hash).",
                 ],
                 "example": None,
-                "command": "python3 docs/build/build_cost_model_training_dataset.py",
+                "command": "python3 docs/build/cost_model/build_cost_model_training_dataset.py",
                 "table": None,
                 "meeting_line": "888 training rows; 704 is the published campaign count.",
                 "quiz": "Why 888 vs 704?",
@@ -826,8 +826,8 @@ PRIMER_PARTS: list[dict] = [
                 ],
                 "example": None,
                 "command": (
-                    "python3 docs/build/fit_cost_model_v1.py\n"
-                    "python3 docs/build/evaluate_cost_model_predictions.py"
+                    "python3 docs/build/cost_model/fit_cost_model_v1.py\n"
+                    "python3 docs/build/cost_model/evaluate_cost_model_predictions.py"
                 ),
                 "table": None,
                 "meeting_line": "Ridge v1 is a baseline — sort at 10M is the known gap.",
@@ -844,8 +844,8 @@ PRIMER_PARTS: list[dict] = [
                 ],
                 "example": None,
                 "command": (
-                    "python3 docs/build/build_dashboard_v2.py\n"
-                    "python3 docs/build/build_dashboard_exec.py"
+                    "python3 docs/build/dashboard/build_dashboard_v2.py\n"
+                    "python3 docs/build/dashboard/build_dashboard_exec.py"
                 ),
                 "table": None,
                 "meeting_line": "Open dashboard_exec.html in the meeting; v2 for deep questions.",

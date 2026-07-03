@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 INPUT_CSV = ROOT / "docs/output/reports/cost_model_training_dataset.csv"
 MODEL_JSON = ROOT / "docs/output/reports/planner_coefficients_v1.json"
 OUT_DIR = ROOT / "docs/output/reports"

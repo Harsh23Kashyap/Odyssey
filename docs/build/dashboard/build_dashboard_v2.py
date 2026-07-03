@@ -12,13 +12,13 @@ from pathlib import Path
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = ROOT / "datafusion-demo/benchmarks/results/combined/local-scale-analysis"
 TRAINING_CSV = ROOT / "docs/output/reports/cost_model_training_dataset.csv"
 PREDICTIONS_CSV = ROOT / "docs/output/reports/cost_model_predictions.csv"
 FEATURE_REPORT = ROOT / "docs/output/reports/feature_importance_report.md"
-LEARNER_HTML = ROOT / "docs/output/html/ui-docs-odyssey-learner.html"
-OUT = ROOT / "docs/output/html/dashboard_v2.html"
+LEARNER_HTML = ROOT / "docs/output/html/learners/ui-docs-odyssey-learner.html"
+OUT = ROOT / "docs/output/html/dashboards/dashboard_v2.html"
 
 ANALYSIS_SUMMARY = DATA_DIR / "combined_analysis_summary.json"
 DASHBOARD_SUMMARY = DATA_DIR / "dashboard_analysis_summary.json"
@@ -789,8 +789,7 @@ def file_cards() -> str:
             "Shareable HTML dashboards",
             [
                 ("dashboard_v2.html", "Full final review canvas with all benchmark, model, prediction, and file-share sections."),
-                ("odyssey-datafusion-final-benchmark-dashboard.html", "Detailed benchmark dashboard built from combined local analysis outputs."),
-                ("odyssey-datafusion-completed-tasks-explainer.html", "Implementation record and review explainer."),
+                ("dashboard_exec.html", "7-page executive brief derived from v2 for PDF export."),
             ],
         ),
         (

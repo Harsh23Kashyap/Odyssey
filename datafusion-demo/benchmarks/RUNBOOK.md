@@ -161,7 +161,7 @@ Combined outputs include:
 
 Dashboard: `combined-local-benchmark-analysis.canvas.tsx`.
 
-Final shareable HTML dashboard: `../docs/output/html/odyssey-datafusion-final-benchmark-dashboard.html`.
+Final shareable HTML dashboards: `../docs/output/html/dashboards/dashboard_v2.html` (full analysis) and `../docs/output/html/dashboards/dashboard_exec.html` (7-page exec brief).
 
 ## Current Backend Scope
 

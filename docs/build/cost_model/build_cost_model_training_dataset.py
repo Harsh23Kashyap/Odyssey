@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 RESULTS_ROOT = ROOT / "datafusion-demo/benchmarks/results"
 QUERY_SPEC = ROOT / "datafusion-demo/benchmarks/benchmark_queries.json"
 OUT_DIR = ROOT / "docs/output/reports"

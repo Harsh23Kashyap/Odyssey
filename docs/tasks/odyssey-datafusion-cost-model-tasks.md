@@ -1,6 +1,6 @@
 # Odyssey DataFusion Cost Model Tasks
 
-**Source:** `docs/source/meeting-notes/2026-06-12-odyssey-datafusion-transcript.md` and `docs/source/meeting-notes/2026-06-12-odyssey-datafusion-raw-transcript.md`  
+**Source:** `docs/source/meeting-notes/2026-06-12-odyssey-datafusion-transcript.md`  
 **Goal:** Build a DataFusion-backed execution cost model that can plug into Odyssey's serverless planner.
 
 ## 1. Understand The Meeting Direction
