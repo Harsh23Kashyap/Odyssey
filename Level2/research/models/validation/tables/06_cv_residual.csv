@@ -1,0 +1,4 @@
+assumed_cv,threshold_abs_err_pct,n_over_threshold,n_total,pct_over_threshold
+0.05,5.0,30,30,100.0
+0.1,10.0,30,30,100.0
+0.2,20.0,30,30,100.0

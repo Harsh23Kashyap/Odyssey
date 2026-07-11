@@ -1,0 +1,12 @@
+run_id,query_id,query_name,timestamp_iso,scale_factor,dataset_root,operator_id,operator_name,operator_type,phase,parent_operator_id,execution_order,partition_id,start_ns,end_ns,duration_ns,rows_out,bytes_out,batches_out,metric_source,metric_name
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_1_16622051,DataSourceExec,scan,read,0,0,0,0,0,1717494592,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_1_16622051,DataSourceExec,scan,decode,0,0,0,0,0,283526243,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_1_16622051,DataSourceExec,scan,scan,0,0,0,0,0,55407751,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_2_16622051,FilterExec,filter,filter,0,0,0,0,0,123914931,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_2_16622051,FilterExec,filter,project,0,0,0,0,0,63417799,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_3_16622051,ProjectionExec,project,filter,0,0,0,0,0,126356062,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_3_16622051,ProjectionExec,project,project,0,0,0,0,0,57837961,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_4_16622051,HashJoinExec,join,join,0,0,0,0,0,847571883,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_5_16622051,AggregateExec,aggregate,aggregate,0,0,0,0,0,1784617316,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_7_16622051,CoalesceBatchesExec,coalesce,coalesce,0,0,0,0,0,60606460,0,0,harness,wall
+16622051,Q18,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_8_16622051,RepartitionExec,repartition,repartition,0,0,0,0,0,976155628,0,0,harness,wall

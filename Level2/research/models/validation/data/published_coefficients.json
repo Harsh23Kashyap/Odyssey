@@ -1,0 +1,13 @@
+{
+  "model": "A_3term_mentor",
+  "intercept": 0.39243742478694443,
+  "coefficients": {
+    "log_read": 0.9852113792463929,
+    "log_processing_sum": -0.005488429856362664
+  },
+  "in_sample_r2": 0.9919999344836706,
+  "n_obs": 30,
+  "n_features": 2,
+  "fit_target": "log1p(wall_ns_median)",
+  "_source": "Phase 6 published (REPRODUCIBILITY.md line 86)."
+}

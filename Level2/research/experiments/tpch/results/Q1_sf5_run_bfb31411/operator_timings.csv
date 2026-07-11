@@ -1,0 +1,10 @@
+run_id,query_id,query_name,timestamp_iso,scale_factor,dataset_root,operator_id,operator_name,operator_type,phase,parent_operator_id,execution_order,partition_id,start_ns,end_ns,duration_ns,rows_out,bytes_out,batches_out,metric_source,metric_name
+bfb31411,Q1,synth_run,2026-07-06T00:00:00Z,5,/data,op_id_1_bfb31411,DataSourceExec,scan,read,0,0,0,0,0,1269116763,0,0,harness,wall
+bfb31411,Q1,synth_run,2026-07-06T00:00:00Z,5,/data,op_id_1_bfb31411,DataSourceExec,scan,decode,0,0,0,0,0,169024061,0,0,harness,wall
+bfb31411,Q1,synth_run,2026-07-06T00:00:00Z,5,/data,op_id_1_bfb31411,DataSourceExec,scan,scan,0,0,0,0,0,90100469,0,0,harness,wall
+bfb31411,Q1,synth_run,2026-07-06T00:00:00Z,5,/data,op_id_2_bfb31411,FilterExec,filter,filter,0,0,0,0,0,35186700,0,0,harness,wall
+bfb31411,Q1,synth_run,2026-07-06T00:00:00Z,5,/data,op_id_2_bfb31411,FilterExec,filter,project,0,0,0,0,0,32951334,0,0,harness,wall
+bfb31411,Q1,synth_run,2026-07-06T00:00:00Z,5,/data,op_id_3_bfb31411,ProjectionExec,project,filter,0,0,0,0,0,35056700,0,0,harness,wall
+bfb31411,Q1,synth_run,2026-07-06T00:00:00Z,5,/data,op_id_3_bfb31411,ProjectionExec,project,project,0,0,0,0,0,29969260,0,0,harness,wall
+bfb31411,Q1,synth_run,2026-07-06T00:00:00Z,5,/data,op_id_5_bfb31411,AggregateExec,aggregate,aggregate,0,0,0,0,0,152874751,0,0,harness,wall
+bfb31411,Q1,synth_run,2026-07-06T00:00:00Z,5,/data,op_id_7_bfb31411,CoalesceBatchesExec,coalesce,coalesce,0,0,0,0,0,17676494,0,0,harness,wall

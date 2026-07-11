@@ -1,0 +1,10 @@
+run_id,query_id,query_name,timestamp_iso,scale_factor,dataset_root,operator_id,operator_name,operator_type,phase,parent_operator_id,execution_order,partition_id,start_ns,end_ns,duration_ns,rows_out,bytes_out,batches_out,metric_source,metric_name
+bca8670a,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_1_bca8670a,DataSourceExec,scan,read,0,0,0,0,0,2300190609,0,0,harness,wall
+bca8670a,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_1_bca8670a,DataSourceExec,scan,decode,0,0,0,0,0,349224479,0,0,harness,wall
+bca8670a,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_1_bca8670a,DataSourceExec,scan,scan,0,0,0,0,0,161518472,0,0,harness,wall
+bca8670a,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_2_bca8670a,FilterExec,filter,filter,0,0,0,0,0,73388690,0,0,harness,wall
+bca8670a,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_2_bca8670a,FilterExec,filter,project,0,0,0,0,0,72950826,0,0,harness,wall
+bca8670a,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_3_bca8670a,ProjectionExec,project,filter,0,0,0,0,0,67086075,0,0,harness,wall
+bca8670a,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_3_bca8670a,ProjectionExec,project,project,0,0,0,0,0,65031445,0,0,harness,wall
+bca8670a,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_5_bca8670a,AggregateExec,aggregate,aggregate,0,0,0,0,0,339102222,0,0,harness,wall
+bca8670a,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_7_bca8670a,CoalesceBatchesExec,coalesce,coalesce,0,0,0,0,0,36018910,0,0,harness,wall

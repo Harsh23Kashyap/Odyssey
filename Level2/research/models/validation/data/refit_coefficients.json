@@ -1,0 +1,19 @@
+{
+  "model": "A_3term_mentor_REFIT_ON_SYNTHETIC",
+  "intercept": -1.5085370350801206,
+  "coefficients": {
+    "log_read": 0.639307778089728,
+    "log_processing_sum": 0.36321807226943625
+  },
+  "in_sample": {
+    "log_r2": 0.9976305913539337,
+    "log_r2_adj": 0.9974550796023732,
+    "log_rmse": 0.06516696138829267,
+    "ns_rmse": 204051454.24804765,
+    "mape_pct": 5.501644574474919
+  },
+  "n_obs": 30,
+  "n_features": 2,
+  "fit_target": "log1p(wall_ns_median)",
+  "_source": "re-fit on the synthetic dataset produced by build_synthetic_data.py."
+}

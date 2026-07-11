@@ -1,0 +1,42 @@
+# Pinned upstream source — re-download via the bootstrap script.
+# Phase 3 / REPRODUCIBILITY.md documents the pin to DataFusion 50.3.0.
+# Pushing the full ~50 MB of upstream source into this research repo
+# would bloat the history with no provenance gain (the source lives on
+# crates.io / GitHub already, with proper authorship).
+vendor/
+
+# Rust build output (cargo / rustc).
+target/
+**/target/
+
+# Python build / cache.
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.venv/
+.venv-*/
+
+# OS / editor noise.
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local scratch / untracked working files.
+tmp/
+Level2/tmp/
+
+# Generated HTML / previews (Phase 5 dashboard output).
+docs/output/html/**/*.png
+docs/output/previews/
+
+# Generated datasets we don't want in the repo (per .gitignore convention
+# used at the parent level for Level1 datafusion-demo).
+datafusion-demo/data/generated/**
+!datafusion-demo/data/generated/.gitkeep
+datafusion-demo/benchmarks/results/**
+!datafusion-demo/benchmarks/results/.gitkeep
+datafusion-demo/benchmarks/explain/**
+!datafusion-demo/benchmarks/explain/.gitkeep

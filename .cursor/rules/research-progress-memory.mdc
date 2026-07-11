@@ -1,0 +1,34 @@
+---
+description: Project memory files — update after every completed subtask
+alwaysApply: true
+---
+
+# Research Progress Memory
+
+Update after **every completed subtask**. Never finish work without updating logs.
+
+## Files (`Level2/research/logs/`)
+
+| File | Purpose |
+|------|---------|
+| `overall_progress.md` | Current phase/subphase, % complete, blockers, next task, estimated remaining work |
+| `research_log.md` | Durable findings with file links |
+| `daily_log.md` | Session chronology |
+| `completed_tasks.md` | Finished subtasks with dates |
+| `pending_tasks.md` | Queued work |
+| `blockers.md` | Active blockers + prerequisite to unblock |
+
+## Sync rule
+
+When marking a subtask done:
+
+1. Check off item in [`Level2/tracker/progress-tracker.md`](Level2/tracker/progress-tracker.md)
+2. Update `overall_progress.md` (phase %, next task)
+3. Append to `completed_tasks.md` and `research_log.md` if a finding was produced
+4. Remove or resolve entries in `pending_tasks.md` / `blockers.md`
+
+Never update the tracker without updating `overall_progress.md`.
+
+## Session entry point
+
+Start each session by reading `overall_progress.md` and the current phase section in the tracker.

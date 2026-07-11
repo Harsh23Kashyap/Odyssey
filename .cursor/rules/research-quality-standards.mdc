@@ -1,0 +1,31 @@
+---
+description: Research quality bar — reproducibility, documentation, no silent TODOs
+alwaysApply: true
+---
+
+# Research Quality Standards
+
+Every implementation must satisfy: **understandability, reproducibility, modularity, documentation, research quality**.
+
+## Hard rules
+
+- **No silent TODOs** — record in `Level2/research/logs/pending_tasks.md` and/or the tracker.
+- **No silent assumptions** — record in `Level2/research/docs/assumptions/` (one file per assumption or dated log).
+- **Every decision** — short ADR in `Level2/research/docs/decisions/`: context, decision, consequences.
+
+## Reproducibility (every experiment)
+
+Record: DataFusion commit hash, OS, CPU, RAM, random seeds, config file paths, dataset scale factor.
+
+## Final deliverables checklist
+
+- [ ] Literature review
+- [ ] Benchmark infrastructure
+- [ ] Instrumented DataFusion build
+- [ ] Experiment datasets and results
+- [ ] Regression models + validation
+- [ ] Figures and tables
+- [ ] Automation scripts
+- [ ] Publishable report (`Level2/deliverables/phase10/`)
+
+Level 1 synthetic model (`Level1/docs/output/reports/`) is the baseline to compare against in Phase 8 validation.

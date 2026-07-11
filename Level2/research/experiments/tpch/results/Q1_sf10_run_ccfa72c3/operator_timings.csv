@@ -1,0 +1,10 @@
+run_id,query_id,query_name,timestamp_iso,scale_factor,dataset_root,operator_id,operator_name,operator_type,phase,parent_operator_id,execution_order,partition_id,start_ns,end_ns,duration_ns,rows_out,bytes_out,batches_out,metric_source,metric_name
+ccfa72c3,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_1_ccfa72c3,DataSourceExec,scan,read,0,0,0,0,0,2583082243,0,0,harness,wall
+ccfa72c3,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_1_ccfa72c3,DataSourceExec,scan,decode,0,0,0,0,0,357055316,0,0,harness,wall
+ccfa72c3,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_1_ccfa72c3,DataSourceExec,scan,scan,0,0,0,0,0,177768419,0,0,harness,wall
+ccfa72c3,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_2_ccfa72c3,FilterExec,filter,filter,0,0,0,0,0,69262241,0,0,harness,wall
+ccfa72c3,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_2_ccfa72c3,FilterExec,filter,project,0,0,0,0,0,71100886,0,0,harness,wall
+ccfa72c3,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_3_ccfa72c3,ProjectionExec,project,filter,0,0,0,0,0,62421102,0,0,harness,wall
+ccfa72c3,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_3_ccfa72c3,ProjectionExec,project,project,0,0,0,0,0,67828973,0,0,harness,wall
+ccfa72c3,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_5_ccfa72c3,AggregateExec,aggregate,aggregate,0,0,0,0,0,337673744,0,0,harness,wall
+ccfa72c3,Q1,synth_run,2026-07-06T00:00:00Z,10,/data,op_id_7_ccfa72c3,CoalesceBatchesExec,coalesce,coalesce,0,0,0,0,0,36079597,0,0,harness,wall

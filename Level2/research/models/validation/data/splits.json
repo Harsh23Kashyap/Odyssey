@@ -1,0 +1,33 @@
+{
+  "methodology": "30 cells (5 queries x 6 SFs). Test set is a single fixed cell (Q9 SF20, the Phase-6 worst cell) reserved for test. Validation: 4 cells from the 4 non-test queries at one SF (one LODO-style sub-split). Training: 25 cells (5x5 - test). Three nested CV layers run on the 24 train cells: LOCO (leave-one-cell-out, 30 folds), LOOQ (leave-one-query-out, 5 folds), LOSFO (leave-one-SF-out, 6 folds).",
+  "test_holdout": {
+    "query_id": "Q9",
+    "scale_factor": 20
+  },
+  "nested_cv": {
+    "LOCO": {
+      "description": "leave-one-cell-out",
+      "n_folds": 30
+    },
+    "LOOQ": {
+      "description": "leave-one-query-out",
+      "n_folds": 5,
+      "fixed_test_holdout": {
+        "query_id": "Q9",
+        "scale_factor": 20
+      }
+    },
+    "LOSFO": {
+      "description": "leave-one-SF-out",
+      "n_folds": 6,
+      "fixed_test_holdout": {
+        "query_id": "Q9",
+        "scale_factor": 20
+      }
+    }
+  },
+  "n_train": 24,
+  "n_val": 4,
+  "n_test": 1,
+  "random_seed": 42
+}

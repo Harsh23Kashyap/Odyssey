@@ -1,0 +1,34 @@
+---
+description: Level2/research/ directory layout and dual-path deliverables policy
+alwaysApply: true
+---
+
+# Level 2 Research Structure
+
+All deep research lives under `Level2/research/`:
+
+| Path | Contents |
+|------|----------|
+| `literature/papers/`, `summaries/`, `notes/`, `concepts/`, `terminology/` | Papers, summaries, glossary |
+| `tpch/schema/`, `representative_queries/`, `datasets/`, `benchmark_notes/` | TPC-H spec, Q1/Q6/Q3/Q9/Q18, SF catalogs |
+| `datafusion/architecture/`, `execution_pipeline/`, `instrumentation/`, `metrics/`, `operators/` | DataFusion study and design |
+| `experiments/synthetic/`, `tpch/`, `results/`, `plots/`, `notebooks/` | Runs, outputs, EDA |
+| `models/regression/`, `feature_engineering/`, `validation/` | Fits, coefficients, reports |
+| `docs/weekly/`, `decisions/`, `assumptions/`, `future_work/` | ADRs, weekly notes, assumptions |
+| `automation/scripts/`, `dataset_generation/`, `benchmarking/`, `plotting/` | Repro scripts |
+| `logs/` | Progress and session memory |
+
+## Dual-path policy
+
+| Location | Purpose |
+|----------|---------|
+| `Level2/deliverables/phaseN/` | Demo-ready milestone artifacts for mentor reviews |
+| `Level2/research/` | Working archive—notes, raw logs, intermediate findings |
+
+Every `deliverables/` artifact must also exist (or be linked) under `research/`. Never only in `deliverables/`.
+
+## Sibling paths (unchanged)
+
+- Roadmap: `Level2/roadmap/`
+- Tracker: `Level2/tracker/progress-tracker.md`
+- Meeting notes: `Level2/meeting-notes/` — copy processed summaries into `research/docs/` when relevant.

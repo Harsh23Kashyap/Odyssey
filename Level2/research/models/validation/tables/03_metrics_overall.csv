@@ -1,0 +1,11 @@
+metric,value,units,definition,interpretation
+R² (log space),-0.3582008820123439,variance explained,1 - sum((log_pred - log_actual)²) / sum((log_actual - mean)²); unit-less.,How much of the log-wall variance the model explains. ≥ 0.95 = excellent; 0.90 = good; < 0.80 = poor.
+Adjusted R²,-0.45880835475399917,variance explained (penalised),Same as R² but penalises for the number of predictors (p=2).,Honest R² for a 2-parameter model fit on 30 cells. Should be very close to R² when p is small.
+RMSE (log space),1.5602331132301985,log₁p(ns) units,sqrt(mean((log_pred - log_actual)²)).,Log-space error; smaller is better. ≈ 0.05 = 5% multiplicative error typical.
+MAE (log space),1.5143689948467989,log₁p(ns) units,mean(|log_pred - log_actual|).,Median-like log-space error; robust to outliers. < 0.10 = good.
+RMSE (raw ns),12275816831.682583,nanoseconds,sqrt(mean((predicted - actual)²)).,Wall-time-space error; reported for an end-user audience. ≈ 5–10% of mean wall is typical.
+MAE (raw ns),8631415624.896252,nanoseconds,mean(|predicted - actual|).,Robust mean wall error. < 5% of mean wall is good.
+MAPE (%),386.83831464412293,percent,mean(|predicted - actual| / actual × 100).,End-user-friendly error. < 10% = good. < 5% = excellent. < 20% = acceptable for a research cost model.
+Median |err| (%),372.2903925363716,percent,median(|predicted - actual| / actual × 100).,Robust to outliers; < 10% is good. Often < mean MAPE if errors are right-skewed.
+Max |err| (%),653.6863573420742,percent,max(|predicted - actual| / actual × 100).,Worst-case cell. Tells you the cell that drives design improvements.
+Residual variance (log space),0.145876463862097,log₁p(ns)²,sample variance of the per-cell log error.,Smaller = more consistent predictions. < 0.005 = good. SSE / n = MSE → SD; SD is the typical multiplicative spread.
