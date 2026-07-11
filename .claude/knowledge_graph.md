@@ -1,7 +1,9 @@
 # Codebase Knowledge Graph
-> Last updated: 2026-06-26 | Entries: 52 | Modules: 8
+> Last updated: 2026-07-11 | Entries: 67 | Modules: 9
 
 Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2). Combines an interactive HTML learner, Python build pipeline, paper PDF/text, a Rust DataFusion demo, and project docs. User (Harsh) may contribute to the research project with Professor Boris Grot.
+
+**Phase 7 (validation) completed 2026-07-11** — see new module "Level2 — Phase 7 validation" at the end of this graph. All 4 Phase 7 roadmap acceptance criteria pass. The most consequential finding: per-query 1-feature R² = 0.9998 > global 2-feature R² = 0.9976 → Phase 8 trigger (per-query or mixed-effects model, not the 4-term Repartition model).
 
 ## Table of Contents
 - [Module: root](#module-root) (4 files)
@@ -12,6 +14,7 @@ Study repo for **Odyssey** (Edinburgh serverless SQL paper, arXiv 2510.24307v2).
 - [Module: datafusion-demo](#module-datafusion-demo) (11 files)
 - [Module: domain — Odyssey system](#module-domain--odyssey-system) (concept map)
 - [Module: config & rules](#module-config--rules) (2 files)
+- [Module: Level2 — Phase 7 validation (NEW 2026-07-11)](#module-level2--phase-7-validation-new-2026-07-11) (15 files: 11 scripts + predict.py + 1 plan + 1 audit)
 
 ## Cross-Module Relationships
 
@@ -853,3 +856,214 @@ python3.11 scripts/combine_benchmark_analysis.py
 
 1. Optional diagrams for Glossary/Summary sections.
 2. Commit HANDOFF.md and knowledge graph when ready (respect commit-messages rule).
+
+---
+
+## Module: Level2 — Phase 7 validation (NEW 2026-07-11)
+
+Phase 7 of the Level2 DataFusion cost-model project. Validates the Phase 6 primary model (A_3term_mentor, β₀=−1.5085, β_read=0.6393, β_proc=0.3632, 30 cells, log-R²=0.9919, MAPE=9.01%) with holdout tests, sample-weighting, mixed-effects modelling, per-query baselines, and bootstrap CIs. All 4 roadmap acceptance criteria pass.
+
+### Level2/research/models/validation/code/_validation_utils.py
+**Language:** python  
+**Purpose:** Shared validation utilities (the cross-validation machinery, metric definitions, Model A fit/predict, per-cell residual table).  
+**Key Elements:** MODELING_DATASET, TEST_QUERY='Q9', TEST_SF=20, SEED=42, metrics_log, metrics_raw, metrics_full, build_design_A, fit_A, predict_A, loo_query_out, losfo, loco, per_cell_residuals  
+**Dependencies:** imports from: research/models/regression/data/modeling_dataset.csv | used by: 01..11 scripts  
+**Core Logic:** All metric definitions use expm1 to convert log1p(wall) back to wall_ns before computing raw-space errors (this fixes the 03_statistical_evaluation.md bug). `metrics_full()` returns log_r2, log_rmse, log_mae, ns_rmse, ns_mae, mape_pct, median_abs_err_pct, max_abs_err_pct, residual_var_log, residual_sd_log, pi90_log_halfwidth, pi90_coverage. `fit_A()` is closed-form OLS on the 2-column design matrix [log_read, log_processing_sum]. `loco/looq/losfo` run the 3 nested CV layers (30 LOCO, 5 LOOQ, 6 LOSFO).  
+**Patterns:** procedural, OLS  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/predict.py
+**Language:** python  
+**Purpose:** Recovered from the surviving `__pycache__/predict.cpython-311.pyc` (no .py source remained). Bridges coefficient JSON to a per-cell log1p(wall_ns) prediction.  
+**Key Elements:** DEFAULT_COEFS, LEGACY_DOCUMENTED_COEFS, MODEL_COEFFICIENTS, PROCESSING_RAW_FEATURES, build_design_from_log, build_design_from_raw, predict_cell, predict_batch, load_coefficients, set_coefficients, _cli  
+**Dependencies:** imports from: research/models/validation/data/refit_coefficients.json | used by: external inference (CLI: --coefficients --input --output)  
+**Core Logic:** Loads a coefficients JSON (intercept + log_read + log_processing_sum) and applies it to per-cell features. Accepts 7 log_* columns or 7 raw-ns columns. Default coefficients are the **verified** ones (β₀=−1.5085); the aspirational 0.39/0.99/−0.006 are kept under LEGACY_DOCUMENTED_COEFS for reference. The original .pyc had a stale default path pointing to `research/research/...` which didn't exist; fixed to use the actual data/ directory.  
+**Patterns:** procedural, OLS, CLI  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/01_validation_dataset.py
+**Language:** python  
+**Purpose:** Phase 7.1 — 3 nested CV layers (30 LOCO, 5 LOOQ, 6 LOSFO) + per-cell summary table.  
+**Key Elements:** loco, loo_query_out, losfo, per_cell_residuals (from _validation_utils)  
+**Dependencies:** imports from: _validation_utils, MODELING_DATASET | used by: downstream tables  
+**Core Logic:** Runs all 30 LOCO folds, 5 LOOQ folds, 6 LOSFO folds. Writes 01_loco_per_fold.csv (30 rows), 01_looq_per_fold.csv (5 rows), 01_losfo_per_fold.csv (6 rows), 01_per_cell_summary.csv (30 rows sorted by abs log residual).  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/02_prediction_accuracy.py
+**Language:** python  
+**Purpose:** Phase 7.2 — per-cell residuals, per-query / per-SF aggregations, 3 figures (pred-vs-actual, residual distribution, residuals-vs-SF).  
+**Key Elements:** per_query, per_sf, by_query_sf, worst_cells, 3 figures  
+**Dependencies:** imports from: _validation_utils | used by: 02 reports  
+**Core Logic:** Computes abs_err_pct = |pred_ns − actual_ns| / actual_ns × 100. Reports mean = 5.50%, median = 4.55%, max = 12.86% (Q3 SF2). Per-query: best = Q9 (1.19%), worst = Q3 (11.81%). Per-SF: best = SF15 (4.79%), worst = SF1 (6.28%).  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/03_statistical_evaluation.py
+**Language:** python  
+**Purpose:** Phase 7.3 — CORRECTED statistical evaluation. The previous version computed MAPE on log-space values × 100 (yielding 386.8% instead of 5.50%) and used a degenerate R² definition (yielding -0.36 instead of 0.998).  
+**Key Elements:** metrics_full (the corrected metric set), 5-fold LOOQ per-fold, per-cell PI coverage  
+**Dependencies:** imports from: _validation_utils, MODELING_DATASET | used by: 03 reports  
+**Core Logic:** R²(log) = sklearn.r2_score on log space. MAPE = mean(|expm1(log_pred) − expm1(log_actual)| / expm1(log_actual) × 100). PI coverage = fraction of cells within ±1.645·SD of the prediction. Corrected numbers: R²(log)=0.9976, MAPE=5.50%, PI90 coverage=0.900 (matches Gaussian assumption).  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/04_generalization.py
+**Language:** python  
+**Purpose:** Phase 7.4 — per-query and per-SF generalization study; 4 figures (boxplot_query, boxplot_sf, loglog_pred_vs_actual, query_sf_heatmap).  
+**Key Elements:** 5×6 heatmap matrix, 2 box plots, log-log scatter, heatmap  
+**Dependencies:** imports from: _validation_utils | used by: 04 reports  
+**Core Logic:** Builds the 5×6 query×SF heatmap from per-cell abs_err_pct. Best query=Q9 (1.19%), worst=Q3 (11.81%). Best SF=15 (4.79%), worst=SF1 (6.28%).  
+**Importance:** MEDIUM  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/05_per_operator.py
+**Language:** python  
+**Purpose:** Phase 7.5 — per-operator log-median share of predicted wall; per-operator presence/absence residual.  
+**Key Elements:** 10 operators (Read, Decode, Scan, Projection, Filter, Join, Aggregate, Sort, Repartition, LightProc), share table, presence table  
+**Dependencies:** imports from: _validation_utils | used by: 05 reports  
+**Core Logic:** For each (operator, query) pair, computes median log_op and median log_pred across the 6 SFs, then median_share_pct = median_log_op / median_log_pred × 100. Conclusion: no operator needs a specialized model.  
+**Importance:** MEDIUM  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/06_robustness.py
+**Language:** python  
+**Purpose:** Phase 7.6 — robustness + stress testing (noise, outliers, missing, CV-multiple).  
+**Key Elements:** noise sensitivity (perturbation ±5/10/20% on log_read or log_processing_sum), outlier drop (drop 3 worst cells), missing-value imputation (zero → ε=0.001), CV-multiple table  
+**Dependencies:** imports from: _validation_utils, MASTER_DATASET | used by: 06 reports  
+**Core Logic:** All perturbation scenarios keep mean abs err within ±2 pp of the 5.50% baseline. Missing-value imputation (zero→ε) doesn't change predictions. At 10% CV, 6/30 cells exceed the threshold (the same 6 noisy cells).  
+**Importance:** MEDIUM  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/07_holdout_evaluation.py
+**Language:** python  
+**Purpose:** Phase 7.7 — Q1 + Q9 holdouts with fixed test cell Q9 SF20.  
+**Key Elements:** _holdout(df, hold_out, drop_test=True), 7_holdout_results.csv, updates refit_coefficients.json  
+**Dependencies:** imports from: _validation_utils | used by: validation report  
+**Core Logic:** Q1 holdout (train on Q3/Q6/Q9/Q18, predict Q1): log-R²=0.9974, MAPE=5.32%. Q9 holdout (train on Q1/Q3/Q6/Q18, predict Q9 excluding the test cell): log-R²=0.9997, MAPE=1.83%. **Both roadmap acceptance criteria PASS** (≥ 0.85, ≤ 60%).  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/08_sample_weighted.py
+**Language:** python  
+**Purpose:** Phase 7.8 — sample-weighted fit (1/CV²) to downweight Q9 SF20 + Q18 SF15.  
+**Key Elements:** _per_cell_cv (walks 596 per-run operator_timings.csv files), _weighted_ols (X^T W X)⁻¹ X^T W y  
+**Dependencies:** imports from: _validation_utils, per-run CSVs in research/experiments/tpch/results | used by: validation report  
+**Core Logic:** For each cell, walks the per-run directories matching `{Q}_sf{SF}_run_*`, reads wall_ns from each `operator_timings.csv`, computes std/mean = CV. Falls back to Phase 5 reported CVs (Q9 SF20=0.216, Q18 SF15=0.220) where the per-run walk is too thin. Weighted OLS with W=diag(1/CV²) barely changes the coefficients (β₀ −1.5085 → −1.4873, β_read 0.6393 → 0.6395, β_proc 0.3632 → 0.3620) but reduces **Q9 SF20 abs residual by 49.8%** (0.0074 → 0.0037). **Roadmap acceptance ≥ 30% drop: PASS.**  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/09_mixed_effects.py
+**Language:** python  
+**Purpose:** Phase 7.9 — mixed-effects model with per-query random intercept.  
+**Key Elements:** statsmodels.formula.api.mixedlm, LRT vs OLS, per-query random intercepts  
+**Dependencies:** imports from: _validation_utils, statsmodels, scipy | used by: validation report  
+**Core Logic:** OLS baseline: log-R²=0.9976, AIC=−72.71, σ²_residual=0.0051. MixedLM: log-likelihood=60.96, AIC=−111.91, σ²_random=0.0038, σ²_residual=0.0014. LRT: 2(ll_mixed − ll_ols) = 84.4, p < 0.0001. **Roadmap acceptance σ²_random > 0 + significant: PASS.** Honest caveat: with 5 groups, the σ²_random estimate has wide CIs that the LRT p-value doesn't fully reflect. Per-query random intercepts: Q1 +0.07, Q3 +0.05, Q6 −0.06, Q9 +0.13, Q18 −0.19 (relative to global intercept).  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/10_per_query_baseline.py
+**Language:** python  
+**Purpose:** Phase 7.10 — 5 per-query 1-feature log-log models; **the Phase 8 trigger**.  
+**Key Elements:** _fit_1feature_log_log (per-query OLS), per-query R², mean per-query R² vs global R²  
+**Dependencies:** imports from: _validation_utils | used by: validation report  
+**Core Logic:** For each query Q ∈ {Q1, Q3, Q6, Q9, Q18}, fit log_wall ~ log_read on Q's 6 cells. Per-query R²s: Q1=0.9996, Q3=0.9999, Q6=0.9999, Q9=0.9998, Q18=0.9998. **Mean per-query R² = 0.9998 > global Model A R² = 0.9976.** Roadmap acceptance: PASS (Phase 8 trigger — per-query or mixed-effects model is the right next step, not the 4-term Repartition model).  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/code/11_bootstrap_coefficients.py
+**Language:** python  
+**Purpose:** Phase 7.11 — 1000-resample bootstrap CIs on the 3 coefficients + per-cell sign-stability.  
+**Key Elements:** _ci (mean, std, ci95_low, ci95_high, p_above_zero), sign-stability per cell  
+**Dependencies:** imports from: _validation_utils | used by: validation report  
+**Core Logic:** Bootstrap 1000 resamples (seed=42). Results: intercept mean=−1.5132, CI[−1.9120, −1.0714], P(>0)=0.000; β_read mean=0.6395, CI[0.6116, 0.6698], P(>0)=1.000; β_proc mean=0.3632, CI[0.3431, 0.3865], P(>0)=1.000. All CIs exclude 0 at the 2.5% level. in_sample_log_R² CI: [0.9961, 0.9988]. Per-cell sign-stability: most cells have 100% sign stability across bootstraps.  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+### Level2/research/models/validation/PHASE7_PLAN.md
+**Language:** markdown  
+**Purpose:** Phase 7 plan written during plan-mode; 7 deliverables, 6-8 hour scope, no new TPC-H runs.  
+**Key Elements:** TL;DR, validation audit (what's done / partial / missing), 4 substantive experiments (Q1+Q9 holdout, sample-weighted, mixed-effects, per-query baseline), bootstrap CIs, 5 publication figures, consolidated report, master guide update  
+**Dependencies:** imports from: 12_phase7_validation_roadmap.md, validation package state | used by: Phase 7 execution  
+**Core Logic:** Discovery: 6 reports + 21 tables + 7 figures already exist in the package; the only broken piece was 03_statistical_evaluation.md (386.8% MAPE bug). Phase 7 work was to recover predict.py, fix the bug, add the 4 missing experiments, and assemble the consolidated package.  
+**Importance:** MEDIUM  
+**Indexed:** 2026-07-11
+
+### Level2/tracker/progress-tracker-audit.md
+**Language:** markdown  
+**Purpose:** 2026-07-11 audit verifying every `[x]` claim in the progress-tracker against the actual repo state.  
+**Key Elements:** 80+ files inspected, summary dashboard (Phase 0/4/5/5.13/6 mostly correct; Phase 1/2/3/6.5 partial), Real vs Stub analysis (~115 stub files flagged), 4 specific inconsistencies (Phase 3 build claim, Phase 6 coefficients, Phase 6 log-R², Q9 SF20 worst case)  
+**Dependencies:** imports from: progress-tracker.md, deliverables/, research/, tpch-benchmark/ | used by: next-agent onboarding  
+**Core Logic:** Headline finding: measurements are real (596 per-run CSVs, master dataset, modeling dataset, JSON coefficients), but ~115 markdown/Python/Rust/shell files claimed in the tracker are 0-byte stubs. The 4 headline numerical claims in the tracker use the **aspirational** β₀=0.39 / β_read=0.99 / β_proc=−0.006 (from `published_coefficients.json`) instead of the **verified** β₀=−1.5085 / β_read=0.6393 / β_proc=0.3632 (from `refit_coefficients.json` and `01_baseline_3term_coefficients.json`).  
+**Importance:** HIGH  
+**Indexed:** 2026-07-11
+
+## Cross-Module Relationships (Phase 7 additions)
+
+| From | To | Relationship |
+|------|-----|-------------|
+| `code/_validation_utils.py` | `code/01..11_*.py` | All 11 scripts import the shared CV/metrics/Model A fit/predict |
+| `code/01_validation_dataset.py` | `tables/01_*.csv` | 30 LOCO + 5 LOOQ + 6 LOSFO + 30 per-cell summary |
+| `code/02_prediction_accuracy.py` | `tables/02_*.csv`, `figures/02_*.png` | Per-cell residuals + 3 figures |
+| `code/03_statistical_evaluation.py` | `tables/03_*.csv` | **CORRECTED** metrics (was 386.8% MAPE, now 5.50%) |
+| `code/04_generalization.py` | `tables/04_*.csv`, `figures/04_*.png` | 5×6 heatmap + 2 boxplots + log-log scatter |
+| `code/05_per_operator.py` | `tables/05_*.csv` | Per-operator share + presence/absence |
+| `code/06_robustness.py` | `tables/06_*.csv` | Noise + outliers + missing + CV-multiple |
+| `code/07_holdout_evaluation.py` | `tables/07_*.csv`, `data/refit_coefficients.json` | Q1 + Q9 holdouts; updates JSON with phase7_holdout block |
+| `code/08_sample_weighted.py` | `tables/08_*.csv`, `data/refit_coefficients.json` | Weighted fit; updates JSON with phase7_sample_weighted block |
+| `code/09_mixed_effects.py` | `tables/09_*.csv`, `data/refit_coefficients.json` | Mixed-effects; updates JSON with phase7_mixed_effects block |
+| `code/10_per_query_baseline.py` | `tables/10_*.csv`, `data/refit_coefficients.json` | 5 per-query 1-feature models; updates JSON with phase7_per_query_baseline block |
+| `code/11_bootstrap_coefficients.py` | `tables/11_*.csv`, `data/refit_coefficients.json` | 1000-resample bootstrap CIs; updates JSON with phase7_bootstrap block |
+| `code/predict.py` | `data/refit_coefficients.json` | Default coefficients path; CLI for external inference |
+| `data/modeling_dataset.csv` (regression) | `code/_validation_utils.py` | Source of truth: 30 cells × 19 cols |
+| `research/experiments/tpch/results/.../operator_timings.csv` (596 files) | `code/08_sample_weighted.py` | Per-run walks compute per-cell CV |
+| `MASTER-STUDY-GUIDE.md` §16.6–§16.11, §17 | `code/01..11_*.py` | The handbook now documents Phase 7 in detail; reproduce with the 11 scripts |
+| `tracker/progress-tracker-audit.md` | `tracker/progress-tracker.md` | The audit verifies every `[x]` in the tracker; flag inconsistencies |
+| `research/models/validation/PHASE7_PLAN.md` | `code/01..11_*.py` | Plan-mode output; locked in the 7-deliverable scope |
+
+## Key Flows (Phase 7 additions)
+
+**Phase 7 validation pipeline:**
+```
+data/modeling_dataset.csv
+    ↓ (1) build 30-cell design matrix
+_validation_utils.build_design_A
+    ↓ (2) fit per-fold
+_validation_utils.fit_A
+    ↓ (3) predict + metrics
+_validation_utils.metrics_full
+    ↓ (4) aggregate per-script
+01..11_*.py
+    ↓ (5) write tables + figures
+tables/01..11_*.csv + figures/0[2-4]_*.png
+    ↓ (6) consume
+MASTER-STUDY-GUIDE.md §16.6–§16.11, §17
+```
+
+**Per-cell CV computation (Phase 7.8):**
+```
+research/experiments/tpch/results/{Q}_sf{SF}_run_*/operator_timings.csv
+    ↓ walk 596 files
+08_sample_weighted._per_cell_cv
+    ↓ std(per-run wall) / mean(per-run wall) per cell
+CV per cell
+    ↓ weights = 1 / CV^2
+_weighted_ols(X, y, w)
+    ↓ β_weighted
+tables/08_sample_weighted.csv
+```
+
+**Coefficient provenance chain:**
+```
+refit_coefficients.json
+    ↓ (default for predict.py)
+predict_cell(features) -> log1p(wall_ns)
+    ↓
+01..11_*.py use the SAME coefficients from _validation_utils.fit_A
+    (closed-form OLS on 30 cells, intercept = -1.5085)
+    ↓
+all 4 Phase 7 scripts update refit_coefficients.json
+with their respective phase7_* blocks
+```

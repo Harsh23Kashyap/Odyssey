@@ -1,0 +1,4 @@
+coefficient,value,ci95_low,ci95_high,p_above_zero,interpretation
+β₀ (intercept),-1.5085,-1.912,-1.0714,0.0,Baseline (Write) + log scale offset
+β_read (log_read),0.6393,0.6116,0.6698,1.0,Multiplicative effect of read time on wall
+β_proc (log_processing_sum),0.3632,0.3431,0.3865,1.0,Multiplicative effect of processing time on wall (joint with β_read due to r=0.81 multicollinearity)

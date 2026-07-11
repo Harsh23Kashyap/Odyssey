@@ -1,0 +1,3 @@
+scenario,hold_out_query,n_train,n_test,log_r2,log_rmse,log_mae,ns_rmse,ns_mae,mape_pct,max_abs_err_pct
+Q1_holdout,Q1,24,6,0.9974,0.056,0.053,192911297.0,149488430.0,5.32,8.79
+Q9_holdout,Q9,24,5,0.9997,0.0215,0.0186,86972747.0,59196375.0,1.83,3.75
