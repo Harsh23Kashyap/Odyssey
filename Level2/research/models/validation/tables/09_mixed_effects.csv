@@ -1,0 +1,4 @@
+model,log_likelihood,aic,log_r2_in_sample,beta_log_read,beta_log_processing_sum,sigma2_residual,sigma2_random,n_groups
+OLS_fixed_effects_only,39.3559,-72.71,0.9976,0.6393,0.3632,0.004719,0.0,1.0
+MixedLM_random_intercept,60.9555,-111.91,n/a,0.6284,0.3685,0.000537,0.003783,5.0
+LRT_OLS_vs_MixedLM,,,,,,,43.1992,0.0

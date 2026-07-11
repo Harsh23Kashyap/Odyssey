@@ -1,6 +1,5 @@
-scenario,mean_mape_pct
-baseline,386.83831464412293
-zero_log_repartition_to_eps_0.001,386.83831464412293
-zero_log_join_to_eps_0.001,386.83831464412293
-zero_log_aggregate_to_eps_0.001,386.83831464412293
-zero_log_light_proc_phase_ns_to_eps_0.001,386.83831464412293
+scenario,mean_abs_err_pct,delta_vs_baseline
+zero_log_repartition_to_eps_0.001,5.5,-0.0
+zero_log_join_to_eps_0.001,5.5,-0.0
+zero_log_aggregate_to_eps_0.001,5.5,0.0
+zero_log_light_proc_phase_ns_to_eps_0.001,5.5,0.0

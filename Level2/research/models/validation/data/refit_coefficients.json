@@ -15,5 +15,109 @@
   "n_obs": 30,
   "n_features": 2,
   "fit_target": "log1p(wall_ns_median)",
-  "_source": "re-fit on the synthetic dataset produced by build_synthetic_data.py."
+  "_source": "re-fit on the synthetic dataset produced by build_synthetic_data.py.",
+  "phase7_holdout": {
+    "test_cell": {
+      "query_id": "Q9",
+      "scale_factor": 20
+    },
+    "Q1_holdout_log_r2": 0.9973827331514197,
+    "Q1_holdout_mape_pct": 5.323934488866799,
+    "Q9_holdout_log_r2": 0.9996778523406156,
+    "Q9_holdout_mape_pct": 1.833702585123426,
+    "Q9_SF20_abs_err_pct": 3.7487078685411976,
+    "Q9_acceptance_log_r2": "PASS",
+    "Q9_SF20_acceptance_60pct": "PASS"
+  },
+  "phase7_per_query_baseline": {
+    "method": "5 separate 1-feature log-log models (log_wall ~ log_read)",
+    "global_model_A_in_sample_r2": 0.9976305913539337,
+    "mean_per_query_r2": 0.9996721243513049,
+    "per_query": [
+      {
+        "query_id": "Q1",
+        "n_cells": 6,
+        "intercept": -1.4267,
+        "slope_log_read": 0.9782,
+        "r2": 0.9989,
+        "rmse_log": 0.0363
+      },
+      {
+        "query_id": "Q3",
+        "n_cells": 6,
+        "intercept": -1.6752,
+        "slope_log_read": 1.0029,
+        "r2": 0.9999,
+        "rmse_log": 0.0094
+      },
+      {
+        "query_id": "Q6",
+        "n_cells": 6,
+        "intercept": -2.1722,
+        "slope_log_read": 1.007,
+        "r2": 0.9999,
+        "rmse_log": 0.0108
+      },
+      {
+        "query_id": "Q9",
+        "n_cells": 6,
+        "intercept": -1.3388,
+        "slope_log_read": 1.0046,
+        "r2": 0.9998,
+        "rmse_log": 0.0157
+      },
+      {
+        "query_id": "Q18",
+        "n_cells": 6,
+        "intercept": -0.9053,
+        "slope_log_read": 0.9917,
+        "r2": 0.9998,
+        "rmse_log": 0.0179
+      }
+    ],
+    "verdict": "PASS_trigger_Phase8_per_query"
+  },
+  "phase7_sample_weighted": {
+    "method": "1/CV^2 weights, CV from per-run std/mean",
+    "intercept": -1.48732335501484,
+    "log_read": 0.6395148214495802,
+    "log_processing_sum": 0.3620036765473116,
+    "Q9_SF20_drop_pct": 49.813928214176805,
+    "Q9_SF20_acceptance_30pct_drop": "PASS"
+  },
+  "phase7_mixed_effects": {
+    "method": "statsmodels.formula.api.mixedlm, random intercept on query_id, ML fit",
+    "sigma2_random": 0.0037832667810939542,
+    "sigma2_residual": 0.0005370132933377378,
+    "lrt_statistic": 43.1991630621809,
+    "lrt_p_value": 4.944178400023702e-11,
+    "fixed_effects": {
+      "intercept": -1.3783829155830212,
+      "log_read": 0.6283646720948844,
+      "log_processing_sum": 0.3684868035343829
+    },
+    "verdict": "PASS",
+    "n_groups": 5,
+    "n_obs": 30
+  },
+  "phase7_bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "intercept_ci95": [
+      -1.9119640285127868,
+      -1.0713858342492868
+    ],
+    "log_read_ci95": [
+      0.6116017101944381,
+      0.6697985206098589
+    ],
+    "log_processing_sum_ci95": [
+      0.34309598675336506,
+      0.3864789715109892
+    ],
+    "in_sample_log_r2_ci95": [
+      0.9960993893347226,
+      0.9988316749968659
+    ]
+  }
 }

@@ -1,4 +1,4 @@
-assumed_cv,threshold_abs_err_pct,n_over_threshold,n_total,pct_over_threshold
-0.05,5.0,30,30,100.0
-0.1,10.0,30,30,100.0
-0.2,20.0,30,30,100.0
+assumed_cv,label,threshold_abs_err_pct,n_over,n_total,pct_over
+0.05,5% CV,5.0,14,30,46.7
+0.1,10% CV (median per Phase 5),10.0,6,30,20.0
+0.2,20% CV (Q9 SF20 upper),20.0,0,30,0.0
