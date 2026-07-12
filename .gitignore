@@ -4,6 +4,10 @@ __pycache__/
 .DS_Store
 target/
 
+# IDE / AI tooling local config (not for the public repo)
+.claude/
+.cursor/
+
 # QA / temp previews (never in output/html)
 tmp/
 Level1/tmp/
