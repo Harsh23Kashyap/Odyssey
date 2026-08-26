@@ -1,0 +1,40 @@
+{
+  "findings": [
+    {
+      "file": "src/plan_walk.rs",
+      "line": 46,
+      "severity": "important",
+      "description": "The OpMetricsVisitor sums elapsed_compute time for all operators with metrics, but in DataFusion 50.3.0, some operators may report time that isn't part of the critical path (e.g., speculative execution, retry mechanisms) or time may be double-counted in the tree. This causes read_ns + processing_ns to exceed wall_ns in cases like Q9 SF20 (209.6s + 400.2s = 609.8s vs wall 136.7s).",
+      "suggested_fix": "Consider modifying the visitor to only measure time on the critical path or implement a mechanism to avoid double-counting. Alternatively, document this as a known characteristic of the metric extraction approach and adjust the model accordingly."
+    },
+    {
+      "file": "src/bin/tpch_model_input.rs",
+      "line": 69,
+      "severity": "blocker",
+      "description": "Despite comments claiming '2 warmups + 10 timed iterations', the code actually runs 2 iterations total: first iteration is discarded (not even a true warmup since run_cell_with_metrics is called with warmups=0), second iteration's metrics are used. Only 1 wall time sample is collected, making the median of a single sample useless. Read/processing ns come from just this single iteration, making the benchmark highly unreliable for model fitting.",
+      "suggested_fix": "Implement proper benchmarking protocol: either use run_cell from run.rs (which does 2 warmups + 10 timed) or modify this binary to collect metrics from all timed iterations and use appropriate statistics (median) for all metrics, not just wall time."
+    },
+    {
+      "file": "src/bin/tpch_model_input.rs",
+      "line": 53,
+      "severity": "important",
+      "description": "The CSV header includes fields like 'log_decode', 'log_scan', etc. that are hardcoded to '0.0', suggesting these are meant to be real metrics from a more detailed breakdown (as mentioned in comments for 9B re-bucketing). However, outputting zeros misleads consumers of this CSV into thinking these metrics were measured when they weren't.",
+      "suggested_fix": "Either implement the actual metric breakdown (repartition/join/aggregate/light_proc) as mentioned in the comments for 9B, or rename the header to clarify these are placeholders (e.g., prefix with 'placeholder_')."
+    },
+    {
+      "file": "src/tpch_queries.rs",
+      "line": 142,
+      "severity": "medium",
+      "description": "The Q18 query uses 'HAVING SUM(l_quantity) > 312' while standard TPC-H specifies '> 300' (independent of scale factor). This changes the query semantics and will affect result row counts, potentially impacting the modeling accuracy.",
+      "suggested_fix": "Change the threshold to 300 to match the TPC-H specification."
+    },
+    {
+      "file": "src/plan_walk.rs",
+      "line": 128,
+      "severity": "low",
+      "description": "The line 'let plan_hash = crate::plan_index::plan_hash_from_explain_text(&format!(\"{physical_plan:?}\"));' relies on the Debug format of the physical plan, which could change between DataFusion versions, causing inconsistent plan hashes.",
+      "suggested_fix": "Consider using the explain_and_hash function from plan_index.rs (which is used in run.rs) for more stable plan hashing."
+    }
+  ],
+  "summary": "The codebase shows strong effort in adapting DataFusion 50.3.0 for TPC-H benchmarking and model fitting, with generally correct API usage and schema maintenance. However, critical issues in the tpch_model_input.rs binary undermine the reliability of the benchmark data: it uses an inadequate sampling protocol (effectively 1 iteration) instead of the documented 2 warmups + 10 timed iterations, and outputs misleading placeholder metrics as real measurements. Additionally, the plan_walk.rs metric extraction can produce read_ns + processing_ns > wall_ns due to overlapping or non-critical-path operator timing, and Q18 uses a non-standard threshold. These issues should be addressed to ensure the modeling dataset is statistically sound and semantically correct for the OLS refit in Phase 6."
+}

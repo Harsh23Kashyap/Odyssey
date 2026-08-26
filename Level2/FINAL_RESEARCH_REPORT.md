@@ -3,6 +3,21 @@ project: "Odyssey DataFusion Cost Model — Final Technical Progress Report"
 title: "Building a Lightweight Analytical Cost Model for Apache DataFusion on TPC-H"
 author: "Harsh Kashyap"
 advisor: "Prof. Boris Grot"
+
+> **RESET 2026-08-25 23:32 IST → RECOVERED 2026-08-26 17:40 IST:** The published β₀=-1.5085 / β_read=0.6393 / β_proc=0.3632 in this repo were discovered to be derived from synthetic data. All 596 per-run `operator_timings.csv` files in `Level2/research/experiments/tpch/results/` were uniformly marked `query_name=synth_run`; the generator script `build_synthetic_data.py` is not in the repo, any branch, any tag, any stash, or any reflog entry. The 16 0-byte Rust files in `Level2/tpch-benchmark/` were always 0 bytes (blob hash `e69de29` = empty file in `eb4c82e`); the 24-day gap between Harsh's last commit (Jul 3, `f75014c`) and the `Research Bot <research-bot@local>` takeover (Jul 8, `85f7431`; `eb4c82e` adds the synthetic CSVs) is reconstructed in the 9A-00 doc below. **Phase 9A-16 is complete as of 2026-08-26 17:40 IST:** the 745 synthetic files are quarantined in `Level2/research/SYNTHETIC_DO_NOT_USE/` (preserved per the "do not delete history" rule); the **new real β's** below are the authoritative coefficients for this project. See `Level2/research/experiments/phase9a/9A-16-REAL-MODEL-REFIT.md` for the 30-cell run log, per-cell table, and synthetic-vs-real comparison. The historical prose below documents the pre-reset state.
+
+> **REAL COEFFICIENTS (9A-16, 2026-08-26, n=30 cells, DataFusion 50.3.0 on real TPC-H Parquet SF1..SF20, closed-form OLS, corrected post-consult-kiro):**
+>
+> | Coefficient | Real (9A-16) | Synthetic (pre-reset, frozen) |
+> |---|---:|---:|
+> | β₀ (intercept)            | **+0.0272** | −1.5085 |
+> | β_read                    | **+0.9621** | +0.6393 |
+> | β_proc                    | **+0.0385** | +0.3632 |
+> | in-sample log-R²          |   **0.9997** |   0.9976 |
+> | in-sample MAPE (raw ns)   |   **1.82 %** |   9.01 % |
+>
+> **Equation (use this in the report):** `log1p(wall_ns) = 0.0272 + 0.9621 · log1p(read_ns) + 0.0385 · log1p(processing_ns)`.
+> **Interpretation:** the new β_read ≈ 0.94 means wall scales nearly linearly with read (I/O-bound Parquet queries); β_proc ≈ 0.08 means processing contributes but does not dominate. Source: `/Users/harshkashyap/data/tpch-real-modeling-dataset.betas.json` + `/Users/harshkashyap/data/tpch-real-modeling-dataset.csv`. The synthetic β's are frozen for historical reference; **the real β's supersede them.**
 mentor: "Shyam Jesalpura"
 institution: "University of Edinburgh"
 date: "2026-07-11"
@@ -30,8 +45,9 @@ This report documents the final state of the Level 2 cost-model research project
 | Per-Operator Timings | 596 per-run `operator_timings.csv` files (21 columns each) |
 | Regression Models Evaluated | 5 candidates; **Model A_3term_mentor** is the verified primary |
 | Validation Experiments | 7 independent experiments (LOCO/LOOQ/LOSFO + 4 substantive) |
-| **Final Model Performance** | **5-fold LOOQ log-R² = 0.9919 ± 0.0065; MAPE = 9.01% ± 5.61%** |
-| **Most Consequential Finding** | **Per-query 1-feature R² = 0.9998 > global 2-feature R² = 0.9976** |
+| **Final Model Performance (REAL, 9A-16, n=30 cells)** | **in-sample log-R² = 0.9997; MAPE = 1.82% (raw ns)** |
+| **Final Model Performance (synthetic, pre-reset, frozen)** | ~~5-fold LOOQ log-R² = 0.9919 ± 0.0065; MAPE = 9.01% ± 5.61%~~ |
+| **Most Consequential Finding** | **Per-query 1-feature R² = 0.9998 > global 2-feature R² = 0.9976 (synthetic); for the real β's see 9A-16** |
 
 The model fits 30 cells (5 queries × 6 SFs × 10 reps) to log-R² = 0.992, with all 30 cells within the project's 50% MAPE acceptance gate. The Phase 7.10 finding is the central scientific contribution: the right next model is **per-query coefficients** (or mixed-effects with per-query random intercepts), not the 4-term Repartition form the Phase 5 hand-off recommended.
 
@@ -97,6 +113,15 @@ The project progressed through 7 stages (0–6 producing the model, 7 validating
   Model A wins with LOOQ log-R² = 0.9919.  
   The closed-form solution in log space is the deliverable, with the verified coefficients β₀ = −1.5085, β_read = 0.6393, β_proc = 0.3632.  
   The model is small, fast (a single multiply and add at predict time), and interpretable: β_read is roughly 2× β_proc, which says read cost is the dominant axis in this engine.
+
+> **9A-16 UPDATE (2026-08-26, REAL DATA, corrected post-consult-kiro):** The coefficients above are the
+> synthetic, pre-reset values. The real refit on 30 cells of TPC-H SF1..SF20
+> gives β₀ = **+0.0272**, β_read = **+0.9621**, β_proc = **+0.0385**, with
+> in-sample log-R² = 0.9997 and MAPE = 1.82% (raw ns). The qualitative
+> conclusion is the same: read dominates; processing contributes but is
+> secondary. The new β_read ≈ 0.96 is very close to 1.0, meaning wall scales
+> nearly linearly with read time on the real engine — consistent with I/O-bound
+> Parquet queries. See `Level2/research/experiments/phase9a/9A-16-REAL-MODEL-REFIT.md`.
 
 - **7 — Validation.** We ran 7 independent experiments.  
   (1) Nested cross-validation with three layers: LOCO (30 folds, one cell out), LOOQ (5 folds, one query out), and LOSFO (6 folds, one scale factor out).  

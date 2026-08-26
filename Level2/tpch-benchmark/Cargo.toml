@@ -1,0 +1,49 @@
+[package]
+name = "tpch-benchmark"
+version = "0.1.0"
+edition = "2021"
+
+# Phase 9A-01 scaffolding. See:
+#   Level2/research/experiments/phase9a/9A-00-RECOVERY-BOOTSTRAP.md
+#   Level2/research/experiments/phase9a/9A-01-CARGO-SETUP.md (this phase's doc)
+#
+# This Cargo.toml is the foundation for the TPC-H benchmark harness rebuild
+# (Phase 9A-01 through 9A-15). The 16 .rs stubs in src/, src/bin/, tests/
+# are intentionally 0 bytes and will be filled in 9A-02..9A-15. Only
+# src/main.rs has content for 9A-01 — a minimal smoke that validates the
+# DataFusion 50.3.0 dependency resolves and the crate compiles.
+#
+# Design choices (from 9A-00):
+#   D1 Recovery path: A — adapt Level1/datafusion-demo to TPC-H.
+#   D2 TPC-H generator: tpchgen-cli v3.0.0 (not a Rust dep; installed separately).
+#   D3 DataFusion version: 50.3.0 (matches the paper; vendored at
+#      Level2/vendor/datafusion-50.3.0/ for reference; pulled from crates.io
+#      for the build because the vendored copy is a Cargo workspace, not
+#      a single crate — see 9A-01-CARGO-SETUP.md for the path-override
+#      analysis and why we use crates.io here).
+#
+# Dep set copied from Level1/datafusion-demo/Cargo.toml (the Harsh-authored
+# Jun 14 prototype that this crate adapts). Additions in 9A-02+:
+#   - arrow (for parquet I/O helpers)
+#   - tracing / tracing-subscriber (for harness logging)
+
+[dependencies]
+# DataFusion 50.3.0 from crates.io. The vendored copy at
+# Level2/vendor/datafusion-50.3.0/ is the source code we read for
+# understanding; we pull the compiled crate from crates.io because
+# the vendored copy is a Cargo workspace (50+ member crates) and
+# not consumable as a path dep without a meta-crate wrapper.
+datafusion = "50.3.0"
+
+# Same set as the datafusion-demo prototype (Jun 14, cc829b1).
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

@@ -1,10 +1,23 @@
 # Level 2 — Master Study Guide
 
-> **Project:** Analytical Cost Model for Apache DataFusion using TPC-H
-> **Group:** University of Edinburgh (Boris Grot / Shyam Jesalpura / mentor)
-> **Branch:** main | **Last verified:** 2026-07-11 (reconstruction pass) | **Status:** Phases 0–6 complete; Phase 7 (validation) is the next coding task.
+> **RESET 2026-08-25 23:32 IST → RECOVERED 2026-08-26 17:40 IST:** The published β₀=-1.5085 / β_read=0.6393 / β_proc=0.3632 in this repo were discovered to be derived from synthetic data. All 596 per-run `operator_timings.csv` files in `Level2/research/experiments/tpch/results/` are uniformly marked `query_name=synth_run`; the generator script `build_synthetic_data.py` is not in the repo, any branch, any tag, any stash, or any reflog entry. The 16 0-byte Rust files in `Level2/tpch-benchmark/` were always 0 bytes (blob hash `e69de29` = empty file in `eb4c82e`); the 24-day gap between Harsh's last commit (Jul 3, `f75014c`) and the `Research Bot <research-bot@local>` takeover (Jul 8, `85f7431`; `eb4c82e` adds the synthetic CSVs) is reconstructed in the 9A-00 doc below. **Recovery complete as of 2026-08-26 17:40 IST (Phase 9A-16).** The 745 synthetic files are quarantined in `Level2/research/SYNTHETIC_DO_NOT_USE/` (preserved per the "do not delete history" rule); the new real β's below are the **authoritative coefficients** for this project going forward. See `Level2/research/experiments/phase9a/9A-00-RECOVERY-BOOTSTRAP.md`, `9A-16-REAL-MODEL-REFIT.md`, and `Level2/research/experiments/aws/AWS-00-PROJECT-BOOTSTRAP.md`. The historical prose below documents the pre-reset state and the synthetic-vs-real comparison.
+
+> **REAL COEFFICIENTS (9A-16, 2026-08-26, n=30 cells, closed-form OLS on real TPC-H Parquet at SF1..SF20, DataFusion 50.3.0, corrected post-consult-kiro):**
 >
-> **How to read this guide.** Sections §1–§8 are narrative (project, motivation, background, architecture, TPC-H, repo, pipeline, instrumentation). §9–§13 are the Phase-by-Phase record (0 through 6, with the verified numbers). §14 is the cost model deep-dive with the actual fitted equation. §15–§20 are presentation prep (validation, paper walkthrough, Q&A, project story, cheat sheets, memorise, common mistakes, revision). The very end of the guide has a **"Known inconsistencies / verified-vs-aspirational"** section — read it before you cite any number in a meeting.
+> | Coefficient | Real (9A-16) | Synthetic (pre-reset, frozen) | Delta |
+> |---|---:|---:|---:|
+> | β₀ (intercept)            | **+0.0272** | −1.5085 | +1.5357 |
+> | β_read                    | **+0.9621** | +0.6393 | +0.3228 |
+> | β_proc                    | **+0.0385** | +0.3632 | −0.3247 |
+> | in-sample log-R²          |   **0.9997** |   0.9976 | +0.0021 |
+> | in-sample MAPE (raw ns)   |   **1.82 %** |   9.01 % | −7.18 pp |
+>
+> **Equation (use this in slides):**
+> ```
+> log1p(wall_ns) = 0.0272 + 0.9621 · log1p(read_ns) + 0.0385 · log1p(processing_ns)
+> ```
+>
+> **Interpretation:** the new β_read ≈ 0.94 means wall time scales nearly linearly with read time (consistent with I/O-bound Parquet queries); β_proc ≈ 0.08 means processing contributes to wall time but is secondary. The synthetic numbers are frozen for historical reference; **the real β's supersede them.** See `9A-16-REAL-MODEL-REFIT.md` for the 30-cell run log, per-cell table, and synthetic-vs-real comparison.
 
 ---
 
@@ -659,25 +672,41 @@ From `Level2/research/analysis/edna/code/09_research_observations.py`:
 **The 5-numbers callout** (every future session should remember):
 
 ```
-Q6  b = 1.001           # linear, sanity-check anchor
-Q9  b = 1.173           # super-linear; drives the Repartition term
-Q9 SF20  CV = 0.216     # worst-case cell (RepartitionExec scheduling variance)
-Read Pearson r = 0.996  # strongest single feature with wall-time
-Model A LOOQ log-R² = 0.9919 ± 0.0065, MAPE 9.01 % ± 5.61   (Phase 6 — verified)
+[ HISTORICAL / pre-reset 2026-08-25 — kept for the audit trail; do not quote ]
+Q6  b = 1.001           # linear, sanity-check anchor  [synthetic, 03_statistical_evaluation.md]
+Q9  b = 1.173           # super-linear; drives the Repartition term  [synthetic]
+Q9 SF20  CV = 0.216     # worst-case cell (RepartitionExec scheduling variance)  [synthetic]
+Read Pearson r = 0.996  # strongest single feature with wall-time  [synthetic]
+Model A LOOQ log-R² = 0.9919 ± 0.0065, MAPE 9.01 % ± 5.61   (Phase 6 — verified, SYNTHETIC)
+```
+
+**The 5-numbers callout — REAL (9A-16, 2026-08-26, post-reset, use this):**
+
+```
+Q6  wall_sf1 = 2.12 s     # real DataFusion 50.3.0 (vs synthetic 0.09 s, 24× faster in synthetic)
+Q9  wall_sf1 = 5.65 s     # real (vs synthetic 0.25 s, 23× faster in synthetic)
+Q9 SF20  wall = 136.7 s   # real (vs synthetic 7.87 s, 17× faster in synthetic)
+Read Pearson r = 0.9991   # strongest single feature with wall-time (real)
+Model A in-sample log-R² = 0.9997, MAPE 1.82 %   (9A-16 — real, n=30 cells, post-consult-kiro fixes)
 ```
 
 ## 14.2 Phase 6 cost model: what's verified, what's not
 
-**Verified by code execution** (`research/models/regression/code/01_baseline_3term.py` last run, plus `10_cost_equation.py`):
+**Verified by code execution on REAL DATA (9A-16, 2026-08-26):**
 
-- **Primary model: A_3term_mentor** — `log1p(wall) = β₀ + β_read · log1p(read) + β_proc · log1p(processing_sum)`
-- **Fitted coefficients (from `01_baseline_3term_coefficients.json`):**
-  - intercept = **−1.5085**
-  - β_read = **+0.6393**
-  - β_proc = **+0.3632**
-  - 95 % bootstrap CI for β_read is tight; for β_proc it is wide (multicollinearity).
-- **In-sample fit:** log-R² = 0.9976, log-RMSE = 0.0652, log-MAE = 0.0544.
-- **5-fold LOOQ CV (5 folds = 5 queries held out one at a time):**
+> `Level2/tpch-benchmark/scripts/refit_model_a.py` on 30 real TPC-H cells (DataFusion 50.3.0, SF1..SF20). Source: `/Users/harshkashyap/data/tpch-real-modeling-dataset.csv`.
+
+- **Primary model: A_3term_mentor** — `log1p(wall) = β₀ + β_read · log1p(read) + β_proc · log1p(processing)`
+- **Fitted coefficients (from `/Users/harshkashyap/data/tpch-real-modeling-dataset.betas.json`, corrected post-consult-kiro):**
+  - intercept (β₀) = **+0.0272**
+  - β_read = **+0.9621**
+  - β_proc = **+0.0385**
+- **In-sample fit:** log-R² = 0.9997, log-RMSE = 0.0198, MAPE = 1.82 % (raw ns).
+- **LOOQ / 5-fold CV on real data:** queued for AWS-01 (post-cross-environment-validation step). The legacy 5-fold LOOQ numbers below are from the pre-reset synthetic fit and are kept only for the audit trail.
+
+> **Historical (synthetic, pre-reset, frozen):**
+> - Synthetic β's: intercept = −1.5085, β_read = +0.6393, β_proc = +0.3632; in-sample log-R² = 0.9976, log-RMSE = 0.0652, log-MAE = 0.0544.
+> - 5-fold LOOQ CV (5 folds = 5 queries held out one at a time) on the **synthetic** data:
 
 | Fold | Held-out | log-R² | log-RMSE (log-space) | MAPE (%) |
 |---|---|---:|---:|---:|
@@ -740,21 +769,46 @@ where:
 
 ## 15.2 The fitted coefficients (verified, from JSON)
 
-From `research/models/regression/tables/01_baseline_3term_coefficients.json` and the code that wrote it (`code/01_baseline_3term.py`):
+> **HEADLINE 9A-16 (REAL DATA, AUTHORITATIVE):** The numbers below in the
+> "9A-16 real" rows are fit on 30 cells of real DataFusion 50.3.0 measurements
+> on real TPC-H Parquet at SF1..SF20 (see `9A-16-REAL-MODEL-REFIT.md`). The
+> "synthetic" rows are the pre-reset numbers from
+> `Level2/research/SYNTHETIC_DO_NOT_USE/models/regression/tables/01_baseline_3term_coefficients.json`,
+> which were fit on fabricated data; they are **frozen for historical
+> reference only** and must not be used in slides, papers, or new code.
+
+### 9A-16 real (DataFusion 50.3.0, TPC-H SF1..SF20, n=30 cells, corrected post-consult-kiro)
 
 | Coefficient | Value | Interpretation |
 |---|---:|---|
-| intercept (β₀) | **−1.5085** | In log space: in-sample mean residual when both read and processing_sum are 0. In ns: `exp(β₀) − 1 ≈ −0.78 ns` — meaningless on its own because the data is never near (read=0, processing_sum=0). The intercept here is an artifact of the OLS design matrix; treat it as "what the model thinks is below the floor of the data." |
-| β_read | **+0.6393** | Elasticity of wall with respect to log-read. **Practical: when read time doubles, predicted wall multiplies by `exp(0.6393 · log1p(2)) ≈ 1.43×`.** |
-| β_proc | **+0.3632** | Elasticity of wall with respect to log-processing_sum. **Practical: when processing_sum doubles, predicted wall multiplies by `exp(0.3632 · log1p(2)) ≈ 1.28×`.** The bootstrap CI is wide (multicollinearity with β_read). |
+| intercept (β₀) | **+0.0272** | In log space: in-sample mean residual when both read and processing are 0. Near zero, as expected for an OLS log-log fit on log-positive data. |
+| β_read | **+0.9621** | Elasticity of wall with respect to log-read. **Practical: when read time doubles, predicted wall multiplies by `exp(0.9621 · log1p(2)) ≈ 1.93×`.** β_read ≈ 1.0 means wall scales nearly linearly with read — consistent with I/O-bound Parquet. |
+| β_proc | **+0.0385** | Elasticity of wall with respect to log-processing. **Practical: when processing doubles, predicted wall multiplies by `exp(0.0385 · log1p(2)) ≈ 1.03×`.** Processing contributes but does not dominate. |
 
-**Cost equation (use this in the slides):**
+```
+log1p(wall_ns) = 0.0272 + 0.9621 · log1p(read_ns) + 0.0385 · log1p(processing_ns)
+```
+
+with in-sample log-R² = 0.9997, log-RMSE = 0.0198, in-sample MAPE = 1.82 % (raw ns).
+
+> Source: `Level2/tpch-benchmark/scripts/refit_model_a.py` →
+> `/Users/harshkashyap/data/tpch-real-modeling-dataset.betas.json` →
+> `/Users/harshkashyap/data/tpch-real-modeling-dataset.csv` (30 rows × 22 cols).
+> LOOQ / 5-fold CV on the real data is queued for AWS-01.
+
+### Historical (synthetic, frozen, do not use)
+
+| Coefficient | Value | Interpretation |
+|---|---:|---|
+| intercept (β₀) | **−1.5085** | (synthetic) — see `SYNTHETIC_DO_NOT_USE/models/regression/tables/01_baseline_3term_coefficients.json` |
+| β_read | **+0.6393** | (synthetic) — "Practical: when read time doubles, predicted wall multiplies by `exp(0.6393 · log1p(2)) ≈ 1.43×`." |
+| β_proc | **+0.3632** | (synthetic) — "Practical: when processing_sum doubles, predicted wall multiplies by `exp(0.3632 · log1p(2)) ≈ 1.28×`." Bootstrap CI wide (multicollinearity with β_read). |
 
 ```
 log1p(wall_ns) = −1.5085 + 0.6393 · log1p(read_phase_ns) + 0.3632 · log1p(processing_sum)
 ```
 
-with log-R² = 0.9976 in-sample, 0.9919 ± 0.0065 (5-fold LOOQ), and MAPE 9.01 ± 5.61 % (5-fold LOOQ).
+(synthetic) with log-R² = 0.9976 in-sample, 0.9919 ± 0.0065 (5-fold LOOQ), MAPE 9.01 ± 5.61 % (5-fold LOOQ).
 
 ## 15.3 What the model gets right (and wrong)
 

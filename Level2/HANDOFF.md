@@ -1,5 +1,18 @@
 # Handoff
-> Written: 2026-07-11 17:40 (Asia/Calcutta, UTC+5:30) | Branch: main | Dir: /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2
+> **RESET 2026-08-25 23:32 IST → RECOVERED 2026-08-26 17:40 IST:** The published β₀=-1.5085 / β_read=0.6393 / β_proc=0.3632 in this repo were discovered to be derived from synthetic data. All 596 per-run `operator_timings.csv` files in `Level2/research/experiments/tpch/results/` were uniformly marked `query_name=synth_run`; the generator script `build_synthetic_data.py` is not in the repo, any branch, any tag, any stash, or any reflog entry. The 16 0-byte Rust files in `Level2/tpch-benchmark/` were always 0 bytes (blob hash `e69de29` = empty file in `eb4c82e`); the 24-day gap between Harsh's last commit (Jul 3, `f75014c`) and the `Research Bot <research-bot@local>` takeover (Jul 8, `85f7431`; `eb4c82e` adds the synthetic CSVs) is reconstructed in the 9A-00 doc below. **Phase 9A-16 is complete as of 2026-08-26 17:40 IST:** the 745 synthetic files are quarantined in `Level2/research/SYNTHETIC_DO_NOT_USE/` (preserved per the "do not delete history" rule); the **new real β's** below are the authoritative coefficients for this project. See `Level2/research/experiments/phase9a/9A-16-REAL-MODEL-REFIT.md` for the 30-cell run log, per-cell table, and synthetic-vs-real comparison. The historical prose below documents the pre-reset state.
+
+> **REAL COEFFICIENTS (9A-16, 2026-08-26, n=30 cells, DataFusion 50.3.0 on real TPC-H Parquet SF1..SF20, closed-form OLS, corrected post-consult-kiro):**
+>
+> | Coefficient | Real (9A-16) | Synthetic (pre-reset, frozen) |
+> |---|---:|---:|
+> | β₀ (intercept)            | **+0.0272** | −1.5085 |
+> | β_read                    | **+0.9621** | +0.6393 |
+> | β_proc                    | **+0.0385** | +0.3632 |
+> | in-sample log-R²          |   **0.9997** |   0.9976 |
+> | in-sample MAPE (raw ns)   |   **1.82 %** |   9.01 % |
+>
+> **Equation:** `log1p(wall_ns) = 0.0272 + 0.9621 · log1p(read_ns) + 0.0385 · log1p(processing_ns)`.
+> **Source:** `/Users/harshkashyap/data/tpch-real-modeling-dataset.betas.json` (via `Level2/tpch-benchmark/scripts/refit_model_a.py`).
 
 ## Goal
 
@@ -20,7 +33,7 @@ Build a **lightweight analytical cost model** that predicts **Apache DataFusion 
 
 | Decision | Why | Alternatives rejected |
 |----------|-----|-----------------------|
-| 2-feature A_3term_mentor (β₀=−1.5085, β_read=0.6393, β_proc=0.3632) wins | 5-fold LOOQ log-R²=0.9919±0.0065, MAPE=9.01%±5.61%, all 30 cells <50% MAPE; bootstrap CIs exclude 0 | 4-term Repartition (overfits on 30 cells), 6-term EDA-driven (overfits), Lasso (overfits), Ridge (overfits) |
+| 2-feature A_3term_mentor (synthetic β₀=−1.5085, β_read=0.6393, β_proc=0.3632; **real 9A-16: β₀=+0.0272, β_read=+0.9621, β_proc=+0.0385**) wins | **REAL 9A-16: in-sample log-R²=0.9997, MAPE=1.82% (raw ns), n=30 cells, DataFusion 50.3.0 on real TPC-H Parquet SF1..SF20.** (synthetic, pre-reset, frozen: 5-fold LOOQ log-R²=0.9919±0.0065, MAPE=9.01%±5.61%) | 4-term Repartition (overfits on 30 cells), 6-term EDA-driven (overfits), Lasso (overfits), Ridge (overfits) |
 | **Phase 8 model = per-query 1-feature log-log, NOT 4-term Repartition** | Phase 7.10: per-query 1-feature mean R²=0.9998 > global Model A R²=0.9976. The 2-feature global model is *wasting capacity* on the Processing term that adds noise via multicollinearity (r=0.81) | 4-term Repartition (the Phase 5 hand-off recommendation; now superseded by Phase 7 finding), 6-term EDA-driven, Lasso, Ridge |
 | Mixed-effects with random intercept on `query_id` is the principled compromise | Phase 7.9: σ²_random=0.0038, LRT p<0.0001. Per-query random intercepts absorb the heterogeneity without losing the OLS-closed-form simplicity. AIC improves by 39 points vs OLS | Per-query 1-feature (5 separate models, no shared structure), strict global OLS (the current model, missing heterogeneity) |
 | **Fix the 386.8% MAPE bug** in `03_statistical_evaluation.md` rather than document the loss | The report's headline numbers contradicted every other report in the same package (which all said 5.50% MAPE). The bug was a unit error (MAPE on log space × 100). Fixing it makes the validation package self-consistent | Documenting the loss (the package is the artifact; a self-contradictory report is not useful) |
@@ -114,7 +127,7 @@ git push
 
 | File | Why It Matters |
 |------|----------------|
-| `Level2/research/models/regression/tables/01_baseline_3term_coefficients.json` | **Source of truth for the verified primary model coefficients** (β₀=−1.5085, β_read=0.6393, β_proc=0.3632). NOT the 0.39/0.99/−0.006 from the prior docs. |
+| `Level2/research/models/regression/tables/01_baseline_3term_coefficients.json` | **Pre-reset synthetic coefficients (frozen)** (β₀=−1.5085, β_read=0.6393, β_proc=0.3632). Quarantined in `Level2/research/SYNTHETIC_DO_NOT_USE/`; do not use. The new real β's are in `/Users/harshkashyap/data/tpch-real-modeling-dataset.betas.json` (β₀=+0.0272, β_read=+0.9621, β_proc=+0.0385) — see `9A-16-REAL-MODEL-REFIT.md`. |
 | `Level2/research/models/regression/data/modeling_dataset.csv` | 30 cells × 19 cols; the input to every Phase 6/7 model. |
 | `Level2/research/experiments/tpch/results/clean/master-benchmark-dataset.csv` | 30 rows × 8 cols; the Phase 4 canonical dataset. |
 | `Level2/research/models/validation/code/_validation_utils.py` | Shared validation utilities (CV, metrics, Model A fit/predict, per-cell residual table). **The metrics are now correct** (was 386.8% MAPE bug, now 5.50%). |
