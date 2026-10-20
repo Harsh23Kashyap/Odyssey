@@ -321,6 +321,30 @@ fn take_request_reference(
     Ok(Some(value))
 }
 
+fn auxiliary_snapshot_sink(
+    attempt: String,
+    key: String,
+    path: PathBuf,
+) -> edinburgh_granular_v3::auxiliary::SnapshotSink {
+    edinburgh_granular_v3::telemetry_allocations::with_scope(
+        || -> edinburgh_granular_v3::auxiliary::SnapshotSink {
+            Box::new(move |snapshot| {
+                edinburgh_granular_v3::telemetry_allocations::with_scope(
+                    || -> futures::future::BoxFuture<'static, Result<Value>> {
+                        let attempt = attempt.clone();
+                        let key = key.clone();
+                        let path = path.clone();
+                        Box::pin(async move {
+                            write_telemetry_json(&path, &snapshot)?;
+                            upload_telemetry_artifact(&path, key, &attempt)
+                        })
+                    },
+                )
+            })
+        },
+    )
+}
+
 fn upload_telemetry_artifact(path: &Path, key: String, attempt_id: &str) -> Result<Value> {
     let _telemetry_scope = AllocationScope::enter();
     use std::os::unix::fs::OpenOptionsExt;
@@ -801,7 +825,7 @@ impl Worker {
   if let Some(cell)=&r.auxiliary_cell_id{
    failure_stage="auxiliary_execution";
    let sink_attempt=edinburgh_granular_v3::telemetry_allocations::with_scope(||r.attempt_id.clone());let sink_key=edinburgh_granular_v3::telemetry_allocations::with_scope(||format!("{}/pre-collection.json",r.artifact_prefix));let sink_path=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("pre-collection.json"));let spill_dir=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("spill"));let auxiliary_dir=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("auxiliary"));
-   let snapshot_sink:edinburgh_granular_v3::auxiliary::SnapshotSink=Box::new(move |snapshot|{let (attempt,key)=edinburgh_granular_v3::telemetry_allocations::with_scope(||(sink_attempt.clone(),sink_key.clone()));let path=sink_path.clone();Box::pin(async move{write_telemetry_json(&path,&snapshot)?;upload_telemetry_artifact(&path,key,&attempt)})});
+   let snapshot_sink=auxiliary_snapshot_sink(sink_attempt,sink_key,sink_path);
    let mut result=edinburgh_granular_v3::auxiliary::run(cell,&work,&spill_dir,&auxiliary_dir,&r.inputs,&context,Some(&reference),Some(&snapshot_sink)).await?;
    if is_output {
     let client=self.client.clone();let bucket=r.artifact_bucket.clone();let upload_context=context.clone();
@@ -1226,6 +1250,21 @@ fn main() -> Result<()> {
 
 #[cfg(test)]
 mod platform_capture_tests {
+    #[test]
+    fn auxiliary_snapshot_sink_defers_io_until_future_poll() {
+        let path = std::env::temp_dir()
+            .join(format!("snapshot-sink-{}.json", uuid::Uuid::new_v4()));
+        let sink = super::auxiliary_snapshot_sink(
+            "test-attempt".to_owned(),
+            "test-prefix/pre-collection.json".to_owned(),
+            path.clone(),
+        );
+        let future = sink(serde_json::json!({"test": true}));
+        assert!(!path.exists());
+        drop(future);
+        assert!(!path.exists());
+    }
+
     #[test]
     fn worker_heap_formatter_labels_process_lifetime_and_finite_boundary() {
         let value = super::worker_heap_observation(telemetry_fixed_heap::HeapSnapshot {
