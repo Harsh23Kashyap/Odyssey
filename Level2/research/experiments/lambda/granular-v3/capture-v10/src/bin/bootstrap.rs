@@ -352,6 +352,18 @@ fn upload_telemetry_artifact(path: &Path, key: String, attempt_id: &str) -> Resu
     Ok(serde_json::from_str(&encoded).context("extension returned invalid artifact reference")?)
 }
 
+// Consume the terminal summary and last handler context before further artifact
+// finalization. Their arena ownership must not survive beside the JSON tree.
+fn trace_index_value(
+    summary: granular_trace::TraceSummary,
+    context: granular_trace::TraceContext,
+) -> serde_json::Result<(Value, bool)> {
+    let complete = summary.complete;
+    let value = serde_json::to_value(summary)?;
+    drop(context);
+    Ok((value, complete))
+}
+
 fn write_telemetry_json(path: &Path, value: &Value) -> Result<(u64, u64)> {
     let started = Instant::now();
     if let Some(parent) = path.parent() {
@@ -679,7 +691,7 @@ impl Worker {
   if let Some(cell)=&r.auxiliary_cell_id{
    failure_stage="auxiliary_execution";
    let sink_attempt=r.attempt_id.clone();let sink_key=format!("{}/pre-collection.json",r.artifact_prefix);let sink_path=work.join("pre-collection.json");
-   let snapshot_sink:edinburgh_granular_v3::auxiliary::SnapshotSink=Box::new(move |snapshot|{let attempt=sink_attempt.clone();let key=sink_key.clone();let path=sink_path.clone();Box::pin(async move{let snapshot=serde_json::to_value(snapshot)?;write_telemetry_json(&path,&snapshot)?;upload_telemetry_artifact(&path,key,&attempt)})});
+   let snapshot_sink:edinburgh_granular_v3::auxiliary::SnapshotSink=Box::new(move |snapshot|{let attempt=sink_attempt.clone();let key=sink_key.clone();let path=sink_path.clone();Box::pin(async move{write_telemetry_json(&path,&snapshot)?;upload_telemetry_artifact(&path,key,&attempt)})});
    let mut result=edinburgh_granular_v3::auxiliary::run(cell,&work,&work.join("spill"),&work.join("auxiliary"),&r.inputs,&context,Some(&reference),Some(&snapshot_sink)).await?;
    if is_output {
     let client=self.client.clone();let bucket=r.artifact_bucket.clone();let upload_context=context.clone();
@@ -689,7 +701,7 @@ impl Worker {
    return Ok(result)
   }
   failure_stage="query_prepare";let prepared=prepare(r.spec.clone(),&work,&work.join("spill"),&r.inputs).await?;
-  let snapshot_path=work.join("pre-collection.json");let snapshot_value=serde_json::to_value(&prepared.snapshot)?;let (_snapshot_bytes,serialization_ns)=write_telemetry_json(&snapshot_path,&snapshot_value)?;let t=Instant::now();let receipt=upload_telemetry_artifact(&snapshot_path,format!("{}/pre-collection.json",r.artifact_prefix),&r.attempt_id)?;stages.insert("pre_execution_serialize_ns".into(),json!(serialization_ns));stages.insert("pre_execution_persist_ns".into(),json!(elapsed(t)));
+  let snapshot_path=work.join("pre-collection.json");let (_snapshot_bytes,serialization_ns)=write_telemetry_json(&snapshot_path,&prepared.snapshot)?;let t=Instant::now();let receipt=upload_telemetry_artifact(&snapshot_path,format!("{}/pre-collection.json",r.artifact_prefix),&r.attempt_id)?;stages.insert("pre_execution_serialize_ns".into(),json!(serialization_ns));stages.insert("pre_execution_persist_ns".into(),json!(elapsed(t)));
   failure_stage="query_collect";let mut result=execute(prepared,Some(&reference),&context).await;result["pre_collection_artifact"]=receipt;Ok(result)
  }).await;
         let mut observation = match operation {
@@ -775,8 +787,9 @@ impl Worker {
         observation["application_completion_status"] = json!("AWAITING_OUTER_FUTURE_RETURN");
         observation["legacy_v2_checkpoint_ns"] = json!(compatibility);
         observation["trace_seal_ns"] = json!(trace_seal);
-        observation["trace_complete"] = json!(summary.complete);
-        observation["trace_index"] = serde_json::to_value(&summary)?;
+        let (trace_index, trace_complete) = trace_index_value(summary, context)?;
+        observation["trace_complete"] = json!(trace_complete);
+        observation["trace_index"] = trace_index;
         observation["resources"] = sampling;
         observation["worker_setup_substeps"] = serde_json::to_value(&setup_substeps)?;
         observation["sampler_stop_ns"] = json!(sampler_stop_ns);
@@ -894,7 +907,7 @@ impl Worker {
         observation["artifacts"] = json!(artifacts);
         observation["artifact_export_costs"] = json!(artifact_export_costs);
         observation["archive_complete"] =
-            json!(summary.complete && upload_journal_complete && collector_s3_complete);
+            json!(trace_complete && upload_journal_complete && collector_s3_complete);
         let encode = Instant::now();
         let observation_path = work.join("observation.json");
         let observation_file = File::create(&observation_path)?;
@@ -1070,6 +1083,29 @@ fn main() -> Result<()> {
 
 #[cfg(test)]
 mod platform_capture_tests {
+    #[test]
+    fn terminal_trace_conversion_releases_recorder_reservation_before_finalization() {
+        let pool = granular_trace::TelemetryMemoryPool::approved_v1().unwrap();
+        let path = std::env::temp_dir().join(format!("trace-release-{}", uuid::Uuid::new_v4()));
+        let config = granular_trace::TraceConfig {
+            invocation_id: "release-test".into(), memory_budget_bytes: 1 << 20,
+            telemetry_pool: Some(pool.clone()), chunk_bytes: 2048,
+            control_reserve_bytes: 32 << 10, sink_reserve_bytes: 2048,
+            spool_cap_bytes: 1 << 20, total_cap_bytes: 1 << 20,
+            ..Default::default()
+        };
+        let recorder = granular_trace::Recorder::start(config, &path).unwrap();
+        let context = recorder.context();
+        context.metadata_ref("borrowed", &serde_json::json!({"rows": 7}));
+        let summary = recorder.finish().unwrap();
+        assert!(pool.snapshot().reserved_bytes > 0);
+        let (value, complete) = super::trace_index_value(summary, context).unwrap();
+        assert_eq!(value["complete"], complete);
+        assert_eq!(value["metadata"]["borrowed"]["rows"], 7);
+        assert_eq!(pool.snapshot().reserved_bytes, 0);
+        std::fs::remove_dir_all(path).unwrap();
+    }
+
     use super::*;
 
     #[test]

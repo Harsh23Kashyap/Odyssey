@@ -197,6 +197,132 @@ fn borrowed_metadata_serializes_as_legacy_json_object_and_round_trips() {
 }
 
 #[test]
+fn repeated_borrowed_metadata_uses_the_serialized_bytes_fast_path() {
+    use serde::ser::SerializeStruct;
+    use std::sync::atomic::AtomicUsize;
+
+    struct Counted<'a> {
+        calls: &'a AtomicUsize,
+        value: u64,
+    }
+    impl Serialize for Counted<'_> {
+        fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+            self.calls.fetch_add(1, Ordering::Relaxed);
+            let mut state = serializer.serialize_struct("Counted", 1)?;
+            state.serialize_field("value", &self.value)?;
+            state.end()
+        }
+    }
+
+    let path = directory("metadata-byte-fast-path");
+    let recorder = Recorder::start(config(), &path).unwrap();
+    let context = recorder.context();
+    let calls = AtomicUsize::new(0);
+    let value = Counted {
+        calls: &calls,
+        value: 7,
+    };
+
+    context.metadata_ref("same", &value);
+    assert_eq!(calls.load(Ordering::Relaxed), 2); // Count, then retain.
+    let retained_bytes = context.shared.metadata_bytes.load(Ordering::Relaxed);
+    context.metadata_ref("same", &value);
+    assert_eq!(calls.load(Ordering::Relaxed), 4); // Count, then byte compare.
+    assert_eq!(
+        context.shared.metadata_bytes.load(Ordering::Relaxed),
+        retained_bytes
+    );
+
+    let summary = recorder.finish().unwrap();
+    assert_eq!(summary.metadata.len(), 1);
+    std::fs::remove_dir_all(path).unwrap();
+}
+
+#[test]
+fn borrowed_metadata_fallback_preserves_object_order_and_number_equality() {
+    #[derive(Serialize)]
+    struct Forward {
+        first: u64,
+        second: u64,
+    }
+    #[derive(Serialize)]
+    struct Reverse {
+        second: u64,
+        first: u64,
+    }
+
+    let path = directory("metadata-semantic-fallback");
+    let recorder = Recorder::start(config(), &path).unwrap();
+    let context = recorder.context();
+    context.metadata_ref(
+        "ordered",
+        &Forward {
+            first: 1,
+            second: 2,
+        },
+    );
+    let retained_bytes = context.shared.metadata_bytes.load(Ordering::Relaxed);
+    context.metadata_ref(
+        "ordered",
+        &Reverse {
+            second: 2,
+            first: 1,
+        },
+    );
+    assert_eq!(
+        context.shared.metadata_bytes.load(Ordering::Relaxed),
+        retained_bytes,
+        "reordered object fields must remain semantically equal"
+    );
+
+    let integer = serde_json::to_value(1_u64).unwrap();
+    let float = serde_json::to_value(1.0_f64).unwrap();
+    let equal_under_serde_json = integer == float;
+    context.metadata_ref("numeric", &1_u64);
+    context.metadata_ref("numeric", &1.0_f64);
+
+    let summary = recorder.finish().unwrap();
+    let wire = serde_json::to_value(summary).unwrap();
+    assert_eq!(wire["metadata"]["ordered"]["first"], 1);
+    assert_eq!(wire["metadata"]["ordered"]["second"], 2);
+    assert_eq!(
+        wire["metadata"]["numeric"],
+        if equal_under_serde_json {
+            integer
+        } else {
+            float
+        },
+        "numeric equality must follow serde_json::Value semantics"
+    );
+    std::fs::remove_dir_all(path).unwrap();
+}
+
+#[test]
+fn arena_metadata_registry_reports_capacity_and_keeps_lexical_wire_order() {
+    let path = directory("metadata-arena-registry");
+    let cfg = config();
+    let min_entry_cost = std::mem::size_of::<MetadataKey>() + METADATA_ENTRY_CONTROL_OVERHEAD + 1;
+    let expected_capacity = MAX_METADATA_ENTRIES.min(cfg.control_reserve_bytes / min_entry_cost);
+    assert!(std::mem::size_of::<Option<(MetadataKey, MetadataValue)>>() <= min_entry_cost);
+    let old_admissible_max =
+        MAX_METADATA_ENTRIES.min((cfg.control_reserve_bytes / 3) / min_entry_cost);
+    assert!(expected_capacity >= old_admissible_max);
+    let recorder = Recorder::start(cfg, &path).unwrap();
+    let context = recorder.context();
+    context.metadata_ref("z-last", &1_u64);
+    context.metadata_ref("a-first", &2_u64);
+    let summary = recorder.finish().unwrap();
+    assert_eq!(
+        summary.bounded_metadata_registry_capacity,
+        expected_capacity
+    );
+    assert!(summary.bounded_metadata_registry_capacity <= MAX_METADATA_ENTRIES);
+    let wire = serde_json::to_string(&summary).unwrap();
+    assert!(wire.find("a-first").unwrap() < wire.find("z-last").unwrap());
+    std::fs::remove_dir_all(path).unwrap();
+}
+
+#[test]
 fn borrowed_and_legacy_metadata_keep_semantic_dedup_and_overwrite() {
     #[derive(Serialize)]
     struct Payload {

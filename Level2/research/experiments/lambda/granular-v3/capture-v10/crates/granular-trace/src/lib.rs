@@ -330,6 +330,130 @@ impl<T: Copy> ArenaArray<T> {
     }
 }
 
+/// Fixed-capacity metadata slots whose keys and values are stored in-place in
+/// the recorder arena. The public summary is materialized into its historical
+/// ordered map only when recording finishes.
+struct ArenaMetadataRegistry {
+    _storage: ArenaBlock,
+    ptr: std::ptr::NonNull<Option<(MetadataKey, MetadataValue)>>,
+    capacity: usize,
+    len: usize,
+}
+
+unsafe impl Send for ArenaMetadataRegistry {}
+
+impl ArenaMetadataRegistry {
+    fn new(arena: &Arc<TelemetryArena>, control_reserve_bytes: usize) -> io::Result<Self> {
+        let slot_size = std::mem::size_of::<Option<(MetadataKey, MetadataValue)>>();
+        // Each retained entry is already charged at least this amount by
+        // reserve_control. The arena slots back the key/control portion of
+        // that existing charge, so they must fit within the same reserve.
+        let minimum_entry_cost = std::mem::size_of::<MetadataKey>()
+            .saturating_add(METADATA_ENTRY_CONTROL_OVERHEAD)
+            .saturating_add(1);
+        let capacity = MAX_METADATA_ENTRIES.min(control_reserve_bytes / minimum_entry_cost);
+        if capacity == 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "control reserve cannot hold one metadata registry slot",
+            ));
+        }
+        let bytes = capacity
+            .checked_mul(slot_size)
+            .ok_or_else(|| io::Error::other("metadata registry capacity overflow"))?;
+        let storage = arena
+            .allocate_block(
+                bytes,
+                std::mem::align_of::<Option<(MetadataKey, MetadataValue)>>(),
+            )
+            .map_err(|_| {
+                io::Error::other("telemetry arena exhausted allocating metadata registry")
+            })?;
+        let ptr: std::ptr::NonNull<Option<(MetadataKey, MetadataValue)>> =
+            std::ptr::NonNull::new(storage.as_mut_ptr().cast())
+                .ok_or_else(|| io::Error::other("null metadata registry storage"))?;
+        for index in 0..capacity {
+            // SAFETY: the arena block is aligned and sized for every slot.
+            unsafe { ptr.as_ptr().add(index).write(None) };
+        }
+        Ok(Self {
+            _storage: storage,
+            ptr,
+            capacity,
+            len: 0,
+        })
+    }
+
+    fn slots(&self) -> &[Option<(MetadataKey, MetadataValue)>] {
+        // SAFETY: all slots are initialized at construction and registry
+        // access is serialized by Shared::metadata's mutex.
+        unsafe { std::slice::from_raw_parts(self.ptr.as_ptr(), self.capacity) }
+    }
+
+    fn slots_mut(&mut self) -> &mut [Option<(MetadataKey, MetadataValue)>] {
+        // SAFETY: all slots are initialized and the caller has exclusive
+        // access through Shared::metadata's mutex.
+        unsafe { std::slice::from_raw_parts_mut(self.ptr.as_ptr(), self.capacity) }
+    }
+
+    fn len(&self) -> usize {
+        self.len
+    }
+
+    fn capacity(&self) -> usize {
+        self.capacity
+    }
+
+    fn get(&self, key: &MetadataKey) -> Option<&MetadataValue> {
+        self.slots()
+            .iter()
+            .flatten()
+            .find_map(|(candidate, value)| (candidate == key).then_some(value))
+    }
+
+    fn contains_key(&self, key: &MetadataKey) -> bool {
+        self.get(key).is_some()
+    }
+
+    fn insert(&mut self, key: MetadataKey, value: MetadataValue) -> bool {
+        if let Some(slot) = self
+            .slots_mut()
+            .iter_mut()
+            .find(|slot| slot.as_ref().is_some_and(|(existing, _)| existing == &key))
+        {
+            *slot = Some((key, value));
+            return true;
+        }
+        if let Some(slot) = self.slots_mut().iter_mut().find(|slot| slot.is_none()) {
+            *slot = Some((key, value));
+            self.len += 1;
+            return true;
+        }
+        false
+    }
+
+    fn into_ordered_map(&mut self) -> BTreeMap<MetadataKey, MetadataValue> {
+        let mut entries = BTreeMap::new();
+        for slot in self.slots_mut() {
+            if let Some((key, value)) = slot.take() {
+                entries.insert(key, value);
+            }
+        }
+        self.len = 0;
+        entries
+    }
+}
+
+impl Drop for ArenaMetadataRegistry {
+    fn drop(&mut self) {
+        for slot in self.slots_mut() {
+            // Entries are normally moved into the terminal map. If recording
+            // fails earlier, drop retained owned Values and Arc handles here.
+            *slot = None;
+        }
+    }
+}
+
 #[derive(Clone, Copy)]
 struct FailureReason {
     len: u16,
@@ -1135,6 +1259,9 @@ pub struct TraceSummary {
     pub queue_capacity: usize,
     #[serde(default)]
     pub bounded_chunk_index_capacity: usize,
+    /// Fixed arena-backed slots available to live metadata retention.
+    #[serde(default)]
+    pub bounded_metadata_registry_capacity: usize,
     /// Reservation high-water includes concurrent in-flight sends; not exact channel occupancy.
     /// It may exceed queue_capacity, while the channel itself remains bounded to that capacity.
     pub queue_high_water_events: usize,
@@ -1180,7 +1307,7 @@ struct Shared {
     wait_ns: AtomicU64,
     max_wait_ns: AtomicU64,
     reasons: Mutex<FailureReasonTable>,
-    metadata: Mutex<BTreeMap<MetadataKey, MetadataValue>>,
+    metadata: Mutex<ArenaMetadataRegistry>,
     metadata_bytes: AtomicUsize,
     queue_capacity: usize,
     max_chunks: usize,
@@ -1352,7 +1479,7 @@ impl TraceContext {
             {
                 return;
             }
-            if !map.contains_key(&key) && map.len() >= MAX_METADATA_ENTRIES {
+            if !map.contains_key(&key) && map.len() >= map.capacity() {
                 self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
                 return;
             }
@@ -1361,7 +1488,9 @@ impl TraceContext {
             return;
         }
         if let Ok(mut m) = self.shared.metadata.lock() {
-            m.insert(key, MetadataValue::Owned(value));
+            if !m.insert(key, MetadataValue::Owned(value)) {
+                self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
+            }
         } else {
             self.shared.fail("METADATA_LOCK_POISONED");
         }
@@ -1372,8 +1501,9 @@ impl TraceContext {
     /// buffer; a counting pass establishes the exact payload size, then a
     /// second pass writes JSON directly into this recorder's arena.
     ///
-    /// On a duplicate key, a temporary JSON Value is used only to preserve the
-    /// legacy semantic equality check. Unique-key calls avoid that allocation.
+    /// Exact serialized duplicates use a bounded, allocation-free byte compare.
+    /// If serialization differs, the legacy semantic fallback parses JSON Values
+    /// so object key ordering and serde_json numeric equality remain unchanged.
     /// The final TraceSummary retains the arena bytes and serializes them as
     /// raw JSON, preserving the historical object-shaped wire schema.
     pub fn metadata_ref<K, T>(&self, key: K, value: &T)
@@ -1440,7 +1570,7 @@ impl TraceContext {
                     return;
                 }
             };
-            if !map.contains_key(&key) && map.len() >= MAX_METADATA_ENTRIES {
+            if !map.contains_key(&key) && map.len() >= map.capacity() {
                 self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
                 return;
             }
@@ -1472,11 +1602,13 @@ impl TraceContext {
                     if previous.equals_json_bytes(block.as_slice()) {
                         return;
                     }
-                } else if map.len() >= MAX_METADATA_ENTRIES {
+                } else if map.len() >= map.capacity() {
                     self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
                     return;
                 }
-                map.insert(key, MetadataValue::Arena(Arc::new(block)));
+                if !map.insert(key, MetadataValue::Arena(Arc::new(block))) {
+                    self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
+                }
             }
             Err(_) => self.shared.fail("METADATA_LOCK_POISONED"),
         }
@@ -1951,6 +2083,7 @@ impl Recorder {
         let queue = Arc::new(EventQueue::new(&arena, capacity)?);
         let reasons = FailureReasonTable::new(&arena)?;
         let nodes = NodeRegistry::with_capacity(&arena, node_capacity)?;
+        let metadata = ArenaMetadataRegistry::new(&arena, config.control_reserve_bytes)?;
         let shared = Arc::new(Shared {
             config: config.clone(),
             start: Instant::now(),
@@ -1976,7 +2109,7 @@ impl Recorder {
             wait_ns: AtomicU64::new(0),
             max_wait_ns: AtomicU64::new(0),
             reasons: Mutex::new(reasons),
-            metadata: Mutex::new(BTreeMap::new()),
+            metadata: Mutex::new(metadata),
             metadata_bytes: AtomicUsize::new(0),
             queue_capacity: capacity,
             max_chunks,
@@ -2528,6 +2661,7 @@ fn write_loop(
         .try_reserve_exact(control_index.len())
         .map_err(io::Error::other)?;
     control_chunks.extend_from_slice(control_index.as_slice());
+    let metadata_registry_capacity = shared.metadata.lock().unwrap().capacity();
     let summary = TraceSummary {
         schema_version: 3,
         invocation_id: shared.config.invocation_id.clone(),
@@ -2550,6 +2684,7 @@ fn write_loop(
         configured_producer_wait_ms: Some(shared.config.producer_wait_ms),
         queue_capacity: shared.queue_capacity,
         bounded_chunk_index_capacity: shared.max_chunks,
+        bounded_metadata_registry_capacity: metadata_registry_capacity,
         queue_high_water_events: shared.queue_high.load(Ordering::Relaxed),
         queue_high_water_includes_inflight_reservations: Some(true),
         local_spool_high_water_bytes: shared.spool_high.load(Ordering::Relaxed),
@@ -2571,10 +2706,10 @@ fn write_loop(
         },
         chunks,
         boundaries: boundaries.to_map(),
-        // Move the bounded metadata index into the terminal summary; cloning here
-        // would temporarily duplicate every retained key and JSON value.
+        // Materialize the historical lexical map at finish; live registry
+        // controls and keys remain in the arena during recording.
         metadata: MetadataMap {
-            entries: std::mem::take(&mut *shared.metadata.lock().unwrap()),
+            entries: shared.metadata.lock().unwrap().into_ordered_map(),
         },
     };
     let mut out = std::fs::OpenOptions::new()

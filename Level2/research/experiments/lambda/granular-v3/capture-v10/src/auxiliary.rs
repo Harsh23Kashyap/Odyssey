@@ -789,6 +789,13 @@ async fn run_output(
     }
 }
 
+#[derive(serde::Serialize)]
+struct ParquetOutputMetadata<'a> {
+    id: u64,
+    location: &'a str,
+    role: &'static str,
+}
+
 async fn run_output_inner(
     cell: &Value,
     plan: &Arc<dyn ExecutionPlan>,
@@ -899,13 +906,15 @@ async fn run_output_inner(
                     .collect::<std::result::Result<_, _>>()?)
             } else {
                 let context = granular_trace::current().map(|context| {
-                    let location = path.to_string_lossy().into_owned();
+                    let location = path.to_string_lossy();
                     let id = granular_trace::boundary_id(&location);
-                    context.metadata(
-                        format!("parquet/file/{id}"),
-                        json!({
-                            "id":id,"location":location,"role":"output_roundtrip_validation"
-                        }),
+                    context.metadata_ref(
+                        format_args!("parquet/file/{id}"),
+                        &ParquetOutputMetadata {
+                            id,
+                            location: location.as_ref(),
+                            role: "output_roundtrip_validation",
+                        },
                     );
                     let mut ids = context.ids();
                     ids.file = Some(id);

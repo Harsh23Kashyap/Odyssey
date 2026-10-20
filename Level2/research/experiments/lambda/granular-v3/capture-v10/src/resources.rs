@@ -5,7 +5,7 @@ use serde::{Serialize, Serializer, ser::SerializeMap};
 use serde_json::{Value, json};
 #[cfg(unix)]
 use std::os::{
-    fd::{FromRawFd, IntoRawFd},
+    fd::{AsRawFd, FromRawFd},
     unix::ffi::OsStrExt,
 };
 use std::{
@@ -223,6 +223,10 @@ struct WorkspaceUsage {
     errors: usize,
     availability: &'static str,
 }
+/// Stream the same workspace record used by the sampler for offline qualification.
+pub fn write_workspace_snapshot(root: &Path, output: impl Write) -> serde_json::Result<()> {
+    serde_json::to_writer(output, &workspace_usage(root))
+}
 fn workspace_usage(root: &Path) -> WorkspaceUsage {
     let mut totals = RoleBytes::default();
     // Keep only bounded directory handles. openat/fstatat operate relative to
@@ -233,15 +237,20 @@ fn workspace_usage(root: &Path) -> WorkspaceUsage {
     let mut pending_len = 0;
     #[cfg(unix)]
     let root_fd = {
-        let path = std::ffi::CString::new(root.as_os_str().as_bytes());
-        path.ok()
-            .map(|path| unsafe {
+        let bytes = root.as_os_str().as_bytes();
+        let mut path = [0u8; 4097];
+        if bytes.len() > 4096 || bytes.contains(&0) {
+            -1
+        } else {
+            path[..bytes.len()].copy_from_slice(bytes);
+            // The fixed buffer already supplies the terminating NUL.
+            unsafe {
                 libc::open(
-                    path.as_ptr(),
+                    path.as_ptr().cast(),
                     libc::O_RDONLY | libc::O_DIRECTORY | libc::O_CLOEXEC,
                 )
-            })
-            .unwrap_or(-1)
+            }
+        }
     };
     #[cfg(unix)]
     if root_fd >= 0 {
@@ -272,29 +281,23 @@ fn workspace_usage(root: &Path) -> WorkspaceUsage {
         directories += 1;
         #[cfg(unix)]
         {
-            let fd = directory.file.into_raw_fd();
-            // SAFETY: fd is owned and fdopendir takes ownership on success.
-            let stream = unsafe { libc::fdopendir(fd) };
-            if stream.is_null() {
-                unsafe {
-                    libc::close(fd);
+            let mut entries = match DirectoryEntries::new(directory.file) {
+                Ok(entries) => entries,
+                Err(_) => {
+                    errors += 1;
+                    continue;
                 }
-                errors += 1;
-                continue;
-            }
-            let _stream = DirectoryStream(stream);
+            };
+            let fd = entries.fd();
             loop {
-                set_errno(0);
-                // SAFETY: stream remains valid until DirectoryStream drops.
-                let entry = unsafe { libc::readdir(stream) };
-                if entry.is_null() {
-                    if get_errno() != 0 {
+                let name = match entries.next_name() {
+                    Ok(Some(name)) => name,
+                    Ok(None) => break,
+                    Err(_) => {
                         errors += 1;
+                        break;
                     }
-                    break;
-                }
-                // SAFETY: d_name is NUL-terminated by readdir and valid until next call.
-                let name = unsafe { std::ffi::CStr::from_ptr((*entry).d_name.as_ptr()) };
+                };
                 let bytes = name.to_bytes();
                 if bytes == b"." || bytes == b".." {
                     continue;
@@ -405,10 +408,121 @@ struct PendingDirectory {
     root_role: Option<usize>,
     root_component_seen: bool,
 }
-#[cfg(unix)]
-struct DirectoryStream(*mut libc::DIR);
-#[cfg(unix)]
-impl Drop for DirectoryStream {
+// Linux uses getdents64 into fixed storage rather than libc DIR's native heap buffer.
+#[cfg(target_os = "linux")]
+struct DirectoryEntries {
+    file: std::fs::File,
+    bytes: [u8; 8192],
+    length: usize,
+    position: usize,
+}
+#[cfg(target_os = "linux")]
+impl DirectoryEntries {
+    fn new(file: std::fs::File) -> std::io::Result<Self> {
+        Ok(Self {
+            file,
+            bytes: [0; 8192],
+            length: 0,
+            position: 0,
+        })
+    }
+    fn fd(&self) -> libc::c_int {
+        self.file.as_raw_fd()
+    }
+    fn next_name(&mut self) -> std::io::Result<Option<&std::ffi::CStr>> {
+        loop {
+            if self.position == self.length {
+                let count = unsafe {
+                    libc::syscall(
+                        libc::SYS_getdents64,
+                        self.fd(),
+                        self.bytes.as_mut_ptr(),
+                        self.bytes.len(),
+                    )
+                };
+                if count < 0 {
+                    let error = std::io::Error::last_os_error();
+                    if error.kind() == std::io::ErrorKind::Interrupted {
+                        continue;
+                    }
+                    return Err(error);
+                }
+                if count == 0 {
+                    return Ok(None);
+                }
+                if count as usize > self.bytes.len() {
+                    return Err(std::io::ErrorKind::InvalidData.into());
+                }
+                self.length = count as usize;
+                self.position = 0;
+            }
+            let start = self.position;
+            let length = linux_directory_record(&self.bytes[start..self.length])?.0;
+            self.position += length;
+            // readdir omits deleted directory slots; retain that behavior.
+            if self.bytes[start..start + 8] == [0; 8] {
+                continue;
+            }
+            // Borrow the validated name only after all loop-continuation paths.
+            return Ok(Some(
+                linux_directory_record(&self.bytes[start..start + length])?.1,
+            ));
+        }
+    }
+}
+// linux_dirent64 has fixed inode/off/reclen/type fields before its NUL-terminated name.
+#[cfg(any(target_os = "linux", test))]
+fn linux_directory_record(bytes: &[u8]) -> std::io::Result<(usize, &std::ffi::CStr)> {
+    if bytes.len() < 20 {
+        return Err(std::io::ErrorKind::InvalidData.into());
+    }
+    let length = u16::from_ne_bytes([bytes[16], bytes[17]]) as usize;
+    if length < 20 || length > bytes.len() {
+        return Err(std::io::ErrorKind::InvalidData.into());
+    }
+    let name = std::ffi::CStr::from_bytes_until_nul(&bytes[19..length])
+        .map_err(|_| std::io::Error::from(std::io::ErrorKind::InvalidData))?;
+    Ok((length, name))
+}
+#[cfg(target_os = "macos")]
+struct DirectoryEntries(*mut libc::DIR);
+#[cfg(target_os = "macos")]
+impl DirectoryEntries {
+    fn new(file: std::fs::File) -> std::io::Result<Self> {
+        use std::os::fd::IntoRawFd;
+        let fd = file.into_raw_fd();
+        let stream = unsafe { libc::fdopendir(fd) };
+        if stream.is_null() {
+            let error = std::io::Error::last_os_error();
+            unsafe {
+                libc::close(fd);
+            }
+            Err(error)
+        } else {
+            Ok(Self(stream))
+        }
+    }
+    fn fd(&self) -> libc::c_int {
+        unsafe { libc::dirfd(self.0) }
+    }
+    fn next_name(&mut self) -> std::io::Result<Option<&std::ffi::CStr>> {
+        set_errno(0);
+        let entry = unsafe { libc::readdir(self.0) };
+        if entry.is_null() {
+            if get_errno() != 0 {
+                Err(std::io::Error::last_os_error())
+            } else {
+                Ok(None)
+            }
+        } else {
+            Ok(Some(unsafe {
+                std::ffi::CStr::from_ptr((*entry).d_name.as_ptr())
+            }))
+        }
+    }
+}
+#[cfg(target_os = "macos")]
+impl Drop for DirectoryEntries {
     fn drop(&mut self) {
         unsafe {
             libc::closedir(self.0);
@@ -423,16 +537,6 @@ fn role_for_name(name: &[u8]) -> Option<usize> {
         b"auxiliary" => Some(2),
         _ => None,
     }
-}
-#[cfg(target_os = "linux")]
-fn set_errno(value: i32) {
-    unsafe {
-        *libc::__errno_location() = value;
-    }
-}
-#[cfg(target_os = "linux")]
-fn get_errno() -> i32 {
-    unsafe { *libc::__errno_location() }
 }
 #[cfg(target_os = "macos")]
 fn set_errno(value: i32) {
@@ -636,6 +740,24 @@ mod tests {
         }
         assert_eq!(workspace_usage(&root).availability, "PARTIAL");
         std::fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn linux_directory_records_are_bounded_and_preserve_non_utf8_names() {
+        let mut bytes = [0u8; 32];
+        bytes[0] = 1;
+        bytes[16..18].copy_from_slice(&32u16.to_ne_bytes());
+        bytes[19..23].copy_from_slice(&[b'x', 255, b'y', 0]);
+        let (length, name) = linux_directory_record(&bytes).unwrap();
+        assert_eq!(length, 32);
+        assert_eq!(name.to_bytes(), &[b'x', 255, b'y']);
+        assert!(linux_directory_record(&bytes[..19]).is_err());
+        bytes[16..18].copy_from_slice(&40u16.to_ne_bytes());
+        assert!(linux_directory_record(&bytes).is_err());
+        bytes[16..18].copy_from_slice(&19u16.to_ne_bytes());
+        assert!(linux_directory_record(&bytes).is_err());
+        bytes[16..18].copy_from_slice(&32u16.to_ne_bytes());
+        bytes[19..].fill(b'x');
+        assert!(linux_directory_record(&bytes).is_err());
     }
     #[test]
     fn workspace_walk_preserves_role_precedence_and_exact_file_bytes() {

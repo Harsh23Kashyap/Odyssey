@@ -1,22 +1,23 @@
-use crate::{elapsed, InputFile};
+use crate::{InputFile, elapsed};
 use anyhow::{Context, Result};
 use aws_sdk_s3::{
+    Client,
     config::{
+        ConfigBag, Intercept, RuntimeComponents,
         interceptors::{
             BeforeDeserializationInterceptorContextRef, BeforeTransmitInterceptorContextRef,
             FinalizerInterceptorContextRef,
         },
-        ConfigBag, Intercept, RuntimeComponents,
     },
-    Client,
 };
 use granular_trace::{Ids, Outcome, TraceContext};
-use serde_json::{json, Value};
+use serde::Serialize;
+use serde_json::{Value, json};
 use std::{
     path::Path,
     sync::{
-        atomic::{AtomicUsize, Ordering},
         Arc, Mutex,
+        atomic::{AtomicUsize, Ordering},
     },
     time::Instant,
 };
@@ -26,78 +27,203 @@ type BoxError = Box<dyn std::error::Error + Send + Sync>;
 /// tokens and the original Authorization header are never copied into output.
 /// This function is also used by the nonrecursive collector request observer.
 pub fn safe_request_metadata(uri: &str, authorization: Option<&str>) -> Value {
+    serde_json::to_value(safe_request_metadata_view(uri, authorization))
+        .expect("safe request metadata serializes")
+}
+
+#[derive(Serialize)]
+struct EndpointMetadata<'a> {
+    status: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    scheme: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    authority: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    path: Option<&'a str>,
+}
+#[derive(Serialize)]
+struct SigningMetadata<'a> {
+    status: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    algorithm: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    date: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    region: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    service: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    scope: Option<Scope<'a>>,
+}
+struct Scope<'a>(&'a str, &'a str, &'a str);
+impl Serialize for Scope<'_> {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut bytes = [0u8; 150];
+        let mut len = 0;
+        for part in [self.0, self.1, self.2, "aws4_request"] {
+            if len != 0 {
+                bytes[len] = b'/';
+                len += 1;
+            }
+            bytes[len..len + part.len()].copy_from_slice(part.as_bytes());
+            len += part.len();
+        }
+        serializer.serialize_str(std::str::from_utf8(&bytes[..len]).expect("ASCII scope"))
+    }
+}
+#[derive(Serialize)]
+struct SafeRequestMetadata<'a> {
+    schema_version: u8,
+    endpoint: EndpointMetadata<'a>,
+    signing: SigningMetadata<'a>,
+    omitted: &'static str,
+}
+fn safe_request_metadata_view<'a>(
+    uri: &'a str,
+    authorization: Option<&'a str>,
+) -> SafeRequestMetadata<'a> {
     let endpoint = if uri.len() > 8192 || uri.chars().any(char::is_control) {
-        json!({"status":"INVALID_OR_OVERSIZED_URI"})
+        EndpointMetadata {
+            status: "INVALID_OR_OVERSIZED_URI",
+            scheme: None,
+            authority: None,
+            path: None,
+        }
     } else {
         let without_query = uri.split(['?', '#']).next().unwrap_or("");
         match without_query.split_once("://") {
             Some((scheme, rest)) if matches!(scheme, "http" | "https") => {
                 let (authority, path) = rest
-                    .split_once('/')
-                    .map_or((rest, "/".to_owned()), |(authority, path)| {
-                        (authority, format!("/{path}"))
-                    });
+                    .find('/')
+                    .map_or((rest, "/"), |slash| (&rest[..slash], &rest[slash..]));
                 let safe_authority = !authority.is_empty()
                     && authority.len() <= 512
                     && authority
                         .bytes()
                         .all(|c| c.is_ascii_alphanumeric() || b"-.:[]".contains(&c));
                 if safe_authority {
-                    json!({"status":"AVAILABLE","scheme":scheme,"authority":authority,"path":path})
+                    EndpointMetadata {
+                        status: "AVAILABLE",
+                        scheme: Some(scheme),
+                        authority: Some(authority),
+                        path: Some(path),
+                    }
                 } else {
-                    json!({"status":"INVALID_OR_USERINFO_AUTHORITY"})
+                    EndpointMetadata {
+                        status: "INVALID_OR_USERINFO_AUTHORITY",
+                        scheme: None,
+                        authority: None,
+                        path: None,
+                    }
                 }
             }
-            _ => json!({"status":"UNAVAILABLE_ABSOLUTE_HTTP_URI"}),
+            _ => EndpointMetadata {
+                status: "UNAVAILABLE_ABSOLUTE_HTTP_URI",
+                scheme: None,
+                authority: None,
+                path: None,
+            },
         }
     };
-    fn signing(header: Option<&str>) -> Value {
-        let Some(header) = header else {
-            return json!({"status":"NOT_AVAILABLE_AT_HOOK"});
-        };
-        if header.len() > 4096 || header.chars().any(char::is_control) {
-            return json!({"status":"INVALID_OR_OVERSIZED_AUTHORIZATION"});
-        }
-        let Some(fields) = header.strip_prefix("AWS4-HMAC-SHA256 ") else {
-            return json!({"status":"UNSUPPORTED_SIGNING_ALGORITHM"});
-        };
-        let credentials: Vec<&str> = fields
-            .split(',')
-            .filter_map(|part| part.trim().strip_prefix("Credential="))
-            .collect();
-        if credentials.len() != 1 {
-            return json!({"status":"INVALID_CREDENTIAL_SCOPE"});
-        }
-        let parts: Vec<&str> = credentials[0].split('/').collect();
-        let valid_component = |text: &str| {
-            !text.is_empty()
-                && text.len() <= 63
-                && text
-                    .bytes()
-                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'-')
-        };
-        if parts.len() != 5
-            || parts[0].is_empty()
-            || parts[1].len() != 8
-            || !parts[1].bytes().all(|c| c.is_ascii_digit())
-            || !valid_component(parts[2])
-            || !valid_component(parts[3])
-            || parts[4] != "aws4_request"
-        {
-            return json!({"status":"INVALID_CREDENTIAL_SCOPE"});
-        }
-        // parts[0] contains AccessKeyId and is intentionally omitted.
-        json!({"status":"AVAILABLE","algorithm":"AWS4-HMAC-SHA256",
-               "date":parts[1],"region":parts[2],"service":parts[3],
-               "scope":format!("{}/{}/{}/aws4_request",parts[1],parts[2],parts[3])})
+    let signing = signing_metadata(authorization);
+    SafeRequestMetadata {
+        schema_version: 1,
+        endpoint,
+        signing,
+        omitted: "query,fragment,userinfo,AccessKeyId,signature,security_token,raw_authorization",
     }
-    json!({"schema_version":1,"endpoint":endpoint,"signing":signing(authorization),
-           "omitted":"query,fragment,userinfo,AccessKeyId,signature,security_token,raw_authorization"})
+}
+fn signing_metadata(header: Option<&str>) -> SigningMetadata<'_> {
+    let invalid = |status| SigningMetadata {
+        status,
+        algorithm: None,
+        date: None,
+        region: None,
+        service: None,
+        scope: None,
+    };
+    let Some(header) = header else {
+        return invalid("NOT_AVAILABLE_AT_HOOK");
+    };
+    if header.len() > 4096 || header.chars().any(char::is_control) {
+        return invalid("INVALID_OR_OVERSIZED_AUTHORIZATION");
+    }
+    let Some(fields) = header.strip_prefix("AWS4-HMAC-SHA256 ") else {
+        return invalid("UNSUPPORTED_SIGNING_ALGORITHM");
+    };
+    let mut credential = None;
+    for part in fields.split(',') {
+        if let Some(value) = part.trim().strip_prefix("Credential=") {
+            if credential.replace(value).is_some() {
+                return invalid("INVALID_CREDENTIAL_SCOPE");
+            }
+        }
+    }
+    let Some(credential) = credential else {
+        return invalid("INVALID_CREDENTIAL_SCOPE");
+    };
+    let mut parts = credential.split('/');
+    let (Some(access_key), Some(date), Some(region), Some(service), Some(terminator)) = (
+        parts.next(),
+        parts.next(),
+        parts.next(),
+        parts.next(),
+        parts.next(),
+    ) else {
+        return invalid("INVALID_CREDENTIAL_SCOPE");
+    };
+    let valid_component = |text: &str| {
+        !text.is_empty()
+            && text.len() <= 63
+            && text
+                .bytes()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'-')
+    };
+    if parts.next().is_some()
+        || access_key.is_empty()
+        || date.len() != 8
+        || !date.bytes().all(|c| c.is_ascii_digit())
+        || !valid_component(region)
+        || !valid_component(service)
+        || terminator != "aws4_request"
+    {
+        return invalid("INVALID_CREDENTIAL_SCOPE");
+    }
+    SigningMetadata {
+        status: "AVAILABLE",
+        algorithm: Some("AWS4-HMAC-SHA256"),
+        date: Some(date),
+        region: Some(region),
+        service: Some(service),
+        scope: Some(Scope(date, region, service)),
+    }
 }
 
 struct AttemptTrace {
     ctx: TraceContext,
     state: Arc<Mutex<(u64, Option<Instant>)>>,
+}
+#[derive(Serialize)]
+struct SigningAttemptMetadata<'a> {
+    hook: &'static str,
+    attempt: u64,
+    method: &'a str,
+    request: SafeRequestMetadata<'a>,
+    timing_semantics: &'static str,
+}
+#[derive(Serialize)]
+struct AttemptResponseMetadata<'a> {
+    http_status: u16,
+    request_id: Option<&'a str>,
+    extended_request_id: Option<&'a str>,
+}
+#[derive(Serialize)]
+struct OutputObjectMetadata<'a> {
+    bucket: &'a str,
+    key: &'a str,
+    role: &'static str,
+    bytes: usize,
+    sha256: &'a str,
 }
 impl std::fmt::Debug for AttemptTrace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -141,11 +267,19 @@ impl Intercept for AttemptTrace {
         let attempt = self.state.lock().unwrap().0;
         self.ctx
             .event("s3.sdk.after_signing", Outcome::Returned, attempt, 0);
-        self.ctx.metadata(
-            format!("sdk-request-{attempt}-file-{:?}-task-{:?}",self.ctx.ids().file,self.ctx.ids().task),
-            json!({"hook":"after_signing","attempt":attempt,"method":c.request().method(),
-                   "request":safe_request_metadata(c.request().uri(),c.request().headers().get("authorization")),
-                   "timing_semantics":"Hook timestamps bracket SDK signing phase; not isolated cryptographic CPU time."}));
+        self.ctx.metadata_ref(
+            format_args!("sdk-request-{attempt}-file-{:?}-task-{:?}", self.ctx.ids().file, self.ctx.ids().task),
+            &SigningAttemptMetadata {
+                hook: "after_signing",
+                attempt,
+                method: c.request().method(),
+                request: safe_request_metadata_view(
+                    c.request().uri(),
+                    c.request().headers().get("authorization"),
+                ),
+                timing_semantics: "Hook timestamps bracket SDK signing phase; not isolated cryptographic CPU time.",
+            },
+        );
         Ok(())
     }
     fn read_before_transmit(
@@ -189,7 +323,19 @@ impl Intercept for AttemptTrace {
             s.1.map(elapsed).unwrap_or(0),
         );
         if let Some(r) = c.response() {
-            self.ctx.metadata(format!("sdk-attempt-{}-file-{:?}-task-{:?}",s.0,self.ctx.ids().file,self.ctx.ids().task),json!({"http_status":r.status().as_u16(),"request_id":r.headers().get("x-amz-request-id"),"extended_request_id":r.headers().get("x-amz-id-2")}));
+            self.ctx.metadata_ref(
+                format_args!(
+                    "sdk-attempt-{}-file-{:?}-task-{:?}",
+                    s.0,
+                    self.ctx.ids().file,
+                    self.ctx.ids().task
+                ),
+                &AttemptResponseMetadata {
+                    http_status: r.status().as_u16(),
+                    request_id: r.headers().get("x-amz-request-id"),
+                    extended_request_id: r.headers().get("x-amz-id-2"),
+                },
+            );
         }
         Ok(())
     }
@@ -380,7 +526,7 @@ pub async fn download(
                 drop(file);ctx.event("s3.local.close",Outcome::Ok,record["written_bytes"].as_u64().unwrap_or(0),record["chunks"].as_u64().unwrap_or(0));Ok(())
             }.await;
             active.fetch_sub(1,Ordering::SeqCst);record["duration_ns"]=json!(elapsed(start));record["success"]=json!(outcome.is_ok());
-            if let Err(error)=outcome{record["error"]=json!(format!("{error:#}"));ctx.metadata(format!("s3-input-failure-{id}"),record["failure"].clone());}
+            if let Err(error)=outcome{record["error"]=json!(format!("{error:#}"));if let Some(failure)=record.get("failure"){ctx.metadata_ref(format_args!("s3-input-failure-{id}"),failure);}}
             Ok::<Value,anyhow::Error>(record)
         }));
     }
@@ -629,9 +775,15 @@ pub async fn put_workload_output(
         len as u64,
         elapsed(hash_start),
     );
-    ctx.metadata(
-        format!("s3-output-object-{file_id}"),
-        json!({"bucket":bucket,"key":key,"role":"workload_output","bytes":len,"sha256":hash}),
+    ctx.metadata_ref(
+        format_args!("s3-output-object-{file_id}"),
+        &OutputObjectMetadata {
+            bucket,
+            key,
+            role: "workload_output",
+            bytes: len,
+            sha256: &hash,
+        },
     );
     let put_ctx = ctx.child_task();
     let put_state = Arc::new(Mutex::new((0, None)));
@@ -808,7 +960,7 @@ pub async fn put_workload_output(
         len as u64,
         elapsed(total),
     );
-    ctx.metadata(format!("s3-output-result-{file_id}"), record.clone());
+    ctx.metadata_ref(format_args!("s3-output-result-{file_id}"), &record);
     outcome?;
     Ok(record)
 }
@@ -861,7 +1013,7 @@ mod output_upload_tests {
 
     #[tokio::test]
     async fn immutable_reconciliation_rejects_forged_metadata_and_accepts_verified_body() {
-        use aws_sdk_s3::config::{retry::RetryConfig, BehaviorVersion, Credentials, Region};
+        use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region, retry::RetryConfig};
         for file_upload in [false, true] {
             for corrupt in [false, true] {
                 let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -886,11 +1038,13 @@ mod output_upload_tests {
                         let headers = String::from_utf8_lossy(&request[..end]).to_lowercase();
                         assert!(headers.starts_with(["put ", "head ", "get "][step]));
                         if step == 2 {
-                            assert!(headers
-                                .lines()
-                                .next()
-                                .unwrap()
-                                .contains("versionid=immutable-v1"));
+                            assert!(
+                                headers
+                                    .lines()
+                                    .next()
+                                    .unwrap()
+                                    .contains("versionid=immutable-v1")
+                            );
                             assert!(headers.contains("if-match: \"immutable-etag\""));
                         }
                         let len = headers
@@ -914,7 +1068,9 @@ mod output_upload_tests {
                             _ => ("200 OK", if corrupt { "evil" } else { "data" }),
                         };
                         let length = if step == 1 { 4 } else { body.len() };
-                        let response = format!("HTTP/1.1 {status}\r\nContent-Length: {length}\r\nx-amz-meta-sha256: {server_hash}\r\nx-amz-version-id: immutable-v1\r\nETag: \"immutable-etag\"\r\nConnection: close\r\n\r\n{body}");
+                        let response = format!(
+                            "HTTP/1.1 {status}\r\nContent-Length: {length}\r\nx-amz-meta-sha256: {server_hash}\r\nx-amz-version-id: immutable-v1\r\nETag: \"immutable-etag\"\r\nConnection: close\r\n\r\n{body}"
+                        );
                         stream.write_all(response.as_bytes()).await.unwrap();
                         stream.shutdown().await.unwrap();
                     }
@@ -971,7 +1127,7 @@ mod output_upload_tests {
     }
 
     async fn fixture(corrupt: bool) {
-        use aws_sdk_s3::config::{retry::RetryConfig, BehaviorVersion, Credentials, Region};
+        use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region, retry::RetryConfig};
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let address = listener.local_addr().unwrap();
         let expected = b"saved-output-fixture".to_vec();
@@ -1095,10 +1251,12 @@ mod output_upload_tests {
         let summary = recorder.finish().unwrap();
         assert!(summary.complete, "{summary:?}");
         assert!(summary.boundaries.values().any(|x| x == "s3.output.put"));
-        assert!(summary
-            .boundaries
-            .values()
-            .any(|x| x == "s3.output.verify.body.read"));
+        assert!(
+            summary
+                .boundaries
+                .values()
+                .any(|x| x == "s3.output.verify.body.read")
+        );
         std::fs::remove_dir_all(directory).unwrap();
     }
     #[tokio::test]
@@ -1113,7 +1271,79 @@ mod output_upload_tests {
 
 #[cfg(test)]
 mod safe_request_metadata_tests {
-    use super::safe_request_metadata;
+    use super::{safe_request_metadata, safe_request_metadata_view};
+
+    #[test]
+    fn borrowed_view_matches_wrapper_and_preserves_optional_field_shape() {
+        let cases = [
+            (
+                "https://bucket.example/path?secret=QUERY_SECRET#FRAGMENT_SECRET",
+                Some(
+                    "AWS4-HMAC-SHA256 Credential=ACCESS_SECRET/20261019/us-west-1/s3/aws4_request, Signature=SIGNATURE_SECRET",
+                ),
+            ),
+            ("https://bucket.example", None),
+            (
+                "https://user:password@bucket.example/path",
+                Some("Bearer AUTH_SECRET"),
+            ),
+            ("file:///tmp/hidden?secret=QUERY_SECRET", None),
+        ];
+        for (uri, authorization) in cases {
+            let borrowed =
+                serde_json::to_value(safe_request_metadata_view(uri, authorization)).unwrap();
+            let wrapper = safe_request_metadata(uri, authorization);
+            assert_eq!(borrowed, wrapper);
+            let text = borrowed.to_string();
+            for secret in [
+                "ACCESS_SECRET",
+                "SIGNATURE_SECRET",
+                "QUERY_SECRET",
+                "FRAGMENT_SECRET",
+                "AUTH_SECRET",
+                "password",
+            ] {
+                assert!(!text.contains(secret));
+            }
+        }
+        let unavailable = safe_request_metadata("https://bucket.example", None);
+        assert_eq!(unavailable["endpoint"]["path"], "/");
+        assert_eq!(unavailable["signing"]["status"], "NOT_AVAILABLE_AT_HOOK");
+        assert!(unavailable["signing"].get("scope").is_none());
+        assert!(unavailable["signing"].get("algorithm").is_none());
+        let invalid_uri = safe_request_metadata("file:///tmp/x", None);
+        assert_eq!(
+            invalid_uri["endpoint"]["status"],
+            "UNAVAILABLE_ABSOLUTE_HTTP_URI"
+        );
+        assert!(invalid_uri["endpoint"].get("path").is_none());
+    }
+
+    #[test]
+    fn borrowed_scope_accepts_maximum_valid_components_and_rejects_64_bytes() {
+        let region = "r".repeat(63);
+        let service = "s".repeat(63);
+        let valid = format!(
+            "AWS4-HMAC-SHA256 Credential=ACCESS_KEY/20261019/{region}/{service}/aws4_request, Signature=HIDDEN"
+        );
+        let metadata =
+            serde_json::to_value(safe_request_metadata_view("https://host", Some(&valid))).unwrap();
+        let scope = metadata["signing"]["scope"].as_str().unwrap();
+        assert_eq!(scope.len(), 149);
+        assert_eq!(scope, format!("20261019/{region}/{service}/aws4_request"));
+        assert!(!metadata.to_string().contains("ACCESS_KEY"));
+        assert!(!metadata.to_string().contains("HIDDEN"));
+
+        let too_long = "r".repeat(64);
+        let invalid = format!(
+            "AWS4-HMAC-SHA256 Credential=ACCESS_KEY/20261019/{too_long}/s/aws4_request, Signature=HIDDEN"
+        );
+        let metadata =
+            serde_json::to_value(safe_request_metadata_view("https://host", Some(&invalid)))
+                .unwrap();
+        assert_eq!(metadata["signing"]["status"], "INVALID_CREDENTIAL_SCOPE");
+        assert!(metadata["signing"].get("scope").is_none());
+    }
 
     #[test]
     fn retains_endpoint_and_scope_without_secrets() {
@@ -1267,15 +1497,17 @@ mod input_failure_timing_tests {
             pending: false,
             calls: 0,
         };
-        assert!(copy_input_body(
-            &mut reader,
-            &mut out,
-            &ctx,
-            &mut record,
-            std::time::Duration::from_secs(1)
-        )
-        .await
-        .is_err());
+        assert!(
+            copy_input_body(
+                &mut reader,
+                &mut out,
+                &ctx,
+                &mut record,
+                std::time::Duration::from_secs(1)
+            )
+            .await
+            .is_err()
+        );
         assert_eq!(reader.calls, 2);
         assert_eq!(out, b"abc");
         assert_eq!(record["bytes"], 3);
@@ -1290,15 +1522,17 @@ mod input_failure_timing_tests {
             calls: 0,
         };
         let mut timed = json!({"bytes":0,"written_bytes":0});
-        assert!(copy_input_body(
-            &mut stalled,
-            &mut out,
-            &ctx,
-            &mut timed,
-            std::time::Duration::from_millis(1)
-        )
-        .await
-        .is_err());
+        assert!(
+            copy_input_body(
+                &mut stalled,
+                &mut out,
+                &ctx,
+                &mut timed,
+                std::time::Duration::from_millis(1)
+            )
+            .await
+            .is_err()
+        );
         assert_eq!(timed["failure"]["kind"], "TIMEOUT");
         assert!(timed["failure"]["duration_ns"].as_u64().unwrap() > 0);
         assert!(timed["local_write_ns"].is_null());
@@ -1314,15 +1548,17 @@ mod input_failure_timing_tests {
             bytes: vec![],
         };
         let mut record = json!({"bytes":0,"written_bytes":0});
-        assert!(copy_input_body(
-            &mut reader,
-            &mut file,
-            &rec.context(),
-            &mut record,
-            std::time::Duration::from_secs(1)
-        )
-        .await
-        .is_err());
+        assert!(
+            copy_input_body(
+                &mut reader,
+                &mut file,
+                &rec.context(),
+                &mut record,
+                std::time::Duration::from_secs(1)
+            )
+            .await
+            .is_err()
+        );
         assert_eq!(file.calls, 2);
         assert_eq!(file.bytes, b"a");
         assert_eq!(record["bytes"], 3);

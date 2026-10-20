@@ -60,3 +60,7 @@ parquet = { path = "vendor/parquet-56.2.1" }
 lto = "thin"
 codegen-units = 1
 strip = "debuginfo"
+
+[[bin]]
+name = "workspace-sampler-probe"
+path = "src/bin/workspace_sampler_probe.rs"
