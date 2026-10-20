@@ -4,7 +4,9 @@
 
 **Current checkpoint — 2026-10-21 IST.** Estimated project completion is **43%**, using the documented engineering rubric, not a dispatch fraction. R10 has dispatched **zero Lambda attempts**. Strict combined telemetry-memory admission is **NOT MET**. Discovery, current confirmation, reserve capture and new model fitting have not started; reserve outcomes remain unopened.
 
-**Current working source:** the allocation audit corrected `execute()` so query-result data remains on the workload allocator and diagnostic data stays in the fixed heap. The integration test exercises the actual execute path and a real missing-input diagnostic with a scoped global allocator. It also corrected input-verification error construction and startup/destination error conversion. Full verification `ce81a8ac6e88419798aca313187c17a5` passed 454 Python tests and the complete Rust/instrumentation/recorder/ring/heap suites. Root reviewed the correction and full verification passed. Source freeze `b853e786d3fb410294da7a450cb1b5b3` now preserves 24,512 artifacts under SHA `49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66`; build `a9415484aee244419bb16040343e6b86` succeeded (`BUILT_NOT_DEPLOYED`). Its build manifest SHA is `ba417e9e81e03974b049e15f917e3fbf166cbb2f3e4af2623b41367335036c41`; worker SHA is `f715201151082f3744f6c6a8155905e9cbd9f366a393507c074cbce32103525b`, helper SHA is `09d5c286f7fddb13562171bb9d8b6817c88bf828219757751a24097d059e1a5d`. Both worker and helper changed, so earlier binary protocol results are historical component evidence rather than exact-current-binary admission. Subsequent independent review completed and identified further observer/native-counter/Parquet-label allocation paths. Those are now corrected and tested in the current source; the 493625 packages are historical, not the next deployable build.
+**Current source and build:** all final allocation fixes passed canonical verification 430014435e504f4bbac671f75f7e0252: 461 Python tests and the Rust/fixture/recorder/ring/heap suites. Freeze 464550f7aa3848f09600f7f5d9885dc5 preserves 24,514 rows under SHA a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415. Build e38f269d14b84c28b48c5722c81b1486 succeeded as BUILT_NOT_DEPLOYED; manifest SHA 950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422. Its source/build archive passed full S3 GET verification. All 32 input locators (6,932,308,562 bytes) passed full-body SHA-256 checks. Earlier 493625 and efa618 packages remain historical.
+
+**Runtime qualification now:** exact-current v6 probes compiled; this is not admission. Full-bootstrap v5 failed before query startup on a fixture port collision; pressure runs 005/006 failed at fixture import/snapshot paths before helper startup. Their raw archives are retained. Corrected full-bootstrap v6 is running in a fresh no-NIC guest; corrected pressure preparation is being checked. Shared readiness ceiling is 181 (101 historical used, 80 remaining for R10); global ceiling remains 15,584 with 718 historical dispatches. The detailed history below retains superseded limits and failed candidates in their actual sequence.
 
 The latest verification used `RUST_TEST_THREADS=1` to serialize independent test cases; concurrent producer behavior inside its writer test and the approved 100 ms limit remain unchanged. Earlier full verification `e3123795897f4510acb4135e47520098` retained a writer-barrier failure with backpressure timeout. The unchanged focused test passed in `a7cb7db1f60b49e38eb71605cb8d8903`; the failed action was not promoted to a gate.
 
@@ -12,7 +14,7 @@ The latest verification used `RUST_TEST_THREADS=1` to serialize independent test
 
 **Memory boundaries:** worker telemetry fixed heap is 16 MiB, including its 4 MiB producer arena. Helper whole-process virtual-address envelope is 40 MiB, including its 31 MiB Rust allocation cap and 1,052,672-byte shared-ring mapping. The assigned envelope is 56 MiB with 8 MiB unassigned within 64 MiB. Nested components are not added twice. This is not a physical RSS cap or a whole-Lambda memory claim.
 
-**x86 protocol evidence:** the size-optimized helper passed eight actual protocol cases, including warm reuse, Q6, trace audit, failure handling, runtime response and direct limit witnesses. Root verified all 367 archive rows (`34886ab731e146719883ef7a662f55ba`). The helper-only opt-level=z profile saves about 2.53 MiB of loadable bytes; bootstrap retains opt-level 3. The prior efa618 helper and launcher matched that tested candidate exactly. The current 493625 helper differs and requires fresh validation; only the launcher remains identical. All original failed experiments remain retained.
+**x86 protocol evidence:** the size-optimized helper passed eight actual protocol cases, including warm reuse, Q6, trace audit, failure handling, runtime response and direct limit witnesses. Root verified all 367 archive rows (`34886ab731e146719883ef7a662f55ba`). The helper-only opt-level=z profile saves about 2.53 MiB of loadable bytes; bootstrap retains opt-level 3. The prior efa618 helper and launcher matched that tested candidate exactly. The historical 493625 helper differed from the earlier tested candidate and required fresh validation; only the launcher remains identical. All original failed experiments remain retained.
 
 **Pressure evidence:** the run003 raw guest remains failed, with exit 1 and complete:false. Its fixture computed the complete flag before newly collected fields were installed; its shell verifier also used the wrong PID namespace. Independent offline audit `a35710a572de45919948dcf0b24a5d93` passed all 22 narrow checks and all 103 raw inventory hashes, with 10 negative/positive verifier tests in `dd85b1ce3ad14fb88582515d8f48b4bc`. It verified 14,681,552 worker telemetry bytes live during a successful TLS PUT held 524,042,000 ns, bounded helper process/Rust allocator observations, complete trace/receipt protocol fields, and a separate fail-closed 17 MiB worker request. Its label is **SUPPLEMENTAL_OVERLAP_FACTS_VERIFIED_WITH_HARNESS_FLAG_DEFECT**, not fixture PASS or combined-memory admission. Raw archive SHA is `4706f1c6da91b09dd84e794a070aec8723d0a0a09fd7180be7120b41e276fcb1`.
 
@@ -123393,6 +123395,20 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | aa2e7bdd11c647cb8cba06460aaa6fcf | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/aa2e7bdd11c647cb8cba06460aaa6fcf/terminal.json) |
 | 9f9e61179b84459d91a1bf4506c07d44 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9f9e61179b84459d91a1bf4506c07d44/terminal.json) |
 | d2e567d40cbd455582b6834649c51ef0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d2e567d40cbd455582b6834649c51ef0/terminal.json) |
+| 8efde4b5ee264b919922867b85cdc7af | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8efde4b5ee264b919922867b85cdc7af/terminal.json) |
+| c76f229b23e04d8b94f6e648aca60493 | record-strict64-acceptance-checklist-a1af4df | SUCCEEDED | [receipt](capture-v10/evidence/actions/c76f229b23e04d8b94f6e648aca60493/terminal.json) |
+| 12fffafbfe9b42cb8f2482ee18754b74 | archive-failed-current-x86-results-and-bundle-v6-to-s3 | SUCCEEDED | [receipt](capture-v10/evidence/actions/12fffafbfe9b42cb8f2482ee18754b74/terminal.json) |
+| e18a0c8c44cb4bb48bdb51cc0d573289 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e18a0c8c44cb4bb48bdb51cc0d573289/terminal.json) |
+| 8e3435d1aa604f3fb42c1d41b150c483 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8e3435d1aa604f3fb42c1d41b150c483/terminal.json) |
+| a474a551d9484b3aa435b0afec4823ee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a474a551d9484b3aa435b0afec4823ee/terminal.json) |
+| e9cdc847694747fc8649c8ababfa8e87 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e9cdc847694747fc8649c8ababfa8e87/terminal.json) |
+| d933094e19584abeb8e9c6c6b8a7e07d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d933094e19584abeb8e9c6c6b8a7e07d/terminal.json) |
+| 123ef9d2804c422688ecc2a1214cf839 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/123ef9d2804c422688ecc2a1214cf839/terminal.json) |
+| 3443d9fa8ffe48f88474d62c5ff8bff9 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/3443d9fa8ffe48f88474d62c5ff8bff9/terminal.json) |
+| 0382333992af465fb4498822ebf10740 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0382333992af465fb4498822ebf10740/terminal.json) |
+| d8c9b6c6b627403ba685968d924de30d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d8c9b6c6b627403ba685968d924de30d/terminal.json) |
+| 00e2b039548a4fc999e51ba013d24c84 | archive-current-x86-failure-archive-control-to-s3 | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/00e2b039548a4fc999e51ba013d24c84/started.json) |
+| 954dfb98f4414e40adb7661e01b71de4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/954dfb98f4414e40adb7661e01b71de4/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -145433,6 +145449,392 @@ bash evidence/qualification/memory-probe/full-bootstrap-x86-v5-run-002/launch-th
 
 
 [Machine receipt](capture-v10/evidence/actions/d2e567d40cbd455582b6834649c51ef0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8efde4b5ee264b919922867b85cdc7af</summary>
+
+**Why:** Run corrected pressure run006 after pinned-container import smoke and root-executed guest pre-execution identity/argv contract check
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-006-prepared/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:18:34.143192+00:00 · **UTC completion:** 2026-10-20T22:19:44.666529+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8efde4b5ee264b919922867b85cdc7af/terminal.json)
+
+</details>
+
+<details><summary>record-strict64-acceptance-checklist-a1af4df · SUCCEEDED · c76f229b23e04d8b94f6e648aca60493</summary>
+
+**Why:** Persist an evidence-only strict 64 MiB acceptance checklist bound to the current freeze, build, plan, contract, and observed host receipts. No qualification or receipt is created.
+
+**Command:**
+
+~~~sh
+python3 -c 'Create non-passing evidence checklist from frozen source/build and current receipts'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:19:22.215309+00:00 · **UTC completion:** 2026-10-20T22:19:22.237161+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/memory-probe/strict64-acceptance-checklist-a1af4df-v1.json](capture-v10/evidence/qualification/memory-probe/strict64-acceptance-checklist-a1af4df-v1.json) · SHA-256 `50c33b938ef76d60a90b76b789b30146e9a0ffc318cec3c59ecc66df00338b3f`
+- [Artifact: evidence/qualification/memory-probe/strict64-acceptance-checklist-a1af4df-v1.md](capture-v10/evidence/qualification/memory-probe/strict64-acceptance-checklist-a1af4df-v1.md) · SHA-256 `bfad7baf9dd689c1fbbca396e1f571e51ae205e0747d4cdcb49ec4d22d7d40d2`
+
+[Machine receipt](capture-v10/evidence/actions/c76f229b23e04d8b94f6e648aca60493/terminal.json)
+
+</details>
+
+<details><summary>archive-failed-current-x86-results-and-bundle-v6-to-s3 · SUCCEEDED · 12fffafbfe9b42cb8f2482ee18754b74</summary>
+
+**Why:** Evidence-only conditional S3 archive with full GET SHA verification for two failed guest runs, selected host receipts/wrappers, pressure candidate-v4 proof, and the current x86-v6 bootstrap bundle identity. VM setup images are explicitly excluded and retained locally. No reserve, production resources, or runtime qualification.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/archive-current-x86-failures-v6.py' '{ACTION_DIR}/work'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:20:19.997858+00:00 · **UTC completion:** 2026-10-20T22:25:05.104104+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/qualification/memory-probe/archive-current-x86-failures-v6/selection-index.json](capture-v10/evidence/qualification/memory-probe/archive-current-x86-failures-v6/selection-index.json) · SHA-256 `2410b52e101997a51819c49e082748db632c306e136fe5866013961826fb961b`
+- [Artifact: evidence/qualification/memory-probe/archive-current-x86-failures-v6/archive-receipt.json](capture-v10/evidence/qualification/memory-probe/archive-current-x86-failures-v6/archive-receipt.json) · SHA-256 `40f26583152035e7b0a38d47aa4c5cc6e5a04c551c69c42764c173866c8693c6`
+
+[Machine receipt](capture-v10/evidence/actions/12fffafbfe9b42cb8f2482ee18754b74/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e18a0c8c44cb4bb48bdb51cc0d573289</summary>
+
+**Why:** Stage actual-bootstrap x86 fixture v6 bound to canonical worker/helper, with direct helper telemetry route correction; staging only
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-x86-v6/prepare_fixture_from_manifest.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:20:25.510316+00:00 · **UTC completion:** 2026-10-20T22:20:26.943116+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e18a0c8c44cb4bb48bdb51cc0d573289/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8e3435d1aa604f3fb42c1d41b150c483</summary>
+
+**Why:** Patch staged x86 v6 fixture to POST platform events to actual helper listener and keep guest work/output outside source trees
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-x86-v6/patch_fixture_v6.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:20:31.102850+00:00 · **UTC completion:** 2026-10-20T22:20:31.265485+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8e3435d1aa604f3fb42c1d41b150c483/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a474a551d9484b3aa435b0afec4823ee</summary>
+
+**Why:** Run v6 local helper-listener mock contract: free 4243 port, POST root path, bounded mock routes only; no worker/container
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-x86-v6/full_bootstrap_container.py --self-test
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:20:34.394593+00:00 · **UTC completion:** 2026-10-20T22:20:36.027444+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a474a551d9484b3aa435b0afec4823ee/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e9cdc847694747fc8649c8ababfa8e87</summary>
+
+**Why:** Prepare corrected full-bootstrap v6 no-NIC guest with unoccupied helper listener and external work/output directories
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-x86-v6/prepare_second_boot.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --fixture-root evidence/qualification/memory-probe/full-bootstrap-x86-v6 --fixture-manifest-sha256 529e16e67ce328eae74c90776ed61696a737753fdba0ddabbd736e477b90fb37 --bundle-root evidence/build/full-bootstrap-x86-v6/materialized-001 --bundle-manifest-sha256 38bc7e8b9a124bf04fe0d767150660bd219ab2d80c0a48a59ff7de1c20a1408d --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir evidence/qualification/memory-probe/full-bootstrap-x86-v6-prepared/run-001 --output-share evidence/qualification/memory-probe/full-bootstrap-x86-v6-prepared/output-share
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:21:07.439758+00:00 · **UTC completion:** 2026-10-20T22:21:08.153269+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e9cdc847694747fc8649c8ababfa8e87/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d933094e19584abeb8e9c6c6b8a7e07d</summary>
+
+**Why:** Execute corrected full-bootstrap v6 exact-package SF1 Q6 qualification with actual helper listener and no-NIC fresh Linux guest
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/memory-probe/full-bootstrap-x86-v6-prepared/run-001/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:21:14.932647+00:00 · **UTC completion:** 2026-10-20T22:22:36.851535+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d933094e19584abeb8e9c6c6b8a7e07d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 123ef9d2804c422688ecc2a1214cf839</summary>
+
+**Why:** Run pressure008 after complete pinned-container snapshot/import/OpenSSL preflight and root guest identity/argv validation
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-prepared/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:22:35.419984+00:00 · **UTC completion:** 2026-10-20T22:23:49.523016+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/123ef9d2804c422688ecc2a1214cf839/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 3443d9fa8ffe48f88474d62c5ff8bff9</summary>
+
+**Why:** Independently verify successful pressure008 raw archive, exact current executable identities, native limits and overlapping worker/helper evidence
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/verifier/verify_pressure_v4_archive.py --archive evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-output/pressure-v4-run-008-99971932-8ff4-4fe8-9eb5-d83362939974.tar.gz --archive-receipt evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-output/pressure-v4-run-008-99971932-8ff4-4fe8-9eb5-d83362939974.receipt.json --preparation-receipt evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-prepared/preparation-receipt.json --candidate-manifest evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v7/candidate-manifest.json --output evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-output/root-verification.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:24:16.988816+00:00 · **UTC completion:** 2026-10-20T22:24:17.051807+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/verifier/verify_pressure_v4_archive.py', '--archive', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-output/pressure-v4-run-008-99971932-8ff4-4fe8-9eb5-d83362939974.tar.gz', '--archive-receipt', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-output/pressure-v4-run-008-99971932-8ff4-4fe8-9eb5-d83362939974.receipt.json', '--preparation-receipt', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-prepared/preparation-receipt.json', '--candidate-manifest', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/candidate-v7/candidate-manifest.json', '--output', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-output/root-verification.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3443d9fa8ffe48f88474d62c5ff8bff9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0382333992af465fb4498822ebf10740</summary>
+
+**Why:** Stage isolated v7 actual-bootstrap fixture with runtime Config and Context contract sourced from the pinned lambda_runtime 0.14.4 bundle; preserve v6 failure; no VM launch.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-x86-v7/prepare_fixture_v7.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:25:05.867872+00:00 · **UTC completion:** 2026-10-20T22:25:05.976597+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/full-bootstrap-x86-v7/prepare_fixture_v7.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0382333992af465fb4498822ebf10740/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d8c9b6c6b627403ba685968d924de30d</summary>
+
+**Why:** Stage isolated v7 actual-bootstrap fixture with complete Lambda runtime Config and Context preflight sourced from pinned lambda_runtime 0.14.4; preserve v6 failure; no VM launch.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-x86-v7/prepare_fixture_v7.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:25:35.319461+00:00 · **UTC completion:** 2026-10-20T22:25:35.780602+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d8c9b6c6b627403ba685968d924de30d/terminal.json)
+
+</details>
+
+<details><summary>archive-current-x86-failure-archive-control-to-s3 · STARTED / NO TERMINAL RECEIPT · 00e2b039548a4fc999e51ba013d24c84</summary>
+
+**Why:** Conditionally archive the main selected-scope receipt, selection index, and exact evidence-only archive procedure; full GET SHA verification. No VM, reserve, or production activity.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/archive-current-x86-failures-v6-control.py' '{ACTION_DIR}/work'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:25:43.521723+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/00e2b039548a4fc999e51ba013d24c84/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 954dfb98f4414e40adb7661e01b71de4</summary>
+
+**Why:** Run v7 syntax and bounded local mock-contract tests for pinned Lambda Config env vars and every Lambda Runtime next response header. No container worker or VM launch.
+
+**Command:**
+
+~~~sh
+zsh -lc 'python3 -m py_compile evidence/qualification/memory-probe/full-bootstrap-x86-v7/full_bootstrap_container.py evidence/qualification/memory-probe/full-bootstrap-x86-v7/full_bootstrap_fixture.py evidence/qualification/memory-probe/full-bootstrap-x86-v7/prepare_second_boot.py && python3 evidence/qualification/memory-probe/full-bootstrap-x86-v7/full_bootstrap_container.py --self-test && python3 evidence/qualification/memory-probe/full-bootstrap-x86-v7/full_bootstrap_fixture.py --self-test'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:25:47.103163+00:00 · **UTC completion:** 2026-10-20T22:25:49.885057+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/954dfb98f4414e40adb7661e01b71de4/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
