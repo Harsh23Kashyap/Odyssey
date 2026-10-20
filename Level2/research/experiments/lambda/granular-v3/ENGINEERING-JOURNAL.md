@@ -125084,3 +125084,22 @@ cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"'
 **What this establishes:** the compatibility result payload no longer needs a second cloned copy of all row keys and nested values after validation.
 
 **What it does not establish:** row maps still coexist with the parsed correctness reference until validation ends; JSON object map nodes still allocate; the observation tree, trace/collector/sampler state, SDK/runtime allocations, and aggregate live memory remain outside a single hard cap. The shared 64 MiB admission gate remains **NOT MET**.
+
+### R10 borrow correctness-reference rows during validation
+
+**Date:** 2026-10-20 UTC. **Scope:** local worker correctness validation and library tests only. No AWS call, deployment, query dispatch, external archive upload, or reserve access occurred.
+
+`validate_rows` previously cloned `reference["rows"]` and each tie-group's `rows` subtree, then deserialized those copies into a second `Vec<BTreeMap<String, Value>>` before matching them against actual output. The validator now borrows the expected row arrays directly from the already parsed reference `Value`. Row comparison checks object fields and numeric tolerance without constructing a second typed expected-row tree. Ordered keys, tie groups, unordered multisets, duplicate multiplicity, and the existing float comparison rule are preserved. Malformed row collections still return explicit validation errors.
+
+**Verification command, from `capture-v10`:**
+
+~~~sh
+cargo fmt --all
+cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"' --config 'source.vendored-sources.directory="vendor/registry-vendored"' --lib
+~~~
+
+**Observed result:** formatting completed and the library suite passed **38 tests, 0 failed**, including ordered cross-batch results, unordered multiset matching, tie-group multiplicity, numeric tolerance, and result JSON preservation. Existing vendored DataFusion/Parquet warnings remain.
+
+**What this establishes:** expected result rows are no longer cloned into a second map tree just for correctness comparison.
+
+**What it does not establish:** actual output row maps still coexist with the parsed reference `Value`, and the matching algorithm retains bounded edge/assignment vectors. The observation tree, trace/collector/sampler state, SDK/runtime allocations, and aggregate live memory remain outside a single hard cap. The shared 64 MiB admission gate remains **NOT MET**.

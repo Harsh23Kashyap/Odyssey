@@ -621,16 +621,18 @@ pub fn compare_number(a: &Value, b: &Value) -> bool {
         _ => a == b,
     }
 }
-fn same_row(a: &BTreeMap<String, Value>, b: &BTreeMap<String, Value>) -> bool {
-    a.len() == b.len()
-        && a.iter()
-            .all(|(k, v)| b.get(k).is_some_and(|e| compare_number(v, e)))
+fn same_row_json(a: &BTreeMap<String, Value>, b: &Value) -> bool {
+    let Some(object) = b.as_object() else {
+        return false;
+    };
+    a.len() == object.len()
+        && a.iter().all(|(key, value)| {
+            object
+                .get(key)
+                .is_some_and(|expected| compare_number(value, expected))
+        })
 }
-fn match_rows(
-    actual: &[BTreeMap<String, Value>],
-    expected: &[BTreeMap<String, Value>],
-    subset: bool,
-) -> bool {
+fn match_rows(actual: &[BTreeMap<String, Value>], expected: &[Value], subset: bool) -> bool {
     if actual.len() > expected.len() || (!subset && actual.len() != expected.len()) {
         return false;
     }
@@ -658,7 +660,7 @@ fn match_rows(
             expected
                 .iter()
                 .enumerate()
-                .filter_map(|(j, e)| same_row(a, e).then_some(j))
+                .filter_map(|(j, e)| same_row_json(a, e).then_some(j))
                 .collect::<Vec<_>>()
         })
         .collect::<Vec<_>>();
@@ -666,7 +668,9 @@ fn match_rows(
     (0..actual.len()).all(|i| augment(i, &edges, &mut vec![false; expected.len()], &mut assigned))
 }
 pub fn validate_rows(rows: &[BTreeMap<String, Value>], reference: &Value) -> Result<()> {
-    let expected: Vec<BTreeMap<String, Value>> = serde_json::from_value(reference["rows"].clone())?;
+    let expected = reference["rows"]
+        .as_array()
+        .context("reference rows must be an array")?;
     if rows.len() != expected.len() {
         bail!("reference row count mismatch")
     }
@@ -678,8 +682,9 @@ pub fn validate_rows(rows: &[BTreeMap<String, Value>], reference: &Value) -> Res
             if start != covered || start + count > rows.len() {
                 bail!("invalid tie partition")
             };
-            let oracle: Vec<BTreeMap<String, Value>> =
-                serde_json::from_value(group["rows"].clone())?;
+            let oracle = group["rows"]
+                .as_array()
+                .context("reference tie-group rows must be an array")?;
             if !match_rows(
                 &rows[start..start + count],
                 &oracle,
