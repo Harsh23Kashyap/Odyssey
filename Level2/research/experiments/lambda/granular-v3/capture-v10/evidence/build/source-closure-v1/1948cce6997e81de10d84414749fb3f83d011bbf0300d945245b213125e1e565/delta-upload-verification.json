@@ -1,0 +1,16 @@
+{
+  "build_manifest_sha256": "eebfde8d2869c7e071148a7871057dd1835c5439480842974463ac0c8f01437a",
+  "delta_bundle_sha256": "c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366",
+  "receipt_full_get": {
+    "bytes": 3178,
+    "full_get_sha256_verified": true,
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/base-delta/c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366/delta-upload-receipt.json",
+    "put_state": "CREATED_IF_NONE_MATCH",
+    "sha256": "35d5cfae76bdd748d32e4e644c0275e6cf615f4bbd123f2b5cd1c89b4d47de34",
+    "version_id": null
+  },
+  "receipt_sha256": "35d5cfae76bdd748d32e4e644c0275e6cf615f4bbd123f2b5cd1c89b4d47de34",
+  "schema_version": 1,
+  "source_freeze_sha256": "1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565",
+  "status": "ALL_DELTA_S3_OBJECTS_FULL_GET_VERIFIED"
+}

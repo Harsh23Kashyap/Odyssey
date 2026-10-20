@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-10-20T23:48:23.800556+00:00",
+  "status": "STATIC_PREFLIGHT_BLOCKED_BEFORE_VM",
+  "fixture": "/tmp/edinburgh-qual/full-bootstrap-sf1-q3-v5",
+  "fixture_manifest_sha256": "46b17b63cc84c3ea0e6da7ab31fa2c53a1404854e7211e3fafa62612304cf156",
+  "reference_tables": [
+    "customer",
+    "lineitem",
+    "nation",
+    "orders",
+    "part",
+    "partsupp",
+    "region",
+    "supplier"
+  ],
+  "requested_tables": [
+    "customer",
+    "lineitem",
+    "orders"
+  ],
+  "wrong_full_mapping_equality": false,
+  "required_subset_identity_matches": true,
+  "finding": "Generic harness requires equality against whole frozen reference input provenance. Reference records all eight SF1 tables; Q3 legitimately requests three. Validate every required/requested table hash while retaining extra oracle provenance.",
+  "vm_launched": false,
+  "overlay_created": false,
+  "next_action": "Preserve unlaunched v5 and materialize fresh corrected fixture."
+}

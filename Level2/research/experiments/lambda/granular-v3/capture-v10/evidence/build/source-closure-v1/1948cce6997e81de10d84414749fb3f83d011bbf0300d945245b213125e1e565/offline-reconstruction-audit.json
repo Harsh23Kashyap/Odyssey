@@ -1,0 +1,44 @@
+{
+  "base_archive": {
+    "bytes": 301960938,
+    "historical_source_objects_not_in_current_freeze": 3,
+    "members_verified": 20908,
+    "sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+    "source_objects_verified": 20886,
+    "uncompressed_member_bytes": 857974668
+  },
+  "base_freeze_sha256": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415",
+  "build_manifest_sha256": "eebfde8d2869c7e071148a7871057dd1835c5439480842974463ac0c8f01437a",
+  "current_freeze": {
+    "all_rows_resolved_exactly_once": true,
+    "manifest_rows": 24514,
+    "reused_from_base": 20883,
+    "supplied_by_delta": 3,
+    "unique_source_objects": 20886
+  },
+  "delta_archive": {
+    "build_and_observation_members_verified": 158,
+    "bytes": 77432472,
+    "members_verified": 162,
+    "sha256": "c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366",
+    "source_objects_verified": 3,
+    "uncompressed_member_bytes": 181394561
+  },
+  "limitations": [
+    "This audit does not repeat network full GETs; it replays exact archive bytes whose existing receipts bind successful full GET SHA verification.",
+    "No deployment, admission, or runtime qualification claim."
+  ],
+  "qualification_fixture_observations": {
+    "all_declared_members_verified": true,
+    "bytes": 15684896,
+    "files": 96
+  },
+  "reconstruction_scope": "Verified by streaming both local archive member bodies against inventories and resolving every current freeze source row. Base-plus-delta only; the delta alone is not standalone.",
+  "s3_get_receipts_revalidated_by_local_archive_hashes": {
+    "base": true,
+    "delta_and_inventory": true
+  },
+  "schema_version": 1,
+  "source_freeze_sha256": "1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565",
+  "status": "OFFLINE_BASE_DELTA_RECONSTRUCTION_VERIFIED"
+}

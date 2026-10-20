@@ -1,0 +1,48 @@
+{
+  "base_closure": {
+    "bundle_bytes": 301960938,
+    "bundle_sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+    "inventory_sha256": "1c4f06ffdd913f927c49acc4e964a7aecee1213e35eed527cfd75273cfb7c0b9",
+    "prior_full_get_verified": true,
+    "prior_receipt_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/upload-receipt.json",
+    "reconstruction_requirement": "Retrieve and verify this immutable base archive, then apply delta members and current freeze mapping.",
+    "s3_bucket": "harsh-lambda-full-v1-356764711652",
+    "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943/source-and-build-closure.tar.gz",
+    "s3_region": "us-west-1",
+    "source_freeze_sha256": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415"
+  },
+  "base_reused_source_object_count": 20883,
+  "build_action_id": "5dd21fa54ac14a8d989dbd3853f9be61",
+  "build_manifest_sha256": "eebfde8d2869c7e071148a7871057dd1835c5439480842974463ac0c8f01437a",
+  "current_unique_source_objects": 20886,
+  "delta_bundle_bytes": 77432472,
+  "delta_bundle_sha256": "c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366",
+  "delta_inventory_bytes": 7816634,
+  "delta_inventory_sha256": "d75e13899b2c25a2d665e69504562120521d92823558ca4bb018c24442c83ea6",
+  "delta_source_object_count": 3,
+  "objects": [
+    {
+      "bytes": 77432472,
+      "full_get_sha256_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/base-delta/c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366/source-build-delta.tar.gz",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366",
+      "version_id": null
+    },
+    {
+      "bytes": 7816634,
+      "full_get_sha256_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/base-delta/c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366/delta-inventory.json",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "d75e13899b2c25a2d665e69504562120521d92823558ca4bb018c24442c83ea6",
+      "version_id": null
+    }
+  ],
+  "s3_bucket": "harsh-lambda-full-v1-356764711652",
+  "s3_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/base-delta/c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366",
+  "s3_region": "us-west-1",
+  "schema_version": 1,
+  "scope": "Verified base-plus-delta closure with exact mapping of every current frozen source object; new canonical build artifacts and action records are carried by delta.",
+  "source_freeze_sha256": "1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565",
+  "status": "DELTA_AND_INVENTORY_FULL_GET_VERIFIED"
+}
