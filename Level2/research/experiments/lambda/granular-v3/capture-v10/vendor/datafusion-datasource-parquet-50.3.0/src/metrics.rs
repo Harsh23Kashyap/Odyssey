@@ -15,9 +15,7 @@
 // specific language governing permissions and limitations
 // under the License.
 
-use datafusion_physical_plan::metrics::{
-    Count, ExecutionPlanMetricsSet, MetricBuilder, Time,
-};
+use datafusion_physical_plan::metrics::{Count, ExecutionPlanMetricsSet, MetricBuilder, Time};
 
 /// Stores metrics about the parquet execution for a particular parquet file.
 ///
@@ -76,87 +74,85 @@ pub struct ParquetFileMetrics {
 
 impl ParquetFileMetrics {
     /// Create new metrics
-    pub fn new(
-        partition: usize,
-        filename: &str,
-        metrics: &ExecutionPlanMetricsSet,
-    ) -> Self {
-        let predicate_evaluation_errors = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("predicate_evaluation_errors", partition);
+    pub fn new(partition: usize, filename: &str, metrics: &ExecutionPlanMetricsSet) -> Self {
+        granular_trace::telemetry_allocations(|| {
+            let predicate_evaluation_errors = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("predicate_evaluation_errors", partition);
 
-        let row_groups_matched_bloom_filter = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("row_groups_matched_bloom_filter", partition);
+            let row_groups_matched_bloom_filter = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("row_groups_matched_bloom_filter", partition);
 
-        let row_groups_pruned_bloom_filter = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("row_groups_pruned_bloom_filter", partition);
+            let row_groups_pruned_bloom_filter = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("row_groups_pruned_bloom_filter", partition);
 
-        let row_groups_matched_statistics = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("row_groups_matched_statistics", partition);
+            let row_groups_matched_statistics = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("row_groups_matched_statistics", partition);
 
-        let row_groups_pruned_statistics = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("row_groups_pruned_statistics", partition);
+            let row_groups_pruned_statistics = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("row_groups_pruned_statistics", partition);
 
-        let bytes_scanned = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("bytes_scanned", partition);
+            let bytes_scanned = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("bytes_scanned", partition);
 
-        let pushdown_rows_pruned = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("pushdown_rows_pruned", partition);
-        let pushdown_rows_matched = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("pushdown_rows_matched", partition);
+            let pushdown_rows_pruned = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("pushdown_rows_pruned", partition);
+            let pushdown_rows_matched = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("pushdown_rows_matched", partition);
 
-        let row_pushdown_eval_time = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .subset_time("row_pushdown_eval_time", partition);
-        let statistics_eval_time = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .subset_time("statistics_eval_time", partition);
-        let bloom_filter_eval_time = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .subset_time("bloom_filter_eval_time", partition);
+            let row_pushdown_eval_time = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .subset_time("row_pushdown_eval_time", partition);
+            let statistics_eval_time = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .subset_time("statistics_eval_time", partition);
+            let bloom_filter_eval_time = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .subset_time("bloom_filter_eval_time", partition);
 
-        let page_index_rows_pruned = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("page_index_rows_pruned", partition);
-        let page_index_rows_matched = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .counter("page_index_rows_matched", partition);
+            let page_index_rows_pruned = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("page_index_rows_pruned", partition);
+            let page_index_rows_matched = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .counter("page_index_rows_matched", partition);
 
-        let page_index_eval_time = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .subset_time("page_index_eval_time", partition);
+            let page_index_eval_time = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .subset_time("page_index_eval_time", partition);
 
-        let metadata_load_time = MetricBuilder::new(metrics)
-            .with_new_label("filename", filename.to_string())
-            .subset_time("metadata_load_time", partition);
+            let metadata_load_time = MetricBuilder::new(metrics)
+                .with_new_label("filename", filename.to_string())
+                .subset_time("metadata_load_time", partition);
 
-        let files_ranges_pruned_statistics = MetricBuilder::new(metrics)
-            .counter("files_ranges_pruned_statistics", partition);
+            let files_ranges_pruned_statistics =
+                MetricBuilder::new(metrics).counter("files_ranges_pruned_statistics", partition);
 
-        Self {
-            files_ranges_pruned_statistics,
-            predicate_evaluation_errors,
-            row_groups_matched_bloom_filter,
-            row_groups_pruned_bloom_filter,
-            row_groups_matched_statistics,
-            row_groups_pruned_statistics,
-            bytes_scanned,
-            pushdown_rows_pruned,
-            pushdown_rows_matched,
-            row_pushdown_eval_time,
-            page_index_rows_pruned,
-            page_index_rows_matched,
-            statistics_eval_time,
-            bloom_filter_eval_time,
-            page_index_eval_time,
-            metadata_load_time,
-        }
+            Self {
+                files_ranges_pruned_statistics,
+                predicate_evaluation_errors,
+                row_groups_matched_bloom_filter,
+                row_groups_pruned_bloom_filter,
+                row_groups_matched_statistics,
+                row_groups_pruned_statistics,
+                bytes_scanned,
+                pushdown_rows_pruned,
+                pushdown_rows_matched,
+                row_pushdown_eval_time,
+                page_index_rows_pruned,
+                page_index_rows_matched,
+                statistics_eval_time,
+                bloom_filter_eval_time,
+                page_index_eval_time,
+                metadata_load_time,
+            }
+        })
     }
 }

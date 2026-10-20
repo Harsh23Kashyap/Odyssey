@@ -49,6 +49,27 @@ async fn result_rows_keep_workload_allocator_ownership_through_execution_and_ass
     drop(output_rows);
     drop(metrics);
 
+    // Parquet's per-file metrics copy an owned filename into each label.
+    // Those native telemetry copies are made under the fixed heap as well.
+    let filename = format!("s3://telemetry-test/{}", "f".repeat(256));
+    let parquet_metrics = datafusion::physical_plan::metrics::ExecutionPlanMetricsSet::new();
+    let _file_metrics = datafusion::datasource::physical_plan::ParquetFileMetrics::new(
+        0,
+        &filename,
+        &parquet_metrics,
+    );
+    let parquet_snapshot = parquet_metrics.clone_inner();
+    let stored_filename = parquet_snapshot
+        .iter()
+        .flat_map(|metric| metric.labels())
+        .find(|label| label.name() == "filename")
+        .expect("per-file metrics retain a filename label");
+    assert_eq!(stored_filename.value(), filename);
+    assert!(TEST_ALLOCATOR.owns_pointer(stored_filename.value().as_ptr()));
+    drop(parquet_snapshot);
+    drop(_file_metrics);
+    drop(parquet_metrics);
+
     let rows = json!([{"payload":"workload-result-row"}]);
     let row_payload = rows[0]["payload"].as_str().unwrap().as_ptr();
     assert!(!TEST_ALLOCATOR.owns_pointer(row_payload));
