@@ -32,6 +32,7 @@ use crate::arena::{ArenaBlock, TelemetryArena};
 
 pub mod arena;
 mod memory_pool;
+pub mod wire;
 pub use memory_pool::{
     PoolClass, PoolLease, PoolSnapshot, TelemetryMemoryPool, COLLECTOR_STATE_BYTES, PARSER_BYTES,
     PLATFORM_UPLOAD_BYTES, RECORDER_BYTES, RESULT_INDEX_BYTES, SAFETY_RESERVE_BYTES, SAMPLER_BYTES,
@@ -234,35 +235,38 @@ struct Event {
 }
 impl Event {
     fn append(self, out: &mut [u8], offset: &mut usize) {
-        let x = [
-            self.sequence,
-            self.offset_ns,
-            self.thread_id,
-            self.span,
-            self.parent,
-            boundary_id(self.boundary),
-            self.kind as u64,
-            self.outcome as u64,
-            self.ids.node.unwrap_or(ABSENT),
-            self.ids.partition.unwrap_or(ABSENT),
-            self.ids.task.unwrap_or(ABSENT),
-            self.ids.file.unwrap_or(ABSENT),
-            self.ids.row_group.unwrap_or(ABSENT),
-            self.ids.column.unwrap_or(ABSENT),
-            self.ids.page.unwrap_or(ABSENT),
-            self.ids.batch.unwrap_or(ABSENT),
-            self.value_a,
-            self.value_b,
-            self.cpu_ns,
-            self.duration_ns,
-            0,
-            0,
-        ];
-        for v in x {
-            let end = *offset + std::mem::size_of::<u64>();
-            out[*offset..end].copy_from_slice(&v.to_le_bytes());
-            *offset = end;
-        }
+        let record = wire::EventRecord {
+            sequence: self.sequence,
+            offset_ns: self.offset_ns,
+            thread_id: self.thread_id,
+            span: self.span,
+            parent: self.parent,
+            boundary_id: boundary_id(self.boundary),
+            kind: self.kind as u64,
+            outcome: self.outcome as u64,
+            ids: [
+                self.ids.node.unwrap_or(ABSENT),
+                self.ids.partition.unwrap_or(ABSENT),
+                self.ids.task.unwrap_or(ABSENT),
+                self.ids.file.unwrap_or(ABSENT),
+                self.ids.row_group.unwrap_or(ABSENT),
+                self.ids.column.unwrap_or(ABSENT),
+                self.ids.page.unwrap_or(ABSENT),
+                self.ids.batch.unwrap_or(ABSENT),
+            ],
+            value_a: self.value_a,
+            value_b: self.value_b,
+            cpu_ns: self.cpu_ns,
+            duration_ns: self.duration_ns,
+            reserved: [0, 0],
+        };
+        let end = *offset + RECORD_BYTES;
+        record.encode_into(
+            (&mut out[*offset..end])
+                .try_into()
+                .expect("event record slice"),
+        );
+        *offset = end;
     }
 }
 
