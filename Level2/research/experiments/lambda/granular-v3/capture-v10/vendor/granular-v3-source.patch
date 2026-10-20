@@ -4490,7 +4490,7 @@
              if let Some(row_selection) =
                  access_plan.into_overall_row_selection(rg_metadata)?
              {
-@@ -407,9 +413,9 @@
+@@ -407,20 +413,32 @@
                  .with_row_groups(row_group_indexes)
                  .build()?;
  
@@ -4501,11 +4501,28 @@
 +                .map(move |b| b.and_then(|b| granular_trace::measure("parquet.schema.map_batch", || schema_mapping.map_batch(b))));
  
              if let Some(file_pruner) = file_pruner {
-                 Ok(EarlyStoppingStream::new(
-@@ -421,6 +427,13 @@
+-                Ok(EarlyStoppingStream::new(
+-                    stream,
+-                    file_pruner,
+-                    file_metrics.files_ranges_pruned_statistics.clone(),
+-                )
+-                .boxed())
++                // Account for the complete boxed stream, including the fixed query stream
++                // state retained inside it. Stream construction and polling remain outside.
++                Ok(granular_trace::telemetry_allocations(|| {
++                    EarlyStoppingStream::new(
++                        stream,
++                        file_pruner,
++                        file_metrics.files_ranges_pruned_statistics.clone(),
++                    )
++                    .boxed()
++                }))
              } else {
-                 Ok(stream.boxed())
-             }
+-                Ok(stream.boxed())
+-            }
++                // As above, conservatively charge the complete final stream box.
++                Ok(granular_trace::telemetry_allocations(|| stream.boxed()))
++            }
 +        };
 +        Ok(granular_trace::telemetry_allocations(|| {
 +            Box::pin(granular_trace::instrument_optional(
@@ -4516,7 +4533,7 @@
          }))
      }
  }
-@@ -464,6 +477,7 @@
+@@ -464,6 +482,7 @@
          // Since dynamic filters may have been updated, see if we can stop
          // reading this stream entirely.
          if self.file_pruner.should_prune()? {
@@ -4608,23 +4625,37 @@
      }
  }
  
-@@ -233,7 +256,8 @@
+@@ -233,7 +256,15 @@
      ) -> BoxFuture<'_, parquet::errors::Result<Bytes>> {
          let bytes_scanned = range.end - range.start;
          self.file_metrics.bytes_scanned.add(bytes_scanned as usize);
 -        self.inner.get_bytes(range)
 +        granular_trace::counter("parquet.read.range", range.start, range.end);
-+        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.bytes", self.inner.get_bytes(range)))
++        let future = self.inner.get_bytes(range);
++        granular_trace::telemetry_allocations(|| {
++            Box::pin(granular_trace::instrument_optional(
++                granular_trace::current(),
++                "parquet.read.bytes",
++                future,
++            ))
++        })
      }
  
      fn get_byte_ranges(
-@@ -245,7 +269,8 @@
+@@ -245,7 +276,15 @@
      {
          let total: u64 = ranges.iter().map(|r| r.end - r.start).sum();
          self.file_metrics.bytes_scanned.add(total as usize);
 -        self.inner.get_byte_ranges(ranges)
 +        for range in &ranges {granular_trace::counter("parquet.read.range", range.start, range.end);}
-+        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.ranges", self.inner.get_byte_ranges(ranges)))
++        let future = self.inner.get_byte_ranges(ranges);
++        granular_trace::telemetry_allocations(|| {
++            Box::pin(granular_trace::instrument_optional(
++                granular_trace::current(),
++                "parquet.read.ranges",
++                future,
++            ))
++        })
      }
  
      fn get_metadata<'a>(

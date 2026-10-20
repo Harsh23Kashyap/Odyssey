@@ -3,12 +3,12 @@
 //! terminal completeness. This module never treats IPC transport success as a
 //! durable trace acknowledgement.
 use crate::worker_chunk_ipc::{
-    self, TRACE_FINALIZATION_CAP, TraceBegin, TraceControlReply, TraceControlRequest, TraceFault,
-    TracePolicy, TraceSeal, TraceStatus,
+    self, TraceBegin, TraceControlReply, TraceControlRequest, TraceFault, TracePolicy, TraceSeal,
+    TraceStatus, TRACE_FINALIZATION_CAP,
 };
-use anyhow::{Context, Result, bail};
+use anyhow::{bail, Context, Result};
 use granular_trace::{RemoteClockOrigin, RemoteProducer, RemoteProducerConfig, TraceContext};
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
     fs::{File, OpenOptions},

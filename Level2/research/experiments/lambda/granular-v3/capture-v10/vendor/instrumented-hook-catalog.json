@@ -2163,7 +2163,7 @@
     {
       "boundary": "parquet.stream.stop.dynamic_pruning",
       "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
-      "line": 480
+      "line": 485
     },
     {
       "boundary": "parquet.pruning.page_index",
@@ -2198,7 +2198,7 @@
     {
       "boundary": "parquet.read.range",
       "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
-      "line": 272
+      "line": 279
     },
     {
       "boundary": "parquet.pruning.range",
@@ -2289,5 +2289,31 @@
     "path": "config/worker-measurement-catalog.json",
     "sha256": "ba6cae6f294959070a7ae7ec07c584544f1ce4f58233e840cf56f4e0c2c50d90",
     "scope": "Separate direct worker/application boundaries; pinned vendor hook inventory unchanged."
-  }
+  },
+  "allocation_scope_locations": [
+    {
+      "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
+      "function": "CachedParquetFileReader::get_bytes",
+      "line": 262,
+      "scope": "The underlying future is created before this short scope; the pinned instrumentation wrapper is charged."
+    },
+    {
+      "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
+      "function": "CachedParquetFileReader::get_byte_ranges",
+      "line": 282,
+      "scope": "The underlying future is created before this short scope; the pinned instrumentation wrapper is charged."
+    },
+    {
+      "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "function": "ParquetOpener::open_with_context",
+      "line": 423,
+      "scope": "Conservatively charges the complete returned boxed stream, including fixed query stream state; construction/polling of the decoder stays outside."
+    },
+    {
+      "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "function": "ParquetOpener::open_with_context",
+      "line": 433,
+      "scope": "Conservatively charges the complete returned boxed stream, including fixed query stream state; construction/polling of the decoder stays outside."
+    }
+  ]
 }

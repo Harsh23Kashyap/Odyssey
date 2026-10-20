@@ -616,6 +616,9 @@ fn persist_received(bytes: &[u8], root: &Path, shared: &Shared) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::atomic::AtomicUsize;
+
+    static BLOCKING_TEST_ACTIVE: AtomicUsize = AtomicUsize::new(0);
     fn scratch() -> (PathBuf, PathBuf, Shared) {
         let base = std::env::temp_dir().join(format!("v3-telemetry-{}", uuid::Uuid::new_v4()));
         let root = base.join("spool");
@@ -766,6 +769,48 @@ mod tests {
         std::fs::write(&path, b"12345").unwrap();
         assert_eq!(read_file_capped(&path, 5).unwrap(), b"12345");
         assert!(read_file_capped(&path, 4).is_err());
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn uploader_runtime_serializes_bounded_file_io_on_one_blocking_thread() {
+        let (base, _, _) = scratch();
+        let runtime = uploader_runtime().unwrap();
+        let peak = Arc::new(AtomicUsize::new(0));
+        let paths = runtime.block_on(async {
+            tokio::time::timeout(Duration::from_secs(5), async {
+                let mut tasks = tokio::task::JoinSet::new();
+                for index in 0..8usize {
+                    let path = base.join(format!("io-{index}.txt"));
+                    let peak = peak.clone();
+                    tasks.spawn(async move {
+                        tokio::task::spawn_blocking(move || {
+                            let active = BLOCKING_TEST_ACTIVE.fetch_add(1, Ordering::AcqRel) + 1;
+                            peak.fetch_max(active, Ordering::AcqRel);
+                            std::thread::sleep(Duration::from_millis(5));
+                            std::fs::write(&path, b"bounded-file-io")?;
+                            BLOCKING_TEST_ACTIVE.fetch_sub(1, Ordering::AcqRel);
+                            Ok::<_, std::io::Error>(path)
+                        })
+                        .await
+                        .unwrap()
+                    });
+                }
+                let mut paths = Vec::new();
+                while let Some(result) = tasks.join_next().await {
+                    paths.push(result.unwrap().unwrap());
+                }
+                paths
+            })
+            .await
+            .expect("bounded blocking-pool file operations timed out")
+        });
+        assert_eq!(paths.len(), 8);
+        assert_eq!(peak.load(Ordering::Acquire), 1);
+        assert_eq!(BLOCKING_TEST_ACTIVE.load(Ordering::Acquire), 0);
+        for path in paths {
+            assert_eq!(std::fs::read(path).unwrap(), b"bounded-file-io");
+        }
         std::fs::remove_dir_all(base).unwrap();
     }
 
@@ -1281,9 +1326,7 @@ fn uploader(
     worker_uploads: Receiver<worker_chunk_ipc::ExtensionUploadCommand>,
     trace_runtime_done: mpsc::SyncSender<String>,
 ) -> Result<()> {
-    let runtime = tokio::runtime::Builder::new_current_thread()
-        .enable_all()
-        .build()?;
+    let runtime = uploader_runtime()?;
     let config =
         runtime.block_on(aws_config::defaults(aws_config::BehaviorVersion::latest()).load());
     let client = aws_sdk_s3::Client::new(&config);
@@ -1411,6 +1454,15 @@ fn uploader(
         serde_json::to_string(&status)?
     );
     Ok(())
+}
+
+fn uploader_runtime() -> Result<tokio::runtime::Runtime> {
+    Ok(tokio::runtime::Builder::new_current_thread()
+        .max_blocking_threads(1)
+        .thread_stack_size(512 * 1024)
+        .thread_name("granular-extension-blocking")
+        .enable_all()
+        .build()?)
 }
 
 /// Internal extensions cannot subscribe to SHUTDOWN. The runtime owns these

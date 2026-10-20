@@ -14,9 +14,9 @@ use std::{
     },
     path::PathBuf,
     sync::{
-        Arc,
         atomic::{AtomicBool, Ordering},
         mpsc::{self, SyncSender},
+        Arc,
     },
     thread,
     time::Duration,
@@ -1044,12 +1044,10 @@ mod tests {
             worker_pid: 1,
             worker_start_ticks: 1,
         });
-        assert!(
-            encode_frame(&request)
-                .unwrap_err()
-                .to_string()
-                .contains("IPC_FRAME_TOO_LARGE")
-        );
+        assert!(encode_frame(&request)
+            .unwrap_err()
+            .to_string()
+            .contains("IPC_FRAME_TOO_LARGE"));
         assert_eq!(
             trace_control_with_timeout(&request, Duration::from_millis(10))
                 .unwrap_err()

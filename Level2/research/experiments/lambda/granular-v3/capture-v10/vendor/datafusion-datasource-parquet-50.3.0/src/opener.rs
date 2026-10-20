@@ -418,14 +418,19 @@ impl FileOpener for ParquetOpener {
                 .map(move |b| b.and_then(|b| granular_trace::measure("parquet.schema.map_batch", || schema_mapping.map_batch(b))));
 
             if let Some(file_pruner) = file_pruner {
-                Ok(EarlyStoppingStream::new(
-                    stream,
-                    file_pruner,
-                    file_metrics.files_ranges_pruned_statistics.clone(),
-                )
-                .boxed())
+                // Account for the complete boxed stream, including the fixed query stream
+                // state retained inside it. Stream construction and polling remain outside.
+                Ok(granular_trace::telemetry_allocations(|| {
+                    EarlyStoppingStream::new(
+                        stream,
+                        file_pruner,
+                        file_metrics.files_ranges_pruned_statistics.clone(),
+                    )
+                    .boxed()
+                }))
             } else {
-                Ok(stream.boxed())
+                // As above, conservatively charge the complete final stream box.
+                Ok(granular_trace::telemetry_allocations(|| stream.boxed()))
             }
         };
         Ok(granular_trace::telemetry_allocations(|| {

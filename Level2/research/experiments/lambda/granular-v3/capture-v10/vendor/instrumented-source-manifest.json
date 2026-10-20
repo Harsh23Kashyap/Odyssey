@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-10-20T17:50:38.872132+00:00",
+  "generated_at": "2026-10-20T19:39:24.295949+00:00",
   "source_packages": [
     "lambda_runtime-0.14.4",
     "datafusion-physical-expr-50.3.0",
@@ -460,7 +460,7 @@
     {
       "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
       "upstream_sha256": "d9bb0d6ec698ba56dc05282b295e4ca84abd0cc3e7cdfdce0a88f6c889d0d6f6",
-      "instrumented_sha256": "cfcae222db03c537b8a09c308667eb1b8dab6b282eab9bb9cc5c6c73e4126653"
+      "instrumented_sha256": "d3228a2219d9714cfd34f0f19ea5cbce701b0e26832c37039ec4dcea6e9208c7"
     },
     {
       "file": "datafusion-datasource-parquet-50.3.0/src/page_filter.rs",
@@ -470,7 +470,7 @@
     {
       "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
       "upstream_sha256": "cf7971952c5aa1dc857bf84e59288830adfd431429ca2ba849a882584592533b",
-      "instrumented_sha256": "a931eb31c2737e1dcc5d4cc32c33ea54e7432afed9be7a965e0447ec4dd2421e"
+      "instrumented_sha256": "9edec0f5d90a349c3daccaa23b8234f03fd65c79fd87a21c096d7272effc663a"
     },
     {
       "file": "datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
@@ -528,6 +528,6 @@
       "instrumented_sha256": "632f11d5cdacb7969a18ae5cdfca05273bdb06fb1e41d030a549e947ff7f2f16"
     }
   ],
-  "patch_sha256": "3ddc3c534ed5f14ed61e31b2eb9e3e26864bd5b3354f18b888db13b0f48d1b44",
+  "patch_sha256": "75696b041ee9257e5ed7b2e2adba9859b1236a9e4770f0431d7da72729cf0027",
   "qualification": "Actual source qualification is receipt-bound; inventory alone does not admit any runtime boundary"
 }
