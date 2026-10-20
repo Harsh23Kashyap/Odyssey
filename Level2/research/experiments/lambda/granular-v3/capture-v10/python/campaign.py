@@ -237,6 +237,12 @@ def verify_local(root, directory):
     fixture_environment = os.environ.copy()
     fixture_environment['CAPTURE_FIXTURE_EVIDENCE_DIR'] = str(Path(directory) / 'fixtures')
     subprocess_checked(['cargo', 'test', '--offline', '--locked', '--workspace', '--features', 'lambda', '-j', '4'], root, directory, 'rust-tests', env=fixture_environment)
+    # These isolated manifests are in the frozen source closure but are not
+    # Cargo workspace members. Run their suites explicitly so the source gate
+    # cannot qualify a changed foundation using only the worker's tests.
+    for name in ('telemetry-fixed-heap', 'telemetry-shared-ring'):
+        subprocess_checked(['cargo', 'test', '--offline', '--locked', '--manifest-path',
+                            f'crates/{name}/Cargo.toml'], root, directory, name + '-tests')
     subprocess_checked(['cargo', 'test', '--offline', '--locked', '--manifest-path', 'crates/granular-trace/Cargo.toml'], root, directory, 'recorder-tests')
     from auxiliary_schema import require_compatible
     auxiliary_schema_path = Path(directory) / 'auxiliary-schema-compatibility.json'
