@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Current checkpoint — 2026-10-20, refreshed after local verification.** R10 remains local-only: no R10 Lambda deployment or invocation has occurred and the reserve remains sealed. Preparation, independent-reference verification, local verification and actual-source freeze are current. The production build and cost forecast are stale after source/configuration changes. The 100 ms producer-wait limit is implemented; the approved 64 MiB total telemetry-memory scope, including SDK/TLS/runtime allocations, remains unqualified. The active external exporter has a 31 MiB Rust allocation cap, but native allocations, process overhead and remaining worker telemetry allocations are not jointly bounded. Local TLS upload/reconciliation trials passed at 1 MiB and 8 MiB payloads; these are feasibility evidence, not Lambda or whole-collector qualification. Linux execution is waiting for Docker Desktop startup to finish. Shared readiness remains 181 total, with 101 charged and up to 80 R10 attempts available. The unchanged global ceiling is 15,584, with 718 charged and 14,866 remaining. Next: test a real Linux process boundary, close the full worker/exporter memory scope, rebuild and requalify before cloud dispatch. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
+**Current checkpoint — 2026-10-20, refreshed after local verification.** R10 remains local-only: no R10 Lambda deployment or invocation has occurred and the reserve remains sealed. Preparation, independent-reference verification, local verification, actual-source freeze, production build and forecast are all current in the refreshed campaign status. The 100 ms producer-wait limit is implemented; the approved 64 MiB total telemetry-memory scope, including SDK/TLS/runtime allocations, remains unqualified. The active external exporter has a 31 MiB Rust allocation cap, but native allocations, process overhead and remaining worker telemetry allocations are not jointly bounded. Local TLS upload/reconciliation trials passed at 1 MiB and 8 MiB payloads; these are feasibility evidence, not Lambda or whole-collector qualification. Linux execution is waiting for Docker Desktop startup to finish. Shared readiness remains 181 total, with 101 charged and up to 80 R10 attempts available. The unchanged global ceiling is 15,584, with 718 charged and 14,866 remaining. Next: test a real Linux process boundary, close the full worker/exporter memory scope, rebuild and requalify before cloud dispatch. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
 
 **Receipt note.** One exploratory cross-build command was run directly in the shell before the receipt workflow was available; its shell result showed a successful x86_64 Linux ELF, but it is not treated as a frozen build. A direct standalone recorder test command also ran outside the action wrapper and had one timing-sensitive writer-barrier test fail. The later receipt-backed integrated `verify-local` run passed the recorder suite. These two direct commands are disclosed here and are not represented as durable action receipts.
 
@@ -122754,6 +122754,16 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 2830d34a3ebe4b258703f4f16253ff6d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2830d34a3ebe4b258703f4f16253ff6d/terminal.json) |
 | 7cda61d657e0427e8c533b7bf448f077 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7cda61d657e0427e8c533b7bf448f077/terminal.json) |
 | e1ac3fd353fa478096c67d22f93c40d5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e1ac3fd353fa478096c67d22f93c40d5/terminal.json) |
+| 7a1dba2c5f0c48ff8015fc7fbaebb7d0 | verify-local | SUCCEEDED | [receipt](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/terminal.json) |
+| 653ba90d34fc4e7c9d7a0f067bc2de8e | prepare | SUCCEEDED | [receipt](capture-v10/evidence/actions/653ba90d34fc4e7c9d7a0f067bc2de8e/terminal.json) |
+| 7d8c09f05549422bb69f0d154ce57003 | references | SUCCEEDED | [receipt](capture-v10/evidence/actions/7d8c09f05549422bb69f0d154ce57003/terminal.json) |
+| e2b1aae05ef940e3835f2bcdfc1f502d | verify-local | SUCCEEDED | [receipt](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/terminal.json) |
+| d01fe91eb64e46c18c6b1ca6a7ecb316 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/d01fe91eb64e46c18c6b1ca6a7ecb316/terminal.json) |
+| 5199a7b5fb5b49f0bc5eaf77d05fb896 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5199a7b5fb5b49f0bc5eaf77d05fb896/terminal.json) |
+| 0d880446e5634b09afafc0eaf14f38d5 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/0d880446e5634b09afafc0eaf14f38d5/terminal.json) |
+| 2e53f333733b4fdb990f2d2e08d7e361 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2e53f333733b4fdb990f2d2e08d7e361/terminal.json) |
+| ffd7f1a010254c6895e68ae0e3ce09f5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ffd7f1a010254c6895e68ae0e3ce09f5/terminal.json) |
+| afec7392f7b643b5b069e30b45d90329 | forecast | SUCCEEDED | [receipt](capture-v10/evidence/actions/afec7392f7b643b5b069e30b45d90329/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -127266,6 +127276,451 @@ python3 -m unittest discover -s tests -v
 [Machine receipt](capture-v10/evidence/actions/e1ac3fd353fa478096c67d22f93c40d5/terminal.json)
 
 </details>
+
+<details><summary>verify-local · SUCCEEDED · 7a1dba2c5f0c48ff8015fc7fbaebb7d0</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . verify-local
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:28:44.310463+00:00 · **UTC completion:** 2026-10-20T12:29:11.555952+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "VERIFIED_LOCAL_ONLY"
+}
+```
+
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/local-checks.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/local-checks.json) · SHA-256 `0e332acc3927698fa7c9903d5a3090c3d39b1c9d80a58be2f8d6556233015bfd`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/verified-source-identity.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/verified-source-identity.json) · SHA-256 `008870e289c5951d030d565600d2355da70eb1ad29387b15a3adb7744e77dee1`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/auxiliary-schema-compatibility.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/auxiliary-schema-compatibility.json) · SHA-256 `206f8abe83224bc8fb59ece5d082d4c0758c5bb641470deb32e1f88e4fe9b8dc`
+- [Artifact: evidence/references/Q1-SF1.json](capture-v10/evidence/references/Q1-SF1.json) · SHA-256 `464ca379b837526dcf4adabd78031a04a7ae03854a7c595b66b2ef7dba0a5739`
+- [Artifact: evidence/references/Q1-SF2.json](capture-v10/evidence/references/Q1-SF2.json) · SHA-256 `c38deafd4535113c9aebb3808961090d1ef83e9599de900252b5d55753aa95c7`
+- [Artifact: evidence/references/Q1-SF5.json](capture-v10/evidence/references/Q1-SF5.json) · SHA-256 `7e56282ff7578634839739f77e7b11a0991a947901b0b5697adff621ff81d06d`
+- [Artifact: evidence/references/Q1-SF10.json](capture-v10/evidence/references/Q1-SF10.json) · SHA-256 `6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3`
+- [Artifact: evidence/references/Q3-SF1.json](capture-v10/evidence/references/Q3-SF1.json) · SHA-256 `288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00`
+- [Artifact: evidence/references/Q3-SF2.json](capture-v10/evidence/references/Q3-SF2.json) · SHA-256 `e60a42c48a12589c81746bf35721a6071cd1c380590ff169b54f8b6a39251527`
+- [Artifact: evidence/references/Q3-SF5.json](capture-v10/evidence/references/Q3-SF5.json) · SHA-256 `cccf968100c8276aff171dab06a83e4c6da191a5b03d8405c73009110580c443`
+- [Artifact: evidence/references/Q3-SF10.json](capture-v10/evidence/references/Q3-SF10.json) · SHA-256 `a8a3b10728a3b6527a1b9caa11d612e7a8b767ff7b6666341cca23ff3115d35c`
+- [Artifact: evidence/references/Q6-SF1.json](capture-v10/evidence/references/Q6-SF1.json) · SHA-256 `763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173`
+- [Artifact: evidence/references/Q6-SF2.json](capture-v10/evidence/references/Q6-SF2.json) · SHA-256 `6aa0ed1aa685f91ea3a51613fa79db2ba3a80cd3637059cbc2e89282e92ee8c1`
+- [Artifact: evidence/references/Q6-SF5.json](capture-v10/evidence/references/Q6-SF5.json) · SHA-256 `4a2e3f5d20e0856278b67b94325c484d5ddd5897a3335d1927df4d8c8c110787`
+- [Artifact: evidence/references/Q6-SF10.json](capture-v10/evidence/references/Q6-SF10.json) · SHA-256 `da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224`
+- [Artifact: evidence/references/Q9-SF1.json](capture-v10/evidence/references/Q9-SF1.json) · SHA-256 `6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a`
+- [Artifact: evidence/references/Q9-SF2.json](capture-v10/evidence/references/Q9-SF2.json) · SHA-256 `f7efe1e10a6b43bd8a14aef4b161268399fbcb1ce8d8999a75ca29478e54df3a`
+- [Artifact: evidence/references/Q9-SF5.json](capture-v10/evidence/references/Q9-SF5.json) · SHA-256 `deb72eb2b928ec23dc9243a428e44063ad41295c050af861b7ebe8aab066e4aa`
+- [Artifact: evidence/references/Q9-SF10.json](capture-v10/evidence/references/Q9-SF10.json) · SHA-256 `720dd18635501118bb0a6f44eb6a45aba78f66f9ebf88e17948e3cee6667e646`
+- [Artifact: evidence/references/Q18-SF1.json](capture-v10/evidence/references/Q18-SF1.json) · SHA-256 `b3f7ec187ed324506d1b02183408814a9a071e1f15d808d046910659225652e4`
+- [Artifact: evidence/references/Q18-SF2.json](capture-v10/evidence/references/Q18-SF2.json) · SHA-256 `845ac5d4148fed91cd50679c11487ef88662df430f19931e2a0d614981880c41`
+- [Artifact: evidence/references/Q18-SF5.json](capture-v10/evidence/references/Q18-SF5.json) · SHA-256 `b1548ac5daeb5b921bae65b632001e7a835ed795bb93a891914864936d3c23dd`
+- [Artifact: evidence/references/Q18-SF10.json](capture-v10/evidence/references/Q18-SF10.json) · SHA-256 `155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-104b9747-001f-4c57-bafe-f1d275f294fc/scenario-checks.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-104b9747-001f-4c57-bafe-f1d275f294fc/scenario-checks.json) · SHA-256 `11126db36a90da6fc03255ac5b57edfca8d84fec0405521d374963756e343679`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-34abf3b4-5c23-4ea3-88b9-ce42efa767fa/scenario-checks.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-34abf3b4-5c23-4ea3-88b9-ce42efa767fa/scenario-checks.json) · SHA-256 `11126db36a90da6fc03255ac5b57edfca8d84fec0405521d374963756e343679`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-9886ddb0-5ed3-42cb-a929-23e5b79f39ed/scenario-checks.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-9886ddb0-5ed3-42cb-a929-23e5b79f39ed/scenario-checks.json) · SHA-256 `11126db36a90da6fc03255ac5b57edfca8d84fec0405521d374963756e343679`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-5ca5e432-0b8a-4aff-95bd-be95e1e2e1b4/scenario-checks.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-5ca5e432-0b8a-4aff-95bd-be95e1e2e1b4/scenario-checks.json) · SHA-256 `35f93f8425cebd00855d731bcad0c21111b8c050ec464bac27f63444456216ac`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-74e07c8a-f0b3-4f01-99bc-e29cbf729e43/scenario-checks.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-74e07c8a-f0b3-4f01-99bc-e29cbf729e43/scenario-checks.json) · SHA-256 `a76dbbc352f996e1cbe0d94fb8a39b1da3b849995354015f2c16909b05c07c91`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-78b69350-1260-4079-992c-883c47cd3d2a/scenario-checks.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-78b69350-1260-4079-992c-883c47cd3d2a/scenario-checks.json) · SHA-256 `a412675effc7443bc09a08669b4d8771ce07c6dbf5c2b22207027f83b67a4323`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/scenario-checks.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/scenario-checks.json) · SHA-256 `75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/metric-semantics-d9896514-9dcf-421c-9bd0-e714614b7afa/scenario-checks.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/metric-semantics-d9896514-9dcf-421c-9bd0-e714614b7afa/scenario-checks.json) · SHA-256 `0feda2e0ea784a9286b257884829fddc97adf24ff5aa5dffcfe1a6c68af55035`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-104b9747-001f-4c57-bafe-f1d275f294fc/fixture-passed.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-104b9747-001f-4c57-bafe-f1d275f294fc/fixture-passed.json) · SHA-256 `964a31c7db3127f025758d25befba15ca7eaca03b2f1125a3749c869b02da319`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-34abf3b4-5c23-4ea3-88b9-ce42efa767fa/fixture-passed.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-34abf3b4-5c23-4ea3-88b9-ce42efa767fa/fixture-passed.json) · SHA-256 `964a31c7db3127f025758d25befba15ca7eaca03b2f1125a3749c869b02da319`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-9886ddb0-5ed3-42cb-a929-23e5b79f39ed/fixture-passed.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/collector-s3-sdk-9886ddb0-5ed3-42cb-a929-23e5b79f39ed/fixture-passed.json) · SHA-256 `964a31c7db3127f025758d25befba15ca7eaca03b2f1125a3749c869b02da319`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-5ca5e432-0b8a-4aff-95bd-be95e1e2e1b4/fixture-passed.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-5ca5e432-0b8a-4aff-95bd-be95e1e2e1b4/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-74e07c8a-f0b3-4f01-99bc-e29cbf729e43/fixture-passed.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-74e07c8a-f0b3-4f01-99bc-e29cbf729e43/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-78b69350-1260-4079-992c-883c47cd3d2a/fixture-passed.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-78b69350-1260-4079-992c-883c47cd3d2a/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/fixture-passed.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/fixture-passed.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/metric-semantics-d9896514-9dcf-421c-9bd0-e714614b7afa/fixture-passed.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/metric-semantics-d9896514-9dcf-421c-9bd0-e714614b7afa/fixture-passed.json) · SHA-256 `feec97e7ffdd4f8daac2e288641f8352c1b42f12aa6edf27218b9fc02f42558d`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/shape-plain.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/shape-plain.json) · SHA-256 `4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/shape-snappy.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/shape-snappy.json) · SHA-256 `06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/metric-semantics-d9896514-9dcf-421c-9bd0-e714614b7afa/metric-records.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/metric-semantics-d9896514-9dcf-421c-9bd0-e714614b7afa/metric-records.json) · SHA-256 `987080e33c0487a168294537112ba16d3d3ca8aff0d562536b67432c709dfa40`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-5ca5e432-0b8a-4aff-95bd-be95e1e2e1b4/trace/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-5ca5e432-0b8a-4aff-95bd-be95e1e2e1b4/trace/trace-index.json) · SHA-256 `7af0884bbb8cf1edc168ab4b14a4dffd8f85ccd91a142b9aa690e3848310a927`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-74e07c8a-f0b3-4f01-99bc-e29cbf729e43/trace-corrupt/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-74e07c8a-f0b3-4f01-99bc-e29cbf729e43/trace-corrupt/trace-index.json) · SHA-256 `7a02bdbe23cdc7806fec52c3e677bfc40e75809bcb4ffeedeee0ec4f6724f305`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-74e07c8a-f0b3-4f01-99bc-e29cbf729e43/trace-typed/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-74e07c8a-f0b3-4f01-99bc-e29cbf729e43/trace-typed/trace-index.json) · SHA-256 `f65bc88a0dfb358910045c0bb3e5f9b70c8b29c6e01bc2108adf030c3eaa53e7`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-78b69350-1260-4079-992c-883c47cd3d2a/trace-false/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-78b69350-1260-4079-992c-883c47cd3d2a/trace-false/trace-index.json) · SHA-256 `863596181fe59584878d05ae80174f0a093fddf3d5c6e509e90d5a931d56a0d9`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-78b69350-1260-4079-992c-883c47cd3d2a/trace-true/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-78b69350-1260-4079-992c-883c47cd3d2a/trace-true/trace-index.json) · SHA-256 `3e3fba29fa3d49ea7fff468153b0793146c84e6a2b072fd23b4c624a6d11db5c`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/T14-sf1-m1769-n2/plan-only-trace/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/T14-sf1-m1769-n2/plan-only-trace/trace-index.json) · SHA-256 `ccc4992e7fb16777f00b9be6f81cbf94fef56ec9d975cf298cb95335cca407b9`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/T14-sf1-m1769-n2/trace/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/T14-sf1-m1769-n2/trace/trace-index.json) · SHA-256 `9a797f381c65a9e60cbc9b07a81f80099fb1ddb2e1daac3c29310360e709bbd5`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/Wipc-1000-m1769/plan-only-trace/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/Wipc-1000-m1769/plan-only-trace/trace-index.json) · SHA-256 `cb48b9bdd03ca2d6516d8ce5082b4548bcbde3b77322f22a2d7019615d9f4245`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/Wipc-1000-m1769/trace/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/Wipc-1000-m1769/trace/trace-index.json) · SHA-256 `8ab63a0d2fc8329dfd410c4e88d6f4f928346d221d4e9c82cf05f9135e88dc47`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/Wparquet-1000-m1769/plan-only-trace/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/Wparquet-1000-m1769/plan-only-trace/trace-index.json) · SHA-256 `5cdf43679240326d24f33a938e30558718a736805b1a8779dad7870f4308e847`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/Wparquet-1000-m1769/trace/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/Wparquet-1000-m1769/trace/trace-index.json) · SHA-256 `12770f1300532b8889280dc4fdbcccb69ab43cd61a4e9dda76ca3b8798a9de66`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/persist-failure/trace/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-a04fe0c1-85d7-46da-917b-cd5fd7cd80b7/persist-failure/trace/trace-index.json) · SHA-256 `9ede18be3e1ee39ce0b0570dab1d260aa0fa743fce7e8b3ff0910b400fb0f3eb`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/trace-plain-false/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/trace-plain-false/trace-index.json) · SHA-256 `44147a12b8a5d44bdec4657bc8d6fd21b6d2e3cd6eb32aabbfe04e61178e8fec`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/trace-plain-true/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/trace-plain-true/trace-index.json) · SHA-256 `96e6147e926fe446db15a67667e3b6bb9e56a061c39ed8879cf6efc991500255`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/trace-snappy-false/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/trace-snappy-false/trace-index.json) · SHA-256 `48ffec2c75b3c6dce0e205feec14641b590f324b9b362c6c3d1d8e6102d081a1`
+- [Artifact: evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/trace-snappy-true/trace-index.json](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/fixtures/granular-source-qualification-9009-c182309a-e66d-4108-929b-fb129156a852/trace-snappy-true/trace-index.json) · SHA-256 `ea6890caa5fe5c8f457e39befca2104ed08d47feb81ea597a92c42646cc783fd`
+
+[Machine receipt](capture-v10/evidence/actions/7a1dba2c5f0c48ff8015fc7fbaebb7d0/terminal.json)
+
+</details>
+
+<details><summary>prepare · SUCCEEDED · 653ba90d34fc4e7c9d7a0f067bc2de8e</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . prepare
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:30:59.378501+00:00 · **UTC completion:** 2026-10-20T12:30:59.405237+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "PREPARED_NOT_EXECUTED"
+}
+```
+
+- [Artifact: config/workloads.json](capture-v10/config/workloads.json) · SHA-256 `74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa`
+- [Artifact: evidence/orders/auxiliary.json](capture-v10/evidence/orders/auxiliary.json) · SHA-256 `8d3a97ed0633c3c3dd18191c22d2cb1006095a55253c5d9baea78373d489ad2a`
+- [Artifact: evidence/orders/calibration.json](capture-v10/evidence/orders/calibration.json) · SHA-256 `928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839`
+- [Artifact: evidence/orders/confirmation.json](capture-v10/evidence/orders/confirmation.json) · SHA-256 `15f4ce264ef7ea1eaf4a2bfbcfdb7053d19e39c62d6b6f5fc6f04e64d52890e0`
+- [Artifact: evidence/orders/discovery.json](capture-v10/evidence/orders/discovery.json) · SHA-256 `bd9fda6ca256d38dbc7bcc0f29d1b34d7eb689646003034c2fbe1162e907319d`
+- [Artifact: evidence/orders/faults.json](capture-v10/evidence/orders/faults.json) · SHA-256 `e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d`
+- [Artifact: evidence/orders/overhead.json](capture-v10/evidence/orders/overhead.json) · SHA-256 `18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb`
+- [Artifact: evidence/orders/readiness.json](capture-v10/evidence/orders/readiness.json) · SHA-256 `3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c`
+- [Artifact: evidence/orders/reserve.json](capture-v10/evidence/orders/reserve.json) · SHA-256 `87ab1dd6a47e55f273f331da8ce7a9d88573bc0b87aad94078130f490172c72d`
+- [Artifact: evidence/orders/stress.json](capture-v10/evidence/orders/stress.json) · SHA-256 `1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c`
+- [Artifact: evidence/budget/attempt-plan.json](capture-v10/evidence/budget/attempt-plan.json) · SHA-256 `2d4a59a9cacfa3928c345b129ad92fb4b27db014161bda58f0dd89d48ab08e4f`
+
+[Machine receipt](capture-v10/evidence/actions/653ba90d34fc4e7c9d7a0f067bc2de8e/terminal.json)
+
+</details>
+
+<details><summary>references · SUCCEEDED · 7d8c09f05549422bb69f0d154ce57003</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . references
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:30:59.505248+00:00 · **UTC completion:** 2026-10-20T12:30:59.527791+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "VERIFIED_EXISTING_INDEPENDENT_REFERENCE_ARTIFACTS"
+}
+```
+
+- [Artifact: evidence/references/coverage.json](capture-v10/evidence/references/coverage.json) · SHA-256 `0a87330711c824c08fccaede5e587ca19a22b6b6b705e661ce16c9fdb9945caf`
+- [Artifact: evidence/references/Q1-SF1.json](capture-v10/evidence/references/Q1-SF1.json) · SHA-256 `464ca379b837526dcf4adabd78031a04a7ae03854a7c595b66b2ef7dba0a5739`
+- [Artifact: evidence/references/Q3-SF1.json](capture-v10/evidence/references/Q3-SF1.json) · SHA-256 `288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00`
+- [Artifact: evidence/references/Q6-SF1.json](capture-v10/evidence/references/Q6-SF1.json) · SHA-256 `763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173`
+- [Artifact: evidence/references/Q9-SF1.json](capture-v10/evidence/references/Q9-SF1.json) · SHA-256 `6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a`
+- [Artifact: evidence/references/Q18-SF1.json](capture-v10/evidence/references/Q18-SF1.json) · SHA-256 `b3f7ec187ed324506d1b02183408814a9a071e1f15d808d046910659225652e4`
+- [Artifact: evidence/references/Q1-SF2.json](capture-v10/evidence/references/Q1-SF2.json) · SHA-256 `c38deafd4535113c9aebb3808961090d1ef83e9599de900252b5d55753aa95c7`
+- [Artifact: evidence/references/Q3-SF2.json](capture-v10/evidence/references/Q3-SF2.json) · SHA-256 `e60a42c48a12589c81746bf35721a6071cd1c380590ff169b54f8b6a39251527`
+- [Artifact: evidence/references/Q6-SF2.json](capture-v10/evidence/references/Q6-SF2.json) · SHA-256 `6aa0ed1aa685f91ea3a51613fa79db2ba3a80cd3637059cbc2e89282e92ee8c1`
+- [Artifact: evidence/references/Q9-SF2.json](capture-v10/evidence/references/Q9-SF2.json) · SHA-256 `f7efe1e10a6b43bd8a14aef4b161268399fbcb1ce8d8999a75ca29478e54df3a`
+- [Artifact: evidence/references/Q18-SF2.json](capture-v10/evidence/references/Q18-SF2.json) · SHA-256 `845ac5d4148fed91cd50679c11487ef88662df430f19931e2a0d614981880c41`
+- [Artifact: evidence/references/Q1-SF5.json](capture-v10/evidence/references/Q1-SF5.json) · SHA-256 `7e56282ff7578634839739f77e7b11a0991a947901b0b5697adff621ff81d06d`
+- [Artifact: evidence/references/Q3-SF5.json](capture-v10/evidence/references/Q3-SF5.json) · SHA-256 `cccf968100c8276aff171dab06a83e4c6da191a5b03d8405c73009110580c443`
+- [Artifact: evidence/references/Q6-SF5.json](capture-v10/evidence/references/Q6-SF5.json) · SHA-256 `4a2e3f5d20e0856278b67b94325c484d5ddd5897a3335d1927df4d8c8c110787`
+- [Artifact: evidence/references/Q9-SF5.json](capture-v10/evidence/references/Q9-SF5.json) · SHA-256 `deb72eb2b928ec23dc9243a428e44063ad41295c050af861b7ebe8aab066e4aa`
+- [Artifact: evidence/references/Q18-SF5.json](capture-v10/evidence/references/Q18-SF5.json) · SHA-256 `b1548ac5daeb5b921bae65b632001e7a835ed795bb93a891914864936d3c23dd`
+- [Artifact: evidence/references/Q1-SF10.json](capture-v10/evidence/references/Q1-SF10.json) · SHA-256 `6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3`
+- [Artifact: evidence/references/Q3-SF10.json](capture-v10/evidence/references/Q3-SF10.json) · SHA-256 `a8a3b10728a3b6527a1b9caa11d612e7a8b767ff7b6666341cca23ff3115d35c`
+- [Artifact: evidence/references/Q6-SF10.json](capture-v10/evidence/references/Q6-SF10.json) · SHA-256 `da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224`
+- [Artifact: evidence/references/Q9-SF10.json](capture-v10/evidence/references/Q9-SF10.json) · SHA-256 `720dd18635501118bb0a6f44eb6a45aba78f66f9ebf88e17948e3cee6667e646`
+- [Artifact: evidence/references/Q18-SF10.json](capture-v10/evidence/references/Q18-SF10.json) · SHA-256 `155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92`
+
+[Machine receipt](capture-v10/evidence/actions/7d8c09f05549422bb69f0d154ce57003/terminal.json)
+
+</details>
+
+<details><summary>verify-local · SUCCEEDED · e2b1aae05ef940e3835f2bcdfc1f502d</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . verify-local
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:30:59.623558+00:00 · **UTC completion:** 2026-10-20T12:31:20.469399+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "VERIFIED_LOCAL_ONLY"
+}
+```
+
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/local-checks.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/local-checks.json) · SHA-256 `0e332acc3927698fa7c9903d5a3090c3d39b1c9d80a58be2f8d6556233015bfd`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/verified-source-identity.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/verified-source-identity.json) · SHA-256 `7a91b302898e113095bd1a9be6e4968783981cc67b340c0bd330613757c2795e`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/auxiliary-schema-compatibility.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/auxiliary-schema-compatibility.json) · SHA-256 `206f8abe83224bc8fb59ece5d082d4c0758c5bb641470deb32e1f88e4fe9b8dc`
+- [Artifact: evidence/references/Q1-SF1.json](capture-v10/evidence/references/Q1-SF1.json) · SHA-256 `464ca379b837526dcf4adabd78031a04a7ae03854a7c595b66b2ef7dba0a5739`
+- [Artifact: evidence/references/Q1-SF2.json](capture-v10/evidence/references/Q1-SF2.json) · SHA-256 `c38deafd4535113c9aebb3808961090d1ef83e9599de900252b5d55753aa95c7`
+- [Artifact: evidence/references/Q1-SF5.json](capture-v10/evidence/references/Q1-SF5.json) · SHA-256 `7e56282ff7578634839739f77e7b11a0991a947901b0b5697adff621ff81d06d`
+- [Artifact: evidence/references/Q1-SF10.json](capture-v10/evidence/references/Q1-SF10.json) · SHA-256 `6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3`
+- [Artifact: evidence/references/Q3-SF1.json](capture-v10/evidence/references/Q3-SF1.json) · SHA-256 `288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00`
+- [Artifact: evidence/references/Q3-SF2.json](capture-v10/evidence/references/Q3-SF2.json) · SHA-256 `e60a42c48a12589c81746bf35721a6071cd1c380590ff169b54f8b6a39251527`
+- [Artifact: evidence/references/Q3-SF5.json](capture-v10/evidence/references/Q3-SF5.json) · SHA-256 `cccf968100c8276aff171dab06a83e4c6da191a5b03d8405c73009110580c443`
+- [Artifact: evidence/references/Q3-SF10.json](capture-v10/evidence/references/Q3-SF10.json) · SHA-256 `a8a3b10728a3b6527a1b9caa11d612e7a8b767ff7b6666341cca23ff3115d35c`
+- [Artifact: evidence/references/Q6-SF1.json](capture-v10/evidence/references/Q6-SF1.json) · SHA-256 `763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173`
+- [Artifact: evidence/references/Q6-SF2.json](capture-v10/evidence/references/Q6-SF2.json) · SHA-256 `6aa0ed1aa685f91ea3a51613fa79db2ba3a80cd3637059cbc2e89282e92ee8c1`
+- [Artifact: evidence/references/Q6-SF5.json](capture-v10/evidence/references/Q6-SF5.json) · SHA-256 `4a2e3f5d20e0856278b67b94325c484d5ddd5897a3335d1927df4d8c8c110787`
+- [Artifact: evidence/references/Q6-SF10.json](capture-v10/evidence/references/Q6-SF10.json) · SHA-256 `da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224`
+- [Artifact: evidence/references/Q9-SF1.json](capture-v10/evidence/references/Q9-SF1.json) · SHA-256 `6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a`
+- [Artifact: evidence/references/Q9-SF2.json](capture-v10/evidence/references/Q9-SF2.json) · SHA-256 `f7efe1e10a6b43bd8a14aef4b161268399fbcb1ce8d8999a75ca29478e54df3a`
+- [Artifact: evidence/references/Q9-SF5.json](capture-v10/evidence/references/Q9-SF5.json) · SHA-256 `deb72eb2b928ec23dc9243a428e44063ad41295c050af861b7ebe8aab066e4aa`
+- [Artifact: evidence/references/Q9-SF10.json](capture-v10/evidence/references/Q9-SF10.json) · SHA-256 `720dd18635501118bb0a6f44eb6a45aba78f66f9ebf88e17948e3cee6667e646`
+- [Artifact: evidence/references/Q18-SF1.json](capture-v10/evidence/references/Q18-SF1.json) · SHA-256 `b3f7ec187ed324506d1b02183408814a9a071e1f15d808d046910659225652e4`
+- [Artifact: evidence/references/Q18-SF2.json](capture-v10/evidence/references/Q18-SF2.json) · SHA-256 `845ac5d4148fed91cd50679c11487ef88662df430f19931e2a0d614981880c41`
+- [Artifact: evidence/references/Q18-SF5.json](capture-v10/evidence/references/Q18-SF5.json) · SHA-256 `b1548ac5daeb5b921bae65b632001e7a835ed795bb93a891914864936d3c23dd`
+- [Artifact: evidence/references/Q18-SF10.json](capture-v10/evidence/references/Q18-SF10.json) · SHA-256 `155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-71ae2556-875e-4f0b-84e7-65549d060dea/scenario-checks.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-71ae2556-875e-4f0b-84e7-65549d060dea/scenario-checks.json) · SHA-256 `11126db36a90da6fc03255ac5b57edfca8d84fec0405521d374963756e343679`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-a92b3ad0-b0e2-47a1-b8dd-2e3ca9010dff/scenario-checks.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-a92b3ad0-b0e2-47a1-b8dd-2e3ca9010dff/scenario-checks.json) · SHA-256 `11126db36a90da6fc03255ac5b57edfca8d84fec0405521d374963756e343679`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-e959025a-b850-465f-8e87-bcb52a1d7e40/scenario-checks.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-e959025a-b850-465f-8e87-bcb52a1d7e40/scenario-checks.json) · SHA-256 `11126db36a90da6fc03255ac5b57edfca8d84fec0405521d374963756e343679`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-27247729-8649-4413-9615-fa728bcf2254/scenario-checks.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-27247729-8649-4413-9615-fa728bcf2254/scenario-checks.json) · SHA-256 `a76dbbc352f996e1cbe0d94fb8a39b1da3b849995354015f2c16909b05c07c91`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-33d00c6c-cec7-433e-a0a9-31f0e86f1b01/scenario-checks.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-33d00c6c-cec7-433e-a0a9-31f0e86f1b01/scenario-checks.json) · SHA-256 `a412675effc7443bc09a08669b4d8771ce07c6dbf5c2b22207027f83b67a4323`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/scenario-checks.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/scenario-checks.json) · SHA-256 `75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-b8a2d660-4a8b-4b97-b46d-f640946b2c5c/scenario-checks.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-b8a2d660-4a8b-4b97-b46d-f640946b2c5c/scenario-checks.json) · SHA-256 `a48b2f208e1c7b0ce89191d212cc71ed90e9bacaa2772cadc01547884209fed9`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/metric-semantics-389bd2ae-0ed4-40e3-82a3-a9a70b5f71df/scenario-checks.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/metric-semantics-389bd2ae-0ed4-40e3-82a3-a9a70b5f71df/scenario-checks.json) · SHA-256 `0feda2e0ea784a9286b257884829fddc97adf24ff5aa5dffcfe1a6c68af55035`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-71ae2556-875e-4f0b-84e7-65549d060dea/fixture-passed.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-71ae2556-875e-4f0b-84e7-65549d060dea/fixture-passed.json) · SHA-256 `964a31c7db3127f025758d25befba15ca7eaca03b2f1125a3749c869b02da319`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-a92b3ad0-b0e2-47a1-b8dd-2e3ca9010dff/fixture-passed.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-a92b3ad0-b0e2-47a1-b8dd-2e3ca9010dff/fixture-passed.json) · SHA-256 `964a31c7db3127f025758d25befba15ca7eaca03b2f1125a3749c869b02da319`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-e959025a-b850-465f-8e87-bcb52a1d7e40/fixture-passed.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/collector-s3-sdk-e959025a-b850-465f-8e87-bcb52a1d7e40/fixture-passed.json) · SHA-256 `964a31c7db3127f025758d25befba15ca7eaca03b2f1125a3749c869b02da319`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-27247729-8649-4413-9615-fa728bcf2254/fixture-passed.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-27247729-8649-4413-9615-fa728bcf2254/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-33d00c6c-cec7-433e-a0a9-31f0e86f1b01/fixture-passed.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-33d00c6c-cec7-433e-a0a9-31f0e86f1b01/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/fixture-passed.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/fixture-passed.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-b8a2d660-4a8b-4b97-b46d-f640946b2c5c/fixture-passed.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-b8a2d660-4a8b-4b97-b46d-f640946b2c5c/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/metric-semantics-389bd2ae-0ed4-40e3-82a3-a9a70b5f71df/fixture-passed.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/metric-semantics-389bd2ae-0ed4-40e3-82a3-a9a70b5f71df/fixture-passed.json) · SHA-256 `feec97e7ffdd4f8daac2e288641f8352c1b42f12aa6edf27218b9fc02f42558d`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/shape-plain.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/shape-plain.json) · SHA-256 `4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/shape-snappy.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/shape-snappy.json) · SHA-256 `06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/metric-semantics-389bd2ae-0ed4-40e3-82a3-a9a70b5f71df/metric-records.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/metric-semantics-389bd2ae-0ed4-40e3-82a3-a9a70b5f71df/metric-records.json) · SHA-256 `987080e33c0487a168294537112ba16d3d3ca8aff0d562536b67432c709dfa40`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-27247729-8649-4413-9615-fa728bcf2254/trace-corrupt/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-27247729-8649-4413-9615-fa728bcf2254/trace-corrupt/trace-index.json) · SHA-256 `ad188d3022c09b25c6aa09f4c327ecf89a0cbf61ccf0c8a871f66decfb5ff28d`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-27247729-8649-4413-9615-fa728bcf2254/trace-typed/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-27247729-8649-4413-9615-fa728bcf2254/trace-typed/trace-index.json) · SHA-256 `02743934a747bf785a22e82b75f7433450aef210d9e9e075f3a16600ef7a1947`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-33d00c6c-cec7-433e-a0a9-31f0e86f1b01/trace-false/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-33d00c6c-cec7-433e-a0a9-31f0e86f1b01/trace-false/trace-index.json) · SHA-256 `7f4ac592024fa864dd9a128e25b5bd915f8c575029c55a4ab1ae392277da87fa`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-33d00c6c-cec7-433e-a0a9-31f0e86f1b01/trace-true/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-33d00c6c-cec7-433e-a0a9-31f0e86f1b01/trace-true/trace-index.json) · SHA-256 `1c72ed2f585001b2940c6796c551693daa056a3f9b4b9cc1540ad78009f3119f`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/trace-plain-false/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/trace-plain-false/trace-index.json) · SHA-256 `d5eede5ec03c865df93cb7a0cd042b3d933564d0da939fd20b4c967b8352d9c8`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/trace-plain-true/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/trace-plain-true/trace-index.json) · SHA-256 `5ca8e73fe372ed23e36ce0ad570f2883fb74650879370bc38dcb80121b89d5f6`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/trace-snappy-false/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/trace-snappy-false/trace-index.json) · SHA-256 `36f93ace5cb9b1f054dfefea4a68a258cdd548341d22b015311942443af56aae`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/trace-snappy-true/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-3ac7e73d-a4dd-4b0c-9e84-0741f72e1500/trace-snappy-true/trace-index.json) · SHA-256 `859765ae272c447d1944a834a385df86b316fadd6961c8c4ee579626c493041a`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/T14-sf1-m1769-n2/plan-only-trace/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/T14-sf1-m1769-n2/plan-only-trace/trace-index.json) · SHA-256 `c34d132bff0cfeb361339bc4d36ac6bed04b6216cb9bba70afd67dc21f397eb4`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/T14-sf1-m1769-n2/trace/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/T14-sf1-m1769-n2/trace/trace-index.json) · SHA-256 `700aeb330c28188f483929fa762834076d0b41e7ca48a655a3272a31d194d631`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/Wipc-1000-m1769/plan-only-trace/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/Wipc-1000-m1769/plan-only-trace/trace-index.json) · SHA-256 `a14c628650883c392a3f1aaf2eba15575b4aaf8cce1044c3a0919ad125f1da83`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/Wipc-1000-m1769/trace/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/Wipc-1000-m1769/trace/trace-index.json) · SHA-256 `420a9dbfd1a209cc9912705c8b1971ac4e5167dbe17a8acdcd52d6718e543597`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/Wparquet-1000-m1769/plan-only-trace/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/Wparquet-1000-m1769/plan-only-trace/trace-index.json) · SHA-256 `132a9774eb3709171c1975286beb97c8fe61f334ebd538a677831ef06ed51b68`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/Wparquet-1000-m1769/trace/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/Wparquet-1000-m1769/trace/trace-index.json) · SHA-256 `cea39442d1ae1ca3e14f01c2c9084678372abfa6af971db650b0f10b7b4de147`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/persist-failure/trace/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-749022ac-9916-4354-bde0-9609efb7e033/persist-failure/trace/trace-index.json) · SHA-256 `0305d2ee571fcf96cd6e4950ba1e7b3d8ba3e721793d01aa4829188b7270849c`
+- [Artifact: evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-b8a2d660-4a8b-4b97-b46d-f640946b2c5c/trace/trace-index.json](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/fixtures/granular-source-qualification-9379-b8a2d660-4a8b-4b97-b46d-f640946b2c5c/trace/trace-index.json) · SHA-256 `9ea6a8ce04fb9fbc2c28f332760dcc890ab839dee712e3e60eb46844d908f58e`
+
+[Machine receipt](capture-v10/evidence/actions/e2b1aae05ef940e3835f2bcdfc1f502d/terminal.json)
+
+</details>
+
+<details><summary>freeze-source · SUCCEEDED · d01fe91eb64e46c18c6b1ca6a7ecb316</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . freeze-source
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:32:29.683536+00:00 · **UTC completion:** 2026-10-20T12:32:47.930030+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "ACTUAL_SOURCE_BYTES_FROZEN"
+}
+```
+
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `0199063efcd604a043e31e67e9f5da23885da00068ee04144a2fde8bbdd089d1`
+
+[Machine receipt](capture-v10/evidence/actions/d01fe91eb64e46c18c6b1ca6a7ecb316/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5199a7b5fb5b49f0bc5eaf77d05fb896</summary>
+
+**Why:** Rebuild production artifacts from the refreshed frozen source after bounded reconciliation and memory probe changes; no cloud deployment
+
+**Command:**
+
+~~~sh
+python3 python/campaign.py --root . build
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:36:10.408482+00:00 · **UTC completion:** 2026-10-20T12:39:00.855186+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5199a7b5fb5b49f0bc5eaf77d05fb896/terminal.json)
+
+</details>
+
+<details><summary>build · SUCCEEDED · 0d880446e5634b09afafc0eaf14f38d5</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . build
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:36:10.454241+00:00 · **UTC completion:** 2026-10-20T12:39:00.821935+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "BUILT_NOT_DEPLOYED"
+}
+```
+
+- [Artifact: evidence/build/artifacts/0199063efcd604a043e31e67e9f5da23885da00068ee04144a2fde8bbdd089d1/worker.zip](capture-v10/evidence/build/artifacts/0199063efcd604a043e31e67e9f5da23885da00068ee04144a2fde8bbdd089d1/worker.zip) · SHA-256 `8fada5cf4cc2a3bce742c97e9748df24e6beb32d253948463b59525d84f7cd9b`
+- [Artifact: evidence/build/manifest.json](capture-v10/evidence/build/manifest.json) · SHA-256 `31164084458bf3533efc1c05ffb7b810e0df086158b49a0280984449fe66c377`
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `0199063efcd604a043e31e67e9f5da23885da00068ee04144a2fde8bbdd089d1`
+- [Artifact: evidence/build/artifacts/0199063efcd604a043e31e67e9f5da23885da00068ee04144a2fde8bbdd089d1/telemetry-layer.zip](capture-v10/evidence/build/artifacts/0199063efcd604a043e31e67e9f5da23885da00068ee04144a2fde8bbdd089d1/telemetry-layer.zip) · SHA-256 `5b09a62a75818dddc0f8350236cc9a0e089268935d262783141320fddb12ad60`
+
+[Machine receipt](capture-v10/evidence/actions/0d880446e5634b09afafc0eaf14f38d5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2e53f333733b4fdb990f2d2e08d7e361</summary>
+
+**Why:** Refresh the configuration-bound usage forecast using archived pricing and current public AWS pricing metadata; do not invoke account APIs or Lambda
+
+**Command:**
+
+~~~sh
+python3 python/campaign.py --root . forecast
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:37:52.108122+00:00 · **UTC completion:** 2026-10-20T12:37:52.175016+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'python/campaign.py', '--root', '.', 'forecast']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2e53f333733b4fdb990f2d2e08d7e361/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ffd7f1a010254c6895e68ae0e3ce09f5</summary>
+
+**Why:** Refresh the configuration-bound forecast after the completed build; verify public pricing metadata without account API or Lambda calls
+
+**Command:**
+
+~~~sh
+python3 python/campaign.py --root . forecast
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:39:40.451343+00:00 · **UTC completion:** 2026-10-20T12:39:45.272565+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ffd7f1a010254c6895e68ae0e3ce09f5/terminal.json)
+
+</details>
+
+<details><summary>forecast · SUCCEEDED · afec7392f7b643b5b069e30b45d90329</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . forecast
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:39:40.507734+00:00 · **UTC completion:** 2026-10-20T12:39:45.261440+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "maximum_attempts": 15584,
+  "planned_attempts_if_no_failure": 8292,
+  "status": "FORECAST_ARCHIVED_NO_CLOUD_EXECUTION"
+}
+```
+
+- [Artifact: evidence/sources/pricing/current-head-check.json](capture-v10/evidence/sources/pricing/current-head-check.json) · SHA-256 `78f64a22b369245ccf4b20e54f95424b54aaae78ecce024f144612259f1549fc`
+- [Artifact: evidence/budget/launch-forecast.json](capture-v10/evidence/budget/launch-forecast.json) · SHA-256 `9f8eab5a092346978b1c42be6c5a3b44299cd38bbd8622562c34bd084dcbaa54`
+
+[Machine receipt](capture-v10/evidence/actions/afec7392f7b643b5b069e30b45d90329/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -127633,3 +128088,14 @@ Independent review found no blocking issue in bounded reconciliation, and identi
 The similar Rust peaks for 1 MiB and 8 MiB support the streaming implementation on this host. They do not establish whole-collector concurrency behavior, Linux enforcement, Lambda feasibility, or the combined worker/exporter 64 MiB requirement. Docker startup still reports no daemon socket; the user has been asked to finish or dismiss its macOS startup prompt. No administrator credential was handled. If Linux testing uses x86 emulation on Apple Silicon, that limitation must remain visible and cannot be treated as native Lambda qualification.
 
 No new cloud calls, deployments or benchmark attempts were made in this increment. No reserve results were opened. The engineering study sheet now links directly to this canonical journal. Production build, current pricing/forecast, deployment readiness, instrumentation qualification, new measurements, modeling, archive closure and final reports remain outstanding. No percentage or ETA is inferred from passing local tests.
+
+
+### Same-day follow-up — production build, forecast and branch backup
+
+The production x86_64 Linux worker and external extension both built successfully under [build action 0d880446e5634b09afafc0eaf14f38d5](capture-v10/evidence/actions/0d880446e5634b09afafc0eaf14f38d5/terminal.json). The exact command was `python3 python/campaign.py --root . build`, wrapped in `record_command.py`. Source closure SHA-256 is `0199063efcd604a043e31e67e9f5da23885da00068ee04144a2fde8bbdd089d1`; worker ELF SHA-256 is `2d48250baa7ddad222c5f2e1242eecd361b4306f77204171811fe07de7e86e43`; extension ELF SHA-256 is `e961f19aafb86c3b5ca4bbdcabb4ff803a2b3bd9377f59273d32269c293424cf`. [Build manifest](capture-v10/evidence/build/manifest.json) retains package hashes and tool identities. Compilation is not deployment or memory qualification.
+
+An attempted parallel forecast correctly failed with `ANOTHER_OPERATION_IS_ACTIVE`, while the build held the campaign lock; [failed engineering receipt](capture-v10/evidence/actions/2e53f333733b4fdb990f2d2e08d7e361/terminal.json). After the build ended, the sequential `python3 python/campaign.py --root . forecast` succeeded: [forecast action afec7392f7b643b5b069e30b45d90329](capture-v10/evidence/actions/afec7392f7b643b5b069e30b45d90329/terminal.json). This checked public pricing metadata; it made no AWS account API or Lambda invocation. Forecast assumptions and saved-price limitations remain in its artifact.
+
+Fresh `campaign.py --root . status` reports all six local gates CURRENT: build, forecast, freeze-source, prepare, references and verify-local. R10 dispatches remain zero and reserve remains sealed. The approved total-memory scope is still unqualified, so those six gates do not authorize launch alone.
+
+Five focused commits were pushed to `codex/lambda-granular-v3-r10`: `b861e6cd` bounded archive verification, `088c0a4f` memory probe, `02369f32` TLS fixture, `be40dff5` process-scope guard, and `2efe1d3a` documentation. `git ls-remote` independently verified remote head `2efe1d3a17cc3e1ca7501ed07aa52b6a66631506` before this follow-up entry. The small documentation follow-up is committed separately. Unrelated historical working-tree changes remain untouched.
