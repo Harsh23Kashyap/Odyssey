@@ -10,11 +10,11 @@ The current source passed complete canonical local verification: 423 Python test
 
 Supplemental ARM Linux checks passed direct kernel address-space exhaustion at 40 MiB and production-capacity 16 MiB fixed-heap saturation/recovery. These are narrowly labeled mechanism checks. They do not establish simultaneous worker/helper saturation, complete telemetry ownership or an x86 runtime pass. Ordinary tiny-Q6, warm-reuse and fault-preservation receipts are retained separately. Qualification fixtures are not Lambda benchmark results.
 
-**Current external limitations:** AWS explicitly denied the approved temporary qualification host's `RunInstances --dry-run`. GitHub refused publishing a new workflow because the existing sign-in lacks workflow scope; the workflow is preserved locally and no runner job ran. No permissions or credential scopes were changed. A local full-system x86 Linux guest is being prepared instead: QEMU 11.1.1 is installed, its 9p device is present, and the dated official Ubuntu image has downloaded completely with matching SHA-256. The provisioning boot completed and powered down after Docker and pinned-image setup. The powered-off parent disk was sealed (action `0ff5908f6f81482798ecd4c1d63dd799`) before booting its separate offline overlay. The offline functional qualification is running with no NIC. This is emulated functional testing, not native x86 performance evidence.
+**Current external limitations:** AWS explicitly denied the approved temporary qualification host's `RunInstances --dry-run`. GitHub refused publishing a new workflow because the existing sign-in lacks workflow scope; the workflow is preserved locally and no runner job ran. No permissions or credential scopes were changed. A local full-system x86 Linux guest is being prepared instead: QEMU 11.1.1 is installed, its 9p device is present, and the dated official Ubuntu image has downloaded completely with matching SHA-256. The provisioning boot completed and powered down after Docker and pinned-image setup. The powered-off parent disk was sealed (action `0ff5908f6f81482798ecd4c1d63dd799`) before booting its separate offline overlay. The first offline functional run completed with preserved host-setup failures; a fresh two-vCPU guest is being provisioned for the corrected run. The qualification test boot has no NIC. This is emulated functional testing, not native x86 performance evidence.
 
 **Next actions:** inspect the offline x86 mechanism/protocol results and complete the separate exact-bootstrap fixture; establish the complete memory-ownership and saturation evidence; then perform admitted deployed readiness, overhead and fault qualification. Full main/auxiliary measurements, frozen model selection, independent confirmation, sealed reserve capture, archive closure, offline replay and scoped cleanup remain required. No admission gate will be replaced by an assumed pass.
 
-The global historical dispatch total remains 718; the shared readiness ceiling is 181 and the global ceiling is 15,584. Local tests and archive transfers consume no Lambda attempts. The last ordinary checkpoint was pushed and independently remote-verified as `fda5c95e19ae20e3582be1d6ad66016eb803d01c` on `codex/lambda-granular-v3-r10`; later uncommitted work remains explicitly separate. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
+The global historical dispatch total remains 718; the shared readiness ceiling is 181 and the global ceiling is 15,584. Local tests and archive transfers consume no Lambda attempts. The last ordinary checkpoint was pushed and independently remote-verified as `79e28d5d347b412ca5b0a1fd61ce456189d1bb5b` on `codex/lambda-granular-v3-r10`; later uncommitted work remains explicitly separate. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
 
 The chronological entries below preserve prior checkpoints, failures and superseded designs. Their old “next” actions and smaller test counts are historical; this section states the current work.
 
@@ -123162,6 +123162,11 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 614b94f8d34d466294d4b508c8f1cd53 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/614b94f8d34d466294d4b508c8f1cd53/started.json) |
 | 65f8a54f96404c2f99c73a6793124eb6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/65f8a54f96404c2f99c73a6793124eb6/terminal.json) |
 | 8fc14c59a5a4441798c229fb1395b258 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8fc14c59a5a4441798c229fb1395b258/terminal.json) |
+| 65b5c0904bda4589a4679fea8be0ee4e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/65b5c0904bda4589a4679fea8be0ee4e/terminal.json) |
+| df265d14dfbe4fa4b8903e27a3fd4022 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/df265d14dfbe4fa4b8903e27a3fd4022/terminal.json) |
+| 1b73bc08b9004398b6c50d462f36740b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1b73bc08b9004398b6c50d462f36740b/terminal.json) |
+| 240985b922f44bb78aa526cf542250a4 | verify-guest-archive-bounded-selftests | SUCCEEDED | [receipt](capture-v10/evidence/actions/240985b922f44bb78aa526cf542250a4/terminal.json) |
+| 36405a176d714337ad8c9f0f23ace863 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/36405a176d714337ad8c9f0f23ace863/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -139450,6 +139455,144 @@ git -c core.editor=true commit -m 'Add bounded offline x86 qualification host'
 [Machine receipt](capture-v10/evidence/actions/8fc14c59a5a4441798c229fb1395b258/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 65b5c0904bda4589a4679fea8be0ee4e</summary>
+
+**Why:** Stage canonical engineering account of source archive, guest execution and unchanged admission limits
+
+**Command:**
+
+~~~sh
+git add -- ../ENGINEERING-JOURNAL.md
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:05:42.395226+00:00 · **UTC completion:** 2026-10-20T19:05:42.492699+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/65b5c0904bda4589a4679fea8be0ee4e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · df265d14dfbe4fa4b8903e27a3fd4022</summary>
+
+**Why:** Commit truthful current qualification and archive checkpoint
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'Record corrected build and Linux qualification progress'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:05:42.623672+00:00 · **UTC completion:** 2026-10-20T19:05:42.695625+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/df265d14dfbe4fa4b8903e27a3fd4022/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1b73bc08b9004398b6c50d462f36740b</summary>
+
+**Why:** Publish reviewed implementation and engineering journal checkpoints to existing research branch
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:05:42.826233+00:00 · **UTC completion:** 2026-10-20T19:05:45.501176+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1b73bc08b9004398b6c50d462f36740b/terminal.json)
+
+</details>
+
+<details><summary>verify-guest-archive-bounded-selftests · SUCCEEDED · 240985b922f44bb78aa526cf542250a4</summary>
+
+**Why:** Run only three tiny synthetic archive-verifier tests; no QEMU, guest, AWS, or reserve access.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/test_verify_guest_archive.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:06:25.113710+00:00 · **UTC completion:** 2026-10-20T19:06:25.183229+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/240985b922f44bb78aa526cf542250a4/guest-archive-selftests.stdout.log](capture-v10/evidence/actions/240985b922f44bb78aa526cf542250a4/guest-archive-selftests.stdout.log) · SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- [Artifact: evidence/actions/240985b922f44bb78aa526cf542250a4/guest-archive-selftests.stderr.log](capture-v10/evidence/actions/240985b922f44bb78aa526cf542250a4/guest-archive-selftests.stderr.log) · SHA-256 `6bc5676c38799d1bc70f3e4ac29f6a5ae065963995de9d0246b6c5456f0c362a`
+- [Artifact: evidence/actions/240985b922f44bb78aa526cf542250a4/guest-archive-selftests-exit.json](capture-v10/evidence/actions/240985b922f44bb78aa526cf542250a4/guest-archive-selftests-exit.json) · SHA-256 `883cc84b4e698a2b1bef5f5f9cb34c1c8706522c8e38dc4137cb536a0a489400`
+
+[Machine receipt](capture-v10/evidence/actions/240985b922f44bb78aa526cf542250a4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 36405a176d714337ad8c9f0f23ace863</summary>
+
+**Why:** Validate study guide source remains parseable with unique existing chapter anchors after current engineering-status correction
+
+**Command:**
+
+~~~sh
+python3 -c 'from html.parser import HTMLParser; from pathlib import Path; p=Path("../../../../../reports/study-guide/edinburgh-study-guide.html"); s=p.read_text(); HTMLParser().feed(s); assert s.count("id=\"chapter-8\"")==1; assert "40 MiB Linux virtual-address limit" in s; print("HTML parsed; engineering chapter anchor and revised policy text present")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:07:01.935179+00:00 · **UTC completion:** 2026-10-20T19:07:01.967859+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/36405a176d714337ad8c9f0f23ace863/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -140490,3 +140633,11 @@ The saved forecast already reports 219.657 serial Lambda invocation hours in its
 - Four guard self-tests passed using fake children and mocked QMP only. Receipt: `capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/selftest-vm-guard-001/receipt.json`. This checks wrapper lifecycle behavior, not actual Linux memory enforcement.
 - A separate actual-bootstrap fixture is being prepared with canonical Q6 SF1 input and reference identities. Its request/mock-route checks passed; actual bootstrap execution has not started. The existing tiny-query probe is not relabeled as the complete worker.
 - Combined telemetry-memory admission remains NOT MET; no R10 Lambda dispatch, confirmation inspection, or reserve access occurred.
+
+### First x86 offline results and corrected host preparation
+
+Run-002 produced `x86-tcg-20261020T190333Z.tar.gz` (51,428,504 bytes; SHA-256 `f5b46ebd79ac05a04738e78a32aa09745bea0040bba9ef2b205108023ae8985a`) and a `RESULTS_ARCHIVED_WITH_FAILURE` receipt. The guest archived its failure evidence before poweroff; QEMU's zero exit did not make the cases pass. Docker rejected `--cpus=2` in the one-vCPU guest, before executing the affected fixture binaries. The supplemental programs separately failed execution because 9p copies retained macOS UID 501/mode 0700 while the container correctly lacked DAC override capabilities. These results establish host setup defects, not a runtime memory failure or success.
+
+The source host recipe now exposes two guest vCPUs and normalizes ownership and executable permissions on verified guest-only copies. No immutable input or production binary changed. Shell syntax validation succeeded as `81d90158968f43d8b6e6ea3e42ea9d98`; fresh run-003 preparation succeeded as `d2b3b38a7c564904a0cd8d4e4f206b5b`. Run-002's snapshot, disk, results and failures remain intact. Run-003 provisioning is active under its own bounded host guard.
+
+The engineering study guide's next-phase panel was updated to the current 16 MiB worker / 40 MiB helper / 31 MiB nested Rust-cap meanings, the actual build/archive evidence, these host setup failures, and the still-unmet admission gate. This replaces an outdated 31 MiB whole-helper description. No historical model results were changed.
