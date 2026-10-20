@@ -1,8 +1,8 @@
 //! Process samples use their own clock domain; they are not query-isolated CPU or memory.
 use crate::elapsed;
 use granular_trace::{PoolClass, PoolLease, TelemetryMemoryPool};
-use serde::{Serialize, Serializer, ser::SerializeMap};
-use serde_json::{Value, json};
+use serde::{ser::SerializeMap, Serialize, Serializer};
+use serde_json::{json, Value};
 #[cfg(unix)]
 use std::os::{
     fd::{AsRawFd, FromRawFd},
@@ -16,6 +16,9 @@ use std::{
     time::{Duration, Instant},
 };
 const PROC_TEXT_CAP: usize = 16 * 1024;
+#[path = "resources/target_process.rs"]
+mod target_process;
+pub use target_process::{discover_target_identity, write_target_process_snapshot, TargetIdentity};
 const WORKSPACE_ENTRY_CAP: usize = 4096;
 const WORKSPACE_DIRECTORY_CAP: usize = 256;
 

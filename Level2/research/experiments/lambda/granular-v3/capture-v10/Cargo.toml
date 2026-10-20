@@ -64,3 +64,7 @@ strip = "debuginfo"
 [[bin]]
 name = "workspace-sampler-probe"
 path = "src/bin/workspace_sampler_probe.rs"
+
+[[bin]]
+name = "target-process-probe"
+path = "src/bin/target_process_probe.rs"
