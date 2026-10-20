@@ -33,6 +33,10 @@ Each attempt will retain its configuration, SQL, input, plan and build identitie
 
 We will also run a small set of controlled operator and output-writing probes. These help separate effects such as filter selectivity, join work, sorting, spilling and result writing that the five benchmark queries may combine.
 
+## Rough runtime planning
+
+A versioned offline forecast currently estimates about **220 hours of serial Lambda invocation time** for the no-failure attempt plan. It uses historical v2 medians for the 160 matching main cells and assigns the 900-second Lambda maximum to 140 auxiliary/fault cells without a historical timing match. This is a planning scenario, not a promised calendar duration; it excludes engineering time, pauses, AWS delays and new R10 timing effects. The full-trace archive-size scenarios are also estimates, not measured R10 trace sizes.
+
 ## Checks before the full campaign
 
 Before dispatching the new benchmark, I will finish the local instrumentation work and verify that the timing boundaries, trace completeness, result correctness, and memory limits behave as intended. I will compare instrumented and uninstrumented runs to measure tracing overhead. If a timing boundary or memory limit cannot be validated, I will label it as unavailable and keep the campaign gated until the design is corrected.
