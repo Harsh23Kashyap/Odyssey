@@ -125027,3 +125027,22 @@ PYTHONPATH=python python3 -m unittest discover -s tests -p 'test_internal_platfo
 **What this establishes:** controller and worker enforce one matching reference byte cap and digest identity, unused copies are released earlier, and the current bounded reference set passes focused checks.
 
 **What it does not establish:** reference parsing still overlaps source bytes and a parsed tree, and accepted byte size is not a proof of allocator usage. The result-row tree, worker observation `Value`, sampler/trace state, SDK/runtime allocations, and cross-process extension allocations remain outside a proven common 64 MiB bound. The strict telemetry-memory admission gate remains **NOT MET**; cloud build/source/verification gates must be refreshed after this config and source change. No Lambda dispatch is eligible on the basis of this improvement.
+
+### R10 telemetry JSON staging-buffer reduction
+
+**Date:** 2026-10-20 UTC. **Scope:** internal telemetry extension status/error/platform-record serialization and local regression test. No AWS call, deployment, query dispatch, external archive upload, or reserve access occurred.
+
+`bounded_json` previously created a `Vec` with capacity equal to the full 1 MiB platform-record limit for every serialized record. A status or error message can be only a few kilobytes, so its temporary upload payload could reserve far more memory than its actual content. It now serializes once to a capped byte counter, reserves exactly the resulting payload length with `try_reserve_exact`, and serializes a second time into the bounded output buffer. It rejects records above the same cap and verifies both passes produce the same length. The output bytes are unchanged. The tradeoff is a second serialization pass, which costs CPU but avoids a maximum-sized buffer for small records.
+
+**Verification command, from `capture-v10`:**
+
+~~~sh
+cargo fmt --all
+cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"' --config 'source.vendored-sources.directory="vendor/registry-vendored"' --features lambda --bin telemetry-extension
+~~~
+
+**Observed result:** formatting completed and the telemetry-extension test target passed **12 tests, 0 failed**. The new test confirms byte-for-byte output equivalence, acceptance at the exact size cap, rejection one byte below required capacity, and a small output capacity for a small record. Existing vendored DataFusion/Parquet warnings remain.
+
+**What this establishes:** small extension JSON records no longer reserve the full 1 MiB staging capacity, while serialization remains capped and the output contract is preserved.
+
+**What it does not establish:** this change does not bound the serde value tree, allocator metadata, extension-wide overlapping lifetimes, sampler churn, Tokio/AWS SDK allocations, or aggregate worker-plus-extension memory. The strict shared 64 MiB gate remains **NOT MET** and no Lambda dispatch is eligible.

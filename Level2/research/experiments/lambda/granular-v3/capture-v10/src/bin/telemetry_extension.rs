@@ -440,12 +440,41 @@ impl Write for LimitedVec {
         Ok(())
     }
 }
+struct CappedCounter {
+    bytes: usize,
+    cap: usize,
+}
+impl Write for CappedCounter {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        let next = self.bytes.saturating_add(bytes.len());
+        if next > self.cap {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::OutOfMemory,
+                "bounded telemetry serialization capacity exhausted",
+            ));
+        }
+        self.bytes = next;
+        Ok(bytes.len())
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
 fn bounded_json(value: &impl Serialize, cap: usize) -> Result<Vec<u8>> {
+    let mut counter = CappedCounter { bytes: 0, cap };
+    serde_json::to_writer(&mut counter, value)?;
     let mut output = LimitedVec {
-        bytes: Vec::with_capacity(cap),
+        bytes: Vec::new(),
         cap,
     };
+    output
+        .bytes
+        .try_reserve_exact(counter.bytes)
+        .map_err(std::io::Error::other)?;
     serde_json::to_writer(&mut output, value)?;
+    if output.bytes.len() != counter.bytes {
+        bail!("bounded telemetry serializer produced inconsistent length")
+    }
     Ok(output.bytes)
 }
 fn bounded_serialize(value: &impl Serialize, cap: usize) -> Result<Vec<u8>> {
@@ -602,6 +631,17 @@ mod tests {
             "drop"
         ));
         assert!(!contains_ascii_case_insensitive("platform.report", "drop"));
+    }
+
+    #[test]
+    fn bounded_json_reserves_record_size_and_enforces_exact_cap() {
+        let value = serde_json::json!({"status":"ok","count":3});
+        let expected = serde_json::to_vec(&value).unwrap();
+        let encoded = bounded_json(&value, expected.len()).unwrap();
+        assert_eq!(encoded, expected);
+        assert_eq!(encoded.len(), expected.len());
+        assert!(encoded.capacity() < PLATFORM_RECORD_CAP);
+        assert!(bounded_json(&value, expected.len() - 1).is_err());
     }
 
     #[test]
