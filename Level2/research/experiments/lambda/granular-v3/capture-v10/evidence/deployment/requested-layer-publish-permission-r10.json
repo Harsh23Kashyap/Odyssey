@@ -1,0 +1,13 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublishOnlyEdinburghGranularR10Telemetry",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:PublishLayerVersion"
+      ],
+      "Resource": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-telemetry"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 
 **Current source and build:** all final allocation fixes passed canonical verification 430014435e504f4bbac671f75f7e0252: 461 Python tests and the Rust/fixture/recorder/ring/heap suites. Freeze 464550f7aa3848f09600f7f5d9885dc5 preserves 24,514 rows under SHA a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415. Build e38f269d14b84c28b48c5722c81b1486 succeeded as BUILT_NOT_DEPLOYED; manifest SHA 950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422. Its source/build archive passed full S3 GET verification. All 32 input locators (6,932,308,562 bytes) passed full-body SHA-256 checks. Earlier 493625 and efa618 packages remain historical.
 
-**Runtime qualification now:** exact-current v6 probes compiled; this is not admission. Full-bootstrap v5 failed before query startup on a fixture port collision; pressure runs 005/006 failed at fixture import/snapshot paths before helper startup. Their raw archives are retained. Full-bootstrap v6 then failed on an incomplete mock runtime environment; v7 then reached context parsing but rejected a malformed optional mobile-client context. Ordinary-invocation fixture v8 completed the real SF1 Q6 query correctly with complete trace/resource/archive receipts and helper exit 0. Its worker then panicked on a mock second-poll error response, so v9 corrected clean teardown. Its first correct-query repeat hit a producer backpressure timeout while two guests ran concurrently; the fresh unchanged serial repeat then completed with correct Q6, complete trace/resources/archive/cleanup, helper exit 0 and controlled worker termination without panic. Final independent local admission audit is pending. Pressure008 completed with guest exit 0 and independently passed all 23 offline checks after an explicitly recorded namespace-join verifier correction. This is supplemental pressure proof, not combined admission. Shared readiness ceiling is 181 (101 historical used, 80 remaining for R10); global ceiling remains 15,584 with 718 historical dispatches. The detailed history below retains superseded limits and failed candidates in their actual sequence.
+**Runtime qualification now:** local pinned-x86 readiness qualification PASSED in action `3a763962aa8941029905be93dfb54a3e`, bound to source `a1af4df…`, build `950ed73…` and the exact packages. Root replays passed 53 full-worker checks, 539 protocol checks and 23 supplemental pressure checks. Current lifecycle ownership review covers 26 frozen files and identifies no concrete worker telemetry heap escape. The enforced accounting envelope is 16 MiB worker heap + 40 MiB helper whole-process address space, leaving 8 MiB within 64 MiB; it is not a physical RSS claim. Receipt: `capture-v10/evidence/qualification/telemetry-allocation-x86.json`. Deployment attempt `bf293164b3764cb0becf351dee978158` passed local gates but AWS denied `lambda:PublishLayerVersion` on the exact R10 telemetry layer. No function was created by that execution path before the denial, and no R10 query ran. Offline archive and runbook completion continue. Main capture remains unqualified until deployed gates pass. R10 query dispatches remain zero. Prior failures and superseded limits remain in the chronological evidence below.
 
 The latest verification used `RUST_TEST_THREADS=1` to serialize independent test cases; concurrent producer behavior inside its writer test and the approved 100 ms limit remain unchanged. Earlier full verification `e3123795897f4510acb4135e47520098` retained a writer-barrier failure with backpressure timeout. The unchanged focused test passed in `a7cb7db1f60b49e38eb71605cb8d8903`; the failed action was not promoted to a gate.
 
@@ -123447,10 +123447,15 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 31d75f7e9f80461e9e19908e885eaf3a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/31d75f7e9f80461e9e19908e885eaf3a/terminal.json) |
 | fa03e37fac3b45579f9ee53a2576d1ce | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fa03e37fac3b45579f9ee53a2576d1ce/terminal.json) |
 | 992ab15467fd4e78adf45a2e185ca485 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/992ab15467fd4e78adf45a2e185ca485/terminal.json) |
-| c7000ecc1d4f4c4e9a6735efa0eb4bbc | archive-full-bootstrap-v9-serial-run002-evidence | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/c7000ecc1d4f4c4e9a6735efa0eb4bbc/started.json) |
+| c7000ecc1d4f4c4e9a6735efa0eb4bbc | archive-full-bootstrap-v9-serial-run002-evidence | SUCCEEDED | [receipt](capture-v10/evidence/actions/c7000ecc1d4f4c4e9a6735efa0eb4bbc/terminal.json) |
 | c2eff04c5b3441e9a8b690b9c437ec02 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c2eff04c5b3441e9a8b690b9c437ec02/terminal.json) |
 | 9b77c0aff9484549a51673b7a2072cc0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9b77c0aff9484549a51673b7a2072cc0/terminal.json) |
 | adaa92c2a8d04d059c0cc03eeae9ca77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/adaa92c2a8d04d059c0cc03eeae9ca77/terminal.json) |
+| 470fdd8c7e8d49a48ffbe2040bc4a34f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/470fdd8c7e8d49a48ffbe2040bc4a34f/terminal.json) |
+| 0b7ba083f32441aa95539ba1f0209fcf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0b7ba083f32441aa95539ba1f0209fcf/terminal.json) |
+| e0e58688b96e4d7080f9472721e1c7dd | record-current-worker-telemetry-allocation-ownership-review-v5 | SUCCEEDED | [receipt](capture-v10/evidence/actions/e0e58688b96e4d7080f9472721e1c7dd/terminal.json) |
+| 726eb246d2864d0eb2682b2f6596f3bc | bind-current-worker-ownership-review-receipt-v5 | SUCCEEDED | [receipt](capture-v10/evidence/actions/726eb246d2864d0eb2682b2f6596f3bc/terminal.json) |
+| 3a763962aa8941029905be93dfb54a3e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3a763962aa8941029905be93dfb54a3e/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -146948,7 +146953,7 @@ python3 evidence/qualification/memory-probe/allocation-proof-candidate-v1/audit_
 
 </details>
 
-<details><summary>archive-full-bootstrap-v9-serial-run002-evidence · STARTED / NO TERMINAL RECEIPT · c7000ecc1d4f4c4e9a6735efa0eb4bbc</summary>
+<details><summary>archive-full-bootstrap-v9-serial-run002-evidence · SUCCEEDED · c7000ecc1d4f4c4e9a6735efa0eb4bbc</summary>
 
 **Why:** Preserve successful serial full-bootstrap v9 run002 raw output with matching preparation/guard/serial/fixture/source bindings and new v9 comparison artifacts. Conditional S3 writes and full GET SHA checks. Host fixture only, no Lambda performance/admission claim. No VM, reserve, or production changes.
 
@@ -146960,9 +146965,9 @@ python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/re
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-20T22:55:33.730781+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-20T22:55:33.730781+00:00 · **UTC completion:** 2026-10-20T22:57:37.196518+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -146970,8 +146975,11 @@ python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/re
 {}
 ```
 
+- [Artifact: evidence/qualification/memory-probe/archive-full-bootstrap-v9-serial-run002-v1/selection-index.json](capture-v10/evidence/qualification/memory-probe/archive-full-bootstrap-v9-serial-run002-v1/selection-index.json) · SHA-256 `cc5dd3ba84a11c32dc5e0108a21ba9e5bcf41e891a2a9cf76d4dd8a1720d870a`
+- [Artifact: evidence/qualification/memory-probe/archive-full-bootstrap-v9-serial-run002-v1/archive-receipt.json](capture-v10/evidence/qualification/memory-probe/archive-full-bootstrap-v9-serial-run002-v1/archive-receipt.json) · SHA-256 `be582d6dac93097bc4f749255480f1de4c694455a6a4470c9b8385c3b1680ecc`
+- [Artifact: evidence/qualification/memory-probe/archive-full-bootstrap-v9-serial-run002-v1/archive-verification.json](capture-v10/evidence/qualification/memory-probe/archive-full-bootstrap-v9-serial-run002-v1/archive-verification.json) · SHA-256 `e56a7b42a2c49ff4edfd734cb1d6d7f376d973397ad4642be15604fba84cb114`
 
-[Machine receipt](capture-v10/evidence/actions/c7000ecc1d4f4c4e9a6735efa0eb4bbc/started.json)
+[Machine receipt](capture-v10/evidence/actions/c7000ecc1d4f4c4e9a6735efa0eb4bbc/terminal.json)
 
 </details>
 
@@ -147053,6 +147061,144 @@ python3 evidence/qualification/memory-probe/allocation-proof-candidate-v1/audit_
 
 
 [Machine receipt](capture-v10/evidence/actions/adaa92c2a8d04d059c0cc03eeae9ca77/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 470fdd8c7e8d49a48ffbe2040bc4a34f</summary>
+
+**Why:** Recheck immutable production source closure before admission; no build or Lambda action
+
+**Command:**
+
+~~~sh
+python3 -c 'import sys;from pathlib import Path;sys.path.insert(0,"python");from campaign import verify_sources;print(verify_sources(Path.cwd()))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:58:54.143064+00:00 · **UTC completion:** 2026-10-20T22:59:08.803715+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/470fdd8c7e8d49a48ffbe2040bc4a34f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0b7ba083f32441aa95539ba1f0209fcf</summary>
+
+**Why:** Replay stable revised full-worker verifier including source bundle and final helper cleanup checks; preserve previous verifier results
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/allocation-proof-candidate-v1/audit_fullbootstrap_v9.py --output evidence/qualification/memory-probe/allocation-proof-candidate-v1/root-full-bootstrap-v9-audit-v3.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:00:01.690216+00:00 · **UTC completion:** 2026-10-20T23:00:02.014216+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0b7ba083f32441aa95539ba1f0209fcf/terminal.json)
+
+</details>
+
+<details><summary>record-current-worker-telemetry-allocation-ownership-review-v5 · SUCCEEDED · e0e58688b96e4d7080f9472721e1c7dd</summary>
+
+**Why:** Persist a bounded source-only review of telemetry allocation ownership in the exact frozen current worker/helper build; do not alter production sources or qualification state.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/design/telemetry-allocation-ownership-current-v5/build_review.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:01:37.491451+00:00 · **UTC completion:** 2026-10-20T23:01:37.567657+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/design/telemetry-allocation-ownership-current-v5/ownership-review.json](capture-v10/evidence/design/telemetry-allocation-ownership-current-v5/ownership-review.json) · SHA-256 `1d6ce6d462925ecda193c0f568edcc02ba6b5b72d8157a1e8f01f6f41deb1529`
+- [Artifact: evidence/design/telemetry-allocation-ownership-current-v5/ownership-review.md](capture-v10/evidence/design/telemetry-allocation-ownership-current-v5/ownership-review.md) · SHA-256 `4eada0a829d9208fb1462f1b3cc3755caab528b5ce473283ce0bf78016fd974a`
+
+[Machine receipt](capture-v10/evidence/actions/e0e58688b96e4d7080f9472721e1c7dd/terminal.json)
+
+</details>
+
+<details><summary>bind-current-worker-ownership-review-receipt-v5 · SUCCEEDED · 726eb246d2864d0eb2682b2f6596f3bc</summary>
+
+**Why:** Bind the immutable v5 ownership report to its source-review action receipt; this pointer does not change qualification status.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/design/telemetry-allocation-ownership-current-v5/bind_review_receipt.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:01:53.934626+00:00 · **UTC completion:** 2026-10-20T23:01:53.938182+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/design/telemetry-allocation-ownership-current-v5/review-receipt.json](capture-v10/evidence/design/telemetry-allocation-ownership-current-v5/review-receipt.json) · SHA-256 `a65832db1f68be6885116e96258fc734fa373aaffcef14e1ee4fb1cfefcc7158`
+
+[Machine receipt](capture-v10/evidence/actions/726eb246d2864d0eb2682b2f6596f3bc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3a763962aa8941029905be93dfb54a3e</summary>
+
+**Why:** Root-reviewed finite local readiness admission: verify exact source/package evidence, worker ownership, independent raw replays and additive enforced telemetry envelope; main capture remains gated
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/allocation-proof-candidate-v1/admit_local_readiness.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:02:46.491316+00:00 · **UTC completion:** 2026-10-20T23:03:01.706083+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3a763962aa8941029905be93dfb54a3e/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -148416,7 +148562,7 @@ Guard action `4d53f51d187142c085f96e646dc8caea` completed the unchanged full-boo
 Current protocol run003 guard `37d596de575f4bc181339e5f2d520ffb` also completed: guest exit 0, raw archive SHA `16365feca23e6ff819c2b5d88390e4cf8b601c626c2ef4fa4351174d527b5b54`, 28,134,995 compressed bytes. Normal trace, same-worker/helper two-round reuse, tiny Q6 input/correctness and Runtime API response cases succeeded. Sink failure and trace-cap fault cases detected the expected incomplete traces and completed their failure-accounting checks. All six actual reports are being independently audited against source, executable hashes, allocation limits and archived bytes; no combined-admission receipt is created before that audit. All earlier failed preparations and captures remain visible.
 
 
-### Final local review and estimate audit — 2026-10-20 22:59 UTC
+### Final local review and estimate audit — 2026-10-20 22:57 UTC
 
 Read-only STS action `c2eff04c5b3441e9a8b690b9c437ec02` confirmed account 356764711652 and user harsh. This establishes current CLI authentication, not permission to publish the telemetry layer. No new Lambda deployment or dispatch has occurred.
 
@@ -148425,3 +148571,14 @@ Root independently replayed the clean full-worker raw archive with audit action 
 The forecast arithmetic was independently recomputed from current configuration and historical medians. The 219.6573 serial invocation-hours include 159 hours from 636 calls assigned the conservative 900-second fallback (124 auxiliary cells × five calls plus 16 fault calls). The remaining 7,656 planned calls contribute 60.6573 hours using historical medians. This is not a promised completion time; controller/archive/setup time and new tracing can change actual elapsed time. The separate 1,802-second cost scenario is not the duration used for that estimate. Readiness and calibration will replace these placeholders with observations.
 
 The successful serial full-worker run and failed concurrent run retain the same production capture limits. Their mock-S3 aggregate PUT allowance differs by 8,192 bytes, explicitly documented in `capture-v10/evidence/qualification/memory-probe/full-bootstrap-x86-v9-comparison/comparison-v2.json`. Both queries were correct; only the serial repeat captured every attempted event. Host contention is a possible confounder, not an established cause.
+
+
+### Local readiness admitted; AWS publishing permission blocks deployment — 2026-10-20 23:04 UTC
+
+Action `3a763962aa8941029905be93dfb54a3e` validated the final finite ownership/source/raw replay packet and wrote the local readiness receipt. Both `require_telemetry_allocation_qualification()` and `launch_preconditions()` passed. The frozen source and deployed-code identities remain unchanged. This closes the local accounting-envelope requirement only; it does not close deployed instrumentation qualification or main capture.
+
+Deployment action `bf293164b3764cb0becf351dee978158` then reached AWS. `PublishLayerVersion` was denied for user harsh on `arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-telemetry`. The runner calls layer publication before creating any functions. It retained the failure and did not dispatch a query. No alternative instrumentation mode or unqualified binary was substituted.
+
+The minimal resource-specific permission document is `capture-v10/evidence/deployment/requested-layer-publish-permission-r10.json`. It is a proposed permission document, not a policy that was applied. No IAM permissions were granted by this work. Once the permission exists, rerun the unchanged `uv run --with 'boto3==1.43.103' --with 'botocore[crt]==1.43.103' -- python python/campaign.py deploy` from capture-v10. Existing gates and immutable deployment reconciliation remain in force. Successful deployment must be followed by readiness, stress, calibration, matched on/off overhead, faults and the remaining instrumentation/platform/operator checks before main capture.
+
+Progress estimate is now approximately 46% complete and 54% remaining: context/design 15 points, implementation 20, local qualification 9, archive/documentation groundwork 2. This is a coarse engineering rubric, not a fraction of query attempts. R10 measured campaign attempts remain zero. Calendar completion cannot be estimated reliably while the AWS permission is unavailable; the 219.6573-hour serial invocation scenario remains a conservative workload forecast with 159 hours from unmapped-call placeholders, not a finish-time promise.

@@ -1,0 +1,387 @@
+{
+  "accounting_envelope_bytes": 58720256,
+  "architecture": "x86_64",
+  "build_manifest_sha256": "950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422",
+  "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
+  "covered_scope": [
+    "worker telemetry allocations",
+    "AWS SDK allocations used by telemetry export",
+    "TLS allocations used by telemetry export",
+    "telemetry exporter runtime allocations",
+    "native allocation paths and process memory observations",
+    "cross-process shared trace ring mapping"
+  ],
+  "created_utc": "2026-10-20T23:02:46.587928+00:00",
+  "decision": "Finite local readiness qualification of the frozen telemetry accounting envelope. Fixed worker heap and fail-closed helper whole-process address-space enforcement bound assigned allocations; source ownership and raw runtime replays support the current paths. Sampled maxima are diagnostic, not the basis of the additive bound.",
+  "evidence": [
+    {
+      "bytes": 7874468,
+      "path": "evidence/source/freeze.json",
+      "sha256": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415"
+    },
+    {
+      "bytes": 7149,
+      "path": "evidence/build/manifest.json",
+      "sha256": "950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422"
+    },
+    {
+      "bytes": 29776334,
+      "path": "evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+    },
+    {
+      "bytes": 5835029,
+      "path": "evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44"
+    },
+    {
+      "bytes": 5098,
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+    },
+    {
+      "bytes": 15916,
+      "path": "evidence/design/telemetry-allocation-ownership-current-v5/ownership-review.json",
+      "sha256": "1d6ce6d462925ecda193c0f568edcc02ba6b5b72d8157a1e8f01f6f41deb1529"
+    },
+    {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 11084,
+      "path": "evidence/source/objects/68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 5098,
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+    },
+    {
+      "bytes": 5098,
+      "path": "evidence/source/objects/a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+    },
+    {
+      "bytes": 1176,
+      "path": "src/telemetry_allocations.rs",
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "bytes": 1176,
+      "path": "evidence/source/objects/f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2",
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "bytes": 76366,
+      "path": "src/bin/bootstrap.rs",
+      "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39"
+    },
+    {
+      "bytes": 76366,
+      "path": "evidence/source/objects/78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+      "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39"
+    },
+    {
+      "bytes": 41773,
+      "path": "src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 41773,
+      "path": "evidence/source/objects/e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 56306,
+      "path": "src/worker_chunk_ipc.rs",
+      "sha256": "ef2d8f7831dbea7d1a74f48bb0bd6bc4e3e852cf57f73a7678643fab70d2a5b8"
+    },
+    {
+      "bytes": 56306,
+      "path": "evidence/source/objects/ef2d8f7831dbea7d1a74f48bb0bd6bc4e3e852cf57f73a7678643fab70d2a5b8",
+      "sha256": "ef2d8f7831dbea7d1a74f48bb0bd6bc4e3e852cf57f73a7678643fab70d2a5b8"
+    },
+    {
+      "bytes": 19528,
+      "path": "src/auxiliary_output.rs",
+      "sha256": "4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949"
+    },
+    {
+      "bytes": 19528,
+      "path": "evidence/source/objects/4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949",
+      "sha256": "4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949"
+    },
+    {
+      "bytes": 55719,
+      "path": "src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "bytes": 55719,
+      "path": "evidence/source/objects/0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "bytes": 64578,
+      "path": "src/s3.rs",
+      "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
+    },
+    {
+      "bytes": 64578,
+      "path": "evidence/source/objects/b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
+      "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
+    },
+    {
+      "bytes": 17502,
+      "path": "src/input_verification.rs",
+      "sha256": "b57dea925c487393faa5c4abe433ac1e3cd5199a3d644e384c6abc078171befd"
+    },
+    {
+      "bytes": 17502,
+      "path": "evidence/source/objects/b57dea925c487393faa5c4abe433ac1e3cd5199a3d644e384c6abc078171befd",
+      "sha256": "b57dea925c487393faa5c4abe433ac1e3cd5199a3d644e384c6abc078171befd"
+    },
+    {
+      "bytes": 51755,
+      "path": "src/auxiliary.rs",
+      "sha256": "2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3"
+    },
+    {
+      "bytes": 51755,
+      "path": "evidence/source/objects/2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3",
+      "sha256": "2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3"
+    },
+    {
+      "bytes": 39849,
+      "path": "src/resources.rs",
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "bytes": 39849,
+      "path": "evidence/source/objects/458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f",
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "bytes": 13356,
+      "path": "src/memory.rs",
+      "sha256": "4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae"
+    },
+    {
+      "bytes": 13356,
+      "path": "evidence/source/objects/4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae",
+      "sha256": "4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae"
+    },
+    {
+      "bytes": 36732,
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "bytes": 36732,
+      "path": "evidence/source/objects/1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "bytes": 11213,
+      "path": "crates/granular-trace/src/arena.rs",
+      "sha256": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725"
+    },
+    {
+      "bytes": 11213,
+      "path": "evidence/source/objects/7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725",
+      "sha256": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725"
+    },
+    {
+      "bytes": 145189,
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "20bcf78f974bac718e7679b943bb20dc52df9f6bc7ca4e7be580e30639c4bb3b"
+    },
+    {
+      "bytes": 145189,
+      "path": "evidence/source/objects/20bcf78f974bac718e7679b943bb20dc52df9f6bc7ca4e7be580e30639c4bb3b",
+      "sha256": "20bcf78f974bac718e7679b943bb20dc52df9f6bc7ca4e7be580e30639c4bb3b"
+    },
+    {
+      "bytes": 66528,
+      "path": "src/bin/telemetry_extension.rs",
+      "sha256": "ccf52d82ebfe157aac377bb29126d9dc45866dbbe68eea14b9ace5ffe3b366f0"
+    },
+    {
+      "bytes": 66528,
+      "path": "evidence/source/objects/ccf52d82ebfe157aac377bb29126d9dc45866dbbe68eea14b9ace5ffe3b366f0",
+      "sha256": "ccf52d82ebfe157aac377bb29126d9dc45866dbbe68eea14b9ace5ffe3b366f0"
+    },
+    {
+      "bytes": 12239,
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "sha256": "1c0b4fadc7350f5dc59747a667458706367fd8e70e4fdb1bb312264d19000502"
+    },
+    {
+      "bytes": 12239,
+      "path": "evidence/source/objects/1c0b4fadc7350f5dc59747a667458706367fd8e70e4fdb1bb312264d19000502",
+      "sha256": "1c0b4fadc7350f5dc59747a667458706367fd8e70e4fdb1bb312264d19000502"
+    },
+    {
+      "bytes": 1343,
+      "path": "src/bin/telemetry_extension_main.rs",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "bytes": 1343,
+      "path": "evidence/source/objects/fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "bytes": 6780,
+      "path": "src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 6780,
+      "path": "evidence/source/objects/0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 8083,
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8"
+    },
+    {
+      "bytes": 8083,
+      "path": "evidence/source/objects/c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8",
+      "sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8"
+    },
+    {
+      "bytes": 31366,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+      "sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d"
+    },
+    {
+      "bytes": 31366,
+      "path": "evidence/source/objects/d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d",
+      "sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d"
+    },
+    {
+      "bytes": 8094,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/builder.rs",
+      "sha256": "e7d82f63ebe57311f529a14e1e666b670c02639386e5bf9060bee53f67a59c84"
+    },
+    {
+      "bytes": 8094,
+      "path": "evidence/source/objects/e7d82f63ebe57311f529a14e1e666b670c02639386e5bf9060bee53f67a59c84",
+      "sha256": "e7d82f63ebe57311f529a14e1e666b670c02639386e5bf9060bee53f67a59c84"
+    },
+    {
+      "bytes": 23397,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/mod.rs",
+      "sha256": "37e963d4e5d31fe88817f5eb2fed61e1678c44a37e01061a5681ebe02edd102a"
+    },
+    {
+      "bytes": 23397,
+      "path": "evidence/source/objects/37e963d4e5d31fe88817f5eb2fed61e1678c44a37e01061a5681ebe02edd102a",
+      "sha256": "37e963d4e5d31fe88817f5eb2fed61e1678c44a37e01061a5681ebe02edd102a"
+    },
+    {
+      "bytes": 72097,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "sha256": "7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b"
+    },
+    {
+      "bytes": 72097,
+      "path": "evidence/source/objects/7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b",
+      "sha256": "7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b"
+    },
+    {
+      "bytes": 7913,
+      "path": "vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs",
+      "sha256": "7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985"
+    },
+    {
+      "bytes": 7913,
+      "path": "evidence/source/objects/7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985",
+      "sha256": "7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985"
+    },
+    {
+      "bytes": 7718,
+      "path": "evidence/design/telemetry-allocation-ownership-current-v4/ownership-review.json",
+      "sha256": "1a4562550eb95a0b5ba68b659956240c4b3b360104b8aef253e7169a2d43034d"
+    },
+    {
+      "bytes": 15435,
+      "path": "evidence/qualification/memory-probe/allocation-proof-candidate-v1/root-full-bootstrap-v9-audit-v3.json",
+      "sha256": "652beece6bb06e707faba3e3844efd6678d4b2758c89709780f2103256d49c82"
+    },
+    {
+      "bytes": 125253,
+      "path": "evidence/qualification/memory-probe/allocation-proof-candidate-v1/root-protocol-run003-audit.json",
+      "sha256": "5c0bfce8985382221b55dd9c2da8b338fa7eff4eecc16ec995b4387048f5a3aa"
+    },
+    {
+      "bytes": 6273,
+      "path": "evidence/qualification/memory-probe/simultaneous-pressure-x86-v4/run-008-output/root-independent-verification-v2.json",
+      "sha256": "49099ac2acf3cf5252dc51fb3437f968dc567a688c3288639323ddab6e430f03"
+    },
+    {
+      "bytes": 71676,
+      "path": "evidence/qualification/memory-probe/allocation-proof-candidate-v1/candidate-assembly-006.json",
+      "sha256": "01423e4dc5796e6622597ac7c9ff19c5818de0556cf6b6c79394a87581c77de5"
+    },
+    {
+      "bytes": 3139844,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-x86-v9-serial-prepared/output-share/full-bootstrap-eec81650-c577-4c6f-a727-d4643f204a9d.tar.gz",
+      "sha256": "25946ce8db2136bccbaa24314dcbc3bda9bcd837b06e308bdbdafd86fac59344"
+    },
+    {
+      "bytes": 28134995,
+      "path": "evidence/qualification/memory-probe/remote-protocol-x86-v7-prepared/output-share-003/remote-protocol-v7-93f692fb-8868-4587-b60e-ed8c98780804.tar.gz",
+      "sha256": "16365feca23e6ff819c2b5d88390e4cf8b601c626c2ef4fa4351174d527b5b54"
+    },
+    {
+      "bytes": 2804,
+      "path": "evidence/qualification/memory-probe/allocation-proof-candidate-v1/full-bootstrap-v9-audit-correction-receipt.json",
+      "sha256": "c040f8a1f18f710e60c80d81ca28a0d5c3d730d1ba630881a17a3f6cd024f0f9"
+    },
+    {
+      "bytes": 25755,
+      "path": "evidence/qualification/memory-probe/archive-full-bootstrap-v9-serial-run002-v1/archive-receipt.json",
+      "sha256": "be582d6dac93097bc4f749255480f1de4c694455a6a4470c9b8385c3b1680ecc"
+    },
+    {
+      "bytes": 22045,
+      "path": "evidence/qualification/memory-probe/archive-protocol-v7-run003-v1/archive-receipt.json",
+      "sha256": "07eded187848867af4d04bea84f5e992ea995f798aea37bf630547f51e935020"
+    }
+  ],
+  "main_campaign_admitted": false,
+  "outcome": "PASS",
+  "physical_rss_hard_cap": false,
+  "qualification_stage": "LOCAL_PINNED_X86_READINESS",
+  "remote_trace_memory_identity": {
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "producer_wait_ms": 100,
+    "ring_record_bytes": 176,
+    "ring_slots": 4096,
+    "shared_ring_mapping_bytes": 1052672,
+    "trace_protocol_version": 1,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "review_script_sha256": "54d614e5275920d61b92eafe8af44a02ba7b2981fcd98eae89be14c2f4f7ea6c",
+  "schema_version": 1,
+  "scope_limits": [
+    "QEMU/TCG Linux functional qualification, not native timing or AWS Lambda performance evidence.",
+    "Worker workload allocations and baseline Lambda runtime event parsing/transport are not telemetry-export allocations.",
+    "Shared ring is charged once within helper address-space envelope; worker producer arena is nested within worker heap and helper Rust allocator within helper address-space limit.",
+    "No physical RSS, arbitrary external custom metrics, future binaries, or universally successful capture is certified.",
+    "Readiness, stress, overhead, faults and platform qualification must still pass before main capture.",
+    "Historical failed and incomplete captures remain failures and are not reclassified by this decision."
+  ],
+  "source_freeze_sha256": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415",
+  "telemetry_layer_sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+  "unassigned_headroom_bytes": 8388608,
+  "worker_package_sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+}

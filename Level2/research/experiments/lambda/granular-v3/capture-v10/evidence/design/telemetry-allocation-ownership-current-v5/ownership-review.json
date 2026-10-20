@@ -1,0 +1,376 @@
+{
+  "canonical_build": {
+    "architecture": "x86_64",
+    "build_action_id": "e38f269d14b84c28b48c5722c81b1486",
+    "deployment_status": "BUILT_NOT_DEPLOYED",
+    "helper_sha256": "09d5c286f7fddb13562171bb9d8b6817c88bf828219757751a24097d059e1a5d",
+    "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+    "manifest_path": "evidence/build/manifest.json",
+    "manifest_sha256": "950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422",
+    "package_sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+    "source_freeze_sha256": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415",
+    "worker_sha256": "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21"
+  },
+  "contract": {
+    "accounting_envelope_bytes": 58720256,
+    "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_heap_cap_bytes_nested": 32505856,
+    "helper_shared_ring_mapping_bytes_nested": 1052672,
+    "path": "config/telemetry-allocation-contract-v2.json",
+    "physical_rss_hard_cap": false,
+    "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+    "total_envelope_bytes": 67108864,
+    "unassigned_headroom_bytes": 8388608,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes_nested": 4194304
+  },
+  "frozen_topology": {
+    "campaign_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "capture_mode": "telemetry_api",
+    "external_extension": "REQUIRED_EXTERNAL_PROCESS",
+    "worker_chunk_server_owner": "external telemetry extension process in frozen configuration; not worker 16 MiB heap"
+  },
+  "not_proven": [
+    "That every possible telemetry allocation site in all dependencies or all runtime code is scoped.",
+    "That Lambda runtime event parsing/response transport allocations are telemetry-owned or included in worker heap accounting.",
+    "That helper SDK/TLS/native allocations meet the process envelope under every workload; this review only locates them in helper ownership boundary.",
+    "A physical RSS cap, full joint 64 MiB allocation qualification, or readiness/admission eligibility."
+  ],
+  "prior_native_metric_review": {
+    "path": "evidence/design/telemetry-allocation-ownership-current-v4/ownership-review.json",
+    "scope": "native DataFusion metric constructors/storage/snapshots and tracing memory-pool wrapper; focused test receipt is prior evidence, not this review's runtime qualification",
+    "sha256": "1a4562550eb95a0b5ba68b659956240c4b3b360104b8aef253e7169a2d43034d"
+  },
+  "review_id": "telemetry-allocation-ownership-current-v5",
+  "review_type": "READ_ONLY_SOURCE_OWNERSHIP_REVIEW",
+  "reviewed_source_files": [
+    {
+      "bytes": 11084,
+      "freeze_archived_path": "evidence/source/objects/68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "line_count": 285,
+      "path": "config/campaign.json",
+      "reviewed_ranges": [
+        "platform_capture and runtime configuration"
+      ],
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 5098,
+      "freeze_archived_path": "evidence/source/objects/a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+      "line_count": 89,
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "reviewed_ranges": [
+        "1-64"
+      ],
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+    },
+    {
+      "bytes": 1176,
+      "freeze_archived_path": "evidence/source/objects/f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2",
+      "line_count": 22,
+      "path": "src/telemetry_allocations.rs",
+      "reviewed_ranges": [
+        "1-22"
+      ],
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "bytes": 76366,
+      "freeze_archived_path": "evidence/source/objects/78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+      "line_count": 1552,
+      "path": "src/bin/bootstrap.rs",
+      "reviewed_ranges": [
+        "37-40",
+        "540-840",
+        "841-1078",
+        "1083-1253"
+      ],
+      "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39"
+    },
+    {
+      "bytes": 41773,
+      "freeze_archived_path": "evidence/source/objects/e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+      "line_count": 998,
+      "path": "src/bin/worker_remote_trace.rs",
+      "reviewed_ranges": [
+        "110-238",
+        "240-460",
+        "462-503",
+        "505-610"
+      ],
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 56306,
+      "freeze_archived_path": "evidence/source/objects/ef2d8f7831dbea7d1a74f48bb0bd6bc4e3e852cf57f73a7678643fab70d2a5b8",
+      "line_count": 1482,
+      "path": "src/worker_chunk_ipc.rs",
+      "reviewed_ranges": [
+        "1-80",
+        "199-378",
+        "381-510",
+        "597-730"
+      ],
+      "sha256": "ef2d8f7831dbea7d1a74f48bb0bd6bc4e3e852cf57f73a7678643fab70d2a5b8"
+    },
+    {
+      "bytes": 19528,
+      "freeze_archived_path": "evidence/source/objects/4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949",
+      "line_count": 511,
+      "path": "src/auxiliary_output.rs",
+      "reviewed_ranges": [
+        "1-270"
+      ],
+      "sha256": "4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949"
+    },
+    {
+      "bytes": 55719,
+      "freeze_archived_path": "evidence/source/objects/0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+      "line_count": 1439,
+      "path": "src/lib.rs",
+      "reviewed_ranges": [
+        "120-149",
+        "540-588",
+        "821-905",
+        "930-1033"
+      ],
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "bytes": 64578,
+      "freeze_archived_path": "evidence/source/objects/b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
+      "line_count": 1670,
+      "path": "src/s3.rs",
+      "reviewed_ranges": [
+        "1-1007"
+      ],
+      "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
+    },
+    {
+      "bytes": 17502,
+      "freeze_archived_path": "evidence/source/objects/b57dea925c487393faa5c4abe433ac1e3cd5199a3d644e384c6abc078171befd",
+      "line_count": 436,
+      "path": "src/input_verification.rs",
+      "reviewed_ranges": [
+        "1-281"
+      ],
+      "sha256": "b57dea925c487393faa5c4abe433ac1e3cd5199a3d644e384c6abc078171befd"
+    },
+    {
+      "bytes": 51755,
+      "freeze_archived_path": "evidence/source/objects/2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3",
+      "line_count": 1308,
+      "path": "src/auxiliary.rs",
+      "reviewed_ranges": [
+        "330-460",
+        "650-885",
+        "890-1090"
+      ],
+      "sha256": "2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3"
+    },
+    {
+      "bytes": 39849,
+      "freeze_archived_path": "evidence/source/objects/458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f",
+      "line_count": 1064,
+      "path": "src/resources.rs",
+      "reviewed_ranges": [
+        "1-390"
+      ],
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "bytes": 13356,
+      "freeze_archived_path": "evidence/source/objects/4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae",
+      "line_count": 376,
+      "path": "src/memory.rs",
+      "reviewed_ranges": [
+        "30-44"
+      ],
+      "sha256": "4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae"
+    },
+    {
+      "bytes": 36732,
+      "freeze_archived_path": "evidence/source/objects/1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9",
+      "line_count": 1058,
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "reviewed_ranges": [
+        "722-875",
+        "1014-1057"
+      ],
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "bytes": 11213,
+      "freeze_archived_path": "evidence/source/objects/7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725",
+      "line_count": 307,
+      "path": "crates/granular-trace/src/arena.rs",
+      "reviewed_ranges": [
+        "1-160"
+      ],
+      "sha256": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725"
+    },
+    {
+      "bytes": 145189,
+      "freeze_archived_path": "evidence/source/objects/20bcf78f974bac718e7679b943bb20dc52df9f6bc7ca4e7be580e30639c4bb3b",
+      "line_count": 4006,
+      "path": "crates/granular-trace/src/lib.rs",
+      "reviewed_ranges": [
+        "13-20",
+        "1765-1890",
+        "1957-1989",
+        "2049-2195",
+        "2266-2284",
+        "2689-2715"
+      ],
+      "sha256": "20bcf78f974bac718e7679b943bb20dc52df9f6bc7ca4e7be580e30639c4bb3b"
+    },
+    {
+      "bytes": 66528,
+      "freeze_archived_path": "evidence/source/objects/ccf52d82ebfe157aac377bb29126d9dc45866dbbe68eea14b9ace5ffe3b366f0",
+      "line_count": 1767,
+      "path": "src/bin/telemetry_extension.rs",
+      "reviewed_ranges": [
+        "1470-1477",
+        "1590-1612"
+      ],
+      "sha256": "ccf52d82ebfe157aac377bb29126d9dc45866dbbe68eea14b9ace5ffe3b366f0"
+    },
+    {
+      "bytes": 12239,
+      "freeze_archived_path": "evidence/source/objects/1c0b4fadc7350f5dc59747a667458706367fd8e70e4fdb1bb312264d19000502",
+      "line_count": 319,
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "reviewed_ranges": [
+        "1-120"
+      ],
+      "sha256": "1c0b4fadc7350f5dc59747a667458706367fd8e70e4fdb1bb312264d19000502"
+    },
+    {
+      "bytes": 1343,
+      "freeze_archived_path": "evidence/source/objects/fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5",
+      "line_count": 35,
+      "path": "src/bin/telemetry_extension_main.rs",
+      "reviewed_ranges": [
+        "1-80"
+      ],
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "bytes": 6780,
+      "freeze_archived_path": "evidence/source/objects/0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f",
+      "line_count": 173,
+      "path": "src/bin/telemetry_process_limit.rs",
+      "reviewed_ranges": [
+        "1-132"
+      ],
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 8083,
+      "freeze_archived_path": "evidence/source/objects/c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8",
+      "line_count": 184,
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "reviewed_ranges": [
+        "1-184"
+      ],
+      "sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8"
+    },
+    {
+      "bytes": 31366,
+      "freeze_archived_path": "evidence/source/objects/d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d",
+      "line_count": 962,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+      "reviewed_ranges": [
+        "62-210",
+        "370-450",
+        "546-637"
+      ],
+      "sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d"
+    },
+    {
+      "bytes": 8094,
+      "freeze_archived_path": "evidence/source/objects/e7d82f63ebe57311f529a14e1e666b670c02639386e5bf9060bee53f67a59c84",
+      "line_count": 233,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/builder.rs",
+      "reviewed_ranges": [
+        "66-103",
+        "168-213"
+      ],
+      "sha256": "e7d82f63ebe57311f529a14e1e666b670c02639386e5bf9060bee53f67a59c84"
+    },
+    {
+      "bytes": 23397,
+      "freeze_archived_path": "evidence/source/objects/37e963d4e5d31fe88817f5eb2fed61e1678c44a37e01061a5681ebe02edd102a",
+      "line_count": 708,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/mod.rs",
+      "reviewed_ranges": [
+        "50-112",
+        "145-195",
+        "278-401"
+      ],
+      "sha256": "37e963d4e5d31fe88817f5eb2fed61e1678c44a37e01061a5681ebe02edd102a"
+    },
+    {
+      "bytes": 72097,
+      "freeze_archived_path": "evidence/source/objects/7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b",
+      "line_count": 1897,
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "reviewed_ranges": [
+        "520-539"
+      ],
+      "sha256": "7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b"
+    },
+    {
+      "bytes": 7913,
+      "freeze_archived_path": "evidence/source/objects/7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985",
+      "line_count": 158,
+      "path": "vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs",
+      "reviewed_ranges": [
+        "77-165"
+      ],
+      "sha256": "7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985"
+    }
+  ],
+  "schema_version": 1,
+  "source_freeze": {
+    "artifact_rows": 24514,
+    "bytes": 7874468,
+    "path": "evidence/source/freeze.json",
+    "sha256": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415"
+  },
+  "status": "FINITE_CURRENT_WORKER_SOURCE_REVIEW_NO_ESCAPE_FOUND_NOT_64MIB_QUALIFICATION",
+  "verdict": {
+    "concrete_worker_telemetry_heap_escape_found": false,
+    "excluded_alternate_or_nonproduction_paths": [
+      "internal telemetry collector configuration branch; frozen config uses external telemetry_api extension",
+      "src/worker_telemetry_allocator.rs experimental allocator; not installed by production bootstrap",
+      "helper-owned AWS SDK/TLS/runtime/native allocations; bounded by helper process controls and must be assessed as helper evidence, not worker-heap bytes"
+    ],
+    "reviewed_paths": [
+      "worker startup, typed request and config diagnostics, trace producer creation, and request lifecycle setup",
+      "synchronous plan/metric snapshot and input-verification diagnostics",
+      "auxiliary/output diagnostics and telemetry artifact serialization/IPC",
+      "handler completion, cleanup, trace finalization, observation assembly, completion artifact and response construction",
+      "remote trace metadata/node recording and fixed-width ring event emission",
+      "in-tree DataFusion native metric constructors, snapshots, dynamic Parquet labels and repartition labels as covered by current-v4 review"
+    ],
+    "runtime_scope_limitations": [
+      "Lambda runtime JSON event deserialization precedes the handler callback; typed Request parsing is scoped after that runtime operation.",
+      "Lambda runtime response serialization/transport follows the handler future and is explicitly reported as NOT_INSTRUMENTED_OUTSIDE_HANDLER.",
+      "Worker allocation scopes are synchronous and thread-local; async query/runtime execution is not wrapped in AllocationScope.",
+      "Native malloc/mmap, allocator fragmentation and physical RSS are not established by the worker Rust GlobalAlloc fixed heap."
+    ],
+    "sampler": {
+      "path": "evidence/qualification/memory-probe/candidate-helper-retest-x86-v3/candidate_process_sampler.py",
+      "role": "read-only helper process /proc, maps and cgroup sampler; helper evidence, not a worker allocator or worker heap measurement",
+      "sha256": "e9f1295cf3405f5c2097828de1a019884e665b094bcd14eac986e35ba4789e64"
+    },
+    "statement": "No concrete telemetry-owned Rust heap allocation outside the worker fixed heap was identified in the reviewed current-binary paths. This is finite source-path evidence, not a complete allocation-site proof or a 64 MiB qualification.",
+    "workload_allocations_outside_telemetry_heap_by_design": [
+      "DataFusion logical/physical plan construction and query execution",
+      "Arrow record batches and result materialization/validation/compatibility result rows",
+      "S3 input body transfer and encoded output buffers"
+    ]
+  }
+}
