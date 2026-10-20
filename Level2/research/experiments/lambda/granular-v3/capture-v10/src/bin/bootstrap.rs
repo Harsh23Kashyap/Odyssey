@@ -1108,7 +1108,9 @@ fn main() -> Result<()> {
     } else {
         None
     };
-    datafusion::physical_plan::granular_instrumentation::install().map_err(anyhow::Error::msg)?;
+    edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+        datafusion::physical_plan::granular_instrumentation::install().map_err(anyhow::Error::msg)
+    })?;
     tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)
         .enable_all()
@@ -1149,12 +1151,15 @@ fn main() -> Result<()> {
                         event.context.request_id.clone(),
                         event.payload["attempt_id"].as_str().unwrap_or("").to_owned(),
                     ));
-                    let (frozen,destination,identity)=edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<_> {
+                    let setup=edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<_> {
                         let frozen:Value=serde_json::from_str(include_str!("../../config/campaign.json"))?;
                         let destination=application_timing::observer_destination(&frozen,&event.payload,&request_id);
                         let identity=json!({"request_id":request_id,"campaign_id":event.payload["campaign_id"],"block":event.payload["block"],"cell_id":event.payload["cell_id"],"attempt_id":event.payload["attempt_id"],"process_uuid":worker.process,"build_id":std::env::var("BUILD_ID").ok(),"config_id":std::env::var("CONFIG_ID").ok(),"identities":event.payload["expected_identities"]});
                         Ok((frozen,destination,identity))
-                    }).map_err(|error|lambda_runtime::Error::from(error.to_string()))?;
+                    });
+                    let (frozen,destination,identity)=edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+                        setup.map_err(|error|lambda_runtime::Error::from(error.to_string()))
+                    })?;
                     let clock=application_timing::ApplicationClock::start();
                     let mut result=worker.invoke(event,&clock).await;
                     let completed=Instant::now();

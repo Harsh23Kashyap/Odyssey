@@ -110,6 +110,44 @@ fn rows_into_json(rows: Vec<BTreeMap<String, Value>>) -> Value {
     )
 }
 
+/// Assemble telemetry fields under the worker allocation scope, then move the
+/// workload-owned result tree into the observation without serializing it.
+#[doc(hidden)]
+pub fn assemble_execute_observation(
+    spec: QuerySpec,
+    query_success: bool,
+    correctness_success: bool,
+    stages: BTreeMap<String, u64>,
+    snapshot: Value,
+    nodes: Vec<Value>,
+    result_digest: Value,
+    result_rows: Value,
+    error: Value,
+) -> Value {
+    let mut observation = telemetry_allocations::with_scope(|| {
+        let mut object = serde_json::Map::new();
+        object.insert("schema_version".into(), json!(3));
+        object.insert("spec".into(), serde_json::to_value(spec).expect("QuerySpec serialization"));
+        object.insert("query_success".into(), json!(query_success));
+        object.insert("correctness_success".into(), json!(correctness_success));
+        object.insert("stages_ns".into(), serde_json::to_value(stages).expect("stage serialization"));
+        object.insert("feature_snapshots".into(), json!({"postplan":snapshot}));
+        let nodes = Value::Array(nodes);
+        object.insert("operator_metrics".into(), nodes.clone());
+        object.insert("nodes".into(), nodes);
+        object.insert("result_digest".into(), result_digest);
+        object.insert("failure".into(), error);
+        Value::Object(object)
+    });
+    telemetry_allocations::with_scope(|| {
+        observation
+            .as_object_mut()
+            .expect("observation object")
+            .insert("result_rows".into(), result_rows);
+    });
+    observation
+}
+
 fn materialize_result_batches(
     batches: &[datafusion::arrow::record_batch::RecordBatch],
     schema: &datafusion::arrow::datatypes::Schema,
@@ -908,10 +946,11 @@ pub async fn execute(
     });
     let t = Instant::now();
     let result = collect(plan.clone(), ctx.task_ctx()).await;
-    // Result copying, checking, native metric export and observation assembly
-    // are telemetry. Arrow execution buffers retain their original allocator.
-    let _telemetry_allocations = telemetry_allocations::AllocationScope::enter();
-    stages.insert("query_collect_ns".into(), elapsed(t));
+    // Keep the collected Arrow batches and all result materialization,
+    // validation, and compatibility JSON rows on the workload allocator.
+    telemetry_allocations::with_scope(|| {
+        stages.insert("query_collect_ns".into(), elapsed(t));
+    });
     resources::boundary("query_collection_end");
     let mut query_success = false;
     let mut correctness_success = false;
@@ -926,47 +965,73 @@ pub async fn execute(
                 let _s = granular_trace::span("result.materialize");
                 materialize_result_batches(&batches, plan.schema().as_ref())
             })();
-            stages.insert("result_materialize_ns".into(), elapsed(t));
+            telemetry_allocations::with_scope(|| {
+                stages.insert("result_materialize_ns".into(), elapsed(t));
+            });
             match materialized {
                 Ok(rows) => {
                     let t = Instant::now();
-                    result_digest = json!(canonical_rows_digest(&rows).unwrap());
+                    result_digest = telemetry_allocations::with_scope(|| {
+                        json!(canonical_rows_digest(&rows).unwrap())
+                    });
                     if let Some(reference) = reference {
                         match validate_rows(&rows, reference) {
                             Ok(()) => correctness_success = true,
                             Err(e) => {
-                                error = json!({"category":"CORRECTNESS_MISMATCH","message":e.to_string()})
+                                error = telemetry_allocations::with_scope(|| {
+                                    json!({"category":"CORRECTNESS_MISMATCH","message":e.to_string()})
+                                })
                             }
                         }
                     } else {
-                        error = json!({"category":"MISSING_REFERENCE"})
+                        error = telemetry_allocations::with_scope(|| {
+                            json!({"category":"MISSING_REFERENCE"})
+                        })
                     };
-                    stages.insert("result_validate_ns".into(), elapsed(t));
+                    telemetry_allocations::with_scope(|| {
+                        stages.insert("result_validate_ns".into(), elapsed(t));
+                    });
                     // Validation and hashing are complete. Move the owned row
                     // keys and values into the compatibility JSON result tree
                     // rather than serializing and cloning the whole dataset.
                     result_rows = rows_into_json(rows);
                 }
                 Err(e) => {
-                    let message = e.to_string();
-                    let category = if message.contains("RESULT_TOO_LARGE") {
-                        "RESULT_TOO_LARGE"
-                    } else {
-                        "RESULT_SERIALIZATION"
-                    };
-                    error = json!({"category":category,"message":message});
+                    error = telemetry_allocations::with_scope(|| {
+                        let message = e.to_string();
+                        let category = if message.contains("RESULT_TOO_LARGE") {
+                            "RESULT_TOO_LARGE"
+                        } else {
+                            "RESULT_SERIALIZATION"
+                        };
+                        json!({"category":category,"message":message})
+                    });
                 }
             }
         }
         Err(e) => {
-            error = json!({"category":execution_failure_category(&e),"message":e.to_string()});
+            error = telemetry_allocations::with_scope(|| {
+                json!({"category":execution_failure_category(&e),"message":e.to_string()})
+            });
         }
     }
     // collect has torn down the stream; keep the plan alive to harvest finalized native metrics.
     let t = Instant::now();
     let nodes = snapshot_plan(&plan);
-    stages.insert("metric_harvest_ns".into(), elapsed(t));
-    json!({"schema_version":3,"spec":spec,"query_success":query_success,"correctness_success":correctness_success,"stages_ns":stages,"feature_snapshots":{"postplan":snapshot},"nodes":nodes,"operator_metrics":nodes,"result_digest":result_digest,"result_rows":result_rows,"failure":error})
+    telemetry_allocations::with_scope(|| {
+        stages.insert("metric_harvest_ns".into(), elapsed(t));
+    });
+    assemble_execute_observation(
+        spec,
+        query_success,
+        correctness_success,
+        stages,
+        snapshot,
+        nodes,
+        result_digest,
+        result_rows,
+        error,
+    )
 }
 #[cfg(test)]
 mod tests {

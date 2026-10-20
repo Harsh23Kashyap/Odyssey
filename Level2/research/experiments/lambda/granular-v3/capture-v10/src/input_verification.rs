@@ -75,7 +75,9 @@ fn retain_open<T>(opened: std::io::Result<T>, record: &mut Value, duration: u64)
                 duration,
                 granular_trace::telemetry_allocations(|| error.to_string()),
             );
-            Err(error).context("input verification open")
+            Err(granular_trace::telemetry_allocations(|| {
+                anyhow::Error::from(error).context("input verification open")
+            }))
         }
     }
 }
@@ -127,7 +129,9 @@ async fn hash_reader<R: tokio::io::AsyncRead + Unpin>(
                     duration,
                     granular_trace::telemetry_allocations(|| error.to_string()),
                 );
-                return Err(error).context("input verification read");
+                return Err(granular_trace::telemetry_allocations(|| {
+                    anyhow::Error::from(error).context("input verification read")
+                }));
             }
         };
         if n == 0 {
@@ -167,13 +171,17 @@ pub async fn verify_declared_inputs(
         )
     });
     if inputs.len() != required.len() {
-        bail!("required input count mismatch")
+        return Err(granular_trace::telemetry_allocations(|| {
+            anyhow::anyhow!("required input count mismatch")
+        }));
     }
     for (object_id, f) in inputs.iter().enumerate() {
         if !required.contains(&f.table.as_str())
             || !granular_trace::telemetry_allocations(|| seen.insert(&f.table))
         {
-            bail!("unexpected or duplicate input table")
+            return Err(granular_trace::telemetry_allocations(|| {
+                anyhow::anyhow!("unexpected or duplicate input table")
+            }));
         }
         let start = Instant::now();
         let path = granular_trace::telemetry_allocations(|| {
@@ -202,9 +210,11 @@ pub async fn verify_declared_inputs(
                         &granular_trace::telemetry_allocations(|| format!("{:?}", error.kind())),
                         error.raw_os_error(),
                         duration,
-                        error.to_string(),
+                        granular_trace::telemetry_allocations(|| error.to_string()),
                     );
-                    return Err(error).context("input verification metadata");
+                    return Err(granular_trace::telemetry_allocations(|| {
+                        anyhow::Error::from(error).context("input verification metadata")
+                    }));
                 }
             };
             granular_trace::telemetry_allocations(|| {
@@ -223,7 +233,9 @@ pub async fn verify_declared_inputs(
                     compare_ns,
                     granular_trace::telemetry_allocations(|| format!("size mismatch: {}", f.table)),
                 );
-                bail!("size mismatch: {}", f.table)
+                return Err(granular_trace::telemetry_allocations(|| {
+                    anyhow::anyhow!("size mismatch: {}", f.table)
+                }));
             }
             let t = Instant::now();
             let file = File::open(&path);
@@ -249,7 +261,9 @@ pub async fn verify_declared_inputs(
                         format!("checksum mismatch: {}", f.table)
                     }),
                 );
-                bail!("checksum mismatch: {}", f.table)
+                return Err(granular_trace::telemetry_allocations(|| {
+                    anyhow::anyhow!("checksum mismatch: {}", f.table)
+                }));
             }
             granular_trace::telemetry_allocations(|| record["success"] = json!(true));
             Ok(())
@@ -269,13 +283,13 @@ pub async fn verify_declared_inputs(
         }
         granular_trace::telemetry_allocations(|| records.push(record));
         if let Err(cause) = outcome {
-            return Err(
-                granular_trace::telemetry_allocations(|| InputVerificationError {
+            return Err(granular_trace::telemetry_allocations(|| -> anyhow::Error {
+                InputVerificationError {
                     records: json!(records),
                     cause,
-                })
-                .into(),
-            );
+                }
+                .into()
+            }));
         }
     }
     Ok(granular_trace::telemetry_allocations(|| json!(records)))
