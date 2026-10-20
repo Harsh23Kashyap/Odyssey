@@ -403,6 +403,37 @@ def _nonnegative_integer(value):
     return isinstance(value,int) and not isinstance(value,bool) and value>=0
 
 
+def _sample_worker_rss(sample):
+    """Return (lifetime high-water, current RSS) for the identified worker.
+
+    Schema 4 separates helper and target. Never substitute helper resources for
+    missing/invalid target data. Current RSS is not a lifetime high-water mark.
+    """
+    if sample.get('schema_version') == 4:
+        target = sample.get('target', {})
+        if (target.get('availability') not in ('MEASURED', 'PARTIAL')
+                or not _nonnegative_integer(target.get('pid')) or target['pid'] == 0
+                or not _nonnegative_integer(target.get('expected_start_ticks'))
+                or not _nonnegative_integer(target.get('observed_start_ticks'))
+                or target.get('observed_start_ticks') != target['expected_start_ticks']):
+            return None, None
+        memory = target.get('memory') or {}
+        pages, page_size, resident = (memory.get(key) for key in
+            ('resident_pages', 'page_size_bytes', 'resident_bytes'))
+        current = resident if (all(_nonnegative_integer(value) for value in (pages, page_size, resident))
+            and page_size > 0 and resident == pages * page_size) else None
+        status = target.get('proc_status')
+        matches = re.findall(r'^VmHWM:\s*([0-9]+)\s+kB\s*$', status, re.MULTILINE) if isinstance(status, str) else []
+        high_water = int(matches[0]) * 1024 if len(matches) == 1 else None
+        return high_water, current
+    if sample.get('schema_version') == 3:
+        usage = sample.get('sample', {}).get('rusage') or {}
+        native, unit = usage.get('max_rss_native'), usage.get('max_rss_unit')
+        return (native * (1024 if unit == 'KiB' else 1)
+                if _nonnegative_integer(native) and unit in ('bytes', 'KiB') else None), None
+    return None, None
+
+
 def _resource_diagnostics(root,record):
     """Use saved process samples as scoped observations, never as isolated operator memory."""
     from archive import contained
@@ -452,35 +483,47 @@ def _resource_diagnostics(root,record):
         index=contained(root,index_path)
         if index.is_file():
             candidates=[a for a in json.loads(index.read_text()).get('artifacts',[])
-                if a.get('source',{}).get('key',a.get('source',{}).get('s3_key','')).endswith('/resources.jsonl')]
+                if a.get('source',{}).get('key',a.get('source',{}).get('s3_key','')).endswith(('/resources.jsonl','/trace/target-process.jsonl'))]
             unique={a['sha256']:a for a in candidates}
             if len(unique)>1:raise ValueError('AMBIGUOUS_RESOURCE_SAMPLER_ARTIFACT')
             if unique:
                 item=next(iter(unique.values()));path=contained(root,item['path'])
                 if digest(path)!=item['sha256']:raise ValueError('RESOURCE_SAMPLER_HASH_MISMATCH')
                 # Streaming aggregation keeps large sample logs bounded in memory.
-                source={'path':item['path'],'sha256':item['sha256']};count=0;rss=[];workspace=[];spill_workspace=[];partial=0
+                source={'path':item['path'],'sha256':item['sha256']};count=0;rss=None;current_rss=None;workspace=None;spill_workspace=None;partial=0
+                sampler_versions=set(); missing_worker_rss=0
                 with path.open() as stream:
                     for line in stream:
-                        sample=json.loads(line);count+=1;usage=sample.get('sample',{}).get('rusage',{}) or {}
-                        native=usage.get('max_rss_native');unit=usage.get('max_rss_unit')
-                        if _nonnegative_integer(native) and unit in ('bytes','KiB'):rss.append(native*(1024 if unit=='KiB' else 1))
+                        sample=json.loads(line);count+=1
+                        version=sample.get('schema_version')
+                        sampler_versions.add(version if version in (3,4) else 'UNSUPPORTED')
+                        high_water,current=_sample_worker_rss(sample)
+                        if high_water is not None:rss=high_water if rss is None else max(rss,high_water)
+                        if current is not None:current_rss=current if current_rss is None else max(current_rss,current)
+                        if high_water is None:missing_worker_rss+=1
                         work=sample.get('workspace',{});roles=work.get('bytes_by_role',{})
                         if work.get('availability')!='MEASURED':partial+=1
                         if isinstance(roles,dict) and work.get('availability')=='MEASURED' and all(_nonnegative_integer(v) for v in roles.values()):
-                            workspace.append(sum(roles.values()));spill_workspace.append(roles.get('spill',0))
-                        elif _nonnegative_integer(roles.get('spill')):spill_workspace.append(roles['spill'])
-                diagnostics['process_lifetime_peak_rss_bytes']=max(rss) if rss else None
-                diagnostics['sampled_attempt_workspace_peak_bytes']=max(workspace) if workspace else None
-                diagnostics['sampled_spill_workspace_peak_bytes']=max(spill_workspace) if spill_workspace else None
-                availability['sampled_attempt_workspace_peak_bytes']='PARTIAL' if partial else 'MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK'
-                availability['resource_samples']={'count':count,'partial_workspace_samples':partial}
-    for name in ('process_lifetime_peak_rss_bytes','sampled_attempt_workspace_peak_bytes','sampled_spill_workspace_peak_bytes'):
+                            total=sum(roles.values());workspace=total if workspace is None else max(workspace,total)
+                        spill=roles.get('spill') if isinstance(roles,dict) else None
+                        if _nonnegative_integer(spill):spill_workspace=spill if spill_workspace is None else max(spill_workspace,spill)
+                diagnostics['process_lifetime_peak_rss_bytes']=rss
+                diagnostics['sampled_worker_rss_peak_bytes']=current_rss
+                diagnostics['sampled_attempt_workspace_peak_bytes']=workspace
+                diagnostics['sampled_spill_workspace_peak_bytes']=spill_workspace
+                availability['sampled_attempt_workspace_peak_bytes']=('NOT_RECORDED' if workspace is None
+                    else 'PARTIAL' if partial else 'MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK')
+                availability['sampled_worker_rss_peak_bytes']='MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK' if current_rss is not None else 'NOT_RECORDED'
+                availability['sampled_spill_workspace_peak_bytes']=('NOT_RECORDED' if spill_workspace is None
+                    else 'PARTIAL' if partial else 'MEASURED_SAMPLES_NOT_CONTINUOUS_PEAK')
+                availability['resource_samples']={'count':count,'partial_workspace_samples':partial,
+                    'missing_worker_lifetime_rss_samples':missing_worker_rss,'schema_versions':sorted(sampler_versions,key=str)}
+    for name in ('process_lifetime_peak_rss_bytes','sampled_worker_rss_peak_bytes','sampled_attempt_workspace_peak_bytes','sampled_spill_workspace_peak_bytes'):
         diagnostics.setdefault(name,None)
     for name,value in diagnostics.items():availability.setdefault(name,'MEASURED' if value is not None else 'NOT_RECORDED')
     return {'values':diagnostics,'availability':availability,'resource_source':source,
-        'scope':{'handler_timing_boundary':timing_boundary,'cpu':'Process including worker sampler and in-process collector, planning-end to collection-end bracket; may include snapshot/archive work.',
-                 'rss':'Process lifetime high-water RSS; may include previous warm invocations; not invocation allocation.',
+        'scope':{'handler_timing_boundary':timing_boundary,'cpu':'Worker process boundary snapshots, planning-end to collection-end bracket; includes any in-process work active in that configuration and may include snapshot/archive work.',
+                 'rss':'Worker process lifetime high-water RSS; may include previous warm invocations; not invocation allocation. Schema-4 helper memory is excluded; sampled current worker RSS is reported separately.',
                  'workspace':'Maximum observed 100ms samples, not a guaranteed continuous peak; absent spill counter is not zero.',
                  'spill':'Sum of native cumulative SpilledBytes counters; not peak spill storage.'}}
 

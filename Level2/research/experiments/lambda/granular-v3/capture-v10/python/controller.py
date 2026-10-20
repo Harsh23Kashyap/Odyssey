@@ -833,16 +833,30 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
                     if item['sha256'] == chunk['sha256']:
                         item.update(path=str(compressed.relative_to(root)), compression=metadata,
                                     decoded_sha256=item['sha256'], decoded_bytes=item['bytes'])
-    atomic_create_json(base / 'artifact-index.json', {'artifacts': mirrored})
     platform = reconcile_platform_report(root, config, base, dispatch, request['spec']['memory_mb'], observation.get('request_id'), log)
-    valid = timed_call('observation_qualification', qualify, request, observation, platform, archive_complete=observation.get('archive_complete') is True and bool(mirrored))
+    from helper_capture import ingest as ingest_helper_capture
+    helper_capture = timed_call('post_runtime_helper_join_and_archive', ingest_helper_capture,
+        root, request, observation, base, s3, mirror_artifact)
+    if helper_capture is not None:
+        mirrored.extend(helper_capture['artifacts'])
+    atomic_create_json(base / 'artifact-index.json', {'artifacts': mirrored})
+    archive_complete = observation.get('archive_complete') is True and bool(mirrored)
+    if helper_capture is not None:
+        archive_complete = archive_complete and helper_capture['archive_complete'] and helper_capture['resources_complete']
+    valid = timed_call('observation_qualification', qualify, request, observation, platform, archive_complete=archive_complete)
     valid['trace_complete'] = valid['trace_complete'] and independent_trace_complete
+    helper_resource_audit = observation.get('helper_capture', {}).get('resource_identity_audit')
+    if helper_resource_audit is not None and helper_resource_audit.get('complete') is not True:
+        valid['qualification_errors'].append('HELPER_RESOURCE_IDENTITY_INVALID')
+        valid['benchmark_eligible'] = False
     if request['trace_enabled'] and observation.get('query_success') and observation.get('trace_identity_coverage', {}).get('complete') is not True:
         valid['qualification_errors'].append('TRACE_IDENTITY_COVERAGE_INVALID')
         valid['benchmark_eligible'] = False
     if request['trace_enabled'] and not valid['trace_complete']:
         valid['benchmark_eligible'] = False
-    if receipt_observation.get('final_workspace_cleanup') is not True:
+    cleanup_complete = (helper_capture['final_workspace_cleanup'] if helper_capture is not None
+                        else receipt_observation.get('final_workspace_cleanup') is True)
+    if not cleanup_complete:
         valid['cleanup_success'] = False
         valid['benchmark_eligible'] = False
     if round_trip is None:
