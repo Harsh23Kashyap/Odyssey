@@ -4,7 +4,7 @@
 
 **Current checkpoint — 2026-10-21 IST.** Estimated project completion is **43%**, using the documented engineering rubric, not a dispatch fraction. R10 has dispatched **zero Lambda attempts**. Strict combined telemetry-memory admission is **NOT MET**. Discovery, current confirmation, reserve capture and new model fitting have not started; reserve outcomes remain unopened.
 
-**Current working source:** the allocation audit corrected `execute()` so query-result data remains on the workload allocator and diagnostic data stays in the fixed heap. The integration test exercises the actual execute path and a real missing-input diagnostic with a scoped global allocator. It also corrected input-verification error construction and startup/destination error conversion. Full verification `ce81a8ac6e88419798aca313187c17a5` passed 454 Python tests and the complete Rust/instrumentation/recorder/ring/heap suites. Root reviewed the correction and full verification passed. Source freeze `b853e786d3fb410294da7a450cb1b5b3` now preserves 24,512 artifacts under SHA `49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66`; build `a9415484aee244419bb16040343e6b86` succeeded (`BUILT_NOT_DEPLOYED`). Its build manifest SHA is `ba417e9e81e03974b049e15f917e3fbf166cbb2f3e4af2623b41367335036c41`; worker SHA is `f715201151082f3744f6c6a8155905e9cbd9f366a393507c074cbce32103525b`, helper SHA is `09d5c286f7fddb13562171bb9d8b6817c88bf828219757751a24097d059e1a5d`. Both worker and helper changed, so earlier binary protocol results are historical component evidence rather than exact-current-binary admission. An additional independent review is completing before package admission.
+**Current working source:** the allocation audit corrected `execute()` so query-result data remains on the workload allocator and diagnostic data stays in the fixed heap. The integration test exercises the actual execute path and a real missing-input diagnostic with a scoped global allocator. It also corrected input-verification error construction and startup/destination error conversion. Full verification `ce81a8ac6e88419798aca313187c17a5` passed 454 Python tests and the complete Rust/instrumentation/recorder/ring/heap suites. Root reviewed the correction and full verification passed. Source freeze `b853e786d3fb410294da7a450cb1b5b3` now preserves 24,512 artifacts under SHA `49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66`; build `a9415484aee244419bb16040343e6b86` succeeded (`BUILT_NOT_DEPLOYED`). Its build manifest SHA is `ba417e9e81e03974b049e15f917e3fbf166cbb2f3e4af2623b41367335036c41`; worker SHA is `f715201151082f3744f6c6a8155905e9cbd9f366a393507c074cbce32103525b`, helper SHA is `09d5c286f7fddb13562171bb9d8b6817c88bf828219757751a24097d059e1a5d`. Both worker and helper changed, so earlier binary protocol results are historical component evidence rather than exact-current-binary admission. Subsequent independent review completed and identified further observer/native-counter/Parquet-label allocation paths. Those are now corrected and tested in the current source; the 493625 packages are historical, not the next deployable build.
 
 The latest verification used `RUST_TEST_THREADS=1` to serialize independent test cases; concurrent producer behavior inside its writer test and the approved 100 ms limit remain unchanged. Earlier full verification `e3123795897f4510acb4135e47520098` retained a writer-barrier failure with backpressure timeout. The unchanged focused test passed in `a7cb7db1f60b49e38eb71605cb8d8903`; the failed action was not promoted to a gate.
 
@@ -16,7 +16,7 @@ The latest verification used `RUST_TEST_THREADS=1` to serialize independent test
 
 **Pressure evidence:** the run003 raw guest remains failed, with exit 1 and complete:false. Its fixture computed the complete flag before newly collected fields were installed; its shell verifier also used the wrong PID namespace. Independent offline audit `a35710a572de45919948dcf0b24a5d93` passed all 22 narrow checks and all 103 raw inventory hashes, with 10 negative/positive verifier tests in `dd85b1ce3ad14fb88582515d8f48b4bc`. It verified 14,681,552 worker telemetry bytes live during a successful TLS PUT held 524,042,000 ns, bounded helper process/Rust allocator observations, complete trace/receipt protocol fields, and a separate fail-closed 17 MiB worker request. Its label is **SUPPLEMENTAL_OVERLAP_FACTS_VERIFIED_WITH_HARNESS_FLAG_DEFECT**, not fixture PASS or combined-memory admission. Raw archive SHA is `4706f1c6da91b09dd84e794a070aec8723d0a0a09fd7180be7120b41e276fcb1`.
 
-**Immediate next action:** finish current source review, archive the successful corrected build, rebind the complete-worker SF1 Q6 fixture and source/probe identities, then run the exact package in the no-network x86 Linux guest. The parent-disk preflight has been resolved with an explicitly inferred, evidence-bound supplemental seal; the old provisional full-bootstrap bundle has not been launched. Worker ownership coverage and component evidence must be tied to the final package before local admission. Emulated functional timings are not Lambda performance results.
+**Immediate next action:** finish the active S3 input verification, then rerun the canonical prepare/reference/verification gates and freeze/build the fully corrected source. The single-operation campaign lock correctly prevents concurrent gate mutation while the input action runs. Independent tests, review, documentation and commits continue alongside that stream. Rebind the complete-worker SF1 Q6 fixture and source/probe identities, then run the exact package in the no-network x86 Linux guest. The parent-disk preflight has been resolved with an explicitly inferred, evidence-bound supplemental seal; the old provisional full-bootstrap bundle has not been launched. Worker ownership coverage and component evidence must be tied to the final package before local admission. Emulated functional timings are not Lambda performance results.
 
 **Cloud/storage readiness:** S3 input HEAD identities were recorded (`45131a1f490641fa9e0a85ec300c0292`); actual downloaded bytes will still be checked by each worker. Current pricing bodies and forecast were refreshed (`cd10d098258c4e738e17f69f249fbcd6`). The forecast is about 219.657 serial invoke hours, with 140 cells using 900-second placeholders; it is not a promised remaining time. Rebuildable compiler-cache reclamation preserved binaries/source/evidence; a later refresh showed 55,154,581,504 free bytes above the unchanged 48 GiB dispatch guard. Recheck after builds. No IAM policy or credential scope changed. Earlier EC2/GitHub workflow alternatives were denied; read-only IAM simulation was denied, which does not prove current layer publication permission. No deployment has occurred.
 
@@ -1038,6 +1038,30 @@ The corrected 493625 source/build closure was archived successfully in action `6
 Independent final ownership review found two additional synchronous metadata allocations in the handler operation: inserting `pre_collection_artifact` after execute, and constructing the small fetch-only status result. Both are now wrapped in the fixed-heap allocation scope, without wrapping the query future or moving workload result payloads into telemetry memory. Action `4966704775a5400180edd52510d1457b` passed 74 worker library tests, 78 bootstrap tests and the actual-execution allocation ownership integration test after those changes. Earlier focused action `86ae5536944942b0a3ec2dc97c5b8126` also passed. The independent path/owner ledger is `capture-v10/evidence/design/telemetry-allocation-ownership-current-v1/ownership-review.json`; it records bounded scope and limitations rather than claiming universal proof.
 
 These source changes intentionally invalidate the prior freeze/build gates until a fresh verification/freeze/rebuild. Controller archive/rehydration changes are proceeding in parallel; gate status correctly reports changed inputs, and no deployment is admitted. Fresh pressure-v4 harness work fixes the complete-flag evaluation order and PID namespace checks before another exact-binary run. The next complete-worker fixture will use the final rebuilt bytes, not the now historical 493625 packages.
+
+### Strict ownership follow-up — intrinsic operator metrics
+
+The source sweep continued beyond the handler. The added `TracingMemoryPool` wrapper Arc was allocated outside the fixed heap in both main and auxiliary preparation. A shared factory now allocates the ordinary greedy policy state as workload data and only the added observer wrapper under telemetry scope; its ownership test also preserves reservation/grow/shrink behavior. This change is pending final verification.
+
+The sweep also identified DataFusion's intrinsic metric registries and Arc-backed count/gauge/time/timestamp values. Although they predate the new observer, their storage is conservatively treated as telemetry for the strict worker boundary. Central constructors, registry growth and label ownership are being reviewed/scoped before the next freeze. Harvesting a scoped snapshot alone does not prove that the original counter storage is scoped. No allocation qualification receipt has been issued.
+
+Controller verification `ac59df6ecee949f1bc31d5108763286f` independently passed 460 tests before the subsequent cache-accounting regressions were added. Source and narrative commits `2e78b328c84d5bdfc87336b52065e33bd4c79caa` and `53d1b6c4e33288222ff4266597b726a2eea6ce90` were pushed and their remote heads verified. Structural HTML parsing passed in `5208f50cb7974606b7204654e2fdbefd`.
+
+Rebuildable default-target compiler objects had regrown and reduced free space below the unchanged dispatch guard. Action `78e632397eb24485b91f78654f9231db` removed 20,316 inactive `.rlib`/`.rmeta`/`.o` files, totaling 9,305,351,963 logical bytes; it preserved executables, sources, frozen release packages, raw evidence and the host-qualification cache. Observed free space afterward was 54,072,066,048 bytes, above the 51,539,607,552-byte guard. No scientific input or evidence was removed.
+
+### Final reviewed source and offline-analysis validation checkpoint
+
+The conservative ownership fix now includes DataFusion's native metric registries/counters and Parquet's fifteen filename-label copies. Source commits `ad2280294` (native metrics), `2c2b85b15` (memory observer/test), and `6c52b8056` (Parquet metric labels) are separate from controller commits `8d45ed5ea` and `934603fe5`. The expanded actual-allocation integration test passed in `a0927b1148134984b251f1f3d3e08784`; the scoped long filename is tested inside the fixed heap. Independent review v4 is `capture-v10/evidence/design/telemetry-allocation-ownership-current-v4/ownership-review.json`, SHA `1a4562550eb95a0b5ba68b659956240c4b3b360104b8aef253e7169a2d43034d`. These source/focused-test results do not themselves issue allocation admission.
+
+Full independent Rust verification `6189b2499362473ea6680c80fac4aaef` passed before the final Parquet-label constructor addition: 74 worker library, 78 bootstrap, 47 helper, and all selected protocol/probe/ownership binary tests. The final controller verification `38365b17eebc412ca9578a903fd38bff` passed 461 tests after the seventh input/archive regression. The final canonical verification and exact x86 rebuild are still pending; no earlier passing gate is carried over silently after changed source.
+
+The direct upstream metrics-unit command `69ce4387616d487ea40cdb2424f2b48a` did not run those tests: Cargo refuses testing that dependency package because it is not a workspace member and requires dev dependencies. Whole-tree format check `2e05493c25f648c784ca58a24d187307` also failed on existing formatting plus the edited test. Only the directly edited test was formatted (`4d9d0aacff6643fb8131b05b92139873`); unrelated instrumented sources were not rewritten. These checks remain visible limitations, not passes.
+
+The pinned Linux/amd64 Python 3.12 image and ten exact wheels are preserved under the dependency index. Root's network-disabled model software checks passed in `68ceddebf4ea4d7f87c65105aa9eb257`: 29 model tests and 7 model/reporting tests. The initial container attempt `e3bf96a23cc94f9ebf0cac4b79e23587` could not map NumPy's native extension from Docker's default non-executable tmpfs. The retry explicitly allowed executable package mappings in that temporary filesystem; networking remained disabled, source stayed read-only, and the CPU/memory/process limits were unchanged. This validates synthetic software fixtures, not a newly fitted campaign model.
+
+Pressure-v4 completion/namespace/executable-hash verifier regressions independently passed 14 tests in `024e95dfca4b4e9487ef4f5e60be764e`. Its template remains unbound and no new VM has yet run. The next run must bind the final helper/worker/probe bytes and preserve a real raw exit outcome.
+
+S3 full-read verification found the dataset has 32 locators but 26 distinct contents: nation and region repeat at all four scale factors. Every locator is still independently fetched and hashed. The first authenticated action `5cce7f23d63346a29aa48e6ea5a60b43` failed naturally after ten successful objects because its original SHA-only receipt key collided on repeated content. The corrected action `3977a754683b42859c59749783b6758b` reuses exact matching receipts and distinguishes locator identities. At this checkpoint, 25 distinct locators and 3,155,616,297 bytes are durably verified. No second local dataset copy was created. Canonical local payload references deduplicate content while retaining every table/scale/S3-key/version alias. A final offline rebind will bind the inputs gate to the completed controller hashes after streaming finishes.
 
 ## 1. Purpose and approved decisions
 
@@ -123316,8 +123340,36 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 56069fd584904edf860a69e5bf392027 | input-archive-focused-tests | FAILED | [receipt](capture-v10/evidence/actions/56069fd584904edf860a69e5bf392027/terminal.json) |
 | e39b0c8e3f92456c8616842956d068bb | input-archive-focused-tests | SUCCEEDED | [receipt](capture-v10/evidence/actions/e39b0c8e3f92456c8616842956d068bb/terminal.json) |
 | 9e8e488af831435fb43fbea92f20c34e | inputs | FAILED | [receipt](capture-v10/evidence/actions/9e8e488af831435fb43fbea92f20c34e/terminal.json) |
-| 5cce7f23d63346a29aa48e6ea5a60b43 | inputs | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/5cce7f23d63346a29aa48e6ea5a60b43/started.json) |
+| 5cce7f23d63346a29aa48e6ea5a60b43 | inputs | FAILED | [receipt](capture-v10/evidence/actions/5cce7f23d63346a29aa48e6ea5a60b43/terminal.json) |
 | ac59df6ecee949f1bc31d5108763286f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ac59df6ecee949f1bc31d5108763286f/terminal.json) |
+| 5208f50cb7974606b7204654e2fdbefd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5208f50cb7974606b7204654e2fdbefd/terminal.json) |
+| 0ce62544d43e4ebe87ed717e000b05ed | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0ce62544d43e4ebe87ed717e000b05ed/terminal.json) |
+| 05310e0a9bfa4f0896a56ecfe605d4d3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/05310e0a9bfa4f0896a56ecfe605d4d3/terminal.json) |
+| 9c50d46663d146bcbad5d26fbaea385b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c50d46663d146bcbad5d26fbaea385b/terminal.json) |
+| 0bdc04e94b9c43d1847bd486f64c6f9e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0bdc04e94b9c43d1847bd486f64c6f9e/terminal.json) |
+| bea774d883494314b731012cf82f9ae3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bea774d883494314b731012cf82f9ae3/terminal.json) |
+| 9bddc1cec2c34c9aba385cbb6c95512d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9bddc1cec2c34c9aba385cbb6c95512d/terminal.json) |
+| e3bf96a23cc94f9ebf0cac4b79e23587 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e3bf96a23cc94f9ebf0cac4b79e23587/terminal.json) |
+| 867b6f7c2922449ea51f3136338e6df1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/867b6f7c2922449ea51f3136338e6df1/terminal.json) |
+| 68ceddebf4ea4d7f87c65105aa9eb257 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/68ceddebf4ea4d7f87c65105aa9eb257/terminal.json) |
+| 08a255f4896b4f2da45626c1c94591af | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08a255f4896b4f2da45626c1c94591af/terminal.json) |
+| cd3b714d7a254e9fa85532d11f363593 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cd3b714d7a254e9fa85532d11f363593/terminal.json) |
+| 08889469f9c344dbaa00f56763a442a5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08889469f9c344dbaa00f56763a442a5/terminal.json) |
+| 024e95dfca4b4e9487ef4f5e60be764e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/024e95dfca4b4e9487ef4f5e60be764e/terminal.json) |
+| 3977a754683b42859c59749783b6758b | inputs | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/3977a754683b42859c59749783b6758b/started.json) |
+| 7689a264fd94487390df077f2480164c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7689a264fd94487390df077f2480164c/terminal.json) |
+| e468328b28824da2a4085aafa86e1c94 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e468328b28824da2a4085aafa86e1c94/terminal.json) |
+| c3ba2404a0264c82945fed7d4d1aa82e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c3ba2404a0264c82945fed7d4d1aa82e/terminal.json) |
+| 6189b2499362473ea6680c80fac4aaef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6189b2499362473ea6680c80fac4aaef/terminal.json) |
+| 2e05493c25f648c784ca58a24d187307 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2e05493c25f648c784ca58a24d187307/terminal.json) |
+| 0107bfe3f8574ff092b7accb75e738a0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0107bfe3f8574ff092b7accb75e738a0/terminal.json) |
+| 69ce4387616d487ea40cdb2424f2b48a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/69ce4387616d487ea40cdb2424f2b48a/terminal.json) |
+| 4d9d0aacff6643fb8131b05b92139873 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4d9d0aacff6643fb8131b05b92139873/terminal.json) |
+| b811646c1d8241debdc1f118735e55b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b811646c1d8241debdc1f118735e55b5/terminal.json) |
+| 731d9da1c8b94979b2ab89b2bd7c3375 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/731d9da1c8b94979b2ab89b2bd7c3375/terminal.json) |
+| 38365b17eebc412ca9578a903fd38bff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/38365b17eebc412ca9578a903fd38bff/terminal.json) |
+| a0927b1148134984b251f1f3d3e08784 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a0927b1148134984b251f1f3d3e08784/terminal.json) |
+| 182d496f983f4b4f935e388cb694827e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/182d496f983f4b4f935e388cb694827e/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -143789,7 +143841,7 @@ python3 -m unittest discover -s tests -p test_input_full_archive.py -v
 
 </details>
 
-<details><summary>inputs · STARTED / NO TERMINAL RECEIPT · 5cce7f23d63346a29aa48e6ea5a60b43</summary>
+<details><summary>inputs · FAILED · 5cce7f23d63346a29aa48e6ea5a60b43</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -143801,9 +143853,9 @@ python3 -m unittest discover -s tests -p test_input_full_archive.py -v
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-20T21:22:00.730556+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-20T21:22:00.730556+00:00 · **UTC completion:** 2026-10-20T21:32:02.858770+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** None
 
 **Outcome:**
 
@@ -143811,8 +143863,10 @@ python3 -m unittest discover -s tests -p test_input_full_archive.py -v
 {}
 ```
 
+**Recorded failure:** {"message": "INPUT_FULL_READ_PROGRESS_IDENTITY_MISMATCH", "type": "ValueError"}
 
-[Machine receipt](capture-v10/evidence/actions/5cce7f23d63346a29aa48e6ea5a60b43/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/5cce7f23d63346a29aa48e6ea5a60b43/terminal.json)
 
 </details>
 
@@ -143840,6 +143894,770 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 
 
 [Machine receipt](capture-v10/evidence/actions/ac59df6ecee949f1bc31d5108763286f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5208f50cb7974606b7204654e2fdbefd</summary>
+
+**Why:** Verify the updated engineering study-guide HTML is parseable after refreshing the phase status; this is a structural check, not a rendered UI claim.
+
+**Command:**
+
+~~~sh
+python3 -c 'from html.parser import HTMLParser; from pathlib import Path; p=Path('"'"'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/reports/study-guide/edinburgh-study-guide.html'"'"'); HTMLParser().feed(p.read_text()); print('"'"'HTML_PARSE_PASS'"'"')'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:24:13.787157+00:00 · **UTC completion:** 2026-10-20T21:24:13.814387+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5208f50cb7974606b7204654e2fdbefd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0ce62544d43e4ebe87ed717e000b05ed</summary>
+
+**Why:** Preserve exact binary wheels for offline reproduction with the already archived pinned CPython 3.12 amd64 image; no packages are installed into the host environment.
+
+**Command:**
+
+~~~sh
+docker run --rm -v '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/dependencies/wheels:/out' python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d python -m pip download --only-binary=:all: --dest /out numpy==2.4.4 duckdb==1.5.5 boto3==1.43.103 'botocore[crt]==1.43.103'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:25:57.086033+00:00 · **UTC completion:** 2026-10-20T21:26:32.238731+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0ce62544d43e4ebe87ed717e000b05ed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 05310e0a9bfa4f0896a56ecfe605d4d3</summary>
+
+**Why:** Bind offline analysis and AWS control dependency wheels plus the already archived immutable Python 3.12 amd64 image to file SHA-256 identities; do not claim the host macOS interpreter is archived.
+
+**Command:**
+
+~~~sh
+python3 evidence/dependencies/tools/build-wheel-index.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:26:50.989983+00:00 · **UTC completion:** 2026-10-20T21:26:51.106587+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/05310e0a9bfa4f0896a56ecfe605d4d3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9c50d46663d146bcbad5d26fbaea385b</summary>
+
+**Why:** Verify the preserved analysis/control wheelhouse can install and import offline inside the pinned archived Python 3.12 amd64 image; no host packages or application environments are modified.
+
+**Command:**
+
+~~~sh
+docker run --rm -v '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/dependencies/wheels:/wheels:ro' python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d sh -lc 'python -m pip install --no-index --find-links=/wheels --target /tmp/site numpy==2.4.4 duckdb==1.5.5 boto3==1.43.103 "botocore[crt]==1.43.103" && PYTHONPATH=/tmp/site python -c "import numpy, duckdb, boto3, botocore, awscrt; print(numpy.__version__, duckdb.__version__, boto3.__version__, botocore.__version__, awscrt.__version__)"'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:26:56.461998+00:00 · **UTC completion:** 2026-10-20T21:27:00.804362+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9c50d46663d146bcbad5d26fbaea385b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0bdc04e94b9c43d1847bd486f64c6f9e</summary>
+
+**Why:** Retain focused regression output after the final combined-cache preflight, resume receipt validation, and path-confinement changes.
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python python3 -m unittest discover -s tests -p test_input_full_archive.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:28:13.745393+00:00 · **UTC completion:** 2026-10-20T21:28:13.922237+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0bdc04e94b9c43d1847bd486f64c6f9e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bea774d883494314b731012cf82f9ae3</summary>
+
+**Why:** Run focused regressions for the unbound simultaneous-pressure v4 template and syntax-check its fixture, sampler, and offline verifier.
+
+**Command:**
+
+~~~sh
+python3 -m unittest evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/tests/test_pressure_v4_template.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:28:25.219591+00:00 · **UTC completion:** 2026-10-20T21:28:25.295764+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bea774d883494314b731012cf82f9ae3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9bddc1cec2c34c9aba385cbb6c95512d</summary>
+
+**Why:** Syntax-check the unbound v4 protocol fixture, host sampler, and offline verifier.
+
+**Command:**
+
+~~~sh
+python3 -m py_compile evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/harness/pressure_v4_protocol_fixture.py evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/host-tools/candidate_process_sampler.py evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/verifier/verify_pressure_v4_archive.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:28:39.574540+00:00 · **UTC completion:** 2026-10-20T21:28:39.619518+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9bddc1cec2c34c9aba385cbb6c95512d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e3bf96a23cc94f9ebf0cac4b79e23587</summary>
+
+**Why:** Validate the archived NumPy wheel in the preserved pinned x86 Python image with networking disabled, including model fitting/split/reporting tests. This is software qualification using synthetic fixtures, not campaign model training.
+
+**Command:**
+
+~~~sh
+docker run --rm --network none --memory 1g --cpus 2 --pids-limit 96 --read-only --tmpfs /tmp:rw,size=536870912 -e PYTHONDONTWRITEBYTECODE=1 -v '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10:/phase:ro' -v '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/dependencies/wheels:/wheels:ro' python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d python /phase/evidence/dependencies/tools/run_offline_models_smoke_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:28:45.308452+00:00 · **UTC completion:** 2026-10-20T21:28:48.133852+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['docker', 'run', '--rm', '--network', 'none', '--memory', '1g', '--cpus', '2', '--pids-limit', '96', '--read-only', '--tmpfs', '/tmp:rw,size=536870912', '-e', 'PYTHONDONTWRITEBYTECODE=1', '-v', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10:/phase:ro', '-v', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/dependencies/wheels:/wheels:ro', 'python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d', 'python', '/phase/evidence/dependencies/tools/run_offline_models_smoke_v1.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e3bf96a23cc94f9ebf0cac4b79e23587/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 867b6f7c2922449ea51f3136338e6df1</summary>
+
+**Why:** Focused allocator ownership test for scoped tracing memory pool and DataFusion metric storage
+
+**Command:**
+
+~~~sh
+cargo test --locked --offline --test execute_result_allocator_ownership -- --nocapture
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:29:05.685329+00:00 · **UTC completion:** 2026-10-20T21:30:04.945414+00:00
+
+**Actual status:** FAILED; **exit code:** 101
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['cargo', 'test', '--locked', '--offline', '--test', 'execute_result_allocator_ownership', '--', '--nocapture']' returned non-zero exit status 101.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/867b6f7c2922449ea51f3136338e6df1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 68ceddebf4ea4d7f87c65105aa9eb257</summary>
+
+**Why:** Retry the offline model software check with executable temporary-package mappings explicitly allowed; prior read-only container used Docker tmpfs noexec and could not map the NumPy extension. Network remains disabled and limits unchanged.
+
+**Command:**
+
+~~~sh
+docker run --rm --platform linux/amd64 --network none --memory 1g --cpus 2 --pids-limit 96 --read-only --tmpfs /tmp:rw,exec,size=536870912 -e PYTHONDONTWRITEBYTECODE=1 -v '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10:/phase:ro' -v '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/dependencies/wheels:/wheels:ro' python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d python /phase/evidence/dependencies/tools/run_offline_models_smoke_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:29:28.454502+00:00 · **UTC completion:** 2026-10-20T21:29:34.548181+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/68ceddebf4ea4d7f87c65105aa9eb257/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 08a255f4896b4f2da45626c1c94591af</summary>
+
+**Why:** Recheck syntax after finalizing the v4 offline verifier template.
+
+**Command:**
+
+~~~sh
+python3 -m py_compile evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/harness/pressure_v4_protocol_fixture.py evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/host-tools/candidate_process_sampler.py evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/verifier/verify_pressure_v4_archive.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:29:29.505487+00:00 · **UTC completion:** 2026-10-20T21:29:29.569002+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/08a255f4896b4f2da45626c1c94591af/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cd3b714d7a254e9fa85532d11f363593</summary>
+
+**Why:** Focused allocator ownership test for scoped tracing memory pool and DataFusion metric storage
+
+**Command:**
+
+~~~sh
+cargo test --locked --offline --features lambda --test execute_result_allocator_ownership -- --nocapture
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:31:04.826203+00:00 · **UTC completion:** 2026-10-20T21:31:51.276814+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cd3b714d7a254e9fa85532d11f363593/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 08889469f9c344dbaa00f56763a442a5</summary>
+
+**Why:** Focused allocator ownership test after scoping DataFusion owned-label formatting clones
+
+**Command:**
+
+~~~sh
+cargo test --locked --offline --features lambda --test execute_result_allocator_ownership -- --nocapture
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:32:39.464464+00:00 · **UTC completion:** 2026-10-20T21:32:59.467299+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/08889469f9c344dbaa00f56763a442a5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 024e95dfca4b4e9487ef4f5e60be764e</summary>
+
+**Why:** Independently check the corrected pressure-v4 completion and live-executable/PID-namespace verifier logic before binding an exact new binary. This does not run a VM or qualify memory.
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s evidence/qualification/memory-probe/simultaneous-pressure-x86-v4-template/tests -p test_pressure_v4_template.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:32:48.994023+00:00 · **UTC completion:** 2026-10-20T21:32:49.097870+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/024e95dfca4b4e9487ef4f5e60be764e/terminal.json)
+
+</details>
+
+<details><summary>inputs · STARTED / NO TERMINAL RECEIPT · 3977a754683b42859c59749783b6758b</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpNRLX52/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . inputs
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:32:53.008298+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3977a754683b42859c59749783b6758b/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7689a264fd94487390df077f2480164c</summary>
+
+**Why:** Retain focused regression output for full object streaming, mixed version semantics, duplicate dataset aliases, resumable progress, safe external references, and bounded offline rehydration.
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python python3 -m unittest discover -s tests -p test_input_full_archive.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:33:01.254859+00:00 · **UTC completion:** 2026-10-20T21:33:01.449344+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7689a264fd94487390df077f2480164c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e468328b28824da2a4085aafa86e1c94</summary>
+
+**Why:** Focused allocator ownership test with full DataFusion metric formatting scope
+
+**Command:**
+
+~~~sh
+cargo test --locked --offline --features lambda --test execute_result_allocator_ownership -- --nocapture
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:33:11.559400+00:00 · **UTC completion:** 2026-10-20T21:33:31.921658+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e468328b28824da2a4085aafa86e1c94/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c3ba2404a0264c82945fed7d4d1aa82e</summary>
+
+**Why:** Recheck all Python controller and archive tests after realistic repeated nation/region input aliases and bounded-cache restoration were added.
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:33:24.163530+00:00 · **UTC completion:** 2026-10-20T21:33:31.448865+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c3ba2404a0264c82945fed7d4d1aa82e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6189b2499362473ea6680c80fac4aaef</summary>
+
+**Why:** Run full Rust worker/bootstrap/helper and ownership verification independently while the S3 input action owns the campaign lock. This does not alter campaign gates or dispatch/deploy Lambda.
+
+**Command:**
+
+~~~sh
+env RUST_TEST_THREADS=1 CARGO_TARGET_DIR=target/host-qualification cargo test --offline --locked --features lambda --lib --bins --test execute_result_allocator_ownership
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:34:28.590566+00:00 · **UTC completion:** 2026-10-20T21:34:45.116057+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6189b2499362473ea6680c80fac4aaef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2e05493c25f648c784ca58a24d187307</summary>
+
+**Why:** Check formatting after the completed native-metric and memory-observer ownership changes without modifying source during verification.
+
+**Command:**
+
+~~~sh
+cargo fmt --all --check
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:34:47.312960+00:00 · **UTC completion:** 2026-10-20T21:34:47.745541+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['cargo', 'fmt', '--all', '--check']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2e05493c25f648c784ca58a24d187307/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0107bfe3f8574ff092b7accb75e738a0</summary>
+
+**Why:** Retain final no-cloud regression results for 32 independent remote input identities with repeated payload aliases, resumable reads, hash/version failures, path safety, shared capacity, and alias-fallback rehydration.
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python python3 -m unittest discover -s tests -p test_input_full_archive.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:35:54.811964+00:00 · **UTC completion:** 2026-10-20T21:35:54.991759+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0107bfe3f8574ff092b7accb75e738a0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 69ce4387616d487ea40cdb2424f2b48a</summary>
+
+**Why:** Run the pinned DataFusion native metrics unit tests after central allocation-scope changes; use the existing offline locked dependency closure and retain any missing-dev-dependency limitation.
+
+**Command:**
+
+~~~sh
+env RUST_TEST_THREADS=1 CARGO_TARGET_DIR=target/host-qualification cargo test --offline --locked -p datafusion-physical-plan metrics:: --lib
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:36:34.414477+00:00 · **UTC completion:** 2026-10-20T21:36:34.527725+00:00
+
+**Actual status:** FAILED; **exit code:** 101
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'RUST_TEST_THREADS=1', 'CARGO_TARGET_DIR=target/host-qualification', 'cargo', 'test', '--offline', '--locked', '-p', 'datafusion-physical-plan', 'metrics::', '--lib']' returned non-zero exit status 101.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/69ce4387616d487ea40cdb2424f2b48a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4d9d0aacff6643fb8131b05b92139873</summary>
+
+**Why:** Format only the directly edited allocation-ownership test. The whole-tree fmt check also reports older unrelated formatting differences; do not rewrite the full instrumented source tree as part of this ownership patch.
+
+**Command:**
+
+~~~sh
+rustfmt --edition 2021 tests/execute_result_allocator_ownership.rs
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:37:09.174502+00:00 · **UTC completion:** 2026-10-20T21:37:09.195354+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4d9d0aacff6643fb8131b05b92139873/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b811646c1d8241debdc1f118735e55b5</summary>
+
+**Why:** Check the final controller/archive suite after repeated-content locators, alias fallback and shared cache preflight changes.
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:37:09.331608+00:00 · **UTC completion:** 2026-10-20T21:37:14.287471+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b811646c1d8241debdc1f118735e55b5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 731d9da1c8b94979b2ab89b2bd7c3375</summary>
+
+**Why:** Retain final no-cloud regressions including exact legacy progress receipt version-state and metadata validation.
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python python3 -m unittest discover -s tests -p test_input_full_archive.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:38:47.087409+00:00 · **UTC completion:** 2026-10-20T21:38:47.273215+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/731d9da1c8b94979b2ab89b2bd7c3375/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 38365b17eebc412ca9578a903fd38bff</summary>
+
+**Why:** Independently validate final controller source after exact legacy-receipt version/metadata checks and the seventh archive regression.
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:39:58.998883+00:00 · **UTC completion:** 2026-10-20T21:40:03.799369+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/38365b17eebc412ca9578a903fd38bff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a0927b1148134984b251f1f3d3e08784</summary>
+
+**Why:** Focused fixed-heap ownership test for native Parquet per-file metric labels
+
+**Command:**
+
+~~~sh
+cargo test --locked --offline --features lambda --test execute_result_allocator_ownership -- --nocapture
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:41:45.638194+00:00 · **UTC completion:** 2026-10-20T21:41:55.008337+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a0927b1148134984b251f1f3d3e08784/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 182d496f983f4b4f935e388cb694827e</summary>
+
+**Why:** Independently hash all ten archived dependency wheels and the preserved Python runtime image against the exact dependency index, using bounded streaming reads.
+
+**Command:**
+
+~~~sh
+python3 evidence/dependencies/tools/verify_archived_payloads_root_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:44:29.693774+00:00 · **UTC completion:** 2026-10-20T21:44:29.787143+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/182d496f983f4b4f935e388cb694827e/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
