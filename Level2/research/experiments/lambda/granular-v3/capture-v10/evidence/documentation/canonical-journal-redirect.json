@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-10-20T23:11:26.612444+00:00",
+  "historical_note_path": "evidence/documentation/history/stale-capture-v10-journal-d014131ad57a6e5a5a0a0306fc382e00fa72d3d86102fcd956cb49f7eb730070.md",
+  "historical_note_sha256": "d014131ad57a6e5a5a0a0306fc382e00fa72d3d86102fcd956cb49f7eb730070",
+  "pointer_sha256": "8a7f4eae7324039648ed67a986175d4469e20783b51d2ef0fb5952e0e9869ae9",
+  "canonical": "../ENGINEERING-JOURNAL.md",
+  "source_freeze_changed": false
+}
