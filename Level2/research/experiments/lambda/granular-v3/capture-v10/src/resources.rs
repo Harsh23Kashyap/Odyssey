@@ -1,6 +1,7 @@
 //! Process samples use their own clock domain; they are not query-isolated CPU or memory.
 use crate::elapsed;
 use granular_trace::{PoolClass, PoolLease, TelemetryMemoryPool};
+use serde::{ser::SerializeMap, Serialize, Serializer};
 use serde_json::{json, Value};
 use std::{
     io::{BufWriter, Read, Write},
@@ -13,60 +14,217 @@ const PROC_TEXT_CAP: usize = 16 * 1024;
 const WORKSPACE_ENTRY_CAP: usize = 4096;
 const WORKSPACE_DIRECTORY_CAP: usize = 256;
 
-fn read_text_capped(path: &Path, cap: usize) -> std::io::Result<Option<String>> {
-    let file = match std::fs::File::open(path) {
+// Procfs text remains inline until serialization; no intermediate byte Vec or
+// owned String is created. Invalid UTF-8 uses a fixed replacement workspace.
+struct ProcText {
+    bytes: [u8; PROC_TEXT_CAP + 1],
+    len: usize,
+    truncated: bool,
+}
+impl Serialize for ProcText {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        const MARKER: &[u8] = b"\n[TRUNCATED_AT_TELEMETRY_CAP]";
+        let input = &self.bytes[..self.len];
+        if !self.truncated {
+            if let Ok(text) = std::str::from_utf8(input) {
+                return serializer.serialize_str(text);
+            }
+        }
+        let mut repaired = [0u8; PROC_TEXT_CAP * 3 + 32];
+        let mut used = 0;
+        let mut remaining = input;
+        while !remaining.is_empty() {
+            match std::str::from_utf8(remaining) {
+                Ok(_) => {
+                    repaired[used..used + remaining.len()].copy_from_slice(remaining);
+                    used += remaining.len();
+                    break;
+                }
+                Err(error) => {
+                    let valid = error.valid_up_to();
+                    repaired[used..used + valid].copy_from_slice(&remaining[..valid]);
+                    used += valid;
+                    repaired[used..used + 3].copy_from_slice("�".as_bytes());
+                    used += 3;
+                    remaining =
+                        &remaining[valid + error.error_len().unwrap_or(remaining.len() - valid)..];
+                }
+            }
+        }
+        if self.truncated {
+            repaired[used..used + MARKER.len()].copy_from_slice(MARKER);
+            used += MARKER.len();
+        }
+        serializer.serialize_str(
+            std::str::from_utf8(&repaired[..used]).map_err(serde::ser::Error::custom)?,
+        )
+    }
+}
+fn read_text_capped(path: &Path, cap: usize) -> std::io::Result<Option<ProcText>> {
+    if cap > PROC_TEXT_CAP {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "proc text cap exceeds fixed workspace",
+        ));
+    }
+    let mut file = match std::fs::File::open(path) {
         Ok(file) => file,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(error) => return Err(error),
     };
-    let mut bytes = Vec::new();
-    bytes
-        .try_reserve_exact(cap.saturating_add(1))
-        .map_err(std::io::Error::other)?;
-    file.take(cap.saturating_add(1) as u64)
-        .read_to_end(&mut bytes)?;
-    let truncated = bytes.len() > cap;
-    bytes.truncate(cap);
-    let mut text = String::from_utf8_lossy(&bytes).into_owned();
-    if truncated {
-        text.push_str("\n[TRUNCATED_AT_TELEMETRY_CAP]");
+    let mut text = ProcText {
+        bytes: [0; PROC_TEXT_CAP + 1],
+        len: 0,
+        truncated: false,
+    };
+    while text.len <= cap {
+        match file.read(&mut text.bytes[text.len..cap + 1]) {
+            Ok(0) => break,
+            Ok(count) => text.len += count,
+            Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(error) => return Err(error),
+        }
     }
+    text.truncated = text.len > cap;
+    text.len = text.len.min(cap);
     Ok(Some(text))
 }
-
-pub fn snapshot() -> Value {
+#[derive(Serialize)]
+struct Usage {
+    user_cpu_ns: i128,
+    system_cpu_ns: i128,
+    max_rss_native: libc::c_long,
+    max_rss_unit: &'static str,
+    minor_faults: libc::c_long,
+    major_faults: libc::c_long,
+    voluntary_context_switches: libc::c_long,
+    involuntary_context_switches: libc::c_long,
+}
+#[derive(Serialize)]
+struct CgroupValues {
+    #[serde(rename = "cpu.stat")]
+    cpu_stat: Option<ProcText>,
+    #[serde(rename = "memory.current")]
+    memory_current: Option<ProcText>,
+    #[serde(rename = "memory.peak")]
+    memory_peak: Option<ProcText>,
+    #[serde(rename = "memory.events")]
+    memory_events: Option<ProcText>,
+}
+#[derive(Serialize)]
+struct Cgroup {
+    scope: &'static str,
+    values: CgroupValues,
+}
+#[derive(Serialize)]
+struct ProcessSnapshot {
+    scope: &'static str,
+    rusage: Option<Usage>,
+    proc_status: Option<ProcText>,
+    proc_io: Option<ProcText>,
+    proc_text_cap_bytes: usize,
+    open_fds: Option<usize>,
+    cgroup: Cgroup,
+    tmp_free_bytes: Option<u64>,
+}
+fn process_snapshot() -> ProcessSnapshot {
     let mut usage = std::mem::MaybeUninit::<libc::rusage>::uninit();
-    let cpu = if unsafe { libc::getrusage(libc::RUSAGE_SELF, usage.as_mut_ptr()) } == 0 {
+    let rusage = if unsafe { libc::getrusage(libc::RUSAGE_SELF, usage.as_mut_ptr()) } == 0 {
         let u = unsafe { usage.assume_init() };
-        json!({"user_cpu_ns":u.ru_utime.tv_sec as i128*1_000_000_000+u.ru_utime.tv_usec as i128*1000,"system_cpu_ns":u.ru_stime.tv_sec as i128*1_000_000_000+u.ru_stime.tv_usec as i128*1000,"max_rss_native":u.ru_maxrss,"max_rss_unit":if cfg!(target_os="macos"){"bytes"}else{"KiB"},"minor_faults":u.ru_minflt,"major_faults":u.ru_majflt,"voluntary_context_switches":u.ru_nvcsw,"involuntary_context_switches":u.ru_nivcsw})
+        Some(Usage {
+            user_cpu_ns: u.ru_utime.tv_sec as i128 * 1_000_000_000
+                + u.ru_utime.tv_usec as i128 * 1000,
+            system_cpu_ns: u.ru_stime.tv_sec as i128 * 1_000_000_000
+                + u.ru_stime.tv_usec as i128 * 1000,
+            max_rss_native: u.ru_maxrss,
+            max_rss_unit: if cfg!(target_os = "macos") {
+                "bytes"
+            } else {
+                "KiB"
+            },
+            minor_faults: u.ru_minflt,
+            major_faults: u.ru_majflt,
+            voluntary_context_switches: u.ru_nvcsw,
+            involuntary_context_switches: u.ru_nivcsw,
+        })
     } else {
-        Value::Null
+        None
     };
-    let mut cgroup = serde_json::Map::new();
-    for name in ["cpu.stat", "memory.current", "memory.peak", "memory.events"] {
-        cgroup.insert(
-            name.into(),
-            read_text_capped(
-                Path::new("/sys/fs/cgroup").join(name).as_path(),
-                PROC_TEXT_CAP,
-            )
-            .map(|value| value.map(Value::String).unwrap_or(Value::Null))
-            .unwrap_or(Value::Null),
-        );
+    let read = |path: &str| {
+        read_text_capped(Path::new(path), PROC_TEXT_CAP)
+            .ok()
+            .flatten()
+    };
+    ProcessSnapshot {
+        scope: "process_including_collector",
+        rusage,
+        proc_status: read("/proc/self/status"),
+        proc_io: read("/proc/self/io"),
+        proc_text_cap_bytes: PROC_TEXT_CAP,
+        open_fds: std::fs::read_dir("/proc/self/fd").ok().map(|r| r.count()),
+        cgroup: Cgroup {
+            scope: "reported_cgroup_not_assumed_query_isolated",
+            values: CgroupValues {
+                cpu_stat: read("/sys/fs/cgroup/cpu.stat"),
+                memory_current: read("/sys/fs/cgroup/memory.current"),
+                memory_peak: read("/sys/fs/cgroup/memory.peak"),
+                memory_events: read("/sys/fs/cgroup/memory.events"),
+            },
+        },
+        tmp_free_bytes: free_bytes(Path::new("/tmp")).ok(),
     }
-    json!({"scope":"process_including_collector","rusage":cpu,"proc_status":read_text_capped(Path::new("/proc/self/status"),PROC_TEXT_CAP).ok().flatten(),"proc_io":read_text_capped(Path::new("/proc/self/io"),PROC_TEXT_CAP).ok().flatten(),"proc_text_cap_bytes":PROC_TEXT_CAP,"open_fds":std::fs::read_dir("/proc/self/fd").ok().map(|r|r.count()),"cgroup":{"scope":"reported_cgroup_not_assumed_query_isolated","values":cgroup},"tmp_free_bytes":free_bytes(Path::new("/tmp")).ok()})
+}
+pub fn snapshot() -> Value {
+    // Compatibility callers still request a Value. The periodic sampler and
+    // boundary metadata serialize the typed snapshot directly.
+    serde_json::to_value(process_snapshot()).expect("resource snapshot serialization")
 }
 pub fn boundary(name: &str) {
     if let Some(context) = granular_trace::current() {
-        context.metadata(format!("resource-boundary-{name}"), snapshot());
+        context.metadata_ref(
+            format_args!("resource-boundary-{name}"),
+            &process_snapshot(),
+        );
     }
 }
-fn workspace_usage(root: &Path) -> Value {
-    let mut totals = std::collections::BTreeMap::<String, u64>::new();
+const ROLE_NAMES: [&str; 5] = [
+    "trace_spool",
+    "spill",
+    "result_or_sink_workspace",
+    "input",
+    "evidence_workspace",
+];
+#[derive(Default)]
+struct RoleBytes([Option<u64>; 5]);
+impl Serialize for RoleBytes {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(Some(self.0.iter().flatten().count()))?;
+        for (name, value) in ROLE_NAMES.iter().zip(self.0) {
+            if let Some(bytes) = value {
+                map.serialize_entry(name, &bytes)?;
+            }
+        }
+        map.end()
+    }
+}
+#[derive(Serialize)]
+struct WorkspaceUsage {
+    scope: &'static str,
+    bytes_by_role: RoleBytes,
+    examined_entries: usize,
+    entry_cap: usize,
+    examined_directories: usize,
+    directory_cap: usize,
+    errors: usize,
+    availability: &'static str,
+}
+fn workspace_usage(root: &Path) -> WorkspaceUsage {
+    let mut totals = RoleBytes::default();
     let mut pending = vec![root.to_path_buf()];
     let mut examined = 0;
     let mut directories = 0;
     let mut errors = 0;
+    let mut traversal_truncated = false;
     while let Some(dir) = pending.pop() {
         if examined >= WORKSPACE_ENTRY_CAP || directories >= WORKSPACE_DIRECTORY_CAP {
             break;
@@ -83,7 +241,9 @@ fn workspace_usage(root: &Path) -> Value {
                         Ok(entry) => match entry.file_type() {
                             Ok(kind) if kind.is_dir() => {
                                 if pending.len() + directories < WORKSPACE_DIRECTORY_CAP {
-                                    pending.push(entry.path())
+                                    pending.push(entry.path());
+                                } else {
+                                    traversal_truncated = true;
                                 }
                             }
                             Ok(kind) if kind.is_file() => {
@@ -94,18 +254,21 @@ fn workspace_usage(root: &Path) -> Value {
                                     .next()
                                     .and_then(|c| c.as_os_str().to_str())
                                 {
-                                    Some("trace") => "trace_spool",
-                                    Some("spill") => "spill",
-                                    Some("auxiliary") => "result_or_sink_workspace",
-                                    _ if path.extension().is_some_and(|e| e == "parquet") => {
-                                        "input"
-                                    }
-                                    _ => "evidence_workspace",
+                                    Some("trace") => 0,
+                                    Some("spill") => 1,
+                                    Some("auxiliary") => 2,
+                                    _ if path.extension().is_some_and(|e| e == "parquet") => 3,
+                                    _ => 4,
                                 };
                                 if let Ok(m) = entry.metadata() {
-                                    *totals.entry(category.into()).or_default() += m.len()
+                                    let total = totals.0[category].get_or_insert(0);
+                                    if let Some(next) = total.checked_add(m.len()) {
+                                        *total = next;
+                                    } else {
+                                        errors += 1;
+                                    }
                                 } else {
-                                    errors += 1
+                                    errors += 1;
                                 }
                             }
                             _ => errors += 1,
@@ -117,7 +280,33 @@ fn workspace_usage(root: &Path) -> Value {
             Err(_) => errors += 1,
         }
     }
-    json!({"scope":"attempt_directory","bytes_by_role":totals,"examined_entries":examined,"entry_cap":WORKSPACE_ENTRY_CAP,"examined_directories":directories,"directory_cap":WORKSPACE_DIRECTORY_CAP,"errors":errors,"availability":if pending.is_empty()&&examined<WORKSPACE_ENTRY_CAP&&errors==0{"MEASURED"}else{"PARTIAL"}})
+    WorkspaceUsage {
+        scope: "attempt_directory",
+        bytes_by_role: totals,
+        examined_entries: examined,
+        entry_cap: WORKSPACE_ENTRY_CAP,
+        examined_directories: directories,
+        directory_cap: WORKSPACE_DIRECTORY_CAP,
+        errors,
+        availability: if pending.is_empty()
+            && !traversal_truncated
+            && examined < WORKSPACE_ENTRY_CAP
+            && errors == 0
+        {
+            "MEASURED"
+        } else {
+            "PARTIAL"
+        },
+    }
+}
+#[derive(Serialize)]
+struct SampleRecord<'a> {
+    schema_version: u32,
+    clock_domain: &'a str,
+    utc_anchor_ns: &'a str,
+    offset_ns: u64,
+    sample: ProcessSnapshot,
+    workspace: WorkspaceUsage,
 }
 pub fn free_bytes(path: &Path) -> std::io::Result<u64> {
     use std::os::unix::ffi::OsStrExt;
@@ -165,7 +354,14 @@ impl Sampler {
             let mut next = origin;
             loop {
                 let t = Instant::now();
-                let record = json!({"schema_version":3,"clock_domain":clock_domain,"utc_anchor_ns":utc_anchor_ns,"offset_ns":elapsed(origin),"sample":snapshot(),"workspace":workspace_usage(&workspace)});
+                let record = SampleRecord {
+                    schema_version: 3,
+                    clock_domain: &clock_domain,
+                    utc_anchor_ns: &utc_anchor_ns,
+                    offset_ns: elapsed(origin),
+                    sample: process_snapshot(),
+                    workspace: workspace_usage(&workspace),
+                };
                 serde_json::to_writer(&mut file, &record)?;
                 file.write_all(b"\n")?;
                 count += 1;
@@ -230,8 +426,10 @@ mod tests {
         let path = std::env::temp_dir().join(format!("granular-proc-{}.txt", uuid::Uuid::new_v4()));
         std::fs::write(&path, b"0123456789abcdef").unwrap();
         let value = read_text_capped(&path, 8).unwrap().unwrap();
-        assert!(value.starts_with("01234567"));
-        assert!(value.ends_with("[TRUNCATED_AT_TELEMETRY_CAP]"));
+        let value = serde_json::to_value(value).unwrap();
+        let text = value.as_str().unwrap();
+        assert!(text.starts_with("01234567"));
+        assert!(text.ends_with("[TRUNCATED_AT_TELEMETRY_CAP]"));
         std::fs::remove_file(path).unwrap();
     }
 
@@ -240,9 +438,82 @@ mod tests {
         let path = std::env::temp_dir().join(format!("granular-proc-{}.txt", uuid::Uuid::new_v4()));
         std::fs::write(&path, b"short").unwrap();
         assert_eq!(
-            read_text_capped(&path, 8).unwrap().as_deref(),
-            Some("short")
+            serde_json::to_value(read_text_capped(&path, 8).unwrap()).unwrap(),
+            json!("short")
         );
         std::fs::remove_file(path).unwrap();
+    }
+    #[test]
+    fn fixed_proc_text_matches_lossy_utf8_and_truncation() {
+        let path = std::env::temp_dir().join(format!("granular-proc-{}.txt", uuid::Uuid::new_v4()));
+        for bytes in [
+            b"a\xffb\xe2\x82".as_slice(),
+            b"\xf0\x9f\x92\xa9zz".as_slice(),
+            b"\xff\xff\xff".as_slice(),
+        ] {
+            std::fs::write(&path, bytes).unwrap();
+            for cap in 0..=bytes.len() + 1 {
+                let text = read_text_capped(&path, cap).unwrap().unwrap();
+                let mut expected =
+                    String::from_utf8_lossy(&bytes[..bytes.len().min(cap)]).into_owned();
+                if bytes.len() > cap {
+                    expected.push_str("\n[TRUNCATED_AT_TELEMETRY_CAP]");
+                }
+                assert_eq!(serde_json::to_value(text).unwrap(), json!(expected));
+            }
+        }
+        std::fs::remove_file(path).unwrap();
+    }
+    #[test]
+    fn typed_resources_preserve_schema_and_absent_role_semantics() {
+        let snapshot = serde_json::to_value(process_snapshot()).unwrap();
+        assert_eq!(snapshot["scope"], "process_including_collector");
+        assert_eq!(snapshot["proc_text_cap_bytes"], PROC_TEXT_CAP);
+        for key in ["cpu.stat", "memory.current", "memory.peak", "memory.events"] {
+            assert!(snapshot["cgroup"]["values"].get(key).is_some());
+        }
+        let mut roles = RoleBytes::default();
+        roles.0[0] = Some(0);
+        roles.0[3] = Some(17);
+        assert_eq!(
+            serde_json::to_value(roles).unwrap(),
+            json!({"trace_spool":0,"input":17})
+        );
+        assert!(std::mem::size_of::<ProcessSnapshot>() < 128 * 1024);
+    }
+    #[test]
+    fn workspace_dropped_directory_is_partial() {
+        let root =
+            std::env::temp_dir().join(format!("granular-workspace-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir(&root).unwrap();
+        for i in 0..=WORKSPACE_DIRECTORY_CAP {
+            std::fs::create_dir(root.join(i.to_string())).unwrap();
+        }
+        assert_eq!(workspace_usage(&root).availability, "PARTIAL");
+        std::fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn sampler_writes_typed_records_and_stops_cleanly() {
+        let root = std::env::temp_dir().join(format!("granular-sampler-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir(&root).unwrap();
+        let path = root.join("samples.jsonl");
+        let sampler = Sampler::start(path.clone()).unwrap();
+        let summary = sampler.finish().unwrap();
+        let text = std::fs::read_to_string(&path).unwrap();
+        let rows: Vec<Value> = text
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect();
+        assert!(!rows.is_empty());
+        assert_eq!(summary["samples"].as_u64().unwrap(), rows.len() as u64);
+        assert_eq!(summary["complete"], true);
+        for row in rows {
+            assert_eq!(row["schema_version"], 3);
+            assert_eq!(row["clock_domain"], summary["clock_domain"]);
+            assert_eq!(row["sample"]["scope"], "process_including_collector");
+            assert_eq!(row["workspace"]["scope"], "attempt_directory");
+            assert!(row["sample"]["cgroup"]["values"].get("cpu.stat").is_some());
+        }
+        std::fs::remove_dir_all(root).unwrap();
     }
 }
