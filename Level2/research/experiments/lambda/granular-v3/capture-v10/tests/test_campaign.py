@@ -442,6 +442,21 @@ class CampaignTests(unittest.TestCase):
         self.assertTrue(request['trace_enabled'])
         self.assertEqual(request['preinvoke_snapshot']['plan_fingerprint']['version'],'canonical-input-files-v2')
 
+    def test_reference_json_reader_uses_one_bounded_verified_snapshot(self):
+        import hashlib
+        from controller import MAX_REFERENCE_JSON_BYTES, read_reference_json
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'reference.json'
+            raw=b'{"rows":[{"x":1}],"tie_groups":[]}'
+            path.write_bytes(raw)
+            parsed,text,digest_value=read_reference_json(path)
+            self.assertEqual(parsed,{'rows':[{'x':1}],'tie_groups':[]})
+            self.assertEqual(text,raw.decode('utf-8'))
+            self.assertEqual(digest_value,hashlib.sha256(raw).hexdigest())
+            path.write_bytes(b' '*(MAX_REFERENCE_JSON_BYTES+1))
+            with self.assertRaisesRegex(ValueError,'REFERENCE_TOO_LARGE'):
+                read_reference_json(path)
+
     def test_cloudwatch_cleanup_never_calls_layer_api(self):
         from controller import cleanup,deploy_layer,function_config
         from unittest.mock import patch

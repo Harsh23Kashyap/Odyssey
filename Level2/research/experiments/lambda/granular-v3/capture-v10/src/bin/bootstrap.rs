@@ -27,6 +27,44 @@ use std::{
 const MAX_OBSERVATION_JSON_BYTES: u64 = 16 * 1024 * 1024;
 const MAX_COMPLETION_JSON_BYTES: usize = 256 * 1024;
 const MAX_COMPLETION_MARKER_BYTES: u64 = 1024 * 1024;
+const MAX_REFERENCE_JSON_BYTES: usize = 128 * 1024;
+
+struct CappedSha256Writer {
+    hasher: Sha256,
+    bytes: usize,
+    cap: usize,
+}
+
+impl CappedSha256Writer {
+    fn new(cap: usize) -> Self {
+        Self {
+            hasher: Sha256::new(),
+            bytes: 0,
+            cap,
+        }
+    }
+
+    fn finish(self) -> String {
+        format!("{:x}", self.hasher.finalize())
+    }
+}
+
+impl Write for CappedSha256Writer {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        if self.bytes.saturating_add(bytes.len()) > self.cap {
+            return Err(io::Error::other(
+                "REFERENCE_TOO_LARGE: serialized reference exceeds frozen byte cap",
+            ));
+        }
+        self.hasher.update(bytes);
+        self.bytes += bytes.len();
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
 
 #[derive(Serialize)]
 struct CompletionMarker<'a> {
@@ -217,6 +255,45 @@ fn upload_journal_status(archived: bool, observed_upload_records: Option<usize>)
         "NOT_CREATED_BY_RECORDER"
     }
 }
+
+/// Consume the reference payload carried in the invocation request. The
+/// controller currently supplies `reference_json`; parsing it necessarily
+/// overlaps its source string with the constructed JSON tree briefly, but the
+/// source string is dropped before query planning/execution. If an inline
+/// Value is supplied, serialize it directly into the hasher and move it rather
+/// than cloning the complete reference tree.
+fn take_request_reference(
+    reference_json: &mut Option<String>,
+    reference: &mut Option<Value>,
+    expected_sha256: Option<&str>,
+) -> Result<Option<Value>> {
+    if let Some(raw) = reference_json.take() {
+        // If both encodings were accidentally supplied, discard the unused
+        // Value before parsing to avoid holding two reference trees at once.
+        reference.take();
+        if raw.len() > MAX_REFERENCE_JSON_BYTES {
+            bail!("REFERENCE_TOO_LARGE: raw reference exceeds frozen byte cap")
+        }
+        let actual = sha256(raw.as_bytes());
+        if expected_sha256 != Some(actual.as_str()) {
+            bail!("reference hash mismatch")
+        }
+        let parsed = serde_json::from_str(&raw)?;
+        drop(raw);
+        return Ok(Some(parsed));
+    }
+    let Some(value) = reference.take() else {
+        return Ok(None);
+    };
+    let mut hasher = CappedSha256Writer::new(MAX_REFERENCE_JSON_BYTES);
+    serde_json::to_writer(&mut hasher, &value)?;
+    let actual = hasher.finish();
+    if expected_sha256 != Some(actual.as_str()) {
+        bail!("inline compact reference hash mismatch")
+    }
+    Ok(Some(value))
+}
+
 struct RemoteSink {
     fail: bool,
     client: aws_sdk_s3::Client,
@@ -569,7 +646,7 @@ impl Worker {
   if r.fault_case.as_deref()==Some("input_corruption"){use tokio::io::AsyncWriteExt;let mut file=tokio::fs::OpenOptions::new().write(true).open(work.join(format!("{}.parquet",r.inputs[0].table))).await?;file.write_all(b"BAD!").await?;file.flush().await?;}
   failure_stage="input_verify";let t=Instant::now();let verification_result=if let Some(cell)=&r.auxiliary_cell_id{let tables=edinburgh_granular_v3::auxiliary::required_tables(cell)?;edinburgh_granular_v3::verify_declared_inputs(&work,&r.inputs,&tables).await}else{verify_inputs(&work,&r.inputs,&r.spec.query).await};stages.insert("input_verify_ns".into(),json!(elapsed(t)));let verification=verification_result?;context.metadata("input_verification",verification);resources::boundary("verification_end");
   if r.mode=="fetch_only"{return Ok(json!({"query_success":true,"correctness_success":true,"mode":"fetch_only"}))}
-  failure_stage="reference_load";let t=Instant::now();let mut reference=if let Some(raw)=&r.reference_json{if r.expected_identities["reference"].as_str()!=Some(sha256(raw.as_bytes()).as_str()){bail!("reference hash mismatch")};serde_json::from_str(raw)?}else if let Some(reference)=&r.reference{if r.expected_identities["reference"].as_str()!=Some(sha256(&serde_json::to_vec(reference)?).as_str()){bail!("inline compact reference hash mismatch")};reference.clone()}else{let key=r.reference_key.as_ref().context("reference required")?;let obj=self.client.get_object().bucket(&r.input_bucket).key(key).send().await?;let body=obj.body.collect().await?.into_bytes();if r.expected_identities["reference"].as_str()!=Some(sha256(&body).as_str()){bail!("reference hash mismatch")};serde_json::from_slice(&body)?};stages.insert("reference_load_ns".into(),json!(elapsed(t)));
+  failure_stage="reference_load";let t=Instant::now();let expected_reference_hash=r.expected_identities["reference"].as_str();let from_request=take_request_reference(&mut r.reference_json,&mut r.reference,expected_reference_hash)?;let mut reference=if let Some(reference)=from_request{reference}else{let key=r.reference_key.as_ref().context("reference required")?;let obj=self.client.get_object().bucket(&r.input_bucket).key(key).send().await?;let content_length=obj.content_length().context("reference object content length missing")?;if content_length<0||content_length as usize>MAX_REFERENCE_JSON_BYTES{bail!("REFERENCE_TOO_LARGE: S3 reference exceeds frozen byte cap")};let body=obj.body.collect().await?.into_bytes();if body.len()>MAX_REFERENCE_JSON_BYTES{bail!("REFERENCE_TOO_LARGE: S3 reference body exceeds frozen byte cap")};if expected_reference_hash!=Some(sha256(&body).as_str()){bail!("reference hash mismatch")};serde_json::from_slice(&body)?};stages.insert("reference_load_ns".into(),json!(elapsed(t)));
   if r.fault_case.as_deref()==Some("incorrect_reference"){if let Some(row)=reference["rows"].as_array_mut().and_then(|rows|rows.first_mut()).and_then(Value::as_object_mut){if let Some(key)=row.keys().next().cloned(){row.insert(key,json!("FAULT_INJECTED_WRONG_RESULT"));}}reference["tie_groups"]=json!([]);}
   if let Some(cell)=&r.auxiliary_cell_id{
    failure_stage="auxiliary_execution";
@@ -810,6 +887,11 @@ mod runtime_telemetry;
 
 fn main() -> Result<()> {
     let frozen: Value = serde_json::from_str(include_str!("../../config/campaign.json"))?;
+    if frozen["telemetry_resource_contract"]["request_reference_cap_bytes"].as_u64()
+        != Some(MAX_REFERENCE_JSON_BYTES as u64)
+    {
+        bail!("frozen request reference byte cap disagrees with worker implementation")
+    }
     let telemetry_pool = TelemetryMemoryPool::approved_v1()?;
     let result_index_reservation = telemetry_pool.reserve(PoolClass::ResultIndex, 1024 * 1024)?;
     let internal_collector = if frozen["platform_capture"]["mode"] == "telemetry_api_internal" {
@@ -947,6 +1029,56 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod platform_capture_tests {
     use super::*;
+
+    #[test]
+    fn request_reference_loader_consumes_raw_source_and_unused_duplicate() {
+        let value = json!({"rows":[{"x":1}],"tie_groups":[]});
+        let raw = serde_json::to_string(&value).unwrap();
+        let expected = sha256(raw.as_bytes());
+        let mut reference_json = Some(raw);
+        let mut duplicate_value = Some(json!({"unused":"duplicate"}));
+
+        let loaded =
+            take_request_reference(&mut reference_json, &mut duplicate_value, Some(&expected))
+                .unwrap()
+                .unwrap();
+
+        assert_eq!(loaded, value);
+        assert!(reference_json.is_none());
+        assert!(duplicate_value.is_none());
+    }
+
+    #[test]
+    fn inline_reference_hashing_moves_value_without_serialized_byte_buffer() {
+        let value = json!({"rows":[{"x":1},{"x":2}],"tie_groups":[]});
+        let expected = sha256(&serde_json::to_vec(&value).unwrap());
+        let mut reference_json = None;
+        let mut inline = Some(value.clone());
+
+        let loaded = take_request_reference(&mut reference_json, &mut inline, Some(&expected))
+            .unwrap()
+            .unwrap();
+
+        assert_eq!(loaded, value);
+        assert!(inline.is_none());
+    }
+
+    #[test]
+    fn reference_loader_rejects_raw_and_inline_values_over_the_byte_cap() {
+        let too_large_raw = format!("\"{}\"", "x".repeat(MAX_REFERENCE_JSON_BYTES));
+        let mut raw = Some(too_large_raw);
+        let mut inline = Some(json!({"unused":true}));
+        let error = take_request_reference(&mut raw, &mut inline, Some("unused")).unwrap_err();
+        assert!(error.to_string().contains("REFERENCE_TOO_LARGE"));
+        assert!(raw.is_none());
+        assert!(inline.is_none());
+
+        let mut raw = None;
+        let mut inline = Some(json!({"value":"x".repeat(MAX_REFERENCE_JSON_BYTES)}));
+        let error = take_request_reference(&mut raw, &mut inline, Some("unused")).unwrap_err();
+        assert!(error.to_string().contains("REFERENCE_TOO_LARGE"));
+        assert!(inline.is_none());
+    }
 
     fn cloudwatch_config() -> Value {
         json!({"platform_capture":{"mode":"cloudwatch_only",

@@ -252,6 +252,7 @@
       "scope": "SHARED_LEDGER_RECORDER_CLASS_EVENT_QUEUE_CHUNK_CONTROL_AND_SINK",
       "total_process_rss_hard_cap": false
     },
-    "version": "shared-reservation-pool-v1"
+    "version": "shared-reservation-pool-v1",
+    "request_reference_cap_bytes": 131072
   }
 }

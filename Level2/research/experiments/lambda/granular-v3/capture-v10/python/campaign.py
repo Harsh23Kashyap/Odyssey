@@ -48,6 +48,7 @@ def telemetry_resource_contract(config, root=ROOT):
             or mode in ('telemetry_api', 'telemetry_api_internal') and extension.get('deployed', True) is not True):
         raise ValueError('TELEMETRY_EXTENSION_DEPLOYMENT_SCOPE_MISMATCH')
     if (contract.get('version') != 'shared-reservation-pool-v1'
+            or contract.get('request_reference_cap_bytes') != 128 * 1024
             or recorder.get('controlled_buffer_budget_bytes') != 32 * 1024 ** 2
             or recorder.get('total_process_rss_hard_cap') is not False
             or recorder.get('producer_wait_ms') != 100

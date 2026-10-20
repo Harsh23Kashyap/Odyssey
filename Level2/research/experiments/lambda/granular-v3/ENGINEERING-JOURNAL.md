@@ -125001,3 +125001,29 @@ cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"'
 **What this establishes:** the largest per-event grouping strings in this extension path have been replaced by one bounded inline table, and that table's requested payload size is checked against the parser class. It is a concrete reduction and accounting improvement.
 
 **What it does not establish:** this is not a combined live-allocation proof. The extension still has status/error JSON objects, runtime-done strings, serializer buffers, file and HTTP state, SDK/Tokio allocations, and concurrent upload lifetimes. The worker also has result/reference/summary and recorder allocations. The shared 64 MiB telemetry-memory gate remains **NOT MET**; R10 build/source/verification gates remain stale after these source changes, and no Lambda dispatch is eligible until the complete aggregate boundary is implemented and qualified.
+
+### R10 request-reference lifetime and size bound
+
+**Date:** 2026-10-20 UTC. **Scope:** controller and worker reference-loading lifetime, frozen request-size contract, and local regression tests. No AWS call, deployment, query dispatch, external archive upload, or reserve access occurred.
+
+The worker receives a correctness reference in one of the request fields `reference_json` or `reference`. Previously, the controller read the reference twice, and the worker parsed `reference_json` into a `Value` while retaining the full raw string in `Request` until invocation end. The inline-`Value` path created a temporary serialized byte vector and cloned the tree. A request with both fields also retained the unused representation. The S3 fallback collected the full response body before checking its size.
+
+The frozen campaign contract now sets `request_reference_cap_bytes` to **131,072 bytes (128 KiB)**. Local inspection of all 20 current main references found the largest was Q9/SF10 at **71,622 bytes**; current auxiliary references were smaller. This is a bound for the known current reference set, not a general future-reference guarantee. The controller reads one byte snapshot, parses and hashes that same snapshot, and refuses a file that already exceeds the cap or grows beyond it. The worker checks raw and inline references against the same limit; for S3 references it checks the declared length before collecting and checks the actual body length as well. SHA-256 identity verification remains in force.
+
+`take_request_reference` consumes both request fields. It drops an unused inline duplicate before parsing raw JSON, then drops the raw source once parsing completes. For inline JSON it streams serialization into a capped SHA-256 writer and moves the `Value` instead of cloning it or making a full temporary byte vector. The raw-string and parsed-tree overlap while parsing remains necessary in this implementation. These changes shorten reference lifetimes and bound the bytes accepted; they do not make all allocator overhead for parsing fit into the shared telemetry pool.
+
+**Verification commands, from `capture-v10`:**
+
+~~~sh
+cargo fmt --all
+cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"' --config 'source.vendored-sources.directory="vendor/registry-vendored"' --features lambda --bin bootstrap
+PYTHONPATH=python python3 -m unittest discover -s tests -p 'test_campaign.py' -q
+PYTHONPATH=python python3 -m unittest discover -s tests -p 'test_telemetry_memory_pool.py' -q
+PYTHONPATH=python python3 -m unittest discover -s tests -p 'test_internal_platform.py' -q
+~~~
+
+**Observed result:** formatting completed; the Lambda bootstrap target passed **26 tests, 0 failed**; Python campaign tests passed **48**, telemetry-memory-pool tests passed **4**, and internal-platform tests passed **5**. Existing vendored DataFusion/Parquet warnings remain, along with the test-build warning for the co-compiled telemetry-extension `main`.
+
+**What this establishes:** controller and worker enforce one matching reference byte cap and digest identity, unused copies are released earlier, and the current bounded reference set passes focused checks.
+
+**What it does not establish:** reference parsing still overlaps source bytes and a parsed tree, and accepted byte size is not a proof of allocator usage. The result-row tree, worker observation `Value`, sampler/trace state, SDK/runtime allocations, and cross-process extension allocations remain outside a proven common 64 MiB bound. The strict telemetry-memory admission gate remains **NOT MET**; cloud build/source/verification gates must be refreshed after this config and source change. No Lambda dispatch is eligible on the basis of this improvement.

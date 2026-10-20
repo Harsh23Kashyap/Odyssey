@@ -20,6 +20,21 @@ from budget_policy import shared_allocations
 
 FAULT_CASES = ('checksum_mismatch', 'input_corruption', 'storage_guard', 'trace_cap', 'collector_sink_failure',
                'incorrect_reference', 'missing_object', 'reference_hash_mismatch')
+MAX_REFERENCE_JSON_BYTES = 128 * 1024
+
+
+def read_reference_json(path, byte_cap=MAX_REFERENCE_JSON_BYTES):
+    """Read one correctness reference once, with a frozen request-size bound."""
+    path = Path(path)
+    if type(byte_cap) is not int or byte_cap <= 0:
+        raise ValueError('REFERENCE_BYTE_CAP_INVALID')
+    if path.stat().st_size > byte_cap:
+        raise ValueError('REFERENCE_TOO_LARGE: reference file exceeds frozen byte cap')
+    raw = path.read_bytes()
+    if len(raw) > byte_cap:
+        raise ValueError('REFERENCE_TOO_LARGE: reference file grew beyond frozen byte cap')
+    text = raw.decode('utf-8')
+    return json.loads(text), text, hashlib.sha256(raw).hexdigest()
 
 
 def load_original_plan_snapshot(root, preinvoke):
@@ -584,7 +599,9 @@ def build_request(root, config, block, cell, attempt_id):
         reference_path = root / 'evidence/references/auxiliary' / reference_name
     else:
         reference_path = root / 'evidence/references' / f"{cell['query']}-SF{cell['scale_factor']}.json"
-    reference = json.loads(reference_path.read_text())
+    reference, reference_json, reference_sha256 = read_reference_json(
+        reference_path,
+        config.get('telemetry_resource_contract', {}).get('request_reference_cap_bytes', MAX_REFERENCE_JSON_BYTES))
     if reference.get('sql_sha256') != sql_sha:
         raise ValueError('REFERENCE_SQL_MISMATCH')
     features = {'input_bytes': sum(x['size_bytes'] for x in inputs), 'input_rows': sum(x['rows'] for x in inputs),
@@ -619,10 +636,10 @@ def build_request(root, config, block, cell, attempt_id):
         'trace_enabled': cell.get('treatment') != 'off', 'spec': spec, 'input_bucket': config['aws']['bucket'],
         'inputs': inputs, 'artifact_bucket': config['aws']['bucket'],
         'artifact_prefix': config['aws']['artifact_prefix'] + '/' + ('sealed-reserve' if block == 'reserve' else block) + '/' + cell['cell_id'] + '/' + attempt_id,
-        'reference_json': reference_path.read_text(),
+        'reference_json': reference_json,
         'expected_identities': {'build': digest(root / 'evidence/build/worker.zip'), 'config': config['_config_sha256'],
                                 'telemetry': None if platform_capture_mode(config) == 'cloudwatch_only' else digest(root / ('evidence/build/worker.zip' if platform_capture_mode(config) == 'telemetry_api_internal' else 'evidence/build/telemetry-layer.zip')),
-                                'sql': sql_sha, 'data': digest(manifest_path), 'reference': digest(reference_path)},
+                                'sql': sql_sha, 'data': digest(manifest_path), 'reference': reference_sha256},
         'preinvoke_snapshot': {'available_at': 'PREINVOKE', 'availability': 'CONTROLLER_PREINVOKE', 'values': features, **snapshot_extra,
             'resource_guard': cell.get('resource_guard', {'spill_allowance_bytes': 64 * 1024 ** 2, 'source': 'DEFAULT_NO_PRIOR_SPILL_MEASUREMENT'}),
             'snapshot_sha256': hashlib.sha256(json_bytes(features)).hexdigest(), 'prediction': None,
