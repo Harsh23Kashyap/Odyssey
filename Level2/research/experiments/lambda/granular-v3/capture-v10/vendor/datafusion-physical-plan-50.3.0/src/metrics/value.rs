@@ -62,9 +62,9 @@ impl Default for Count {
 impl Count {
     /// create a new counter
     pub fn new() -> Self {
-        Self {
+        granular_trace::telemetry_allocations(|| Self {
             value: Arc::new(AtomicUsize::new(0)),
-        }
+        })
     }
 
     /// Add `n` to the metric's value
@@ -111,9 +111,9 @@ impl Default for Gauge {
 impl Gauge {
     /// create a new gauge
     pub fn new() -> Self {
-        Self {
+        granular_trace::telemetry_allocations(|| Self {
             value: Arc::new(AtomicUsize::new(0)),
-        }
+        })
     }
 
     /// Add `n` to the metric's value
@@ -178,9 +178,9 @@ impl Time {
     /// Create a new [`Time`] wrapper suitable for recording elapsed
     /// times for operations.
     pub fn new() -> Self {
-        Self {
+        granular_trace::telemetry_allocations(|| Self {
             nanos: Arc::new(AtomicUsize::new(0)),
-        }
+        })
     }
 
     /// Add elapsed nanoseconds since `start`to self
@@ -250,9 +250,9 @@ impl Default for Timestamp {
 impl Timestamp {
     /// Create a new timestamp and sets its value to 0
     pub fn new() -> Self {
-        Self {
+        granular_trace::telemetry_allocations(|| Self {
             timestamp: Arc::new(Mutex::new(None)),
-        }
+        })
     }
 
     /// Sets the timestamps value to the current time
@@ -546,7 +546,7 @@ impl MetricValue {
     /// create a new MetricValue with the same type as `self` suitable
     /// for accumulating
     pub fn new_empty(&self) -> Self {
-        match self {
+        granular_trace::telemetry_allocations(|| match self {
             Self::OutputRows(_) => Self::OutputRows(Count::new()),
             Self::SpillCount(_) => Self::SpillCount(Count::new()),
             Self::SpilledBytes(_) => Self::SpilledBytes(Count::new()),
@@ -571,7 +571,7 @@ impl MetricValue {
                 name: name.clone(),
                 value: value.new_empty(),
             },
-        }
+        })
     }
 
     /// Aggregates the value of other to `self`. panic's if the types
@@ -584,7 +584,7 @@ impl MetricValue {
     /// using the original [`Count`] or [`Time`] they were created
     /// from.
     pub fn aggregate(&mut self, other: &Self) {
-        match (self, other) {
+        granular_trace::telemetry_allocations(|| match (self, other) {
             (Self::OutputRows(count), Self::OutputRows(other_count))
             | (Self::SpillCount(count), Self::SpillCount(other_count))
             | (Self::SpilledBytes(count), Self::SpilledBytes(other_count))
@@ -631,7 +631,7 @@ impl MetricValue {
                     m.0, m.1
                 )
             }
-        }
+        })
     }
 
     /// Returns a number by which to sort metrics by display. Lower

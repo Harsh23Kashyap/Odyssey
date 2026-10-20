@@ -66,7 +66,7 @@ impl<'a> MetricBuilder<'a> {
 
     /// Add a label to the metric being constructed
     pub fn with_label(mut self, label: Label) -> Self {
-        self.labels.push(label);
+        granular_trace::telemetry_allocations(|| self.labels.push(label));
         self
     }
 
@@ -76,7 +76,9 @@ impl<'a> MetricBuilder<'a> {
         name: impl Into<Cow<'static, str>>,
         value: impl Into<Cow<'static, str>>,
     ) -> Self {
-        self.with_label(Label::new(name.into(), value.into()))
+        granular_trace::telemetry_allocations(|| {
+            self.with_label(Label::new(name.into(), value.into()))
+        })
     }
 
     /// Set the partition of the metric being constructed
@@ -93,7 +95,9 @@ impl<'a> MetricBuilder<'a> {
             partition,
             metrics,
         } = self;
-        let metric = Arc::new(Metric::new_with_labels(value, partition, labels));
+        let metric = granular_trace::telemetry_allocations(|| {
+            Arc::new(Metric::new_with_labels(value, partition, labels))
+        });
         metrics.register(metric);
     }
 
@@ -164,8 +168,9 @@ impl<'a> MetricBuilder<'a> {
     /// metric of an overall operator (not per partition)
     pub fn global_counter(self, counter_name: impl Into<Cow<'static, str>>) -> Count {
         let count = Count::new();
+        let counter_name = granular_trace::telemetry_allocations(|| counter_name.into());
         self.build(MetricValue::Count {
-            name: counter_name.into(),
+            name: counter_name,
             count: count.clone(),
         });
         count
@@ -175,8 +180,9 @@ impl<'a> MetricBuilder<'a> {
     /// metric of an overall operator (not per partition)
     pub fn global_gauge(self, gauge_name: impl Into<Cow<'static, str>>) -> Gauge {
         let gauge = Gauge::new();
+        let gauge_name = granular_trace::telemetry_allocations(|| gauge_name.into());
         self.build(MetricValue::Gauge {
-            name: gauge_name.into(),
+            name: gauge_name,
             gauge: gauge.clone(),
         });
         gauge
@@ -199,8 +205,9 @@ impl<'a> MetricBuilder<'a> {
         partition: usize,
     ) -> Time {
         let time = Time::new();
+        let subset_name = granular_trace::telemetry_allocations(|| subset_name.into());
         self.with_partition(partition).build(MetricValue::Time {
-            name: subset_name.into(),
+            name: subset_name,
             time: time.clone(),
         });
         time

@@ -82,35 +82,37 @@ pub struct Metric {
 
 impl Display for Metric {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        write!(f, "{}", self.value.name())?;
+        granular_trace::telemetry_allocations(|| {
+            write!(f, "{}", self.value.name())?;
 
-        let mut iter = self
-            .partition
-            .iter()
-            .map(|partition| Label::new("partition", partition.to_string()))
-            .chain(self.labels().iter().cloned())
-            .peekable();
+            let mut iter = self
+                .partition
+                .iter()
+                .map(|partition| Label::new("partition", partition.to_string()))
+                .chain(self.labels().iter().cloned())
+                .peekable();
 
-        // print out the labels specially
-        if iter.peek().is_some() {
-            write!(f, "{{")?;
+            // print out the labels specially
+            if iter.peek().is_some() {
+                write!(f, "{{")?;
 
-            let mut is_first = true;
-            for i in iter {
-                if !is_first {
-                    write!(f, ", ")?;
-                } else {
-                    is_first = false;
+                let mut is_first = true;
+                for i in iter {
+                    if !is_first {
+                        write!(f, ", ")?;
+                    } else {
+                        is_first = false;
+                    }
+
+                    write!(f, "{i}")?;
                 }
 
-                write!(f, "{i}")?;
+                write!(f, "}}")?;
             }
 
-            write!(f, "}}")?;
-        }
-
-        // and now the value
-        write!(f, "={}", self.value)
+            // and now the value
+            write!(f, "={}", self.value)
+        })
     }
 }
 
@@ -141,7 +143,7 @@ impl Metric {
 
     /// Add a new label to this metric
     pub fn with_label(mut self, label: Label) -> Self {
-        self.labels.push(label);
+        granular_trace::telemetry_allocations(|| self.labels.push(label));
         self
     }
 
@@ -177,12 +179,12 @@ pub struct MetricsSet {
 impl MetricsSet {
     /// Create a new container of metrics
     pub fn new() -> Self {
-        Default::default()
+        granular_trace::telemetry_allocations(Default::default)
     }
 
     /// Add the specified metric
     pub fn push(&mut self, metric: Arc<Metric>) {
-        self.metrics.push(metric)
+        granular_trace::telemetry_allocations(|| self.metrics.push(metric))
     }
 
     /// Returns an iterator across all metrics
@@ -274,55 +276,61 @@ impl MetricsSet {
     /// aggregated together. The resulting `MetricsSet` has all
     /// metrics with `Partition=None`
     pub fn aggregate_by_name(&self) -> Self {
-        let mut map = HashMap::new();
+        granular_trace::telemetry_allocations(|| {
+            let mut map = HashMap::new();
 
-        // There are all sorts of ways to make this more efficient
-        for metric in &self.metrics {
-            let key = metric.value.name();
-            map.entry(key)
-                .and_modify(|accum: &mut Metric| {
-                    accum.value_mut().aggregate(metric.value());
-                })
-                .or_insert_with(|| {
-                    // accumulate with no partition
-                    let partition = None;
-                    let mut accum = Metric::new(metric.value().new_empty(), partition);
-                    accum.value_mut().aggregate(metric.value());
-                    accum
-                });
-        }
+            // There are all sorts of ways to make this more efficient
+            for metric in &self.metrics {
+                let key = metric.value.name();
+                map.entry(key)
+                    .and_modify(|accum: &mut Metric| {
+                        accum.value_mut().aggregate(metric.value());
+                    })
+                    .or_insert_with(|| {
+                        // accumulate with no partition
+                        let partition = None;
+                        let mut accum = Metric::new(metric.value().new_empty(), partition);
+                        accum.value_mut().aggregate(metric.value());
+                        accum
+                    });
+            }
 
-        let new_metrics = map
-            .into_iter()
-            .map(|(_k, v)| Arc::new(v))
-            .collect::<Vec<_>>();
+            let new_metrics = map
+                .into_iter()
+                .map(|(_k, v)| Arc::new(v))
+                .collect::<Vec<_>>();
 
-        Self {
-            metrics: new_metrics,
-        }
+            Self {
+                metrics: new_metrics,
+            }
+        })
     }
 
     /// Sort the order of metrics so the "most useful" show up first
     pub fn sorted_for_display(mut self) -> Self {
-        self.metrics.sort_unstable_by_key(|metric| {
-            (
-                metric.value().display_sort_key(),
-                metric.value().name().to_owned(),
-            )
-        });
-        self
+        granular_trace::telemetry_allocations(|| {
+            self.metrics.sort_unstable_by_key(|metric| {
+                (
+                    metric.value().display_sort_key(),
+                    metric.value().name().to_owned(),
+                )
+            });
+            self
+        })
     }
 
     /// Remove all timestamp metrics (for more compact display)
     pub fn timestamps_removed(self) -> Self {
-        let Self { metrics } = self;
+        granular_trace::telemetry_allocations(|| {
+            let Self { metrics } = self;
 
-        let metrics = metrics
-            .into_iter()
-            .filter(|m| !m.value.is_timestamp())
-            .collect::<Vec<_>>();
+            let metrics = metrics
+                .into_iter()
+                .filter(|m| !m.value.is_timestamp())
+                .collect::<Vec<_>>();
 
-        Self { metrics }
+            Self { metrics }
+        })
     }
 }
 
@@ -354,28 +362,36 @@ impl Display for MetricsSet {
 /// underlying metrics set
 ///
 /// [`ExecutionPlan`]: super::ExecutionPlan
-#[derive(Default, Debug, Clone)]
+#[derive(Debug, Clone)]
 pub struct ExecutionPlanMetricsSet {
     inner: Arc<Mutex<MetricsSet>>,
+}
+
+impl Default for ExecutionPlanMetricsSet {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl ExecutionPlanMetricsSet {
     /// Create a new empty shared metrics set
     pub fn new() -> Self {
-        Self {
+        granular_trace::telemetry_allocations(|| Self {
             inner: Arc::new(Mutex::new(MetricsSet::new())),
-        }
+        })
     }
 
     /// Add the specified metric to the underlying metric set
     pub fn register(&self, metric: Arc<Metric>) {
-        self.inner.lock().push(metric)
+        granular_trace::telemetry_allocations(|| self.inner.lock().push(metric))
     }
 
     /// Return a clone of the inner [`MetricsSet`]
     pub fn clone_inner(&self) -> MetricsSet {
-        let guard = self.inner.lock();
-        (*guard).clone()
+        granular_trace::telemetry_allocations(|| {
+            let guard = self.inner.lock();
+            (*guard).clone()
+        })
     }
 }
 

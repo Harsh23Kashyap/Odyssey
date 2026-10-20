@@ -520,15 +520,17 @@ impl RepartitionMetrics {
             MetricBuilder::new(metrics).subset_time("repartition_time", input_partition);
 
         // Time in nanos for sending resulting batches to channels
-        let send_time = (0..num_output_partitions)
-            .map(|output_partition| {
-                let label =
-                    metrics::Label::new("outputPartition", output_partition.to_string());
-                MetricBuilder::new(metrics)
-                    .with_label(label)
-                    .subset_time("send_time", input_partition)
-            })
-            .collect();
+        let send_time = granular_trace::telemetry_allocations(|| {
+            (0..num_output_partitions)
+                .map(|output_partition| {
+                    let label =
+                        metrics::Label::new("outputPartition", output_partition.to_string());
+                    MetricBuilder::new(metrics)
+                        .with_label(label)
+                        .subset_time("send_time", input_partition)
+                })
+                .collect()
+        });
 
         Self {
             fetch_time,
