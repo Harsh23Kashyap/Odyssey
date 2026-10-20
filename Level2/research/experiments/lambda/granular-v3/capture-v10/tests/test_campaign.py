@@ -352,14 +352,17 @@ class CampaignTests(unittest.TestCase):
         from unittest.mock import patch
         import zipfile
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp); header = bytearray(64); header[:4] = b'\x7fELF'; header[4] = 2; header[18] = 62
-            for relative in ('bootstrap/bootstrap', 'telemetry-extension/bootstrap'):
-                path = root / 'evidence/build/lambda' / relative; path.parent.mkdir(parents=True); path.write_bytes(header)
-            with patch('campaign.require_verified_sources', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.subprocess_checked'), patch('campaign.os.system', return_value=0):
+            root = Path(tmp); freeze=root/'evidence/source/freeze.json'; freeze.parent.mkdir(parents=True); freeze.write_text('{\"schema_version\":3,\"status\":\"FROZEN\",\"artifacts\":[],\"pending_approval_references\":[]}\n')
+            from actions import digest
+            artifact_dir=root/'evidence/build/artifacts'/digest(freeze); header = bytearray(64); header[:4] = b'\x7fELF'; header[4] = 2; header[18] = 62
+            for relative in ('lambda/bootstrap/bootstrap', 'lambda/telemetry-extension/bootstrap'):
+                path = artifact_dir / relative; path.parent.mkdir(parents=True); path.write_bytes(header)
+            with patch('campaign.require_verified_sources', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.freeze_sources', return_value=freeze), patch('campaign.subprocess_checked'), patch('campaign.os.system', return_value=0):
                 build(root, root / 'action')
-            with zipfile.ZipFile(root / 'evidence/build/worker.zip') as archive:
+            manifest=json.loads((root/'evidence/build/manifest.json').read_text())
+            with zipfile.ZipFile(root / manifest['worker_package_path']) as archive:
                 self.assertEqual(archive.namelist(), ['bootstrap'])
-            with zipfile.ZipFile(root / 'evidence/build/telemetry-layer.zip') as archive:
+            with zipfile.ZipFile(root / manifest['telemetry_layer_path']) as archive:
                 self.assertEqual(archive.namelist(), ['extensions/granular-telemetry'])
                 self.assertTrue(archive.getinfo('extensions/granular-telemetry').external_attr >> 16 & 0o111)
 

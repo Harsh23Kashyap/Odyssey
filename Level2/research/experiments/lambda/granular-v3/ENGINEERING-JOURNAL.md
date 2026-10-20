@@ -125122,3 +125122,12 @@ cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"'
 **What this establishes:** unordered result validation no longer allocates a materialized compatibility-edge matrix; its retained search workspace scales linearly with row counts.
 
 **What it does not establish:** actual row maps and reference JSON remain resident; search time may be quadratic; row-index arrays, queue, JSON object maps, observation, recorder, extension, sampler, and SDK/runtime state are not combined under a strict allocator cap. The shared 64 MiB admission gate remains **NOT MET**.
+
+### Build artifact collision and source-versioned package paths
+
+- **Status:** remediation implemented; targeted campaign tests pass; full local gate pending.
+- **Finding:** the first pinned release build compiled, then stopped at the immutable-output guard because `evidence/build/worker.zip` already contained an older package. The guard did its job: the existing package was not overwritten. No deployment or Lambda invocation followed.
+- **Change:** each build now writes its Lambda build directory and ZIP packages beneath `evidence/build/artifacts/<source-freeze-sha256>/`. The mutable `evidence/build/manifest.json` records the selected worker and optional telemetry-layer paths. Deployment and request identity code resolve those paths from the manifest, validate that they stay inside the phase root, and retain legacy-path fallback only for older fixtures/manifests. The pinned toolchain records the parameterized path template.
+- **Why:** package bytes are immutable evidence. Source-versioned paths let a new source closure produce a new artifact without replacing any prior build, while the manifest remains the active pointer and preserves its history.
+- **Checks:** `python3 -m unittest tests.test_campaign -v` in `capture-v10` passed 48 tests. This is a focused suite result, not the complete local release gate. No Lambda work has run.
+- **Next:** rerun prepare/reference/local verification/source freeze, then retry the pinned build at the new immutable path. The strict 64 MiB telemetry-memory gate remains separate and must pass before cloud capture.

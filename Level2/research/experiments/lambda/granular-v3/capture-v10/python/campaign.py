@@ -264,6 +264,13 @@ def verify_local(root, directory):
 def build(root, directory):
     verified = require_verified_sources(root)
     root = Path(root)
+    # Artifact names are keyed by the immutable source closure. Keep previous
+    # packages intact and let the mutable manifest point at the active build.
+    freeze = freeze_sources(root, allow_pending_approvals=True)
+    source_freeze_sha = digest(freeze)
+    artifact_dir = Path('evidence/build/artifacts') / source_freeze_sha
+    artifact_dir_abs = root / artifact_dir
+    lambda_dir = artifact_dir / 'lambda'
     config_path = root / 'config/campaign.json'
     capture_mode = platform_capture_mode(json.loads(config_path.read_text()) if config_path.exists() else {})
     toolchain_path = root / 'config/build-toolchain.json'
@@ -278,10 +285,10 @@ def build(root, directory):
         zig = root / toolchain['tools']['zig_executable']['path']
         build_env['PATH'] = os.pathsep.join((str(cargo_lambda.parent), str(zig.parent), build_env.get('PATH', '')))
     command = ['cargo', 'lambda', 'build', '--release', '--locked', '--offline', '--x86-64', '--features', 'lambda', '--bin', 'bootstrap',
-               '--lambda-dir', 'evidence/build/lambda', '--output-format', 'binary', '-j', '4']
+               '--lambda-dir', str(lambda_dir), '--output-format', 'binary', '-j', '4']
     extension_command = None if capture_mode == 'telemetry_api_internal' else [
         'cargo', 'lambda', 'build', '--release', '--locked', '--offline', '--x86-64', '--features', 'lambda', '--bin', 'telemetry-extension',
-        '--lambda-dir', 'evidence/build/lambda', '--output-format', 'binary', '-j', '4']
+        '--lambda-dir', str(lambda_dir), '--output-format', 'binary', '-j', '4']
     reused_manifest = None
     cargo_lambda_available = bool(shutil.which('cargo-lambda', path=build_env.get('PATH')))
     if not toolchain and not cargo_lambda_available:
@@ -307,19 +314,19 @@ def build(root, directory):
             rel = str(source.relative_to(root)); old = old_rows.get(rel)
             if old is None or old['sha256'] != digest(source) or old['bytes'] != source.stat().st_size:
                 raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_WORKER_INPUT_CHANGED:' + rel)
-        binary = root / 'evidence/build/lambda/bootstrap/bootstrap'
-        extension = root / 'evidence/build/lambda/telemetry-extension/bootstrap'
+        binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
+        extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap'
         if digest(binary) != prior.get('bootstrap_sha256') or (extension_command and digest(extension) != prior.get('extension_sha256')):
             raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_BINARY_CHANGED')
         reused_manifest = digest(prior_path)
     if source_identity(root, allow_pending_approvals=True) != verified:
         raise ValueError('SOURCE_CHANGED_DURING_BUILD; no deployable build gate may be issued')
-    binary = root / 'evidence/build/lambda/bootstrap/bootstrap'
+    binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
     extension = None
     if extension_command:
-        extension = root / 'evidence/build/lambda/telemetry-extension/bootstrap'
+        extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap'
         if not extension.exists():
-            extension = root / 'evidence/build/lambda/telemetry-extension/telemetry-extension'
+            extension = artifact_dir_abs / 'lambda/telemetry-extension/telemetry-extension'
     # e_machine 62 is x86-64. Never deploy the host macOS binary accidentally.
     for candidate in (binary, *([extension] if extension else [])):
         with candidate.open('rb') as stream:
@@ -335,12 +342,11 @@ def build(root, directory):
             item.compress_type = zipfile.ZIP_DEFLATED
             package.writestr(item, source.read_bytes())
         atomic_create(destination, buffer.getvalue())
-    destination = root / 'evidence/build/worker.zip'
-    layer = root / 'evidence/build/telemetry-layer.zip'
+    destination = artifact_dir_abs / 'worker.zip'
+    layer = artifact_dir_abs / 'telemetry-layer.zip'
     package_binary('bootstrap', binary, destination)
     if extension:
         package_binary('extensions/granular-telemetry', extension, layer)
-    freeze = freeze_sources(root, allow_pending_approvals=True)
     manifest = root / 'evidence/build/manifest.json'
     manifest_record = {'schema_version': 3, 'architecture': 'x86_64', 'package_sha256': digest(destination),
                                  'bootstrap_sha256': digest(binary), 'extension_sha256': digest(extension) if extension else None,
@@ -349,6 +355,9 @@ def build(root, directory):
                                  'platform_capture_mode': capture_mode,
                                  'extension_deployment_status': 'INTERNAL_RUNTIME_THREADS_NOT_A_LAYER' if capture_mode == 'telemetry_api_internal' else ('NOT_DEPLOYED' if capture_mode == 'cloudwatch_only' else 'PENDING_DEPLOYMENT'),
                                  'source_freeze_sha256': digest(freeze),
+                                 'worker_package_path': str(destination.relative_to(root)),
+                                 'telemetry_layer_path': str(layer.relative_to(root)) if extension else None,
+                                 'lambda_dir': str(lambda_dir),
                                  'verified_source_identity_sha256': hashlib.sha256(json_bytes(verified)).hexdigest(),
                                  'command': command, 'extension_command': extension_command,
                                  'build_toolchain': toolchain,

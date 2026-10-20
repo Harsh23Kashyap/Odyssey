@@ -23,6 +23,25 @@ FAULT_CASES = ('checksum_mismatch', 'input_corruption', 'storage_guard', 'trace_
 MAX_REFERENCE_JSON_BYTES = 128 * 1024
 
 
+def build_artifact_path(root, manifest_key, legacy_name):
+    """Resolve the active immutable build artifact from the build manifest."""
+    root = Path(root).resolve()
+    manifest = root / 'evidence/build/manifest.json'
+    relative = None
+    if manifest.is_file():
+        record = json.loads(manifest.read_text())
+        relative = record.get(manifest_key)
+    if relative is None:
+        relative = 'evidence/build/' + legacy_name
+    rel = Path(relative)
+    if rel.is_absolute() or '..' in rel.parts:
+        raise ValueError('BUILD_ARTIFACT_PATH_INVALID:' + manifest_key)
+    path = root / rel
+    if path.is_symlink() or not path.resolve().is_relative_to(root) or not path.is_file():
+        raise ValueError('BUILD_ARTIFACT_MISSING_OR_ESCAPES_ROOT:' + manifest_key)
+    return path
+
+
 def read_reference_json(path, byte_cap=MAX_REFERENCE_JSON_BYTES):
     """Read one correctness reference once, with a frozen request-size bound."""
     path = Path(path)
@@ -396,7 +415,7 @@ def validate_function(actual, expected, code_sha):
 def deploy_layer(root, config, client, source_sha):
     if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal'):
         return None
-    package = Path(root) / 'evidence/build/telemetry-layer.zip'; package_sha = digest(package)
+    package = build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip'); package_sha = digest(package)
     name = config['aws']['function_prefix'] + '-telemetry'
     description = f"campaign={config['campaign_id']};source={source_sha};sha256={package_sha}"
     def verify(actual):
@@ -440,7 +459,7 @@ def deploy_layer(root, config, client, source_sha):
 
 def deploy(root, config):
     root = Path(root); source_sha = verify_sources(root)
-    package = root / 'evidence/build/worker.zip'; package_sha = digest(package)
+    package = build_artifact_path(root, 'worker_package_path', 'worker.zip'); package_sha = digest(package)
     _, client, s3, identity = session_clients(config)
     layer = deploy_layer(root, config, client, source_sha)
     layer_arn = layer['arn'] if layer else None
@@ -637,8 +656,8 @@ def build_request(root, config, block, cell, attempt_id):
         'inputs': inputs, 'artifact_bucket': config['aws']['bucket'],
         'artifact_prefix': config['aws']['artifact_prefix'] + '/' + ('sealed-reserve' if block == 'reserve' else block) + '/' + cell['cell_id'] + '/' + attempt_id,
         'reference_json': reference_json,
-        'expected_identities': {'build': digest(root / 'evidence/build/worker.zip'), 'config': config['_config_sha256'],
-                                'telemetry': None if platform_capture_mode(config) == 'cloudwatch_only' else digest(root / ('evidence/build/worker.zip' if platform_capture_mode(config) == 'telemetry_api_internal' else 'evidence/build/telemetry-layer.zip')),
+        'expected_identities': {'build': digest(build_artifact_path(root, 'worker_package_path', 'worker.zip')), 'config': config['_config_sha256'],
+                                'telemetry': None if platform_capture_mode(config) == 'cloudwatch_only' else digest(build_artifact_path(root, 'worker_package_path', 'worker.zip') if platform_capture_mode(config) == 'telemetry_api_internal' else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')),
                                 'sql': sql_sha, 'data': digest(manifest_path), 'reference': reference_sha256},
         'preinvoke_snapshot': {'available_at': 'PREINVOKE', 'availability': 'CONTROLLER_PREINVOKE', 'values': features, **snapshot_extra,
             'resource_guard': cell.get('resource_guard', {'spill_allowance_bytes': 64 * 1024 ** 2, 'source': 'DEFAULT_NO_PRIOR_SPILL_MEASUREMENT'}),
