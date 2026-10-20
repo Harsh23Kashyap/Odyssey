@@ -129,7 +129,28 @@ def rehydrate_archive(root, config, manifest_path, directory, paths=None, s3=Non
     selected = sorted(external) if paths is None else sorted(set(paths))
     if not selected or not set(selected) <= external:
         raise ValueError('REHYDRATION_REQUIRES_DECLARED_EXTERNAL_PAYLOAD_PATHS')
-    result = rehydrate(root, config, _client(config, s3), paths=selected, integrity_only=True)
+    from remote_archive import policy
+    cache_policy = policy(root, config)
+    dataset_paths = {path for path in selected if path.startswith('evidence/inputs/objects/')}
+    trace_paths = set(selected) - dataset_paths
+    selected_by_path = {item['path']: item for item in manifest['files'] if item['path'] in selected}
+    # Each restorer hardlinks aliases inside its family. They do not currently
+    # hardlink across dataset and trace families, so charge each family's unique
+    # payloads independently to avoid undercounting cross-family same-SHA data.
+    dataset_objects = {selected_by_path[path]['sha256']: selected_by_path[path]['bytes'] for path in dataset_paths}
+    trace_objects = {selected_by_path[path]['sha256']: selected_by_path[path]['bytes'] for path in trace_paths}
+    selected_bytes = sum(dataset_objects.values()) + sum(trace_objects.values())
+    if cache_policy is None or selected_bytes > cache_policy['max_bytes']:
+        raise ValueError('ARCHIVE_REHYDRATE_SELECTION_EXCEEDS_COMBINED_CACHE_CAP')
+    client = _client(config, s3)
+    result = {'artifact_paths': []}
+    if dataset_paths:
+        from input_archive import rehydrate_external_inputs
+        dataset_result = rehydrate_external_inputs(root, config, client, dataset_paths)
+        result['artifact_paths'].extend(dataset_result.get('artifact_paths', []))
+    if trace_paths:
+        trace_result = rehydrate(root, config, client, paths=sorted(trace_paths), integrity_only=True)
+        result['artifact_paths'].extend(trace_result.get('artifact_paths', []))
     # Verify every restored representation locally and preserve sealed path placement.
     for item in manifest['files']:
         if item['path'] in selected:

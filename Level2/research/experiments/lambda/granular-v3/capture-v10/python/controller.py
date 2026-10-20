@@ -597,6 +597,8 @@ def build_request(root, config, block, cell, attempt_id):
     inputs = []
     heads_path = root / 'evidence/inputs/remote-heads.json'
     heads = {(row['scale_factor'], row['table']): row for row in json.loads(heads_path.read_text())['files']} if heads_path.exists() else {}
+    full_path = root / 'evidence/inputs/remote-full.json'
+    full = {(row['scale_factor'], row['table']): row for row in json.loads(full_path.read_text())['files']} if full_path.exists() else {}
     for row in manifest['files']:
         if row['scale_factor'] == cell['scale_factor'] and row['table'] in tables:
             inputs.append({key: row[key] for key in ('table', 'size_bytes', 'sha256', 'rows', 'columns')})
@@ -606,6 +608,13 @@ def build_request(root, config, block, cell, attempt_id):
                 if not head or head['expected_sha256'] != row['sha256'] or head['key'] != inputs[-1]['key']:
                     raise ValueError('FROZEN_REMOTE_INPUT_HEAD_MISMATCH')
                 inputs[-1]['version_id'] = head.get('version_id')
+            if full:
+                observed = full.get((row['scale_factor'], row['table']))
+                if (not observed or observed['expected_sha256'] != row['sha256']
+                        or observed['key'] != inputs[-1]['key'] or observed['bytes'] != row['size_bytes']
+                        or observed['verification'] != 'DOWNLOADED_FULL_OBJECT_SHA256'):
+                    raise ValueError('FROZEN_REMOTE_INPUT_FULL_READ_MISMATCH')
+                inputs[-1]['version_id'] = observed.get('version_id')
     if len(inputs) != len(tables):
         raise ValueError('INPUT_TABLE_COVERAGE')
     spec = {k: cell[k] for k in ('query', 'scale_factor', 'memory_mb', 'target_partitions')}

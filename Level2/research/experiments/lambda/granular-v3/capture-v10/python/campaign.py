@@ -921,8 +921,8 @@ def dispatch(args, root, config, directory):
         from forecast import forecast
         return forecast(root, config, args.output)
     if command == 'inputs':
-        from input_archive import archive_inputs
-        return archive_inputs(root, config)
+        from input_archive import verify_remote_inputs_full
+        return verify_remote_inputs_full(root, config)
     if command == 'input-heads':
         from input_archive import verify_remote_inputs
         return verify_remote_inputs(root, config)
