@@ -26,6 +26,9 @@ pub const SOCKET_PATH: &str = "/tmp/granular-worker-chunk-upload.sock";
 pub const FRAME_CAP: usize = 16 * 1024;
 pub const CHUNK_CAP: u64 = 8 * 1024 * 1024;
 pub const RPC_TIMEOUT_SECS: u64 = 120;
+/// Trace finalization sidecars are local metadata, never arbitrary chunk data.
+pub const TRACE_FINALIZATION_CAP: u64 = 16 * 1024 * 1024;
+pub const TRACE_PROTOCOL_VERSION: u16 = 1;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct WorkerChunkUpload {
@@ -54,6 +57,90 @@ pub enum WorkerUploadRequest {
     Artifact(WorkerArtifactUpload),
 }
 
+/// Proposed protocol policy only; it is not admitted/frozen as a memory cap.
+/// The ring owner reports actual mapping bytes after page rounding.
+/// Fixed policy identity prevents callers selecting unbounded dimensions.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct TracePolicy {
+    pub protocol_version: u16,
+    pub ring_slots: u32,
+    pub payload_bytes: u16,
+}
+
+impl TracePolicy {
+    pub const WORKER_V1: Self = Self {
+        protocol_version: TRACE_PROTOCOL_VERSION,
+        ring_slots: 4096,
+        payload_bytes: 176,
+    };
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TraceBegin {
+    pub attempt_id: String,
+    pub worker_pid: u32,
+    pub worker_start_ticks: u64,
+    pub policy: TracePolicy,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TraceSeal {
+    pub attempt_id: String,
+    pub worker_pid: u32,
+    pub worker_start_ticks: u64,
+    /// Relative path under the attempt workspace, e.g. `trace/finalization.json`.
+    pub finalization_path: PathBuf,
+    pub bytes: u32,
+    pub sha256: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TraceStatus {
+    pub attempt_id: String,
+    pub worker_pid: u32,
+    pub worker_start_ticks: u64,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(tag = "kind", content = "request", rename_all = "snake_case")]
+pub enum TraceControlRequest {
+    Begin(TraceBegin),
+    Seal(TraceSeal),
+    Status(TraceStatus),
+}
+
+/// A transport-level response only. `durable` and `complete` are reported by
+/// the trace-control owner and are never inferred by this IPC server.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TraceControlReply {
+    pub ok: bool,
+    pub state: String,
+    pub durable_chunks: u32,
+    pub durable_bytes: u64,
+    pub complete: bool,
+    pub error_code: Option<String>,
+    pub message: Option<String>,
+}
+
+fn validate_trace_reply(reply: &TraceControlReply) -> io::Result<()> {
+    if reply.state.len() > 64
+        || reply
+            .error_code
+            .as_ref()
+            .is_some_and(|value| value.len() > 64)
+        || reply
+            .message
+            .as_ref()
+            .is_some_and(|value| value.len() > 512)
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "IPC_TRACE_REPLY_FIELD_TOO_LONG",
+        ));
+    }
+    Ok(())
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct WorkerChunkReply {
     pub ok: bool,
@@ -65,6 +152,11 @@ pub struct WorkerChunkReply {
 pub struct ExtensionUploadCommand {
     pub request: WorkerUploadRequest,
     pub reply: SyncSender<io::Result<String>>,
+}
+
+pub struct TraceControlCommand {
+    pub request: TraceControlRequest,
+    pub reply: SyncSender<io::Result<TraceControlReply>>,
 }
 
 fn write_frame(stream: &mut UnixStream, bytes: &[u8]) -> io::Result<()> {
@@ -97,6 +189,7 @@ fn read_exact_until_stopped(
     stream: &mut UnixStream,
     mut target: &mut [u8],
     stop: &AtomicBool,
+    deadline: std::time::Instant,
 ) -> io::Result<()> {
     while !target.is_empty() {
         if stop.load(Ordering::Acquire) {
@@ -105,6 +198,13 @@ fn read_exact_until_stopped(
                 "IPC_EXTENSION_STOPPING",
             ));
         }
+        let remaining = deadline.saturating_duration_since(std::time::Instant::now());
+        if remaining.is_zero() {
+            return Err(io::Error::new(io::ErrorKind::TimedOut, "IPC_FRAME_TIMEOUT"));
+        }
+        // A per-read socket timeout alone lets a partial sender hold this
+        // serial server indefinitely. Header and body share one deadline.
+        stream.set_read_timeout(Some(remaining.min(Duration::from_millis(100))))?;
         match stream.read(target) {
             Ok(0) => {
                 return Err(io::Error::new(
@@ -128,8 +228,20 @@ fn read_exact_until_stopped(
 }
 
 fn read_frame_until_stopped(stream: &mut UnixStream, stop: &AtomicBool) -> io::Result<Vec<u8>> {
+    read_frame_until_deadline(
+        stream,
+        stop,
+        std::time::Instant::now() + Duration::from_secs(RPC_TIMEOUT_SECS),
+    )
+}
+
+fn read_frame_until_deadline(
+    stream: &mut UnixStream,
+    stop: &AtomicBool,
+    deadline: std::time::Instant,
+) -> io::Result<Vec<u8>> {
     let mut length = [0u8; 4];
-    read_exact_until_stopped(stream, &mut length, stop)?;
+    read_exact_until_stopped(stream, &mut length, stop, deadline)?;
     let length = u32::from_be_bytes(length) as usize;
     if length == 0 || length > FRAME_CAP {
         return Err(io::Error::new(
@@ -138,7 +250,7 @@ fn read_frame_until_stopped(stream: &mut UnixStream, stop: &AtomicBool) -> io::R
         ));
     }
     let mut bytes = vec![0; length];
-    read_exact_until_stopped(stream, &mut bytes, stop)?;
+    read_exact_until_stopped(stream, &mut bytes, stop, deadline)?;
     Ok(bytes)
 }
 
@@ -180,6 +292,48 @@ fn upload_request(request: &WorkerUploadRequest) -> io::Result<String> {
     )))
 }
 
+pub fn trace_control(request: &TraceControlRequest) -> io::Result<TraceControlReply> {
+    let mut stream = UnixStream::connect(SOCKET_PATH).map_err(|error| {
+        io::Error::new(
+            io::ErrorKind::NotConnected,
+            format!("IPC_EXTENSION_UNAVAILABLE: {error}"),
+        )
+    })?;
+    stream.set_read_timeout(Some(Duration::from_secs(RPC_TIMEOUT_SECS)))?;
+    stream.set_write_timeout(Some(Duration::from_secs(RPC_TIMEOUT_SECS)))?;
+    let frame = serde_json::to_vec(request).map_err(io::Error::other)?;
+    write_frame(&mut stream, &frame)?;
+    let bytes = read_frame(&mut stream)?;
+    let reply: TraceControlReply = match serde_json::from_slice(&bytes) {
+        Ok(reply) => reply,
+        Err(_) => {
+            let upload_error: WorkerChunkReply =
+                serde_json::from_slice(&bytes).map_err(io::Error::other)?;
+            return Err(io::Error::other(format!(
+                "{}: {}",
+                upload_error
+                    .error_code
+                    .as_deref()
+                    .unwrap_or("IPC_TRACE_CONTROL_FAILURE"),
+                upload_error.message.as_deref().unwrap_or("no detail")
+            )));
+        }
+    };
+    validate_trace_reply(&reply)?;
+    if reply.ok {
+        Ok(reply)
+    } else {
+        Err(io::Error::other(format!(
+            "{}: {}",
+            reply
+                .error_code
+                .as_deref()
+                .unwrap_or("IPC_TRACE_CONTROL_FAILURE"),
+            reply.message.as_deref().unwrap_or("no detail")
+        )))
+    }
+}
+
 pub struct WorkerChunkServer {
     stop: Arc<AtomicBool>,
     thread: Option<thread::JoinHandle<()>>,
@@ -189,6 +343,24 @@ impl WorkerChunkServer {
     pub fn start(
         campaign: String,
         sender: SyncSender<ExtensionUploadCommand>,
+        stop: Arc<AtomicBool>,
+    ) -> io::Result<Self> {
+        Self::start_inner(campaign, sender, None, stop)
+    }
+
+    pub fn start_with_trace_control(
+        campaign: String,
+        sender: SyncSender<ExtensionUploadCommand>,
+        trace_sender: SyncSender<TraceControlCommand>,
+        stop: Arc<AtomicBool>,
+    ) -> io::Result<Self> {
+        Self::start_inner(campaign, sender, Some(trace_sender), stop)
+    }
+
+    fn start_inner(
+        campaign: String,
+        sender: SyncSender<ExtensionUploadCommand>,
+        trace_sender: Option<SyncSender<TraceControlCommand>>,
         stop: Arc<AtomicBool>,
     ) -> io::Result<Self> {
         let socket = PathBuf::from(SOCKET_PATH);
@@ -216,87 +388,128 @@ impl WorkerChunkServer {
                             let _ = stream.set_nonblocking(false);
                             let _ = stream.set_read_timeout(Some(Duration::from_millis(100)));
                             let _ = stream.set_write_timeout(Some(Duration::from_millis(100)));
-                            let result = (|| -> io::Result<String> {
+                            let result = (|| -> io::Result<Vec<u8>> {
                                 let bytes = read_frame_until_stopped(&mut stream, &server_stop)?;
-                                let request: WorkerUploadRequest =
+                                let value: serde_json::Value =
                                     serde_json::from_slice(&bytes).map_err(io::Error::other)?;
-                                validate_request(&request, &campaign)?;
+                                let kind = value
+                                    .get("kind")
+                                    .and_then(|kind| kind.as_str())
+                                    .ok_or_else(|| {
+                                        io::Error::new(
+                                            io::ErrorKind::InvalidData,
+                                            "IPC_REQUEST_KIND_REQUIRED",
+                                        )
+                                    })?;
                                 if server_stop.load(Ordering::Acquire) {
                                     return Err(io::Error::new(
                                         io::ErrorKind::Interrupted,
                                         "IPC_EXTENSION_STOPPING",
                                     ));
                                 }
-                                let (reply, receiver) = mpsc::sync_channel(1);
-                                sender
-                                    .try_send(ExtensionUploadCommand { request, reply })
-                                    .map_err(|error| match error {
-                                        mpsc::TrySendError::Full(_) => io::Error::new(
-                                            io::ErrorKind::WouldBlock,
-                                            "IPC_UPLOAD_QUEUE_FULL",
-                                        ),
-                                        mpsc::TrySendError::Disconnected(_) => io::Error::new(
-                                            io::ErrorKind::BrokenPipe,
-                                            "IPC_UPLOADER_UNAVAILABLE",
-                                        ),
-                                    })?;
                                 let deadline = std::time::Instant::now()
                                     + Duration::from_secs(RPC_TIMEOUT_SECS);
-                                loop {
-                                    if server_stop.load(Ordering::Acquire) {
-                                        return Err(io::Error::new(
-                                            io::ErrorKind::Interrupted,
-                                            "IPC_EXTENSION_STOPPING_UPLOAD_UNCONFIRMED",
-                                        ));
-                                    }
-                                    let remaining = deadline
-                                        .saturating_duration_since(std::time::Instant::now());
-                                    if remaining.is_zero() {
-                                        return Err(io::Error::new(
-                                            io::ErrorKind::TimedOut,
+                                match kind {
+                                    "chunk" | "artifact" => {
+                                        let request: WorkerUploadRequest =
+                                            serde_json::from_value(value)
+                                                .map_err(io::Error::other)?;
+                                        validate_request(&request, &campaign)?;
+                                        let (reply, receiver) = mpsc::sync_channel(1);
+                                        sender
+                                            .try_send(ExtensionUploadCommand { request, reply })
+                                            .map_err(|error| match error {
+                                                mpsc::TrySendError::Full(_) => io::Error::new(
+                                                    io::ErrorKind::WouldBlock,
+                                                    "IPC_UPLOAD_QUEUE_FULL",
+                                                ),
+                                                mpsc::TrySendError::Disconnected(_) => {
+                                                    io::Error::new(
+                                                        io::ErrorKind::BrokenPipe,
+                                                        "IPC_UPLOADER_UNAVAILABLE",
+                                                    )
+                                                }
+                                            })?;
+                                        let reference = wait_for_reply(
+                                            receiver,
+                                            &server_stop,
+                                            deadline,
                                             "IPC_UPLOAD_ACK_TIMEOUT",
-                                        ));
+                                        )?;
+                                        serde_json::to_vec(&WorkerChunkReply {
+                                            ok: true,
+                                            reference: Some(reference),
+                                            error_code: None,
+                                            message: None,
+                                        })
+                                        .map_err(io::Error::other)
                                     }
-                                    match receiver
-                                        .recv_timeout(remaining.min(Duration::from_millis(100)))
-                                    {
-                                        Ok(uploaded) => break uploaded,
-                                        Err(mpsc::RecvTimeoutError::Timeout) => continue,
-                                        Err(mpsc::RecvTimeoutError::Disconnected) => {
-                                            return Err(io::Error::new(
-                                                io::ErrorKind::BrokenPipe,
-                                                "IPC_UPLOADER_UNAVAILABLE",
-                                            ));
-                                        }
+                                    "begin" | "seal" | "status" => {
+                                        let request: TraceControlRequest =
+                                            serde_json::from_value(value)
+                                                .map_err(io::Error::other)?;
+                                        validate_trace_request(&request, &campaign)?;
+                                        let trace_sender =
+                                            trace_sender.as_ref().ok_or_else(|| {
+                                                io::Error::new(
+                                                    io::ErrorKind::Unsupported,
+                                                    "IPC_TRACE_CONTROL_UNAVAILABLE",
+                                                )
+                                            })?;
+                                        let (reply, receiver) = mpsc::sync_channel(1);
+                                        trace_sender
+                                            .try_send(TraceControlCommand { request, reply })
+                                            .map_err(|error| match error {
+                                                mpsc::TrySendError::Full(_) => io::Error::new(
+                                                    io::ErrorKind::WouldBlock,
+                                                    "IPC_TRACE_CONTROL_QUEUE_FULL",
+                                                ),
+                                                mpsc::TrySendError::Disconnected(_) => {
+                                                    io::Error::new(
+                                                        io::ErrorKind::BrokenPipe,
+                                                        "IPC_TRACE_CONTROL_UNAVAILABLE",
+                                                    )
+                                                }
+                                            })?;
+                                        let reply = wait_for_reply(
+                                            receiver,
+                                            &server_stop,
+                                            deadline,
+                                            "IPC_TRACE_CONTROL_ACK_TIMEOUT",
+                                        )?;
+                                        validate_trace_reply(&reply)?;
+                                        serde_json::to_vec(&reply).map_err(io::Error::other)
                                     }
+                                    _ => Err(io::Error::new(
+                                        io::ErrorKind::InvalidData,
+                                        "IPC_REQUEST_KIND_INVALID",
+                                    ))?,
                                 }
                             })();
-                            let reply = match result {
-                                Ok(reference) => WorkerChunkReply {
-                                    ok: true,
-                                    reference: Some(reference),
-                                    error_code: None,
-                                    message: None,
-                                },
-                                Err(error) => WorkerChunkReply {
-                                    ok: false,
-                                    reference: None,
-                                    error_code: Some(
-                                        error
-                                            .to_string()
-                                            .split(':')
-                                            .next()
-                                            .unwrap_or("IPC_FAILURE")
-                                            .chars()
-                                            .take(64)
-                                            .collect(),
-                                    ),
-                                    message: Some(error.to_string().chars().take(512).collect()),
-                                },
+                            let bytes = match result {
+                                Ok(bytes) => bytes,
+                                Err(error) => {
+                                    let message = WorkerChunkReply {
+                                        ok: false,
+                                        reference: None,
+                                        error_code: Some(
+                                            error
+                                                .to_string()
+                                                .split(':')
+                                                .next()
+                                                .unwrap_or("IPC_FAILURE")
+                                                .chars()
+                                                .take(64)
+                                                .collect(),
+                                        ),
+                                        message: Some(
+                                            error.to_string().chars().take(512).collect(),
+                                        ),
+                                    };
+                                    serde_json::to_vec(&message).unwrap_or_default()
+                                }
                             };
-                            if let Ok(bytes) = serde_json::to_vec(&reply) {
-                                let _ = write_frame(&mut stream, &bytes);
-                            }
+                            let _ = write_frame(&mut stream, &bytes);
                         }
                         Err(error) if error.kind() == io::ErrorKind::WouldBlock => {
                             thread::sleep(Duration::from_millis(5))
@@ -443,9 +656,135 @@ pub fn validate_request(request: &WorkerUploadRequest, campaign: &str) -> io::Re
     }
 }
 
+fn wait_for_reply<T>(
+    receiver: mpsc::Receiver<io::Result<T>>,
+    stop: &AtomicBool,
+    deadline: std::time::Instant,
+    timeout_code: &'static str,
+) -> io::Result<T> {
+    loop {
+        if stop.load(Ordering::Acquire) {
+            return Err(io::Error::new(
+                io::ErrorKind::Interrupted,
+                "IPC_EXTENSION_STOPPING_ACK_UNCONFIRMED",
+            ));
+        }
+        let remaining = deadline.saturating_duration_since(std::time::Instant::now());
+        if remaining.is_zero() {
+            return Err(io::Error::new(io::ErrorKind::TimedOut, timeout_code));
+        }
+        match receiver.recv_timeout(remaining.min(Duration::from_millis(100))) {
+            Ok(result) => return result,
+            Err(mpsc::RecvTimeoutError::Timeout) => continue,
+            Err(mpsc::RecvTimeoutError::Disconnected) => {
+                return Err(io::Error::new(
+                    io::ErrorKind::BrokenPipe,
+                    "IPC_CONTROL_OWNER_UNAVAILABLE",
+                ));
+            }
+        }
+    }
+}
+
+pub fn validate_trace_request(request: &TraceControlRequest, campaign: &str) -> io::Result<()> {
+    let invalid = |message: &'static str| io::Error::new(io::ErrorKind::InvalidInput, message);
+    let (attempt_id, pid, start_ticks) = match request {
+        TraceControlRequest::Begin(value) => {
+            if value.policy != TracePolicy::WORKER_V1 {
+                return Err(invalid("IPC_TRACE_POLICY_INVALID"));
+            }
+            (
+                &value.attempt_id,
+                value.worker_pid,
+                value.worker_start_ticks,
+            )
+        }
+        TraceControlRequest::Seal(value) => {
+            if value.bytes == 0
+                || u64::from(value.bytes) > TRACE_FINALIZATION_CAP
+                || value.sha256.len() != 64
+                || !value.sha256.bytes().all(|b| b.is_ascii_hexdigit())
+                || value.finalization_path.is_absolute()
+                || value
+                    .finalization_path
+                    .components()
+                    .any(|part| !matches!(part, std::path::Component::Normal(_)))
+                || value.finalization_path.parent() != Some(std::path::Path::new("trace"))
+                || value.finalization_path.file_name().and_then(|s| s.to_str())
+                    != Some("finalization.json")
+            {
+                return Err(invalid("IPC_TRACE_FINALIZATION_INVALID"));
+            }
+            (
+                &value.attempt_id,
+                value.worker_pid,
+                value.worker_start_ticks,
+            )
+        }
+        TraceControlRequest::Status(value) => (
+            &value.attempt_id,
+            value.worker_pid,
+            value.worker_start_ticks,
+        ),
+    };
+    if attempt_id.is_empty()
+        || attempt_id.len() > 160
+        || !attempt_id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
+        || pid == 0
+        || start_ticks == 0
+    {
+        return Err(invalid("IPC_TRACE_IDENTITY_INVALID"));
+    }
+    if campaign.is_empty()
+        || campaign.len() > 160
+        || !campaign
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
+    {
+        return Err(invalid("IPC_CAMPAIGN_INVALID"));
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn incomplete_frame_has_a_total_deadline() {
+        let (mut reader, mut writer) = UnixStream::pair().unwrap();
+        writer.write_all(&[0]).unwrap();
+        let started = std::time::Instant::now();
+        let error = read_frame_until_deadline(
+            &mut reader,
+            &AtomicBool::new(false),
+            started + Duration::from_millis(30),
+        )
+        .unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::TimedOut);
+        assert_eq!(error.to_string(), "IPC_FRAME_TIMEOUT");
+        // Generous scheduler tolerance; this tests finite recovery rather
+        // than promising a real-time operating-system deadline.
+        assert!(started.elapsed() < Duration::from_secs(2));
+    }
+
+    #[test]
+    fn frame_deadline_is_not_reset_after_header() {
+        let (mut reader, mut writer) = UnixStream::pair().unwrap();
+        writer.write_all(&4u32.to_be_bytes()).unwrap();
+        let deadline = std::time::Instant::now() + Duration::from_millis(30);
+        let mut header = [0; 4];
+        read_exact_until_stopped(&mut reader, &mut header, &AtomicBool::new(false), deadline)
+            .unwrap();
+        thread::sleep(Duration::from_millis(40));
+        writer.write_all(b"body").unwrap();
+        let error =
+            read_exact_until_stopped(&mut reader, &mut [0; 4], &AtomicBool::new(false), deadline)
+                .unwrap_err();
+        assert_eq!(error.to_string(), "IPC_FRAME_TIMEOUT");
+    }
     struct SocketTestGuard(PathBuf);
     impl Drop for SocketTestGuard {
         fn drop(&mut self) {
@@ -591,6 +930,131 @@ mod tests {
         assert!(upload_artifact(&request).unwrap().contains("ACKNOWLEDGED"));
         worker.join().unwrap();
         server.shutdown().unwrap();
+    }
+
+    #[test]
+    fn trace_control_is_separately_routed_and_does_not_use_upload_ack() {
+        let _guard = socket_test_guard();
+        let stop = Arc::new(AtomicBool::new(false));
+        let (upload_sender, _upload_receiver) = mpsc::sync_channel(1);
+        let (trace_sender, trace_receiver) = mpsc::sync_channel(1);
+        let server = WorkerChunkServer::start_with_trace_control(
+            "campaign-1".into(),
+            upload_sender,
+            trace_sender,
+            stop,
+        )
+        .unwrap();
+        let worker = thread::spawn(move || {
+            let command = trace_receiver.recv_timeout(Duration::from_secs(2)).unwrap();
+            assert!(matches!(command.request, TraceControlRequest::Begin(_)));
+            command
+                .reply
+                .send(Ok(TraceControlReply {
+                    ok: true,
+                    state: "ready".into(),
+                    durable_chunks: 0,
+                    durable_bytes: 0,
+                    complete: false,
+                    error_code: None,
+                    message: None,
+                }))
+                .unwrap();
+        });
+        let reply = trace_control(&TraceControlRequest::Begin(TraceBegin {
+            attempt_id: "attempt-1".into(),
+            worker_pid: 42,
+            worker_start_ticks: 1234,
+            policy: TracePolicy::WORKER_V1,
+        }))
+        .unwrap();
+        assert_eq!(reply.state, "ready");
+        assert!(!reply.complete, "transport must not infer completion");
+        worker.join().unwrap();
+        server.shutdown().unwrap();
+    }
+
+    #[test]
+    fn trace_control_rejects_untrusted_policy_identity_and_bad_pid() {
+        let mut begin = TraceBegin {
+            attempt_id: "attempt-1".into(),
+            worker_pid: 42,
+            worker_start_ticks: 1234,
+            policy: TracePolicy::WORKER_V1,
+        };
+        assert!(
+            validate_trace_request(&TraceControlRequest::Begin(begin.clone()), "campaign-1")
+                .is_ok()
+        );
+        begin.policy.ring_slots += 1;
+        assert_eq!(
+            validate_trace_request(&TraceControlRequest::Begin(begin), "campaign-1")
+                .unwrap_err()
+                .to_string(),
+            "IPC_TRACE_POLICY_INVALID"
+        );
+        let invalid_pid = TraceControlRequest::Status(TraceStatus {
+            attempt_id: "attempt-1".into(),
+            worker_pid: 0,
+            worker_start_ticks: 1234,
+        });
+        assert_eq!(
+            validate_trace_request(&invalid_pid, "campaign-1")
+                .unwrap_err()
+                .to_string(),
+            "IPC_TRACE_IDENTITY_INVALID"
+        );
+    }
+
+    #[test]
+    fn trace_seal_sidecar_is_capped_and_confined_to_trace_directory() {
+        let seal = TraceSeal {
+            attempt_id: "attempt-1".into(),
+            worker_pid: 42,
+            worker_start_ticks: 1234,
+            finalization_path: "trace/finalization.json".into(),
+            bytes: 128,
+            sha256: "a".repeat(64),
+        };
+        assert!(
+            validate_trace_request(&TraceControlRequest::Seal(seal.clone()), "campaign-1").is_ok()
+        );
+        let mut invalid = seal.clone();
+        invalid.bytes = TRACE_FINALIZATION_CAP as u32 + 1;
+        assert_eq!(
+            validate_trace_request(&TraceControlRequest::Seal(invalid), "campaign-1")
+                .unwrap_err()
+                .to_string(),
+            "IPC_TRACE_FINALIZATION_INVALID"
+        );
+        let mut invalid = seal;
+        invalid.finalization_path = "../finalization.json".into();
+        assert_eq!(
+            validate_trace_request(&TraceControlRequest::Seal(invalid), "campaign-1")
+                .unwrap_err()
+                .to_string(),
+            "IPC_TRACE_FINALIZATION_INVALID"
+        );
+    }
+
+    #[test]
+    fn trace_reply_text_fields_are_bounded_before_serialization() {
+        let valid = TraceControlReply {
+            ok: true,
+            state: "ready".into(),
+            durable_chunks: 0,
+            durable_bytes: 0,
+            complete: false,
+            error_code: None,
+            message: None,
+        };
+        assert!(validate_trace_reply(&valid).is_ok());
+        let mut invalid = valid;
+        invalid.message = Some("x".repeat(513));
+        assert_eq!(
+            validate_trace_reply(&invalid).unwrap_err().to_string(),
+            "IPC_TRACE_REPLY_FIELD_TOO_LONG"
+        );
     }
 
     #[test]

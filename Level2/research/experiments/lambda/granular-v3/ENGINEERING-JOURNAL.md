@@ -122873,6 +122873,12 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 676e78391d7145cdb2e1c176b3159d46 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/676e78391d7145cdb2e1c176b3159d46/terminal.json) |
 | 2c5055f2278646768a731fef2246f673 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2c5055f2278646768a731fef2246f673/terminal.json) |
 | 26e3cb39170a46a8855e748ab786011f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/26e3cb39170a46a8855e748ab786011f/terminal.json) |
+| 56a318e42f364471996d334fcd526dea | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/56a318e42f364471996d334fcd526dea/terminal.json) |
+| 5ae0260569354dd08e16bdf3d70b4087 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5ae0260569354dd08e16bdf3d70b4087/terminal.json) |
+| e05c6e678fd143d08b9cbfed94239c68 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e05c6e678fd143d08b9cbfed94239c68/terminal.json) |
+| bb22cc9d87bc41dc8d01bf51aad0af20 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bb22cc9d87bc41dc8d01bf51aad0af20/terminal.json) |
+| 5e3c9a75e5ee491eaf413259e2129ce6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e3c9a75e5ee491eaf413259e2129ce6/terminal.json) |
+| a7c8d473045c4fada67e6a4f1e3542c2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a7c8d473045c4fada67e6a4f1e3542c2/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -131183,6 +131189,168 @@ cargo test --offline --manifest-path crates/granular-trace/Cargo.toml --lib -- -
 [Machine receipt](capture-v10/evidence/actions/26e3cb39170a46a8855e748ab786011f/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 56a318e42f364471996d334fcd526dea</summary>
+
+**Why:** Verify trace Begin/Seal/Status routing, bounded frames/replies, finite deadline recovery and legacy durable upload ACK compatibility
+
+**Command:**
+
+~~~sh
+cargo test --offline --features lambda --bin bootstrap worker_chunk_ipc::tests -- --test-threads=1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:29:25.677884+00:00 · **UTC completion:** 2026-10-20T15:30:25.862390+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/56a318e42f364471996d334fcd526dea/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5ae0260569354dd08e16bdf3d70b4087</summary>
+
+**Why:** Commit verified periodic PID sampler and native qualification utility with explicit current engineering evidence
+
+**Command:**
+
+~~~sh
+git add src/resources.rs src/resources/target_process.rs src/bin/target_process_probe.rs python/target_process_fixture.py ../ENGINEERING-JOURNAL.md
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:29:59.180595+00:00 · **UTC completion:** 2026-10-20T15:29:59.298983+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5ae0260569354dd08e16bdf3d70b4087/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e05c6e678fd143d08b9cbfed94239c68</summary>
+
+**Why:** Publish a coherent verified sampler increment while remote recorder/control integration continues separately
+
+**Command:**
+
+~~~sh
+git commit -m 'Add periodic worker PID sampling and native qualification'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:29:59.507278+00:00 · **UTC completion:** 2026-10-20T15:29:59.593914+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e05c6e678fd143d08b9cbfed94239c68/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bb22cc9d87bc41dc8d01bf51aad0af20</summary>
+
+**Why:** Push the verified periodic sampler increment to the existing research branch
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:30:06.844736+00:00 · **UTC completion:** 2026-10-20T15:30:10.060823+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bb22cc9d87bc41dc8d01bf51aad0af20/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5e3c9a75e5ee491eaf413259e2129ce6</summary>
+
+**Why:** Verify remote branch delivery of the committed sampler increment
+
+**Command:**
+
+~~~sh
+git ls-remote --heads origin refs/heads/codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:30:51.320455+00:00 · **UTC completion:** 2026-10-20T15:30:52.652136+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5e3c9a75e5ee491eaf413259e2129ce6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a7c8d473045c4fada67e6a4f1e3542c2</summary>
+
+**Why:** Verify the reviewed missing-finalization clock availability fix and all remote/local recorder regressions
+
+**Command:**
+
+~~~sh
+cargo test --offline --manifest-path crates/granular-trace/Cargo.toml --lib -- --test-threads=1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:30:52.453967+00:00 · **UTC completion:** 2026-10-20T15:30:55.757077+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a7c8d473045c4fada67e6a4f1e3542c2/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -131900,3 +132068,11 @@ The sampler increment now has executed evidence. ARM Linux build action `90885bc
 After the target was terminated and reaped, a separate periodic run wrote one terminal INVALID target record with CPU and memory absent. Its summary was `PARTIAL_TARGET_UNAVAILABLE`, `complete=false`, with successful flush/sync. It did not report the helper's CPU as worker CPU. Parent resource-suite action `112f7d8cdb344f31af266452e234ca27` passed on the current resource source. The native fixture ran with networking disabled and a 128 MiB container allowance; that allowance is not the required combined 64 MiB telemetry proof. Production helper selection and the combined cap remain outstanding.
 
 The first focused filter selected 10 periodic/resource tests. Expanded action `2c5055f2278646768a731fef2246f673` selected both the resource tests and nested target-process tests: **20 passed**. Remote recorder regression action `26e3cb39170a46a8855e748ab786011f` passed 66 tests. Subsequent review found that a missing remote finalization record would fall back to a helper clock anchor and zero producer-wait setting; those values are being changed to explicitly unavailable rather than presented as worker measurements. The 66-test result therefore establishes that reviewed checkpoint, not the yet-to-be-corrected missing-control semantics.
+
+### Bounded helper control protocol
+
+The existing Unix upload socket now supports a separate, bounded trace-control channel while preserving the original chunk/artifact upload API. `Begin` identifies the attempt and worker PID/start ticks; `Seal` identifies a fixed `trace/finalization.json` sidecar by byte count and SHA-256; `Status` asks for bounded session state. An upload ACK still requires its S3 reference. A trace-control ACK is never interpreted as an S3 ACK.
+
+The proposed protocol-v1 policy describes 4,096 ring slots with 176-byte payloads. It intentionally does not claim a 1 MiB or 2 MiB mapping: slot backing also has a header and native page rounding. The owner must retain the mapping's actual length. Finalization may contain a large dictionary and metadata, so only its bounded sidecar identity crosses the 16 KiB frame. The sidecar has a 16 MiB serialized cap; this does not authorize a second 16 MiB in-memory copy. State/error/message lengths are checked before reply serialization and at client use.
+
+Parent action `56a318e42f364471996d334fcd526dea` passed **26 IPC tests**, including old upload routing, distinct control routing, policy/identity/path/size/digest/reply validation, and total frame deadline behavior. The new control owner is not yet installed in the extension; this result validates transport behavior, not readiness, durable trace completion or the combined memory cap.
