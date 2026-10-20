@@ -1,0 +1,4389 @@
+--- a/datafusion-physical-expr-50.3.0/Cargo.toml
++++ b/datafusion-physical-expr-50.3.0/Cargo.toml
+@@ -160,3 +160,6 @@
+     "cfg(tarpaulin)",
+     "cfg(tarpaulin_include)",
+ ]
++
++[dependencies.granular-trace]
++path = "../../crates/granular-trace"
+--- a/datafusion-physical-expr-50.3.0/src/expressions/binary.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/binary.rs
+@@ -357,9 +357,12 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.binary.evaluate");
++        granular_trace::counter("expression.binary.input_rows",batch.num_rows() as u64,0);
+         use arrow::compute::kernels::numeric::*;
+ 
+         // Evaluate left-hand side expression.
++        granular_trace::counter("expression.binary.operator_rust_discriminant",self.op as u64,0);
+         let lhs = self.left.evaluate(batch)?;
+ 
+         // Check if we can apply short-circuit evaluation.
+@@ -368,6 +371,7 @@
+             ShortCircuitStrategy::ReturnLeft => return Ok(lhs),
+             ShortCircuitStrategy::ReturnRight => {
+                 let rhs = self.right.evaluate(batch)?;
++        let _kernel=granular_trace::span("expression.binary.kernel_dispatch");
+                 return Ok(rhs);
+             }
+             ShortCircuitStrategy::PreSelection(selection) => {
+--- a/datafusion-physical-expr-50.3.0/src/expressions/case.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/case.rs
+@@ -495,6 +495,8 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.case.evaluate");
++        granular_trace::counter("expression.case.input_rows",batch.num_rows() as u64,0);
+         match self.eval_method {
+             EvalMethod::WithExpression => {
+                 // this use case evaluates "expr" and then compares the values with the "when"
+--- a/datafusion-physical-expr-50.3.0/src/expressions/cast.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/cast.rs
+@@ -142,8 +142,10 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.cast.evaluate");
++        granular_trace::counter("expression.cast.input_rows",batch.num_rows() as u64,0);
+         let value = self.expr.evaluate(batch)?;
+-        value.cast_to(&self.cast_type, Some(&self.cast_options))
++        granular_trace::measure("expression.cast.kernel",||value.cast_to(&self.cast_type, Some(&self.cast_options)))
+     }
+ 
+     fn return_field(&self, input_schema: &Schema) -> Result<FieldRef> {
+--- a/datafusion-physical-expr-50.3.0/src/expressions/column.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/column.rs
+@@ -124,6 +124,8 @@
+ 
+     /// Evaluate the expression
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.column.evaluate");
++        granular_trace::counter("expression.column.input_rows",batch.num_rows() as u64,0);
+         self.bounds_check(batch.schema().as_ref())?;
+         Ok(ColumnarValue::Array(Arc::clone(batch.column(self.index))))
+     }
+--- a/datafusion-physical-expr-50.3.0/src/expressions/in_list.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/in_list.rs
+@@ -350,6 +350,8 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.in_list.evaluate");
++        granular_trace::counter("expression.in_list.input_rows",batch.num_rows() as u64,0);
+         let num_rows = batch.num_rows();
+         let value = self.expr.evaluate(batch)?;
+         let r = match &self.static_filter {
+--- a/datafusion-physical-expr-50.3.0/src/expressions/is_not_null.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/is_not_null.rs
+@@ -81,6 +81,8 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.is_not_null.evaluate");
++        granular_trace::counter("expression.is_not_null.input_rows",batch.num_rows() as u64,0);
+         let arg = self.arg.evaluate(batch)?;
+         match arg {
+             ColumnarValue::Array(array) => {
+--- a/datafusion-physical-expr-50.3.0/src/expressions/is_null.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/is_null.rs
+@@ -81,6 +81,8 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.is_null.evaluate");
++        granular_trace::counter("expression.is_null.input_rows",batch.num_rows() as u64,0);
+         let arg = self.arg.evaluate(batch)?;
+         match arg {
+             ColumnarValue::Array(array) => Ok(ColumnarValue::Array(Arc::new(
+--- a/datafusion-physical-expr-50.3.0/src/expressions/like.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/like.rs
+@@ -118,6 +118,8 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.like.evaluate");
++        granular_trace::counter("expression.like.input_rows",batch.num_rows() as u64,0);
+         use arrow::compute::*;
+         let lhs = self.expr.evaluate(batch)?;
+         let rhs = self.pattern.evaluate(batch)?;
+--- a/datafusion-physical-expr-50.3.0/src/expressions/negative.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/negative.rs
+@@ -93,6 +93,8 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.negative.evaluate");
++        granular_trace::counter("expression.negative.input_rows",batch.num_rows() as u64,0);
+         match self.arg.evaluate(batch)? {
+             ColumnarValue::Array(array) => {
+                 let result = neg_wrapping(array.as_ref())?;
+--- a/datafusion-physical-expr-50.3.0/src/expressions/not.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/not.rs
+@@ -84,6 +84,8 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.not.evaluate");
++        granular_trace::counter("expression.not.input_rows",batch.num_rows() as u64,0);
+         match self.arg.evaluate(batch)? {
+             ColumnarValue::Array(array) => {
+                 let array = as_boolean_array(&array)?;
+--- a/datafusion-physical-expr-50.3.0/src/expressions/try_cast.rs
++++ b/datafusion-physical-expr-50.3.0/src/expressions/try_cast.rs
+@@ -91,6 +91,8 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.try_cast.evaluate");
++        granular_trace::counter("expression.try_cast.input_rows",batch.num_rows() as u64,0);
+         let value = self.expr.evaluate(batch)?;
+         let options = CastOptions {
+             safe: true,
+--- a/datafusion-physical-expr-50.3.0/src/scalar_function.rs
++++ b/datafusion-physical-expr-50.3.0/src/scalar_function.rs
+@@ -257,6 +257,8 @@
+     }
+ 
+     fn evaluate(&self, batch: &RecordBatch) -> Result<ColumnarValue> {
++        let _scope=granular_trace::span("expression.scalar_function.evaluate");
++        granular_trace::counter("expression.scalar_function.input_rows",batch.num_rows() as u64,0);
+         let args = self
+             .args
+             .iter()
+@@ -275,6 +277,8 @@
+             .all(|arg| matches!(arg, ColumnarValue::Scalar(_)));
+ 
+         // evaluate the function
++        let kernel=granular_trace::span("expression.scalar_function.invoke");
++        granular_trace::counter("expression.scalar_function.name_hash",granular_trace::boundary_id(&self.name),0);
+         let output = self.fun.invoke_with_args(ScalarFunctionArgs {
+             args,
+             arg_fields,
+@@ -283,6 +287,7 @@
+             config_options: Arc::clone(&self.config_options),
+         })?;
+ 
++        drop(kernel);
+         if let ColumnarValue::Array(array) = &output {
+             if array.len() != batch.num_rows() {
+                 // If the arguments are a non-empty slice of scalar values, we can assume that
+--- a/tempfile-3.27.0/Cargo.toml
++++ b/tempfile-3.27.0/Cargo.toml
+@@ -103,3 +103,6 @@
+     "Win32_Storage_FileSystem",
+     "Win32_Foundation",
+ ]
++
++[dependencies.granular-trace]
++path="../../crates/granular-trace"
+--- a/tempfile-3.27.0/src/dir/mod.rs
++++ b/tempfile-3.27.0/src/dir/mod.rs
+@@ -468,7 +468,7 @@
+     /// # Ok::<(), std::io::Error>(())
+     /// ```
+     pub fn close(mut self) -> io::Result<()> {
+-        let result = remove_dir_all(self.path()).with_err_path(|| self.path());
++        let result = granular_remove_dir_all(self.path()).with_err_path(|| self.path());
+ 
+         // Set self.path to empty Box to release the memory, since an empty
+         // Box does not allocate any heap memory.
+@@ -498,7 +498,7 @@
+ impl Drop for TempDir {
+     fn drop(&mut self) {
+         if !self.disable_cleanup {
+-            let _ = remove_dir_all(self.path());
++            let _ = granular_remove_dir_all(self.path());
+         }
+     }
+ }
+@@ -512,3 +512,9 @@
+ }
+ 
+ mod imp;
++
++fn granular_remove_dir_all(path:&std::path::Path)->std::io::Result<()> {
++    let context=granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()}));
++    let _entered=context.as_ref().map(|c|c.enter());
++    granular_trace::measure("tempfile.directory.remove_recursive",||remove_dir_all(path))
++}
+--- a/tempfile-3.27.0/src/file/mod.rs
++++ b/tempfile-3.27.0/src/file/mod.rs
+@@ -159,7 +159,7 @@
+     /// # Ok::<(), std::io::Error>(())
+     /// ```
+     pub fn close(mut self) -> io::Result<()> {
+-        let result = fs::remove_file(&self.path).with_err_path(|| &*self.path);
++        let result = granular_remove_file(&self.path).with_err_path(|| &*self.path);
+         self.path = PathBuf::new().into_boxed_path();
+         mem::forget(self);
+         result
+@@ -402,7 +402,7 @@
+ impl Drop for TempPath {
+     fn drop(&mut self) {
+         if !self.disable_cleanup {
+-            let _ = fs::remove_file(&self.path);
++            let _ = granular_remove_file(&self.path);
+         }
+     }
+ }
+@@ -1123,3 +1123,12 @@
+             file,
+         })
+ }
++
++/// Forward the same unlink operation, preserving both close errors and Drop's ignored errors.
++fn granular_remove_file(path:&std::path::Path)->std::io::Result<()> {
++    let context=granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()}));
++    let _entered=context.as_ref().map(|c|c.enter());
++    let result=granular_trace::measure("tempfile.file.unlink",||fs::remove_file(path));
++    if let Err(error)=&result {granular_trace::counter("tempfile.file.unlink_errno",error.raw_os_error().map(|v|v as u64).unwrap_or(u64::MAX),0);}
++    result
++}
+--- a/parquet-56.2.1/Cargo.toml
++++ b/parquet-56.2.1/Cargo.toml
+@@ -572,3 +572,6 @@
+ ]
+ optional = true
+ default-features = false
++
++[dependencies.granular-trace]
++path = "../../crates/granular-trace"
+--- a/parquet-56.2.1/src/arrow/array_reader/byte_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/byte_array.rs
+@@ -109,10 +109,14 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.byte_array.read_records", || {
+         read_records(&mut self.record_reader, self.pages.as_mut(), batch_size)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.byte_array.consume_batch", || {
+         let buffer = self.record_reader.consume_record_data();
+         let null_buffer = self.record_reader.consume_bitmap_buffer();
+         self.def_levels_buffer = self.record_reader.consume_def_levels();
+@@ -151,10 +155,15 @@
+         };
+ 
+         Ok(array)
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.byte_array.skip_records", || {
+         skip_records(&mut self.record_reader, self.pages.as_mut(), num_records)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs
+@@ -161,10 +161,14 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.byte_array_dictionary.read_records", || {
+         read_records(&mut self.record_reader, self.pages.as_mut(), batch_size)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.byte_array_dictionary.consume_batch", || {
+         if self.record_reader.num_values() == 0 {
+             // once the record_reader has been consumed, we've replaced its values with the default
+             // variant of DictionaryBuffer (Offset). If `consume_batch` then gets called again, we
+@@ -181,10 +185,15 @@
+         self.record_reader.reset();
+ 
+         Ok(array)
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.byte_array_dictionary.skip_records", || {
+         skip_records(&mut self.record_reader, self.pages.as_mut(), num_records)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs
+@@ -98,10 +98,14 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.byte_view_array.read_records", || {
+         read_records(&mut self.record_reader, self.pages.as_mut(), batch_size)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.byte_view_array.consume_batch", || {
+         let buffer = self.record_reader.consume_record_data();
+         let null_buffer = self.record_reader.consume_bitmap_buffer();
+         self.def_levels_buffer = self.record_reader.consume_def_levels();
+@@ -111,10 +115,15 @@
+         let array = buffer.into_array(null_buffer, &self.data_type);
+ 
+         Ok(array)
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.byte_view_array.skip_records", || {
+         skip_records(&mut self.record_reader, self.pages.as_mut(), num_records)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs
+@@ -195,6 +195,7 @@
+     }
+ 
+     fn read_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.cached_array_reader.read_records", || {
+         let mut read = 0;
+         while read < num_records {
+             let batch_id = self.get_batch_id_from_position(self.outer_position);
+@@ -254,9 +255,12 @@
+             }
+         }
+         Ok(read)
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.cached_array_reader.skip_records", || {
+         let mut skipped = 0;
+         while skipped < num_records {
+             let size = std::cmp::min(num_records - skipped, self.batch_size);
+@@ -265,9 +269,12 @@
+             self.outer_position += size;
+         }
+         Ok(num_records)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.cached_array_reader.consume_batch", || {
+         let row_count = self.selections.len();
+         if row_count == 0 {
+             return Ok(new_empty_array(self.inner.get_data_type()));
+@@ -337,6 +344,8 @@
+                     .collect::<Vec<_>>(),
+             )?),
+         }
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+@@ -385,27 +394,36 @@
+         }
+ 
+         fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.cached_array_reader.read_records", || {
+             let remaining = self.data.len() - self.position;
+             let to_read = std::cmp::min(batch_size, remaining);
+             self.records_to_consume += to_read;
+             Ok(to_read)
+-        }
++        
++        })
++    }
+ 
+         fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.cached_array_reader.consume_batch", || {
+             let start = self.position;
+             let end = start + self.records_to_consume;
+             let slice = &self.data[start..end];
+             self.position = end;
+             self.records_to_consume = 0;
+             Ok(Arc::new(Int32Array::from(slice.to_vec())))
+-        }
++        
++        })
++    }
+ 
+         fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.cached_array_reader.skip_records", || {
+             let remaining = self.data.len() - self.position;
+             let to_skip = std::cmp::min(num_records, remaining);
+             self.position += to_skip;
+             Ok(to_skip)
+-        }
++        
++        })
++    }
+ 
+         fn get_def_levels(&self) -> Option<&[i16]> {
+             None
+--- a/parquet-56.2.1/src/arrow/array_reader/empty_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/empty_array.rs
+@@ -57,25 +57,34 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.empty_array.read_records", || {
+         let len = self.remaining_rows.min(batch_size);
+         self.remaining_rows -= len;
+         self.need_consume_records += len;
+         Ok(len)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.empty_array.consume_batch", || {
+         let data = ArrayDataBuilder::new(self.data_type.clone())
+             .len(self.need_consume_records)
+             .build()
+             .unwrap();
+         self.need_consume_records = 0;
+         Ok(Arc::new(StructArray::from(data)))
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.empty_array.skip_records", || {
+         let skipped = self.remaining_rows.min(num_records);
+         self.remaining_rows -= skipped;
+         Ok(skipped)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs
+@@ -166,10 +166,14 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.fixed_len_byte_array.read_records", || {
+         read_records(&mut self.record_reader, self.pages.as_mut(), batch_size)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.fixed_len_byte_array.consume_batch", || {
+         let record_data = self.record_reader.consume_record_data();
+ 
+         let array_data = ArrayDataBuilder::new(ArrowType::FixedSizeBinary(self.byte_length as i32))
+@@ -238,10 +242,15 @@
+         self.record_reader.reset();
+ 
+         Ok(array)
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.fixed_len_byte_array.skip_records", || {
+         skip_records(&mut self.record_reader, self.pages.as_mut(), num_records)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs
+@@ -71,11 +71,15 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.fixed_size_list_array.read_records", || {
+         let size = self.item_reader.read_records(batch_size)?;
+         Ok(size)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.fixed_size_list_array.consume_batch", || {
+         let next_batch_array = self.item_reader.consume_batch()?;
+         if next_batch_array.is_empty() {
+             return Ok(new_empty_array(&self.data_type));
+@@ -206,10 +210,15 @@
+ 
+         let result_array = FixedSizeListArray::from(list_data);
+         Ok(Arc::new(result_array))
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.fixed_size_list_array.skip_records", || {
+         self.item_reader.skip_records(num_records)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/list_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/list_array.rs
+@@ -77,11 +77,15 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.list_array.read_records", || {
+         let size = self.item_reader.read_records(batch_size)?;
+         Ok(size)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.list_array.consume_batch", || {
+         let next_batch_array = self.item_reader.consume_batch()?;
+         if next_batch_array.is_empty() {
+             return Ok(new_empty_array(&self.data_type));
+@@ -228,10 +232,15 @@
+ 
+         let result_array = GenericListArray::<OffsetSize>::from(list_data);
+         Ok(Arc::new(result_array))
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.list_array.skip_records", || {
+         self.item_reader.skip_records(num_records)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/map_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/map_array.rs
+@@ -89,10 +89,14 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.map_array.read_records", || {
+         self.reader.read_records(batch_size)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.map_array.consume_batch", || {
+         // A MapArray is just a ListArray with a StructArray child
+         // we can therefore just alter the ArrayData
+         let array = self.reader.consume_batch().unwrap();
+@@ -105,10 +109,15 @@
+         Ok(Arc::new(MapArray::from(unsafe {
+             builder.build_unchecked()
+         })))
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.map_array.skip_records", || {
+         self.reader.skip_records(num_records)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/mod.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/mod.rs
+@@ -165,6 +165,7 @@
+     V: ValuesBuffer,
+     CV: ColumnValueDecoder<Buffer = V>,
+ {
++        granular_trace::measure("parquet.array.mod.read_records", || {
+     let mut records_read = 0usize;
+     while records_read < batch_size {
+         let records_to_read = batch_size - records_read;
+@@ -184,7 +185,9 @@
+         }
+     }
+     Ok(records_read)
+-}
++
++        })
++    }
+ 
+ /// Uses `record_reader` to skip up to `batch_size` records from `pages`
+ ///
+@@ -199,6 +202,7 @@
+     V: ValuesBuffer,
+     CV: ColumnValueDecoder<Buffer = V>,
+ {
++        granular_trace::measure("parquet.array.mod.skip_records", || {
+     let mut records_skipped = 0usize;
+     while records_skipped < batch_size {
+         let records_to_read = batch_size - records_skipped;
+@@ -218,4 +222,6 @@
+         }
+     }
+     Ok(records_skipped)
+-}
++
++        })
++    }
+--- a/parquet-56.2.1/src/arrow/array_reader/null_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/null_array.rs
+@@ -76,10 +76,14 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.null_array.read_records", || {
+         read_records(&mut self.record_reader, self.pages.as_mut(), batch_size)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.null_array.consume_batch", || {
+         // convert to arrays
+         let array = arrow_array::NullArray::new(self.record_reader.num_values());
+ 
+@@ -92,10 +96,15 @@
+ 
+         self.record_reader.reset();
+         Ok(Arc::new(array))
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.null_array.skip_records", || {
+         skip_records(&mut self.record_reader, self.pages.as_mut(), num_records)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/primitive_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/primitive_array.rs
+@@ -161,10 +161,14 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.primitive_array.read_records", || {
+         read_records(&mut self.record_reader, self.pages.as_mut(), batch_size)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.primitive_array.consume_batch", || {
+         let target_type = &self.data_type;
+         let arrow_data_type = match T::get_physical_type() {
+             PhysicalType::BOOLEAN => ArrowType::Boolean,
+@@ -489,10 +493,15 @@
+         self.rep_levels_buffer = self.record_reader.consume_rep_levels();
+         self.record_reader.reset();
+         Ok(array)
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.primitive_array.skip_records", || {
+         skip_records(&mut self.record_reader, self.pages.as_mut(), num_records)
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/struct_array.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/struct_array.rs
+@@ -63,6 +63,7 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.struct_array.read_records", || {
+         let mut read = None;
+         for child in self.children.iter_mut() {
+             let child_read = child.read_records(batch_size)?;
+@@ -80,6 +81,8 @@
+             }
+         }
+         Ok(read.unwrap_or(0))
++    
++        })
+     }
+ 
+     /// Consume struct records.
+@@ -101,6 +104,7 @@
+     /// ```
+     ///
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.struct_array.consume_batch", || {
+         if self.children.is_empty() {
+             return Ok(Arc::new(StructArray::from(Vec::new())));
+         }
+@@ -174,9 +178,12 @@
+ 
+         let array_data = unsafe { array_data_builder.build_unchecked() };
+         Ok(Arc::new(StructArray::from(array_data)))
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.struct_array.skip_records", || {
+         let mut skipped = None;
+         for child in self.children.iter_mut() {
+             let child_skipped = child.skip_records(num_records)?;
+@@ -194,6 +201,8 @@
+             }
+         }
+         Ok(skipped.unwrap_or(0))
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/array_reader/test_util.rs
++++ b/parquet-56.2.1/src/arrow/array_reader/test_util.rs
+@@ -141,6 +141,7 @@
+     }
+ 
+     fn read_records(&mut self, batch_size: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.test_util.read_records", || {
+         assert_ne!(batch_size, 0);
+         // This replicates the logical normally performed by
+         // RecordReader to delimit semantic records
+@@ -166,20 +167,28 @@
+         };
+         self.need_consume_records += read;
+         Ok(read)
++    
++        })
+     }
+ 
+     fn consume_batch(&mut self) -> Result<ArrayRef> {
++        granular_trace::measure::<ArrayRef, _>("parquet.array.test_util.consume_batch", || {
+         let batch_size = self.need_consume_records;
+         assert_ne!(batch_size, 0);
+         self.last_idx = self.cur_idx;
+         self.cur_idx += batch_size;
+         self.need_consume_records = 0;
+         Ok(self.array.slice(self.last_idx, batch_size))
++    
++        })
+     }
+ 
+     fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        granular_trace::measure("parquet.array.test_util.skip_records", || {
+         let array = self.next_batch(num_records)?;
+         Ok(array.len())
++    
++        })
+     }
+ 
+     fn get_def_levels(&self) -> Option<&[i16]> {
+--- a/parquet-56.2.1/src/arrow/arrow_reader/mod.rs
++++ b/parquet-56.2.1/src/arrow/arrow_reader/mod.rs
+@@ -954,6 +954,14 @@
+ impl<T: ChunkReader + 'static> ReaderPageIterator<T> {
+     /// Return the next SerializedPageReader
+     fn next_page_reader(&mut self, rg_idx: usize) -> Result<SerializedPageReader<T>> {
++        let context = granular_trace::current().map(|context| {
++            let mut ids = context.ids();
++            ids.row_group = Some(rg_idx as u64);
++            ids.column = None;
++            ids.page = None;
++            context.with_exact_ids(ids)
++        });
++        let _entered = context.as_ref().map(|c| c.enter());
+         let rg = self.metadata.row_group(rg_idx);
+         let column_chunk_metadata = rg.column(self.column_idx);
+         let offset_index = self.metadata.offset_index();
+@@ -995,6 +1003,9 @@
+     array_reader: Box<dyn ArrayReader>,
+     schema: SchemaRef,
+     read_plan: ReadPlan,
++    granular_context: Option<granular_trace::TraceContext>,
++    granular_reader_id: Option<u64>,
++    granular_batch_ordinal: u64,
+ }
+ 
+ impl Iterator for ParquetRecordBatchReader {
+@@ -1014,6 +1025,21 @@
+     /// Returns `Result<Option<..>>` rather than `Option<Result<..>>` to
+     /// simplify error handling with `?`
+     fn next_inner(&mut self) -> Result<Option<RecordBatch>> {
++        let context = self.granular_context.as_ref().map(|saved| {
++            let current = granular_trace::current().filter(|c|c.invocation_id()==saved.invocation_id()).unwrap_or_else(||saved.clone());
++            let mut ids=current.ids();
++            ids.file=saved.ids().file;
++            ids.row_group=saved.ids().row_group;
++            ids.column=None;
++            ids.page=None;
++            ids.batch=Some(current.allocate_identity());
++            current.with_exact_ids(ids)
++        });
++        let _entered = context.as_ref().map(|c|c.enter());
++        let mut timing = granular_trace::span("parquet.batch.decode_to_arrow");
++        if let Some(context)=&context {context.counter("parquet.batch.reader_ordinal", self.granular_reader_id.unwrap_or(u64::MAX), self.granular_batch_ordinal);}
++        self.granular_batch_ordinal += 1;
++        let result: Result<Option<RecordBatch>> = (|| {
+         let mut read_records = 0;
+         let batch_size = self.batch_size();
+         match self.read_plan.selection_mut() {
+@@ -1061,7 +1087,7 @@
+             }
+         };
+ 
+-        let array = self.array_reader.consume_batch()?;
++        let array = granular_trace::measure("parquet.arrow.consume_batch", || self.array_reader.consume_batch())?;
+         let struct_array = array.as_struct_opt().ok_or_else(|| {
+             ArrowError::ParquetError("Struct array reader should return struct array".to_string())
+         })?;
+@@ -1071,6 +1097,16 @@
+         } else {
+             None
+         })
++    
++        })();
++        if let Some(timing)=timing.as_mut() {
++            match &result {
++                Ok(Some(batch))=>{timing.outcome(granular_trace::Outcome::Batch);timing.values(batch.num_rows() as u64,batch.get_array_memory_size() as u64);},
++                Ok(None)=>timing.outcome(granular_trace::Outcome::Eof),
++                Err(_)=>timing.error(),
++            }
++        }
++        result
+     }
+ }
+ 
+@@ -1117,6 +1153,9 @@
+             array_reader,
+             schema: Arc::new(Schema::new(levels.fields.clone())),
+             read_plan,
++            granular_context: granular_trace::current(),
++            granular_reader_id: granular_trace::current().map(|c|c.allocate_identity()),
++            granular_batch_ordinal: 0,
+         })
+     }
+ 
+@@ -1133,6 +1172,9 @@
+             array_reader,
+             schema: Arc::new(schema),
+             read_plan,
++            granular_context: granular_trace::current(),
++            granular_reader_id: granular_trace::current().map(|c|c.allocate_identity()),
++            granular_batch_ordinal: 0,
+         }
+     }
+ 
+--- a/parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs
++++ b/parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs
+@@ -100,7 +100,9 @@
+         for maybe_batch in reader {
+             let maybe_batch = maybe_batch?;
+             let input_rows = maybe_batch.num_rows();
+-            let filter = predicate.evaluate(maybe_batch)?;
++            let filter = granular_trace::measure("parquet.predicate.evaluate", || predicate.evaluate(maybe_batch))?;
++            granular_trace::counter("parquet.predicate.input_selected_rows",input_rows as u64,filter.true_count() as u64);
++            granular_trace::counter("parquet.predicate.null_rows",filter.null_count() as u64,0);
+             // Since user supplied predicate, check error here to catch bugs quickly
+             if filter.len() != input_rows {
+                 return Err(arrow_err!(
+@@ -110,10 +112,11 @@
+             }
+             match filter.null_count() {
+                 0 => filters.push(filter),
+-                _ => filters.push(prep_null_mask_filter(&filter)),
++                _ => { let _nulls = granular_trace::span("parquet.predicate.null_mask"); filters.push(prep_null_mask_filter(&filter)) },
+             };
+         }
+ 
++        let _selection = granular_trace::span("parquet.predicate.build_selection");
+         let raw = RowSelection::from_filters(&filters);
+         self.selection = match self.selection.take() {
+             Some(selection) => Some(selection.and_then(&raw)),
+--- a/parquet-56.2.1/src/arrow/async_reader/mod.rs
++++ b/parquet-56.2.1/src/arrow/async_reader/mod.rs
+@@ -590,6 +590,7 @@
+         projection: ProjectionMask,
+         batch_size: usize,
+     ) -> ReadResult<T> {
++        granular_trace::instrument_current_with_ids("parquet.row_group.read_setup", granular_trace::Ids { row_group: Some(row_group_idx as u64), ..Default::default() }, async move {
+         // TODO: calling build_array multiple times is wasteful
+ 
+         let meta = self.metadata.row_group(row_group_idx);
+@@ -628,8 +629,10 @@
+         if let Some(filter) = filter {
+             let cache_options = cache_options_builder.clone().producer();
+ 
+-            for predicate in filter.predicates.iter_mut() {
++            for (predicate_index,predicate) in filter.predicates.iter_mut().enumerate() {
++                granular_trace::counter("parquet.predicate.index",predicate_index as u64,0);
+                 if !plan_builder.selects_any() {
++                    granular_trace::counter("parquet.row_group.stop.predicate",0,0);
+                     return Ok((self, None)); // ruled out entire row group
+                 }
+ 
+@@ -637,21 +640,20 @@
+                 let selection = plan_builder.selection();
+                 // Fetch predicate columns; expand selection only for cached predicate columns
+                 let cache_mask = Some(&cache_projection);
+-                row_group
++                granular_trace::instrument_current("parquet.predicate.fetch", row_group
+                     .fetch(
+                         &mut self.input,
+                         predicate.projection(),
+                         selection,
+                         batch_size,
+                         cache_mask,
+-                    )
+-                    .await?;
++                    )).await?;
+ 
+                 let array_reader = ArrayReaderBuilder::new(&row_group, &self.metrics)
+                     .with_cache_options(Some(&cache_options))
+                     .build_array_reader(self.fields.as_deref(), predicate.projection())?;
+ 
+-                plan_builder = plan_builder.with_predicate(array_reader, predicate.as_mut())?;
++                plan_builder = granular_trace::measure("parquet.predicate.decode_evaluate", || plan_builder.with_predicate(array_reader, predicate.as_mut()))?;
+             }
+         }
+ 
+@@ -660,7 +662,9 @@
+             .num_rows_selected()
+             .unwrap_or(row_group.row_count);
+ 
++        granular_trace::counter("parquet.predicate.rows_before_limit",rows_before as u64,row_group.row_count as u64);
+         if rows_before == 0 {
++            granular_trace::counter("parquet.row_group.stop.selection",0,0);
+             return Ok((self, None)); // ruled out entire row group
+         }
+ 
+@@ -682,7 +686,9 @@
+             *offset = offset.saturating_sub(rows_before - rows_after)
+         }
+ 
++        granular_trace::counter("parquet.limit.rows_before_after",rows_before as u64,rows_after as u64);
+         if rows_after == 0 {
++            granular_trace::counter("parquet.row_group.stop.offset_or_limit",self.offset.unwrap_or(0) as u64,self.limit.unwrap_or(usize::MAX) as u64);
+             return Ok((self, None)); // ruled out entire row group
+         }
+ 
+@@ -690,7 +696,7 @@
+             *limit -= rows_after;
+         }
+         // fetch the pages needed for decoding
+-        row_group
++        granular_trace::instrument_current("parquet.projection.fetch", row_group
+             // Final projection fetch shouldn't expand selection for cache; pass None
+             .fetch(
+                 &mut self.input,
+@@ -698,8 +704,7 @@
+                 plan_builder.selection(),
+                 batch_size,
+                 None,
+-            )
+-            .await?;
++            )).await?;
+ 
+         let plan = plan_builder.build();
+ 
+@@ -711,6 +716,8 @@
+         let reader = ParquetRecordBatchReader::new(array_reader, plan);
+ 
+         Ok((self, Some(reader)))
++    
++        }).await
+     }
+ 
+     /// Compute which columns are used in filters and the final (output) projection
+@@ -986,6 +993,7 @@
+         batch_size: usize,
+         cache_mask: Option<&ProjectionMask>,
+     ) -> Result<()> {
++        granular_trace::instrument_current("parquet.column_ranges.fetch", async move {
+         let metadata = self.metadata.row_group(self.row_group_idx);
+         if let Some((selection, offset_index)) = selection.zip(self.offset_index) {
+             let expanded_selection =
+@@ -1083,6 +1091,8 @@
+         }
+ 
+         Ok(())
++    
++        }).await
+     }
+ }
+ 
+--- a/parquet-56.2.1/src/arrow/record_reader/mod.rs
++++ b/parquet-56.2.1/src/arrow/record_reader/mod.rs
+@@ -190,6 +190,9 @@
+     /// Returns bitmap data for nullable columns.
+     /// For non-nullable columns, the bitmap is discarded.
+     pub fn consume_bitmap(&mut self) -> Option<Buffer> {
++        let context=granular_trace::current().map(|c|{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)});
++        let _entered=context.as_ref().map(|c|c.enter());
++        let _scope=granular_trace::span("parquet.null.bitmap_consume");
+         let mask = self
+             .def_levels
+             .as_mut()
+@@ -199,6 +202,7 @@
+         // the bitmask for nullable arrays. (Marking nulls on a non-nullable
+         // array may fail validations, even if those nulls are masked off at
+         // a higher level.)
++        granular_trace::counter("parquet.null.bitmap_bytes_optional",mask.as_ref().map(|m|m.len() as u64).unwrap_or(0),self.column_desc.self_type().is_optional() as u64);
+         if self.column_desc.self_type().is_optional() {
+             mask
+         } else {
+@@ -221,6 +225,10 @@
+                 general_err!("Definition levels should exist when data is less than levels!")
+             })?;
+ 
++            let context=granular_trace::current().map(|c|{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)});
++            let _entered=context.as_ref().map(|c|c.enter());
++            let _scope=granular_trace::span("parquet.null.pad_values");
++            granular_trace::counter("parquet.null.padding_values_levels",values_read as u64,levels_read as u64);
+             self.values.pad_nulls(
+                 self.num_values,
+                 values_read,
+--- a/parquet-56.2.1/src/column/page.rs
++++ b/parquet-56.2.1/src/column/page.rs
+@@ -383,6 +383,12 @@
+     /// Returns `None` if there are no pages left.
+     fn get_next_page(&mut self) -> Result<Option<Page>>;
+ 
++    /// Campaign-local identity of the column and last returned page. Other reader
++    /// implementations remain unsupported rather than receiving invented IDs.
++    fn granular_column_context(&self) -> Option<granular_trace::TraceContext> { None }
++    /// Identity of the page returned by the most recent successful page read.
++    fn granular_last_page_context(&self) -> Option<granular_trace::TraceContext> { None }
++
+     /// Gets metadata about the next page, returns an error if no
+     /// column index information
+     fn peek_next_page(&mut self) -> Result<Option<PageMetadata>>;
+--- a/parquet-56.2.1/src/column/reader.rs
++++ b/parquet-56.2.1/src/column/reader.rs
+@@ -134,6 +134,8 @@
+ 
+     /// The decoder for the values
+     values_decoder: V,
++    granular_context: Option<granular_trace::TraceContext>,
++    granular_dictionary_page: Option<u64>,
+ }
+ 
+ impl<V> GenericColumnReader<RepetitionLevelDecoderImpl, DefinitionLevelDecoderImpl, V>
+@@ -173,6 +175,14 @@
+         def_level_decoder: Option<D>,
+         rep_level_decoder: Option<R>,
+     ) -> Self {
++        let granular_context = page_reader.granular_column_context().or_else(|| {
++            granular_trace::current().map(|context| {
++                let mut ids = context.ids();
++                ids.column = Some(granular_trace::boundary_id(&descr.path().string()));
++                ids.page = None;
++                context.with_exact_ids(ids)
++            })
++        });
+         Self {
+             descr,
+             def_level_decoder,
+@@ -182,6 +192,9 @@
+             num_decoded_values: 0,
+             values_decoder,
+             has_record_delimiter: false,
++            granular_context,
++            granular_dictionary_page: None,
++
+         }
+     }
+ 
+@@ -206,11 +219,17 @@
+         mut rep_levels: Option<&mut R::Buffer>,
+         values: &mut V::Buffer,
+     ) -> Result<(usize, usize, usize)> {
++        let context = self.granular_scope(false);
++        let _entered = context.as_ref().map(|c|c.enter());
++        granular_trace::measure("parquet.column.read_records", || {
++        granular_trace::counter("parquet.column.records_requested", max_records as u64,0);
+         let mut total_records_read = 0;
+         let mut total_levels_read = 0;
+         let mut total_values_read = 0;
+ 
+         while total_records_read < max_records && self.has_next()? {
++            let context = self.granular_scope(true);
++            let _entered = context.as_ref().map(|c|c.enter());
+             let remaining_records = max_records - total_records_read;
+             let remaining_levels = self.num_buffered_values - self.num_decoded_values;
+ 
+@@ -220,9 +239,11 @@
+                         .as_mut()
+                         .ok_or_else(|| general_err!("must specify repetition levels"))?;
+ 
++                    granular_trace::counter("parquet.level.repetition.requested",remaining_records as u64,remaining_levels as u64);
+                     let (mut records_read, levels_read) =
+-                        reader.read_rep_levels(out, remaining_records, remaining_levels)?;
+-
++                        granular_trace::measure("parquet.level.repetition", || reader.read_rep_levels(out, remaining_records, remaining_levels))?;
++
++                    granular_trace::counter("parquet.level.repetition.produced",records_read as u64,levels_read as u64);
+                     if records_read == 0 && levels_read == 0 {
+                         // The fact that we're still looping implies there must be some levels to read.
+                         return Err(general_err!(
+@@ -249,8 +270,11 @@
+                         .as_mut()
+                         .ok_or_else(|| general_err!("must specify definition levels"))?;
+ 
+-                    let (values_read, levels_read) = reader.read_def_levels(out, levels_to_read)?;
+-
++                    granular_trace::counter("parquet.level.definition.requested",levels_to_read as u64,0);
++                    let (values_read, levels_read) = granular_trace::measure("parquet.level.definition", || reader.read_def_levels(out, levels_to_read))?;
++
++                    granular_trace::counter("parquet.level.definition.requested_produced",levels_to_read as u64,levels_read as u64);
++                    granular_trace::counter("parquet.level.definition.values_nulls",values_read as u64,levels_read.saturating_sub(values_read) as u64);
+                     if levels_read != levels_to_read {
+                         return Err(general_err!("insufficient definition levels read from column - expected {levels_to_read}, got {levels_read}"));
+                     }
+@@ -260,8 +284,10 @@
+                 None => levels_to_read,
+             };
+ 
+-            let values_read = self.values_decoder.read(values, values_to_read)?;
+-
++            granular_trace::counter("parquet.values.requested",values_to_read as u64,0);
++            let values_read = granular_trace::measure("parquet.values.decode", || self.values_decoder.read(values, values_to_read))?;
++
++            granular_trace::counter("parquet.values.requested_produced",values_to_read as u64,values_read as u64);
+             if values_read != values_to_read {
+                 return Err(general_err!(
+                     "insufficient values read from column - expected: {values_to_read}, got: {values_read}",
+@@ -274,7 +300,11 @@
+             total_values_read += values_read;
+         }
+ 
++        granular_trace::counter("parquet.column.records_values_produced",total_records_read as u64,total_values_read as u64);
++        granular_trace::counter("parquet.column.levels_produced",total_levels_read as u64,0);
+         Ok((total_records_read, total_values_read, total_levels_read))
++    
++        })
+     }
+ 
+     /// Skips over `num_records` records, where records are delimited by repetition levels of 0
+@@ -283,11 +313,15 @@
+     ///
+     /// Returns the number of records skipped
+     pub fn skip_records(&mut self, num_records: usize) -> Result<usize> {
++        let context = self.granular_scope(false);
++        let _entered = context.as_ref().map(|c|c.enter());
++        granular_trace::measure("parquet.column.skip_records", || {
++        granular_trace::counter("parquet.column.records_skip_requested",num_records as u64,0);
+         let mut remaining_records = num_records;
+         while remaining_records != 0 {
+             if self.num_buffered_values == self.num_decoded_values {
+                 let metadata = match self.page_reader.peek_next_page()? {
+-                    None => return Ok(num_records - remaining_records),
++                    None => { granular_trace::counter("parquet.column.records_skipped",(num_records-remaining_records) as u64,0); return Ok(num_records - remaining_records); },
+                     Some(metadata) => metadata,
+                 };
+ 
+@@ -308,7 +342,8 @@
+ 
+                 if let Some(rows) = rows {
+                     if rows <= remaining_records {
+-                        self.page_reader.skip_next_page()?;
++                        granular_trace::measure("parquet.page.skip", || self.page_reader.skip_next_page())?;
++                        granular_trace::counter("parquet.page.rows_skipped",rows as u64,0);
+                         remaining_records -= rows;
+                         continue;
+                     }
+@@ -316,10 +351,13 @@
+                 // because self.num_buffered_values == self.num_decoded_values means
+                 // we need reads a new page and set up the decoders for levels
+                 if !self.read_new_page()? {
++                    granular_trace::counter("parquet.column.records_skipped",(num_records-remaining_records) as u64,0);
+                     return Ok(num_records - remaining_records);
+                 }
+             }
+ 
++            let context = self.granular_scope(true);
++            let _entered = context.as_ref().map(|c|c.enter());
+             // start skip values in page level
+ 
+             // The number of levels in the current data page
+@@ -328,7 +366,7 @@
+             let (records_read, rep_levels_read) = match self.rep_level_decoder.as_mut() {
+                 Some(decoder) => {
+                     let (mut records_read, levels_read) =
+-                        decoder.skip_rep_levels(remaining_records, remaining_levels)?;
++                        granular_trace::measure("parquet.level.repetition.skip", || decoder.skip_rep_levels(remaining_records, remaining_levels))?;
+ 
+                     if levels_read == remaining_levels && self.has_record_delimiter {
+                         // Reached end of page, which implies records_read < remaining_records
+@@ -355,7 +393,7 @@
+             }
+ 
+             let (values_read, def_levels_read) = match self.def_level_decoder.as_mut() {
+-                Some(decoder) => decoder.skip_def_levels(rep_levels_read)?,
++                Some(decoder) => granular_trace::measure("parquet.level.definition.skip", || decoder.skip_def_levels(rep_levels_read))?,
+                 None => (rep_levels_read, rep_levels_read),
+             };
+ 
+@@ -367,7 +405,9 @@
+                 ));
+             }
+ 
+-            let values = self.values_decoder.skip_values(values_read)?;
++            let values = granular_trace::measure("parquet.values.skip", || self.values_decoder.skip_values(values_read))?;
++            granular_trace::counter("parquet.values.skip_requested_produced",values_read as u64,values as u64);
++            granular_trace::counter("parquet.levels.skipped",rep_levels_read as u64,def_levels_read as u64);
+             if values != values_read {
+                 return Err(general_err!(
+                     "skipped {} values, expected {}",
+@@ -376,7 +416,21 @@
+                 ));
+             }
+         }
++        granular_trace::counter("parquet.column.records_skipped",(num_records-remaining_records) as u64,0);
+         Ok(num_records - remaining_records)
++    
++        })
++    }
++
++    fn granular_scope(&self, page: bool) -> Option<granular_trace::TraceContext> {
++        let saved = if page { self.page_reader.granular_last_page_context() } else { self.granular_context.clone() }?;
++        let current = granular_trace::current().filter(|c|c.invocation_id()==saved.invocation_id()).unwrap_or_else(||saved.clone());
++        let mut ids=current.ids();
++        ids.file=saved.ids().file;
++        ids.row_group=saved.ids().row_group;
++        ids.column=saved.ids().column;
++        ids.page=if page {saved.ids().page} else {None};
++        Some(current.with_exact_ids(ids))
+     }
+ 
+     /// Read the next page as a dictionary page. If the next page is not a dictionary page,
+@@ -388,9 +442,13 @@
+                 num_values,
+                 encoding,
+                 is_sorted,
+-            }) => self
+-                .values_decoder
+-                .set_dict(buf, num_values, encoding, is_sorted),
++            }) => {
++                let context = self.granular_scope(true);
++                let _entered = context.as_ref().map(|c|c.enter());
++                self.granular_dictionary_page = context.as_ref().and_then(|c|c.ids().page);
++                granular_trace::counter("parquet.dictionary.encoding_values",encoding as u64,num_values as u64);
++                granular_trace::measure("parquet.dictionary.install", || self.values_decoder.set_dict(buf,num_values,encoding,is_sorted))
++            },
+             _ => Err(ParquetError::General(
+                 "Invalid page. Expecting dictionary page".to_string(),
+             )),
+@@ -405,6 +463,8 @@
+                 // No more page to read
+                 None => return Ok(false),
+                 Some(current_page) => {
++                    let context = self.granular_scope(true);
++                    let _entered = context.as_ref().map(|c|c.enter());
+                     match current_page {
+                         // 1. Dictionary page: configure dictionary for this page.
+                         Page::DictionaryPage {
+@@ -413,8 +473,9 @@
+                             encoding,
+                             is_sorted,
+                         } => {
+-                            self.values_decoder
+-                                .set_dict(buf, num_values, encoding, is_sorted)?;
++                            self.granular_dictionary_page = context.as_ref().and_then(|c|c.ids().page);
++                            granular_trace::counter("parquet.dictionary.encoding_values",encoding as u64,num_values as u64);
++                            granular_trace::measure("parquet.dictionary.install", || self.values_decoder.set_dict(buf, num_values, encoding, is_sorted))?;
+                             continue;
+                         }
+                         // 2. Data page v1
+@@ -426,6 +487,11 @@
+                             rep_level_encoding,
+                             statistics: _,
+                         } => {
++                            granular_trace::counter("parquet.data.encoding_values",encoding as u64,num_values as u64);
++                            granular_trace::counter("parquet.data.level_encodings",rep_level_encoding as u64,def_level_encoding as u64);
++                            if matches!(encoding,Encoding::RLE_DICTIONARY|Encoding::PLAIN_DICTIONARY) {
++                                granular_trace::counter("parquet.data.dictionary_link",self.granular_dictionary_page.unwrap_or(u64::MAX),0);
++                            }
+                             self.num_buffered_values = num_values as _;
+                             self.num_decoded_values = 0;
+ 
+@@ -487,6 +553,12 @@
+                             is_compressed: _,
+                             statistics: _,
+                         } => {
++                            granular_trace::counter("parquet.data.encoding_values",encoding as u64,num_values as u64);
++                            granular_trace::counter("parquet.data.nulls",num_nulls as u64,0);
++                            granular_trace::counter("parquet.data.level_encodings",Encoding::RLE as u64,Encoding::RLE as u64);
++                            if matches!(encoding,Encoding::RLE_DICTIONARY|Encoding::PLAIN_DICTIONARY) {
++                                granular_trace::counter("parquet.data.dictionary_link",self.granular_dictionary_page.unwrap_or(u64::MAX),0);
++                            }
+                             if num_nulls > num_values {
+                                 return Err(general_err!("more nulls than values in page, contained {} values and {} nulls", num_values, num_nulls));
+                             }
+--- a/parquet-56.2.1/src/column/writer/mod.rs
++++ b/parquet-56.2.1/src/column/writer/mod.rs
+@@ -1068,7 +1068,8 @@
+ 
+                 if let Some(ref mut cmpr) = self.compressor {
+                     let mut compressed_buf = Vec::with_capacity(uncompressed_size);
+-                    cmpr.compress(&buffer[..], &mut compressed_buf)?;
++                    granular_trace::measure("parquet.codec.compress.data_v1", || cmpr.compress(&buffer[..], &mut compressed_buf))?;
++                    granular_trace::counter("parquet.codec.compress.bytes",buffer.len() as u64,compressed_buf.len() as u64);
+                     buffer = compressed_buf;
+                 }
+ 
+@@ -1107,7 +1108,8 @@
+                 let is_compressed = match self.compressor {
+                     Some(ref mut cmpr) => {
+                         let buffer_len = buffer.len();
+-                        cmpr.compress(&values_data.buf, &mut buffer)?;
++                        granular_trace::measure("parquet.codec.compress.data_v2", || cmpr.compress(&values_data.buf, &mut buffer))?;
++                        granular_trace::counter("parquet.codec.compress.bytes",values_data.buf.len() as u64,(buffer.len()-buffer_len) as u64);
+                         if uncompressed_size <= buffer.len() - buffer_len {
+                             buffer.truncate(buffer_len);
+                             buffer.extend_from_slice(&values_data.buf);
+@@ -1285,7 +1287,8 @@
+ 
+             if let Some(ref mut cmpr) = self.compressor {
+                 let mut output_buf = Vec::with_capacity(uncompressed_size);
+-                cmpr.compress(&page.buf, &mut output_buf)?;
++                granular_trace::measure("parquet.codec.compress.dictionary", || cmpr.compress(&page.buf, &mut output_buf))?;
++                granular_trace::counter("parquet.codec.compress.bytes",page.buf.len() as u64,output_buf.len() as u64);
+                 page.buf = Bytes::from(output_buf);
+             }
+ 
+--- a/parquet-56.2.1/src/file/metadata/reader.rs
++++ b/parquet-56.2.1/src/file/metadata/reader.rs
+@@ -718,6 +718,7 @@
+     // One-shot parse of footer.
+     // Side effect: this will set `self.metadata_size`
+     fn parse_metadata<R: ChunkReader>(&mut self, chunk_reader: &R) -> Result<ParquetMetaData> {
++        let _scope = granular_trace::span("parquet.footer.read_and_parse");
+         // check file is large enough to hold footer
+         let file_size = chunk_reader.len();
+         if file_size < (FOOTER_SIZE as u64) {
+@@ -1001,9 +1002,9 @@
+             }
+         }
+ 
+-        let t_file_metadata: TFileMetaData = TFileMetaData::read_from_in_protocol(&mut prot)
++        let t_file_metadata: TFileMetaData = granular_trace::measure("parquet.footer.thrift_parse", || TFileMetaData::read_from_in_protocol(&mut prot))
+             .map_err(|e| general_err!("Could not parse metadata: {}", e))?;
+-        let schema = types::from_thrift(&t_file_metadata.schema)?;
++        let schema = granular_trace::measure("parquet.footer.schema", || types::from_thrift(&t_file_metadata.schema))?;
+         let schema_descr = Arc::new(SchemaDescriptor::new(schema));
+ 
+         if let (Some(algo), Some(file_decryption_properties)) = (
+@@ -1057,6 +1058,8 @@
+     ///
+     /// [Parquet Spec]: https://github.com/apache/parquet-format#metadata
+     pub fn decode_metadata(buf: &[u8]) -> Result<ParquetMetaData> {
++        let _scope = granular_trace::span("parquet.footer.decode_metadata");
++        granular_trace::counter("parquet.footer.bytes",buf.len() as u64,0);
+         let mut prot = TCompactSliceInputProtocol::new(buf);
+ 
+         let t_file_metadata: TFileMetaData = TFileMetaData::read_from_in_protocol(&mut prot)
+@@ -1066,7 +1069,7 @@
+ 
+         let mut row_groups = Vec::new();
+         for rg in t_file_metadata.row_groups {
+-            row_groups.push(RowGroupMetaData::from_thrift(schema_descr.clone(), rg)?);
++            row_groups.push(granular_trace::measure("parquet.footer.row_group_metadata", || RowGroupMetaData::from_thrift(schema_descr.clone(), rg))?);
+         }
+         let column_orders =
+             Self::parse_column_orders(t_file_metadata.column_orders, &schema_descr)?;
+--- a/parquet-56.2.1/src/file/serialized_reader.rs
++++ b/parquet-56.2.1/src/file/serialized_reader.rs
+@@ -347,6 +347,7 @@
+     physical_type: Type,
+     decompressor: Option<&mut Box<dyn Codec>>,
+ ) -> Result<Page> {
++        granular_trace::measure("parquet.page.decode_setup", || {
+     // Verify the 32-bit CRC checksum of the page
+     #[cfg(feature = "crc")]
+     if let Some(expected_crc) = page_header.crc {
+@@ -398,7 +399,8 @@
+             decompressed.extend_from_slice(&buffer.as_ref()[..offset]);
+             if decompressed_size > 0 {
+                 let compressed = &buffer.as_ref()[offset..];
+-                decompressor.decompress(compressed, &mut decompressed, Some(decompressed_size))?;
++                granular_trace::counter("parquet.codec.bytes", compressed.len() as u64, decompressed_size as u64);
++                granular_trace::measure("parquet.codec.decompress", || decompressor.decompress(compressed, &mut decompressed, Some(decompressed_size)))?;
+             }
+ 
+             if decompressed.len() != uncompressed_page_size {
+@@ -464,7 +466,9 @@
+     };
+ 
+     Ok(result)
+-}
++
++        })
++    }
+ 
+ enum SerializedPageReaderState {
+     Values {
+@@ -518,6 +522,11 @@
+     state: SerializedPageReaderState,
+ 
+     context: SerializedPageReaderContext,
++    granular_context: Option<granular_trace::TraceContext>,
++    granular_reader_id: Option<u64>,
++    granular_page_ordinal: u64,
++    granular_last_page: Option<granular_trace::TraceContext>,
++    granular_peek_header_offset: Option<u64>,
+ }
+ 
+ impl<R: ChunkReader> SerializedPageReader<R> {
+@@ -579,7 +588,25 @@
+         page_locations: Option<Vec<PageLocation>>,
+         props: ReaderPropertiesPtr,
+     ) -> Result<Self> {
+-        let decompressor = create_codec(meta.compression(), props.codec_options())?;
++        let granular_context = granular_trace::current().map(|context| {
++            let column_name = meta.column_path().string();
++            let column_id = granular_trace::boundary_id(&column_name);
++            let context = context.with_ids(granular_trace::Ids { column: Some(column_id), ..Default::default() });
++            context.metadata(format!("parquet/column/{:?}/{column_id}", context.ids().file),
++                granular_trace::serde_json::json!({"column_path":column_name,"codec":format!("{:?}",meta.compression()),"physical_type":format!("{:?}",meta.column_type())}));
++            context.counter("parquet.column.byte_range", meta.byte_range().0, meta.byte_range().1);
++            context.counter("parquet.column.values", meta.num_values() as u64, total_rows as u64);
++            context
++        });
++        let granular_reader_id = granular_context.as_ref().map(|context| {
++            let id = context.allocate_identity();
++            context.counter("parquet.column.reader", id, 0);
++            id
++        });
++        let decompressor = {
++            let _entered = granular_context.as_ref().map(|context| context.enter());
++            granular_trace::measure("parquet.codec.create", || create_codec(meta.compression(), props.codec_options()))?
++        };
+         let (start, len) = meta.byte_range();
+ 
+         let state = match page_locations {
+@@ -616,6 +643,11 @@
+             state,
+             physical_type: meta.column_type(),
+             context: Default::default(),
++            granular_context,
++            granular_reader_id,
++            granular_page_ordinal: 0,
++            granular_last_page: None,
++            granular_peek_header_offset: None,
+         })
+     }
+ 
+@@ -689,6 +721,7 @@
+         page_index: usize,
+         dictionary_page: bool,
+     ) -> Result<(usize, PageHeader)> {
++        granular_trace::measure("parquet.page.header_parse", || {
+         /// A wrapper around a [`std::io::Read`] that keeps track of the bytes read
+         struct TrackedRead<R> {
+             inner: R,
+@@ -709,6 +742,8 @@
+         };
+         let header = context.read_page_header(&mut tracked, page_index, dictionary_page)?;
+         Ok((tracked.bytes_read, header))
++    
++        })
+     }
+ 
+     fn read_page_header_len_from_bytes(
+@@ -717,10 +752,13 @@
+         page_index: usize,
+         dictionary_page: bool,
+     ) -> Result<(usize, PageHeader)> {
++        granular_trace::measure("parquet.page.header_parse_memory", || {
+         let mut input = std::io::Cursor::new(buffer);
+         let header = context.read_page_header(&mut input, page_index, dictionary_page)?;
+         let header_len = input.position() as usize;
+         Ok((header_len, header))
++    
++        })
+     }
+ }
+ 
+@@ -836,8 +874,42 @@
+     Ok(())
+ }
+ 
++fn granular_page_identity(
++    saved: Option<&granular_trace::TraceContext>, reader_id: Option<u64>, ordinal: &mut u64,
++    native_index: u64, header: &PageHeader, header_offset: Option<u64>, payload_offset: u64,
++) -> Option<granular_trace::TraceContext> {
++    let saved = saved?;
++    let current = granular_trace::current().filter(|c| c.invocation_id() == saved.invocation_id()).unwrap_or_else(|| saved.clone());
++    let mut ids = current.ids();
++    ids.file = saved.ids().file;
++    ids.row_group = saved.ids().row_group;
++    ids.column = saved.ids().column;
++    ids.page = Some(current.allocate_identity());
++    let context = current.with_exact_ids(ids);
++    context.counter("parquet.page.reader_ordinal", reader_id.unwrap_or(u64::MAX), *ordinal);
++    context.counter("parquet.page.native_type", native_index, header.type_.0 as u64);
++    context.counter("parquet.page.offsets", header_offset.unwrap_or(u64::MAX), payload_offset);
++    context.counter("parquet.page.sizes", header.compressed_page_size as u64, header.uncompressed_page_size as u64);
++    *ordinal += 1;
++    Some(context)
++}
++
+ impl<R: ChunkReader> PageReader for SerializedPageReader<R> {
++    fn granular_column_context(&self) -> Option<granular_trace::TraceContext> { self.granular_context.clone() }
++    fn granular_last_page_context(&self) -> Option<granular_trace::TraceContext> { self.granular_last_page.clone() }
+     fn get_next_page(&mut self) -> Result<Option<Page>> {
++        self.granular_last_page = None;
++        let context = self.granular_context.as_ref().map(|saved| {
++            let current = granular_trace::current().filter(|c| c.invocation_id() == saved.invocation_id()).unwrap_or_else(|| saved.clone());
++            let mut ids = current.ids();
++            ids.file = saved.ids().file;
++            ids.row_group = saved.ids().row_group;
++            ids.column = saved.ids().column;
++            ids.page = None;
++            current.with_exact_ids(ids)
++        });
++        let _entered = context.as_ref().map(|c|c.enter());
++        granular_trace::measure("parquet.page.next", || {
+         loop {
+             let page = match &mut self.state {
+                 SerializedPageReaderState::Values {
+@@ -851,6 +923,7 @@
+                         return Ok(None);
+                     }
+ 
++                    let header_offset = if next_page_header.is_some() { self.granular_peek_header_offset.take() } else { Some(*offset) };
+                     let mut read = self.reader.get_read(*offset)?;
+                     let header = if let Some(header) = next_page_header.take() {
+                         *header
+@@ -871,6 +944,11 @@
+                         header.uncompressed_page_size,
+                         *remaining,
+                     )?;
++                    let payload_offset = *offset;
++                    let page_context = granular_page_identity(self.granular_context.as_ref(), self.granular_reader_id,
++                        &mut self.granular_page_ordinal, *page_index as u64, &header, header_offset, payload_offset);
++                    self.granular_last_page = page_context.clone();
++                    let _page_entered = page_context.as_ref().map(|c|c.enter());
+                     let data_len = header.compressed_page_size as usize;
+                     *offset += data_len as u64;
+                     *remaining -= data_len as u64;
+@@ -930,6 +1008,10 @@
+                         *page_index,
+                         is_dictionary_page,
+                     )?;
++                    let page_context = granular_page_identity(self.granular_context.as_ref(), self.granular_reader_id,
++                        &mut self.granular_page_ordinal, *page_index as u64, &header, Some(front.offset as u64), front.offset as u64 + offset as u64);
++                    self.granular_last_page = page_context.clone();
++                    let _page_entered = page_context.as_ref().map(|c|c.enter());
+                     let bytes = buffer.slice(offset..);
+                     let bytes =
+                         self.context
+@@ -949,6 +1031,8 @@
+ 
+             return Ok(Some(page));
+         }
++    
++        })
+     }
+ 
+     fn peek_next_page(&mut self) -> Result<Option<PageMetadata>> {
+@@ -981,6 +1065,7 @@
+                             *require_dictionary,
+                         )?;
+                         verify_page_header_len(header_len, *remaining_bytes)?;
++                        self.granular_peek_header_offset = Some(*offset);
+                         *offset += header_len as u64;
+                         *remaining_bytes -= header_len as u64;
+                         let page_meta = if let Ok(page_meta) = (&header).try_into() {
+--- a/datafusion-physical-plan-50.3.0/Cargo.toml
++++ b/datafusion-physical-plan-50.3.0/Cargo.toml
+@@ -211,3 +211,9 @@
+     "cfg(tarpaulin)",
+     "cfg(tarpaulin_include)",
+ ]
++
++[dependencies.granular-trace]
++path = "../../crates/granular-trace"
++
++[dependencies.serde_json]
++version = "1"
+--- a/datafusion-physical-plan-50.3.0/src/aggregates/mod.rs
++++ b/datafusion-physical-plan-50.3.0/src/aggregates/mod.rs
+@@ -1652,7 +1652,7 @@
+         )?);
+ 
+         let result =
+-            collect(partial_aggregate.execute(0, Arc::clone(&task_ctx))?).await?;
++            collect(partial_aggregate.execute_traced(0, Arc::clone(&task_ctx))?).await?;
+ 
+         if spill {
+             // In spill mode, we test with the limited memory, if the mem usage exceeds,
+@@ -1731,7 +1731,7 @@
+             input_schema,
+         )?);
+ 
+-        let result = collect(merged_aggregate.execute(0, Arc::clone(&task_ctx))?).await?;
++        let result = collect(merged_aggregate.execute_traced(0, Arc::clone(&task_ctx))?).await?;
+         let batch = concat_batches(&result[0].schema(), &result)?;
+         assert_eq!(batch.num_columns(), 4);
+         assert_eq!(batch.num_rows(), 12);
+@@ -1801,7 +1801,7 @@
+         )?);
+ 
+         let result =
+-            collect(partial_aggregate.execute(0, Arc::clone(&task_ctx))?).await?;
++            collect(partial_aggregate.execute_traced(0, Arc::clone(&task_ctx))?).await?;
+ 
+         if spill {
+             allow_duplicates! {
+@@ -1850,7 +1850,7 @@
+         } else {
+             Arc::clone(&task_ctx)
+         };
+-        let result = collect(merged_aggregate.execute(0, task_ctx)?).await?;
++        let result = collect(merged_aggregate.execute_traced(0, task_ctx)?).await?;
+         let batch = concat_batches(&result[0].schema(), &result)?;
+         assert_eq!(batch.num_columns(), 2);
+         assert_eq!(batch.num_rows(), 3);
+@@ -2592,7 +2592,7 @@
+         )?);
+ 
+         let output =
+-            collect(aggregate_exec.execute(0, Arc::new(TaskContext::default()))?).await?;
++            collect(aggregate_exec.execute_traced(0, Arc::new(TaskContext::default()))?).await?;
+ 
+         allow_duplicates! {
+         assert_snapshot!(batches_to_sort_string(&output), @r"
+@@ -2708,7 +2708,7 @@
+ 
+         let session_config = SessionConfig::default();
+         let ctx = TaskContext::default().with_session_config(session_config);
+-        let output = collect(aggregate_exec.execute(0, Arc::new(ctx))?).await?;
++        let output = collect(aggregate_exec.execute_traced(0, Arc::new(ctx))?).await?;
+ 
+         allow_duplicates! {
+         assert_snapshot!(batches_to_string(&output), @r"
+@@ -2784,7 +2784,7 @@
+         );
+ 
+         let ctx = TaskContext::default().with_session_config(session_config);
+-        let output = collect(aggregate_exec.execute(0, Arc::new(ctx))?).await?;
++        let output = collect(aggregate_exec.execute_traced(0, Arc::new(ctx))?).await?;
+ 
+         allow_duplicates! {
+             assert_snapshot!(batches_to_string(&output), @r"
+@@ -2872,7 +2872,7 @@
+         );
+ 
+         let ctx = TaskContext::default().with_session_config(session_config);
+-        let output = collect(aggregate_exec.execute(0, Arc::new(ctx))?).await?;
++        let output = collect(aggregate_exec.execute_traced(0, Arc::new(ctx))?).await?;
+ 
+         allow_duplicates! {
+             assert_snapshot!(batches_to_string(&output), @r"
+@@ -3015,7 +3015,7 @@
+                 )),
+         );
+ 
+-        let result = collect(single_aggregate.execute(0, Arc::clone(&task_ctx))?).await?;
++        let result = collect(single_aggregate.execute_traced(0, Arc::clone(&task_ctx))?).await?;
+ 
+         assert_spill_count_metric(expect_spill, single_aggregate);
+ 
+--- a/datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs
++++ b/datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs
+@@ -75,7 +75,7 @@
+         let agg_filter_expr = agg.filter_expr.clone();
+ 
+         let baseline_metrics = BaselineMetrics::new(&agg.metrics, partition);
+-        let input = agg.input.execute(partition, Arc::clone(&context))?;
++        let input = agg.input.execute_traced(partition, Arc::clone(&context))?;
+ 
+         let aggregate_expressions = aggregate_expressions(&agg.aggr_expr, &agg.mode, 0)?;
+         let filter_expressions = match agg.mode {
+@@ -86,7 +86,7 @@
+                 vec![None; agg.aggr_expr.len()]
+             }
+         };
+-        let accumulators = create_accumulators(&agg.aggr_expr)?;
++        let accumulators = granular_trace::measure("aggregate.scalar.create_accumulators", || create_accumulators(&agg.aggr_expr))?;
+ 
+         let reservation = MemoryConsumer::new(format!("AggregateStream[{partition}]"))
+             .register(context.memory_pool());
+@@ -138,7 +138,7 @@
+                         this.finished = true;
+                         let timer = this.baseline_metrics.elapsed_compute().timer();
+                         let result =
+-                            finalize_aggregation(&mut this.accumulators, &this.mode)
++                            granular_trace::measure("aggregate.scalar.finalize", || finalize_aggregation(&mut this.accumulators, &this.mode))
+                                 .and_then(|columns| {
+                                     RecordBatch::try_new(
+                                         Arc::clone(&this.schema),
+@@ -200,6 +200,8 @@
+     expressions: &[Vec<Arc<dyn PhysicalExpr>>],
+     filters: &[Option<Arc<dyn PhysicalExpr>>],
+ ) -> Result<usize> {
++    let _scope = granular_trace::span("aggregate.scalar.batch");
++    granular_trace::counter("aggregate.scalar.rows_accumulators",batch.num_rows() as u64,accumulators.len() as u64);
+     let mut allocated = 0usize;
+ 
+     // 1.1 iterate accumulators and respective expressions together
+@@ -212,32 +214,36 @@
+         .iter_mut()
+         .zip(expressions)
+         .zip(filters)
+-        .try_for_each(|((accum, expr), filter)| {
++        .enumerate()
++        .try_for_each(|(index, ((accum, expr), filter))| {
++            let _accumulator = granular_trace::span("aggregate.scalar.accumulator");
++            granular_trace::counter("aggregate.scalar.accumulator_index",index as u64,0);
+             // 1.2
+             let batch = match filter {
+-                Some(filter) => Cow::Owned(batch_filter(&batch, filter)?),
++                Some(filter) => Cow::Owned(granular_trace::measure("aggregate.scalar.filter", || batch_filter(&batch, filter))?),
+                 None => Cow::Borrowed(&batch),
+             };
+ 
+             let n_rows = batch.num_rows();
+ 
+             // 1.3
+-            let values = expr
++            let values = granular_trace::measure("aggregate.scalar.evaluate_arguments", || expr
+                 .iter()
+                 .map(|e| e.evaluate(&batch).and_then(|v| v.into_array(n_rows)))
+-                .collect::<Result<Vec<_>>>()?;
++                .collect::<Result<Vec<_>>>())?;
+ 
+             // 1.4
+             let size_pre = accum.size();
+             let res = match mode {
+                 AggregateMode::Partial
+                 | AggregateMode::Single
+-                | AggregateMode::SinglePartitioned => accum.update_batch(&values),
++                | AggregateMode::SinglePartitioned => granular_trace::measure("aggregate.scalar.update", || accum.update_batch(&values)),
+                 AggregateMode::Final | AggregateMode::FinalPartitioned => {
+-                    accum.merge_batch(&values)
++                    granular_trace::measure("aggregate.scalar.merge", || accum.merge_batch(&values))
+                 }
+             };
+             let size_post = accum.size();
++            granular_trace::counter("aggregate.scalar.state_bytes_before_after",size_pre as u64,size_post as u64);
+             allocated += size_post.saturating_sub(size_pre);
+             res
+         })?;
+--- a/datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs
++++ b/datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs
+@@ -445,7 +445,7 @@
+         let agg_filter_expr = agg.filter_expr.clone();
+ 
+         let batch_size = context.session_config().batch_size();
+-        let input = agg.input.execute(partition, Arc::clone(&context))?;
++        let input = agg.input.execute_traced(partition, Arc::clone(&context))?;
+         let baseline_metrics = BaselineMetrics::new(&agg.metrics, partition);
+ 
+         let timer = baseline_metrics.elapsed_compute().timer();
+@@ -823,18 +823,19 @@
+ impl GroupedHashAggregateStream {
+     /// Perform group-by aggregation for the given [`RecordBatch`].
+     fn group_aggregate_batch(&mut self, batch: RecordBatch) -> Result<()> {
++        granular_trace::measure("aggregate.group_batch", || {
+         // Evaluate the grouping expressions
+         let group_by_values = if self.spill_state.is_stream_merging {
+             evaluate_group_by(&self.spill_state.merging_group_by, &batch)?
+         } else {
+-            evaluate_group_by(&self.group_by, &batch)?
++            granular_trace::measure("aggregate.group_expressions", || evaluate_group_by(&self.group_by, &batch))?
+         };
+ 
+         // Evaluate the aggregation expressions.
+         let input_values = if self.spill_state.is_stream_merging {
+             evaluate_many(&self.spill_state.merging_aggregate_arguments, &batch)?
+         } else {
+-            evaluate_many(&self.aggregate_arguments, &batch)?
++            granular_trace::measure("aggregate.argument_expressions", || evaluate_many(&self.aggregate_arguments, &batch))?
+         };
+ 
+         // Evaluate the filter expressions, if any, against the inputs
+@@ -842,14 +843,13 @@
+             let filter_expressions = vec![None; self.accumulators.len()];
+             evaluate_optional(&filter_expressions, &batch)?
+         } else {
+-            evaluate_optional(&self.filter_expressions, &batch)?
++            granular_trace::measure("aggregate.filter_expressions", || evaluate_optional(&self.filter_expressions, &batch))?
+         };
+ 
+         for group_values in &group_by_values {
+             // calculate the group indices for each input row
+             let starting_num_groups = self.group_values.len();
+-            self.group_values
+-                .intern(group_values, &mut self.current_group_indices)?;
++            granular_trace::measure("aggregate.group.intern", || self.group_values.intern(group_values, &mut self.current_group_indices))?;
+             let group_indices = &self.current_group_indices;
+ 
+             // Update ordering information if necessary
+@@ -880,12 +880,12 @@
+                     | AggregateMode::SinglePartitioned
+                         if !self.spill_state.is_stream_merging =>
+                     {
+-                        acc.update_batch(
++                        granular_trace::measure("aggregate.accumulator.update", || acc.update_batch(
+                             values,
+                             group_indices,
+                             opt_filter,
+                             total_num_groups,
+-                        )?;
++                        ))?;
+                     }
+                     _ => {
+                         if opt_filter.is_some() {
+@@ -894,7 +894,7 @@
+ 
+                         // if aggregation is over intermediate states,
+                         // use merge
+-                        acc.merge_batch(values, group_indices, None, total_num_groups)?;
++                        granular_trace::measure("aggregate.accumulator.merge", || acc.merge_batch(values, group_indices, None, total_num_groups))?;
+                     }
+                 }
+             }
+@@ -910,6 +910,8 @@
+             }
+             other => other,
+         }
++    
++        })
+     }
+ 
+     fn update_memory_reservation(&mut self) -> Result<()> {
+@@ -932,6 +934,7 @@
+     /// Create an output RecordBatch with the group keys and
+     /// accumulator states/values specified in emit_to
+     fn emit(&mut self, emit_to: EmitTo, spilling: bool) -> Result<Option<RecordBatch>> {
++        granular_trace::measure("aggregate.emit", || {
+         let schema = if spilling {
+             Arc::clone(&self.spill_state.spill_schema)
+         } else {
+@@ -968,12 +971,15 @@
+         let batch = RecordBatch::try_new(schema, output)?;
+         debug_assert!(batch.num_rows() > 0);
+         Ok(Some(batch))
++    
++        })
+     }
+ 
+     /// Optimistically, [`Self::group_aggregate_batch`] allows to exceed the memory target slightly
+     /// (~ 1 [`RecordBatch`]) for simplicity. In such cases, spill the data to disk and clear the
+     /// memory. Currently only [`GroupOrdering::None`] is supported for spilling.
+     fn spill_previous_if_necessary(&mut self, batch: &RecordBatch) -> Result<()> {
++        granular_trace::measure("aggregate.spill_decision", || {
+         // TODO: support group_ordering for spilling
+         if !self.group_values.is_empty()
+             && batch.num_rows() > 0
+@@ -986,12 +992,15 @@
+             self.clear_shrink(batch);
+         }
+         Ok(())
++    
++        })
+     }
+ 
+     /// Emit all intermediate aggregation states, sort them, and store them on disk.
+     /// This process helps in reducing memory pressure by allowing the data to be
+     /// read back with streaming merge.
+     fn spill(&mut self) -> Result<()> {
++        granular_trace::measure("aggregate.spill", || {
+         // Emit and sort intermediate aggregation state
+         let Some(emit) = self.emit(EmitTo::All, true)? else {
+             return Ok(());
+@@ -1022,6 +1031,8 @@
+         }
+ 
+         Ok(())
++    
++        })
+     }
+ 
+     /// Clear memory and shirk capacities to the size of the batch.
+@@ -1158,9 +1169,9 @@
+ 
+     /// Transforms input batch to intermediate aggregate state, without grouping it
+     fn transform_to_states(&self, batch: RecordBatch) -> Result<RecordBatch> {
+-        let mut group_values = evaluate_group_by(&self.group_by, &batch)?;
+-        let input_values = evaluate_many(&self.aggregate_arguments, &batch)?;
+-        let filter_values = evaluate_optional(&self.filter_expressions, &batch)?;
++        let mut group_values = granular_trace::measure("aggregate.group_expressions", || evaluate_group_by(&self.group_by, &batch))?;
++        let input_values = granular_trace::measure("aggregate.argument_expressions", || evaluate_many(&self.aggregate_arguments, &batch))?;
++        let filter_values = granular_trace::measure("aggregate.filter_expressions", || evaluate_optional(&self.filter_expressions, &batch))?;
+ 
+         if group_values.len() != 1 {
+             return internal_err!("group_values expected to have single element");
+--- a/datafusion-physical-plan-50.3.0/src/aggregates/topk_stream.rs
++++ b/datafusion-physical-plan-50.3.0/src/aggregates/topk_stream.rs
+@@ -56,7 +56,7 @@
+     ) -> Result<Self> {
+         let agg_schema = Arc::clone(&aggr.schema);
+         let group_by = aggr.group_by.clone();
+-        let input = aggr.input.execute(partition, Arc::clone(&context))?;
++        let input = aggr.input.execute_traced(partition, Arc::clone(&context))?;
+         let aggregate_arguments =
+             aggregate_expressions(&aggr.aggr_expr, &aggr.mode, group_by.expr.len())?;
+         let (val_field, desc) = aggr
+--- a/datafusion-physical-plan-50.3.0/src/async_func.rs
++++ b/datafusion-physical-plan-50.3.0/src/async_func.rs
+@@ -171,7 +171,7 @@
+         // TODO figure out how to record metrics
+ 
+         // first execute the input stream
+-        let input_stream = self.input.execute(partition, Arc::clone(&context))?;
++        let input_stream = self.input.execute_traced(partition, Arc::clone(&context))?;
+ 
+         // now, for each record batch, evaluate the async expressions and add the columns to the result
+         let async_exprs_captured = Arc::new(self.async_exprs.clone());
+--- a/datafusion-physical-plan-50.3.0/src/coalesce/mod.rs
++++ b/datafusion-physical-plan-50.3.0/src/coalesce/mod.rs
+@@ -115,6 +115,8 @@
+     /// Push next batch, and returns [`CoalescerState`] indicating the current
+     /// state of the buffer.
+     pub fn push_batch(&mut self, batch: RecordBatch) -> CoalescerState {
++        let _scope=granular_trace::span("coalesce.buffer_batch");
++        granular_trace::counter("coalesce.input_rows_bytes",batch.num_rows() as u64,batch.get_array_memory_size() as u64);
+         let batch = gc_string_view_batch(&batch);
+         if self.limit_reached(&batch) {
+             CoalescerState::LimitReached
+@@ -171,7 +173,9 @@
+ 
+     /// Concatenates and returns all buffered batches, and clears the buffer.
+     pub fn finish_batch(&mut self) -> datafusion_common::Result<RecordBatch> {
+-        let batch = concat_batches(&self.schema, &self.buffer)?;
++        granular_trace::counter("coalesce.buffered_batches",self.buffer.len() as u64,0);
++        let batch = granular_trace::measure("coalesce.concatenate", || concat_batches(&self.schema, &self.buffer))?;
++        granular_trace::counter("coalesce.output_rows_bytes",batch.num_rows() as u64,batch.get_array_memory_size() as u64);
+         self.buffer.clear();
+         self.buffered_rows = 0;
+         Ok(batch)
+--- a/datafusion-physical-plan-50.3.0/src/coalesce_batches.rs
++++ b/datafusion-physical-plan-50.3.0/src/coalesce_batches.rs
+@@ -181,7 +181,7 @@
+         context: Arc<TaskContext>,
+     ) -> Result<SendableRecordBatchStream> {
+         Ok(Box::pin(CoalesceBatchesStream {
+-            input: self.input.execute(partition, context)?,
++            input: self.input.execute_traced(partition, context)?,
+             coalescer: BatchCoalescer::new(
+                 self.input.schema(),
+                 self.target_batch_size,
+--- a/datafusion-physical-plan-50.3.0/src/coalesce_partitions.rs
++++ b/datafusion-physical-plan-50.3.0/src/coalesce_partitions.rs
+@@ -168,7 +168,7 @@
+             ),
+             1 => {
+                 // bypass any threading / metrics if there is a single partition
+-                self.input.execute(0, context)
++                self.input.execute_traced(0, context)
+             }
+             _ => {
+                 let baseline_metrics = BaselineMetrics::new(&self.metrics, partition);
+@@ -294,7 +294,7 @@
+         );
+ 
+         // the result should contain 4 batches (one per input partition)
+-        let iter = merge.execute(0, task_ctx)?;
++        let iter = merge.execute_traced(0, task_ctx)?;
+         let batches = common::collect(iter).await?;
+         assert_eq!(batches.len(), num_partitions);
+ 
+--- a/datafusion-physical-plan-50.3.0/src/coop.rs
++++ b/datafusion-physical-plan-50.3.0/src/coop.rs
+@@ -280,7 +280,7 @@
+         partition: usize,
+         task_ctx: Arc<TaskContext>,
+     ) -> Result<SendableRecordBatchStream> {
+-        let child_stream = self.input.execute(partition, task_ctx)?;
++        let child_stream = self.input.execute_traced(partition, task_ctx)?;
+         Ok(make_cooperative(child_stream))
+     }
+ 
+--- a/datafusion-physical-plan-50.3.0/src/empty.rs
++++ b/datafusion-physical-plan-50.3.0/src/empty.rs
+@@ -192,7 +192,7 @@
+         assert_eq!(empty.schema(), schema);
+ 
+         // We should have no results
+-        let iter = empty.execute(0, task_ctx)?;
++        let iter = empty.execute_traced(0, task_ctx)?;
+         let batches = common::collect(iter).await?;
+         assert!(batches.is_empty());
+ 
+@@ -225,8 +225,8 @@
+         let empty = EmptyExec::new(schema);
+ 
+         // ask for the wrong partition
+-        assert!(empty.execute(1, Arc::clone(&task_ctx)).is_err());
+-        assert!(empty.execute(20, task_ctx).is_err());
++        assert!(empty.execute_traced(1, Arc::clone(&task_ctx)).is_err());
++        assert!(empty.execute_traced(20, task_ctx).is_err());
+         Ok(())
+     }
+ }
+--- a/datafusion-physical-plan-50.3.0/src/execution_plan.rs
++++ b/datafusion-physical-plan-50.3.0/src/execution_plan.rs
+@@ -441,6 +441,11 @@
+         context: Arc<TaskContext>,
+     ) -> Result<SendableRecordBatchStream>;
+ 
++    /// Campaign instrumentation forwarding; does not modify optimizer plan nodes.
++    fn execute_traced(&self, partition: usize, context: Arc<TaskContext>) -> Result<SendableRecordBatchStream> {
++        crate::granular_instrumentation::execute(self, partition, context)
++    }
++
+     /// Return a snapshot of the set of [`Metric`]s for this
+     /// [`ExecutionPlan`]. If no `Metric`s are available, return None.
+     ///
+@@ -448,7 +453,7 @@
+     /// [`MetricsSet`]s may change as execution progresses, the
+     /// specific metrics will not.
+     ///
+-    /// Once `self.execute()` has returned (technically the future is
++    /// Once `self.execute_traced()` has returned (technically the future is
+     /// resolved) for all available partitions, the set of metrics
+     /// should be complete. If this function is called prior to
+     /// `execute()` new metrics may appear in subsequent calls.
+@@ -1164,13 +1169,13 @@
+ ) -> Result<SendableRecordBatchStream> {
+     match plan.output_partitioning().partition_count() {
+         0 => Ok(Box::pin(EmptyRecordBatchStream::new(plan.schema()))),
+-        1 => plan.execute(0, context),
++        1 => plan.execute_traced(0, context),
+         2.. => {
+             // merge into a single partition
+             let plan = CoalescePartitionsExec::new(Arc::clone(&plan));
+             // CoalescePartitionsExec must produce a single partition
+             assert_eq!(1, plan.properties().output_partitioning().partition_count());
+-            plan.execute(0, context)
++            plan.execute_traced(0, context)
+         }
+     }
+ }
+@@ -1229,7 +1234,7 @@
+     let num_partitions = plan.output_partitioning().partition_count();
+     let mut streams = Vec::with_capacity(num_partitions);
+     for i in 0..num_partitions {
+-        streams.push(plan.execute(i, Arc::clone(&context))?);
++        streams.push(plan.execute_traced(i, Arc::clone(&context))?);
+     }
+     Ok(streams)
+ }
+@@ -1259,7 +1264,7 @@
+     partition: usize,
+     context: Arc<TaskContext>,
+ ) -> Result<SendableRecordBatchStream> {
+-    let input_stream = input.execute(partition, context)?;
++    let input_stream = input.execute_traced(partition, context)?;
+ 
+     debug_assert_eq!(sink_schema.fields().len(), input.schema().fields().len());
+ 
+--- a/datafusion-physical-plan-50.3.0/src/filter.rs
++++ b/datafusion-physical-plan-50.3.0/src/filter.rs
+@@ -388,7 +388,7 @@
+         Ok(Box::pin(FilterExecStream {
+             schema: self.schema(),
+             predicate: Arc::clone(&self.predicate),
+-            input: self.input.execute(partition, context)?,
++            input: self.input.execute_traced(partition, context)?,
+             baseline_metrics,
+             projection: self.projection.clone(),
+         }))
+@@ -641,14 +641,15 @@
+     projection: Option<&Vec<usize>>,
+     output_schema: &SchemaRef,
+ ) -> Result<RecordBatch> {
+-    predicate
+-        .evaluate(batch)
+-        .and_then(|v| v.into_array(batch.num_rows()))
++    granular_trace::counter("filter.input_rows_columns", batch.num_rows() as u64, batch.num_columns() as u64);
++    granular_trace::measure("filter.predicate.evaluate", || predicate.evaluate(batch))
++        .and_then(|v| granular_trace::measure("filter.predicate.into_array", || v.into_array(batch.num_rows())))
+         .and_then(|array| {
+             Ok(match (as_boolean_array(&array), projection) {
+                 // Apply filter array to record batch
+-                (Ok(filter_array), None) => filter_record_batch(batch, filter_array)?,
++                (Ok(filter_array), None) => granular_trace::measure("filter.selection_and_output", || filter_record_batch(batch, filter_array))?,
+                 (Ok(filter_array), Some(projection)) => {
++                    let projection_scope = granular_trace::span("filter.project_input");
+                     let projected_columns = projection
+                         .iter()
+                         .map(|i| Arc::clone(batch.column(*i)))
+@@ -657,7 +658,8 @@
+                         Arc::clone(output_schema),
+                         projected_columns,
+                     )?;
+-                    filter_record_batch(&projected_batch, filter_array)?
++                    drop(projection_scope);
++                    granular_trace::measure("filter.selection_and_output", || filter_record_batch(&projected_batch, filter_array))?
+                 }
+                 (Err(_), _) => {
+                     return internal_err!(
+@@ -687,6 +689,7 @@
+                         &self.schema,
+                     )?;
+                     timer.done();
++                    granular_trace::counter("filter.output_rows_columns", filtered_batch.num_rows() as u64, filtered_batch.num_columns() as u64);
+                     // Skip entirely filtered batches
+                     if filtered_batch.num_rows() == 0 {
+                         continue;
+--- a/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs
++++ b/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs
+@@ -0,0 +1,73 @@
++//! Campaign-local instrumentation. No optimizer nodes are inserted.
++use std::{any::Any, pin::Pin, sync::{Arc, OnceLock}, task::{Context, Poll}};
++use arrow::{datatypes::SchemaRef, record_batch::RecordBatch};
++use datafusion_common::Result;
++use datafusion_common_runtime::JoinSetTracer;
++use datafusion_execution::{TaskContext, RecordBatchStream, SendableRecordBatchStream};
++use futures::{future::BoxFuture, Stream};
++use granular_trace::{Ids, Outcome, TraceContext};
++use crate::ExecutionPlan;
++
++struct ContextTracer;
++static TRACER:ContextTracer=ContextTracer;
++static INSTALLED:OnceLock<std::result::Result<(),String>>=OnceLock::new();
++
++/// Install a stateless dispatcher once. Each spawned task captures its own context.
++pub fn install()->std::result::Result<(),String>{INSTALLED.get_or_init(||datafusion_common_runtime::set_join_set_tracer(&TRACER).map_err(|e|e.to_string())).clone()}
++impl JoinSetTracer for ContextTracer {
++    fn trace_future(&self,future:BoxFuture<'static,Box<dyn Any+Send>>)->BoxFuture<'static,Box<dyn Any+Send>> {
++        match granular_trace::current(){Some(context)=>Box::pin(context.child_task().instrument("datafusion.spawned_task",future)),None=>future}
++    }
++    fn trace_block(&self,block:Box<dyn FnOnce()->Box<dyn Any+Send>+Send>)->Box<dyn FnOnce()->Box<dyn Any+Send>+Send>{
++        match granular_trace::current(){Some(context)=>{let context=context.child_task();Box::new(move||{let _entered=context.enter();let _scope=context.span("datafusion.blocking_task");block()})},None=>block}
++    }
++}
++
++/// Registers static IDs before execution, preserving shared nodes as a DAG.
++pub fn register_plan(context:&TraceContext,plan:&dyn ExecutionPlan){
++    fn visit(context:&TraceContext,plan:&dyn ExecutionPlan,seen:&mut std::collections::BTreeMap<usize,u64>,parent:Option<u64>,edge:usize){
++        let address=plan as *const dyn ExecutionPlan as *const () as usize;
++        if let Some(id)=seen.get(&address){context.metadata(format!("plan/edge/{parent:?}/{edge}"),serde_json::json!({"parent":parent,"child":id,"input_index":edge}));return;}
++        let id=seen.len() as u64;seen.insert(address,id);context.register_node(address,id);
++        context.metadata(format!("plan/node/{id}"),serde_json::json!({"node_id":id,"name":plan.name(),"parent":parent,"input_index":edge,"output_partitions":plan.properties().output_partitioning().partition_count()}));
++        for (edge,child) in plan.children().into_iter().enumerate(){visit(context,child.as_ref(),seen,Some(id),edge);}
++    }
++    visit(context,plan,&mut std::collections::BTreeMap::new(),None,0);
++}
++
++pub(crate) fn execute<P:ExecutionPlan+?Sized>(plan:&P,partition:usize,task_context:Arc<TaskContext>)->Result<SendableRecordBatchStream>{
++    let Some(context)=granular_trace::current() else{return plan.execute(partition,task_context);};
++    let address=plan as *const P as *const () as usize;
++    let node=context.node_for(address);
++    let context=context.with_ids(Ids{node:Some(node),partition:Some(partition as u64),..Ids::default()});
++    context.metadata(format!("execution/node/{node}/partition/{partition}"),serde_json::json!({"operator":plan.name(),"node_id":node,"partition":partition}));
++    let stream_id=context.allocate_identity();
++    let mut span=context.span("operator.execute");
++    granular_trace::counter("operator.stream_identity",stream_id,context.ids().task.unwrap_or(u64::MAX));
++    let result=plan.execute(partition,task_context);
++    if result.is_err(){span.error();}drop(span);
++    result.map(|inner|Box::pin(TracedStream{schema:inner.schema(),inner,context,ended:false,batch:0,stream_id}) as SendableRecordBatchStream)
++}
++
++struct TracedStream{schema:SchemaRef,inner:SendableRecordBatchStream,context:TraceContext,ended:bool,batch:u64,stream_id:u64}
++impl RecordBatchStream for TracedStream{fn schema(&self)->SchemaRef{self.schema.clone()}}
++impl Stream for TracedStream{
++    type Item=Result<RecordBatch>;
++    fn poll_next(self:Pin<&mut Self>,cx:&mut Context<'_>)->Poll<Option<Self::Item>>{
++        let this=self.get_mut();
++        let base=granular_trace::current().filter(|c|c.invocation_id()==this.context.invocation_id()).unwrap_or_else(||this.context.clone());
++        let context=base.with_ids(this.context.ids()).with_ids(Ids{batch:Some(this.batch),..Ids::default()});
++        let mut span=context.span("operator.poll");
++        granular_trace::counter("operator.stream_poll_identity",this.stream_id,this.batch);
++        // Exactly one forwarding poll. Preserve the caller's waker and all results.
++        let result=this.inner.as_mut().poll_next(cx);
++        match &result{
++            Poll::Pending=>span.outcome(Outcome::Pending),
++            Poll::Ready(Some(Ok(batch)))=>{span.outcome(Outcome::Batch);span.values(batch.num_rows() as u64,batch.get_array_memory_size() as u64);this.batch+=1;},
++            Poll::Ready(Some(Err(_)))=>{span.error();this.ended=true;},
++            Poll::Ready(None)=>{span.outcome(Outcome::Eof);this.ended=true;},
++        }
++        result
++    }
++}
++impl Drop for TracedStream{fn drop(&mut self){self.context.event("operator.stream_drop",if self.ended{Outcome::Returned}else{Outcome::Cancelled},self.batch,self.stream_id);}}
+--- a/datafusion-physical-plan-50.3.0/src/joins/cross_join.rs
++++ b/datafusion-physical-plan-50.3.0/src/joins/cross_join.rs
+@@ -307,7 +307,7 @@
+             );
+         }
+ 
+-        let stream = self.right.execute(partition, Arc::clone(&context))?;
++        let stream = self.right.execute_traced(partition, Arc::clone(&context))?;
+ 
+         let join_metrics = BuildProbeJoinMetrics::new(partition, &self.metrics);
+ 
+@@ -320,7 +320,7 @@
+             context.session_config().enforce_batch_size_in_joins();
+ 
+         let left_fut = self.left_fut.try_once(|| {
+-            let left_stream = self.left.execute(0, context)?;
++            let left_stream = self.left.execute_traced(0, context)?;
+ 
+             Ok(load_left_input(
+                 left_stream,
+@@ -679,7 +679,7 @@
+         let join = CrossJoinExec::new(left, right);
+         let columns_header = columns(&join.schema());
+ 
+-        let stream = join.execute(0, context)?;
++        let stream = join.execute_traced(0, context)?;
+         let batches = common::collect(stream).await?;
+         let metrics = join.metrics().unwrap();
+ 
+--- a/datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs
++++ b/datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs
+@@ -915,7 +915,7 @@
+         let join_metrics = BuildProbeJoinMetrics::new(partition, &self.metrics);
+         let left_fut = match self.mode {
+             PartitionMode::CollectLeft => self.left_fut.try_once(|| {
+-                let left_stream = self.left.execute(0, Arc::clone(&context))?;
++                let left_stream = self.left.execute_traced(0, Arc::clone(&context))?;
+ 
+                 let reservation =
+                     MemoryConsumer::new("HashJoinInput").register(context.memory_pool());
+@@ -932,7 +932,7 @@
+                 ))
+             })?,
+             PartitionMode::Partitioned => {
+-                let left_stream = self.left.execute(partition, Arc::clone(&context))?;
++                let left_stream = self.left.execute_traced(partition, Arc::clone(&context))?;
+ 
+                 let reservation =
+                     MemoryConsumer::new(format!("HashJoinInput[{partition}]"))
+@@ -985,7 +985,7 @@
+ 
+         // we have the batches and the hash map with their keys. We can how create a stream
+         // over the right that uses this information to issue new batches.
+-        let right_stream = self.right.execute(partition, context)?;
++        let right_stream = self.right.execute_traced(partition, context)?;
+ 
+         // update column indices to reflect the projection
+         let column_indices_after_projection = match &self.projection {
+@@ -1190,6 +1190,7 @@
+ 
+ /// Compute min/max bounds for each column in the given arrays
+ fn compute_bounds(arrays: &[ArrayRef]) -> Result<Vec<ColumnBounds>> {
++        granular_trace::measure("join.dynamic_filter.bounds", || {
+     arrays
+         .iter()
+         .map(|array| {
+@@ -1208,7 +1209,9 @@
+             Ok(ColumnBounds::new(min_val, max_val))
+         })
+         .collect()
+-}
++
++        })
++    }
+ 
+ #[expect(clippy::too_many_arguments)]
+ /// Collects all batches from the left (build) side stream and creates a hash map for joining.
+@@ -1249,6 +1252,7 @@
+     probe_threads_count: usize,
+     should_compute_bounds: bool,
+ ) -> Result<JoinLeftData> {
++        granular_trace::instrument_current("join.build.collect_and_construct", async move {
+     let schema = left_stream.schema();
+ 
+     // This operation performs 2 steps at once:
+@@ -1314,7 +1318,7 @@
+         offset += batch.num_rows();
+     }
+     // Merge all batches into a single batch, so we can directly index into the arrays
+-    let single_batch = concat_batches(&schema, batches_iter)?;
++    let single_batch = granular_trace::measure("join.build.concat", || concat_batches(&schema, batches_iter))?;
+ 
+     // Reserve additional memory for visited indices bitmap and create shared builder
+     let visited_indices_bitmap = if with_visited_indices_bitmap {
+@@ -1355,7 +1359,9 @@
+     );
+ 
+     Ok(data)
+-}
++
++        }).await
++    }
+ 
+ #[cfg(test)]
+ mod tests {
+@@ -1461,7 +1467,7 @@
+         let join = join(left, right, on, join_type, null_equality)?;
+         let columns_header = columns(&join.schema());
+ 
+-        let stream = join.execute(0, context)?;
++        let stream = join.execute_traced(0, context)?;
+         let batches = common::collect(stream).await?;
+         let metrics = join.metrics().unwrap();
+ 
+@@ -1551,7 +1557,7 @@
+ 
+         let mut batches = vec![];
+         for i in 0..partition_count {
+-            let stream = join.execute(i, Arc::clone(&context))?;
++            let stream = join.execute_traced(i, Arc::clone(&context))?;
+             let more_batches = common::collect(stream).await?;
+             batches.extend(
+                 more_batches
+@@ -2011,7 +2017,7 @@
+         assert_eq!(columns, vec!["a1", "b1", "c1", "a2", "b1", "c2"]);
+ 
+         // first part
+-        let stream = join.execute(0, Arc::clone(&task_ctx))?;
++        let stream = join.execute_traced(0, Arc::clone(&task_ctx))?;
+         let batches = common::collect(stream).await?;
+ 
+         let expected_batch_count = if cfg!(not(feature = "force_hash_collisions")) {
+@@ -2041,7 +2047,7 @@
+         }
+ 
+         // second part
+-        let stream = join.execute(1, Arc::clone(&task_ctx))?;
++        let stream = join.execute_traced(1, Arc::clone(&task_ctx))?;
+         let batches = common::collect(stream).await?;
+ 
+         let expected_batch_count = if cfg!(not(feature = "force_hash_collisions")) {
+@@ -2110,7 +2116,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a1", "b1", "c1", "a2", "b1", "c2"]);
+ 
+-        let stream = join.execute(0, task_ctx).unwrap();
++        let stream = join.execute_traced(0, task_ctx).unwrap();
+         let batches = common::collect(stream).await.unwrap();
+ 
+         allow_duplicates! {
+@@ -2160,7 +2166,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a1", "b1", "c1", "a2", "b2", "c2"]);
+ 
+-        let stream = join.execute(0, task_ctx).unwrap();
++        let stream = join.execute_traced(0, task_ctx).unwrap();
+         let batches = common::collect(stream).await.unwrap();
+ 
+         allow_duplicates! {
+@@ -2208,7 +2214,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a1", "b1", "c1", "a2", "b1", "c2"]);
+ 
+-        let stream = join.execute(0, task_ctx).unwrap();
++        let stream = join.execute_traced(0, task_ctx).unwrap();
+         let batches = common::collect(stream).await.unwrap();
+ 
+         allow_duplicates! {
+@@ -2252,7 +2258,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a1", "b1", "c1", "a2", "b2", "c2"]);
+ 
+-        let stream = join.execute(0, task_ctx).unwrap();
++        let stream = join.execute_traced(0, task_ctx).unwrap();
+         let batches = common::collect(stream).await.unwrap();
+ 
+         allow_duplicates! {
+@@ -2407,7 +2413,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a1", "b1", "c1"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         // ignore the order
+@@ -2470,7 +2476,7 @@
+         let columns_header = columns(&join.schema());
+         assert_eq!(columns_header.clone(), vec!["a1", "b1", "c1"]);
+ 
+-        let stream = join.execute(0, Arc::clone(&task_ctx))?;
++        let stream = join.execute_traced(0, Arc::clone(&task_ctx))?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -2509,7 +2515,7 @@
+         let columns_header = columns(&join.schema());
+         assert_eq!(columns_header, vec!["a1", "b1", "c1"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -2549,7 +2555,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a2", "b2", "c2"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         // RightSemi join output is expected to preserve right input order
+@@ -2612,7 +2618,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a2", "b2", "c2"]);
+ 
+-        let stream = join.execute(0, Arc::clone(&task_ctx))?;
++        let stream = join.execute_traced(0, Arc::clone(&task_ctx))?;
+         let batches = common::collect(stream).await?;
+ 
+         // RightSemi join output is expected to preserve right input order
+@@ -2649,7 +2655,7 @@
+             &JoinType::RightSemi,
+             NullEquality::NullEqualsNothing,
+         )?;
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         // RightSemi join output is expected to preserve right input order
+@@ -2690,7 +2696,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a1", "b1", "c1"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -2750,7 +2756,7 @@
+         let columns_header = columns(&join.schema());
+         assert_eq!(columns_header, vec!["a1", "b1", "c1"]);
+ 
+-        let stream = join.execute(0, Arc::clone(&task_ctx))?;
++        let stream = join.execute_traced(0, Arc::clone(&task_ctx))?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -2793,7 +2799,7 @@
+         let columns_header = columns(&join.schema());
+         assert_eq!(columns_header, vec!["a1", "b1", "c1"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -2836,7 +2842,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a2", "b2", "c2"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         // RightAnti join output is expected to preserve right input order
+@@ -2897,7 +2903,7 @@
+         let columns_header = columns(&join.schema());
+         assert_eq!(columns_header, vec!["a2", "b2", "c2"]);
+ 
+-        let stream = join.execute(0, Arc::clone(&task_ctx))?;
++        let stream = join.execute_traced(0, Arc::clone(&task_ctx))?;
+         let batches = common::collect(stream).await?;
+ 
+         // RightAnti join output is expected to preserve right input order
+@@ -2944,7 +2950,7 @@
+         let columns_header = columns(&join.schema());
+         assert_eq!(columns_header, vec!["a2", "b2", "c2"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         // RightAnti join output is expected to preserve right input order
+@@ -3090,7 +3096,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a1", "b1", "c1", "a2", "b2", "c2"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -3465,7 +3471,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a", "b", "c", "a", "b", "c"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -3542,7 +3548,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a", "b", "c", "a", "b", "c"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -3591,7 +3597,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a", "b", "c", "a", "b", "c"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -3643,7 +3649,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a", "b", "c", "a", "b", "c"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -3694,7 +3700,7 @@
+         let columns = columns(&join.schema());
+         assert_eq!(columns, vec!["a", "b", "c", "a", "b", "c"]);
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         let expected = [
+@@ -3898,7 +3904,7 @@
+         )?;
+ 
+         let task_ctx = Arc::new(TaskContext::default());
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+ 
+         allow_duplicates! {
+@@ -3959,7 +3965,7 @@
+             .unwrap();
+             let task_ctx = Arc::new(TaskContext::default());
+ 
+-            let stream = join.execute(0, task_ctx).unwrap();
++            let stream = join.execute_traced(0, task_ctx).unwrap();
+ 
+             // Expect that an error is returned
+             let result_string = common::collect(stream).await.unwrap_err().to_string();
+@@ -4072,7 +4078,7 @@
+                 )
+                 .unwrap();
+ 
+-                let stream = join.execute(0, task_ctx).unwrap();
++                let stream = join.execute_traced(0, task_ctx).unwrap();
+                 let batches = common::collect(stream).await.unwrap();
+ 
+                 // For inner/right join expected batch count equals dev_ceil result,
+@@ -4151,7 +4157,7 @@
+                 NullEquality::NullEqualsNothing,
+             )?;
+ 
+-            let stream = join.execute(0, task_ctx)?;
++            let stream = join.execute_traced(0, task_ctx)?;
+             let err = common::collect(stream).await.unwrap_err();
+ 
+             // Asserting that operator-level reservation attempting to overallocate
+@@ -4232,7 +4238,7 @@
+                 NullEquality::NullEqualsNothing,
+             )?;
+ 
+-            let stream = join.execute(1, task_ctx)?;
++            let stream = join.execute_traced(1, task_ctx)?;
+             let err = common::collect(stream).await.unwrap_err();
+ 
+             // Asserting that stream-level reservation attempting to overallocate
+--- a/datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs
++++ b/datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs
+@@ -271,8 +271,12 @@
+     limit: usize,
+     offset: JoinHashMapOffset,
+ ) -> Result<(UInt64Array, UInt32Array, Option<JoinHashMapOffset>)> {
++        granular_trace::measure("join.probe.lookup", || {
++    let lookup_scope = granular_trace::span("join.probe.hash_table_lookup");
+     let (probe_indices, build_indices, next_offset) =
+         build_hashmap.get_matched_indices_with_limit_offset(hashes_buffer, limit, offset);
++    drop(lookup_scope);
++    granular_trace::counter("join.probe.hash_matches",build_indices.len() as u64,hashes_buffer.len() as u64);
+ 
+     let build_indices: UInt64Array = build_indices.into();
+     let probe_indices: UInt32Array = probe_indices.into();
+@@ -286,7 +290,9 @@
+     )?;
+ 
+     Ok((build_indices, probe_indices, next_offset))
+-}
++
++        })
++    }
+ 
+ impl HashJoinStream {
+     #[allow(clippy::too_many_arguments)]
+@@ -400,15 +406,15 @@
+             }
+             Some(Ok(batch)) => {
+                 // Precalculate hash values for fetched batch
+-                let keys_values = self
++                let keys_values = granular_trace::measure("join.probe.evaluate_keys", || self
+                     .on_right
+                     .iter()
+                     .map(|c| c.evaluate(&batch)?.into_array(batch.num_rows()))
+-                    .collect::<Result<Vec<_>>>()?;
++                    .collect::<Result<Vec<_>>>())?;
+ 
+                 self.hashes_buffer.clear();
+                 self.hashes_buffer.resize(batch.num_rows(), 0);
+-                create_hashes(&keys_values, &self.random_state, &mut self.hashes_buffer)?;
++                granular_trace::measure("join.probe.hash_keys", || create_hashes(&keys_values, &self.random_state, &mut self.hashes_buffer))?;
+ 
+                 self.join_metrics.input_batches.add(1);
+                 self.join_metrics.input_rows.add(batch.num_rows());
+@@ -433,6 +439,7 @@
+     fn process_probe_batch(
+         &mut self,
+     ) -> Result<StatefulStreamResult<Option<RecordBatch>>> {
++        granular_trace::measure("join.probe.process_batch", || {
+         let state = self.state.try_as_process_probe_batch_mut()?;
+         let build_side = self.build_side.try_as_ready_mut()?;
+ 
+@@ -564,6 +571,8 @@
+         };
+ 
+         Ok(StatefulStreamResult::Ready(Some(result)))
++    
++        })
+     }
+ 
+     /// Processes unmatched build-side rows for certain join types and produces output batch
+@@ -572,6 +581,7 @@
+     fn process_unmatched_build_batch(
+         &mut self,
+     ) -> Result<StatefulStreamResult<Option<RecordBatch>>> {
++        granular_trace::measure("join.output.unmatched_build", || {
+         let timer = self.join_metrics.join_time.timer();
+ 
+         if !need_produce_result_in_final(self.join_type) {
+@@ -613,6 +623,8 @@
+         self.state = HashJoinStreamState::Completed;
+ 
+         Ok(StatefulStreamResult::Ready(Some(result?)))
++    
++        })
+     }
+ }
+ 
+--- a/datafusion-physical-plan-50.3.0/src/joins/nested_loop_join.rs
++++ b/datafusion-physical-plan-50.3.0/src/joins/nested_loop_join.rs
+@@ -501,7 +501,7 @@
+                 .register(context.memory_pool());
+ 
+         let build_side_data = self.build_side_data.try_once(|| {
+-            let stream = self.left.execute(0, Arc::clone(&context))?;
++            let stream = self.left.execute_traced(0, Arc::clone(&context))?;
+ 
+             Ok(collect_left_input(
+                 stream,
+@@ -514,7 +514,7 @@
+ 
+         let batch_size = context.session_config().batch_size();
+ 
+-        let probe_side_data = self.right.execute(partition, context)?;
++        let probe_side_data = self.right.execute_traced(partition, context)?;
+ 
+         // update column indices to reflect the projection
+         let column_indices_after_projection = match &self.projection {
+@@ -2072,7 +2072,7 @@
+         let columns = columns(&nested_loop_join.schema());
+         let mut batches = vec![];
+         for i in 0..partition_count {
+-            let stream = nested_loop_join.execute(i, Arc::clone(&context))?;
++            let stream = nested_loop_join.execute_traced(i, Arc::clone(&context))?;
+             let more_batches = common::collect(stream).await?;
+             batches.extend(
+                 more_batches
+--- a/datafusion-physical-plan-50.3.0/src/joins/sort_merge_join/exec.rs
++++ b/datafusion-physical-plan-50.3.0/src/joins/sort_merge_join/exec.rs
+@@ -471,8 +471,8 @@
+             };
+ 
+         // execute children plans
+-        let streamed = streamed.execute(partition, Arc::clone(&context))?;
+-        let buffered = buffered.execute(partition, Arc::clone(&context))?;
++        let streamed = streamed.execute_traced(partition, Arc::clone(&context))?;
++        let buffered = buffered.execute_traced(partition, Arc::clone(&context))?;
+ 
+         // create output buffer
+         let batch_size = context.session_config().batch_size();
+@@ -864,7 +864,7 @@
+         )?;
+         let columns = columns(&join.schema());
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+         Ok((columns, batches))
+     }
+@@ -882,7 +882,7 @@
+             join_with_options(left, right, on, join_type, sort_options, null_equality)?;
+         let columns = columns(&join.schema());
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+         Ok((columns, batches))
+     }
+@@ -899,7 +899,7 @@
+         let join = join(left, right, on, join_type)?;
+         let columns = columns(&join.schema());
+ 
+-        let stream = join.execute(0, task_ctx)?;
++        let stream = join.execute_traced(0, task_ctx)?;
+         let batches = common::collect(stream).await?;
+         Ok((columns, batches))
+     }
+@@ -2326,7 +2326,7 @@
+                 NullEquality::NullEqualsNothing,
+             )?;
+ 
+-            let stream = join.execute(0, task_ctx)?;
++            let stream = join.execute_traced(0, task_ctx)?;
+             let err = common::collect(stream).await.unwrap_err();
+ 
+             assert_contains!(err.to_string(), "Failed to allocate additional");
+@@ -2407,7 +2407,7 @@
+                 NullEquality::NullEqualsNothing,
+             )?;
+ 
+-            let stream = join.execute(0, task_ctx)?;
++            let stream = join.execute_traced(0, task_ctx)?;
+             let err = common::collect(stream).await.unwrap_err();
+ 
+             assert_contains!(err.to_string(), "Failed to allocate additional");
+@@ -2470,7 +2470,7 @@
+                     NullEquality::NullEqualsNothing,
+                 )?;
+ 
+-                let stream = join.execute(0, task_ctx)?;
++                let stream = join.execute_traced(0, task_ctx)?;
+                 let spilled_join_result = common::collect(stream).await.unwrap();
+ 
+                 assert!(join.metrics().is_some());
+@@ -2491,7 +2491,7 @@
+                     sort_options.clone(),
+                     NullEquality::NullEqualsNothing,
+                 )?;
+-                let stream = join.execute(0, task_ctx_no_spill)?;
++                let stream = join.execute_traced(0, task_ctx_no_spill)?;
+                 let no_spilled_join_result = common::collect(stream).await.unwrap();
+ 
+                 assert!(join.metrics().is_some());
+@@ -2574,7 +2574,7 @@
+                     NullEquality::NullEqualsNothing,
+                 )?;
+ 
+-                let stream = join.execute(0, task_ctx)?;
++                let stream = join.execute_traced(0, task_ctx)?;
+                 let spilled_join_result = common::collect(stream).await.unwrap();
+                 assert!(join.metrics().is_some());
+                 assert!(join.metrics().unwrap().spill_count().unwrap() > 0);
+@@ -2594,7 +2594,7 @@
+                     sort_options.clone(),
+                     NullEquality::NullEqualsNothing,
+                 )?;
+-                let stream = join.execute(0, task_ctx_no_spill)?;
++                let stream = join.execute_traced(0, task_ctx_no_spill)?;
+                 let no_spilled_join_result = common::collect(stream).await.unwrap();
+ 
+                 assert!(join.metrics().is_some());
+--- a/datafusion-physical-plan-50.3.0/src/joins/symmetric_hash_join.rs
++++ b/datafusion-physical-plan-50.3.0/src/joins/symmetric_hash_join.rs
+@@ -515,9 +515,9 @@
+         let right_side_joiner =
+             OneSideHashJoiner::new(JoinSide::Right, on_right, self.right.schema());
+ 
+-        let left_stream = self.left.execute(partition, Arc::clone(&context))?;
+-
+-        let right_stream = self.right.execute(partition, Arc::clone(&context))?;
++        let left_stream = self.left.execute_traced(partition, Arc::clone(&context))?;
++
++        let right_stream = self.right.execute_traced(partition, Arc::clone(&context))?;
+ 
+         let batch_size = context.session_config().batch_size();
+         let enforce_batch_size_in_joins =
+--- a/datafusion-physical-plan-50.3.0/src/joins/test_utils.rs
++++ b/datafusion-physical-plan-50.3.0/src/joins/test_utils.rs
+@@ -109,7 +109,7 @@
+ 
+     let mut batches = vec![];
+     for i in 0..partition_count {
+-        let stream = join.execute(i, Arc::clone(&context))?;
++        let stream = join.execute_traced(i, Arc::clone(&context))?;
+         let more_batches = common::collect(stream).await?;
+         batches.extend(
+             more_batches
+@@ -156,7 +156,7 @@
+ 
+     let mut batches = vec![];
+     for i in 0..partition_count {
+-        let stream = join.execute(i, Arc::clone(&context))?;
++        let stream = join.execute_traced(i, Arc::clone(&context))?;
+         let more_batches = common::collect(stream).await?;
+         batches.extend(
+             more_batches
+--- a/datafusion-physical-plan-50.3.0/src/joins/utils.rs
++++ b/datafusion-physical-plan-50.3.0/src/joins/utils.rs
+@@ -871,6 +871,7 @@
+     build_side: JoinSide,
+     max_intermediate_size: Option<usize>,
+ ) -> Result<(UInt64Array, UInt32Array)> {
++        granular_trace::measure("join.filter.evaluate", || {
+     if build_indices.is_empty() && probe_indices.is_empty() {
+         return Ok((build_indices, probe_indices));
+     };
+@@ -927,7 +928,9 @@
+         downcast_array(left_filtered.as_ref()),
+         downcast_array(right_filtered.as_ref()),
+     ))
+-}
++
++        })
++    }
+ 
+ /// Returns a new [RecordBatch] by combining the `left` and `right` according to `indices`.
+ /// The resulting batch has [Schema] `schema`.
+@@ -940,6 +943,7 @@
+     column_indices: &[ColumnIndex],
+     build_side: JoinSide,
+ ) -> Result<RecordBatch> {
++        granular_trace::measure("join.output.materialize", || {
+     if schema.fields().is_empty() {
+         let options = RecordBatchOptions::new()
+             .with_match_field_names(true)
+@@ -985,7 +989,9 @@
+         columns.push(array);
+     }
+     Ok(RecordBatch::try_new(Arc::new(schema.clone()), columns)?)
+-}
++
++        })
++    }
+ 
+ /// Returns a new [RecordBatch] resulting of a join where the build/left side is empty.
+ /// The resulting batch has [Schema] `schema`.
+@@ -1045,6 +1051,7 @@
+     join_type: JoinType,
+     preserve_order_for_right: bool,
+ ) -> Result<(UInt64Array, UInt32Array)> {
++        granular_trace::measure("join.indices.align", || {
+     match join_type {
+         JoinType::Inner => {
+             // matched
+@@ -1095,7 +1102,9 @@
+             ))
+         }
+     }
+-}
++
++        })
++    }
+ 
+ /// Appends right indices to left indices based on the specified order mode.
+ ///
+@@ -1664,14 +1673,17 @@
+     deleted_offset: usize,
+     fifo_hashmap: bool,
+ ) -> Result<()> {
++        granular_trace::measure("join.build.hash_and_insert", || {
+     // evaluate the keys
+-    let keys_values = on
++    let keys_values = granular_trace::measure("join.build.evaluate_keys", || on
+         .iter()
+         .map(|c| c.evaluate(batch)?.into_array(batch.num_rows()))
+-        .collect::<Result<Vec<_>>>()?;
++        .collect::<Result<Vec<_>>>())?;
+ 
+     // calculate the hash values
+-    let hash_values = create_hashes(&keys_values, random_state, hashes_buffer)?;
++    let hash_values = granular_trace::measure("join.build.hash_keys", || create_hashes(&keys_values, random_state, hashes_buffer))?;
++    let _insert = granular_trace::span("join.build.table_insert");
++    granular_trace::counter("join.build.rows_keys",batch.num_rows() as u64,keys_values.len() as u64);
+ 
+     // For usual JoinHashmap, the implementation is void.
+     hash_map.extend_zero(batch.num_rows());
+@@ -1689,7 +1701,9 @@
+     }
+ 
+     Ok(())
+-}
++
++        })
++    }
+ 
+ pub(super) fn equal_rows_arr(
+     indices_left: &UInt64Array,
+@@ -1698,6 +1712,8 @@
+     right_arrays: &[ArrayRef],
+     null_equality: NullEquality,
+ ) -> Result<(UInt64Array, UInt32Array)> {
++    let _equal = granular_trace::span("join.probe.equality_and_filter_indices");
++    granular_trace::counter("join.probe.candidate_pairs",indices_left.len() as u64,left_arrays.len() as u64);
+     let mut iter = left_arrays.iter().zip(right_arrays.iter());
+ 
+     let Some((first_left, first_right)) = iter.next() else {
+--- a/datafusion-physical-plan-50.3.0/src/lib.rs
++++ b/datafusion-physical-plan-50.3.0/src/lib.rs
+@@ -67,6 +67,7 @@
+ pub mod common;
+ pub mod coop;
+ pub mod display;
++pub mod granular_instrumentation;
+ pub mod empty;
+ pub mod execution_plan;
+ pub mod explain;
+--- a/datafusion-physical-plan-50.3.0/src/limit.rs
++++ b/datafusion-physical-plan-50.3.0/src/limit.rs
+@@ -176,7 +176,7 @@
+         }
+ 
+         let baseline_metrics = BaselineMetrics::new(&self.metrics, partition);
+-        let stream = self.input.execute(0, context)?;
++        let stream = self.input.execute_traced(0, context)?;
+         Ok(Box::pin(LimitStream::new(
+             stream,
+             self.skip,
+@@ -320,7 +320,7 @@
+     ) -> Result<SendableRecordBatchStream> {
+         trace!("Start LocalLimitExec::execute for partition {} of context session_id {} and task_id {:?}", partition, context.session_id(), context.task_id());
+         let baseline_metrics = BaselineMetrics::new(&self.metrics, partition);
+-        let stream = self.input.execute(partition, context)?;
++        let stream = self.input.execute_traced(partition, context)?;
+         Ok(Box::pin(LimitStream::new(
+             stream,
+             0,
+@@ -426,9 +426,12 @@
+ 
+     /// Fetches from the batch
+     fn stream_limit(&mut self, batch: RecordBatch) -> Option<RecordBatch> {
++        let _scope=granular_trace::span("limit.slice_output");
++        granular_trace::counter("limit.input_rows_remaining",batch.num_rows() as u64,self.fetch as u64);
+         // records time on drop
+         let _timer = self.baseline_metrics.elapsed_compute().timer();
+         if self.fetch == 0 {
++            granular_trace::counter("limit.stop.fetch_reached",0,0);
+             self.input = None; // Clear input so it can be dropped early
+             None
+         } else if batch.num_rows() < self.fetch {
+@@ -438,6 +441,7 @@
+         } else if batch.num_rows() >= self.fetch {
+             let batch_rows = self.fetch;
+             self.fetch = 0;
++            granular_trace::counter("limit.stop.fetch_reached",0,0);
+             self.input = None; // Clear input so it can be dropped early
+ 
+             // It is guaranteed that batch_rows is <= batch.num_rows
+@@ -512,7 +516,7 @@
+             GlobalLimitExec::new(Arc::new(CoalescePartitionsExec::new(csv)), 0, Some(7));
+ 
+         // The result should contain 4 batches (one per input partition)
+-        let iter = limit.execute(0, task_ctx)?;
++        let iter = limit.execute_traced(0, task_ctx)?;
+         let batches = collect(iter).await?;
+ 
+         // There should be a total of 100 rows
+@@ -628,7 +632,7 @@
+             GlobalLimitExec::new(Arc::new(CoalescePartitionsExec::new(csv)), skip, fetch);
+ 
+         // The result should contain 4 batches (one per input partition)
+-        let iter = offset.execute(0, task_ctx)?;
++        let iter = offset.execute_traced(0, task_ctx)?;
+         let batches = collect(iter).await?;
+         Ok(batches.iter().map(|batch| batch.num_rows()).sum())
+     }
+--- a/datafusion-physical-plan-50.3.0/src/memory.rs
++++ b/datafusion-physical-plan-50.3.0/src/memory.rs
+@@ -442,7 +442,7 @@
+         assert_eq!(exec.schema().field(0).name(), "a");
+ 
+         // Test execution
+-        let stream = exec.execute(0, Arc::new(TaskContext::default()))?;
++        let stream = exec.execute_traced(0, Arc::new(TaskContext::default()))?;
+         let batches: Vec<_> = stream.collect::<Vec<_>>().await;
+ 
+         assert_eq!(batches.len(), 3);
+@@ -489,7 +489,7 @@
+             LazyMemoryExec::try_new(schema, vec![Arc::new(RwLock::new(generator))])?;
+ 
+         // Test invalid partition
+-        let result = exec.execute(1, Arc::new(TaskContext::default()));
++        let result = exec.execute_traced(1, Arc::new(TaskContext::default()));
+ 
+         // partition is 0-indexed, so there only should be partition 0
+         assert!(matches!(
+@@ -523,7 +523,7 @@
+                 LazyMemoryExec::try_new(schema, vec![Arc::new(RwLock::new(generator))])?;
+             let task_ctx = Arc::new(TaskContext::default());
+ 
+-            let stream = exec.execute(0, task_ctx)?;
++            let stream = exec.execute_traced(0, task_ctx)?;
+             let batches = collect(stream).await?;
+ 
+             // Verify metrics exist with actual expected numbers
+--- a/datafusion-physical-plan-50.3.0/src/placeholder_row.rs
++++ b/datafusion-physical-plan-50.3.0/src/placeholder_row.rs
+@@ -222,8 +222,8 @@
+         let placeholder = PlaceholderRowExec::new(schema);
+ 
+         // Ask for the wrong partition
+-        assert!(placeholder.execute(1, Arc::clone(&task_ctx)).is_err());
+-        assert!(placeholder.execute(20, task_ctx).is_err());
++        assert!(placeholder.execute_traced(1, Arc::clone(&task_ctx)).is_err());
++        assert!(placeholder.execute_traced(20, task_ctx).is_err());
+         Ok(())
+     }
+ 
+@@ -233,7 +233,7 @@
+         let schema = test::aggr_test_schema();
+         let placeholder = PlaceholderRowExec::new(schema);
+ 
+-        let iter = placeholder.execute(0, task_ctx)?;
++        let iter = placeholder.execute_traced(0, task_ctx)?;
+         let batches = common::collect(iter).await?;
+ 
+         // Should have one item
+@@ -250,7 +250,7 @@
+         let placeholder = PlaceholderRowExec::new(schema).with_partitions(partitions);
+ 
+         for n in 0..partitions {
+-            let iter = placeholder.execute(n, Arc::clone(&task_ctx))?;
++            let iter = placeholder.execute_traced(n, Arc::clone(&task_ctx))?;
+             let batches = common::collect(iter).await?;
+ 
+             // Should have one item
+--- a/datafusion-physical-plan-50.3.0/src/projection.rs
++++ b/datafusion-physical-plan-50.3.0/src/projection.rs
+@@ -321,7 +321,7 @@
+         Ok(Box::pin(ProjectionStream {
+             schema: Arc::clone(&self.schema),
+             expr: self.expr.iter().map(|x| Arc::clone(&x.expr)).collect(),
+-            input: self.input.execute(partition, context)?,
++            input: self.input.execute_traced(partition, context)?,
+             baseline_metrics: BaselineMetrics::new(&self.metrics, partition),
+         }))
+     }
+@@ -428,12 +428,17 @@
+         let arrays = self
+             .expr
+             .iter()
+-            .map(|expr| {
+-                expr.evaluate(batch)
+-                    .and_then(|v| v.into_array(batch.num_rows()))
++            .enumerate()
++            .map(|(index, expr)| {
++                let _expression = granular_trace::span("projection.expression");
++                granular_trace::counter("projection.expression_index_rows",index as u64,batch.num_rows() as u64);
++                granular_trace::measure("projection.expression.evaluate", || expr.evaluate(batch))
++                    .and_then(|v| granular_trace::measure("projection.expression.into_array", || v.into_array(batch.num_rows())))
+             })
+             .collect::<Result<Vec<_>>>()?;
+ 
++        let _output = granular_trace::span("projection.output_batch");
++        granular_trace::counter("projection.output_rows_columns",batch.num_rows() as u64,arrays.len() as u64);
+         if arrays.is_empty() {
+             let options =
+                 RecordBatchOptions::new().with_row_count(Some(batch.num_rows()));
+@@ -1241,10 +1246,10 @@
+         let task_ctx = Arc::new(TaskContext::default());
+ 
+         let exec = test::scan_partitioned(1);
+-        let expected = collect(exec.execute(0, Arc::clone(&task_ctx))?).await?;
++        let expected = collect(exec.execute_traced(0, Arc::clone(&task_ctx))?).await?;
+ 
+         let projection = ProjectionExec::try_new(vec![] as Vec<ProjectionExpr>, exec)?;
+-        let stream = projection.execute(0, Arc::clone(&task_ctx))?;
++        let stream = projection.execute_traced(0, Arc::clone(&task_ctx))?;
+         let output = collect(stream).await?;
+         assert_eq!(output.len(), expected.len());
+ 
+--- a/datafusion-physical-plan-50.3.0/src/recursive_query.rs
++++ b/datafusion-physical-plan-50.3.0/src/recursive_query.rs
+@@ -188,7 +188,7 @@
+             )));
+         }
+ 
+-        let static_stream = self.static_term.execute(partition, Arc::clone(&context))?;
++        let static_stream = self.static_term.execute_traced(partition, Arc::clone(&context))?;
+         let baseline_metrics = BaselineMetrics::new(&self.metrics, partition);
+         Ok(Box::pin(RecursiveQueryStream::new(
+             context,
+@@ -243,7 +243,7 @@
+ ///    sender, receiver = Channel()
+ ///    register_continuation(handle_name, receiver)
+ ///    sender.send(buffer.drain())
+-///    recursive_stream = recursive_term.execute()
++///    recursive_stream = recursive_term.execute_traced()
+ ///    while batch := recursive_stream.next():
+ ///        buffer.append(batch)
+ ///        yield buffer
+@@ -340,7 +340,7 @@
+ 
+         let recursive_plan = reset_plan_states(Arc::clone(&self.recursive_term))?;
+         self.recursive_stream =
+-            Some(recursive_plan.execute(partition, Arc::clone(&self.task_context))?);
++            Some(recursive_plan.execute_traced(partition, Arc::clone(&self.task_context))?);
+         self.poll_next(cx)
+     }
+ }
+--- a/datafusion-physical-plan-50.3.0/src/repartition/mod.rs
++++ b/datafusion-physical-plan-50.3.0/src/repartition/mod.rs
+@@ -140,7 +140,7 @@
+             let metrics = RepartitionMetrics::new(i, output_partitions, &metrics);
+ 
+             let timer = metrics.fetch_time.timer();
+-            let stream = input.execute(i, Arc::clone(&ctx))?;
++            let stream = input.execute_traced(i, Arc::clone(&ctx))?;
+             timer.done();
+ 
+             streams_and_metrics.push((stream, metrics));
+@@ -227,6 +227,7 @@
+                 txs.clone(),
+                 partitioning.clone(),
+                 metrics,
++                i,
+             ));
+ 
+             // In a separate task, wait for each input to be done
+@@ -341,15 +342,16 @@
+                     // Tracking time required for distributing indexes across output partitions
+                     let timer = self.timer.timer();
+ 
+-                    let arrays = exprs
++                    let arrays = granular_trace::measure("exchange.evaluate_keys", || exprs
+                         .iter()
+                         .map(|expr| expr.evaluate(&batch)?.into_array(batch.num_rows()))
+-                        .collect::<Result<Vec<_>>>()?;
++                        .collect::<Result<Vec<_>>>())?;
+ 
+                     hash_buffer.clear();
+                     hash_buffer.resize(batch.num_rows(), 0);
+ 
+-                    create_hashes(&arrays, random_state, hash_buffer)?;
++                    granular_trace::measure("exchange.hash_keys", || create_hashes(&arrays, random_state, hash_buffer))?;
++                    let route_scope = granular_trace::span("exchange.route_indices");
+ 
+                     let mut indices: Vec<_> = (0..*partitions)
+                         .map(|_| Vec::with_capacity(batch.num_rows()))
+@@ -359,6 +361,7 @@
+                         indices[(*hash % *partitions as u64) as usize].push(index as u32);
+                     }
+ 
++                    drop(route_scope);
+                     // Finished building index-arrays for output partitions
+                     timer.done();
+ 
+@@ -376,6 +379,8 @@
+                             let _timer = partitioner_timer.timer();
+ 
+                             // Produce batches based on indices
++                            let _output = granular_trace::span("exchange.output_materialize");
++                            granular_trace::counter("exchange.destination_rows",partition as u64,indices.len() as u64);
+                             let columns = take_arrays(batch.columns(), &indices, None)?;
+ 
+                             let mut options = RecordBatchOptions::new();
+@@ -476,7 +481,7 @@
+ pub struct RepartitionExec {
+     /// Input execution plan
+     input: Arc<dyn ExecutionPlan>,
+-    /// Inner state that is initialized when the parent calls .execute() on this node
++    /// Inner state that is initialized when the parent calls .execute_traced() on this node
+     /// and consumed as soon as the parent starts consuming this node.
+     state: Arc<Mutex<RepartitionExecState>>,
+     /// Execution metrics
+@@ -962,7 +967,9 @@
+         >,
+         partitioning: Partitioning,
+         metrics: RepartitionMetrics,
++        input_partition: usize,
+     ) -> Result<()> {
++        granular_trace::instrument_current_with_ids("exchange.input_task",granular_trace::Ids{partition:Some(input_partition as u64),..Default::default()}, async move {
+         let mut partitioner =
+             BatchPartitioner::try_new(partitioning, metrics.repartition_time.clone())?;
+ 
+@@ -971,7 +978,7 @@
+         while !output_channels.is_empty() {
+             // fetch the next batch
+             let timer = metrics.fetch_time.timer();
+-            let result = stream.next().await;
++            let result = granular_trace::instrument_current("exchange.input.next", stream.next()).await;
+             timer.done();
+ 
+             // Input is done
+@@ -983,13 +990,15 @@
+             for res in partitioner.partition_iter(batch)? {
+                 let (partition, batch) = res?;
+                 let size = batch.get_array_memory_size();
++                granular_trace::counter("exchange.output.batch", batch.num_rows() as u64, size as u64);
++                granular_trace::counter("exchange.source_destination",input_partition as u64,partition as u64);
+ 
+                 let timer = metrics.send_time[partition].timer();
+                 // if there is still a receiver, send to it
+                 if let Some((tx, reservation)) = output_channels.get_mut(&partition) {
+                     reservation.lock().try_grow(size)?;
+ 
+-                    if tx.send(Some(Ok(batch))).await.is_err() {
++                    if granular_trace::instrument_current_with_ids("exchange.channel.send", granular_trace::Ids {partition:Some(partition as u64), ..Default::default()}, tx.send(Some(Ok(batch)))).await.is_err() {
+                         // If the other end has hung up, it was an early shutdown (e.g. LIMIT)
+                         reservation.lock().shrink(size);
+                         output_channels.remove(&partition);
+@@ -1023,6 +1032,8 @@
+         }
+ 
+         Ok(())
++    
++        }).await
+     }
+ 
+     /// Waits for `input_task` which is consuming one of the inputs to
+@@ -1100,7 +1111,13 @@
+         cx: &mut Context<'_>,
+     ) -> Poll<Option<Self::Item>> {
+         loop {
+-            match self.input.recv().poll_unpin(cx) {
++            let received = {
++                let mut scope=granular_trace::span("exchange.channel.receive_poll");
++                let result=self.input.recv().poll_unpin(cx);
++                if let Some(scope)=scope.as_mut(){scope.outcome(if result.is_pending(){granular_trace::Outcome::Pending}else{granular_trace::Outcome::Returned});}
++                result
++            };
++            match received {
+                 Poll::Ready(Some(Some(v))) => {
+                     if let Ok(batch) = &v {
+                         self.reservation
+@@ -1162,7 +1179,13 @@
+         mut self: Pin<&mut Self>,
+         cx: &mut Context<'_>,
+     ) -> Poll<Option<Self::Item>> {
+-        match self.receiver.recv().poll_unpin(cx) {
++        let received = {
++            let mut scope=granular_trace::span("exchange.channel.receive_poll");
++            let result=self.receiver.recv().poll_unpin(cx);
++            if let Some(scope)=scope.as_mut(){scope.outcome(if result.is_pending(){granular_trace::Outcome::Pending}else{granular_trace::Outcome::Returned});}
++            result
++        };
++        match received {
+             Poll::Ready(Some(Some(v))) => {
+                 if let Ok(batch) = &v {
+                     self.reservation
+@@ -1317,7 +1340,7 @@
+         let mut output_partitions = vec![];
+         for i in 0..exec.partitioning().partition_count() {
+             // execute this *output* partition and collect all batches
+-            let mut stream = exec.execute(i, Arc::clone(&task_ctx))?;
++            let mut stream = exec.execute_traced(i, Arc::clone(&task_ctx))?;
+             let mut batches = vec![];
+             while let Some(result) = stream.next().await {
+                 batches.push(result?);
+@@ -1370,7 +1393,7 @@
+         // returned and no results produced
+         let partitioning = Partitioning::UnknownPartitioning(1);
+         let exec = RepartitionExec::try_new(Arc::new(input), partitioning).unwrap();
+-        let output_stream = exec.execute(0, task_ctx).unwrap();
++        let output_stream = exec.execute_traced(0, task_ctx).unwrap();
+ 
+         // Expect that an error is returned
+         let result_string = crate::common::collect(output_stream)
+@@ -1395,7 +1418,7 @@
+         let exec = RepartitionExec::try_new(Arc::new(input), partitioning).unwrap();
+ 
+         // Expect that an error is returned
+-        let result_string = exec.execute(0, task_ctx).err().unwrap().to_string();
++        let result_string = exec.execute_traced(0, task_ctx).err().unwrap().to_string();
+ 
+         assert!(
+             result_string.contains("ErrorExec, unsurprisingly, errored in partition 0"),
+@@ -1423,7 +1446,7 @@
+ 
+         // Note: this should pass (the stream can be created) but the
+         // error when the input is executed should get passed back
+-        let output_stream = exec.execute(0, task_ctx).unwrap();
++        let output_stream = exec.execute_traced(0, task_ctx).unwrap();
+ 
+         // Expect that an error is returned
+         let result_string = crate::common::collect(output_stream)
+@@ -1471,7 +1494,7 @@
+         +------------------+
+         ");
+ 
+-        let output_stream = exec.execute(0, task_ctx).unwrap();
++        let output_stream = exec.execute_traced(0, task_ctx).unwrap();
+         let batches = crate::common::collect(output_stream).await.unwrap();
+ 
+         assert_snapshot!(batches_to_sort_string(&batches), @r"
+@@ -1501,8 +1524,8 @@
+         )
+         .unwrap();
+ 
+-        let output_stream0 = exec.execute(0, Arc::clone(&task_ctx)).unwrap();
+-        let output_stream1 = exec.execute(1, Arc::clone(&task_ctx)).unwrap();
++        let output_stream0 = exec.execute_traced(0, Arc::clone(&task_ctx)).unwrap();
++        let output_stream1 = exec.execute_traced(1, Arc::clone(&task_ctx)).unwrap();
+ 
+         // now, purposely drop output stream 0
+         // *before* any outputs are produced
+@@ -1550,7 +1573,7 @@
+             partitioning.clone(),
+         )
+         .unwrap();
+-        let output_stream1 = exec.execute(1, Arc::clone(&task_ctx)).unwrap();
++        let output_stream1 = exec.execute_traced(1, Arc::clone(&task_ctx)).unwrap();
+         let mut background_task = JoinSet::new();
+         background_task.spawn(async move {
+             input.wait().await;
+@@ -1575,8 +1598,8 @@
+             partitioning,
+         )
+         .unwrap();
+-        let output_stream0 = exec.execute(0, Arc::clone(&task_ctx)).unwrap();
+-        let output_stream1 = exec.execute(1, Arc::clone(&task_ctx)).unwrap();
++        let output_stream0 = exec.execute_traced(0, Arc::clone(&task_ctx)).unwrap();
++        let output_stream1 = exec.execute_traced(1, Arc::clone(&task_ctx)).unwrap();
+         // now, purposely drop output stream 0
+         // *before* any outputs are produced
+         drop(output_stream0);
+@@ -1682,9 +1705,9 @@
+         let schema = batch.schema();
+         let input = MockExec::new(vec![Ok(batch)], schema);
+         let exec = RepartitionExec::try_new(Arc::new(input), partitioning).unwrap();
+-        let output_stream0 = exec.execute(0, Arc::clone(&task_ctx)).unwrap();
++        let output_stream0 = exec.execute_traced(0, Arc::clone(&task_ctx)).unwrap();
+         let batch0 = crate::common::collect(output_stream0).await.unwrap();
+-        let output_stream1 = exec.execute(1, Arc::clone(&task_ctx)).unwrap();
++        let output_stream1 = exec.execute_traced(1, Arc::clone(&task_ctx)).unwrap();
+         let batch1 = crate::common::collect(output_stream1).await.unwrap();
+         assert!(batch0.is_empty() || batch1.is_empty());
+         Ok(())
+@@ -1713,7 +1736,7 @@
+ 
+         // pull partitions
+         for i in 0..exec.partitioning().partition_count() {
+-            let mut stream = exec.execute(i, Arc::clone(&task_ctx))?;
++            let mut stream = exec.execute_traced(i, Arc::clone(&task_ctx))?;
+             let err =
+                 arrow_datafusion_err!(stream.next().await.unwrap().unwrap_err().into());
+             let err = err.find_root();
+--- a/datafusion-physical-plan-50.3.0/src/sorts/merge.rs
++++ b/datafusion-physical-plan-50.3.0/src/sorts/merge.rs
+@@ -158,6 +158,7 @@
+         enable_round_robin_tie_breaker: bool,
+     ) -> Self {
+         let stream_count = streams.partitions();
++        granular_trace::counter("sort.merge.fan_in_batch_size",stream_count as u64,batch_size as u64);
+ 
+         Self {
+             in_progress: BatchBuilder::new(schema, stream_count, batch_size, reservation),
+@@ -193,7 +194,14 @@
+             return Poll::Ready(Ok(()));
+         }
+ 
+-        match futures::ready!(self.streams.poll_next(cx, idx)) {
++        let polled = {
++            let mut scope=granular_trace::span("sort.merge.input_poll");
++            granular_trace::counter("sort.merge.input_index",idx as u64,0);
++            let result=self.streams.poll_next(cx,idx);
++            if let Some(scope)=scope.as_mut(){scope.outcome(if result.is_pending(){granular_trace::Outcome::Pending}else{granular_trace::Outcome::Returned});}
++            result
++        };
++        match futures::ready!(polled) {
+             None => Poll::Ready(Ok(())),
+             Some(Err(e)) => Poll::Ready(Err(e)),
+             Some(Ok((cursor, batch))) => {
+@@ -207,6 +215,7 @@
+         &mut self,
+         cx: &mut Context<'_>,
+     ) -> Poll<Option<Result<RecordBatch>>> {
++        let _scope=granular_trace::span("sort.merge.select_and_emit_poll");
+         if self.done {
+             return Poll::Ready(None);
+         }
+@@ -290,7 +299,7 @@
+ 
+             self.produced += self.in_progress.len();
+ 
+-            return Poll::Ready(self.in_progress.build_record_batch().transpose());
++            return Poll::Ready(granular_trace::measure("sort.merge.materialize_output", || self.in_progress.build_record_batch()).transpose());
+         }
+     }
+ 
+--- a/datafusion-physical-plan-50.3.0/src/sorts/multi_level_merge.rs
++++ b/datafusion-physical-plan-50.3.0/src/sorts/multi_level_merge.rs
+@@ -181,8 +181,11 @@
+     }
+ 
+     async fn create_stream(mut self) -> Result<SendableRecordBatchStream> {
++        let mut granular_pass=0_u64;
+         loop {
+-            let mut stream = self.merge_sorted_runs_within_mem_limit()?;
++            granular_trace::counter("sort.merge.pass_runs",granular_pass,(self.sorted_spill_files.len()+self.sorted_streams.len()) as u64);
++            granular_pass+=1;
++            let mut stream = granular_trace::measure("sort.merge.prepare_pass", || self.merge_sorted_runs_within_mem_limit())?;
+ 
+             // TODO - add a threshold for number of files to disk even if empty and reading from disk so
+             //        we can avoid the memory reservation
+--- a/datafusion-physical-plan-50.3.0/src/sorts/partial_sort.rs
++++ b/datafusion-physical-plan-50.3.0/src/sorts/partial_sort.rs
+@@ -293,7 +293,7 @@
+     ) -> Result<SendableRecordBatchStream> {
+         trace!("Start PartialSortExec::execute for partition {} of context session_id {} and task_id {:?}", partition, context.session_id(), context.task_id());
+ 
+-        let input = self.input.execute(partition, Arc::clone(&context))?;
++        let input = self.input.execute_traced(partition, Arc::clone(&context))?;
+ 
+         trace!("End PartialSortExec's input.execute for partition: {partition}");
+ 
+--- a/datafusion-physical-plan-50.3.0/src/sorts/sort.rs
++++ b/datafusion-physical-plan-50.3.0/src/sorts/sort.rs
+@@ -316,6 +316,7 @@
+     ///
+     /// Updates memory usage metrics, and possibly triggers spilling to disk
+     async fn insert_batch(&mut self, input: RecordBatch) -> Result<()> {
++        granular_trace::instrument_current("sort.insert_batch", async move {
+         if input.num_rows() == 0 {
+             return Ok(());
+         }
+@@ -326,6 +327,8 @@
+ 
+         self.in_mem_batches.push(input);
+         Ok(())
++    
++        }).await
+     }
+ 
+     fn spilled_before(&self) -> bool {
+@@ -342,6 +345,7 @@
+     /// 2. A combined streaming merge incorporating both in-memory
+     ///    batches and data from spill files on disk.
+     async fn sort(&mut self) -> Result<SendableRecordBatchStream> {
++        granular_trace::instrument_current("sort.finish_and_merge", async move {
+         // Release the memory reserved for merge back to the pool so
+         // there is some left when `in_mem_sort_stream` requests an
+         // allocation.
+@@ -368,6 +372,8 @@
+         } else {
+             self.in_mem_sort_stream(self.metrics.baseline.clone())
+         }
++    
++        }).await
+     }
+ 
+     /// How much memory is buffered in this `ExternalSorter`?
+@@ -396,6 +402,7 @@
+         &mut self,
+         globally_sorted_batches: &mut Vec<RecordBatch>,
+     ) -> Result<()> {
++        granular_trace::instrument_current("sort.spill_append", async move {
+         if globally_sorted_batches.is_empty() {
+             return Ok(());
+         }
+@@ -430,10 +437,13 @@
+         }
+ 
+         Ok(())
++    
++        }).await
+     }
+ 
+     /// Finishes the in-progress spill file and moves it to the finished spill files.
+     async fn spill_finish(&mut self) -> Result<()> {
++        granular_trace::instrument_current("sort.spill_finish", async move {
+         let (mut in_progress_file, max_record_batch_memory) =
+             self.in_progress_spill_file.take().ok_or_else(|| {
+                 internal_datafusion_err!("Should be called after `spill_append`")
+@@ -448,6 +458,8 @@
+         }
+ 
+         Ok(())
++    
++        }).await
+     }
+ 
+     /// Reconstruct `globally_sorted_batches` to organize the payload buffers of each
+@@ -518,6 +530,7 @@
+     /// Sorts the in-memory batches and merges them into a single sorted run, then writes
+     /// the result to spill files.
+     async fn sort_and_spill_in_mem_batches(&mut self) -> Result<()> {
++        granular_trace::instrument_current("sort.sort_and_spill", async move {
+         if self.in_mem_batches.is_empty() {
+             return internal_err!(
+                 "in_mem_batches must not be empty when attempting to sort and spill"
+@@ -580,6 +593,8 @@
+         self.reserve_memory_for_merge()?;
+ 
+         Ok(())
++    
++        }).await
+     }
+ 
+     /// Consumes in_mem_batches returning a sorted stream of
+@@ -644,6 +659,7 @@
+         &mut self,
+         metrics: BaselineMetrics,
+     ) -> Result<SendableRecordBatchStream> {
++        granular_trace::measure::<SendableRecordBatchStream, _>("sort.in_memory", || {
+         if self.in_mem_batches.is_empty() {
+             return Ok(Box::pin(EmptyRecordBatchStream::new(Arc::clone(
+                 &self.schema,
+@@ -707,6 +723,8 @@
+             .with_fetch(None)
+             .with_reservation(self.merge_reservation.new_empty())
+             .build()
++    
++        })
+     }
+ 
+     /// Sorts a single `RecordBatch` into a single stream.
+@@ -849,6 +867,7 @@
+     expressions: &LexOrdering,
+     fetch: Option<usize>,
+ ) -> Result<RecordBatch> {
++        granular_trace::measure("sort.batch", || {
+     let sort_columns = expressions
+         .iter()
+         .map(|expr| expr.evaluate_to_sort_column(batch))
+@@ -871,7 +890,9 @@
+         columns,
+         &options,
+     )?)
+-}
++
++        })
++    }
+ 
+ /// Sort execution plan.
+ ///
+@@ -1207,7 +1228,7 @@
+     ) -> Result<SendableRecordBatchStream> {
+         trace!("Start SortExec::execute for partition {} of context session_id {} and task_id {:?}", partition, context.session_id(), context.task_id());
+ 
+-        let mut input = self.input.execute(partition, Arc::clone(&context))?;
++        let mut input = self.input.execute_traced(partition, Arc::clone(&context))?;
+ 
+         let execution_options = &context.session_config().options().execution;
+ 
+@@ -1639,7 +1660,7 @@
+         // Read the first record batch to assert that our memory limit and sort_spill_reservation
+         // settings trigger the test scenario.
+         {
+-            let mut stream = plan.execute(0, Arc::clone(&task_ctx))?;
++            let mut stream = plan.execute_traced(0, Arc::clone(&task_ctx))?;
+             let first_batch = stream.next().await.unwrap()?;
+             let batch_reservation = get_reserved_byte_for_record_batch(&first_batch);
+ 
+--- a/datafusion-physical-plan-50.3.0/src/sorts/sort_preserving_merge.rs
++++ b/datafusion-physical-plan-50.3.0/src/sorts/sort_preserving_merge.rs
+@@ -302,7 +302,7 @@
+             ),
+             1 => match self.fetch {
+                 Some(fetch) => {
+-                    let stream = self.input.execute(0, context)?;
++                    let stream = self.input.execute_traced(0, context)?;
+                     debug!("Done getting stream for SortPreservingMergeExec::execute with 1 input with {fetch}");
+                     Ok(Box::pin(LimitStream::new(
+                         stream,
+@@ -312,7 +312,7 @@
+                     )))
+                 }
+                 None => {
+-                    let stream = self.input.execute(0, context);
++                    let stream = self.input.execute_traced(0, context);
+                     debug!("Done getting stream for SortPreservingMergeExec::execute with 1 input without fetch");
+                     stream
+                 }
+@@ -321,7 +321,7 @@
+                 let receivers = (0..input_partitions)
+                     .map(|partition| {
+                         let stream =
+-                            self.input.execute(partition, Arc::clone(&context))?;
++                            self.input.execute_traced(partition, Arc::clone(&context))?;
+                         Ok(spawn_buffered(stream, 1))
+                     })
+                     .collect::<Result<_>>()?;
+@@ -1082,7 +1082,7 @@
+ 
+             let sender = builder.tx();
+ 
+-            let mut stream = batches.execute(partition, Arc::clone(&task_ctx)).unwrap();
++            let mut stream = batches.execute_traced(partition, Arc::clone(&task_ctx)).unwrap();
+             builder.spawn(async move {
+                 while let Some(batch) = stream.next().await {
+                     sender.send(batch).await.unwrap();
+--- a/datafusion-physical-plan-50.3.0/src/sorts/stream.rs
++++ b/datafusion-physical-plan-50.3.0/src/sorts/stream.rs
+@@ -245,6 +245,7 @@
+     }
+ 
+     fn convert_batch(&mut self, batch: &RecordBatch) -> Result<ArrayValues<T::Values>> {
++        let _scope=granular_trace::span("sort.merge.cursor_array");
+         let value = self.sort.expr.evaluate(batch)?;
+         let array = value.into_array(batch.num_rows())?;
+         let size_in_mem = array.get_buffer_memory_size();
+--- a/datafusion-physical-plan-50.3.0/src/spill/in_progress_spill_file.rs
++++ b/datafusion-physical-plan-50.3.0/src/spill/in_progress_spill_file.rs
+@@ -56,6 +56,7 @@
+     /// - Returns an error if appending would exceed the disk usage limit configured
+     ///   by `max_temp_directory_size` in `DiskManager`
+     pub fn append_batch(&mut self, batch: &RecordBatch) -> Result<()> {
++        granular_trace::measure("spill.file.append_batch", || {
+         if self.in_progress_file.is_none() {
+             return Err(exec_datafusion_err!(
+                 "Append operation failed: No active in-progress file. The file may have already been finalized."
+@@ -86,11 +87,14 @@
+             self.spill_writer.metrics.spilled_rows.add(spilled_rows);
+         }
+         Ok(())
++    
++        })
+     }
+ 
+     /// Finalizes the file, returning the completed file reference.
+     /// If there are no batches spilled before, it returns `None`.
+     pub fn finish(&mut self) -> Result<Option<RefCountedTempFile>> {
++        granular_trace::measure("spill.file.finish", || {
+         if let Some(writer) = &mut self.writer {
+             writer.finish()?;
+         } else {
+@@ -106,5 +110,7 @@
+         }
+ 
+         Ok(self.in_progress_file.take())
++    
++        })
+     }
+ }
+--- a/datafusion-physical-plan-50.3.0/src/spill/mod.rs
++++ b/datafusion-physical-plan-50.3.0/src/spill/mod.rs
+@@ -21,7 +21,7 @@
+ pub(crate) mod spill_manager;
+ 
+ use std::fs::File;
+-use std::io::BufReader;
++use std::io::{BufReader, Read, Write};
+ use std::path::{Path, PathBuf};
+ use std::pin::Pin;
+ use std::ptr::NonNull;
+@@ -43,6 +43,37 @@
+ use datafusion_execution::disk_manager::RefCountedTempFile;
+ use datafusion_execution::RecordBatchStream;
+ use futures::{FutureExt as _, Stream};
++
++/// Source-bound file IO accounting; no added buffering, retries or data copies.
++struct GranularSpillFile { file: File, id: u64 }
++impl GranularSpillFile {
++    fn scope(&self)->Option<granular_trace::EnterGuard> {
++        granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{file:Some(self.id),..Default::default()}).enter())
++    }
++}
++impl Read for GranularSpillFile {
++    fn read(&mut self, buf:&mut [u8])->std::io::Result<usize>{
++        let _entered=self.scope();
++        let result=granular_trace::measure("spill.file.read",||self.file.read(buf));
++        granular_trace::counter("spill.file.read_requested_returned",buf.len() as u64,result.as_ref().copied().map(|n|n as u64).unwrap_or(u64::MAX));
++        result
++    }
++}
++impl Write for GranularSpillFile {
++    fn write(&mut self,buf:&[u8])->std::io::Result<usize>{
++        let _entered=self.scope();
++        let result=granular_trace::measure("spill.file.write",||self.file.write(buf));
++        granular_trace::counter("spill.file.write_requested_returned",buf.len() as u64,result.as_ref().copied().map(|n|n as u64).unwrap_or(u64::MAX));
++        result
++    }
++    fn write_all(&mut self,buf:&[u8])->std::io::Result<()>{
++        let _entered=self.scope();
++        let result=granular_trace::measure("spill.file.write_all",||self.file.write_all(buf));
++        granular_trace::counter("spill.file.write_all_requested_completed",buf.len() as u64,if result.is_ok(){buf.len() as u64}else{u64::MAX});
++        result
++    }
++    fn flush(&mut self)->std::io::Result<()>{let _entered=self.scope();granular_trace::measure("spill.file.flush",||self.file.flush())}
++}
+ 
+ /// Stream that reads spill files from disk where each batch is read in a spawned blocking task
+ /// It will read one batch at a time and will not do any buffering, to buffer data use [`crate::common::spawn_buffered`]
+@@ -58,7 +89,7 @@
+ 
+ /// When we poll for the next batch, we will get back both the batch and the reader,
+ /// so we can call `next` again.
+-type NextRecordBatchResult = Result<(StreamReader<BufReader<File>>, Option<RecordBatch>)>;
++type NextRecordBatchResult = Result<(StreamReader<BufReader<GranularSpillFile>>, Option<RecordBatch>)>;
+ 
+ enum SpillReaderStreamState {
+     /// Initial state: the stream was not initialized yet
+@@ -69,7 +100,7 @@
+     ReadInProgress(SpawnedTask<NextRecordBatchResult>),
+ 
+     /// A read has finished and we wait for being polled again in order to start reading the next batch.
+-    Waiting(StreamReader<BufReader<File>>),
++    Waiting(StreamReader<BufReader<GranularSpillFile>>),
+ 
+     /// The stream has finished, successfully or not.
+     Done,
+@@ -97,7 +128,8 @@
+                 };
+ 
+                 let task = SpawnedTask::spawn_blocking(move || {
+-                    let file = BufReader::new(File::open(spill_file.path())?);
++                    let id=granular_trace::boundary_id(&spill_file.path().to_string_lossy());
++                    let file = BufReader::new(GranularSpillFile{file:granular_trace::measure("spill.file.open_read",||File::open(spill_file.path()))?,id});
+                     // SAFETY: DataFusion's spill writer strictly follows Arrow IPC specifications
+                     // with validated schemas and buffers. Skip redundant validation during read
+                     // to speedup read operation. This is safe for DataFusion as input guaranteed to be correct when written.
+@@ -105,7 +137,7 @@
+                         StreamReader::try_new(file, None)?.with_skip_validation(true)
+                     };
+ 
+-                    let next_batch = reader.next().transpose()?;
++                    let next_batch = granular_trace::measure("spill.ipc.read_and_decode", || reader.next().transpose())?;
+ 
+                     Ok((reader, next_batch))
+                 });
+@@ -154,7 +186,7 @@
+                 };
+ 
+                 let task = SpawnedTask::spawn_blocking(move || {
+-                    let next_batch = reader.next().transpose()?;
++                    let next_batch = granular_trace::measure("spill.ipc.read_and_decode", || reader.next().transpose())?;
+ 
+                     Ok((reader, next_batch))
+                 });
+@@ -287,7 +319,7 @@
+ /// access of IPC File format is not needed (IPC File format doesn't support dictionary replacement).
+ struct IPCStreamWriter {
+     /// Inner writer
+-    pub writer: StreamWriter<File>,
++    pub writer: StreamWriter<GranularSpillFile>,
+     /// Batches written
+     pub num_batches: usize,
+     /// Rows written
+@@ -303,7 +335,7 @@
+         schema: &Schema,
+         compression_type: SpillCompression,
+     ) -> Result<Self> {
+-        let file = File::create(path).map_err(|e| {
++        let file = granular_trace::measure("spill.file.create",||File::create(path)).map_err(|e| {
+             exec_datafusion_err!("(Hint: you may increase the file descriptor limit with shell command 'ulimit -n 4096') Failed to create partition file at {path:?}: {e:?}")
+         })?;
+ 
+@@ -318,7 +350,9 @@
+             IpcWriteOptions::try_new(alignment, false, metadata_version)?;
+         write_options = write_options.try_with_compression(compression_type.into())?;
+ 
+-        let writer = StreamWriter::try_new_with_options(file, schema, write_options)?;
++        let id=granular_trace::boundary_id(&path.to_string_lossy());
++        granular_trace::event("spill.file.identity",serde_json::json!({"file_id":id,"path":path}));
++        let writer = granular_trace::measure("spill.ipc.writer_schema",||StreamWriter::try_new_with_options(GranularSpillFile{file,id}, schema, write_options))?;
+         Ok(Self {
+             num_batches: 0,
+             num_rows: 0,
+@@ -331,6 +365,7 @@
+     ///
+     /// Returns a tuple containing the change in the number of rows and bytes written.
+     pub fn write(&mut self, batch: &RecordBatch) -> Result<(usize, usize)> {
++        granular_trace::measure("spill.ipc.encode_write", || {
+         self.writer.write(batch)?;
+         self.num_batches += 1;
+         let delta_num_rows = batch.num_rows();
+@@ -338,11 +373,13 @@
+         let delta_num_bytes: usize = batch.get_array_memory_size();
+         self.num_bytes += delta_num_bytes;
+         Ok((delta_num_rows, delta_num_bytes))
++    
++        })
+     }
+ 
+     /// Finish the writer
+     pub fn finish(&mut self) -> Result<()> {
+-        self.writer.finish().map_err(Into::into)
++        granular_trace::measure("spill.ipc.finish", || self.writer.finish()).map_err(Into::into)
+     }
+ }
+ 
+--- a/datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs
++++ b/datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs
+@@ -79,7 +79,7 @@
+         &self,
+         request_msg: &str,
+     ) -> Result<InProgressSpillFile> {
+-        let temp_file = self.env.disk_manager.create_tmp_file(request_msg)?;
++        let temp_file = granular_trace::measure("spill.file.allocate", || self.env.disk_manager.create_tmp_file(request_msg))?;
+         Ok(InProgressSpillFile::new(Arc::new(self.clone()), temp_file))
+     }
+ 
+@@ -96,6 +96,7 @@
+         batches: &[RecordBatch],
+         request_msg: &str,
+     ) -> Result<Option<RefCountedTempFile>> {
++        granular_trace::measure("spill.encode_write_finish", || {
+         let mut in_progress_file = self.create_in_progress_file(request_msg)?;
+ 
+         for batch in batches {
+@@ -103,6 +104,8 @@
+         }
+ 
+         in_progress_file.finish()
++    
++        })
+     }
+ 
+     /// Refer to the documentation for [`Self::spill_record_batch_and_finish`]. This method
+@@ -150,6 +153,7 @@
+         stream: &mut SendableRecordBatchStream,
+         request_description: &str,
+     ) -> Result<Option<(RefCountedTempFile, usize)>> {
++        granular_trace::instrument_current("spill.stream_write", async move {
+         use futures::StreamExt;
+ 
+         let mut in_progress_file = self.create_in_progress_file(request_description)?;
+@@ -166,6 +170,8 @@
+         let file = in_progress_file.finish()?;
+ 
+         Ok(file.map(|f| (f, max_record_batch_size)))
++    
++        }).await
+     }
+ 
+     /// Reads a spill file as a stream. The file must be created by the current `SpillManager`.
+@@ -175,12 +181,15 @@
+         &self,
+         spill_file_path: RefCountedTempFile,
+     ) -> Result<SendableRecordBatchStream> {
++        granular_trace::measure("spill.reader_setup", || {
+         let stream = Box::pin(cooperative(SpillReaderStream::new(
+             Arc::clone(&self.schema),
+             spill_file_path,
+         )));
+ 
+         Ok(spawn_buffered(stream, self.batch_read_buffer_capacity))
++    
++        })
+     }
+ }
+ 
+--- a/datafusion-physical-plan-50.3.0/src/stream.rs
++++ b/datafusion-physical-plan-50.3.0/src/stream.rs
+@@ -326,7 +326,7 @@
+         let output = self.tx();
+ 
+         self.inner.spawn(async move {
+-            let mut stream = match input.execute(partition, context) {
++            let mut stream = match input.execute_traced(partition, context) {
+                 Err(e) => {
+                     // If send fails, the plan being torn down, there
+                     // is no place to send the error and no reason to continue.
+--- a/datafusion-physical-plan-50.3.0/src/topk/mod.rs
++++ b/datafusion-physical-plan-50.3.0/src/topk/mod.rs
+@@ -225,10 +225,13 @@
+     /// Insert `batch`, remembering if any of its values are among
+     /// the top k seen so far.
+     pub fn insert_batch(&mut self, batch: RecordBatch) -> Result<()> {
++        let _batch_scope = granular_trace::span("sort.topk.insert_batch");
++        granular_trace::counter("sort.topk.input_rows_bytes",batch.num_rows() as u64,batch.get_array_memory_size() as u64);
+         // Updates on drop
+         let baseline = self.metrics.baseline.clone();
+         let _timer = baseline.elapsed_compute().timer();
+ 
++        let key_scope = granular_trace::span("sort.topk.evaluate_keys");
+         let mut sort_keys: Vec<ArrayRef> = self
+             .expr
+             .iter()
+@@ -238,7 +241,9 @@
+             })
+             .collect::<Result<Vec<_>>>()?;
+ 
++        drop(key_scope);
+         let mut selected_rows = None;
++        let filter_scope = granular_trace::span("sort.topk.dynamic_filter");
+ 
+         // If a filter is provided, update it with the new rows
+         let filter = self.filter.read().expr.current()?;
+@@ -247,6 +252,7 @@
+         let array = filtered.into_array(num_rows)?;
+         let mut filter = array.as_boolean().clone();
+         let true_count = filter.true_count();
++        granular_trace::counter("sort.topk.filter_selected_rows",true_count as u64,num_rows as u64);
+         if true_count == 0 {
+             // nothing to filter, so no need to update
+             return Ok(());
+@@ -273,13 +279,15 @@
+                 .map(|key| filter_predicate.filter(key).map_err(|x| x.into()))
+                 .collect::<Result<Vec<_>>>()?;
+         }
++        drop(filter_scope);
+         // reuse existing `Rows` to avoid reallocations
+         let rows = &mut self.scratch_rows;
+         rows.clear();
+-        self.row_converter.append(rows, &sort_keys)?;
++        granular_trace::measure("sort.topk.row_key_encoding", || self.row_converter.append(rows, &sort_keys))?;
+ 
+         let mut batch_entry = self.heap.register_batch(batch.clone());
+ 
++        let heap_scope = granular_trace::span("sort.topk.heap_selection");
+         let replacements = match selected_rows {
+             Some(filter) => {
+                 self.find_new_topk_items(filter.values().set_indices(), &mut batch_entry)
+@@ -287,13 +295,15 @@
+             None => self.find_new_topk_items(0..sort_keys[0].len(), &mut batch_entry),
+         };
+ 
++        drop(heap_scope);
++        granular_trace::counter("sort.topk.replacements",replacements as u64,0);
+         if replacements > 0 {
+             self.metrics.row_replacements.add(replacements);
+ 
+             self.heap.insert_batch_entry(batch_entry);
+ 
+             // conserve memory
+-            self.heap.maybe_compact()?;
++            granular_trace::measure("sort.topk.compact", || self.heap.maybe_compact())?;
+ 
+             // update memory reservation
+             self.reservation.try_resize(self.size())?;
+@@ -301,10 +311,11 @@
+             // flag the topK as finished if we know that all
+             // subsequent batches are guaranteed to be greater (by byte order, after row conversion) than the top K,
+             // which means the top K won't change and the computation can be finished early.
+-            self.attempt_early_completion(&batch)?;
++            granular_trace::measure("sort.topk.early_completion_check", || self.attempt_early_completion(&batch))?;
++            granular_trace::counter("sort.topk.finished",self.finished as u64,0);
+ 
+             // update the filter representation of our TopK heap
+-            self.update_filter()?;
++            granular_trace::measure("sort.topk.update_filter", || self.update_filter())?;
+         }
+ 
+         Ok(())
+@@ -577,6 +588,7 @@
+ 
+     /// Returns the top k results broken into `batch_size` [`RecordBatch`]es, consuming the heap
+     pub fn emit(self) -> Result<SendableRecordBatchStream> {
++        let _scope = granular_trace::span("sort.topk.emit");
+         let Self {
+             schema,
+             metrics,
+@@ -595,7 +607,7 @@
+ 
+         // break into record batches as needed
+         let mut batches = vec![];
+-        if let Some(mut batch) = heap.emit()? {
++        if let Some(mut batch) = granular_trace::measure("sort.topk.heap_output", || heap.emit())? {
+             metrics.baseline.output_rows().add(batch.num_rows());
+ 
+             loop {
+--- a/datafusion-physical-plan-50.3.0/src/union.rs
++++ b/datafusion-physical-plan-50.3.0/src/union.rs
+@@ -239,7 +239,7 @@
+         for input in self.inputs.iter() {
+             // Calculate whether partition belongs to the current partition
+             if partition < input.output_partitioning().partition_count() {
+-                let stream = input.execute(partition, context)?;
++                let stream = input.execute_traced(partition, context)?;
+                 debug!("Found a Union partition to execute");
+                 return Ok(Box::pin(ObservedStream::new(
+                     stream,
+@@ -466,7 +466,7 @@
+         let mut input_stream_vec = vec![];
+         for input in self.inputs.iter() {
+             if partition < input.output_partitioning().partition_count() {
+-                input_stream_vec.push(input.execute(partition, Arc::clone(&context))?);
++                input_stream_vec.push(input.execute_traced(partition, Arc::clone(&context))?);
+             } else {
+                 // Do not find a partition to execute
+                 break;
+--- a/datafusion-physical-plan-50.3.0/src/unnest.rs
++++ b/datafusion-physical-plan-50.3.0/src/unnest.rs
+@@ -185,7 +185,7 @@
+         partition: usize,
+         context: Arc<TaskContext>,
+     ) -> Result<SendableRecordBatchStream> {
+-        let input = self.input.execute(partition, context)?;
++        let input = self.input.execute_traced(partition, context)?;
+         let metrics = UnnestMetrics::new(partition, &self.metrics);
+ 
+         Ok(Box::pin(UnnestStream {
+--- a/datafusion-physical-plan-50.3.0/src/windows/bounded_window_agg_exec.rs
++++ b/datafusion-physical-plan-50.3.0/src/windows/bounded_window_agg_exec.rs
+@@ -350,7 +350,7 @@
+         partition: usize,
+         context: Arc<TaskContext>,
+     ) -> Result<SendableRecordBatchStream> {
+-        let input = self.input.execute(partition, context)?;
++        let input = self.input.execute_traced(partition, context)?;
+         let search_mode = self.get_search_algo()?;
+         let stream = Box::pin(BoundedWindowAggStream::new(
+             Arc::clone(&self.schema),
+@@ -1672,7 +1672,7 @@
+         )
+         .map(|e| Arc::new(e) as Arc<dyn ExecutionPlan>)?;
+ 
+-        let batches = collect(physical_plan.execute(0, task_ctx)?).await?;
++        let batches = collect(physical_plan.execute_traced(0, task_ctx)?).await?;
+ 
+         let expected = vec![
+             "BoundedWindowAggExec: wdw=[last: Field { name: \"last\", data_type: Int32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, frame: ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, nth_value(-1): Field { name: \"nth_value(-1)\", data_type: Int32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, frame: ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, nth_value(-2): Field { name: \"nth_value(-2)\", data_type: Int32, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, frame: ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW], mode=[Sorted]",
+--- a/datafusion-physical-plan-50.3.0/src/windows/window_agg_exec.rs
++++ b/datafusion-physical-plan-50.3.0/src/windows/window_agg_exec.rs
+@@ -274,7 +274,7 @@
+         partition: usize,
+         context: Arc<TaskContext>,
+     ) -> Result<SendableRecordBatchStream> {
+-        let input = self.input.execute(partition, context)?;
++        let input = self.input.execute_traced(partition, context)?;
+         let stream = Box::pin(WindowAggStream::new(
+             Arc::clone(&self.schema),
+             self.window_expr.clone(),
+--- a/datafusion-datasource-parquet-50.3.0/Cargo.toml
++++ b/datafusion-datasource-parquet-50.3.0/Cargo.toml
+@@ -174,3 +174,9 @@
+     "cfg(tarpaulin)",
+     "cfg(tarpaulin_include)",
+ ]
++
++[dependencies.granular-trace]
++path = "../../crates/granular-trace"
++
++[dependencies.serde_json]
++version = "1"
+--- a/datafusion-datasource-parquet-50.3.0/src/opener.rs
++++ b/datafusion-datasource-parquet-50.3.0/src/opener.rs
+@@ -113,6 +113,11 @@
+         let extensions = file_meta.extensions.clone();
+         let file_location = file_meta.location().clone();
+         let file_name = file_location.to_string();
++        let granular_file_context = granular_trace::current().map(|context| {
++            let id = granular_trace::boundary_id(&file_name);
++            context.metadata(format!("parquet/file/{id}"), serde_json::json!({"location":file_name,"range":format!("{:?}",file_range),"id":id}));
++            context.with_ids(granular_trace::Ids {file:Some(id),..Default::default()})
++        });
+         let file_metrics =
+             ParquetFileMetrics::new(self.partition_index, &file_name, &self.metrics);
+ 
+@@ -153,7 +158,7 @@
+         let enable_page_index = self.enable_page_index;
+         let encryption_context = self.get_encryption_context();
+ 
+-        Ok(Box::pin(async move {
++        Ok(Box::pin(granular_trace::instrument_optional(granular_file_context, "parquet.file.open", async move {
+             let file_decryption_properties = encryption_context
+                 .get_file_decryption_properties(&file_location)
+                 .await?;
+@@ -304,7 +309,7 @@
+             );
+ 
+             let (schema_mapping, adapted_projections) =
+-                schema_adapter.map_schema(&physical_file_schema)?;
++                granular_trace::measure("parquet.schema.map_schema", || schema_adapter.map_schema(&physical_file_schema))?;
+ 
+             let mask = ProjectionMask::roots(
+                 builder.parquet_schema(),
+@@ -391,6 +396,7 @@
+             }
+ 
+             let row_group_indexes = access_plan.row_group_indexes();
++            for index in &row_group_indexes { granular_trace::counter("parquet.row_group.selected",*index as u64,0); }
+             if let Some(row_selection) =
+                 access_plan.into_overall_row_selection(rg_metadata)?
+             {
+@@ -407,9 +413,9 @@
+                 .with_row_groups(row_group_indexes)
+                 .build()?;
+ 
+-            let stream = stream
++            let stream = granular_trace::contextual_stream("parquet.stream.poll", stream)
+                 .map_err(DataFusionError::from)
+-                .map(move |b| b.and_then(|b| schema_mapping.map_batch(b)));
++                .map(move |b| b.and_then(|b| granular_trace::measure("parquet.schema.map_batch", || schema_mapping.map_batch(b))));
+ 
+             if let Some(file_pruner) = file_pruner {
+                 Ok(EarlyStoppingStream::new(
+@@ -421,7 +427,7 @@
+             } else {
+                 Ok(stream.boxed())
+             }
+-        }))
++        })))
+     }
+ }
+ 
+@@ -464,6 +470,7 @@
+         // Since dynamic filters may have been updated, see if we can stop
+         // reading this stream entirely.
+         if self.file_pruner.should_prune()? {
++            granular_trace::counter("parquet.stream.stop.dynamic_pruning",1,0);
+             self.files_ranges_pruned_statistics.add(1);
+             self.done = true;
+             Ok(None)
+--- a/datafusion-datasource-parquet-50.3.0/src/page_filter.rs
++++ b/datafusion-datasource-parquet-50.3.0/src/page_filter.rs
+@@ -162,6 +162,7 @@
+         file_metrics: &ParquetFileMetrics,
+     ) -> ParquetAccessPlan {
+         // scoped timer updates on drop
++        let _scope = granular_trace::span("parquet.pruning.page_index");
+         let _timer_guard = file_metrics.page_index_eval_time.timer();
+         if self.predicates.is_empty() {
+             return access_plan;
+@@ -217,6 +218,8 @@
+                     }
+                 };
+ 
++                let granular_context=granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{row_group:Some(row_group_index as u64),column:converter.parquet_column_index().map(|index|granular_trace::boundary_id(&parquet_schema.column(index).path().string())),..Default::default()}));
++                let _entered=granular_context.as_ref().map(|c|c.enter());
+                 let selection = prune_pages_in_one_row_group(
+                     row_group_index,
+                     predicate,
+@@ -330,6 +333,13 @@
+         return None;
+     };
+ 
++    for (page_index,selected) in values.iter().enumerate() {
++        // Page-index IDs are native indices, not allocated decoded-page IDs.
++        granular_trace::counter("parquet.pruning.page.decision",page_index as u64,*selected as u64);
++        if let Some(location)=pruning_stats.page_offsets.get(page_index) {
++            granular_trace::counter("parquet.pruning.page.offset_rows",location.offset as u64,location.first_row_index as u64);
++        }
++    }
+     let mut vec = Vec::with_capacity(values.len());
+     assert_eq!(page_row_counts.len(), values.len());
+     let mut sum_row = *page_row_counts.first().unwrap();
+--- a/datafusion-datasource-parquet-50.3.0/src/reader.rs
++++ b/datafusion-datasource-parquet-50.3.0/src/reader.rs
+@@ -106,7 +106,8 @@
+     ) -> BoxFuture<'_, parquet::errors::Result<Bytes>> {
+         let bytes_scanned = range.end - range.start;
+         self.file_metrics.bytes_scanned.add(bytes_scanned as usize);
+-        self.inner.get_bytes(range)
++        granular_trace::counter("parquet.read.range", range.start, range.end);
++        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.bytes", self.inner.get_bytes(range)))
+     }
+ 
+     fn get_byte_ranges(
+@@ -118,14 +119,15 @@
+     {
+         let total: u64 = ranges.iter().map(|r| r.end - r.start).sum();
+         self.file_metrics.bytes_scanned.add(total as usize);
+-        self.inner.get_byte_ranges(ranges)
++        for range in &ranges {granular_trace::counter("parquet.read.range", range.start, range.end);}
++        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.ranges", self.inner.get_byte_ranges(ranges)))
+     }
+ 
+     fn get_metadata<'a>(
+         &'a mut self,
+         options: Option<&'a ArrowReaderOptions>,
+     ) -> BoxFuture<'a, parquet::errors::Result<Arc<ParquetMetaData>>> {
+-        self.inner.get_metadata(options)
++        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.metadata.load", self.inner.get_metadata(options)))
+     }
+ }
+ 
+@@ -233,7 +235,8 @@
+     ) -> BoxFuture<'_, parquet::errors::Result<Bytes>> {
+         let bytes_scanned = range.end - range.start;
+         self.file_metrics.bytes_scanned.add(bytes_scanned as usize);
+-        self.inner.get_bytes(range)
++        granular_trace::counter("parquet.read.range", range.start, range.end);
++        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.bytes", self.inner.get_bytes(range)))
+     }
+ 
+     fn get_byte_ranges(
+@@ -245,7 +248,8 @@
+     {
+         let total: u64 = ranges.iter().map(|r| r.end - r.start).sum();
+         self.file_metrics.bytes_scanned.add(total as usize);
+-        self.inner.get_byte_ranges(ranges)
++        for range in &ranges {granular_trace::counter("parquet.read.range", range.start, range.end);}
++        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.ranges", self.inner.get_byte_ranges(ranges)))
+     }
+ 
+     fn get_metadata<'a>(
+--- a/datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs
++++ b/datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs
+@@ -72,6 +72,7 @@
+     /// # Panics
+     /// if `groups.len() != self.len()`
+     pub fn prune_by_range(&mut self, groups: &[RowGroupMetaData], range: &FileRange) {
++        let _scope = granular_trace::span("parquet.pruning.range");
+         assert_eq!(groups.len(), self.access_plan.len());
+         for (idx, metadata) in groups.iter().enumerate() {
+             if !self.access_plan.should_scan(idx) {
+@@ -87,6 +88,7 @@
+             let offset = col
+                 .dictionary_page_offset()
+                 .unwrap_or_else(|| col.data_page_offset());
++            granular_trace::counter("parquet.pruning.range.decision",idx as u64,range.contains(offset) as u64);
+             if !range.contains(offset) {
+                 self.access_plan.skip(idx);
+             }
+@@ -111,6 +113,7 @@
+         metrics: &ParquetFileMetrics,
+     ) {
+         // scoped timer updates on drop
++        let _scope = granular_trace::span("parquet.pruning.statistics");
+         let _timer_guard = metrics.statistics_eval_time.timer();
+ 
+         assert_eq!(groups.len(), self.access_plan.len());
+@@ -132,6 +135,7 @@
+             Ok(values) => {
+                 // values[i] is false means the predicate could not be true for row group i
+                 for (idx, &value) in row_group_indexes.iter().zip(values.iter()) {
++                    granular_trace::counter("parquet.pruning.statistics.decision",*idx as u64,value as u64);
+                     if !value {
+                         self.access_plan.skip(*idx);
+                         metrics.row_groups_pruned_statistics.add(1);
+@@ -214,6 +218,7 @@
+                 }
+             };
+ 
++            granular_trace::counter("parquet.pruning.bloom.decision",idx as u64,if stats.column_sbbf.is_empty() {2} else {(!prune_group) as u64});
+             if prune_group {
+                 metrics.row_groups_pruned_bloom_filter.add(1);
+                 self.access_plan.skip(idx)
+--- a/datafusion-50.3.0/Cargo.toml
++++ b/datafusion-50.3.0/Cargo.toml
+@@ -532,3 +532,12 @@
+     "cfg(tarpaulin)",
+     "cfg(tarpaulin_include)",
+ ]
++
++[dependencies.granular-trace]
++path = "../../crates/granular-trace"
++
++[dependencies.sha2]
++version = "0.10"
++
++[dependencies.serde_json]
++version = "1"
+--- a/datafusion-50.3.0/src/execution/session_state.rs
++++ b/datafusion-50.3.0/src/execution/session_state.rs
+@@ -363,6 +363,7 @@
+         sql: &str,
+         dialect: &str,
+     ) -> datafusion_common::Result<Statement> {
++        let _granular_parse = granular_trace::span("planning.sql_parse");
+         let dialect = dialect_from_str(dialect).ok_or_else(|| {
+             plan_datafusion_err!(
+                 "Unsupported SQL dialect: {dialect}. Available dialects: \
+--- a/datafusion-50.3.0/src/granular_planning.rs
++++ b/datafusion-50.3.0/src/granular_planning.rs
+@@ -0,0 +1 @@
++pub(crate) fn plan_hash(text: String) -> String { use sha2::{Digest,Sha256}; format!("{:x}",Sha256::digest(text.as_bytes())) }
+--- a/datafusion-50.3.0/src/lib.rs
++++ b/datafusion-50.3.0/src/lib.rs
+@@ -1148,3 +1148,5 @@
+     "../../../docs/source/contributor-guide/api-health.md",
+     contributor_guide_api_health
+ );
++
++mod granular_planning;
+--- a/datafusion-50.3.0/src/physical_planner.rs
++++ b/datafusion-50.3.0/src/physical_planner.rs
+@@ -2064,9 +2064,10 @@
+ 
+         let mut new_plan = Arc::clone(&plan);
+         for optimizer in optimizers {
++            if granular_trace::current().is_some(){granular_trace::event("planning.physical_rule.before", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())}));}
+             let before_schema = new_plan.schema();
+-            new_plan = optimizer
+-                .optimize(new_plan, session_state.config_options())
++            new_plan = granular_trace::measure("planning.physical_optimizer.rule", || optimizer
++                .optimize(new_plan, session_state.config_options()))
+                 .map_err(|e| {
+                     DataFusionError::Context(optimizer.name().to_string(), Box::new(e))
+                 })?;
+@@ -2080,6 +2081,7 @@
+                 optimizer.name(),
+                 displayable(new_plan.as_ref()).indent(false)
+             );
++            if granular_trace::current().is_some(){granular_trace::event("planning.physical_rule.after", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())}));}
+             observer(new_plan.as_ref(), optimizer.as_ref())
+         }
+ 
+--- a/datafusion-optimizer-50.3.0/Cargo.toml
++++ b/datafusion-optimizer-50.3.0/Cargo.toml
+@@ -144,3 +144,12 @@
+     "cfg(tarpaulin)",
+     "cfg(tarpaulin_include)",
+ ]
++
++[dependencies.granular-trace]
++path = "../../crates/granular-trace"
++
++[dependencies.sha2]
++version = "0.10"
++
++[dependencies.serde_json]
++version = "1"
+--- a/datafusion-optimizer-50.3.0/src/analyzer/mod.rs
++++ b/datafusion-optimizer-50.3.0/src/analyzer/mod.rs
+@@ -148,10 +148,12 @@
+         let rules = expr_to_function.iter().chain(self.rules.iter());
+ 
+         // TODO add common rule executor for Analyzer and Optimizer
+-        for rule in rules {
+-            new_plan = rule
+-                .analyze(new_plan, config)
++        for (rule_index, rule) in rules.enumerate() {
++            if granular_trace::current().is_some(){granular_trace::event("planning.analyzer_rule.before",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())}));}
++            new_plan = granular_trace::measure("planning.analyzer.rule",||rule
++                .analyze(new_plan, config))
+                 .map_err(|e| e.context(rule.name()))?;
++            if granular_trace::current().is_some(){granular_trace::event("planning.analyzer_rule.after",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())}));}
+             log_plan(rule.name(), &new_plan);
+             observer(&new_plan, rule.as_ref());
+         }
+--- a/datafusion-optimizer-50.3.0/src/granular_planning.rs
++++ b/datafusion-optimizer-50.3.0/src/granular_planning.rs
+@@ -0,0 +1 @@
++pub(crate) fn plan_hash(text: String) -> String { use sha2::{Digest,Sha256}; format!("{:x}",Sha256::digest(text.as_bytes())) }
+--- a/datafusion-optimizer-50.3.0/src/lib.rs
++++ b/datafusion-optimizer-50.3.0/src/lib.rs
+@@ -81,3 +81,5 @@
+     // Enable RUST_LOG logging configuration for test
+     let _ = env_logger::try_init();
+ }
++
++mod granular_planning;
+--- a/datafusion-optimizer-50.3.0/src/optimizer.rs
++++ b/datafusion-optimizer-50.3.0/src/optimizer.rs
+@@ -335,6 +335,8 @@
+             log_plan(&format!("Optimizer input (pass {i})"), &new_plan);
+ 
+             for rule in &self.rules {
++                if granular_trace::current().is_some() { granular_trace::event("planning.logical_rule.before", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())})); }
++                let mut granular_rule = granular_trace::span("planning.logical_optimizer.rule");
+                 // If skipping failed rules, copy plan before attempting to rewrite
+                 // as rewriting is destructive
+                 let prev_plan = options
+@@ -367,6 +369,9 @@
+                     Ok(tnr)
+                 });
+ 
++                if result.is_err() { if let Some(timing)=granular_rule.as_mut(){timing.error();} }
++                drop(granular_rule);
++                if let Ok(transformed)=&result { if granular_trace::current().is_some() { granular_trace::event("planning.logical_rule.after", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(transformed.data.display_indent_schema().to_string())})); } }
+                 // Handle results
+                 match (result, prev_plan) {
+                     // OptimizerRule was successful

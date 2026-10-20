@@ -1,0 +1,512 @@
+{
+  "schema_version": 3,
+  "generated_at": "2026-10-18T21:02:10.058316+00:00",
+  "source_packages": [
+    "datafusion-physical-expr-50.3.0",
+    "tempfile-3.27.0",
+    "parquet-56.2.1",
+    "datafusion-physical-plan-50.3.0",
+    "datafusion-datasource-parquet-50.3.0",
+    "datafusion-50.3.0",
+    "datafusion-optimizer-50.3.0"
+  ],
+  "changed_files": [
+    {
+      "file": "datafusion-physical-expr-50.3.0/Cargo.toml",
+      "upstream_sha256": "971338069a58d8ecf8438b5fe4365d658b8a7058e5f486ad509169a3dd09055e",
+      "instrumented_sha256": "591329cd1217f165d3afe84641bdf9858de6412f9a0d64602dec49d06e827812"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/binary.rs",
+      "upstream_sha256": "319607273464e54f2ee9d0907f086cffbd4c6bfb6fbe804ddae270bf278b1cdf",
+      "instrumented_sha256": "2f9152849d8d19778aca1b896bb8de16f41998b6a49646c0f356870fa99eda95"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/case.rs",
+      "upstream_sha256": "4eff8c55b9e28354cf443c41bb7e3cc69bf417288550523d31f108522e1e513b",
+      "instrumented_sha256": "e611c9a043ff2b3051b7e394b8457e32689dd69eb7612a84220ae568eb657cef"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/cast.rs",
+      "upstream_sha256": "4ef9af87609d7f7eb890edb09e21566918749b3f2ada22460e0e392f34caa807",
+      "instrumented_sha256": "1b87ea5332c7aa1cb2332aba0533f6264e00d2bf1b5fc7041f2ed39804f46614"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/column.rs",
+      "upstream_sha256": "1eebe638af09c21e15f35c76f062fc2ece9b2dd601a7f9663df8a3a9abc80fa9",
+      "instrumented_sha256": "e6d9755315ad857a86244836bca57d337f93854128ec0afdccb7a4697c27b469"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/in_list.rs",
+      "upstream_sha256": "cd45e504b81bfe9d6a5643cd4937b5468345ce8f58344dfe4d029c795dfde5e9",
+      "instrumented_sha256": "a64220ca5b870fdbd263c72676916bd94216669dc8b4e83d8612694e3614112a"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/is_not_null.rs",
+      "upstream_sha256": "753eef9f363db888164adee5e15cc99d4f0a58b074ff295ab67a32bc7942cad9",
+      "instrumented_sha256": "51fe33b49bfc4bc69f889ac861866991da18f54ea1e040d2e787141d125a973b"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/is_null.rs",
+      "upstream_sha256": "372232dde09fbcd632b34da7db8ba18fd3f2702277e325a7e800df2b99c612dd",
+      "instrumented_sha256": "b9ed9213aa47e1affb43e22a286fc47144194f51af04712cfa9c158d6f60dbb4"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/like.rs",
+      "upstream_sha256": "fcf1255085faa8b6185839ed18f90019288dbbf7b0f325ed7001b0efe38c616a",
+      "instrumented_sha256": "cdbdec416180f041b5ed2e4bb21e9db2d3833a331c2587bbbc66ba1a4f1b12d5"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/negative.rs",
+      "upstream_sha256": "31965c473cbffbf0e8fd03e00f606f86502436abea6483d8957f9882c8d63422",
+      "instrumented_sha256": "9e83ce12066db4556bd92f885884a9ea5a14f8a720c2d71a1fda2d7d5327caf9"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/not.rs",
+      "upstream_sha256": "f03e8710ed2aebfd2bd3291aceadb6176cd74b0a18ee932608077f60941b3201",
+      "instrumented_sha256": "a84334e798c9d0ffb70dd1ccaf9f1dcb8a8d385492ab7b571e3bf8ec864f6f54"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/try_cast.rs",
+      "upstream_sha256": "6935004f354b0651b67ae0701b78506681b8b65e416137a726243c32c41cf009",
+      "instrumented_sha256": "1a9ac27bb2e9f4f2ce5c1ee9f833c7352d4cb93e6c5903f10034099e4eb5291d"
+    },
+    {
+      "file": "datafusion-physical-expr-50.3.0/src/scalar_function.rs",
+      "upstream_sha256": "1ff1ba3b5f843003fa3452d56906e0ab7dee44ea9d5e2fe4e521cd2fe17e82e2",
+      "instrumented_sha256": "c03873d2c4484a36f1b932bf3f355f1ea8cbf0cd278d78b0f93b2cd8fe33003a"
+    },
+    {
+      "file": "tempfile-3.27.0/Cargo.toml",
+      "upstream_sha256": "4ffd8ce684ce8f34075633101c8e627761387b5e66e5efe95010b0aa1414bf1b",
+      "instrumented_sha256": "962fcc238aaaca95a151e5bf7b6f69e27dbce2177af15621b1d97e5f145d1c1c"
+    },
+    {
+      "file": "tempfile-3.27.0/src/dir/mod.rs",
+      "upstream_sha256": "d144325a6528a9a6e7c78a42e0eec42ee401c3b834ef5851376323725756f219",
+      "instrumented_sha256": "40abdf314ae66c354e8dd1a6bc139bc0d613b5a05cfb61ffc71bd194174a9e9a"
+    },
+    {
+      "file": "tempfile-3.27.0/src/file/mod.rs",
+      "upstream_sha256": "b6752b11a575021eeab87cb8b5b6914aaff86ad8d49a9678a8f4c95b5a21ef81",
+      "instrumented_sha256": "dcb2e17edde17503faf9b93359d11e8209f5e0c499fd4300c68e97fcd54f7e33"
+    },
+    {
+      "file": "parquet-56.2.1/Cargo.toml",
+      "upstream_sha256": "5fa7f850c150db0e160be5e1a59eb7b092aac7180ab068311871b66552e34711",
+      "instrumented_sha256": "7192c2bfe0b7397195bf74a079ae20a3365d2ddce7f877014a1b4aee852df31e"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array.rs",
+      "upstream_sha256": "e8a049890368f54ba2fdfbb60cdb762c2844ea25c62c1a703b8724a708dabe1b",
+      "instrumented_sha256": "cf3b5c7e81e13901be616a9717fb18587f7b2d41cc775113e2d187b0d13bc37c"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs",
+      "upstream_sha256": "ee45bf65cfc66c321913e5ea5b5a790365498d876c05ee482c5630184c0c7a76",
+      "instrumented_sha256": "dc13e2667f4e50a38b5eb8c8427dee04184ca9b52cccfcb63d8dcdb6244926a9"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs",
+      "upstream_sha256": "b85b74f07656a623080db89c1a128e63496d1eca5f7d3f1a03e46057cf396663",
+      "instrumented_sha256": "bcad21c68694adea54f24ae68fa137faf95eb9af5e2f5cfb3a48d1e99af598c5"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "upstream_sha256": "96053ede486ef2d3d437cc83c5f1e7f019d3a972778088f43040af7d3af25820",
+      "instrumented_sha256": "2614188d08baeff507f5d813afe3b102f9d61cb2a6e481f46988f54235adee2e"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/empty_array.rs",
+      "upstream_sha256": "ccb30ef265039e1a750cb9a52d7836eeca55a658310f7f5a06d17dd5641546c8",
+      "instrumented_sha256": "945f21e852c916451413b0e1838be3fc1282716898ad895d5c768e4a71634fe6"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs",
+      "upstream_sha256": "91f5a7701a293c31e0d0838767454f4d005d69ccb89901ccaf7bcc4d35fcc88c",
+      "instrumented_sha256": "d0b85e2eaa070ac30af424fe2d0f3105a3a3b5af9bf3f3e0ef30a564cfa062aa"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs",
+      "upstream_sha256": "d9b64f2dc57d0c14d2a365e340024118c1e82005ba9d101662010b02c9d1d3e8",
+      "instrumented_sha256": "f0932d0429e3a80a80ce25c7fd62eaae39d0922e3e754979900997516a38be21"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/list_array.rs",
+      "upstream_sha256": "319efff8ed9b3f0f53b54fd97e979f63ca6ba89b40a63c3ceba676cf0342c26d",
+      "instrumented_sha256": "871df502a7d56900ea90595eeb2ada2f065d7ba46d224ba9bfdd5b2ec0f0e7ae"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/map_array.rs",
+      "upstream_sha256": "2973fdb7bcdd2c1798773e7cf436c0ffb7d57bbce6aa581e920b9a1360e0c69c",
+      "instrumented_sha256": "11aec1b1dc2aec29e065f2a521e17fb4289c34e44ab55608f78dfc8423adbc09"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/mod.rs",
+      "upstream_sha256": "3c6e1abe2bf17b7acb5cc2a26b136a59078a0caac2df5289fd3ecb9ebe84d734",
+      "instrumented_sha256": "19348c2ca9f4544b324357cb28c3ef6bc59e18914d07956262de9718aad18d47"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/null_array.rs",
+      "upstream_sha256": "8bbfb5cdbcada3b66661053de5f92ee0d9ef41ae6c749b72a9fccdd8216917b5",
+      "instrumented_sha256": "6857eaaa670b2f4a662ea316c2277e231902caa1ef068826d272535e4e49108d"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/primitive_array.rs",
+      "upstream_sha256": "00211c84f167175b851cc9b2946b54f7e3335942e47e57ade66a34d57efea8c5",
+      "instrumented_sha256": "98d349660ea6e6e609aedfc3d0b7696441d30afaf3075499b0b766609ce57863"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/struct_array.rs",
+      "upstream_sha256": "5a73f9b7ddc8d4e98d312ff63d2f17f430cfb3da7cd3e7c9909c072f615773a4",
+      "instrumented_sha256": "303b8a3fcd2d11b0c9c7b31c887e6208609373c241f28737c012e0af3a59ff8a"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/test_util.rs",
+      "upstream_sha256": "6ce2f0e7b899115f1b6f1e7f9469b41b3d2c09e6ad8b8e2996633ff4a99cb4ee",
+      "instrumented_sha256": "e9597f72720d0aa14ff876662b27db1b9e338f7742f7a4c8036527c14405089a"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/mod.rs",
+      "upstream_sha256": "febcfad65c4bce865af63a30850e23abaeddfed6a76831df850b12accebb7309",
+      "instrumented_sha256": "fc02867d2bc2444bf3bb8ec824d46399d42e8947d84d5c5a540f379c1c4ceaa1"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs",
+      "upstream_sha256": "5f467c2d41b44a21b19e0068583605a26472b9eff9bad2d20c90e10a51664a0f",
+      "instrumented_sha256": "6074db8421c473940da435a5e9be488813d85cf5b64c63660cb1b0bd932da3b7"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "upstream_sha256": "d56e1be9095e0569b9346f3686136074a26df8b0453b7e2f5c64e363c341a87f",
+      "instrumented_sha256": "73e2a567d3f33e59e70ada9489b847fcd5085276abe19d65e6a56d96d7ae5aba"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/record_reader/mod.rs",
+      "upstream_sha256": "79d1a9a741532d0e056c5e279b123d8620372cf4e4a55d18ceb451dbd77bb814",
+      "instrumented_sha256": "a56097c8ed35dfe8eaa1261ed4fc74b82d0f494084708240c1cfd9b12c6f3566"
+    },
+    {
+      "file": "parquet-56.2.1/src/column/page.rs",
+      "upstream_sha256": "0c5ef002d8acb5c526490891b569cd9d3066ad273a4a528ec27bfdfba422f526",
+      "instrumented_sha256": "dd32bfd4368e56d748e566a7ed7b2d3446052fcbbd39b33d414fd4b4da92cc62"
+    },
+    {
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "upstream_sha256": "fe58781d7318402b9e922f329ce00e589c457ce5eb9abf23933d71831dde4d13",
+      "instrumented_sha256": "f26129cbf3bf3f4f753977e49a6807f8363287265a1eefb0ee83be3d14b329fb"
+    },
+    {
+      "file": "parquet-56.2.1/src/column/writer/mod.rs",
+      "upstream_sha256": "1031e3e5506186b649bcce65d906ce42df72583cd696bff461c4a1b6132287ff",
+      "instrumented_sha256": "dcfd3ca64ae0b41db5686191917f18410e5b5a989abaf37ffb133e5fc340762d"
+    },
+    {
+      "file": "parquet-56.2.1/src/file/metadata/reader.rs",
+      "upstream_sha256": "f96b87b339921963fecd1ff53e21481c10d593b7d596f89badd7a170ffa2a66d",
+      "instrumented_sha256": "d40c5b6bac79b291e8443cab6cbad3b0423b11237e9e2f7c3671e87b0dcf2159"
+    },
+    {
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "upstream_sha256": "ca38fccf7aef9cc1bf759ab91e2bda89dcb77dcaeb2abf065c2820656ea28e68",
+      "instrumented_sha256": "5cf4b1ab64abaadf1b6b8e81a4267bb17f9b8dc2f0c9ef356e93bef4bf424971"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/Cargo.toml",
+      "upstream_sha256": "59acf9b05371310207b25bcd9c77eae842bb324643a974ad8564746a6d12c784",
+      "instrumented_sha256": "b26689673e5cf3a48b4945cbcda9506b241265221f8a2417ce38fbd09474f6e0"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/mod.rs",
+      "upstream_sha256": "717ce9eae36eda0c9e5a9d5e27bee8087b02e275c9e6e2f639ca7b72a6c172ac",
+      "instrumented_sha256": "d1ec7322e47710ab7ccf48444ae4c5c83074cfd0f9afa07ab0df847acc9e141b"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "upstream_sha256": "ed4b99438bc2951348aa55ec0cc57301763b81a91a024fc5ef0495be2d0871db",
+      "instrumented_sha256": "87ab6b450b8a49b40c99e53611f10cdca069fa483438c9493fa2c3a26ee5a1da"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "upstream_sha256": "b9bbc206400e2b06cc4ced79c12d9c26e01b8fb71f000a4b9939073146c89ed6",
+      "instrumented_sha256": "16448f0f35524a6cc935f2326a684af61a2f989a6c2e1dba9b4f7ba608053361"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/topk_stream.rs",
+      "upstream_sha256": "a2b1315df3923d02dc4d6814606bbbceba23aa47ed716d78dcffc5b0e60c877e",
+      "instrumented_sha256": "5c6bf5b6043a6140c4c285ea4a1d547e86cb3fb95f8e81a8a3806c550d8eefc9"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/async_func.rs",
+      "upstream_sha256": "225797f8d82e7e24613d362ca9b262298bfa2c35cdd454d307a4b6bf6140bbce",
+      "instrumented_sha256": "df3196b89eedb656b529007ae2dc7791ed11172cf2462349de4064607cc14c0b"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/coalesce/mod.rs",
+      "upstream_sha256": "0b3d97f9f4ec8af78769f196933c97fe827c32216536b8f6cea80995e0ab4bec",
+      "instrumented_sha256": "f632a6dcc7d17c36217f540c22a565a42a7c1f49278b18838a2d5b096560b621"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/coalesce_batches.rs",
+      "upstream_sha256": "8018b1e858e2b1a1bb44d6707b298423181927412e9da928817b10d84553a4d5",
+      "instrumented_sha256": "2692f2f8277f4ff985e50e4f340d1da4b14f27b29545bddae183ee4653f7f8f3"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/coalesce_partitions.rs",
+      "upstream_sha256": "826c87b7f8d89cc44f6baaf83c083bf177b524987382443a52edfb0e78a95639",
+      "instrumented_sha256": "2bd79f6752c4ebda96aecc9a9d029e61772abe8aedc199948813d7507ad8d3eb"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/coop.rs",
+      "upstream_sha256": "13c2c52d906e6be80d2db5814e34cc9d340a7021d021ed27155b584cf2e43636",
+      "instrumented_sha256": "31d03a5d01b3e535fc425184f2a236890b3b25f0457f1b44bef170aa9783eb0a"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/empty.rs",
+      "upstream_sha256": "4cd57c8544b03b390039e3365681fad0dce29e3d53ebcdcf79693e38d168b948",
+      "instrumented_sha256": "3acd446b177a79b9b10156d0181aae8e29efe19fda73f0017ab66818bb538e49"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/execution_plan.rs",
+      "upstream_sha256": "b81590a69cae50adfb772f90293034902e10838e4eeb7f61bd3c574fa23da902",
+      "instrumented_sha256": "8a2650f260f39efba73b40e4ededc1458b6202b4a4330ca313a171d839345964"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/filter.rs",
+      "upstream_sha256": "11a049b24271f3b2980e4ed99791036ea4b206e2b083212e19fc866e7ec0ff04",
+      "instrumented_sha256": "dffd171cd3b3084b090618109ff53970f0d2effad0559f61bc7a9c066ed547ee"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
+      "upstream_sha256": null,
+      "instrumented_sha256": "0bfb79a7242f73abefdefe56400eb26beb90f797a119cc5b7a972ad2b4b6a6de"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/cross_join.rs",
+      "upstream_sha256": "352add5ea0c35bc667793ffb93cbfc963c1b06b30d52145e9cba71f17e29fb32",
+      "instrumented_sha256": "5eb0a2fe7553ab173a4c419e7d220f980a843e8273bd185ac5534e0fc4552e1f"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "upstream_sha256": "c318e1d690e62e6794396a59778d0034c89ece601af2270b8933087317bd88fd",
+      "instrumented_sha256": "c363b61db759f6958dca2acd155435ccbaf86c70041282206aff3f39e70beb8a"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "upstream_sha256": "ef4aa42deb0feb894da1300e4ba0fa71733c212560ad117c9f19a15d1e714952",
+      "instrumented_sha256": "1c017746fcdd43d143222bb157dc36a176ed7206b549882adaa52fe832a38e6b"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/nested_loop_join.rs",
+      "upstream_sha256": "f981ada0da9b7bc94fb5f0441752fbc57180add750ed756a537ad046abfcadfa",
+      "instrumented_sha256": "6455449023cbacd6b0e82ce4dfc35548e06d3f37fb5fe4755bc37a6a46acf0d1"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/sort_merge_join/exec.rs",
+      "upstream_sha256": "52551095e8da5114f9a163d3d7f1453c0054104993e22050dba08f5b0019bd45",
+      "instrumented_sha256": "b98766619a6ea522083c592169a23af9b63895e272738e1d3148f6a79a8ebe85"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/symmetric_hash_join.rs",
+      "upstream_sha256": "c2ab11a1f6a3a4ead25943b03fa2e986d395ffe521df2e6d6a13f4e0145d249f",
+      "instrumented_sha256": "d2d0f107e6bd7b203cd3b5853d1ae36ed457d58d4dd22fea01eb2e267306ec0c"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/test_utils.rs",
+      "upstream_sha256": "df3b13de8bd75cd26e1cdf426fc023294a7246c1b9af1f04db37f6b3a6148077",
+      "instrumented_sha256": "0e65488fd3544011e80a77b36c08043c66e98e0af56d7c29362e0e5bbc0adfcf"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "upstream_sha256": "00b555857d45739f798d5cc54094f2a1520fdbdd8b6b96c0122b6f11ab743592",
+      "instrumented_sha256": "1b3a020d8c07fdf3c1f7039448345d2dc248fb2f9fe5bb4a47d7c0bb0fa09aa5"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/lib.rs",
+      "upstream_sha256": "21ad788f4668ab63b2e2793e1b87eb4352b0435ba86a84cac205bd570123daaa",
+      "instrumented_sha256": "da3e0f4c61a8ef0f89f75edd2141ca9b50fb7f23e8f5e7a16f5ff86d2f70cc66"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/limit.rs",
+      "upstream_sha256": "2d6ff12837c773735eedec66a71aea34be1b1ad1caef95699c6e8e746df5d0a3",
+      "instrumented_sha256": "19825d41b46fc0a057bbf229dbc784d239b4a32e2e90d513564f9c58be7ade5b"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/memory.rs",
+      "upstream_sha256": "c1bf4dc5b39da8b124a80996471cdb6e39a72cd529952e6b469322a4823b4dc6",
+      "instrumented_sha256": "290163aa1730fe5996cab657ca6a1cc05ed9e13316d16aeeb69111d10608d499"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/placeholder_row.rs",
+      "upstream_sha256": "458a98d1bd996587a1755587c0bf30edf94492051ab2955bb305ea7384d70064",
+      "instrumented_sha256": "26b9302ec01fd83467ede20de1007d8553d7fcc2e3e09d62e5e0e15ba5ea40bb"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/projection.rs",
+      "upstream_sha256": "ed1455b2826d4535504972fc56273ca36a8b650237fe81acf380a363cf15fced",
+      "instrumented_sha256": "0b9c603203cdf88fd6e100fd4d8d048cdc9a27d3764e0fe6ed31ce470cfa9bf8"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/recursive_query.rs",
+      "upstream_sha256": "955a74a03b63bf961d891f883e9fbb5d1084984c62f24ca0693b6603d7229d9c",
+      "instrumented_sha256": "db4387ef149b7682c8ed78ec53bc9390d9728ca776bd5a8247ce17acfe6a8bfd"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "upstream_sha256": "3693b1490841bccc53295cce68a07f8cd7606971223cf097959fb6a0db95c7fe",
+      "instrumented_sha256": "33c663943faabe102a9acc83d259213a0b3119f2df4443d77099422cdb56573b"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/merge.rs",
+      "upstream_sha256": "b0fc14f7911ba65ba7049f5cdf07a8aae94b6db4bcf56be77b586dd0f0a95b14",
+      "instrumented_sha256": "66e582c95c618b5a9afd350e2f3f67fb5a57f1209b7f8748d70ba5429e3135b4"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/multi_level_merge.rs",
+      "upstream_sha256": "c0a2994c511b5418ae9507ab94a1f2bad2144cadac0ce5c79b28ae8d8d97943a",
+      "instrumented_sha256": "94c4667ba637a5d3a5649e93bd362513a9351b9aeb938c0bbca448e184048880"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/partial_sort.rs",
+      "upstream_sha256": "f283f041ddd419deafd41c35661689fd29f74fa131b95888210836e7f32e9bd7",
+      "instrumented_sha256": "4ea6bc8c55b7ed13fde1208b2a12b0987ddc544a4dafbec065ddaf1430a6043a"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "upstream_sha256": "4f5b23220727ce7b7e1284520549d9761ea24d76e240c123b575859d9c03533c",
+      "instrumented_sha256": "5af33bcd0106776079c9e5381320a06edb172ed9a971df036efe6199a97b7d12"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort_preserving_merge.rs",
+      "upstream_sha256": "ae14f61b41d55f1c487b8fb2849cdb7418003df2ec6190f4feec5ef90fd6deff",
+      "instrumented_sha256": "5322156ce7ae8a19a2e7759cf9e75cb50661f1e995e8bebd471a218ef38a446b"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/stream.rs",
+      "upstream_sha256": "ca8f042c4ef41b96c3c25d1e01d56e8ae7fd527aea97fda85413d7bc2e2042f4",
+      "instrumented_sha256": "f9f58df02520a24c4128e9ae7c53eab69a47bde80d60b6e90396e6cadbb3bc50"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/spill/in_progress_spill_file.rs",
+      "upstream_sha256": "3996f3220242f0e5ad650b692850af4a9a73f0cf9436e5e16e842d37a55e7e72",
+      "instrumented_sha256": "ef9d3cf30521d5f24d6b54d6fb4a96e449df2c0c25389ad10e7cf8734546f936"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "upstream_sha256": "7d863585bf0d65a400c18ab1e5abc17a1b1e4261123efb262a18393eb3d6b851",
+      "instrumented_sha256": "26e5ec553a6ca35e8ec534d74437763ffcf47b9b95ffede0805781a643d7bd98"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "upstream_sha256": "4f9e12fd3ebe37da4afcd7e69901445c52d5db85ca5f4b506599906b1777da84",
+      "instrumented_sha256": "822544b2f4fedada744e5c1ef884747bd53fe4c8f52e5d42b4a2382297d1bb19"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/stream.rs",
+      "upstream_sha256": "af2aff318e6d02faed1d668a85261b0a9d62f1c9d7415d13b5bb5e007cf28bc1",
+      "instrumented_sha256": "61d4b378bd575ea4b0b9326e6d3025e9611ad676ee85de7bfc8dae03cb86dff0"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "upstream_sha256": "ffff697eaa532e2438b2f07bdf975656356def0e2d83e3336db32ec53f3cfc61",
+      "instrumented_sha256": "b4d07ac4af16c4112b9e6d085a30a0c5cee981d5bb4fe8f75f71fecd98a317f1"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/union.rs",
+      "upstream_sha256": "f6a474a35cb5f674221e1a387cbb1965332dbaf06ed5d83d344c81e27ac77bf2",
+      "instrumented_sha256": "7ce97ce83bea0430410bf50f2d0d8dae66b4020b089166a89d443f8a57e72c80"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/unnest.rs",
+      "upstream_sha256": "68ce9f95276bd1cc49ee2c35ae5114b3c101f0e104e9008fbdc0dcb965abcc7f",
+      "instrumented_sha256": "fb2ec36ce47fba252bcbe53eb34e33351b0fff9101a0007fea62903672035842"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/windows/bounded_window_agg_exec.rs",
+      "upstream_sha256": "4d5286a1e5798fbbeeaa71b77d13a809e417ca24cad1ec8d34caad22c758d611",
+      "instrumented_sha256": "5a2cb8955c9f9a2a0274dac782c58c6848a3daa43b9ebecebc7c9a5845a825a2"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/windows/window_agg_exec.rs",
+      "upstream_sha256": "a4924f7abac41e25bb43bedda241ee4dbf935358b74f3bb4da73fc24f367603a",
+      "instrumented_sha256": "90798be07cfd14c8d4d8e1f4f9446311037246483310095fb9ac38d25b52e8aa"
+    },
+    {
+      "file": "datafusion-datasource-parquet-50.3.0/Cargo.toml",
+      "upstream_sha256": "462afdcdbc10312e19aca1de74af63c46253a4b9e4343a2995ad23fa71f7d0f9",
+      "instrumented_sha256": "6819ee60a3a9ea66bc54fdb3cbd321588b0a245a3f9c6425a68a0a0cd031d5cb"
+    },
+    {
+      "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "upstream_sha256": "d9bb0d6ec698ba56dc05282b295e4ca84abd0cc3e7cdfdce0a88f6c889d0d6f6",
+      "instrumented_sha256": "fdc5d2e2655a80a60b80040e0cfbfe05b93dc8173c0492c900a790a40d35972f"
+    },
+    {
+      "file": "datafusion-datasource-parquet-50.3.0/src/page_filter.rs",
+      "upstream_sha256": "55e7937893457a944adb803dcded308dafca4ee1d56f3332c3c34c659c36f0f3",
+      "instrumented_sha256": "43fb85a4c2189d2b8a3b0d5a66fd55212630ca603ed2047d7ef245218092bd4f"
+    },
+    {
+      "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
+      "upstream_sha256": "cf7971952c5aa1dc857bf84e59288830adfd431429ca2ba849a882584592533b",
+      "instrumented_sha256": "7b6d0b8b3145be655e99ff7c8b3a609d00f46e13eff2d6d42195658b4216d2d7"
+    },
+    {
+      "file": "datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
+      "upstream_sha256": "f9440716915d484582b2a3a07de568002fee7eb88727b18ce6891b199da04da2",
+      "instrumented_sha256": "5aee3d63970bd196f6b2e2261b5b0a200d5923c2826d376dc7e4c5b16f33eeb3"
+    },
+    {
+      "file": "datafusion-50.3.0/Cargo.toml",
+      "upstream_sha256": "afb9e5db53c9a7ae336e5f4132f6c77829264c1967bb22735af0abf1d300836d",
+      "instrumented_sha256": "038078862240a99d0af42ec8198ac01ff920b9fac9e6b50ae4e4d0c2d61df8b0"
+    },
+    {
+      "file": "datafusion-50.3.0/src/execution/session_state.rs",
+      "upstream_sha256": "c8fff7eba04e209e0044f863dc61b0d7f5da5917448e4e025272e82545adcdba",
+      "instrumented_sha256": "836f0976168c21d410e021b26e3b5f1cdd56097a68c46c4a0afcdcc73b65d90a"
+    },
+    {
+      "file": "datafusion-50.3.0/src/granular_planning.rs",
+      "upstream_sha256": null,
+      "instrumented_sha256": "826b2a0c39abcbc48c087bce47b800c62e3f2da372fb1d696ac58eff089221a0"
+    },
+    {
+      "file": "datafusion-50.3.0/src/lib.rs",
+      "upstream_sha256": "f030001d6bfe7cc028731d5747191ad39bd2c98094f8c586f3f9829675e4e6e6",
+      "instrumented_sha256": "ea1234abb4ee7643bb6b8a7491d5a1518bafbb5df79f621d8dd3262f0c6e0099"
+    },
+    {
+      "file": "datafusion-50.3.0/src/physical_planner.rs",
+      "upstream_sha256": "1d9690be847fa8b1747b2658d8517719ad8bb121857e9370e5872884c80506ef",
+      "instrumented_sha256": "ddb9a0d0f4303763240f234d26dfbbe1495ce1363a1a7038e5e44344f83626c1"
+    },
+    {
+      "file": "datafusion-optimizer-50.3.0/Cargo.toml",
+      "upstream_sha256": "5db479a53d3678ec755a6e8c932216f5a3baf51e7f4604a0a2fbfb87c61c6223",
+      "instrumented_sha256": "083d93f2ca147d6677fe4b3f688b449c49f5b6b986b893115edac0e3faa61d6e"
+    },
+    {
+      "file": "datafusion-optimizer-50.3.0/src/analyzer/mod.rs",
+      "upstream_sha256": "7baffff0dccd44156d689ef0f0f8c05038a95128a2b3816b9bb770a287780c30",
+      "instrumented_sha256": "923ee663bf9cea4f059fc6f5c7605b989f966bfd8f29500d58a12a921c22451a"
+    },
+    {
+      "file": "datafusion-optimizer-50.3.0/src/granular_planning.rs",
+      "upstream_sha256": null,
+      "instrumented_sha256": "826b2a0c39abcbc48c087bce47b800c62e3f2da372fb1d696ac58eff089221a0"
+    },
+    {
+      "file": "datafusion-optimizer-50.3.0/src/lib.rs",
+      "upstream_sha256": "c666fc3b6c87906a419b7657d0b002914e08c4d8a1b2c033929cc003edaa3072",
+      "instrumented_sha256": "9993193a6c05b025b75da672ca6177665c159c9701e77de0e0070d16575a7a91"
+    },
+    {
+      "file": "datafusion-optimizer-50.3.0/src/optimizer.rs",
+      "upstream_sha256": "3e757029c2f8bef64e48c9cad2d1ca710ddf50ba7e2603cc423d9b36504a5b1e",
+      "instrumented_sha256": "3e6e6865263064a204c53802665515a024741fd4bc85d81e89f4163f7f885bf8"
+    }
+  ],
+  "patch_sha256": "2fc759f7348d3398669331798d388b0046ef937a4da25f16f6a479d68a61609f",
+  "qualification": "Actual source qualification is receipt-bound; inventory alone does not admit any runtime boundary"
+}

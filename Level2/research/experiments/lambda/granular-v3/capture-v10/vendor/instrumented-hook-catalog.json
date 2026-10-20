@@ -1,0 +1,2293 @@
+{
+  "schema_version": 3,
+  "admission": "REQUIRES_CURRENT_SOURCE_BOUND_SCENARIO_RECEIPTS",
+  "hooks": [
+    {
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "function": "read_row_group",
+      "boundary": "parquet.row_group.read_setup",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "function": "fetch",
+      "boundary": "parquet.column_ranges.fetch",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/mod.rs",
+      "function": "next_inner",
+      "boundary": "parquet.batch.decode_to_arrow",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "function": "decode_page",
+      "boundary": "parquet.page.decode_setup",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "function": "get_next_page",
+      "boundary": "parquet.page.next",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "function": "read_page_header_len",
+      "boundary": "parquet.page.header_parse",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "function": "read_page_header_len_from_bytes",
+      "boundary": "parquet.page.header_parse_memory",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "function": "read_records",
+      "boundary": "parquet.column.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "function": "skip_records",
+      "boundary": "parquet.column.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "boundary": "parquet.codec.decompress",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "boundary": "parquet.level.repetition",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "boundary": "parquet.level.definition",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "boundary": "parquet.values.decode",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "boundary": "parquet.predicate.decode_evaluate",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/mod.rs",
+      "boundary": "parquet.arrow.consume_batch",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.byte_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.byte_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.byte_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.byte_array_dictionary.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.byte_array_dictionary.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.byte_array_dictionary.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.byte_view_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.byte_view_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.byte_view_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.cached_array_reader.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.cached_array_reader.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.cached_array_reader.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.cached_array_reader.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.cached_array_reader.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.cached_array_reader.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/empty_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.empty_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/empty_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.empty_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/empty_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.empty_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.fixed_len_byte_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.fixed_len_byte_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.fixed_len_byte_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.fixed_size_list_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.fixed_size_list_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.fixed_size_list_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/list_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.list_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/list_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.list_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/list_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.list_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/map_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.map_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/map_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.map_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/map_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.map_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/mod.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.mod.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/mod.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.mod.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/null_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.null_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/null_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.null_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/null_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.null_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/primitive_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.primitive_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/primitive_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.primitive_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/primitive_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.primitive_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/struct_array.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.struct_array.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/struct_array.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.struct_array.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/struct_array.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.struct_array.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/test_util.rs",
+      "function": "consume_batch",
+      "boundary": "parquet.array.test_util.consume_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/test_util.rs",
+      "function": "read_records",
+      "boundary": "parquet.array.test_util.read_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "parquet-56.2.1/src/arrow/array_reader/test_util.rs",
+      "function": "skip_records",
+      "boundary": "parquet.array.test_util.skip_records",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "function": "collect_left_input",
+      "boundary": "join.build.collect_and_construct",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "function": "process_probe_batch",
+      "boundary": "join.probe.process_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "function": "process_unmatched_build_batch",
+      "boundary": "join.output.unmatched_build",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "function": "group_aggregate_batch",
+      "boundary": "aggregate.group_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "function": "emit",
+      "boundary": "aggregate.emit",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "function": "spill",
+      "boundary": "aggregate.spill",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "function": "spill_previous_if_necessary",
+      "boundary": "aggregate.spill_decision",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "function": "insert_batch",
+      "boundary": "sort.insert_batch",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "function": "sort",
+      "boundary": "sort.finish_and_merge",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "function": "consume_and_spill_append",
+      "boundary": "sort.spill_append",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "function": "spill_finish",
+      "boundary": "sort.spill_finish",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "function": "sort_and_spill_in_mem_batches",
+      "boundary": "sort.sort_and_spill",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "function": "in_mem_sort_stream",
+      "boundary": "sort.in_memory",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "function": "sort_batch",
+      "boundary": "sort.batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "function": "spill_record_batch_and_finish",
+      "boundary": "spill.encode_write_finish",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "function": "spill_record_batch_stream_and_return_max_batch_memory",
+      "boundary": "spill.stream_write",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "function": "read_spill_as_stream",
+      "boundary": "spill.reader_setup",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "function": "pull_from_input",
+      "boundary": "exchange.input_task",
+      "kind": "async_elapsed",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "boundary": "join.build.concat",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "boundary": "aggregate.group_expressions",
+      "instances": 2,
+      "kind": "nested_call"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "boundary": "aggregate.argument_expressions",
+      "instances": 2,
+      "kind": "nested_call"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "boundary": "aggregate.filter_expressions",
+      "instances": 2,
+      "kind": "nested_call"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "function": "update_hash",
+      "boundary": "join.build.hash_and_insert",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "function": "apply_join_filter_to_indices",
+      "boundary": "join.filter.evaluate",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "function": "build_batch_from_indices",
+      "boundary": "join.output.materialize",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "function": "adjust_indices_by_join_type",
+      "boundary": "join.indices.align",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "function": "lookup_join_hashmap",
+      "boundary": "join.probe.lookup",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "function": "compute_bounds",
+      "boundary": "join.dynamic_filter.bounds",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/spill/in_progress_spill_file.rs",
+      "function": "append_batch",
+      "boundary": "spill.file.append_batch",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/spill/in_progress_spill_file.rs",
+      "function": "finish",
+      "boundary": "spill.file.finish",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "function": "write",
+      "boundary": "spill.ipc.encode_write",
+      "kind": "sync_inclusive",
+      "instances": 1
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "boundary": "exchange.input.next",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "boundary": "exchange.channel.send",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "boundary": "exchange.output.batch",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "boundary": "aggregate.group.intern",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "boundary": "aggregate.accumulator.update",
+      "instances": 1,
+      "kind": "nested_call"
+    },
+    {
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "boundary": "aggregate.accumulator.merge",
+      "instances": 1,
+      "kind": "nested_call"
+    }
+  ],
+  "source_locations": [
+    {
+      "boundary": "expression.binary.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/binary.rs",
+      "line": 360
+    },
+    {
+      "boundary": "expression.binary.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/binary.rs",
+      "line": 361
+    },
+    {
+      "boundary": "expression.binary.operator_rust_discriminant",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/binary.rs",
+      "line": 365
+    },
+    {
+      "boundary": "expression.binary.kernel_dispatch",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/binary.rs",
+      "line": 374
+    },
+    {
+      "boundary": "expression.case.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/case.rs",
+      "line": 498
+    },
+    {
+      "boundary": "expression.case.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/case.rs",
+      "line": 499
+    },
+    {
+      "boundary": "expression.cast.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/cast.rs",
+      "line": 145
+    },
+    {
+      "boundary": "expression.cast.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/cast.rs",
+      "line": 146
+    },
+    {
+      "boundary": "expression.cast.kernel",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/cast.rs",
+      "line": 148
+    },
+    {
+      "boundary": "expression.column.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/column.rs",
+      "line": 127
+    },
+    {
+      "boundary": "expression.column.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/column.rs",
+      "line": 128
+    },
+    {
+      "boundary": "expression.in_list.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/in_list.rs",
+      "line": 353
+    },
+    {
+      "boundary": "expression.in_list.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/in_list.rs",
+      "line": 354
+    },
+    {
+      "boundary": "expression.is_not_null.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/is_not_null.rs",
+      "line": 84
+    },
+    {
+      "boundary": "expression.is_not_null.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/is_not_null.rs",
+      "line": 85
+    },
+    {
+      "boundary": "expression.is_null.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/is_null.rs",
+      "line": 84
+    },
+    {
+      "boundary": "expression.is_null.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/is_null.rs",
+      "line": 85
+    },
+    {
+      "boundary": "expression.like.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/like.rs",
+      "line": 121
+    },
+    {
+      "boundary": "expression.like.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/like.rs",
+      "line": 122
+    },
+    {
+      "boundary": "expression.negative.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/negative.rs",
+      "line": 96
+    },
+    {
+      "boundary": "expression.negative.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/negative.rs",
+      "line": 97
+    },
+    {
+      "boundary": "expression.not.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/not.rs",
+      "line": 87
+    },
+    {
+      "boundary": "expression.not.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/not.rs",
+      "line": 88
+    },
+    {
+      "boundary": "expression.try_cast.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/try_cast.rs",
+      "line": 94
+    },
+    {
+      "boundary": "expression.try_cast.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/expressions/try_cast.rs",
+      "line": 95
+    },
+    {
+      "boundary": "expression.scalar_function.evaluate",
+      "file": "datafusion-physical-expr-50.3.0/src/scalar_function.rs",
+      "line": 260
+    },
+    {
+      "boundary": "expression.scalar_function.input_rows",
+      "file": "datafusion-physical-expr-50.3.0/src/scalar_function.rs",
+      "line": 261
+    },
+    {
+      "boundary": "expression.scalar_function.invoke",
+      "file": "datafusion-physical-expr-50.3.0/src/scalar_function.rs",
+      "line": 280
+    },
+    {
+      "boundary": "expression.scalar_function.name_hash",
+      "file": "datafusion-physical-expr-50.3.0/src/scalar_function.rs",
+      "line": 281
+    },
+    {
+      "boundary": "tempfile.directory.remove_recursive",
+      "file": "tempfile-3.27.0/src/dir/mod.rs",
+      "line": 519
+    },
+    {
+      "boundary": "tempfile.file.unlink",
+      "file": "tempfile-3.27.0/src/file/mod.rs",
+      "line": 1131
+    },
+    {
+      "boundary": "tempfile.file.unlink_errno",
+      "file": "tempfile-3.27.0/src/file/mod.rs",
+      "line": 1132
+    },
+    {
+      "boundary": "parquet.array.byte_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array.rs",
+      "line": 112
+    },
+    {
+      "boundary": "parquet.array.byte_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array.rs",
+      "line": 119
+    },
+    {
+      "boundary": "parquet.array.byte_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array.rs",
+      "line": 163
+    },
+    {
+      "boundary": "parquet.array.byte_array_dictionary.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs",
+      "line": 164
+    },
+    {
+      "boundary": "parquet.array.byte_array_dictionary.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs",
+      "line": 171
+    },
+    {
+      "boundary": "parquet.array.byte_array_dictionary.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs",
+      "line": 193
+    },
+    {
+      "boundary": "parquet.array.byte_view_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs",
+      "line": 101
+    },
+    {
+      "boundary": "parquet.array.byte_view_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs",
+      "line": 108
+    },
+    {
+      "boundary": "parquet.array.byte_view_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs",
+      "line": 123
+    },
+    {
+      "boundary": "parquet.array.cached_array_reader.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "line": 198
+    },
+    {
+      "boundary": "parquet.array.cached_array_reader.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "line": 263
+    },
+    {
+      "boundary": "parquet.array.cached_array_reader.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "line": 277
+    },
+    {
+      "boundary": "parquet.array.cached_array_reader.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "line": 397
+    },
+    {
+      "boundary": "parquet.array.cached_array_reader.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "line": 407
+    },
+    {
+      "boundary": "parquet.array.cached_array_reader.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "line": 419
+    },
+    {
+      "boundary": "parquet.array.empty_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/empty_array.rs",
+      "line": 60
+    },
+    {
+      "boundary": "parquet.array.empty_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/empty_array.rs",
+      "line": 70
+    },
+    {
+      "boundary": "parquet.array.empty_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/empty_array.rs",
+      "line": 82
+    },
+    {
+      "boundary": "parquet.array.fixed_len_byte_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs",
+      "line": 169
+    },
+    {
+      "boundary": "parquet.array.fixed_len_byte_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs",
+      "line": 176
+    },
+    {
+      "boundary": "parquet.array.fixed_len_byte_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs",
+      "line": 250
+    },
+    {
+      "boundary": "parquet.array.fixed_size_list_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs",
+      "line": 74
+    },
+    {
+      "boundary": "parquet.array.fixed_size_list_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs",
+      "line": 82
+    },
+    {
+      "boundary": "parquet.array.fixed_size_list_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs",
+      "line": 218
+    },
+    {
+      "boundary": "parquet.array.list_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/list_array.rs",
+      "line": 80
+    },
+    {
+      "boundary": "parquet.array.list_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/list_array.rs",
+      "line": 88
+    },
+    {
+      "boundary": "parquet.array.list_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/list_array.rs",
+      "line": 240
+    },
+    {
+      "boundary": "parquet.array.map_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/map_array.rs",
+      "line": 92
+    },
+    {
+      "boundary": "parquet.array.map_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/map_array.rs",
+      "line": 99
+    },
+    {
+      "boundary": "parquet.array.map_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/map_array.rs",
+      "line": 117
+    },
+    {
+      "boundary": "parquet.array.mod.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/mod.rs",
+      "line": 168
+    },
+    {
+      "boundary": "parquet.array.mod.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/mod.rs",
+      "line": 205
+    },
+    {
+      "boundary": "parquet.array.null_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/null_array.rs",
+      "line": 79
+    },
+    {
+      "boundary": "parquet.array.null_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/null_array.rs",
+      "line": 86
+    },
+    {
+      "boundary": "parquet.array.null_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/null_array.rs",
+      "line": 104
+    },
+    {
+      "boundary": "parquet.array.primitive_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/primitive_array.rs",
+      "line": 164
+    },
+    {
+      "boundary": "parquet.array.primitive_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/primitive_array.rs",
+      "line": 171
+    },
+    {
+      "boundary": "parquet.array.primitive_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/primitive_array.rs",
+      "line": 501
+    },
+    {
+      "boundary": "parquet.array.struct_array.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/struct_array.rs",
+      "line": 66
+    },
+    {
+      "boundary": "parquet.array.struct_array.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/struct_array.rs",
+      "line": 107
+    },
+    {
+      "boundary": "parquet.array.struct_array.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/struct_array.rs",
+      "line": 186
+    },
+    {
+      "boundary": "parquet.array.test_util.read_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/test_util.rs",
+      "line": 144
+    },
+    {
+      "boundary": "parquet.array.test_util.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/array_reader/test_util.rs",
+      "line": 175
+    },
+    {
+      "boundary": "parquet.array.test_util.skip_records",
+      "file": "parquet-56.2.1/src/arrow/array_reader/test_util.rs",
+      "line": 187
+    },
+    {
+      "boundary": "parquet.batch.decode_to_arrow",
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/mod.rs",
+      "line": 1039
+    },
+    {
+      "boundary": "parquet.batch.reader_ordinal",
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/mod.rs",
+      "line": 1040
+    },
+    {
+      "boundary": "parquet.arrow.consume_batch",
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/mod.rs",
+      "line": 1090
+    },
+    {
+      "boundary": "parquet.predicate.evaluate",
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs",
+      "line": 103
+    },
+    {
+      "boundary": "parquet.predicate.input_selected_rows",
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs",
+      "line": 104
+    },
+    {
+      "boundary": "parquet.predicate.null_rows",
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs",
+      "line": 105
+    },
+    {
+      "boundary": "parquet.predicate.null_mask",
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs",
+      "line": 115
+    },
+    {
+      "boundary": "parquet.predicate.build_selection",
+      "file": "parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs",
+      "line": 119
+    },
+    {
+      "boundary": "parquet.row_group.read_setup",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 593
+    },
+    {
+      "boundary": "parquet.predicate.index",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 633
+    },
+    {
+      "boundary": "parquet.row_group.stop.predicate",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 635
+    },
+    {
+      "boundary": "parquet.predicate.fetch",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 643
+    },
+    {
+      "boundary": "parquet.predicate.decode_evaluate",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 656
+    },
+    {
+      "boundary": "parquet.predicate.rows_before_limit",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 665
+    },
+    {
+      "boundary": "parquet.row_group.stop.selection",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 667
+    },
+    {
+      "boundary": "parquet.limit.rows_before_after",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 689
+    },
+    {
+      "boundary": "parquet.row_group.stop.offset_or_limit",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 691
+    },
+    {
+      "boundary": "parquet.projection.fetch",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 699
+    },
+    {
+      "boundary": "parquet.column_ranges.fetch",
+      "file": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "line": 996
+    },
+    {
+      "boundary": "parquet.null.bitmap_consume",
+      "file": "parquet-56.2.1/src/arrow/record_reader/mod.rs",
+      "line": 195
+    },
+    {
+      "boundary": "parquet.null.bitmap_bytes_optional",
+      "file": "parquet-56.2.1/src/arrow/record_reader/mod.rs",
+      "line": 205
+    },
+    {
+      "boundary": "parquet.null.pad_values",
+      "file": "parquet-56.2.1/src/arrow/record_reader/mod.rs",
+      "line": 230
+    },
+    {
+      "boundary": "parquet.null.padding_values_levels",
+      "file": "parquet-56.2.1/src/arrow/record_reader/mod.rs",
+      "line": 231
+    },
+    {
+      "boundary": "parquet.column.read_records",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 224
+    },
+    {
+      "boundary": "parquet.column.records_requested",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 225
+    },
+    {
+      "boundary": "parquet.level.repetition.requested",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 242
+    },
+    {
+      "boundary": "parquet.level.repetition",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 244
+    },
+    {
+      "boundary": "parquet.level.repetition.produced",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 246
+    },
+    {
+      "boundary": "parquet.level.definition.requested",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 273
+    },
+    {
+      "boundary": "parquet.level.definition",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 274
+    },
+    {
+      "boundary": "parquet.level.definition.requested_produced",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 276
+    },
+    {
+      "boundary": "parquet.level.definition.values_nulls",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 277
+    },
+    {
+      "boundary": "parquet.values.requested",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 287
+    },
+    {
+      "boundary": "parquet.values.decode",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 288
+    },
+    {
+      "boundary": "parquet.values.requested_produced",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 290
+    },
+    {
+      "boundary": "parquet.column.records_values_produced",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 303
+    },
+    {
+      "boundary": "parquet.column.levels_produced",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 304
+    },
+    {
+      "boundary": "parquet.column.skip_records",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 318
+    },
+    {
+      "boundary": "parquet.column.records_skip_requested",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 319
+    },
+    {
+      "boundary": "parquet.column.records_skipped",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 324
+    },
+    {
+      "boundary": "parquet.page.skip",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 345
+    },
+    {
+      "boundary": "parquet.page.rows_skipped",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 346
+    },
+    {
+      "boundary": "parquet.column.records_skipped",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 354
+    },
+    {
+      "boundary": "parquet.level.repetition.skip",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 369
+    },
+    {
+      "boundary": "parquet.level.definition.skip",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 396
+    },
+    {
+      "boundary": "parquet.values.skip",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 408
+    },
+    {
+      "boundary": "parquet.values.skip_requested_produced",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 409
+    },
+    {
+      "boundary": "parquet.levels.skipped",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 410
+    },
+    {
+      "boundary": "parquet.column.records_skipped",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 419
+    },
+    {
+      "boundary": "parquet.dictionary.encoding_values",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 449
+    },
+    {
+      "boundary": "parquet.dictionary.install",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 450
+    },
+    {
+      "boundary": "parquet.dictionary.encoding_values",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 477
+    },
+    {
+      "boundary": "parquet.dictionary.install",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 478
+    },
+    {
+      "boundary": "parquet.data.encoding_values",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 490
+    },
+    {
+      "boundary": "parquet.data.level_encodings",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 491
+    },
+    {
+      "boundary": "parquet.data.dictionary_link",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 493
+    },
+    {
+      "boundary": "parquet.data.encoding_values",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 556
+    },
+    {
+      "boundary": "parquet.data.nulls",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 557
+    },
+    {
+      "boundary": "parquet.data.level_encodings",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 558
+    },
+    {
+      "boundary": "parquet.data.dictionary_link",
+      "file": "parquet-56.2.1/src/column/reader.rs",
+      "line": 560
+    },
+    {
+      "boundary": "parquet.codec.compress.data_v1",
+      "file": "parquet-56.2.1/src/column/writer/mod.rs",
+      "line": 1071
+    },
+    {
+      "boundary": "parquet.codec.compress.bytes",
+      "file": "parquet-56.2.1/src/column/writer/mod.rs",
+      "line": 1072
+    },
+    {
+      "boundary": "parquet.codec.compress.data_v2",
+      "file": "parquet-56.2.1/src/column/writer/mod.rs",
+      "line": 1111
+    },
+    {
+      "boundary": "parquet.codec.compress.bytes",
+      "file": "parquet-56.2.1/src/column/writer/mod.rs",
+      "line": 1112
+    },
+    {
+      "boundary": "parquet.codec.compress.dictionary",
+      "file": "parquet-56.2.1/src/column/writer/mod.rs",
+      "line": 1290
+    },
+    {
+      "boundary": "parquet.codec.compress.bytes",
+      "file": "parquet-56.2.1/src/column/writer/mod.rs",
+      "line": 1291
+    },
+    {
+      "boundary": "parquet.footer.read_and_parse",
+      "file": "parquet-56.2.1/src/file/metadata/reader.rs",
+      "line": 721
+    },
+    {
+      "boundary": "parquet.footer.thrift_parse",
+      "file": "parquet-56.2.1/src/file/metadata/reader.rs",
+      "line": 1005
+    },
+    {
+      "boundary": "parquet.footer.schema",
+      "file": "parquet-56.2.1/src/file/metadata/reader.rs",
+      "line": 1007
+    },
+    {
+      "boundary": "parquet.footer.decode_metadata",
+      "file": "parquet-56.2.1/src/file/metadata/reader.rs",
+      "line": 1061
+    },
+    {
+      "boundary": "parquet.footer.bytes",
+      "file": "parquet-56.2.1/src/file/metadata/reader.rs",
+      "line": 1062
+    },
+    {
+      "boundary": "parquet.footer.row_group_metadata",
+      "file": "parquet-56.2.1/src/file/metadata/reader.rs",
+      "line": 1072
+    },
+    {
+      "boundary": "parquet.page.decode_setup",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 350
+    },
+    {
+      "boundary": "parquet.codec.bytes",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 402
+    },
+    {
+      "boundary": "parquet.codec.decompress",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 403
+    },
+    {
+      "boundary": "parquet.column.byte_range",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 597
+    },
+    {
+      "boundary": "parquet.column.values",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 598
+    },
+    {
+      "boundary": "parquet.column.reader",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 603
+    },
+    {
+      "boundary": "parquet.codec.create",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 608
+    },
+    {
+      "boundary": "parquet.page.header_parse",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 724
+    },
+    {
+      "boundary": "parquet.page.header_parse_memory",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 755
+    },
+    {
+      "boundary": "parquet.page.reader_ordinal",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 889
+    },
+    {
+      "boundary": "parquet.page.native_type",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 890
+    },
+    {
+      "boundary": "parquet.page.offsets",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 891
+    },
+    {
+      "boundary": "parquet.page.sizes",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 892
+    },
+    {
+      "boundary": "parquet.page.next",
+      "file": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "line": 912
+    },
+    {
+      "boundary": "aggregate.scalar.create_accumulators",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 89
+    },
+    {
+      "boundary": "aggregate.scalar.finalize",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 141
+    },
+    {
+      "boundary": "aggregate.scalar.batch",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 203
+    },
+    {
+      "boundary": "aggregate.scalar.rows_accumulators",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 204
+    },
+    {
+      "boundary": "aggregate.scalar.accumulator",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 219
+    },
+    {
+      "boundary": "aggregate.scalar.accumulator_index",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 220
+    },
+    {
+      "boundary": "aggregate.scalar.filter",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 223
+    },
+    {
+      "boundary": "aggregate.scalar.evaluate_arguments",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 230
+    },
+    {
+      "boundary": "aggregate.scalar.update",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 240
+    },
+    {
+      "boundary": "aggregate.scalar.merge",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 242
+    },
+    {
+      "boundary": "aggregate.scalar.state_bytes_before_after",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "line": 246
+    },
+    {
+      "boundary": "aggregate.group_batch",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 826
+    },
+    {
+      "boundary": "aggregate.group_expressions",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 831
+    },
+    {
+      "boundary": "aggregate.argument_expressions",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 838
+    },
+    {
+      "boundary": "aggregate.filter_expressions",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 846
+    },
+    {
+      "boundary": "aggregate.group.intern",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 852
+    },
+    {
+      "boundary": "aggregate.accumulator.update",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 883
+    },
+    {
+      "boundary": "aggregate.accumulator.merge",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 897
+    },
+    {
+      "boundary": "aggregate.emit",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 937
+    },
+    {
+      "boundary": "aggregate.spill_decision",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 982
+    },
+    {
+      "boundary": "aggregate.spill",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 1003
+    },
+    {
+      "boundary": "aggregate.group_expressions",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 1172
+    },
+    {
+      "boundary": "aggregate.argument_expressions",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 1173
+    },
+    {
+      "boundary": "aggregate.filter_expressions",
+      "file": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "line": 1174
+    },
+    {
+      "boundary": "coalesce.buffer_batch",
+      "file": "datafusion-physical-plan-50.3.0/src/coalesce/mod.rs",
+      "line": 118
+    },
+    {
+      "boundary": "coalesce.input_rows_bytes",
+      "file": "datafusion-physical-plan-50.3.0/src/coalesce/mod.rs",
+      "line": 119
+    },
+    {
+      "boundary": "coalesce.buffered_batches",
+      "file": "datafusion-physical-plan-50.3.0/src/coalesce/mod.rs",
+      "line": 176
+    },
+    {
+      "boundary": "coalesce.concatenate",
+      "file": "datafusion-physical-plan-50.3.0/src/coalesce/mod.rs",
+      "line": 177
+    },
+    {
+      "boundary": "coalesce.output_rows_bytes",
+      "file": "datafusion-physical-plan-50.3.0/src/coalesce/mod.rs",
+      "line": 178
+    },
+    {
+      "boundary": "filter.input_rows_columns",
+      "file": "datafusion-physical-plan-50.3.0/src/filter.rs",
+      "line": 644
+    },
+    {
+      "boundary": "filter.predicate.evaluate",
+      "file": "datafusion-physical-plan-50.3.0/src/filter.rs",
+      "line": 645
+    },
+    {
+      "boundary": "filter.predicate.into_array",
+      "file": "datafusion-physical-plan-50.3.0/src/filter.rs",
+      "line": 646
+    },
+    {
+      "boundary": "filter.selection_and_output",
+      "file": "datafusion-physical-plan-50.3.0/src/filter.rs",
+      "line": 650
+    },
+    {
+      "boundary": "filter.project_input",
+      "file": "datafusion-physical-plan-50.3.0/src/filter.rs",
+      "line": 652
+    },
+    {
+      "boundary": "filter.selection_and_output",
+      "file": "datafusion-physical-plan-50.3.0/src/filter.rs",
+      "line": 662
+    },
+    {
+      "boundary": "filter.output_rows_columns",
+      "file": "datafusion-physical-plan-50.3.0/src/filter.rs",
+      "line": 692
+    },
+    {
+      "boundary": "datafusion.blocking_task",
+      "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
+      "line": 22
+    },
+    {
+      "boundary": "operator.execute",
+      "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
+      "line": 45
+    },
+    {
+      "boundary": "operator.stream_identity",
+      "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
+      "line": 46
+    },
+    {
+      "boundary": "operator.poll",
+      "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
+      "line": 60
+    },
+    {
+      "boundary": "operator.stream_poll_identity",
+      "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
+      "line": 61
+    },
+    {
+      "boundary": "operator.stream_drop",
+      "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
+      "line": 73
+    },
+    {
+      "boundary": "join.dynamic_filter.bounds",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "line": 1193
+    },
+    {
+      "boundary": "join.build.collect_and_construct",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "line": 1255
+    },
+    {
+      "boundary": "join.build.concat",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "line": 1321
+    },
+    {
+      "boundary": "join.probe.lookup",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "line": 274
+    },
+    {
+      "boundary": "join.probe.hash_table_lookup",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "line": 275
+    },
+    {
+      "boundary": "join.probe.hash_matches",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "line": 279
+    },
+    {
+      "boundary": "join.probe.evaluate_keys",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "line": 409
+    },
+    {
+      "boundary": "join.probe.hash_keys",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "line": 417
+    },
+    {
+      "boundary": "join.probe.process_batch",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "line": 442
+    },
+    {
+      "boundary": "join.output.unmatched_build",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "line": 584
+    },
+    {
+      "boundary": "join.filter.evaluate",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 874
+    },
+    {
+      "boundary": "join.output.materialize",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 946
+    },
+    {
+      "boundary": "join.indices.align",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 1054
+    },
+    {
+      "boundary": "join.build.hash_and_insert",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 1676
+    },
+    {
+      "boundary": "join.build.evaluate_keys",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 1678
+    },
+    {
+      "boundary": "join.build.hash_keys",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 1684
+    },
+    {
+      "boundary": "join.build.table_insert",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 1685
+    },
+    {
+      "boundary": "join.build.rows_keys",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 1686
+    },
+    {
+      "boundary": "join.probe.equality_and_filter_indices",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 1715
+    },
+    {
+      "boundary": "join.probe.candidate_pairs",
+      "file": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "line": 1716
+    },
+    {
+      "boundary": "limit.slice_output",
+      "file": "datafusion-physical-plan-50.3.0/src/limit.rs",
+      "line": 429
+    },
+    {
+      "boundary": "limit.input_rows_remaining",
+      "file": "datafusion-physical-plan-50.3.0/src/limit.rs",
+      "line": 430
+    },
+    {
+      "boundary": "limit.stop.fetch_reached",
+      "file": "datafusion-physical-plan-50.3.0/src/limit.rs",
+      "line": 434
+    },
+    {
+      "boundary": "limit.stop.fetch_reached",
+      "file": "datafusion-physical-plan-50.3.0/src/limit.rs",
+      "line": 444
+    },
+    {
+      "boundary": "projection.expression",
+      "file": "datafusion-physical-plan-50.3.0/src/projection.rs",
+      "line": 433
+    },
+    {
+      "boundary": "projection.expression_index_rows",
+      "file": "datafusion-physical-plan-50.3.0/src/projection.rs",
+      "line": 434
+    },
+    {
+      "boundary": "projection.expression.evaluate",
+      "file": "datafusion-physical-plan-50.3.0/src/projection.rs",
+      "line": 435
+    },
+    {
+      "boundary": "projection.expression.into_array",
+      "file": "datafusion-physical-plan-50.3.0/src/projection.rs",
+      "line": 436
+    },
+    {
+      "boundary": "projection.output_batch",
+      "file": "datafusion-physical-plan-50.3.0/src/projection.rs",
+      "line": 440
+    },
+    {
+      "boundary": "projection.output_rows_columns",
+      "file": "datafusion-physical-plan-50.3.0/src/projection.rs",
+      "line": 441
+    },
+    {
+      "boundary": "exchange.evaluate_keys",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 345
+    },
+    {
+      "boundary": "exchange.hash_keys",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 353
+    },
+    {
+      "boundary": "exchange.route_indices",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 354
+    },
+    {
+      "boundary": "exchange.output_materialize",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 382
+    },
+    {
+      "boundary": "exchange.destination_rows",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 383
+    },
+    {
+      "boundary": "exchange.input_task",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 972
+    },
+    {
+      "boundary": "exchange.input.next",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 981
+    },
+    {
+      "boundary": "exchange.output.batch",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 993
+    },
+    {
+      "boundary": "exchange.source_destination",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 994
+    },
+    {
+      "boundary": "exchange.channel.send",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 1001
+    },
+    {
+      "boundary": "exchange.channel.receive_poll",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 1115
+    },
+    {
+      "boundary": "exchange.channel.receive_poll",
+      "file": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "line": 1183
+    },
+    {
+      "boundary": "sort.merge.fan_in_batch_size",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/merge.rs",
+      "line": 161
+    },
+    {
+      "boundary": "sort.merge.input_poll",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/merge.rs",
+      "line": 198
+    },
+    {
+      "boundary": "sort.merge.input_index",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/merge.rs",
+      "line": 199
+    },
+    {
+      "boundary": "sort.merge.select_and_emit_poll",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/merge.rs",
+      "line": 218
+    },
+    {
+      "boundary": "sort.merge.materialize_output",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/merge.rs",
+      "line": 302
+    },
+    {
+      "boundary": "sort.merge.pass_runs",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/multi_level_merge.rs",
+      "line": 186
+    },
+    {
+      "boundary": "sort.merge.prepare_pass",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/multi_level_merge.rs",
+      "line": 188
+    },
+    {
+      "boundary": "sort.insert_batch",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "line": 319
+    },
+    {
+      "boundary": "sort.finish_and_merge",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "line": 348
+    },
+    {
+      "boundary": "sort.spill_append",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "line": 405
+    },
+    {
+      "boundary": "sort.spill_finish",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "line": 446
+    },
+    {
+      "boundary": "sort.sort_and_spill",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "line": 533
+    },
+    {
+      "boundary": "sort.in_memory",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "line": 662
+    },
+    {
+      "boundary": "sort.batch",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "line": 870
+    },
+    {
+      "boundary": "sort.merge.cursor_array",
+      "file": "datafusion-physical-plan-50.3.0/src/sorts/stream.rs",
+      "line": 248
+    },
+    {
+      "boundary": "spill.file.append_batch",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/in_progress_spill_file.rs",
+      "line": 59
+    },
+    {
+      "boundary": "spill.file.finish",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/in_progress_spill_file.rs",
+      "line": 97
+    },
+    {
+      "boundary": "spill.file.read",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 57
+    },
+    {
+      "boundary": "spill.file.read_requested_returned",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 58
+    },
+    {
+      "boundary": "spill.file.write",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 65
+    },
+    {
+      "boundary": "spill.file.write_requested_returned",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 66
+    },
+    {
+      "boundary": "spill.file.write_all",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 71
+    },
+    {
+      "boundary": "spill.file.write_all_requested_completed",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 72
+    },
+    {
+      "boundary": "spill.file.flush",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 75
+    },
+    {
+      "boundary": "spill.file.open_read",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 132
+    },
+    {
+      "boundary": "spill.ipc.read_and_decode",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 140
+    },
+    {
+      "boundary": "spill.ipc.read_and_decode",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 189
+    },
+    {
+      "boundary": "spill.file.create",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 338
+    },
+    {
+      "boundary": "spill.file.identity",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 354
+    },
+    {
+      "boundary": "spill.ipc.writer_schema",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 355
+    },
+    {
+      "boundary": "spill.ipc.encode_write",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 368
+    },
+    {
+      "boundary": "spill.ipc.finish",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "line": 382
+    },
+    {
+      "boundary": "spill.file.allocate",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "line": 82
+    },
+    {
+      "boundary": "spill.encode_write_finish",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "line": 99
+    },
+    {
+      "boundary": "spill.stream_write",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "line": 156
+    },
+    {
+      "boundary": "spill.reader_setup",
+      "file": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "line": 184
+    },
+    {
+      "boundary": "sort.topk.insert_batch",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 228
+    },
+    {
+      "boundary": "sort.topk.input_rows_bytes",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 229
+    },
+    {
+      "boundary": "sort.topk.evaluate_keys",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 234
+    },
+    {
+      "boundary": "sort.topk.dynamic_filter",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 246
+    },
+    {
+      "boundary": "sort.topk.filter_selected_rows",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 255
+    },
+    {
+      "boundary": "sort.topk.row_key_encoding",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 286
+    },
+    {
+      "boundary": "sort.topk.heap_selection",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 290
+    },
+    {
+      "boundary": "sort.topk.replacements",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 299
+    },
+    {
+      "boundary": "sort.topk.compact",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 306
+    },
+    {
+      "boundary": "sort.topk.early_completion_check",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 314
+    },
+    {
+      "boundary": "sort.topk.finished",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 315
+    },
+    {
+      "boundary": "sort.topk.update_filter",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 318
+    },
+    {
+      "boundary": "sort.topk.emit",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 591
+    },
+    {
+      "boundary": "sort.topk.heap_output",
+      "file": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "line": 610
+    },
+    {
+      "boundary": "parquet.schema.map_schema",
+      "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "line": 312
+    },
+    {
+      "boundary": "parquet.row_group.selected",
+      "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "line": 399
+    },
+    {
+      "boundary": "parquet.stream.poll",
+      "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "line": 416
+    },
+    {
+      "boundary": "parquet.schema.map_batch",
+      "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "line": 418
+    },
+    {
+      "boundary": "parquet.stream.stop.dynamic_pruning",
+      "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "line": 473
+    },
+    {
+      "boundary": "parquet.pruning.page_index",
+      "file": "datafusion-datasource-parquet-50.3.0/src/page_filter.rs",
+      "line": 165
+    },
+    {
+      "boundary": "parquet.pruning.page.decision",
+      "file": "datafusion-datasource-parquet-50.3.0/src/page_filter.rs",
+      "line": 338
+    },
+    {
+      "boundary": "parquet.pruning.page.offset_rows",
+      "file": "datafusion-datasource-parquet-50.3.0/src/page_filter.rs",
+      "line": 340
+    },
+    {
+      "boundary": "parquet.read.range",
+      "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
+      "line": 109
+    },
+    {
+      "boundary": "parquet.read.range",
+      "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
+      "line": 122
+    },
+    {
+      "boundary": "parquet.read.range",
+      "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
+      "line": 238
+    },
+    {
+      "boundary": "parquet.read.range",
+      "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
+      "line": 251
+    },
+    {
+      "boundary": "parquet.pruning.range",
+      "file": "datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
+      "line": 75
+    },
+    {
+      "boundary": "parquet.pruning.range.decision",
+      "file": "datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
+      "line": 91
+    },
+    {
+      "boundary": "parquet.pruning.statistics",
+      "file": "datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
+      "line": 116
+    },
+    {
+      "boundary": "parquet.pruning.statistics.decision",
+      "file": "datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
+      "line": 138
+    },
+    {
+      "boundary": "parquet.pruning.bloom.decision",
+      "file": "datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
+      "line": 221
+    },
+    {
+      "boundary": "planning.sql_parse",
+      "file": "datafusion-50.3.0/src/execution/session_state.rs",
+      "line": 366
+    },
+    {
+      "boundary": "planning.physical_rule.before",
+      "file": "datafusion-50.3.0/src/physical_planner.rs",
+      "line": 2067
+    },
+    {
+      "boundary": "planning.physical_optimizer.rule",
+      "file": "datafusion-50.3.0/src/physical_planner.rs",
+      "line": 2069
+    },
+    {
+      "boundary": "planning.physical_rule.after",
+      "file": "datafusion-50.3.0/src/physical_planner.rs",
+      "line": 2084
+    },
+    {
+      "boundary": "planning.analyzer_rule.before",
+      "file": "datafusion-optimizer-50.3.0/src/analyzer/mod.rs",
+      "line": 152
+    },
+    {
+      "boundary": "planning.analyzer.rule",
+      "file": "datafusion-optimizer-50.3.0/src/analyzer/mod.rs",
+      "line": 153
+    },
+    {
+      "boundary": "planning.analyzer_rule.after",
+      "file": "datafusion-optimizer-50.3.0/src/analyzer/mod.rs",
+      "line": 156
+    },
+    {
+      "boundary": "planning.logical_rule.before",
+      "file": "datafusion-optimizer-50.3.0/src/optimizer.rs",
+      "line": 338
+    },
+    {
+      "boundary": "planning.logical_optimizer.rule",
+      "file": "datafusion-optimizer-50.3.0/src/optimizer.rs",
+      "line": 339
+    },
+    {
+      "boundary": "planning.logical_rule.after",
+      "file": "datafusion-optimizer-50.3.0/src/optimizer.rs",
+      "line": 374
+    }
+  ],
+  "semantics": {
+    "sync_inclusive": "nested wall elapsed and optional same-thread CPU; never additive across nesting or parallel tasks",
+    "async_elapsed": "elapsed future lifetime including suspension; no whole-future thread CPU attribution; individual polls are synchronous and separately measured",
+    "page_id": "invocation-local unique observed page ID; fixed-size counters preserve reader ID, observed-page ordinal, native data-page index, physical page type and byte offsets; repeated dictionary/data indices remain distinct",
+    "batch_id": "invocation-local unique decode-call ID; reader ID and sequential call ordinal are retained; end outcome distinguishes returned batch, EOF and error; broad batch scopes have no invented column/page ID",
+    "scope_identity": "per-page value/level/codec scopes retain file, row-group, column and page; broad column scopes may span pages; read ranges and row-group/batch scopes may span columns",
+    "unknown_metrics": "native metric names, types and labels remain in final plan snapshot",
+    "patch_reproduction": "granular-v3-source.patch is the complete source delta; older edit helper scripts alone do not reproduce all changes"
+  },
+  "worker_catalog": {
+    "path": "config/worker-measurement-catalog.json",
+    "sha256": "fb3d0642e179d4dafea123171bfad93b5bf80477c3d04b6c50b792ed0d65ba17",
+    "scope": "Separate direct worker/application boundaries; pinned vendor hook inventory unchanged."
+  }
+}

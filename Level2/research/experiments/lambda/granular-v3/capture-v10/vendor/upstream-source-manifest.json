@@ -1,0 +1,2013 @@
+{
+  "source": "local Cargo registry pinned release source",
+  "files": [
+    {
+      "path": "datafusion-physical-expr-50.3.0/.cargo-ok",
+      "sha256": "afbf9d0f3560b0fd7795e81c42a0a79ee6b6fc67e064f77826aee642cad28d91"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/Cargo.lock",
+      "sha256": "ba165eb286b800c97efadb12f75ed943eca4902492f820e0f032ade5c0726e1e"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/Cargo.toml",
+      "sha256": "971338069a58d8ecf8438b5fe4365d658b8a7058e5f486ad509169a3dd09055e"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/Cargo.toml.orig",
+      "sha256": "424db3c8aab60ab182e0f56fd15d84395049c72196c0d8040c98fa05e9684b05"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/LICENSE.txt",
+      "sha256": "232588dc9ad2096eb589a4f46bd58aafc3b57a38b146196c3d38dec884359888"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/NOTICE.txt",
+      "sha256": "e69df975e8b13bdd2c12b553e07f924667a5b79c5292f5d06cd8d15cc9c47470"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/README.md",
+      "sha256": "9644a65c1f114bf524436b0cfe0e44fe49cdf4b3504816dd8090cfa134b59264"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/benches/binary_op.rs",
+      "sha256": "22e05cf6ff578fdd39b74cd3697426aedc196f19d578e53bcd9ebb40a44886b3"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/benches/case_when.rs",
+      "sha256": "aa20b3b5e6a34d2141fa62f18b589c4f724448413ea1fb6db33107aa47ce124e"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/benches/in_list.rs",
+      "sha256": "364ca474fe09858ed1959133ded95ed8364f5c3ac52a6b70df9aa88722281d9c"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/benches/is_null.rs",
+      "sha256": "96602008f1866c997ec50cc7331b34b798662fbdcc729d9c9702a2f043830662"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/aggregate.rs",
+      "sha256": "95845e14c9ae38a6f1e02ed2af41d4bf3bb981fa3f7ce78457a06f1616a0ab11"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/analysis.rs",
+      "sha256": "82ead57c0cdfb5f6b2a416fcb228486a2baf272a3240ece17bafb1d89e86f36b"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/async_scalar_function.rs",
+      "sha256": "ec29952a6c121719c53214fe3f8fe4f588b9aade8540389a785d9010bf8fbbb8"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/equivalence/class.rs",
+      "sha256": "f93a7a6b2eca34d7c5c21ff04e65fdc93a533af6d2bea8d8977573953c381ee8"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/equivalence/mod.rs",
+      "sha256": "605597ed441276ea017dd164070c531ada445088aa8305c153a0e7f56297c6df"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/equivalence/ordering.rs",
+      "sha256": "d98eae22de69e5990ac20be16adfefb9fe101f042c30c9cfbf1888579680ef58"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/equivalence/projection.rs",
+      "sha256": "e93311db9e291a3ea51508655ae3f77659626bbc75164a7c5654b68e42382481"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/equivalence/properties/dependency.rs",
+      "sha256": "7dddae33f3543ff39ae2980b6a33990746cf3ed3225859181c7538563011d5f9"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/equivalence/properties/joins.rs",
+      "sha256": "242e3ab4f63f9bffb5b5c3646c824a4b5b21ccaf00a9c1054f3879b572df5dc1"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/equivalence/properties/mod.rs",
+      "sha256": "5740ba9e9e89b65fcb53cdfe13023dffd3399c845b18d8c9aec1812659140bab"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/equivalence/properties/union.rs",
+      "sha256": "ae7b66e42adfad6ef0f0acc650c0015ce2c1569debc5b568945cd810b5df2da7"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/binary/kernels.rs",
+      "sha256": "e65627de50ac61e462f20f9fae223c0f2c8a1c088e0adb63f501e0de793a0596"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/binary.rs",
+      "sha256": "319607273464e54f2ee9d0907f086cffbd4c6bfb6fbe804ddae270bf278b1cdf"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/case.rs",
+      "sha256": "4eff8c55b9e28354cf443c41bb7e3cc69bf417288550523d31f108522e1e513b"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/cast.rs",
+      "sha256": "4ef9af87609d7f7eb890edb09e21566918749b3f2ada22460e0e392f34caa807"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/column.rs",
+      "sha256": "1eebe638af09c21e15f35c76f062fc2ece9b2dd601a7f9663df8a3a9abc80fa9"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/dynamic_filters.rs",
+      "sha256": "dffa272a5e8e170b656ffbec9cfe42c681afbb765a0d77ab844929abb12ae7a7"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/in_list.rs",
+      "sha256": "cd45e504b81bfe9d6a5643cd4937b5468345ce8f58344dfe4d029c795dfde5e9"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/is_not_null.rs",
+      "sha256": "753eef9f363db888164adee5e15cc99d4f0a58b074ff295ab67a32bc7942cad9"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/is_null.rs",
+      "sha256": "372232dde09fbcd632b34da7db8ba18fd3f2702277e325a7e800df2b99c612dd"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/like.rs",
+      "sha256": "fcf1255085faa8b6185839ed18f90019288dbbf7b0f325ed7001b0efe38c616a"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/literal.rs",
+      "sha256": "40090aa1d8e5b892eaf6c236e6b7329188e28a201e8c40da43678dd89fec54d5"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/mod.rs",
+      "sha256": "cc920d9868fe4a746cac64d7c21976cd0575791e63079ff2109c4f6955922c1f"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/negative.rs",
+      "sha256": "31965c473cbffbf0e8fd03e00f606f86502436abea6483d8957f9882c8d63422"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/no_op.rs",
+      "sha256": "984761724b855da64470945b8c51da90a09154518a02f23e4540699a518fd1b1"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/not.rs",
+      "sha256": "f03e8710ed2aebfd2bd3291aceadb6176cd74b0a18ee932608077f60941b3201"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/try_cast.rs",
+      "sha256": "6935004f354b0651b67ae0701b78506681b8b65e416137a726243c32c41cf009"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/expressions/unknown_column.rs",
+      "sha256": "43209a86ea98e86f83447d41d7e3fcdef68c913dbdfdb9d444408ef85966b90b"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/intervals/cp_solver.rs",
+      "sha256": "49a652d2c9a66b3b0a28064962e7a3a47c2423c65d831ce932efab68987319b9"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/intervals/mod.rs",
+      "sha256": "1a8a4bfa0a1aff2b0353459ddad89406fe97701b46731f1d5c0f7c062186e0f3"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/intervals/test_utils.rs",
+      "sha256": "7abeffb26c9c4d2dc84bb5117b83ab8d8cff37e7233e64cdd2270eaf40af8465"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/intervals/utils.rs",
+      "sha256": "747e736f3afbeb7db274dbeb63e2cae3ac0ac58196c01c6e0602a484d1de0676"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/lib.rs",
+      "sha256": "d1e7f94f8d0f676db63fe9970dc53ef278e4f1f88960683bde858d2d18e51640"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/partitioning.rs",
+      "sha256": "80c78ce3a4f9ae031d3f8856298b5a721b2f165d7532a01da4bb33d811f0d6ad"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/physical_expr.rs",
+      "sha256": "6914af388b7d288e2d7d8b8ab05963562767876aef6dec6761b29e29dccab56c"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/planner.rs",
+      "sha256": "083ae7a3404573f33f167756990765df4a0bbe476322a67a223acb6aade9d285"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/scalar_function.rs",
+      "sha256": "1ff1ba3b5f843003fa3452d56906e0ab7dee44ea9d5e2fe4e521cd2fe17e82e2"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/simplifier/mod.rs",
+      "sha256": "89a0d73d58d96a59fa60cfc6afeb6c3e6f30ac73c35561827bbe3fa3828e150f"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/simplifier/unwrap_cast.rs",
+      "sha256": "8b5fcf28c7c070202ec3bb66d643e338cf59b3aeba10373eedf5e14c7ed61fd9"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/statistics/mod.rs",
+      "sha256": "e1936352c43e54eab3766e96354a247a30f61132f09b4233d0961f543403052a"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/statistics/stats_solver.rs",
+      "sha256": "3856583083a188c3cabd17e5fd5784b02fe8f2f0cb8232b107f1e70a1c6b5240"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/utils/guarantee.rs",
+      "sha256": "2c52148c079c00107dcc040bbdec8cf1952361ab4db5089fba669f67378ee9ac"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/utils/mod.rs",
+      "sha256": "641ffe1a0468d7f5f4584c14a4da669cbc937f06673317c6619fb3f674815e9c"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/window/aggregate.rs",
+      "sha256": "61ab5d6c1dfbfa79a9de9695dec3f1e27b3d1fd2675b1e141fb4c9bf19f381b8"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/window/mod.rs",
+      "sha256": "ec29bfc5be30602b19fc6ce29090c1f602dc372f69cb1367221e97fb2b097a34"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/window/sliding_aggregate.rs",
+      "sha256": "761a6cbf1a66afd86bdeea77d5d72d07dbfb2a5f7f52ddf4e2e81bfca9ea9a16"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/window/standard.rs",
+      "sha256": "75be4aadf9008e47fcbc5892fcce4a11b0e760254af66ea72df0c5509fc693d6"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/window/standard_window_function_expr.rs",
+      "sha256": "43c7ba2e248885de70d91b543f5466852314198335bd5ed2e8fec1bc7e40138b"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/src/window/window_expr.rs",
+      "sha256": "ec4c917c43c59c5feb1fa17144e4d05ce0c6dcd233c1d1ff053743e738c4e39c"
+    },
+    {
+      "path": "datafusion-physical-expr-50.3.0/tests/data/regex.csv",
+      "sha256": "2158c248d02ea1fa26a161e50a563284ac2d12086980d695b87da83075f60443"
+    },
+    {
+      "path": "tempfile-3.27.0/.cargo-ok",
+      "sha256": "afbf9d0f3560b0fd7795e81c42a0a79ee6b6fc67e064f77826aee642cad28d91"
+    },
+    {
+      "path": "tempfile-3.27.0/.cargo_vcs_info.json",
+      "sha256": "c1d0ac6a64f468f8f2793dbb4a7d8eaf38bd28b903f4ac6cff5aaee1937e1151"
+    },
+    {
+      "path": "tempfile-3.27.0/CHANGELOG.md",
+      "sha256": "13b8730892c92c98a1ba1730f11d4c33b2a99d787c627ae630f7f756df2cd09e"
+    },
+    {
+      "path": "tempfile-3.27.0/Cargo.lock",
+      "sha256": "105658f2ec71ac87ac80cdeb8f8d20fc253b67c98068dcb5d331cc65a41f5dd0"
+    },
+    {
+      "path": "tempfile-3.27.0/Cargo.toml",
+      "sha256": "4ffd8ce684ce8f34075633101c8e627761387b5e66e5efe95010b0aa1414bf1b"
+    },
+    {
+      "path": "tempfile-3.27.0/Cargo.toml.orig",
+      "sha256": "3b87793ff186ce44438fee17a8c69ca7c3b0c82406e77b35c1c6756517883646"
+    },
+    {
+      "path": "tempfile-3.27.0/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "tempfile-3.27.0/LICENSE-MIT",
+      "sha256": "8b427f5bc501764575e52ba4f9d95673cf8f6d80a86d0d06599852e1a9a20a36"
+    },
+    {
+      "path": "tempfile-3.27.0/README.md",
+      "sha256": "a93451b4eacda559547754cbd0c7dbfe56930278801c3e04d1cb7e17d6ccc33a"
+    },
+    {
+      "path": "tempfile-3.27.0/src/dir/imp/any.rs",
+      "sha256": "744ee1f31d934f8acf54e1412fee93def3321b153b33c28ace71b12c65cf1e4b"
+    },
+    {
+      "path": "tempfile-3.27.0/src/dir/imp/mod.rs",
+      "sha256": "4df49b0c0e25a436ceaf566cfc0ca3da6793a91e6e29774d5628a482848f630c"
+    },
+    {
+      "path": "tempfile-3.27.0/src/dir/imp/unix.rs",
+      "sha256": "fd1f2162b5fd741f6395c8ef0b34c2430fe9ffb1414bc381c17d5193828e3806"
+    },
+    {
+      "path": "tempfile-3.27.0/src/dir/mod.rs",
+      "sha256": "d144325a6528a9a6e7c78a42e0eec42ee401c3b834ef5851376323725756f219"
+    },
+    {
+      "path": "tempfile-3.27.0/src/env.rs",
+      "sha256": "c4af61bd8edea07f769adac3746d1b0d804fc95269f9c7c3e2c9a69d174b8b46"
+    },
+    {
+      "path": "tempfile-3.27.0/src/error.rs",
+      "sha256": "cc7d8eace0fff11cb342158d2885d5637bfb14b24ef30755e808554772039c5f"
+    },
+    {
+      "path": "tempfile-3.27.0/src/file/imp/mod.rs",
+      "sha256": "09a9e287ffd0c6bfa6750608bd52b2c747885412312c5ccddf37e31b9a8ebb8d"
+    },
+    {
+      "path": "tempfile-3.27.0/src/file/imp/other.rs",
+      "sha256": "9efa22cc67555bef747e1870e8deb74c3d57b4c0fed751b34f81eeff910b5a88"
+    },
+    {
+      "path": "tempfile-3.27.0/src/file/imp/unix.rs",
+      "sha256": "cc39f94cb6cb87b36cf7603a75429d64ecc4ad1a2076a765e5aba2b11771d0f7"
+    },
+    {
+      "path": "tempfile-3.27.0/src/file/imp/windows.rs",
+      "sha256": "52c5b6498f22b0834d713ade6ab791526bd8c930e29aa78507026f7c11add22b"
+    },
+    {
+      "path": "tempfile-3.27.0/src/file/mod.rs",
+      "sha256": "b6752b11a575021eeab87cb8b5b6914aaff86ad8d49a9678a8f4c95b5a21ef81"
+    },
+    {
+      "path": "tempfile-3.27.0/src/lib.rs",
+      "sha256": "d182721b62c126916b73bb4865ced5d3637bd1a4a77d27ea9e9708973e5f9493"
+    },
+    {
+      "path": "tempfile-3.27.0/src/spooled.rs",
+      "sha256": "f53a0dbff8a596ca3728f28744ee4b89a31ea5f903d6501c8396fd328b663208"
+    },
+    {
+      "path": "tempfile-3.27.0/src/util.rs",
+      "sha256": "f70d9ecc5a778a01c783dd84baaa6ab81ab48a6faac0693cfec124ee42db421b"
+    },
+    {
+      "path": "tempfile-3.27.0/tests/env.rs",
+      "sha256": "50f6ffe70080adec84ae883fe5a756aa98b07b88c77f22ca20a8478d355ae74c"
+    },
+    {
+      "path": "tempfile-3.27.0/tests/namedtempfile.rs",
+      "sha256": "aa450c51f9fa61cadb76079bd9332c15379090c8711e63cf04cf5e1d16b2d60c"
+    },
+    {
+      "path": "tempfile-3.27.0/tests/spooled.rs",
+      "sha256": "a0d08fc5546fa7f93662919ca4cec99f2f5d7fc030a90cfe1c97efbf67ecd84f"
+    },
+    {
+      "path": "tempfile-3.27.0/tests/tempdir.rs",
+      "sha256": "b52cbe9937525075c83091da520734ef0c4eac35cd13c9c121000e2dcef87cc5"
+    },
+    {
+      "path": "tempfile-3.27.0/tests/tempfile.rs",
+      "sha256": "f3c3db1e577c3100d49c09d1f49567c04cb5992743441b4172cd15847444d5f1"
+    },
+    {
+      "path": "parquet-56.2.1/CONTRIBUTING.md",
+      "sha256": "82832255fcf5ae17f11ddbe66e3fb0a413589017b127de5862dfcc69dcc4ab7e"
+    },
+    {
+      "path": "parquet-56.2.1/Cargo.lock",
+      "sha256": "3b3676be091348609843f89c47437cd38b6586e4afd8759a5d372ef8e3dd1934"
+    },
+    {
+      "path": "parquet-56.2.1/Cargo.toml",
+      "sha256": "5fa7f850c150db0e160be5e1a59eb7b092aac7180ab068311871b66552e34711"
+    },
+    {
+      "path": "parquet-56.2.1/Cargo.toml.orig",
+      "sha256": "33a4ffcec71b3b9ccfbf271683892062e8d30c6f1d3d82ec9c61fbc291ce113c"
+    },
+    {
+      "path": "parquet-56.2.1/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "parquet-56.2.1/NOTICE.txt",
+      "sha256": "f5b6a58f5d2082e403c49663d87566328d40cf03f16abb01f52632a09b97c55e"
+    },
+    {
+      "path": "parquet-56.2.1/README.md",
+      "sha256": "6bb9466fe4b7c3ed8f43c4f18db781e517545ca85a58b938b74fd40650dff952"
+    },
+    {
+      "path": "parquet-56.2.1/benches/arrow_reader.rs",
+      "sha256": "7ffb038cba9b82a245b4a5806ca98b7d016555d69ac9d3965441de8d41041bc7"
+    },
+    {
+      "path": "parquet-56.2.1/benches/arrow_reader_clickbench.rs",
+      "sha256": "0ece82468e984ba5ebc6a1df312f65f761da5f98e1b2db92a54f4aa2ac1d785c"
+    },
+    {
+      "path": "parquet-56.2.1/benches/arrow_reader_row_filter.rs",
+      "sha256": "b1da1cbe0f5cfdda88fca6aa0c865fd6f1c8e29bfd3fd5452e45eb904f393441"
+    },
+    {
+      "path": "parquet-56.2.1/benches/arrow_statistics.rs",
+      "sha256": "dca42ae4fd194d4aee2a4136d0888bd0fa5ca44d9a0a566681c21a25fa50733e"
+    },
+    {
+      "path": "parquet-56.2.1/benches/arrow_writer.rs",
+      "sha256": "70262ff352c0bd72d9fbaa8a2c630917fe32655f3c164ada3cf83275667f3a46"
+    },
+    {
+      "path": "parquet-56.2.1/benches/compression.rs",
+      "sha256": "e316fdaee780d970862a66fdc62a748c081da7f762dc84df968061e62b6b9d43"
+    },
+    {
+      "path": "parquet-56.2.1/benches/encoding.rs",
+      "sha256": "16316ca8047f6844333d5eb8467e1c792a4864ad83959e30d2ff19cfe913aa5e"
+    },
+    {
+      "path": "parquet-56.2.1/benches/metadata.rs",
+      "sha256": "599b3caec852459561df1694910a598f728ed292a2861814ffff882b786bb58e"
+    },
+    {
+      "path": "parquet-56.2.1/benches/row_selector.rs",
+      "sha256": "377e5c0c5ee7abbb0d3ddce23cae26eab514d5c93d651e8055ebf5548532e075"
+    },
+    {
+      "path": "parquet-56.2.1/examples/async_read_parquet.rs",
+      "sha256": "4be838b24afd9a29bb012af8518b7c91bbd668a8581561c06b06b9920e8d4e31"
+    },
+    {
+      "path": "parquet-56.2.1/examples/external_metadata.rs",
+      "sha256": "d4b56df1997c263ef8fd2fcf16d3edcf072cc1ca4ac537f007af96616d9ed260"
+    },
+    {
+      "path": "parquet-56.2.1/examples/read_parquet.rs",
+      "sha256": "2c98c4376e475b79802aaa6e4810353d07545ca01367bc934921b77262b175e9"
+    },
+    {
+      "path": "parquet-56.2.1/examples/read_with_rowgroup.rs",
+      "sha256": "b9c1b8cbb17d50fbe222b2ffaff36fce9b5b00eb24d2ec0bdb65da09dc1e6fe1"
+    },
+    {
+      "path": "parquet-56.2.1/examples/write_parquet.rs",
+      "sha256": "2de9708be17539d99b8f53af09b0de34ad2baef31a0a382c84dcae9880d73f7f"
+    },
+    {
+      "path": "parquet-56.2.1/pytest/requirements.in",
+      "sha256": "71720dc5110d9097ebff0b509c377876fd44964f7422d2084fa4ef72b8e7f5c1"
+    },
+    {
+      "path": "parquet-56.2.1/pytest/requirements.txt",
+      "sha256": "09875ddcadcb2d777c6da40affe245d84aef44290a7f0babdb78841322fc9554"
+    },
+    {
+      "path": "parquet-56.2.1/pytest/test_parquet_integration.py",
+      "sha256": "9f80d5f77476e3921d4b611348a6cf7f402e3702b128a7e4e5417ae4066d09bc"
+    },
+    {
+      "path": "parquet-56.2.1/regen.sh",
+      "sha256": "a2be9fc42462e3704ccffed6e5d87301f4d4a9257138f7a05c62cb5f32d9ef02"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/builder.rs",
+      "sha256": "c7ee4465cafadb07d68e819e9a96d345b95531366f0b5eab45995e465b8095bc"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/byte_array.rs",
+      "sha256": "e8a049890368f54ba2fdfbb60cdb762c2844ea25c62c1a703b8724a708dabe1b"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs",
+      "sha256": "ee45bf65cfc66c321913e5ea5b5a790365498d876c05ee482c5630184c0c7a76"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs",
+      "sha256": "b85b74f07656a623080db89c1a128e63496d1eca5f7d3f1a03e46057cf396663"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "sha256": "96053ede486ef2d3d437cc83c5f1e7f019d3a972778088f43040af7d3af25820"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/empty_array.rs",
+      "sha256": "ccb30ef265039e1a750cb9a52d7836eeca55a658310f7f5a06d17dd5641546c8"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs",
+      "sha256": "91f5a7701a293c31e0d0838767454f4d005d69ccb89901ccaf7bcc4d35fcc88c"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs",
+      "sha256": "d9b64f2dc57d0c14d2a365e340024118c1e82005ba9d101662010b02c9d1d3e8"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/list_array.rs",
+      "sha256": "319efff8ed9b3f0f53b54fd97e979f63ca6ba89b40a63c3ceba676cf0342c26d"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/map_array.rs",
+      "sha256": "2973fdb7bcdd2c1798773e7cf436c0ffb7d57bbce6aa581e920b9a1360e0c69c"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/mod.rs",
+      "sha256": "3c6e1abe2bf17b7acb5cc2a26b136a59078a0caac2df5289fd3ecb9ebe84d734"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/null_array.rs",
+      "sha256": "8bbfb5cdbcada3b66661053de5f92ee0d9ef41ae6c749b72a9fccdd8216917b5"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/primitive_array.rs",
+      "sha256": "00211c84f167175b851cc9b2946b54f7e3335942e47e57ade66a34d57efea8c5"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/row_group_cache.rs",
+      "sha256": "b8e04e7bdd70f56bae258ca451f35fecaa7688079fda44ad5f3a7d6ccc0fd628"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/struct_array.rs",
+      "sha256": "5a73f9b7ddc8d4e98d312ff63d2f17f430cfb3da7cd3e7c9909c072f615773a4"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/array_reader/test_util.rs",
+      "sha256": "6ce2f0e7b899115f1b6f1e7f9469b41b3d2c09e6ad8b8e2996633ff4a99cb4ee"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/arrow_reader/filter.rs",
+      "sha256": "01176a5b0d94a2ebca288cbe1aa3b2863279f47a92dbe70cfd32c0fa27ba054e"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/arrow_reader/metrics.rs",
+      "sha256": "c002e697b3cd14149d11cff0c660259d1232ec8fb264c7f74b1944d23d93f5e9"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/arrow_reader/mod.rs",
+      "sha256": "febcfad65c4bce865af63a30850e23abaeddfed6a76831df850b12accebb7309"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs",
+      "sha256": "5f467c2d41b44a21b19e0068583605a26472b9eff9bad2d20c90e10a51664a0f"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/arrow_reader/selection.rs",
+      "sha256": "e51510964588b4a67c01167cecc2b78224f8dbd2e6e823b67bb546522d03b7f9"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/arrow_reader/statistics.rs",
+      "sha256": "9938f91a6bbc76ed33dfc0b12e0aae8084850dec5d0ec230132fc0a884a498e2"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/arrow_writer/byte_array.rs",
+      "sha256": "cec8c42a942665da75039c055e99c9f472046ab3327c26aa572337130103560e"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/arrow_writer/levels.rs",
+      "sha256": "21dbdfd7595bd35d913d13ffe98e3b977b77de56d62d0cacfaf229a062aff2b1"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/arrow_writer/mod.rs",
+      "sha256": "17f64efd1fd16f0891c9e7126ca5d4d2776bda768972990d18b921f40a7abca4"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/async_reader/metadata.rs",
+      "sha256": "04215161ec9ef03fd383a0d02879c65ddb24eea58188efec7a7c9c759bd8bd6c"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "sha256": "d56e1be9095e0569b9346f3686136074a26df8b0453b7e2f5c64e363c341a87f"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/async_reader/store.rs",
+      "sha256": "9aa97b7b796616d3aad9891482a83428d1cc1c85fa27eb5c6ca7eebd412b3da9"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/async_writer/mod.rs",
+      "sha256": "bce04cda581f98d182d136b3d7d9b2a48e78333bbc02e09ad43086838e981cfe"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/async_writer/store.rs",
+      "sha256": "eded0a2d856d22f899fc488a1854c0906f8131c772247f60691c91591b08153d"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/buffer/bit_util.rs",
+      "sha256": "e839e96595d44ab5d72b3bbd3d7a239d577fd9e214eed39f8c6e3fb6481d9e56"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/buffer/dictionary_buffer.rs",
+      "sha256": "bdb4f2524b0ffa6e011b7e7df35d90d956838b5f634c30889a2c8d87e91ab238"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/buffer/mod.rs",
+      "sha256": "69e08e0b3347124397dcccd7fc53044629ea93868518aceb667e94040548349c"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/buffer/offset_buffer.rs",
+      "sha256": "1a72e073a70da46eeb6bee2827bee8cad85185eb6d236f11a38c689a75687174"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/buffer/view_buffer.rs",
+      "sha256": "5471b894851a1eeef614775ae08dc2650e53c1946e313d9723a512e8ff0b8958"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/decoder/delta_byte_array.rs",
+      "sha256": "4a227b591c6f0cf68f60d77f91ac9cf888ea926530421278be42338dbe507497"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/decoder/dictionary_index.rs",
+      "sha256": "81302e3798cc599e78d3d5718128c9b8817987a08c4ed2791faaff00f92a8658"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/decoder/mod.rs",
+      "sha256": "7d1425a2a0818b7443dc89e0c3a749c4c6e1ab4ff1c4b1141c57deb1604ca29c"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/mod.rs",
+      "sha256": "9fd433d0b5ab0dddd91087e703371130a8d1429170257f5c1d4955b5b55a6290"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/record_reader/buffer.rs",
+      "sha256": "2826d720e43169a770fac0558c03ae82b66bd6576c0ae8bd7069bfd62a7cd64d"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/record_reader/definition_levels.rs",
+      "sha256": "306cd1fdc37d3de426780922f9d01b3c38a58da39eb5a8de0bb5a91be54a980a"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/record_reader/mod.rs",
+      "sha256": "79d1a9a741532d0e056c5e279b123d8620372cf4e4a55d18ceb451dbd77bb814"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/schema/complex.rs",
+      "sha256": "01aa28247204afa921e50668da0da8e0018917cf5a898f614ee4216c36a4698e"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/schema/mod.rs",
+      "sha256": "cb3cb3c71ee8567189b34e2d1fcdd856b8d3da42c46cf6fef3d8c8e40bf377a8"
+    },
+    {
+      "path": "parquet-56.2.1/src/arrow/schema/primitive.rs",
+      "sha256": "92bec29c4987cd40109bcd5477984d8fc546c34d09c44f36ec8cd3d09d72c990"
+    },
+    {
+      "path": "parquet-56.2.1/src/basic.rs",
+      "sha256": "3ddeb735a68a97e0301bc42f8f8f01870aaaa168584ec66dc5ccf9e3d41a228c"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-concat.rs",
+      "sha256": "b3a573ed843d0fc72c1c38928da3b0816a90cf12161172187a0a349c28052744"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-fromcsv-help.txt",
+      "sha256": "8a96bb57a021849802e61b0b9d07ff459acd7f7e0320330de4e77ae09a8a2e41"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-fromcsv.rs",
+      "sha256": "128eaa11b9107bf6ddae8279178c5818ef6c5249fe2238eb40cc7940a29935d9"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-index.rs",
+      "sha256": "69b62f7bab48fe4c2e5dcf4bd9983bcbd74b7d8d5427236120081bf201477ff7"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-layout.rs",
+      "sha256": "9713ddebe469092b63e1494911003b60d13c4f93e4086b1396115d9a30eff86b"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-read.rs",
+      "sha256": "a409b3b62675070d43bcddce1c1455bb417f5281a9eebb6dfe148c6f92d22ba9"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-rewrite.rs",
+      "sha256": "49b7403984fc0d7ea328afaf27789e6c92f303baf2b574bfc605083761957dba"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-rowcount.rs",
+      "sha256": "3940ee5a39790788dd14a089c3f56528c12ab509c7dd050f2078d58741c0209e"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-schema.rs",
+      "sha256": "e2e679ead30cdf100c376fb462d109b6e8b0f18d57175cceeacc9eb5b1739e63"
+    },
+    {
+      "path": "parquet-56.2.1/src/bin/parquet-show-bloom-filter.rs",
+      "sha256": "e5e19b39ffa68e501d069dd924a08a6fbab417b6f6d18f0e80c6909987f4e8ef"
+    },
+    {
+      "path": "parquet-56.2.1/src/bloom_filter/mod.rs",
+      "sha256": "0f41c7b77da36e2d02aed20af46d37dbf9af53150be909eac1ee224653011dd6"
+    },
+    {
+      "path": "parquet-56.2.1/src/column/mod.rs",
+      "sha256": "b797c4a8e23ce08b6664d03e42cfcebdb02faa8c7c1d5139d8645fd8a5dbb686"
+    },
+    {
+      "path": "parquet-56.2.1/src/column/page.rs",
+      "sha256": "0c5ef002d8acb5c526490891b569cd9d3066ad273a4a528ec27bfdfba422f526"
+    },
+    {
+      "path": "parquet-56.2.1/src/column/page_encryption.rs",
+      "sha256": "c813be13ccbbdd95114a59c46eed5e889688b0138fd1ef341cf69c76fea9580c"
+    },
+    {
+      "path": "parquet-56.2.1/src/column/page_encryption_disabled.rs",
+      "sha256": "ea2d970cc468c12a9015eea64ce291a8bd63efb2e5a7292f8d31f4230f7ec476"
+    },
+    {
+      "path": "parquet-56.2.1/src/column/reader/decoder.rs",
+      "sha256": "3f45d8dae3ad0bebb61090008712f36a174eb0aa8f790ce2d342c522d0036c08"
+    },
+    {
+      "path": "parquet-56.2.1/src/column/reader.rs",
+      "sha256": "fe58781d7318402b9e922f329ce00e589c457ce5eb9abf23933d71831dde4d13"
+    },
+    {
+      "path": "parquet-56.2.1/src/column/writer/encoder.rs",
+      "sha256": "a71b3799fe3418cf1221572749fae0b2848bc783bf6c4eb95d8b106caecbc3cd"
+    },
+    {
+      "path": "parquet-56.2.1/src/column/writer/mod.rs",
+      "sha256": "1031e3e5506186b649bcce65d906ce42df72583cd696bff461c4a1b6132287ff"
+    },
+    {
+      "path": "parquet-56.2.1/src/compression.rs",
+      "sha256": "8495aa89b39d28f5c8b1bfe36a50c7cd1e9870ebec0f322bc960c89f47da87ab"
+    },
+    {
+      "path": "parquet-56.2.1/src/data_type.rs",
+      "sha256": "79714e66b109f506e488ecd4b12385cd1de6be19266714db5303570f4a5f48b7"
+    },
+    {
+      "path": "parquet-56.2.1/src/encodings/decoding/byte_stream_split_decoder.rs",
+      "sha256": "017114b443e406d29fc66be8fcbc280295a3486802170820c548ed9b3ff50c58"
+    },
+    {
+      "path": "parquet-56.2.1/src/encodings/decoding.rs",
+      "sha256": "9f716d14ece8d096c12b37b9d7d2bc8ef303dd8075299bae90413cbbf0994da7"
+    },
+    {
+      "path": "parquet-56.2.1/src/encodings/encoding/byte_stream_split_encoder.rs",
+      "sha256": "8ea48728f12212c6fe75f705661e1deb7566a9f9e4cce0f021a411ddd2b635fa"
+    },
+    {
+      "path": "parquet-56.2.1/src/encodings/encoding/dict_encoder.rs",
+      "sha256": "228cc915d323e2d9fa9cc4c00e3764c392f5c907b846304477fb27dfd4857b34"
+    },
+    {
+      "path": "parquet-56.2.1/src/encodings/encoding/mod.rs",
+      "sha256": "33d179e3b0e2da9fe7e1c93f8e61c360ceddab52bfbf680a3c6407c946227070"
+    },
+    {
+      "path": "parquet-56.2.1/src/encodings/levels.rs",
+      "sha256": "96c142a331d2b2cd1ed1d8e2e63ba9d99727a187f2f626a38b33036d480e4885"
+    },
+    {
+      "path": "parquet-56.2.1/src/encodings/mod.rs",
+      "sha256": "14df7b4bc46628bd874604ce22695832b012e2b59f4ea2912f590c169386821e"
+    },
+    {
+      "path": "parquet-56.2.1/src/encodings/rle.rs",
+      "sha256": "86a9a4f2faf0552b445ee6f87e42bb3174bdae5882a66ae0c30bd816f7787695"
+    },
+    {
+      "path": "parquet-56.2.1/src/encryption/ciphers.rs",
+      "sha256": "02da8cd07fbc3a39ec9eb62e980c98cb7054b5a51054588f1ad2d0dca3d7868a"
+    },
+    {
+      "path": "parquet-56.2.1/src/encryption/decrypt.rs",
+      "sha256": "fd21ce4bb8e5b2af98df8e4a28612fae14760617d5116c0251b23df3c5e549b1"
+    },
+    {
+      "path": "parquet-56.2.1/src/encryption/encrypt.rs",
+      "sha256": "35b3dd10cf83297703faf935e4e8805e1906934ae4f6a60a353588a6e923a4a7"
+    },
+    {
+      "path": "parquet-56.2.1/src/encryption/mod.rs",
+      "sha256": "13822f0399262d5082eccaf5d16c2fca76e536bb28ac3077dd06d7ad3bc094e7"
+    },
+    {
+      "path": "parquet-56.2.1/src/encryption/modules.rs",
+      "sha256": "7c0bee268abf8efb090c4530e9461cea629b60876877b7c96b050968a72b0d31"
+    },
+    {
+      "path": "parquet-56.2.1/src/errors.rs",
+      "sha256": "3aaa4a62ed8ff2fccbc60c44af78e9a1c3269814c1887bb1b54b8fcf09a1dccc"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/column_crypto_metadata.rs",
+      "sha256": "48461979b5e9d475d1e22cff7ea5fad6ce9adce3813fa31aced646d98de5d9e5"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/metadata/memory.rs",
+      "sha256": "de5485b5bc80bd57db1f20bf8bb20fc909709406f7a3a00cef831409cdbc3a87"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/metadata/mod.rs",
+      "sha256": "48bdf021f46f70a3540079584bd15a02a7192e2f23b92b9965d463fa5762958c"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/metadata/push_decoder.rs",
+      "sha256": "a9a8896c950fbce765891f9887472bc41d453d0323c673080fa8ce4dcac5255a"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/metadata/reader.rs",
+      "sha256": "f96b87b339921963fecd1ff53e21481c10d593b7d596f89badd7a170ffa2a66d"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/metadata/writer.rs",
+      "sha256": "2db38640d02def31539310760c94b1fb351efabb6a4ed20b48939e7a956b6868"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/mod.rs",
+      "sha256": "7fed4af4120320b3c4033129c04765d88b01cf6fea95def8558776f29eac4dd7"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/page_encoding_stats.rs",
+      "sha256": "8e977360c863457ae8515bf4b146249dd204035ed4ac666914ca4fecfbb5308c"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/page_index/index.rs",
+      "sha256": "1481d4542ec9c5d6a4b1132ff60f651c19e990ac2346aa38418f229614a1d8ed"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/page_index/index_reader.rs",
+      "sha256": "99190090c6590b41978130293023ada18550234ac69d04ded5eb3002470e5083"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/page_index/mod.rs",
+      "sha256": "b22b4372a3a9e749a50be91934cf0069fc0211f350bb3d55b6c404036fecd1aa"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/page_index/offset_index.rs",
+      "sha256": "0169d80a778df693498cfea62df3ea4ea898a880d23d831b004ae2c67ac7cb29"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/properties.rs",
+      "sha256": "26221e58e60f4043a0594b1436963f77e97d2151ff467b63c2395b0497ffa28e"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/reader.rs",
+      "sha256": "ce108a35216fdd53a07731d3c7c754db50335302a5c68dfcf5774fe8516140e3"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/serialized_reader.rs",
+      "sha256": "ca38fccf7aef9cc1bf759ab91e2bda89dcb77dcaeb2abf065c2820656ea28e68"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/statistics.rs",
+      "sha256": "7e6225b5e842e956829138946061f976b2e0f9351b7081e10b6f5d6e46e4ebba"
+    },
+    {
+      "path": "parquet-56.2.1/src/file/writer.rs",
+      "sha256": "b398d2bae029520066ec85f06df28e62da09fb933e1c421ab02d7e137a257343"
+    },
+    {
+      "path": "parquet-56.2.1/src/format.rs",
+      "sha256": "14fa0958710481a9616e902a32991baa3e998f69a5b0d07f4002a286fa59273f"
+    },
+    {
+      "path": "parquet-56.2.1/src/lib.rs",
+      "sha256": "626630db429a2645fcb916d8bc1226e0cbe24e5246699eee1eea5dd7f8ed3541"
+    },
+    {
+      "path": "parquet-56.2.1/src/record/api.rs",
+      "sha256": "7b8f850d7a599e03340b3f21920832157d74c188b6f2ea10d3824bb88339db3c"
+    },
+    {
+      "path": "parquet-56.2.1/src/record/mod.rs",
+      "sha256": "b4f026402e005579250d97cb6238999e1ac22b87e2c075a3eaf311f169b35cdc"
+    },
+    {
+      "path": "parquet-56.2.1/src/record/reader.rs",
+      "sha256": "d8f06a578dad9f91cc5c11843a9b47378c5b769ab28111759ae101adf17e10fd"
+    },
+    {
+      "path": "parquet-56.2.1/src/record/record_reader.rs",
+      "sha256": "cffc96f01028676ada1a555debafe4ba5b15d47253b7b1583b2455ee2b3db932"
+    },
+    {
+      "path": "parquet-56.2.1/src/record/record_writer.rs",
+      "sha256": "41efd6c6aedeee01a3e8097c9216fcc337510ba608f3e6318658f3b916258c20"
+    },
+    {
+      "path": "parquet-56.2.1/src/record/triplet.rs",
+      "sha256": "7a31a193bed173368fd21fc2f5b1fa06f648e9e46db3e78db3c15a692b54caeb"
+    },
+    {
+      "path": "parquet-56.2.1/src/schema/mod.rs",
+      "sha256": "a365a4b256a32ad1779e23f04252803c9da2f6579b77dc38d38c43fe7ec99fd4"
+    },
+    {
+      "path": "parquet-56.2.1/src/schema/parser.rs",
+      "sha256": "531614d5d06fe0e40da4f37c9bd5b2608a2922e3ad37ada5e70d304f166f177b"
+    },
+    {
+      "path": "parquet-56.2.1/src/schema/printer.rs",
+      "sha256": "e4e131e2c4c4cc2da3d4ff8bd5e19bf6df50592d46db87483fd4bcd237afaf64"
+    },
+    {
+      "path": "parquet-56.2.1/src/schema/types.rs",
+      "sha256": "6da3fc4759b36af4c57320901347fd3fb1e57a40327a669a66fb77e8b4c289a3"
+    },
+    {
+      "path": "parquet-56.2.1/src/schema/visitor.rs",
+      "sha256": "452ff71b92d6fd42737c4da8004d0f98a6ecd805b4bf44633a19f0d3a7d31812"
+    },
+    {
+      "path": "parquet-56.2.1/src/thrift.rs",
+      "sha256": "5fd1cb7069e2806c6b6586453a2360cfd798025b4b2c957a021e0c508ec72406"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/bit_pack.rs",
+      "sha256": "ee166cc8e9c93c16ee1e54f4c5ef60f387948d5fea248b61c1bf45c953a5d5af"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/bit_util.rs",
+      "sha256": "8bd572e8b6a99315bd00d10db3826a3c0df133241af9674a8afd28034bc6bff9"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/interner.rs",
+      "sha256": "f9938ddebae71ca0a6c274eb9471943cc82c8525f4aea6d441c058ddef28f0f2"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/mod.rs",
+      "sha256": "129f0cc534ba8ccb25f962fa068b197838d5b96258f0d27c1f057ccb9885b7e9"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/push_buffers.rs",
+      "sha256": "4191abf5eb951226ccab78889a4387544a3c6a1d1f9b8232552a38150458bb5e"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/test_common/file_util.rs",
+      "sha256": "f44d07d280c9e473da2780d4d0860fc45d2e72e48afcf828eaed13efb3c17a0f"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/test_common/mod.rs",
+      "sha256": "e1193f2ddb43d626d01129a5fb11ef550d93bc129e1652a9df920a91bcada13d"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/test_common/page_util.rs",
+      "sha256": "e0ff40acdc5932299b754289b645c491f7fdb292a7d49af6c9a4e54120450084"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/test_common/rand_gen.rs",
+      "sha256": "3dbe7d33791d0e7d33dfe9db28172669f639fe7acff4dd95e10e0fe46a7cbdfb"
+    },
+    {
+      "path": "parquet-56.2.1/src/util/utf8.rs",
+      "sha256": "bfa5b876a43bc5d124ece8153a18ef08da244e1621961ba8e0fc03147c881ec0"
+    },
+    {
+      "path": "parquet-56.2.1/src/variant.rs",
+      "sha256": "84e12f2995f11e9eb3fe7413b0a6342d0a9b2460909609a8952816b0981cc733"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/bad_data.rs",
+      "sha256": "563394f7a6b1f8d1e29bf3683f2e523846e485c264c20e734a575ccc0e5363f9"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/bad_raw_metadata.bin",
+      "sha256": "6b5ea4cf5c2c2098f59d658c65188089ab0f4db4434d3ad1176e9ec0f93b092c"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/checksum.rs",
+      "sha256": "93a87027886fd1460dbbcf349ac32fd82efca2f3bd1c961a9e7038d7555a6044"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/int96_stats_roundtrip.rs",
+      "sha256": "46c4ca1fe3fcc9e6f37c0e642c34ef3da81b0b14d9423d7617e9462c36d3696b"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/io/async_reader.rs",
+      "sha256": "736fdc6214e47aa7abbee1eecc3ff3299c4a7bfdaeb20d2cab74cf98949ef0fb"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/io/mod.rs",
+      "sha256": "b585eead3052a3a7c6b35b51af77be24ed618325cbea71acbe7daafd10a0139d"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/io/sync_reader.rs",
+      "sha256": "6281d93d4f8637c0171aa248f834375928bec7ba088076334485af4ab8c9bba7"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/mod.rs",
+      "sha256": "889e382eba2de1b31a5761f071aa5428c16cefda1f94b3cedbb8764a58095f76"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/predicate_cache.rs",
+      "sha256": "9f58168962fd88ad0f4b79c586fea373ee4a187baaeba9b1cf6bd7dce6cb89ca"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_reader/statistics.rs",
+      "sha256": "daeb094b41f87d0288275a91149c90d24563afe6d1c3e066fe5d496ef7336df4"
+    },
+    {
+      "path": "parquet-56.2.1/tests/arrow_writer_layout.rs",
+      "sha256": "baa39ac1a82c1fe7bb88318e12393d5919f3d87789b84a200fa4dc34779ea1bb"
+    },
+    {
+      "path": "parquet-56.2.1/tests/encryption/encryption.rs",
+      "sha256": "5f354eb573a85105ecbde0b8f5efc6d5a8aac7508c12bb0c50d6169fbc6c42d6"
+    },
+    {
+      "path": "parquet-56.2.1/tests/encryption/encryption_agnostic.rs",
+      "sha256": "d12d700884ddccca1f17f50a4226b5e429f7a6c03913b2a29941b42c10431e46"
+    },
+    {
+      "path": "parquet-56.2.1/tests/encryption/encryption_async.rs",
+      "sha256": "0b318b1142ac3d3a4c53106479fa643c83de93b17cdff0354746c6f23fe1b320"
+    },
+    {
+      "path": "parquet-56.2.1/tests/encryption/encryption_disabled.rs",
+      "sha256": "c684f55f3c5d779d862a3fe1ea0fa811acfbee98bd8e4ba5dd9d276590468757"
+    },
+    {
+      "path": "parquet-56.2.1/tests/encryption/encryption_util.rs",
+      "sha256": "e7a2c33cc46b8fed906273c37b2e291e0a4bdf6c08b2bb0c0f6471a5d9dc3704"
+    },
+    {
+      "path": "parquet-56.2.1/tests/encryption/mod.rs",
+      "sha256": "6112316d394e4288f8f8b80572f00c21f911191c331ca10e77079b513ce5f7b6"
+    },
+    {
+      "path": "parquet-56.2.1/tests/variant_integration.rs",
+      "sha256": "2cc059b1251c275f0f1f0e57b28e8e5fae3aaf82f42b3a7f3843e1d178a84b61"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/Cargo.lock",
+      "sha256": "d5ec88bdf20b4bcd8594a869ee28bde79443855ce89f97813ee3ee9b5d0aeb74"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/Cargo.toml",
+      "sha256": "59acf9b05371310207b25bcd9c77eae842bb324643a974ad8564746a6d12c784"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/Cargo.toml.orig",
+      "sha256": "bedbf9c34db12dd9d5b07e2ca600ec79fb1bd9de7c05a7c9e30920d1bda7ba1e"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/LICENSE.txt",
+      "sha256": "232588dc9ad2096eb589a4f46bd58aafc3b57a38b146196c3d38dec884359888"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/NOTICE.txt",
+      "sha256": "e69df975e8b13bdd2c12b553e07f924667a5b79c5292f5d06cd8d15cc9c47470"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/README.md",
+      "sha256": "14866917e5119e61c5881790125c76ba8d97b612ddac94e9e6f6ddcc82918978"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/benches/aggregate_vectorized.rs",
+      "sha256": "df746a4c95d6d2fb48c794afcaa1775d5b907544ccfaabc7db1fad86d0004738"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/benches/partial_ordering.rs",
+      "sha256": "663c107976991560b5369ebb5e73682e6dfad29e3e7e714c8f3af952b4597a46"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/benches/sort_preserving_merge.rs",
+      "sha256": "863870aca64d5eb4264ef234c20d9bb899af9b98a5e66749df29e3d31bb58bb9"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/benches/spill_io.rs",
+      "sha256": "6d26b1e682431a3c4d078a4cd10b107e15bbf0e439a166f4cf853cf66a92c582"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/mod.rs",
+      "sha256": "0d0d946b147d5f4609e36dcc9d2640c942bad4c4a46e8e4314f095a264f525b2"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/multi_group_by/bytes.rs",
+      "sha256": "be4ae15e5d8bee00d9b5dd342d3ee013d922aace4b4f268e42f121c11cf9ea32"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/multi_group_by/bytes_view.rs",
+      "sha256": "77fac4c812915834fb9ea28912269c298facc3a047d326abccbd7ba87d578775"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/multi_group_by/mod.rs",
+      "sha256": "d6c062fecb283f499f7d4a6d69732fec54c0ec3c5fff6cd6072d7ad427824736"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/multi_group_by/primitive.rs",
+      "sha256": "f0871c98d8d61773295dbcf89d90941aef04e19a8577809d55642a5980fd0795"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/null_builder.rs",
+      "sha256": "97c2985fc9a975afbf2d03bb7e63d5c0060f92846f280e985e52eba84dc44152"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/row.rs",
+      "sha256": "17d2eff2fd64aa3433370647e856c7b5d14f347bdfdee30389025ca08e064c52"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/single_group_by/bytes.rs",
+      "sha256": "a741861230597626185bce03e49f2e6809d97c0bc499a198be8f75345493f585"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/single_group_by/bytes_view.rs",
+      "sha256": "e28b8242419d6eed1e9cf7bb02eb0394d0462aa39695873698df4788ab60919d"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/single_group_by/mod.rs",
+      "sha256": "cdfa40722253571e0cbd1e9da9c398a9e854f27488aa07805ed21f56a588f9ee"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/group_values/single_group_by/primitive.rs",
+      "sha256": "57cbe5b024aa435787721136fb831fcc51811ea3e21ab652557bdca0cc7e6f2f"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/mod.rs",
+      "sha256": "717ce9eae36eda0c9e5a9d5e27bee8087b02e275c9e6e2f639ca7b72a6c172ac"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "sha256": "ed4b99438bc2951348aa55ec0cc57301763b81a91a024fc5ef0495be2d0871db"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/order/full.rs",
+      "sha256": "82a8c8a27b2c44afcb26b59fb27c3819f46ebefc23558080d942318942bc6dad"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/order/mod.rs",
+      "sha256": "b641cf0fba5537accefac5d189ab8f39d55a3f3a067226f0de0dba9be6265ad0"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/order/partial.rs",
+      "sha256": "2a0cf9c5602ea3120cef70cba2cb3cf63f28a0788544c26b40b11ed1b560c5a9"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "sha256": "b9bbc206400e2b06cc4ced79c12d9c26e01b8fb71f000a4b9939073146c89ed6"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/topk/hash_table.rs",
+      "sha256": "bf0e762a580ca2df60396ac9a235d71516fac90d5040ab1b1164c0afb5ae6bfc"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/topk/heap.rs",
+      "sha256": "63158c91c7fefa245002e5e9437b75e2833dd754f9ad31c6d6152082cdf99cb6"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/topk/mod.rs",
+      "sha256": "b763b250f243428f1c15d6961a34e7294a0bf27aa18876092300a16f7dee87a7"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/topk/priority_map.rs",
+      "sha256": "59011c035aa63e9eb600c520485d6bcbfb72e0b840233fc97b36e7c44fd2c9a1"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/aggregates/topk_stream.rs",
+      "sha256": "a2b1315df3923d02dc4d6814606bbbceba23aa47ed716d78dcffc5b0e60c877e"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/analyze.rs",
+      "sha256": "f930cc560d7b0a957b690fcba3cccbcf70c96e42b5dd692c565d09234e2b13d2"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/async_func.rs",
+      "sha256": "225797f8d82e7e24613d362ca9b262298bfa2c35cdd454d307a4b6bf6140bbce"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/coalesce/mod.rs",
+      "sha256": "0b3d97f9f4ec8af78769f196933c97fe827c32216536b8f6cea80995e0ab4bec"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/coalesce_batches.rs",
+      "sha256": "8018b1e858e2b1a1bb44d6707b298423181927412e9da928817b10d84553a4d5"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/coalesce_partitions.rs",
+      "sha256": "826c87b7f8d89cc44f6baaf83c083bf177b524987382443a52edfb0e78a95639"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/common.rs",
+      "sha256": "40532e6e64157e70c6163d9010d2089e271b34e058e46666b997619d44b87c76"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/coop.rs",
+      "sha256": "13c2c52d906e6be80d2db5814e34cc9d340a7021d021ed27155b584cf2e43636"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/display.rs",
+      "sha256": "dbdaa86869afe69081da6c80f710da7e729b2f0e0bfede1d2f545e0f5d77eaf5"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/empty.rs",
+      "sha256": "4cd57c8544b03b390039e3365681fad0dce29e3d53ebcdcf79693e38d168b948"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/execution_plan.rs",
+      "sha256": "b81590a69cae50adfb772f90293034902e10838e4eeb7f61bd3c574fa23da902"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/explain.rs",
+      "sha256": "931cda4bf21e65d5401b994d2bf814018ae2617debd5771c25ec96a6154edee2"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/filter.rs",
+      "sha256": "11a049b24271f3b2980e4ed99791036ea4b206e2b083212e19fc866e7ec0ff04"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/filter_pushdown.rs",
+      "sha256": "b51e7753210988d05087c4287e735afd9c6151c3c698bdd7437631bfcab2adaa"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/cross_join.rs",
+      "sha256": "352add5ea0c35bc667793ffb93cbfc963c1b06b30d52145e9cba71f17e29fb32"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "sha256": "c318e1d690e62e6794396a59778d0034c89ece601af2270b8933087317bd88fd"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/hash_join/mod.rs",
+      "sha256": "37b59af156fde34569d9e914734f021471d09a27d3136b73760e89dff1f898fa"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/hash_join/shared_bounds.rs",
+      "sha256": "54265d46c51c89bf8a3a6c988a75baa01daaf2ca5dcbe9d49ca6a5719423bbbb"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "sha256": "ef4aa42deb0feb894da1300e4ba0fa71733c212560ad117c9f19a15d1e714952"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/join_filter.rs",
+      "sha256": "fe67d90111848beaa2a8a04bf142192f2d9fd2e9d6c87afee876c2cff56f11a2"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/join_hash_map.rs",
+      "sha256": "fd97b820a4d25c69475f583173711639ea78b78801fe44bf5e433e4d4ca9e010"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/mod.rs",
+      "sha256": "3d345f025b964f2f0c3d650814152d8e6569497b5790f191d23fb35a66eaf8d0"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/nested_loop_join.rs",
+      "sha256": "f981ada0da9b7bc94fb5f0441752fbc57180add750ed756a537ad046abfcadfa"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/sort_merge_join/exec.rs",
+      "sha256": "52551095e8da5114f9a163d3d7f1453c0054104993e22050dba08f5b0019bd45"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/sort_merge_join/metrics.rs",
+      "sha256": "47c243ae293cefdd4fe8545cfb097e4542ee4fc003795c00e2a8fdb8e46fe27b"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/sort_merge_join/mod.rs",
+      "sha256": "3b880818fbe5d18203363a80e489fa6236ea309556f8e8ec2e641fb19d600e30"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/sort_merge_join/stream.rs",
+      "sha256": "3d63180dc64faab5ae17b8c4615bf071324b4aca646ff4141cea5af53db0bcb5"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/stream_join_utils.rs",
+      "sha256": "5bd45d86114a833813874147e854e0aa72a8b1f6c1d1854ec3e21fe88a9f5689"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/symmetric_hash_join.rs",
+      "sha256": "c2ab11a1f6a3a4ead25943b03fa2e986d395ffe521df2e6d6a13f4e0145d249f"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/test_utils.rs",
+      "sha256": "df3b13de8bd75cd26e1cdf426fc023294a7246c1b9af1f04db37f6b3a6148077"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "sha256": "00b555857d45739f798d5cc54094f2a1520fdbdd8b6b96c0122b6f11ab743592"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/lib.rs",
+      "sha256": "21ad788f4668ab63b2e2793e1b87eb4352b0435ba86a84cac205bd570123daaa"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/limit.rs",
+      "sha256": "2d6ff12837c773735eedec66a71aea34be1b1ad1caef95699c6e8e746df5d0a3"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/memory.rs",
+      "sha256": "c1bf4dc5b39da8b124a80996471cdb6e39a72cd529952e6b469322a4823b4dc6"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/metrics/baseline.rs",
+      "sha256": "8203f7574442f938c1db671201a49b472170a2c0d1cd527afacd611d6e76ba29"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/metrics/builder.rs",
+      "sha256": "84e4e81215ff40e3afde41ba44e317f3c23ccabb9cf07588b1405c56720bd093"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/metrics/custom.rs",
+      "sha256": "1d73289bb14e118949c5bf86d25b1df0c109b9fd4c03c9b15c9f20a5e3899adc"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/metrics/mod.rs",
+      "sha256": "f8f9f81db17879b0362f0f637fdceb9fb04e0e999ab38a0ce13f1d8f4fbe9a07"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+      "sha256": "dadea64de5fea9d9837aaa8e23aede19780a70603549b55b332d95f67f0d5e94"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/ordering.rs",
+      "sha256": "5894507511c6e888e9c0aacf68fdc8c47e76a9d2efcc278bf6b937c5ad61d83c"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/placeholder_row.rs",
+      "sha256": "458a98d1bd996587a1755587c0bf30edf94492051ab2955bb305ea7384d70064"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/projection.rs",
+      "sha256": "ed1455b2826d4535504972fc56273ca36a8b650237fe81acf380a363cf15fced"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/recursive_query.rs",
+      "sha256": "955a74a03b63bf961d891f883e9fbb5d1084984c62f24ca0693b6603d7229d9c"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/render_tree.rs",
+      "sha256": "79ba2d98c5a095748cfdad492ca484c62e5b32e7e4ea2c7c0f21c00a2fd60629"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/repartition/distributor_channels.rs",
+      "sha256": "ea899c23c489212b5439ebcef556e7b96842154db0a8712ed2f303ab878afbdb"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "sha256": "3693b1490841bccc53295cce68a07f8cd7606971223cf097959fb6a0db95c7fe"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/builder.rs",
+      "sha256": "81c6ee8e95661aaef113a4cfd072e96c4fc6b3d91367eff443229c753f7a5828"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/cursor.rs",
+      "sha256": "b1009760110076060627650c75a34babd11ae4cbd50e5ea2ee548a4fb0a7043a"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/index.rs",
+      "sha256": "c8b80d6650dd1ceb2a9f766bd5a6411179001cd3f01e8208e660610b8548ae23"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/merge.rs",
+      "sha256": "b0fc14f7911ba65ba7049f5cdf07a8aae94b6db4bcf56be77b586dd0f0a95b14"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/mod.rs",
+      "sha256": "306abfae0108b5b5b534837fbebf92ff33ec6697a516eb52eac4362e1504a2b3"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/multi_level_merge.rs",
+      "sha256": "c0a2994c511b5418ae9507ab94a1f2bad2144cadac0ce5c79b28ae8d8d97943a"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/partial_sort.rs",
+      "sha256": "f283f041ddd419deafd41c35661689fd29f74fa131b95888210836e7f32e9bd7"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "sha256": "4f5b23220727ce7b7e1284520549d9761ea24d76e240c123b575859d9c03533c"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/sort_preserving_merge.rs",
+      "sha256": "ae14f61b41d55f1c487b8fb2849cdb7418003df2ec6190f4feec5ef90fd6deff"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/stream.rs",
+      "sha256": "ca8f042c4ef41b96c3c25d1e01d56e8ae7fd527aea97fda85413d7bc2e2042f4"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/sorts/streaming_merge.rs",
+      "sha256": "442ed1fe17d2ba4ef66b9e2c25486d3d671eabbd637f4b6fde1ebb54ab401a28"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/spill/in_progress_spill_file.rs",
+      "sha256": "3996f3220242f0e5ad650b692850af4a9a73f0cf9436e5e16e842d37a55e7e72"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "sha256": "7d863585bf0d65a400c18ab1e5abc17a1b1e4261123efb262a18393eb3d6b851"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "sha256": "4f9e12fd3ebe37da4afcd7e69901445c52d5db85ca5f4b506599906b1777da84"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/stream.rs",
+      "sha256": "af2aff318e6d02faed1d668a85261b0a9d62f1c9d7415d13b5bb5e007cf28bc1"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/streaming.rs",
+      "sha256": "7f4d801fb6a6174112f8488f021a3aff4ad8c68119d7a5293c53f2f8522dd9ee"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/test/exec.rs",
+      "sha256": "24fd849895246271c951a151a68f08807fc45bfafe901b116f4687a48f2f2055"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/test.rs",
+      "sha256": "acbcdb1ce0424dc8805a4534fd129bfc21cf3ea55b52898327babb4d168b171a"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "sha256": "ffff697eaa532e2438b2f07bdf975656356def0e2d83e3336db32ec53f3cfc61"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/tree_node.rs",
+      "sha256": "42b69725973d9278ec335e3e44c4652289d979e559de483c7aacb4a6d90a8165"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/union.rs",
+      "sha256": "f6a474a35cb5f674221e1a387cbb1965332dbaf06ed5d83d344c81e27ac77bf2"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/unnest.rs",
+      "sha256": "68ce9f95276bd1cc49ee2c35ae5114b3c101f0e104e9008fbdc0dcb965abcc7f"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/visitor.rs",
+      "sha256": "11ceff0dc2cf4c6dad9070a4ff135c32e5df0479be4392bd807dfc3aa54dd5f9"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/windows/bounded_window_agg_exec.rs",
+      "sha256": "4d5286a1e5798fbbeeaa71b77d13a809e417ca24cad1ec8d34caad22c758d611"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/windows/mod.rs",
+      "sha256": "b40f9bf8e29c3447063d4b94cd6fdc791ed2eee699354d42e6afe5e2b92be059"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/windows/utils.rs",
+      "sha256": "72a808e5de0255a00c3fbff31a796522d05573862bd5a54d39aa285c9df59aae"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/windows/window_agg_exec.rs",
+      "sha256": "a4924f7abac41e25bb43bedda241ee4dbf935358b74f3bb4da73fc24f367603a"
+    },
+    {
+      "path": "datafusion-physical-plan-50.3.0/src/work_table.rs",
+      "sha256": "d12bb3791f2e7736e23374989258071d160d072d13e5b4b51cbf62a23039e122"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/Cargo.lock",
+      "sha256": "0a657a3737cf389de895f6e7e7a866e61d1098b199ee39351f05f7fb52f3d4c3"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/Cargo.toml",
+      "sha256": "462afdcdbc10312e19aca1de74af63c46253a4b9e4343a2995ad23fa71f7d0f9"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/Cargo.toml.orig",
+      "sha256": "089f4072d2aef2f37c2d0becc5cce88b1dc66e736b53ba869d4e33323864a0ed"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/LICENSE.txt",
+      "sha256": "232588dc9ad2096eb589a4f46bd58aafc3b57a38b146196c3d38dec884359888"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/NOTICE.txt",
+      "sha256": "e69df975e8b13bdd2c12b553e07f924667a5b79c5292f5d06cd8d15cc9c47470"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/README.md",
+      "sha256": "1159c3741a28598eb77b5f5ff91739620fec0660012ab0b398a7047420962706"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/access_plan.rs",
+      "sha256": "97603d03757ded1086c6fc22775cd8b482e6f9f0ff8abbcf2b08c189df1175d1"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/file_format.rs",
+      "sha256": "cac531c6044eff4025c703ce1a869eea5cc76a937e10b0f07f2567d9a1639362"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/metadata.rs",
+      "sha256": "96c87b08736d146d77954d5413ba6285e661ae7009177372b99dd4c180cacc1e"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/metrics.rs",
+      "sha256": "e0ac06c146221172d57701ad6b2a22483e4ba1bb94bed2ed8b10392ca4eb1923"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/mod.rs",
+      "sha256": "39310caf871ee0f8566e727a52079215aa077e0bc934229a4ec4c1204ba5fb15"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "sha256": "d9bb0d6ec698ba56dc05282b295e4ca84abd0cc3e7cdfdce0a88f6c889d0d6f6"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/page_filter.rs",
+      "sha256": "55e7937893457a944adb803dcded308dafca4ee1d56f3332c3c34c659c36f0f3"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
+      "sha256": "cf7971952c5aa1dc857bf84e59288830adfd431429ca2ba849a882584592533b"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/row_filter.rs",
+      "sha256": "35377c8f0490b3f2323cc91ff832440fb4c9d964df986864e8bcf16e94cfd7d6"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
+      "sha256": "f9440716915d484582b2a3a07de568002fee7eb88727b18ce6891b199da04da2"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/source.rs",
+      "sha256": "6be03137c0857567e83859498e3aea38af3394e1e1ba857830591e0f1bc3a4e5"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/src/writer.rs",
+      "sha256": "afec587359d848949e12fd368b78ad9c1da271f12c662bec96c2ac5e4ad82f42"
+    },
+    {
+      "path": "datafusion-datasource-parquet-50.3.0/tests/apply_schema_adapter_tests.rs",
+      "sha256": "5651eb3d9723b39564b36c9a625015053630c815218dd1d4b62de8d7a5b56aa6"
+    },
+    {
+      "path": "datafusion-50.3.0/Cargo.lock",
+      "sha256": "1c9734703e678c8942bae8975a3b8c0e0f43441646d24c2418c6be154b2dd9d8"
+    },
+    {
+      "path": "datafusion-50.3.0/Cargo.toml",
+      "sha256": "afb9e5db53c9a7ae336e5f4132f6c77829264c1967bb22735af0abf1d300836d"
+    },
+    {
+      "path": "datafusion-50.3.0/Cargo.toml.orig",
+      "sha256": "1662b69f09c22b7e1844d1878aa83187414fefa85e85c67d9428de90d10bfdc4"
+    },
+    {
+      "path": "datafusion-50.3.0/LICENSE.txt",
+      "sha256": "232588dc9ad2096eb589a4f46bd58aafc3b57a38b146196c3d38dec884359888"
+    },
+    {
+      "path": "datafusion-50.3.0/NOTICE.txt",
+      "sha256": "e69df975e8b13bdd2c12b553e07f924667a5b79c5292f5d06cd8d15cc9c47470"
+    },
+    {
+      "path": "datafusion-50.3.0/README.md",
+      "sha256": "f719979f2578726b36a44d4b6a51e93859d593340ec49e3f7956228c1c12db0d"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/aggregate_query_sql.rs",
+      "sha256": "fed7323af595ba957f110735a30e73863698c7a515d250f2adc71fd157314651"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/csv_load.rs",
+      "sha256": "d7b52f549bf65263662c41dff61773207bbd99a0242a72dadc2101d7047cfbed"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/dataframe.rs",
+      "sha256": "b7cdba5398911713dbce1d7e8e226f4aff6408fe7091fea36883e87060e990a3"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/distinct_query_sql.rs",
+      "sha256": "488c153be2c1a0fe64accee9932bd11789464ffa59d4cb25430f11dd07c3168a"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/filter_query_sql.rs",
+      "sha256": "d918afa2cc7e7a07a52ce65db7e08137f2002eec2ac6401f2bdcf8e7b7f16eb7"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/map_query_sql.rs",
+      "sha256": "eeceba9d28ad4f7684cdd9f8083ed3167f8ec039569ec7d366fdca28840c4b0c"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/math_query_sql.rs",
+      "sha256": "3272ad1f102ed091dc30d428de3eca511da01807473c495b43b7bc95c773297b"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/parquet_query_sql.rs",
+      "sha256": "1b026e17d5d08d48a0b4b598150e61ea0d68df8aeecb9bb080207ae23777e4c0"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/physical_plan.rs",
+      "sha256": "fe69e66a768cedca0e8dab4b92349585fdf872f6b0cc54774dc81efd5b48ca0e"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/push_down_filter.rs",
+      "sha256": "e59bda9393b9f0f1facf15922a78e98323e9ea24991c8746ea7e1ed1e45395c8"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/scalar.rs",
+      "sha256": "4301072c03341fe93208e926b1aa19b62a24a90dfad04b05c80c2f4ef78e3d1a"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/sort.rs",
+      "sha256": "21d6e2a49a86d53ab34ac6d3235be4cca7b9835a7dc03cde83e9127b41505d1c"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/sort_limit_query_sql.rs",
+      "sha256": "6ecd6e4b06f8bc42ea77d79fb2ca45560936c73fa581ca81787b99311e0be21f"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/spm.rs",
+      "sha256": "34c6a28dcd9c0fa19708b3465d4b080e978b696ae65b754ae7f698b468f943ff"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/sql_planner.rs",
+      "sha256": "d0d460979626501457c7c9b055ceaacfe334c69f2e24f71cf22ea83baeeb70e8"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/sql_query_with_io.rs",
+      "sha256": "74d2a5512e13cd7fe47ae24c90bdf73e52c3b8560e4a0a34a01b18cb082f9378"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/struct_query_sql.rs",
+      "sha256": "7ec93bd34a73a26aadca375f0940950ab4d73766b3ad26959a81895bc749205e"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/topk_aggregate.rs",
+      "sha256": "249c74f4314e80f13c6ccb4e9cb3f41dc87ea02120a98a66b6cf59dff037f424"
+    },
+    {
+      "path": "datafusion-50.3.0/benches/window_query_sql.rs",
+      "sha256": "4fa1895d7d6a07bf2441a929105c20bf2c9584740f43e6891949df56d902c45d"
+    },
+    {
+      "path": "datafusion-50.3.0/src/bin/print_config_docs.rs",
+      "sha256": "c87e60291b1979677a34d33eab19a7fcf2fca2c06d1c69f600dd3262959ab67e"
+    },
+    {
+      "path": "datafusion-50.3.0/src/bin/print_functions_docs.rs",
+      "sha256": "ce2ccf63230f2b1c998623408f0157e2174c781d343b894c1a602133006fad16"
+    },
+    {
+      "path": "datafusion-50.3.0/src/bin/print_runtime_config_docs.rs",
+      "sha256": "e5cba0ce3ea8a4f17bee9c535caddd632e7bb8058b8d29c1742abcfe72f09562"
+    },
+    {
+      "path": "datafusion-50.3.0/src/dataframe/mod.rs",
+      "sha256": "cff75d6289dc26d11b967275aea8109e3ac1679d98d445c20bb660337164b4e1"
+    },
+    {
+      "path": "datafusion-50.3.0/src/dataframe/parquet.rs",
+      "sha256": "6308a3793a1b58bcc900fd6b62f8eb83fa029088774dc883b89356ca8202ec87"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/dynamic_file.rs",
+      "sha256": "a84653579913ee2ebf9abfc9312c583f9693f0b257f1166f1f10465568ce87b0"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/empty.rs",
+      "sha256": "39d5f318fb5a6dd20d4ecb61398cead275762d07c351d84e89fc09ba7a7e7084"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/file_format/arrow.rs",
+      "sha256": "953dd145d526777d2cc434b538b32093d9ec14acd40ca12d97b37b73b35a49c6"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/file_format/avro.rs",
+      "sha256": "6632a6626cb7df7c98d7bce72a4a2f6c7a5ff9a26132f0de175bf32fed5e04a5"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/file_format/csv.rs",
+      "sha256": "57134da7be2fbf0dc2b67ee00b627e73fb0dbac9627fad2ee10bcc41ab3c6105"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/file_format/json.rs",
+      "sha256": "82b32ee42579976c0df3ee55dd342ec99f926f7b6f6db9398edb9d11ca9af0cf"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/file_format/mod.rs",
+      "sha256": "21ee20eb0bf7a41d7b0f241748cbc075fb775a000179d1715f0788224981e9c5"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/file_format/options.rs",
+      "sha256": "19c4f830e911a915a175b3f459e439022d8344700d5a0a1af4222580ac1179a4"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/file_format/parquet.rs",
+      "sha256": "dc06cc6ba200207d22fc0d77e766d181517b968f5b3198c5a0cb3ff2e96da321"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/listing/mod.rs",
+      "sha256": "63960a5904f377ac6e08a10b0d03e338e5c01acd77d121fbeb5f45eb933b5d7c"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/listing/table.rs",
+      "sha256": "cb7f9831ab08c605d88ceb833dc46d9e40fcb28e1928228d1f703a7ba62598b2"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/listing_table_factory.rs",
+      "sha256": "709ad6c87e032541ce788c3a031f6ae76642e1de8fcf1a4e96b0ea11b16c4f2f"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/memory_test.rs",
+      "sha256": "46b8c2d44a72e1feda7d45a6a85cc41974a77d1ab3aae7255d1788b5a7dc4ec7"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/mod.rs",
+      "sha256": "e228e38edc73fcc9fd197d3089aa0b10fc92698151e03bc404b6c20cdc0a70fb"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/physical_plan/arrow_file.rs",
+      "sha256": "eedf130b7fe9f7aa49a27dc0dedaf9c84d40f49ed21b0bc06d6ded37247d1fb6"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/physical_plan/avro.rs",
+      "sha256": "a7395d7cb5358ca282b22451f1b10c30f63d72a635ca163ac910f2a30f3af7a5"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/physical_plan/csv.rs",
+      "sha256": "6fe662199480e7c03cfde4efb8b3686c7a79af37039d59eedc68f4cdc5421452"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/physical_plan/json.rs",
+      "sha256": "c614fa2b2b77bbccd922a802511f4393f6a8ada5f1fd498853d35bd36d085167"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/physical_plan/mod.rs",
+      "sha256": "12449ec1fd197001cd5beb1743716abd5c84143c0177bb8e9012a1384e205bb4"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/physical_plan/parquet.rs",
+      "sha256": "0da705395d298134fa6df8970a91c679103e626863d346231a1928b474acbcca"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/provider.rs",
+      "sha256": "237bfa2bcdc29607b94b9f65e019b5b39ecdf9430673893deafe55337c9c434b"
+    },
+    {
+      "path": "datafusion-50.3.0/src/datasource/view_test.rs",
+      "sha256": "d2e9f94081338c6a6acf2d9541c75eab34b91a3e30ebf39b1f2088c1b782c778"
+    },
+    {
+      "path": "datafusion-50.3.0/src/error.rs",
+      "sha256": "382f5acad27d176fd0666756a1aef6f88c86261733202fcd4085ea97258abeed"
+    },
+    {
+      "path": "datafusion-50.3.0/src/execution/context/avro.rs",
+      "sha256": "c1c4243ac0a2bf42eed57b65efce9fef59cbfeff5744699726dfa5ddd79c6e05"
+    },
+    {
+      "path": "datafusion-50.3.0/src/execution/context/csv.rs",
+      "sha256": "dd4d655f65a5585ffffea3db8993ff579ef0487fe50a1f6afd0c0d695d88351c"
+    },
+    {
+      "path": "datafusion-50.3.0/src/execution/context/json.rs",
+      "sha256": "409a5c202d351afc81d828bb835d342bbd248cd6e8bb8f99f3e04bb7b74f5776"
+    },
+    {
+      "path": "datafusion-50.3.0/src/execution/context/mod.rs",
+      "sha256": "9343131b8c353231de61efee945d885c6de46307bc09cfba68b9b2c4e99c8f53"
+    },
+    {
+      "path": "datafusion-50.3.0/src/execution/context/parquet.rs",
+      "sha256": "86330a71ec15c4f25118db081936f24486d9521ebf7e53eb5abce3ce05075f88"
+    },
+    {
+      "path": "datafusion-50.3.0/src/execution/mod.rs",
+      "sha256": "1fa91e0d0c902a314a2a97917bb277ce4a7accf2ac6ad0c9b230cfc639ee219f"
+    },
+    {
+      "path": "datafusion-50.3.0/src/execution/session_state.rs",
+      "sha256": "c8fff7eba04e209e0044f863dc61b0d7f5da5917448e4e025272e82545adcdba"
+    },
+    {
+      "path": "datafusion-50.3.0/src/execution/session_state_defaults.rs",
+      "sha256": "fbdb1281a827928c1445dafdceee2f86e202efe62ae25c23d0dc98082e5f61bf"
+    },
+    {
+      "path": "datafusion-50.3.0/src/lib.rs",
+      "sha256": "f030001d6bfe7cc028731d5747191ad39bd2c98094f8c586f3f9829675e4e6e6"
+    },
+    {
+      "path": "datafusion-50.3.0/src/physical_planner.rs",
+      "sha256": "1d9690be847fa8b1747b2658d8517719ad8bb121857e9370e5872884c80506ef"
+    },
+    {
+      "path": "datafusion-50.3.0/src/prelude.rs",
+      "sha256": "ff1bce81f3afddee2648402330c4a78e0fbc3aeeb39dcd3fe8ddf005b85feeeb"
+    },
+    {
+      "path": "datafusion-50.3.0/src/scalar.rs",
+      "sha256": "a5e1f9b0ea549933d75b40e09c36f6cf381528295f6265ae9e78818ee52d2862"
+    },
+    {
+      "path": "datafusion-50.3.0/src/schema_equivalence.rs",
+      "sha256": "152bb4686f7107e980fb514be622951a265e19111472102578ea313acfb25afe"
+    },
+    {
+      "path": "datafusion-50.3.0/src/test/mod.rs",
+      "sha256": "4e128c10b96c869b921cff84896fe27af58414c255dd7bbba21eac88ab17a5bb"
+    },
+    {
+      "path": "datafusion-50.3.0/src/test/object_store.rs",
+      "sha256": "f09fc6aea94e8627f10f6cda922c415ce3b61d553c8e04ad9ae175ae112f5663"
+    },
+    {
+      "path": "datafusion-50.3.0/src/test/variable.rs",
+      "sha256": "b5c71c195d8e9ac4a3323a71e4822ab3205fe4dd33b13cb6accea04c48accd36"
+    },
+    {
+      "path": "datafusion-50.3.0/src/test_util/csv.rs",
+      "sha256": "f5524ed4e52f922c7baa912947b41cfcc0d830c330c72cd0752c61c7d11893f0"
+    },
+    {
+      "path": "datafusion-50.3.0/src/test_util/mod.rs",
+      "sha256": "83f46bed097ba2d18e2093697d18881e5a8583fef6c6301bd1446ebc6bd29302"
+    },
+    {
+      "path": "datafusion-50.3.0/src/test_util/parquet.rs",
+      "sha256": "6e886d1de100dc7ec67544ba5967b52c51cf559e81f662da4e27a58e29d1c138"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/Cargo.lock",
+      "sha256": "2c96b88c3a7fb1c21ccd5e2864ec6212d6749bca0b34ec775b0eb94f9f6eb01f"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/Cargo.toml",
+      "sha256": "5db479a53d3678ec755a6e8c932216f5a3baf51e7f4604a0a2fbfb87c61c6223"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/Cargo.toml.orig",
+      "sha256": "d47d7ab8535469f2af7cd0676e99925ed3ca6cbe00b51d7fe209cf6b3af63902"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/LICENSE.txt",
+      "sha256": "232588dc9ad2096eb589a4f46bd58aafc3b57a38b146196c3d38dec884359888"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/NOTICE.txt",
+      "sha256": "e69df975e8b13bdd2c12b553e07f924667a5b79c5292f5d06cd8d15cc9c47470"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/README.md",
+      "sha256": "bd795e7915e7528dfe46f04b55d22b0378b350df3bcac4adf25f860ff5461ac5"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/benches/projection_unnecessary.rs",
+      "sha256": "aa06b7de6d59ed426a1a8a07460e8f64ec1ebdb70251f8ef3caf3276b7dc4881"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/analyzer/function_rewrite.rs",
+      "sha256": "3115b97320c3f822862f922745c07950055377cddc356c18015557b7d893128b"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/analyzer/mod.rs",
+      "sha256": "7baffff0dccd44156d689ef0f0f8c05038a95128a2b3816b9bb770a287780c30"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/analyzer/resolve_grouping_function.rs",
+      "sha256": "04fc260b815f847152448f6a60761ac0604a85c4a1793d92be4ec9f0e00b7c5f"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/analyzer/type_coercion.rs",
+      "sha256": "dbae640a408fcad0595571007c98ea345a0bd5201b340a8840af48dd9457e4e1"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/common_subexpr_eliminate.rs",
+      "sha256": "31e748c98d74a86832ee07a5bf0c16ebbad82670fe11035321187cb3e4cdba24"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/decorrelate.rs",
+      "sha256": "29626b1e58a124256a1e29a77459c3be75537eb3ab94efb391aaedb600dcb62a"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/decorrelate_lateral_join.rs",
+      "sha256": "ad846b5f2a76bb130821656d0ca71abfaeaa60139ff147bcd1fae726296aec10"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/decorrelate_predicate_subquery.rs",
+      "sha256": "dc25eca34b595f97d1bf42dceba085a54b16c2176eb3cec2baa10e95ee4d1221"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/eliminate_cross_join.rs",
+      "sha256": "1caf0a099c85343dbfb72b3615bef789f80670a45df3508b500835e4d01ef559"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/eliminate_duplicated_expr.rs",
+      "sha256": "a4f45a875287caf89e6cf85f4279e8445ed40b4fdffe2eae38edb47468cbde35"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/eliminate_filter.rs",
+      "sha256": "f48b89037dec182266116059c8972d17e88d6f9546a21cb60c3d50f1b1b37d17"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/eliminate_group_by_constant.rs",
+      "sha256": "ee2f90e420be8634502aa19ff0222cae70b5da617259719bfca8e762f2220ba3"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/eliminate_join.rs",
+      "sha256": "b313f506d0a85284096bb1f1b4edcd97882ad124487f45035480e5d79f541593"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/eliminate_limit.rs",
+      "sha256": "ad1ca644a57d36bfae39dab40a0bc91d1b71aa356880c9c36ba7d2d083e056c6"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/eliminate_nested_union.rs",
+      "sha256": "9719231f09c371e2b65e83ddd347d0c644f7dd27c98778e36022c390700cb9f0"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/eliminate_one_union.rs",
+      "sha256": "cca7e70a83751ba17d952ad7735dc6acc6635261bc01c42edfeddc626acba9d3"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/eliminate_outer_join.rs",
+      "sha256": "ad61310c0c828eacc996983156d8187e0fe5ddc5f3762bf8ba60d7bf83aae0b3"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/extract_equijoin_predicate.rs",
+      "sha256": "f6a5c5337e78560e9f9c4c5fe8b10e054ce1d095aa651c9374a96412de9d43a4"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/filter_null_join_keys.rs",
+      "sha256": "2214d6bc246b2518006c284819cff87340ba6fb69aa33c5298295d22132a217c"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/join_key_set.rs",
+      "sha256": "ca67de6fce21cac4ab7a5708cd7720a30e49dd8e89d165eb6f38e9d927e4f9b4"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/lib.rs",
+      "sha256": "c666fc3b6c87906a419b7657d0b002914e08c4d8a1b2c033929cc003edaa3072"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/optimize_projections/mod.rs",
+      "sha256": "c21c423f1ffedf4042d5f0380f4d8ef1ecd8a3d15e261aa9f7ef76ffd698321b"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/optimize_projections/required_indices.rs",
+      "sha256": "e63a33dc621fcfc64caa8805377bbde93d6b29c0df0b7f84a34d500460d02b5c"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/optimizer.rs",
+      "sha256": "3e757029c2f8bef64e48c9cad2d1ca710ddf50ba7e2603cc423d9b36504a5b1e"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/plan_signature.rs",
+      "sha256": "5d710ce512b2fb31b9e7ef78d3d2a861161eb04a75bc80db38d3f0a9024bef56"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/propagate_empty_relation.rs",
+      "sha256": "83c583f28f073a053103a74b7980e5dc21c9e5b90de2bddff543a361dec36be3"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/push_down_filter.rs",
+      "sha256": "242719640dd0b9e4fdefdad9b5773098e44a63f9e7526d6866e6240626d5bc7b"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/push_down_limit.rs",
+      "sha256": "034d92832c3244ae4123c19db525c709816bd4607625ebfac94b5f049c13fdbd"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/replace_distinct_aggregate.rs",
+      "sha256": "6520350d6ef9ebb40c3e55a4145b6862dad4b83de4c0b51ee675b121af8f28e1"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/scalar_subquery_to_join.rs",
+      "sha256": "96033f323c2615deaaa803afa6e2273156901627a6ef759860550154bed6dbd9"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/simplify_expressions/expr_simplifier.rs",
+      "sha256": "8c43c2d72158a0b7eb2c01992fc79be60c0c34b28a6fc7619528a70d1ede559c"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/simplify_expressions/guarantees.rs",
+      "sha256": "a4512cfceb0a95b2e63bde69dc93f578c752ee9711f512e6b6d10e3dfd780616"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/simplify_expressions/inlist_simplifier.rs",
+      "sha256": "0e51994d62bcd56377cc14366ce08fff4d7d275e5af858eabe1598338a9928ae"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/simplify_expressions/mod.rs",
+      "sha256": "7f0e64a99615a63caf001cf8ee252114dc9514e51c922554428cb9f8d1660f04"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/simplify_expressions/regex.rs",
+      "sha256": "fc169ad6e570e916c0abf62e9e1f2640484c9de10862c7733ac6c6c4d98371eb"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/simplify_expressions/simplify_exprs.rs",
+      "sha256": "cc32b3634300675429537e77f6a6acf97a0018afecc86f160df08d84fb7bc448"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/simplify_expressions/simplify_predicates.rs",
+      "sha256": "35dba0abb3a35094a0987a96528b9bf903c67cfcdf3cf39117798d3f570541ac"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/simplify_expressions/unwrap_cast.rs",
+      "sha256": "78308d7694808e4ca2ba7346dbbddb724b8bc8f473beb726874f9c5ac0060e53"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/simplify_expressions/utils.rs",
+      "sha256": "bc7652eee51f93ae9459b01326a2acad4fa75999ea89cdadbf3b44d39820fe8f"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/single_distinct_to_groupby.rs",
+      "sha256": "fc3c448ebb75c8e395e93a75e50c6cfef9af7bb7896f2735fee9ce800829b0ea"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/test/mod.rs",
+      "sha256": "2fe3b6081589f825a2368e18873640dcb3d0fcb27439dfbe7a51ce064f4997ea"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/test/user_defined.rs",
+      "sha256": "408e41ee7ba594f11e32f53bd360fb29afa1063f8de191fd2f1949d4d3dc1e51"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/src/utils.rs",
+      "sha256": "49f2d4fac3dfa0c88fd36dfcbe8cba893d6d96d89304f3e126ca61336429bd2d"
+    },
+    {
+      "path": "datafusion-optimizer-50.3.0/tests/optimizer_integration.rs",
+      "sha256": "deeb5bca195f627d13d0013e656169eb0aae84b660fdd97f3b2ca0bd2438b7a3"
+    }
+  ]
+}

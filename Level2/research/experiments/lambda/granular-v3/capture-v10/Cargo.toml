@@ -1,0 +1,56 @@
+[package]
+name = "edinburgh-granular-v3"
+version = "0.3.0"
+edition = "2021"
+
+[features]
+default = []
+lambda = ["dep:lambda_runtime", "dep:aws-config", "dep:aws-sdk-s3", "dep:ureq"]
+
+[dependencies]
+datafusion = "=50.3.0"
+arrow-json = "=56.2.1"
+parquet = "=56.2.1"
+tokio = { version = "=1.53.1", features = ["full"] }
+futures = "0.3"
+anyhow = "1"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "raw_value"] }
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+granular-trace = { path = "crates/granular-trace" }
+lambda_runtime = { version = "0.14", optional = true }
+aws-config = { version = "1", optional = true }
+aws-sdk-s3 = { version = "1", optional = true }
+ureq = { version = "=3.1.4", default-features = false, optional = true }
+
+[[bin]]
+name = "bootstrap"
+path = "src/bin/bootstrap.rs"
+required-features = ["lambda"]
+
+[[bin]]
+name = "telemetry-extension"
+path = "src/bin/telemetry_extension.rs"
+required-features = ["lambda"]
+
+[[bin]]
+name = "local-run"
+path = "src/bin/local_run.rs"
+
+[patch.crates-io]
+tempfile = { path = "vendor/tempfile-3.27.0" }
+datafusion-physical-expr = { path = "vendor/datafusion-physical-expr-50.3.0" }
+datafusion = { path = "vendor/datafusion-50.3.0" }
+datafusion-optimizer = { path = "vendor/datafusion-optimizer-50.3.0" }
+datafusion-physical-plan = { path = "vendor/datafusion-physical-plan-50.3.0" }
+datafusion-datasource-parquet = { path = "vendor/datafusion-datasource-parquet-50.3.0" }
+parquet = { path = "vendor/parquet-56.2.1" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

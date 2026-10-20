@@ -1,0 +1,2637 @@
+//! Loss-accounted, invocation-scoped instrumentation. No global current invocation.
+//!
+//! Context is installed only during a synchronous call or one Future::poll.
+//! Child futures carry an explicit context and restore TLS before yielding.
+//! Disk writer and uploader threads never enter a trace context, preventing exporter recursion.
+
+use serde::{
+    ser::{Error as _, SerializeMap},
+    Deserialize, Serialize, Serializer,
+};
+pub use serde_json;
+use sha2::{Digest, Sha256};
+use std::{
+    cell::RefCell,
+    collections::BTreeMap,
+    future::Future,
+    io::{self, Write},
+    marker::PhantomData,
+    path::{Path, PathBuf},
+    pin::Pin,
+    rc::Rc,
+    sync::{
+        atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering},
+        mpsc, Arc, Condvar, Mutex,
+    },
+    task::{Context, Poll},
+    thread,
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
+};
+
+use crate::arena::{ArenaBlock, TelemetryArena};
+
+pub mod arena;
+mod memory_pool;
+pub use memory_pool::{
+    PoolClass, PoolLease, PoolSnapshot, TelemetryMemoryPool, COLLECTOR_STATE_BYTES, PARSER_BYTES,
+    PLATFORM_UPLOAD_BYTES, RECORDER_BYTES, RESULT_INDEX_BYTES, SAFETY_RESERVE_BYTES, SAMPLER_BYTES,
+    TOTAL_BYTES,
+};
+
+const MAGIC: &[u8; 8] = b"GTRACE3\0";
+pub const RECORD_BYTES: usize = 176;
+pub const ABSENT: u64 = u64::MAX;
+
+/// Bound the writer's retained index/control state independently of byte-spool
+/// limits. At exhaustion the trace is explicitly marked incomplete.
+const MAX_CHUNKS: usize = 2048;
+const MAX_BOUNDARIES: usize = 1024;
+const MAX_NODE_REGISTRY_ENTRIES: usize = 4096;
+const MAX_FAILURE_REASONS: usize = 32;
+const FAILURE_REASON_BYTES: usize = 256;
+const MAX_METADATA_ENTRIES: usize = 4096;
+const MAX_METADATA_KEY_BYTES: usize = 512;
+const MAX_METADATA_ENTRY_BYTES: usize = 256 * 1024;
+// Account for the key representation, Arc control block and conservative
+// ordered-map node/link overhead in the live control ledger. This is a policy
+// charge, not evidence that all allocator/RSS overhead is hard-capped.
+const METADATA_ENTRY_CONTROL_OVERHEAD: usize = 1024;
+const CHUNK_CONTROL_ENTRY_RESERVE: usize = 512;
+const UPLOAD_ACK_MAX_BYTES: usize = 512;
+const CHUNK_FILENAME_BYTES: usize = 32;
+const CHUNK_SHA256_BYTES: usize = 64;
+const TRACE_INDEX_FILE_MAX_BYTES: u64 = 16 * 1024 * 1024;
+
+fn reserve_fixed<T>(items: usize) -> io::Result<Vec<T>> {
+    let mut output = Vec::new();
+    output.try_reserve_exact(items).map_err(|error| {
+        io::Error::new(
+            io::ErrorKind::OutOfMemory,
+            format!("bounded telemetry index allocation failed: {error}"),
+        )
+    })?;
+    Ok(output)
+}
+
+fn ensure_capacity(current: usize, maximum: usize, name: &str) -> io::Result<()> {
+    if current >= maximum {
+        Err(io::Error::new(
+            io::ErrorKind::OutOfMemory,
+            format!("bounded telemetry {name} capacity exhausted"),
+        ))
+    } else {
+        Ok(())
+    }
+}
+
+fn max_chunk_entries(config: &TraceConfig, has_sink: bool) -> usize {
+    let live_control_budget = config.control_reserve_bytes / 3;
+    let fixed_index_budget = config
+        .control_reserve_bytes
+        .saturating_sub(live_control_budget)
+        .saturating_add(if has_sink {
+            config.sink_reserve_bytes
+        } else {
+            0
+        });
+    let fixed_per_entry = std::mem::size_of::<ChunkRecord>()
+        + std::mem::size_of::<ChunkControlRecord>()
+        + if has_sink {
+            std::mem::size_of::<String>()
+                + std::mem::size_of::<UploadRecord>()
+                + UPLOAD_ACK_MAX_BYTES
+        } else {
+            0
+        };
+    let live_per_entry =
+        CHUNK_CONTROL_ENTRY_RESERVE + if has_sink { UPLOAD_AUDIT_RESERVE } else { 0 };
+    let by_fixed = fixed_index_budget / fixed_per_entry.max(1);
+    let upload_descriptor_budget = if has_sink {
+        (upload_capacity(config) + 2) * UPLOAD_DESCRIPTOR_RESERVE
+    } else {
+        0
+    };
+    let by_live =
+        live_control_budget.saturating_sub(upload_descriptor_budget) / live_per_entry.max(1);
+    MAX_CHUNKS.min(by_fixed).min(by_live)
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TraceConfig {
+    pub enabled: bool,
+    pub memory_budget_bytes: usize,
+    /// Shared process telemetry reservation ledger. The ledger accounts for
+    /// bounded project-owned capacities; it is not a physical RSS limiter.
+    #[serde(skip)]
+    pub telemetry_pool: Option<std::sync::Arc<TelemetryMemoryPool>>,
+    pub chunk_bytes: usize,
+    pub control_reserve_bytes: usize,
+    pub sink_reserve_bytes: usize,
+    pub spool_cap_bytes: u64,
+    pub total_cap_bytes: u64,
+    pub flush_interval_ms: u64,
+    pub producer_wait_ms: u64,
+    pub thread_cpu: bool,
+    pub invocation_id: String,
+    #[cfg(test)]
+    #[serde(skip)]
+    test_seal_gate: Option<Arc<TestSealGate>>,
+}
+impl Default for TraceConfig {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            memory_budget_bytes: 32 << 20,
+            telemetry_pool: None,
+            chunk_bytes: 8 << 20,
+            control_reserve_bytes: 8 << 20,
+            sink_reserve_bytes: 8 << 20,
+            spool_cap_bytes: 512 << 20,
+            total_cap_bytes: 16 << 30,
+            flush_interval_ms: 1000,
+            producer_wait_ms: 100,
+            thread_cpu: true,
+            invocation_id: String::new(),
+            #[cfg(test)]
+            test_seal_gate: None,
+        }
+    }
+}
+
+// Invocation-local test barrier; absent from production builds and serialized configuration.
+#[cfg(test)]
+#[derive(Debug)]
+struct TestSealGate {
+    ordinal: u64,
+    entered: Mutex<Option<mpsc::SyncSender<()>>>,
+    release: Mutex<mpsc::Receiver<()>>,
+}
+
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize)]
+pub struct Ids {
+    pub node: Option<u64>,
+    pub partition: Option<u64>,
+    pub task: Option<u64>,
+    pub file: Option<u64>,
+    pub row_group: Option<u64>,
+    pub column: Option<u64>,
+    pub page: Option<u64>,
+    pub batch: Option<u64>,
+}
+impl Ids {
+    pub fn overlay(self, other: Self) -> Self {
+        Self {
+            node: other.node.or(self.node),
+            partition: other.partition.or(self.partition),
+            task: other.task.or(self.task),
+            file: other.file.or(self.file),
+            row_group: other.row_group.or(self.row_group),
+            column: other.column.or(self.column),
+            page: other.page.or(self.page),
+            batch: other.batch.or(self.batch),
+        }
+    }
+}
+
+#[repr(u64)]
+#[derive(Clone, Copy, Debug)]
+pub enum Kind {
+    Begin = 1,
+    End = 2,
+    Instant = 3,
+    Counter = 4,
+    Poll = 5,
+}
+#[repr(u64)]
+#[derive(Clone, Copy, Debug)]
+pub enum Outcome {
+    Enter = 0,
+    Returned = 1,
+    Ok = 2,
+    Error = 3,
+    Cancelled = 4,
+    Pending = 5,
+    Batch = 6,
+    Eof = 7,
+    Panicked = 8,
+}
+
+#[derive(Clone, Copy)]
+struct Event {
+    sequence: u64,
+    offset_ns: u64,
+    thread_id: u64,
+    span: u64,
+    parent: u64,
+    boundary: &'static str,
+    kind: Kind,
+    outcome: Outcome,
+    ids: Ids,
+    value_a: u64,
+    value_b: u64,
+    cpu_ns: u64,
+    duration_ns: u64,
+}
+impl Event {
+    fn append(self, out: &mut [u8], offset: &mut usize) {
+        let x = [
+            self.sequence,
+            self.offset_ns,
+            self.thread_id,
+            self.span,
+            self.parent,
+            boundary_id(self.boundary),
+            self.kind as u64,
+            self.outcome as u64,
+            self.ids.node.unwrap_or(ABSENT),
+            self.ids.partition.unwrap_or(ABSENT),
+            self.ids.task.unwrap_or(ABSENT),
+            self.ids.file.unwrap_or(ABSENT),
+            self.ids.row_group.unwrap_or(ABSENT),
+            self.ids.column.unwrap_or(ABSENT),
+            self.ids.page.unwrap_or(ABSENT),
+            self.ids.batch.unwrap_or(ABSENT),
+            self.value_a,
+            self.value_b,
+            self.cpu_ns,
+            self.duration_ns,
+            0,
+            0,
+        ];
+        for v in x {
+            let end = *offset + std::mem::size_of::<u64>();
+            out[*offset..end].copy_from_slice(&v.to_le_bytes());
+            *offset = end;
+        }
+    }
+}
+
+/// Fixed chunk staging allocated from the same bounded arena as the event ring.
+/// Only the writer thread mutates it; uploader threads read the sealed file.
+struct TraceChunkBuffer {
+    _storage: ArenaBlock,
+    ptr: std::ptr::NonNull<u8>,
+    capacity: usize,
+    len: usize,
+}
+
+/// Fixed-capacity array whose records live in the invocation arena. T must be
+/// Copy so dropping the array never needs to walk or free arena elements.
+struct ArenaArray<T: Copy> {
+    _storage: ArenaBlock,
+    ptr: std::ptr::NonNull<T>,
+    capacity: usize,
+    len: usize,
+}
+
+// The array owns a disjoint arena region and is only accessed by its owning
+// writer thread or behind a Mutex. It is not Sync; moving it to a writer thread
+// is safe because T is Copy and its raw storage is never aliased mutably.
+unsafe impl<T: Copy + Send> Send for ArenaArray<T> {}
+
+impl<T: Copy> ArenaArray<T> {
+    fn new(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
+        let bytes = capacity
+            .checked_mul(std::mem::size_of::<T>())
+            .filter(|bytes| *bytes > 0)
+            .ok_or_else(|| io::Error::other("invalid arena index capacity"))?;
+        let storage = arena
+            .allocate_block(bytes, std::mem::align_of::<T>())
+            .map_err(|_| io::Error::other("telemetry arena exhausted allocating index"))?;
+        let ptr = std::ptr::NonNull::new(storage.as_mut_ptr().cast::<T>())
+            .ok_or_else(|| io::Error::other("null arena index storage"))?;
+        Ok(Self {
+            _storage: storage,
+            ptr,
+            capacity,
+            len: 0,
+        })
+    }
+
+    fn len(&self) -> usize {
+        self.len
+    }
+
+    fn push(&mut self, value: T) -> io::Result<()> {
+        if self.len >= self.capacity {
+            return Err(io::Error::other("arena index capacity exhausted"));
+        }
+        // SAFETY: len is below capacity, the arena block is aligned for T,
+        // and each slot is written exactly once before it enters as_slice().
+        unsafe { self.ptr.as_ptr().add(self.len).write(value) };
+        self.len += 1;
+        Ok(())
+    }
+
+    fn as_slice(&self) -> &[T] {
+        // SAFETY: the first `len` slots were initialized by push; storage
+        // remains alive in `_storage`.
+        unsafe { std::slice::from_raw_parts(self.ptr.as_ptr(), self.len) }
+    }
+}
+
+#[derive(Clone, Copy)]
+struct FailureReason {
+    len: u16,
+    bytes: [u8; FAILURE_REASON_BYTES],
+}
+
+impl FailureReason {
+    fn new(value: &str) -> Option<Self> {
+        if value.len() > FAILURE_REASON_BYTES || value.len() > u16::MAX as usize {
+            return None;
+        }
+        let mut bytes = [0; FAILURE_REASON_BYTES];
+        bytes[..value.len()].copy_from_slice(value.as_bytes());
+        Some(Self {
+            len: value.len() as u16,
+            bytes,
+        })
+    }
+
+    fn as_str(&self) -> &str {
+        // Values are copied from valid UTF-8 strings and never truncated.
+        std::str::from_utf8(&self.bytes[..self.len as usize]).expect("stored reason is UTF-8")
+    }
+}
+
+struct FailureReasonTable {
+    entries: ArenaArray<FailureReason>,
+    overflowed: bool,
+}
+
+impl FailureReasonTable {
+    fn new(arena: &Arc<TelemetryArena>) -> io::Result<Self> {
+        Self::with_capacity(arena, MAX_FAILURE_REASONS)
+    }
+
+    fn with_capacity(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
+        Ok(Self {
+            entries: ArenaArray::new(arena, capacity)?,
+            overflowed: false,
+        })
+    }
+
+    fn record(&mut self, value: &str) -> io::Result<()> {
+        if self
+            .entries
+            .as_slice()
+            .iter()
+            .any(|entry| entry.as_str() == value)
+        {
+            return Ok(());
+        }
+        if self.entries.len() >= self.entries.capacity.saturating_sub(1)
+            || value.len() > FAILURE_REASON_BYTES
+        {
+            if !self.overflowed {
+                self.overflowed = true;
+                let marker = FailureReason::new(if value.len() > FAILURE_REASON_BYTES {
+                    "FAILURE_REASON_TEXT_CAP_EXCEEDED"
+                } else {
+                    "FAILURE_REASON_INDEX_CAP_EXCEEDED"
+                })
+                .expect("constant failure marker fits");
+                self.entries.push(marker)?;
+            }
+            return Ok(());
+        }
+        self.entries
+            .push(FailureReason::new(value).expect("length checked"))
+    }
+
+    fn to_strings(&self) -> io::Result<Vec<String>> {
+        let mut result = Vec::new();
+        result
+            .try_reserve_exact(self.entries.len())
+            .map_err(io::Error::other)?;
+        result.extend(
+            self.entries
+                .as_slice()
+                .iter()
+                .map(|entry| entry.as_str().to_owned()),
+        );
+        Ok(result)
+    }
+
+    #[cfg(test)]
+    fn is_empty(&self) -> bool {
+        self.entries.len() == 0
+    }
+
+    #[cfg(test)]
+    fn iter(&self) -> impl Iterator<Item = &str> {
+        self.entries.as_slice().iter().map(FailureReason::as_str)
+    }
+}
+
+#[derive(Clone, Copy, Default)]
+struct NodeSlot {
+    address: usize,
+    id: u64,
+}
+
+struct NodeRegistry {
+    slots: ArenaArray<NodeSlot>,
+    len: usize,
+}
+
+impl NodeRegistry {
+    fn with_capacity(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
+        Ok(Self {
+            slots: ArenaArray::new(arena, capacity)?,
+            len: 0,
+        })
+    }
+
+    fn find_index(&self, address: usize) -> Option<usize> {
+        self.slots
+            .as_slice()
+            .iter()
+            .position(|entry| entry.address == address)
+    }
+
+    fn get(&self, address: usize) -> Option<u64> {
+        self.find_index(address)
+            .map(|index| self.slots.as_slice()[index].id)
+    }
+
+    fn insert(&mut self, address: usize, id: u64) -> Result<(), ()> {
+        if self.get(address).is_some() {
+            return Ok(());
+        }
+        if self.len >= self.slots.capacity {
+            return Err(());
+        }
+        // Store as a dense bounded array. Lookup is linear over at most 4096
+        // entries; this avoids a second hash-table index/allocation.
+        self.slots.push(NodeSlot { address, id }).map_err(|_| ())?;
+        self.len += 1;
+        Ok(())
+    }
+}
+
+#[derive(Clone, Copy)]
+struct BoundaryEntry {
+    id: u64,
+    name: &'static str,
+}
+
+struct BoundaryTable {
+    entries: ArenaArray<BoundaryEntry>,
+}
+
+impl BoundaryTable {
+    fn with_capacity(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
+        Ok(Self {
+            entries: ArenaArray::new(arena, capacity)?,
+        })
+    }
+
+    fn insert_or_check(&mut self, id: u64, name: &'static str) -> Result<(), BoundaryInsertError> {
+        if let Some(entry) = self.entries.as_slice().iter().find(|entry| entry.id == id) {
+            return if entry.name == name {
+                Ok(())
+            } else {
+                Err(BoundaryInsertError::Collision)
+            };
+        }
+        self.entries
+            .push(BoundaryEntry { id, name })
+            .map_err(|_| BoundaryInsertError::Full)
+    }
+
+    fn to_map(&self) -> BTreeMap<u64, String> {
+        self.entries
+            .as_slice()
+            .iter()
+            .map(|entry| (entry.id, entry.name.to_owned()))
+            .collect()
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum BoundaryInsertError {
+    Collision,
+    Full,
+}
+
+/// Compact chunk index entry: bounded inline name/hash bytes plus counters.
+/// Public String-based ChunkRecord values are materialized only once, at seal.
+#[derive(Clone, Copy)]
+struct ChunkIndexEntry {
+    ordinal: u64,
+    filename_len: u8,
+    filename: [u8; CHUNK_FILENAME_BYTES],
+    bytes: u64,
+    sha256: [u8; CHUNK_SHA256_BYTES],
+    events: u64,
+    first_sequence: u64,
+    last_sequence: u64,
+}
+
+impl ChunkIndexEntry {
+    fn from_record(record: &ChunkRecord) -> io::Result<Self> {
+        if record.filename.len() > CHUNK_FILENAME_BYTES || record.sha256.len() != CHUNK_SHA256_BYTES
+        {
+            return Err(io::Error::other("chunk index field exceeds inline limit"));
+        }
+        let mut filename = [0; CHUNK_FILENAME_BYTES];
+        filename[..record.filename.len()].copy_from_slice(record.filename.as_bytes());
+        let mut sha256 = [0; CHUNK_SHA256_BYTES];
+        sha256.copy_from_slice(record.sha256.as_bytes());
+        Ok(Self {
+            ordinal: record.ordinal,
+            filename_len: record.filename.len() as u8,
+            filename,
+            bytes: record.bytes,
+            sha256,
+            events: record.events,
+            first_sequence: record.first_sequence,
+            last_sequence: record.last_sequence,
+        })
+    }
+
+    fn to_record(self) -> io::Result<ChunkRecord> {
+        let filename = std::str::from_utf8(&self.filename[..usize::from(self.filename_len)])
+            .map_err(io::Error::other)?;
+        let sha256 = std::str::from_utf8(&self.sha256).map_err(io::Error::other)?;
+        let mut filename_string = String::new();
+        filename_string
+            .try_reserve_exact(filename.len())
+            .map_err(io::Error::other)?;
+        filename_string.push_str(filename);
+        let mut sha256_string = String::new();
+        sha256_string
+            .try_reserve_exact(sha256.len())
+            .map_err(io::Error::other)?;
+        sha256_string.push_str(sha256);
+        Ok(ChunkRecord {
+            ordinal: self.ordinal,
+            filename: filename_string,
+            bytes: self.bytes,
+            sha256: sha256_string,
+            events: self.events,
+            first_sequence: self.first_sequence,
+            last_sequence: self.last_sequence,
+        })
+    }
+}
+
+impl TraceChunkBuffer {
+    fn new(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
+        let storage = arena
+            .allocate_block(capacity, 8)
+            .map_err(|_| io::Error::other("telemetry arena exhausted allocating chunk buffer"))?;
+        let ptr = std::ptr::NonNull::new(storage.as_mut_ptr())
+            .ok_or_else(|| io::Error::other("null trace chunk buffer"))?;
+        let mut buffer = Self {
+            _storage: storage,
+            ptr,
+            capacity,
+            len: 0,
+        };
+        buffer.reset();
+        Ok(buffer)
+    }
+
+    fn as_slice(&self) -> &[u8] {
+        // SAFETY: this writer-owned buffer is initialized through `len`, and
+        // the allocation remains alive in `_storage`.
+        unsafe { std::slice::from_raw_parts(self.ptr.as_ptr(), self.len) }
+    }
+
+    fn append(&mut self, event: Event) -> io::Result<()> {
+        if self.len + RECORD_BYTES > self.capacity {
+            return Err(io::Error::other("trace event exceeds fixed chunk capacity"));
+        }
+        // SAFETY: capacity was admitted up front and the writer is the sole
+        // mutable owner; append writes exactly one fixed-size record.
+        let out = unsafe { std::slice::from_raw_parts_mut(self.ptr.as_ptr(), self.capacity) };
+        event.append(out, &mut self.len);
+        Ok(())
+    }
+
+    fn reset(&mut self) {
+        // SAFETY: the fixed arena allocation is exclusively owned by the
+        // writer and `MAGIC` is smaller than the admitted buffer.
+        unsafe {
+            std::ptr::copy_nonoverlapping(MAGIC.as_ptr(), self.ptr.as_ptr(), MAGIC.len());
+        }
+        self.len = MAGIC.len();
+    }
+}
+
+#[derive(Default)]
+struct EventQueueState {
+    head: usize,
+    tail: usize,
+    len: usize,
+    closed: bool,
+}
+
+enum EventPop {
+    Event(Event),
+    Timeout,
+    Closed,
+}
+
+struct EventQueue {
+    _storage: ArenaBlock,
+    slots: std::ptr::NonNull<Event>,
+    capacity: usize,
+    state: Mutex<EventQueueState>,
+    changed: Condvar,
+}
+
+// All slot access occurs while `state` is locked. The slots are disjoint within
+// the arena block and Event is Copy with no destructor.
+unsafe impl Send for EventQueue {}
+unsafe impl Sync for EventQueue {}
+
+impl EventQueue {
+    fn new(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
+        let bytes = capacity
+            .checked_mul(std::mem::size_of::<Event>())
+            .filter(|size| *size > 0)
+            .ok_or_else(|| {
+                io::Error::new(io::ErrorKind::InvalidInput, "invalid event ring size")
+            })?;
+        let storage = arena
+            .allocate_block(bytes, std::mem::align_of::<Event>())
+            .map_err(|_| io::Error::other("telemetry arena exhausted allocating event ring"))?;
+        let slots = std::ptr::NonNull::new(storage.as_mut_ptr().cast::<Event>())
+            .ok_or_else(|| io::Error::other("null event ring storage"))?;
+        Ok(Self {
+            _storage: storage,
+            slots,
+            capacity,
+            state: Mutex::new(EventQueueState::default()),
+            changed: Condvar::new(),
+        })
+    }
+
+    fn try_push(&self, event: Event) -> Result<(), Event> {
+        let Ok(mut state) = self.state.lock() else {
+            return Err(event);
+        };
+        if state.closed || state.len == self.capacity {
+            return Err(event);
+        }
+        // SAFETY: state lock gives exclusive access; tail is in range and the
+        // slot is not occupied while len < capacity.
+        unsafe { self.slots.as_ptr().add(state.tail).write(event) };
+        state.tail = (state.tail + 1) % self.capacity;
+        state.len += 1;
+        self.changed.notify_one();
+        Ok(())
+    }
+
+    fn pop_timeout(&self, timeout: Duration) -> io::Result<EventPop> {
+        let deadline = Instant::now() + timeout;
+        let mut state = self
+            .state
+            .lock()
+            .map_err(|_| io::Error::other("event ring lock poisoned"))?;
+        loop {
+            if state.len > 0 {
+                let index = state.head;
+                // SAFETY: the state lock proves this head slot contains an
+                // initialized Event admitted by try_push and not yet popped.
+                let event = unsafe { self.slots.as_ptr().add(index).read() };
+                state.head = (state.head + 1) % self.capacity;
+                state.len -= 1;
+                return Ok(EventPop::Event(event));
+            }
+            if state.closed {
+                return Ok(EventPop::Closed);
+            }
+            let remaining = deadline.saturating_duration_since(Instant::now());
+            if remaining.is_zero() {
+                return Ok(EventPop::Timeout);
+            }
+            let (next, result) = self
+                .changed
+                .wait_timeout(state, remaining)
+                .map_err(|_| io::Error::other("event ring lock poisoned"))?;
+            state = next;
+            if result.timed_out() && state.len == 0 {
+                return Ok(EventPop::Timeout);
+            }
+        }
+    }
+
+    fn close(&self) {
+        if let Ok(mut state) = self.state.lock() {
+            state.closed = true;
+            self.changed.notify_all();
+        }
+    }
+
+    fn is_closed(&self) -> bool {
+        self.state.lock().map(|state| state.closed).unwrap_or(true)
+    }
+}
+
+/// Stable identifier; collisions are detected and fail capture in the writer.
+pub fn boundary_id(name: &str) -> u64 {
+    name.bytes().fold(0xcbf29ce484222325, |h, b| {
+        (h ^ u64::from(b)).wrapping_mul(0x100000001b3)
+    })
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ChunkRecord {
+    pub ordinal: u64,
+    pub filename: String,
+    pub bytes: u64,
+    pub sha256: String,
+    pub events: u64,
+    pub first_sequence: u64,
+    pub last_sequence: u64,
+}
+
+/// Called only by the single dedicated uploader, independently of the disk writer.
+/// Implementations must honor the reserved sink-buffer budget, bound each call with
+/// finite transport timeouts, and never invoke instrumented workload clients.
+/// Cancellation stops pending descriptors after the current bounded call returns.
+pub trait ChunkSink: Send + 'static {
+    /// Return a durable reference after verifying remote acceptance. A successful
+    /// sink ACK permits deletion of the local chunk. Local-only mode uses no sink.
+    fn persist(&mut self, path: &Path, chunk: &ChunkRecord) -> io::Result<String>;
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct UploadRecord {
+    pub ordinal: u64,
+    pub queued_offset_ns: u64,
+    pub start_offset_ns: u64,
+    pub persist_end_offset_ns: u64,
+    pub persist_duration_ns: u64,
+    pub ack_durable_offset_ns: Option<u64>,
+    pub ack_journal_duration_ns: Option<u64>,
+    pub delete_end_offset_ns: Option<u64>,
+    pub delete_duration_ns: Option<u64>,
+    pub uploader_thread_id: u64,
+    pub outcome: String,
+    pub error: Option<String>,
+}
+
+/// Per durable chunk; collector accounting never re-enters the workload recorder.
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize)]
+pub struct ChunkControlRecord {
+    pub ordinal: u64,
+    pub writer_thread_id: u64,
+    pub first_buffered_offset_ns: u64,
+    pub seal_start_offset_ns: u64,
+    pub durable_offset_ns: u64,
+    pub actual_buffer_age_ns: u64,
+    pub event_encoding_calls: u64,
+    pub event_encoding_ns: u64,
+    pub max_event_encoding_ns: u64,
+    pub max_observed_event_queue_age_ns: u64,
+    pub file_create_ns: u64,
+    pub file_write_ns: u64,
+    pub file_sync_ns: u64,
+    pub file_close_ns: u64,
+    pub chunk_hash_ns: u64,
+    pub index_encode_write_sync_ns: u64,
+    pub directory_sync_ns: u64,
+}
+
+struct CappedWriter<'a, W> {
+    inner: &'a mut W,
+    remaining: u64,
+}
+
+impl<W: Write> Write for CappedWriter<'_, W> {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        if bytes.len() as u64 > self.remaining {
+            return Err(io::Error::other(
+                "trace index serialization byte cap exceeded",
+            ));
+        }
+        self.inner.write_all(bytes)?;
+        self.remaining -= bytes.len() as u64;
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        self.inner.flush()
+    }
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct CollectorCosts {
+    pub clock_domain: String,
+    pub accounting: String,
+    pub writer_thread_cpu_ns: Option<u64>,
+    pub uploader_thread_cpu_ns: Option<u64>,
+    pub writer_elapsed_ns: u64,
+    pub final_uploader_join_ns: u64,
+    pub chunks: Vec<ChunkControlRecord>,
+}
+
+/// Fixed-size key storage for live metadata. This avoids allocating a String
+/// for borrowed metadata keys while retaining ordinary lexical JSON key order.
+#[derive(Clone, Debug, Eq, PartialEq)]
+enum MetadataKey {
+    Fixed {
+        len: u16,
+        bytes: [u8; MAX_METADATA_KEY_BYTES],
+    },
+    /// Historical summaries had no key-length limit. Keep those keys readable
+    /// while live instrumentation continues to reject keys above 512 bytes.
+    Owned(String),
+}
+
+impl MetadataKey {
+    fn from_bytes(bytes: &[u8]) -> Option<Self> {
+        if bytes.len() > MAX_METADATA_KEY_BYTES || std::str::from_utf8(bytes).is_err() {
+            return None;
+        }
+        let mut owned = [0; MAX_METADATA_KEY_BYTES];
+        owned[..bytes.len()].copy_from_slice(bytes);
+        Some(Self::Fixed {
+            len: bytes.len() as u16,
+            bytes: owned,
+        })
+    }
+
+    fn from_historical_string(value: String) -> Self {
+        if let Some(key) = Self::from_bytes(value.as_bytes()) {
+            key
+        } else {
+            Self::Owned(value)
+        }
+    }
+
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Fixed { len, bytes } => {
+                // SAFETY: construction validates UTF-8 and deserialization uses
+                // the same constructor.
+                unsafe { std::str::from_utf8_unchecked(&bytes[..usize::from(*len)]) }
+            }
+            Self::Owned(value) => value,
+        }
+    }
+
+    fn control_storage_bytes(&self) -> usize {
+        match self {
+            Self::Fixed { .. } => std::mem::size_of::<Self>(),
+            Self::Owned(value) => {
+                std::mem::size_of::<Self>().saturating_add(value.capacity().saturating_add(1))
+            }
+        }
+    }
+}
+
+/*
+ * Keep ordering by the JSON key text to preserve the historical BTreeMap
+ * serialization order even when an old key uses the owned compatibility path.
+ */
+impl Ord for MetadataKey {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.as_str().cmp(other.as_str())
+    }
+}
+impl PartialOrd for MetadataKey {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+#[derive(Clone, Debug)]
+enum MetadataValue {
+    /// Compatibility path for the existing owned API.
+    Owned(serde_json::Value),
+    /// Compact JSON serialized directly into this invocation's recorder arena.
+    Arena(Arc<ArenaBlock>),
+}
+
+impl MetadataValue {
+    fn equals_value(&self, value: &serde_json::Value) -> bool {
+        match self {
+            Self::Owned(existing) => existing == value,
+            Self::Arena(bytes) => serde_json::from_slice::<serde_json::Value>(bytes.as_slice())
+                .is_ok_and(|existing| existing == *value),
+        }
+    }
+
+    /// Compare a bounded serialized value using serde_json's historical
+    /// semantic equality (object key order is ignored). The caller enforces
+    /// `MAX_METADATA_ENTRY_BYTES` before this can be reached.
+    fn equals_json_bytes(&self, bytes: &[u8]) -> bool {
+        if let Self::Arena(existing) = self {
+            if existing.as_slice() == bytes {
+                return true;
+            }
+        }
+        serde_json::from_slice::<serde_json::Value>(bytes)
+            .is_ok_and(|value| self.equals_value(&value))
+    }
+}
+
+struct JsonCompareWriter<'a> {
+    expected: &'a [u8],
+    offset: usize,
+    equal: bool,
+}
+
+impl Write for JsonCompareWriter<'_> {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        let end = self.offset.saturating_add(bytes.len());
+        if end > self.expected.len() || self.expected.get(self.offset..end) != Some(bytes) {
+            self.equal = false;
+        }
+        self.offset = end;
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+fn serializes_identically<T: Serialize + ?Sized>(value: &T, expected: &[u8]) -> bool {
+    let mut writer = JsonCompareWriter {
+        expected,
+        offset: 0,
+        equal: true,
+    };
+    serde_json::to_writer(&mut writer, value).is_ok()
+        && writer.equal
+        && writer.offset == expected.len()
+}
+
+impl Serialize for MetadataValue {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::Owned(value) => value.serialize(serializer),
+            Self::Arena(bytes) => {
+                let text = std::str::from_utf8(bytes.as_slice()).map_err(S::Error::custom)?;
+                let raw: &serde_json::value::RawValue =
+                    serde_json::from_str(text).map_err(S::Error::custom)?;
+                raw.serialize(serializer)
+            }
+        }
+    }
+}
+
+/// Metadata with the same JSON-object wire representation as the historical
+/// `BTreeMap<String, Value>`. Live borrowed entries keep raw JSON in the arena;
+/// deserialized entries remain owned Values for compatibility.
+#[derive(Clone, Debug, Default)]
+pub struct MetadataMap {
+    entries: BTreeMap<MetadataKey, MetadataValue>,
+}
+
+impl MetadataMap {
+    pub fn contains_key(&self, key: &str) -> bool {
+        MetadataKey::from_bytes(key.as_bytes()).map_or_else(
+            || {
+                self.entries
+                    .keys()
+                    .any(|candidate| candidate.as_str() == key)
+            },
+            |key| self.entries.contains_key(&key),
+        )
+    }
+
+    pub fn len(&self) -> usize {
+        self.entries.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+}
+
+impl Serialize for MetadataMap {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(Some(self.entries.len()))?;
+        for (key, value) in &self.entries {
+            map.serialize_entry(key.as_str(), value)?;
+        }
+        map.end()
+    }
+}
+
+impl<'de> Deserialize<'de> for MetadataMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let owned = BTreeMap::<String, serde_json::Value>::deserialize(deserializer)?;
+        let mut entries = BTreeMap::new();
+        for (key, value) in owned {
+            let key = MetadataKey::from_historical_string(key);
+            entries.insert(key, MetadataValue::Owned(value));
+        }
+        Ok(Self { entries })
+    }
+}
+
+struct KeyBuffer {
+    bytes: [u8; MAX_METADATA_KEY_BYTES],
+    len: usize,
+}
+impl KeyBuffer {
+    fn new() -> Self {
+        Self {
+            bytes: [0; MAX_METADATA_KEY_BYTES],
+            len: 0,
+        }
+    }
+    fn as_bytes(&self) -> &[u8] {
+        &self.bytes[..self.len]
+    }
+}
+impl std::fmt::Write for KeyBuffer {
+    fn write_str(&mut self, value: &str) -> std::fmt::Result {
+        let end = self.len.checked_add(value.len()).ok_or(std::fmt::Error)?;
+        if end > self.bytes.len() {
+            return Err(std::fmt::Error);
+        }
+        self.bytes[self.len..end].copy_from_slice(value.as_bytes());
+        self.len = end;
+        Ok(())
+    }
+}
+
+#[derive(Default)]
+struct CountingWriter {
+    bytes: usize,
+    limit: usize,
+}
+impl Write for CountingWriter {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        let next = self
+            .bytes
+            .checked_add(bytes.len())
+            .filter(|next| *next <= self.limit)
+            .ok_or_else(|| io::Error::other("metadata serialization cap exceeded"))?;
+        self.bytes = next;
+        Ok(bytes.len())
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+struct ArenaSliceWriter<'a> {
+    bytes: &'a mut [u8],
+    offset: usize,
+}
+impl Write for ArenaSliceWriter<'_> {
+    fn write(&mut self, input: &[u8]) -> io::Result<usize> {
+        let end = self
+            .offset
+            .checked_add(input.len())
+            .filter(|end| *end <= self.bytes.len())
+            .ok_or_else(|| io::Error::other("metadata arena slice exhausted"))?;
+        self.bytes[self.offset..end].copy_from_slice(input);
+        self.offset = end;
+        Ok(input.len())
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TraceSummary {
+    pub schema_version: u32,
+    pub invocation_id: String,
+    pub enabled: bool,
+    pub complete: bool,
+    pub failure_reasons: Vec<String>,
+    pub attempted_events: u64,
+    pub written_events: u64,
+    pub rejected_events: u64,
+    pub open_spans: u64,
+    pub producer_wait_count: u64,
+    pub producer_wait_ns: u64,
+    pub producer_max_wait_ns: u64,
+    pub clock_origin_unix_ns: String,
+    pub record_bytes: usize,
+    pub configured_memory_budget_bytes: usize,
+    /// Reservation ledger snapshot. The recorder reservation represents the
+    /// same fixed arena backing reported below; do not add the two numbers.
+    /// Other classes remain logical reservations until their allocations are
+    /// migrated, so this is not proof of the aggregate 64 MiB heap bound.
+    #[serde(default)]
+    pub telemetry_pool: Option<PoolSnapshot>,
+    /// Capacity of this invocation's actual recorder arena allocation. Its
+    /// bytes are covered by the Recorder pool reservation, not additional to it.
+    #[serde(default)]
+    pub telemetry_arena_capacity_bytes: usize,
+    /// Bump-allocation high water for arena-backed ring, chunk/index, and
+    /// registry records; excludes terminal output materialization and other
+    /// telemetry-owned heaps.
+    #[serde(default)]
+    pub telemetry_arena_used_bytes: usize,
+    /// None only when reading an older archive that did not record this policy.
+    #[serde(default)]
+    pub configured_producer_wait_ms: Option<u64>,
+    pub queue_capacity: usize,
+    #[serde(default)]
+    pub bounded_chunk_index_capacity: usize,
+    /// Reservation high-water includes concurrent in-flight sends; not exact channel occupancy.
+    /// It may exceed queue_capacity, while the channel itself remains bounded to that capacity.
+    pub queue_high_water_events: usize,
+    #[serde(default)]
+    pub queue_high_water_includes_inflight_reservations: Option<bool>,
+    pub local_spool_high_water_bytes: u64,
+    pub sink_duration_ns: u64,
+    pub sink_acknowledgements: Vec<String>,
+    #[serde(default)]
+    pub sink_uploads: Vec<UploadRecord>,
+    #[serde(default)]
+    pub upload_queue_capacity: usize,
+    #[serde(default)]
+    pub upload_descriptor_reservation_bytes: usize,
+    #[serde(default)]
+    pub control_reserved_bytes: usize,
+    #[serde(default)]
+    pub local_spool_remaining_bytes: u64,
+    #[serde(default)]
+    pub collector_costs: CollectorCosts,
+    pub chunks: Vec<ChunkRecord>,
+    pub boundaries: BTreeMap<u64, String>,
+    pub metadata: MetadataMap,
+}
+struct Shared {
+    config: TraceConfig,
+    start: Instant,
+    unix_ns: String,
+    queue: Arc<EventQueue>,
+    arena: Arc<TelemetryArena>,
+    failed: AtomicBool,
+    sealed: AtomicBool,
+    upload_cancelled: AtomicBool,
+    spool_bytes: AtomicU64,
+    spool_high: AtomicU64,
+    sequence: AtomicU64,
+    span: AtomicU64,
+    open: AtomicU64,
+    rejected: AtomicU64,
+    queued: AtomicUsize,
+    queue_high: AtomicUsize,
+    wait_count: AtomicU64,
+    wait_ns: AtomicU64,
+    max_wait_ns: AtomicU64,
+    reasons: Mutex<FailureReasonTable>,
+    metadata: Mutex<BTreeMap<MetadataKey, MetadataValue>>,
+    metadata_bytes: AtomicUsize,
+    queue_capacity: usize,
+    max_chunks: usize,
+    boundary_capacity: usize,
+    nodes: Mutex<NodeRegistry>,
+    next_dynamic_node: AtomicU64,
+    _pool_lease: Option<PoolLease>,
+}
+impl Shared {
+    fn fail(&self, reason: &str) {
+        self.failed.store(true, Ordering::Release);
+        if let Ok(mut reasons) = self.reasons.lock() {
+            if reasons.record(reason).is_err() {
+                // Failure reporting itself exhausted its fixed arena storage.
+                // The primary failed bit remains authoritative.
+                self.failed.store(true, Ordering::Release);
+            }
+        }
+    }
+    fn reserve_control(&self, bytes: usize) -> bool {
+        // At most one third is live bookkeeping; another third covers final index
+        // cloning and the final third is retained for failure/control/sampler work.
+        let limit = self.config.control_reserve_bytes / 3;
+        let result = self
+            .metadata_bytes
+            .fetch_update(Ordering::AcqRel, Ordering::Relaxed, |old| {
+                old.checked_add(bytes).filter(|&new| new <= limit)
+            });
+        if result.is_err() {
+            self.fail("CONTROL_MEMORY_BUDGET_EXCEEDED");
+            false
+        } else {
+            true
+        }
+    }
+}
+fn value_cost(value: &serde_json::Value, ceiling: usize) -> Option<usize> {
+    let mut cost = 256usize;
+    let mut add = |bytes: usize| {
+        cost = cost.checked_add(bytes)?;
+        (cost <= ceiling).then_some(())
+    };
+    match value {
+        serde_json::Value::String(s) => add(s.capacity())?,
+        serde_json::Value::Array(values) => {
+            for value in values {
+                add(value_cost(value, ceiling)?)?;
+            }
+        }
+        serde_json::Value::Object(values) => {
+            for (key, value) in values {
+                add(key.capacity())?;
+                add(value_cost(value, ceiling)?)?;
+            }
+        }
+        _ => {}
+    }
+    Some(cost)
+}
+
+#[derive(Clone)]
+pub struct TraceContext {
+    shared: Arc<Shared>,
+    ids: Ids,
+    parent: u64,
+}
+impl std::fmt::Debug for TraceContext {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("TraceContext")
+            .field("invocation", &self.shared.config.invocation_id)
+            .field("ids", &self.ids)
+            .finish()
+    }
+}
+thread_local! {static CURRENT:RefCell<Option<TraceContext>>=const {RefCell::new(None)};}
+pub fn current() -> Option<TraceContext> {
+    CURRENT.with(|c| c.borrow().clone())
+}
+
+pub struct EnterGuard {
+    previous: Option<TraceContext>,
+    _not_send: PhantomData<Rc<()>>,
+}
+impl Drop for EnterGuard {
+    fn drop(&mut self) {
+        let prior = self.previous.take();
+        CURRENT.with(|c| *c.borrow_mut() = prior);
+    }
+}
+impl TraceContext {
+    pub fn enabled(&self) -> bool {
+        self.shared.config.enabled
+            && !self.shared.failed.load(Ordering::Acquire)
+            && !self.shared.sealed.load(Ordering::Acquire)
+    }
+    pub fn invocation_id(&self) -> &str {
+        &self.shared.config.invocation_id
+    }
+    pub fn enter(&self) -> EnterGuard {
+        EnterGuard {
+            previous: CURRENT.with(|c| {
+                c.replace(if self.enabled() {
+                    Some(self.clone())
+                } else {
+                    None
+                })
+            }),
+            _not_send: PhantomData,
+        }
+    }
+    pub fn with_ids(&self, ids: Ids) -> Self {
+        Self {
+            shared: self.shared.clone(),
+            ids: self.ids.overlay(ids),
+            parent: self.parent,
+        }
+    }
+    /// Allocate a unique identity within this invocation without retaining a map.
+    pub fn allocate_identity(&self) -> u64 {
+        self.shared.span.fetch_add(1, Ordering::Relaxed)
+    }
+    /// Replace scope IDs explicitly, including clearing non-applicable finer scopes.
+    pub fn with_exact_ids(&self, ids: Ids) -> Self {
+        Self {
+            shared: self.shared.clone(),
+            ids,
+            parent: self.parent,
+        }
+    }
+    pub fn ids(&self) -> Ids {
+        self.ids
+    }
+    pub fn child_task(&self) -> Self {
+        self.with_ids(Ids {
+            task: Some(self.shared.span.fetch_add(1, Ordering::Relaxed)),
+            ..Ids::default()
+        })
+    }
+    pub fn mark_incomplete(&self, reason: &str) {
+        self.shared.fail(reason);
+    }
+    /// Legacy owned metadata path. The caller has already allocated `String`
+    /// and `Value` before this method can enforce its retention caps; it is not
+    /// part of the strict arena-backed metadata path.
+    pub fn metadata(&self, key: impl Into<String>, value: serde_json::Value) {
+        let key = key.into();
+        let Some(key) = MetadataKey::from_bytes(key.as_bytes()) else {
+            self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
+            return;
+        };
+        // Reject oversized retained payloads before adding them to the shared index.
+        // The caller may already own the input Value; this bound controls recorder retention.
+        let Some(value_bytes) = value_cost(&value, MAX_METADATA_ENTRY_BYTES) else {
+            self.shared.fail("METADATA_VALUE_CAP_EXCEEDED");
+            return;
+        };
+        let size = key
+            .control_storage_bytes()
+            .saturating_add(value_bytes)
+            .saturating_add(METADATA_ENTRY_CONTROL_OVERHEAD);
+        if size > MAX_METADATA_ENTRY_BYTES {
+            self.shared.fail("METADATA_VALUE_CAP_EXCEEDED");
+            return;
+        }
+        if let Ok(map) = self.shared.metadata.lock() {
+            if map
+                .get(&key)
+                .is_some_and(|existing| existing.equals_value(&value))
+            {
+                return;
+            }
+            if !map.contains_key(&key) && map.len() >= MAX_METADATA_ENTRIES {
+                self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
+                return;
+            }
+        }
+        if !self.shared.reserve_control(size) {
+            return;
+        }
+        if let Ok(mut m) = self.shared.metadata.lock() {
+            m.insert(key, MetadataValue::Owned(value));
+        } else {
+            self.shared.fail("METADATA_LOCK_POISONED");
+        }
+    }
+
+    /// Record borrowed metadata without constructing a caller-owned JSON
+    /// `Value` or heap `String` key. The key is formatted into a fixed stack
+    /// buffer; a counting pass establishes the exact payload size, then a
+    /// second pass writes JSON directly into this recorder's arena.
+    ///
+    /// On a duplicate key, a temporary JSON Value is used only to preserve the
+    /// legacy semantic equality check. Unique-key calls avoid that allocation.
+    /// The final TraceSummary retains the arena bytes and serializes them as
+    /// raw JSON, preserving the historical object-shaped wire schema.
+    pub fn metadata_ref<K, T>(&self, key: K, value: &T)
+    where
+        K: std::fmt::Display,
+        T: Serialize + ?Sized,
+    {
+        let mut key_buffer = KeyBuffer::new();
+        if std::fmt::write(&mut key_buffer, format_args!("{key}")).is_err() {
+            self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
+            return;
+        }
+        let Some(key) = MetadataKey::from_bytes(key_buffer.as_bytes()) else {
+            self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
+            return;
+        };
+
+        let value_limit = MAX_METADATA_ENTRY_BYTES
+            .saturating_sub(key.as_str().len())
+            .saturating_sub(256);
+        let mut counting = CountingWriter {
+            bytes: 0,
+            limit: value_limit,
+        };
+        if serde_json::to_writer(&mut counting, value).is_err() || counting.bytes == 0 {
+            self.shared.fail("METADATA_VALUE_CAP_EXCEEDED");
+            return;
+        }
+        let retained_size = key
+            .control_storage_bytes()
+            .saturating_add(counting.bytes)
+            .saturating_add(METADATA_ENTRY_CONTROL_OVERHEAD);
+        if retained_size > MAX_METADATA_ENTRY_BYTES {
+            self.shared.fail("METADATA_VALUE_CAP_EXCEEDED");
+            return;
+        }
+
+        // Fast path for an already-recorded key. We count first so that a
+        // compatibility Value fallback is bounded by the metadata byte cap.
+        let existing = match self.shared.metadata.lock() {
+            Ok(map) => map.get(&key).cloned(),
+            Err(_) => {
+                self.shared.fail("METADATA_LOCK_POISONED");
+                return;
+            }
+        };
+        if let Some(existing) = existing {
+            if let MetadataValue::Arena(bytes) = &existing {
+                if serializes_identically(value, bytes.as_slice()) {
+                    return;
+                }
+            }
+            if serde_json::to_value(value).is_ok_and(|candidate| existing.equals_value(&candidate))
+            {
+                return;
+            }
+        }
+
+        {
+            let map = match self.shared.metadata.lock() {
+                Ok(map) => map,
+                Err(_) => {
+                    self.shared.fail("METADATA_LOCK_POISONED");
+                    return;
+                }
+            };
+            if !map.contains_key(&key) && map.len() >= MAX_METADATA_ENTRIES {
+                self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
+                return;
+            }
+        }
+        if !self.shared.reserve_control(retained_size) {
+            return;
+        }
+
+        let mut block = match self.shared.arena.allocate_block(counting.bytes, 1) {
+            Ok(block) => block,
+            Err(_) => {
+                self.shared.fail("METADATA_ARENA_EXHAUSTED");
+                return;
+            }
+        };
+        let mut writer = ArenaSliceWriter {
+            bytes: block.as_mut_slice(),
+            offset: 0,
+        };
+        if serde_json::to_writer(&mut writer, value).is_err() || writer.offset != counting.bytes {
+            self.shared.fail("METADATA_SERIALIZATION_FAILED");
+            return;
+        }
+        drop(writer);
+
+        match self.shared.metadata.lock() {
+            Ok(mut map) => {
+                if let Some(previous) = map.get(&key) {
+                    if previous.equals_json_bytes(block.as_slice()) {
+                        return;
+                    }
+                } else if map.len() >= MAX_METADATA_ENTRIES {
+                    self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
+                    return;
+                }
+                map.insert(key, MetadataValue::Arena(Arc::new(block)));
+            }
+            Err(_) => self.shared.fail("METADATA_LOCK_POISONED"),
+        }
+    }
+    pub fn register_node(&self, address: usize, id: u64) {
+        if let Ok(mut m) = self.shared.nodes.lock() {
+            if m.insert(address, id).is_err() {
+                self.shared.fail("NODE_REGISTRY_CAP_EXCEEDED");
+            }
+        } else {
+            self.shared.fail("NODE_REGISTRY_LOCK_POISONED");
+        }
+    }
+    pub fn node_for(&self, address: usize) -> u64 {
+        let mut map = self.shared.nodes.lock().expect("node registry lock");
+        if let Some(id) = map.get(address) {
+            return id;
+        }
+        let id = self
+            .shared
+            .next_dynamic_node
+            .fetch_add(1, Ordering::Relaxed);
+        if map.insert(address, id).is_err() {
+            self.shared.fail("NODE_REGISTRY_CAP_EXCEEDED");
+            ABSENT
+        } else {
+            id
+        }
+    }
+    fn offset(&self) -> u64 {
+        ns(self.shared.start.elapsed())
+    }
+    fn emit(
+        &self,
+        boundary: &'static str,
+        kind: Kind,
+        outcome: Outcome,
+        span: u64,
+        a: u64,
+        b: u64,
+        cpu: u64,
+        duration: u64,
+    ) {
+        if !self.shared.config.enabled {
+            return;
+        }
+        let sequence = self.shared.sequence.fetch_add(1, Ordering::Relaxed);
+        if self.shared.sealed.load(Ordering::Acquire) {
+            self.shared.fail("EVENT_AFTER_SEAL");
+            self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+            return;
+        }
+        if self.shared.failed.load(Ordering::Acquire) {
+            self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+            return;
+        }
+        let mut event = Event {
+            sequence,
+            offset_ns: self.offset(),
+            thread_id: thread_id(),
+            span,
+            parent: self.parent,
+            boundary,
+            kind,
+            outcome,
+            ids: self.ids,
+            value_a: a,
+            value_b: b,
+            cpu_ns: cpu,
+            duration_ns: duration,
+        };
+        let start = Instant::now();
+        let mut waited = false;
+        loop {
+            // Reservation precedes send: receiver can never decrement below zero.
+            let queued = self.shared.queued.fetch_add(1, Ordering::Relaxed) + 1;
+            match self.shared.queue.try_push(event) {
+                Ok(()) => {
+                    self.shared.queue_high.fetch_max(queued, Ordering::Relaxed);
+                    break;
+                }
+                Err(e) if !self.shared.queue.is_closed() => {
+                    self.shared.queued.fetch_sub(1, Ordering::Relaxed);
+                    event = e;
+                    waited = true;
+                }
+                Err(_) => {
+                    self.shared.queued.fetch_sub(1, Ordering::Relaxed);
+                    self.shared.fail("WRITER_DISCONNECTED");
+                    self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                    break;
+                }
+            }
+            if start.elapsed() >= Duration::from_millis(self.shared.config.producer_wait_ms)
+                || self.shared.failed.load(Ordering::Acquire)
+            {
+                self.shared.fail("PRODUCER_BACKPRESSURE_TIMEOUT");
+                self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                break;
+            }
+            thread::sleep(Duration::from_micros(100));
+        }
+        if waited {
+            let duration = ns(start.elapsed());
+            self.shared.wait_count.fetch_add(1, Ordering::Relaxed);
+            self.shared.wait_ns.fetch_add(duration, Ordering::Relaxed);
+            self.shared
+                .max_wait_ns
+                .fetch_max(duration, Ordering::Relaxed);
+        }
+    }
+    pub fn event(&self, name: &'static str, outcome: Outcome, a: u64, b: u64) {
+        self.emit(name, Kind::Instant, outcome, 0, a, b, ABSENT, 0);
+    }
+    pub fn counter(&self, name: &'static str, a: u64, b: u64) {
+        self.emit(name, Kind::Counter, Outcome::Returned, 0, a, b, ABSENT, 0);
+    }
+    pub fn span(&self, name: &'static str) -> SpanGuard {
+        let id = self.shared.span.fetch_add(1, Ordering::Relaxed);
+        self.shared.open.fetch_add(1, Ordering::Relaxed);
+        self.emit(name, Kind::Begin, Outcome::Enter, id, 0, 0, ABSENT, 0);
+        let mut child = self.clone();
+        child.parent = id;
+        let enter = child.enter();
+        SpanGuard {
+            ctx: self.clone(),
+            name,
+            id,
+            start: Instant::now(),
+            cpu: if self.shared.config.thread_cpu {
+                thread_cpu_ns()
+            } else {
+                None
+            },
+            thread: thread_id(),
+            outcome: Outcome::Returned,
+            a: 0,
+            b: 0,
+            enter: Some(enter),
+        }
+    }
+    pub fn instrument<F: Future>(&self, name: &'static str, future: F) -> Instrumented<F> {
+        let id = self.shared.span.fetch_add(1, Ordering::Relaxed);
+        let start = if self.shared.config.enabled {
+            self.shared.open.fetch_add(1, Ordering::Relaxed);
+            self.emit(name, Kind::Begin, Outcome::Enter, id, 0, 0, ABSENT, 0);
+            Some(Instant::now())
+        } else {
+            None
+        };
+        Instrumented {
+            inner: future,
+            ctx: self.clone(),
+            name,
+            id,
+            start,
+            finished: false,
+        }
+    }
+}
+
+pub fn span(name: &'static str) -> Option<SpanGuard> {
+    current().filter(|c| c.enabled()).map(|c| c.span(name))
+}
+pub fn counter(name: &'static str, a: u64, b: u64) {
+    if let Some(c) = current() {
+        c.counter(name, a, b);
+    }
+}
+pub fn measure<T, E>(name: &'static str, f: impl FnOnce() -> Result<T, E>) -> Result<T, E> {
+    let mut timing = span(name);
+    let result = f();
+    if result.is_err() {
+        if let Some(timing) = timing.as_mut() {
+            timing.error();
+        }
+    }
+    result
+}
+/// Cold-boundary metadata only; hot paths should use fixed-width counters/IDs.
+pub fn event(name: &'static str, fields: serde_json::Value) {
+    if let Some(c) = current() {
+        let sequence = c.shared.sequence.load(Ordering::Relaxed);
+        c.metadata(format!("{name}/{sequence}"), fields);
+        c.event(name, Outcome::Returned, 0, 0);
+    }
+}
+pub async fn instrument_current<F: Future>(name: &'static str, future: F) -> F::Output {
+    match current() {
+        Some(c) => c.instrument(name, future).await,
+        None => future.await,
+    }
+}
+pub async fn instrument_current_with_ids<F: Future>(
+    name: &'static str,
+    ids: Ids,
+    future: F,
+) -> F::Output {
+    match current() {
+        Some(c) => c.with_ids(ids).instrument(name, future).await,
+        None => future.await,
+    }
+}
+pub async fn instrument_optional<F: Future>(
+    context: Option<TraceContext>,
+    name: &'static str,
+    future: F,
+) -> F::Output {
+    match context {
+        Some(c) => c.instrument(name, future).await,
+        None => future.await,
+    }
+}
+pin_project_lite::pin_project! {pub struct ContextStream<S>{#[pin]inner:S,context:Option<TraceContext>,name:&'static str}}
+pub fn contextual_stream<S>(name: &'static str, inner: S) -> ContextStream<S> {
+    ContextStream {
+        inner,
+        context: current(),
+        name,
+    }
+}
+impl<S: futures_core::Stream> futures_core::Stream for ContextStream<S> {
+    type Item = S::Item;
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+        let this = self.project();
+        let context = this.context.as_ref().map(|saved| {
+            current()
+                .filter(|c| c.invocation_id() == saved.invocation_id())
+                .unwrap_or_else(|| saved.clone())
+                .with_ids(saved.ids())
+        });
+        let mut scope = context.as_ref().map(|c| c.span(this.name));
+        let result = this.inner.poll_next(cx);
+        if let Some(s) = scope.as_mut() {
+            s.outcome(match &result {
+                Poll::Pending => Outcome::Pending,
+                Poll::Ready(None) => Outcome::Eof,
+                _ => Outcome::Returned,
+            });
+        }
+        result
+    }
+}
+
+pub struct SpanGuard {
+    ctx: TraceContext,
+    name: &'static str,
+    id: u64,
+    start: Instant,
+    cpu: Option<u64>,
+    thread: u64,
+    outcome: Outcome,
+    a: u64,
+    b: u64,
+    enter: Option<EnterGuard>,
+}
+impl SpanGuard {
+    pub fn outcome(&mut self, outcome: Outcome) {
+        self.outcome = outcome;
+    }
+    pub fn error(&mut self) {
+        self.outcome = Outcome::Error;
+    }
+    pub fn values(&mut self, a: u64, b: u64) {
+        self.a = a;
+        self.b = b;
+    }
+}
+impl Drop for SpanGuard {
+    fn drop(&mut self) {
+        self.enter.take();
+        let cpu = if self.thread == thread_id() {
+            self.cpu
+                .zip(thread_cpu_ns())
+                .map(|(a, b)| b.saturating_sub(a))
+                .unwrap_or(ABSENT)
+        } else {
+            ABSENT
+        };
+        let outcome = if thread::panicking() {
+            Outcome::Panicked
+        } else {
+            self.outcome
+        };
+        self.ctx.emit(
+            self.name,
+            Kind::End,
+            outcome,
+            self.id,
+            self.a,
+            self.b,
+            cpu,
+            ns(self.start.elapsed()),
+        );
+        self.ctx.shared.open.fetch_sub(1, Ordering::Relaxed);
+    }
+}
+
+pin_project_lite::pin_project! {
+    pub struct Instrumented<F> {
+        #[pin] inner:F,
+        ctx:TraceContext,name:&'static str,id:u64,start:Option<Instant>,finished:bool,
+    }
+    impl<F> PinnedDrop for Instrumented<F> {
+        fn drop(this:Pin<&mut Self>) {
+            let this=this.project();
+            if this.start.is_some() && !*this.finished {
+                this.ctx.emit(this.name,Kind::End,if thread::panicking(){Outcome::Panicked}else{Outcome::Cancelled},*this.id,0,0,ABSENT,ns(this.start.unwrap().elapsed()));
+                this.ctx.shared.open.fetch_sub(1,Ordering::Relaxed);
+            }
+        }
+    }
+}
+impl<F: Future> Future for Instrumented<F> {
+    type Output = F::Output;
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
+        let this = self.project();
+        if !this.ctx.shared.config.enabled {
+            let _entered = this.ctx.enter();
+            return this.inner.poll(cx);
+        }
+        if this.start.is_none() {
+            *this.start = Some(Instant::now());
+            this.ctx.shared.open.fetch_add(1, Ordering::Relaxed);
+            this.ctx.emit(
+                this.name,
+                Kind::Begin,
+                Outcome::Enter,
+                *this.id,
+                0,
+                0,
+                ABSENT,
+                0,
+            );
+        }
+        let mut child = this.ctx.clone();
+        child.parent = *this.id;
+        let _entered = child.enter();
+        let poll_start = Instant::now();
+        let poll_cpu = if this.ctx.shared.config.thread_cpu {
+            thread_cpu_ns()
+        } else {
+            None
+        };
+        let result = this.inner.poll(cx);
+        let poll_duration = ns(poll_start.elapsed());
+        let poll_cpu = poll_cpu
+            .zip(thread_cpu_ns())
+            .map(|(a, b)| b.saturating_sub(a))
+            .unwrap_or(ABSENT);
+        let outcome = if result.is_ready() {
+            Outcome::Returned
+        } else {
+            Outcome::Pending
+        };
+        // A single poll is synchronous on this thread. Whole-future CPU remains absent.
+        child.emit(
+            "async.poll",
+            Kind::Poll,
+            outcome,
+            *this.id,
+            0,
+            0,
+            poll_cpu,
+            poll_duration,
+        );
+        if result.is_ready() {
+            *this.finished = true;
+            this.ctx.emit(
+                this.name,
+                Kind::End,
+                Outcome::Returned,
+                *this.id,
+                0,
+                0,
+                ABSENT,
+                ns(this.start.unwrap().elapsed()),
+            );
+            this.ctx.shared.open.fetch_sub(1, Ordering::Relaxed);
+        }
+        result
+    }
+}
+
+pub struct Recorder {
+    ctx: TraceContext,
+    writer: Option<thread::JoinHandle<io::Result<TraceSummary>>>,
+    directory: PathBuf,
+}
+impl Recorder {
+    pub fn start(config: TraceConfig, directory: impl AsRef<Path>) -> io::Result<Self> {
+        Self::start_with_sink(config, directory, None)
+    }
+    pub fn start_with_sink(
+        config: TraceConfig,
+        directory: impl AsRef<Path>,
+        sink: Option<Box<dyn ChunkSink>>,
+    ) -> io::Result<Self> {
+        if config.chunk_bytes < RECORD_BYTES + 8
+            || config.flush_interval_ms == 0
+            || config.producer_wait_ms > 100
+            || config.invocation_id.is_empty()
+            || (sink.is_some() && upload_capacity(&config) == 0)
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "invalid trace config (producer_wait_ms must be <= 100)",
+            ));
+        }
+        let max_chunks = max_chunk_entries(&config, sink.is_some());
+        if max_chunks == 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "telemetry memory budget cannot hold one bounded trace index entry",
+            ));
+        }
+        let pool_lease = match config.telemetry_pool.as_ref() {
+            Some(pool) => Some(pool.reserve(PoolClass::Recorder, config.memory_budget_bytes)?),
+            None => None,
+        };
+        // Each Recorder owns a fresh arena. Never share this monotonic allocator
+        // across invocations: admitted slices are reclaimed only when the
+        // recorder and all writer references are dropped.
+        let arena = Arc::new(
+            TelemetryArena::new(config.memory_budget_bytes)
+                .map_err(|_| io::Error::other("recorder telemetry arena allocation failed"))?,
+        );
+        // Fixed registries are charged to the reserved control slice. Keep half
+        // for indexes/other live controls, then split the remainder after the
+        // failure table between node and boundary entries.
+        let reason_bytes = MAX_FAILURE_REASONS * std::mem::size_of::<FailureReason>();
+        let registry_budget = config.control_reserve_bytes / 2;
+        let per_registry = registry_budget.saturating_sub(reason_bytes) / 2;
+        let node_capacity =
+            (per_registry / std::mem::size_of::<NodeSlot>()).min(MAX_NODE_REGISTRY_ENTRIES);
+        let boundary_capacity =
+            (per_registry / std::mem::size_of::<BoundaryEntry>()).min(MAX_BOUNDARIES);
+        if node_capacity == 0 || boundary_capacity == 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "control reserve cannot hold bounded failure, node, and boundary registries",
+            ));
+        }
+        let reserved = config
+            .chunk_bytes
+            .checked_add(config.control_reserve_bytes)
+            .and_then(|v| v.checked_add(config.sink_reserve_bytes))
+            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "budget overflow"))?;
+        let available = config
+            .memory_budget_bytes
+            .checked_sub(reserved)
+            .ok_or_else(|| {
+                io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    "memory budget smaller than reservations",
+                )
+            })?;
+        // Conservatively reserve channel overhead in addition to the event value.
+        let capacity = available / (std::mem::size_of::<Event>() + 64);
+        if capacity == 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "no event queue capacity",
+            ));
+        }
+        std::fs::create_dir_all(directory.as_ref())?;
+        let lock = directory.as_ref().join("capture.lock");
+        std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(lock)?;
+        let queue = Arc::new(EventQueue::new(&arena, capacity)?);
+        let reasons = FailureReasonTable::new(&arena)?;
+        let nodes = NodeRegistry::with_capacity(&arena, node_capacity)?;
+        let shared = Arc::new(Shared {
+            config: config.clone(),
+            start: Instant::now(),
+            unix_ns: SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_nanos()
+                .to_string(),
+            queue,
+            arena,
+            failed: AtomicBool::new(false),
+            sealed: AtomicBool::new(false),
+            upload_cancelled: AtomicBool::new(false),
+            spool_bytes: AtomicU64::new(0),
+            spool_high: AtomicU64::new(0),
+            sequence: AtomicU64::new(0),
+            span: AtomicU64::new(1),
+            open: AtomicU64::new(0),
+            rejected: AtomicU64::new(0),
+            queued: AtomicUsize::new(0),
+            queue_high: AtomicUsize::new(0),
+            wait_count: AtomicU64::new(0),
+            wait_ns: AtomicU64::new(0),
+            max_wait_ns: AtomicU64::new(0),
+            reasons: Mutex::new(reasons),
+            metadata: Mutex::new(BTreeMap::new()),
+            metadata_bytes: AtomicUsize::new(0),
+            queue_capacity: capacity,
+            max_chunks,
+            boundary_capacity,
+            nodes: Mutex::new(nodes),
+            next_dynamic_node: AtomicU64::new(1 << 63),
+            _pool_lease: pool_lease,
+        });
+        let ctx = TraceContext {
+            shared: shared.clone(),
+            ids: Ids::default(),
+            parent: 0,
+        };
+        let directory = directory.as_ref().to_path_buf();
+        let writer_dir = directory.clone();
+        let writer = thread::Builder::new()
+            .name("granular-trace-writer".into())
+            .spawn(move || write_loop(shared, writer_dir, sink))?;
+        Ok(Self {
+            ctx,
+            writer: Some(writer),
+            directory,
+        })
+    }
+    pub fn context(&self) -> TraceContext {
+        self.ctx.clone()
+    }
+    pub fn directory(&self) -> &Path {
+        &self.directory
+    }
+    pub fn finish(mut self) -> io::Result<TraceSummary> {
+        self.ctx.shared.sealed.store(true, Ordering::Release);
+        self.ctx.shared.queue.close();
+        self.writer
+            .take()
+            .unwrap()
+            .join()
+            .map_err(|_| io::Error::other("trace writer panicked"))?
+    }
+}
+impl Drop for Recorder {
+    fn drop(&mut self) {
+        if let Some(writer) = self.writer.take() {
+            self.ctx.shared.fail("RECORDER_DROPPED_WITHOUT_FINISH");
+            self.ctx
+                .shared
+                .upload_cancelled
+                .store(true, Ordering::Release);
+            self.ctx.shared.sealed.store(true, Ordering::Release);
+            self.ctx.shared.queue.close();
+            let _ = writer.join();
+        }
+    }
+}
+
+// Queue entries hold descriptors only. Payloads remain in sealed local files.
+// This reservation includes the channel slot, cloned descriptor and allocator slack.
+const UPLOAD_DESCRIPTOR_RESERVE: usize = 512;
+const UPLOAD_AUDIT_RESERVE: usize = 512;
+struct UploadJob {
+    chunk: ChunkRecord,
+    queued_offset_ns: u64,
+}
+#[derive(Default)]
+struct UploadResult {
+    acknowledgements: Vec<String>,
+    records: Vec<UploadRecord>,
+    sink_ns: u64,
+    thread_cpu_ns: Option<u64>,
+}
+fn upload_capacity(config: &TraceConfig) -> usize {
+    // Keep most of the control budget available for metadata, chunk indexes and ACKs.
+    (config.control_reserve_bytes / (16 * UPLOAD_DESCRIPTOR_RESERVE)).min(128)
+}
+fn append_upload_journal(directory: &Path, value: &serde_json::Value) -> io::Result<()> {
+    let mut journal = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(directory.join("uploads.jsonl"))?;
+    serde_json::to_writer(&mut journal, value)?;
+    journal.write_all(b"\n")?;
+    journal.sync_all()?;
+    drop(journal);
+    std::fs::File::open(directory)?.sync_all()
+}
+fn bounded_error(shared: &Shared, error: impl std::fmt::Display) -> String {
+    const LIMIT: usize = 1024;
+    if !shared.reserve_control(LIMIT + 64) {
+        return "error detail unavailable: control budget exhausted".into();
+    }
+    struct BoundedText(String);
+    impl std::fmt::Write for BoundedText {
+        fn write_str(&mut self, value: &str) -> std::fmt::Result {
+            let mut end = value.len().min(LIMIT - self.0.len());
+            while !value.is_char_boundary(end) {
+                end -= 1;
+            }
+            self.0.push_str(&value[..end]);
+            Ok(())
+        }
+    }
+    let mut text = BoundedText(String::with_capacity(LIMIT));
+    let _ = std::fmt::write(&mut text, format_args!("{error}"));
+    text.0
+}
+fn upload_loop(
+    shared: Arc<Shared>,
+    rx: mpsc::Receiver<UploadJob>,
+    directory: PathBuf,
+    mut sink: Box<dyn ChunkSink>,
+) -> UploadResult {
+    let cpu_start = thread_cpu_ns();
+    let mut result = UploadResult::default();
+    result.acknowledgements = match reserve_fixed(shared.max_chunks) {
+        Ok(items) => items,
+        Err(_) => {
+            shared.fail("TRACE_UPLOAD_ACK_INDEX_ALLOCATION_FAILED");
+            shared.upload_cancelled.store(true, Ordering::Release);
+            return result;
+        }
+    };
+    result.records = match reserve_fixed(shared.max_chunks) {
+        Ok(items) => items,
+        Err(_) => {
+            shared.fail("TRACE_UPLOAD_RECORD_INDEX_ALLOCATION_FAILED");
+            shared.upload_cancelled.store(true, Ordering::Release);
+            return result;
+        }
+    };
+    while let Ok(job) = rx.recv() {
+        if shared.upload_cancelled.load(Ordering::Acquire) {
+            break;
+        }
+        if !shared.reserve_control(UPLOAD_AUDIT_RESERVE) {
+            shared.upload_cancelled.store(true, Ordering::Release);
+            break;
+        }
+        let path = directory.join(&job.chunk.filename);
+        let start_offset_ns = ns(shared.start.elapsed());
+        let mut record = UploadRecord {
+            ordinal: job.chunk.ordinal,
+            queued_offset_ns: job.queued_offset_ns,
+            start_offset_ns,
+            persist_end_offset_ns: start_offset_ns,
+            persist_duration_ns: 0,
+            ack_durable_offset_ns: None,
+            ack_journal_duration_ns: None,
+            delete_end_offset_ns: None,
+            delete_duration_ns: None,
+            uploader_thread_id: thread_id(),
+            outcome: "STARTED".into(),
+            error: None,
+        };
+        let started = append_upload_journal(
+            &directory,
+            &serde_json::json!({"kind":"upload_start","clock":"invocation_monotonic_ns",
+            "invocation_id":shared.config.invocation_id,"ordinal":job.chunk.ordinal,"sha256":job.chunk.sha256,
+            "bytes":job.chunk.bytes,"queued_offset_ns":job.queued_offset_ns,"start_offset_ns":start_offset_ns}),
+        );
+        if let Err(error) = started {
+            shared.fail("TRACE_UPLOAD_JOURNAL_FAILED");
+            record.outcome = "START_JOURNAL_FAILED".into();
+            record.error = Some(bounded_error(&shared, error));
+        } else {
+            let call_start = Instant::now();
+            // A sink panic must not lose the sealed chunk or deadlock the writer.
+            let persisted = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                sink.persist(&path, &job.chunk)
+            }));
+            record.persist_duration_ns = ns(call_start.elapsed());
+            record.persist_end_offset_ns = ns(shared.start.elapsed());
+            result.sink_ns = result.sink_ns.saturating_add(record.persist_duration_ns);
+            match persisted {
+                Ok(Ok(ack)) => {
+                    if ack.len() > UPLOAD_ACK_MAX_BYTES || ack.capacity() > UPLOAD_ACK_MAX_BYTES {
+                        shared.fail("TRACE_UPLOAD_ACK_TOO_LARGE");
+                        record.outcome = "ACK_TOO_LARGE".into();
+                    } else if !shared.reserve_control(UPLOAD_ACK_MAX_BYTES + 128) {
+                        record.outcome = "ACK_MEMORY_BUDGET_EXCEEDED".into();
+                    } else {
+                        let ack_start = Instant::now();
+                        let acknowledged = append_upload_journal(
+                            &directory,
+                            &serde_json::json!({"kind":"upload_end","clock":"invocation_monotonic_ns",
+                            "invocation_id":shared.config.invocation_id,"ordinal":job.chunk.ordinal,"outcome":"ACKNOWLEDGED",
+                            "persist_end_offset_ns":record.persist_end_offset_ns,"persist_duration_ns":record.persist_duration_ns,
+                            "remote_ack":ack}),
+                        );
+                        record.ack_journal_duration_ns = Some(ns(ack_start.elapsed()));
+                        match acknowledged {
+                            Ok(()) => {
+                                record.ack_durable_offset_ns = Some(ns(shared.start.elapsed()));
+                                result.acknowledgements.push(ack);
+                                let delete_start = Instant::now();
+                                match std::fs::remove_file(&path) {
+                                    Ok(()) => {
+                                        shared
+                                            .spool_bytes
+                                            .fetch_sub(job.chunk.bytes, Ordering::AcqRel);
+                                        record.outcome = "ACKNOWLEDGED_AND_DELETED".into();
+                                    }
+                                    Err(error) => {
+                                        shared.fail("TRACE_SPOOL_DELETE_FAILED");
+                                        record.outcome = "ACKNOWLEDGED_DELETE_FAILED".into();
+                                        record.error = Some(bounded_error(&shared, error));
+                                    }
+                                }
+                                record.delete_duration_ns = Some(ns(delete_start.elapsed()));
+                                record.delete_end_offset_ns = Some(ns(shared.start.elapsed()));
+                            }
+                            Err(error) => {
+                                shared.fail("TRACE_UPLOAD_JOURNAL_FAILED");
+                                record.outcome = "ACK_JOURNAL_FAILED".into();
+                                record.error = Some(bounded_error(&shared, error));
+                            }
+                        }
+                    }
+                }
+                Ok(Err(error)) => {
+                    shared.fail("TRACE_SINK_FAILED");
+                    record.outcome = "SINK_FAILED".into();
+                    record.error = Some(bounded_error(&shared, error));
+                }
+                Err(_) => {
+                    shared.fail("TRACE_SINK_PANICKED");
+                    record.outcome = "SINK_PANICKED".into();
+                    record.error = Some("sink panicked; sealed chunk retained".into());
+                }
+            }
+        }
+        let success = record.outcome == "ACKNOWLEDGED_AND_DELETED";
+        if !success {
+            // Failure receipts are best effort if the journal itself is unavailable.
+            let _ = append_upload_journal(
+                &directory,
+                &serde_json::json!({"kind":"upload_end","clock":"invocation_monotonic_ns",
+                "invocation_id":shared.config.invocation_id,"record":record}),
+            );
+            shared.upload_cancelled.store(true, Ordering::Release);
+        }
+        result.records.push(record);
+        // Do not retry forever or drain a failed upload backlog through the network.
+        if !success {
+            break;
+        }
+    }
+    result.thread_cpu_ns = cpu_start
+        .zip(thread_cpu_ns())
+        .and_then(|(a, b)| b.checked_sub(a));
+    result
+}
+
+fn write_loop(
+    shared: Arc<Shared>,
+    directory: PathBuf,
+    sink: Option<Box<dyn ChunkSink>>,
+) -> io::Result<TraceSummary> {
+    let writer_begin = Instant::now();
+    let writer_cpu_start = thread_cpu_ns();
+    let has_sink = sink.is_some();
+    let capacity = if has_sink {
+        upload_capacity(&shared.config)
+    } else {
+        0
+    };
+    let descriptor_reservation = if has_sink {
+        (capacity + 2) * UPLOAD_DESCRIPTOR_RESERVE
+    } else {
+        0
+    };
+    let (mut upload_tx, uploader) = if let Some(sink) = sink {
+        if capacity == 0 || !shared.reserve_control(descriptor_reservation) {
+            return Err(io::Error::other(
+                "no upload descriptor capacity within control budget",
+            ));
+        }
+        let (tx, rx) = mpsc::sync_channel(capacity);
+        let state = shared.clone();
+        let destination = directory.clone();
+        let thread = thread::Builder::new()
+            .name("granular-trace-uploader".into())
+            .spawn(move || upload_loop(state, rx, destination, sink))?;
+        (Some(tx), Some(thread))
+    } else {
+        (None, None)
+    };
+    let mut bytes = TraceChunkBuffer::new(&shared.arena, shared.config.chunk_bytes)?;
+    // Allocate bounded index storage once. The control budget determines the
+    // capacity, and the vectors cannot grow beyond it during the query.
+    let mut chunk_index = ArenaArray::<ChunkIndexEntry>::new(&shared.arena, shared.max_chunks)?;
+    let mut control_index =
+        ArenaArray::<ChunkControlRecord>::new(&shared.arena, shared.max_chunks)?;
+    let mut progress = ChunkControlRecord::default();
+    let mut boundaries = BoundaryTable::with_capacity(&shared.arena, shared.boundary_capacity)?;
+    let mut count = 0;
+    let mut first = 0;
+    let mut last = 0;
+    let mut total_bytes = 0u64;
+    let mut last_flush = Instant::now();
+    let mut flush = |bytes: &mut TraceChunkBuffer,
+                     count: &mut u64,
+                     first: u64,
+                     last: u64,
+                     progress: &mut ChunkControlRecord|
+     -> io::Result<()> {
+        if *count == 0 {
+            return Ok(());
+        }
+        if let Err(error) = ensure_capacity(chunk_index.len(), shared.max_chunks, "chunk index") {
+            shared.fail("TRACE_CHUNK_INDEX_CAP_EXCEEDED");
+            return Err(error);
+        }
+        let seal_start = ns(shared.start.elapsed());
+        #[cfg(test)]
+        if let Some(gate) = &shared.config.test_seal_gate {
+            if gate.ordinal == chunk_index.len() as u64 {
+                if let Some(entered) = gate.entered.lock().unwrap().take() {
+                    entered.send(()).map_err(io::Error::other)?;
+                    gate.release
+                        .lock()
+                        .unwrap()
+                        .recv_timeout(Duration::from_secs(5))
+                        .map_err(io::Error::other)?;
+                }
+            }
+        }
+        let length = bytes.len as u64;
+        if total_bytes
+            .checked_add(length)
+            .is_none_or(|v| v > shared.config.total_cap_bytes)
+        {
+            shared.fail("TRACE_STORAGE_CAP_EXCEEDED");
+            return Err(io::Error::other("trace total storage cap exceeded"));
+        }
+        let reservation =
+            shared
+                .spool_bytes
+                .fetch_update(Ordering::AcqRel, Ordering::Acquire, |old| {
+                    old.checked_add(length)
+                        .filter(|&new| new <= shared.config.spool_cap_bytes)
+                });
+        let previous = match reservation {
+            Ok(v) => v,
+            Err(_) => {
+                shared.fail("TRACE_STORAGE_CAP_EXCEEDED");
+                return Err(io::Error::other("trace local spool cap exceeded"));
+            }
+        };
+        shared
+            .spool_high
+            .fetch_max(previous + length, Ordering::Relaxed);
+        // A partial local write keeps its reservation, preventing cap under-accounting.
+        total_bytes += length;
+        let ordinal = chunk_index.len() as u64;
+        let filename = format!("chunk-{ordinal:08}.gtrace");
+        let path = directory.join(&filename);
+        if !shared.reserve_control(CHUNK_CONTROL_ENTRY_RESERVE) {
+            return Err(io::Error::other("chunk index memory budget exceeded"));
+        }
+        progress.ordinal = ordinal;
+        progress.writer_thread_id = thread_id();
+        progress.seal_start_offset_ns = seal_start;
+        progress.actual_buffer_age_ns =
+            seal_start.saturating_sub(progress.first_buffered_offset_ns);
+        let begin = Instant::now();
+        let mut file = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&path)?;
+        progress.file_create_ns = ns(begin.elapsed());
+        let begin = Instant::now();
+        file.write_all(bytes.as_slice())?;
+        progress.file_write_ns = ns(begin.elapsed());
+        let begin = Instant::now();
+        file.sync_all()?;
+        progress.file_sync_ns = ns(begin.elapsed());
+        let begin = Instant::now();
+        drop(file);
+        progress.file_close_ns = ns(begin.elapsed());
+        let begin = Instant::now();
+        let sha256 = format!("{:x}", Sha256::digest(bytes.as_slice()));
+        progress.chunk_hash_ns = ns(begin.elapsed());
+        let chunk = ChunkRecord {
+            ordinal,
+            filename,
+            bytes: length,
+            sha256,
+            events: *count,
+            first_sequence: first,
+            last_sequence: last,
+        };
+        // Persist the index before publishing its descriptor to the uploader.
+        let journal_begin = Instant::now();
+        let mut journal = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(directory.join("chunks.jsonl"))?;
+        serde_json::to_writer(&mut journal, &chunk)?;
+        journal.write_all(b"\n")?;
+        journal.sync_all()?;
+        drop(journal);
+        progress.index_encode_write_sync_ns = ns(journal_begin.elapsed());
+        let begin = Instant::now();
+        std::fs::File::open(&directory)?.sync_all()?;
+        progress.directory_sync_ns = ns(begin.elapsed());
+        progress.durable_offset_ns = ns(shared.start.elapsed());
+        control_index.push(std::mem::take(progress))?;
+        chunk_index.push(ChunkIndexEntry::from_record(&chunk)?)?;
+        if !shared.upload_cancelled.load(Ordering::Acquire) {
+            if let Some(tx) = &upload_tx {
+                let job = UploadJob {
+                    chunk,
+                    queued_offset_ns: ns(shared.start.elapsed()),
+                };
+                match tx.try_send(job) {
+                    Ok(()) => {}
+                    Err(mpsc::TrySendError::Full(_)) => {
+                        shared.fail("TRACE_UPLOAD_QUEUE_FULL");
+                        shared.upload_cancelled.store(true, Ordering::Release);
+                    }
+                    Err(mpsc::TrySendError::Disconnected(_)) => {
+                        shared.fail("TRACE_UPLOADER_DISCONNECTED");
+                        shared.upload_cancelled.store(true, Ordering::Release);
+                    }
+                }
+            }
+        }
+        bytes.reset();
+        *count = 0;
+        Ok(())
+    };
+    let mut writer_error: Option<&'static str> = None;
+    loop {
+        match shared.queue.pop_timeout(Duration::from_millis(
+            shared.config.flush_interval_ms.min(50),
+        ))? {
+            EventPop::Event(event) => {
+                shared.queued.fetch_sub(1, Ordering::Relaxed);
+                if writer_error.is_some() {
+                    continue;
+                }
+                let bid = boundary_id(event.boundary);
+                if let Err(error) = boundaries.insert_or_check(bid, event.boundary) {
+                    match error {
+                        BoundaryInsertError::Collision => {
+                            shared.fail("BOUNDARY_ID_COLLISION");
+                            writer_error = Some("boundary ID collision");
+                        }
+                        BoundaryInsertError::Full => {
+                            shared.fail("TRACE_BOUNDARY_DICTIONARY_CAP_EXCEEDED");
+                            writer_error = Some("boundary dictionary capacity exhausted");
+                        }
+                    }
+                    continue;
+                }
+                if bytes.len + RECORD_BYTES > shared.config.chunk_bytes {
+                    if flush(&mut bytes, &mut count, first, last, &mut progress).is_err() {
+                        shared.fail("TRACE_WRITE_FAILED");
+                        writer_error = Some("trace flush failed");
+                        continue;
+                    }
+                    last_flush = Instant::now();
+                }
+                if count == 0 {
+                    first = event.sequence;
+                    progress.first_buffered_offset_ns = ns(shared.start.elapsed());
+                }
+                progress.max_observed_event_queue_age_ns = progress
+                    .max_observed_event_queue_age_ns
+                    .max(ns(shared.start.elapsed()).saturating_sub(event.offset_ns));
+                last = event.sequence;
+                let encode_begin = Instant::now();
+                if bytes.append(event).is_err() {
+                    shared.fail("TRACE_CHUNK_BUFFER_CAP_EXCEEDED");
+                    writer_error = Some("trace chunk buffer capacity exhausted");
+                    continue;
+                }
+                let encode_ns = ns(encode_begin.elapsed());
+                progress.event_encoding_calls += 1;
+                progress.event_encoding_ns = progress.event_encoding_ns.saturating_add(encode_ns);
+                progress.max_event_encoding_ns = progress.max_event_encoding_ns.max(encode_ns);
+                count += 1;
+            }
+            EventPop::Timeout => {}
+            EventPop::Closed => break,
+        }
+        if writer_error.is_none()
+            && last_flush.elapsed() >= Duration::from_millis(shared.config.flush_interval_ms)
+        {
+            if flush(&mut bytes, &mut count, first, last, &mut progress).is_err() {
+                shared.fail("TRACE_WRITE_FAILED");
+                writer_error = Some("trace flush failed");
+            }
+            last_flush = Instant::now();
+        }
+        if shared.sealed.load(Ordering::Acquire) && shared.queued.load(Ordering::Acquire) == 0 {
+            break;
+        }
+    }
+    if writer_error.is_none() {
+        if flush(&mut bytes, &mut count, first, last, &mut progress).is_err() {
+            shared.fail("TRACE_WRITE_FAILED");
+            writer_error = Some("trace flush failed");
+        }
+    }
+    drop(flush);
+    // Closing the sole descriptor sender lets the uploader finish its finite queue.
+    drop(upload_tx.take());
+    let join_begin = Instant::now();
+    let uploads = match uploader {
+        Some(handle) => match handle.join() {
+            Ok(v) => v,
+            Err(_) => {
+                shared.fail("TRACE_UPLOADER_PANICKED");
+                UploadResult::default()
+            }
+        },
+        None => UploadResult::default(),
+    };
+    let final_uploader_join_ns = ns(join_begin.elapsed());
+    let open = shared.open.load(Ordering::Relaxed);
+    if open != 0 {
+        shared.fail("OPEN_SPANS_AT_SEAL");
+    }
+    if writer_error.is_some() {
+        shared.fail("TRACE_WRITER_FAILED");
+    }
+    let attempted = shared.sequence.load(Ordering::Relaxed);
+    let durable_events = chunk_index
+        .as_slice()
+        .iter()
+        .map(|chunk| chunk.events)
+        .sum::<u64>();
+    if durable_events != attempted {
+        shared.fail("EVENT_COUNT_MISMATCH");
+    }
+    if has_sink && uploads.acknowledgements.len() != chunk_index.len() {
+        shared.fail("UNACKNOWLEDGED_TRACE_CHUNKS");
+    }
+    let mut chunks = Vec::new();
+    chunks
+        .try_reserve_exact(chunk_index.len())
+        .map_err(io::Error::other)?;
+    for entry in chunk_index.as_slice() {
+        chunks.push((*entry).to_record()?);
+    }
+    let mut control_chunks = Vec::new();
+    control_chunks
+        .try_reserve_exact(control_index.len())
+        .map_err(io::Error::other)?;
+    control_chunks.extend_from_slice(control_index.as_slice());
+    let summary = TraceSummary {
+        schema_version: 3,
+        invocation_id: shared.config.invocation_id.clone(),
+        enabled: shared.config.enabled,
+        complete: !shared.failed.load(Ordering::Acquire),
+        failure_reasons: shared.reasons.lock().unwrap().to_strings()?,
+        attempted_events: attempted,
+        written_events: durable_events,
+        rejected_events: shared.rejected.load(Ordering::Relaxed),
+        open_spans: open,
+        producer_wait_count: shared.wait_count.load(Ordering::Relaxed),
+        producer_wait_ns: shared.wait_ns.load(Ordering::Relaxed),
+        producer_max_wait_ns: shared.max_wait_ns.load(Ordering::Relaxed),
+        clock_origin_unix_ns: shared.unix_ns.clone(),
+        record_bytes: RECORD_BYTES,
+        configured_memory_budget_bytes: shared.config.memory_budget_bytes,
+        telemetry_pool: shared.config.telemetry_pool.as_ref().map(|pool| pool.snapshot()),
+        telemetry_arena_capacity_bytes: shared.arena.capacity(),
+        telemetry_arena_used_bytes: shared.arena.used_bytes(),
+        configured_producer_wait_ms: Some(shared.config.producer_wait_ms),
+        queue_capacity: shared.queue_capacity,
+        bounded_chunk_index_capacity: shared.max_chunks,
+        queue_high_water_events: shared.queue_high.load(Ordering::Relaxed),
+        queue_high_water_includes_inflight_reservations: Some(true),
+        local_spool_high_water_bytes: shared.spool_high.load(Ordering::Relaxed),
+        sink_duration_ns: uploads.sink_ns,
+        sink_acknowledgements: uploads.acknowledgements,
+        sink_uploads: uploads.records,
+        upload_queue_capacity: capacity,
+        upload_descriptor_reservation_bytes: descriptor_reservation,
+        control_reserved_bytes: shared.metadata_bytes.load(Ordering::Relaxed),
+        local_spool_remaining_bytes: shared.spool_bytes.load(Ordering::Relaxed),
+        collector_costs: CollectorCosts {
+            clock_domain: format!("worker:{}", shared.config.invocation_id),
+            accounting: "NONRECURSIVE_PER_CHUNK; inclusive elapsed timers; all encoding calls accumulated; final index serialization/sync is outside this finite record".into(),
+            writer_thread_cpu_ns: writer_cpu_start.zip(thread_cpu_ns()).and_then(|(a, b)| b.checked_sub(a)),
+            uploader_thread_cpu_ns: uploads.thread_cpu_ns,
+            writer_elapsed_ns: ns(writer_begin.elapsed()),
+            final_uploader_join_ns,
+            chunks: control_chunks,
+        },
+        chunks,
+        boundaries: boundaries.to_map(),
+        // Move the bounded metadata index into the terminal summary; cloning here
+        // would temporarily duplicate every retained key and JSON value.
+        metadata: MetadataMap {
+            entries: std::mem::take(&mut *shared.metadata.lock().unwrap()),
+        },
+    };
+    let mut out = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(directory.join("trace-index.json"))?;
+    {
+        let mut capped = CappedWriter {
+            inner: &mut out,
+            remaining: TRACE_INDEX_FILE_MAX_BYTES,
+        };
+        serde_json::to_writer_pretty(&mut capped, &summary)?;
+        capped.write_all(b"\n")?;
+    }
+    out.sync_all()?;
+    Ok(summary)
+}
+fn ns(duration: Duration) -> u64 {
+    duration.as_nanos().min(u64::MAX as u128) as u64
+}
+fn thread_id() -> u64 {
+    thread_local! {static ID:u64=native_thread_id();}
+    ID.with(|id| *id)
+}
+fn native_thread_id() -> u64 {
+    #[cfg(target_os = "linux")]
+    {
+        return unsafe { libc::syscall(libc::SYS_gettid) } as u64;
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let mut id = 0u64;
+        unsafe { libc::pthread_threadid_np(0, &mut id) };
+        return id;
+    }
+    #[allow(unreachable_code)]
+    {
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        NEXT.fetch_add(1, Ordering::Relaxed)
+    }
+}
+pub fn thread_cpu_ns() -> Option<u64> {
+    #[cfg(unix)]
+    {
+        let mut ts = libc::timespec {
+            tv_sec: 0,
+            tv_nsec: 0,
+        };
+        if unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut ts) } == 0 {
+            return Some(
+                (ts.tv_sec as u64)
+                    .saturating_mul(1_000_000_000)
+                    .saturating_add(ts.tv_nsec as u64),
+            );
+        }
+    }
+    None
+}
+#[cfg(test)]
+mod tests;
