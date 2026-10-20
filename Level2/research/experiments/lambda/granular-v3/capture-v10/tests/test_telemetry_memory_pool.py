@@ -60,6 +60,26 @@ class TelemetryMemoryPoolTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_NOT_QUALIFIED'):
             require_telemetry_allocation_qualification(ROOT,claimed)
 
+    def test_partial_process_cap_does_not_qualify_combined_worker_budget(self):
+        contract=json.loads((ROOT/'config/telemetry-allocation-contract-v2.json').read_text())
+        limit=contract['external_extension_process_limit']
+        self.assertEqual(limit['limit_bytes'],31*1024**2)
+        self.assertEqual(contract['status'],'LOCAL_POC_NOT_QUALIFIED')
+        self.assertIsNone(contract['qualification_receipt'])
+        self.assertIn('Overlapping enforcement',limit['relationship_to_rust_cap'])
+        main=(ROOT/'src/bin/telemetry_extension_main.rs').read_text()
+        self.assertLess(main.index('telemetry_process_limit::initialize()'),main.index('implementation::run_standalone('))
+
+    def test_linux_probe_and_exporter_share_process_limit_implementation(self):
+        for name in ('telemetry_extension_main.rs','telemetry_memory_probe.rs'):
+            source=(ROOT/'src/bin'/name).read_text()
+            self.assertIn('#[path = "telemetry_process_limit.rs"]',source)
+        source=(ROOT/'src/bin/telemetry_memory_probe.rs').read_text()
+        self.assertIn('telemetry_process_limit::set_limit(',source)
+        module=(ROOT/'src/bin/telemetry_process_limit.rs').read_text()
+        self.assertIn('libc::setrlimit(libc::RLIMIT_AS',module)
+        self.assertIn('libc::getrlimit(libc::RLIMIT_AS',module)
+
 
 if __name__=='__main__':
     unittest.main()

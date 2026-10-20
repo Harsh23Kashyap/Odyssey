@@ -42,5 +42,19 @@
     "prove no ordinary allocator fallback after cap exhaustion",
     "prove worker arena and exporter cap sum never exceeds the combined cap",
     "audit native allocation bypasses and separately report RSS"
-  ]
+  ],
+  "external_extension_process_limit": {
+    "status": "NATIVE_ARM_SDK_PATH_VALIDATED_NOT_FULL_COLLECTOR",
+    "limit_bytes": 32505856,
+    "mechanism": "Linux RLIMIT_AS applied before standalone exporter runtime startup",
+    "scope": "Standalone external exporter virtual address space, including current mappings and subsequent Rust/native allocations and thread mappings",
+    "relationship_to_rust_cap": "Overlapping enforcement for one process; do not add the process and Rust caps as separate memory consumption",
+    "inherited_limit_policy": "Preserve an existing stricter soft/hard ceiling; refuse startup if current VmSize cannot fit; verify effective limit by readback",
+    "remaining_requirements": [
+      "Qualify full concurrent collector behavior and exhaustion handling",
+      "Complete all in-scope worker allocation accounting",
+      "Qualify the pinned x86 Lambda implementation"
+    ],
+    "validation_report": "evidence/qualification/memory-probe/linux-arm-docker-shared-setter-20261020-v2/result/report.json"
+  }
 }
