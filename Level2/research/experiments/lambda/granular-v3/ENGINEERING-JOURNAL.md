@@ -6,6 +6,8 @@
 
 The allocation design is a **16 MiB worker fixed heap plus a 40 MiB whole-helper virtual-address envelope**, leaving 8 MiB unassigned within 64 MiB. The 4 MiB producer arena is inside the worker heap. The helper's 31 MiB Rust allocator cap and its 1,052,672-byte shared ring mapping are inside the helper envelope. Do not add these nested quantities twice or describe the envelope as a whole-invocation RSS cap.
 
+**Worker correction in progress:** the ownership audit found query-result materialization charged to the telemetry heap in `execute()`. A narrow assignment fix and regression are underway; another verification/freeze/build is required afterward. The following built closure is preserved evidence, not an admission claim.
+
 **Current locally verified source and release:** freeze `efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0` archives 24,511 source artifacts. Verification `6d7806e4cbdf436b954f5a53ec04d3e0` passed 454 Python tests, the complete Rust workspace and six instrumentation fixtures, 73 recorder tests, 19 shared-ring tests, nine fixed-heap tests and its compile-fail doctest. Build `ef0effe4073d4904a79f12fd835978a7` succeeded; schema-5 manifest SHA is `477513c8c5486de1597bb242f5a04e4a33233859bc07028b89cfaf4198e21494`. Worker ZIP SHA is `96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09`; layer ZIP SHA is `ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6`. Complete new source/build S3 archival passed full-GET/SHA verification in action `016bf338fed34a548acc194ff4edce90`; archive SHA is `a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66` (301,947,829 bytes). Its helper and launcher bytes match the passing protocol candidate exactly; final full-worker and pressure qualification remain pending. Built is not deployed or admitted. The earlier dc82 release and its S3 archive remain historical evidence.
 
 **Latest x86 Linux finding:** the size-optimized helper candidate v3 passed all eight actual protocol cases: warm reuse, Q6 execution, Q6 trace audit, sink fault, trace-cap fault, runtime response, 40 MiB kernel witness and 16 MiB fixed-heap witness. Guest exit was zero and QEMU was reaped (action `c3e48037a62540e2a62b1552513128a5`). Root verification `34886ab731e146719883ef7a662f55ba` checked all 367 artifact hash rows in the 74,760,197-byte archive, SHA-256 `6374e6d3bd360f53d39c721f801aec371672d5ae1b35d5eb303a71e3a2c4275f`. Actual sampled helper VmSize peaked at 40,640 KiB and VmPeak at 40,652 KiB; RSS 28,164 KiB, ten threads, PID usage at most 19/96 and no recorded cgroup-limit events. This is a passing NONCANONICAL CANDIDATE protocol experiment, not complete memory admission or Lambda performance. The earlier failed v1/v2 runs remain preserved; v2's 32 selected S3 evidence/decision objects and receipt were full-GET/SHA verified in `28917bc1ed0640ccaa997b5d87ed8f2e`.
@@ -123272,6 +123274,16 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | d961be0369e544a9b54be5aba9fb4286 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d961be0369e544a9b54be5aba9fb4286/terminal.json) |
 | 569348989c1f4ffdac3ff784249b3791 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/569348989c1f4ffdac3ff784249b3791/terminal.json) |
 | 45131a1f490641fa9e0a85ec300c0292 | input-heads | SUCCEEDED | [receipt](capture-v10/evidence/actions/45131a1f490641fa9e0a85ec300c0292/terminal.json) |
+| 418cf31b9a67498c8562b9456f7d8861 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/418cf31b9a67498c8562b9456f7d8861/terminal.json) |
+| 92e36d6f064d4290849a94026c24fb8e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/92e36d6f064d4290849a94026c24fb8e/terminal.json) |
+| 07051fc568fa45138700d6c6ef0fdeae | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/07051fc568fa45138700d6c6ef0fdeae/terminal.json) |
+| a93dc9e157fa466581559b63ffcee72d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a93dc9e157fa466581559b63ffcee72d/terminal.json) |
+| 5f4e3d80ea1e43c59de20f4da4d3bcdd | create-frozen-source-telemetry-allocation-ownership-audit-efa618 | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f4e3d80ea1e43c59de20f4da4d3bcdd/terminal.json) |
+| 42f256b07bdf4d108aca467c4e1eb6b4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/42f256b07bdf4d108aca467c4e1eb6b4/terminal.json) |
+| ffa0aad2acb740c494f37427e49a1467 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ffa0aad2acb740c494f37427e49a1467/terminal.json) |
+| 15a3df22f7d342e79901adb39f785be6 | verify-execute-result-row-workload-ownership | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/15a3df22f7d342e79901adb39f785be6/started.json) |
+| 5341a15af6c5434988aa79cd0dfec0a5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5341a15af6c5434988aa79cd0dfec0a5/terminal.json) |
+| 483df1365a8d4b318b46cc0ed86456e1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/483df1365a8d4b318b46cc0ed86456e1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -142652,6 +142664,284 @@ python3 evidence/build/prepare_full_bootstrap_bundle_x86_v3.py
 [Machine receipt](capture-v10/evidence/actions/45131a1f490641fa9e0a85ec300c0292/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · 418cf31b9a67498c8562b9456f7d8861</summary>
+
+**Why:** Restore pre-dispatch disk headroom by reclaiming only obsolete rebuildable ARM compiler libraries and completed host debug incremental caches; retain source, raw evidence, release binaries and test executables
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import json,os,shutil,subprocess; root=Path.cwd(); commands=subprocess.check_output(['"'"'ps'"'"','"'"'-axo'"'"','"'"'command'"'"'],text=True).splitlines(); active=[s for s in commands if ('"'"'rustc --crate-name'"'"' in s or '"'"'cargo test'"'"' in s) and ('"'"'--target aarch64-unknown-linux-gnu'"'"' in s or '"'"'target/host-qualification/debug'"'"' in s or '"'"'target/debug/'"'"' in s)]; assert not active, active; bases=[root/'"'"'target/aarch64-unknown-linux-gnu/release'"'"',root/'"'"'target/debug'"'"']; files=[p for base in bases for p in base.rglob('"'"'*'"'"') if p.is_file() and not p.is_symlink() and p.suffix in ('"'"'.rlib'"'"','"'"'.rmeta'"'"','"'"'.o'"'"')]; inc=root/'"'"'target/host-qualification/debug/incremental'"'"'; files.extend(p for p in inc.rglob('"'"'*'"'"') if p.is_file() and not p.is_symlink()); files=sorted(set(files)); rows=[{'"'"'path'"'"':str(p.relative_to(root)),'"'"'bytes'"'"':p.stat().st_size,'"'"'mtime_ns'"'"':p.stat().st_mtime_ns} for p in files]; output=root/'"'"'evidence/build/obsolete-compiler-cache-reclamation-v2.json'"'"'; assert not output.exists(); output.write_text(json.dumps({'"'"'scope'"'"':'"'"'Rebuildable compiler cache only; excludes source/evidence/release executables/test executables'"'"','"'"'before_free_bytes'"'"':shutil.disk_usage(root).free,'"'"'files'"'"':rows},indent=2)+'"'"'\n'"'"'); count=len(files); size=sum(r['"'"'bytes'"'"'] for r in rows); [p.unlink() for p in files]; print(json.dumps({'"'"'deleted_cache_files'"'"':count,'"'"'logical_bytes'"'"':size,'"'"'after_free_bytes'"'"':shutil.disk_usage(root).free,'"'"'inventory'"'"':str(output.relative_to(root))}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:44:00.034150+00:00 · **UTC completion:** 2026-10-20T20:44:00.133200+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', \"from pathlib import Path; import json,os,shutil,subprocess; root=Path.cwd(); commands=subprocess.check_output(['ps','-axo','command'],text=True).splitlines(); active=[s for s in commands if ('rustc --crate-name' in s or 'cargo test' in s) and ('--target aarch64-unknown-linux-gnu' in s or 'target/host-qualification/debug' in s or 'target/debug/' in s)]; assert not active, active; bases=[root/'target/aarch64-unknown-linux-gnu/release',root/'target/debug']; files=[p for base in bases for p in base.rglob('*') if p.is_file() and not p.is_symlink() and p.suffix in ('.rlib','.rmeta','.o')]; inc=root/'target/host-qualification/debug/incremental'; files.extend(p for p in inc.rglob('*') if p.is_file() and not p.is_symlink()); files=sorted(set(files)); rows=[{'path':str(p.relative_to(root)),'bytes':p.stat().st_size,'mtime_ns':p.stat().st_mtime_ns} for p in files]; output=root/'evidence/build/obsolete-compiler-cache-reclamation-v2.json'; assert not output.exists(); output.write_text(json.dumps({'scope':'Rebuildable compiler cache only; excludes source/evidence/release executables/test executables','before_free_bytes':shutil.disk_usage(root).free,'files':rows},indent=2)+'\\\\n'); count=len(files); size=sum(r['bytes'] for r in rows); [p.unlink() for p in files]; print(json.dumps({'deleted_cache_files':count,'logical_bytes':size,'after_free_bytes':shutil.disk_usage(root).free,'inventory':str(output.relative_to(root))}))\"]' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/418cf31b9a67498c8562b9456f7d8861/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 92e36d6f064d4290849a94026c24fb8e</summary>
+
+**Why:** Reclaim only inventoried rebuildable compiler cache after process-executable guard; prior conservative string guard matched itself and deleted nothing
+
+**Command:**
+
+~~~sh
+python3 evidence/build/reclaim_obsolete_compiler_cache_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:44:12.174273+00:00 · **UTC completion:** 2026-10-20T20:44:16.645817+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/92e36d6f064d4290849a94026c24fb8e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 07051fc568fa45138700d6c6ef0fdeae</summary>
+
+**Why:** Prepare a fresh no-NIC overlay and NoCloud recipe for exact canonical full-bootstrap host fixture; validate immutable parent seal, source/package/probe manifests, and fixture inputs. Do not launch QEMU or Docker.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-x86-v3/prepare_second_boot.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-system-x86-v1/run-003/consumed-offline-parent-seal.json --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --fixture-root evidence/qualification/memory-probe/full-bootstrap-x86-v3 --fixture-manifest-sha256 c136ac5b763f4969db2f4614104159a82be901adcc642f158144b2d27c6e9504 --bundle-root evidence/build/full-bootstrap-x86-v3/materialized-002 --bundle-manifest-sha256 0b5c042cde108596cc504c42686b0f20f35ea4d457ac25f086261622977b5333 --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir evidence/qualification/memory-probe/full-bootstrap-x86-v3/prepared-run-001 --output-share evidence/qualification/memory-probe/full-bootstrap-x86-v3/output-share
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:45:08.418269+00:00 · **UTC completion:** 2026-10-20T20:45:08.699129+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/full-bootstrap-x86-v3/prepare_second_boot.py', '--parent-disk', 'evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2', '--parent-seal', 'evidence/qualification/memory-probe/full-system-x86-v1/run-003/consumed-offline-parent-seal.json', '--parent-sha256', '5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7', '--fixture-root', 'evidence/qualification/memory-probe/full-bootstrap-x86-v3', '--fixture-manifest-sha256', 'c136ac5b763f4969db2f4614104159a82be901adcc642f158144b2d27c6e9504', '--bundle-root', 'evidence/build/full-bootstrap-x86-v3/materialized-002', '--bundle-manifest-sha256', '0b5c042cde108596cc504c42686b0f20f35ea4d457ac25f086261622977b5333', '--host-guard', 'evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py', '--work-dir', 'evidence/qualification/memory-probe/full-bootstrap-x86-v3/prepared-run-001', '--output-share', 'evidence/qualification/memory-probe/full-bootstrap-x86-v3/output-share']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/07051fc568fa45138700d6c6ef0fdeae/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a93dc9e157fa466581559b63ffcee72d</summary>
+
+**Why:** Independently verify every assembled pressure run003 file and exact canonical package identity before preparing guest; no runtime admission claim
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import json,hashlib; root=Path.cwd(); p=root/'"'"'evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003/candidate-v3'"'"'; m=p/'"'"'candidate-manifest.json'"'"'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='"'"'51aaef6401197b631acfc4222cb1c8398d59d30bcfae520bb0a736099e2b9266'"'"'; d=json.loads(m.read_text()); rows=d['"'"'files'"'"']; assert len({r['"'"'path'"'"'] for r in rows})==len(rows); [(lambda q,r: (q.relative_to(p),q.is_file() and not q.is_symlink() and q.stat().st_size==r['"'"'bytes'"'"'] and hashlib.sha256(q.read_bytes()).hexdigest()==r['"'"'sha256'"'"'] or (_ for _ in ()).throw(ValueError(r['"'"'path'"'"']))))((p/r['"'"'path'"'"']).resolve(),r) for r in rows]; b=json.loads((p/'"'"'build-identities/canonical-build-manifest.json'"'"').read_text()); assert b['"'"'source_freeze_sha256'"'"']=='"'"'efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0'"'"'; assert b['"'"'package_sha256'"'"']=='"'"'96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09'"'"'; print('"'"'PRESSURE_RUN003_PACKAGE_VERIFIED'"'"',len(rows),'"'"'files; supplemental not admission'"'"')'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:45:12.718210+00:00 · **UTC completion:** 2026-10-20T20:45:12.931031+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a93dc9e157fa466581559b63ffcee72d/terminal.json)
+
+</details>
+
+<details><summary>create-frozen-source-telemetry-allocation-ownership-audit-efa618 · SUCCEEDED · 5f4e3d80ea1e43c59de20f4da4d3bcdd</summary>
+
+**Why:** Record a bounded source-only audit of worker/helper telemetry allocation ownership bound to freeze efa618e0. Preserve the prior audit; no production source, build, deployment, VM, or reserve changes.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/design/telemetry-allocation-ownership-efa618/tools/build_source_ownership_audit.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:46:13.169919+00:00 · **UTC completion:** 2026-10-20T20:46:13.248600+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/design/telemetry-allocation-ownership-efa618/audit.json](capture-v10/evidence/design/telemetry-allocation-ownership-efa618/audit.json) · SHA-256 `b7b1ba14bc99a7bea8131aefe7ab9765af1fdfcb2d796671823e36b53b9b02c5`
+- [Artifact: evidence/design/telemetry-allocation-ownership-efa618/audit.md](capture-v10/evidence/design/telemetry-allocation-ownership-efa618/audit.md) · SHA-256 `5fe1949553c712fa4e2b1ad311edb682936ad576425e61bb2afa85827b39c6cb`
+
+[Machine receipt](capture-v10/evidence/actions/5f4e3d80ea1e43c59de20f4da4d3bcdd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 42f256b07bdf4d108aca467c4e1eb6b4</summary>
+
+**Why:** Run reviewed gate-aware pressure fixture against exact canonical helper/launcher and production-source-matched supplemental probe in fresh bounded no-NIC guest; retain previous fixture failures
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/memory-probe/simultaneous-pressure-x86-v3/run-003-prepared/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:47:05.893573+00:00 · **UTC completion:** 2026-10-20T20:48:26.242957+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/42f256b07bdf4d108aca467c4e1eb6b4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ffa0aad2acb740c494f37427e49a1467</summary>
+
+**Why:** Validate the supplemental derived run-003 seal and no-launch full-bootstrap recipe against the exact source/package manifests; create fresh overlay/seed only, do not launch QEMU/Docker. This overlay is provisional and must not be used after pending worker fix/rebuild.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-x86-v3/prepare_second_boot.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --fixture-root evidence/qualification/memory-probe/full-bootstrap-x86-v3 --fixture-manifest-sha256 a43662db040fda02e45fbbee54897daedf4fd22d5ee91f0af9bed23b19be5665 --bundle-root evidence/build/full-bootstrap-x86-v3/materialized-002 --bundle-manifest-sha256 0b5c042cde108596cc504c42686b0f20f35ea4d457ac25f086261622977b5333 --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir evidence/qualification/memory-probe/full-bootstrap-x86-v3/prepared-run-001 --output-share evidence/qualification/memory-probe/full-bootstrap-x86-v3/output-share
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:47:42.839310+00:00 · **UTC completion:** 2026-10-20T20:47:43.624501+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ffa0aad2acb740c494f37427e49a1467/terminal.json)
+
+</details>
+
+<details><summary>verify-execute-result-row-workload-ownership · STARTED / NO TERMINAL RECEIPT · 15a3df22f7d342e79901adb39f785be6</summary>
+
+**Why:** Run the focused result-row compatibility regression after narrowing execute telemetry scopes; row materialization and owned result JSON remain outside telemetry scopes.
+
+**Command:**
+
+~~~sh
+cargo test --lib compatibility_result_json_moves_rows_without_changing_values_or_order -- --nocapture
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:48:41.604539+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/15a3df22f7d342e79901adb39f785be6/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5341a15af6c5434988aa79cd0dfec0a5</summary>
+
+**Why:** Restore unchanged 48 GiB capture disk guard by reclaiming only inventoried historical Edinburgh compiler object/library caches; preserve all binaries, source and scientific evidence
+
+**Command:**
+
+~~~sh
+python3 evidence/build/reclaim_historical_compiler_cache_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:49:17.671007+00:00 · **UTC completion:** 2026-10-20T20:49:22.049119+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5341a15af6c5434988aa79cd0dfec0a5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 483df1365a8d4b318b46cc0ed86456e1</summary>
+
+**Why:** Read-only permission simulation for the exact approved telemetry layer while local qualification continues; does not publish, deploy, invoke or modify IAM
+
+**Command:**
+
+~~~sh
+aws iam simulate-principal-policy --profile edinburgh-shyam --region us-west-1 --policy-source-arn arn:aws:iam::356764711652:user/harsh --action-names lambda:PublishLayerVersion --resource-arns arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-telemetry --query 'EvaluationResults[].{Action:EvalActionName,Resource:EvalResourceName,Decision:EvalDecision}' --output json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T20:49:59.333139+00:00 · **UTC completion:** 2026-10-20T20:50:00.755878+00:00
+
+**Actual status:** FAILED; **exit code:** 254
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['aws', 'iam', 'simulate-principal-policy', '--profile', 'edinburgh-shyam', '--region', 'us-west-1', '--policy-source-arn', 'arn:aws:iam::356764711652:user/harsh', '--action-names', 'lambda:PublishLayerVersion', '--resource-arns', 'arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-telemetry', '--query', 'EvaluationResults[].{Action:EvalActionName,Resource:EvalResourceName,Decision:EvalDecision}', '--output', 'json']' returned non-zero exit status 254.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/483df1365a8d4b318b46cc0ed86456e1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -143844,3 +144134,17 @@ The first input-heads command encountered a local Python SDK MissingDependencyEx
 Source/build archive action `016bf338fed34a548acc194ff4edce90` passed conditional S3 create and full-GET/SHA verification for archive, inventory and upload receipt. Archive SHA is `a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66`, 301,947,829 bytes, 20,905 members. It preserves 24,511 frozen source rows through 20,883 unique source objects plus exact package/binary/manifest/action bytes. The first script-path failure `b5e0f4bce0fc44338a01647cf562ac77` is retained separately.
 
 Isolated Python input-heads wrapper `d961be0369e544a9b54be5aba9fb4286`, inner `45131a1f490641fa9e0a85ec300c0292`, succeeded as REMOTE_INPUT_HEAD_IDENTITIES_RECORDED. HEAD records object/version/size/metadata identity; each future worker still hashes downloaded bytes, and this is not an actual-query result. No Lambda dispatch took place.
+
+
+## Concrete worker allocation assignment finding
+
+The frozen-source ownership audit found `execute()` in src/lib.rs enters one AllocationScope after collect() and retains it through result materialization, correctness checking and rows_into_json. Those output-data allocations are workload/result processing, so charging them to the 16 MiB telemetry heap makes telemetry denial depend on query output size. The collected Arrow batches already precede that scope. Root inspected the exact code and approved a narrow correction: scope stage/diagnostic/metric/observation allocations, leave row materialization and output data in the workload allocation domain, and move owned result rows into the observation without recreating them inside a telemetry scope. Regression evidence is required. The current source/build closure remains preserved historical evidence and becomes stale on the edit; it will not be deployed under its earlier identity. Helper/launcher bytes and the independent pressure probe are unaffected by this worker result-handling correction.
+
+
+## Storage headroom and read-only permission observation
+
+Cache reclamation actions `92e36d6f064d4290849a94026c24fb8e` and `5341a15af6c5434988aa79cd0dfec0a5` deleted only inventoried rebuildable compiler object/library/metadata and incremental-cache files. Executables, sources, lockfiles, raw research evidence and release packages were excluded. Inventories are `obsolete-compiler-cache-reclamation-v2.json` and `historical-compiler-cache-reclamation-v1.json`; historical builds may recompile their dependencies next time. Logical bytes removed were 5,955,808,124 plus 10,353,476,700. APFS free space did not increase by those logical totals (shared/snapshot storage is not assumed reclaimable); actual free bytes after the latter action were 44,249,554,944, still below the unchanged 48 GiB dispatch guard. No disk readiness is claimed. The first conservative process-string guard matched its own command and exited before deleting anything; its failure is retained.
+
+Read-only IAM policy simulation action `483df1365a8d4b318b46cc0ed86456e1` was denied `iam:SimulatePrincipalPolicy`. This establishes only that simulation permission is unavailable; it does not establish a fresh PublishLayerVersion decision. No IAM policy, Lambda layer, deployment or invocation was modified. Local qualification continues independently.
+
+Subsequent live disk refresh after APFS reclamation settled showed 55,154,581,504 free bytes versus the unchanged 51,539,607,552-byte guard, so that disk check is now satisfied at this instant. It must be checked again after further builds and before dispatch; the earlier lower-free observation remains truthful historical evidence. No additional source/evidence deletion was needed.
