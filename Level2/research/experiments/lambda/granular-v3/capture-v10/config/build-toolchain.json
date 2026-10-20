@@ -41,7 +41,9 @@
       "--output-format",
       "binary",
       "-j",
-      "4"
+      "4",
+      "--config",
+      "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
     ]
   },
   "docker_engine_available": false,

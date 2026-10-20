@@ -157,6 +157,9 @@ class TelemetryMemoryPoolTests(unittest.TestCase):
                 'telemetry_layer_path':'evidence/build/artifacts/layer.zip',
                 'remote_trace_memory_identity':identity,'launcher_rlimit_as_bytes':40*1024**2,
                 'extension_payload_install_path':'/opt/granular-telemetry/telemetry-extension',
+                'extension_build_profile':{'package':'edinburgh-granular-v3','profile':'release','opt_level':'z','lto':'thin','codegen_units':1},
+                'bootstrap_build_profile':{'package':'edinburgh-granular-v3','profile':'release','opt_level':3,'lto':'thin','codegen_units':1},
+                'extension_profile_override':'profile.release.package."edinburgh-granular-v3".opt-level="z"',
             }
             build_path=root/'evidence/build/manifest.json'; atomic_create_json(build_path,build)
             receipt={
@@ -183,6 +186,20 @@ class TelemetryMemoryPoolTests(unittest.TestCase):
             proof.write_text(json.dumps(receipt))
             with self.assertRaisesRegex(RuntimeError,'SCOPE_NOT_PROVEN'):
                 require_telemetry_allocation_qualification(root,contract)
+
+            receipt['worker_package_sha256']=digest(package)
+            for field in ('extension_build_profile','bootstrap_build_profile','extension_profile_override'):
+                original=build[field]
+                build[field]=None
+                build_path.write_text(json.dumps(build))
+                receipt['build_manifest_sha256']=digest(build_path)
+                proof.write_text(json.dumps(receipt))
+                with self.assertRaisesRegex(RuntimeError,'SCOPE_NOT_PROVEN'):
+                    require_telemetry_allocation_qualification(root,contract)
+                build[field]=original
+            build_path.write_text(json.dumps(build))
+            receipt['build_manifest_sha256']=digest(build_path)
+            proof.write_text(json.dumps(receipt))
 
 
 if __name__=='__main__':

@@ -433,11 +433,15 @@ class CampaignTests(unittest.TestCase):
                 'cargo_lambda_executable': {'path':'tools/cargo-lambda','bytes':1,'sha256':digest(root/'tools/cargo-lambda')},
                 'zig_executable': {'path':'tools/zig','bytes':zig.stat().st_size,'sha256':digest(zig)}}}))
             launcher_header=bytearray(120); launcher_header[:4]=b'\x7fELF'; launcher_header[4:7]=bytes((2,1,1)); launcher_header[16:18]=(2).to_bytes(2,'little'); launcher_header[18:20]=(62).to_bytes(2,'little'); launcher_header[20:24]=(1).to_bytes(4,'little'); launcher_header[32:40]=(64).to_bytes(8,'little'); launcher_header[52:54]=(64).to_bytes(2,'little'); launcher_header[54:56]=(56).to_bytes(2,'little'); launcher_header[56:58]=(1).to_bytes(2,'little'); launcher_header[64:68]=(1).to_bytes(4,'little')
+            calls=[]
             def fake_command(argv, *args, **kwargs):
+                calls.append((list(argv), kwargs.get('env', {})))
                 if any(Path(arg).name == 'telemetry_limit_launcher.c' for arg in argv):
                     Path(argv[-1]).write_bytes(launcher_header)
-            with patch('campaign.require_verified_sources', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.source_identity', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.freeze_sources', return_value=freeze), patch('campaign.subprocess_checked', side_effect=fake_command):
-                build(root, root / 'action')
+            with patch.dict('os.environ', {'RUSTFLAGS':'-C opt-level=0', 'CARGO_PROFILE_RELEASE_OPT_LEVEL':'0',
+                                           'CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS':'-C opt-level=0'}):
+                with patch('campaign.require_verified_sources', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.source_identity', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.freeze_sources', return_value=freeze), patch('campaign.subprocess_checked', side_effect=fake_command):
+                    build(root, root / 'action')
             manifest=json.loads((root/'evidence/build/manifest.json').read_text())
             with zipfile.ZipFile(root / manifest['worker_package_path']) as archive:
                 self.assertEqual(archive.namelist(), ['bootstrap'])
@@ -448,7 +452,22 @@ class CampaignTests(unittest.TestCase):
                 self.assertEqual(archive.getinfo('granular-telemetry/musl-COPYRIGHT.txt').external_attr >> 16 & 0o777, 0o644)
             self.assertEqual(manifest['extension_payload_install_path'], '/opt/granular-telemetry/telemetry-extension')
             self.assertEqual(manifest['launcher_sha256'], digest(artifact_dir/'telemetry-limit-launcher'))
-            self.assertEqual(manifest['schema_version'],4)
+            self.assertEqual(manifest['schema_version'],5)
+            self.assertEqual(manifest['extension_command'][-2:], ['--config', 'profile.release.package."edinburgh-granular-v3".opt-level="z"'])
+            self.assertNotIn('--config', manifest['command'])
+            self.assertEqual(manifest['extension_build_profile'], {'package':'edinburgh-granular-v3','profile':'release','opt_level':'z','lto':'thin','codegen_units':1})
+            self.assertEqual(manifest['bootstrap_build_profile'], {'package':'edinburgh-granular-v3','profile':'release','opt_level':3,'lto':'thin','codegen_units':1})
+            self.assertEqual(manifest['extension_profile_override'], manifest['extension_command'][-1])
+            self.assertEqual(manifest['profile_environment_policy']['removed_ambient_override_names'], [
+                'CARGO_PROFILE_RELEASE_OPT_LEVEL','CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS','RUSTFLAGS'])
+            cargo_calls=[argv for argv,_ in calls if 'telemetry-extension' in argv or 'bootstrap' in argv]
+            self.assertEqual(len(cargo_calls),2)
+            self.assertNotIn('--config', next(argv for argv in cargo_calls if 'bootstrap' in argv))
+            self.assertIn('--config', next(argv for argv in cargo_calls if 'telemetry-extension' in argv))
+            for _, command_env in calls:
+                self.assertNotIn('RUSTFLAGS', command_env)
+                self.assertNotIn('CARGO_PROFILE_RELEASE_OPT_LEVEL', command_env)
+                self.assertNotIn('CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS', command_env)
             self.assertEqual(manifest['launcher_rlimit_as_bytes'],40*1024**2)
             self.assertEqual(manifest['remote_trace_memory_identity'],{
                 'worker_fixed_heap_bytes':16*1024**2,
@@ -459,6 +478,96 @@ class CampaignTests(unittest.TestCase):
                 'ring_slots':4096,'ring_record_bytes':176,
                 'trace_protocol_version':1,'producer_wait_ms':100,
             })
+
+    def test_launcher_child_environment_unit_cases_with_pinned_zig(self):
+        import json
+        import platform
+        import subprocess
+        toolchain=json.loads((ROOT/'config/build-toolchain.json').read_text())
+        zig=ROOT/toolchain['tools']['zig_executable']['path']
+        commands=toolchain['commands']
+        self.assertNotIn('--config',commands['bootstrap'])
+        self.assertEqual(commands['extension'][-2:],['--config','profile.release.package."edinburgh-granular-v3".opt-level="z"'])
+        source=ROOT/'src/bin/telemetry_limit_launcher.c'
+        target = ('aarch64-macos' if platform.system() == 'Darwin' and platform.machine() == 'arm64'
+                  else 'x86_64-macos' if platform.system() == 'Darwin'
+                  else 'x86_64-linux-gnu' if platform.system() == 'Linux'
+                  else None)
+        if target is None:
+            self.skipTest('host Zig C test target is not configured')
+        with tempfile.TemporaryDirectory() as tmp:
+            binary=Path(tmp)/'launcher-unit-test'
+            subprocess.run([str(zig),'cc','-target',target,'-lc','-DLAUNCHER_UNIT_TEST',str(source),'-o',str(binary)],check=True,capture_output=True,text=True)
+            result=subprocess.run([str(binary)],check=True,capture_output=True,text=True)
+            self.assertIn('LAUNCHER_CHILD_ENV_TEST_PASS',result.stdout)
+
+    def test_controller_only_reuse_normalizes_lambda_dir_and_rejects_old_profile(self):
+        from campaign import build
+        from actions import digest
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            (root/'config').mkdir();(root/'src/bin').mkdir(parents=True)
+            (root/'config/campaign.json').write_text('{"platform_capture":{"mode":"telemetry_api"}}')
+            (root/'src/bin/telemetry_limit_launcher.c').write_text('launcher source fixture')
+            (root/'src/bin/musl-COPYRIGHT.txt').write_text('license fixture')
+            (root/'tools').mkdir()
+            cargo=root/'tools/cargo-lambda';cargo.write_bytes(b'cargo-lambda');cargo.chmod(0o755)
+            zig=root/'tools/zig';zig.write_bytes(b'zig')
+            toolchain={'tools':{
+                'cargo_lambda_executable':{'path':'tools/cargo-lambda','bytes':cargo.stat().st_size,'sha256':digest(cargo)},
+                'zig_executable':{'path':'tools/zig','bytes':zig.stat().st_size,'sha256':digest(zig)}}}
+            (root/'config/build-toolchain.json').write_text(json.dumps(toolchain))
+            freeze=root/'evidence/source/freeze.json';freeze.parent.mkdir(parents=True)
+            freeze.write_text('{"schema_version":3,"status":"FROZEN","artifacts":[],"pending_approval_references":[]}\n')
+            history=root/'evidence/source/history';history.mkdir(parents=True)
+            old_freeze_body='{"artifacts":[]}'
+            old_hash=__import__('hashlib').sha256(old_freeze_body.encode()).hexdigest()
+            old_freeze=history/f'freeze.json.{old_hash}.json';old_freeze.write_text(old_freeze_body)
+            old_dir=root/'evidence/build/artifacts'/old_hash
+            old_lambda=old_dir/'lambda'
+            bootstrap=old_lambda/'bootstrap/bootstrap';extension=old_lambda/'telemetry-extension/bootstrap'
+            bootstrap.parent.mkdir(parents=True);extension.parent.mkdir(parents=True)
+            elf=bytearray(64);elf[:4]=b'\x7fELF';elf[4]=2;elf[18:20]=(62).to_bytes(2,'little')
+            bootstrap.write_bytes(elf);extension.write_bytes(elf)
+            launcher_header=bytearray(120);launcher_header[:4]=b'\x7fELF';launcher_header[4:7]=bytes((2,1,1));launcher_header[16:18]=(2).to_bytes(2,'little');launcher_header[18:20]=(62).to_bytes(2,'little');launcher_header[20:24]=(1).to_bytes(4,'little');launcher_header[32:40]=(64).to_bytes(8,'little');launcher_header[52:54]=(64).to_bytes(2,'little');launcher_header[54:56]=(56).to_bytes(2,'little');launcher_header[56:58]=(1).to_bytes(2,'little');launcher_header[64:68]=(1).to_bytes(4,'little')
+            old_launcher=old_dir/'telemetry-limit-launcher';old_launcher.write_bytes(launcher_header)
+            old_lambda_rel=str((Path('evidence/build/artifacts')/old_hash/'lambda'))
+            def cargo_command(binary_name, lambda_dir):
+                cmd=['cargo','lambda','build','--release','--locked','--offline','--x86-64','--features','lambda','--bin',binary_name,
+                     '--lambda-dir',str(lambda_dir),'--output-format','binary','-j','4']
+                if binary_name=='telemetry-extension':cmd.extend(['--config','profile.release.package."edinburgh-granular-v3".opt-level="z"'])
+                return cmd
+            old_launcher_command=[str(zig),'cc','-target','x86_64-linux-musl','-static','-Os','-fno-stack-protector','-Wl,--build-id=none',
+                                  str(root/'src/bin/telemetry_limit_launcher.c'),'-o',str(old_launcher)]
+            prior={'schema_version':5,'source_freeze_sha256':old_hash,'lambda_dir':old_lambda_rel,
+                   'bootstrap_sha256':digest(bootstrap),'extension_sha256':digest(extension),'launcher_sha256':digest(old_launcher),
+                   'launcher_source_sha256':digest(root/'src/bin/telemetry_limit_launcher.c'),
+                   'launcher_license_sha256':digest(root/'src/bin/musl-COPYRIGHT.txt'),'launcher_command':old_launcher_command,
+                   'command':cargo_command('bootstrap',old_lambda_rel),'extension_command':cargo_command('telemetry-extension',old_lambda_rel),
+                   'extension_profile_override':'profile.release.package."edinburgh-granular-v3".opt-level="z"',
+                   'extension_build_profile':{'package':'edinburgh-granular-v3','profile':'release','opt_level':'z','lto':'thin','codegen_units':1},
+                   'bootstrap_build_profile':{'package':'edinburgh-granular-v3','profile':'release','opt_level':3,'lto':'thin','codegen_units':1},
+                   'build_toolchain':toolchain}
+            build_manifest=root/'evidence/build/manifest.json';build_manifest.parent.mkdir(parents=True,exist_ok=True);build_manifest.write_text(json.dumps(prior))
+            verified={'schema_version':3,'artifacts':[]}
+            with patch('campaign.require_verified_sources',return_value=verified),patch('campaign.source_identity',return_value=verified),\
+                 patch('campaign.freeze_sources',return_value=freeze),patch('campaign.source_paths',return_value=[]),\
+                 patch('campaign.shutil.which',return_value=None),patch('campaign.subprocess_checked',side_effect=AssertionError('reuse must not compile')):
+                prior['extension_build_profile']=None
+                build_manifest.write_text(json.dumps(prior))
+                with self.assertRaisesRegex(RuntimeError,'PRIOR_EXTENSION_PROFILE_MISMATCH'):
+                    build(root,root/'action')
+                prior['extension_build_profile']={'package':'edinburgh-granular-v3','profile':'release','opt_level':'z','lto':'thin','codegen_units':1}
+                build_manifest.write_text(json.dumps(prior))
+                result=build(root,root/'action')
+            manifest=json.loads(build_manifest.read_text())
+            new_dir=root/manifest['lambda_dir']
+            self.assertEqual(result['status'],'BUILT_NOT_DEPLOYED')
+            self.assertEqual(manifest['build_mode'],'REUSED_IDENTICAL_FROZEN_WORKER_BINARIES')
+            self.assertEqual(digest(new_dir/'bootstrap/bootstrap'),digest(bootstrap))
+            self.assertEqual(digest(new_dir/'telemetry-extension/bootstrap'),digest(extension))
+            self.assertEqual(digest((new_dir.parent/'telemetry-limit-launcher')),digest(old_launcher))
 
     def test_external_launcher_rejects_pt_interp(self):
         from campaign import build

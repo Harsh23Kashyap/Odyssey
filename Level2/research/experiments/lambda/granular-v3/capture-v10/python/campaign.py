@@ -16,6 +16,25 @@ from controller import (block_ledger_binding, build_artifact_path, cells, deploy
                         ledger_path, platform_capture_mode, read_records, resolve_attempt, run_block)
 
 ROOT = Path(__file__).resolve().parents[1]
+EXTENSION_BUILD_PROFILE = {
+    'package': 'edinburgh-granular-v3', 'profile': 'release', 'opt_level': 'z',
+    'lto': 'thin', 'codegen_units': 1,
+}
+BOOTSTRAP_BUILD_PROFILE = {
+    'package': 'edinburgh-granular-v3', 'profile': 'release', 'opt_level': 3,
+    'lto': 'thin', 'codegen_units': 1,
+}
+EXTENSION_PROFILE_OVERRIDE = 'profile.release.package."edinburgh-granular-v3".opt-level="z"'
+
+
+def normalize_command_output(argv):
+    normalized = list(argv or [])
+    try:
+        index = normalized.index('-o')
+        normalized[index + 1] = '<output>'
+    except (ValueError, IndexError):
+        pass
+    return normalized
 
 
 def telemetry_resource_contract(config, root=ROOT):
@@ -360,7 +379,7 @@ def verify_local(root, directory):
 
 def build(root, directory):
     verified = require_verified_sources(root)
-    root = Path(root)
+    root = Path(root).resolve()
     # Artifact names are keyed by the immutable source closure. Keep previous
     # packages intact and let the mutable manifest point at the active build.
     freeze = freeze_sources(root, allow_pending_approvals=True)
@@ -373,6 +392,14 @@ def build(root, directory):
     toolchain_path = root / 'config/build-toolchain.json'
     toolchain = json.loads(toolchain_path.read_text()) if toolchain_path.is_file() else None
     build_env = os.environ.copy()
+    overridden_profile_environment = sorted(
+        key for key in build_env
+        if (key.startswith('CARGO_PROFILE_')
+            or key in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_BUILD_RUSTFLAGS')
+            or (key.startswith('CARGO_TARGET_') and key.endswith('_RUSTFLAGS')))
+    )
+    for key in overridden_profile_environment:
+        build_env.pop(key, None)
     if toolchain:
         for item in toolchain.get('tools', {}).values():
             candidate = root / item['path']
@@ -386,6 +413,8 @@ def build(root, directory):
     extension_command = None if capture_mode == 'telemetry_api_internal' else [
         'cargo', 'lambda', 'build', '--release', '--locked', '--offline', '--x86-64', '--features', 'lambda', '--bin', 'telemetry-extension',
         '--lambda-dir', str(lambda_dir), '--output-format', 'binary', '-j', '4']
+    if extension_command:
+        extension_command.extend(['--config', EXTENSION_PROFILE_OVERRIDE])
     launcher_source = root / 'src/bin/telemetry_limit_launcher.c'
     launcher_license = root / 'src/bin/musl-COPYRIGHT.txt'
     launcher = artifact_dir_abs / 'telemetry-limit-launcher'
@@ -422,15 +451,55 @@ def build(root, directory):
             rel = str(source.relative_to(root)); old = old_rows.get(rel)
             if old is None or old['sha256'] != digest(source) or old['bytes'] != source.stat().st_size:
                 raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_WORKER_INPUT_CHANGED:' + rel)
-        binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
-        extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap'
-        if digest(binary) != prior.get('bootstrap_sha256') or (extension_command and digest(extension) != prior.get('extension_sha256')):
+        old_lambda_dir = root / prior.get('lambda_dir', '')
+        if (old_lambda_dir.is_symlink() or not old_lambda_dir.is_dir()
+                or not old_lambda_dir.resolve().is_relative_to(root)):
+            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_ARTIFACT_PATH_INVALID')
+        old_artifact_dir = old_lambda_dir.parent
+        old_binary = old_lambda_dir / 'bootstrap/bootstrap'
+        old_extension = old_lambda_dir / 'telemetry-extension/bootstrap'
+        if not old_extension.is_file():
+            old_extension = old_lambda_dir / 'telemetry-extension/telemetry-extension'
+        old_launcher = old_artifact_dir / 'telemetry-limit-launcher'
+        if not old_binary.is_file() or (extension_command and not old_extension.is_file()):
+            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_BINARY_MISSING')
+        if digest(old_binary) != prior.get('bootstrap_sha256') or (extension_command and digest(old_extension) != prior.get('extension_sha256')):
             raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_BINARY_CHANGED')
-        if extension_command and (not launcher.is_file() or digest(launcher) != prior.get('launcher_sha256')
-                or prior.get('launcher_source_sha256') != digest(launcher_source)
-                or prior.get('launcher_license_sha256') != digest(launcher_license)
-                or prior.get('launcher_command') != launcher_command):
-            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_LAUNCHER_CHANGED_OR_UNVERIFIED')
+
+        def normalize_lambda_dir(argv):
+            normalized = list(argv or [])
+            try:
+                index = normalized.index('--lambda-dir')
+                normalized[index + 1] = '<lambda-dir>'
+            except (ValueError, IndexError):
+                pass
+            return normalized
+
+        if (normalize_lambda_dir(prior.get('command')) != normalize_lambda_dir(command)
+                or prior.get('build_toolchain') != toolchain):
+            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_BUILD_COMMAND_MISMATCH')
+        if extension_command and (
+                prior.get('extension_build_profile') != EXTENSION_BUILD_PROFILE
+                or prior.get('bootstrap_build_profile') != BOOTSTRAP_BUILD_PROFILE
+                or normalize_lambda_dir(prior.get('extension_command')) != normalize_lambda_dir(extension_command)
+                or prior.get('extension_profile_override') != EXTENSION_PROFILE_OVERRIDE):
+            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_EXTENSION_PROFILE_MISMATCH')
+        if extension_command:
+            if not old_launcher.is_file() or digest(old_launcher) != prior.get('launcher_sha256'):
+                raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_LAUNCHER_BINARY_CHANGED_OR_MISSING')
+            if (prior.get('launcher_source_sha256') != digest(launcher_source)
+                    or prior.get('launcher_license_sha256') != digest(launcher_license)):
+                raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_LAUNCHER_SOURCE_CHANGED')
+            if normalize_command_output(prior.get('launcher_command')) != normalize_command_output(launcher_command):
+                raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_LAUNCHER_COMMAND_MISMATCH')
+        binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
+        extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap' if extension_command else None
+        binary.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(old_binary, binary)
+        if extension_command:
+            extension.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(old_extension, extension)
+            shutil.copyfile(old_launcher, launcher)
         reused_manifest = digest(prior_path)
     binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
     extension = None
@@ -488,7 +557,7 @@ def build(root, directory):
                 package.writestr(item, source.read_bytes())
         atomic_create(layer, buffer.getvalue())
     manifest = root / 'evidence/build/manifest.json'
-    manifest_record = {'schema_version': 4, 'architecture': 'x86_64', 'package_sha256': digest(destination),
+    manifest_record = {'schema_version': 5, 'architecture': 'x86_64', 'package_sha256': digest(destination),
                                  'bootstrap_sha256': digest(binary), 'extension_sha256': digest(extension) if extension else None,
                                  'launcher_sha256': digest(launcher) if extension else None,
                                  'launcher_source_sha256': digest(launcher_source) if extension else None,
@@ -517,6 +586,13 @@ def build(root, directory):
                                  'lambda_dir': str(lambda_dir),
                                  'verified_source_identity_sha256': hashlib.sha256(json_bytes(verified)).hexdigest(),
                                  'command': command, 'extension_command': extension_command,
+                                 'bootstrap_build_profile': BOOTSTRAP_BUILD_PROFILE if extension else None,
+                                 'extension_build_profile': EXTENSION_BUILD_PROFILE if extension else None,
+                                 'extension_profile_override': EXTENSION_PROFILE_OVERRIDE if extension else None,
+                                 'profile_environment_policy': {
+                                     'removed_ambient_override_names': overridden_profile_environment,
+                                     'policy': 'CARGO_PROFILE_* and rustflags overrides are removed before pinned release builds',
+                                 },
                                  'build_toolchain': toolchain,
                                  'pending_approval_references': json.loads(freeze.read_text()).get('pending_approval_references', [])}
     if reused_manifest:
@@ -618,6 +694,9 @@ def require_telemetry_allocation_qualification(root, allocation):
         and build.get('remote_trace_memory_identity') == remote_identity
         and build.get('launcher_rlimit_as_bytes') == 40 * 1024 ** 2
         and build.get('extension_payload_install_path') == '/opt/granular-telemetry/telemetry-extension'
+        and build.get('extension_build_profile') == EXTENSION_BUILD_PROFILE
+        and build.get('bootstrap_build_profile') == BOOTSTRAP_BUILD_PROFILE
+        and build.get('extension_profile_override') == EXTENSION_PROFILE_OVERRIDE
     )
     if (receipt.get('contract_id') != allocation.get('contract_id')
             or receipt.get('outcome') != 'PASS' or not required_scope.issubset(covered_scope)

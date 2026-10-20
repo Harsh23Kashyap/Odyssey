@@ -82,6 +82,33 @@ static int fail(const char *message) {
     return 126;
 }
 
+#define CHILD_ENV_MAX_ENTRIES 2048U
+static char child_arena_setting[] = "MALLOC_ARENA_MAX=1";
+static int is_arena_setting(const char *entry) {
+    static const char prefix[] = "MALLOC_ARENA_MAX=";
+    return entry && strncmp(entry, prefix, sizeof(prefix) - 1) == 0;
+}
+
+/* Preserve every non-arena environment entry without calling malloc/setenv.
+ * The pointer array lives on the launcher stack and is copied by execve.
+ */
+static int build_child_env(char *const input[], char *output[CHILD_ENV_MAX_ENTRIES + 1]) {
+    if (!input || !output) return 0;
+    size_t scanned = 0;
+    size_t count = 0;
+    while (input[scanned]) {
+        if (scanned >= CHILD_ENV_MAX_ENTRIES) return 0;
+        char *entry = input[scanned++];
+        if (is_arena_setting(entry)) continue;
+        if (count >= CHILD_ENV_MAX_ENTRIES - 1) return 0;
+        output[count++] = entry;
+    }
+    if (count >= CHILD_ENV_MAX_ENTRIES) return 0;
+    output[count++] = child_arena_setting;
+    output[count] = NULL;
+    return 1;
+}
+
 #ifndef LAUNCHER_UNIT_TEST
 extern char **environ;
 int main(int argc, char **argv) {
@@ -98,7 +125,10 @@ int main(int argc, char **argv) {
     fprintf(stderr, "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=%llu effective_bytes=%llu hard_bytes=%llu vm_size_before_bytes=%llu\n",
             LIMIT_BYTES, (unsigned long long)actual.rlim_cur,
             (unsigned long long)actual.rlim_max, (unsigned long long)vm_bytes);
-    execve(EXPORTER_PATH, argv, environ);
+    char *child_env[CHILD_ENV_MAX_ENTRIES + 1];
+    if (!build_child_env(environ, child_env))
+        return fail("GRANULAR_LAUNCHER_FAILED child environment capacity\n");
+    execve(EXPORTER_PATH, argv, child_env);
     return fail("GRANULAR_LAUNCHER_FAILED exporter execve\n");
 }
 #else
@@ -119,6 +149,36 @@ int main(void) {
     assert(choose_limits(inherited, 1024, &selected));
     assert(selected.rlim_cur == LIMIT_BYTES && selected.rlim_max == LIMIT_BYTES);
     assert(!choose_limits(inherited, LIMIT_BYTES, &selected));
+
+    char *duplicates[] = {"A=one", "MALLOC_ARENA_MAX=7", "B=two", "MALLOC_ARENA_MAX=9", NULL};
+    char *child[CHILD_ENV_MAX_ENTRIES + 1];
+    assert(build_child_env(duplicates, child));
+    assert(child[0] == duplicates[0] && child[1] == duplicates[2]);
+    assert(child[2] == child_arena_setting && child[3] == NULL);
+
+    char *without_override[] = {"A=one", "LANG=C", NULL};
+    assert(build_child_env(without_override, child));
+    assert(child[0] == without_override[0] && child[1] == without_override[1]);
+    assert(child[2] == child_arena_setting && child[3] == NULL);
+
+    char *short_entries[] = {"", "A", "X=", NULL};
+    assert(build_child_env(short_entries, child));
+    assert(child[0] == short_entries[0] && child[1] == short_entries[1]);
+    assert(child[2] == short_entries[2] && child[3] == child_arena_setting);
+    assert(child[4] == NULL);
+
+    char *max_fit[CHILD_ENV_MAX_ENTRIES];
+    for (size_t i = 0; i < CHILD_ENV_MAX_ENTRIES - 1; i++) max_fit[i] = "X=1";
+    max_fit[CHILD_ENV_MAX_ENTRIES - 1] = NULL;
+    assert(build_child_env(max_fit, child));
+    assert(child[CHILD_ENV_MAX_ENTRIES - 1] == child_arena_setting);
+    assert(child[CHILD_ENV_MAX_ENTRIES] == NULL);
+
+    char *too_many[CHILD_ENV_MAX_ENTRIES + 2];
+    for (size_t i = 0; i < CHILD_ENV_MAX_ENTRIES + 1; i++) too_many[i] = "X=1";
+    too_many[CHILD_ENV_MAX_ENTRIES + 1] = NULL;
+    assert(!build_child_env(too_many, child));
+    puts("LAUNCHER_CHILD_ENV_TEST_PASS duplicates no_override capacity overflow");
     return 0;
 }
 #endif
