@@ -39,6 +39,11 @@ path = "src/bin/telemetry_extension_main.rs"
 required-features = ["lambda"]
 
 [[bin]]
+name = "telemetry-memory-probe"
+path = "src/bin/telemetry_memory_probe.rs"
+required-features = ["lambda"]
+
+[[bin]]
 name = "local-run"
 path = "src/bin/local_run.rs"
 

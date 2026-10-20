@@ -56,14 +56,18 @@ impl CappedSystemAllocator {
     /// own bytes therefore do not change the high-water value being reported.
     pub fn write_report(&self, boundary: &str) {
         let snapshot = self.snapshot();
-        let mut buffer = [0u8; 192];
+        let mut buffer = [0u8; 384];
         let mut len = 0;
         append(
             &mut buffer,
             &mut len,
             b"GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=",
         );
-        append(&mut buffer, &mut len, boundary.as_bytes());
+        append(
+            &mut buffer,
+            &mut len,
+            &boundary.as_bytes()[..boundary.len().min(64)],
+        );
         append(&mut buffer, &mut len, b" cap_bytes=");
         append_number(&mut buffer, &mut len, snapshot.cap_bytes);
         append(&mut buffer, &mut len, b" live_bytes=");
@@ -73,7 +77,7 @@ impl CappedSystemAllocator {
         append(&mut buffer, &mut len, b" denied_allocations=");
         append_number(&mut buffer, &mut len, snapshot.denied_allocations as usize);
         append(&mut buffer, &mut len, b" coverage=rust_global_alloc_only\n");
-        #[cfg(target_os = "linux")]
+        #[cfg(unix)]
         unsafe {
             let _ = libc::write(libc::STDERR_FILENO, buffer.as_ptr().cast(), len);
         }
