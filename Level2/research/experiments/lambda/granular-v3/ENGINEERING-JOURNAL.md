@@ -123375,8 +123375,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | b64653bb56f5429a8e070ea14fc610b2 | prepare | SUCCEEDED | [receipt](capture-v10/evidence/actions/b64653bb56f5429a8e070ea14fc610b2/terminal.json) |
 | 04bb591fb10a4c3db59acb37554cd57f | references | SUCCEEDED | [receipt](capture-v10/evidence/actions/04bb591fb10a4c3db59acb37554cd57f/terminal.json) |
 | 430014435e504f4bbac671f75f7e0252 | verify-local | SUCCEEDED | [receipt](capture-v10/evidence/actions/430014435e504f4bbac671f75f7e0252/terminal.json) |
-| 464550f7aa3848f09600f7f5d9885dc5 | freeze-source | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/464550f7aa3848f09600f7f5d9885dc5/started.json) |
+| 464550f7aa3848f09600f7f5d9885dc5 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/464550f7aa3848f09600f7f5d9885dc5/terminal.json) |
 | ea372c85ddcb4dc9ad3c1c0c3cab97e7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ea372c85ddcb4dc9ad3c1c0c3cab97e7/terminal.json) |
+| e38f269d14b84c28b48c5722c81b1486 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/e38f269d14b84c28b48c5722c81b1486/terminal.json) |
+| 47430d0c335944f08bd4bdefb33e3542 | forecast | SUCCEEDED | [receipt](capture-v10/evidence/actions/47430d0c335944f08bd4bdefb33e3542/terminal.json) |
+| 9d615982cf8749f2b81d38a1b522a2c2 | archive-and-upload-canonical-build-source-closure-a1af4df | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d615982cf8749f2b81d38a1b522a2c2/terminal.json) |
+| 72848192a05b4375ad194ea6f0109d48 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/72848192a05b4375ad194ea6f0109d48/terminal.json) |
+| 86925078da82458eacd57cbc63ab706c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/86925078da82458eacd57cbc63ab706c/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -144909,7 +144914,7 @@ uv run --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python python/
 
 </details>
 
-<details><summary>freeze-source · STARTED / NO TERMINAL RECEIPT · 464550f7aa3848f09600f7f5d9885dc5</summary>
+<details><summary>freeze-source · SUCCEEDED · 464550f7aa3848f09600f7f5d9885dc5</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -144921,18 +144926,21 @@ uv run --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python python/
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-20T21:56:28.665381+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-20T21:56:28.665381+00:00 · **UTC completion:** 2026-10-20T21:56:49.849920+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "status": "ACTUAL_SOURCE_BYTES_FROZEN"
+}
 ```
 
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415`
 
-[Machine receipt](capture-v10/evidence/actions/464550f7aa3848f09600f7f5d9885dc5/started.json)
+[Machine receipt](capture-v10/evidence/actions/464550f7aa3848f09600f7f5d9885dc5/terminal.json)
 
 </details>
 
@@ -144960,6 +144968,157 @@ python3 evidence/build/reclaim_inactive_incremental_cache_v4.py
 
 
 [Machine receipt](capture-v10/evidence/actions/ea372c85ddcb4dc9ad3c1c0c3cab97e7/terminal.json)
+
+</details>
+
+<details><summary>build · SUCCEEDED · e38f269d14b84c28b48c5722c81b1486</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' build
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T21:56:59.452468+00:00 · **UTC completion:** 2026-10-20T22:00:56.878199+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "BUILT_NOT_DEPLOYED"
+}
+```
+
+- [Artifact: evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/worker.zip](capture-v10/evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/worker.zip) · SHA-256 `cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c`
+- [Artifact: evidence/build/manifest.json](capture-v10/evidence/build/manifest.json) · SHA-256 `950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422`
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415`
+- [Artifact: evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/telemetry-layer.zip](capture-v10/evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/telemetry-layer.zip) · SHA-256 `59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44`
+
+[Machine receipt](capture-v10/evidence/actions/e38f269d14b84c28b48c5722c81b1486/terminal.json)
+
+</details>
+
+<details><summary>forecast · SUCCEEDED · 47430d0c335944f08bd4bdefb33e3542</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpzgkis3/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' forecast
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:01:56.593819+00:00 · **UTC completion:** 2026-10-20T22:02:06.551258+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "maximum_attempts": 15584,
+  "planned_attempts_if_no_failure": 8292,
+  "status": "FORECAST_ARCHIVED_NO_CLOUD_EXECUTION"
+}
+```
+
+- [Artifact: evidence/sources/pricing/current-head-check.json](capture-v10/evidence/sources/pricing/current-head-check.json) · SHA-256 `90080ad8df063bc8e43c2cf364058502ed9a346ffb1300753bf326db2ebcbdb7`
+- [Artifact: evidence/budget/launch-forecast.json](capture-v10/evidence/budget/launch-forecast.json) · SHA-256 `c9177bc30e8cae84166185dfae3523bc5f0aff01396f185b04941acf06f038bc`
+
+[Machine receipt](capture-v10/evidence/actions/47430d0c335944f08bd4bdefb33e3542/terminal.json)
+
+</details>
+
+<details><summary>archive-and-upload-canonical-build-source-closure-a1af4df · SUCCEEDED · 9d615982cf8749f2b81d38a1b522a2c2</summary>
+
+**Why:** Archive the exact frozen source closure together with the matching canonical worker/layer packages, binaries, launcher, build manifest, and build action record; verify every member and conditionally upload with full GET SHA verification. No source edits, deployment, VM launch, or reserve access.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/tools/build_upload_closure_build_a1af4df.py' '{ACTION_DIR}/work'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:01:57.232498+00:00 · **UTC completion:** 2026-10-20T22:04:23.313744+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/source-and-build-closure.tar.gz](capture-v10/evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/source-and-build-closure.tar.gz) · SHA-256 `56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943`
+- [Artifact: evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/inventory.json](capture-v10/evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/inventory.json) · SHA-256 `1c4f06ffdd913f927c49acc4e964a7aecee1213e35eed527cfd75273cfb7c0b9`
+- [Artifact: evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/upload-receipt.json](capture-v10/evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/upload-receipt.json) · SHA-256 `5bccc3031ac2af012a910f4da80e4c95ae69ffc9cc10d36a7557a74501b14797`
+- [Artifact: evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/upload-verification.json](capture-v10/evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/upload-verification.json) · SHA-256 `98d7fbbeaac459351f8adf49efac5b3f9fb99190bcf19150193cebdfcfde194f`
+
+[Machine receipt](capture-v10/evidence/actions/9d615982cf8749f2b81d38a1b522a2c2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 72848192a05b4375ad194ea6f0109d48</summary>
+
+**Why:** Reclaim inventoried inactive obsolete macOS default-cache test executables; retain dedicated verified cache, all x86 candidates, raw evidence and release packages
+
+**Command:**
+
+~~~sh
+python3 evidence/build/reclaim_inactive_default_test_binaries_v5.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:03:45.735493+00:00 · **UTC completion:** 2026-10-20T22:03:47.022681+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/72848192a05b4375ad194ea6f0109d48/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 86925078da82458eacd57cbc63ab706c</summary>
+
+**Why:** Build fresh x86 probes bound to final a1af source and 950ed canonical manifest before runtime qualification
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/remote-protocol-x86-v6/build_probes.py '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' build-output-002
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T22:04:42.190797+00:00 · **UTC completion:** 2026-10-20T22:06:53.531553+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/86925078da82458eacd57cbc63ab706c/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -146202,3 +146361,24 @@ The owner requested autonomous continuation without questions while sleeping. Re
 Canonical local verification `430014435e504f4bbac671f75f7e0252` passed against the final Python/Rust/vendor source. This includes 461 Python tests, the Lambda-enabled Rust workspace and instrumentation fixtures, and the separate recorder/fixed-heap/shared-ring suites. Source freeze `464550f7aa3848f09600f7f5d9885dc5` then succeeded with no pending approval references: 24,514 archived rows, freeze-file SHA `a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415`. Canonical build action `e38f269d14b84c28b48c5722c81b1486` is started, not yet completed.
 
 Inactive incremental-cache reclamation `ea372c85ddcb4dc9ad3c1c0c3cab97e7` removed 11,040 rebuildable cache files (4,952,472,424 logical bytes), preserving source, evidence, binaries and release packages. Actual free bytes afterward were 52,072,464,384, just above the unchanged 51,539,607,552-byte guard; a fresh disk check remains required before cloud dispatch.
+
+
+## Canonical release packages completed — 2026-10-20T22:02Z
+
+Build `e38f269d14b84c28b48c5722c81b1486` succeeded as BUILT_NOT_DEPLOYED. Manifest SHA is `950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422`, bound to source freeze `a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415`. Worker ELF SHA is `629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21`; helper ELF remains `09d5c286f7fddb13562171bb9d8b6817c88bf828219757751a24097d059e1a5d`; launcher remains `13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb`. Package and layer identities are retained in the manifest. Compilation emitted warnings, not a warning-free claim. Exact current packages still require the fresh Linux qualification and admission receipt before deployment.
+
+Forecast `47430d0c335944f08bd4bdefb33e3542` succeeded against current source/config: no cloud invocation, 8,292 planned attempts if no failure, unchanged global ceiling 15,584. This is a forecast rather than a bill or completion guarantee. Source/build archive preparation and fresh probe compilation proceed independently with receipt bindings.
+
+
+## Final source/build closure archived
+
+Archive action `9d615982cf8749f2b81d38a1b522a2c2` succeeded: deterministic tar 301,960,938 bytes, SHA `56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943`. It retains 20,886 unique source objects (713,642,577 bytes) representing all 24,514 freeze rows, plus canonical packages, binaries, launcher, manifest and build action files. All 20,908 archive members were verified. Conditional S3 writes and independent full-GET SHA checks passed for tar, inventory and upload receipt. The exact source/build is durable; runtime qualification remains pending.
+
+Default-cache executable reclamation `72848192a05b4375ad194ea6f0109d48` removed 27 inventoried, hashed, obsolete macOS default-cache binaries (2,330,440,552 logical bytes). The dedicated verified host cache, all x86 candidates, release packages, raw evidence and source bytes remain preserved. Actual free bytes afterward were 52,888,174,592. This is a point-in-time headroom observation, not a perpetual disk guarantee.
+
+
+## Fresh x86 probes compiled
+
+Recorded action `86925078da82458eacd57cbc63ab706c` succeeded for fresh v6 output-002. Probe receipt SHA `d0a626f0008a3481fe9af5bb22bea975834fcdb54a7fc0afec6de35ec4677454` binds final freeze `a1af4df...` and manifest `950ed73a...` and explicitly reports BUILT_NOT_EXECUTED_NOT_RUNTIME_QUALIFIED. Previous v6 output-001 remains the interrupted attempt. Exact new probe bytes still need runtime/protocol and pressure execution.
+
+An independent acceptance review confirms the future strict allocation receipt must bind the current worker/layer/freeze/build identities, all requested SDK/TLS/runtime/native/shared-ring scopes, exact 16 MiB worker and 40 MiB helper accounting with nested sublimits, and actual full-bootstrap/protocol/pressure evidence. Declaration strings alone are not proof: evidence hashes and outcomes will be independently checked before any receipt is admitted.
