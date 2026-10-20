@@ -122824,6 +122824,17 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | d9e5e4a163c442079ec6b9254b4ff2e6 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/d9e5e4a163c442079ec6b9254b4ff2e6/terminal.json) |
 | 5d0bc0bb08d847de92cbb3700e0a5e38 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/5d0bc0bb08d847de92cbb3700e0a5e38/terminal.json) |
 | cbcc536aff714819a84e989f64716fb8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cbcc536aff714819a84e989f64716fb8/terminal.json) |
+| cef0b1446cad48dcbcd8b4a0276c7b4e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cef0b1446cad48dcbcd8b4a0276c7b4e/terminal.json) |
+| 2808b61cc5114dd09ca89f8320d9e50d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2808b61cc5114dd09ca89f8320d9e50d/terminal.json) |
+| b2dd762b801f4272af462480843bd591 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b2dd762b801f4272af462480843bd591/terminal.json) |
+| a30a1697b5984d9b82cf434ee165f3aa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a30a1697b5984d9b82cf434ee165f3aa/terminal.json) |
+| e7f78b294f534cf6bc566ecec33dac8a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e7f78b294f534cf6bc566ecec33dac8a/terminal.json) |
+| 8feadf43efb646139e787e58b0cbd4ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8feadf43efb646139e787e58b0cbd4ff/terminal.json) |
+| f7b773efc5004d8f8a0d54a684aee460 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f7b773efc5004d8f8a0d54a684aee460/terminal.json) |
+| 64c60718861446df88f336788e6f287b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/64c60718861446df88f336788e6f287b/terminal.json) |
+| 57a23a6a29eb476ebc18b42c931f2230 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/57a23a6a29eb476ebc18b42c931f2230/terminal.json) |
+| 90e7a527240f4ba7afd6988995e9cda9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90e7a527240f4ba7afd6988995e9cda9/terminal.json) |
+| 39e6e63da41d45e38c6a67a71affd7ab | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/39e6e63da41d45e38c6a67a71affd7ab/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -129803,6 +129814,303 @@ python3 -c 'from pathlib import Path;import json,hashlib,zipfile;r=Path.cwd();m=
 [Machine receipt](capture-v10/evidence/actions/cbcc536aff714819a84e989f64716fb8/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · cef0b1446cad48dcbcd8b4a0276c7b4e</summary>
+
+**Why:** Syntax-check the isolated native Linux foundation runner before execution
+
+**Command:**
+
+~~~sh
+python3 -m py_compile python/native_foundation_runner.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:33:25.050179+00:00 · **UTC completion:** 2026-10-20T14:33:25.083233+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cef0b1446cad48dcbcd8b4a0276c7b4e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2808b61cc5114dd09ca89f8320d9e50d</summary>
+
+**Why:** Independently verify the isolated fixed heap, scope guard, and actual global allocator qualification binary
+
+**Command:**
+
+~~~sh
+cargo test --manifest-path crates/telemetry-fixed-heap/Cargo.toml --offline --locked
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:34:05.728726+00:00 · **UTC completion:** 2026-10-20T14:34:06.419541+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2808b61cc5114dd09ca89f8320d9e50d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b2dd762b801f4272af462480843bd591</summary>
+
+**Why:** Cross-build the isolated actual-global-allocator fixture for native Linux ARM qualification
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/cargo-lambda-v1.9.2/cargo-lambda' lambda build --release --locked --offline --arm64 --manifest-path crates/telemetry-fixed-heap/Cargo.toml --bin heap_qualify --lambda-dir evidence/qualification/memory-probe/fixed-heap-arm-v1 --output-format binary -j 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:34:14.830529+00:00 · **UTC completion:** 2026-10-20T14:34:18.975657+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b2dd762b801f4272af462480843bd591/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a30a1697b5984d9b82cf434ee165f3aa</summary>
+
+**Why:** Execute the actual scoped global allocator on native Linux ARM in isolated Docker
+
+**Command:**
+
+~~~sh
+python3 python/native_foundation_runner.py --kind heap --binary evidence/qualification/memory-probe/fixed-heap-arm-v1/heap_qualify/bootstrap --output evidence/qualification/memory-probe/fixed-heap-native-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:34:43.097272+00:00 · **UTC completion:** 2026-10-20T14:34:46.188367+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a30a1697b5984d9b82cf434ee165f3aa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e7f78b294f534cf6bc566ecec33dac8a</summary>
+
+**Why:** Syntax-check both native foundation qualification runners after the expected-rejection correction
+
+**Command:**
+
+~~~sh
+python3 -m py_compile python/native_foundation_runner.py python/shared_ring_fixture.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:35:47.264518+00:00 · **UTC completion:** 2026-10-20T14:35:47.300620+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e7f78b294f534cf6bc566ecec33dac8a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8feadf43efb646139e787e58b0cbd4ff</summary>
+
+**Why:** Verify the revised shared-ring safety API, concurrent wraparound and typed failure behavior
+
+**Command:**
+
+~~~sh
+cargo test --manifest-path crates/telemetry-shared-ring/Cargo.toml --offline --locked
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:36:09.428807+00:00 · **UTC completion:** 2026-10-20T14:36:09.560833+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8feadf43efb646139e787e58b0cbd4ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f7b773efc5004d8f8a0d54a684aee460</summary>
+
+**Why:** Cross-build reviewed shared-ring CLI for native Linux cross-process failure qualification
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/cargo-lambda-v1.9.2/cargo-lambda' lambda build --release --locked --offline --arm64 --manifest-path crates/telemetry-shared-ring/Cargo.toml --bin ring_qualify --lambda-dir evidence/qualification/memory-probe/shared-ring-arm-v1 --output-format binary -j 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:36:09.746901+00:00 · **UTC completion:** 2026-10-20T14:36:13.201252+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f7b773efc5004d8f8a0d54a684aee460/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 64c60718861446df88f336788e6f287b</summary>
+
+**Why:** Qualify shared-ring interprocess payload integrity, rejection, abandonment and crash semantics on native Linux ARM
+
+**Command:**
+
+~~~sh
+python3 python/native_foundation_runner.py --kind ring --binary evidence/qualification/memory-probe/shared-ring-arm-v1/ring_qualify/bootstrap --output evidence/qualification/memory-probe/shared-ring-native-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:36:48.337802+00:00 · **UTC completion:** 2026-10-20T14:36:49.852393+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/64c60718861446df88f336788e6f287b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 57a23a6a29eb476ebc18b42c931f2230</summary>
+
+**Why:** Cross-build fixed heap with repeated near-cap exhaustion and recovery for native Linux ARM
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/cargo-lambda-v1.9.2/cargo-lambda' lambda build --release --locked --offline --arm64 --manifest-path crates/telemetry-fixed-heap/Cargo.toml --bin heap_qualify --lambda-dir evidence/qualification/memory-probe/fixed-heap-arm-v2 --output-format binary -j 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:37:25.276990+00:00 · **UTC completion:** 2026-10-20T14:37:28.289509+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/57a23a6a29eb476ebc18b42c931f2230/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 90e7a527240f4ba7afd6988995e9cda9</summary>
+
+**Why:** Recheck the finalized fixed-heap source and compile-fail scope guard after saturation coverage
+
+**Command:**
+
+~~~sh
+cargo test --manifest-path crates/telemetry-fixed-heap/Cargo.toml --offline --locked
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:37:46.732286+00:00 · **UTC completion:** 2026-10-20T14:37:46.969182+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/90e7a527240f4ba7afd6988995e9cda9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 39e6e63da41d45e38c6a67a71affd7ab</summary>
+
+**Why:** Exercise eight near-cap fixed-heap saturation and recovery rounds on native Linux ARM
+
+**Command:**
+
+~~~sh
+python3 python/native_foundation_runner.py --kind heap --binary evidence/qualification/memory-probe/fixed-heap-arm-v2/heap_qualify/bootstrap --output evidence/qualification/memory-probe/fixed-heap-native-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T14:37:52.132902+00:00 · **UTC completion:** 2026-10-20T14:37:52.837027+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/39e6e63da41d45e38c6a67a71affd7ab/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -130399,3 +130707,46 @@ The final source freeze is `d9e5e4a163c442079ec6b9254b4ff2e6`. Release build `5d
 | `telemetry_layer_sha256` | `a68cbc8a5cbbd0a8cb408e07f52a6d2bff132b21f2461d3ca434e6c9befa8909` |
 
 The total telemetry-memory gate remains unmet. No new Lambda attempt or reserve access occurred in this increment. New Linux fixture raw evidence is retained locally and still awaits S3 archival.
+
+
+## 2026-10-20 — Fixed backing and shared transport foundation checks
+
+### What changed and why
+
+The remaining memory work requires actual fixed storage and a producer path that does not own writer/exporter threads. Two isolated crates now provide those foundations: `capture-v10/crates/telemetry-fixed-heap` and `capture-v10/crates/telemetry-shared-ring`. Neither is a dependency of the production root package yet. They replace no production allocation in this increment and do not qualify the combined 64 MiB gate.
+
+The fixed heap owns one exact page-multiple anonymous mapping. Its free-list headers, alignment padding, lock and accounting reside inside that mapping. It never expands the mapping or falls back to System for a scoped allocation. The optional global allocator routes unscoped allocations to System and recognizes fixed-heap pointers when they are freed after the original scope or on another thread. A manual scope guard is not Send; the future wrapper creates a scope within each poll. That wrapper does not automatically scope independently spawned tasks or native allocation calls.
+
+Review corrected a safe-slice issue: safe allocation and growth now initialize bytes before exposing byte slices, while the raw GlobalAlloc path retains its normal uninitialized semantics. Successful null-address mmap cleanup is explicit. Fixed descriptor, OnceLock, TLS and stack bytes remain outside the mapping and must be accounted for in integration.
+
+The shared ring transports fixed 176-byte records using a page-rounded file mapping, with a 16 MiB maximum supported mapping size. It is multiproducer and has one atomically claimed consumer. It retains explicit abandonment and pending-reservation outcomes. A transient full result is retryable; the caller explicitly marks overflow only after its final failure policy. The production deadline/health/durable-prefix protocol is still to implement.
+
+Review found and corrected a consumer race in the first API: cloned Ring handles could call pop concurrently. Consumption now requires a non-Clone, non-Sync Consumer and mutable access, plus an atomic cross-process claim. A concurrent-reserver false-corruption race was also corrected and the wraparound test now moves 8,000 records through 32 slots. File-backed constructors are explicitly unsafe: participants must preserve the mapping and protocol for its lifetime. Initialization must complete before the file is published to peers. A dead consumer leaves a stale claim; this prototype does not reclaim it or pretend that an unfinished capture drained.
+
+### Commands and actual evidence
+
+All commands below ran from `capture-v10` through `python/record_command.py`; their exact argv, working directory, output and exit status are in the action receipts. The native runner also snapshots source and binary bytes before execution.
+
+| Action | Actual result |
+|---|---|
+| `2808b61cc5114dd09ca89f8320d9e50d` | Initial parent fixed-heap verification: 9 unit tests and 1 compile-fail doctest passed. |
+| `b2dd762b801f4272af462480843bd591` | Native ARM Linux heap qualifier cross-build passed. |
+| `a30a1697b5984d9b82cf434ee165f3aa` | First actual-global-allocator native run passed. Small scoped workload, cross-thread free, per-poll scope and deliberate oversized rejection. |
+| `8feadf43efb646139e787e58b0cbd4ff` | Revised ring tests passed: 12 unit tests. |
+| `f7b773efc5004d8f8a0d54a684aee460` | Native ARM Linux ring qualifier cross-build passed. |
+| `64c60718861446df88f336788e6f287b` | All 8 cross-process ring fixture cases passed. |
+| `90e7a527240f4ba7afd6988995e9cda9` | Final heap source verification: 9 unit tests and 1 compile-fail doctest passed. |
+| `57a23a6a29eb476ebc18b42c931f2230` | Native heap v2 build with repeated saturation passed. |
+| `39e6e63da41d45e38c6a67a71affd7ab` | Native Linux heap v2 passed 8 saturation/recovery rounds. |
+
+The ring fixture verified four concurrent tagged writers and exact payload content, full-ring rejection with the four admitted records intact, orderly abandonment, pending state after simulated producer process exit, second-consumer rejection, close/drain, malformed headers and truncation rejection. The expected-rejection assertion in the Python harness was corrected before the native run: an expected nonzero rejection is a passing command, so the case must check that result plus the actual nonzero code.
+
+The heap v2 qualifier installs the allocator in its own binary and fills an 8,388,608-byte arena with 1,016 blocks of 8,192 bytes per round. Charged peak was 8,388,104 bytes; requested peak was 8,323,072 bytes. It reached null on exhaustion without fallback, checked payload sentinels, and returned both live counters to zero on every round. Nine denied allocations cover the deliberate oversized request plus the eight saturation endpoints. These are observed allocator results, not an 8 MiB process-memory result: the optional Linux process VmSize observation was 78,696 KiB and includes unscoped/runtime/thread mappings.
+
+Raw evidence is under `capture-v10/evidence/qualification/memory-probe/fixed-heap-native-v1/`, `fixed-heap-native-v2/` and `shared-ring-native-v1/`. Corresponding native binary directories are `fixed-heap-arm-v1/`, `fixed-heap-arm-v2/` and `shared-ring-arm-v1/`. These new bytes are local evidence awaiting S3 archival.
+
+The runner uses native Linux/aarch64 Docker 29.2.0 and the pinned Python image digest `sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258`, with networking disabled, no AWS credentials mounted, read-only source/binary mounts, bounded writable temporary storage, and a finite timeout. The 128 MiB container bound isolates the fixture; it is not the campaign's 64 MiB policy. No Lambda deployment, dispatch, or reserve inspection occurred.
+
+### Remaining integration dependency
+
+The frozen production package from the previous section remains historical BUILT_NOT_DEPLOYED evidence. Current source includes new unintegrated crate bytes, so its previous freeze is not a claim about the entire current source tree. Next work must replace worker recorder backing/threads with shared producer storage and helper ownership, enforce the worker's copied telemetry allocation boundary, move or bound remaining reference/response/runtime paths, and qualify the combined ownership model under saturation and helper failure. Passing isolated foundations does not close those requirements.

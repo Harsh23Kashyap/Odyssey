@@ -100,3 +100,10 @@ On Linux, workspace sampling now uses a fixed 8KiB getdents64 buffer and fixed r
 The handler no longer clones the pre-collection snapshot Value before writing it, or the already-owned auxiliary snapshot before persistence. Terminal trace-index conversion consumes the summary and releases the handler context before subsequent finalization. The isolated lifetime test `465e7511b9fb4de589f5e781e26b663b` proves the recorder reservation returns to zero and JSON metadata/completeness are preserved. It does not measure RSS or prove that unrelated leaked context clones cannot exist.
 
 The total64MiB gate remains NOT MET. Largest remaining surfaces include plan/operator/result Value trees, terminal summary allocations and worker telemetry thread/runtime/native costs; this section records incremental changes rather than substituting a narrower cap.
+
+
+### 2026-10-20 — Isolated fixed heap and shared ring
+
+The two new crates under `crates/telemetry-fixed-heap` and `crates/telemetry-shared-ring` are not production dependencies. The former provides exact mmap backing with in-map lock/headers/free list and a scoped GlobalAlloc adapter; the latter provides a bounded 176-byte-record shared mapping with multiproducer reservation and one enforced consumer. Their mappings must replace existing backing at integration, rather than add an unaccounted allowance. Descriptor/Arc/TLS/inline stack bytes and native bypasses remain distinct obligations.
+
+Parent verification passed 9 heap unit tests plus one compile-fail guard test, and 12 ring unit tests. Native Linux ARM fixtures passed eight heap saturation/recovery rounds at 8,388,104 charged bytes inside an 8,388,608-byte mapping, and eight ring cross-process cases. Exact actions/source/binary snapshots are linked from the canonical engineering journal. The heap fixture's process VmSize was 78,696 KiB, so its 8 MiB fixed mapping is explicitly not a process-memory claim. Neither fixture qualifies combined production 64 MiB enforcement. Current package freeze remains historical; new crate bytes require fresh source qualification before production use.
