@@ -1,8 +1,8 @@
 //! Helper-owned remote trace sessions. This prototype shares the existing
 //! extension upload channel and SDK runtime; it does not establish a whole
 //! helper-process memory bound.
-use super::{collector_s3, worker_chunk_ipc, Shared};
-use anyhow::{anyhow, bail, Context, Result};
+use super::{Shared, collector_s3, worker_chunk_ipc};
+use anyhow::{Context, Result, anyhow, bail};
 use edinburgh_granular_v3::resources;
 use granular_trace::{
     ChunkRecord, ChunkSink, RemoteProducerFinalization, RemoteWriter, RemoteWriterConfig,
@@ -18,8 +18,9 @@ use std::{
     os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
     sync::{
+        Arc,
         atomic::{AtomicBool, Ordering},
-        mpsc, Arc,
+        mpsc,
     },
     thread,
     time::Duration,
@@ -33,6 +34,7 @@ const CHUNK_BYTES: usize = 8 * 1024 * 1024;
 const CONTROL_BYTES: usize = 12 * 1024 * 1024;
 const SINK_BYTES: usize = 64 * 1024;
 const FLUSH_INTERVAL_MS: u64 = 1_000;
+const TRACE_CAP_FAULT_TOTAL_BYTES: u64 = CHUNK_BYTES as u64 + 1024;
 const SPOOL_BYTES: u64 = 512 * 1024 * 1024;
 const TOTAL_BYTES: u64 = 16 * 1024 * 1024 * 1024;
 #[cfg(test)]
@@ -42,6 +44,16 @@ const DRAIN_TIMEOUT_MS: u64 = 90_000;
 const FINALIZATION_WAIT_MS: u64 = 90_000;
 const MAX_INDEX_BYTES: u64 = 16 * 1024 * 1024;
 const MAX_RECEIPT_BYTES: u64 = 512 * 1024;
+const MAX_RETAINED_JOURNAL_BYTES: u64 = 16 * 1024 * 1024;
+const MAX_RETAINED_LINE_BYTES: usize = 16 * 1024;
+
+fn total_cap_for_fault(fault_case: Option<worker_chunk_ipc::TraceFault>) -> u64 {
+    if fault_case == Some(worker_chunk_ipc::TraceFault::TraceCap) {
+        TRACE_CAP_FAULT_TOTAL_BYTES
+    } else {
+        TOTAL_BYTES
+    }
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Identity {
@@ -51,6 +63,7 @@ struct Identity {
     start_ticks: u64,
     enabled: bool,
     prefix: String,
+    fault_case: Option<worker_chunk_ipc::TraceFault>,
 }
 
 struct Session {
@@ -98,11 +111,29 @@ struct ArtifactRef {
 #[derive(Clone, Debug, Serialize)]
 struct TraceArtifacts {
     complete: bool,
+    archive_complete: bool,
     chunks: u32,
     bytes: u64,
+    retained_chunks_complete: bool,
+    retained_chunk_count: u32,
     collector_s3_status: Value,
     artifacts: Vec<ArtifactRef>,
     errors: Vec<String>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+struct RetainedChunkRow {
+    ordinal: u64,
+    original_filename: String,
+    expected_bytes: u64,
+    expected_sha256: String,
+    outcome: String,
+    key: Option<String>,
+    bucket: Option<String>,
+    bytes: Option<u64>,
+    sha256: Option<String>,
+    artifact_reference: Option<String>,
+    matches_index: bool,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -123,11 +154,17 @@ struct ReceiptOutcome {
 struct UploadSink {
     attempt: String,
     prefix: String,
+    fault_case: Option<worker_chunk_ipc::TraceFault>,
     sender: mpsc::SyncSender<worker_chunk_ipc::ExtensionUploadCommand>,
 }
 
 impl ChunkSink for UploadSink {
     fn persist(&mut self, path: &Path, chunk: &ChunkRecord) -> std::io::Result<String> {
+        if self.fault_case == Some(worker_chunk_ipc::TraceFault::CollectorSinkFailure) {
+            return Err(std::io::Error::other(
+                "FAULT_INJECTED_COLLECTOR_SINK_FAILURE",
+            ));
+        }
         let key = format!("{}/trace/{}", self.prefix, chunk.filename);
         let (reply, receive) = mpsc::sync_channel(1);
         self.sender
@@ -203,8 +240,11 @@ pub fn run(
                         session.error = Some(error.to_string());
                         session.trace_artifacts = Some(TraceArtifacts {
                             complete: false,
+                            archive_complete: false,
                             chunks: session.durable_chunks,
                             bytes: session.durable_bytes,
+                            retained_chunks_complete: false,
+                            retained_chunk_count: 0,
                             collector_s3_status: serde_json::json!({"availability":"ERROR","complete":false}),
                             artifacts: Vec::new(),
                             errors: vec!["REMOTE_WRITER_FAILED".into()],
@@ -222,8 +262,11 @@ pub fn run(
                         session.terminal_done = true;
                         session.trace_artifacts = Some(TraceArtifacts {
                             complete: false,
+                            archive_complete: false,
                             chunks: session.durable_chunks,
                             bytes: session.durable_bytes,
+                            retained_chunks_complete: false,
+                            retained_chunk_count: 0,
                             collector_s3_status: serde_json::json!({"availability":"ERROR","complete":false}),
                             artifacts: Vec::new(),
                             errors: vec!["TRACE_FINALIZATION_UPLOAD_FAILED".into()],
@@ -238,8 +281,11 @@ pub fn run(
                         session.terminal_done = true;
                         session.trace_artifacts = Some(TraceArtifacts {
                             complete: false,
+                            archive_complete: false,
                             chunks: session.durable_chunks,
                             bytes: session.durable_bytes,
+                            retained_chunks_complete: false,
+                            retained_chunk_count: 0,
                             collector_s3_status: serde_json::json!({
                                 "availability":"ERROR",
                                 "complete":false
@@ -282,8 +328,11 @@ pub fn run(
                             session.state = "incomplete".into();
                             session.trace_artifacts = Some(TraceArtifacts {
                                 complete: false,
+                                archive_complete: false,
                                 chunks: session.durable_chunks,
                                 bytes: session.durable_bytes,
+                                retained_chunks_complete: false,
+                                retained_chunk_count: 0,
                                 collector_s3_status: serde_json::json!({
                                     "availability":"ERROR",
                                     "complete":false
@@ -416,6 +465,10 @@ fn handle(
     use worker_chunk_ipc::TraceControlRequest as Request;
     match request {
         Request::Begin(begin) => {
+            worker_chunk_ipc::validate_trace_fault_prefix(
+                &begin.artifact_prefix,
+                begin.fault_case,
+            )?;
             let identity = Identity {
                 attempt: begin.attempt_id.clone(),
                 request: begin.aws_request_id.clone(),
@@ -423,6 +476,7 @@ fn handle(
                 start_ticks: begin.worker_start_ticks,
                 enabled: begin.enabled,
                 prefix: begin.artifact_prefix.clone(),
+                fault_case: begin.fault_case,
             };
             if let Some(session) = active.as_ref() {
                 if session.identity == identity {
@@ -456,7 +510,7 @@ fn handle(
                 control_reserve_bytes: CONTROL_BYTES,
                 sink_reserve_bytes: SINK_BYTES,
                 spool_cap_bytes: SPOOL_BYTES,
-                total_cap_bytes: TOTAL_BYTES,
+                total_cap_bytes: total_cap_for_fault(begin.fault_case),
                 max_chunks: MAX_CHUNKS,
                 flush_interval_ms: FLUSH_INTERVAL_MS,
                 drain_timeout_ms: DRAIN_TIMEOUT_MS,
@@ -467,13 +521,16 @@ fn handle(
             let writer = RemoteWriter::new(ring.clone(), config)?;
             let effective_chunks = writer.effective_chunk_capacity(true);
             if effective_chunks < MAX_CHUNKS {
-                bail!("TRACE_CHUNK_INDEX_CAPACITY_TOO_SMALL: effective={effective_chunks} required={MAX_CHUNKS}");
+                bail!(
+                    "TRACE_CHUNK_INDEX_CAPACITY_TOO_SMALL: effective={effective_chunks} required={MAX_CHUNKS}"
+                );
             }
             let target_path = trace.join("target-process.jsonl");
             let sampler = resources::TargetSampler::start_for_target(target_path, actual)?;
             let sink = UploadSink {
                 attempt: begin.attempt_id.clone(),
                 prefix: begin.artifact_prefix.clone(),
+                fault_case: begin.fault_case,
                 sender: uploads,
             };
             thread::Builder::new()
@@ -599,6 +656,7 @@ fn start_trace_artifacts(
     let attempt = session.identity.attempt.clone();
     let request = session.identity.request.clone();
     let prefix = session.identity.prefix.clone();
+    let fault_case = session.identity.fault_case;
     let tx = session.terminal_tx.clone();
     let _ = thread::Builder::new()
         .name("remote-trace-artifact-archive".into())
@@ -649,6 +707,32 @@ fn start_trace_artifacts(
                         artifact_reference: reference,
                     });
                 }
+                let retained_path = trace.join("retained-chunks.jsonl");
+                let (retained_chunks_complete, retained_chunk_count) = write_retained_chunks(
+                    &trace,
+                    &retained_path,
+                    &prefix,
+                    &attempt,
+                    &summary,
+                    &uploads,
+                )?;
+                let (retained_bytes, retained_sha256) =
+                    hash_file(&retained_path, MAX_RETAINED_JOURNAL_BYTES)?;
+                let retained_key = format!("{prefix}/trace/retained-chunks.jsonl");
+                let retained_reference = upload_artifact(
+                    &uploads,
+                    &attempt,
+                    retained_path,
+                    retained_key.clone(),
+                    retained_bytes,
+                    retained_sha256.clone(),
+                )?;
+                artifacts.push(ArtifactRef {
+                    key: retained_key,
+                    bytes: retained_bytes,
+                    sha256: retained_sha256,
+                    artifact_reference: retained_reference,
+                });
                 let collector_s3_status = collector_s3::journal_status(
                     &trace.join("collector-s3.jsonl"),
                     Some(summary.chunks.len()),
@@ -670,12 +754,18 @@ fn start_trace_artifacts(
                     && collector_complete
                     && chunks == summary.chunks.len() as u32
                     && has_finalization;
+                let archive_complete = retained_chunks_complete
+                    && has_required_trace_payload_archives(&artifacts, complete);
                 let manifest = serde_json::json!({
                     "schema_version": 1,
                     "attempt_id": attempt.clone(),
                     "aws_request_id": request.clone(),
                     "artifact_prefix": prefix.clone(),
+                    "fault_case": fault_case.map(worker_chunk_ipc::TraceFault::as_str),
                     "trace_complete": complete,
+                    "archive_complete": archive_complete,
+                    "retained_chunks_complete": retained_chunks_complete,
+                    "retained_chunk_count": retained_chunk_count,
                     "producer_finalization_available": has_finalization,
                     "collector_s3_status": collector_s3_status,
                     "artifacts": artifacts,
@@ -692,6 +782,7 @@ fn start_trace_artifacts(
                     manifest_bytes,
                     manifest_hash.clone(),
                 )?;
+                let manifest_uploaded = !manifest_ref.is_empty();
                 artifacts.push(ArtifactRef {
                     key: manifest_key,
                     bytes: manifest_bytes,
@@ -700,8 +791,11 @@ fn start_trace_artifacts(
                 });
                 Ok(TraceArtifacts {
                     complete,
+                    archive_complete: archive_complete && manifest_uploaded,
                     chunks,
                     bytes,
+                    retained_chunks_complete,
+                    retained_chunk_count,
                     collector_s3_status,
                     artifacts,
                     errors: {
@@ -711,6 +805,9 @@ fn start_trace_artifacts(
                         }
                         if !has_finalization {
                             errors.push("REMOTE_FINALIZATION_UNAVAILABLE".into());
+                        }
+                        if !retained_chunks_complete {
+                            errors.push("RETAINED_CHUNK_ARCHIVE_INCOMPLETE".into());
                         }
                         errors
                     },
@@ -779,7 +876,8 @@ fn start_receipt(
                 if let Some(resource) = sampler.artifact.clone() { artifacts.push(resource); }
                 let trace_complete = trace.complete;
                 let resources_complete = sampler.complete && sampler.artifact.is_some();
-                let archive_complete = has_required_trace_archives(&trace.artifacts, trace_complete)
+                let archive_complete = trace.archive_complete
+                    && has_required_trace_archives(&trace.artifacts, trace_complete)
                     && sampler.artifact.as_ref().is_some_and(|artifact| {
                         artifact.key.ends_with("/trace/target-process.jsonl")
                     });
@@ -814,6 +912,9 @@ fn start_receipt(
                     "target_process": sampler.artifact,
                     "sampler_summary": sampler.summary,
                     "collector_s3_status": trace.collector_s3_status,
+                    "retained_chunks_complete": trace.retained_chunks_complete,
+                    "retained_chunk_count": trace.retained_chunk_count,
+                    "retained_chunks": artifacts.iter().find(|a| a.key.ends_with("/trace/retained-chunks.jsonl")),
                     "artifacts": artifacts,
                     "errors": errors,
                 });
@@ -860,6 +961,196 @@ fn upload_artifact(
     Ok(rx
         .recv_timeout(Duration::from_secs(120))
         .context("TRACE_ARTIFACT_UPLOAD_TIMEOUT")??)
+}
+
+fn write_retained_chunks(
+    trace_dir: &Path,
+    journal_path: &Path,
+    prefix: &str,
+    attempt: &str,
+    summary: &TraceSummary,
+    uploads: &mpsc::SyncSender<worker_chunk_ipc::ExtensionUploadCommand>,
+) -> Result<(bool, u32)> {
+    let mut file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open(journal_path)?;
+    let mut cap = CappedWriter {
+        file: &mut file,
+        written: 0,
+        cap: MAX_RETAINED_JOURNAL_BYTES,
+    };
+    let mut complete = summary.chunks.len() <= MAX_CHUNKS;
+    let mut count = 0u32;
+    for chunk in summary.chunks.iter().take(MAX_CHUNKS) {
+        count = count.saturating_add(1);
+        if chunk.filename != format!("chunk-{:08}.gtrace", chunk.ordinal) {
+            complete = false;
+        }
+        let path = trace_dir.join(&chunk.filename);
+        let row = match hash_file(&path, CHUNK_BYTES as u64) {
+            Ok((bytes, sha256)) => {
+                let matches_index = bytes == chunk.bytes && sha256 == chunk.sha256;
+                let key = format!(
+                    "{prefix}/trace/retained-chunks/{:08}-{sha256}.gtrace",
+                    chunk.ordinal
+                );
+                match upload_artifact(uploads, attempt, path, key.clone(), bytes, sha256.clone()) {
+                    Ok(artifact_reference) => {
+                        let bucket = serde_json::from_str::<Value>(&artifact_reference)
+                            .ok()
+                            .and_then(|value| value["bucket"].as_str().map(str::to_owned));
+                        RetainedChunkRow {
+                            ordinal: chunk.ordinal,
+                            original_filename: chunk.filename.clone(),
+                            expected_bytes: chunk.bytes,
+                            expected_sha256: chunk.sha256.clone(),
+                            outcome: "RETAINED_UPLOAD".into(),
+                            key: Some(key),
+                            bucket,
+                            bytes: Some(bytes),
+                            sha256: Some(sha256),
+                            artifact_reference: Some(artifact_reference),
+                            matches_index,
+                        }
+                    }
+                    Err(error) => {
+                        complete = false;
+                        RetainedChunkRow {
+                            ordinal: chunk.ordinal,
+                            original_filename: chunk.filename.clone(),
+                            expected_bytes: chunk.bytes,
+                            expected_sha256: chunk.sha256.clone(),
+                            outcome: format!(
+                                "RETAINED_UPLOAD_FAILED: {}",
+                                bounded_text(&error.to_string(), 512)
+                            ),
+                            key: Some(key),
+                            bucket: None,
+                            bytes: Some(bytes),
+                            sha256: Some(sha256),
+                            artifact_reference: None,
+                            matches_index,
+                        }
+                    }
+                }
+            }
+            Err(error) => {
+                if let Some((key, bucket, bytes, sha256, artifact_reference)) =
+                    original_acknowledgement(summary, prefix, chunk)
+                {
+                    RetainedChunkRow {
+                        ordinal: chunk.ordinal,
+                        original_filename: chunk.filename.clone(),
+                        expected_bytes: chunk.bytes,
+                        expected_sha256: chunk.sha256.clone(),
+                        outcome: "ORIGINAL_ACKNOWLEDGED".into(),
+                        key: Some(key),
+                        bucket: Some(bucket),
+                        bytes: Some(bytes),
+                        sha256: Some(sha256.clone()),
+                        artifact_reference: Some(artifact_reference),
+                        matches_index: bytes == chunk.bytes && sha256 == chunk.sha256,
+                    }
+                } else {
+                    complete = false;
+                    RetainedChunkRow {
+                        ordinal: chunk.ordinal,
+                        original_filename: chunk.filename.clone(),
+                        expected_bytes: chunk.bytes,
+                        expected_sha256: chunk.sha256.clone(),
+                        outcome: format!(
+                            "RAW_CHUNK_UNAVAILABLE: {}",
+                            bounded_text(&error.to_string(), 512)
+                        ),
+                        key: None,
+                        bucket: None,
+                        bytes: None,
+                        sha256: None,
+                        artifact_reference: None,
+                        matches_index: false,
+                    }
+                }
+            }
+        };
+        if !row.matches_index
+            || !matches!(
+                row.outcome.as_str(),
+                "RETAINED_UPLOAD" | "ORIGINAL_ACKNOWLEDGED"
+            )
+        {
+            complete = false;
+        }
+        let mut encoded = Vec::new();
+        serde_json::to_writer(&mut encoded, &row)?;
+        encoded.push(b'\n');
+        if encoded.len() > MAX_RETAINED_LINE_BYTES {
+            complete = false;
+            bail!("RETAINED_CHUNK_ROW_EXCEEDS_LINE_LIMIT")
+        }
+        cap.write_all(&encoded)?;
+    }
+    if summary.chunks.len() > MAX_CHUNKS {
+        complete = false;
+    }
+    file.sync_all()?;
+    File::open(trace_dir)?.sync_all()?;
+    Ok((complete, count))
+}
+
+fn original_acknowledgement(
+    summary: &TraceSummary,
+    prefix: &str,
+    chunk: &ChunkRecord,
+) -> Option<(String, String, u64, String, String)> {
+    let upload = summary.sink_uploads.iter().find(|upload| {
+        upload.ordinal == chunk.ordinal
+            && upload.outcome == "ACKNOWLEDGED_AND_DELETED"
+            && upload.error.is_none()
+    })?;
+    if summary
+        .sink_uploads
+        .iter()
+        .filter(|row| row.ordinal == chunk.ordinal)
+        .count()
+        != 1
+    {
+        return None;
+    }
+    let key = format!("{prefix}/trace/{}", chunk.filename);
+    let ack = summary
+        .sink_acknowledgements
+        .iter()
+        .filter_map(|encoded| serde_json::from_str::<Value>(encoded).ok())
+        .find(|ack| {
+            ack["key"].as_str() == Some(key.as_str())
+                && ack["bytes"].as_u64() == Some(chunk.bytes)
+                && ack["sha256"].as_str() == Some(chunk.sha256.as_str())
+        })?;
+    if summary
+        .sink_acknowledgements
+        .iter()
+        .filter_map(|encoded| serde_json::from_str::<Value>(encoded).ok())
+        .filter(|ack| ack["key"].as_str() == Some(key.as_str()))
+        .count()
+        != 1
+    {
+        return None;
+    }
+    let _ = upload;
+    Some((
+        key,
+        ack["bucket"].as_str()?.to_owned(),
+        ack["bytes"].as_u64()?,
+        ack["sha256"].as_str()?.to_owned(),
+        serde_json::to_string(&ack).ok()?,
+    ))
+}
+
+fn bounded_text(value: &str, cap: usize) -> String {
+    value.chars().take(cap).collect()
 }
 
 fn start_upload_artifact(
@@ -1115,12 +1406,21 @@ fn mark_missing_producer_control(ring: &Ring) {
 }
 
 fn has_required_trace_archives(artifacts: &[ArtifactRef], trace_complete: bool) -> bool {
+    has_required_trace_payload_archives(artifacts, trace_complete)
+        && artifacts.iter().any(|artifact| {
+            artifact.key.ends_with("/trace/helper-trace-artifacts.json")
+                && artifact.sha256.len() == 64
+                && !artifact.artifact_reference.is_empty()
+        })
+}
+
+fn has_required_trace_payload_archives(artifacts: &[ArtifactRef], trace_complete: bool) -> bool {
     let required = [
         "/trace/trace-index.json",
         "/trace/chunks.jsonl",
         "/trace/uploads.jsonl",
         "/trace/collector-s3.jsonl",
-        "/trace/helper-trace-artifacts.json",
+        "/trace/retained-chunks.jsonl",
     ];
     required.iter().all(|suffix| {
         artifacts.iter().any(|artifact| {
@@ -1148,6 +1448,15 @@ mod tests {
         assert_eq!(CONTROL_BYTES, 12 * 1024 * 1024);
         assert_eq!(MAX_CHUNKS, 2048);
         assert_eq!(FLUSH_INTERVAL_MS, 1_000);
+        assert_eq!(total_cap_for_fault(None), TOTAL_BYTES);
+        assert_eq!(
+            total_cap_for_fault(Some(worker_chunk_ipc::TraceFault::TraceCap)),
+            TRACE_CAP_FAULT_TOTAL_BYTES
+        );
+        assert_eq!(
+            total_cap_for_fault(Some(worker_chunk_ipc::TraceFault::CollectorSinkFailure)),
+            TOTAL_BYTES
+        );
         assert_eq!(SPOOL_BYTES, 512 * 1024 * 1024);
         assert_eq!(TOTAL_BYTES, 16 * 1024 * 1024 * 1024);
         assert_eq!(MAX_PRODUCER_WAIT_MS, 100);
@@ -1191,6 +1500,34 @@ mod tests {
     }
 
     #[test]
+    fn collector_sink_fault_returns_real_upload_error_without_dispatch() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        let mut sink = UploadSink {
+            attempt: "fault-attempt".into(),
+            prefix: "campaigns/campaign-1/faults/FAULT-UPLOAD/attempt-1".into(),
+            fault_case: Some(worker_chunk_ipc::TraceFault::CollectorSinkFailure),
+            sender,
+        };
+        let chunk = ChunkRecord {
+            ordinal: 0,
+            filename: "chunk-00000000.gtrace".into(),
+            bytes: 184,
+            sha256: "a".repeat(64),
+            events: 1,
+            first_sequence: 0,
+            last_sequence: 0,
+        };
+        let error = sink
+            .persist(Path::new("/tmp/fault-chunk.gtrace"), &chunk)
+            .unwrap_err();
+        assert_eq!(error.to_string(), "FAULT_INJECTED_COLLECTOR_SINK_FAILURE");
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+    }
+
+    #[test]
     fn unsealed_runtime_completion_closes_ring_as_incomplete() {
         let path = std::env::temp_dir().join(format!(
             "granular-unsealed-close-{}-{}",
@@ -1217,6 +1554,7 @@ mod tests {
             "chunks.jsonl",
             "uploads.jsonl",
             "collector-s3.jsonl",
+            "retained-chunks.jsonl",
             "helper-trace-artifacts.json",
         ];
         let refs = files

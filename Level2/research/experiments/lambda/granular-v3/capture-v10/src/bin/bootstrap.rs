@@ -32,6 +32,7 @@ const MAX_COMPLETION_JSON_BYTES: usize = 256 * 1024;
 const MAX_COMPLETION_MARKER_BYTES: u64 = 1024 * 1024;
 const MAX_REFERENCE_JSON_BYTES: usize = 128 * 1024;
 const MAX_TELEMETRY_STATUS_JSON_BYTES: u64 = 256 * 1024;
+const TRACE_CAP_FAULT_EVENT_COUNT: u64 = 50_000;
 
 // Unit-test binaries use System unless a focused allocator test explicitly
 // initializes a scoped allocator; Lambda production installs the fixed heap.
@@ -630,8 +631,20 @@ impl Worker {
             if fault == "reference_hash_mismatch" {
                 r.expected_identities["reference"] = json!("0".repeat(64));
             }
-            if matches!(fault, "trace_cap" | "collector_sink_failure") {
-                bail!("FAULT_CASE_NOT_READY: remote helper control does not yet support {fault}")
+        }
+        let trace_fault_case = match r.fault_case.as_deref() {
+            Some("trace_cap") => Some(worker_chunk_ipc::TraceFault::TraceCap),
+            Some("collector_sink_failure") => {
+                Some(worker_chunk_ipc::TraceFault::CollectorSinkFailure)
+            }
+            _ => None,
+        };
+        if trace_fault_case.is_some() {
+            if !r.trace_enabled {
+                bail!("FAULT_TRACE_REQUIRES_TRACE_ENABLED")
+            }
+            if r.artifact_prefix.split('/').nth(2) != Some("faults") {
+                bail!("FAULT_TRACE_PREFIX_INVALID")
             }
         }
         let workspace_start = Instant::now();
@@ -640,13 +653,14 @@ impl Worker {
         let target = resources::discover_target_identity(std::process::id())?;
         let recorder_start = Instant::now();
         let remote_trace = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
-            worker_remote_trace::RemoteTrace::begin(
+            worker_remote_trace::RemoteTrace::begin_with_fault(
                 &r.attempt_id,
                 &aws.request_id,
                 &r.artifact_prefix,
                 r.trace_enabled,
                 target.pid,
                 target.start_ticks,
+                trace_fault_case,
             )
         })?;
         let recorder_start_ns = elapsed(recorder_start);
@@ -655,6 +669,27 @@ impl Worker {
         // until the extension confirms the exact runtimeDone worker identity.
         let sampler_start_ns = 0;
         let context = remote_trace.context();
+        match trace_fault_case {
+            Some(worker_chunk_ipc::TraceFault::TraceCap) => {
+                for ordinal in 0..TRACE_CAP_FAULT_EVENT_COUNT {
+                    context.event(
+                        "fault.trace_cap.synthetic",
+                        granular_trace::Outcome::Ok,
+                        ordinal,
+                        0,
+                    );
+                }
+            }
+            Some(worker_chunk_ipc::TraceFault::CollectorSinkFailure) => {
+                context.event(
+                    "fault.collector_sink_failure.synthetic",
+                    granular_trace::Outcome::Ok,
+                    1,
+                    0,
+                );
+            }
+            None => {}
+        }
         let setup_substeps = WorkerSetupSubsteps {
             clock_domain: WorkerClockDomain(&r.attempt_id),
             semantics: "Sequential setup observations already included in handler other_sequential_ns; never add these again",

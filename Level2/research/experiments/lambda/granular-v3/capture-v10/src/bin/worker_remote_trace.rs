@@ -3,16 +3,16 @@
 //! terminal completeness. This module never treats IPC transport success as a
 //! durable trace acknowledgement.
 use crate::worker_chunk_ipc::{
-    self, TraceBegin, TraceControlReply, TraceControlRequest, TracePolicy, TraceSeal, TraceStatus,
-    TRACE_FINALIZATION_CAP,
+    self, TRACE_FINALIZATION_CAP, TraceBegin, TraceControlReply, TraceControlRequest, TraceFault,
+    TracePolicy, TraceSeal, TraceStatus,
 };
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use granular_trace::{RemoteClockOrigin, RemoteProducer, RemoteProducerConfig, TraceContext};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
     fs::{File, OpenOptions},
-    io::{self, Read, Write},
+    io::{self, BufRead, BufReader, Read, Write},
     os::unix::fs::{MetadataExt, OpenOptionsExt},
     path::{Path, PathBuf},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
@@ -34,6 +34,7 @@ pub struct RemoteTrace {
     attempt_id: String,
     aws_request_id: String,
     artifact_prefix: String,
+    fault_case: Option<TraceFault>,
     worker_pid: u32,
     worker_start_ticks: u64,
     enabled: bool,
@@ -115,6 +116,27 @@ impl RemoteTrace {
         worker_pid: u32,
         worker_start_ticks: u64,
     ) -> Result<Self> {
+        Self::begin_with_fault(
+            attempt_id,
+            aws_request_id,
+            artifact_prefix,
+            enabled,
+            worker_pid,
+            worker_start_ticks,
+            None,
+        )
+    }
+
+    pub fn begin_with_fault(
+        attempt_id: &str,
+        aws_request_id: &str,
+        artifact_prefix: &str,
+        enabled: bool,
+        worker_pid: u32,
+        worker_start_ticks: u64,
+        fault_case: Option<TraceFault>,
+    ) -> Result<Self> {
+        worker_chunk_ipc::validate_trace_fault_prefix(artifact_prefix, fault_case)?;
         let work_dir = PathBuf::from(format!("/tmp/harsh-granular-v3-{attempt_id}"));
         let trace_dir = work_dir.join("trace");
         let reply = worker_chunk_ipc::trace_control(&TraceControlRequest::Begin(TraceBegin {
@@ -122,6 +144,7 @@ impl RemoteTrace {
             aws_request_id: aws_request_id.to_owned(),
             artifact_prefix: artifact_prefix.to_owned(),
             enabled,
+            fault_case,
             worker_pid,
             worker_start_ticks,
             policy: TracePolicy::WORKER_V1,
@@ -199,6 +222,7 @@ impl RemoteTrace {
             attempt_id: attempt_id.to_owned(),
             aws_request_id: aws_request_id.to_owned(),
             artifact_prefix: artifact_prefix.to_owned(),
+            fault_case,
             worker_pid,
             worker_start_ticks,
             enabled,
@@ -226,7 +250,7 @@ impl RemoteTrace {
                     "seal_failed",
                     error.to_string(),
                     elapsed(started),
-                )
+                );
             }
         };
         drop(self.context.take());
@@ -238,7 +262,7 @@ impl RemoteTrace {
                     "seal_failed",
                     error.to_string(),
                     elapsed(started),
-                )
+                );
             }
         };
         if let Err(error) = serde_json::to_writer(&mut writer, &finalization) {
@@ -255,7 +279,7 @@ impl RemoteTrace {
                     "seal_failed",
                     error.to_string(),
                     elapsed(started),
-                )
+                );
             }
         };
         if let Err(error) = self.trace_dir_handle.sync_all() {
@@ -310,7 +334,7 @@ impl RemoteTrace {
                         format!("unexpected helper state {}", reply.state),
                         elapsed(started),
                         &reply,
-                    )
+                    );
                 }
                 Err(error) => latest = Some(format!("last status error: {error}")),
             }
@@ -352,13 +376,14 @@ impl RemoteTrace {
                             error.to_string(),
                             seal_ns,
                             &reply,
-                        )
+                        );
                     }
                 };
                 if manifest["schema_version"].as_u64() != Some(1)
                     || manifest["attempt_id"].as_str() != Some(&self.attempt_id)
                     || manifest["aws_request_id"].as_str() != Some(&self.aws_request_id)
                     || manifest["artifact_prefix"].as_str() != Some(&self.artifact_prefix)
+                    || manifest["fault_case"].as_str() != self.fault_case.map(TraceFault::as_str)
                 {
                     return RemoteTraceResult::incomplete_with_reply(
                         "helper_manifest_identity_mismatch",
@@ -372,13 +397,17 @@ impl RemoteTrace {
                     .as_object_mut()
                     .and_then(|object| object.remove("artifacts"))
                     .unwrap_or(Value::Null);
-                let upload_status =
-                    validate_manifest_artifacts(&artifact_refs, &self.artifact_prefix, &index);
                 let manifest_complete = manifest["trace_complete"].as_bool() == Some(true);
+                let upload_status = validate_manifest_artifacts(
+                    &artifact_refs,
+                    &self.artifact_prefix,
+                    &index,
+                    &self.anchored_trace_dir(),
+                    manifest_complete,
+                );
                 let collector_complete = collector_s3_status["complete"].as_bool() == Some(true);
                 let archive_complete = upload_status["complete"].as_bool() == Some(true)
-                    && collector_complete
-                    && manifest_complete;
+                    && manifest["archive_complete"].as_bool() == Some(true);
                 let trace_complete = reply.state == "complete"
                     && reply.complete
                     && helper_summary_complete
@@ -473,7 +502,13 @@ impl RemoteTraceResult {
     }
 }
 
-fn validate_manifest_artifacts(artifacts: &Value, prefix: &str, index: &Value) -> Value {
+fn validate_manifest_artifacts(
+    artifacts: &Value,
+    prefix: &str,
+    index: &Value,
+    trace_dir: &Path,
+    trace_complete: bool,
+) -> Value {
     let Some(entries) = artifacts.as_array() else {
         return json!({"availability":"MEASURED","complete":false,"reason":"ARTIFACT_LIST_MISSING"});
     };
@@ -500,13 +535,16 @@ fn validate_manifest_artifacts(artifacts: &Value, prefix: &str, index: &Value) -
             valid = false;
         }
     }
-    let required = vec![
+    let mut required = vec![
         format!("{prefix}/trace/trace-index.json"),
-        format!("{prefix}/trace/finalization.json"),
         format!("{prefix}/trace/chunks.jsonl"),
         format!("{prefix}/trace/uploads.jsonl"),
         format!("{prefix}/trace/collector-s3.jsonl"),
+        format!("{prefix}/trace/retained-chunks.jsonl"),
     ];
+    if trace_complete {
+        required.push(format!("{prefix}/trace/finalization.json"));
+    }
     // Chunk acknowledgements live in the hashed index; the flat manifest
     // contains control artifacts only so its size does not grow with chunks.
     let acknowledgements = index["sink_acknowledgements"].as_array();
@@ -530,15 +568,35 @@ fn validate_manifest_artifacts(artifacts: &Value, prefix: &str, index: &Value) -
     } else {
         valid = false;
     }
-    if acknowledged.len() != chunks.len() || uploads.map_or(true, |rows| rows.len() != chunks.len())
+    if uploads.map_or(true, |rows| rows.len() != chunks.len()) {
+        valid = false;
+    }
+    let retained_ref = entries.iter().find(|entry| {
+        entry["key"].as_str() == Some(format!("{prefix}/trace/retained-chunks.jsonl").as_str())
+    });
+    let retained = retained_ref
+        .map(|reference| validate_retained_journal(trace_dir, reference, prefix, index));
+    if retained
+        .as_ref()
+        .is_none_or(|result| result["complete"].as_bool() != Some(true))
     {
         valid = false;
+    }
+    let mut upload_counts = std::collections::BTreeMap::<u64, usize>::new();
+    if let Some(rows) = uploads {
+        for row in rows {
+            if let Some(ordinal) = row["ordinal"].as_u64() {
+                *upload_counts.entry(ordinal).or_default() += 1;
+            } else {
+                valid = false;
+            }
+        }
     }
     for chunk in chunks {
         match chunk["filename"].as_str() {
             Some(filename) if !filename.is_empty() && !filename.contains('/') => {
                 let key = format!("{prefix}/trace/{filename}");
-                let matches = acknowledged.get(&key).is_some_and(|reference| {
+                let normal_matches = acknowledged.get(&key).is_some_and(|reference| {
                     reference["sha256"].as_str().is_some()
                         && reference["sha256"] == chunk["sha256"]
                         && reference["bytes"].as_u64().is_some()
@@ -550,14 +608,22 @@ fn validate_manifest_artifacts(artifacts: &Value, prefix: &str, index: &Value) -
                 let matching_uploads = uploads.map_or(0, |rows| {
                     rows.iter()
                         .filter(|row| {
-                            row["ordinal"].as_u64().is_some()
-                                && row["ordinal"] == chunk["ordinal"]
+                            row["ordinal"] == chunk["ordinal"]
                                 && row["outcome"] == "ACKNOWLEDGED_AND_DELETED"
                                 && row["error"].is_null()
                         })
                         .count()
                 });
-                if !matches || matching_uploads != 1 {
+                let retained_match = retained.as_ref().is_some_and(|status| {
+                    status["accounted_ordinals"]
+                        .as_array()
+                        .is_some_and(|ordinals| {
+                            ordinals.iter().any(|value| value == &chunk["ordinal"])
+                        })
+                });
+                if upload_counts.get(&chunk["ordinal"].as_u64().unwrap_or(u64::MAX)) != Some(&1)
+                    || ((!normal_matches || matching_uploads != 1) && !retained_match)
+                {
                     valid = false;
                 }
             }
@@ -572,11 +638,228 @@ fn validate_manifest_artifacts(artifacts: &Value, prefix: &str, index: &Value) -
         "availability":"MEASURED",
         "complete":valid && missing.is_empty(),
         "artifact_count":entries.len(),
-        "expected_artifact_count":5,
+        "expected_artifact_count":if trace_complete {6} else {5},
         "indexed_chunk_count":chunks.len(),
         "acknowledged_chunk_count":acknowledged.len(),
+        "retained_chunk_status":retained.unwrap_or(Value::Null),
         "missing_keys":missing,
     })
+}
+
+fn validate_retained_journal(
+    trace_dir: &Path,
+    artifact: &Value,
+    prefix: &str,
+    index: &Value,
+) -> Value {
+    const JOURNAL_CAP: u64 = 16 * 1024 * 1024;
+    const LINE_CAP: usize = 16 * 1024;
+    let path = trace_dir.join("retained-chunks.jsonl");
+    let result = (|| -> Result<Vec<u64>> {
+        let before = std::fs::symlink_metadata(&path)?;
+        if !before.file_type().is_file()
+            || before.len() > JOURNAL_CAP
+            || artifact["bytes"].as_u64() != Some(before.len())
+        {
+            bail!("RETAINED_JOURNAL_SIZE_OR_TYPE_INVALID")
+        }
+        let file = OpenOptions::new()
+            .read(true)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+            .open(&path)?;
+        let opened = file.metadata()?;
+        if !opened.file_type().is_file()
+            || opened.dev() != before.dev()
+            || opened.ino() != before.ino()
+            || opened.len() != before.len()
+        {
+            bail!("RETAINED_JOURNAL_CHANGED_DURING_OPEN")
+        }
+        let mut reader = BufReader::new(file);
+        let mut hasher = Sha256::new();
+        let mut total = 0u64;
+        let mut expected = std::collections::BTreeMap::<u64, &Value>::new();
+        for chunk in index["chunks"]
+            .as_array()
+            .context("INDEX_CHUNK_LIST_MISSING")?
+        {
+            let ordinal = chunk["ordinal"]
+                .as_u64()
+                .context("INDEX_CHUNK_ORDINAL_INVALID")?;
+            if expected.insert(ordinal, chunk).is_some() {
+                bail!("INDEX_CHUNK_ORDINAL_DUPLICATE")
+            }
+        }
+        let mut seen = std::collections::BTreeSet::new();
+        let mut accounted = Vec::with_capacity(expected.len());
+        let mut line = Vec::with_capacity(LINE_CAP);
+        loop {
+            line.clear();
+            let mut had_bytes = false;
+            loop {
+                let buffer = reader.fill_buf()?;
+                if buffer.is_empty() {
+                    break;
+                }
+                let newline = buffer.iter().position(|byte| *byte == b'\n');
+                let take = newline.map_or(buffer.len(), |position| position + 1);
+                if line.len().saturating_add(take) > LINE_CAP {
+                    bail!("RETAINED_JOURNAL_LINE_TOO_LARGE")
+                }
+                line.extend_from_slice(&buffer[..take]);
+                hasher.update(&buffer[..take]);
+                total = total.saturating_add(take as u64);
+                if total > JOURNAL_CAP {
+                    bail!("RETAINED_JOURNAL_TOO_LARGE")
+                }
+                had_bytes = true;
+                reader.consume(take);
+                if newline.is_some() {
+                    break;
+                }
+            }
+            if !had_bytes {
+                break;
+            }
+            if line.last() != Some(&b'\n') {
+                bail!("RETAINED_JOURNAL_FINAL_LINE_UNTERMINATED")
+            }
+            line.pop();
+            let row: Value =
+                serde_json::from_slice(&line).context("RETAINED_JOURNAL_ROW_INVALID")?;
+            let ordinal = row["ordinal"]
+                .as_u64()
+                .context("RETAINED_ROW_ORDINAL_INVALID")?;
+            let Some(chunk) = expected.get(&ordinal) else {
+                bail!("RETAINED_ROW_ORDINAL_UNKNOWN")
+            };
+            if !seen.insert(ordinal)
+                || row["original_filename"] != chunk["filename"]
+                || row["expected_bytes"] != chunk["bytes"]
+                || row["expected_sha256"] != chunk["sha256"]
+                || row["matches_index"].as_bool() != Some(true)
+            {
+                bail!("RETAINED_ROW_INDEX_MISMATCH")
+            }
+            match row["outcome"].as_str() {
+                Some("RETAINED_UPLOAD") => {
+                    let expected_key_prefix =
+                        format!("{prefix}/trace/retained-chunks/{ordinal:08}-");
+                    let key = row["key"].as_str().context("RETAINED_ROW_KEY_MISSING")?;
+                    let sha = row["sha256"].as_str().context("RETAINED_ROW_SHA_MISSING")?;
+                    let bytes = row["bytes"]
+                        .as_u64()
+                        .context("RETAINED_ROW_BYTES_MISSING")?;
+                    let bucket = row["bucket"]
+                        .as_str()
+                        .filter(|value| !value.is_empty())
+                        .context("RETAINED_ROW_BUCKET_MISSING")?;
+                    let reference = row["artifact_reference"]
+                        .as_str()
+                        .context("RETAINED_ROW_REFERENCE_MISSING")?;
+                    if !key.starts_with(&expected_key_prefix)
+                        || !key.ends_with(&format!("-{sha}.gtrace"))
+                        || bytes == 0
+                        || bytes > crate::worker_chunk_ipc::CHUNK_CAP
+                        || !valid_sha256(sha)
+                    {
+                        bail!("RETAINED_UPLOAD_IDENTITY_INVALID")
+                    }
+                    let parsed: Value = serde_json::from_str(reference)
+                        .context("RETAINED_UPLOAD_REFERENCE_INVALID")?;
+                    if parsed["key"].as_str() != Some(key)
+                        || parsed["bucket"].as_str() != Some(bucket)
+                        || parsed["bytes"].as_u64() != Some(bytes)
+                        || parsed["sha256"].as_str() != Some(sha)
+                    {
+                        bail!("RETAINED_UPLOAD_REFERENCE_MISMATCH")
+                    }
+                    accounted.push(ordinal);
+                }
+                Some("ORIGINAL_ACKNOWLEDGED") => {
+                    let key = row["key"].as_str().context("ORIGINAL_ACK_KEY_MISSING")?;
+                    let bucket = row["bucket"]
+                        .as_str()
+                        .filter(|value| !value.is_empty())
+                        .context("ORIGINAL_ACK_BUCKET_MISSING")?;
+                    let bytes = row["bytes"]
+                        .as_u64()
+                        .context("ORIGINAL_ACK_BYTES_MISSING")?;
+                    let sha = row["sha256"].as_str().context("ORIGINAL_ACK_SHA_MISSING")?;
+                    let reference = row["artifact_reference"]
+                        .as_str()
+                        .context("ORIGINAL_ACK_REFERENCE_MISSING")?;
+                    let acked = index["sink_acknowledgements"]
+                        .as_array()
+                        .is_some_and(|rows| {
+                            rows.iter()
+                                .filter_map(Value::as_str)
+                                .filter_map(|encoded| serde_json::from_str::<Value>(encoded).ok())
+                                .any(|ack| {
+                                    ack["key"].as_str() == Some(key)
+                                        && ack["bucket"].as_str() == Some(bucket)
+                                        && ack["bytes"].as_u64() == Some(bytes)
+                                        && ack["sha256"].as_str() == Some(sha)
+                                        && serde_json::to_string(&ack).ok().as_deref()
+                                            == Some(reference)
+                                })
+                        });
+                    let deleted = index["sink_uploads"].as_array().is_some_and(|rows| {
+                        rows.iter()
+                            .filter(|upload| upload["ordinal"] == ordinal)
+                            .count()
+                            == 1
+                            && rows.iter().any(|upload| {
+                                upload["ordinal"] == ordinal
+                                    && upload["outcome"] == "ACKNOWLEDGED_AND_DELETED"
+                                    && upload["error"].is_null()
+                            })
+                    });
+                    if key
+                        != format!(
+                            "{prefix}/trace/{}",
+                            row["original_filename"].as_str().unwrap_or_default()
+                        )
+                        || bytes != row["expected_bytes"].as_u64().unwrap_or(u64::MAX)
+                        || sha != row["expected_sha256"].as_str().unwrap_or_default()
+                        || !acked
+                        || !deleted
+                    {
+                        bail!("ORIGINAL_ACKNOWLEDGEMENT_NOT_VERIFIED")
+                    }
+                    accounted.push(ordinal);
+                }
+                _ => bail!("RETAINED_ROW_NOT_DURABLE"),
+            }
+        }
+        if seen.len() != expected.len() {
+            bail!("RETAINED_JOURNAL_COVERAGE_MISMATCH")
+        }
+        let hash = format!("{:x}", hasher.finalize());
+        if total != before.len()
+            || artifact["sha256"].as_str() != Some(hash.as_str())
+            || artifact["key"].as_str()
+                != Some(format!("{prefix}/trace/retained-chunks.jsonl").as_str())
+        {
+            bail!("RETAINED_JOURNAL_HASH_MISMATCH")
+        }
+        Ok(accounted)
+    })();
+    match result {
+        Ok(ordinals) => {
+            json!({"availability":"MEASURED","complete":true,"accounted_ordinals":ordinals})
+        }
+        Err(error) => {
+            json!({"availability":"MEASURED","complete":false,"reason":error.to_string()})
+        }
+    }
+}
+
+fn valid_sha256(value: &str) -> bool {
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
 }
 
 fn validate_workspace(work_dir: &Path, trace_dir: &Path) -> Result<()> {
@@ -626,21 +909,26 @@ mod tests {
     #[test]
     fn manifest_uses_indexed_chunk_acknowledgements_without_duplicating_chunks() {
         let prefix = "campaigns/campaign-1/attempt-1";
-        let controls = json!([
-            "trace-index.json",
-            "finalization.json",
-            "chunks.jsonl",
-            "uploads.jsonl",
-            "collector-s3.jsonl"
-        ]);
-        let artifacts = Value::Array(controls.as_array().unwrap().iter().map(|name| json!({
-            "key":format!("{prefix}/trace/{}",name.as_str().unwrap()),"bytes":1,"sha256":"a".repeat(64),"artifact_reference":"durable-ack"
-        })).collect());
-        let ack = json!({"key":format!("{prefix}/trace/chunk-00000000.gtrace"),"bucket":"bucket","bytes":184,"sha256":"b".repeat(64)});
-        let index = json!({"chunks":[{"filename":"chunk-00000000.gtrace","ordinal":0,"bytes":184,"sha256":"b".repeat(64)}],
-            "sink_acknowledgements":[ack.to_string()],"sink_uploads":[{"ordinal":0,"outcome":"ACKNOWLEDGED_AND_DELETED","error":null}]});
+        let dir = std::env::temp_dir().join(format!("retained-index-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir(&dir).unwrap();
+        let filename = "chunk-00000000.gtrace";
+        let chunk_sha = "b".repeat(64);
+        let ack = json!({"key":format!("{prefix}/trace/{filename}"),"bucket":"bucket","bytes":184,"sha256":chunk_sha});
+        let index = json!({"chunks":[{"filename":filename,"ordinal":0,"bytes":184,"sha256":chunk_sha}],
+            "sink_acknowledgements":[serde_json::to_string(&ack).unwrap()],"sink_uploads":[{"ordinal":0,"outcome":"ACKNOWLEDGED_AND_DELETED","error":null}]});
+        let row = json!({"ordinal":0,"original_filename":filename,"expected_bytes":184,"expected_sha256":chunk_sha,
+            "outcome":"ORIGINAL_ACKNOWLEDGED","key":ack["key"],"bucket":"bucket","bytes":184,"sha256":chunk_sha,
+            "artifact_reference":serde_json::to_string(&ack).unwrap(),"matches_index":true});
+        let retained_bytes = format!("{}\n", row).into_bytes();
+        std::fs::write(dir.join("retained-chunks.jsonl"), &retained_bytes).unwrap();
+        let retained_sha = format!("{:x}", Sha256::digest(&retained_bytes));
+        let mut refs: Vec<Value> = ["trace-index.json","chunks.jsonl","uploads.jsonl","collector-s3.jsonl","finalization.json"]
+            .iter().map(|name| json!({"key":format!("{prefix}/trace/{name}"),"bytes":1,"sha256":"a".repeat(64),"artifact_reference":"durable-ack"})).collect();
+        refs.push(json!({"key":format!("{prefix}/trace/retained-chunks.jsonl"),"bytes":retained_bytes.len(),"sha256":retained_sha,"artifact_reference":"durable-ack"}));
+        let artifacts = Value::Array(refs);
         assert_eq!(
-            validate_manifest_artifacts(&artifacts, prefix, &index)["complete"],
+            validate_manifest_artifacts(&artifacts, prefix, &index, &dir, true)["complete"],
             true
         );
         for field in ["bytes", "sha256", "key"] {
@@ -653,7 +941,7 @@ mod tests {
             };
             invalid["sink_acknowledgements"][0] = json!(wrong.to_string());
             assert_eq!(
-                validate_manifest_artifacts(&artifacts, prefix, &invalid)["complete"],
+                validate_manifest_artifacts(&artifacts, prefix, &invalid, &dir, true)["complete"],
                 false,
                 "{field}"
             );
@@ -664,14 +952,47 @@ mod tests {
             .unwrap()
             .push(json!(ack.to_string()));
         assert_eq!(
-            validate_manifest_artifacts(&artifacts, prefix, &duplicate)["complete"],
+            validate_manifest_artifacts(&artifacts, prefix, &duplicate, &dir, true)["complete"],
             false
         );
         let mut missing = index.clone();
         missing["sink_uploads"] = json!([]);
         assert_eq!(
-            validate_manifest_artifacts(&artifacts, prefix, &missing)["complete"],
+            validate_manifest_artifacts(&artifacts, prefix, &missing, &dir, true)["complete"],
             false
         );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn failed_sink_can_have_complete_raw_archive_without_trace_completion() {
+        let prefix = "campaigns/campaign-1/attempt-2";
+        let dir =
+            std::env::temp_dir().join(format!("retained-fallback-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir(&dir).unwrap();
+        let filename = "chunk-00000000.gtrace";
+        let chunk_sha = "b".repeat(64);
+        let key = format!("{prefix}/trace/retained-chunks/00000000-{chunk_sha}.gtrace");
+        let reference = json!({"key":key,"bucket":"bucket","bytes":184,"sha256":chunk_sha});
+        let row = json!({"ordinal":0,"original_filename":filename,"expected_bytes":184,"expected_sha256":chunk_sha,
+            "outcome":"RETAINED_UPLOAD","key":key,"bucket":"bucket","bytes":184,"sha256":chunk_sha,
+            "artifact_reference":serde_json::to_string(&reference).unwrap(),"matches_index":true});
+        let retained_bytes = format!("{}\n", row).into_bytes();
+        std::fs::write(dir.join("retained-chunks.jsonl"), &retained_bytes).unwrap();
+        let retained_sha = format!("{:x}", Sha256::digest(&retained_bytes));
+        let artifacts = json!([
+            {"key":format!("{prefix}/trace/trace-index.json"),"bytes":1,"sha256":"a".repeat(64),"artifact_reference":"durable"},
+            {"key":format!("{prefix}/trace/chunks.jsonl"),"bytes":1,"sha256":"a".repeat(64),"artifact_reference":"durable"},
+            {"key":format!("{prefix}/trace/uploads.jsonl"),"bytes":1,"sha256":"a".repeat(64),"artifact_reference":"durable"},
+            {"key":format!("{prefix}/trace/collector-s3.jsonl"),"bytes":1,"sha256":"a".repeat(64),"artifact_reference":"durable"},
+            {"key":format!("{prefix}/trace/retained-chunks.jsonl"),"bytes":retained_bytes.len(),"sha256":retained_sha,"artifact_reference":"durable"}
+        ]);
+        let index = json!({"chunks":[{"filename":filename,"ordinal":0,"bytes":184,"sha256":chunk_sha}],
+            "sink_acknowledgements":[],"sink_uploads":[{"ordinal":0,"outcome":"SINK_FAILED","error":"injected"}]});
+        let status = validate_manifest_artifacts(&artifacts, prefix, &index, &dir, false);
+        assert_eq!(status["complete"], true);
+        assert_eq!(status["retained_chunk_status"]["complete"], true);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

@@ -14,9 +14,9 @@ use std::{
     },
     path::PathBuf,
     sync::{
+        Arc,
         atomic::{AtomicBool, Ordering},
         mpsc::{self, SyncSender},
-        Arc,
     },
     thread,
     time::Duration,
@@ -75,12 +75,46 @@ impl TracePolicy {
     };
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TraceFault {
+    TraceCap,
+    CollectorSinkFailure,
+}
+
+impl TraceFault {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::TraceCap => "trace_cap",
+            Self::CollectorSinkFailure => "collector_sink_failure",
+        }
+    }
+}
+
+pub fn validate_trace_fault_prefix(prefix: &str, fault: Option<TraceFault>) -> io::Result<()> {
+    if fault.is_some() {
+        let mut parts = prefix.split('/');
+        if parts.next() != Some("campaigns")
+            || parts.next().is_none()
+            || parts.next() != Some("faults")
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "IPC_TRACE_FAULT_PREFIX_INVALID",
+            ));
+        }
+    }
+    Ok(())
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TraceBegin {
     pub attempt_id: String,
     pub aws_request_id: String,
     pub artifact_prefix: String,
     pub enabled: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fault_case: Option<TraceFault>,
     pub worker_pid: u32,
     pub worker_start_ticks: u64,
     pub policy: TracePolicy,
@@ -241,7 +275,7 @@ fn read_exact_until_stopped(
                 return Err(io::Error::new(
                     io::ErrorKind::UnexpectedEof,
                     "IPC_FRAME_EOF",
-                ))
+                ));
             }
             Ok(read) => target = &mut target[read..],
             Err(error)
@@ -408,7 +442,7 @@ pub fn trace_control_with_timeout(
                     return Err(io::Error::new(
                         io::ErrorKind::WriteZero,
                         "IPC_CONTROL_WRITE_ZERO",
-                    ))
+                    ));
                 }
                 Ok(count) => remaining = &remaining[count..],
                 Err(error)
@@ -419,13 +453,13 @@ pub fn trace_control_with_timeout(
                             | io::ErrorKind::TimedOut
                     ) =>
                 {
-                    continue
+                    continue;
                 }
                 Err(error) => {
                     return Err(io::Error::new(
                         error.kind(),
                         format!("IPC_CONTROL_WRITE: {error}"),
-                    ))
+                    ));
                 }
             }
         }
@@ -582,7 +616,7 @@ impl WorkerChunkServer {
                 return Err(io::Error::new(
                     io::ErrorKind::AlreadyExists,
                     "IPC_SOCKET_PATH_NOT_SOCKET",
-                ))
+                ));
             }
             Err(error) if error.kind() == io::ErrorKind::NotFound => {}
             Err(error) => return Err(error),
@@ -928,6 +962,7 @@ pub fn validate_trace_request(request: &TraceControlRequest, campaign: &str) -> 
             {
                 return Err(invalid("IPC_TRACE_ARTIFACT_PREFIX_INVALID"));
             }
+            validate_trace_fault_prefix(&value.artifact_prefix, value.fault_case)?;
             (
                 &value.attempt_id,
                 value.worker_pid,
@@ -1009,10 +1044,12 @@ mod tests {
             worker_pid: 1,
             worker_start_ticks: 1,
         });
-        assert!(encode_frame(&request)
-            .unwrap_err()
-            .to_string()
-            .contains("IPC_FRAME_TOO_LARGE"));
+        assert!(
+            encode_frame(&request)
+                .unwrap_err()
+                .to_string()
+                .contains("IPC_FRAME_TOO_LARGE")
+        );
         assert_eq!(
             trace_control_with_timeout(&request, Duration::from_millis(10))
                 .unwrap_err()
@@ -1277,6 +1314,7 @@ mod tests {
             aws_request_id: "request-1".into(),
             artifact_prefix: "campaigns/campaign-1/attempt-1".into(),
             enabled: true,
+            fault_case: None,
             worker_pid: 42,
             worker_start_ticks: 1234,
             policy: TracePolicy::WORKER_V1,
@@ -1295,6 +1333,7 @@ mod tests {
             aws_request_id: "request-1".into(),
             artifact_prefix: "campaigns/campaign-1/attempt-1".into(),
             enabled: true,
+            fault_case: None,
             worker_pid: 42,
             worker_start_ticks: 1234,
             policy: TracePolicy::WORKER_V1,
@@ -1303,6 +1342,32 @@ mod tests {
             validate_trace_request(&TraceControlRequest::Begin(begin.clone()), "campaign-1")
                 .is_ok()
         );
+        let encoded = serde_json::to_value(TraceControlRequest::Begin(begin.clone())).unwrap();
+        assert!(encoded.get("fault_case").is_none());
+        let mut legacy = encoded;
+        legacy.as_object_mut().unwrap().remove("fault_case");
+        let legacy: TraceControlRequest = serde_json::from_value(legacy).unwrap();
+        assert!(matches!(
+            legacy,
+            TraceControlRequest::Begin(TraceBegin {
+                fault_case: None,
+                ..
+            })
+        ));
+        begin.artifact_prefix = "campaigns/campaign-1/faults/FAULT-TRACE/attempt-1".into();
+        begin.fault_case = Some(TraceFault::TraceCap);
+        assert!(
+            validate_trace_request(&TraceControlRequest::Begin(begin.clone()), "campaign-1")
+                .is_ok()
+        );
+        begin.artifact_prefix = "campaigns/campaign-1/attempt-1".into();
+        assert_eq!(
+            validate_trace_request(&TraceControlRequest::Begin(begin.clone()), "campaign-1")
+                .unwrap_err()
+                .to_string(),
+            "IPC_TRACE_FAULT_PREFIX_INVALID"
+        );
+        begin.fault_case = None;
         begin.enabled = false;
         assert!(
             validate_trace_request(&TraceControlRequest::Begin(begin.clone()), "campaign-1")
