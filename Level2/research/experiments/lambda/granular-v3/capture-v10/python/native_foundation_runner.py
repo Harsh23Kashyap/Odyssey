@@ -31,14 +31,14 @@ def identity(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", choices=("heap", "ring"), required=True)
+    parser.add_argument("--kind", choices=("heap", "ring", "target"), required=True)
     parser.add_argument("--binary", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     crate_name = "telemetry-fixed-heap" if args.kind == "heap" else "telemetry-shared-ring"
-    crate = ROOT / "crates" / crate_name
+    crate = ROOT if args.kind == "target" else ROOT / "crates" / crate_name
     source = output / "source-snapshot"
     source.mkdir()
     inputs = output / "input"
@@ -46,7 +46,10 @@ def main():
     result = output / "result"
     result.mkdir()
     source_index = {}
-    for path in sorted(crate.rglob("*")):
+    source_paths = ([crate / name for name in ("Cargo.toml", "Cargo.lock", "src/resources.rs",
+                    "src/resources/target_process.rs", "src/bin/target_process_probe.rs")]
+                    if args.kind == "target" else sorted(crate.rglob("*")))
+    for path in source_paths:
         relative = path.relative_to(crate)
         if not path.is_file() or "target" in relative.parts:
             continue
@@ -56,7 +59,7 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
         source_index[str(relative)] = identity(target)
-    binary = inputs / ("heap_qualify" if args.kind == "heap" else "ring_qualify")
+    binary = inputs / {"heap": "heap_qualify", "ring": "ring_qualify", "target": "target-process-probe"}[args.kind]
     shutil.copyfile(args.binary.resolve(strict=True), binary)
     binary.chmod(0o755)
     shutil.copyfile(Path(__file__), inputs / "native_foundation_runner.py")
@@ -64,10 +67,14 @@ def main():
         shutil.copyfile(ROOT / "python/shared_ring_fixture.py", inputs / "shared_ring_fixture.py")
         inner = ["python3", "/input/shared_ring_fixture.py", "--binary", "/input/ring_qualify",
                  "--source-root", "/sources", "--output", "/output/fixture"]
+    elif args.kind == "target":
+        shutil.copyfile(ROOT / "python/target_process_fixture.py", inputs / "target_process_fixture.py")
+        inner = ["python3", "/input/target_process_fixture.py", "--binary", "/input/target-process-probe",
+                 "--output", "/output/fixture"]
     else:
         inner = ["/input/heap_qualify", "--run"]
     container = "edinburgh-telemetry-foundation-" + uuid.uuid4().hex
-    command = ["docker", "run", "--name", container, "--rm", "--pull=never", "--network=none", "--read-only",
+    command = ["docker", "run", "--name", container, "--rm", "--pull=never", "--platform=linux/arm64", "--network=none", "--read-only",
                "--memory=128m", "--memory-swap=128m", "--cpus=1", "--pids-limit=64",
                "--cap-drop=ALL", "--security-opt=no-new-privileges",
                "--user", f"{os.getuid()}:{os.getgid()}",
@@ -82,9 +89,17 @@ def main():
                "scope": "Isolated foundation; no worker integration or total-memory admission"}
     if args.kind == "ring":
         receipt["fixture"] = identity(inputs / "shared_ring_fixture.py")
+    elif args.kind == "target":
+        receipt["fixture"] = identity(inputs / "target_process_fixture.py")
     receipt_path = output / "runtime-receipt.json"
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
     try:
+        with binary.open("rb") as stream:
+            header = stream.read(64)
+        machine = int.from_bytes(header[18:20], "little") if len(header) >= 20 else None
+        receipt["elf_machine"] = machine
+        if len(header) < 64 or header[:6] != b"\x7fELF\x02\x01" or machine != 183:
+            raise RuntimeError("Native qualification requires a 64-bit little-endian AArch64 ELF binary")
         info = subprocess.run(["docker", "info", "--format", "{{.OSType}}/{{.Architecture}} {{.ServerVersion}}"],
                               capture_output=True, text=True, timeout=20, check=True)
         receipt["docker_engine"] = info.stdout.strip()

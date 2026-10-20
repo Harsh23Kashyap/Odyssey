@@ -15,8 +15,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import selectors
-import shutil
 import subprocess
 import sys
 import time
@@ -179,7 +179,6 @@ def run_cases(fx: Fixture) -> None:
     create = fx.command(["create", str(path), str(64)], label="cross-process-create")
     require(create, "ring create failed")
     processes = []
-    starts = []
     for writer in range(WRITERS):
         argv = ["write-tagged", str(path), str(writer), str(RECORDS_PER_WRITER)]
         start_at, start = utc_now(), time.monotonic()
@@ -299,6 +298,64 @@ def run_cases(fx: Fixture) -> None:
     truncated_ok = truncated["passed"] and bool(truncated["stderr"] or truncated["stdout"])
     fx.case("truncated_mapping_is_rejected", truncated_ok,
             {"exit_code": truncated["exit_code"], "stderr": truncated["stderr"]})
+
+    # Invalid budget is rejected before producer state changes.
+    path = fx.ring("publish_invalid_budget")
+    require(fx.command(["create", str(path), "4"], label="publish-invalid-create"),
+            "invalid-budget ring create failed")
+    invalid = fx.command(["publish", str(path), "1", "101"], expect_code=(2,),
+                         label="publish-invalid-budget")
+    invalid_text = invalid["stderr"] + invalid["stdout"]
+    require(fx.command(["close", str(path)], label="publish-invalid-close"),
+            "invalid-budget ring close failed")
+    invalid_drain = fx.command(["read", str(path)], label="publish-invalid-readback")
+    invalid_ok = invalid["passed"] and "publish failed: invalid_wait; max_wait_ms=100" in invalid_text \
+        and invalid_drain["passed"] and "reserved: 0" in invalid_drain["stdout"] \
+        and "committed: 0" in invalid_drain["stdout"] \
+        and "overflow: false" in invalid_drain["stdout"] \
+        and "incomplete: false" in invalid_drain["stdout"]
+    fx.case("publish_budget_over_100ms_rejected_without_mutation", invalid_ok,
+            {"diagnostic": invalid_text, "readback": invalid_drain["stdout"]})
+
+    # A full ring expires at the requested wait, reports actual elapsed time,
+    # marks overflow sticky, and leaves the committed prefix consumable.
+    path = fx.ring("publish_full_deadline")
+    require(fx.command(["create", str(path), "2"], label="publish-full-create"),
+            "full-deadline ring create failed")
+    require(fx.command(["write", str(path), "2"], label="publish-full-fill"),
+            "full-deadline ring fill failed")
+    expired = fx.command(["publish", str(path), "1", "20"], expect_code=(2,), timeout=1.0,
+                         label="publish-full-expiry")
+    elapsed_match = re.search(r"full retries=(\d+) elapsed_ns=(\d+)", expired["stderr"])
+    require(fx.command(["close", str(path)], label="publish-full-close"),
+            "full-deadline ring close failed")
+    prefix = fx.command(["read", str(path)], label="publish-full-drain")
+    expiry_ok = expired["passed"] and expired["elapsed_seconds"] < 1.0 \
+        and elapsed_match is not None and int(elapsed_match.group(1)) > 0 \
+        and int(elapsed_match.group(2)) >= 20_000_000 \
+        and prefix["passed"] and "records=2" in prefix["stdout"] \
+        and "overflow: true" in prefix["stdout"] and "incomplete: true" in prefix["stdout"]
+    fx.case("publish_full_wait_reports_elapsed_marks_overflow_and_preserves_prefix", expiry_ok,
+            {"elapsed_seconds": expired["elapsed_seconds"], "failure_diagnostic": expired["stderr"],
+             "reported_retries": int(elapsed_match.group(1)) if elapsed_match else None,
+             "reported_elapsed_ns": int(elapsed_match.group(2)) if elapsed_match else None,
+             "drain": prefix["stdout"],
+             "timing_is_observed_and_cooperative_not_a_hard_os_deadline": True})
+
+    # Zero wait still allows immediate admissions into currently available slots.
+    path = fx.ring("publish_zero_wait_available")
+    require(fx.command(["create", str(path), "4"], label="publish-zero-create"),
+            "zero-wait ring create failed")
+    immediate = fx.command(["publish", str(path), "4", "0"], label="publish-zero-fill")
+    require(fx.command(["close", str(path)], label="publish-zero-close"),
+            "zero-wait ring close failed")
+    immediate_drain = fx.command(["read", str(path)], label="publish-zero-drain")
+    immediate_ok = immediate["passed"] and "publish complete count=4" in immediate["stdout"] \
+        and "committed: 4" in immediate["stdout"] and "overflow: false" in immediate["stdout"] \
+        and "incomplete: false" in immediate["stdout"] and immediate_drain["passed"] \
+        and "records=4" in immediate_drain["stdout"]
+    fx.case("publish_zero_wait_fills_available_slots", immediate_ok,
+            {"publish": immediate["stdout"], "drain": immediate_drain["stdout"]})
 
 
 def main() -> int:
