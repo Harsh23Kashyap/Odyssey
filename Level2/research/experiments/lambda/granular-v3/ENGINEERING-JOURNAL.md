@@ -124980,3 +124980,24 @@ The same forecast carries large archive-size scenarios because full per-run trac
 A fresh local `campaign.py status` after the forecast reported 718/15,584 global dispatches (14,866 remaining), 101/181 shared readiness dispatches (80 readiness attempts remain), and zero R10 readiness dispatches. The forecast gate is current. Build, source freeze, preparation, references, and local verification gates remain stale because of the configuration change and subsequent source edits. The reserve remains `SEALED`. Strict total telemetry memory is still **NOT MET**, so deployment and any Lambda dispatch remain gated.
 
 The forecast-output override received a focused path-containment test, then the complete Python suite was rerun on the updated source: `PYTHONPATH=python python3 -m unittest discover -s tests -q` from `capture-v10` — **361 tests passed, 0 failed**. The forecast artifact is current with the R10 campaign configuration hash `b1f19af8be690e60bbfb95d954a9453b237160f97c913811a819f8f1a7e444fc`.
+
+### R10 platform-event grouping: remove per-event owned key strings
+
+**Date:** 2026-10-20 UTC. **Scope:** local telemetry-extension implementation and its unit tests only. No AWS call, deployment, query dispatch, external archive upload, or reserve access occurred.
+
+Platform event export previously retained two separately allocated `String`s per grouped event: an artifact prefix (up to 512 UTF-8 bytes) and a request ID (up to 128 bytes). With up to 1,000 events in a batch, those allocations could overlap the borrowed raw batch, parse index, grouped-event vector, and an in-flight platform upload. The limits bounded text length, but did not make the per-entry storage inline or easy to account.
+
+`capture-v10/src/bin/telemetry_extension.rs` now stores each prefix and request ID in `FixedText<512>` and `FixedText<128>` arrays inside `GroupedEvent`. `FixedText` rejects over-capacity text, writes formatted fallback paths directly into the inline array, and implements display without allocating. Drop-notification detection now uses a case-insensitive byte-window check instead of constructing a lowercase copy. The maximum grouped-event table is computed from `size_of::<GroupedEvent>() * 1,000`, checked against the parser reservation, and covered by a test that requires it to remain below 1 MiB. The raw event representation remains borrowed `RawValue` data; event order within grouped records is preserved.
+
+**Verification command, from `capture-v10`:**
+
+~~~sh
+cargo fmt --all
+cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"' --config 'source.vendored-sources.directory="vendor/registry-vendored"' --features lambda --bin telemetry-extension
+~~~
+
+**Observed result:** formatting completed; the telemetry-extension binary test target passed **11 tests, 0 failed**. The existing vendored DataFusion/Parquet compiler warnings remain. The focused allocation test verifies fixed-text overflow rejection, display output, case-insensitive drop detection, and the 1 MiB/parser-reservation table bounds.
+
+**What this establishes:** the largest per-event grouping strings in this extension path have been replaced by one bounded inline table, and that table's requested payload size is checked against the parser class. It is a concrete reduction and accounting improvement.
+
+**What it does not establish:** this is not a combined live-allocation proof. The extension still has status/error JSON objects, runtime-done strings, serializer buffers, file and HTTP state, SDK/Tokio allocations, and concurrent upload lifetimes. The worker also has result/reference/summary and recorder allocations. The shared 64 MiB telemetry-memory gate remains **NOT MET**; R10 build/source/verification gates remain stale after these source changes, and no Lambda dispatch is eligible until the complete aggregate boundary is implemented and qualified.

@@ -83,7 +83,68 @@ fn read_file_capped(path: &Path, cap: usize) -> Result<Vec<u8>> {
     Ok(bytes)
 }
 
-fn correlation_prefix(request: &str, campaign: &str) -> Option<String> {
+/// Inline, fixed-capacity UTF-8 storage for per-event grouping keys. Keeping
+/// these keys inline avoids two independently growing `String` allocations
+/// for every platform event in a batch. The type stores only strings that have
+/// already passed the source-specific byte and character checks below.
+#[derive(Clone, Copy, Eq, PartialEq, Ord, PartialOrd)]
+struct FixedText<const N: usize> {
+    bytes: [u8; N],
+    len: usize,
+}
+
+impl<const N: usize> FixedText<N> {
+    fn new(value: &str, label: &str) -> Result<Self> {
+        if value.len() > N {
+            bail!("{label} exceeds fixed telemetry text capacity")
+        }
+        let mut output = Self {
+            bytes: [0; N],
+            len: value.len(),
+        };
+        output.bytes[..value.len()].copy_from_slice(value.as_bytes());
+        Ok(output)
+    }
+
+    fn as_str(&self) -> &str {
+        // SAFETY: construction copies bytes only from a valid `&str`, and the
+        // stored length is exactly the copied UTF-8 byte length.
+        unsafe { std::str::from_utf8_unchecked(&self.bytes[..self.len]) }
+    }
+
+    fn formatted(arguments: fmt::Arguments<'_>, label: &str) -> Result<Self> {
+        let mut output = Self {
+            bytes: [0; N],
+            len: 0,
+        };
+        fmt::write(&mut output, arguments)
+            .map_err(|_| anyhow::anyhow!("{label} exceeds fixed telemetry text capacity"))?;
+        Ok(output)
+    }
+}
+
+impl<const N: usize> fmt::Write for FixedText<N> {
+    fn write_str(&mut self, value: &str) -> fmt::Result {
+        let end = self.len.checked_add(value.len()).ok_or(fmt::Error)?;
+        if end > N {
+            return Err(fmt::Error);
+        }
+        self.bytes[self.len..end].copy_from_slice(value.as_bytes());
+        self.len = end;
+        Ok(())
+    }
+}
+
+impl<const N: usize> fmt::Display for FixedText<N> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(self.as_str())
+    }
+}
+
+fn correlation_prefix(
+    request: &str,
+    campaign: &str,
+) -> Option<FixedText<MAX_ARTIFACT_PREFIX_BYTES>> {
     if request == "unattributed" {
         return None;
     }
@@ -106,14 +167,25 @@ fn correlation_prefix(request: &str, campaign: &str) -> Option<String> {
     {
         return None;
     }
-    bounded_owned(prefix, MAX_ARTIFACT_PREFIX_BYTES, "artifact prefix").ok()
+    FixedText::new(prefix, "artifact prefix").ok()
+}
+
+fn contains_ascii_case_insensitive(text: &str, needle: &str) -> bool {
+    text.as_bytes().windows(needle.len()).any(|window| {
+        window
+            .iter()
+            .zip(needle.as_bytes())
+            .all(|(left, right)| left.eq_ignore_ascii_case(right))
+    })
 }
 
 struct GroupedEvent<'a> {
-    artifact_prefix: String,
-    request_id: String,
+    artifact_prefix: FixedText<MAX_ARTIFACT_PREFIX_BYTES>,
+    request_id: FixedText<MAX_REQUEST_ID_BYTES>,
     raw: &'a RawValue,
 }
+const GROUPED_EVENT_STORAGE_CAP_BYTES: usize =
+    std::mem::size_of::<GroupedEvent<'static>>() * EVENT_COUNT_CAP;
 
 struct RawEventList<'a>(&'a [GroupedEvent<'a>]);
 impl Serialize for RawEventList<'_> {
@@ -158,6 +230,11 @@ impl<'de> Deserialize<'de> for BoundedRawEvents<'de> {
                 events
                     .try_reserve_exact(EVENT_COUNT_CAP)
                     .map_err(serde::de::Error::custom)?;
+                if events.capacity() > EVENT_COUNT_CAP {
+                    return Err(serde::de::Error::custom(
+                        "telemetry event index allocation exceeded its fixed capacity",
+                    ));
+                }
                 while let Some(event) = sequence.next_element::<&'de RawValue>()? {
                     if events.len() == EVENT_COUNT_CAP {
                         return Err(serde::de::Error::custom(
@@ -513,6 +590,21 @@ mod tests {
         (base, root, shared)
     }
     #[test]
+    fn fixed_text_bounds_inline_group_keys_without_heap_storage() {
+        let value = FixedText::<8>::new("abc-123", "test").unwrap();
+        assert_eq!(value.as_str(), "abc-123");
+        assert_eq!(format!("{value}"), "abc-123");
+        assert!(FixedText::<6>::new("abc-123", "test").is_err());
+        assert!(GROUPED_EVENT_STORAGE_CAP_BYTES < PARSER_BYTES);
+        assert!(GROUPED_EVENT_STORAGE_CAP_BYTES <= 1024 * 1024);
+        assert!(contains_ascii_case_insensitive(
+            "platform.logsDropped",
+            "drop"
+        ));
+        assert!(!contains_ascii_case_insensitive("platform.report", "drop"));
+    }
+
+    #[test]
     fn durable_intake_preserves_exact_bytes_and_replay_inventory() {
         let (base, root, shared) = scratch();
         let bytes = b"[ {\"type\": \"platform.report\", \"record\": {\"requestId\": \"abc\"} } ]\n";
@@ -752,7 +844,16 @@ async fn export_batch(
         }
     };
     let mut groups = Vec::<GroupedEvent<'_>>::new();
+    // Each per-event grouping key is inline and fixed-size. The complete
+    // maximum-capacity table is included in the parser reservation; any
+    // future growth of either dimension must update that admission check.
+    if GROUPED_EVENT_STORAGE_CAP_BYTES > PARSER_BYTES {
+        bail!("fixed platform grouping table exceeds parser memory allocation")
+    }
     groups.try_reserve_exact(EVENT_COUNT_CAP)?;
+    if groups.capacity() > EVENT_COUNT_CAP {
+        bail!("platform grouping allocation exceeded its fixed capacity")
+    }
     let mut unjoined = 0u64;
     let mut dropped = 0u64;
     let mut runtime_done = Vec::<String>::new();
@@ -771,7 +872,7 @@ async fn export_batch(
                         .bytes()
                         .all(|b| b.is_ascii_alphanumeric() || b == b'-')
             });
-        if event_type.is_some_and(|t| t.to_ascii_lowercase().contains("drop")) {
+        if event_type.is_some_and(|t| contains_ascii_case_insensitive(t, "drop")) {
             dropped += 1;
         }
         if event_type == Some("platform.runtimeDone") {
@@ -782,17 +883,19 @@ async fn export_batch(
             }
         }
         let correlation = request_id.and_then(|request| correlation_prefix(request, campaign));
-        let prefix = correlation.unwrap_or_else(|| {
-            unjoined += 1;
-            format!("campaigns/{campaign}/platform-unjoined/{environment}")
-        });
+        let prefix = match correlation {
+            Some(prefix) => prefix,
+            None => {
+                unjoined += 1;
+                FixedText::formatted(
+                    format_args!("campaigns/{campaign}/platform-unjoined/{environment}"),
+                    "unjoined artifact prefix",
+                )?
+            }
+        };
         groups.push(GroupedEvent {
-            artifact_prefix: bounded_owned(&prefix, MAX_ARTIFACT_PREFIX_BYTES, "artifact prefix")?,
-            request_id: bounded_owned(
-                request_id.unwrap_or("unattributed"),
-                MAX_REQUEST_ID_BYTES,
-                "request ID",
-            )?,
+            artifact_prefix: prefix,
+            request_id: FixedText::new(request_id.unwrap_or("unattributed"), "request ID")?,
             raw: event,
         });
     }
