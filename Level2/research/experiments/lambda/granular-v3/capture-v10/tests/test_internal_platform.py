@@ -22,6 +22,14 @@ class ExternalPlatformTests(unittest.TestCase):
         self.assertEqual(self.config['platform_capture']['internal_extension'], 'NOT_USED_EXTERNAL_EXTENSION')
         self.assertEqual(self.config['platform_capture']['raw_telemetry_api_events'], 'REQUIRED')
         self.assertEqual(self.config['platform_capture']['shutdown_event'], 'AWS_EXTERNAL_EXTENSION_SHUTDOWN_EVENT')
+        self.assertEqual(self.config['telemetry_resource_contract']['extension']['deployment_kind'],
+                         'EXTERNAL_EXTENSION_PROCESS')
+
+    def test_external_contract_rejects_an_internal_process_scope(self):
+        config = copy.deepcopy(self.config)
+        config['telemetry_resource_contract']['extension']['deployment_kind'] = 'INTERNAL_RUNTIME_THREADS'
+        with self.assertRaisesRegex(ValueError, 'TELEMETRY_EXTENSION_PROCESS_SCOPE_MISMATCH'):
+            telemetry_resource_contract(config)
 
     def test_function_config_binds_the_external_layer_identity(self):
         result = function_config(self.config, 1769, 'a'*64, 'arn:layer:telemetry', 'b'*64)

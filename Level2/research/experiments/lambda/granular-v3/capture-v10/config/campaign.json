@@ -221,7 +221,7 @@
     "sha256": "699f84a5100991b76c6d487e8c4cc494566d7a906b444d62e3bf215cbac6660e"
   },
   "telemetry_resource_contract": {
-    "change_reason": "R10 rebuild uses a shared 64 MiB code-owned telemetry reservation pool and 100 ms producer wait. It is not a kernel-enforced total RSS cap; stock runtime, SDK, allocator and serde internals remain outside the physical guarantee.",
+    "change_reason": "R10 uses a 100 ms producer wait and an external telemetry exporter. The worker reservation ledger and the exporter's 31 MiB Rust allocation sub-budget do not yet enforce the approved combined 64 MiB scope including native SDK/TLS/runtime paths.",
     "combined_telemetry_rss": {
       "aws_max_memory_used_scope": "AWS_LAMBDA_ENVIRONMENT_PLATFORM_REPORT_NOT_PER_PROCESS_ATTRIBUTION",
       "hard_cap_bytes": null,
@@ -231,10 +231,10 @@
     "extension": {
       "deployed": true,
       "deployed_field_semantics": "Required deployment condition of this profile; actual deployment and delivery are established only by receipts and gates.",
-      "deployment_kind": "INTERNAL_RUNTIME_THREADS",
+      "deployment_kind": "EXTERNAL_EXTENSION_PROCESS",
       "max_events_per_batch": 1000,
       "max_platform_record_bytes": 1048576,
-      "parsed_json_sdk_tls_memory": "ADDITIONAL_NOT_COVERED_BY_RECORDER_BUFFER_BUDGET",
+      "parsed_json_sdk_tls_memory": "RUST_GLOBAL_ALLOC_SUB_BUDGET_31_MIB_NATIVE_SCOPE_UNQUALIFIED",
       "parser_workspace_reservation_bytes": 12582912,
       "pending_disk_spool_cap_bytes": 67108864,
       "pending_file_cap": 2048,

@@ -44,6 +44,10 @@ def telemetry_resource_contract(config, root=ROOT):
             or manifest.get('producer_wait_ms') != 100):
         raise ValueError('TELEMETRY_MEMORY_POOL_MANIFEST_INVALID')
     mode = platform_capture_mode(config)
+    expected_kind = {'telemetry_api': 'EXTERNAL_EXTENSION_PROCESS',
+                     'telemetry_api_internal': 'INTERNAL_RUNTIME_THREADS'}.get(mode)
+    if expected_kind and extension.get('deployment_kind') != expected_kind:
+        raise ValueError('TELEMETRY_EXTENSION_PROCESS_SCOPE_MISMATCH')
     if (mode == 'cloudwatch_only' and extension.get('deployed') is not False
             or mode in ('telemetry_api', 'telemetry_api_internal') and extension.get('deployed', True) is not True):
         raise ValueError('TELEMETRY_EXTENSION_DEPLOYMENT_SCOPE_MISMATCH')
