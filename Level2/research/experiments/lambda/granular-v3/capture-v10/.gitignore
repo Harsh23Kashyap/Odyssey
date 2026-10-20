@@ -1,0 +1,14 @@
+# Local build products and generated test bytecode.
+/target/
+/crates/*/target/
+**/__pycache__/
+**/*.py[cod]
+
+# Large per-attempt evidence is archived in S3; keep local receipts/cache out
+# of Git unless a specific small manifest is deliberately selected.
+/evidence/
+
+# Machine-local offline registry mirrors (the source patches are committed).
+/vendor/registry-vendored/
+/vendor/registry-recorder-lock/
+/.cargo/config.toml
