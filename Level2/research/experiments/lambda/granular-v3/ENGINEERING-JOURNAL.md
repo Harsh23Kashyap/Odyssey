@@ -4,11 +4,11 @@
 
 **Current checkpoint — 2026-10-20, remote ownership integrated locally; native qualification in progress.** R10 remains local-only: no R10 Lambda deployment or invocation has occurred, and the reserve remains sealed. The strict combined 64 MiB telemetry scope, including SDK/TLS/runtime allocations, is still **NOT MET**. Current source cannot borrow any historical release package's qualification.
 
-The worker now uses its fixed telemetry allocation heap and remote shared-ring producer. The helper owns trace writing/export and PID-bound sampling. The candidate allocation subdivision is a 16 MiB worker heap, the ring's actual separate mapping (under 1 MiB), and a **40 MiB whole-helper virtual-address ceiling installed before Rust startup**. The helper also retains a separate 31 MiB Rust-allocation counter. This candidate subdivision is inside the total 64 MiB arithmetic; full ownership, lifecycle and workload qualification remain required. The old 31 MiB whole-helper subdivision failed native writer-arena allocation and is superseded for this integration.
+The worker now uses its fixed telemetry allocation heap and remote shared-ring producer. The helper owns trace writing/export and PID-bound sampling. The candidate allocation subdivision is a 16 MiB worker heap, the ring's actual separate mapping (1,052,672 bytes, about 1.004 MiB), and a **40 MiB whole-helper virtual-address ceiling installed before Rust startup**. The helper also retains a separate 31 MiB Rust-allocation counter. This candidate subdivision is inside the total 64 MiB arithmetic; full ownership, lifecycle and workload qualification remain required. The old 31 MiB whole-helper subdivision failed native writer-arena allocation and is superseded for this integration.
 
-Local checks at the documented checkpoints passed **402 Python tests, 73 recorder tests, 70 worker executable tests and 45 helper executable tests**. The recorder suite now starts the full production arena/index/ACK configuration and verifies effective capacity of 2,048 chunks. Trace defaults remain 8 MiB chunks, a 16 GiB total cap, 512 MiB local spool and 100 ms producer wait, with a one-second flush target. Native runs use actual Linux worker/helper binaries and local TLS mocks with network disabled. They caught an undersized sampler stack and a worker verifier incorrectly expecting chunk references duplicated in the flat control manifest. Both were corrected. Native protocol v7 now passed the real worker/helper path, with all 1,000 events, eight target samples, complete late evidence and workspace cleanup. Combined-memory workload/stress and warm/error lifecycle qualification are the immediate next actions. These are qualification failures and repairs, not completed Lambda measurements.
+Local checks at the documented checkpoints passed **402 Python tests, 73 recorder tests, 70 worker executable tests and 45 helper executable tests**. The recorder suite now starts the full production arena/index/ACK configuration and verifies effective capacity of 2,048 chunks. Trace defaults remain 8 MiB chunks, a 16 GiB total cap, 512 MiB local spool and 100 ms producer wait, with a one-second flush target. Native runs use actual Linux worker/helper binaries and local TLS mocks with network disabled. They caught an undersized sampler stack and a worker verifier incorrectly expecting chunk references duplicated in the flat control manifest. Both were corrected. Native protocol v7 now passed the real worker/helper path, with all 1,000 events, eight target samples, complete late evidence and workspace cleanup. Native warm reuse v4 passed two rounds in the same worker/helper, with independent identity audits. A tiny actual Q6 Snappy fixture passed correctness and trace replay with 29,303 events. These do not qualify full workload memory/stress or failure lifecycle; those are the immediate next actions. These are qualification failures and repairs, not completed Lambda measurements.
 
-Next: extend the now-passing native pre-runtime trace ACK / post-runtime resource receipt / archive cleanup protocol to warm invocations, failures and stress; qualify combined memory, workload correctness and overhead. Current source still needs its own full source freeze and x86 release. Discovery, current confirmation, sealed reserve capture, new models, final archive closure and scoped cleanup remain outstanding. Historical dispatch accounting is unchanged; readiness ceiling is 181 and global ceiling 15,584. Local qualification does not spend a Lambda invocation.
+Next: extend the now-passing native protocol, warm reuse and tiny query execution to failure preservation and stress; qualify combined memory, workload correctness and overhead. Current source still needs its own full source freeze and x86 release. Discovery, current confirmation, sealed reserve capture, new models, final archive closure and scoped cleanup remain outstanding. Historical dispatch accounting is unchanged; readiness ceiling is 181 and global ceiling 15,584. Local qualification does not spend a Lambda invocation.
 
 Reviewed Python evidence verification was pushed and remote-verified at `0e1b4a207f1e0730d4ac38b1c1bd1e007b7e42b9`. The remote-ownership increment was subsequently pushed and verified at `9be500594dcfe4f0724fa519af314f56b7a73b88`; its open qualification gates remain in force. New native raw evidence is local and awaits S3 archival. The last AWS check reported an expired session; credentials must be checked again before cloud actions. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
 
@@ -122942,6 +122942,56 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 7d64d115cf3842578949a5c98d771c6d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7d64d115cf3842578949a5c98d771c6d/terminal.json) |
 | bbe98053f92f423a941d792caf27b0f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bbe98053f92f423a941d792caf27b0f2/terminal.json) |
 | af702c1d2a4e4da8bdb3f4a584bbcdf0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/af702c1d2a4e4da8bdb3f4a584bbcdf0/terminal.json) |
+| c81c609b678a4619b2989bd4413ecf61 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c81c609b678a4619b2989bd4413ecf61/terminal.json) |
+| c7b47c7d181d4105ab7ad59f7fae56c5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c7b47c7d181d4105ab7ad59f7fae56c5/terminal.json) |
+| c16800ca26b947ba8f2d2412f6a59d9f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c16800ca26b947ba8f2d2412f6a59d9f/terminal.json) |
+| 2be8f3008ab741c2b0bdc4e97b36b5ae | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2be8f3008ab741c2b0bdc4e97b36b5ae/terminal.json) |
+| 93c6b95c94f3441682c7ac4765b73c21 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/93c6b95c94f3441682c7ac4765b73c21/terminal.json) |
+| 8318ec1e15274679a7d779dadaf72d8a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8318ec1e15274679a7d779dadaf72d8a/terminal.json) |
+| 50065ecdf23645ea800f0c499e45218c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/50065ecdf23645ea800f0c499e45218c/terminal.json) |
+| 93b408c6d36b4468901a5d7ce293c733 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/93b408c6d36b4468901a5d7ce293c733/terminal.json) |
+| e44e60edd92d4dee84efa5293f6d2c0a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e44e60edd92d4dee84efa5293f6d2c0a/terminal.json) |
+| 1c119310e2b9400282fc98861cd58768 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/1c119310e2b9400282fc98861cd58768/terminal.json) |
+| 40c5bb507a794422925006f282d0fea5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/40c5bb507a794422925006f282d0fea5/terminal.json) |
+| fa4f96278e1d41a39acabd38c2542e41 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fa4f96278e1d41a39acabd38c2542e41/terminal.json) |
+| 321696f839594c6fa03c41c54afce1ec | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/321696f839594c6fa03c41c54afce1ec/terminal.json) |
+| 8c7f650469764b85a38f042d200debc7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c7f650469764b85a38f042d200debc7/terminal.json) |
+| a9eaf381fc5f4788bd14721d8feb0ad7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a9eaf381fc5f4788bd14721d8feb0ad7/terminal.json) |
+| f95b572aa45a48a58e2c761c593b42ae | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f95b572aa45a48a58e2c761c593b42ae/terminal.json) |
+| 4475bcd0be004f9d98a7fb8bc96ad43f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4475bcd0be004f9d98a7fb8bc96ad43f/terminal.json) |
+| 2fd70d123e084587be71d6932876f853 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2fd70d123e084587be71d6932876f853/terminal.json) |
+| 7c9382d5e73643b8b69d8e0b3e1bd96a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7c9382d5e73643b8b69d8e0b3e1bd96a/terminal.json) |
+| 983e27069f2f4a18819800e2013b1172 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/983e27069f2f4a18819800e2013b1172/terminal.json) |
+| 318f4bcb98a444a9bcc6ee905548565e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/318f4bcb98a444a9bcc6ee905548565e/terminal.json) |
+| 068a682ea22247d7b6be07295e0aabdf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/068a682ea22247d7b6be07295e0aabdf/terminal.json) |
+| dfa6d8eefa3749e2ac13e3b1783e8c2a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dfa6d8eefa3749e2ac13e3b1783e8c2a/terminal.json) |
+| e727063debbe49be93e3f37ad6bf11eb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e727063debbe49be93e3f37ad6bf11eb/terminal.json) |
+| 1ad9997217da4799beb7c25f42f473ef | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/1ad9997217da4799beb7c25f42f473ef/terminal.json) |
+| 27013f2019434ef78c251ce7a3c301b9 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/27013f2019434ef78c251ce7a3c301b9/terminal.json) |
+| 0d24d2d502294fec898094d4bea5035e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0d24d2d502294fec898094d4bea5035e/terminal.json) |
+| 030e5ddaf5d3448d9a8c9c4f2e4d7e43 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/030e5ddaf5d3448d9a8c9c4f2e4d7e43/terminal.json) |
+| 48b23ba2c6eb487faeabfe6a929373e4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/48b23ba2c6eb487faeabfe6a929373e4/terminal.json) |
+| afba3a0d19e7484bafe02e966f4dd922 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/afba3a0d19e7484bafe02e966f4dd922/terminal.json) |
+| 3dab6fb757c04b1c9b5ac2a3bc86c045 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3dab6fb757c04b1c9b5ac2a3bc86c045/terminal.json) |
+| 1910c377dc204e11919eab7e72d40fcf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1910c377dc204e11919eab7e72d40fcf/terminal.json) |
+| b5c8dee734544882a534daafd63ce6a9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b5c8dee734544882a534daafd63ce6a9/terminal.json) |
+| 0918cde4cf9a4b9e95405b9467d4e2c1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0918cde4cf9a4b9e95405b9467d4e2c1/terminal.json) |
+| 6cc6a0b67f9241169a3419e7a97a6eed | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6cc6a0b67f9241169a3419e7a97a6eed/terminal.json) |
+| 2d144b51f7dc4f0bb6928b97525ad237 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2d144b51f7dc4f0bb6928b97525ad237/terminal.json) |
+| c31c52b481624619864d34ec0d2dc87f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c31c52b481624619864d34ec0d2dc87f/terminal.json) |
+| 31990a9f73b44268b8af632f054650b8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/31990a9f73b44268b8af632f054650b8/terminal.json) |
+| 82c5e9a962754718ab37f40cf8efba15 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/82c5e9a962754718ab37f40cf8efba15/terminal.json) |
+| 97a6b8d781f24b968fdf6661d1c5efca | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/97a6b8d781f24b968fdf6661d1c5efca/terminal.json) |
+| 3d204e46dab74ad3a3fbb8fcc176ecdd | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/3d204e46dab74ad3a3fbb8fcc176ecdd/terminal.json) |
+| 8c54830b76a14b889c98a491e4a6465a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c54830b76a14b889c98a491e4a6465a/terminal.json) |
+| c703ca404f5245ca8937d7c655b4998a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c703ca404f5245ca8937d7c655b4998a/terminal.json) |
+| 33ab22a956f849f8b18068a09b9d64a0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/33ab22a956f849f8b18068a09b9d64a0/terminal.json) |
+| 87c19c83a127435a92e14700b0363fb9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/87c19c83a127435a92e14700b0363fb9/terminal.json) |
+| 4cdb6e00309742b3a38cbc0dc337ff04 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cdb6e00309742b3a38cbc0dc337ff04/terminal.json) |
+| 4b5f4594966b4cf6a78399a3cd2d9e43 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4b5f4594966b4cf6a78399a3cd2d9e43/terminal.json) |
+| d1bf230de4044d358fdb3dd02e43827a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d1bf230de4044d358fdb3dd02e43827a/terminal.json) |
+| dda01818e87a492db723087fba46564e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dda01818e87a492db723087fba46564e/terminal.json) |
+| 3627a0be5a674a0ea40504addc8d7c9c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3627a0be5a674a0ea40504addc8d7c9c/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -133095,6 +133145,1384 @@ python3 -c 'import json,sys;from pathlib import Path;sys.path.insert(0,"python")
 [Machine receipt](capture-v10/evidence/actions/af702c1d2a4e4da8bdb3f4a584bbcdf0/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · c81c609b678a4619b2989bd4413ecf61</summary>
+
+**Why:** Save nativeprotocol pass, concreteevidence and nextqualificationgates in canonicalengineeringjournal
+
+**Command:**
+
+~~~sh
+git add ../ENGINEERING-JOURNAL.md
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:34:11.386508+00:00 · **UTC completion:** 2026-10-20T16:34:11.477265+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c81c609b678a4619b2989bd4413ecf61/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c7b47c7d181d4105ab7ad59f7fae56c5</summary>
+
+**Why:** Commit verifiednativeprotocol finding independently from still-opencombinedmemory admission
+
+**Command:**
+
+~~~sh
+git commit -m 'Record passing native remote trace protocol qualification'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:34:11.574656+00:00 · **UTC completion:** 2026-10-20T16:34:11.631544+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c7b47c7d181d4105ab7ad59f7fae56c5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c16800ca26b947ba8f2d2412f6a59d9f</summary>
+
+**Why:** Push currentengineeringjournal with nativeevidence result and remainingrequirements
+
+**Command:**
+
+~~~sh
+git push origin HEAD:codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:34:11.729115+00:00 · **UTC completion:** 2026-10-20T16:34:14.030331+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c16800ca26b947ba8f2d2412f6a59d9f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2be8f3008ab741c2b0bdc4e97b36b5ae</summary>
+
+**Why:** Verify publishedjournal commit matchesremote researchbranch
+
+**Command:**
+
+~~~sh
+git ls-remote origin refs/heads/codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:34:25.612415+00:00 · **UTC completion:** 2026-10-20T16:34:26.790554+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2be8f3008ab741c2b0bdc4e97b36b5ae/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 93c6b95c94f3441682c7ac4765b73c21</summary>
+
+**Why:** Compile actualQ6 Snappy correctness probe using workerprepare/execute and boundedremote telemetry
+
+**Command:**
+
+~~~sh
+cargo check --offline --locked --features lambda --bin remote-query-probe
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:37:26.960050+00:00 · **UTC completion:** 2026-10-20T16:37:41.529553+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/93c6b95c94f3441682c7ac4765b73c21/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 8318ec1e15274679a7d779dadaf72d8a</summary>
+
+**Why:** Build nativeLinux actualQ6/Snappy workerprobe with16MiB telemetryheap; tinyfixture is correctness evidence notSF1 benchmark
+
+**Command:**
+
+~~~sh
+env PATH=tools/cargo-lambda-v1.9.2:tools/zig/0.14.1/ziglang:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/Users/harshkashyap/.cargo/bin tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --locked --offline --arm64 --features lambda --bin remote-query-probe --lambda-dir evidence/qualification/memory-probe/remote-query-arm-v1 --output-format binary -j4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:38:01.922093+00:00 · **UTC completion:** 2026-10-20T16:38:04.113061+00:00
+
+**Actual status:** FAILED; **exit code:** 101
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PATH=tools/cargo-lambda-v1.9.2:tools/zig/0.14.1/ziglang:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/Users/harshkashyap/.cargo/bin', 'tools/cargo-lambda-v1.9.2/cargo-lambda', 'lambda', 'build', '--release', '--locked', '--offline', '--arm64', '--features', 'lambda', '--bin', 'remote-query-probe', '--lambda-dir', 'evidence/qualification/memory-probe/remote-query-arm-v1', '--output-format', 'binary', '-j4']' returned non-zero exit status 101.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/8318ec1e15274679a7d779dadaf72d8a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 50065ecdf23645ea800f0c499e45218c</summary>
+
+**Why:** Build stablecurrent helper, warmreuse probe and actualSnappyQ6 probe together for Linuxnativequalification
+
+**Command:**
+
+~~~sh
+env PATH=tools/cargo-lambda-v1.9.2:tools/zig/0.14.1/ziglang:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/Users/harshkashyap/.cargo/bin tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --locked --offline --arm64 --features lambda --bin telemetry-extension --bin remote-trace-probe --bin remote-query-probe --lambda-dir evidence/qualification/memory-probe/remote-protocol-arm-v8 --output-format binary -j4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:41:36.224762+00:00 · **UTC completion:** 2026-10-20T16:43:34.761467+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/50065ecdf23645ea800f0c499e45218c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 93b408c6d36b4468901a5d7ce293c733</summary>
+
+**Why:** Run actual worker Q6 over a tiny Snappy Parquet fixture with an independently calculated result and complete remote evidence
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-query-probe/bootstrap --output evidence/qualification/memory-probe/remote-query-native-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:44:27.176912+00:00 · **UTC completion:** 2026-10-20T16:44:29.972369+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'python/native_remote_trace_runner.py', '--extension', 'evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap', '--launcher', 'evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher', '--probe', 'evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-query-probe/bootstrap', '--output', 'evidence/qualification/memory-probe/remote-query-native-v1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/93b408c6d36b4468901a5d7ce293c733/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e44e60edd92d4dee84efa5293f6d2c0a</summary>
+
+**Why:** Verify two captures in one reused worker and helper process with distinct identities, fresh counters, archived receipts and cleanup
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-trace-probe/bootstrap --rounds 2 --output evidence/qualification/memory-probe/remote-protocol-native-warm-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:44:27.176915+00:00 · **UTC completion:** 2026-10-20T16:44:34.951927+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'python/native_remote_trace_runner.py', '--extension', 'evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap', '--launcher', 'evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher', '--probe', 'evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-trace-probe/bootstrap', '--rounds', '2', '--output', 'evidence/qualification/memory-probe/remote-protocol-native-warm-v1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e44e60edd92d4dee84efa5293f6d2c0a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 1c119310e2b9400282fc98861cd58768</summary>
+
+**Why:** Repeat warm native capture after fixing mock receipt length lookup to use the actual PUT event metadata
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-trace-probe/bootstrap --rounds 2 --output evidence/qualification/memory-probe/remote-protocol-native-warm-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:46:09.643843+00:00 · **UTC completion:** 2026-10-20T16:46:12.450892+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'python/native_remote_trace_runner.py', '--extension', 'evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap', '--launcher', 'evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher', '--probe', 'evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-trace-probe/bootstrap', '--rounds', '2', '--output', 'evidence/qualification/memory-probe/remote-protocol-native-warm-v2']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/1c119310e2b9400282fc98861cd58768/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 40c5bb507a794422925006f282d0fea5</summary>
+
+**Why:** Repeat tiny native Q6 correctness and evidence check after correcting fixture receipt metadata validation
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-query-probe/bootstrap --output evidence/qualification/memory-probe/remote-query-native-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:46:09.643845+00:00 · **UTC completion:** 2026-10-20T16:46:13.569091+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/40c5bb507a794422925006f282d0fea5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fa4f96278e1d41a39acabd38c2542e41</summary>
+
+**Why:** Recover nine accidentally emptied vendor files from their verified previously clean Git HEAD bytes, without touching other edits
+
+**Command:**
+
+~~~sh
+python3 -c 'import hashlib,json,subprocess;from pathlib import Path;files=["vendor/datafusion-50.3.0/src/physical_planner.rs","vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs","vendor/datafusion-datasource-parquet-50.3.0/src/page_filter.rs","vendor/datafusion-physical-plan-50.3.0/src/spill/mod.rs","vendor/parquet-56.2.1/src/file/serialized_reader.rs","vendor/parquet-56.2.1/src/column/reader.rs","vendor/parquet-56.2.1/src/arrow/record_reader/mod.rs","vendor/tempfile-3.27.0/src/dir/mod.rs","vendor/tempfile-3.27.0/src/file/mod.rs"];prefix="Level2/research/experiments/lambda/granular-v3/capture-v10/";expected={f:subprocess.check_output(["git","show","HEAD:"+prefix+f]) for f in files};assert all(Path(f).stat().st_size==0 and expected[f] for f in files);index=[]
+for f,body in expected.items():
+ Path(f).write_bytes(body);assert Path(f).read_bytes()==body;index.append({"path":f,"restored_bytes":len(body),"restored_sha256":hashlib.sha256(body).hexdigest()})
+out=Path("evidence/qualification/source-recovery-v1.json");out.open("x").write(json.dumps({"head":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"reason":"Incorrect nested git-show path had emptied these previously clean vendor files","files":index},indent=2)+"\n");print("Restored",len(index),"files byte-for-byte from Git HEAD")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:47:17.661732+00:00 · **UTC completion:** 2026-10-20T16:47:17.738085+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fa4f96278e1d41a39acabd38c2542e41/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 321696f839594c6fa03c41c54afce1ec</summary>
+
+**Why:** Check warm reuse after waiting for the receipt upload ACK before inspecting its mock PUT event
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-trace-probe/bootstrap --rounds 2 --output evidence/qualification/memory-probe/remote-protocol-native-warm-v3
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:47:46.358229+00:00 · **UTC completion:** 2026-10-20T16:47:50.022543+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'python/native_remote_trace_runner.py', '--extension', 'evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap', '--launcher', 'evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher', '--probe', 'evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-trace-probe/bootstrap', '--rounds', '2', '--output', 'evidence/qualification/memory-probe/remote-protocol-native-warm-v3']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/321696f839594c6fa03c41c54afce1ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8c7f650469764b85a38f042d200debc7</summary>
+
+**Why:** Independently replay actual Q6 trace chunks and target samples, checking direct codec, value decoder, Arrow and operator coverage
+
+**Command:**
+
+~~~sh
+python3 python/audit_native_query.py evidence/qualification/memory-probe/remote-query-native-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:48:44.172650+00:00 · **UTC completion:** 2026-10-20T16:48:44.336520+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8c7f650469764b85a38f042d200debc7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a9eaf381fc5f4788bd14721d8feb0ad7</summary>
+
+**Why:** Verify warm capture uses each round resource object rather than re-reading round-one samples
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v8/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v8/remote-trace-probe/bootstrap --rounds 2 --output evidence/qualification/memory-probe/remote-protocol-native-warm-v4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:49:22.213406+00:00 · **UTC completion:** 2026-10-20T16:49:27.132314+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a9eaf381fc5f4788bd14721d8feb0ad7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · f95b572aa45a48a58e2c761c593b42ae</summary>
+
+**Why:** Check auxiliary output publication scopes exclude payload I/O awaits and retain typed failure behavior
+
+**Command:**
+
+~~~sh
+cargo check --offline --locked --lib --features lambda
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:50:13.531689+00:00 · **UTC completion:** 2026-10-20T16:50:33.568496+00:00
+
+**Actual status:** FAILED; **exit code:** 101
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['cargo', 'check', '--offline', '--locked', '--lib', '--features', 'lambda']' returned non-zero exit status 101.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f95b572aa45a48a58e2c761c593b42ae/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4475bcd0be004f9d98a7fb8bc96ad43f</summary>
+
+**Why:** Independently audit resource identities and clocks for both saved warm captures with the production checker
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,sys;from pathlib import Path;sys.path.insert(0,"python");from helper_capture import audit_target_samples;root=Path("evidence/qualification/memory-probe/remote-protocol-native-warm-v4");base=root/"result/fixture";v=json.loads((base/"evidence.json").read_text());audits=[]
+for r in v["sequential_rounds"]:
+ key=r["artifact_prefix"]+"/trace/target-process.jsonl";event=next(e for e in v["s3_events"] if e.get("method")=="PUT" and e.get("key")==key);source=base/event["body_path"].split("/output/fixture/",1)[1];a=audit_target_samples(source,r["late_receipt"]);audits.append({"round":r["round"],"audit":a})
+out={"complete":all(a["audit"]["complete"] for a in audits),"rounds":audits};(root/"resource-identity-audit.json").open("x").write(json.dumps(out,indent=2)+"\n");print(out);assert out["complete"]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:50:48.044221+00:00 · **UTC completion:** 2026-10-20T16:50:48.074144+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4475bcd0be004f9d98a7fb8bc96ad43f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2fd70d123e084587be71d6932876f853</summary>
+
+**Why:** Validate bounded raw-chunk retention identities and independent archive versus trace outcomes before native fault qualification
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -p test_helper_capture.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:58:07.747868+00:00 · **UTC completion:** 2026-10-20T16:58:07.813873+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2fd70d123e084587be71d6932876f853/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7c9382d5e73643b8b69d8e0b3e1bd96a</summary>
+
+**Why:** Compile all library and vendored instrumentation paths after narrow synchronous metadata scope changes and streaming auxiliary validation
+
+**Command:**
+
+~~~sh
+cargo check --lib --features lambda --locked
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:58:47.002398+00:00 · **UTC completion:** 2026-10-20T16:59:00.330702+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7c9382d5e73643b8b69d8e0b3e1bd96a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 983e27069f2f4a18819800e2013b1172</summary>
+
+**Why:** Recheck retention journal wire-string references and exact original ACK/upload parity after independent review
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -p test_helper_capture.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:59:20.059324+00:00 · **UTC completion:** 2026-10-20T16:59:20.122405+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/983e27069f2f4a18819800e2013b1172/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 318f4bcb98a444a9bcc6ee905548565e</summary>
+
+**Why:** Run all Python qualification regressions including retained partial trace archive and malformed-proof preservation
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:59:30.952270+00:00 · **UTC completion:** 2026-10-20T16:59:34.267586+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/318f4bcb98a444a9bcc6ee905548565e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 068a682ea22247d7b6be07295e0aabdf</summary>
+
+**Why:** Exercise worker library invariants and streaming auxiliary roundtrip comparisons after scoped metadata changes
+
+**Command:**
+
+~~~sh
+cargo test --lib --features lambda --locked
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:59:41.698707+00:00 · **UTC completion:** 2026-10-20T17:00:09.871020+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/068a682ea22247d7b6be07295e0aabdf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dfa6d8eefa3749e2ac13e3b1783e8c2a</summary>
+
+**Why:** Compile current worker and helper executables including bounded retained-chunk archive contract
+
+**Command:**
+
+~~~sh
+cargo check --bins --features lambda --locked
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:00:08.823047+00:00 · **UTC completion:** 2026-10-20T17:00:11.571612+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dfa6d8eefa3749e2ac13e3b1783e8c2a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e727063debbe49be93e3f37ad6bf11eb</summary>
+
+**Why:** Recheck full controller regressions after joining retained raw chunks before trace replay construction
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:01:18.552702+00:00 · **UTC completion:** 2026-10-20T17:01:21.882432+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e727063debbe49be93e3f37ad6bf11eb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 1ad9997217da4799beb7c25f42f473ef</summary>
+
+**Why:** Stage only reviewed synchronous worker and vendor metadata allocation guards; preserve unrelated dirty files
+
+**Command:**
+
+~~~sh
+git add src/application_timing.rs src/input_verification.rs src/resources.rs src/s3.rs vendor/datafusion-50.3.0/src/physical_planner.rs vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs vendor/datafusion-datasource-parquet-50.3.0/src/page_filter.rs vendor/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs vendor/datafusion-physical-plan-50.3.0/src/spill/mod.rs vendor/parquet-56.2.1/src/arrow/record_reader/mod.rs vendor/parquet-56.2.1/src/column/reader.rs vendor/parquet-56.2.1/src/file/serialized_reader.rs vendor/tempfile-3.27.0/src/dir/mod.rs vendor/tempfile-3.27.0/src/file/mod.rs
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:01:47.783220+00:00 · **UTC completion:** 2026-10-20T17:01:47.803793+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['git', 'add', 'src/application_timing.rs', 'src/input_verification.rs', 'src/resources.rs', 'src/s3.rs', 'vendor/datafusion-50.3.0/src/physical_planner.rs', 'vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs', 'vendor/datafusion-datasource-parquet-50.3.0/src/page_filter.rs', 'vendor/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs', 'vendor/datafusion-physical-plan-50.3.0/src/spill/mod.rs', 'vendor/parquet-56.2.1/src/arrow/record_reader/mod.rs', 'vendor/parquet-56.2.1/src/column/reader.rs', 'vendor/parquet-56.2.1/src/file/serialized_reader.rs', 'vendor/tempfile-3.27.0/src/dir/mod.rs', 'vendor/tempfile-3.27.0/src/file/mod.rs']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/1ad9997217da4799beb7c25f42f473ef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 27013f2019434ef78c251ce7a3c301b9</summary>
+
+**Why:** Verify the new partial raw archive behavior and required artifact gate
+
+**Command:**
+
+~~~sh
+cargo test --offline --bin telemetry-extension remote_trace_session::tests::archive_gate_requires_acknowledged_raw_control_journals -- --exact
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:01:52.102852+00:00 · **UTC completion:** 2026-10-20T17:01:52.410301+00:00
+
+**Actual status:** FAILED; **exit code:** 101
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['cargo', 'test', '--offline', '--bin', 'telemetry-extension', 'remote_trace_session::tests::archive_gate_requires_acknowledged_raw_control_journals', '--', '--exact']' returned non-zero exit status 101.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/27013f2019434ef78c251ce7a3c301b9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0d24d2d502294fec898094d4bea5035e</summary>
+
+**Why:** Commit reviewed telemetry allocation scope guards after full library check and 73 passing library tests; explicit staged diff verified despite ignored-parent git-add warning
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'Scope worker and engine metadata allocations to telemetry heap'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:02:06.919961+00:00 · **UTC completion:** 2026-10-20T17:02:06.979116+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0d24d2d502294fec898094d4bea5035e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 030e5ddaf5d3448d9a8c9c4f2e4d7e43</summary>
+
+**Why:** Stage bounded auxiliary row comparisons and synchronous publication metadata scopes with their direct regression tests
+
+**Command:**
+
+~~~sh
+git add src/auxiliary.rs src/auxiliary_output.rs
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:02:12.274946+00:00 · **UTC completion:** 2026-10-20T17:02:12.291986+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/030e5ddaf5d3448d9a8c9c4f2e4d7e43/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 48b23ba2c6eb487faeabfe6a929373e4</summary>
+
+**Why:** Commit streaming auxiliary validation after all 73 library tests passed, preserving ordering and numerical tolerance
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'Stream auxiliary output validation in bounded row windows'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:02:12.522540+00:00 · **UTC completion:** 2026-10-20T17:02:12.564605+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/48b23ba2c6eb487faeabfe6a929373e4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · afba3a0d19e7484bafe02e966f4dd922</summary>
+
+**Why:** Stage controller retention proof verification and partial failure archive regressions only
+
+**Command:**
+
+~~~sh
+git add python/controller.py python/helper_capture.py tests/test_helper_capture.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:02:18.065361+00:00 · **UTC completion:** 2026-10-20T17:02:18.088394+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/afba3a0d19e7484bafe02e966f4dd922/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3dab6fb757c04b1c9b5ac2a3bc86c045</summary>
+
+**Why:** Commit independent raw retention audit and controller join ordering after 411 Python regressions passed
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'Verify retained raw chunks independently of trace success'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:02:18.336115+00:00 · **UTC completion:** 2026-10-20T17:02:18.399755+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3dab6fb757c04b1c9b5ac2a3bc86c045/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1910c377dc204e11919eab7e72d40fcf</summary>
+
+**Why:** Publish three reviewed research increments on the authorized branch with normal fast-forward push
+
+**Command:**
+
+~~~sh
+git push origin HEAD:codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:02:29.673252+00:00 · **UTC completion:** 2026-10-20T17:02:32.172694+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1910c377dc204e11919eab7e72d40fcf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b5c8dee734544882a534daafd63ce6a9</summary>
+
+**Why:** Verify retained journal coverage and worker probe fault mode in affected Rust binaries
+
+**Command:**
+
+~~~sh
+cargo test --offline --features lambda --bin telemetry-extension --bin remote-trace-probe
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:02:32.381717+00:00 · **UTC completion:** 2026-10-20T17:02:43.240286+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b5c8dee734544882a534daafd63ce6a9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0918cde4cf9a4b9e95405b9467d4e2c1</summary>
+
+**Why:** Verify remote authorized branch now points to reviewed retention audit commit dbe900b22cb7d47e21ae1f4fe025b98f39526598
+
+**Command:**
+
+~~~sh
+git ls-remote origin refs/heads/codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:03:06.925741+00:00 · **UTC completion:** 2026-10-20T17:03:08.163366+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0918cde4cf9a4b9e95405b9467d4e2c1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6cc6a0b67f9241169a3419e7a97a6eed</summary>
+
+**Why:** Build current bounded-retention helper and normal/fault/actual-query probes for isolated native Linux qualification
+
+**Command:**
+
+~~~sh
+env PATH=tools/cargo-lambda-v1.9.2:tools/zig/0.14.1/ziglang:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/Users/harshkashyap/.cargo/bin tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --locked --offline --arm64 --features lambda --bin telemetry-extension --bin remote-trace-probe --bin remote-query-probe --lambda-dir evidence/qualification/memory-probe/remote-protocol-arm-v9 --output-format binary -j4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:03:21.789528+00:00 · **UTC completion:** 2026-10-20T17:06:52.106791+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6cc6a0b67f9241169a3419e7a97a6eed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2d144b51f7dc4f0bb6928b97525ad237</summary>
+
+**Why:** Verify worker executable request faults and archive-status contracts with retained raw chunks
+
+**Command:**
+
+~~~sh
+cargo test --bin bootstrap --features lambda --locked --offline
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:04:06.566063+00:00 · **UTC completion:** 2026-10-20T17:04:14.752036+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2d144b51f7dc4f0bb6928b97525ad237/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c31c52b481624619864d34ec0d2dc87f</summary>
+
+**Why:** Stage reviewed helper retention implementation, worker verifier, and typed fault control with their direct executable tests
+
+**Command:**
+
+~~~sh
+git add src/bin/bootstrap.rs src/bin/remote_trace_session.rs src/bin/worker_remote_trace.rs src/worker_chunk_ipc.rs
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:05:09.517251+00:00 · **UTC completion:** 2026-10-20T17:05:09.536946+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c31c52b481624619864d34ec0d2dc87f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 31990a9f73b44268b8af632f054650b8</summary>
+
+**Why:** Commit bounded failed-sink raw retention after 73 worker executable tests, 46 helper tests and compile checks passed; native fault admission remains pending
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'Preserve raw trace chunks after sink or capacity failures'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:05:09.822778+00:00 · **UTC completion:** 2026-10-20T17:05:09.882116+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/31990a9f73b44268b8af632f054650b8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 82c5e9a962754718ab37f40cf8efba15</summary>
+
+**Why:** Verify real native sink failure retains original raw chunk bytes with incomplete trace and complete archive
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-trace-probe/bootstrap --fault-case collector_sink_failure --output evidence/qualification/memory-probe/remote-protocol-native-sink-fault-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:07:44.443522+00:00 · **UTC completion:** 2026-10-20T17:07:46.179685+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'python/native_remote_trace_runner.py', '--extension', 'evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap', '--launcher', 'evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher', '--probe', 'evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-trace-probe/bootstrap', '--fault-case', 'collector_sink_failure', '--output', 'evidence/qualification/memory-probe/remote-protocol-native-sink-fault-v1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/82c5e9a962754718ab37f40cf8efba15/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 97a6b8d781f24b968fdf6661d1c5efca</summary>
+
+**Why:** Verify current helper raw retention and request isolation across two native warm rounds
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-trace-probe/bootstrap --rounds 2 --output evidence/qualification/memory-probe/remote-protocol-native-warm-v5
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:07:44.443522+00:00 · **UTC completion:** 2026-10-20T17:07:52.299118+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'python/native_remote_trace_runner.py', '--extension', 'evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap', '--launcher', 'evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher', '--probe', 'evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-trace-probe/bootstrap', '--rounds', '2', '--output', 'evidence/qualification/memory-probe/remote-protocol-native-warm-v5']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/97a6b8d781f24b968fdf6661d1c5efca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 3d204e46dab74ad3a3fbb8fcc176ecdd</summary>
+
+**Why:** Verify real native total trace capacity failure retains the durable prefix and remains incomplete
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-trace-probe/bootstrap --fault-case trace_cap --output evidence/qualification/memory-probe/remote-protocol-native-cap-fault-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:07:44.443523+00:00 · **UTC completion:** 2026-10-20T17:07:46.136308+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'python/native_remote_trace_runner.py', '--extension', 'evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap', '--launcher', 'evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher', '--probe', 'evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-trace-probe/bootstrap', '--fault-case', 'trace_cap', '--output', 'evidence/qualification/memory-probe/remote-protocol-native-cap-fault-v1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3d204e46dab74ad3a3fbb8fcc176ecdd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8c54830b76a14b889c98a491e4a6465a</summary>
+
+**Why:** Reclaim only regenerable host Cargo debug cache after its tests settled; retain every source, raw evidence file, archived native binary and cross-build target
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import json,shutil,time; root=Path.cwd(); target=root/"target/debug"; assert root.name=="capture-v10" and (root/"Cargo.toml").is_file(); assert target.is_dir() and not target.is_symlink() and target.resolve()==root.resolve()/"target/debug"; receipt=root/"evidence/build/host-debug-cache-reclamation-v1.json"; receipt.parent.mkdir(parents=True,exist_ok=True); assert not receipt.exists(); record={"schema_version":1,"path":"target/debug","classification":"REGENERABLE_CARGO_BUILD_CACHE_ONLY","started_utc_ns":time.time_ns(),"preserved":["src","vendor","crates","evidence","target/aarch64-unknown-linux-gnu","target/x86_64-unknown-linux-gnu","target/release"]}; receipt.write_text(json.dumps(record,indent=2)+"\n"); shutil.rmtree(target); record.update(status="REMOVED_REGENERABLE_CACHE",finished_utc_ns=time.time_ns(),free_bytes=shutil.disk_usage(root).free); receipt.write_text(json.dumps(record,indent=2)+"\n"); print(json.dumps(record))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:08:03.292307+00:00 · **UTC completion:** 2026-10-20T17:08:32.730933+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8c54830b76a14b889c98a491e4a6465a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c703ca404f5245ca8937d7c655b4998a</summary>
+
+**Why:** Rerun native failed-sink preservation using AWS-valid fixture request IDs
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-trace-probe/bootstrap --fault-case collector_sink_failure --output evidence/qualification/memory-probe/remote-protocol-native-sink-fault-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:09:24.245758+00:00 · **UTC completion:** 2026-10-20T17:09:28.055592+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c703ca404f5245ca8937d7c655b4998a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 33ab22a956f849f8b18068a09b9d64a0</summary>
+
+**Why:** Rerun native warm reuse after fixing typed fixture outcome comparison
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-trace-probe/bootstrap --rounds 2 --output evidence/qualification/memory-probe/remote-protocol-native-warm-v6
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:09:24.245759+00:00 · **UTC completion:** 2026-10-20T17:09:29.053691+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/33ab22a956f849f8b18068a09b9d64a0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 87c19c83a127435a92e14700b0363fb9</summary>
+
+**Why:** Rerun native capacity failure preservation using AWS-valid fixture request IDs
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-trace-probe/bootstrap --fault-case trace_cap --output evidence/qualification/memory-probe/remote-protocol-native-cap-fault-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:09:24.245783+00:00 · **UTC completion:** 2026-10-20T17:09:28.208289+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/87c19c83a127435a92e14700b0363fb9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4cdb6e00309742b3a38cbc0dc337ff04</summary>
+
+**Why:** Reclaim obsolete R9 host debug build cache only, keeping all historical sources, logs, raw evidence and native/release binaries
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import json,shutil,time; root=Path.cwd(); previous=root.parent/"capture-v9"; target=previous/"target/debug"; assert root.name=="capture-v10" and (previous/"Cargo.toml").is_file() and target.is_dir() and not target.is_symlink(); assert target.resolve()==previous.resolve()/"target/debug"; receipt=root/"evidence/build/previous-host-debug-cache-reclamation-v1.json"; assert not receipt.exists(); record={"path":"../capture-v9/target/debug","classification":"REGENERABLE_HOST_DEBUG_CACHE","started_utc_ns":time.time_ns(),"historical_sources_and_evidence":"PRESERVED"}; receipt.write_text(json.dumps(record,indent=2)+"\n"); shutil.rmtree(target); record.update(status="REMOVED_REGENERABLE_CACHE",finished_utc_ns=time.time_ns(),free_bytes=shutil.disk_usage(root).free); receipt.write_text(json.dumps(record,indent=2)+"\n"); print(json.dumps(record))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:09:33.658820+00:00 · **UTC completion:** 2026-10-20T17:09:35.651424+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4cdb6e00309742b3a38cbc0dc337ff04/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4b5f4594966b4cf6a78399a3cd2d9e43</summary>
+
+**Why:** Validate current scoped library against actual tiny Snappy Q6 query execution and direct codec/operator traces
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v9/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v9/remote-query-probe/bootstrap --output evidence/qualification/memory-probe/remote-query-native-v3
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:09:40.747160+00:00 · **UTC completion:** 2026-10-20T17:09:44.667315+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4b5f4594966b4cf6a78399a3cd2d9e43/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d1bf230de4044d358fdb3dd02e43827a</summary>
+
+**Why:** Independently replay latest native Q6 trace bytes through production operator/Parquet identity coverage and target resource audits
+
+**Command:**
+
+~~~sh
+python3 python/audit_native_query.py evidence/qualification/memory-probe/remote-query-native-v3
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:10:24.576695+00:00 · **UTC completion:** 2026-10-20T17:10:24.744649+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d1bf230de4044d358fdb3dd02e43827a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dda01818e87a492db723087fba46564e</summary>
+
+**Why:** Run all Python regressions after native fault fixture fixes and bounded retention integration
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:12:02.546805+00:00 · **UTC completion:** 2026-10-20T17:12:05.844074+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dda01818e87a492db723087fba46564e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3627a0be5a674a0ea40504addc8d7c9c</summary>
+
+**Why:** Keep unqualified runtime patch out of the documentation checkpoint while preserving all working source bytes
+
+**Command:**
+
+~~~sh
+git restore --staged -- vendor/lambda_runtime-0.14.4 evidence/build/runtime-response-scope
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T17:12:47.560122+00:00 · **UTC completion:** 2026-10-20T17:12:47.569045+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3627a0be5a674a0ea40504addc8d7c9c/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -133867,7 +135295,7 @@ Native release actions `297b67fabbb2498fac56f8a858c43d12` and `c660763623ad4ba48
 
 The first fixture incorrectly waited for the extension's next invocation request before executing its worker. The real extension appropriately waits for runtime-done/drain before calling next, so the fixture ordering was corrected. The next run reached the real worker Begin but the helper writer closed readiness without an informative failure. A diagnostic change retrieves its underlying startup result. Native v3 then established `remote helper arena allocation failed` under the 31 MiB helper address-space subdivision. The launcher and Rust readback both confirmed 32,505,856 bytes; process VmSize at Rust initialization was 16,240,640 bytes before the 12 MiB writer arena and added threads. This is a genuine capacity failure, not a passing memory qualification.
 
-The combined approved limit remains 64 MiB. A revised candidate subdivision assigns at most 40 MiB to the entire helper process (including loaded code, native SDK/TLS/runtime, allocator overhead and thread stacks), 16 MiB to worker telemetry fixed allocation, and the actual separate ring mapping (under 1 MiB for this policy). That leaves over 7 MiB for explicitly identified remaining ownership; it does not silently treat that headroom as proof that all unscoped allocations are covered. Worker scope gaps and bounded helper stacks are being corrected and will be checked natively. The helper's Rust requested-allocation counter remains separately capped at 31 MiB; that number is not substituted for its whole-process cap. All preceding native failures and source/binary snapshots remain saved. None authorizes cloud admission.
+The combined approved limit remains 64 MiB. A revised candidate subdivision assigns at most 40 MiB to the entire helper process (including loaded code, native SDK/TLS/runtime, allocator overhead and thread stacks), 16 MiB to worker telemetry fixed allocation, and the actual separate ring mapping (1,052,672 bytes in the native receipt, about 1.004 MiB). That leaves about 6.996 MiB for explicitly identified remaining ownership; it does not silently treat that headroom as proof that all unscoped allocations are covered. Worker scope gaps and bounded helper stacks are being corrected and will be checked natively. The helper's Rust requested-allocation counter remains separately capped at 31 MiB; that number is not substituted for its whole-process cap. All preceding native failures and source/binary snapshots remain saved. None authorizes cloud admission.
 
 Python action `4bc73d946a974afba40041de4e257291` passed 402 tests after partial-unsealed archive and identity-failure handling changes. Helper executable action `1a156b3303e849e28230ea6c401c4eaa` passed 45 tests. These results precede the new memory subdivision and later scoped-allocation edits; fresh checks are required for those bytes.
 
@@ -133910,3 +135338,72 @@ The preceding v6 run uploaded a valid complete trace but its worker-side verifie
 Native sources, binaries, raw objects, logs, clocks, commands and surviving partial workspaces are retained under `capture-v10/evidence/qualification/memory-probe/remote-protocol-native-v7/`. The fixture's 192 MiB container allowance also holds Python mocks; it is not used as proof of a 64 MiB telemetry cap. This one successful small protocol run does not qualify warm reuse, full query workloads, saturation, cancellation, runtime termination, or combined ownership. Those remain open before cloud admission.
 
 Remote verification action `bbe98053f92f423a941d792caf27b0f2` observed ownership commit `9be500594dcfe4f0724fa519af314f56b7a73b88` on the authorized research branch. Evidence upload to S3 is still separate from Git publication.
+
+
+## Meeting walkthrough: what the latest native check actually demonstrated
+
+**The question we are answering now:** can we keep detailed evidence without allowing the evidence collector to use uncontrolled memory, change invocation identities, or lose the connection between a query and its measurements? This precedes the new benchmark and model fitting.
+
+The query worker is the process that will run DataFusion. It sends fixed-size trace records through a bounded shared-memory ring. A separate helper process drains the ring, writes trace chunks, uploads them, and samples the worker's process resources. Keeping SDK, TLS, uploader threads and trace buffers in that helper allows a Linux process limit to cover their combined memory. The worker's own telemetry allocations have their separate fixed heap. The total ownership audit still needs to prove that every relevant allocation is covered.
+
+```mermaid
+sequenceDiagram
+    participant W as Worker
+    participant H as Helper
+    participant A as Evidence archive
+    W->>H: Begin with attempt, request, PID and process start identity
+    H-->>W: Ready after ring, writer and sampler initialization
+    W->>H: Event records through bounded ring
+    W->>H: Seal with finalization file hash and byte count
+    H->>A: Trace chunks, index and journals
+    H-->>W: Trace acknowledgement
+    Note over W,H: Worker can finish; full resource receipt is still pending
+    H->>H: Receive matching platform runtimeDone
+    H->>A: Final target-process samples and receipt
+    H->>H: Cleanup only after complete evidence prerequisites
+```
+
+For native protocol v7, the worker emitted **1,000 representative events**. Each event's wire representation is **176 bytes**. The single chunk was **176,008 bytes**, comprising those events and its eight-byte file header. The index records its filename, byte count, SHA-256, event count and sequence range. The worker received the index acknowledgement before the runtime completion event; otherwise waiting for that event while still inside the handler could deadlock the protocol.
+
+The worker remained alive while the fixture delivered its exact runtime-done event. The helper then finished **eight process samples**, archived them and published a complete late receipt. The fixture checked every receipt artifact against the bytes and SHA-256 actually received by its local S3 mock. The production controller's independent resource-identity checker also passed on those saved sample bytes. Both processes exited successfully and the completed attempt workspace was removed.
+
+**Why Docker is involved:** our computer is macOS, while Lambda runs Linux. This local container lets the actual ARM Linux binaries exercise `/proc`, Linux address-space limits, shared mappings, sockets and thread stacks. It has no network route to AWS. That test found a real sampler stack overflow that the macOS unit suite had not exposed. Docker here supplies a Linux qualification environment; it is not replacing AWS Lambda in the research benchmark.
+
+**What these memory numbers mean:** 16 MiB is the proposed worker telemetry heap capacity. The small protocol probe's charged peak in that heap was 4,218,968 bytes. The helper's whole-process virtual-address limit was 40 MiB, installed by its static launcher before the Rust executable loaded. Its Rust allocator separately observed a peak of 13,641,041 requested bytes. These describe different boundaries. We do not add two overlapping helper observations or call the Rust requested-byte figure its total memory. Passing this small case also does not establish that every full query, failure, or warm reuse fits the combined 64 MiB ownership contract.
+
+**Why we changed the index budget:** a visible setting of 2,048 chunks did not guarantee room for 2,048 actual index and upload records. The old smaller control budget reduced the effective capacity. Acknowledgement bookkeeping also needs space. The new capacity calculation includes all these charges, startup checks the effective result, and a test allocates the actual full-capacity structures. It does not generate 16 GiB merely to check a bookkeeping allocation.
+
+**What comes next:** repeat the protocol within one reused worker/helper environment; exercise actual Snappy Parquet query execution and error paths; validate memory ownership, complete traces and correctness; then perform admitted Lambda readiness and overhead checks. The full discovery, confirmation and sealed reserve blocks follow the admission gates. New model coefficients will be fitted only from the appropriate saved discovery data. The passing native protocol run is an engineering result, not a new runtime-prediction accuracy result.
+
+
+## Native query, warm reuse, allocation scopes and failure-archive follow-up
+
+**Actual native query execution.** Action `40c5bb507a794422925006f282d0fea5` passed the real pinned DataFusion Q6 SQL path over a generated local Snappy Parquet fixture. Its 4,096 rows are deliberately tiny and are not TPC-H SF1. Half the rows satisfy Q6: 2,048 × 100 × 0.06 = **12,288** expected revenue, independently constructed from the fixture. Actual correctness passed. The saved trace has **29,303 event records**, with direct codec, value decoder, Arrow batch, operator execution and operator-poll boundaries. Offline audit `8c7f650469764b85a38f042d200debc7` verified original uploaded chunk bytes/hashes and target process identities. Begin/end record counts are not a count of independent operations; inclusive overlapping timers cannot be added as wall time. Evidence: `capture-v10/evidence/qualification/memory-probe/remote-query-native-v2/`.
+
+**Warm reuse.** Action `a9eaf381fc5f4788bd14721d8feb0ad7` passed two protocol rounds within the same worker and helper processes. Each round preserved its distinct attempt/request/prefix and restarted its event sequence, without prior metadata leakage. Resource identity audit `4475bcd0be004f9d98a7fb8bc96ad43f` passed on eight first-round and twelve second-round samples. Earlier fixture attempts failed on mock metadata shape, ACK-publication ordering and a fixed first-round prefix; those are retained as failed attempts. Evidence: `capture-v10/evidence/qualification/memory-probe/remote-protocol-native-warm-v4/`. These results apply to their archived binary/source checkpoints, not later changed source.
+
+**Source recovery incident.** A maintenance command used a package-relative path with `git show HEAD:...` where a repository-relative path was required; shell redirection emptied nine previously clean vendor files. The action was stopped. Recovery action `fa4f96278e1d41a39acabd38c2542e41` restored those nine files byte-for-byte from their verified Git HEAD baseline; the receipt is `capture-v10/evidence/qualification/source-recovery-v1.json`. No proposed new vendor changes from that attempt were counted as preserved. Narrow telemetry scopes were then reapplied to the metadata construction in ten vendor files without whole-file formatting or wrapping query execution. Library compilation action `7c9382d5e73643b8b69d8e0b3e1bd96a` passed.
+
+**Failure archive improvement in progress.** The normal trace sink can fail while leaving valid raw chunks locally. The helper now has a separate retention-journal design: immutable raw uploads preserve those chunks without relabeling the original failed trace as successful. Every indexed chunk must match either its original durable ACK plus deletion outcome or a hash/length-verified retained upload. Python parses bounded journal lines (16 KiB), a 16 MiB journal cap and at most 2,048 chunk records. Independent review caught a serialized-reference wire mismatch and a weaker original ACK check; both were corrected before native fault qualification. Focused Python action `983e27069f2f4a18819800e2013b1172` passed. Whole-suite, current Rust binaries and native failure paths still need fresh qualification.
+
+**Memory arithmetic correction.** The native shared mapping is 1,052,672 bytes, slightly above 1 MiB. The candidate worker heap plus whole-helper address ceiling plus separately counted mapping leaves approximately **6.996 MiB**, not more than 7 MiB. This is conservative virtual-space budgeting, not a claim of measured physical RSS or complete strict-64-MiB proof. The worker's 4 MiB producer arena is already inside its 16 MiB fixed heap and is not added twice.
+
+
+## Current native failure-preservation checkpoint (2026-10-20)
+
+The current native ARM binaries were built by action `6cc6a0b67f9241169a3419e7a97a6eed`, under `capture-v10/evidence/qualification/memory-probe/remote-protocol-arm-v9/`. This is a local Linux qualification checkpoint; no R10 Lambda invocation or deployment occurred. The final response-serialization ownership patch being developed afterward is not covered by these binaries.
+
+| Check | Actual evidence | Outcome |
+|---|---|---|
+| Two captures in the same worker/helper | `33ab22a956f849f8b18068a09b9d64a0`, `remote-protocol-native-warm-v6/` | Both have complete trace, resource and raw archive receipts; completed workspaces cleaned. |
+| Forced original trace-sink failure | `c703ca404f5245ca8937d7c655b4998a`, `remote-protocol-native-sink-fault-v2/` | All 1,000 submitted records were written into the 176,008-byte raw chunk. Original sink remained failed. Separate retained upload matched the original local bytes and SHA-256. Trace remains incomplete; archive/resources complete; partial workspace retained. |
+| Forced total trace capacity failure | `87c19c83a127435a92e14700b0363fb9`, `remote-protocol-native-cap-fault-v2/` | Of 50,000 attempted records, 47,662 are in the 8,388,520-byte durable prefix. Missing suffix is explicit, never presented as measured. Original acknowledged prefix hash/length and journal coverage passed. Trace remains incomplete; archive/resources complete; partial workspace retained. |
+| Actual tiny Snappy Q6 execution | `4b5f4594966b4cf6a78399a3cd2d9e43`, `remote-query-native-v3/` | Query and reference comparison passed, with complete trace/resources/archive and cleanup. Independent replay `d1bf230de4044d358fdb3dd02e43827a` passed actual Parquet/operator identity checks. This is not a scale-factor benchmark. |
+
+The first attempts with this fixture are retained: fault request IDs contained underscores, which the extension correctly rejected as unsafe invocation identities; the normal receipt assertion incorrectly used Python object identity for a status string. The fixture was corrected to generate AWS-compatible IDs and compare typed outcome values, with focused regression tests. Those failed fixture attempts are not treated as instrument failures or AWS measurements.
+
+Fresh local suites passed at their respective current source checkpoints: **411 Python tests** (`e727063debbe49be93e3f37ad6bf11eb`), **73 worker-library tests** (`068a682ea22247d7b6be07295e0aabdf`), **73 worker-executable tests** (`2d144b51f7dc4f0bb6928b97525ad237`), **46 helper-executable tests and 19 protocol-probe tests** (`b5c8dee734544882a534daafd63ce6a9`). Later source changes require fresh affected checks.
+
+**Disk headroom:** actions `8c54830b76a14b889c98a491e4a6465a` and `4cdb6e00309742b3a38cbc0dc337ff04` removed only regenerable host Cargo debug caches from capture-v10 and the older capture-v9. Sources, dependency closures, all raw evidence and logs, archived native binaries, and cross/release build targets were retained. Free space rose from roughly 13 GiB to 54 GiB. Exact deletion receipts are `capture-v10/evidence/build/host-debug-cache-reclamation-v1.json` and `previous-host-debug-cache-reclamation-v1.json`. This does not waive the existing pre-dispatch space check; it will be checked again.
+
+**Publication:** remote verification action `0918cde4cf9a4b9e95405b9467d4e2c1` observed commit `dbe900b22cb7d47e21ae1f4fe025b98f39526598` on `codex/lambda-granular-v3-r10`. That includes the allocation guards, bounded auxiliary validation and controller raw-retention audit. The subsequent raw-retention helper implementation is committed locally at `267a1d19d75f26f66812a755cd17ad9604507636`; its push remains a separate action. No source push substitutes for S3 evidence durability.
