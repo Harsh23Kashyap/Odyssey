@@ -6,9 +6,9 @@
 
 The separate exporter has a static launcher applying a 31 MiB process virtual-address ceiling before Rust startup, and its native Linux ARM full protocol fixture passed with two 8 MiB synthetic objects. New fixed-heap qualification passed eight near-cap saturation/recovery rounds. The shared event ring now enforces one consumer, and all eleven native cross-process cases passed, including cooperative producer-wait expiry. The recorder’s extracted 176-byte encoder passed all 58 recorder tests. A separate PID-bound target sampler passed 13 checks against a real child process on native Linux ARM. These component results do not yet move the production recorder/writer/sampler into the helper or bound every worker telemetry copy.
 
-Next: complete that production ownership refactor, account for worker metadata/result/response/native paths, and qualify combined memory and failure behavior before cloud admission. Full local verification for the current source passed in `7fefc36aec6b460eb8963c22993ee4b7`, followed by actual-source freeze `e9bd71a03df649f094b53cbece546f30`. This source has not received a new x86 release build; confirmation, reserve capture, new model fitting, final archive closure and cleanup remain outstanding. The latest settled accounting remains preserved below: readiness ceiling 181 and global ceiling 15,584, with historical attempts never refunded. No cloud attempt was added by the local component checks.
+Next: complete that production ownership refactor, account for worker metadata/result/response/native paths, and qualify combined memory and failure behavior before cloud admission. The published checkpoint passed full local verification in `7fefc36aec6b460eb8963c22993ee4b7`, followed by actual-source freeze `e9bd71a03df649f094b53cbece546f30`. New remote-producer and periodic target-sampler drafts are now under review in the working tree and require fresh qualification. This source has not received a new x86 release build; confirmation, reserve capture, new model fitting, final archive closure and cleanup remain outstanding. The latest settled accounting remains preserved below: readiness ceiling 181 and global ceiling 15,584, with historical attempts never refunded. No cloud attempt was added by the local component checks.
 
-The branch push was freshly verified at `96cab0befe982888dc611e96fabefc74073feda1`. New raw native evidence is local and awaits S3 archival; the AWS session check reported expired credentials. Renewing credentials is a separate prerequisite for later archive/cloud actions. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
+The completed checkpoint was pushed and freshly verified at `ca4f9dca43f0419d99dda13b756ea335104dead4`; active integration drafts are separate from that published checkpoint. New raw native evidence is local and awaits S3 archival; the AWS session check reported expired credentials. Renewing credentials is a separate prerequisite for later archive/cloud actions. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
 
 **Receipt note.** One exploratory cross-build command was run directly in the shell before the receipt workflow was available; its shell result showed a successful x86_64 Linux ELF, but it is not treated as a frozen build. A direct standalone recorder test command also ran outside the action wrapper and had one timing-sensitive writer-barrier test fail. The later receipt-backed integrated `verify-local` run passed the recorder suite. These two direct commands are disclosed here and are not represented as durable action receipts.
 
@@ -122862,6 +122862,17 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 6ca72866b6b548999487ea732f07af1d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6ca72866b6b548999487ea732f07af1d/terminal.json) |
 | 472faa4e5d23466b8934b954b581abf2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/472faa4e5d23466b8934b954b581abf2/terminal.json) |
 | c5cc017afb0d45b4af9192ca912c2e99 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c5cc017afb0d45b4af9192ca912c2e99/terminal.json) |
+| d7f678ab7854463c8c180e974ac2b77f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d7f678ab7854463c8c180e974ac2b77f/terminal.json) |
+| c8d67a936e334d5ca5537447e77f4662 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c8d67a936e334d5ca5537447e77f4662/terminal.json) |
+| 61ac836258f54691957f3a08a3a8fe68 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/61ac836258f54691957f3a08a3a8fe68/terminal.json) |
+| 969403a0a6574a9599fd54133c91fc51 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/969403a0a6574a9599fd54133c91fc51/terminal.json) |
+| 27471a0b897848828169fa6bd602263f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/27471a0b897848828169fa6bd602263f/terminal.json) |
+| 90885bc189214da1a5b47be8eb5f7f59 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90885bc189214da1a5b47be8eb5f7f59/terminal.json) |
+| e5c487914ca341089ca6e5ff53b4f3aa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5c487914ca341089ca6e5ff53b4f3aa/terminal.json) |
+| 112f7d8cdb344f31af266452e234ca27 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/112f7d8cdb344f31af266452e234ca27/terminal.json) |
+| 676e78391d7145cdb2e1c176b3159d46 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/676e78391d7145cdb2e1c176b3159d46/terminal.json) |
+| 2c5055f2278646768a731fef2246f673 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2c5055f2278646768a731fef2246f673/terminal.json) |
+| 26e3cb39170a46a8855e748ab786011f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/26e3cb39170a46a8855e748ab786011f/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -130873,6 +130884,305 @@ git -c core.editor=true commit -m 'Include isolated telemetry foundations in the
 [Machine receipt](capture-v10/evidence/actions/c5cc017afb0d45b4af9192ca912c2e99/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · d7f678ab7854463c8c180e974ac2b77f</summary>
+
+**Why:** Record native telemetry component evidence and remaining integration
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'Record native telemetry component evidence and remaining integration'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:05:44.412094+00:00 · **UTC completion:** 2026-10-20T15:05:44.509855+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d7f678ab7854463c8c180e974ac2b77f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c8d67a936e334d5ca5537447e77f4662</summary>
+
+**Why:** Publish the verified telemetry integration-preparation checkpoint to the existing research branch
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:05:52.707797+00:00 · **UTC completion:** 2026-10-20T15:05:55.732781+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c8d67a936e334d5ca5537447e77f4662/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 61ac836258f54691957f3a08a3a8fe68</summary>
+
+**Why:** Verify the remote research branch contains the newly published local qualification checkpoint
+
+**Command:**
+
+~~~sh
+git ls-remote origin refs/heads/codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:06:41.405900+00:00 · **UTC completion:** 2026-10-20T15:06:42.934909+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/61ac836258f54691957f3a08a3a8fe68/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 969403a0a6574a9599fd54133c91fc51</summary>
+
+**Why:** Verify exact mapping size and non-overflow incomplete signaling needed by remote producer finalization
+
+**Command:**
+
+~~~sh
+cargo test --manifest-path crates/telemetry-shared-ring/Cargo.toml --offline --locked
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:16:10.964666+00:00 · **UTC completion:** 2026-10-20T15:16:12.421367+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/969403a0a6574a9599fd54133c91fc51/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 27471a0b897848828169fa6bd602263f</summary>
+
+**Why:** Verify bounded IPC frame recovery and existing metadata/durable-ACK behavior before remote trace control integration
+
+**Command:**
+
+~~~sh
+cargo test --offline --features lambda --bin bootstrap worker_chunk_ipc::tests -- --test-threads=1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:24:18.601212+00:00 · **UTC completion:** 2026-10-20T15:24:19.387535+00:00
+
+**Actual status:** FAILED; **exit code:** 101
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['cargo', 'test', '--offline', '--features', 'lambda', '--bin', 'bootstrap', 'worker_chunk_ipc::tests', '--', '--test-threads=1']' returned non-zero exit status 101.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/27471a0b897848828169fa6bd602263f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 90885bc189214da1a5b47be8eb5f7f59</summary>
+
+**Why:** Build the actual periodic PID sampler utility for native ARM Linux qualification; no Lambda invocation
+
+**Command:**
+
+~~~sh
+env PATH=tools/cargo-lambda-v1.9.2:tools/zig/0.14.1/ziglang:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/Users/harshkashyap/.cargo/bin tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --locked --offline --arm64 --bin target-process-probe --lambda-dir evidence/qualification/memory-probe/target-process-arm-v2 --output-format binary -j4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:26:02.603629+00:00 · **UTC completion:** 2026-10-20T15:27:37.582764+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/90885bc189214da1a5b47be8eb5f7f59/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e5c487914ca341089ca6e5ff53b4f3aa</summary>
+
+**Why:** Check periodic fixture Python syntax and sampler/probe formatting before native execution
+
+**Command:**
+
+~~~sh
+python3 -c 'import ast,pathlib,subprocess; ast.parse(pathlib.Path("python/target_process_fixture.py").read_text()); subprocess.run(["rustfmt","--edition","2021","--check","src/resources.rs","src/bin/target_process_probe.rs"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:26:09.916461+00:00 · **UTC completion:** 2026-10-20T15:26:10.007670+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e5c487914ca341089ca6e5ff53b4f3aa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 112f7d8cdb344f31af266452e234ca27</summary>
+
+**Why:** Verify periodic target sampler, no-clobber evidence handling, and resource serialization on the current source
+
+**Command:**
+
+~~~sh
+cargo test --offline --lib resources::tests -- --test-threads=1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:27:27.024476+00:00 · **UTC completion:** 2026-10-20T15:28:23.046611+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/112f7d8cdb344f31af266452e234ca27/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 676e78391d7145cdb2e1c176b3159d46</summary>
+
+**Why:** Exercise periodic worker PID sampling natively on Linux with raw rows and terminal target-loss evidence; no AWS access
+
+**Command:**
+
+~~~sh
+python3 python/native_foundation_runner.py --kind target --binary evidence/qualification/memory-probe/target-process-arm-v2/target-process-probe/bootstrap --output evidence/qualification/memory-probe/target-process-native-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:27:54.072906+00:00 · **UTC completion:** 2026-10-20T15:27:57.389731+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/676e78391d7145cdb2e1c176b3159d46/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2c5055f2278646768a731fef2246f673</summary>
+
+**Why:** Verify both periodic resource tests and nested PID identity/availability tests on stable shared crate source
+
+**Command:**
+
+~~~sh
+cargo test --offline --lib resources:: -- --test-threads=1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:28:55.596108+00:00 · **UTC completion:** 2026-10-20T15:29:25.453728+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2c5055f2278646768a731fef2246f673/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 26e3cb39170a46a8855e748ab786011f</summary>
+
+**Why:** Independently verify remote producer/writer durability, overlap semantics, bounded finalization and legacy recorder regressions
+
+**Command:**
+
+~~~sh
+cargo test --offline --manifest-path crates/granular-trace/Cargo.toml --lib -- --test-threads=1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T15:28:56.721805+00:00 · **UTC completion:** 2026-10-20T15:29:00.776402+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/26e3cb39170a46a8855e748ab786011f/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -131555,3 +131865,38 @@ Action `7fefc36aec6b460eb8963c22993ee4b7` passed after the verification entrypoi
 Actual-source freeze `e9bd71a03df649f094b53cbece546f30` succeeded with no pending approval reference. Its SHA-256 is `093c5cd9dbb222051cd53a3c233a5811c6449ac571301edeca8bb9b4444c99d2`. The frozen bytes include the isolated foundations, event wire, PID sampler API, qualification tools and strengthened verification entrypoint. A new x86 release for this exact source has not been built; the preceding release must not be described as matching these bytes.
 
 This increment establishes usable components and native evidence for the next ownership refactor. It does not install the shared ring/fixed heap in the worker, move the periodic sampler to the helper, or satisfy total telemetry memory. Cloud admission stays closed. New native raw evidence remains local because the AWS session check failed; Git publication and raw S3 durability are separate evidence states.
+
+
+### Transition to production ownership integration — work in progress
+
+Push action `c8d67a936e334d5ca5537447e77f4662` succeeded. Remote verification `61ac836258f54691957f3a08a3a8fe68` observed `ca4f9dca43f0419d99dda13b756ea335104dead4`. That completed checkpoint includes the frozen component work above. The following new drafts are not covered by freeze `093c5cd9...` and are not admitted for deployment.
+
+The recorder is now being extended with a ring-backed RemoteProducer through the existing TraceContext API. Its constructor avoids a local event queue, chunk/index buffers, capture directory and worker writer/uploader threads. It keeps separately configured producer arena storage, copied boundary names, metadata and IDs, and emits original EventRecord bytes. Its finalization explicitly says that helper processing is pending. Initial review found missing metadata-operation admission and potentially blocking mutex acquisition after a finalization timeout. These are being corrected before the new path can qualify; an initial test pass is not treated as proof of the reviewed finalization requirements.
+
+The periodic TargetSampler draft runs the PID-bound reader on its caller’s sampler thread, with its own clock domain, actual offsets/missed ticks/overhead, and separate sampler-process and target-process fields. It marks target loss partial rather than substituting helper CPU. Its focused resources suite passed 19 tests; native periodic coverage and the full current-source suite remain to run. The original worker sampling path is still selected, so this API alone does not remove worker sampling costs.
+
+A direct parent `cargo check --offline --lib` completed successfully while adding the shared-ring path dependency. Inspection confirmed the root Cargo.lock adds only that local package and its dependency edge; registry versions were not regenerated. This direct command was not wrapped in an action receipt and is not a source qualification gate. Fresh receipt-backed checks remain required. Ring now exposes its exact mapped length and a separate incomplete flag that does not invent capacity overflow; these support the remote producer control record and timeout path.
+
+### Why the ownership refactor is needed, and what is changing
+
+The current handler still starts `Recorder::start_with_sink` and the schema-3 `Sampler::start_with_pool` inside the worker. That means the worker owns the old recorder backing, writer resources and sampler costs. Sending already-written chunks to the extension moves S3 export but does not move their creation or all the metadata/result allocations. The strict combined 64 MiB requirement therefore remains open.
+
+The replacement has three explicit responsibilities:
+
+1. The worker's `RemoteProducer` assigns its original event IDs and monotonic offsets, then publishes the existing 176-byte event representation into a bounded shared mapping. It does not create a second local chunk queue or writer.
+2. The helper's `RemoteWriter` drains that mapping while the query is running, uses the existing durable chunk/index/upload machinery, and receives the final dictionary and counter record at sealing. A pending reservation or missing final control is incomplete evidence, not a successfully drained trace.
+3. The helper's `TargetSampler` reads the worker PID **and process start ticks**, preserving target CPU/RSS/procfs observations separately from the helper's own resource use. Its 100 ms schedule records actual offsets, missed ticks and cost; the schedule is not a claim of exact sampling accuracy.
+
+Worker event offsets remain in the worker clock domain. Helper writer/sampler costs use their own domain. Remote queue age is unavailable unless a shared-clock method is explicitly established; subtracting an arbitrary helper `Instant` from a worker event offset would invent that measurement. Local recorder queue ages retain their existing meaning.
+
+Periodic qualification now has an explicit `--sample PID EXPECTED_START_TICKS OUTPUT_PATH DURATION_MS` utility path, bounded to at most 10 seconds. Output creation refuses an existing file, preserving earlier evidence rather than truncating it. Thread startup returns an error if it cannot create the sampler thread. The native fixture will check live repeated sampling and a reaped target; its execution is still pending at this entry.
+
+Review of the existing upload-control server found that its 100 ms per-read timeout could repeat forever while waiting for an incomplete frame. The server now applies one finite 120-second frame deadline across header and body. This deadline is separate from the upload-ACK budget and the producer's 100 ms wait budget. New tests exercise partial-header expiry and a shared header/body deadline, with generous scheduling tolerance. Parent verification action `27471a0b897848828169fa6bd602263f` could not compile while the parallel writer-core refactor was changing the shared crate API. That failed attempt remains recorded; neither these tests nor the current source are reported qualified yet.
+
+### Periodic sampler native qualification
+
+The sampler increment now has executed evidence. ARM Linux build action `90885bc189214da1a5b47be8eb5f7f59` succeeded. Native fixture action `676e78391d7145cdb2e1c176b3159d46` passed all **20 checks**, preserving the binary, selected source bytes, commands, raw JSONL and report under `capture-v10/evidence/qualification/memory-probe/target-process-native-v2/`. Its live target produced four samples, with one stable target PID/incarnation, correct CPU tick/page units, matching helper PID in the helper's raw process status, ordered offsets, and successful flush/sync. It recorded 1,454,999 ns of sampling overhead and zero missed ticks in this small run; this is one fixture observation, not a production overhead estimate.
+
+After the target was terminated and reaped, a separate periodic run wrote one terminal INVALID target record with CPU and memory absent. Its summary was `PARTIAL_TARGET_UNAVAILABLE`, `complete=false`, with successful flush/sync. It did not report the helper's CPU as worker CPU. Parent resource-suite action `112f7d8cdb344f31af266452e234ca27` passed on the current resource source. The native fixture ran with networking disabled and a 128 MiB container allowance; that allowance is not the required combined 64 MiB telemetry proof. Production helper selection and the combined cap remain outstanding.
+
+The first focused filter selected 10 periodic/resource tests. Expanded action `2c5055f2278646768a731fef2246f673` selected both the resource tests and nested target-process tests: **20 passed**. Remote recorder regression action `26e3cb39170a46a8855e748ab786011f` passed 66 tests. Subsequent review found that a missing remote finalization record would fall back to a helper clock anchor and zero producer-wait setting; those values are being changed to explicitly unavailable rather than presented as worker measurements. The 66-test result therefore establishes that reviewed checkpoint, not the yet-to-be-corrected missing-control semantics.

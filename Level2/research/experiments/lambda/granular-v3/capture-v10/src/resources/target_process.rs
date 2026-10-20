@@ -39,7 +39,7 @@ struct TargetMemory {
 }
 
 #[derive(Serialize)]
-struct TargetProcessRecord {
+pub(super) struct TargetProcessRecord {
     schema_version: u32,
     scope: &'static str,
     consistency: &'static str,
@@ -62,6 +62,12 @@ struct TargetProcessRecord {
     page_size_bytes: Option<u64>,
     cgroup_scope: &'static str,
     cgroup_availability: &'static str,
+}
+
+impl TargetProcessRecord {
+    pub(super) fn terminal_unavailable(&self) -> bool {
+        matches!(self.availability, "INVALID" | "UNSUPPORTED")
+    }
 }
 
 impl TargetProcessRecord {
@@ -150,11 +156,19 @@ pub fn write_target_process_snapshot(
     identity: TargetIdentity,
     output: impl io::Write,
 ) -> serde_json::Result<()> {
-    #[cfg(target_os = "linux")]
-    let record = sample_at(Path::new("/proc"), identity);
-    #[cfg(not(target_os = "linux"))]
-    let record = TargetProcessRecord::unsupported(identity);
+    let record = snapshot_for_target(identity);
     serde_json::to_writer(output, &record)
+}
+
+pub(super) fn snapshot_for_target(identity: TargetIdentity) -> TargetProcessRecord {
+    #[cfg(target_os = "linux")]
+    {
+        sample_at(Path::new("/proc"), identity)
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        TargetProcessRecord::unsupported(identity)
+    }
 }
 
 #[cfg(target_os = "linux")]

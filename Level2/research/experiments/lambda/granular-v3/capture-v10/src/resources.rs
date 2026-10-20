@@ -560,6 +560,170 @@ struct SampleRecord<'a> {
     sample: ProcessSnapshot,
     workspace: WorkspaceUsage,
 }
+
+#[derive(Serialize)]
+struct TargetSampleRecord<'a> {
+    schema_version: u32,
+    sampler_pid: u32,
+    clock_domain: &'a str,
+    utc_anchor_ns: &'a str,
+    offset_ns: u64,
+    target: target_process::TargetProcessRecord,
+    /// This is the sampler/helper process, never target worker telemetry.
+    sampler_process: ProcessSnapshot,
+    workspace: WorkspaceUsage,
+}
+
+/// Periodic sampler for a previously discovered PID/start-tick identity.
+/// Schema-3 `Sampler` remains the existing self-sampler API.
+pub struct TargetSampler {
+    stop: Arc<(Mutex<bool>, Condvar)>,
+    thread: Option<thread::JoinHandle<std::io::Result<Value>>>,
+}
+
+impl TargetSampler {
+    pub fn start_for_target(path: PathBuf, identity: TargetIdentity) -> std::io::Result<Self> {
+        let workspace = path.parent().unwrap_or(Path::new("/tmp")).to_path_buf();
+        let file = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(path)?;
+        let stop = Arc::new((Mutex::new(false), Condvar::new()));
+        let signal = stop.clone();
+        let thread = thread::Builder::new()
+            .name("target-process-sampler".to_string())
+            .spawn(move || {
+                let sampler_pid = std::process::id();
+                let origin = Instant::now();
+                let utc_anchor_ns = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap_or_default()
+                    .as_nanos()
+                    .to_string();
+                let clock_domain = format!("target-sampler-{}", uuid::Uuid::new_v4());
+                let mut file = BufWriter::with_capacity(64 * 1024, file);
+                let mut count = 0usize;
+                let mut missed = 0usize;
+                let mut overhead = 0u64;
+                let mut next = origin;
+                let mut termination_reason = "STOP_REQUESTED";
+                let mut write_error = None;
+                loop {
+                    let sample_started = Instant::now();
+                    let offset_ns = elapsed(origin);
+                    let target = target_process::snapshot_for_target(identity);
+                    let target_unavailable = target.terminal_unavailable();
+                    let record = TargetSampleRecord {
+                        schema_version: 4,
+                        sampler_pid,
+                        clock_domain: &clock_domain,
+                        utc_anchor_ns: &utc_anchor_ns,
+                        offset_ns,
+                        target,
+                        sampler_process: process_snapshot(),
+                        workspace: workspace_usage(&workspace),
+                    };
+                    if let Err(error) = serde_json::to_writer(&mut file, &record) {
+                        write_error = Some(error.to_string());
+                        termination_reason = "WRITE_ERROR";
+                        break;
+                    }
+                    if let Err(error) = file.write_all(b"\n") {
+                        write_error = Some(error.to_string());
+                        termination_reason = "WRITE_ERROR";
+                        break;
+                    }
+                    count += 1;
+                    overhead = overhead.saturating_add(elapsed(sample_started));
+                    if target_unavailable {
+                        termination_reason = "TARGET_UNAVAILABLE";
+                        break;
+                    }
+                    next += Duration::from_millis(100);
+                    while next < Instant::now() {
+                        missed = missed.saturating_add(1);
+                        next += Duration::from_millis(100);
+                    }
+                    let (lock, cv) = &*signal;
+                    let guard = lock.lock().unwrap();
+                    if *guard {
+                        break;
+                    }
+                    let (guard, _) = cv
+                        .wait_timeout(guard, next.saturating_duration_since(Instant::now()))
+                        .unwrap();
+                    if *guard {
+                        break;
+                    }
+                }
+                let flush_error = file.flush().err().map(|error| error.to_string());
+                let sync_error = file
+                    .get_ref()
+                    .sync_all()
+                    .err()
+                    .map(|error| error.to_string());
+                let target_lost = termination_reason == "TARGET_UNAVAILABLE";
+                let complete = write_error.is_none()
+                    && flush_error.is_none()
+                    && sync_error.is_none()
+                    && !target_lost;
+                let availability = if target_lost {
+                    "PARTIAL_TARGET_UNAVAILABLE"
+                } else if complete {
+                    "COMPLETE"
+                } else {
+                    "ERROR"
+                };
+                Ok(json!({
+                    "sampler_pid": sampler_pid,
+                    "clock_domain": clock_domain,
+                    "utc_anchor_ns": utc_anchor_ns,
+                    "samples": count,
+                    "missed_ticks": missed,
+                    "overhead_ns": overhead,
+                    "buffer_bytes": 65536,
+                    "target_interval_ns": 100_000_000,
+                    "termination_reason": termination_reason,
+                    "write_error": write_error,
+                    "flush_status": if flush_error.is_none() { "OK" } else { "ERROR" },
+                    "flush_error": flush_error,
+                    "sync_status": if sync_error.is_none() { "OK" } else { "ERROR" },
+                    "sync_error": sync_error,
+                    "availability": availability,
+                    "complete": complete,
+                }))
+            })?;
+        Ok(Self {
+            stop,
+            thread: Some(thread),
+        })
+    }
+
+    pub fn finish(mut self) -> std::io::Result<Value> {
+        self.stop_now();
+        self.thread
+            .take()
+            .unwrap()
+            .join()
+            .map_err(|_| std::io::Error::other("target sampler panicked"))?
+    }
+
+    fn stop_now(&self) {
+        let (lock, cv) = &*self.stop;
+        *lock.lock().unwrap() = true;
+        cv.notify_all();
+    }
+}
+
+impl Drop for TargetSampler {
+    fn drop(&mut self) {
+        self.stop_now();
+        if let Some(thread) = self.thread.take() {
+            let _ = thread.join();
+        }
+    }
+}
+
 pub fn free_bytes(path: &Path) -> std::io::Result<u64> {
     use std::os::unix::ffi::OsStrExt;
     let p = std::ffi::CString::new(path.as_os_str().as_bytes())?;
@@ -813,6 +977,85 @@ mod tests {
             assert_eq!(row["workspace"]["scope"], "attempt_directory");
             assert!(row["sample"]["cgroup"]["values"].get("cpu.stat").is_some());
         }
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn target_sampler_records_unavailable_target_separately_and_stops_cleanly() {
+        let root =
+            std::env::temp_dir().join(format!("granular-target-sampler-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir(&root).unwrap();
+        let path = root.join("target-samples.jsonl");
+        let sampler = TargetSampler::start_for_target(
+            path.clone(),
+            TargetIdentity {
+                pid: 0,
+                start_ticks: u64::MAX,
+            },
+        )
+        .unwrap();
+        let summary = sampler.finish().unwrap();
+        let text = std::fs::read_to_string(&path).unwrap();
+        let rows: Vec<Value> = text
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect();
+        assert_eq!(rows.len(), 1);
+        let row = &rows[0];
+        assert_eq!(row["schema_version"], 4);
+        assert_eq!(row["clock_domain"], summary["clock_domain"]);
+        assert_eq!(row["sampler_pid"], summary["sampler_pid"]);
+        assert!(row["clock_domain"]
+            .as_str()
+            .unwrap()
+            .starts_with("target-sampler-"));
+        assert_eq!(row["target"]["schema_version"], 4);
+        assert_eq!(row["target"]["pid"], 0);
+        assert_eq!(row["target"]["cpu"], Value::Null);
+        assert_eq!(row["target"]["memory"], Value::Null);
+        assert!(matches!(
+            row["target"]["availability"].as_str(),
+            Some("INVALID" | "UNSUPPORTED")
+        ));
+        assert_eq!(row["target"]["cgroup_availability"], "NOT_READ");
+        assert_eq!(
+            row["sampler_process"]["scope"],
+            "process_including_collector"
+        );
+        assert_eq!(row["workspace"]["scope"], "attempt_directory");
+        assert_eq!(summary["termination_reason"], "TARGET_UNAVAILABLE");
+        assert_eq!(summary["availability"], "PARTIAL_TARGET_UNAVAILABLE");
+        assert_eq!(summary["complete"], false);
+        assert_eq!(summary["flush_status"], "OK");
+        assert_eq!(summary["sync_status"], "OK");
+        assert_eq!(summary["samples"], 1);
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn target_sampler_refuses_to_truncate_existing_output() {
+        let root = std::env::temp_dir().join(format!(
+            "granular-target-sampler-existing-{}",
+            uuid::Uuid::new_v4()
+        ));
+        std::fs::create_dir(&root).unwrap();
+        let path = root.join("target-samples.jsonl");
+        std::fs::write(&path, b"preserve this evidence\n").unwrap();
+        let result = TargetSampler::start_for_target(
+            path.clone(),
+            TargetIdentity {
+                pid: 0,
+                start_ticks: u64::MAX,
+            },
+        );
+        assert_eq!(
+            result
+                .err()
+                .expect("existing output must be rejected")
+                .kind(),
+            std::io::ErrorKind::AlreadyExists
+        );
+        assert_eq!(std::fs::read(&path).unwrap(), b"preserve this evidence\n");
         std::fs::remove_dir_all(root).unwrap();
     }
 }
