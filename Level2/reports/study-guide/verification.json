@@ -1,0 +1,50 @@
+{
+  "additional_visuals": {
+    "coverage_158_dots": "PASS",
+    "freeze_boundary": "PASS",
+    "mobile_containment": "PASS",
+    "motion_and_pause": "PASS",
+    "visual_inspection": "desktop and mobile reviewed",
+    "worker_architecture": "PASS"
+  },
+  "artifact_sha256": "0b6789c9a2aca093656ff9e4cb511391c7cf54017be483be9f4539788d20ed7a",
+  "checks": {
+    "20 questions": true,
+    "all answers expanded for print": true,
+    "calculator": true,
+    "disclosure": true,
+    "editor": true,
+    "escape search": true,
+    "font scaling": true,
+    "matrix": true,
+    "mobile nav": true,
+    "nav closes": true,
+    "next frame": true,
+    "next-phase plan link": true,
+    "nine chapters": true,
+    "no runtime errors": true,
+    "pause stable": true,
+    "persistent progress": true,
+    "phone no horizontal overflow": true,
+    "play advances": true,
+    "print hides infrastructure": true,
+    "quiz": true,
+    "reduced motion no autoplay": true,
+    "reduced motion single step": true,
+    "reject zero denominator": true,
+    "replay reset": true,
+    "search finds content": true,
+    "seven chapters": true,
+    "source editor": true
+  },
+  "errors": [],
+  "external_dependencies": false,
+  "scientific_files_modified": false,
+  "visual_review": {
+    "desktop": "reviewed",
+    "model_and_results": "reviewed",
+    "phone_390px": "reviewed; no horizontal overflow",
+    "print": "generated A4 with expanded answers; first page visually reviewed",
+    "revision_sheet": "reviewed"
+  }
+}
