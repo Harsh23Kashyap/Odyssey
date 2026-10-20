@@ -99,6 +99,11 @@ def telemetry_resource_contract(config, root=ROOT):
                 'helper_rlimit_as_bytes','helper_rust_global_alloc_cap_bytes','shared_ring_mapping_bytes','producer_wait_ms']):
         raise ValueError('TELEMETRY_ALLOCATION_CONTRACT_LIMITS_INVALID')
     mode = platform_capture_mode(config)
+    platform_profile = config.get('platform_capture', {})
+    if mode == 'telemetry_api' and (
+            platform_profile.get('external_extension') != 'REQUIRED_EXTERNAL_PROCESS'
+            or platform_profile.get('external_extension_semantics') != 'REQUIREMENT_ONLY_ACTUAL_DEPLOYMENT_PROVEN_BY_DEPLOYMENT_AND_READINESS_RECEIPTS'):
+        raise ValueError('PLATFORM_CAPTURE_EXTERNAL_REQUIREMENT_INVALID')
     expected_kind = {'telemetry_api': 'EXTERNAL_EXTENSION_PROCESS',
                      'telemetry_api_internal': 'INTERNAL_RUNTIME_THREADS'}.get(mode)
     if expected_kind and extension.get('deployment_kind') != expected_kind:

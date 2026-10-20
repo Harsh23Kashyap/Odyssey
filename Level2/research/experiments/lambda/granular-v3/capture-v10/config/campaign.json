@@ -163,7 +163,8 @@
   "platform_capture": {
     "admission": "REQUIRES_DEPLOYED_REGISTRATION_SUBSCRIPTION_RAW_RUNTIME_DONE_AND_REPORT_JOIN",
     "cloudwatch_report_required": true,
-    "external_extension": "NOT_DEPLOYED",
+    "external_extension": "REQUIRED_EXTERNAL_PROCESS",
+    "external_extension_semantics": "REQUIREMENT_ONLY_ACTUAL_DEPLOYMENT_PROVEN_BY_DEPLOYMENT_AND_READINESS_RECEIPTS",
     "internal_extension": "NOT_USED_EXTERNAL_EXTENSION",
     "mode": "telemetry_api",
     "raw_telemetry_api_events": "REQUIRED",

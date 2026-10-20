@@ -18,7 +18,9 @@ class ExternalPlatformTests(unittest.TestCase):
 
     def test_external_profile_is_explicit_and_deployment_is_still_blocked(self):
         self.assertEqual(platform_capture_mode(self.config), 'telemetry_api')
-        self.assertEqual(self.config['platform_capture']['external_extension'], 'NOT_DEPLOYED')
+        self.assertEqual(self.config['platform_capture']['external_extension'], 'REQUIRED_EXTERNAL_PROCESS')
+        self.assertEqual(self.config['platform_capture']['external_extension_semantics'],
+                         'REQUIREMENT_ONLY_ACTUAL_DEPLOYMENT_PROVEN_BY_DEPLOYMENT_AND_READINESS_RECEIPTS')
         self.assertEqual(self.config['platform_capture']['internal_extension'], 'NOT_USED_EXTERNAL_EXTENSION')
         self.assertEqual(self.config['platform_capture']['raw_telemetry_api_events'], 'REQUIRED')
         self.assertEqual(self.config['platform_capture']['shutdown_event'], 'AWS_EXTERNAL_EXTENSION_SHUTDOWN_EVENT')
@@ -30,6 +32,17 @@ class ExternalPlatformTests(unittest.TestCase):
         config['telemetry_resource_contract']['extension']['deployment_kind'] = 'INTERNAL_RUNTIME_THREADS'
         with self.assertRaisesRegex(ValueError, 'TELEMETRY_EXTENSION_PROCESS_SCOPE_MISMATCH'):
             telemetry_resource_contract(config)
+
+    def test_external_profile_rejects_deployment_state_or_changed_semantics(self):
+        for field, value in (
+            ('external_extension', 'NOT_DEPLOYED'),
+            ('external_extension_semantics', 'ACTUALLY_DEPLOYED'),
+        ):
+            config = copy.deepcopy(self.config)
+            config['platform_capture'][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(
+                    ValueError, 'PLATFORM_CAPTURE_EXTERNAL_REQUIREMENT_INVALID'):
+                telemetry_resource_contract(config)
 
     def test_function_config_binds_the_external_layer_identity(self):
         result = function_config(self.config, 1769, 'a'*64, 'arn:layer:telemetry', 'b'*64)

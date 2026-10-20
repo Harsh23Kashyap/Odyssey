@@ -446,7 +446,8 @@ fn checked_platform_capture(
         .get("platform_capture")
         .cloned()
         .unwrap_or_else(|| {
-            json!({"mode":"telemetry_api","external_extension":"REQUIRED",
+            json!({"mode":"telemetry_api","external_extension":"REQUIRED_EXTERNAL_PROCESS",
+            "external_extension_semantics":"REQUIREMENT_ONLY_ACTUAL_DEPLOYMENT_PROVEN_BY_DEPLOYMENT_AND_READINESS_RECEIPTS",
             "raw_telemetry_api_events":"REQUIRED"})
         });
     match profile["mode"].as_str() {
@@ -465,6 +466,13 @@ fn checked_platform_capture(
             }
         }
         Some("telemetry_api") | Some("telemetry_api_internal") => {
+            if profile["mode"] == "telemetry_api"
+                && (profile["external_extension"] != "REQUIRED_EXTERNAL_PROCESS"
+                    || profile["external_extension_semantics"]
+                        != "REQUIREMENT_ONLY_ACTUAL_DEPLOYMENT_PROVEN_BY_DEPLOYMENT_AND_READINESS_RECEIPTS")
+            {
+                bail!("external telemetry extension profile must state requirement, not deployment state")
+            }
             if profile["mode"] == "telemetry_api_internal"
                 && (expected_identities.get("telemetry") != expected_identities.get("build")
                     || profile["external_extension"] != "NOT_DEPLOYED"
@@ -1390,7 +1398,10 @@ mod platform_capture_tests {
         let mismatched = "b".repeat(64);
         for config in [
             json!({}),
-            json!({"platform_capture":{"mode":"telemetry_api"}}),
+            json!({"platform_capture":{"mode":"telemetry_api",
+                "external_extension":"REQUIRED_EXTERNAL_PROCESS",
+                "external_extension_semantics":"REQUIREMENT_ONLY_ACTUAL_DEPLOYMENT_PROVEN_BY_DEPLOYMENT_AND_READINESS_RECEIPTS",
+                "raw_telemetry_api_events":"REQUIRED"}}),
         ] {
             assert!(checked_platform_capture(
                 &config,
@@ -1415,6 +1426,28 @@ mod platform_capture_tests {
                 &config,
                 &json!({"telemetry":"not-a-sha"}),
                 Some("not-a-sha")
+            )
+            .is_err());
+        }
+    }
+
+    #[test]
+    fn external_profile_requires_requirement_marker_and_receipt_semantics() {
+        let expected = "a".repeat(64);
+        for (external_extension, semantics) in [
+            ("NOT_DEPLOYED", "REQUIREMENT_ONLY_ACTUAL_DEPLOYMENT_PROVEN_BY_DEPLOYMENT_AND_READINESS_RECEIPTS"),
+            ("REQUIRED_EXTERNAL_PROCESS", "ACTUALLY_DEPLOYED"),
+        ] {
+            let config = json!({"platform_capture":{
+                "mode":"telemetry_api",
+                "external_extension":external_extension,
+                "external_extension_semantics":semantics,
+                "raw_telemetry_api_events":"REQUIRED"
+            }});
+            assert!(checked_platform_capture(
+                &config,
+                &json!({"telemetry":expected}),
+                Some(&expected)
             )
             .is_err());
         }
@@ -1453,7 +1486,16 @@ mod platform_capture_tests {
         let profile = checked_platform_capture(&frozen, &identity, Some(actual)).unwrap();
         assert_eq!(profile, frozen["platform_capture"]);
         assert_eq!(profile["worker_full_trace_required"], true);
-        assert_eq!(profile["external_extension"], "NOT_DEPLOYED");
+        assert_eq!(
+            profile["external_extension"],
+            if profile["mode"] == "cloudwatch_only" {
+                "NOT_DEPLOYED"
+            } else if profile["mode"] == "telemetry_api_internal" {
+                "NOT_DEPLOYED"
+            } else {
+                "REQUIRED_EXTERNAL_PROCESS"
+            }
+        );
         assert_eq!(
             profile["raw_telemetry_api_events"],
             if profile["mode"] == "cloudwatch_only" {

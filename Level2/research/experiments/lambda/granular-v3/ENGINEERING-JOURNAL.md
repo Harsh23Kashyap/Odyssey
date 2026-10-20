@@ -2,15 +2,21 @@
 
 ## Current status and next action
 
-**Current checkpoint — 2026-10-20, remote ownership integrated locally; native qualification in progress.** R10 remains local-only: no R10 Lambda deployment or invocation has occurred, and the reserve remains sealed. The strict combined 64 MiB telemetry scope, including SDK/TLS/runtime allocations, is still **NOT MET**. Current source cannot borrow any historical release package's qualification.
+**Current checkpoint — 2026-10-21 IST.** R10 has dispatched **zero Lambda attempts**. Its strict combined telemetry-memory qualification is **NOT MET**. Discovery, current confirmation, sealed reserve capture and new model fitting have not started. The reserve remains unopened.
 
-The worker now uses its fixed telemetry allocation heap and remote shared-ring producer. The helper owns trace writing/export and PID-bound sampling. The candidate allocation subdivision is a 16 MiB worker heap, the ring's actual separate mapping (1,052,672 bytes, about 1.004 MiB), and a **40 MiB whole-helper virtual-address ceiling installed before Rust startup**. The helper also retains a separate 31 MiB Rust-allocation counter. This candidate subdivision is inside the total 64 MiB arithmetic; full ownership, lifecycle and workload qualification remain required. The old 31 MiB whole-helper subdivision failed native writer-arena allocation and is superseded for this integration.
+The allocation design is a **16 MiB worker fixed heap plus a 40 MiB whole-helper virtual-address envelope**, leaving 8 MiB unassigned within 64 MiB. The 4 MiB producer arena is inside the worker heap. The helper's 31 MiB Rust allocator cap and its 1,052,672-byte shared ring mapping are inside the helper envelope. Do not add these nested quantities twice or describe the envelope as a whole-invocation RSS cap.
 
-Local checks at the documented checkpoints passed **402 Python tests, 73 recorder tests, 70 worker executable tests and 45 helper executable tests**. The recorder suite now starts the full production arena/index/ACK configuration and verifies effective capacity of 2,048 chunks. Trace defaults remain 8 MiB chunks, a 16 GiB total cap, 512 MiB local spool and 100 ms producer wait, with a one-second flush target. Native runs use actual Linux worker/helper binaries and local TLS mocks with network disabled. They caught an undersized sampler stack and a worker verifier incorrectly expecting chunk references duplicated in the flat control manifest. Both were corrected. Native protocol v7 now passed the real worker/helper path, with all 1,000 events, eight target samples, complete late evidence and workspace cleanup. Native warm reuse v4 passed two rounds in the same worker/helper, with independent identity audits. A tiny actual Q6 Snappy fixture passed correctness and trace replay with 29,303 events. These do not qualify full workload memory/stress or failure lifecycle; those are the immediate next actions. These are qualification failures and repairs, not completed Lambda measurements.
+The current source passed complete canonical local verification: 423 Python tests, 74 library / 76 worker / 46 helper / 19 protocol-probe tests, the other workspace targets, 73 standalone recorder tests, 19 shared-ring tests, and nine fixed-heap unit tests plus one doctest. The stable external-process requirement correction is included. This source is frozen as `80d5223d…713c0`; its x86 release packaging is in progress. The preceding `3a629465…42aae` release and its canonical worker/layer packages remain preserved and hash-verified in S3; they are not silently relabeled as the corrected source. Actual deployment still requires matching receipts and gates.
 
-Next: extend the now-passing native protocol, warm reuse and tiny query execution to failure preservation and stress; qualify combined memory, workload correctness and overhead. Current source still needs its own full source freeze and x86 release. Discovery, current confirmation, sealed reserve capture, new models, final archive closure and scoped cleanup remain outstanding. Historical dispatch accounting is unchanged; readiness ceiling is 181 and global ceiling 15,584. Local qualification does not spend a Lambda invocation.
+Supplemental ARM Linux checks passed direct kernel address-space exhaustion at 40 MiB and production-capacity 16 MiB fixed-heap saturation/recovery. These are narrowly labeled mechanism checks. They do not establish simultaneous worker/helper saturation, complete telemetry ownership or an x86 runtime pass. Ordinary tiny-Q6, warm-reuse and fault-preservation receipts are retained separately. Qualification fixtures are not Lambda benchmark results.
 
-Reviewed Python evidence verification was pushed and remote-verified at `0e1b4a207f1e0730d4ac38b1c1bd1e007b7e42b9`. The remote-ownership increment was subsequently pushed and verified at `9be500594dcfe4f0724fa519af314f56b7a73b88`; its open qualification gates remain in force. New native raw evidence is local and awaits S3 archival. The last AWS check reported an expired session; credentials must be checked again before cloud actions. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
+**Current external limitations:** AWS explicitly denied the approved temporary qualification host's `RunInstances --dry-run`. GitHub refused publishing a new workflow because the existing sign-in lacks workflow scope; the workflow is preserved locally and no runner job ran. No permissions or credential scopes were changed. A local full-system x86 Linux guest is being prepared instead: QEMU 11.1.1 is installed, its 9p device is present, and the dated official Ubuntu image has downloaded completely with matching SHA-256. The guest has not yet booted. This will be emulated functional testing, not native x86 performance evidence.
+
+**Next actions:** finish x86 packaging of the checked source; complete the bounded guest setup and x86 mechanism/protocol checks; establish the complete memory-ownership and saturation evidence; then perform admitted deployed readiness, overhead and fault qualification. Full main/auxiliary measurements, frozen model selection, independent confirmation, sealed reserve capture, archive closure, offline replay and scoped cleanup remain required. No admission gate will be replaced by an assumed pass.
+
+The global historical dispatch total remains 718; the shared readiness ceiling is 181 and the global ceiling is 15,584. Local tests and archive transfers consume no Lambda attempts. The last ordinary checkpoint was pushed and independently remote-verified as `38947f56584e207da543dcb45d33580259d65d26` on `codex/lambda-granular-v3-r10`; later uncommitted work remains explicitly separate. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
+
+The chronological entries below preserve prior checkpoints, failures and superseded designs. Their old “next” actions and smaller test counts are historical; this section states the current work.
 
 **Receipt note.** One exploratory cross-build command was run directly in the shell before the receipt workflow was available; its shell result showed a successful x86_64 Linux ELF, but it is not treated as a frozen build. A direct standalone recorder test command also ran outside the action wrapper and had one timing-sensitive writer-barrier test fail. The later receipt-backed integrated `verify-local` run passed the recorder suite. These two direct commands are disclosed here and are not represented as durable action receipts.
 
@@ -123101,6 +123107,36 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 5f9dae82ff3f46eea66d397b48793b65 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f9dae82ff3f46eea66d397b48793b65/terminal.json) |
 | 3b65315937884ea9a8d78b5cc03b8848 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/3b65315937884ea9a8d78b5cc03b8848/terminal.json) |
 | 7e524fd03fc64011b7d6d0d6a9ebef26 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7e524fd03fc64011b7d6d0d6a9ebef26/terminal.json) |
+| 43063b65848a4c99901f2c5be57e40a6 | canonical-package-bundle-crosscheck | FAILED | [receipt](capture-v10/evidence/actions/43063b65848a4c99901f2c5be57e40a6/terminal.json) |
+| c9088ecfdfb247f5b959c99a0af42f8e | canonical-package-bundle-crosscheck | SUCCEEDED | [receipt](capture-v10/evidence/actions/c9088ecfdfb247f5b959c99a0af42f8e/terminal.json) |
+| 8d54996f6f794d6781ef4d75a202f80c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d54996f6f794d6781ef4d75a202f80c/terminal.json) |
+| 5327fee13c9341278366ab48156dd756 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5327fee13c9341278366ab48156dd756/terminal.json) |
+| c9c9d9d73edf4c92bb92c437d1394147 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c9c9d9d73edf4c92bb92c437d1394147/terminal.json) |
+| 7b942efe6dd04f0e87da4fe9ec8c13b1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7b942efe6dd04f0e87da4fe9ec8c13b1/terminal.json) |
+| 5b9c83a463d141d5925994bf348326b6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5b9c83a463d141d5925994bf348326b6/terminal.json) |
+| 3229db03117e40bcae2dfe2d9f373def | upload-and-verify-canonical-build-artifacts-s3 | SUCCEEDED | [receipt](capture-v10/evidence/actions/3229db03117e40bcae2dfe2d9f373def/terminal.json) |
+| a5ddbd6951b745b7b85652678278a078 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a5ddbd6951b745b7b85652678278a078/terminal.json) |
+| 654e226b1267414e93830384c6a6c4b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/654e226b1267414e93830384c6a6c4b7/terminal.json) |
+| f7578282d4dd45fb9ab5c7a5e1e9be55 | upload-and-verify-native-rlimit-witness-s3 | SUCCEEDED | [receipt](capture-v10/evidence/actions/f7578282d4dd45fb9ab5c7a5e1e9be55/terminal.json) |
+| 1045a84e15044e0a95d0bfd3d69a65e1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1045a84e15044e0a95d0bfd3d69a65e1/terminal.json) |
+| 35eee83dda2842d2a5f9aaed444ec057 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/35eee83dda2842d2a5f9aaed444ec057/terminal.json) |
+| 6ef9f5d156474b61a0cf9f6fa737c6f5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6ef9f5d156474b61a0cf9f6fa737c6f5/terminal.json) |
+| 37e08fc9d25d4797ae493663ff3fe18f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/37e08fc9d25d4797ae493663ff3fe18f/terminal.json) |
+| 92062365132a4fb3ab9808cfa048ad26 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/92062365132a4fb3ab9808cfa048ad26/terminal.json) |
+| a480e66a65294783985c893c6ca0517c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a480e66a65294783985c893c6ca0517c/terminal.json) |
+| a1fbbb144d934bf088d80e76c9ea48e7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a1fbbb144d934bf088d80e76c9ea48e7/terminal.json) |
+| 815314ace5524d7ebc6347581fb5fd66 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/815314ace5524d7ebc6347581fb5fd66/terminal.json) |
+| 799f8d964f6f450385dab5b826650354 | frozen-source-closure-archive-and-s3-verify | FAILED | [receipt](capture-v10/evidence/actions/799f8d964f6f450385dab5b826650354/terminal.json) |
+| e3f2ff48b0dd423a80bf295b4e1df0c0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e3f2ff48b0dd423a80bf295b4e1df0c0/terminal.json) |
+| c0470ca1e1c44b949f46eff80d716593 | frozen-source-closure-conditional-s3-upload-and-full-get-verify | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/c0470ca1e1c44b949f46eff80d716593/started.json) |
+| b3edf3e19f49487dac592c84816bbaf5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b3edf3e19f49487dac592c84816bbaf5/terminal.json) |
+| d3a5f92c189940cd8083a70f8b0a2f01 | prepare | SUCCEEDED | [receipt](capture-v10/evidence/actions/d3a5f92c189940cd8083a70f8b0a2f01/terminal.json) |
+| 22870ca0b2454c2e9377759715f4a527 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/22870ca0b2454c2e9377759715f4a527/terminal.json) |
+| 3d10014b3ce5438c821ee4e2cbe4489a | references | SUCCEEDED | [receipt](capture-v10/evidence/actions/3d10014b3ce5438c821ee4e2cbe4489a/terminal.json) |
+| 376ff82ce60c43a9a869b6d77e7f67ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/376ff82ce60c43a9a869b6d77e7f67ec/terminal.json) |
+| 2ba28bc0d25f4197a848b6de3031994b | verify-local | SUCCEEDED | [receipt](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/terminal.json) |
+| ce5b4bdea31a41ab86ebf834c401ee8a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ce5b4bdea31a41ab86ebf834c401ee8a/terminal.json) |
+| 3415fca76e7f47d3aa5d60f14776ccee | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/3415fca76e7f47d3aa5d60f14776ccee/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -137746,6 +137782,934 @@ git -C '/Users/harshkashyap/Projects/Research/University of Edinburgh' restore -
 [Machine receipt](capture-v10/evidence/actions/7e524fd03fc64011b7d6d0d6a9ebef26/terminal.json)
 
 </details>
+
+<details><summary>canonical-package-bundle-crosscheck · FAILED · 43063b65848a4c99901f2c5be57e40a6</summary>
+
+**Why:** Cross-check full frozen source identity, successful canonical build/package receipts, and x86 qualification-bundle binaries; no admission change.
+
+**Command:**
+
+~~~sh
+python3 /tmp/canonical_package_crosscheck.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:24:08.173420+00:00 · **UTC completion:** 2026-10-20T18:24:08.325924+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "'name'", "type": "KeyError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/43063b65848a4c99901f2c5be57e40a6/terminal.json)
+
+</details>
+
+<details><summary>canonical-package-bundle-crosscheck · SUCCEEDED · c9088ecfdfb247f5b959c99a0af42f8e</summary>
+
+**Why:** Cross-check full frozen source identity, successful canonical build/package receipts, and x86 qualification-bundle binaries; no admission change.
+
+**Command:**
+
+~~~sh
+python3 /tmp/canonical_package_crosscheck.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:24:10.947354+00:00 · **UTC completion:** 2026-10-20T18:24:11.667201+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/build/qualification-host-v1/canonical-package-crosscheck.json](capture-v10/evidence/build/qualification-host-v1/canonical-package-crosscheck.json) · SHA-256 `0bcc4104c087eaecf5d8ce8b77c751f14b07de11a95db6c8db3412c75d3a83a6`
+
+[Machine receipt](capture-v10/evidence/actions/c9088ecfdfb247f5b959c99a0af42f8e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8d54996f6f794d6781ef4d75a202f80c</summary>
+
+**Why:** Stage current engineering journal only; retain workflow locally on preserved branch until publication is authorized by existing credentials
+
+**Command:**
+
+~~~sh
+git -C '/Users/harshkashyap/Projects/Research/University of Edinburgh' add -- Level2/research/experiments/lambda/granular-v3/ENGINEERING-JOURNAL.md
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:24:31.407257+00:00 · **UTC completion:** 2026-10-20T18:24:31.505464+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8d54996f6f794d6781ef4d75a202f80c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5327fee13c9341278366ab48156dd756</summary>
+
+**Why:** Commit verified packaging outcomes and exact host permission blockers without changing frozen measurement source
+
+**Command:**
+
+~~~sh
+git commit -m 'Record x86 packaging evidence and qualification host limitations'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:24:36.162141+00:00 · **UTC completion:** 2026-10-20T18:24:36.238143+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5327fee13c9341278366ab48156dd756/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c9c9d9d73edf4c92bb92c437d1394147</summary>
+
+**Why:** Push authorized ordinary journal checkpoint with no workflow-file changes and no remote history rewrite
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:24:39.512380+00:00 · **UTC completion:** 2026-10-20T18:24:42.170775+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c9c9d9d73edf4c92bb92c437d1394147/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7b942efe6dd04f0e87da4fe9ec8c13b1</summary>
+
+**Why:** Compile standalone native RLIMIT_AS witness for Linux x86_64 with pinned Zig 0.14.1; separate test-only evidence binary, outside frozen package
+
+**Command:**
+
+~~~sh
+tools/zig/0.14.1/ziglang/zig cc -target x86_64-linux-musl -static -Os -fno-stack-protector -Wl,--build-id=none evidence/qualification/memory-probe/native-rlimit-witness-v1/input/rlimit_witness.c -o evidence/qualification/memory-probe/native-rlimit-witness-v1/input/rlimit-witness-x86_64
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:25:00.954952+00:00 · **UTC completion:** 2026-10-20T18:25:01.376961+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7b942efe6dd04f0e87da4fe9ec8c13b1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5b9c83a463d141d5925994bf348326b6</summary>
+
+**Why:** Compile standalone native RLIMIT_AS witness for Linux ARM64 with pinned Zig 0.14.1; separate test-only evidence binary, outside frozen package
+
+**Command:**
+
+~~~sh
+tools/zig/0.14.1/ziglang/zig cc -target aarch64-linux-musl -static -Os -fno-stack-protector -Wl,--build-id=none evidence/qualification/memory-probe/native-rlimit-witness-v1/input/rlimit_witness.c -o evidence/qualification/memory-probe/native-rlimit-witness-v1/input/rlimit-witness-arm64
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:25:01.695461+00:00 · **UTC completion:** 2026-10-20T18:25:01.817569+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5b9c83a463d141d5925994bf348326b6/terminal.json)
+
+</details>
+
+<details><summary>upload-and-verify-canonical-build-artifacts-s3 · SUCCEEDED · 3229db03117e40bcae2dfe2d9f373def</summary>
+
+**Why:** Publish the approved canonical build ZIP, telemetry layer ZIP, build manifest and frozen source manifest under the immutable qualification prefix with SHA256 checksums; verify each full GET.
+
+**Command:**
+
+~~~sh
+python3 /tmp/upload_canonical_bundle_artifacts.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:25:05.325041+00:00 · **UTC completion:** 2026-10-20T18:26:52.608928+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/build/qualification-host-v1/canonical-s3-upload.json](capture-v10/evidence/build/qualification-host-v1/canonical-s3-upload.json) · SHA-256 `0dcf4c2293fb544197e1665ba8dfedb9c1b32fddc89d11d32cfcfe76291650ff`
+
+[Machine receipt](capture-v10/evidence/actions/3229db03117e40bcae2dfe2d9f373def/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a5ddbd6951b745b7b85652678278a078</summary>
+
+**Why:** Run separate ARM64 RLIMIT_AS witness through existing pinned static launcher and existing pinned ARM container image; only kernel limit mechanism, outside production package
+
+**Command:**
+
+~~~sh
+docker run --rm --pull=never --platform=linux/arm64 --network=none --read-only --memory=96m --memory-swap=96m --pids-limit=16 --cap-drop=ALL --security-opt=no-new-privileges --user=501:20 --tmpfs /tmp:rw,nosuid,nodev,size=8m --mount 'type=bind,src=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/remote-protocol-native-v7/input/telemetry-limit-launcher,dst=/input/telemetry-limit-launcher,readonly' --mount 'type=bind,src=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/native-rlimit-witness-v1/input/rlimit-witness-arm64,dst=/opt/granular-telemetry/telemetry-extension,readonly' --entrypoint /input/telemetry-limit-launcher python@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258 /input/telemetry-limit-launcher
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:25:18.074765+00:00 · **UTC completion:** 2026-10-20T18:25:18.241624+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a5ddbd6951b745b7b85652678278a078/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 654e226b1267414e93830384c6a6c4b7</summary>
+
+**Why:** Install headless QEMU for a bounded full-system x86 Linux qualification alternative after EC2 and workflow permissions blocked; no AWS or Lambda deployment
+
+**Command:**
+
+~~~sh
+env HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 brew install qemu
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:27:02.012416+00:00 · **UTC completion:** 2026-10-20T18:31:12.772222+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/654e226b1267414e93830384c6a6c4b7/terminal.json)
+
+</details>
+
+<details><summary>upload-and-verify-native-rlimit-witness-s3 · SUCCEEDED · f7578282d4dd45fb9ab5c7a5e1e9be55</summary>
+
+**Why:** Publish approved native rlimit witness source, README, build receipt, two binaries and ARM stdout/stderr to content-addressed qualification-host prefix using conditional SHA256 puts and complete GET verification.
+
+**Command:**
+
+~~~sh
+python3 /tmp/upload_native_rlimit_witness.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:28:46.015100+00:00 · **UTC completion:** 2026-10-20T18:29:22.962041+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/build/qualification-host-v1/native-rlimit-witness-s3-upload.json](capture-v10/evidence/build/qualification-host-v1/native-rlimit-witness-s3-upload.json) · SHA-256 `5614ac42ca85a3de74f0ea41335248b70f7992d5d4fbcdd17da2a1cc177413dc`
+
+[Machine receipt](capture-v10/evidence/actions/f7578282d4dd45fb9ab5c7a5e1e9be55/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1045a84e15044e0a95d0bfd3d69a65e1</summary>
+
+**Why:** Check exact approved temporary qualification-host launch authorization using EC2 dry-run; never create a resource in this action
+
+**Command:**
+
+~~~sh
+python3 -c 'import subprocess,json,pathlib,datetime; a=['"'"'aws'"'"','"'"'ec2'"'"','"'"'run-instances'"'"','"'"'--profile'"'"','"'"'edinburgh-shyam'"'"','"'"'--region'"'"','"'"'us-west-1'"'"','"'"'--image-id'"'"','"'"'ami-01dbf3752d494c32a'"'"','"'"'--instance-type'"'"','"'"'t3.small'"'"','"'"'--count'"'"','"'"'1'"'"','"'"'--instance-initiated-shutdown-behavior'"'"','"'"'terminate'"'"','"'"'--tag-specifications'"'"','"'"'ResourceType=instance,Tags=[{Key=Name,Value=harsh-granular-r10-qualification-only}]'"'"','"'"'--dry-run'"'"','"'"'--no-cli-pager'"'"']; r=subprocess.run(a,capture_output=True,text=True,timeout=90); allowed='"'"'DryRunOperation'"'"' in r.stderr; d={'"'"'command'"'"':a,'"'"'returncode'"'"':r.returncode,'"'"'launch_authorized_by_dryrun'"'"':allowed,'"'"'resources_created'"'"':False,'"'"'stdout'"'"':r.stdout,'"'"'stderr'"'"':r.stderr,'"'"'observed_utc'"'"':datetime.datetime.now(datetime.timezone.utc).isoformat()}; p=pathlib.Path('"'"'evidence/qualification/host-permission-dryrun-v1.json'"'"'); p.open('"'"'x'"'"').write(json.dumps(d,indent=2)+'"'"'\n'"'"'); print(json.dumps({'"'"'launch_authorized_by_dryrun'"'"':allowed,'"'"'resources_created'"'"':False,'"'"'aws_diagnostic'"'"':r.stderr.strip()}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:31:36.455039+00:00 · **UTC completion:** 2026-10-20T18:31:38.761853+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1045a84e15044e0a95d0bfd3d69a65e1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 35eee83dda2842d2a5f9aaed444ec057</summary>
+
+**Why:** Fetch dated official Ubuntu amd64 cloud-image metadata and image; verify SHA256 before any full-system guest boot; no cloud resources or credentials
+
+**Command:**
+
+~~~sh
+python3 -c 'import pathlib,urllib.request,hashlib,json,datetime; root=pathlib.Path('"'"'evidence/qualification/memory-probe/full-system-x86-v1/downloads-001'"'"');root.mkdir(exist_ok=False);base='"'"'https://cloud-images.ubuntu.com/noble/20261017/'"'"';names=['"'"'SHA256SUMS'"'"','"'"'noble-server-cloudimg-amd64.manifest'"'"']; meta={};
+for name in names:
+ with urllib.request.urlopen(base+name,timeout=60) as response: data=response.read(20*1024*1024+1)
+ assert len(data)<=20*1024*1024; (root/name).write_bytes(data);meta[name]={'"'"'bytes'"'"':len(data),'"'"'sha256'"'"':hashlib.sha256(data).hexdigest(),'"'"'url'"'"':base+name}
+name='"'"'noble-server-cloudimg-amd64.img'"'"';matches=[line.split()[0] for line in (root/'"'"'SHA256SUMS'"'"').read_text().splitlines() if line.split()[-1].lstrip('"'"'*'"'"')==name];assert len(matches)==1; expected=matches[0];partial=root/(name+'"'"'.partial'"'"'); h=hashlib.sha256();size=0
+with urllib.request.urlopen(base+name,timeout=90) as response, partial.open('"'"'xb'"'"') as target:
+ while chunk:=response.read(1024*1024):
+  target.write(chunk);h.update(chunk);size+=len(chunk)
+  if size>2*1024**3:raise ValueError('"'"'image exceeds2GiBbound'"'"')
+assert h.hexdigest()==expected,(h.hexdigest(),expected);partial.rename(root/name);meta[name]={'"'"'bytes'"'"':size,'"'"'sha256'"'"':h.hexdigest(),'"'"'url'"'"':base+name};(root/'"'"'download-receipt.json'"'"').write_text(json.dumps({'"'"'observed_utc'"'"':datetime.datetime.now(datetime.timezone.utc).isoformat(),'"'"'status'"'"':'"'"'SHA256_VERIFIED_NOT_BOOTED'"'"','"'"'files'"'"':meta},indent=2)+'"'"'\n'"'"');print('"'"'Official image fully downloaded and SHA256 verified; not booted'"'"')'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:33:19.067123+00:00 · **UTC completion:** 2026-10-20T18:41:10.861043+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/35eee83dda2842d2a5f9aaed444ec057/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6ef9f5d156474b61a0cf9f6fa737c6f5</summary>
+
+**Why:** Build isolated 16MiB fixed-heap qualification binary for ARM64 with pinned cargo-lambda/Zig and offline locked dependencies; output target directory is outside workspace cache
+
+**Command:**
+
+~~~sh
+tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --offline --locked --manifest-path evidence/qualification/memory-probe/fixed-heap-production16-v1/source/Cargo.toml --bin heap_qualify --arm64 --output-format Binary --target-dir /tmp/capture-v10-fixedheap16-target --lambda-dir evidence/qualification/memory-probe/fixed-heap-production16-v1/input --compiler zig
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:34:39.178933+00:00 · **UTC completion:** 2026-10-20T18:34:39.238885+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['tools/cargo-lambda-v1.9.2/cargo-lambda', 'lambda', 'build', '--release', '--offline', '--locked', '--manifest-path', 'evidence/qualification/memory-probe/fixed-heap-production16-v1/source/Cargo.toml', '--bin', 'heap_qualify', '--arm64', '--output-format', 'Binary', '--target-dir', '/tmp/capture-v10-fixedheap16-target', '--lambda-dir', 'evidence/qualification/memory-probe/fixed-heap-production16-v1/input', '--compiler', 'zig']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6ef9f5d156474b61a0cf9f6fa737c6f5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 37e08fc9d25d4797ae493663ff3fe18f</summary>
+
+**Why:** Build isolated 16MiB fixed-heap qualification binary for ARM64 with pinned cargo-lambda/Zig and offline locked dependencies; CARGO_TARGET_DIR is outside workspace cache
+
+**Command:**
+
+~~~sh
+tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --offline --locked --manifest-path evidence/qualification/memory-probe/fixed-heap-production16-v1/source/Cargo.toml --bin heap_qualify --arm64 --output-format Binary --lambda-dir evidence/qualification/memory-probe/fixed-heap-production16-v1/input --compiler zig
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:34:51.549218+00:00 · **UTC completion:** 2026-10-20T18:34:51.625899+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['tools/cargo-lambda-v1.9.2/cargo-lambda', 'lambda', 'build', '--release', '--offline', '--locked', '--manifest-path', 'evidence/qualification/memory-probe/fixed-heap-production16-v1/source/Cargo.toml', '--bin', 'heap_qualify', '--arm64', '--output-format', 'Binary', '--lambda-dir', 'evidence/qualification/memory-probe/fixed-heap-production16-v1/input', '--compiler', 'zig']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/37e08fc9d25d4797ae493663ff3fe18f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 92062365132a4fb3ab9808cfa048ad26</summary>
+
+**Why:** Build isolated 16MiB fixed-heap qualification binary for ARM64 with pinned cargo-lambda/Zig and offline locked dependencies; target and compiler are pinned outside workspace cache
+
+**Command:**
+
+~~~sh
+tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --offline --locked --manifest-path evidence/qualification/memory-probe/fixed-heap-production16-v1/source/Cargo.toml --bin heap_qualify --arm64 --output-format Binary --lambda-dir evidence/qualification/memory-probe/fixed-heap-production16-v1/input --compiler zig
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:35:00.463413+00:00 · **UTC completion:** 2026-10-20T18:35:05.830414+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/92062365132a4fb3ab9808cfa048ad26/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a480e66a65294783985c893c6ca0517c</summary>
+
+**Why:** Build isolated 16MiB fixed-heap qualification binary for x86_64 Linux with pinned cargo-lambda/Zig and offline locked dependencies; target cache stays under /tmp
+
+**Command:**
+
+~~~sh
+tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --offline --locked --manifest-path evidence/qualification/memory-probe/fixed-heap-production16-v1/source/Cargo.toml --bin heap_qualify --x86-64 --output-format Binary --lambda-dir /tmp/capture-v10-fixedheap16-x86-artifacts --compiler zig
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:35:16.752197+00:00 · **UTC completion:** 2026-10-20T18:35:19.929363+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a480e66a65294783985c893c6ca0517c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a1fbbb144d934bf088d80e76c9ea48e7</summary>
+
+**Why:** Run isolated production-capacity 16MiB fixed-heap saturation binary under pinned native ARM64 Linux container; mechanism qualification only
+
+**Command:**
+
+~~~sh
+docker run --rm --pull=never --platform=linux/arm64 --network=none --read-only --memory=128m --memory-swap=128m --cpus=1 --pids-limit=64 --cap-drop=ALL --security-opt=no-new-privileges --user=501:20 --tmpfs /tmp:rw,nosuid,nodev,size=32m --env PYTHONDONTWRITEBYTECODE=1 --mount 'type=bind,src=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/fixed-heap-production16-v1/input/heap_qualify-arm64,dst=/input/heap_qualify,readonly' --mount 'type=bind,src=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/fixed-heap-production16-v1/source,dst=/sources,readonly' --mount 'type=bind,src=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/fixed-heap-production16-v1/result,dst=/output' python@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258 /input/heap_qualify --run
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:35:28.915529+00:00 · **UTC completion:** 2026-10-20T18:35:29.082039+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a1fbbb144d934bf088d80e76c9ea48e7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 815314ace5524d7ebc6347581fb5fd66</summary>
+
+**Why:** Focused Python tests for external platform requirement marker and mismatch rejection
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -p test_internal_platform.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:37:29.975584+00:00 · **UTC completion:** 2026-10-20T18:37:30.087171+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/815314ace5524d7ebc6347581fb5fd66/terminal.json)
+
+</details>
+
+<details><summary>frozen-source-closure-archive-and-s3-verify · FAILED · 799f8d964f6f450385dab5b826650354</summary>
+
+**Why:** Create deterministic archive of exact frozen manifest and all content-addressed source blobs; verify membership and immutable S3 copies with full GET SHA-256.
+
+**Command:**
+
+~~~sh
+python3 /tmp/build_frozen_source_closure.py '{ACTION_DIR}'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:37:32.816083+00:00 · **UTC completion:** 2026-10-20T18:37:49.467840+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '/tmp/build_frozen_source_closure.py', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/799f8d964f6f450385dab5b826650354/work']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/799f8d964f6f450385dab5b826650354/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e3f2ff48b0dd423a80bf295b4e1df0c0</summary>
+
+**Why:** Focused Rust bootstrap unit test verifies external platform profile rejects deployment-state markers and changed semantics; not a packaging or deployment build
+
+**Command:**
+
+~~~sh
+cargo test --offline --bin bootstrap --features lambda platform_capture_tests::external_profile_requires_requirement_marker_and_receipt_semantics
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:37:37.685796+00:00 · **UTC completion:** 2026-10-20T18:39:12.794931+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e3f2ff48b0dd423a80bf295b4e1df0c0/terminal.json)
+
+</details>
+
+<details><summary>frozen-source-closure-conditional-s3-upload-and-full-get-verify · STARTED / NO TERMINAL RECEIPT · c0470ca1e1c44b949f46eff80d716593</summary>
+
+**Why:** Conditionally publish the verified deterministic full frozen source closure, inventory, and receipt to the approved qualification S3 prefix; verify every remote object by full GET SHA-256.
+
+**Command:**
+
+~~~sh
+python3 /tmp/upload_frozen_source_closure_cli.py '{ACTION_DIR}'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:38:39.289159+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c0470ca1e1c44b949f46eff80d716593/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b3edf3e19f49487dac592c84816bbaf5</summary>
+
+**Why:** Refresh canonical preparation for stable external requirement semantics without deployment
+
+**Command:**
+
+~~~sh
+python3 python/campaign.py prepare
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:40:25.108917+00:00 · **UTC completion:** 2026-10-20T18:40:25.203014+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b3edf3e19f49487dac592c84816bbaf5/terminal.json)
+
+</details>
+
+<details><summary>prepare · SUCCEEDED · d3a5f92c189940cd8083a70f8b0a2f01</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' prepare
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:40:25.158561+00:00 · **UTC completion:** 2026-10-20T18:40:25.194370+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "PREPARED_NOT_EXECUTED"
+}
+```
+
+- [Artifact: config/workloads.json](capture-v10/config/workloads.json) · SHA-256 `74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa`
+- [Artifact: evidence/orders/auxiliary.json](capture-v10/evidence/orders/auxiliary.json) · SHA-256 `8d3a97ed0633c3c3dd18191c22d2cb1006095a55253c5d9baea78373d489ad2a`
+- [Artifact: evidence/orders/calibration.json](capture-v10/evidence/orders/calibration.json) · SHA-256 `928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839`
+- [Artifact: evidence/orders/confirmation.json](capture-v10/evidence/orders/confirmation.json) · SHA-256 `15f4ce264ef7ea1eaf4a2bfbcfdb7053d19e39c62d6b6f5fc6f04e64d52890e0`
+- [Artifact: evidence/orders/discovery.json](capture-v10/evidence/orders/discovery.json) · SHA-256 `bd9fda6ca256d38dbc7bcc0f29d1b34d7eb689646003034c2fbe1162e907319d`
+- [Artifact: evidence/orders/faults.json](capture-v10/evidence/orders/faults.json) · SHA-256 `e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d`
+- [Artifact: evidence/orders/overhead.json](capture-v10/evidence/orders/overhead.json) · SHA-256 `18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb`
+- [Artifact: evidence/orders/readiness.json](capture-v10/evidence/orders/readiness.json) · SHA-256 `3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c`
+- [Artifact: evidence/orders/reserve.json](capture-v10/evidence/orders/reserve.json) · SHA-256 `87ab1dd6a47e55f273f331da8ce7a9d88573bc0b87aad94078130f490172c72d`
+- [Artifact: evidence/orders/stress.json](capture-v10/evidence/orders/stress.json) · SHA-256 `1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c`
+- [Artifact: evidence/budget/attempt-plan.json](capture-v10/evidence/budget/attempt-plan.json) · SHA-256 `2d4a59a9cacfa3928c345b129ad92fb4b27db014161bda58f0dd89d48ab08e4f`
+
+[Machine receipt](capture-v10/evidence/actions/d3a5f92c189940cd8083a70f8b0a2f01/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 22870ca0b2454c2e9377759715f4a527</summary>
+
+**Why:** Reverify independent reference bytes and provenance after profile-only configuration correction
+
+**Command:**
+
+~~~sh
+python3 python/campaign.py references
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:40:32.028962+00:00 · **UTC completion:** 2026-10-20T18:40:32.115371+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/22870ca0b2454c2e9377759715f4a527/terminal.json)
+
+</details>
+
+<details><summary>references · SUCCEEDED · 3d10014b3ce5438c821ee4e2cbe4489a</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' references
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:40:32.075246+00:00 · **UTC completion:** 2026-10-20T18:40:32.107109+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "VERIFIED_EXISTING_INDEPENDENT_REFERENCE_ARTIFACTS"
+}
+```
+
+- [Artifact: evidence/references/coverage.json](capture-v10/evidence/references/coverage.json) · SHA-256 `0a87330711c824c08fccaede5e587ca19a22b6b6b705e661ce16c9fdb9945caf`
+- [Artifact: evidence/references/Q1-SF1.json](capture-v10/evidence/references/Q1-SF1.json) · SHA-256 `464ca379b837526dcf4adabd78031a04a7ae03854a7c595b66b2ef7dba0a5739`
+- [Artifact: evidence/references/Q3-SF1.json](capture-v10/evidence/references/Q3-SF1.json) · SHA-256 `288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00`
+- [Artifact: evidence/references/Q6-SF1.json](capture-v10/evidence/references/Q6-SF1.json) · SHA-256 `763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173`
+- [Artifact: evidence/references/Q9-SF1.json](capture-v10/evidence/references/Q9-SF1.json) · SHA-256 `6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a`
+- [Artifact: evidence/references/Q18-SF1.json](capture-v10/evidence/references/Q18-SF1.json) · SHA-256 `b3f7ec187ed324506d1b02183408814a9a071e1f15d808d046910659225652e4`
+- [Artifact: evidence/references/Q1-SF2.json](capture-v10/evidence/references/Q1-SF2.json) · SHA-256 `c38deafd4535113c9aebb3808961090d1ef83e9599de900252b5d55753aa95c7`
+- [Artifact: evidence/references/Q3-SF2.json](capture-v10/evidence/references/Q3-SF2.json) · SHA-256 `e60a42c48a12589c81746bf35721a6071cd1c380590ff169b54f8b6a39251527`
+- [Artifact: evidence/references/Q6-SF2.json](capture-v10/evidence/references/Q6-SF2.json) · SHA-256 `6aa0ed1aa685f91ea3a51613fa79db2ba3a80cd3637059cbc2e89282e92ee8c1`
+- [Artifact: evidence/references/Q9-SF2.json](capture-v10/evidence/references/Q9-SF2.json) · SHA-256 `f7efe1e10a6b43bd8a14aef4b161268399fbcb1ce8d8999a75ca29478e54df3a`
+- [Artifact: evidence/references/Q18-SF2.json](capture-v10/evidence/references/Q18-SF2.json) · SHA-256 `845ac5d4148fed91cd50679c11487ef88662df430f19931e2a0d614981880c41`
+- [Artifact: evidence/references/Q1-SF5.json](capture-v10/evidence/references/Q1-SF5.json) · SHA-256 `7e56282ff7578634839739f77e7b11a0991a947901b0b5697adff621ff81d06d`
+- [Artifact: evidence/references/Q3-SF5.json](capture-v10/evidence/references/Q3-SF5.json) · SHA-256 `cccf968100c8276aff171dab06a83e4c6da191a5b03d8405c73009110580c443`
+- [Artifact: evidence/references/Q6-SF5.json](capture-v10/evidence/references/Q6-SF5.json) · SHA-256 `4a2e3f5d20e0856278b67b94325c484d5ddd5897a3335d1927df4d8c8c110787`
+- [Artifact: evidence/references/Q9-SF5.json](capture-v10/evidence/references/Q9-SF5.json) · SHA-256 `deb72eb2b928ec23dc9243a428e44063ad41295c050af861b7ebe8aab066e4aa`
+- [Artifact: evidence/references/Q18-SF5.json](capture-v10/evidence/references/Q18-SF5.json) · SHA-256 `b1548ac5daeb5b921bae65b632001e7a835ed795bb93a891914864936d3c23dd`
+- [Artifact: evidence/references/Q1-SF10.json](capture-v10/evidence/references/Q1-SF10.json) · SHA-256 `6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3`
+- [Artifact: evidence/references/Q3-SF10.json](capture-v10/evidence/references/Q3-SF10.json) · SHA-256 `a8a3b10728a3b6527a1b9caa11d612e7a8b767ff7b6666341cca23ff3115d35c`
+- [Artifact: evidence/references/Q6-SF10.json](capture-v10/evidence/references/Q6-SF10.json) · SHA-256 `da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224`
+- [Artifact: evidence/references/Q9-SF10.json](capture-v10/evidence/references/Q9-SF10.json) · SHA-256 `720dd18635501118bb0a6f44eb6a45aba78f66f9ebf88e17948e3cee6667e646`
+- [Artifact: evidence/references/Q18-SF10.json](capture-v10/evidence/references/Q18-SF10.json) · SHA-256 `155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92`
+
+[Machine receipt](capture-v10/evidence/actions/3d10014b3ce5438c821ee4e2cbe4489a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 376ff82ce60c43a9a869b6d77e7f67ec</summary>
+
+**Why:** Run complete canonical local verification for corrected external deployment requirement using existing lean host-test cache; no AWS execution
+
+**Command:**
+
+~~~sh
+env CARGO_TARGET_DIR=target/host-qualification CARGO_PROFILE_TEST_DEBUG=0 CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 python3 python/campaign.py verify-local
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:40:37.781540+00:00 · **UTC completion:** 2026-10-20T18:41:03.395435+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/376ff82ce60c43a9a869b6d77e7f67ec/terminal.json)
+
+</details>
+
+<details><summary>verify-local · SUCCEEDED · 2ba28bc0d25f4197a848b6de3031994b</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' verify-local
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:40:37.829171+00:00 · **UTC completion:** 2026-10-20T18:41:03.377030+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "VERIFIED_LOCAL_ONLY"
+}
+```
+
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/local-checks.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/local-checks.json) · SHA-256 `0e332acc3927698fa7c9903d5a3090c3d39b1c9d80a58be2f8d6556233015bfd`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/verified-source-identity.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/verified-source-identity.json) · SHA-256 `283b1648fe34cd26a77c4e0ef6f622ce322d90a848d6019aa189f7b448951ac7`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/auxiliary-schema-compatibility.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/auxiliary-schema-compatibility.json) · SHA-256 `206f8abe83224bc8fb59ece5d082d4c0758c5bb641470deb32e1f88e4fe9b8dc`
+- [Artifact: evidence/references/Q1-SF1.json](capture-v10/evidence/references/Q1-SF1.json) · SHA-256 `464ca379b837526dcf4adabd78031a04a7ae03854a7c595b66b2ef7dba0a5739`
+- [Artifact: evidence/references/Q1-SF2.json](capture-v10/evidence/references/Q1-SF2.json) · SHA-256 `c38deafd4535113c9aebb3808961090d1ef83e9599de900252b5d55753aa95c7`
+- [Artifact: evidence/references/Q1-SF5.json](capture-v10/evidence/references/Q1-SF5.json) · SHA-256 `7e56282ff7578634839739f77e7b11a0991a947901b0b5697adff621ff81d06d`
+- [Artifact: evidence/references/Q1-SF10.json](capture-v10/evidence/references/Q1-SF10.json) · SHA-256 `6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3`
+- [Artifact: evidence/references/Q3-SF1.json](capture-v10/evidence/references/Q3-SF1.json) · SHA-256 `288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00`
+- [Artifact: evidence/references/Q3-SF2.json](capture-v10/evidence/references/Q3-SF2.json) · SHA-256 `e60a42c48a12589c81746bf35721a6071cd1c380590ff169b54f8b6a39251527`
+- [Artifact: evidence/references/Q3-SF5.json](capture-v10/evidence/references/Q3-SF5.json) · SHA-256 `cccf968100c8276aff171dab06a83e4c6da191a5b03d8405c73009110580c443`
+- [Artifact: evidence/references/Q3-SF10.json](capture-v10/evidence/references/Q3-SF10.json) · SHA-256 `a8a3b10728a3b6527a1b9caa11d612e7a8b767ff7b6666341cca23ff3115d35c`
+- [Artifact: evidence/references/Q6-SF1.json](capture-v10/evidence/references/Q6-SF1.json) · SHA-256 `763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173`
+- [Artifact: evidence/references/Q6-SF2.json](capture-v10/evidence/references/Q6-SF2.json) · SHA-256 `6aa0ed1aa685f91ea3a51613fa79db2ba3a80cd3637059cbc2e89282e92ee8c1`
+- [Artifact: evidence/references/Q6-SF5.json](capture-v10/evidence/references/Q6-SF5.json) · SHA-256 `4a2e3f5d20e0856278b67b94325c484d5ddd5897a3335d1927df4d8c8c110787`
+- [Artifact: evidence/references/Q6-SF10.json](capture-v10/evidence/references/Q6-SF10.json) · SHA-256 `da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224`
+- [Artifact: evidence/references/Q9-SF1.json](capture-v10/evidence/references/Q9-SF1.json) · SHA-256 `6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a`
+- [Artifact: evidence/references/Q9-SF2.json](capture-v10/evidence/references/Q9-SF2.json) · SHA-256 `f7efe1e10a6b43bd8a14aef4b161268399fbcb1ce8d8999a75ca29478e54df3a`
+- [Artifact: evidence/references/Q9-SF5.json](capture-v10/evidence/references/Q9-SF5.json) · SHA-256 `deb72eb2b928ec23dc9243a428e44063ad41295c050af861b7ebe8aab066e4aa`
+- [Artifact: evidence/references/Q9-SF10.json](capture-v10/evidence/references/Q9-SF10.json) · SHA-256 `720dd18635501118bb0a6f44eb6a45aba78f66f9ebf88e17948e3cee6667e646`
+- [Artifact: evidence/references/Q18-SF1.json](capture-v10/evidence/references/Q18-SF1.json) · SHA-256 `b3f7ec187ed324506d1b02183408814a9a071e1f15d808d046910659225652e4`
+- [Artifact: evidence/references/Q18-SF2.json](capture-v10/evidence/references/Q18-SF2.json) · SHA-256 `845ac5d4148fed91cd50679c11487ef88662df430f19931e2a0d614981880c41`
+- [Artifact: evidence/references/Q18-SF5.json](capture-v10/evidence/references/Q18-SF5.json) · SHA-256 `b1548ac5daeb5b921bae65b632001e7a835ed795bb93a891914864936d3c23dd`
+- [Artifact: evidence/references/Q18-SF10.json](capture-v10/evidence/references/Q18-SF10.json) · SHA-256 `155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/collector-s3-sdk-47255005-bd67-42bd-9de9-1a58bd45d042/scenario-checks.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/collector-s3-sdk-47255005-bd67-42bd-9de9-1a58bd45d042/scenario-checks.json) · SHA-256 `11126db36a90da6fc03255ac5b57edfca8d84fec0405521d374963756e343679`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/collector-s3-sdk-db023cd3-1a29-4bc0-864d-a1dcb107c513/scenario-checks.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/collector-s3-sdk-db023cd3-1a29-4bc0-864d-a1dcb107c513/scenario-checks.json) · SHA-256 `11126db36a90da6fc03255ac5b57edfca8d84fec0405521d374963756e343679`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-8f6abfdd-5e58-4485-b105-bf3551367541/scenario-checks.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-8f6abfdd-5e58-4485-b105-bf3551367541/scenario-checks.json) · SHA-256 `80eb199aad2deac1bfcd38ac918d12a456802cdec0bc6758812bdea6040266fc`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-e2449a9f-aa75-45d6-94c9-17b3e0a2d9ef/scenario-checks.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-e2449a9f-aa75-45d6-94c9-17b3e0a2d9ef/scenario-checks.json) · SHA-256 `a76dbbc352f996e1cbe0d94fb8a39b1da3b849995354015f2c16909b05c07c91`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/scenario-checks.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/scenario-checks.json) · SHA-256 `75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-fac95fef-0714-44af-accc-7dc8d976bcb6/scenario-checks.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-fac95fef-0714-44af-accc-7dc8d976bcb6/scenario-checks.json) · SHA-256 `a412675effc7443bc09a08669b4d8771ce07c6dbf5c2b22207027f83b67a4323`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/metric-semantics-3c5d46ed-4c9e-41bd-82f6-d4ac553dd940/scenario-checks.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/metric-semantics-3c5d46ed-4c9e-41bd-82f6-d4ac553dd940/scenario-checks.json) · SHA-256 `0feda2e0ea784a9286b257884829fddc97adf24ff5aa5dffcfe1a6c68af55035`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/collector-s3-sdk-47255005-bd67-42bd-9de9-1a58bd45d042/fixture-passed.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/collector-s3-sdk-47255005-bd67-42bd-9de9-1a58bd45d042/fixture-passed.json) · SHA-256 `964a31c7db3127f025758d25befba15ca7eaca03b2f1125a3749c869b02da319`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/collector-s3-sdk-db023cd3-1a29-4bc0-864d-a1dcb107c513/fixture-passed.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/collector-s3-sdk-db023cd3-1a29-4bc0-864d-a1dcb107c513/fixture-passed.json) · SHA-256 `964a31c7db3127f025758d25befba15ca7eaca03b2f1125a3749c869b02da319`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/fixture-passed.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-8f6abfdd-5e58-4485-b105-bf3551367541/fixture-passed.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-8f6abfdd-5e58-4485-b105-bf3551367541/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-e2449a9f-aa75-45d6-94c9-17b3e0a2d9ef/fixture-passed.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-e2449a9f-aa75-45d6-94c9-17b3e0a2d9ef/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/fixture-passed.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-fac95fef-0714-44af-accc-7dc8d976bcb6/fixture-passed.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-fac95fef-0714-44af-accc-7dc8d976bcb6/fixture-passed.json) · SHA-256 `9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/metric-semantics-3c5d46ed-4c9e-41bd-82f6-d4ac553dd940/fixture-passed.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/metric-semantics-3c5d46ed-4c9e-41bd-82f6-d4ac553dd940/fixture-passed.json) · SHA-256 `feec97e7ffdd4f8daac2e288641f8352c1b42f12aa6edf27218b9fc02f42558d`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/shape-plain.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/shape-plain.json) · SHA-256 `4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/shape-snappy.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/shape-snappy.json) · SHA-256 `06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/metric-semantics-3c5d46ed-4c9e-41bd-82f6-d4ac553dd940/metric-records.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/metric-semantics-3c5d46ed-4c9e-41bd-82f6-d4ac553dd940/metric-records.json) · SHA-256 `987080e33c0487a168294537112ba16d3d3ca8aff0d562536b67432c709dfa40`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/T14-sf1-m1769-n2/plan-only-trace/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/T14-sf1-m1769-n2/plan-only-trace/trace-index.json) · SHA-256 `7fe377f3a370b5c2adfeeae9a27ee206cc538389af9acbe2dedf855c9fc4e3a3`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/T14-sf1-m1769-n2/trace/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/T14-sf1-m1769-n2/trace/trace-index.json) · SHA-256 `97241484245b12fb88daf524ed40b63b87362bc6f382b70c4d591a9681ffe0e7`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/Wipc-1000-m1769/plan-only-trace/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/Wipc-1000-m1769/plan-only-trace/trace-index.json) · SHA-256 `f67ad1bbdeaa376a4e28362f5abb7f40ca0a4d655620ee889de1afbf1a931c3a`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/Wipc-1000-m1769/trace/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/Wipc-1000-m1769/trace/trace-index.json) · SHA-256 `cc341146350b6aaa3acad618fc53cf2dee0349ebbdeef259e5592e395d8bc171`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/Wparquet-1000-m1769/plan-only-trace/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/Wparquet-1000-m1769/plan-only-trace/trace-index.json) · SHA-256 `a1b359149fe4ab395f51402c8f39bb873b801086223fa5f13d081041c30d9cb8`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/Wparquet-1000-m1769/trace/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/Wparquet-1000-m1769/trace/trace-index.json) · SHA-256 `206a91e3915632a1d13d32473928bfe964679c9a910b5b7b1a7e9a181e7eb22f`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/persist-failure/trace/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-28da4d66-55f3-402a-a6a8-b6c27d9465af/persist-failure/trace/trace-index.json) · SHA-256 `a1984718e5c929e39998ce918404e613870a66fd6dd2ca09371169ea59bf7198`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-8f6abfdd-5e58-4485-b105-bf3551367541/trace/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-8f6abfdd-5e58-4485-b105-bf3551367541/trace/trace-index.json) · SHA-256 `5aed88fedf90268b24988ea82521639baff7877c00ebaf83325db3484ddfbf51`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-e2449a9f-aa75-45d6-94c9-17b3e0a2d9ef/trace-corrupt/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-e2449a9f-aa75-45d6-94c9-17b3e0a2d9ef/trace-corrupt/trace-index.json) · SHA-256 `7a0fb93b951fe528a4b99aad7dabb33ac0ae7972467c5208f30a77b22339a014`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-e2449a9f-aa75-45d6-94c9-17b3e0a2d9ef/trace-typed/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-e2449a9f-aa75-45d6-94c9-17b3e0a2d9ef/trace-typed/trace-index.json) · SHA-256 `85fb4046132627f426dceb6b8e8aefb69a11a31e4f50609f359cda9d3c51907e`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/trace-plain-false/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/trace-plain-false/trace-index.json) · SHA-256 `f2209e08fdb4bae07df12688bc47e29e385e7b9aea72c07513054ff7452448f9`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/trace-plain-true/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/trace-plain-true/trace-index.json) · SHA-256 `9c78f074c1f136cb07b85ff1efb0b231f5876a626ce2f0aa480c3762b251fce8`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/trace-snappy-false/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/trace-snappy-false/trace-index.json) · SHA-256 `27ae4e5f3423606746e6ec2e9ae39ec5d55f064137ac9bbd6b25d6d239600ab8`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/trace-snappy-true/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-eed869fc-9a4c-4b47-b6ce-04437fa440cd/trace-snappy-true/trace-index.json) · SHA-256 `eec3b6809b07934d232d6da737a72946316cbc4e5691e6197c9a0bcb61584b46`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-fac95fef-0714-44af-accc-7dc8d976bcb6/trace-false/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-fac95fef-0714-44af-accc-7dc8d976bcb6/trace-false/trace-index.json) · SHA-256 `fc25efc15ea188e18d4e581fb63c20ef1fdbd6b06df971bdacb9f84eeae32e82`
+- [Artifact: evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-fac95fef-0714-44af-accc-7dc8d976bcb6/trace-true/trace-index.json](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/fixtures/granular-source-qualification-29703-fac95fef-0714-44af-accc-7dc8d976bcb6/trace-true/trace-index.json) · SHA-256 `0073358fce6b4f30d3e0f01df24475735637dbc4ee838cc9e8541ab71357ab6a`
+
+[Machine receipt](capture-v10/evidence/actions/2ba28bc0d25f4197a848b6de3031994b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ce5b4bdea31a41ab86ebf834c401ee8a</summary>
+
+**Why:** Freeze fully verified source with stable deployment requirement while preserving previous frozen release history
+
+**Command:**
+
+~~~sh
+python3 python/campaign.py freeze-source
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:41:59.813778+00:00 · **UTC completion:** 2026-10-20T18:42:20.061036+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ce5b4bdea31a41ab86ebf834c401ee8a/terminal.json)
+
+</details>
+
+<details><summary>freeze-source · SUCCEEDED · 3415fca76e7f47d3aa5d60f14776ccee</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' freeze-source
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T18:41:59.865268+00:00 · **UTC completion:** 2026-10-20T18:42:20.038393+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "ACTUAL_SOURCE_BYTES_FROZEN"
+}
+```
+
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `80d5223d3d55655f0591402e5ba46fc4be57b58f7fdfe260054561bb54a713c0`
+
+[Machine receipt](capture-v10/evidence/actions/3415fca76e7f47d3aa5d60f14776ccee/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -138725,3 +139689,47 @@ The user is sleeping and requested no questions. Work therefore continues on loc
 **Qualification gap reviewed before promotion.** Ordinary protocol and Q6 receipts do not establish simultaneous limit saturation. The actual worker charged peak was approximately 5.42 MiB in tiny Q6, and helper Rust peaks were about 13–15 MiB; both are below their limits. The existing standalone fixed-heap exhaustion proof uses an 8 MiB test heap. Therefore a combined saturation pass cannot be inferred from these records. A separate host-only C witness is being prepared to exercise the exact launcher's inherited kernel address-space ceiling through native allocation failure. It will prove only that mechanism. Simultaneous worker/helper saturation and scope completeness remain admission dependencies. This prevents an otherwise green functional workflow being mistaken for the entire 64 MiB qualification.
 
 **Offline reproduction review.** No R10 discovery/confirmation records, fitted model or confirmation predictions exist yet. Production replay deliberately refuses to claim reproduction without those original inputs. Fixture Q6 receipts and historical campaign data are useful qualification evidence but cannot substitute for missing R10 measurements. Ordinary status and replay code exclude reserve outcomes; reserve files were not read during this review.
+
+**Ordinary checkpoint published.** Commit `38947f56584e207da543dcb45d33580259d65d26` contains the journal checkpoint. Recorded push `c9c9d9d73edf4c92bb92c437d1394147` succeeded, and `git ls-remote` independently returned that same commit for `codex/lambda-granular-v3-r10`. The workflow remains locally preserved and unexecuted. This publishes documentation without changing GitHub authentication scopes or rewriting the remote branch.
+
+### Kernel address-space exhaustion witness
+
+A separate C witness was saved under `capture-v10/evidence/qualification/memory-probe/native-rlimit-witness-v1/`; frozen worker and launcher source were not changed. Pinned Zig compilation produced ARM64 and x86-64 static test payloads (`7b942efe6dd04f0e87da4fe9ec8c13b1`, `5b9c83a463d141d5925994bf348326b6`). ARM64 execution through the unchanged existing launcher passed (`a5ddbd6951b745b7b85652678278a078`). Root reviewed the witness source and actual stdout/stderr.
+
+The guest kernel read back a 41,943,040-byte soft and hard address-space ceiling. A 1 MiB anonymous mapping succeeded; a 64 MiB mapping failed with errno 12 (`ENOMEM`). Additional 1 MiB mappings reached `ENOMEM` after 39,845,888 incremental bytes. Each successful mapping stayed within the inherited ceiling. All mappings were released and VmSize returned to 233,472 bytes, matching startup. These are virtual mappings, not touched physical-memory or RSS measurements.
+
+This demonstrates the launcher/kernel enforcement mechanism on ARM Linux, including a native allocation path outside Rust GlobalAlloc. The x86 witness is compiled but has not executed. It does not prove actual SDK/TLS helper saturation, simultaneous worker/helper saturation, or complete telemetry ownership. The combined 64 MiB admission gate remains unmet.
+
+### Canonical packages archived and fallback preparation
+
+Independent canonical/bundle cross-check `c9088ecfdfb247f5b959c99a0af42f8e` passed. The worker ZIP, telemetry layer ZIP, build manifest and source-freeze manifest were conditionally uploaded under the campaign's `qualification-host/canonical/c52256d51bec14443539f7be35e91d96f65e39ece0bf885950f6324224f55bc9/` prefix. Every object was fully downloaded and checked against its expected SHA-256 and byte count. The detailed receipt is `capture-v10/evidence/build/qualification-host-v1/canonical-s3-upload.json`; this proves those four artifact objects, not complete campaign archive closure or all dependency bytes.
+
+A local full-system x86 Linux alternative is being prepared. Homebrew QEMU installation action `654e226b1267414e93830384c6a6c4b7` is in progress, not yet successful. A separate x86 guest kernel would avoid the user-mode translation mappings that defeated the 40 MiB preflight on the ARM Mac. Such tests would establish guest-Linux functional behavior only, not native-hardware performance or Lambda benchmark results. Exact configuration, source checksums, outputs and limitations must be retained. No existing VM is modified.
+
+Before concluding the approved temporary EC2 route is unavailable, a read-only review is also checking whether a trustworthy public AMI identity permits an explicit `RunInstances --dry-run` authorization check. Denied Describe calls alone are not proof that RunInstances is denied. No launch will occur without that check and a concrete bounded qualification/cleanup recipe.
+
+### Current host permission result and ownership review correction
+
+The exact approved EC2 launch was checked with `--dry-run` (`1045a84e15044e0a95d0bfd3d69a65e1`) against the current Canonical Ubuntu 24.04 amd64 AMI in us-west-1. AWS explicitly denied `ec2:RunInstances` because no identity-based policy allows it. The receipt is `capture-v10/evidence/qualification/host-permission-dryrun-v1.json`. No instance was created. This establishes a launch-permission blocker independently of the earlier lookup denials; IAM was not changed.
+
+QEMU installation `654e226b1267414e93830384c6a6c4b7` subsequently succeeded. Version 11.1.1 is present and its device inventory includes virtio-9p. A dated official Ubuntu cloud image is downloading with checksum verification before boot (`downloads-001` under the full-system host evidence directory). The VM has not booted and no x86 fixture pass is claimed. Review caught mistakes in the initial proposed host recipe (wrong Python image digest, an always-failing empty-directory check and a checksum working-directory error); the proposal is being corrected into executable preparation/provisioning scripts before use.
+
+A fresh source audit initially flagged the chunk IPC server as a worker allocation escape. Call-site review showed its only non-test production caller is the standalone extension; in the frozen `telemetry_api` mode it runs inside the separate 40 MiB helper envelope. The audit retracted that finding. The alternate `telemetry_api_internal` branch also does not execute in the current frozen configuration. No code was changed on the strength of those initial findings. The corrected review found no concrete remaining escape in the inspected current worker trace setup/finalization, metadata, S3 diagnostics, terminal diagnostics and vendored response/error serialization paths. This is evidence from static path review with explicit scope limits, not exhaustive runtime allocation proof or a combined-memory pass.
+
+The seven standalone address-space witness files were conditionally archived and fully read/hash verified (`f7578282d4dd45fb9ab5c7a5e1e9be55`); the receipt is `capture-v10/evidence/build/qualification-host-v1/native-rlimit-witness-s3-upload.json`. Work is also preparing a separate 16 MiB fixed-heap saturation check: the older standalone test uses 8 MiB, so its cap must not be described as the production capacity. These supplemental tests remain outside the frozen deployment packages.
+
+### Production-capacity allocator mechanism and stable deployment declaration
+
+The supplemental fixed-heap check now uses the production **16,777,216-byte** capacity. Its copied allocator library is byte-identical to the current library; the test-only diff changes only capacity from 8 to 16 MiB and the pointer-array limit from 1,024 to 2,048 blocks. Offline ARM/x86 builds succeeded (`92062365132a4fb3ab9808cfa048ad26`, `a480e66a65294783985c893c6ca0517c`). ARM execution (`a1fbbb144d934bf088d80e76c9ea48e7`) reached 16,776,200 charged bytes (999 permille), returned null at exhaustion, recorded nine denials, recovered all live bytes through eight rounds, and verified every allocated block remained in the fixed heap. Root inspected its two-line qualification diff and actual JSON stdout. Process VmSize is a separate observation (86,888 KiB), not the scoped heap or a whole-process telemetry claim. The x86 executable is retained but not yet executed. These files are under `capture-v10/evidence/qualification/memory-probe/fixed-heap-production16-v1/`.
+
+The external profile previously embedded the mutable state `NOT_DEPLOYED` inside frozen config. Future observations would copy that stale state even when independent receipts proved deployment. It now states `REQUIRED_EXTERNAL_PROCESS` and explicitly defines that as a requirement whose actual fulfillment comes from deployment/readiness receipts. Python and Rust validate that distinction. CloudWatch and alternate internal-mode declarations retain their distinct semantics. Focused Python checks (`815314ace5524d7ebc6347581fb5fd66`) and the targeted Rust regression (`e3f2ff48b0dd423a80bf295b4e1df0c0`) passed. The previous frozen release remains historical; it is not silently relabeled as this revised source.
+
+Canonical preparation and reference re-verification for the corrected profile passed (`b3edf3e19f49487dac592c84816bbaf5`, `22870ca0b2454c2e9377759715f4a527`). Complete canonical local verification is now running with the existing lean host-test profile. No replacement source freeze, release package, deployment or admission pass is claimed until its own receipt exists.
+
+### Corrected source verified and frozen; guest image verified
+
+Complete canonical local verification passed in outer action `376ff82ce60c43a9a869b6d77e7f67ec`, inner `2ba28bc0d25f4197a848b6de3031994b`. Actual results include 423 Python tests, 74 library tests, 76 bootstrap tests, 46 helper tests, 19 protocol-probe tests and all other workspace targets; standalone recorder 73, shared ring 19, fixed heap nine plus one doctest also passed. This is the current source, not merely the earlier 422-test checkpoint.
+
+Source freezing passed (`ce5b4bdea31a41ab86ebf834c401ee8a`), producing freeze SHA-256 `80d5223d3d55655f0591402e5ba46fc4be57b58f7fdfe260054561bb54a713c0`. Canonical release packaging and refreshed qualification executables are now being built against this exact closure. Previous packages and source objects remain available as historical bytes.
+
+The official dated Ubuntu amd64 image download passed SHA-256 verification (`35eee83dda2842d2a5f9aaed444ec057`): 621,284,352 bytes, SHA-256 `04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94`. Its official manifest includes cloud-init, Python and OpenSSL. This verifies an input file; the guest has not booted and no x86 runtime success follows from the download alone.
