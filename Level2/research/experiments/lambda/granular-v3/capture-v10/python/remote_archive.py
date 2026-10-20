@@ -514,6 +514,14 @@ def external_references(root, integrity_only=True):
             if row['path'] in paths:
                 raise ValueError('CACHE_DUPLICATE_LOCAL_PATH')
             paths.add(row['path']); rows.append(dict(row, manifest=pointer))
+    # Dataset objects are a separate external-reference family: they are bound
+    # by the frozen dataset manifest and full-read input index, not trace-cache
+    # manifests. They are deliberately not counted as trace raw objects.
+    from input_archive import external_references as dataset_external_references
+    for row in dataset_external_references(root):
+        if row['path'] in paths:
+            raise ValueError('CACHE_DUPLICATE_LOCAL_PATH')
+        paths.add(row['path']); rows.append(row)
     return rows
 
 
@@ -550,6 +558,16 @@ def _local_usage(root, manifests):
                     seen.add(identity); total += stat.st_size
                     if is_pinned:
                         pinned += stat.st_size
+    from input_archive import external_references as dataset_external_references
+    for row in dataset_external_references(root):
+        path = contained(root, row['path'])
+        if path.is_symlink():
+            raise ValueError('CACHE_SYMLINK')
+        if path.exists():
+            _assert_bytes(path, row)
+            stat = path.stat(); identity = (stat.st_dev, stat.st_ino)
+            if identity not in seen:
+                seen.add(identity); total += stat.st_size
     return total, pinned
 
 
@@ -614,7 +632,7 @@ def enforce_cache(root, config, s3=None):
         if total > value['max_bytes'] or free < value['min_free_bytes']:
             raise CacheHoldError('LOCAL_ARCHIVE_CACHE_HOLD: pinned/noncache storage or headroom prevents dispatch; original attempts remain settled')
         return {'status': 'CACHE_WITHIN_POLICY', 'managed_local_bytes': total, 'pinned_trace_bytes': pinned,
-                'free_bytes': free, 'max_bytes': value['max_bytes'], 'scope': 'MANAGED_TRACE_PAYLOADS_ONLY',
+                'free_bytes': free, 'max_bytes': value['max_bytes'], 'scope': 'MANAGED_TRACE_AND_DATASET_PAYLOADS',
                 'artifact_paths': receipts}
 
 
