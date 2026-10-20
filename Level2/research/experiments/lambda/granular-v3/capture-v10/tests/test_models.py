@@ -134,14 +134,25 @@ class ModelsTests(unittest.TestCase):
         rec=record(0);rec['identities']={'build':'fixture'}
         node={'node_id':0,'name':'DataSourceExec','family':'scan','parent_ids':[],'partition_count':2,
               'metrics':[{'variant':'Time','name':'time_elapsed_scanning_total','unit':'ns',
-                          'availability':'MEASURED','value':'1','partition_id':0,'labels':[]}]}
+                          'availability':'MEASURED','value':'1','partition_id':0,'labels':[]},
+                         {'variant':'Time','name':'time_elapsed_scanning_total','unit':'ns',
+                          'availability':'MEASURED','value':'2','partition_id':1,'labels':[]}]}
         rec['nodes']=[node]
         rec['feature_snapshots']['preinvoke']['nodes']=[{k:v for k,v in node.items() if k!='metrics'}]
         validation=models.validate_operator_mapping([rec],[{'path':'fixture','sha256':'source'}])
         measured=models.enrich_operator_records([rec],validation)[0]
+        self.assertEqual(measured['nodes'][0]['targets_ns']['operator_work_ns'],3)
+
+        omitted=copy.deepcopy(rec);omitted['attempt_id']='a-omitted'
+        omitted['nodes'][0]['metrics'].pop(1)
+        with self.assertRaisesRegex(models.Unavailable,'missing one or more partition'):
+            models.native_operator_target(omitted['nodes'][0])
+        omitted_enriched=models.enrich_operator_records([omitted],validation)[0]
+        self.assertEqual(omitted_enriched['nodes'][0]['targets_ns'],{})
+        self.assertFalse(omitted_enriched['nodes'][0]['model_supported'])
+
         missing=copy.deepcopy(rec);missing['attempt_id']='a-missing'
-        missing['nodes'][0]['metrics'].append(dict(node['metrics'][0],partition_id=1,
-            availability='NOT_MEASURED',value=None,native_value='0'))
+        missing['nodes'][0]['metrics'][1].update(availability='NOT_MEASURED',value=None,native_value='0')
         with self.assertRaises(models.Unavailable):models.native_operator_target(missing['nodes'][0])
         enriched=models.enrich_operator_records([missing],validation)[0]
         self.assertEqual(enriched['nodes'][0]['targets_ns'],{})
@@ -153,7 +164,14 @@ class ModelsTests(unittest.TestCase):
         self.assertEqual(means[0]['nodes'][0]['target_repetition_coverage'],{'expected':2,'measured':1,'unavailable':1})
         raw_zero=copy.deepcopy(node);raw_zero['metrics'][0]['value']='0'
         with self.assertRaises(models.Unavailable):models.native_operator_target(raw_zero)
-        self.assertEqual(models.native_operator_target(node)[0],1)
+        self.assertEqual(models.native_operator_target(node)[0],3)
+
+        invalid=copy.deepcopy(node);invalid['metrics'][1]['partition_id']=2
+        with self.assertRaisesRegex(ValueError,'out-of-range'):
+            models.native_operator_target(invalid)
+        invalid=copy.deepcopy(node);invalid['metrics'][1]['partition_id']=True
+        with self.assertRaisesRegex(ValueError,'out-of-range'):
+            models.native_operator_target(invalid)
 
     def test_training_only_standardization(self):
         train = [row(i) for i in range(5)]

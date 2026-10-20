@@ -44,26 +44,43 @@ def native_operator_target(node):
     selected = [m for m in node.get('metrics',[]) if m.get('variant') == variant and m.get('native_name',m.get('name')) == name]
     if not selected:
         raise Unavailable('native target absent for '+node['name'])
+    partition_count = node.get('partition_count', node.get('static_features', {}).get('partition_count'))
+    if (isinstance(partition_count, bool) or not isinstance(partition_count, int)
+            or partition_count <= 0):
+        raise Unavailable('native target lacks a valid expected partition count for '+node['name'])
     keys = set()
+    partitions = set()
     total = 0
     for metric in selected:
         if metric.get('unit') != 'ns':
             raise ValueError('native operator metric units mismatch')
+        partition = metric.get('partition_id')
+        if isinstance(partition, bool) or not isinstance(partition, int) or not 0 <= partition < partition_count:
+            raise ValueError('native operator metric has an invalid or out-of-range partition id')
         if metric.get('availability') != 'MEASURED' or metric.get('value') is None:
             raise Unavailable('native operator timer unmeasured; partial partition sums are not complete targets')
-        key = (metric.get('partition_id'),digest(metric.get('labels',[])))
+        labels = metric.get('labels', [])
+        if not isinstance(labels, list):
+            raise ValueError('native operator metric labels must be a list')
+        key = (partition,digest(labels))
         if key in keys:
             raise ValueError('duplicate native operator metric partition/labels')
         keys.add(key)
+        partitions.add(partition)
         value = metric.get('value')
         if isinstance(value,bool) or not str(value).isdigit():
             raise ValueError('native operator duration is not a nonnegative integer')
         if int(value) == 0:
             raise Unavailable('native Time/ElapsedCompute zero means unmeasured, not a zero-duration target')
         total += int(value)
+    # Every observed ID was checked against [0, partition_count), so equal
+    # cardinality proves coverage without allocating a potentially huge range.
+    if len(partitions) != partition_count:
+        raise Unavailable('native operator target is missing one or more partition metrics')
     scope = ('operator_local_elapsed_excludes_child_compute_includes_descheduling' if variant == 'ElapsedCompute'
              else 'native_scan_total_scope' if node['family'] == 'scan' else 'native_batch_repartition_scope')
-    return total, {'variant':variant,'native_name':name,'unit':'ns','partitions_observed':len(keys),
+    return total, {'variant':variant,'native_name':name,'unit':'ns','partitions_observed':len(partitions),
+                   'metric_count':len(keys),
                    'native_scope':scope,'semantics':'elapsed_work_sum_may_overlap_other_nodes_and_partitions_not_cpu_or_wall_sum'}
 
 def validate_operator_mapping(records, source_identities):
@@ -95,7 +112,7 @@ def validate_operator_mapping(records, source_identities):
                 raise ValueError('operator mapping changed across calibration')
             supported[node['name']] = identity
             examples.append({'attempt_id':record.get('attempt_id'),'node_id':node['node_id'],
-                             'name':node['name'],'value_ns':value,'metric_count':rule['partitions_observed']})
+                             'name':node['name'],'value_ns':value,'metric_count':rule['metric_count']})
     if not supported:
         raise Unavailable('no supported observed native operator targets')
     result = {'schema_version':3,'status':'VALIDATED_NATIVE_EXTRACTION', 'build_sha256':next(iter(builds)),
