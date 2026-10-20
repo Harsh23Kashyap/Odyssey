@@ -209,6 +209,93 @@ class ModelsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'PREINVOKE'):
             models.cell_means([bad], repetitions=1)
 
+    def test_static_feature_allowlist_rejects_postexecution_values(self):
+        snapshot = {'available_at':'PREINVOKE', 'values':dict(row(0)['features'])}
+        self.assertEqual(models.values(snapshot), snapshot['values'])
+        late = copy.deepcopy(snapshot)
+        late['values']['observed_output_bytes'] = 123
+        late['feature_sha256'] = digest(late['values'])
+        with self.assertRaisesRegex(ValueError, 'static model allowlist'):
+            models.values(late)
+
+    def test_loader_enforces_stage_allowlist_even_with_recomputed_checksum(self):
+        bundle = models.freeze([row(i) for i in range(15)])
+        bundle['candidates']['A']['stages']['fetch_ns']['features'].append('observed_output_bytes')
+        bundle['model_sha256'] = digest({k:v for k,v in bundle.items() if k != 'model_sha256'})
+        with self.assertRaisesRegex(ValueError, 'stage feature contract'):
+            models.validate_bundle(bundle)
+
+    def test_loader_accepts_generated_full_application_outer_stage_contract(self):
+        rows = [row(i) for i in range(15)]
+        names = ['fetch_ns', 'query_collect_ns', 'setup_ns', 'finalization_suffix_ns']
+        for item in rows:
+            fetch = item['targets']['fetch_ns']
+            query = item['targets']['query_collect_ns']
+            setup = item['targets']['other_ns']
+            suffix = float(int(item['cell_id'].split('-')[-1]) + 1)
+            item['targets'].update(setup_ns=setup, finalization_suffix_ns=suffix,
+                                   handler_ns=fetch + query + setup + suffix)
+            item['outer_stage_names'] = names
+            item['target_boundary'] = 'application-future-wall-v1'
+        models.validate_bundle(models.freeze(rows))
+
+    def test_c_receipts_derive_query_summary_from_preinvoke_nodes_for_both_models(self):
+        rows = [row(i) for i in range(15)]
+        for item in rows:
+            item['outer_stage_names'] = ['fetch_ns', 'query_collect_ns', 'other_ns']
+            item['nodes'] = [{'node_id':0, 'name':'DataSourceExec', 'family':'scan',
+                'feature_availability':'PREINVOKE', 'target_status':'VALIDATED',
+                'partition_count':1, 'static_features':{
+                    'input_rows':item['features']['input_rows'], 'input_bytes':item['features']['input_bytes'],
+                    'partition_count':1, 'memory_mb':item['features']['memory_mb'],
+                    'target_partitions':item['features']['target_partitions']},
+                'targets_ns':{'operator_work_ns':item['targets']['query_collect_ns']}}]
+        bundle = models.freeze(rows)
+        self.assertIn('C', bundle['candidates'])
+        self.assertIn('C', bundle['secondary_candidates'])
+        rec = record(0, 'confirmation')
+        rec['feature_snapshots']['preinvoke']['nodes'] = [{
+            'node_id':0, 'name':'DataSourceExec', 'family':'scan',
+            'static_feature_availability':'WORKER_PRECOLLECTION', 'partition_count':1,
+            'static_features':{'partition_count':1, 'estimated_rows':None, 'estimated_bytes':None}}]
+
+        # Exercise C in the primary prediction.
+        bundle['selected_candidate'] = 'C'
+        bundle['model_sha256'] = digest({k:v for k,v in bundle.items() if k != 'model_sha256'})
+        prediction = models.receipt(bundle, rec)
+        self.assertIn('query_collect_ns', prediction['predictions_ns'])
+
+        # Exercise secondary C with primary A, including the node-feature guard.
+        bundle['selected_candidate'] = 'A'
+        bundle['secondary_query_candidate'] = 'C'
+        bundle['model_sha256'] = digest({k:v for k,v in bundle.items() if k != 'model_sha256'})
+        prediction = models.receipt(bundle, rec)
+        self.assertIn('query_collect_ns', prediction['secondary_predictions_ns'])
+        contaminated = copy.deepcopy(rec)
+        contaminated['feature_snapshots']['preinvoke']['nodes'][0]['static_features']['actual_rows'] = 1
+        with self.assertRaisesRegex(ValueError, 'node feature contract'):
+            models.receipt(bundle, contaminated)
+
+    def test_loader_rejects_boolean_ridge_parameters(self):
+        bundle = models.freeze([row(i) for i in range(15)])
+        bundle['candidates']['A']['stages']['fetch_ns']['mean'][0] = True
+        bundle['model_sha256'] = digest({k:v for k,v in bundle.items() if k != 'model_sha256'})
+        with self.assertRaisesRegex(ValueError, 'stage feature contract'):
+            models.validate_bundle(bundle)
+
+    def test_receipt_is_bound_to_original_preinvoke_snapshot(self):
+        bundle = models.freeze([row(i) for i in range(15)])
+        missing = record(0, 'confirmation')
+        missing['features'] = missing['feature_snapshots'].pop('preinvoke')['values']
+        with self.assertRaisesRegex(ValueError, 'original preinvoke'):
+            models.receipt(bundle, missing)
+        contaminated = record(0, 'confirmation')
+        contaminated['feature_snapshots']['preinvoke']['values']['actual_query_collect_ns'] = 12
+        contaminated['feature_snapshots']['preinvoke']['feature_sha256'] = digest(
+            contaminated['feature_snapshots']['preinvoke']['values'])
+        with self.assertRaisesRegex(ValueError, 'static model allowlist'):
+            models.receipt(bundle, contaminated)
+
     def test_qualification_exclusions_remain_visible(self):
         failed = record(1)
         failed['trace_complete'] = False

@@ -29,6 +29,10 @@ NODE_FEATURES = ('input_rows', 'input_bytes', 'partition_count', 'memory_mb', 't
 FAMILIES = ('scan','filter','projection','aggregate','join','sort','repartition','other')
 AVAILABILITY = ('PREINVOKE', 'PRE_INVOCATION', 'CATALOG')
 PLAN_CANONICALIZATION = 'canonical-input-files-v2'
+QUERY_SUMMARY_FEATURES = ('predicted_sum_work_ns', 'predicted_max_work_ns', 'operator_count',
+                         'unsupported_operator_count', 'memory_mb', 'target_partitions',
+                         *(family + '_operator_count' for family in FAMILIES))
+PREINVOKE_FEATURE_ALLOWLIST = frozenset(BASE)
 
 class Unavailable(ValueError):
     pass
@@ -202,6 +206,9 @@ def values(snapshot):
     result = snapshot.get('values', snapshot.get('features'))
     if not isinstance(result, dict) or not result:
         raise ValueError('missing preinvoke feature values')
+    unknown = set(result) - PREINVOKE_FEATURE_ALLOWLIST
+    if unknown:
+        raise ValueError('preinvoke feature is outside the static model allowlist: ' + ', '.join(sorted(unknown)))
     for value in result.values():
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ValueError('features must be finite numeric scalars')
@@ -532,8 +539,7 @@ def fit_candidate(rows, candidate, alpha, auxiliary=()):
                 crossfit.append(item)
             audit.append({'train_cells': sorted(r['cell_id'] for r in train), 'held_cells': sorted(r['cell_id'] for r in held),
                           'auxiliary_training_cells': sorted(r['cell_id'] for r in safe_aux)})
-        features = ('predicted_sum_work_ns', 'predicted_max_work_ns', 'operator_count','unsupported_operator_count',
-                    'memory_mb', 'target_partitions', *(family+'_operator_count' for family in FAMILIES))
+        features = QUERY_SUMMARY_FEATURES
         model['stages']['query_collect_ns'] = ridge_fit(crossfit, features, 'query_collect_ns', alpha)
         model['operators'] = fit_operators(rows + list(auxiliary), alpha)
         model['operator_crossfit'] = audit
@@ -708,19 +714,135 @@ def freeze(rows, auxiliary=(), historical_contract=None, billing_contract=None):
     return bundle
 
 def validate_bundle(bundle):
+    if not isinstance(bundle, dict) or bundle.get('schema_version') != 3:
+        raise ValueError('unsupported model bundle schema')
     if bundle.get('status') != 'FROZEN_FROM_DISCOVERY':
         raise ValueError('model not frozen')
     copy_bundle = {k: v for k, v in bundle.items() if k != 'model_sha256'}
     if digest(copy_bundle) != bundle.get('model_sha256'):
         raise ValueError('model manifest checksum mismatch')
+    candidates = bundle.get('candidates')
+    secondary = bundle.get('secondary_candidates')
+    if not isinstance(candidates, dict) or not candidates or not isinstance(secondary, dict) or not secondary:
+        raise ValueError('frozen model candidates are missing')
+    selected = bundle.get('selected_candidate')
+    secondary_selected = bundle.get('secondary_query_candidate')
+    if selected not in ('A', 'B', 'C') or selected not in candidates:
+        raise ValueError('invalid selected model candidate')
+    if secondary_selected not in ('A', 'B', 'C') or secondary_selected not in secondary:
+        raise ValueError('invalid secondary model candidate')
+    if set(candidates) - {'A', 'B', 'C'} or set(secondary) - {'A', 'B', 'C'}:
+        raise ValueError('unknown model candidate')
+
+    def check_model(candidate, model, objective):
+        if not isinstance(model, dict) or model.get('candidate') != candidate:
+            raise ValueError('candidate model identity mismatch')
+        stages = model.get('stages')
+        if not isinstance(stages, dict) or not stages:
+            raise ValueError('candidate model stages are missing')
+        if candidate == 'A':
+            allowed_stages = {'fetch_ns': set(FETCH), 'query_collect_ns': set(BASE), 'other_ns': set(OTHER)}
+            if set(stages) != set(allowed_stages):
+                raise ValueError('candidate A stage contract mismatch')
+        else:
+            if ('query_collect_ns' not in stages or 'handler_ns' in stages
+                    or 'handler_prefix_ns' in stages or not all(_valid_stage_name(n) for n in stages)):
+                raise ValueError('candidate B/C outer-stage contract mismatch')
+        for name, stage in stages.items():
+            if not isinstance(stage, dict) or stage.get('target') not in (name, objective):
+                raise ValueError('stage target contract mismatch')
+            expected_features = (set(QUERY_SUMMARY_FEATURES) if candidate == 'C' and name == 'query_collect_ns'
+                                 else set(BASE if candidate != 'A' else allowed_stages[name]))
+            if not _valid_ridge(stage, expected_features) or set(stage['features']) != expected_features:
+                raise ValueError('stage feature contract mismatch')
+        if candidate == 'C':
+            operators = model.get('operators')
+            if not isinstance(operators, dict) or not _valid_operator_model(operators):
+                raise ValueError('operator feature contract mismatch')
+        elif 'operators' in model:
+            raise ValueError('unexpected operator model for candidate')
+        if model.get('selection_objective') != objective:
+            raise ValueError('candidate selection objective mismatch')
+
+    for name, model in candidates.items():
+        check_model(name, model, 'handler_ns')
+    for name, model in secondary.items():
+        check_model(name, model, 'query_collect_ns')
+
+
+def _valid_stage_name(name):
+    return (isinstance(name, str) and name.endswith('_ns') and name not in
+            ('handler_ns', 'handler_prefix_ns')
+            and name.replace('_', '').isalnum() and name[0].islower())
+
+
+def _valid_ridge(model, allowed_features):
+    features = model.get('features')
+    if (not isinstance(features, list) or not features or not all(isinstance(name, str) for name in features)
+            or len(features) != len(set(features))
+            or set(features) - allowed_features):
+        return False
+    count = len(features)
+    return (all(isinstance(model.get(key), list) and len(model[key]) == count
+                for key in ('mean', 'std', 'coefficients'))
+            and all(type(value) in (int, float) and math.isfinite(value)
+                    for key in ('mean', 'std', 'coefficients') for value in model[key])
+            and all(value > 0 for value in model['std'])
+            and type(model.get('intercept')) in (int, float) and math.isfinite(model['intercept']))
+
+
+def _valid_operator_model(model):
+    def valid_ridge(ridge):
+        return _valid_ridge(ridge, set(NODE_FEATURES)) and set(ridge['features']) == set(NODE_FEATURES)
+    pooled = model.get('pooled')
+    families = model.get('families')
+    names = model.get('supported_operator_names')
+    return (isinstance(pooled, dict) and valid_ridge(pooled)
+            and isinstance(families, dict) and set(families) <= set(FAMILIES)
+            and all(isinstance(value, dict) and valid_ridge(value) for value in families.values())
+            and isinstance(names, list) and all(isinstance(name, str) and name for name in names)
+            and len(names) == len(set(names)))
 
 def receipt(bundle, snapshot):
     validate_bundle(bundle)
+    if not isinstance(snapshot, dict):
+        raise ValueError('missing original preinvoke snapshot')
     refuse_reserve(snapshot.get('block'))
-    feature_snapshot = snapshot.get('feature_snapshots', {}).get('preinvoke', snapshot.get('features'))
+    feature_snapshot = snapshot.get('feature_snapshots', {}).get('preinvoke')
+    if not isinstance(feature_snapshot, dict):
+        raise ValueError('prediction requires the original preinvoke feature snapshot')
     features = values(feature_snapshot)
-    row = dict(features=features, nodes=feature_snapshot.get('nodes', snapshot.get('nodes', [])), memory_mb=features['memory_mb'], target_partitions=features['target_partitions'])
     selected = bundle['selected_candidate']
+    secondary_selected = bundle['secondary_query_candidate']
+    models = (bundle['candidates'][selected], bundle['secondary_candidates'][secondary_selected])
+    needs_operators = any(model['candidate'] == 'C' for model in models)
+    for model in models:
+        required = set()
+        for stage_name, stage in model['stages'].items():
+            stage_features = set(stage['features'])
+            if model['candidate'] == 'C' and stage_name == 'query_collect_ns':
+                stage_features -= set(QUERY_SUMMARY_FEATURES)
+                # operator_summary derives these two summary fields directly from
+                # the original raw workload features before fitting its ridge.
+                stage_features.update(('memory_mb', 'target_partitions'))
+            required.update(stage_features)
+        if not required <= set(features):
+            raise ValueError('preinvoke snapshot is missing frozen model features')
+    nodes = feature_snapshot.get('nodes', [])
+    if needs_operators:
+        if not isinstance(nodes, list) or not nodes:
+            raise ValueError('candidate C requires preinvoke node features')
+        for node in nodes:
+            static = node.get('static_features', {}) if isinstance(node, dict) else None
+            static_allowlist = set(NODE_FEATURES) | {'estimated_rows', 'estimated_bytes'}
+            if (not isinstance(static, dict) or set(static) - static_allowlist
+                    or node.get('static_feature_availability') not in ('CATALOG', 'WORKER_PRECOLLECTION')
+                    or node.get('family') not in FAMILIES or not node.get('name')):
+                raise ValueError('preinvoke node feature contract mismatch')
+            partition_count = node.get('partition_count', static.get('partition_count'))
+            if isinstance(partition_count, bool) or not isinstance(partition_count, int) or partition_count <= 0:
+                raise ValueError('preinvoke node partition count is missing')
+    row = dict(features=features, nodes=nodes, memory_mb=features['memory_mb'], target_partitions=features['target_partitions'])
     result = dict(schema_version=3, record_type='PREDICTION_BEFORE_INVOKE', campaign_id=snapshot['campaign_id'],
                 block=snapshot['block'], cell_id=snapshot['cell_id'], attempt_id=snapshot['attempt_id'],
                 model_sha256=bundle['model_sha256'], feature_sha256=digest(features),
