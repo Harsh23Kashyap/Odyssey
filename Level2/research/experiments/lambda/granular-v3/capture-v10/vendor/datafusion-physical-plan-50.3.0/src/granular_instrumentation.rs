@@ -32,7 +32,7 @@ pub fn register_plan(context:&TraceContext,plan:&dyn ExecutionPlan){
         context.metadata(format!("plan/node/{id}"),serde_json::json!({"node_id":id,"name":plan.name(),"parent":parent,"input_index":edge,"output_partitions":plan.properties().output_partitioning().partition_count()}));
         for (edge,child) in plan.children().into_iter().enumerate(){visit(context,child.as_ref(),seen,Some(id),edge);}
     }
-    visit(context,plan,&mut std::collections::BTreeMap::new(),None,0);
+    granular_trace::telemetry_allocations(|| visit(context,plan,&mut std::collections::BTreeMap::new(),None,0));
 }
 
 #[derive(serde::Serialize)]

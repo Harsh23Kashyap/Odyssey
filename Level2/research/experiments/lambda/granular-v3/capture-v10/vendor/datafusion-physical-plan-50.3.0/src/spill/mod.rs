@@ -350,8 +350,11 @@ impl IPCStreamWriter {
             IpcWriteOptions::try_new(alignment, false, metadata_version)?;
         write_options = write_options.try_with_compression(compression_type.into())?;
 
-        let id=granular_trace::boundary_id(&path.to_string_lossy());
-        granular_trace::event("spill.file.identity",serde_json::json!({"file_id":id,"path":path}));
+        let id=granular_trace::telemetry_allocations(|| {
+            let id=granular_trace::boundary_id(&path.to_string_lossy());
+            granular_trace::event("spill.file.identity",serde_json::json!({"file_id":id,"path":path}));
+            id
+        });
         let writer = granular_trace::measure("spill.ipc.writer_schema",||StreamWriter::try_new_with_options(GranularSpillFile{file,id}, schema, write_options))?;
         Ok(Self {
             num_batches: 0,

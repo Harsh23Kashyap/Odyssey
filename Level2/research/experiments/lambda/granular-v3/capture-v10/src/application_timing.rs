@@ -7,6 +7,9 @@ fn ns(value: std::time::Duration) -> u64 {
     u64::try_from(value.as_nanos()).expect("monotonic interval exceeds u64 nanoseconds")
 }
 fn checkpoint(origin: Instant) -> Value {
+    granular_trace::telemetry_allocations(|| checkpoint_inner(origin))
+}
+fn checkpoint_inner(origin: Instant) -> Value {
     let start = Instant::now();
     let raw = edinburgh_granular_v3::resources::snapshot();
     let end = Instant::now();

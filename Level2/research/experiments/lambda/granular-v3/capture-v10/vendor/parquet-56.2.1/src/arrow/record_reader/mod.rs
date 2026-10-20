@@ -190,7 +190,7 @@ where
     /// Returns bitmap data for nullable columns.
     /// For non-nullable columns, the bitmap is discarded.
     pub fn consume_bitmap(&mut self) -> Option<Buffer> {
-        let context=granular_trace::current().map(|c|{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)});
+        let context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)}));
         let _entered=context.as_ref().map(|c|c.enter());
         let _scope=granular_trace::span("parquet.null.bitmap_consume");
         let mask = self
@@ -225,7 +225,7 @@ where
                 general_err!("Definition levels should exist when data is less than levels!")
             })?;
 
-            let context=granular_trace::current().map(|c|{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)});
+            let context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)}));
             let _entered=context.as_ref().map(|c|c.enter());
             let _scope=granular_trace::span("parquet.null.pad_values");
             granular_trace::counter("parquet.null.padding_values_levels",values_read as u64,levels_read as u64);

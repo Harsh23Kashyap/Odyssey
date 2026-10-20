@@ -1126,7 +1126,7 @@ pub(crate) fn create_named(
 
 /// Forward the same unlink operation, preserving both close errors and Drop's ignored errors.
 fn granular_remove_file(path:&std::path::Path)->std::io::Result<()> {
-    let context=granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()}));
+    let context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()})));
     let _entered=context.as_ref().map(|c|c.enter());
     let result=granular_trace::measure("tempfile.file.unlink",||fs::remove_file(path));
     if let Err(error)=&result {granular_trace::counter("tempfile.file.unlink_errno",error.raw_os_error().map(|v|v as u64).unwrap_or(u64::MAX),0);}

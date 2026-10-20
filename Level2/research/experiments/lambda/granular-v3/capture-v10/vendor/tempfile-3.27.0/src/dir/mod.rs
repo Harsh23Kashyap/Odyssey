@@ -514,7 +514,7 @@ pub(crate) fn create(
 mod imp;
 
 fn granular_remove_dir_all(path:&std::path::Path)->std::io::Result<()> {
-    let context=granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()}));
+    let context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()})));
     let _entered=context.as_ref().map(|c|c.enter());
     granular_trace::measure("tempfile.directory.remove_recursive",||remove_dir_all(path))
 }

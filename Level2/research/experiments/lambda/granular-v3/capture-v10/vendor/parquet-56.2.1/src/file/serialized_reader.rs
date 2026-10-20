@@ -588,7 +588,7 @@ impl<R: ChunkReader> SerializedPageReader<R> {
         page_locations: Option<Vec<PageLocation>>,
         props: ReaderPropertiesPtr,
     ) -> Result<Self> {
-        let granular_context = granular_trace::current().map(|context| {
+        let granular_context = granular_trace::current().map(|context| granular_trace::telemetry_allocations(|| {
             let column_name = meta.column_path().string();
             let column_id = granular_trace::boundary_id(&column_name);
             let context = context.with_ids(granular_trace::Ids { column: Some(column_id), ..Default::default() });
@@ -597,7 +597,7 @@ impl<R: ChunkReader> SerializedPageReader<R> {
             context.counter("parquet.column.byte_range", meta.byte_range().0, meta.byte_range().1);
             context.counter("parquet.column.values", meta.num_values() as u64, total_rows as u64);
             context
-        });
+        }));
         let granular_reader_id = granular_context.as_ref().map(|context| {
             let id = context.allocate_identity();
             context.counter("parquet.column.reader", id, 0);

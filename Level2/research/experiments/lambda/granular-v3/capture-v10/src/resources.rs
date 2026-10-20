@@ -189,10 +189,12 @@ pub fn snapshot() -> Value {
 }
 pub fn boundary(name: &str) {
     if let Some(context) = granular_trace::current() {
-        context.metadata_ref(
-            format_args!("resource-boundary-{name}"),
-            &process_snapshot(),
-        );
+        granular_trace::telemetry_allocations(|| {
+            context.metadata_ref(
+                format_args!("resource-boundary-{name}"),
+                &process_snapshot(),
+            );
+        });
     }
 }
 const ROLE_NAMES: [&str; 5] = [

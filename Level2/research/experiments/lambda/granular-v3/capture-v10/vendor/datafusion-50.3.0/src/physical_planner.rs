@@ -2064,7 +2064,7 @@ impl DefaultPhysicalPlanner {
 
         let mut new_plan = Arc::clone(&plan);
         for optimizer in optimizers {
-            if granular_trace::current().is_some(){granular_trace::event("planning.physical_rule.before", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())}));}
+            if granular_trace::current().is_some(){granular_trace::telemetry_allocations(|| granular_trace::event("planning.physical_rule.before", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())})));}
             let before_schema = new_plan.schema();
             new_plan = granular_trace::measure("planning.physical_optimizer.rule", || optimizer
                 .optimize(new_plan, session_state.config_options()))
@@ -2081,7 +2081,7 @@ impl DefaultPhysicalPlanner {
                 optimizer.name(),
                 displayable(new_plan.as_ref()).indent(false)
             );
-            if granular_trace::current().is_some(){granular_trace::event("planning.physical_rule.after", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())}));}
+            if granular_trace::current().is_some(){granular_trace::telemetry_allocations(|| granular_trace::event("planning.physical_rule.after", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())})));}
             observer(new_plan.as_ref(), optimizer.as_ref())
         }
 

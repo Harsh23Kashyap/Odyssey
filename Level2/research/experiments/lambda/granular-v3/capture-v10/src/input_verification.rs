@@ -28,7 +28,9 @@ fn failure(
     duration: u64,
     message: String,
 ) {
-    record["failure"] = json!({"phase":phase,"kind":kind,"raw_os_error":os,"duration_ns":duration,"message":message,"failed_call_partial_bytes":null});
+    granular_trace::telemetry_allocations(|| {
+        record["failure"] = json!({"phase":phase,"kind":kind,"raw_os_error":os,"duration_ns":duration,"message":message,"failed_call_partial_bytes":null});
+    });
 }
 fn retain_open<T>(opened: std::io::Result<T>, record: &mut Value, duration: u64) -> Result<T> {
     match opened {
@@ -37,7 +39,7 @@ fn retain_open<T>(opened: std::io::Result<T>, record: &mut Value, duration: u64)
             failure(
                 record,
                 "open",
-                &format!("{:?}", error.kind()),
+                &granular_trace::telemetry_allocations(|| format!("{:?}", error.kind())),
                 error.raw_os_error(),
                 duration,
                 error.to_string(),
@@ -59,8 +61,10 @@ async fn hash_reader<R: tokio::io::AsyncRead + Unpin>(
         let duration = elapsed(start);
         calls += 1;
         read_ns += duration;
-        record["read_ns"] = json!(read_ns);
-        record["read_calls"] = json!(calls);
+        granular_trace::telemetry_allocations(|| {
+            record["read_ns"] = json!(read_ns);
+            record["read_calls"] = json!(calls);
+        });
         let n = match result {
             Ok(n) => {
                 if let Some(ctx) = granular_trace::current() {
@@ -97,20 +101,24 @@ async fn hash_reader<R: tokio::io::AsyncRead + Unpin>(
             break;
         }
         bytes += n as u64;
-        record["bytes"] = json!(bytes);
-        record["bytes_read"] = json!(bytes);
+        granular_trace::telemetry_allocations(|| {
+            record["bytes"] = json!(bytes);
+            record["bytes_read"] = json!(bytes);
+        });
         let start = Instant::now();
         {
             let _span = granular_trace::span("input.verify.hash");
             hasher.update(&buffer[..n]);
         }
         hash_ns += elapsed(start);
-        record["hash_ns"] = json!(hash_ns);
+        granular_trace::telemetry_allocations(|| record["hash_ns"] = json!(hash_ns));
     }
     let start = Instant::now();
     let actual = format!("{:x}", hasher.finalize());
-    record["hash_finalize_ns"] = json!(elapsed(start));
-    record["checksum_complete"] = json!(true);
+    granular_trace::telemetry_allocations(|| {
+        record["hash_finalize_ns"] = json!(elapsed(start));
+        record["checksum_complete"] = json!(true);
+    });
     Ok(actual)
 }
 pub async fn verify_declared_inputs(
@@ -130,7 +138,9 @@ pub async fn verify_declared_inputs(
         }
         let start = Instant::now();
         let path = root.join(format!("{}.parquet", f.table));
-        let mut record = json!({"object_id":object_id,"table":f.table,"expected_size_bytes":f.size_bytes,"observed_size_bytes":null,"bytes":0,"bytes_read":0,"expected_sha256":f.sha256,"actual_sha256":null,"checksum_complete":false,"success":false,"metadata_ns":null,"size_check_ns":null,"checksum_compare_ns":null,"open_ns":null,"read_ns":null,"hash_ns":null,"hash_finalize_ns":null,"failure":null});
+        let mut record = granular_trace::telemetry_allocations(
+            || json!({"object_id":object_id,"table":f.table,"expected_size_bytes":f.size_bytes,"observed_size_bytes":null,"bytes":0,"bytes_read":0,"expected_sha256":f.sha256,"actual_sha256":null,"checksum_complete":false,"success":false,"metadata_ns":null,"size_check_ns":null,"checksum_compare_ns":null,"open_ns":null,"read_ns":null,"hash_ns":null,"hash_finalize_ns":null,"failure":null}),
+        );
         let file_context = granular_trace::current().map(|ctx| {
             ctx.with_ids(granular_trace::Ids {
                 file: Some(object_id as u64),
@@ -141,14 +151,14 @@ pub async fn verify_declared_inputs(
             let t = Instant::now();
             let metadata = tokio::fs::metadata(&path).await;
             let duration = elapsed(t);
-            record["metadata_ns"] = json!(duration);
+            granular_trace::telemetry_allocations(|| record["metadata_ns"] = json!(duration));
             let metadata = match metadata {
                 Ok(v) => v,
                 Err(error) => {
                     failure(
                         &mut record,
                         "metadata",
-                        &format!("{:?}", error.kind()),
+                        &granular_trace::telemetry_allocations(|| format!("{:?}", error.kind())),
                         error.raw_os_error(),
                         duration,
                         error.to_string(),
@@ -156,11 +166,13 @@ pub async fn verify_declared_inputs(
                     return Err(error).context("input verification metadata");
                 }
             };
-            record["observed_size_bytes"] = json!(metadata.len());
+            granular_trace::telemetry_allocations(|| {
+                record["observed_size_bytes"] = json!(metadata.len())
+            });
             let compare_start = Instant::now();
             let size_matches = metadata.len() == f.size_bytes;
             let compare_ns = elapsed(compare_start);
-            record["size_check_ns"] = json!(compare_ns);
+            granular_trace::telemetry_allocations(|| record["size_check_ns"] = json!(compare_ns));
             if !size_matches {
                 failure(
                     &mut record,
@@ -168,21 +180,23 @@ pub async fn verify_declared_inputs(
                     "SIZE_MISMATCH",
                     None,
                     compare_ns,
-                    format!("size mismatch: {}", f.table),
+                    granular_trace::telemetry_allocations(|| format!("size mismatch: {}", f.table)),
                 );
                 bail!("size mismatch: {}", f.table)
             }
             let t = Instant::now();
             let file = tokio::fs::File::open(&path).await;
             let duration = elapsed(t);
-            record["open_ns"] = json!(duration);
+            granular_trace::telemetry_allocations(|| record["open_ns"] = json!(duration));
             let mut file = retain_open(file, &mut record, duration)?;
             let actual = hash_reader(&mut file, &mut record).await?;
-            record["actual_sha256"] = json!(actual);
+            granular_trace::telemetry_allocations(|| record["actual_sha256"] = json!(actual));
             let compare_start = Instant::now();
             let checksum_matches = actual == f.sha256;
             let compare_ns = elapsed(compare_start);
-            record["checksum_compare_ns"] = json!(compare_ns);
+            granular_trace::telemetry_allocations(|| {
+                record["checksum_compare_ns"] = json!(compare_ns)
+            });
             if !checksum_matches {
                 failure(
                     &mut record,
@@ -190,32 +204,40 @@ pub async fn verify_declared_inputs(
                     "CHECKSUM_MISMATCH",
                     None,
                     compare_ns,
-                    format!("checksum mismatch: {}", f.table),
+                    granular_trace::telemetry_allocations(|| {
+                        format!("checksum mismatch: {}", f.table)
+                    }),
                 );
                 bail!("checksum mismatch: {}", f.table)
             }
-            record["success"] = json!(true);
+            granular_trace::telemetry_allocations(|| record["success"] = json!(true));
             Ok(())
         };
         let outcome: Result<()> = match &file_context {
             Some(ctx) => ctx.instrument("input.verify.file", future).await,
             None => future.await,
         };
-        record["duration_ns"] = json!(elapsed(start));
-        record["availability"] = json!({"duration_ns":"MEASURED","actual_sha256":if record["checksum_complete"]==true{"MEASURED"}else{"INCOMPLETE"},"not_reached_stage_timers":"null","read_ns":"Sum of actual awaited read-call elapsed values, including failed call if any; not pure storage latency","hash_ns":"Sum of synchronous hash updates; finalize retained separately"});
+        granular_trace::telemetry_allocations(|| {
+            record["duration_ns"] = json!(elapsed(start));
+            record["availability"] = json!({"duration_ns":"MEASURED","actual_sha256":if record["checksum_complete"]==true{"MEASURED"}else{"INCOMPLETE"},"not_reached_stage_timers":"null","read_ns":"Sum of actual awaited read-call elapsed values, including failed call if any; not pure storage latency","hash_ns":"Sum of synchronous hash updates; finalize retained separately"});
+        });
         if let Some(ctx) = file_context {
-            ctx.metadata(format!("input-verification-{}", f.table), record.clone())
+            granular_trace::telemetry_allocations(|| {
+                ctx.metadata_ref(format_args!("input-verification-{}", f.table), &record)
+            })
         }
-        records.push(record);
+        granular_trace::telemetry_allocations(|| records.push(record));
         if let Err(cause) = outcome {
-            return Err(InputVerificationError {
-                records: json!(records),
-                cause,
-            }
-            .into());
+            return Err(
+                granular_trace::telemetry_allocations(|| InputVerificationError {
+                    records: json!(records),
+                    cause,
+                })
+                .into(),
+            );
         }
     }
-    Ok(json!(records))
+    Ok(granular_trace::telemetry_allocations(|| json!(records)))
 }
 #[cfg(test)]
 mod tests {

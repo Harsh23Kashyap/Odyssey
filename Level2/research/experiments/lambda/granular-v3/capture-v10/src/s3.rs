@@ -11,7 +11,6 @@ use aws_sdk_s3::{
     Client,
 };
 use granular_trace::{Ids, Outcome, TraceContext};
-use telemetry_fixed_heap::AllocationScope;
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::{
@@ -22,6 +21,7 @@ use std::{
     },
     time::Instant,
 };
+use telemetry_fixed_heap::AllocationScope;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 type BoxError = Box<dyn std::error::Error + Send + Sync>;
 
@@ -352,14 +352,16 @@ impl Intercept for AttemptTrace {
 
 /// Preserve every returned checksum variant from the pinned aws-sdk-s3 1.146.1.
 fn input_response_metadata(o: &aws_sdk_s3::operation::get_object::GetObjectOutput) -> Value {
-    telemetry_scope(|| json!({"etag":o.e_tag(),"version_id":o.version_id(),"content_length":o.content_length(),
+    telemetry_scope(|| {
+        json!({"etag":o.e_tag(),"version_id":o.version_id(),"content_length":o.content_length(),
         "checksum_crc32":o.checksum_crc32(),"checksum_crc32_c":o.checksum_crc32_c(),
         "checksum_crc64_nvme":o.checksum_crc64_nvme(),"checksum_sha1":o.checksum_sha1(),
         "checksum_sha256":o.checksum_sha256(),"checksum_sha512":o.checksum_sha512(),
         "checksum_md5":o.checksum_md5(),"checksum_xxhash64":o.checksum_xxhash64(),
         "checksum_xxhash3":o.checksum_xxhash3(),"checksum_xxhash128":o.checksum_xxhash128(),
         "checksum_type":o.checksum_type().map(|v|v.as_str()),
-        "checksum_semantics":"Exact returned SDK metadata; null means not returned. Independent whole-file SHA256 remains a separate verification."}))
+        "checksum_semantics":"Exact returned SDK metadata; null means not returned. Independent whole-file SHA256 remains a separate verification."})
+    })
 }
 fn input_io_failure(
     record: &mut Value,
@@ -370,9 +372,11 @@ fn input_io_failure(
     duration: u64,
     attempted: Option<u64>,
 ) {
-    telemetry_scope(|| record["failure"] = json!({"phase":phase,"kind":kind,"raw_os_error":os,"message":message,
+    telemetry_scope(|| {
+        record["failure"] = json!({"phase":phase,"kind":kind,"raw_os_error":os,"message":message,
         "duration_ns":duration,"attempted_bytes":attempted,"failed_call_partial_bytes":null,
-        "partial_byte_semantics":"The read/write_all error API does not expose bytes transferred within the failed call. Successful prefix counts remain exact."}));
+        "partial_byte_semantics":"The read/write_all error API does not expose bytes transferred within the failed call. Successful prefix counts remain exact."})
+    });
 }
 async fn copy_input_body<R, W>(
     reader: &mut R,
@@ -533,7 +537,7 @@ pub async fn download(
             let n=active.fetch_add(1,Ordering::SeqCst)+1;peak.fetch_max(n,Ordering::SeqCst);ctx.event("s3.semaphore.acquired",Outcome::Ok,queue_ns,0);
             let mut record=telemetry_scope(|| json!({"object_id":id,"bucket":bucket,"key":input.key,"expected_version_id":input.version_id,"expected_size_bytes":input.size_bytes,"expected_sha256":input.sha256,"queue_wait_ns":queue_ns,"role":"input","bytes":0,"written_bytes":0,"chunks":0,"body_read_ns":null,"local_create_ns":null,"local_write_ns":null,"local_flush_ns":null,"failure":null}));
             let outcome:Result<()>=async{
-                let t=Instant::now();let output=client.get_object().bucket(&bucket).key(&input.key).set_version_id(input.version_id.clone()).customize().interceptor(AttemptTrace{ctx:ctx.clone(),state:Arc::new(Mutex::new((0,None)))}).send().await;let duration=elapsed(t);telemetry_scope(|| record["headers_ns"]=json!(duration));
+                let t=Instant::now();let state=telemetry_scope(|| Arc::new(Mutex::new((0,None))));let output=client.get_object().bucket(&bucket).key(&input.key).set_version_id(input.version_id.clone()).customize().interceptor(AttemptTrace{ctx:ctx.clone(),state}).send().await;let duration=elapsed(t);telemetry_scope(|| record["headers_ns"]=json!(duration));
                 let output=match output{Ok(v)=>v,Err(error)=>{telemetry_scope(|| record["failure"]=json!({"phase":"get_object_headers","kind":"SDK_ERROR","duration_ns":duration,"message":error.to_string(),"failed_call_partial_bytes":null}));return Err(error.into())}};
                 let metadata=input_response_metadata(&output);
                 telemetry_scope(|| for(key,value)in metadata.as_object().expect("metadata object"){record[key]=value.clone()});
@@ -550,14 +554,16 @@ pub async fn download(
     }
     let mut records = telemetry_scope(Vec::new);
     while let Some(result) = tasks.join_next().await {
-        let record=telemetry_scope(|| match result {
+        let record = telemetry_scope(|| match result {
             Ok(Ok(v)) => v,
             Ok(Err(e)) => json!({"success":false,"error":e.to_string()}),
             Err(e) => json!({"success":false,"error":e.to_string(),"task_failed":true}),
         });
         telemetry_scope(|| records.push(record))
     }
-    Ok(telemetry_scope(|| json!({"objects":records,"success":records.iter().all(|r|r["success"]==true),"makespan_ns":elapsed(total),"configured_concurrency":2,"maximum_observed_concurrency":peak.load(Ordering::SeqCst),"total_transferred_bytes":records.iter().filter_map(|r|r["bytes"].as_u64()).sum::<u64>()})))
+    Ok(telemetry_scope(
+        || json!({"objects":records,"success":records.iter().all(|r|r["success"]==true),"makespan_ns":elapsed(total),"configured_concurrency":2,"maximum_observed_concurrency":peak.load(Ordering::SeqCst),"total_transferred_bytes":records.iter().filter_map(|r|r["bytes"].as_u64()).sum::<u64>()}),
+    ))
 }
 /// Collector traffic is intentionally outside workload hooks, avoiding recursive trace export.
 /// Hash one response body with fixed scratch space. A stale or dishonest length
@@ -803,7 +809,7 @@ pub async fn put_workload_output(
         },
     );
     let put_ctx = ctx.child_task();
-    let put_state = Arc::new(Mutex::new((0, None)));
+    let put_state = telemetry_scope(|| Arc::new(Mutex::new((0, None))));
     let put_start = Instant::now();
     let put = put_ctx
         .instrument(
@@ -824,15 +830,19 @@ pub async fn put_workload_output(
         )
         .await;
     let put_ns = elapsed(put_start);
-    let mut record = telemetry_scope(|| json!({"object_id":file_id,"bucket":bucket,"key":key,"role":"workload_output","sha256":hash,"bytes":len,"put_ns":put_ns,"put_attempts":put_state.lock().unwrap().0,"retry_semantics":"SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.","verification":"NOT_COMPLETED"}));
+    let mut record = telemetry_scope(
+        || json!({"object_id":file_id,"bucket":bucket,"key":key,"role":"workload_output","sha256":hash,"bytes":len,"put_ns":put_ns,"put_attempts":put_state.lock().unwrap().0,"retry_semantics":"SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.","verification":"NOT_COMPLETED"}),
+    );
     let outcome: Result<()> = async {
         let (version, etag) = match put {
             Ok(v) => {
                 telemetry_scope(|| record["put_outcome"] = json!("ACKNOWLEDGED"));
-                telemetry_scope(|| (
-                    v.version_id().map(str::to_owned),
-                    v.e_tag().map(str::to_owned),
-                ))
+                telemetry_scope(|| {
+                    (
+                        v.version_id().map(str::to_owned),
+                        v.e_tag().map(str::to_owned),
+                    )
+                })
             }
             Err(e) => {
                 telemetry_scope(|| {
@@ -840,7 +850,7 @@ pub async fn put_workload_output(
                     record["put_error"] = json!(e.to_string());
                 });
                 let hctx = ctx.child_task();
-                let state = Arc::new(Mutex::new((0, None)));
+                let state = telemetry_scope(|| Arc::new(Mutex::new((0, None))));
                 let start = Instant::now();
                 let existing = hctx
                     .instrument(
@@ -868,11 +878,15 @@ pub async fn put_workload_output(
                         && existing.metadata().and_then(|m| m.get("sha256")) == Some(&hash),
                     "output PUT failed and existing object identity differs"
                 );
-                record["put_outcome"] = json!("RECONCILED_EXISTING_CONTENT_IDENTITY");
-                telemetry_scope(|| (
-                    existing.version_id().map(str::to_owned),
-                    existing.e_tag().map(str::to_owned),
-                ))
+                telemetry_scope(|| {
+                    record["put_outcome"] = json!("RECONCILED_EXISTING_CONTENT_IDENTITY")
+                });
+                telemetry_scope(|| {
+                    (
+                        existing.version_id().map(str::to_owned),
+                        existing.e_tag().map(str::to_owned),
+                    )
+                })
             }
         };
         telemetry_scope(|| {
@@ -880,7 +894,7 @@ pub async fn put_workload_output(
             record["etag"] = json!(etag);
         });
         let vctx = ctx.child_task();
-        let state = Arc::new(Mutex::new((0, None)));
+        let state = telemetry_scope(|| Arc::new(Mutex::new((0, None))));
         let start = Instant::now();
         let response = vctx
             .instrument(
@@ -903,7 +917,9 @@ pub async fn put_workload_output(
             record["verification_get_attempts"] = json!(state.lock().unwrap().0);
         });
         let response = response.context("output verification GET")?;
-        telemetry_scope(|| record["verification_response_version_id"] = json!(response.version_id()));
+        telemetry_scope(|| {
+            record["verification_response_version_id"] = json!(response.version_id())
+        });
         let mut reader = response.body.into_async_read();
         let mut buffer = vec![0u8; 64 * 1024];
         let mut hasher = Sha256::new();

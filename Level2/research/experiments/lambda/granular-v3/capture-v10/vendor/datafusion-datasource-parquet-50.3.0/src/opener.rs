@@ -113,11 +113,11 @@ impl FileOpener for ParquetOpener {
         let extensions = file_meta.extensions.clone();
         let file_location = file_meta.location().clone();
         let file_name = file_location.to_string();
-        let granular_file_context = granular_trace::current().map(|context| {
+        let granular_file_context = granular_trace::current().map(|context| granular_trace::telemetry_allocations(|| {
             let id = granular_trace::boundary_id(&file_name);
             context.metadata(format!("parquet/file/{id}"), serde_json::json!({"location":file_name,"range":format!("{:?}",file_range),"id":id}));
             context.with_ids(granular_trace::Ids {file:Some(id),..Default::default()})
-        });
+        }));
         let file_metrics =
             ParquetFileMetrics::new(self.partition_index, &file_name, &self.metrics);
 

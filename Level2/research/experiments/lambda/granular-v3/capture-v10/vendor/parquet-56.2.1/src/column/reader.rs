@@ -176,12 +176,12 @@ where
         rep_level_decoder: Option<R>,
     ) -> Self {
         let granular_context = page_reader.granular_column_context().or_else(|| {
-            granular_trace::current().map(|context| {
+            granular_trace::current().map(|context| granular_trace::telemetry_allocations(|| {
                 let mut ids = context.ids();
                 ids.column = Some(granular_trace::boundary_id(&descr.path().string()));
                 ids.page = None;
                 context.with_exact_ids(ids)
-            })
+            }))
         });
         Self {
             descr,

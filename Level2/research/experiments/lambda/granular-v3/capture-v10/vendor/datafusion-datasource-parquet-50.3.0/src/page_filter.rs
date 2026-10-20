@@ -218,7 +218,7 @@ impl PagePruningAccessPlanFilter {
                     }
                 };
 
-                let granular_context=granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{row_group:Some(row_group_index as u64),column:converter.parquet_column_index().map(|index|granular_trace::boundary_id(&parquet_schema.column(index).path().string())),..Default::default()}));
+                let granular_context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||c.with_ids(granular_trace::Ids{row_group:Some(row_group_index as u64),column:converter.parquet_column_index().map(|index|granular_trace::boundary_id(&parquet_schema.column(index).path().string())),..Default::default()})));
                 let _entered=granular_context.as_ref().map(|c|c.enter());
                 let selection = prune_pages_in_one_row_group(
                     row_group_index,
