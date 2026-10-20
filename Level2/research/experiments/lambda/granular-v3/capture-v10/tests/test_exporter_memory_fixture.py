@@ -5,6 +5,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 from exporter_memory_fixture import (
+    PROCESS_AS_CAP_BYTES,
+    RUST_ALLOCATOR_CAP_BYTES,
     evidence_complete,
     expected_worker_payloads,
     frame_ipc_message,
@@ -100,19 +102,19 @@ class ExporterMemoryFixtureTests(unittest.TestCase):
                     "uploaded_keys": ["campaigns/x/platform-raw/a", "campaigns/x/platform/a",
                                       "campaigns/x/platform-status/a", "campaigns/x/fixture-artifact.bin",
                                       "campaigns/x/trace/chunk-00000000.gtrace"],
-                    "rlimit_readback": {"requested_bytes": 31 * 1024 * 1024,
-                                        "effective_bytes": 31 * 1024 * 1024,
-                                        "readback_bytes": 31 * 1024 * 1024,
-                                        "hard_bytes": 31 * 1024 * 1024,
+                    "rlimit_readback": {"requested_bytes": PROCESS_AS_CAP_BYTES,
+                                        "effective_bytes": PROCESS_AS_CAP_BYTES,
+                                        "readback_bytes": PROCESS_AS_CAP_BYTES,
+                                        "hard_bytes": PROCESS_AS_CAP_BYTES,
                                         "process_vm_size_bytes": 20 * 1024 * 1024},
-                    "launcher_rlimit": {"requested_bytes": 31 * 1024 * 1024,
-                                        "effective_bytes": 31 * 1024 * 1024,
-                                        "hard_bytes": 31 * 1024 * 1024,
+                    "launcher_rlimit": {"requested_bytes": PROCESS_AS_CAP_BYTES,
+                                        "effective_bytes": PROCESS_AS_CAP_BYTES,
+                                        "hard_bytes": PROCESS_AS_CAP_BYTES,
                                         "vm_size_before_bytes": 1 * 1024 * 1024},
                     "allocator_snapshots": [
-                        {"boundary": "startup", "cap_bytes": 31 * 1024 * 1024,
+                        {"boundary": "startup", "cap_bytes": RUST_ALLOCATOR_CAP_BYTES,
                          "live_bytes": 100, "high_water_bytes": 100, "denied_allocations": 0},
-                        {"boundary": "shutdown", "cap_bytes": 31 * 1024 * 1024,
+                        {"boundary": "shutdown", "cap_bytes": RUST_ALLOCATOR_CAP_BYTES,
                          "live_bytes": 100, "high_water_bytes": 200, "denied_allocations": 0}],
                     "final_status": {"shutdown_flush_complete": True, "pending_files": 0,
                                      "orphan_files": 0, "export_errors": 0,
@@ -133,12 +135,12 @@ class ExporterMemoryFixtureTests(unittest.TestCase):
         evidence["final_status"]["shutdown_flush_complete"] = True
         evidence["rlimit_readback"]["readback_bytes"] = 64 * 1024 * 1024
         self.assertFalse(evidence_complete(evidence))
-        evidence["rlimit_readback"]["readback_bytes"] = 31 * 1024 * 1024
+        evidence["rlimit_readback"]["readback_bytes"] = PROCESS_AS_CAP_BYTES
         evidence["launcher_rlimit"] = None
         self.assertFalse(evidence_complete(evidence))
-        evidence["launcher_rlimit"] = {"requested_bytes": 31 * 1024 * 1024,
-                                       "effective_bytes": 31 * 1024 * 1024,
-                                       "hard_bytes": 31 * 1024 * 1024,
+        evidence["launcher_rlimit"] = {"requested_bytes": PROCESS_AS_CAP_BYTES,
+                                       "effective_bytes": PROCESS_AS_CAP_BYTES,
+                                       "hard_bytes": PROCESS_AS_CAP_BYTES,
                                        "vm_size_before_bytes": 1 * 1024 * 1024}
         evidence["final_status"]["malformed_batches"] = 1
         self.assertFalse(evidence_complete(evidence))
@@ -147,11 +149,14 @@ class ExporterMemoryFixtureTests(unittest.TestCase):
         self.assertFalse(evidence_complete(evidence))
 
     def test_parses_launcher_and_allocator_records(self):
-        logs = (b"GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=32505856 effective_bytes=32505856 hard_bytes=32505856 vm_size_before_bytes=196608\n"
+        logs = (b"GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=196608\n"
                 b"GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n"
                 b"GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=84435 high_water_bytes=1223059 denied_allocations=0 coverage=rust_global_alloc_only\n")
-        self.assertEqual(parse_launcher_rlimit(logs)["effective_bytes"], 32505856)
-        self.assertEqual({item["boundary"] for item in parse_allocator_snapshots(logs)}, {"startup", "shutdown"})
+        self.assertEqual(parse_launcher_rlimit(logs)["effective_bytes"], PROCESS_AS_CAP_BYTES)
+        snapshots = parse_allocator_snapshots(logs)
+        self.assertEqual({item["boundary"] for item in snapshots}, {"startup", "shutdown"})
+        self.assertEqual({item["cap_bytes"] for item in snapshots}, {RUST_ALLOCATOR_CAP_BYTES})
+        self.assertNotEqual(parse_launcher_rlimit(logs)["effective_bytes"], snapshots[0]["cap_bytes"])
 
 
 if __name__ == "__main__":

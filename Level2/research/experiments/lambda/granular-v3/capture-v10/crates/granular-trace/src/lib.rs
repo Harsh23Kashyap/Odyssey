@@ -9,6 +9,14 @@ use serde::{
     Deserialize, Serialize, Serializer,
 };
 pub use serde_json;
+
+/// Charge synchronous telemetry wrapper construction to the worker telemetry heap.
+/// The scope must end before executing or polling the wrapped workload.
+pub fn telemetry_allocations<T>(build: impl FnOnce() -> T) -> T {
+    let _scope = telemetry_fixed_heap::AllocationScope::enter();
+    build()
+}
+
 use sha2::{Digest, Sha256};
 use std::{
     cell::RefCell,
@@ -29,6 +37,7 @@ use std::{
 };
 
 use crate::arena::{ArenaBlock, TelemetryArena};
+use telemetry_shared_ring::{publish as publish_remote, Consumer, Pop, PublishError, Ring};
 
 pub mod arena;
 mod memory_pool;
@@ -47,6 +56,7 @@ pub const ABSENT: u64 = u64::MAX;
 /// limits. At exhaustion the trace is explicitly marked incomplete.
 const MAX_CHUNKS: usize = 2048;
 const MAX_BOUNDARIES: usize = 1024;
+const MAX_REMOTE_BOUNDARY_NAME_BYTES: usize = 256;
 const MAX_NODE_REGISTRY_ENTRIES: usize = 4096;
 const MAX_FAILURE_REASONS: usize = 32;
 const FAILURE_REASON_BYTES: usize = 256;
@@ -62,6 +72,8 @@ const UPLOAD_ACK_MAX_BYTES: usize = 512;
 const CHUNK_FILENAME_BYTES: usize = 32;
 const CHUNK_SHA256_BYTES: usize = 64;
 const TRACE_INDEX_FILE_MAX_BYTES: u64 = 16 * 1024 * 1024;
+const REMOTE_ADMISSION_CLOSED: u64 = 1 << 63;
+const REMOTE_ADMISSION_COUNT_MASK: u64 = !REMOTE_ADMISSION_CLOSED;
 
 fn reserve_fixed<T>(items: usize) -> io::Result<Vec<T>> {
     let mut output = Vec::new();
@@ -104,8 +116,12 @@ fn max_chunk_entries(config: &TraceConfig, has_sink: bool) -> usize {
         } else {
             0
         };
-    let live_per_entry =
-        CHUNK_CONTROL_ENTRY_RESERVE + if has_sink { UPLOAD_AUDIT_RESERVE } else { 0 };
+    let live_per_entry = CHUNK_CONTROL_ENTRY_RESERVE
+        + if has_sink {
+            UPLOAD_AUDIT_RESERVE + UPLOAD_ACK_MAX_BYTES + 128
+        } else {
+            0
+        };
     let by_fixed = fixed_index_budget / fixed_per_entry.max(1);
     let upload_descriptor_budget = if has_sink {
         (upload_capacity(config) + 2) * UPLOAD_DESCRIPTOR_RESERVE
@@ -137,6 +153,9 @@ pub struct TraceConfig {
     #[cfg(test)]
     #[serde(skip)]
     test_seal_gate: Option<Arc<TestSealGate>>,
+    #[cfg(test)]
+    #[serde(skip)]
+    test_remote_admission_gate: Option<Arc<TestAdmissionGate>>,
 }
 impl Default for TraceConfig {
     fn default() -> Self {
@@ -155,6 +174,8 @@ impl Default for TraceConfig {
             invocation_id: String::new(),
             #[cfg(test)]
             test_seal_gate: None,
+            #[cfg(test)]
+            test_remote_admission_gate: None,
         }
     }
 }
@@ -164,6 +185,13 @@ impl Default for TraceConfig {
 #[derive(Debug)]
 struct TestSealGate {
     ordinal: u64,
+    entered: Mutex<Option<mpsc::SyncSender<()>>>,
+    release: Mutex<mpsc::Receiver<()>>,
+}
+
+#[cfg(test)]
+#[derive(Debug)]
+struct TestAdmissionGate {
     entered: Mutex<Option<mpsc::SyncSender<()>>>,
     release: Mutex<mpsc::Receiver<()>>,
 }
@@ -234,8 +262,8 @@ struct Event {
     duration_ns: u64,
 }
 impl Event {
-    fn append(self, out: &mut [u8], offset: &mut usize) {
-        let record = wire::EventRecord {
+    fn record(self) -> wire::EventRecord {
+        wire::EventRecord {
             sequence: self.sequence,
             offset_ns: self.offset_ns,
             thread_id: self.thread_id,
@@ -259,7 +287,11 @@ impl Event {
             cpu_ns: self.cpu_ns,
             duration_ns: self.duration_ns,
             reserved: [0, 0],
-        };
+        }
+    }
+
+    fn append(self, out: &mut [u8], offset: &mut usize) {
+        let record = self.record();
         let end = *offset + RECORD_BYTES;
         record.encode_into(
             (&mut out[*offset..end])
@@ -609,6 +641,80 @@ struct BoundaryTable {
     entries: ArenaArray<BoundaryEntry>,
 }
 
+#[derive(Clone, Copy)]
+struct RemoteBoundaryEntry {
+    id: u64,
+    len: u16,
+    name: [u8; MAX_REMOTE_BOUNDARY_NAME_BYTES],
+}
+
+struct RemoteBoundaryTable {
+    entries: ArenaArray<RemoteBoundaryEntry>,
+}
+
+struct BoundaryIdTable {
+    ids: ArenaArray<u64>,
+}
+
+impl BoundaryIdTable {
+    fn new(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
+        Ok(Self {
+            ids: ArenaArray::new(arena, capacity)?,
+        })
+    }
+
+    fn insert(&mut self, id: u64) -> Result<(), ()> {
+        if self.ids.as_slice().contains(&id) {
+            return Ok(());
+        }
+        self.ids.push(id).map_err(|_| ())
+    }
+}
+
+impl RemoteBoundaryTable {
+    fn new(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
+        Ok(Self {
+            entries: ArenaArray::new(arena, capacity)?,
+        })
+    }
+
+    fn insert_or_check(&mut self, id: u64, name: &'static str) -> Result<(), BoundaryInsertError> {
+        if let Some(entry) = self.entries.as_slice().iter().find(|entry| entry.id == id) {
+            return if entry.len as usize == name.len()
+                && entry.name[..entry.len as usize] == *name.as_bytes()
+            {
+                Ok(())
+            } else {
+                Err(BoundaryInsertError::Collision)
+            };
+        }
+        if name.len() > MAX_REMOTE_BOUNDARY_NAME_BYTES {
+            return Err(BoundaryInsertError::Full);
+        }
+        let mut entry = RemoteBoundaryEntry {
+            id,
+            len: name.len() as u16,
+            name: [0; MAX_REMOTE_BOUNDARY_NAME_BYTES],
+        };
+        entry.name[..name.len()].copy_from_slice(name.as_bytes());
+        self.entries
+            .push(entry)
+            .map_err(|_| BoundaryInsertError::Full)
+    }
+
+    fn to_map(&self) -> BTreeMap<u64, String> {
+        self.entries
+            .as_slice()
+            .iter()
+            .map(|entry| {
+                let name = std::str::from_utf8(&entry.name[..entry.len as usize])
+                    .expect("boundary names originate as UTF-8");
+                (entry.id, name.to_owned())
+            })
+            .collect()
+    }
+}
+
 impl BoundaryTable {
     fn with_capacity(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
         Ok(Self {
@@ -729,15 +835,26 @@ impl TraceChunkBuffer {
         unsafe { std::slice::from_raw_parts(self.ptr.as_ptr(), self.len) }
     }
 
-    fn append(&mut self, event: Event) -> io::Result<()> {
+    fn append_record(&mut self, record: wire::EventRecord) -> io::Result<()> {
         if self.len + RECORD_BYTES > self.capacity {
             return Err(io::Error::other("trace event exceeds fixed chunk capacity"));
         }
         // SAFETY: capacity was admitted up front and the writer is the sole
         // mutable owner; append writes exactly one fixed-size record.
         let out = unsafe { std::slice::from_raw_parts_mut(self.ptr.as_ptr(), self.capacity) };
-        event.append(out, &mut self.len);
+        let start = self.len;
+        let end = start + RECORD_BYTES;
+        record.encode_into(
+            (&mut out[start..end])
+                .try_into()
+                .expect("event record slice"),
+        );
+        self.len = end;
         Ok(())
+    }
+
+    fn append(&mut self, event: Event) -> io::Result<()> {
+        self.append_record(event.record())
     }
 
     fn reset(&mut self) {
@@ -762,6 +879,139 @@ enum EventPop {
     Event(Event),
     Timeout,
     Closed,
+}
+
+enum WriterSource {
+    Local,
+    Remote {
+        ring: Ring,
+        consumer: Consumer,
+        active_deadline: Instant,
+        drain_deadline: Option<Instant>,
+        drain_timeout: Duration,
+    },
+}
+
+struct WriterEvent {
+    record: wire::EventRecord,
+    local_boundary: Option<&'static str>,
+    queue_age_ns: Option<u64>,
+}
+
+enum WriterPoll {
+    Event(WriterEvent),
+    Idle,
+    Drained,
+    Incomplete(&'static str),
+    Abandoned,
+}
+
+impl WriterSource {
+    fn poll(&mut self, shared: &Shared) -> io::Result<WriterPoll> {
+        match self {
+            Self::Local => match shared
+                .queue
+                .as_ref()
+                .expect("local recorder writer queue")
+                .pop_timeout(Duration::from_millis(
+                    shared.config.flush_interval_ms.min(50),
+                ))? {
+                EventPop::Event(event) => Ok(WriterPoll::Event(WriterEvent {
+                    record: event.record(),
+                    local_boundary: Some(event.boundary),
+                    queue_age_ns: Some(ns(shared.start.elapsed()).saturating_sub(event.offset_ns)),
+                })),
+                EventPop::Timeout => Ok(WriterPoll::Idle),
+                EventPop::Closed => Ok(WriterPoll::Drained),
+            },
+            Self::Remote {
+                consumer,
+                drain_deadline,
+                active_deadline,
+                ..
+            } => match consumer.try_pop() {
+                Pop::Record(bytes) => Ok(WriterPoll::Event(WriterEvent {
+                    record: wire::EventRecord::decode(&bytes),
+                    local_boundary: None,
+                    queue_age_ns: None,
+                })),
+                Pop::Abandoned => Ok(WriterPoll::Abandoned),
+                Pop::Drained => Ok(WriterPoll::Drained),
+                Pop::Empty
+                    if Instant::now() >= *active_deadline
+                        || drain_deadline.is_some_and(|deadline| Instant::now() >= deadline) =>
+                {
+                    Ok(WriterPoll::Incomplete("REMOTE_RING_DRAIN_TIMEOUT"))
+                }
+                Pop::PendingReservation
+                    if Instant::now() >= *active_deadline
+                        || drain_deadline.is_some_and(|deadline| Instant::now() >= deadline) =>
+                {
+                    Ok(WriterPoll::Incomplete("REMOTE_RING_PENDING_RESERVATION"))
+                }
+                Pop::Empty | Pop::PendingReservation => {
+                    thread::sleep(Duration::from_micros(100));
+                    Ok(WriterPoll::Idle)
+                }
+            },
+        }
+    }
+
+    fn is_remote(&self) -> bool {
+        matches!(self, Self::Remote { .. })
+    }
+
+    fn deadline_reached(&mut self) -> bool {
+        match self {
+            Self::Remote {
+                ring,
+                active_deadline,
+                drain_deadline,
+                drain_timeout,
+                ..
+            } => {
+                if drain_deadline.is_none() && ring.snapshot().producer_closed {
+                    *drain_deadline = Instant::now().checked_add(*drain_timeout);
+                }
+                Instant::now() >= *active_deadline
+                    || drain_deadline.is_some_and(|deadline| Instant::now() >= deadline)
+            }
+            Self::Local => false,
+        }
+    }
+
+    fn deadline_failure_reason(&self) -> &'static str {
+        match self {
+            Self::Remote {
+                ring,
+                active_deadline,
+                ..
+            } if Instant::now() >= *active_deadline => "REMOTE_RING_ACTIVE_TIMEOUT",
+            Self::Remote { ring, .. } => {
+                let snapshot = ring.snapshot();
+                if snapshot.reserved > snapshot.committed.saturating_add(snapshot.abandoned) {
+                    "REMOTE_RING_PENDING_RESERVATION"
+                } else {
+                    "REMOTE_RING_DRAIN_TIMEOUT"
+                }
+            }
+            Self::Local => "LOCAL_WRITER_TIMEOUT",
+        }
+    }
+
+    fn ring_snapshot(&self) -> Option<telemetry_shared_ring::Snapshot> {
+        match self {
+            Self::Remote { ring, .. } => Some(ring.snapshot()),
+            Self::Local => None,
+        }
+    }
+
+    fn ring_mapped_bytes(&self) -> Option<usize> {
+        match self {
+            Self::Remote { ring, .. } => Some(ring.mapped_bytes()),
+            Self::Local => None,
+        }
+    }
 }
 
 struct EventQueue {
@@ -917,7 +1167,12 @@ pub struct ChunkControlRecord {
     pub event_encoding_calls: u64,
     pub event_encoding_ns: u64,
     pub max_event_encoding_ns: u64,
+    /// Legacy schema-3 numeric field. Remote captures use zero when queue age
+    /// cannot be measured across processes and set the availability field false.
+    #[serde(default)]
     pub max_observed_event_queue_age_ns: u64,
+    #[serde(default)]
+    pub max_observed_event_queue_age_available: Option<bool>,
     pub file_create_ns: u64,
     pub file_write_ns: u64,
     pub file_sync_ns: u64,
@@ -1240,6 +1495,10 @@ pub struct TraceSummary {
     pub producer_wait_ns: u64,
     pub producer_max_wait_ns: u64,
     pub clock_origin_unix_ns: String,
+    /// Whether the event offsets in the capture can be anchored to a known
+    /// worker monotonic/UTC origin. Empty origins are unavailable, not local.
+    #[serde(default)]
+    pub event_clock_origin_available: bool,
     pub record_bytes: usize,
     pub configured_memory_budget_bytes: usize,
     /// Reservation ledger snapshot. The recorder reservation represents the
@@ -1257,6 +1516,12 @@ pub struct TraceSummary {
     /// telemetry-owned heaps.
     #[serde(default)]
     pub telemetry_arena_used_bytes: usize,
+    /// Remote worker-side fixed arena and shared map are reported separately
+    /// from this helper process's arena; they are not added to helper RSS here.
+    #[serde(default)]
+    pub remote_producer_arena_bytes: Option<usize>,
+    #[serde(default)]
+    pub shared_ring_mapping_bytes: Option<usize>,
     /// None only when reading an older archive that did not record this policy.
     #[serde(default)]
     pub configured_producer_wait_ms: Option<u64>,
@@ -1294,10 +1559,15 @@ struct Shared {
     config: TraceConfig,
     start: Instant,
     unix_ns: String,
-    queue: Arc<EventQueue>,
+    queue: Option<Arc<EventQueue>>,
+    remote_ring: Option<Ring>,
+    remote_boundaries: Mutex<Option<RemoteBoundaryTable>>,
     arena: Arc<TelemetryArena>,
     failed: AtomicBool,
     sealed: AtomicBool,
+    active_producers: AtomicUsize,
+    remote_admission_gate: AtomicU64,
+    remote_mutations_aborted: AtomicBool,
     upload_cancelled: AtomicBool,
     spool_bytes: AtomicU64,
     spool_high: AtomicU64,
@@ -1320,15 +1590,57 @@ struct Shared {
     next_dynamic_node: AtomicU64,
     _pool_lease: Option<PoolLease>,
 }
+
+struct ActiveProducer<'a> {
+    shared: &'a Shared,
+    counted: bool,
+    remote_gate: bool,
+}
+
+impl Drop for ActiveProducer<'_> {
+    fn drop(&mut self) {
+        if self.counted {
+            self.shared.active_producers.fetch_sub(1, Ordering::AcqRel);
+        }
+        if self.remote_gate {
+            self.shared
+                .remote_admission_gate
+                .fetch_sub(1, Ordering::AcqRel);
+        }
+    }
+}
+
 impl Shared {
     fn fail(&self, reason: &str) {
         self.failed.store(true, Ordering::Release);
+        if let Some(ring) = &self.remote_ring {
+            ring.mark_incomplete();
+        }
         if let Ok(mut reasons) = self.reasons.lock() {
             if reasons.record(reason).is_err() {
                 // Failure reporting itself exhausted its fixed arena storage.
                 // The primary failed bit remains authoritative.
                 self.failed.store(true, Ordering::Release);
             }
+        }
+    }
+
+    fn fail_after_seal(&self, reason: &str) {
+        self.failed.store(true, Ordering::Release);
+        if let Some(ring) = &self.remote_ring {
+            ring.mark_incomplete();
+        }
+        if let Ok(mut reasons) = self.reasons.try_lock() {
+            let _ = reasons.record(reason);
+        }
+    }
+
+    fn remote_mutation_aborted(&self, reason: &str) -> bool {
+        if self.remote_ring.is_some() && self.remote_mutations_aborted.load(Ordering::Acquire) {
+            self.fail_after_seal(reason);
+            true
+        } else {
+            false
         }
     }
     fn reserve_control(&self, bytes: usize) -> bool {
@@ -1451,12 +1763,23 @@ impl TraceContext {
         })
     }
     pub fn mark_incomplete(&self, reason: &str) {
+        if self.shared.remote_ring.is_none() {
+            self.shared.fail(reason);
+            return;
+        }
+        let Some(_active) = self.admit_remote_mutation("MARK_INCOMPLETE_AFTER_SEAL") else {
+            return;
+        };
         self.shared.fail(reason);
     }
     /// Legacy owned metadata path. The caller has already allocated `String`
     /// and `Value` before this method can enforce its retention caps; it is not
     /// part of the strict arena-backed metadata path.
     pub fn metadata(&self, key: impl Into<String>, value: serde_json::Value) {
+        let _allocations = telemetry_fixed_heap::AllocationScope::enter();
+        let Some(_active) = self.admit_remote_mutation("METADATA_AFTER_SEAL") else {
+            return;
+        };
         let key = key.into();
         let Some(key) = MetadataKey::from_bytes(key.as_bytes()) else {
             self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
@@ -1468,6 +1791,9 @@ impl TraceContext {
             self.shared.fail("METADATA_VALUE_CAP_EXCEEDED");
             return;
         };
+        if self.shared.remote_mutation_aborted("METADATA_AFTER_SEAL") {
+            return;
+        }
         let size = key
             .control_storage_bytes()
             .saturating_add(value_bytes)
@@ -1515,6 +1841,10 @@ impl TraceContext {
         K: std::fmt::Display,
         T: Serialize + ?Sized,
     {
+        let _allocations = telemetry_fixed_heap::AllocationScope::enter();
+        let Some(_active) = self.admit_remote_mutation("METADATA_AFTER_SEAL") else {
+            return;
+        };
         let mut key_buffer = KeyBuffer::new();
         if std::fmt::write(&mut key_buffer, format_args!("{key}")).is_err() {
             self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
@@ -1534,6 +1864,9 @@ impl TraceContext {
         };
         if serde_json::to_writer(&mut counting, value).is_err() || counting.bytes == 0 {
             self.shared.fail("METADATA_VALUE_CAP_EXCEEDED");
+            return;
+        }
+        if self.shared.remote_mutation_aborted("METADATA_AFTER_SEAL") {
             return;
         }
         let retained_size = key
@@ -1600,6 +1933,10 @@ impl TraceContext {
         }
         drop(writer);
 
+        if self.shared.remote_mutation_aborted("METADATA_AFTER_SEAL") {
+            return;
+        }
+
         match self.shared.metadata.lock() {
             Ok(mut map) => {
                 if let Some(previous) = map.get(&key) {
@@ -1618,6 +1955,10 @@ impl TraceContext {
         }
     }
     pub fn register_node(&self, address: usize, id: u64) {
+        let _allocations = telemetry_fixed_heap::AllocationScope::enter();
+        let Some(_active) = self.admit_remote_mutation("NODE_REGISTRY_AFTER_SEAL") else {
+            return;
+        };
         if let Ok(mut m) = self.shared.nodes.lock() {
             if m.insert(address, id).is_err() {
                 self.shared.fail("NODE_REGISTRY_CAP_EXCEEDED");
@@ -1627,6 +1968,10 @@ impl TraceContext {
         }
     }
     pub fn node_for(&self, address: usize) -> u64 {
+        let _allocations = telemetry_fixed_heap::AllocationScope::enter();
+        let Some(_active) = self.admit_remote_mutation("NODE_REGISTRY_AFTER_SEAL") else {
+            return ABSENT;
+        };
         let mut map = self.shared.nodes.lock().expect("node registry lock");
         if let Some(id) = map.get(address) {
             return id;
@@ -1645,6 +1990,62 @@ impl TraceContext {
     fn offset(&self) -> u64 {
         ns(self.shared.start.elapsed())
     }
+
+    fn admit_remote_mutation(&self, late_reason: &str) -> Option<ActiveProducer<'_>> {
+        if self.shared.remote_ring.is_none() {
+            return Some(ActiveProducer {
+                shared: &self.shared,
+                counted: false,
+                remote_gate: false,
+            });
+        }
+        if !self.admit_remote_operation() {
+            self.shared.fail_after_seal(late_reason);
+            return None;
+        }
+        Some(ActiveProducer {
+            shared: &self.shared,
+            counted: false,
+            remote_gate: true,
+        })
+    }
+
+    fn admit_remote_operation(&self) -> bool {
+        let mut observed = self.shared.remote_admission_gate.load(Ordering::Acquire);
+        let mut test_pause_used = false;
+        loop {
+            if observed & REMOTE_ADMISSION_CLOSED != 0
+                || observed & REMOTE_ADMISSION_COUNT_MASK == REMOTE_ADMISSION_COUNT_MASK
+            {
+                return false;
+            }
+            #[cfg(test)]
+            if !test_pause_used {
+                test_pause_used = true;
+                if let Some(gate) = &self.shared.config.test_remote_admission_gate {
+                    if let Some(entered) = gate.entered.lock().unwrap().take() {
+                        let _ = entered.send(());
+                        let _ = gate
+                            .release
+                            .lock()
+                            .unwrap()
+                            .recv_timeout(Duration::from_secs(5));
+                    }
+                }
+            }
+            #[cfg(not(test))]
+            let _ = &mut test_pause_used;
+            match self.shared.remote_admission_gate.compare_exchange_weak(
+                observed,
+                observed + 1,
+                Ordering::AcqRel,
+                Ordering::Acquire,
+            ) {
+                Ok(_) => return true,
+                Err(actual) => observed = actual,
+            }
+        }
+    }
     fn emit(
         &self,
         boundary: &'static str,
@@ -1659,6 +2060,47 @@ impl TraceContext {
         if !self.shared.config.enabled {
             return;
         }
+        if self.shared.remote_ring.is_some() {
+            let Some(_active) = self.admit_remote_mutation("EVENT_AFTER_SEAL") else {
+                self.shared.sequence.fetch_add(1, Ordering::Relaxed);
+                self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                return;
+            };
+            self.emit_admitted(boundary, kind, outcome, span, a, b, cpu, duration);
+        } else {
+            if self.shared.sealed.load(Ordering::Acquire) {
+                self.shared.sequence.fetch_add(1, Ordering::Relaxed);
+                self.shared.fail_after_seal("EVENT_AFTER_SEAL");
+                self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                return;
+            }
+            self.shared.active_producers.fetch_add(1, Ordering::AcqRel);
+            let _active = ActiveProducer {
+                shared: &self.shared,
+                counted: true,
+                remote_gate: false,
+            };
+            if self.shared.sealed.load(Ordering::Acquire) {
+                self.shared.sequence.fetch_add(1, Ordering::Relaxed);
+                self.shared.fail_after_seal("EVENT_AFTER_SEAL");
+                self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                return;
+            }
+            self.emit_admitted(boundary, kind, outcome, span, a, b, cpu, duration);
+        }
+    }
+
+    fn emit_admitted(
+        &self,
+        boundary: &'static str,
+        kind: Kind,
+        outcome: Outcome,
+        span: u64,
+        a: u64,
+        b: u64,
+        cpu: u64,
+        duration: u64,
+    ) {
         let sequence = self.shared.sequence.fetch_add(1, Ordering::Relaxed);
         if self.shared.sealed.load(Ordering::Acquire) {
             self.shared.fail("EVENT_AFTER_SEAL");
@@ -1686,15 +2128,82 @@ impl TraceContext {
         };
         let start = Instant::now();
         let mut waited = false;
+        if let Some(ring) = &self.shared.remote_ring {
+            let boundary_result = self
+                .shared
+                .remote_boundaries
+                .lock()
+                .map_err(|_| BoundaryInsertError::Full)
+                .and_then(|mut registry| {
+                    registry
+                        .as_mut()
+                        .ok_or(BoundaryInsertError::Full)?
+                        .insert_or_check(boundary_id(event.boundary), event.boundary)
+                });
+            if let Err(error) = boundary_result {
+                self.shared.fail(match error {
+                    BoundaryInsertError::Collision => "BOUNDARY_ID_COLLISION",
+                    BoundaryInsertError::Full => "TRACE_BOUNDARY_DICTIONARY_CAP_EXCEEDED",
+                });
+                self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                return;
+            }
+            let mut encoded = [0u8; RECORD_BYTES];
+            event.record().encode_into(&mut encoded);
+            let wait = Duration::from_millis(self.shared.config.producer_wait_ms);
+            match publish_remote(ring, &encoded, wait) {
+                Ok(receipt) => {
+                    if receipt.retries != 0 {
+                        self.shared.wait_count.fetch_add(1, Ordering::Relaxed);
+                        let duration = ns(receipt.elapsed);
+                        self.shared.wait_ns.fetch_add(duration, Ordering::Relaxed);
+                        self.shared
+                            .max_wait_ns
+                            .fetch_max(duration, Ordering::Relaxed);
+                    }
+                }
+                Err(PublishError::Full(receipt)) => {
+                    self.shared.fail("PRODUCER_BACKPRESSURE_TIMEOUT");
+                    self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                    if receipt.retries != 0 {
+                        let duration = ns(receipt.elapsed);
+                        self.shared.wait_count.fetch_add(1, Ordering::Relaxed);
+                        self.shared.wait_ns.fetch_add(duration, Ordering::Relaxed);
+                        self.shared
+                            .max_wait_ns
+                            .fetch_max(duration, Ordering::Relaxed);
+                    }
+                }
+                Err(PublishError::Closed) => {
+                    self.shared
+                        .fail(if self.shared.sealed.load(Ordering::Acquire) {
+                            "EVENT_AFTER_SEAL"
+                        } else {
+                            "WRITER_DISCONNECTED"
+                        });
+                    self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                }
+                Err(PublishError::CorruptSlot) => {
+                    self.shared.fail("REMOTE_RING_CORRUPT");
+                    self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                }
+                Err(PublishError::InvalidWait) => {
+                    self.shared.fail("REMOTE_RING_INVALID_WAIT");
+                    self.shared.rejected.fetch_add(1, Ordering::Relaxed);
+                }
+            }
+            return;
+        }
         loop {
             // Reservation precedes send: receiver can never decrement below zero.
             let queued = self.shared.queued.fetch_add(1, Ordering::Relaxed) + 1;
-            match self.shared.queue.try_push(event) {
+            let queue = self.shared.queue.as_ref().expect("local recorder queue");
+            match queue.try_push(event) {
                 Ok(()) => {
                     self.shared.queue_high.fetch_max(queued, Ordering::Relaxed);
                     break;
                 }
-                Err(e) if !self.shared.queue.is_closed() => {
+                Err(e) if !queue.is_closed() => {
                     self.shared.queued.fetch_sub(1, Ordering::Relaxed);
                     event = e;
                     waited = true;
@@ -2002,6 +2511,522 @@ pub struct Recorder {
     writer: Option<thread::JoinHandle<io::Result<TraceSummary>>>,
     directory: PathBuf,
 }
+
+/// Bounded producer-side configuration for a remote ring-backed trace.
+/// `producer_arena_bytes` covers the producer's registries and retained
+/// metadata arena; it is independent of the shared ring mapping capacity.
+/// These capacities do not hard-cap allocator use by serde, `Arc`, or caller
+/// code, so this backend is not yet qualified as a whole-worker heap limit.
+#[derive(Clone, Debug)]
+pub struct RemoteProducerConfig {
+    pub invocation_id: String,
+    pub enabled: bool,
+    pub control_reserve_bytes: usize,
+    pub node_capacity: usize,
+    pub boundary_capacity: usize,
+    pub producer_wait_ms: u64,
+    pub finalization_wait_ms: u64,
+    pub thread_cpu: bool,
+    #[cfg(test)]
+    pub(crate) test_admission_gate: Option<Arc<TestAdmissionGate>>,
+}
+
+/// Clock anchors captured in the worker. The helper must not substitute its
+/// own monotonic clock when interpreting event offsets.
+#[derive(Clone, Debug)]
+pub struct RemoteClockOrigin {
+    pub monotonic: Instant,
+    pub unix_epoch_ns: String,
+}
+
+/// Producer-side close result. This records the producer's state only; it does
+/// not assert that a helper consumed records, wrote chunks, or made data durable.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct RemoteProducerFinalization {
+    pub schema_version: u32,
+    pub invocation_id: String,
+    pub enabled: bool,
+    /// The producer ring was atomically closed at this snapshot.
+    pub admissions_closed: bool,
+    /// No producer operation was still in flight when this snapshot was taken.
+    pub active_producers_drained_at_seal: bool,
+    pub complete_at_seal: bool,
+    pub helper_processing_pending: bool,
+    pub failure_reasons: Vec<String>,
+    pub attempted_events: u64,
+    pub committed_events: u64,
+    pub rejected_events: u64,
+    pub open_spans: u64,
+    pub producer_wait_count: u64,
+    pub producer_wait_ns: u64,
+    pub producer_max_wait_ns: u64,
+    pub configured_producer_wait_ms: u64,
+    pub clock_origin_unix_ns: String,
+    pub configured_producer_arena_bytes: usize,
+    pub shared_ring_mapping_bytes: usize,
+    pub ring_capacity: u32,
+    pub ring_reserved: u64,
+    pub ring_consumed: u64,
+    pub ring_abandoned: u64,
+    pub ring_closed: bool,
+    pub ring_overflow: bool,
+    pub ring_incomplete: bool,
+    pub boundaries: BTreeMap<u64, String>,
+    pub metadata: MetadataMap,
+}
+
+impl RemoteProducer {
+    /// Build a producer that sends fixed 176-byte records to a precreated ring.
+    /// No writer queue, chunk/index buffers, capture directory, or worker thread
+    /// is created by this constructor. The arena bounds recorder-owned backing
+    /// storage, but does not impose a hard cap on all worker allocator traffic.
+    pub fn new(
+        ring: Ring,
+        clock_origin: RemoteClockOrigin,
+        producer_arena_bytes: usize,
+        config: RemoteProducerConfig,
+    ) -> io::Result<Self> {
+        if config.invocation_id.is_empty()
+            || config.invocation_id.len() > 256
+            || producer_arena_bytes == 0
+            || config.control_reserve_bytes == 0
+            || config.control_reserve_bytes > producer_arena_bytes
+            || config.node_capacity == 0
+            || config.node_capacity > MAX_NODE_REGISTRY_ENTRIES
+            || config.boundary_capacity == 0
+            || config.boundary_capacity > MAX_BOUNDARIES
+            || config.producer_wait_ms > 100
+            || config.finalization_wait_ms == 0
+            || config.finalization_wait_ms > 900_000
+            || clock_origin.unix_epoch_ns.is_empty()
+            || clock_origin.unix_epoch_ns.len() > 32
+            || !clock_origin
+                .unix_epoch_ns
+                .bytes()
+                .all(|byte| byte.is_ascii_digit())
+            || Instant::now()
+                .checked_add(Duration::from_millis(config.finalization_wait_ms))
+                .is_none()
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "invalid remote producer bounds or clock configuration",
+            ));
+        }
+        let arena = Arc::new(
+            TelemetryArena::new(producer_arena_bytes)
+                .map_err(|_| io::Error::other("remote producer arena allocation failed"))?,
+        );
+        let reasons = FailureReasonTable::new(&arena)?;
+        let nodes = NodeRegistry::with_capacity(&arena, config.node_capacity)?;
+        let metadata = ArenaMetadataRegistry::new(&arena, config.control_reserve_bytes)?;
+        let boundaries = RemoteBoundaryTable::new(&arena, config.boundary_capacity)?;
+        let trace_config = TraceConfig {
+            enabled: config.enabled,
+            memory_budget_bytes: producer_arena_bytes,
+            telemetry_pool: None,
+            chunk_bytes: RECORD_BYTES + 8,
+            control_reserve_bytes: config.control_reserve_bytes,
+            sink_reserve_bytes: 0,
+            spool_cap_bytes: 0,
+            total_cap_bytes: 0,
+            flush_interval_ms: 1,
+            producer_wait_ms: config.producer_wait_ms,
+            thread_cpu: config.thread_cpu,
+            invocation_id: config.invocation_id.clone(),
+            #[cfg(test)]
+            test_seal_gate: None,
+            #[cfg(test)]
+            test_remote_admission_gate: config.test_admission_gate.clone(),
+        };
+        let shared = Arc::new(Shared {
+            config: trace_config,
+            start: clock_origin.monotonic,
+            unix_ns: clock_origin.unix_epoch_ns,
+            queue: None,
+            remote_ring: Some(ring),
+            remote_boundaries: Mutex::new(Some(boundaries)),
+            arena,
+            failed: AtomicBool::new(false),
+            sealed: AtomicBool::new(false),
+            active_producers: AtomicUsize::new(0),
+            remote_admission_gate: AtomicU64::new(0),
+            remote_mutations_aborted: AtomicBool::new(false),
+            upload_cancelled: AtomicBool::new(false),
+            spool_bytes: AtomicU64::new(0),
+            spool_high: AtomicU64::new(0),
+            sequence: AtomicU64::new(0),
+            span: AtomicU64::new(1),
+            open: AtomicU64::new(0),
+            rejected: AtomicU64::new(0),
+            queued: AtomicUsize::new(0),
+            queue_high: AtomicUsize::new(0),
+            wait_count: AtomicU64::new(0),
+            wait_ns: AtomicU64::new(0),
+            max_wait_ns: AtomicU64::new(0),
+            reasons: Mutex::new(reasons),
+            metadata: Mutex::new(metadata),
+            metadata_bytes: AtomicUsize::new(0),
+            queue_capacity: 0,
+            max_chunks: 0,
+            boundary_capacity: config.boundary_capacity,
+            nodes: Mutex::new(nodes),
+            next_dynamic_node: AtomicU64::new(1 << 63),
+            _pool_lease: None,
+        });
+        Ok(Self {
+            ctx: TraceContext {
+                shared,
+                ids: Ids::default(),
+                parent: 0,
+            },
+            configured_arena_bytes: producer_arena_bytes,
+            finalization_wait: Duration::from_millis(config.finalization_wait_ms),
+            sealed: false,
+        })
+    }
+
+    pub fn context(&self) -> TraceContext {
+        self.ctx.clone()
+    }
+
+    pub fn seal(mut self) -> io::Result<RemoteProducerFinalization> {
+        let shared = &self.ctx.shared;
+        shared
+            .remote_admission_gate
+            .fetch_or(REMOTE_ADMISSION_CLOSED, Ordering::AcqRel);
+        shared.sealed.store(true, Ordering::Release);
+        let ring = shared
+            .remote_ring
+            .as_ref()
+            .expect("remote producer has a ring");
+        ring.close_producers();
+        let deadline = Instant::now()
+            .checked_add(self.finalization_wait)
+            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "seal deadline overflow"))?;
+        while shared.remote_admission_gate.load(Ordering::Acquire) & REMOTE_ADMISSION_COUNT_MASK
+            != 0
+            && Instant::now() < deadline
+        {
+            thread::yield_now();
+        }
+        if shared.remote_admission_gate.load(Ordering::Acquire) & REMOTE_ADMISSION_COUNT_MASK != 0 {
+            shared.failed.store(true, Ordering::Release);
+            shared
+                .remote_mutations_aborted
+                .store(true, Ordering::Release);
+            ring.mark_incomplete();
+            self.sealed = true;
+            return Err(io::Error::new(
+                io::ErrorKind::TimedOut,
+                "remote producer did not quiesce before finalization deadline",
+            ));
+        }
+        let open_spans = shared.open.load(Ordering::Relaxed);
+        if open_spans != 0 {
+            shared.fail("OPEN_SPANS_AT_SEAL");
+        }
+        let snapshot = ring.snapshot();
+        let mut boundary_guard = lock_until(&shared.remote_boundaries, deadline)?;
+        let mut metadata_guard = lock_until(&shared.metadata, deadline)?;
+        let reason_guard = lock_until(&shared.reasons, deadline)?;
+        let boundaries = boundary_guard
+            .take()
+            .expect("remote boundary registry exists")
+            .to_map();
+        let metadata = metadata_guard.into_ordered_map();
+        let failure_reasons = reason_guard.to_strings()?;
+        let ring_mapping_bytes = ring.mapped_bytes();
+        let active_producers_drained_at_seal =
+            shared.remote_admission_gate.load(Ordering::Acquire) & REMOTE_ADMISSION_COUNT_MASK == 0;
+        let finalization = RemoteProducerFinalization {
+            schema_version: 1,
+            invocation_id: shared.config.invocation_id.clone(),
+            enabled: shared.config.enabled,
+            admissions_closed: snapshot.producer_closed,
+            active_producers_drained_at_seal,
+            complete_at_seal: active_producers_drained_at_seal
+                && !shared.failed.load(Ordering::Acquire)
+                && !snapshot.incomplete,
+            helper_processing_pending: true,
+            failure_reasons,
+            attempted_events: shared.sequence.load(Ordering::Relaxed),
+            committed_events: snapshot.committed,
+            rejected_events: shared.rejected.load(Ordering::Relaxed),
+            open_spans,
+            producer_wait_count: shared.wait_count.load(Ordering::Relaxed),
+            producer_wait_ns: shared.wait_ns.load(Ordering::Relaxed),
+            producer_max_wait_ns: shared.max_wait_ns.load(Ordering::Relaxed),
+            configured_producer_wait_ms: self.ctx.shared.config.producer_wait_ms,
+            clock_origin_unix_ns: shared.unix_ns.clone(),
+            configured_producer_arena_bytes: self.configured_arena_bytes,
+            shared_ring_mapping_bytes: ring_mapping_bytes,
+            ring_capacity: snapshot.capacity,
+            ring_reserved: snapshot.reserved,
+            ring_consumed: snapshot.consumed,
+            ring_abandoned: snapshot.abandoned,
+            ring_closed: snapshot.producer_closed,
+            ring_overflow: snapshot.overflow,
+            ring_incomplete: snapshot.incomplete || shared.failed.load(Ordering::Acquire),
+            boundaries,
+            metadata: MetadataMap { entries: metadata },
+        };
+        self.sealed = true;
+        Ok(finalization)
+    }
+}
+
+pub struct RemoteProducer {
+    ctx: TraceContext,
+    configured_arena_bytes: usize,
+    finalization_wait: Duration,
+    sealed: bool,
+}
+
+fn lock_until<'a, T>(
+    mutex: &'a Mutex<T>,
+    deadline: Instant,
+) -> io::Result<std::sync::MutexGuard<'a, T>> {
+    loop {
+        match mutex.try_lock() {
+            Ok(guard) => return Ok(guard),
+            Err(std::sync::TryLockError::Poisoned(_)) => {
+                return Err(io::Error::other("remote producer registry poisoned"));
+            }
+            Err(std::sync::TryLockError::WouldBlock) if Instant::now() >= deadline => {
+                return Err(io::Error::new(
+                    io::ErrorKind::TimedOut,
+                    "remote producer registry lock deadline exceeded",
+                ));
+            }
+            Err(std::sync::TryLockError::WouldBlock) => thread::yield_now(),
+        }
+    }
+}
+
+impl Drop for RemoteProducer {
+    fn drop(&mut self) {
+        if !self.sealed {
+            self.ctx
+                .shared
+                .remote_mutations_aborted
+                .store(true, Ordering::Release);
+            self.ctx
+                .shared
+                .remote_admission_gate
+                .fetch_or(REMOTE_ADMISSION_CLOSED, Ordering::AcqRel);
+            self.ctx
+                .shared
+                .fail_after_seal("REMOTE_PRODUCER_DROPPED_WITHOUT_SEAL");
+            self.ctx.shared.sealed.store(true, Ordering::Release);
+            if let Some(ring) = &self.ctx.shared.remote_ring {
+                ring.close_producers();
+            }
+        }
+    }
+}
+
+/// Explicit helper-side capacities and finite deadlines for the remote writer.
+/// Its arena is independent of the worker producer arena and shared ring map.
+#[derive(Clone, Debug)]
+pub struct RemoteWriterConfig {
+    pub invocation_id: String,
+    pub enabled: bool,
+    pub helper_arena_bytes: usize,
+    pub chunk_bytes: usize,
+    pub control_reserve_bytes: usize,
+    pub sink_reserve_bytes: usize,
+    pub spool_cap_bytes: u64,
+    pub total_cap_bytes: u64,
+    pub max_chunks: usize,
+    pub flush_interval_ms: u64,
+    pub drain_timeout_ms: u64,
+    pub active_timeout_ms: u64,
+    pub finalization_wait_ms: u64,
+    pub thread_cpu: bool,
+}
+
+/// Synchronous helper-side consumer that reuses the Recorder's durable writer,
+/// chunk journal, index, and optional uploader path.
+pub struct RemoteWriter {
+    ring: Ring,
+    config: RemoteWriterConfig,
+}
+
+impl RemoteWriter {
+    pub fn new(ring: Ring, config: RemoteWriterConfig) -> io::Result<Self> {
+        if config.invocation_id.is_empty()
+            || config.invocation_id.len() > 256
+            || config.helper_arena_bytes == 0
+            || config.chunk_bytes < RECORD_BYTES + MAGIC.len()
+            || config.control_reserve_bytes == 0
+            || config.max_chunks == 0
+            || config.max_chunks > MAX_CHUNKS
+            || config.flush_interval_ms == 0
+            || config.drain_timeout_ms == 0
+            || config.active_timeout_ms == 0
+            || config.finalization_wait_ms == 0
+            || config.drain_timeout_ms > 900_000
+            || config.active_timeout_ms > 900_000
+            || config.finalization_wait_ms > 900_000
+            || Instant::now()
+                .checked_add(Duration::from_millis(config.drain_timeout_ms))
+                .is_none()
+            || Instant::now()
+                .checked_add(Duration::from_millis(config.active_timeout_ms))
+                .is_none()
+            || Instant::now()
+                .checked_add(Duration::from_millis(config.finalization_wait_ms))
+                .is_none()
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "invalid remote writer limits or deadlines",
+            ));
+        }
+        Ok(Self { ring, config })
+    }
+
+    /// Number of chunk entries this writer can actually retain after applying
+    /// the fixed control, index, and optional upload budgets.
+    pub fn effective_chunk_capacity(&self, has_sink: bool) -> usize {
+        max_chunk_entries(&self.trace_config(), has_sink).min(self.config.max_chunks)
+    }
+
+    fn trace_config(&self) -> TraceConfig {
+        TraceConfig {
+            enabled: self.config.enabled,
+            memory_budget_bytes: self.config.helper_arena_bytes,
+            telemetry_pool: None,
+            chunk_bytes: self.config.chunk_bytes,
+            control_reserve_bytes: self.config.control_reserve_bytes,
+            sink_reserve_bytes: self.config.sink_reserve_bytes,
+            spool_cap_bytes: self.config.spool_cap_bytes,
+            total_cap_bytes: self.config.total_cap_bytes,
+            flush_interval_ms: self.config.flush_interval_ms,
+            producer_wait_ms: 0,
+            thread_cpu: self.config.thread_cpu,
+            invocation_id: self.config.invocation_id.clone(),
+            #[cfg(test)]
+            test_seal_gate: None,
+            #[cfg(test)]
+            test_remote_admission_gate: None,
+        }
+    }
+
+    /// Drain the ring while waiting for the worker's serialized finalization
+    /// control. A dropped sender, pending reservation, or deadline retains the
+    /// durable prefix and yields an incomplete summary.
+    pub fn run(
+        self,
+        finalization_rx: mpsc::Receiver<RemoteProducerFinalization>,
+        directory: impl AsRef<Path>,
+        sink: Option<Box<dyn ChunkSink>>,
+    ) -> io::Result<TraceSummary> {
+        self.run_inner(finalization_rx, directory.as_ref(), sink, None)
+    }
+
+    pub fn run_with_ready(
+        self,
+        finalization_rx: mpsc::Receiver<RemoteProducerFinalization>,
+        directory: impl AsRef<Path>,
+        sink: Option<Box<dyn ChunkSink>>,
+        ready: mpsc::SyncSender<Result<(), String>>,
+    ) -> io::Result<TraceSummary> {
+        self.run_inner(finalization_rx, directory.as_ref(), sink, Some(ready))
+    }
+
+    fn run_inner(
+        self,
+        finalization_rx: mpsc::Receiver<RemoteProducerFinalization>,
+        directory: &Path,
+        sink: Option<Box<dyn ChunkSink>>,
+        ready: Option<mpsc::SyncSender<Result<(), String>>>,
+    ) -> io::Result<TraceSummary> {
+        let config = self.trace_config();
+        let max_chunks = max_chunk_entries(&config, sink.is_some()).min(self.config.max_chunks);
+        if max_chunks == 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "helper arena cannot hold one chunk index entry",
+            ));
+        }
+        std::fs::create_dir_all(directory)?;
+        std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(directory.join("capture.lock"))?;
+        let arena = Arc::new(
+            TelemetryArena::new(config.memory_budget_bytes)
+                .map_err(|_| io::Error::other("remote helper arena allocation failed"))?,
+        );
+        let reasons = FailureReasonTable::new(&arena)?;
+        let nodes = NodeRegistry::with_capacity(&arena, 1)?;
+        let metadata = ArenaMetadataRegistry::new(&arena, config.control_reserve_bytes)?;
+        let max_chunks = max_chunks.min(MAX_CHUNKS);
+        let shared = Arc::new(Shared {
+            config,
+            start: Instant::now(),
+            unix_ns: SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_nanos()
+                .to_string(),
+            queue: None,
+            remote_ring: Some(self.ring.clone()),
+            remote_boundaries: Mutex::new(None),
+            arena,
+            failed: AtomicBool::new(false),
+            sealed: AtomicBool::new(false),
+            active_producers: AtomicUsize::new(0),
+            remote_admission_gate: AtomicU64::new(0),
+            remote_mutations_aborted: AtomicBool::new(false),
+            upload_cancelled: AtomicBool::new(false),
+            spool_bytes: AtomicU64::new(0),
+            spool_high: AtomicU64::new(0),
+            sequence: AtomicU64::new(0),
+            span: AtomicU64::new(1),
+            open: AtomicU64::new(0),
+            rejected: AtomicU64::new(0),
+            queued: AtomicUsize::new(0),
+            queue_high: AtomicUsize::new(0),
+            wait_count: AtomicU64::new(0),
+            wait_ns: AtomicU64::new(0),
+            max_wait_ns: AtomicU64::new(0),
+            reasons: Mutex::new(reasons),
+            metadata: Mutex::new(metadata),
+            metadata_bytes: AtomicUsize::new(0),
+            queue_capacity: 0,
+            max_chunks,
+            boundary_capacity: 1,
+            nodes: Mutex::new(nodes),
+            next_dynamic_node: AtomicU64::new(1 << 63),
+            _pool_lease: None,
+        });
+        let consumer = self.ring.claim_consumer()?;
+        write_loop(
+            shared,
+            directory.to_path_buf(),
+            sink,
+            WriterSource::Remote {
+                ring: self.ring,
+                consumer,
+                active_deadline: Instant::now()
+                    .checked_add(Duration::from_millis(self.config.active_timeout_ms))
+                    .ok_or_else(|| {
+                        io::Error::new(io::ErrorKind::InvalidInput, "active deadline overflow")
+                    })?,
+                drain_deadline: None,
+                drain_timeout: Duration::from_millis(self.config.drain_timeout_ms),
+            },
+            Some(finalization_rx),
+            Duration::from_millis(self.config.finalization_wait_ms),
+            Some(self.config.invocation_id.clone()),
+            ready,
+        )
+    }
+}
+
 impl Recorder {
     pub fn start(config: TraceConfig, directory: impl AsRef<Path>) -> io::Result<Self> {
         Self::start_with_sink(config, directory, None)
@@ -2096,10 +3121,15 @@ impl Recorder {
                 .unwrap_or_default()
                 .as_nanos()
                 .to_string(),
-            queue,
+            queue: Some(queue),
+            remote_ring: None,
+            remote_boundaries: Mutex::new(None),
             arena,
             failed: AtomicBool::new(false),
             sealed: AtomicBool::new(false),
+            active_producers: AtomicUsize::new(0),
+            remote_admission_gate: AtomicU64::new(0),
+            remote_mutations_aborted: AtomicBool::new(false),
             upload_cancelled: AtomicBool::new(false),
             spool_bytes: AtomicU64::new(0),
             spool_high: AtomicU64::new(0),
@@ -2131,7 +3161,19 @@ impl Recorder {
         let writer_dir = directory.clone();
         let writer = thread::Builder::new()
             .name("granular-trace-writer".into())
-            .spawn(move || write_loop(shared, writer_dir, sink))?;
+            .stack_size(512 * 1024)
+            .spawn(move || {
+                write_loop(
+                    shared,
+                    writer_dir,
+                    sink,
+                    WriterSource::Local,
+                    None,
+                    Duration::ZERO,
+                    None,
+                    None,
+                )
+            })?;
         Ok(Self {
             ctx,
             writer: Some(writer),
@@ -2146,7 +3188,12 @@ impl Recorder {
     }
     pub fn finish(mut self) -> io::Result<TraceSummary> {
         self.ctx.shared.sealed.store(true, Ordering::Release);
-        self.ctx.shared.queue.close();
+        self.ctx
+            .shared
+            .queue
+            .as_ref()
+            .expect("local recorder queue")
+            .close();
         self.writer
             .take()
             .unwrap()
@@ -2163,7 +3210,12 @@ impl Drop for Recorder {
                 .upload_cancelled
                 .store(true, Ordering::Release);
             self.ctx.shared.sealed.store(true, Ordering::Release);
-            self.ctx.shared.queue.close();
+            self.ctx
+                .shared
+                .queue
+                .as_ref()
+                .expect("local recorder queue")
+                .close();
             let _ = writer.join();
         }
     }
@@ -2370,6 +3422,11 @@ fn write_loop(
     shared: Arc<Shared>,
     directory: PathBuf,
     sink: Option<Box<dyn ChunkSink>>,
+    mut source: WriterSource,
+    finalization_rx: Option<mpsc::Receiver<RemoteProducerFinalization>>,
+    finalization_wait: Duration,
+    remote_invocation_id: Option<String>,
+    ready: Option<mpsc::SyncSender<Result<(), String>>>,
 ) -> io::Result<TraceSummary> {
     let writer_begin = Instant::now();
     let writer_cpu_start = thread_cpu_ns();
@@ -2395,6 +3452,7 @@ fn write_loop(
         let destination = directory.clone();
         let thread = thread::Builder::new()
             .name("granular-trace-uploader".into())
+            .stack_size(512 * 1024)
             .spawn(move || upload_loop(state, rx, destination, sink))?;
         (Some(tx), Some(thread))
     } else {
@@ -2408,6 +3466,11 @@ fn write_loop(
         ArenaArray::<ChunkControlRecord>::new(&shared.arena, shared.max_chunks)?;
     let mut progress = ChunkControlRecord::default();
     let mut boundaries = BoundaryTable::with_capacity(&shared.arena, shared.boundary_capacity)?;
+    let mut remote_boundary_ids = if source.is_remote() {
+        Some(BoundaryIdTable::new(&shared.arena, MAX_BOUNDARIES)?)
+    } else {
+        None
+    };
     let mut count = 0;
     let mut first = 0;
     let mut last = 0;
@@ -2545,29 +3608,49 @@ fn write_loop(
         *count = 0;
         Ok(())
     };
+    if let Some(ready) = ready {
+        let _ = ready.send(Ok(()));
+    }
     let mut writer_error: Option<&'static str> = None;
+    let mut drained = false;
+    let mut consumed_events = 0u64;
     loop {
-        match shared.queue.pop_timeout(Duration::from_millis(
-            shared.config.flush_interval_ms.min(50),
-        ))? {
-            EventPop::Event(event) => {
-                shared.queued.fetch_sub(1, Ordering::Relaxed);
+        if source.is_remote() && source.deadline_reached() {
+            shared.fail(source.deadline_failure_reason());
+            break;
+        }
+        match source.poll(&shared)? {
+            WriterPoll::Event(event) => {
+                if !source.is_remote() {
+                    shared.queued.fetch_sub(1, Ordering::Relaxed);
+                } else if remote_boundary_ids
+                    .as_mut()
+                    .expect("remote boundary ID table")
+                    .insert(event.record.boundary_id)
+                    .is_err()
+                {
+                    shared.fail("TRACE_BOUNDARY_DICTIONARY_CAP_EXCEEDED");
+                    writer_error = Some("boundary dictionary capacity exhausted");
+                    continue;
+                }
                 if writer_error.is_some() {
                     continue;
                 }
-                let bid = boundary_id(event.boundary);
-                if let Err(error) = boundaries.insert_or_check(bid, event.boundary) {
-                    match error {
-                        BoundaryInsertError::Collision => {
-                            shared.fail("BOUNDARY_ID_COLLISION");
-                            writer_error = Some("boundary ID collision");
+                if let Some(name) = event.local_boundary {
+                    let bid = boundary_id(name);
+                    if let Err(error) = boundaries.insert_or_check(bid, name) {
+                        match error {
+                            BoundaryInsertError::Collision => {
+                                shared.fail("BOUNDARY_ID_COLLISION");
+                                writer_error = Some("boundary ID collision");
+                            }
+                            BoundaryInsertError::Full => {
+                                shared.fail("TRACE_BOUNDARY_DICTIONARY_CAP_EXCEEDED");
+                                writer_error = Some("boundary dictionary capacity exhausted");
+                            }
                         }
-                        BoundaryInsertError::Full => {
-                            shared.fail("TRACE_BOUNDARY_DICTIONARY_CAP_EXCEEDED");
-                            writer_error = Some("boundary dictionary capacity exhausted");
-                        }
+                        continue;
                     }
-                    continue;
                 }
                 if bytes.len + RECORD_BYTES > shared.config.chunk_bytes {
                     if flush(&mut bytes, &mut count, first, last, &mut progress).is_err() {
@@ -2578,15 +3661,19 @@ fn write_loop(
                     last_flush = Instant::now();
                 }
                 if count == 0 {
-                    first = event.sequence;
+                    first = event.record.sequence;
                     progress.first_buffered_offset_ns = ns(shared.start.elapsed());
                 }
-                progress.max_observed_event_queue_age_ns = progress
-                    .max_observed_event_queue_age_ns
-                    .max(ns(shared.start.elapsed()).saturating_sub(event.offset_ns));
-                last = event.sequence;
+                if let Some(age) = event.queue_age_ns {
+                    progress.max_observed_event_queue_age_ns =
+                        progress.max_observed_event_queue_age_ns.max(age);
+                    progress.max_observed_event_queue_age_available = Some(true);
+                } else if source.is_remote() {
+                    progress.max_observed_event_queue_age_available = Some(false);
+                }
+                last = event.record.sequence;
                 let encode_begin = Instant::now();
-                if bytes.append(event).is_err() {
+                if bytes.append_record(event.record).is_err() {
                     shared.fail("TRACE_CHUNK_BUFFER_CAP_EXCEEDED");
                     writer_error = Some("trace chunk buffer capacity exhausted");
                     continue;
@@ -2596,9 +3683,18 @@ fn write_loop(
                 progress.event_encoding_ns = progress.event_encoding_ns.saturating_add(encode_ns);
                 progress.max_event_encoding_ns = progress.max_event_encoding_ns.max(encode_ns);
                 count += 1;
+                consumed_events += 1;
             }
-            EventPop::Timeout => {}
-            EventPop::Closed => break,
+            WriterPoll::Idle => {}
+            WriterPoll::Abandoned => shared.fail("REMOTE_RING_ABANDONED_RESERVATION"),
+            WriterPoll::Incomplete(reason) => {
+                shared.fail(reason);
+                break;
+            }
+            WriterPoll::Drained => {
+                drained = true;
+                break;
+            }
         }
         if writer_error.is_none()
             && last_flush.elapsed() >= Duration::from_millis(shared.config.flush_interval_ms)
@@ -2609,7 +3705,10 @@ fn write_loop(
             }
             last_flush = Instant::now();
         }
-        if shared.sealed.load(Ordering::Acquire) && shared.queued.load(Ordering::Acquire) == 0 {
+        if !source.is_remote()
+            && shared.sealed.load(Ordering::Acquire)
+            && shared.queued.load(Ordering::Acquire) == 0
+        {
             break;
         }
     }
@@ -2634,6 +3733,99 @@ fn write_loop(
         None => UploadResult::default(),
     };
     let final_uploader_join_ns = ns(join_begin.elapsed());
+    let mut remote_finalization = None;
+    if source.is_remote() {
+        if !drained {
+            shared.fail("REMOTE_RING_NOT_DRAINED");
+        }
+        match finalization_rx {
+            Some(receiver) => match receiver.recv_timeout(finalization_wait) {
+                Ok(finalization) => remote_finalization = Some(finalization),
+                Err(mpsc::RecvTimeoutError::Timeout) => {
+                    shared.fail("REMOTE_FINALIZATION_TIMEOUT");
+                }
+                Err(mpsc::RecvTimeoutError::Disconnected) => {
+                    shared.fail("REMOTE_FINALIZATION_MISSING");
+                }
+            },
+            None => shared.fail("REMOTE_FINALIZATION_MISSING"),
+        }
+        if let Some(finalization) = &remote_finalization {
+            let snapshot = source.ring_snapshot().expect("remote ring snapshot");
+            if Some(finalization.invocation_id.as_str()) != remote_invocation_id.as_deref()
+                || finalization.schema_version != 1
+            {
+                shared.fail("REMOTE_FINALIZATION_IDENTITY_MISMATCH");
+            }
+            if finalization.enabled != shared.config.enabled {
+                shared.fail("REMOTE_FINALIZATION_ENABLED_MISMATCH");
+            }
+            if !finalization.complete_at_seal
+                || !finalization.admissions_closed
+                || !finalization.active_producers_drained_at_seal
+                || finalization.ring_incomplete
+                || finalization.ring_overflow
+                || snapshot.incomplete
+                || snapshot.overflow
+                || !snapshot.producer_closed
+                || snapshot.committed != finalization.committed_events
+                || consumed_events != finalization.committed_events
+                || finalization.attempted_events
+                    != finalization
+                        .committed_events
+                        .saturating_add(finalization.rejected_events)
+            {
+                shared.fail("REMOTE_PRODUCER_INCOMPLETE");
+            }
+            if finalization.ring_capacity != snapshot.capacity
+                || finalization.ring_reserved != snapshot.reserved
+                || finalization.ring_consumed > snapshot.consumed
+                || finalization.ring_abandoned != snapshot.abandoned
+                || Some(finalization.shared_ring_mapping_bytes) != source.ring_mapped_bytes()
+            {
+                // The mapping size is validated by Ring::mapped_bytes in the
+                // producer snapshot; no unrelated helper clock is involved.
+                shared.fail("REMOTE_RING_SNAPSHOT_MISMATCH");
+            }
+            if let Some(ids) = &remote_boundary_ids {
+                if ids
+                    .ids
+                    .as_slice()
+                    .iter()
+                    .any(|id| !finalization.boundaries.contains_key(id))
+                    || finalization
+                        .boundaries
+                        .iter()
+                        .any(|(id, name)| boundary_id(name) != *id)
+                {
+                    shared.fail("REMOTE_BOUNDARY_DICTIONARY_MISMATCH");
+                }
+            }
+            for reason in &finalization.failure_reasons {
+                shared.fail(reason);
+            }
+            shared
+                .sequence
+                .store(finalization.attempted_events, Ordering::Relaxed);
+            shared
+                .rejected
+                .store(finalization.rejected_events, Ordering::Relaxed);
+            shared
+                .open
+                .store(finalization.open_spans, Ordering::Relaxed);
+            shared
+                .wait_count
+                .store(finalization.producer_wait_count, Ordering::Relaxed);
+            shared
+                .wait_ns
+                .store(finalization.producer_wait_ns, Ordering::Relaxed);
+            shared
+                .max_wait_ns
+                .store(finalization.producer_max_wait_ns, Ordering::Relaxed);
+        } else {
+            shared.sequence.store(consumed_events, Ordering::Relaxed);
+        }
+    }
     let open = shared.open.load(Ordering::Relaxed);
     if open != 0 {
         shared.fail("OPEN_SPANS_AT_SEAL");
@@ -2679,13 +3871,41 @@ fn write_loop(
         producer_wait_count: shared.wait_count.load(Ordering::Relaxed),
         producer_wait_ns: shared.wait_ns.load(Ordering::Relaxed),
         producer_max_wait_ns: shared.max_wait_ns.load(Ordering::Relaxed),
-        clock_origin_unix_ns: shared.unix_ns.clone(),
+        clock_origin_unix_ns: if source.is_remote() {
+            remote_finalization
+                .as_ref()
+                .map(|finalization| finalization.clock_origin_unix_ns.clone())
+                .unwrap_or_default()
+        } else {
+            shared.unix_ns.clone()
+        },
+        event_clock_origin_available: if source.is_remote() {
+            remote_finalization
+                .as_ref()
+                .is_some_and(|finalization| !finalization.clock_origin_unix_ns.is_empty())
+        } else {
+            true
+        },
         record_bytes: RECORD_BYTES,
         configured_memory_budget_bytes: shared.config.memory_budget_bytes,
         telemetry_pool: shared.config.telemetry_pool.as_ref().map(|pool| pool.snapshot()),
         telemetry_arena_capacity_bytes: shared.arena.capacity(),
         telemetry_arena_used_bytes: shared.arena.used_bytes(),
-        configured_producer_wait_ms: Some(shared.config.producer_wait_ms),
+        remote_producer_arena_bytes: remote_finalization
+            .as_ref()
+            .map(|finalization| finalization.configured_producer_arena_bytes),
+        shared_ring_mapping_bytes: source.ring_mapped_bytes().or_else(|| {
+            remote_finalization
+                .as_ref()
+                .map(|finalization| finalization.shared_ring_mapping_bytes)
+        }),
+        configured_producer_wait_ms: if source.is_remote() {
+            remote_finalization
+                .as_ref()
+                .map(|finalization| finalization.configured_producer_wait_ms)
+        } else {
+            Some(shared.config.producer_wait_ms)
+        },
         queue_capacity: shared.queue_capacity,
         bounded_chunk_index_capacity: shared.max_chunks,
         bounded_metadata_registry_capacity: metadata_registry_capacity,
@@ -2700,7 +3920,11 @@ fn write_loop(
         control_reserved_bytes: shared.metadata_bytes.load(Ordering::Relaxed),
         local_spool_remaining_bytes: shared.spool_bytes.load(Ordering::Relaxed),
         collector_costs: CollectorCosts {
-            clock_domain: format!("worker:{}", shared.config.invocation_id),
+            clock_domain: if source.is_remote() {
+                format!("helper:{}", shared.config.invocation_id)
+            } else {
+                format!("worker:{}", shared.config.invocation_id)
+            },
             accounting: "NONRECURSIVE_PER_CHUNK; inclusive elapsed timers; all encoding calls accumulated; final index serialization/sync is outside this finite record".into(),
             writer_thread_cpu_ns: writer_cpu_start.zip(thread_cpu_ns()).and_then(|(a, b)| b.checked_sub(a)),
             uploader_thread_cpu_ns: uploads.thread_cpu_ns,
@@ -2709,12 +3933,18 @@ fn write_loop(
             chunks: control_chunks,
         },
         chunks,
-        boundaries: boundaries.to_map(),
+        boundaries: remote_finalization
+            .as_ref()
+            .map(|finalization| finalization.boundaries.clone())
+            .unwrap_or_else(|| boundaries.to_map()),
         // Materialize the historical lexical map at finish; live registry
         // controls and keys remain in the arena during recording.
-        metadata: MetadataMap {
-            entries: shared.metadata.lock().unwrap().into_ordered_map(),
-        },
+        metadata: remote_finalization
+            .as_ref()
+            .map(|finalization| finalization.metadata.clone())
+            .unwrap_or_else(|| MetadataMap {
+                entries: shared.metadata.lock().unwrap().into_ordered_map(),
+            }),
     };
     let mut out = std::fs::OpenOptions::new()
         .write(true)

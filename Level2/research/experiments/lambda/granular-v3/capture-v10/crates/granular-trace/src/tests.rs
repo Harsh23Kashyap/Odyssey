@@ -123,6 +123,84 @@ fn recorder_indexes_are_preallocated_and_fail_closed_at_the_declared_bound() {
 }
 
 #[test]
+fn remote_chunk_index_capacity_accounts_for_upload_ack_control() {
+    let mut cfg = TraceConfig {
+        control_reserve_bytes: 12 * 1024 * 1024,
+        sink_reserve_bytes: 64 * 1024,
+        ..Default::default()
+    };
+    let live_budget = cfg.control_reserve_bytes / 3;
+    let upload_descriptors = (upload_capacity(&cfg) + 2) * UPLOAD_DESCRIPTOR_RESERVE;
+    let per_chunk_live = CHUNK_CONTROL_ENTRY_RESERVE
+        + UPLOAD_AUDIT_RESERVE
+        + UPLOAD_ACK_MAX_BYTES
+        + 128;
+    assert!(live_budget >= MAX_CHUNKS * per_chunk_live + upload_descriptors);
+    assert_eq!(max_chunk_entries(&cfg, true), MAX_CHUNKS);
+
+    cfg.control_reserve_bytes = 8 * 1024 * 1024;
+    assert!(max_chunk_entries(&cfg, true) < MAX_CHUNKS);
+}
+
+#[test]
+fn remote_writer_startup_allocates_full_production_index_and_ack_capacity() {
+    let (ring_path, ring) = remote_ring("production-index-startup", 8);
+    let output = directory("production-index-startup-output");
+    let remote = directory("production-index-startup-remote");
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "3141592653589".into(),
+        },
+        256 * 1024,
+        remote_producer_config("production-index-startup"),
+    )
+    .unwrap();
+    let finalization = producer.seal().unwrap();
+    let (tx, rx) = mpsc::channel();
+    tx.send(finalization).unwrap();
+    drop(tx);
+
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "production-index-startup".into(),
+            enabled: true,
+            helper_arena_bytes: 12 * 1024 * 1024,
+            chunk_bytes: 8 * 1024 * 1024,
+            control_reserve_bytes: 12 * 1024 * 1024,
+            sink_reserve_bytes: 64 * 1024,
+            spool_cap_bytes: 512 * 1024 * 1024,
+            total_cap_bytes: 16 * 1024 * 1024 * 1024,
+            max_chunks: MAX_CHUNKS,
+            flush_interval_ms: 1_000,
+            drain_timeout_ms: 1_000,
+            active_timeout_ms: 1_000,
+            finalization_wait_ms: 1_000,
+            thread_cpu: false,
+        },
+    )
+    .unwrap();
+    assert_eq!(writer.effective_chunk_capacity(true), MAX_CHUNKS);
+    let summary = writer
+        .run(
+            rx,
+            &output,
+            Some(Box::new(InspectSink { remote: remote.clone() })),
+        )
+        .unwrap();
+    assert!(summary.complete, "{:?}", summary.failure_reasons);
+    assert_eq!(summary.bounded_chunk_index_capacity, MAX_CHUNKS);
+    assert!(summary.telemetry_arena_used_bytes <= 12 * 1024 * 1024);
+
+    drop(ring);
+    std::fs::remove_file(ring_path).unwrap();
+    std::fs::remove_dir_all(output).unwrap();
+    std::fs::remove_dir_all(remote).unwrap();
+}
+
+#[test]
 fn sink_index_capacity_respects_the_memory_budget_and_ack_bound() {
     let cfg = config();
     let with_sink = max_chunk_entries(&cfg, true);
@@ -1184,7 +1262,11 @@ fn upload_descriptor_queue_exhaustion_is_explicit_and_bounded() {
     let mut cfg = config();
     cfg.chunk_bytes = 64 * RECORD_BYTES + 8;
     cfg.flush_interval_ms = 60_000;
-    assert_eq!(upload_capacity(&cfg), 4);
+    // The ACK-aware index budget must outlive the descriptor queue, otherwise
+    // this scenario tests index exhaustion instead of queue backpressure.
+    cfg.control_reserve_bytes = 128 * 1024;
+    assert_eq!(upload_capacity(&cfg), 16);
+    assert!(max_chunk_entries(&cfg, true) > upload_capacity(&cfg) + 2);
     let r = Recorder::start_with_sink(
         cfg,
         &path,
@@ -1202,7 +1284,7 @@ fn upload_descriptor_queue_exhaustion_is_explicit_and_bounded() {
         ctx.counter("burst", i, 0);
     }
     started_rx.recv_timeout(Duration::from_secs(3)).unwrap();
-    for i in 65..448 {
+    for i in 65..(64 * (16 + 3) + 1) {
         ctx.counter("burst", i, 0);
     }
     let deadline = Instant::now() + Duration::from_secs(3);
@@ -1213,7 +1295,7 @@ fn upload_descriptor_queue_exhaustion_is_explicit_and_bounded() {
     release_tx.send(()).unwrap();
     let summary = r.finish().unwrap();
     assert!(!summary.complete);
-    assert_eq!(summary.upload_queue_capacity, 4);
+    assert_eq!(summary.upload_queue_capacity, 16);
     assert_eq!(calls.load(Ordering::SeqCst), 1);
     assert!(summary
         .failure_reasons
@@ -1606,4 +1688,860 @@ fn boundary_registry_preserves_names_and_fails_closed_at_capacity() {
     assert_eq!(boundaries.to_map().get(&1).map(String::as_str), Some("one"));
     assert_eq!(boundaries.to_map().get(&2).map(String::as_str), Some("two"));
     assert!(arena.used_bytes() <= arena.capacity());
+}
+
+fn remote_producer_config(invocation_id: &str) -> RemoteProducerConfig {
+    RemoteProducerConfig {
+        invocation_id: invocation_id.to_owned(),
+        enabled: true,
+        control_reserve_bytes: 64 * 1024,
+        node_capacity: 16,
+        boundary_capacity: 16,
+        producer_wait_ms: 0,
+        finalization_wait_ms: 500,
+        thread_cpu: false,
+        test_admission_gate: None,
+    }
+}
+
+fn remote_ring(name: &str, capacity: u32) -> (PathBuf, Ring) {
+    let path = std::env::temp_dir().join(format!(
+        "granular-remote-{name}-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let ring = unsafe { Ring::create(&path, capacity) }.unwrap();
+    (path, ring)
+}
+
+#[test]
+fn remote_producer_preserves_event_bytes_span_ids_and_terminal_control() {
+    use telemetry_shared_ring::Pop;
+
+    let (path, ring) = remote_ring("bytes-terminal", 8);
+    let origin = Instant::now();
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: origin,
+            unix_epoch_ns: "1234567890123".to_owned(),
+        },
+        256 * 1024,
+        remote_producer_config("remote-test"),
+    )
+    .unwrap();
+    let ctx = producer.context().with_ids(Ids {
+        node: Some(41),
+        partition: Some(42),
+        ..Ids::default()
+    });
+    ctx.metadata_ref("remote.meta", &serde_json::json!({"kept": 1}));
+    let span = ctx.span("remote.scope");
+    let span_id = span.id;
+    let child = current().unwrap().child_task();
+    child.event("remote.event", Outcome::Ok, 7, 9);
+    drop(span);
+
+    let finalized = producer.seal().unwrap();
+    assert!(finalized.admissions_closed);
+    assert!(finalized.active_producers_drained_at_seal);
+    assert!(finalized.complete_at_seal);
+    assert!(finalized.helper_processing_pending);
+    assert_eq!(finalized.clock_origin_unix_ns, "1234567890123");
+    assert_eq!(finalized.configured_producer_arena_bytes, 256 * 1024);
+    assert_eq!(finalized.shared_ring_mapping_bytes, ring.mapped_bytes());
+    assert_eq!(
+        finalized
+            .boundaries
+            .get(&boundary_id("remote.scope"))
+            .unwrap(),
+        "remote.scope"
+    );
+    assert_eq!(
+        finalized
+            .boundaries
+            .get(&boundary_id("remote.event"))
+            .unwrap(),
+        "remote.event"
+    );
+    assert!(finalized.metadata.contains_key("remote.meta"));
+    assert_eq!(finalized.attempted_events, 3);
+    assert_eq!(finalized.committed_events, 3);
+    assert!(serde_json::to_vec(&finalized).is_ok());
+
+    let mut consumer = ring.claim_consumer().unwrap();
+    let mut records = Vec::new();
+    loop {
+        match consumer.try_pop() {
+            Pop::Record(bytes) => records.push(wire::EventRecord::decode(&bytes)),
+            Pop::Drained => break,
+            other => panic!("unexpected ring state: {other:?}"),
+        }
+    }
+    assert_eq!(records.len(), 3);
+    assert_eq!(
+        (records[0].sequence, records[0].span, records[0].kind),
+        (0, span_id, Kind::Begin as u64)
+    );
+    assert_eq!(records[0].ids[..2], [41, 42]);
+    assert_eq!(records[1].sequence, 1);
+    assert_eq!(records[1].parent, span_id);
+    assert_eq!(records[1].ids[2], 2);
+    assert_eq!(records[1].boundary_id, boundary_id("remote.event"));
+    assert_eq!(records[2].sequence, 2);
+    assert_eq!(records[2].span, span_id);
+    assert_eq!(records[2].kind, Kind::End as u64);
+    assert!(records
+        .iter()
+        .all(|record| record.offset_ns <= ns(origin.elapsed())));
+
+    drop(ctx);
+    drop(ring);
+    drop(consumer);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn remote_admission_gate_makes_seal_linearizable_and_current_incomplete_sticky() {
+    let (path, ring) = remote_ring("admission-race", 8);
+    let (entered_tx, entered_rx) = mpsc::sync_channel(1);
+    let (release_tx, release_rx) = mpsc::sync_channel(1);
+    let gate = Arc::new(TestAdmissionGate {
+        entered: Mutex::new(Some(entered_tx)),
+        release: Mutex::new(release_rx),
+    });
+    let mut producer_config = remote_producer_config("remote-admission-race");
+    producer_config.test_admission_gate = Some(gate);
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "99112233".into(),
+        },
+        256 * 1024,
+        producer_config,
+    )
+    .unwrap();
+    let ctx = producer.context();
+    let emitter = thread::spawn(move || ctx.event("late.race", Outcome::Ok, 1, 2));
+    entered_rx.recv_timeout(Duration::from_secs(2)).unwrap();
+
+    // The emitter has loaded the open gate but has not yet won its CAS. Seal
+    // closes the gate; the stale CAS must fail and cannot publish afterward.
+    let finalization = producer.seal().unwrap();
+    assert!(finalization.active_producers_drained_at_seal);
+    assert!(finalization.complete_at_seal);
+    release_tx.send(()).unwrap();
+    emitter.join().unwrap();
+    let current = ring.snapshot();
+    assert!(current.incomplete);
+    assert_eq!(current.committed, 0);
+
+    let output = directory("remote-admission-race-writer");
+    let (control_tx, control_rx) = mpsc::channel();
+    control_tx.send(finalization).unwrap();
+    drop(control_tx);
+    let summary = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "remote-admission-race".into(),
+            enabled: true,
+            helper_arena_bytes: 1024 * 1024,
+            chunk_bytes: 4096,
+            control_reserve_bytes: 64 * 1024,
+            sink_reserve_bytes: 0,
+            spool_cap_bytes: 1024 * 1024,
+            total_cap_bytes: 1024 * 1024,
+            max_chunks: 16,
+            flush_interval_ms: 10,
+            drain_timeout_ms: 1000,
+            active_timeout_ms: 1000,
+            finalization_wait_ms: 1000,
+            thread_cpu: false,
+        },
+    )
+    .unwrap()
+    .run(control_rx, &output, None)
+    .unwrap();
+    assert!(!summary.complete);
+    assert!(summary
+        .failure_reasons
+        .iter()
+        .any(|reason| reason == "REMOTE_PRODUCER_INCOMPLETE"));
+    std::fs::remove_dir_all(output).unwrap();
+    drop(ring);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn remote_writer_drains_wire_records_and_uses_worker_finalization_metadata() {
+    let (ring_path, ring) = remote_ring("writer-drain", 8);
+    let output = std::env::temp_dir().join(format!(
+        "granular-remote-writer-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "3141592653589".to_owned(),
+        },
+        256 * 1024,
+        remote_producer_config("remote-writer-test"),
+    )
+    .unwrap();
+    let ctx = producer.context();
+    ctx.metadata_ref("producer.meta", &serde_json::json!({"retained": 7}));
+    ctx.event("writer.boundary", Outcome::Ok, 17, 19);
+    let control = producer.seal().unwrap();
+    let (tx, rx) = mpsc::channel();
+    tx.send(control.clone()).unwrap();
+    drop(tx);
+
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "remote-writer-test".to_owned(),
+            enabled: true,
+            helper_arena_bytes: 1024 * 1024,
+            chunk_bytes: 4096,
+            control_reserve_bytes: 64 * 1024,
+            sink_reserve_bytes: 0,
+            spool_cap_bytes: 1024 * 1024,
+            total_cap_bytes: 1024 * 1024,
+            max_chunks: 16,
+            flush_interval_ms: 10,
+            drain_timeout_ms: 1000,
+            active_timeout_ms: 1000,
+            finalization_wait_ms: 1000,
+            thread_cpu: false,
+        },
+    )
+    .unwrap();
+    let summary = writer.run(rx, &output, None).unwrap();
+    assert!(summary.complete, "{:?}", summary.failure_reasons);
+    assert_eq!(summary.attempted_events, 1);
+    assert_eq!(summary.written_events, 1);
+    assert_eq!(summary.clock_origin_unix_ns, "3141592653589");
+    assert!(summary.event_clock_origin_available);
+    assert_eq!(summary.configured_producer_wait_ms, Some(0));
+    assert_eq!(
+        summary.collector_costs.clock_domain,
+        "helper:remote-writer-test"
+    );
+    assert_eq!(summary.boundaries, control.boundaries);
+    assert_eq!(
+        serde_json::to_value(&summary.metadata).unwrap(),
+        serde_json::to_value(&control.metadata).unwrap()
+    );
+    assert_eq!(
+        summary.collector_costs.chunks[0].max_observed_event_queue_age_ns,
+        0
+    );
+    assert_eq!(
+        summary.collector_costs.chunks[0].max_observed_event_queue_age_available,
+        Some(false)
+    );
+    let chunk = std::fs::read(output.join(&summary.chunks[0].filename)).unwrap();
+    assert_eq!(&chunk[..MAGIC.len()], MAGIC);
+    // Decode and re-encode the persisted raw event; the helper must preserve
+    // every worker word, including its timestamp and identifiers.
+    let persisted: [u8; RECORD_BYTES] = chunk[MAGIC.len()..MAGIC.len() + RECORD_BYTES]
+        .try_into()
+        .unwrap();
+    let record = wire::EventRecord::decode(&persisted);
+    assert_eq!(record.boundary_id, boundary_id("writer.boundary"));
+    assert_eq!(record.value_a, 17);
+    assert_eq!(record.value_b, 19);
+    let mut reencoded = [0u8; RECORD_BYTES];
+    record.encode_into(&mut reencoded);
+    assert_eq!(persisted, reencoded);
+
+    drop(ctx);
+    drop(ring);
+    std::fs::remove_dir_all(output).unwrap();
+    std::fs::remove_file(ring_path).unwrap();
+}
+
+#[test]
+fn remote_writer_rejects_mismatched_enabled_finalization_flag() {
+    let output = directory("remote-enabled-flag-mismatch");
+    let ring_path = output.join("ring.bin");
+    let ring = unsafe { Ring::create(&ring_path, 8) }.unwrap();
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "3141592653589".into(),
+        },
+        256 * 1024,
+        RemoteProducerConfig {
+            enabled: false,
+            ..remote_producer_config("remote-enabled-mismatch")
+        },
+    )
+    .unwrap();
+    let finalization = producer.seal().unwrap();
+    assert!(!finalization.enabled);
+    let (tx, rx) = mpsc::channel();
+    tx.send(finalization).unwrap();
+    drop(tx);
+    let summary = RemoteWriter::new(
+        ring,
+        RemoteWriterConfig {
+            invocation_id: "remote-enabled-mismatch".into(),
+            enabled: true,
+            helper_arena_bytes: 1024 * 1024,
+            chunk_bytes: 4096,
+            control_reserve_bytes: 64 * 1024,
+            sink_reserve_bytes: 0,
+            spool_cap_bytes: 1024 * 1024,
+            total_cap_bytes: 1024 * 1024,
+            max_chunks: 16,
+            flush_interval_ms: 10,
+            drain_timeout_ms: 1000,
+            active_timeout_ms: 1000,
+            finalization_wait_ms: 1000,
+            thread_cpu: false,
+        },
+    )
+    .unwrap()
+    .run(rx, &output, None)
+    .unwrap();
+    assert!(!summary.complete);
+    assert!(summary
+        .failure_reasons
+        .contains(&"REMOTE_FINALIZATION_ENABLED_MISMATCH".to_owned()));
+}
+
+#[test]
+fn remote_writer_keeps_durable_prefix_when_reservation_never_resolves() {
+    let (ring_path, ring) = remote_ring("writer-pending", 4);
+    let output = std::env::temp_dir().join(format!(
+        "granular-remote-pending-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    let event = wire::EventRecord {
+        sequence: 0,
+        offset_ns: 77,
+        thread_id: 5,
+        span: 0,
+        parent: 0,
+        boundary_id: boundary_id("pending.prefix"),
+        kind: Kind::Instant as u64,
+        outcome: Outcome::Ok as u64,
+        ids: [ABSENT; 8],
+        value_a: 1,
+        value_b: 2,
+        cpu_ns: 0,
+        duration_ns: 0,
+        reserved: [0; 2],
+    };
+    let mut bytes = [0u8; RECORD_BYTES];
+    event.encode_into(&mut bytes);
+    ring.try_reserve().unwrap().commit(&bytes);
+    let _held = ring.try_reserve().unwrap();
+    ring.close_producers();
+
+    let (_tx, rx) = mpsc::channel();
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "remote-pending-test".to_owned(),
+            enabled: true,
+            helper_arena_bytes: 1024 * 1024,
+            chunk_bytes: 4096,
+            control_reserve_bytes: 64 * 1024,
+            sink_reserve_bytes: 0,
+            spool_cap_bytes: 1024 * 1024,
+            total_cap_bytes: 1024 * 1024,
+            max_chunks: 16,
+            flush_interval_ms: 10,
+            drain_timeout_ms: 20,
+            active_timeout_ms: 1000,
+            finalization_wait_ms: 20,
+            thread_cpu: false,
+        },
+    )
+    .unwrap();
+    let summary = writer.run(rx, &output, None).unwrap();
+    assert!(!summary.complete);
+    assert!(summary.clock_origin_unix_ns.is_empty());
+    assert!(!summary.event_clock_origin_available);
+    assert_eq!(summary.configured_producer_wait_ms, None);
+    assert_eq!(summary.shared_ring_mapping_bytes, Some(ring.mapped_bytes()));
+    assert_eq!(summary.written_events, 1);
+    assert!(summary
+        .failure_reasons
+        .iter()
+        .any(|reason| reason == "REMOTE_RING_PENDING_RESERVATION"));
+    assert_eq!(summary.chunks.len(), 1);
+    assert!(output.join(&summary.chunks[0].filename).exists());
+
+    drop(_held);
+    drop(ring);
+    std::fs::remove_dir_all(output).unwrap();
+    std::fs::remove_file(ring_path).unwrap();
+}
+
+#[test]
+fn remote_writer_waits_for_long_lived_producer_before_starting_drain_deadline() {
+    let (ring_path, ring) = remote_ring("writer-busy-deadline", 4096);
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "123456789".into(),
+        },
+        256 * 1024,
+        remote_producer_config("remote-busy-deadline"),
+    )
+    .unwrap();
+    let ctx = producer.context();
+    let keep_running = Arc::new(AtomicBool::new(true));
+    let producer_running = keep_running.clone();
+    let worker = thread::spawn(move || {
+        while producer_running.load(Ordering::Acquire) {
+            ctx.event("busy.stream", Outcome::Ok, 1, 2);
+            thread::sleep(Duration::from_millis(1));
+        }
+    });
+
+    let output = directory("remote-busy-writer");
+    let (control_tx, control_rx) = mpsc::channel();
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "remote-busy-deadline".into(),
+            enabled: true,
+            helper_arena_bytes: 8 * 1024 * 1024,
+            chunk_bytes: 8192,
+            control_reserve_bytes: 4 * 1024 * 1024,
+            sink_reserve_bytes: 0,
+            spool_cap_bytes: 64 * 1024 * 1024,
+            total_cap_bytes: 64 * 1024 * 1024,
+            max_chunks: 512,
+            flush_interval_ms: 1,
+            drain_timeout_ms: 50,
+            active_timeout_ms: 1000,
+            finalization_wait_ms: 1000,
+            thread_cpu: false,
+        },
+    )
+    .unwrap();
+    let (ready_tx, ready_rx) = mpsc::sync_channel(1);
+    let writer_output = output.clone();
+    let writer_thread =
+        thread::spawn(move || writer.run_with_ready(control_rx, &writer_output, None, ready_tx));
+    ready_rx
+        .recv_timeout(Duration::from_secs(2))
+        .unwrap()
+        .unwrap();
+    thread::sleep(Duration::from_millis(100));
+    keep_running.store(false, Ordering::Release);
+    worker.join().unwrap();
+    let finalization = producer.seal().unwrap();
+    control_tx.send(finalization).unwrap();
+    drop(control_tx);
+    let summary = writer_thread.join().unwrap().unwrap();
+
+    assert!(summary.complete, "{:?}", summary.failure_reasons);
+    assert!(
+        summary.written_events > 0,
+        "prefix should be durably flushed"
+    );
+    std::fs::remove_dir_all(output).unwrap();
+    drop(ring);
+    std::fs::remove_file(ring_path).unwrap();
+}
+
+#[test]
+fn remote_writer_active_deadline_bounds_continuously_publishing_unclosed_producer() {
+    let (ring_path, ring) = remote_ring("active-timeout-open", 4096);
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "123456789".into(),
+        },
+        256 * 1024,
+        remote_producer_config("active-timeout-open"),
+    )
+    .unwrap();
+    let ctx = producer.context();
+    let keep_running = Arc::new(AtomicBool::new(true));
+    let producer_running = keep_running.clone();
+    let publisher = thread::spawn(move || {
+        while producer_running.load(Ordering::Acquire) {
+            ctx.event("busy.unsealed", Outcome::Ok, 1, 2);
+            thread::sleep(Duration::from_millis(1));
+        }
+    });
+
+    let output = directory("remote-active-timeout-open");
+    let (_control_tx, control_rx) = mpsc::channel();
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "active-timeout-open".into(),
+            enabled: true,
+            helper_arena_bytes: 8 * 1024 * 1024,
+            chunk_bytes: 8192,
+            control_reserve_bytes: 4 * 1024 * 1024,
+            sink_reserve_bytes: 0,
+            spool_cap_bytes: 64 * 1024 * 1024,
+            total_cap_bytes: 64 * 1024 * 1024,
+            max_chunks: 512,
+            flush_interval_ms: 1,
+            drain_timeout_ms: 25,
+            active_timeout_ms: 100,
+            finalization_wait_ms: 100,
+            thread_cpu: false,
+        },
+    )
+    .unwrap();
+    let (ready_tx, ready_rx) = mpsc::sync_channel(1);
+    let writer_output = output.clone();
+    let started = Instant::now();
+    let writer_thread =
+        thread::spawn(move || writer.run_with_ready(control_rx, &writer_output, None, ready_tx));
+    ready_rx
+        .recv_timeout(Duration::from_secs(2))
+        .unwrap()
+        .unwrap();
+    let summary = writer_thread.join().unwrap().unwrap();
+    keep_running.store(false, Ordering::Release);
+    publisher.join().unwrap();
+
+    assert!(started.elapsed() < Duration::from_secs(2));
+    assert!(
+        !summary.complete,
+        "open producer must never report complete"
+    );
+    assert!(
+        summary.written_events > 0,
+        "durable prefix should be retained"
+    );
+    assert!(summary
+        .failure_reasons
+        .iter()
+        .any(|reason| reason == "REMOTE_RING_ACTIVE_TIMEOUT"));
+    assert!(summary
+        .chunks
+        .iter()
+        .all(|chunk| output.join(&chunk.filename).is_file()));
+
+    ring.mark_incomplete();
+    ring.close_producers();
+    drop(producer);
+    drop(ring);
+    std::fs::remove_dir_all(output).unwrap();
+    std::fs::remove_file(ring_path).unwrap();
+}
+
+#[test]
+fn runtime_done_style_close_keeps_unsealed_producer_prefix_incomplete() {
+    let (ring_path, ring) = remote_ring("runtime-done-unsealed", 4096);
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "123456789".into(),
+        },
+        256 * 1024,
+        remote_producer_config("runtime-done-unsealed"),
+    )
+    .unwrap();
+    let ctx = producer.context();
+    for index in 0..8 {
+        ctx.event("runtime.done.prefix", Outcome::Ok, index, 1);
+    }
+
+    // Models the extension receiving runtimeDone for a worker that exited
+    // without sealing. The sticky incomplete bit and close preserve committed
+    // slots while allowing the writer to finish without fabricating control.
+    ring.mark_incomplete();
+    ring.close_producers();
+    let output = directory("runtime-done-unsealed");
+    let (final_tx, final_rx) = mpsc::channel();
+    drop(final_tx);
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        RemoteWriterConfig {
+            invocation_id: "runtime-done-unsealed".into(),
+            enabled: true,
+            helper_arena_bytes: 8 * 1024 * 1024,
+            chunk_bytes: 8192,
+            control_reserve_bytes: 4 * 1024 * 1024,
+            sink_reserve_bytes: 0,
+            spool_cap_bytes: 64 * 1024 * 1024,
+            total_cap_bytes: 64 * 1024 * 1024,
+            max_chunks: 512,
+            flush_interval_ms: 1,
+            drain_timeout_ms: 100,
+            active_timeout_ms: 1000,
+            finalization_wait_ms: 100,
+            thread_cpu: false,
+        },
+    )
+    .unwrap();
+    let summary = writer.run(final_rx, &output, None).unwrap();
+    assert!(!summary.complete);
+    assert_eq!(summary.written_events, 8);
+    assert!(summary
+        .failure_reasons
+        .iter()
+        .any(|reason| reason == "REMOTE_FINALIZATION_MISSING"));
+    assert!(summary
+        .chunks
+        .iter()
+        .all(|chunk| output.join(&chunk.filename).is_file()));
+
+    drop(producer);
+    drop(ring);
+    std::fs::remove_dir_all(output).unwrap();
+    std::fs::remove_file(ring_path).unwrap();
+}
+
+#[test]
+fn remote_producer_overflow_and_late_context_events_are_explicit() {
+    let (path, ring) = remote_ring("overflow-late", 2);
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "1".to_owned(),
+        },
+        256 * 1024,
+        remote_producer_config("remote-overflow"),
+    )
+    .unwrap();
+    let ctx = producer.context();
+    ctx.event("one", Outcome::Ok, 1, 0);
+    ctx.event("two", Outcome::Ok, 2, 0);
+    ctx.event("three", Outcome::Ok, 3, 0);
+    let finalized = producer.seal().unwrap();
+    assert!(!finalized.complete_at_seal);
+    assert!(finalized.ring_overflow);
+    assert_eq!(finalized.committed_events, 2);
+    assert_eq!(finalized.rejected_events, 1);
+    assert!(finalized
+        .failure_reasons
+        .iter()
+        .any(|reason| reason == "PRODUCER_BACKPRESSURE_TIMEOUT"));
+
+    let consumer = ring.claim_consumer().unwrap();
+    let before = ring.snapshot().committed;
+    ctx.event("late", Outcome::Ok, 4, 0);
+    assert!(!ctx.enabled());
+    assert_eq!(ring.snapshot().committed, before);
+    assert!(ctx
+        .shared
+        .reasons
+        .lock()
+        .unwrap()
+        .iter()
+        .any(|reason| reason == "EVENT_AFTER_SEAL"));
+    drop(consumer);
+    drop(ctx);
+    drop(ring);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn remote_contexts_do_not_leak_between_invocations() {
+    let (path_a, ring_a) = remote_ring("invocation-a", 4);
+    let (path_b, ring_b) = remote_ring("invocation-b", 4);
+    let a = RemoteProducer::new(
+        ring_a.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "100".into(),
+        },
+        256 * 1024,
+        remote_producer_config("invocation-a"),
+    )
+    .unwrap();
+    let b = RemoteProducer::new(
+        ring_b.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "200".into(),
+        },
+        256 * 1024,
+        remote_producer_config("invocation-b"),
+    )
+    .unwrap();
+    assert!(current().is_none());
+    {
+        let _guard = a.context().enter();
+        assert_eq!(current().unwrap().invocation_id(), "invocation-a");
+    }
+    assert!(current().is_none());
+    {
+        let _guard = b.context().enter();
+        assert_eq!(current().unwrap().invocation_id(), "invocation-b");
+    }
+    assert!(current().is_none());
+    let _ = a.seal().unwrap();
+    let _ = b.seal().unwrap();
+    drop(ring_a);
+    drop(ring_b);
+    std::fs::remove_file(path_a).unwrap();
+    std::fs::remove_file(path_b).unwrap();
+}
+
+#[test]
+fn remote_producer_rejects_events_when_ring_was_closed() {
+    let (path, ring) = remote_ring("externally-closed", 4);
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "1".to_owned(),
+        },
+        256 * 1024,
+        remote_producer_config("remote-closed"),
+    )
+    .unwrap();
+    let ctx = producer.context();
+    ring.close_producers();
+    ctx.event("closed", Outcome::Ok, 1, 0);
+    let finalized = producer.seal().unwrap();
+    assert!(finalized.admissions_closed);
+    assert!(!finalized.complete_at_seal);
+    assert_eq!(finalized.attempted_events, 1);
+    assert_eq!(finalized.committed_events, 0);
+    assert_eq!(finalized.rejected_events, 1);
+    assert!(finalized
+        .failure_reasons
+        .iter()
+        .any(|reason| reason == "WRITER_DISCONNECTED"));
+    drop(ctx);
+    drop(ring);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn remote_metadata_after_seal_fails_without_changing_returned_control() {
+    let (path, ring) = remote_ring("metadata-after-seal", 4);
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "1000".to_owned(),
+        },
+        256 * 1024,
+        remote_producer_config("remote-metadata-seal"),
+    )
+    .unwrap();
+    let ctx = producer.context();
+    ctx.metadata_ref("before", &serde_json::json!({"ok": true}));
+    let finalization = producer.seal().unwrap();
+    assert!(finalization.metadata.contains_key("before"));
+    assert!(!finalization.metadata.contains_key("after"));
+
+    ctx.metadata_ref("after", &serde_json::json!({"late": true}));
+    ctx.register_node(0x1234, 9);
+    assert_eq!(ctx.node_for(0x5678), ABSENT);
+    assert!(ctx.shared.failed.load(Ordering::Acquire));
+    assert!(ctx
+        .shared
+        .reasons
+        .try_lock()
+        .unwrap()
+        .iter()
+        .any(|reason| reason == "METADATA_AFTER_SEAL"));
+    assert!(!finalization.metadata.contains_key("after"));
+    drop(ctx);
+    drop(ring);
+    std::fs::remove_file(path).unwrap();
+}
+
+struct BlockingMetadataValue {
+    gate: Arc<(Mutex<bool>, std::sync::Condvar)>,
+    entered: Arc<Mutex<Option<std::sync::mpsc::Sender<()>>>>,
+}
+
+impl Serialize for BlockingMetadataValue {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        if let Some(entered) = self.entered.lock().unwrap().take() {
+            let _ = entered.send(());
+        }
+        let (released, changed) = &*self.gate;
+        let mut released = released.lock().unwrap();
+        while !*released {
+            released = changed.wait(released).unwrap();
+        }
+        serializer.serialize_u64(7)
+    }
+}
+
+#[test]
+fn blocked_remote_metadata_makes_seal_return_timed_out_without_waiting_on_maps() {
+    let (path, ring) = remote_ring("blocked-metadata", 4);
+    let mut config = remote_producer_config("remote-blocked-metadata");
+    config.finalization_wait_ms = 20;
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "1000".to_owned(),
+        },
+        256 * 1024,
+        config,
+    )
+    .unwrap();
+    let ctx = producer.context();
+    let gate = Arc::new((Mutex::new(false), std::sync::Condvar::new()));
+    let (entered_tx, entered_rx) = std::sync::mpsc::channel();
+    let entered = Arc::new(Mutex::new(Some(entered_tx)));
+    let worker_ctx = ctx.clone();
+    let worker_gate = gate.clone();
+    let worker_entered = entered.clone();
+    let metadata_thread = thread::spawn(move || {
+        worker_ctx.metadata_ref(
+            "blocked",
+            &BlockingMetadataValue {
+                gate: worker_gate,
+                entered: worker_entered,
+            },
+        );
+    });
+    entered_rx
+        .recv_timeout(Duration::from_secs(1))
+        .expect("metadata serializer entered barrier");
+
+    let started = Instant::now();
+    let seal_result = producer.seal();
+    assert_eq!(seal_result.unwrap_err().kind(), io::ErrorKind::TimedOut);
+    assert!(started.elapsed() < Duration::from_millis(500));
+    assert!(ring.snapshot().producer_closed);
+    assert!(ring.snapshot().incomplete);
+
+    let (released, changed) = &*gate;
+    *released.lock().unwrap() = true;
+    changed.notify_all();
+    metadata_thread.join().unwrap();
+    assert!(ctx.shared.failed.load(Ordering::Acquire));
+    assert!(!ctx
+        .shared
+        .metadata
+        .lock()
+        .unwrap()
+        .contains_key(&MetadataKey::from_bytes(b"blocked").unwrap()));
+    drop(ctx);
+    drop(ring);
+    std::fs::remove_file(path).unwrap();
 }

@@ -128,6 +128,12 @@ pub struct Snapshot {
 }
 
 impl Ring {
+    /// Exact page-rounded backing length, including header, slot padding and
+    /// trailing page padding. Cloned handles share this same mapping.
+    pub fn mapped_bytes(&self) -> usize {
+        self.0.bytes
+    }
+
     /// Create a new regular file and initialize a power-of-two slot count.
     ///
     /// # Safety
@@ -288,6 +294,15 @@ impl Ring {
                 Err(actual) => head = actual,
             }
         }
+    }
+
+    /// Persist an incomplete capture without classifying the cause as capacity
+    /// overflow (for example, a failed finalization handshake).
+    pub fn mark_incomplete(&self) {
+        self.0
+            .header()
+            .flags
+            .fetch_or(FLAG_INCOMPLETE, Ordering::AcqRel);
     }
 
     /// Mark an admission failure as final after the caller's retry policy.
@@ -880,6 +895,21 @@ mod tests {
         bytes[0] = b'X';
         std::fs::write(&path.0, bytes).unwrap();
         assert!(open(&path.0).is_err());
+    }
+
+    #[test]
+    fn incomplete_flag_does_not_invent_capacity_overflow() {
+        let path = Temp::new();
+        let ring = create(&path.0, 2).unwrap();
+        ring.mark_incomplete();
+        let state = ring.snapshot();
+        assert!(state.incomplete);
+        assert!(!state.overflow);
+        assert_eq!(state.reserved, 0);
+        assert_eq!(
+            ring.mapped_bytes(),
+            std::fs::metadata(&path.0).unwrap().len() as usize
+        );
     }
 
     #[test]

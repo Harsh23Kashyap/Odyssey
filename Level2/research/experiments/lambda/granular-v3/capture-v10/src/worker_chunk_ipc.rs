@@ -78,6 +78,9 @@ impl TracePolicy {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TraceBegin {
     pub attempt_id: String,
+    pub aws_request_id: String,
+    pub artifact_prefix: String,
+    pub enabled: bool,
     pub worker_pid: u32,
     pub worker_start_ticks: u64,
     pub policy: TracePolicy,
@@ -159,6 +162,33 @@ pub struct TraceControlCommand {
     pub reply: SyncSender<io::Result<TraceControlReply>>,
 }
 
+fn encode_frame(value: &impl Serialize) -> io::Result<Vec<u8>> {
+    struct FrameWriter(Vec<u8>);
+    impl Write for FrameWriter {
+        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+            if self
+                .0
+                .len()
+                .checked_add(bytes.len())
+                .is_none_or(|length| length > FRAME_CAP)
+            {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    "IPC_FRAME_TOO_LARGE",
+                ));
+            }
+            self.0.extend_from_slice(bytes);
+            Ok(bytes.len())
+        }
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+    let mut writer = FrameWriter(Vec::with_capacity(FRAME_CAP));
+    serde_json::to_writer(&mut writer, value).map_err(io::Error::other)?;
+    Ok(writer.0)
+}
+
 fn write_frame(stream: &mut UnixStream, bytes: &[u8]) -> io::Result<()> {
     if bytes.len() > FRAME_CAP {
         return Err(io::Error::new(
@@ -191,6 +221,10 @@ fn read_exact_until_stopped(
     stop: &AtomicBool,
     deadline: std::time::Instant,
 ) -> io::Result<()> {
+    // macOS can reject SO_RCVTIMEO after peer close even with a complete
+    // unread reply queued. Nonblocking reads preserve that reply and let the
+    // monotonic deadline govern every retry on both supported platforms.
+    stream.set_nonblocking(true)?;
     while !target.is_empty() {
         if stop.load(Ordering::Acquire) {
             return Err(io::Error::new(
@@ -202,9 +236,6 @@ fn read_exact_until_stopped(
         if remaining.is_zero() {
             return Err(io::Error::new(io::ErrorKind::TimedOut, "IPC_FRAME_TIMEOUT"));
         }
-        // A per-read socket timeout alone lets a partial sender hold this
-        // serial server indefinitely. Header and body share one deadline.
-        stream.set_read_timeout(Some(remaining.min(Duration::from_millis(100))))?;
         match stream.read(target) {
             Ok(0) => {
                 return Err(io::Error::new(
@@ -219,8 +250,10 @@ fn read_exact_until_stopped(
                     io::ErrorKind::TimedOut | io::ErrorKind::WouldBlock
                 ) =>
             {
-                continue
+                thread::sleep(remaining.min(Duration::from_micros(100)));
+                continue;
             }
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
             Err(error) => return Err(error),
         }
     }
@@ -240,18 +273,26 @@ fn read_frame_until_deadline(
     stop: &AtomicBool,
     deadline: std::time::Instant,
 ) -> io::Result<Vec<u8>> {
-    let mut length = [0u8; 4];
-    read_exact_until_stopped(stream, &mut length, stop, deadline)?;
-    let length = u32::from_be_bytes(length) as usize;
-    if length == 0 || length > FRAME_CAP {
-        return Err(io::Error::new(
-            io::ErrorKind::InvalidData,
-            "IPC_FRAME_LENGTH_INVALID",
-        ));
+    let result = (|| {
+        let mut length = [0u8; 4];
+        read_exact_until_stopped(stream, &mut length, stop, deadline)?;
+        let length = u32::from_be_bytes(length) as usize;
+        if length == 0 || length > FRAME_CAP {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "IPC_FRAME_LENGTH_INVALID",
+            ));
+        }
+        let mut bytes = vec![0; length];
+        read_exact_until_stopped(stream, &mut bytes, stop, deadline)?;
+        Ok(bytes)
+    })();
+    // The serial server's subsequent reply uses its configured write timeout.
+    let restored = stream.set_nonblocking(false);
+    match (result, restored) {
+        (Err(error), _) | (_, Err(error)) => Err(error),
+        (Ok(bytes), Ok(())) => Ok(bytes),
     }
-    let mut bytes = vec![0; length];
-    read_exact_until_stopped(stream, &mut bytes, stop, deadline)?;
-    Ok(bytes)
 }
 
 /// Worker-side synchronous call. A successful return is the extension's
@@ -265,6 +306,18 @@ pub fn upload_artifact(request: &WorkerArtifactUpload) -> io::Result<String> {
 }
 
 fn upload_request(request: &WorkerUploadRequest) -> io::Result<String> {
+    let (key, path) = match request {
+        WorkerUploadRequest::Chunk(value) => (&value.key, &value.path),
+        WorkerUploadRequest::Artifact(value) => (&value.key, &value.path),
+    };
+    if path.as_os_str().len() > 4096 {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "IPC_ARTIFACT_PATH_TOO_LONG",
+        ));
+    }
+    validate_request(request, campaign_from_key(key)?)?;
+    let frame = encode_frame(request)?;
     let mut stream = UnixStream::connect(SOCKET_PATH).map_err(|error| {
         io::Error::new(
             io::ErrorKind::NotConnected,
@@ -273,7 +326,6 @@ fn upload_request(request: &WorkerUploadRequest) -> io::Result<String> {
     })?;
     stream.set_read_timeout(Some(Duration::from_secs(RPC_TIMEOUT_SECS)))?;
     stream.set_write_timeout(Some(Duration::from_secs(RPC_TIMEOUT_SECS)))?;
-    let frame = serde_json::to_vec(request).map_err(io::Error::other)?;
     write_frame(&mut stream, &frame)?;
     let bytes = read_frame(&mut stream)?;
     let reply: WorkerChunkReply = serde_json::from_slice(&bytes).map_err(io::Error::other)?;
@@ -293,17 +345,92 @@ fn upload_request(request: &WorkerUploadRequest) -> io::Result<String> {
 }
 
 pub fn trace_control(request: &TraceControlRequest) -> io::Result<TraceControlReply> {
+    trace_control_with_timeout(request, Duration::from_secs(RPC_TIMEOUT_SECS))
+}
+
+/// One finite exchange budget, including the frame header and body. A status
+/// caller can pass its remaining loop budget instead of resetting 120 seconds.
+pub fn trace_control_with_timeout(
+    request: &TraceControlRequest,
+    timeout: Duration,
+) -> io::Result<TraceControlReply> {
+    if timeout.is_zero() || timeout > Duration::from_secs(RPC_TIMEOUT_SECS) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "IPC_CONTROL_TIMEOUT_INVALID",
+        ));
+    }
+    let deadline = std::time::Instant::now()
+        .checked_add(timeout)
+        .ok_or_else(|| {
+            io::Error::new(io::ErrorKind::InvalidInput, "IPC_CONTROL_DEADLINE_OVERFLOW")
+        })?;
+    let campaign = match request {
+        TraceControlRequest::Begin(value) => campaign_from_key(&value.artifact_prefix)?,
+        _ => "client-validation",
+    };
+    validate_trace_request(request, campaign)?;
+    let frame = encode_frame(request)?;
+    #[cfg(target_os = "linux")]
+    let mut stream = connect_control_until(deadline)?;
+    #[cfg(not(target_os = "linux"))]
     let mut stream = UnixStream::connect(SOCKET_PATH).map_err(|error| {
         io::Error::new(
             io::ErrorKind::NotConnected,
             format!("IPC_EXTENSION_UNAVAILABLE: {error}"),
         )
     })?;
-    stream.set_read_timeout(Some(Duration::from_secs(RPC_TIMEOUT_SECS)))?;
-    stream.set_write_timeout(Some(Duration::from_secs(RPC_TIMEOUT_SECS)))?;
-    let frame = serde_json::to_vec(request).map_err(io::Error::other)?;
-    write_frame(&mut stream, &frame)?;
-    let bytes = read_frame(&mut stream)?;
+    if frame.len() > FRAME_CAP {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "IPC_FRAME_TOO_LARGE",
+        ));
+    }
+    for mut remaining in [&(frame.len() as u32).to_be_bytes()[..], &frame[..]] {
+        while !remaining.is_empty() {
+            let budget = deadline.saturating_duration_since(std::time::Instant::now());
+            if budget.is_zero() {
+                return Err(io::Error::new(
+                    io::ErrorKind::TimedOut,
+                    "IPC_CONTROL_WRITE_TIMEOUT",
+                ));
+            }
+            stream
+                .set_write_timeout(Some(budget.min(Duration::from_millis(100))))
+                .map_err(|error| {
+                    io::Error::new(
+                        error.kind(),
+                        format!("IPC_WRITE_TIMEOUT_CONFIGURATION: {error}"),
+                    )
+                })?;
+            match stream.write(remaining) {
+                Ok(0) => {
+                    return Err(io::Error::new(
+                        io::ErrorKind::WriteZero,
+                        "IPC_CONTROL_WRITE_ZERO",
+                    ))
+                }
+                Ok(count) => remaining = &remaining[count..],
+                Err(error)
+                    if matches!(
+                        error.kind(),
+                        io::ErrorKind::Interrupted
+                            | io::ErrorKind::WouldBlock
+                            | io::ErrorKind::TimedOut
+                    ) =>
+                {
+                    continue
+                }
+                Err(error) => {
+                    return Err(io::Error::new(
+                        error.kind(),
+                        format!("IPC_CONTROL_WRITE: {error}"),
+                    ))
+                }
+            }
+        }
+    }
+    let bytes = read_frame_until_deadline(&mut stream, &AtomicBool::new(false), deadline)?;
     let reply: TraceControlReply = match serde_json::from_slice(&bytes) {
         Ok(reply) => reply,
         Err(_) => {
@@ -331,6 +458,91 @@ pub fn trace_control(request: &TraceControlRequest) -> io::Result<TraceControlRe
                 .unwrap_or("IPC_TRACE_CONTROL_FAILURE"),
             reply.message.as_deref().unwrap_or("no detail")
         )))
+    }
+}
+
+fn campaign_from_key(key: &str) -> io::Result<&str> {
+    let invalid = || io::Error::new(io::ErrorKind::InvalidInput, "IPC_INVALID_IMMUTABLE_KEY");
+    if key.len() > 1024 {
+        return Err(invalid());
+    }
+    let campaign = key
+        .strip_prefix("campaigns/")
+        .and_then(|tail| tail.split_once('/'))
+        .map(|(campaign, _)| campaign)
+        .ok_or_else(invalid)?;
+    if campaign.is_empty()
+        || campaign.len() > 160
+        || !campaign
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
+    {
+        return Err(invalid());
+    }
+    Ok(campaign)
+}
+
+#[cfg(target_os = "linux")]
+fn connect_control_until(deadline: std::time::Instant) -> io::Result<UnixStream> {
+    use std::os::fd::{FromRawFd, OwnedFd};
+    let mut address: libc::sockaddr_un = unsafe { std::mem::zeroed() };
+    address.sun_family = libc::AF_UNIX as libc::sa_family_t;
+    let path = SOCKET_PATH.as_bytes();
+    if path.len() >= address.sun_path.len() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "IPC_SOCKET_PATH_TOO_LONG",
+        ));
+    }
+    for (destination, source) in address.sun_path.iter_mut().zip(path) {
+        *destination = *source as libc::c_char;
+    }
+    loop {
+        let remaining = deadline.saturating_duration_since(std::time::Instant::now());
+        if remaining.is_zero() {
+            return Err(io::Error::new(
+                io::ErrorKind::TimedOut,
+                "IPC_CONTROL_CONNECT_TIMEOUT",
+            ));
+        }
+        let fd = unsafe {
+            libc::socket(
+                libc::AF_UNIX,
+                libc::SOCK_STREAM | libc::SOCK_CLOEXEC | libc::SOCK_NONBLOCK,
+                0,
+            )
+        };
+        if fd < 0 {
+            return Err(io::Error::last_os_error());
+        }
+        // OwnedFd closes on every failed attempt. No blocking connect can
+        // hold a worker behind a full helper accept queue.
+        let fd = unsafe { OwnedFd::from_raw_fd(fd) };
+        use std::os::fd::AsRawFd;
+        let result = unsafe {
+            libc::connect(
+                fd.as_raw_fd(),
+                (&address as *const libc::sockaddr_un).cast(),
+                std::mem::size_of_val(&address) as libc::socklen_t,
+            )
+        };
+        if result == 0 {
+            let stream = UnixStream::from(fd);
+            stream.set_nonblocking(false)?;
+            return Ok(stream);
+        }
+        let error = io::Error::last_os_error();
+        if !matches!(
+            error.raw_os_error(),
+            Some(libc::EAGAIN | libc::EINPROGRESS | libc::EINTR)
+        ) {
+            return Err(io::Error::new(
+                io::ErrorKind::NotConnected,
+                format!("IPC_EXTENSION_UNAVAILABLE: {error}"),
+            ));
+        }
+        drop(fd);
+        thread::sleep(remaining.min(Duration::from_millis(1)));
     }
 }
 
@@ -381,6 +593,7 @@ impl WorkerChunkServer {
         let server_stop = stop.clone();
         let thread = thread::Builder::new()
             .name("granular-worker-chunk-ipc".into())
+            .stack_size(512 * 1024)
             .spawn(move || {
                 while !server_stop.load(Ordering::Acquire) {
                     match listener.accept() {
@@ -436,13 +649,12 @@ impl WorkerChunkServer {
                                             deadline,
                                             "IPC_UPLOAD_ACK_TIMEOUT",
                                         )?;
-                                        serde_json::to_vec(&WorkerChunkReply {
+                                        encode_frame(&WorkerChunkReply {
                                             ok: true,
                                             reference: Some(reference),
                                             error_code: None,
                                             message: None,
                                         })
-                                        .map_err(io::Error::other)
                                     }
                                     "begin" | "seal" | "status" => {
                                         let request: TraceControlRequest =
@@ -478,7 +690,7 @@ impl WorkerChunkServer {
                                             "IPC_TRACE_CONTROL_ACK_TIMEOUT",
                                         )?;
                                         validate_trace_reply(&reply)?;
-                                        serde_json::to_vec(&reply).map_err(io::Error::other)
+                                        encode_frame(&reply)
                                     }
                                     _ => Err(io::Error::new(
                                         io::ErrorKind::InvalidData,
@@ -506,7 +718,7 @@ impl WorkerChunkServer {
                                             error.to_string().chars().take(512).collect(),
                                         ),
                                     };
-                                    serde_json::to_vec(&message).unwrap_or_default()
+                                    encode_frame(&message).unwrap_or_default()
                                 }
                             };
                             let _ = write_frame(&mut stream, &bytes);
@@ -600,8 +812,7 @@ pub fn validate_artifact_metadata(
     {
         return Err(invalid("IPC_INVALID_ATTEMPT_ID"));
     }
-    if request.bytes == 0
-        || request.bytes > ARTIFACT_CAP
+    if request.bytes > ARTIFACT_CAP
         || request.sha256.len() != 64
         || !request.sha256.bytes().all(|b| b.is_ascii_hexdigit())
     {
@@ -693,6 +904,30 @@ pub fn validate_trace_request(request: &TraceControlRequest, campaign: &str) -> 
             if value.policy != TracePolicy::WORKER_V1 {
                 return Err(invalid("IPC_TRACE_POLICY_INVALID"));
             }
+            if value.aws_request_id.is_empty()
+                || value.aws_request_id.len() > 128
+                || !value
+                    .aws_request_id
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
+            {
+                return Err(invalid("IPC_TRACE_REQUEST_ID_INVALID"));
+            }
+            if value.artifact_prefix.len() > 1024
+                || !value
+                    .artifact_prefix
+                    .starts_with(&format!("campaigns/{campaign}/"))
+                || value
+                    .artifact_prefix
+                    .split('/')
+                    .any(|part| part.is_empty() || part == "." || part == "..")
+                || !value
+                    .artifact_prefix
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"_-/=.".contains(&b))
+            {
+                return Err(invalid("IPC_TRACE_ARTIFACT_PREFIX_INVALID"));
+            }
             (
                 &value.attempt_id,
                 value.worker_pid,
@@ -700,7 +935,8 @@ pub fn validate_trace_request(request: &TraceControlRequest, campaign: &str) -> 
             )
         }
         TraceControlRequest::Seal(value) => {
-            if value.bytes == 0
+            if value.finalization_path.as_os_str().len() > 64
+                || value.bytes == 0
                 || u64::from(value.bytes) > TRACE_FINALIZATION_CAP
                 || value.sha256.len() != 64
                 || !value.sha256.bytes().all(|b| b.is_ascii_hexdigit())
@@ -751,6 +987,64 @@ pub fn validate_trace_request(request: &TraceControlRequest, campaign: &str) -> 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn deadline_reader_retains_reply_after_peer_disconnect() {
+        let (mut reader, mut writer) = UnixStream::pair().unwrap();
+        write_frame(&mut writer, b"complete-reply").unwrap();
+        drop(writer);
+        let frame = read_frame_until_deadline(
+            &mut reader,
+            &AtomicBool::new(false),
+            std::time::Instant::now() + Duration::from_millis(100),
+        )
+        .unwrap();
+        assert_eq!(frame, b"complete-reply");
+    }
+
+    #[test]
+    fn frame_serialization_is_bounded_before_socket_connection() {
+        let request = TraceControlRequest::Status(TraceStatus {
+            attempt_id: "x".repeat(FRAME_CAP * 2),
+            worker_pid: 1,
+            worker_start_ticks: 1,
+        });
+        assert!(encode_frame(&request)
+            .unwrap_err()
+            .to_string()
+            .contains("IPC_FRAME_TOO_LARGE"));
+        assert_eq!(
+            trace_control_with_timeout(&request, Duration::from_millis(10))
+                .unwrap_err()
+                .to_string(),
+            "IPC_TRACE_IDENTITY_INVALID"
+        );
+        let frame = encode_frame(&TraceControlRequest::Status(TraceStatus {
+            attempt_id: "attempt-1".into(),
+            worker_pid: 1,
+            worker_start_ticks: 1,
+        }))
+        .unwrap();
+        assert!(frame.len() <= FRAME_CAP);
+        assert_eq!(frame.capacity(), FRAME_CAP);
+    }
+
+    #[test]
+    fn trace_control_rejects_invalid_budget_before_connecting() {
+        let request = TraceControlRequest::Status(TraceStatus {
+            attempt_id: "attempt-1".into(),
+            worker_pid: 1,
+            worker_start_ticks: 1,
+        });
+        for budget in [Duration::ZERO, Duration::from_secs(RPC_TIMEOUT_SECS + 1)] {
+            assert_eq!(
+                trace_control_with_timeout(&request, budget)
+                    .unwrap_err()
+                    .to_string(),
+                "IPC_CONTROL_TIMEOUT_INVALID"
+            );
+        }
+    }
 
     #[test]
     fn incomplete_frame_has_a_total_deadline() {
@@ -904,6 +1198,23 @@ mod tests {
     }
 
     #[test]
+    fn empty_artifact_keeps_real_content_identity() {
+        let mut value = WorkerArtifactUpload {
+            attempt_id: "attempt-1".into(),
+            path: "/tmp/harsh-granular-v3-attempt-1/trace/uploads.jsonl".into(),
+            key: "campaigns/campaign-1/trace/uploads.jsonl".into(),
+            bytes: 0,
+            sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855".into(),
+        };
+        assert!(validate_artifact_metadata(&value, "campaign-1").is_ok());
+        value.sha256 = "invalid".into();
+        assert!(validate_artifact_metadata(&value, "campaign-1").is_err());
+        let mut chunk = request();
+        chunk.chunk.bytes = 0;
+        assert!(validate_metadata(&chunk, "campaign-1").is_err());
+    }
+
+    #[test]
     fn artifact_round_trip_waits_for_remote_persist_ack() {
         let _guard = socket_test_guard();
         let stop = Arc::new(AtomicBool::new(false));
@@ -963,6 +1274,9 @@ mod tests {
         });
         let reply = trace_control(&TraceControlRequest::Begin(TraceBegin {
             attempt_id: "attempt-1".into(),
+            aws_request_id: "request-1".into(),
+            artifact_prefix: "campaigns/campaign-1/attempt-1".into(),
+            enabled: true,
             worker_pid: 42,
             worker_start_ticks: 1234,
             policy: TracePolicy::WORKER_V1,
@@ -978,6 +1292,9 @@ mod tests {
     fn trace_control_rejects_untrusted_policy_identity_and_bad_pid() {
         let mut begin = TraceBegin {
             attempt_id: "attempt-1".into(),
+            aws_request_id: "request-1".into(),
+            artifact_prefix: "campaigns/campaign-1/attempt-1".into(),
+            enabled: true,
             worker_pid: 42,
             worker_start_ticks: 1234,
             policy: TracePolicy::WORKER_V1,
@@ -986,6 +1303,33 @@ mod tests {
             validate_trace_request(&TraceControlRequest::Begin(begin.clone()), "campaign-1")
                 .is_ok()
         );
+        begin.enabled = false;
+        assert!(
+            validate_trace_request(&TraceControlRequest::Begin(begin.clone()), "campaign-1")
+                .is_ok()
+        );
+        let mut invalid = begin.clone();
+        invalid.aws_request_id.clear();
+        assert_eq!(
+            validate_trace_request(&TraceControlRequest::Begin(invalid), "campaign-1")
+                .unwrap_err()
+                .to_string(),
+            "IPC_TRACE_REQUEST_ID_INVALID"
+        );
+        for prefix in [
+            "campaigns/other/attempt-1",
+            "campaigns/campaign-1/../attempt-1",
+            "campaigns/campaign-1//attempt-1",
+        ] {
+            let mut invalid = begin.clone();
+            invalid.artifact_prefix = prefix.into();
+            assert_eq!(
+                validate_trace_request(&TraceControlRequest::Begin(invalid), "campaign-1")
+                    .unwrap_err()
+                    .to_string(),
+                "IPC_TRACE_ARTIFACT_PREFIX_INVALID"
+            );
+        }
         begin.policy.ring_slots += 1;
         assert_eq!(
             validate_trace_request(&TraceControlRequest::Begin(begin), "campaign-1")

@@ -16,10 +16,10 @@ static INSTALLED:OnceLock<std::result::Result<(),String>>=OnceLock::new();
 pub fn install()->std::result::Result<(),String>{INSTALLED.get_or_init(||datafusion_common_runtime::set_join_set_tracer(&TRACER).map_err(|e|e.to_string())).clone()}
 impl JoinSetTracer for ContextTracer {
     fn trace_future(&self,future:BoxFuture<'static,Box<dyn Any+Send>>)->BoxFuture<'static,Box<dyn Any+Send>> {
-        match granular_trace::current(){Some(context)=>Box::pin(context.child_task().instrument("datafusion.spawned_task",future)),None=>future}
+        match granular_trace::current(){Some(context)=>granular_trace::telemetry_allocations(||Box::pin(context.child_task().instrument("datafusion.spawned_task",future))),None=>future}
     }
     fn trace_block(&self,block:Box<dyn FnOnce()->Box<dyn Any+Send>+Send>)->Box<dyn FnOnce()->Box<dyn Any+Send>+Send>{
-        match granular_trace::current(){Some(context)=>{let context=context.child_task();Box::new(move||{let _entered=context.enter();let _scope=context.span("datafusion.blocking_task");block()})},None=>block}
+        match granular_trace::current(){Some(context)=>{let context=context.child_task();granular_trace::telemetry_allocations(||Box::new(move||{let _entered=context.enter();let _scope=context.span("datafusion.blocking_task");block()}))},None=>block}
     }
 }
 
@@ -35,18 +35,32 @@ pub fn register_plan(context:&TraceContext,plan:&dyn ExecutionPlan){
     visit(context,plan,&mut std::collections::BTreeMap::new(),None,0);
 }
 
+#[derive(serde::Serialize)]
+struct ExecutionNodeMetadata<'a> {
+    operator: &'a str,
+    node_id: u64,
+    partition: usize,
+}
+
 pub(crate) fn execute<P:ExecutionPlan+?Sized>(plan:&P,partition:usize,task_context:Arc<TaskContext>)->Result<SendableRecordBatchStream>{
     let Some(context)=granular_trace::current() else{return plan.execute(partition,task_context);};
     let address=plan as *const P as *const () as usize;
     let node=context.node_for(address);
     let context=context.with_ids(Ids{node:Some(node),partition:Some(partition as u64),..Ids::default()});
-    context.metadata(format!("execution/node/{node}/partition/{partition}"),serde_json::json!({"operator":plan.name(),"node_id":node,"partition":partition}));
+    context.metadata_ref(
+        format_args!("execution/node/{node}/partition/{partition}"),
+        &ExecutionNodeMetadata {
+            operator: plan.name(),
+            node_id: node,
+            partition,
+        },
+    );
     let stream_id=context.allocate_identity();
     let mut span=context.span("operator.execute");
     granular_trace::counter("operator.stream_identity",stream_id,context.ids().task.unwrap_or(u64::MAX));
     let result=plan.execute(partition,task_context);
     if result.is_err(){span.error();}drop(span);
-    result.map(|inner|Box::pin(TracedStream{schema:inner.schema(),inner,context,ended:false,batch:0,stream_id}) as SendableRecordBatchStream)
+    result.map(|inner|granular_trace::telemetry_allocations(||Box::pin(TracedStream{schema:inner.schema(),inner,context,ended:false,batch:0,stream_id}) as SendableRecordBatchStream))
 }
 
 struct TracedStream{schema:SchemaRef,inner:SendableRecordBatchStream,context:TraceContext,ended:bool,batch:u64,stream_id:u64}

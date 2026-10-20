@@ -13,7 +13,7 @@
 #ifndef EXPORTER_PATH
 #define EXPORTER_PATH "/opt/granular-telemetry/telemetry-extension"
 #endif
-#define LIMIT_BYTES (31ULL * 1024ULL * 1024ULL)
+#define LIMIT_BYTES (40ULL * 1024ULL * 1024ULL)
 #define STATUS_CAP (16U * 1024U)
 
 static int parse_vm_size_bytes(const char *text, size_t length, uint64_t *value) {

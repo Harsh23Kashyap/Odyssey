@@ -9,6 +9,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value"] }
 sha2 = "0.10"
 libc = "0.2"
+telemetry-shared-ring = { path = "../telemetry-shared-ring" }
+telemetry-fixed-heap = { path = "../telemetry-fixed-heap" }
 pin-project-lite = "0.2"
 futures-core = "0.3"
 

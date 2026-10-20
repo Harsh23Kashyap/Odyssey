@@ -22,6 +22,7 @@ pub mod memory;
 pub mod resources;
 #[cfg(feature = "lambda")]
 pub mod s3;
+pub mod telemetry_allocations;
 pub const SCHEMA_VERSION: u32 = 3;
 /// Bound the complete inline result representation before parsing it into a row tree.
 /// The observation encoder has a 16 MiB limit, so reserve at most half of that for
@@ -509,6 +510,7 @@ fn metric_value(value: &MetricValue) -> Value {
     json!({"native_name":value.name(),"name":value.name(),"variant":variant,"unit":unit,"value":v,"native_value":native_value,"availability":availability,"display":value.to_string(),"semantics":if unit=="ns"{"overlapping_elapsed_work"}else{"native"}})
 }
 pub fn snapshot_plan(plan: &Arc<dyn ExecutionPlan>) -> Vec<Value> {
+    let _telemetry_allocations = telemetry_allocations::AllocationScope::enter();
     fn walk(
         plan: &Arc<dyn ExecutionPlan>,
         parent: Option<usize>,
@@ -825,8 +827,12 @@ pub async fn prepare(
     resources::boundary("registration_end");
     let t = Instant::now();
     let df = traced("planning.sql_to_logical", ctx.sql(sql)).await?;
-    let logical = df.logical_plan().display_indent_schema().to_string();
+    let logical =
+        telemetry_allocations::with_scope(|| df.logical_plan().display_indent_schema().to_string());
     let plan = traced("planning.logical_to_physical", df.create_physical_plan()).await?;
+    // No further awaits: only the diagnostic representation and feature
+    // snapshot are scoped, not the query plan's construction or execution.
+    let _telemetry_allocations = telemetry_allocations::AllocationScope::enter();
     stages.insert("planning_ns".into(), elapsed(t));
     resources::boundary("planning_end");
     let t = Instant::now();
@@ -894,9 +900,14 @@ pub async fn execute(
         snapshot,
         mut stages,
     } = prepared;
-    datafusion::physical_plan::granular_instrumentation::register_plan(trace, plan.as_ref());
+    telemetry_allocations::with_scope(|| {
+        datafusion::physical_plan::granular_instrumentation::register_plan(trace, plan.as_ref());
+    });
     let t = Instant::now();
     let result = collect(plan.clone(), ctx.task_ctx()).await;
+    // Result copying, checking, native metric export and observation assembly
+    // are telemetry. Arrow execution buffers retain their original allocator.
+    let _telemetry_allocations = telemetry_allocations::AllocationScope::enter();
     stages.insert("query_collect_ns".into(), elapsed(t));
     resources::boundary("query_collection_end");
     let mut query_success = false;

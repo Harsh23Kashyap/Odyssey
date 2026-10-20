@@ -1949,6 +1949,7 @@ dependencies = [
  "log",
  "parking_lot",
  "pin-project-lite",
+ "serde",
  "serde_json",
  "tokio",
 ]
@@ -2103,6 +2104,8 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "telemetry-fixed-heap",
+ "telemetry-shared-ring",
  "tokio",
  "ureq",
  "uuid",
@@ -2383,6 +2386,8 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "telemetry-fixed-heap",
+ "telemetry-shared-ring",
 ]
 
 [[package]]
@@ -4146,6 +4151,20 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "telemetry-fixed-heap"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "telemetry-shared-ring"
+version = "0.1.0"
+dependencies = [
+ "libc",
 ]
 
 [[package]]

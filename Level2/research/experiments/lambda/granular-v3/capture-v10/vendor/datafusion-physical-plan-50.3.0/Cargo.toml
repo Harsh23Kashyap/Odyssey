@@ -215,5 +215,9 @@ check-cfg = [
 [dependencies.granular-trace]
 path = "../../crates/granular-trace"
 
+[dependencies.serde]
+version = "1"
+features = ["derive"]
+
 [dependencies.serde_json]
 version = "1"

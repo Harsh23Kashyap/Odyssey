@@ -1,28 +1,37 @@
-use crate::{InputFile, elapsed};
+use crate::{elapsed, InputFile};
 use anyhow::{Context, Result};
 use aws_sdk_s3::{
-    Client,
     config::{
-        ConfigBag, Intercept, RuntimeComponents,
         interceptors::{
             BeforeDeserializationInterceptorContextRef, BeforeTransmitInterceptorContextRef,
             FinalizerInterceptorContextRef,
         },
+        ConfigBag, Intercept, RuntimeComponents,
     },
+    Client,
 };
 use granular_trace::{Ids, Outcome, TraceContext};
+use telemetry_fixed_heap::AllocationScope;
 use serde::Serialize;
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use std::{
     path::Path,
     sync::{
-        Arc, Mutex,
         atomic::{AtomicUsize, Ordering},
+        Arc, Mutex,
     },
     time::Instant,
 };
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 type BoxError = Box<dyn std::error::Error + Send + Sync>;
+
+/// Charge synchronous telemetry construction to the recorder heap without
+/// carrying a non-Send allocation scope across an async suspension point.
+#[inline]
+fn telemetry_scope<T>(f: impl FnOnce() -> T) -> T {
+    let _scope = AllocationScope::enter();
+    f()
+}
 /// Allowlisted request identity only. Query strings, credentials, signatures,
 /// tokens and the original Authorization header are never copied into output.
 /// This function is also used by the nonrecursive collector request observer.
@@ -343,14 +352,14 @@ impl Intercept for AttemptTrace {
 
 /// Preserve every returned checksum variant from the pinned aws-sdk-s3 1.146.1.
 fn input_response_metadata(o: &aws_sdk_s3::operation::get_object::GetObjectOutput) -> Value {
-    json!({"etag":o.e_tag(),"version_id":o.version_id(),"content_length":o.content_length(),
+    telemetry_scope(|| json!({"etag":o.e_tag(),"version_id":o.version_id(),"content_length":o.content_length(),
         "checksum_crc32":o.checksum_crc32(),"checksum_crc32_c":o.checksum_crc32_c(),
         "checksum_crc64_nvme":o.checksum_crc64_nvme(),"checksum_sha1":o.checksum_sha1(),
         "checksum_sha256":o.checksum_sha256(),"checksum_sha512":o.checksum_sha512(),
         "checksum_md5":o.checksum_md5(),"checksum_xxhash64":o.checksum_xxhash64(),
         "checksum_xxhash3":o.checksum_xxhash3(),"checksum_xxhash128":o.checksum_xxhash128(),
         "checksum_type":o.checksum_type().map(|v|v.as_str()),
-        "checksum_semantics":"Exact returned SDK metadata; null means not returned. Independent whole-file SHA256 remains a separate verification."})
+        "checksum_semantics":"Exact returned SDK metadata; null means not returned. Independent whole-file SHA256 remains a separate verification."}))
 }
 fn input_io_failure(
     record: &mut Value,
@@ -361,9 +370,9 @@ fn input_io_failure(
     duration: u64,
     attempted: Option<u64>,
 ) {
-    record["failure"] = json!({"phase":phase,"kind":kind,"raw_os_error":os,"message":message,
+    telemetry_scope(|| record["failure"] = json!({"phase":phase,"kind":kind,"raw_os_error":os,"message":message,
         "duration_ns":duration,"attempted_bytes":attempted,"failed_call_partial_bytes":null,
-        "partial_byte_semantics":"The read/write_all error API does not expose bytes transferred within the failed call. Successful prefix counts remain exact."});
+        "partial_byte_semantics":"The read/write_all error API does not expose bytes transferred within the failed call. Successful prefix counts remain exact."}));
 }
 async fn copy_input_body<R, W>(
     reader: &mut R,
@@ -379,16 +388,20 @@ where
     let mut buffer = vec![0u8; 64 * 1024];
     let (mut read_bytes, mut written, mut chunks, mut read_ns, mut write_ns, mut reads, mut writes) =
         (0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
-    record["body_read_ns"] = Value::Null;
-    record["local_write_ns"] = Value::Null;
+    telemetry_scope(|| {
+        record["body_read_ns"] = Value::Null;
+        record["local_write_ns"] = Value::Null;
+    });
     loop {
         let start = Instant::now();
         let result = tokio::time::timeout(read_timeout, reader.read(&mut buffer)).await;
         let duration = elapsed(start);
         reads += 1;
         read_ns += duration;
-        record["body_read_calls"] = json!(reads);
-        record["body_read_ns"] = json!(read_ns);
+        telemetry_scope(|| {
+            record["body_read_calls"] = json!(reads);
+            record["body_read_ns"] = json!(read_ns);
+        });
         let n = match result {
             Ok(Ok(n)) => {
                 ctx.event("s3.body.read", Outcome::Returned, n as u64, duration);
@@ -399,9 +412,9 @@ where
                 input_io_failure(
                     record,
                     "body_read",
-                    &format!("{:?}", error.kind()),
+                    &telemetry_scope(|| format!("{:?}", error.kind())),
                     error.raw_os_error(),
-                    error.to_string(),
+                    telemetry_scope(|| error.to_string()),
                     duration,
                     None,
                 );
@@ -414,7 +427,7 @@ where
                     "body_read",
                     "TIMEOUT",
                     None,
-                    error.to_string(),
+                    telemetry_scope(|| error.to_string()),
                     duration,
                     None,
                 );
@@ -425,20 +438,24 @@ where
             break;
         }
         read_bytes += n as u64;
-        record["bytes"] = json!(read_bytes);
+        telemetry_scope(|| record["bytes"] = json!(read_bytes));
         let start = Instant::now();
         let result = file.write_all(&buffer[..n]).await;
         let duration = elapsed(start);
         writes += 1;
         write_ns += duration;
-        record["local_write_calls"] = json!(writes);
-        record["local_write_ns"] = json!(write_ns);
+        telemetry_scope(|| {
+            record["local_write_calls"] = json!(writes);
+            record["local_write_ns"] = json!(write_ns);
+        });
         match result {
             Ok(()) => {
                 written += n as u64;
                 chunks += 1;
-                record["written_bytes"] = json!(written);
-                record["chunks"] = json!(chunks);
+                telemetry_scope(|| {
+                    record["written_bytes"] = json!(written);
+                    record["chunks"] = json!(chunks);
+                });
                 ctx.event("s3.local.write", Outcome::Ok, n as u64, duration)
             }
             Err(error) => {
@@ -446,9 +463,9 @@ where
                 input_io_failure(
                     record,
                     "local_write",
-                    &format!("{:?}", error.kind()),
+                    &telemetry_scope(|| format!("{:?}", error.kind())),
                     error.raw_os_error(),
-                    error.to_string(),
+                    telemetry_scope(|| error.to_string()),
                     duration,
                     Some(n as u64),
                 );
@@ -459,7 +476,7 @@ where
     let start = Instant::now();
     let result = crate::traced("s3.local.flush", file.flush()).await;
     let duration = elapsed(start);
-    record["local_flush_ns"] = json!(duration);
+    telemetry_scope(|| record["local_flush_ns"] = json!(duration));
     ctx.event(
         "s3.local.flush.result",
         if result.is_ok() {
@@ -474,9 +491,9 @@ where
         input_io_failure(
             record,
             "local_flush",
-            &format!("{:?}", error.kind()),
+            &telemetry_scope(|| format!("{:?}", error.kind())),
             error.raw_os_error(),
-            error.to_string(),
+            telemetry_scope(|| error.to_string()),
             duration,
             None,
         );
@@ -514,33 +531,33 @@ pub async fn download(
         tasks.spawn(ctx.instrument("s3.object",async move{
             let ctx=taskctx;let start=Instant::now();let wait=Instant::now();let _permit=sem.acquire_owned().await?;let queue_ns=elapsed(wait);
             let n=active.fetch_add(1,Ordering::SeqCst)+1;peak.fetch_max(n,Ordering::SeqCst);ctx.event("s3.semaphore.acquired",Outcome::Ok,queue_ns,0);
-            let mut record=json!({"object_id":id,"bucket":bucket,"key":input.key,"expected_version_id":input.version_id,"expected_size_bytes":input.size_bytes,"expected_sha256":input.sha256,"queue_wait_ns":queue_ns,"role":"input","bytes":0,"written_bytes":0,"chunks":0,"body_read_ns":null,"local_create_ns":null,"local_write_ns":null,"local_flush_ns":null,"failure":null});
+            let mut record=telemetry_scope(|| json!({"object_id":id,"bucket":bucket,"key":input.key,"expected_version_id":input.version_id,"expected_size_bytes":input.size_bytes,"expected_sha256":input.sha256,"queue_wait_ns":queue_ns,"role":"input","bytes":0,"written_bytes":0,"chunks":0,"body_read_ns":null,"local_create_ns":null,"local_write_ns":null,"local_flush_ns":null,"failure":null}));
             let outcome:Result<()>=async{
-                let t=Instant::now();let output=client.get_object().bucket(&bucket).key(&input.key).set_version_id(input.version_id.clone()).customize().interceptor(AttemptTrace{ctx:ctx.clone(),state:Arc::new(Mutex::new((0,None)))}).send().await;let duration=elapsed(t);record["headers_ns"]=json!(duration);
-                let output=match output{Ok(v)=>v,Err(error)=>{record["failure"]=json!({"phase":"get_object_headers","kind":"SDK_ERROR","duration_ns":duration,"message":error.to_string(),"failed_call_partial_bytes":null});return Err(error.into())}};
-                for(key,value)in input_response_metadata(&output).as_object().expect("metadata object"){record[key]=value.clone()}
-                let path=root.join(format!("{}.parquet",input.table));let t=Instant::now();let opened=crate::traced("s3.local.create",tokio::fs::File::create(&path)).await;let duration=elapsed(t);record["local_create_ns"]=json!(duration);
+                let t=Instant::now();let output=client.get_object().bucket(&bucket).key(&input.key).set_version_id(input.version_id.clone()).customize().interceptor(AttemptTrace{ctx:ctx.clone(),state:Arc::new(Mutex::new((0,None)))}).send().await;let duration=elapsed(t);telemetry_scope(|| record["headers_ns"]=json!(duration));
+                let output=match output{Ok(v)=>v,Err(error)=>{telemetry_scope(|| record["failure"]=json!({"phase":"get_object_headers","kind":"SDK_ERROR","duration_ns":duration,"message":error.to_string(),"failed_call_partial_bytes":null}));return Err(error.into())}};
+                let metadata=input_response_metadata(&output);
+                telemetry_scope(|| for(key,value)in metadata.as_object().expect("metadata object"){record[key]=value.clone()});
+                let path=root.join(format!("{}.parquet",input.table));let t=Instant::now();let opened=crate::traced("s3.local.create",tokio::fs::File::create(&path)).await;let duration=elapsed(t);telemetry_scope(|| record["local_create_ns"]=json!(duration));
                 ctx.event("s3.local.create.result",if opened.is_ok(){Outcome::Ok}else{Outcome::Error},0,duration);
-                let mut file=match opened{Ok(v)=>v,Err(error)=>{input_io_failure(&mut record,"local_create",&format!("{:?}",error.kind()),error.raw_os_error(),error.to_string(),duration,None);return Err(error).context("local destination create")}};
+                let mut file=match opened{Ok(v)=>v,Err(error)=>{input_io_failure(&mut record,"local_create",&telemetry_scope(|| format!("{:?}",error.kind())),error.raw_os_error(),telemetry_scope(|| error.to_string()),duration,None);return Err(error).context("local destination create")}};
                 let mut reader=output.body.into_async_read();copy_input_body(&mut reader,&mut file,&ctx,&mut record,std::time::Duration::from_secs(30)).await?;
                 drop(file);ctx.event("s3.local.close",Outcome::Ok,record["written_bytes"].as_u64().unwrap_or(0),record["chunks"].as_u64().unwrap_or(0));Ok(())
             }.await;
-            active.fetch_sub(1,Ordering::SeqCst);record["duration_ns"]=json!(elapsed(start));record["success"]=json!(outcome.is_ok());
-            if let Err(error)=outcome{record["error"]=json!(format!("{error:#}"));if let Some(failure)=record.get("failure"){ctx.metadata_ref(format_args!("s3-input-failure-{id}"),failure);}}
+            active.fetch_sub(1,Ordering::SeqCst);telemetry_scope(|| {record["duration_ns"]=json!(elapsed(start));record["success"]=json!(outcome.is_ok());});
+            if let Err(error)=outcome{telemetry_scope(|| record["error"]=json!(format!("{error:#}")));if let Some(failure)=record.get("failure"){ctx.metadata_ref(format_args!("s3-input-failure-{id}"),failure);}}
             Ok::<Value,anyhow::Error>(record)
         }));
     }
-    let mut records = vec![];
+    let mut records = telemetry_scope(Vec::new);
     while let Some(result) = tasks.join_next().await {
-        records.push(match result {
+        let record=telemetry_scope(|| match result {
             Ok(Ok(v)) => v,
             Ok(Err(e)) => json!({"success":false,"error":e.to_string()}),
             Err(e) => json!({"success":false,"error":e.to_string(),"task_failed":true}),
-        })
+        });
+        telemetry_scope(|| records.push(record))
     }
-    Ok(
-        json!({"objects":records,"success":records.iter().all(|r|r["success"]==true),"makespan_ns":elapsed(total),"configured_concurrency":2,"maximum_observed_concurrency":peak.load(Ordering::SeqCst),"total_transferred_bytes":records.iter().filter_map(|r|r["bytes"].as_u64()).sum::<u64>()}),
-    )
+    Ok(telemetry_scope(|| json!({"objects":records,"success":records.iter().all(|r|r["success"]==true),"makespan_ns":elapsed(total),"configured_concurrency":2,"maximum_observed_concurrency":peak.load(Ordering::SeqCst),"total_transferred_bytes":records.iter().filter_map(|r|r["bytes"].as_u64()).sum::<u64>()})))
 }
 /// Collector traffic is intentionally outside workload hooks, avoiding recursive trace export.
 /// Hash one response body with fixed scratch space. A stale or dishonest length
@@ -767,7 +784,7 @@ pub async fn put_workload_output(
     });
     let total = Instant::now();
     let hash_start = Instant::now();
-    let hash = crate::sha256(&bytes);
+    let hash = telemetry_scope(|| crate::sha256(&bytes));
     let len = bytes.len();
     ctx.event(
         "s3.output.source.sha256",
@@ -807,19 +824,21 @@ pub async fn put_workload_output(
         )
         .await;
     let put_ns = elapsed(put_start);
-    let mut record = json!({"object_id":file_id,"bucket":bucket,"key":key,"role":"workload_output","sha256":hash,"bytes":len,"put_ns":put_ns,"put_attempts":put_state.lock().unwrap().0,"retry_semantics":"SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.","verification":"NOT_COMPLETED"});
+    let mut record = telemetry_scope(|| json!({"object_id":file_id,"bucket":bucket,"key":key,"role":"workload_output","sha256":hash,"bytes":len,"put_ns":put_ns,"put_attempts":put_state.lock().unwrap().0,"retry_semantics":"SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.","verification":"NOT_COMPLETED"}));
     let outcome: Result<()> = async {
         let (version, etag) = match put {
             Ok(v) => {
-                record["put_outcome"] = json!("ACKNOWLEDGED");
-                (
+                telemetry_scope(|| record["put_outcome"] = json!("ACKNOWLEDGED"));
+                telemetry_scope(|| (
                     v.version_id().map(str::to_owned),
                     v.e_tag().map(str::to_owned),
-                )
+                ))
             }
             Err(e) => {
-                record["put_outcome"] = json!("ERROR_RECONCILING");
-                record["put_error"] = json!(e.to_string());
+                telemetry_scope(|| {
+                    record["put_outcome"] = json!("ERROR_RECONCILING");
+                    record["put_error"] = json!(e.to_string());
+                });
                 let hctx = ctx.child_task();
                 let state = Arc::new(Mutex::new((0, None)));
                 let start = Instant::now();
@@ -838,8 +857,10 @@ pub async fn put_workload_output(
                             .send(),
                     )
                     .await;
-                record["head_ns"] = json!(elapsed(start));
-                record["head_attempts"] = json!(state.lock().unwrap().0);
+                telemetry_scope(|| {
+                    record["head_ns"] = json!(elapsed(start));
+                    record["head_attempts"] = json!(state.lock().unwrap().0);
+                });
                 let existing =
                     existing.context("output PUT failed and reconciliation HEAD failed")?;
                 anyhow::ensure!(
@@ -848,14 +869,16 @@ pub async fn put_workload_output(
                     "output PUT failed and existing object identity differs"
                 );
                 record["put_outcome"] = json!("RECONCILED_EXISTING_CONTENT_IDENTITY");
-                (
+                telemetry_scope(|| (
                     existing.version_id().map(str::to_owned),
                     existing.e_tag().map(str::to_owned),
-                )
+                ))
             }
         };
-        record["version_id"] = json!(version);
-        record["etag"] = json!(etag);
+        telemetry_scope(|| {
+            record["version_id"] = json!(version);
+            record["etag"] = json!(etag);
+        });
         let vctx = ctx.child_task();
         let state = Arc::new(Mutex::new((0, None)));
         let start = Instant::now();
@@ -875,10 +898,12 @@ pub async fn put_workload_output(
                     .send(),
             )
             .await;
-        record["verification_headers_ns"] = json!(elapsed(start));
-        record["verification_get_attempts"] = json!(state.lock().unwrap().0);
+        telemetry_scope(|| {
+            record["verification_headers_ns"] = json!(elapsed(start));
+            record["verification_get_attempts"] = json!(state.lock().unwrap().0);
+        });
         let response = response.context("output verification GET")?;
-        record["verification_response_version_id"] = json!(response.version_id());
+        telemetry_scope(|| record["verification_response_version_id"] = json!(response.version_id()));
         let mut reader = response.body.into_async_read();
         let mut buffer = vec![0u8; 64 * 1024];
         let mut hasher = Sha256::new();
@@ -919,7 +944,7 @@ pub async fn put_workload_output(
                 break;
             };
             count += n as u64;
-            record["verification_bytes"] = json!(count);
+            telemetry_scope(|| record["verification_bytes"] = json!(count));
             anyhow::ensure!(
                 count <= len as u64,
                 "output verification object exceeds expected size"
@@ -933,22 +958,28 @@ pub async fn put_workload_output(
                 elapsed(hash_start),
             );
         }
-        let actual = format!("{:x}", hasher.finalize());
-        record["verification_sha256"] = json!(actual);
-        record["verification_ns"] = json!(elapsed(start));
+        let actual = telemetry_scope(|| format!("{:x}", hasher.finalize()));
+        telemetry_scope(|| {
+            record["verification_sha256"] = json!(actual);
+            record["verification_ns"] = json!(elapsed(start));
+        });
         anyhow::ensure!(
             count == len as u64 && actual == hash,
             "output full-download size/SHA-256 mismatch"
         );
-        record["verification"] = json!("FULL_DOWNLOAD_SHA256_MATCH");
-        record["outcome"] = json!("VERIFIED");
+        telemetry_scope(|| {
+            record["verification"] = json!("FULL_DOWNLOAD_SHA256_MATCH");
+            record["outcome"] = json!("VERIFIED");
+        });
         Ok(())
     }
     .await;
-    record["upload_and_verification_ns"] = json!(elapsed(total));
+    telemetry_scope(|| record["upload_and_verification_ns"] = json!(elapsed(total)));
     if let Err(e) = &outcome {
-        record["outcome"] = json!("FAILED");
-        record["error"] = json!(format!("{e:#}"));
+        telemetry_scope(|| {
+            record["outcome"] = json!("FAILED");
+            record["error"] = json!(format!("{e:#}"));
+        });
     }
     ctx.event(
         "s3.output.complete",
@@ -1013,7 +1044,7 @@ mod output_upload_tests {
 
     #[tokio::test]
     async fn immutable_reconciliation_rejects_forged_metadata_and_accepts_verified_body() {
-        use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region, retry::RetryConfig};
+        use aws_sdk_s3::config::{retry::RetryConfig, BehaviorVersion, Credentials, Region};
         for file_upload in [false, true] {
             for corrupt in [false, true] {
                 let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -1038,13 +1069,11 @@ mod output_upload_tests {
                         let headers = String::from_utf8_lossy(&request[..end]).to_lowercase();
                         assert!(headers.starts_with(["put ", "head ", "get "][step]));
                         if step == 2 {
-                            assert!(
-                                headers
-                                    .lines()
-                                    .next()
-                                    .unwrap()
-                                    .contains("versionid=immutable-v1")
-                            );
+                            assert!(headers
+                                .lines()
+                                .next()
+                                .unwrap()
+                                .contains("versionid=immutable-v1"));
                             assert!(headers.contains("if-match: \"immutable-etag\""));
                         }
                         let len = headers
@@ -1127,7 +1156,7 @@ mod output_upload_tests {
     }
 
     async fn fixture(corrupt: bool) {
-        use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region, retry::RetryConfig};
+        use aws_sdk_s3::config::{retry::RetryConfig, BehaviorVersion, Credentials, Region};
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let address = listener.local_addr().unwrap();
         let expected = b"saved-output-fixture".to_vec();
@@ -1251,12 +1280,10 @@ mod output_upload_tests {
         let summary = recorder.finish().unwrap();
         assert!(summary.complete, "{summary:?}");
         assert!(summary.boundaries.values().any(|x| x == "s3.output.put"));
-        assert!(
-            summary
-                .boundaries
-                .values()
-                .any(|x| x == "s3.output.verify.body.read")
-        );
+        assert!(summary
+            .boundaries
+            .values()
+            .any(|x| x == "s3.output.verify.body.read"));
         std::fs::remove_dir_all(directory).unwrap();
     }
     #[tokio::test]
@@ -1497,17 +1524,15 @@ mod input_failure_timing_tests {
             pending: false,
             calls: 0,
         };
-        assert!(
-            copy_input_body(
-                &mut reader,
-                &mut out,
-                &ctx,
-                &mut record,
-                std::time::Duration::from_secs(1)
-            )
-            .await
-            .is_err()
-        );
+        assert!(copy_input_body(
+            &mut reader,
+            &mut out,
+            &ctx,
+            &mut record,
+            std::time::Duration::from_secs(1)
+        )
+        .await
+        .is_err());
         assert_eq!(reader.calls, 2);
         assert_eq!(out, b"abc");
         assert_eq!(record["bytes"], 3);
@@ -1522,17 +1547,15 @@ mod input_failure_timing_tests {
             calls: 0,
         };
         let mut timed = json!({"bytes":0,"written_bytes":0});
-        assert!(
-            copy_input_body(
-                &mut stalled,
-                &mut out,
-                &ctx,
-                &mut timed,
-                std::time::Duration::from_millis(1)
-            )
-            .await
-            .is_err()
-        );
+        assert!(copy_input_body(
+            &mut stalled,
+            &mut out,
+            &ctx,
+            &mut timed,
+            std::time::Duration::from_millis(1)
+        )
+        .await
+        .is_err());
         assert_eq!(timed["failure"]["kind"], "TIMEOUT");
         assert!(timed["failure"]["duration_ns"].as_u64().unwrap() > 0);
         assert!(timed["local_write_ns"].is_null());
@@ -1548,17 +1571,15 @@ mod input_failure_timing_tests {
             bytes: vec![],
         };
         let mut record = json!({"bytes":0,"written_bytes":0});
-        assert!(
-            copy_input_body(
-                &mut reader,
-                &mut file,
-                &rec.context(),
-                &mut record,
-                std::time::Duration::from_secs(1)
-            )
-            .await
-            .is_err()
-        );
+        assert!(copy_input_body(
+            &mut reader,
+            &mut file,
+            &rec.context(),
+            &mut record,
+            std::time::Duration::from_secs(1)
+        )
+        .await
+        .is_err());
         assert_eq!(file.calls, 2);
         assert_eq!(file.bytes, b"a");
         assert_eq!(record["bytes"], 3);

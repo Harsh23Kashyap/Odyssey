@@ -3,6 +3,8 @@
 use anyhow::{bail, Context, Result};
 #[path = "../collector_s3.rs"]
 mod collector_s3;
+#[path = "remote_trace_session.rs"]
+mod remote_trace_session;
 #[path = "../worker_chunk_ipc.rs"]
 mod worker_chunk_ipc;
 use granular_trace::{
@@ -276,6 +278,12 @@ struct Status {
     remote_status_errors: u64,
     last_exported_raw_batch: Option<Value>,
     runtime_done_archived_requests: Vec<String>,
+    #[serde(default)]
+    helper_capture_archived_requests: Vec<String>,
+    #[serde(default)]
+    helper_capture_incomplete_requests: Vec<String>,
+    #[serde(default)]
+    helper_capture_complete_requests: Vec<String>,
     invocation_drain_failures: u64,
     pending_files: usize,
     pending_bytes: u64,
@@ -490,7 +498,7 @@ fn bounded_serialize(value: &impl Serialize, cap: usize) -> Result<Vec<u8>> {
 }
 fn initial_status(root: &Path, environment_id: String) -> Result<Status> {
     let mut status = Status {
-        schema_version: 3,
+        schema_version: 4,
         environment_id,
         ..Default::default()
     };
@@ -677,7 +685,7 @@ mod tests {
         std::fs::remove_dir_all(base).unwrap();
     }
     #[test]
-    fn invocation_requires_matching_runtime_done_and_remote_status() {
+    fn invocation_requires_runtime_done_helper_archive_and_remote_status() {
         let (base, _root, shared) = scratch();
         let (tx, rx) = std::sync::mpsc::channel();
         let upload = thread::spawn(move || {
@@ -688,6 +696,9 @@ mod tests {
         assert!(wait_for_invocation_drain("current", now_ms(), &shared, &upload).is_err());
         assert_eq!(shared.status.lock().unwrap().invocation_drain_failures, 1);
         shared.update(|s| s.runtime_done_archived_requests.push("current".into()));
+        // Runtime completion alone cannot prove helper-owned telemetry was archived.
+        assert!(wait_for_invocation_drain("current", now_ms(), &shared, &upload).is_err());
+        shared.update(|s| s.helper_capture_archived_requests.push("current".into()));
         // Archival alone cannot prove the remote status itself was published.
         assert!(wait_for_invocation_drain("current", now_ms(), &shared, &upload).is_err());
         let revision = shared.status.lock().unwrap().revision;
@@ -831,6 +842,7 @@ async fn export_batch(
     campaign: &str,
     path: &Path,
     shared: &Shared,
+    trace_runtime_done: &mpsc::SyncSender<String>,
 ) -> Result<()> {
     let length = std::fs::metadata(path)?.len();
     if length > BATCH_CAP as u64 {
@@ -993,6 +1005,7 @@ async fn export_batch(
         s.upload_elapsed_ns += duration;
         s.last_exported_raw_batch = Some(raw.clone());
         for request in runtime_done {
+            let _ = trace_runtime_done.try_send(request.clone());
             if !s.runtime_done_archived_requests.contains(&request) {
                 if s.runtime_done_archived_requests.len() == 32 {
                     s.runtime_done_archived_requests.remove(0);
@@ -1055,7 +1068,12 @@ fn wait_for_invocation_drain(
             .runtime_done_archived_requests
             .iter()
             .any(|id| id == request);
-        if runtime_done && status.pending_files == 0 && status.orphan_files == 0 {
+        let helper_archived = status
+            .helper_capture_archived_requests
+            .iter()
+            .any(|id| id == request);
+        if runtime_done && helper_archived && status.pending_files == 0 && status.orphan_files == 0
+        {
             let revision = *drain_revision.get_or_insert(status.revision);
             if shared.remote_status_revision.load(Ordering::Acquire) >= revision {
                 return Ok(());
@@ -1261,6 +1279,7 @@ fn uploader(
     bucket: String,
     campaign: String,
     worker_uploads: Receiver<worker_chunk_ipc::ExtensionUploadCommand>,
+    trace_runtime_done: mpsc::SyncSender<String>,
 ) -> Result<()> {
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_all()
@@ -1353,7 +1372,12 @@ fn uploader(
             continue;
         }
         match runtime.block_on(export_batch(
-            &client, &bucket, &campaign, &files[0], &shared,
+            &client,
+            &bucket,
+            &campaign,
+            &files[0],
+            &shared,
+            &trace_runtime_done,
         )) {
             Ok(()) => backoff = 50,
             Err(error) => {
@@ -1403,6 +1427,7 @@ pub fn start_internal(pool: Arc<TelemetryMemoryPool>) -> Result<thread::JoinHand
     let failed_tx = ready_tx.clone();
     let handle = thread::Builder::new()
         .name("granular-internal-extension".into())
+        .stack_size(1024 * 1024)
         .spawn(move || {
             let result = run_extension(true, Some(ready_tx), reservations);
             if let Err(error) = &result {
@@ -1517,39 +1542,71 @@ fn run_extension(
     });
     shared.update(|_| {});
     let (worker_upload_tx, worker_upload_rx) = mpsc::sync_channel(1);
-    let worker_chunk_server = worker_chunk_ipc::WorkerChunkServer::start(
+    let (trace_control_tx, trace_control_rx) = mpsc::sync_channel(4);
+    let worker_chunk_server = worker_chunk_ipc::WorkerChunkServer::start_with_trace_control(
         campaign.clone(),
-        worker_upload_tx,
+        worker_upload_tx.clone(),
+        trace_control_tx,
         shared.stop.clone(),
     )?;
+    let (runtime_done_tx, runtime_done_rx) = mpsc::sync_channel(32);
+    let trace_stop = shared.stop.clone();
+    let trace_uploads = worker_upload_tx.clone();
+    let trace_shared = shared.clone();
+    let trace_sessions = thread::Builder::new()
+        .name("remote-trace-session-owner".into())
+        .stack_size(512 * 1024)
+        .spawn(move || {
+            remote_trace_session::run(
+                trace_control_rx,
+                runtime_done_rx,
+                trace_uploads,
+                trace_stop,
+                trace_shared,
+            )
+        })?;
     let listener = TcpListener::bind("0.0.0.0:4243")?;
     listener.set_nonblocking(true)?;
     let receiver_shared = shared.clone();
     let receiver_root = root.clone();
-    let receiver = thread::spawn(move || {
-        while !receiver_shared.stop.load(Ordering::Acquire) {
-            match listener.accept() {
-                Ok((mut socket, _)) => {
-                    if let Err(error) = intake(&mut socket, &receiver_root, &receiver_shared) {
-                        let _=socket.write_all(b"HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+    let receiver = thread::Builder::new()
+        .name("granular-extension-receiver".into())
+        .stack_size(512 * 1024)
+        .spawn(move || {
+            while !receiver_shared.stop.load(Ordering::Acquire) {
+                match listener.accept() {
+                    Ok((mut socket, _)) => {
+                        if let Err(error) = intake(&mut socket, &receiver_root, &receiver_shared) {
+                            let _=socket.write_all(b"HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+                            receiver_shared.error("receive", error);
+                        }
+                    }
+                    Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                        thread::sleep(Duration::from_millis(5))
+                    }
+                    Err(error) => {
                         receiver_shared.error("receive", error);
+                        thread::sleep(Duration::from_millis(50));
                     }
                 }
-                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
-                    thread::sleep(Duration::from_millis(5))
-                }
-                Err(error) => {
-                    receiver_shared.error("receive", error);
-                    thread::sleep(Duration::from_millis(50));
-                }
             }
-        }
-        receiver_shared.receiver_done.store(true, Ordering::Release);
-        receiver_shared.changed.notify_all();
-    });
+            receiver_shared.receiver_done.store(true, Ordering::Release);
+            receiver_shared.changed.notify_all();
+        })?;
     let upload_shared = shared.clone();
-    let upload =
-        thread::spawn(move || uploader(root, upload_shared, bucket, campaign, worker_upload_rx));
+    let upload = thread::Builder::new()
+        .name("granular-extension-uploader".into())
+        .stack_size(1024 * 1024)
+        .spawn(move || {
+            uploader(
+                root,
+                upload_shared,
+                bucket,
+                campaign,
+                worker_upload_rx,
+                runtime_done_tx,
+            )
+        })?;
     let subscription = serde_json::to_vec(
         &json!({"schemaVersion":"2025-01-29","types":["platform"],"buffering":{"maxItems":1000,"maxBytes":262144,"timeoutMs":1000},"destination":{"protocol":"HTTP","URI":"http://sandbox.localdomain:4243"}}),
     )?;
@@ -1638,6 +1695,7 @@ fn run_extension(
         );
     }
     worker_chunk_server.shutdown()?;
+    let _ = trace_sessions.join();
     Ok(())
 }
 

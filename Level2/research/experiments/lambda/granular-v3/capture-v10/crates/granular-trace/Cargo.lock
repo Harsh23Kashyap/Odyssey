@@ -155,6 +155,8 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "telemetry-fixed-heap",
+ "telemetry-shared-ring",
  "tokio",
 ]
 
@@ -269,6 +271,20 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "telemetry-fixed-heap"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "telemetry-shared-ring"
+version = "0.1.0"
+dependencies = [
+ "libc",
 ]
 
 [[package]]

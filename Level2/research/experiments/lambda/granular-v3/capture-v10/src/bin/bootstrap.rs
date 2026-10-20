@@ -1,24 +1,25 @@
 #[path = "../application_timing.rs"]
 mod application_timing;
-#[path = "../collector_s3.rs"]
-mod collector_s3;
 #[path = "../worker_chunk_ipc.rs"]
 mod worker_chunk_ipc;
+#[path = "worker_remote_trace.rs"]
+mod worker_remote_trace;
 use anyhow::{bail, Context, Result};
+use edinburgh_granular_v3::telemetry_allocations::{
+    AllocationScope, ScopedGlobalAlloc, WORKER_TELEMETRY_HEAP_BYTES,
+};
 use edinburgh_granular_v3::{
     elapsed, execute, prepare, resources, s3, sha256, verify_inputs, InputFile, QuerySpec,
 };
-use granular_trace::{
-    ChunkRecord, ChunkSink, PoolClass, PoolLease, Recorder, TelemetryMemoryPool, TraceConfig,
-    RECORDER_BYTES,
-};
+use granular_trace::{PoolClass, PoolLease, TelemetryMemoryPool};
 use lambda_runtime::{service_fn, LambdaEvent};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
     fs::File,
-    io::{self, Write},
+    io::{self, Read, Write},
+    os::unix::fs::{MetadataExt, OpenOptionsExt},
     path::{Path, PathBuf},
     sync::{
         atomic::{AtomicBool, Ordering},
@@ -30,6 +31,12 @@ const MAX_OBSERVATION_JSON_BYTES: u64 = 16 * 1024 * 1024;
 const MAX_COMPLETION_JSON_BYTES: usize = 256 * 1024;
 const MAX_COMPLETION_MARKER_BYTES: u64 = 1024 * 1024;
 const MAX_REFERENCE_JSON_BYTES: usize = 128 * 1024;
+const MAX_TELEMETRY_STATUS_JSON_BYTES: u64 = 256 * 1024;
+
+// Unit-test binaries use System unless a focused allocator test explicitly
+// initializes a scoped allocator; Lambda production installs the fixed heap.
+#[cfg_attr(not(test), global_allocator)]
+static WORKER_ALLOCATOR: ScopedGlobalAlloc = ScopedGlobalAlloc::new();
 
 struct CappedSha256Writer {
     hasher: Sha256,
@@ -90,8 +97,8 @@ struct WorkerSetupSubsteps<'a> {
     request_validation_ns: u64,
     correlation_encode_write_ns: u64,
     workspace_setup_ns: u64,
-    recorder_start_ns: u64,
-    sampler_start_ns: u64,
+    remote_trace_begin_ns: u64,
+    helper_sampler_start: &'static str,
     runtime_transport_json_parse: &'static str,
     typed_parse_boundary: &'static str,
 }
@@ -258,6 +265,17 @@ fn upload_journal_status(archived: bool, observed_upload_records: Option<usize>)
     }
 }
 
+#[cfg(test)]
+fn trace_index_value(
+    summary: granular_trace::TraceSummary,
+    context: granular_trace::TraceContext,
+) -> serde_json::Result<(Value, bool)> {
+    let complete = summary.complete;
+    let value = serde_json::to_value(summary)?;
+    drop(context);
+    Ok((value, complete))
+}
+
 /// Consume the reference payload carried in the invocation request. The
 /// controller currently supplies `reference_json`; parsing it necessarily
 /// overlaps its source string with the constructed JSON tree briefly, but the
@@ -296,27 +314,8 @@ fn take_request_reference(
     Ok(Some(value))
 }
 
-struct RemoteSink {
-    fail: bool,
-    prefix: String,
-    attempt_id: String,
-}
-impl ChunkSink for RemoteSink {
-    fn persist(&mut self, path: &Path, chunk: &ChunkRecord) -> std::io::Result<String> {
-        if self.fail {
-            return Err(std::io::Error::other("FAULT_INJECTED_SINK_FAILURE"));
-        }
-        let key = format!("{}/{}", self.prefix, chunk.filename);
-        worker_chunk_ipc::upload(&worker_chunk_ipc::WorkerChunkUpload {
-            attempt_id: self.attempt_id.clone(),
-            path: path.to_path_buf(),
-            key,
-            chunk: chunk.clone(),
-        })
-    }
-}
-
 fn upload_telemetry_artifact(path: &Path, key: String, attempt_id: &str) -> Result<Value> {
+    let _telemetry_scope = AllocationScope::enter();
     use std::os::unix::fs::OpenOptionsExt;
     let before = std::fs::symlink_metadata(path)?;
     if !before.file_type().is_file() || before.len() == 0 {
@@ -352,19 +351,8 @@ fn upload_telemetry_artifact(path: &Path, key: String, attempt_id: &str) -> Resu
     Ok(serde_json::from_str(&encoded).context("extension returned invalid artifact reference")?)
 }
 
-// Consume the terminal summary and last handler context before further artifact
-// finalization. Their arena ownership must not survive beside the JSON tree.
-fn trace_index_value(
-    summary: granular_trace::TraceSummary,
-    context: granular_trace::TraceContext,
-) -> serde_json::Result<(Value, bool)> {
-    let complete = summary.complete;
-    let value = serde_json::to_value(summary)?;
-    drop(context);
-    Ok((value, complete))
-}
-
 fn write_telemetry_json(path: &Path, value: &Value) -> Result<(u64, u64)> {
+    let _telemetry_scope = AllocationScope::enter();
     let started = Instant::now();
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
@@ -374,6 +362,31 @@ fn write_telemetry_json(path: &Path, value: &Value) -> Result<(u64, u64)> {
     serde_json::to_writer(&mut writer, value)?;
     let (_digest, bytes) = writer.finish()?;
     Ok((bytes, elapsed(started)))
+}
+
+fn read_json_nofollow_capped(path: &Path, cap: u64) -> Result<Value> {
+    let before = std::fs::symlink_metadata(path)?;
+    if !before.file_type().is_file() || before.len() == 0 || before.len() > cap {
+        bail!("TELEMETRY_STATUS_FILE_INVALID")
+    }
+    let mut file = std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open(path)?;
+    let opened = file.metadata()?;
+    if !opened.file_type().is_file()
+        || opened.dev() != before.dev()
+        || opened.ino() != before.ino()
+        || opened.len() != before.len()
+    {
+        bail!("TELEMETRY_STATUS_FILE_CHANGED_DURING_OPEN")
+    }
+    let mut bytes = Vec::with_capacity(before.len() as usize);
+    file.take(cap + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 != before.len() || bytes.len() as u64 > cap {
+        bail!("TELEMETRY_STATUS_FILE_OVERSIZED_OR_CHANGED")
+    }
+    Ok(serde_json::from_slice(&bytes)?)
 }
 
 struct Worker {
@@ -469,7 +482,9 @@ impl Worker {
         let total = application_clock.start_instant();
         let (request_value, aws) = event.into_parts();
         let parse_start = Instant::now();
-        let mut r: Request = serde_json::from_value(request_value)?;
+        let mut r: Request = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            serde_json::from_value(request_value)
+        })?;
         let typed_request_deserialize_ns = elapsed(parse_start);
         let validation_start = Instant::now();
         let actual_memory: u32 = std::env::var("AWS_LAMBDA_FUNCTION_MEMORY_SIZE")?.parse()?;
@@ -574,15 +589,21 @@ impl Worker {
         )?;
         let request_validation_ns = elapsed(validation_start);
         let correlation_start = Instant::now();
-        let original_identities = r.expected_identities.clone();
-        let original_inputs = serde_json::to_value(&r.inputs)?;
+        let original_identities = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            r.expected_identities.clone()
+        });
+        let original_inputs = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            serde_json::to_value(&r.inputs)
+        })?;
         std::fs::create_dir_all("/tmp/granular-correlations")?;
-        std::fs::write(
-            format!("/tmp/granular-correlations/{}.json", aws.request_id),
-            serde_json::to_vec(
+        edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<()> {
+            let path = format!("/tmp/granular-correlations/{}.json", aws.request_id);
+            let bytes = serde_json::to_vec(
                 &json!({"artifact_prefix":r.artifact_prefix,"attempt_id":r.attempt_id,"request_id":aws.request_id}),
-            )?,
-        )?;
+            )?;
+            std::fs::write(path, bytes)?;
+            Ok(())
+        })?;
         let correlation_encode_write_ns = elapsed(correlation_start);
         if let Some(fault) = r.fault_case.as_deref() {
             if r.block != "faults"
@@ -609,46 +630,31 @@ impl Worker {
             if fault == "reference_hash_mismatch" {
                 r.expected_identities["reference"] = json!("0".repeat(64));
             }
+            if matches!(fault, "trace_cap" | "collector_sink_failure") {
+                bail!("FAULT_CASE_NOT_READY: remote helper control does not yet support {fault}")
+            }
         }
         let workspace_start = Instant::now();
         let cold = self.first.swap(false, Ordering::SeqCst);
         let work = PathBuf::from("/tmp").join(format!("harsh-granular-v3-{}", r.attempt_id));
-        if work.exists() {
-            bail!("attempt workspace already exists: reconciliation required")
-        };
-        tokio::fs::create_dir_all(&work).await?;
-        let trace_dir = work.join("trace");
-        let sink = RemoteSink {
-            fail: r.fault_case.as_deref() == Some("collector_sink_failure"),
-            prefix: format!("{}/trace", r.artifact_prefix),
-            attempt_id: r.attempt_id.clone(),
-        };
-        let workspace_setup_ns = elapsed(workspace_start);
+        let target = resources::discover_target_identity(std::process::id())?;
         let recorder_start = Instant::now();
-        let recorder = Recorder::start_with_sink(
-            TraceConfig {
-                enabled: r.trace_enabled,
-                memory_budget_bytes: RECORDER_BYTES,
-                telemetry_pool: Some(self.telemetry_pool.clone()),
-                invocation_id: r.attempt_id.clone(),
-                total_cap_bytes: if r.fault_case.as_deref() == Some("trace_cap") {
-                    8192
-                } else {
-                    16 << 30
-                },
-                ..Default::default()
-            },
-            &trace_dir,
-            Some(Box::new(sink)),
-        )?;
+        let remote_trace = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            worker_remote_trace::RemoteTrace::begin(
+                &r.attempt_id,
+                &aws.request_id,
+                &r.artifact_prefix,
+                r.trace_enabled,
+                target.pid,
+                target.start_ticks,
+            )
+        })?;
         let recorder_start_ns = elapsed(recorder_start);
-        let context = recorder.context();
-        let sampler_start = Instant::now();
-        let sampler = resources::Sampler::start_with_pool(
-            work.join("resources.jsonl"),
-            self.telemetry_pool.clone(),
-        )?;
-        let sampler_start_ns = elapsed(sampler_start);
+        let workspace_setup_ns = elapsed(workspace_start);
+        // Resource sampling is helper-owned and continues beyond handler return
+        // until the extension confirms the exact runtimeDone worker identity.
+        let sampler_start_ns = 0;
+        let context = remote_trace.context();
         let setup_substeps = WorkerSetupSubsteps {
             clock_domain: WorkerClockDomain(&r.attempt_id),
             semantics: "Sequential setup observations already included in handler other_sequential_ns; never add these again",
@@ -656,8 +662,8 @@ impl Worker {
             request_validation_ns,
             correlation_encode_write_ns,
             workspace_setup_ns,
-            recorder_start_ns,
-            sampler_start_ns,
+            remote_trace_begin_ns: recorder_start_ns,
+            helper_sampler_start: "HELPER_BEGIN_ACK_ONLY; sampler is helper-owned",
             runtime_transport_json_parse: "NOT_INSTRUMENTED_OUTSIDE_HANDLER",
             typed_parse_boundary: "serde_json::from_value after Lambda runtime JSON-value deserialization",
         };
@@ -682,9 +688,9 @@ impl Worker {
   let needed=if r.fault_case.as_deref()==Some("storage_guard"){resources::free_bytes(Path::new("/tmp"))?.saturating_add(1)}else{normal_needed};
   if resources::free_bytes(Path::new("/tmp"))?<needed{bail!("STORAGE_EXHAUSTED: insufficient input/spill/trace headroom")}
   let sql_hash=if let Some(cell)=&r.auxiliary_cell_id{let cell=edinburgh_granular_v3::auxiliary::frozen_cell(cell)?;let sql=if cell["kind"]=="output"{cell["fixture_sql"].as_str()}else{cell["template"]["sql"].as_str()}.context("auxiliary SQL")?;sha256(sql.as_bytes())}else{sha256(edinburgh_granular_v3::sql_for(&r.spec.query)?.as_bytes())};if r.expected_identities["sql"].as_str()!=Some(&sql_hash){bail!("SQL identity mismatch")}
-  resources::boundary("setup_end");failure_stage="s3_transfer";let t=Instant::now();let fetch=s3::download(&self.client,&r.input_bucket,&r.inputs,&work,&context).await?;stages.insert("fetch_ns".into(),json!(elapsed(t)));context.metadata("input_objects",fetch.clone());resources::boundary("fetch_end");if fetch["success"]!=true{bail!("S3 input transfer failed")}
+  resources::boundary("setup_end");failure_stage="s3_transfer";let t=Instant::now();let fetch=s3::download(&self.client,&r.input_bucket,&r.inputs,&work,&context).await?;stages.insert("fetch_ns".into(),json!(elapsed(t)));context.metadata_ref("input_objects",&fetch);resources::boundary("fetch_end");if fetch["success"]!=true{bail!("S3 input transfer failed")}
   if r.fault_case.as_deref()==Some("input_corruption"){use tokio::io::AsyncWriteExt;let mut file=tokio::fs::OpenOptions::new().write(true).open(work.join(format!("{}.parquet",r.inputs[0].table))).await?;file.write_all(b"BAD!").await?;file.flush().await?;}
-  failure_stage="input_verify";let t=Instant::now();let verification_result=if let Some(cell)=&r.auxiliary_cell_id{let tables=edinburgh_granular_v3::auxiliary::required_tables(cell)?;edinburgh_granular_v3::verify_declared_inputs(&work,&r.inputs,&tables).await}else{verify_inputs(&work,&r.inputs,&r.spec.query).await};stages.insert("input_verify_ns".into(),json!(elapsed(t)));let verification=verification_result?;context.metadata("input_verification",verification);resources::boundary("verification_end");
+  failure_stage="input_verify";let t=Instant::now();let verification_result=if let Some(cell)=&r.auxiliary_cell_id{let tables=edinburgh_granular_v3::auxiliary::required_tables(cell)?;edinburgh_granular_v3::verify_declared_inputs(&work,&r.inputs,&tables).await}else{verify_inputs(&work,&r.inputs,&r.spec.query).await};stages.insert("input_verify_ns".into(),json!(elapsed(t)));let verification=verification_result?;edinburgh_granular_v3::telemetry_allocations::with_scope(||context.metadata("input_verification",verification));resources::boundary("verification_end");
   if r.mode=="fetch_only"{return Ok(json!({"query_success":true,"correctness_success":true,"mode":"fetch_only"}))}
   failure_stage="reference_load";let t=Instant::now();let expected_reference_hash=r.expected_identities["reference"].as_str();let from_request=take_request_reference(&mut r.reference_json,&mut r.reference,expected_reference_hash)?;let mut reference=if let Some(reference)=from_request{reference}else{let key=r.reference_key.as_ref().context("reference required")?;let obj=self.client.get_object().bucket(&r.input_bucket).key(key).send().await?;let content_length=obj.content_length().context("reference object content length missing")?;if content_length<0||content_length as usize>MAX_REFERENCE_JSON_BYTES{bail!("REFERENCE_TOO_LARGE: S3 reference exceeds frozen byte cap")};let body=obj.body.collect().await?.into_bytes();if body.len()>MAX_REFERENCE_JSON_BYTES{bail!("REFERENCE_TOO_LARGE: S3 reference body exceeds frozen byte cap")};if expected_reference_hash!=Some(sha256(&body).as_str()){bail!("reference hash mismatch")};serde_json::from_slice(&body)?};stages.insert("reference_load_ns".into(),json!(elapsed(t)));
   if r.fault_case.as_deref()==Some("incorrect_reference"){if let Some(row)=reference["rows"].as_array_mut().and_then(|rows|rows.first_mut()).and_then(Value::as_object_mut){if let Some(key)=row.keys().next().cloned(){row.insert(key,json!("FAULT_INJECTED_WRONG_RESULT"));}}reference["tie_groups"]=json!([]);}
@@ -704,32 +710,36 @@ impl Worker {
   let snapshot_path=work.join("pre-collection.json");let (_snapshot_bytes,serialization_ns)=write_telemetry_json(&snapshot_path,&prepared.snapshot)?;let t=Instant::now();let receipt=upload_telemetry_artifact(&snapshot_path,format!("{}/pre-collection.json",r.artifact_prefix),&r.attempt_id)?;stages.insert("pre_execution_serialize_ns".into(),json!(serialization_ns));stages.insert("pre_execution_persist_ns".into(),json!(elapsed(t)));
   failure_stage="query_collect";let mut result=execute(prepared,Some(&reference),&context).await;result["pre_collection_artifact"]=receipt;Ok(result)
  }).await;
-        let mut observation = match operation {
-            Ok(v) => v,
-            Err(e) => {
-                json!({"query_success":false,"correctness_success":false,"input_verification":e.downcast_ref::<edinburgh_granular_v3::InputVerificationError>().map(|v|v.records.clone()),"failure":{"category":failure_category(failure_stage,&format!("{e:#}")),"stage":failure_stage,"message":format!("{e:#}")}})
-            }
-        };
-        // Preserve every measured inner stopwatch before assembling disjoint
-        // outer stages. Stream/sink intervals overlap and remain diagnostic only.
-        observation["raw_execution_stages_ns"] = observation["stages_ns"].clone();
-        let mut overlapping_details = serde_json::Map::new();
-        for key in ["stream_next_elapsed_ns", "sink_schema_digest_ns"] {
-            if let Some(value) = observation["stages_ns"].get(key) {
-                overlapping_details.insert(key.into(), value.clone());
-            }
-        }
-        observation["overlapping_stage_details_ns"] = Value::Object(overlapping_details);
-        observation["overlapping_stage_details_semantics"] = json!(
-            "Original inclusive auxiliary stopwatches; retained without adding to disjoint handler stages. Absent keys were not produced by this execution mode or failed path."
-        );
-        if let Some(inner) = observation["stages_ns"].as_object() {
-            for (k, v) in inner {
-                if !["stream_next_elapsed_ns", "sink_schema_digest_ns"].contains(&k.as_str()) {
-                    stages.insert(k.clone(), v.clone());
+        let mut observation = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            match operation {
+                Ok(v) => v,
+                Err(e) => {
+                    json!({"query_success":false,"correctness_success":false,"input_verification":e.downcast_ref::<edinburgh_granular_v3::InputVerificationError>().map(|v|v.records.clone()),"failure":{"category":failure_category(failure_stage,&format!("{e:#}")),"stage":failure_stage,"message":format!("{e:#}")}})
                 }
             }
-        }
+        });
+        // Preserve every measured inner stopwatch before assembling disjoint
+        // outer stages. Stream/sink intervals overlap and remain diagnostic only.
+        edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            observation["raw_execution_stages_ns"] = observation["stages_ns"].clone();
+            let mut overlapping_details = serde_json::Map::new();
+            for key in ["stream_next_elapsed_ns", "sink_schema_digest_ns"] {
+                if let Some(value) = observation["stages_ns"].get(key) {
+                    overlapping_details.insert(key.into(), value.clone());
+                }
+            }
+            observation["overlapping_stage_details_ns"] = Value::Object(overlapping_details);
+            observation["overlapping_stage_details_semantics"] = json!(
+                "Original inclusive auxiliary stopwatches; retained without adding to disjoint handler stages. Absent keys were not produced by this execution mode or failed path."
+            );
+            if let Some(inner) = observation["stages_ns"].as_object() {
+                for (k, v) in inner {
+                    if !["stream_next_elapsed_ns", "sink_schema_digest_ns"].contains(&k.as_str()) {
+                        stages.insert(k.clone(), v.clone());
+                    }
+                }
+            }
+        });
         let compatibility = elapsed(total);
         let t = Instant::now();
         let mut cleanup_errors = vec![];
@@ -740,7 +750,9 @@ impl Worker {
                     .instrument("cleanup.input_delete", tokio::fs::remove_file(path))
                     .await
                 {
-                    cleanup_errors.push(e.to_string())
+                    edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+                        cleanup_errors.push(e.to_string())
+                    })
                 }
             }
         }
@@ -752,9 +764,14 @@ impl Worker {
                 )
                 .await
             {
-                cleanup_errors.push(e.to_string())
+                edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+                    cleanup_errors.push(e.to_string())
+                })
             }
         }
+        // The terminal artifact assembly below is synchronous; keep this scope
+        // away from query awaits and their DataFusion task allocations.
+        let _terminal_telemetry_scope = AllocationScope::enter();
         stages.insert("cleanup_ns".into(), json!(elapsed(t)));
         let handler = application_clock.prefix_checkpoint()?;
         let accounted = stages.values().filter_map(Value::as_u64).sum::<u64>();
@@ -762,12 +779,23 @@ impl Worker {
             bail!("outer stage accounting overlaps")
         };
         stages.insert("other_sequential_ns".into(), json!(handler - accounted));
-        let sampler_stop_start = Instant::now();
-        let sampling = sampler.finish()?;
-        let sampler_stop_ns = elapsed(sampler_stop_start);
-        let t = Instant::now();
-        let summary = recorder.finish()?;
-        let trace_seal = elapsed(t);
+        let trace_finalize_start = Instant::now();
+        drop(context);
+        let remote_trace_result =
+            edinburgh_granular_v3::telemetry_allocations::with_scope(|| remote_trace.finish());
+        let trace_seal = remote_trace_result.seal_ns;
+        let trace_finalize_wait_ns = elapsed(trace_finalize_start);
+        let trace_complete = remote_trace_result.trace_complete;
+        let trace_archive_complete = remote_trace_result.archive_complete;
+        let trace_status = remote_trace_result.status.clone();
+        let trace_durable_chunks = remote_trace_result.durable_chunks;
+        let trace_durable_bytes = remote_trace_result.durable_bytes;
+        let trace_failure = remote_trace_result.failure.clone();
+        let trace_index = remote_trace_result.index;
+        let helper_trace_manifest = remote_trace_result.helper_manifest;
+        let helper_trace_artifact_refs = remote_trace_result.artifact_refs;
+        let collector_s3_status = remote_trace_result.collector_s3_status;
+        let trace_upload_status = remote_trace_result.upload_status;
         observation["spill_allowance_bytes"] = json!(r.spill_allowance_bytes);
         observation["fault_case"] = json!(r.fault_case);
         observation["original_identities"] = original_identities;
@@ -787,21 +815,39 @@ impl Worker {
         observation["application_completion_status"] = json!("AWAITING_OUTER_FUTURE_RETURN");
         observation["legacy_v2_checkpoint_ns"] = json!(compatibility);
         observation["trace_seal_ns"] = json!(trace_seal);
-        let (trace_index, trace_complete) = trace_index_value(summary, context)?;
         observation["trace_complete"] = json!(trace_complete);
         observation["trace_index"] = trace_index;
-        observation["resources"] = sampling;
+        observation["helper_trace_manifest_identity"] = helper_trace_manifest;
+        observation["resources"] = json!({
+            "availability":"HELPER_PENDING_RUNTIME_DONE",
+            "complete":false,
+            "sampler_start":"helper Begin acknowledged",
+            "sampler_stop":"after exact AWS runtimeDone worker PID/starttime match",
+            "artifact_key":format!("{}/trace/target-process.jsonl",r.artifact_prefix),
+        });
+        observation["remote_trace_status"] = json!({
+            "state":trace_status,
+            "durable_chunks":trace_durable_chunks,
+            "durable_bytes":trace_durable_bytes,
+            "trace_complete":trace_complete,
+            "archive_complete":trace_archive_complete,
+            "failure":trace_failure,
+            "scope":"Trace-index terminal state, helper manifest, collector journal, and uploaded artifact references are reported independently; sampler remains pending until runtimeDone.",
+        });
         observation["worker_setup_substeps"] = serde_json::to_value(&setup_substeps)?;
-        observation["sampler_stop_ns"] = json!(sampler_stop_ns);
+        observation["sampler_stop_ns"] = Value::Null;
+        observation["helper_trace_finalize_wait_ns"] = json!(trace_finalize_wait_ns);
         observation["platform_capture"] = platform_capture;
         observation["telemetry_extension_checkpoint"] =
             if observation["platform_capture"]["mode"] == "cloudwatch_only" {
                 Value::Null
             } else {
-                std::fs::read("/tmp/granular-telemetry-status.json")
-                    .ok()
-                    .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
-                    .unwrap_or(Value::Null)
+                read_json_nofollow_capped(
+                    Path::new("/tmp/granular-telemetry-status.json"),
+                    MAX_TELEMETRY_STATUS_JSON_BYTES,
+                )
+                .ok()
+                .unwrap_or(Value::Null)
             };
         observation["cleanup_success"] = json!(cleanup_errors.is_empty());
         observation["cleanup_errors"] = json!(cleanup_errors);
@@ -825,48 +871,13 @@ impl Worker {
             .collect::<Vec<_>>());
         observation["boundary"] = json!({"handler":"application_handler_prefix_v4: outer application-future entry through input/spill cleanup; excludes prefix resource sample, sampler stop, trace seal, final artifact serialization/upload and runtime return","legacy_v2_checkpoint":"application completion before cleanup; compatibility requires further target audit","final_suffix":"Direct application-future completion is joined from the separately published request-bound completion record; not yet available in this prefix artifact"});
         let mut artifacts = vec![];
-        let mut artifact_export_costs = vec![];
-        let mut upload_journal_artifact = None;
-        let mut collector_s3_artifact = None;
+        let artifact_export_costs: Vec<Value> = Vec::new();
         let observed_upload_records = observation["trace_index"]["sink_uploads"]
             .as_array()
             .map(Vec::len);
-        for name in [
-            "resources.jsonl",
-            "trace/trace-index.json",
-            "trace/chunks.jsonl",
-            "trace/uploads.jsonl",
-            "trace/collector-s3.jsonl",
-        ] {
-            let path = work.join(name);
-            if path.exists() {
-                let upload_start = Instant::now();
-                let artifact = upload_telemetry_artifact(
-                    &path,
-                    format!("{}/{name}", r.artifact_prefix),
-                    &r.attempt_id,
-                )?;
-                artifact_export_costs.push(json!({"name":name,"bytes":tokio::fs::metadata(&path).await?.len(),"local_read_ns":null,"immutable_upload_ns":elapsed(upload_start),"scope":"File hashing uses one bounded 64 KiB buffer; upload streams from path. Includes SDK retries and immutable verification in parent interval"}));
-                if name == "trace/uploads.jsonl" {
-                    upload_journal_artifact = Some(artifact.clone());
-                }
-                if name == "trace/collector-s3.jsonl" {
-                    collector_s3_artifact = Some(artifact.clone());
-                }
-                artifacts.push(artifact)
-            }
-        }
-        for entry in std::fs::read_dir(&trace_dir)? {
-            let entry = entry?;
-            if entry.path().extension().is_some_and(|e| e == "gtrace") {
-                let name = entry.file_name().to_string_lossy().into_owned();
-                artifacts.push(upload_telemetry_artifact(
-                    &entry.path(),
-                    format!("{}/partial-trace/{name}", r.artifact_prefix),
-                    &r.attempt_id,
-                )?);
-            }
-        }
+        // The helper owns trace chunks, the trace index, and process resources.
+        // The worker only consumes the bounded local index after helper ACK;
+        // it does not re-upload helper-owned files from the shared workspace.
         let extension_ack_journal = Path::new("/tmp/granular-correlations")
             .join(format!("{}.extension-artifact-acks.jsonl", r.attempt_id));
         let extension_ack_artifact = if extension_ack_journal.exists() {
@@ -881,25 +892,21 @@ impl Worker {
         if let Some(artifact) = extension_ack_artifact.as_ref() {
             artifacts.push(artifact.clone());
         }
-        let upload_journal_complete = observed_upload_records.is_some()
-            && (upload_journal_artifact.is_some() || observed_upload_records == Some(0));
+        let upload_journal_complete = trace_upload_status["complete"].as_bool() == Some(true);
         observation["trace_upload_journal"] = json!({
-            "status": upload_journal_status(upload_journal_artifact.is_some(), observed_upload_records),
+            "status":trace_upload_status,
             "observed_upload_records": observed_upload_records,
-            "artifact": upload_journal_artifact,
-            "scope": "Recorder upload-start/end and durable ACK journal; absent files are reported, never synthesized. Abrupt process termination can prevent final artifact export."
+            "durable_chunks": trace_durable_chunks,
+            "durable_bytes": trace_durable_bytes,
+            "artifact_refs":helper_trace_artifact_refs.clone(),
+            "scope":"Actual helper manifest references for trace index, finalization, chunks, upload journal, collector S3 journal, and durable chunks. Worker does not copy or re-upload helper-owned trace journals."
         });
-        let collector_s3_status = collector_s3::journal_status(
-            &trace_dir.join("collector-s3.jsonl"),
-            observed_upload_records,
-        )
-        .unwrap_or_else(
-            |error| json!({"availability":"INVALID","complete":false,"error":error.to_string()}),
-        );
-        let collector_s3_complete = collector_s3_status["complete"] == true
-            && (collector_s3_artifact.is_some() || observed_upload_records == Some(0));
-        observation["collector_s3_journal"] = json!({"status":collector_s3_status,"artifact":collector_s3_artifact,
-            "scope":"Nonrecursive recorder chunk PUT/HEAD SDK attempts; durable journal precedes ACK/local deletion. Final artifact export is a separate finite boundary."});
+        let collector_s3_complete = collector_s3_status["complete"].as_bool() == Some(true);
+        observation["collector_s3_journal"] = json!({
+            "status":collector_s3_status,
+            "artifact_ref":helper_trace_artifact_refs.as_array().and_then(|refs| refs.iter().find(|item| item["key"].as_str().is_some_and(|key| key.ends_with("/trace/collector-s3.jsonl")))).cloned().unwrap_or(Value::Null),
+            "scope":"Actual helper-owned nonrecursive trace chunk persistence and S3 SDK-attempt journal status."
+        });
         observation["extension_artifact_ack_journal"] = json!({
             "artifact": extension_ack_artifact,
             "scope": "Durably fsynced extension upload ACK identities through the journal snapshot upload. The observation and completion uploads append later ACKs and therefore form a finite, explicitly reported suffix."
@@ -907,7 +914,7 @@ impl Worker {
         observation["artifacts"] = json!(artifacts);
         observation["artifact_export_costs"] = json!(artifact_export_costs);
         observation["archive_complete"] =
-            json!(trace_complete && upload_journal_complete && collector_s3_complete);
+            json!(trace_archive_complete && upload_journal_complete && collector_s3_complete);
         let encode = Instant::now();
         let observation_path = work.join("observation.json");
         let observation_file = File::create(&observation_path)?;
@@ -928,11 +935,11 @@ impl Worker {
             bail!("extension observation artifact identity mismatch")
         }
         let observation_upload_ns = elapsed(observation_upload_start);
-        let final_cleanup_start = Instant::now();
-        let cleanup = tokio::fs::remove_dir_all(&work).await;
-        let final_workspace_cleanup_ns = elapsed(final_cleanup_start);
+        // The helper still owns the process sampler in this shared workspace
+        // until runtimeDone. Cleanup is deferred to that exact lifecycle join.
+        let final_workspace_cleanup_ns = 0u64;
         Ok(
-            json!({"schema_version":3,"campaign_id":r.campaign_id,"block":r.block,"cell_id":r.cell_id,"attempt_id":r.attempt_id,"request_id":aws.request_id,"artifact":artifact,"query_success":observation["query_success"],"correctness_success":observation["correctness_success"],"trace_complete":observation["trace_complete"],"archive_complete":observation["archive_complete"],"platform_join_complete":false,"benchmark_eligible":false,"final_workspace_cleanup":cleanup.is_ok(),"finalization":{"observation_serialize_ns":observation_serialize_ns,"observation_upload_ns":observation_upload_ns,"trace_seal_ns":trace_seal,"sampler_stop_ns":sampler_stop_ns,"workspace_cleanup_ns":final_workspace_cleanup_ns,"runtime_response_serialization":"NOT_INSTRUMENTED_OUTSIDE_HANDLER","finite_suffix":"response construction/serialization/transport follows these checkpoints"},"lifecycle":observation["lifecycle"],"process_uuid":self.process}),
+            json!({"schema_version":3,"campaign_id":r.campaign_id,"block":r.block,"cell_id":r.cell_id,"attempt_id":r.attempt_id,"request_id":aws.request_id,"artifact":artifact,"query_success":observation["query_success"],"correctness_success":observation["correctness_success"],"trace_complete":observation["trace_complete"],"archive_complete":observation["archive_complete"],"platform_join_complete":false,"benchmark_eligible":false,"final_workspace_cleanup":false,"finalization":{"observation_serialize_ns":observation_serialize_ns,"observation_upload_ns":observation_upload_ns,"trace_seal_ns":trace_seal,"sampler_stop_ns":null,"workspace_cleanup_ns":final_workspace_cleanup_ns,"workspace_cleanup":"DEFERRED_TO_HELPER_AFTER_RUNTIME_DONE","runtime_response_serialization":"NOT_INSTRUMENTED_OUTSIDE_HANDLER","finite_suffix":"response construction/serialization/transport follows these checkpoints"},"lifecycle":observation["lifecycle"],"process_uuid":self.process}),
         )
     }
 }
@@ -940,18 +947,27 @@ impl Worker {
 mod runtime_telemetry;
 
 fn main() -> Result<()> {
-    let frozen: Value = serde_json::from_str(include_str!("../../config/campaign.json"))?;
+    let _worker_heap = WORKER_ALLOCATOR.initialize(WORKER_TELEMETRY_HEAP_BYTES)?;
+    let frozen: Value = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+        serde_json::from_str(include_str!("../../config/campaign.json"))
+    })?;
     if frozen["telemetry_resource_contract"]["request_reference_cap_bytes"].as_u64()
         != Some(MAX_REFERENCE_JSON_BYTES as u64)
     {
         bail!("frozen request reference byte cap disagrees with worker implementation")
     }
-    let telemetry_pool = TelemetryMemoryPool::approved_v1()?;
-    let result_index_reservation = telemetry_pool.reserve(PoolClass::ResultIndex, 1024 * 1024)?;
+    let (telemetry_pool, result_index_reservation) =
+        edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<_> {
+            let pool = TelemetryMemoryPool::approved_v1()?;
+            let reservation = pool.reserve(PoolClass::ResultIndex, 1024 * 1024)?;
+            Ok((pool, reservation))
+        })?;
     let internal_collector = if frozen["platform_capture"]["mode"] == "telemetry_api_internal" {
-        Some(Arc::new(runtime_telemetry::start_internal(
-            telemetry_pool.clone(),
-        )?))
+        Some(Arc::new(
+            edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+                runtime_telemetry::start_internal(telemetry_pool.clone())
+            })?,
+        ))
     } else {
         None
     };
@@ -988,24 +1004,34 @@ fn main() -> Result<()> {
                     if collector.as_ref().is_some_and(|handle| handle.is_finished()) {
                         return Err(lambda_runtime::Error::from("internal telemetry collector terminated"));
                     }
-                    let request_id=event.context.request_id.clone();
-                    let attempt_id=event.payload["attempt_id"].as_str().unwrap_or("").to_owned();
-                    let frozen:Value=serde_json::from_str(include_str!("../../config/campaign.json")).map_err(|e|lambda_runtime::Error::from(e.to_string()))?;
-                    let destination=application_timing::observer_destination(&frozen,&event.payload,&request_id);
-                    let identity=json!({"request_id":request_id,"campaign_id":event.payload["campaign_id"],"block":event.payload["block"],"cell_id":event.payload["cell_id"],"attempt_id":event.payload["attempt_id"],"process_uuid":worker.process,"build_id":std::env::var("BUILD_ID").ok(),"config_id":std::env::var("CONFIG_ID").ok(),"identities":event.payload["expected_identities"]});
+                    let (request_id,attempt_id)=edinburgh_granular_v3::telemetry_allocations::with_scope(|| (
+                        event.context.request_id.clone(),
+                        event.payload["attempt_id"].as_str().unwrap_or("").to_owned(),
+                    ));
+                    let (frozen,destination,identity)=edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<_> {
+                        let frozen:Value=serde_json::from_str(include_str!("../../config/campaign.json"))?;
+                        let destination=application_timing::observer_destination(&frozen,&event.payload,&request_id);
+                        let identity=json!({"request_id":request_id,"campaign_id":event.payload["campaign_id"],"block":event.payload["block"],"cell_id":event.payload["cell_id"],"attempt_id":event.payload["attempt_id"],"process_uuid":worker.process,"build_id":std::env::var("BUILD_ID").ok(),"config_id":std::env::var("CONFIG_ID").ok(),"identities":event.payload["expected_identities"]});
+                        Ok((frozen,destination,identity))
+                    }).map_err(|error|lambda_runtime::Error::from(error.to_string()))?;
                     let clock=application_timing::ApplicationClock::start();
                     let mut result=worker.invoke(event,&clock).await;
                     let completed=Instant::now();
-                    let completion=clock.completion(completed,&identity,result.is_ok());
+                    // Everything from completion publication through response
+                    // assembly is synchronous telemetry materialization.
+                    let _completion_telemetry_scope = AllocationScope::enter();
+                    let completion=edinburgh_granular_v3::telemetry_allocations::with_scope(|| clock.completion(completed,&identity,result.is_ok()));
                     let mut completion_json:Option<String>=None;
                     let mut completion_identity=Value::Null;
                     let mut completion_artifact=Value::Null;
-                    let mut observer=json!({"serialize_ns":null,"publish_ns":null,"marker_ns":null,"outside_application_future":true,"marker_clock_scope":"Response reports elapsed after marker publication; the marker itself cannot contain its own completed duration."});
+                    let mut observer=edinburgh_granular_v3::telemetry_allocations::with_scope(|| json!({"serialize_ns":null,"publish_ns":null,"marker_ns":null,"outside_application_future":true,"marker_clock_scope":"Response reports elapsed after marker publication; the marker itself cannot contain its own completed duration."}));
                     let publication=match (&completion,destination) {
                         (Ok(value),Ok((bucket,key)))=>{
                             let start=Instant::now();
-                            let mut writer=BoundedVecWriter::new(MAX_COMPLETION_JSON_BYTES);
-                            let encoded=serde_json::to_writer(&mut writer,value).map(|()|writer.bytes);
+                            let encoded=edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+                                let mut writer=BoundedVecWriter::new(MAX_COMPLETION_JSON_BYTES);
+                                serde_json::to_writer(&mut writer,value).map(|()|writer.bytes)
+                            });
                             observer["serialize_ns"]=json!(elapsed(start));
                             match encoded {
                                 Ok(bytes)=>{
@@ -1032,7 +1058,7 @@ fn main() -> Result<()> {
                     };
                     let completion_value=completion.unwrap_or(Value::Null);
                     let marker_start=Instant::now();
-                    let marker = (|| -> Result<()> {
+                    let marker = edinburgh_granular_v3::telemetry_allocations::with_scope(|| (|| -> Result<()> {
                         let directory = Path::new("/tmp/granular-correlations");
                         std::fs::create_dir_all(directory)?;
                         let temporary = directory.join(format!("{request_id}.done.writing"));
@@ -1061,7 +1087,7 @@ fn main() -> Result<()> {
                         std::fs::rename(temporary, destination)?;
                         File::open(directory)?.sync_all()?;
                         Ok(())
-                    })();
+                    })());
                     observer["marker_ns"]=json!(elapsed(marker_start));
                     observer["marker_success"]=json!(marker.is_ok());
                     if let Err(error)=marker{eprintln!("GRANULAR_HANDLER_TERMINAL_MARKER_FAILED {error:#}");observer["marker_error"]=json!(format!("{error:#}"));}
@@ -1088,10 +1114,14 @@ mod platform_capture_tests {
         let pool = granular_trace::TelemetryMemoryPool::approved_v1().unwrap();
         let path = std::env::temp_dir().join(format!("trace-release-{}", uuid::Uuid::new_v4()));
         let config = granular_trace::TraceConfig {
-            invocation_id: "release-test".into(), memory_budget_bytes: 1 << 20,
-            telemetry_pool: Some(pool.clone()), chunk_bytes: 2048,
-            control_reserve_bytes: 32 << 10, sink_reserve_bytes: 2048,
-            spool_cap_bytes: 1 << 20, total_cap_bytes: 1 << 20,
+            invocation_id: "release-test".into(),
+            memory_budget_bytes: 1 << 20,
+            telemetry_pool: Some(pool.clone()),
+            chunk_bytes: 2048,
+            control_reserve_bytes: 32 << 10,
+            sink_reserve_bytes: 2048,
+            spool_cap_bytes: 1 << 20,
+            total_cap_bytes: 1 << 20,
             ..Default::default()
         };
         let recorder = granular_trace::Recorder::start(config, &path).unwrap();

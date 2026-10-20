@@ -27,6 +27,8 @@ MAX_IPC_FRAME = 16 * 1024
 MAX_S3_OBJECTS = 64
 MAX_S3_TOTAL_BYTES = 64 * 1024 * 1024
 MAX_WORKER_PAYLOAD = 8 * 1024 * 1024
+PROCESS_AS_CAP_BYTES = 40 * 1024 * 1024
+RUST_ALLOCATOR_CAP_BYTES = 31 * 1024 * 1024
 CAMPAIGN = "fixture-campaign"
 BUCKET = "fixture-bucket"
 ATTEMPT = "fixture-attempt-1"
@@ -108,15 +110,15 @@ def evidence_complete(evidence):
     rlimit = evidence.get("rlimit_readback") or {}
     launcher = evidence.get("launcher_rlimit") or {}
     allocator = evidence.get("allocator_snapshots") or []
-    if launcher.get("requested_bytes") != 31 * 1024 * 1024 \
-            or not 0 < launcher.get("effective_bytes", 0) <= 31 * 1024 * 1024 \
-            or not 0 < launcher.get("hard_bytes", 0) <= 31 * 1024 * 1024 \
+    if launcher.get("requested_bytes") != PROCESS_AS_CAP_BYTES \
+            or not 0 < launcher.get("effective_bytes", 0) <= PROCESS_AS_CAP_BYTES \
+            or not 0 < launcher.get("hard_bytes", 0) <= PROCESS_AS_CAP_BYTES \
             or launcher.get("vm_size_before_bytes", 0) >= launcher.get("effective_bytes", 0):
         return False
     if {item.get("boundary") for item in allocator} != {"startup", "shutdown"} \
             or any(item.get("denied_allocations") != 0
                    or item.get("high_water_bytes", 0) > item.get("cap_bytes", 0)
-                   or item.get("cap_bytes") != 31 * 1024 * 1024 for item in allocator):
+                   or item.get("cap_bytes") != RUST_ALLOCATOR_CAP_BYTES for item in allocator):
         return False
     if status.get("pending_bytes") != 0 or status.get("accepted_batches", 0) <= 0 \
             or status.get("accepted_batches") != status.get("exported_batches"):
@@ -147,9 +149,9 @@ def evidence_complete(evidence):
     return bool(status.get("shutdown_flush_complete")) and status.get("pending_files") == 0 \
         and status.get("orphan_files") == 0 and status.get("export_errors") == 0 \
         and status.get("receive_errors") == 0 and status.get("invocation_drain_failures") == 0 \
-        and rlimit.get("requested_bytes") == 31 * 1024 * 1024 \
-        and 0 < rlimit.get("readback_bytes", 0) <= 31 * 1024 * 1024 \
-        and 0 < rlimit.get("hard_bytes", 0) <= 31 * 1024 * 1024 \
+        and rlimit.get("requested_bytes") == PROCESS_AS_CAP_BYTES \
+        and 0 < rlimit.get("readback_bytes", 0) <= PROCESS_AS_CAP_BYTES \
+        and 0 < rlimit.get("hard_bytes", 0) <= PROCESS_AS_CAP_BYTES \
         and rlimit.get("effective_bytes") == rlimit.get("readback_bytes") \
         and rlimit.get("readback_bytes", 0) >= rlimit.get("process_vm_size_bytes", 1)
 
@@ -611,7 +613,7 @@ def main():
                         "s3_events_sha256": hashlib.sha256(json.dumps(s3_events, sort_keys=True).encode()).hexdigest(),
                         "synthetic_worker_payloads": True,
                         "payload_bytes_per_worker_object": args.payload_bytes,
-                        "limitation": "31MiB RLIMIT_AS applies to exporter only; fake servers run in same container without exporter RLIMIT; synthetic chunk is not valid query trace data"}
+                        "limitation": "40MiB process RLIMIT_AS applies to exporter only; its Rust global allocator separately remains capped at 31MiB; fake servers run in same container without exporter RLIMIT; synthetic chunk is not valid query trace data"}
             (args.output / "evidence.json").write_text(json.dumps(evidence, indent=2) + "\n")
             (args.output / "report.json").write_text(json.dumps({**evidence, "fixture_complete": evidence_complete(evidence)}, indent=2) + "\n")
             print(json.dumps({**evidence, "fixture_complete": evidence_complete(evidence)}, indent=2))

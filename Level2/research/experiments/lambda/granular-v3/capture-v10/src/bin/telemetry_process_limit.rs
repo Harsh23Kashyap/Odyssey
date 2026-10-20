@@ -39,7 +39,7 @@ mod linux {
     use super::{parse_vm_size_kib, select_limit};
     use std::{fs::File, io::Read};
 
-    const REQUESTED_MIB: u64 = 31;
+    const REQUESTED_MIB: u64 = 40;
     const BYTES_PER_MIB: u64 = 1024 * 1024;
     const STATUS_CAP: usize = 16 * 1024;
     fn current_vm_size_kib() -> Result<u64, String> {

@@ -592,6 +592,7 @@ impl TargetSampler {
         let signal = stop.clone();
         let thread = thread::Builder::new()
             .name("target-process-sampler".to_string())
+            .stack_size(2 * 1024 * 1024)
             .spawn(move || {
                 let sampler_pid = std::process::id();
                 let origin = Instant::now();
