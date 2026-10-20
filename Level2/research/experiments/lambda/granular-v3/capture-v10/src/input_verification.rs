@@ -3,8 +3,39 @@ use crate::{elapsed, InputFile};
 use anyhow::{bail, Context, Result};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::{path::Path, time::Instant};
-use tokio::io::AsyncReadExt;
+use std::{
+    fs::File,
+    io::{self, Read},
+    path::Path,
+    pin::Pin,
+    task::{Context as TaskContext, Poll},
+    time::Instant,
+};
+use tokio::io::{AsyncRead, AsyncReadExt, ReadBuf};
+
+/// Adapts a regular file without a Tokio read buffer or blocking-pool task.
+/// Each poll reads into the caller's buffer, retrying interrupted calls;
+/// verification therefore occupies the worker while reading, before query work.
+struct DirectFileReader(File);
+
+impl AsyncRead for DirectFileReader {
+    fn poll_read(
+        mut self: Pin<&mut Self>,
+        _cx: &mut TaskContext<'_>,
+        buffer: &mut ReadBuf<'_>,
+    ) -> Poll<io::Result<()>> {
+        loop {
+            match self.0.read(buffer.initialize_unfilled()) {
+                Ok(read) => {
+                    buffer.advance(read);
+                    return Poll::Ready(Ok(()));
+                }
+                Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+                Err(error) => return Poll::Ready(Err(error)),
+            }
+        }
+    }
+}
 #[derive(Debug)]
 pub struct InputVerificationError {
     pub records: Value,
@@ -42,7 +73,7 @@ fn retain_open<T>(opened: std::io::Result<T>, record: &mut Value, duration: u64)
                 &granular_trace::telemetry_allocations(|| format!("{:?}", error.kind())),
                 error.raw_os_error(),
                 duration,
-                error.to_string(),
+                granular_trace::telemetry_allocations(|| error.to_string()),
             );
             Err(error).context("input verification open")
         }
@@ -52,7 +83,9 @@ async fn hash_reader<R: tokio::io::AsyncRead + Unpin>(
     reader: &mut R,
     record: &mut Value,
 ) -> Result<String> {
-    let mut buffer = vec![0u8; 1024 * 1024];
+    // The buffer crosses read awaits, so allocate it in the worker telemetry
+    // heap and retain that allocation until this verification future returns.
+    let mut buffer = granular_trace::telemetry_allocations(|| vec![0u8; 1024 * 1024]);
     let mut hasher = Sha256::new();
     let (mut bytes, mut read_ns, mut hash_ns, mut calls) = (0u64, 0u64, 0u64, 0u64);
     loop {
@@ -89,10 +122,10 @@ async fn hash_reader<R: tokio::io::AsyncRead + Unpin>(
                 failure(
                     record,
                     "read",
-                    &format!("{:?}", error.kind()),
+                    &granular_trace::telemetry_allocations(|| format!("{:?}", error.kind())),
                     error.raw_os_error(),
                     duration,
-                    error.to_string(),
+                    granular_trace::telemetry_allocations(|| error.to_string()),
                 );
                 return Err(error).context("input verification read");
             }
@@ -114,7 +147,7 @@ async fn hash_reader<R: tokio::io::AsyncRead + Unpin>(
         granular_trace::telemetry_allocations(|| record["hash_ns"] = json!(hash_ns));
     }
     let start = Instant::now();
-    let actual = format!("{:x}", hasher.finalize());
+    let actual = granular_trace::telemetry_allocations(|| format!("{:x}", hasher.finalize()));
     granular_trace::telemetry_allocations(|| {
         record["hash_finalize_ns"] = json!(elapsed(start));
         record["checksum_complete"] = json!(true);
@@ -126,18 +159,26 @@ pub async fn verify_declared_inputs(
     inputs: &[InputFile],
     expected: &[String],
 ) -> Result<Value> {
-    let required = expected.iter().map(String::as_str).collect::<Vec<_>>();
-    let mut seen = std::collections::BTreeSet::new();
-    let mut records = vec![];
+    let (required, mut seen, mut records) = granular_trace::telemetry_allocations(|| {
+        (
+            expected.iter().map(String::as_str).collect::<Vec<_>>(),
+            std::collections::BTreeSet::new(),
+            Vec::with_capacity(inputs.len()),
+        )
+    });
     if inputs.len() != required.len() {
         bail!("required input count mismatch")
     }
     for (object_id, f) in inputs.iter().enumerate() {
-        if !required.contains(&f.table.as_str()) || !seen.insert(&f.table) {
+        if !required.contains(&f.table.as_str())
+            || !granular_trace::telemetry_allocations(|| seen.insert(&f.table))
+        {
             bail!("unexpected or duplicate input table")
         }
         let start = Instant::now();
-        let path = root.join(format!("{}.parquet", f.table));
+        let path = granular_trace::telemetry_allocations(|| {
+            root.join(format!("{}.parquet", f.table))
+        });
         let mut record = granular_trace::telemetry_allocations(
             || json!({"object_id":object_id,"table":f.table,"expected_size_bytes":f.size_bytes,"observed_size_bytes":null,"bytes":0,"bytes_read":0,"expected_sha256":f.sha256,"actual_sha256":null,"checksum_complete":false,"success":false,"metadata_ns":null,"size_check_ns":null,"checksum_compare_ns":null,"open_ns":null,"read_ns":null,"hash_ns":null,"hash_finalize_ns":null,"failure":null}),
         );
@@ -149,7 +190,7 @@ pub async fn verify_declared_inputs(
         });
         let future = async {
             let t = Instant::now();
-            let metadata = tokio::fs::metadata(&path).await;
+            let metadata = std::fs::metadata(&path);
             let duration = elapsed(t);
             granular_trace::telemetry_allocations(|| record["metadata_ns"] = json!(duration));
             let metadata = match metadata {
@@ -185,10 +226,10 @@ pub async fn verify_declared_inputs(
                 bail!("size mismatch: {}", f.table)
             }
             let t = Instant::now();
-            let file = tokio::fs::File::open(&path).await;
+            let file = File::open(&path);
             let duration = elapsed(t);
             granular_trace::telemetry_allocations(|| record["open_ns"] = json!(duration));
-            let mut file = retain_open(file, &mut record, duration)?;
+            let mut file = DirectFileReader(retain_open(file, &mut record, duration)?);
             let actual = hash_reader(&mut file, &mut record).await?;
             granular_trace::telemetry_allocations(|| record["actual_sha256"] = json!(actual));
             let compare_start = Instant::now();
@@ -219,7 +260,7 @@ pub async fn verify_declared_inputs(
         };
         granular_trace::telemetry_allocations(|| {
             record["duration_ns"] = json!(elapsed(start));
-            record["availability"] = json!({"duration_ns":"MEASURED","actual_sha256":if record["checksum_complete"]==true{"MEASURED"}else{"INCOMPLETE"},"not_reached_stage_timers":"null","read_ns":"Sum of actual awaited read-call elapsed values, including failed call if any; not pure storage latency","hash_ns":"Sum of synchronous hash updates; finalize retained separately"});
+            record["availability"] = json!({"duration_ns":"MEASURED","actual_sha256":if record["checksum_complete"]==true{"MEASURED"}else{"INCOMPLETE"},"not_reached_stage_timers":"null","read_ns":"Sum of synchronous regular-file read-call elapsed values performed directly in the AsyncRead poll, including failed call if any; not pure storage latency","hash_ns":"Sum of synchronous hash updates; finalize retained separately"});
         });
         if let Some(ctx) = file_context {
             granular_trace::telemetry_allocations(|| {
@@ -265,7 +306,7 @@ mod tests {
         let mut record = json!({"read_ns":null,"actual_sha256":null,"bytes_read":0});
         let clock = Instant::now();
         let duration = elapsed(clock);
-        let error = retain_open::<tokio::fs::File>(
+        let error = retain_open::<File>(
             Err(std::io::Error::from_raw_os_error(13)),
             &mut record,
             duration,
@@ -350,5 +391,32 @@ mod tests {
         assert!(v["actual_sha256"].is_null());
         assert_eq!(v["checksum_complete"], false);
         assert!(v["hash_finalize_ns"].is_null());
+    }
+
+    #[tokio::test]
+    async fn direct_file_reader_reads_partial_buffers_through_eof() {
+        let p = dir().join("input.parquet");
+        std::fs::write(&p, b"abcdefg").unwrap();
+        let metadata = std::fs::metadata(&p).unwrap();
+        assert!(metadata.is_file());
+
+        let file = File::open(&p).unwrap();
+        let mut reader = DirectFileReader(file);
+        let mut output = [0u8; 3];
+        let mut contents = Vec::new();
+        let mut calls = 0;
+        loop {
+            let read = reader.read(&mut output).await.unwrap();
+            calls += 1;
+            if read == 0 {
+                break;
+            }
+            contents.extend_from_slice(&output[..read]);
+        }
+
+        assert_eq!(contents, b"abcdefg");
+        assert_eq!(calls, 4); // three partial reads and one EOF read
+        std::fs::remove_file(&p).unwrap();
+        std::fs::remove_dir_all(p.parent().unwrap()).unwrap();
     }
 }

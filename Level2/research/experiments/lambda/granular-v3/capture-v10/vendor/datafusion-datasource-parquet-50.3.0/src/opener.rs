@@ -158,7 +158,7 @@ impl FileOpener for ParquetOpener {
         let enable_page_index = self.enable_page_index;
         let encryption_context = self.get_encryption_context();
 
-        Ok(Box::pin(granular_trace::instrument_optional(granular_file_context, "parquet.file.open", async move {
+        let future = async move {
             let file_decryption_properties = encryption_context
                 .get_file_decryption_properties(&file_location)
                 .await?;
@@ -427,7 +427,14 @@ impl FileOpener for ParquetOpener {
             } else {
                 Ok(stream.boxed())
             }
-        })))
+        };
+        Ok(granular_trace::telemetry_allocations(|| {
+            Box::pin(granular_trace::instrument_optional(
+                granular_file_context,
+                "parquet.file.open",
+                future,
+            ))
+        }))
     }
 }
 

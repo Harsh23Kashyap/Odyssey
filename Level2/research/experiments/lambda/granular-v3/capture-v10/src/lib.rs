@@ -385,10 +385,9 @@ pub fn validate_frozen_inputs(
     Ok(())
 }
 pub async fn verify_inputs(root: &Path, inputs: &[InputFile], query: &str) -> Result<Value> {
-    let expected = required_tables(query)?
-        .iter()
-        .map(|s| s.to_string())
-        .collect::<Vec<_>>();
+    let expected = telemetry_allocations::with_scope(|| {
+        required_tables(query).map(|tables| tables.iter().map(|s| s.to_string()).collect::<Vec<_>>())
+    })?;
     verify_declared_inputs(root, inputs, &expected).await
 }
 fn family(name: &str) -> &'static str {
@@ -789,7 +788,7 @@ pub async fn prepare(
 ) -> Result<Prepared> {
     spec.validate()?;
     let sql = sql_for(&spec.query)?;
-    let mut stages = BTreeMap::new();
+    let mut stages = telemetry_allocations::with_scope(BTreeMap::new);
     let t = Instant::now();
     let pool_bytes = spec.memory_mb as usize * 1024 * 1024 * 7 / 10;
     std::fs::create_dir_all(spill)?;
@@ -807,7 +806,9 @@ pub async fn prepare(
             .with_information_schema(false),
         runtime,
     );
-    stages.insert("runtime_setup_ns".into(), elapsed(t));
+    telemetry_allocations::with_scope(|| {
+        stages.insert("runtime_setup_ns".into(), elapsed(t));
+    });
     resources::boundary("runtime_setup_end");
     let t = Instant::now();
     for table in required_tables(&spec.query)? {
@@ -823,7 +824,9 @@ pub async fn prepare(
         )
         .await?;
     }
-    stages.insert("table_register_ns".into(), elapsed(t));
+    telemetry_allocations::with_scope(|| {
+        stages.insert("table_register_ns".into(), elapsed(t));
+    });
     resources::boundary("registration_end");
     let t = Instant::now();
     let df = traced("planning.sql_to_logical", ctx.sql(sql)).await?;

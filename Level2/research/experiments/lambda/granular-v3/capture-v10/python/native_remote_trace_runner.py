@@ -25,7 +25,15 @@ def main():
     parser.add_argument('--launcher', required=True, type=Path)
     parser.add_argument('--probe', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--rounds', type=int, default=1,
+                        help='sequential captures in one worker/helper process (1..8)')
+    parser.add_argument('--fault-case', choices=('collector_sink_failure', 'trace_cap'),
+                        help='inject a raw-retention fault exercise (single round only)')
     args = parser.parse_args()
+    if not 1 <= args.rounds <= 8:
+        parser.error('rounds must be 1..8')
+    if args.fault_case is not None and args.rounds != 1:
+        parser.error('fault injection supports one round only')
     root = Path(__file__).resolve().parents[1]
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -62,9 +70,13 @@ def main():
         IMAGE, 'python3', '/sources/python/remote_trace_protocol_fixture.py',
         '--binary', '/input/telemetry-limit-launcher',
         '--probe-binary', '/input/remote-trace-probe',
-        '--source-root', '/sources', '--output', '/output/fixture']
+        '--source-root', '/sources', '--output', '/output/fixture',
+        '--rounds', str(args.rounds)]
+    if args.fault_case is not None:
+        command.extend(['--fault-case', args.fault_case])
     receipt = {'schema_version': 1, 'status': 'STARTED', 'command': command,
-        'binaries': binaries, 'runner': identity(Path(__file__)),
+        'binaries': binaries, 'runner': identity(Path(__file__)), 'rounds': args.rounds,
+        'fault_case': args.fault_case,
         'scope': 'Local protocol integration; 40 MiB helper process address-space limit; '
                  '192 MiB container also holds mock servers and test controller. '
                  'Not proof of combined 64 MiB telemetry ownership.'}
@@ -72,7 +84,8 @@ def main():
     path.write_text(json.dumps(receipt, indent=2) + '\n')
     try:
         with (output / 'stdout.log').open('wb') as stdout, (output / 'stderr.log').open('wb') as stderr:
-            result = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=150)
+            result = subprocess.run(command, stdout=stdout, stderr=stderr,
+                                    timeout=150 * args.rounds)
         receipt.update(status='SUCCEEDED' if result.returncode == 0 else 'FAILED', exit_code=result.returncode)
     except Exception as error:
         receipt.update(status='FAILED', error=repr(error))

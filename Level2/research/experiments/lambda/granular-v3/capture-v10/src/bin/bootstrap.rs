@@ -295,20 +295,26 @@ fn take_request_reference(
         if raw.len() > MAX_REFERENCE_JSON_BYTES {
             bail!("REFERENCE_TOO_LARGE: raw reference exceeds frozen byte cap")
         }
-        let actual = sha256(raw.as_bytes());
+        let actual = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            sha256(raw.as_bytes())
+        });
         if expected_sha256 != Some(actual.as_str()) {
             bail!("reference hash mismatch")
         }
-        let parsed = serde_json::from_str(&raw)?;
+        let parsed = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            serde_json::from_str(&raw)
+        })?;
         drop(raw);
         return Ok(Some(parsed));
     }
     let Some(value) = reference.take() else {
         return Ok(None);
     };
-    let mut hasher = CappedSha256Writer::new(MAX_REFERENCE_JSON_BYTES);
-    serde_json::to_writer(&mut hasher, &value)?;
-    let actual = hasher.finish();
+    let actual = edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<String> {
+        let mut hasher = CappedSha256Writer::new(MAX_REFERENCE_JSON_BYTES);
+        serde_json::to_writer(&mut hasher, &value)?;
+        Ok(hasher.finish())
+    })?;
     if expected_sha256 != Some(actual.as_str()) {
         bail!("inline compact reference hash mismatch")
     }
@@ -405,6 +411,13 @@ fn safe_id(v: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b"_- .".contains(&b))
         && !v.contains(' ')
 }
+fn require_inline_reference_json(reference_json: Option<&str>) -> Result<()> {
+    let raw = reference_json.context("INLINE_REFERENCE_REQUIRED: frozen campaign requests must carry reference_json")?;
+    if raw.len() > MAX_REFERENCE_JSON_BYTES {
+        bail!("REFERENCE_TOO_LARGE: raw reference exceeds frozen byte cap")
+    }
+    Ok(())
+}
 /// Bind telemetry provenance to the compiled capture profile, not request input.
 fn checked_platform_capture(
     frozen_config: &Value,
@@ -487,8 +500,11 @@ impl Worker {
             serde_json::from_value(request_value)
         })?;
         let typed_request_deserialize_ns = elapsed(parse_start);
+        require_inline_reference_json(r.reference_json.as_deref())?;
         let validation_start = Instant::now();
-        let actual_memory: u32 = std::env::var("AWS_LAMBDA_FUNCTION_MEMORY_SIZE")?.parse()?;
+        let actual_memory: u32 = edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<_> {
+            Ok(std::env::var("AWS_LAMBDA_FUNCTION_MEMORY_SIZE")?.parse()?)
+        })?;
         if r.schema_version != 3
             || r.campaign_id != self.campaign
             || r.spec.memory_mb != actual_memory
@@ -515,8 +531,7 @@ impl Worker {
         } else {
             r.spec.validate()?;
         }
-        if r.artifact_prefix
-            != format!(
+        let expected_artifact_prefix = edinburgh_granular_v3::telemetry_allocations::with_scope(|| format!(
                 "campaigns/{}/{}/{}/{}",
                 r.campaign_id,
                 if r.block == "reserve" {
@@ -526,68 +541,89 @@ impl Worker {
                 },
                 r.cell_id,
                 r.attempt_id
-            )
-        {
+            ));
+        if r.artifact_prefix != expected_artifact_prefix {
             bail!("artifact prefix must be exact unique attempt identity")
         }
-        if r.expected_identities["build"].as_str() != Some(std::env::var("BUILD_ID")?.as_str())
-            || r.expected_identities["config"].as_str()
-                != Some(std::env::var("CONFIG_ID")?.as_str())
+        let (build_id, config_id) = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            (std::env::var("BUILD_ID"), std::env::var("CONFIG_ID"))
+        });
+        if r.expected_identities["build"].as_str() != Some(build_id?.as_str())
+            || r.expected_identities["config"].as_str() != Some(config_id?.as_str())
         {
             bail!("worker build/config identity mismatch")
         }
-        let frozen_config: Value =
-            serde_json::from_str(include_str!("../../config/campaign.json"))?;
+        let frozen_config: Value = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            serde_json::from_str(include_str!("../../config/campaign.json"))
+        })?;
         if r.application_timing_contract != application_timing::CONTRACT
             || frozen_config["application_timing_contract"] != application_timing::CONTRACT
         {
             bail!("application timing contract mismatch")
         }
-        let is_output = match &r.auxiliary_cell_id {
-            Some(cell) => edinburgh_granular_v3::auxiliary::frozen_cell(cell)?["kind"] == "output",
-            None => false,
-        };
+        let is_output = edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<_> {
+            match &r.auxiliary_cell_id {
+                Some(cell) => Ok(edinburgh_granular_v3::auxiliary::frozen_cell(cell)?["kind"] == "output"),
+                None => Ok(false),
+            }
+        })?;
         edinburgh_granular_v3::auxiliary_output::request_contract(
             is_output,
             r.output_capture_contract.as_deref(),
             frozen_config["instrumentation_revision"]["output_failure_retention_contract"].as_str(),
         )?;
-        let telemetry_build = match std::env::var("TELEMETRY_BUILD_ID") {
+        let telemetry_build = match edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            std::env::var("TELEMETRY_BUILD_ID")
+        }) {
             Ok(value) => Some(value),
             Err(std::env::VarError::NotPresent) => None,
             Err(error) => return Err(error.into()),
         };
-        let platform_capture = checked_platform_capture(
-            &frozen_config,
-            &r.expected_identities,
-            telemetry_build.as_deref(),
-        )?;
+        let platform_capture = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            checked_platform_capture(
+                &frozen_config,
+                &r.expected_identities,
+                telemetry_build.as_deref(),
+            )
+        })?;
         let frozen_manifest = include_bytes!("../../config/dataset-manifest.json");
-        if r.expected_identities["data"].as_str() != Some(std::env::var("DATA_ID")?.as_str())
-            || r.expected_identities["data"].as_str() != Some(sha256(frozen_manifest).as_str())
+        let data_id = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            std::env::var("DATA_ID")
+        })?;
+        let manifest_hash = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            sha256(frozen_manifest)
+        });
+        if r.expected_identities["data"].as_str() != Some(data_id.as_str())
+            || r.expected_identities["data"].as_str() != Some(manifest_hash.as_str())
         {
             bail!("INPUT_IDENTITY: data manifest hash mismatch")
         }
-        let bucket = std::env::var("CAMPAIGN_BUCKET")?;
+        let bucket = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            std::env::var("CAMPAIGN_BUCKET")
+        })?;
         if r.input_bucket != bucket || r.artifact_bucket != bucket {
             bail!("input/artifact bucket mismatch")
         }
-        let expected_tables = if let Some(cell) = &r.auxiliary_cell_id {
-            edinburgh_granular_v3::auxiliary::required_tables(cell)?
-        } else {
-            edinburgh_granular_v3::required_tables(&r.spec.query)?
-                .iter()
-                .map(|s| s.to_string())
-                .collect()
-        };
-        edinburgh_granular_v3::validate_frozen_inputs(
-            &r.inputs,
-            &expected_tables,
-            r.spec.scale_factor,
-            frozen_config["aws"]["input_prefix"]
-                .as_str()
-                .context("frozen input prefix")?,
-        )?;
+        let expected_tables = edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<_> {
+            if let Some(cell) = &r.auxiliary_cell_id {
+                edinburgh_granular_v3::auxiliary::required_tables(cell)
+            } else {
+                Ok(edinburgh_granular_v3::required_tables(&r.spec.query)?
+                    .iter()
+                    .map(|s| s.to_string())
+                    .collect())
+            }
+        })?;
+        edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            edinburgh_granular_v3::validate_frozen_inputs(
+                &r.inputs,
+                &expected_tables,
+                r.spec.scale_factor,
+                frozen_config["aws"]["input_prefix"]
+                    .as_str()
+                    .context("frozen input prefix")?,
+            )
+        })?;
         let request_validation_ns = elapsed(validation_start);
         let correlation_start = Instant::now();
         let original_identities = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
@@ -622,15 +658,17 @@ impl Worker {
             {
                 bail!("unsupported fault injection scope")
             };
-            if fault == "checksum_mismatch" {
-                r.inputs[0].sha256 = "0".repeat(64)
-            }
-            if fault == "missing_object" {
-                r.inputs[0].key = format!("{}/deliberately-absent-input", r.artifact_prefix)
-            }
-            if fault == "reference_hash_mismatch" {
-                r.expected_identities["reference"] = json!("0".repeat(64));
-            }
+            edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+                if fault == "checksum_mismatch" {
+                    r.inputs[0].sha256 = "0".repeat(64)
+                }
+                if fault == "missing_object" {
+                    r.inputs[0].key = format!("{}/deliberately-absent-input", r.artifact_prefix)
+                }
+                if fault == "reference_hash_mismatch" {
+                    r.expected_identities["reference"] = json!("0".repeat(64));
+                }
+            });
         }
         let trace_fault_case = match r.fault_case.as_deref() {
             Some("trace_cap") => Some(worker_chunk_ipc::TraceFault::TraceCap),
@@ -649,8 +687,12 @@ impl Worker {
         }
         let workspace_start = Instant::now();
         let cold = self.first.swap(false, Ordering::SeqCst);
-        let work = PathBuf::from("/tmp").join(format!("harsh-granular-v3-{}", r.attempt_id));
-        let target = resources::discover_target_identity(std::process::id())?;
+        let work = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            PathBuf::from("/tmp").join(format!("harsh-granular-v3-{}", r.attempt_id))
+        });
+        let target = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            resources::discover_target_identity(std::process::id())
+        })?;
         let recorder_start = Instant::now();
         let remote_trace = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
             worker_remote_trace::RemoteTrace::begin_with_fault(
@@ -703,7 +745,8 @@ impl Worker {
             typed_parse_boundary: "serde_json::from_value after Lambda runtime JSON-value deserialization",
         };
         context.metadata_ref("worker_setup_substeps", &setup_substeps);
-        let mut stages = serde_json::Map::new();
+        let mut stages =
+            edinburgh_granular_v3::telemetry_allocations::with_scope(serde_json::Map::new);
         let mut failure_stage = "setup";
         let operation:Result<Value>=context.instrument("application.handler",async{
   if r.spill_allowance_bytes<minimum_spill_allowance(){bail!("spill headroom below contract minimum")}
@@ -722,27 +765,27 @@ impl Worker {
   context.metadata_ref("storage_headroom_contract", &storage_headroom);
   let needed=if r.fault_case.as_deref()==Some("storage_guard"){resources::free_bytes(Path::new("/tmp"))?.saturating_add(1)}else{normal_needed};
   if resources::free_bytes(Path::new("/tmp"))?<needed{bail!("STORAGE_EXHAUSTED: insufficient input/spill/trace headroom")}
-  let sql_hash=if let Some(cell)=&r.auxiliary_cell_id{let cell=edinburgh_granular_v3::auxiliary::frozen_cell(cell)?;let sql=if cell["kind"]=="output"{cell["fixture_sql"].as_str()}else{cell["template"]["sql"].as_str()}.context("auxiliary SQL")?;sha256(sql.as_bytes())}else{sha256(edinburgh_granular_v3::sql_for(&r.spec.query)?.as_bytes())};if r.expected_identities["sql"].as_str()!=Some(&sql_hash){bail!("SQL identity mismatch")}
-  resources::boundary("setup_end");failure_stage="s3_transfer";let t=Instant::now();let fetch=s3::download(&self.client,&r.input_bucket,&r.inputs,&work,&context).await?;stages.insert("fetch_ns".into(),json!(elapsed(t)));context.metadata_ref("input_objects",&fetch);resources::boundary("fetch_end");if fetch["success"]!=true{bail!("S3 input transfer failed")}
-  if r.fault_case.as_deref()==Some("input_corruption"){use tokio::io::AsyncWriteExt;let mut file=tokio::fs::OpenOptions::new().write(true).open(work.join(format!("{}.parquet",r.inputs[0].table))).await?;file.write_all(b"BAD!").await?;file.flush().await?;}
-  failure_stage="input_verify";let t=Instant::now();let verification_result=if let Some(cell)=&r.auxiliary_cell_id{let tables=edinburgh_granular_v3::auxiliary::required_tables(cell)?;edinburgh_granular_v3::verify_declared_inputs(&work,&r.inputs,&tables).await}else{verify_inputs(&work,&r.inputs,&r.spec.query).await};stages.insert("input_verify_ns".into(),json!(elapsed(t)));let verification=verification_result?;edinburgh_granular_v3::telemetry_allocations::with_scope(||context.metadata("input_verification",verification));resources::boundary("verification_end");
+  let sql_hash=edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<String> {Ok(if let Some(cell_id)=&r.auxiliary_cell_id{let cell=edinburgh_granular_v3::auxiliary::frozen_cell(cell_id)?;let sql=if cell["kind"]=="output"{cell["fixture_sql"].as_str()}else{cell["template"]["sql"].as_str()}.context("auxiliary SQL")?;sha256(sql.as_bytes())}else{sha256(edinburgh_granular_v3::sql_for(&r.spec.query)?.as_bytes())})})?;if r.expected_identities["sql"].as_str()!=Some(&sql_hash){bail!("SQL identity mismatch")}
+  resources::boundary("setup_end");failure_stage="s3_transfer";let t=Instant::now();let fetch=s3::download(&self.client,&r.input_bucket,&r.inputs,&work,&context).await?;edinburgh_granular_v3::telemetry_allocations::with_scope(||stages.insert("fetch_ns".into(),json!(elapsed(t))));context.metadata_ref("input_objects",&fetch);resources::boundary("fetch_end");if fetch["success"]!=true{bail!("S3 input transfer failed")}
+  if r.fault_case.as_deref()==Some("input_corruption"){use tokio::io::AsyncWriteExt;let path=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join(format!("{}.parquet",r.inputs[0].table)));let mut file=tokio::fs::OpenOptions::new().write(true).open(path).await?;file.write_all(b"BAD!").await?;file.flush().await?;}
+  failure_stage="input_verify";let t=Instant::now();let verification_result=if let Some(cell)=&r.auxiliary_cell_id{let tables=edinburgh_granular_v3::auxiliary::required_tables(cell)?;edinburgh_granular_v3::verify_declared_inputs(&work,&r.inputs,&tables).await}else{verify_inputs(&work,&r.inputs,&r.spec.query).await};edinburgh_granular_v3::telemetry_allocations::with_scope(||stages.insert("input_verify_ns".into(),json!(elapsed(t))));let verification=verification_result?;edinburgh_granular_v3::telemetry_allocations::with_scope(||context.metadata("input_verification",verification));resources::boundary("verification_end");
   if r.mode=="fetch_only"{return Ok(json!({"query_success":true,"correctness_success":true,"mode":"fetch_only"}))}
-  failure_stage="reference_load";let t=Instant::now();let expected_reference_hash=r.expected_identities["reference"].as_str();let from_request=take_request_reference(&mut r.reference_json,&mut r.reference,expected_reference_hash)?;let mut reference=if let Some(reference)=from_request{reference}else{let key=r.reference_key.as_ref().context("reference required")?;let obj=self.client.get_object().bucket(&r.input_bucket).key(key).send().await?;let content_length=obj.content_length().context("reference object content length missing")?;if content_length<0||content_length as usize>MAX_REFERENCE_JSON_BYTES{bail!("REFERENCE_TOO_LARGE: S3 reference exceeds frozen byte cap")};let body=obj.body.collect().await?.into_bytes();if body.len()>MAX_REFERENCE_JSON_BYTES{bail!("REFERENCE_TOO_LARGE: S3 reference body exceeds frozen byte cap")};if expected_reference_hash!=Some(sha256(&body).as_str()){bail!("reference hash mismatch")};serde_json::from_slice(&body)?};stages.insert("reference_load_ns".into(),json!(elapsed(t)));
-  if r.fault_case.as_deref()==Some("incorrect_reference"){if let Some(row)=reference["rows"].as_array_mut().and_then(|rows|rows.first_mut()).and_then(Value::as_object_mut){if let Some(key)=row.keys().next().cloned(){row.insert(key,json!("FAULT_INJECTED_WRONG_RESULT"));}}reference["tie_groups"]=json!([]);}
+  failure_stage="reference_load";let t=Instant::now();let expected_reference_hash=r.expected_identities["reference"].as_str();let from_request=take_request_reference(&mut r.reference_json,&mut r.reference,expected_reference_hash)?;let mut reference=if let Some(reference)=from_request{reference}else{let key=r.reference_key.as_ref().context("reference required")?;let obj=self.client.get_object().bucket(&r.input_bucket).key(key).send().await?;let content_length=obj.content_length().context("reference object content length missing")?;if content_length<0||content_length as usize>MAX_REFERENCE_JSON_BYTES{bail!("REFERENCE_TOO_LARGE: S3 reference exceeds frozen byte cap")};let body=obj.body.collect().await?.into_bytes();if body.len()>MAX_REFERENCE_JSON_BYTES{bail!("REFERENCE_TOO_LARGE: S3 reference body exceeds frozen byte cap")};let actual=edinburgh_granular_v3::telemetry_allocations::with_scope(||sha256(&body));if expected_reference_hash!=Some(actual.as_str()){bail!("reference hash mismatch")};edinburgh_granular_v3::telemetry_allocations::with_scope(||serde_json::from_slice(&body))?};edinburgh_granular_v3::telemetry_allocations::with_scope(||stages.insert("reference_load_ns".into(),json!(elapsed(t))));
+  if r.fault_case.as_deref()==Some("incorrect_reference"){edinburgh_granular_v3::telemetry_allocations::with_scope(||{if let Some(row)=reference["rows"].as_array_mut().and_then(|rows|rows.first_mut()).and_then(Value::as_object_mut){if let Some(key)=row.keys().next().cloned(){row.insert(key,json!("FAULT_INJECTED_WRONG_RESULT"));}}reference["tie_groups"]=json!([]);});}
   if let Some(cell)=&r.auxiliary_cell_id{
    failure_stage="auxiliary_execution";
-   let sink_attempt=r.attempt_id.clone();let sink_key=format!("{}/pre-collection.json",r.artifact_prefix);let sink_path=work.join("pre-collection.json");
-   let snapshot_sink:edinburgh_granular_v3::auxiliary::SnapshotSink=Box::new(move |snapshot|{let attempt=sink_attempt.clone();let key=sink_key.clone();let path=sink_path.clone();Box::pin(async move{write_telemetry_json(&path,&snapshot)?;upload_telemetry_artifact(&path,key,&attempt)})});
-   let mut result=edinburgh_granular_v3::auxiliary::run(cell,&work,&work.join("spill"),&work.join("auxiliary"),&r.inputs,&context,Some(&reference),Some(&snapshot_sink)).await?;
+   let sink_attempt=edinburgh_granular_v3::telemetry_allocations::with_scope(||r.attempt_id.clone());let sink_key=edinburgh_granular_v3::telemetry_allocations::with_scope(||format!("{}/pre-collection.json",r.artifact_prefix));let sink_path=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("pre-collection.json"));let spill_dir=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("spill"));let auxiliary_dir=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("auxiliary"));
+   let snapshot_sink:edinburgh_granular_v3::auxiliary::SnapshotSink=Box::new(move |snapshot|{let (attempt,key)=edinburgh_granular_v3::telemetry_allocations::with_scope(||(sink_attempt.clone(),sink_key.clone()));let path=sink_path.clone();Box::pin(async move{write_telemetry_json(&path,&snapshot)?;upload_telemetry_artifact(&path,key,&attempt)})});
+   let mut result=edinburgh_granular_v3::auxiliary::run(cell,&work,&spill_dir,&auxiliary_dir,&r.inputs,&context,Some(&reference),Some(&snapshot_sink)).await?;
    if is_output {
     let client=self.client.clone();let bucket=r.artifact_bucket.clone();let upload_context=context.clone();
-    result=edinburgh_granular_v3::auxiliary_output::publish(result,&work.join("auxiliary"),&r.artifact_bucket,&r.artifact_prefix,
+    result=edinburgh_granular_v3::auxiliary_output::publish(result,&auxiliary_dir,&r.artifact_bucket,&r.artifact_prefix,
         move|key,bytes|async move{s3::put_workload_output(&client,&bucket,&key,bytes,&upload_context).await}).await;
    }
    return Ok(result)
   }
-  failure_stage="query_prepare";let prepared=prepare(r.spec.clone(),&work,&work.join("spill"),&r.inputs).await?;
-  let snapshot_path=work.join("pre-collection.json");let (_snapshot_bytes,serialization_ns)=write_telemetry_json(&snapshot_path,&prepared.snapshot)?;let t=Instant::now();let receipt=upload_telemetry_artifact(&snapshot_path,format!("{}/pre-collection.json",r.artifact_prefix),&r.attempt_id)?;stages.insert("pre_execution_serialize_ns".into(),json!(serialization_ns));stages.insert("pre_execution_persist_ns".into(),json!(elapsed(t)));
+  failure_stage="query_prepare";let spill_dir=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("spill"));let prepared=prepare(r.spec.clone(),&work,&spill_dir,&r.inputs).await?;
+  let snapshot_path=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("pre-collection.json"));let (_snapshot_bytes,serialization_ns)=write_telemetry_json(&snapshot_path,&prepared.snapshot)?;let t=Instant::now();let precollection_key=edinburgh_granular_v3::telemetry_allocations::with_scope(||format!("{}/pre-collection.json",r.artifact_prefix));let receipt=upload_telemetry_artifact(&snapshot_path,precollection_key,&r.attempt_id)?;edinburgh_granular_v3::telemetry_allocations::with_scope(||{stages.insert("pre_execution_serialize_ns".into(),json!(serialization_ns));stages.insert("pre_execution_persist_ns".into(),json!(elapsed(t)));});
   failure_stage="query_collect";let mut result=execute(prepared,Some(&reference),&context).await;result["pre_collection_artifact"]=receipt;Ok(result)
  }).await;
         let mut observation = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
@@ -779,7 +822,9 @@ impl Worker {
         let t = Instant::now();
         let mut cleanup_errors = vec![];
         for f in &r.inputs {
-            let path = work.join(format!("{}.parquet", f.table));
+            let path = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+                work.join(format!("{}.parquet", f.table))
+            });
             if path.exists() {
                 if let Err(e) = context
                     .instrument("cleanup.input_delete", tokio::fs::remove_file(path))
@@ -791,11 +836,14 @@ impl Worker {
                 }
             }
         }
-        if work.join("spill").exists() {
+        let spill_path = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+            work.join("spill")
+        });
+        if spill_path.exists() {
             if let Err(e) = context
                 .instrument(
                     "cleanup.spill_delete",
-                    tokio::fs::remove_dir_all(work.join("spill")),
+                    tokio::fs::remove_dir_all(spill_path),
                 )
                 .await
             {
@@ -1024,14 +1072,17 @@ fn main() -> Result<()> {
                 .retry_config(aws_config::retry::RetryConfig::standard().with_max_attempts(3))
                 .load()
                 .await;
-            let worker = Arc::new(Worker {
-                client: aws_sdk_s3::Client::new(&config),
-                process: uuid::Uuid::new_v4().to_string(),
-                first: AtomicBool::new(true),
-                campaign: std::env::var("CAMPAIGN_ID")?,
-                telemetry_pool: telemetry_pool.clone(),
-                _result_index_reservation: result_index_reservation,
-            });
+            let client = aws_sdk_s3::Client::new(&config);
+            let worker = edinburgh_granular_v3::telemetry_allocations::with_scope(|| -> Result<_> {
+                Ok(Arc::new(Worker {
+                    client,
+                    process: uuid::Uuid::new_v4().to_string(),
+                    first: AtomicBool::new(true),
+                    campaign: std::env::var("CAMPAIGN_ID")?,
+                    telemetry_pool: telemetry_pool.clone(),
+                    _result_index_reservation: result_index_reservation,
+                }))
+            })?;
             lambda_runtime::run(service_fn(move |event:LambdaEvent<Value>| {
                 let worker = worker.clone();
                 let collector = internal_collector.clone();
@@ -1189,6 +1240,22 @@ mod platform_capture_tests {
         assert_eq!(loaded, value);
         assert!(reference_json.is_none());
         assert!(duplicate_value.is_none());
+    }
+
+    #[test]
+    fn frozen_campaign_requires_bounded_inline_reference_json() {
+        assert!(require_inline_reference_json(None)
+            .unwrap_err()
+            .to_string()
+            .contains("INLINE_REFERENCE_REQUIRED"));
+        assert!(require_inline_reference_json(Some("{}")).is_ok());
+        let mut at_limit = "x".repeat(MAX_REFERENCE_JSON_BYTES);
+        assert!(require_inline_reference_json(Some(&at_limit)).is_ok());
+        at_limit.push('x');
+        assert!(require_inline_reference_json(Some(&at_limit))
+            .unwrap_err()
+            .to_string()
+            .contains("REFERENCE_TOO_LARGE"));
     }
 
     #[test]

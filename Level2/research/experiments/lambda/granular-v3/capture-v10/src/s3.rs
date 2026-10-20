@@ -514,30 +514,33 @@ pub async fn download(
     trace: &TraceContext,
 ) -> Result<Value> {
     let total = Instant::now();
-    let active = Arc::new(AtomicUsize::new(0));
-    let peak = Arc::new(AtomicUsize::new(0));
-    let sem = Arc::new(tokio::sync::Semaphore::new(2));
+    let active = telemetry_scope(|| Arc::new(AtomicUsize::new(0)));
+    let peak = telemetry_scope(|| Arc::new(AtomicUsize::new(0)));
+    let sem = telemetry_scope(|| Arc::new(tokio::sync::Semaphore::new(2)));
     let mut tasks = tokio::task::JoinSet::new();
-    for (id, input) in files.iter().cloned().enumerate() {
-        let (client, bucket, root, sem, active, peak) = (
+    for (id, input) in files.iter().enumerate() {
+        let input = telemetry_scope(|| input.clone());
+        let (client, bucket, root, sem, active, peak) = telemetry_scope(|| (
             client.clone(),
             bucket.to_string(),
             root.to_path_buf(),
             sem.clone(),
             active.clone(),
             peak.clone(),
-        );
-        let ctx = trace.with_ids(Ids {
+        ));
+        let ctx = telemetry_scope(|| trace.with_ids(Ids {
             file: Some(id as u64),
             ..Default::default()
-        });
-        let taskctx = ctx.clone();
-        tasks.spawn(ctx.instrument("s3.object",async move{
+        }));
+        let taskctx = telemetry_scope(|| ctx.clone());
+        // Charge task storage and instrumentation at construction. The future's
+        // later I/O polls run without an allocation guard.
+        telemetry_scope(|| tasks.spawn(ctx.instrument("s3.object",async move{
             let ctx=taskctx;let start=Instant::now();let wait=Instant::now();let _permit=sem.acquire_owned().await?;let queue_ns=elapsed(wait);
             let n=active.fetch_add(1,Ordering::SeqCst)+1;peak.fetch_max(n,Ordering::SeqCst);ctx.event("s3.semaphore.acquired",Outcome::Ok,queue_ns,0);
             let mut record=telemetry_scope(|| json!({"object_id":id,"bucket":bucket,"key":input.key,"expected_version_id":input.version_id,"expected_size_bytes":input.size_bytes,"expected_sha256":input.sha256,"queue_wait_ns":queue_ns,"role":"input","bytes":0,"written_bytes":0,"chunks":0,"body_read_ns":null,"local_create_ns":null,"local_write_ns":null,"local_flush_ns":null,"failure":null}));
             let outcome:Result<()>=async{
-                let t=Instant::now();let state=telemetry_scope(|| Arc::new(Mutex::new((0,None))));let output=client.get_object().bucket(&bucket).key(&input.key).set_version_id(input.version_id.clone()).customize().interceptor(AttemptTrace{ctx:ctx.clone(),state}).send().await;let duration=elapsed(t);telemetry_scope(|| record["headers_ns"]=json!(duration));
+                let t=Instant::now();let state=telemetry_scope(|| Arc::new(Mutex::new((0,None))));let request=client.get_object().bucket(&bucket).key(&input.key).set_version_id(input.version_id.clone());let request=telemetry_scope(|| request.customize().interceptor(AttemptTrace{ctx:ctx.clone(),state}));let output=request.send().await;let duration=elapsed(t);telemetry_scope(|| record["headers_ns"]=json!(duration));
                 let output=match output{Ok(v)=>v,Err(error)=>{telemetry_scope(|| record["failure"]=json!({"phase":"get_object_headers","kind":"SDK_ERROR","duration_ns":duration,"message":error.to_string(),"failed_call_partial_bytes":null}));return Err(error.into())}};
                 let metadata=input_response_metadata(&output);
                 telemetry_scope(|| for(key,value)in metadata.as_object().expect("metadata object"){record[key]=value.clone()});
@@ -550,7 +553,7 @@ pub async fn download(
             active.fetch_sub(1,Ordering::SeqCst);telemetry_scope(|| {record["duration_ns"]=json!(elapsed(start));record["success"]=json!(outcome.is_ok());});
             if let Err(error)=outcome{telemetry_scope(|| record["error"]=json!(format!("{error:#}")));if let Some(failure)=record.get("failure"){ctx.metadata_ref(format_args!("s3-input-failure-{id}"),failure);}}
             Ok::<Value,anyhow::Error>(record)
-        }));
+        })));
     }
     let mut records = telemetry_scope(Vec::new);
     while let Some(result) = tasks.join_next().await {
@@ -811,24 +814,22 @@ pub async fn put_workload_output(
     let put_ctx = ctx.child_task();
     let put_state = telemetry_scope(|| Arc::new(Mutex::new((0, None))));
     let put_start = Instant::now();
-    let put = put_ctx
-        .instrument(
-            "s3.output.put",
-            client
-                .put_object()
-                .bucket(bucket)
-                .key(key)
-                .if_none_match("*")
-                .metadata("sha256", &hash)
-                .body(bytes.into())
-                .customize()
-                .interceptor(AttemptTrace {
-                    ctx: put_ctx.clone(),
-                    state: put_state.clone(),
-                })
-                .send(),
-        )
-        .await;
+    let put_request = client
+        .put_object()
+        .bucket(bucket)
+        .key(key)
+        .if_none_match("*")
+        .metadata("sha256", &hash)
+        .body(bytes.into());
+    let put_request = telemetry_scope(|| {
+        put_request.customize().interceptor(AttemptTrace {
+            ctx: put_ctx.clone(),
+            state: put_state.clone(),
+        })
+    });
+    let put_future = put_request.send();
+    let put_future = telemetry_scope(|| put_ctx.instrument("s3.output.put", put_future));
+    let put = put_future.await;
     let put_ns = elapsed(put_start);
     let mut record = telemetry_scope(
         || json!({"object_id":file_id,"bucket":bucket,"key":key,"role":"workload_output","sha256":hash,"bytes":len,"put_ns":put_ns,"put_attempts":put_state.lock().unwrap().0,"retry_semantics":"SDK attempt spans are individual requests. Logical request wall time includes SDK retry scheduling; differences are not labeled pure backoff.","verification":"NOT_COMPLETED"}),
@@ -852,21 +853,18 @@ pub async fn put_workload_output(
                 let hctx = ctx.child_task();
                 let state = telemetry_scope(|| Arc::new(Mutex::new((0, None))));
                 let start = Instant::now();
-                let existing = hctx
-                    .instrument(
-                        "s3.output.reconcile.head",
-                        client
-                            .head_object()
-                            .bucket(bucket)
-                            .key(key)
-                            .customize()
-                            .interceptor(AttemptTrace {
-                                ctx: hctx.clone(),
-                                state: state.clone(),
-                            })
-                            .send(),
-                    )
-                    .await;
+                let head_request = client.head_object().bucket(bucket).key(key);
+                let head_request = telemetry_scope(|| {
+                    head_request.customize().interceptor(AttemptTrace {
+                        ctx: hctx.clone(),
+                        state: state.clone(),
+                    })
+                });
+                let head_future = head_request.send();
+                let head_future = telemetry_scope(|| {
+                    hctx.instrument("s3.output.reconcile.head", head_future)
+                });
+                let existing = head_future.await;
                 telemetry_scope(|| {
                     record["head_ns"] = json!(elapsed(start));
                     record["head_attempts"] = json!(state.lock().unwrap().0);
@@ -896,22 +894,21 @@ pub async fn put_workload_output(
         let vctx = ctx.child_task();
         let state = telemetry_scope(|| Arc::new(Mutex::new((0, None))));
         let start = Instant::now();
-        let response = vctx
-            .instrument(
-                "s3.output.verify.get",
-                client
-                    .get_object()
-                    .bucket(bucket)
-                    .key(key)
-                    .set_version_id(version)
-                    .customize()
-                    .interceptor(AttemptTrace {
-                        ctx: vctx.clone(),
-                        state: state.clone(),
-                    })
-                    .send(),
-            )
-            .await;
+        let verify_request = client
+            .get_object()
+            .bucket(bucket)
+            .key(key)
+            .set_version_id(version);
+        let verify_request = telemetry_scope(|| {
+            verify_request.customize().interceptor(AttemptTrace {
+                ctx: vctx.clone(),
+                state: state.clone(),
+            })
+        });
+        let verify_future = verify_request.send();
+        let verify_future =
+            telemetry_scope(|| vctx.instrument("s3.output.verify.get", verify_future));
+        let response = verify_future.await;
         telemetry_scope(|| {
             record["verification_headers_ns"] = json!(elapsed(start));
             record["verification_get_attempts"] = json!(state.lock().unwrap().0);

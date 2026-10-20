@@ -149,11 +149,11 @@ impl Analyzer {
 
         // TODO add common rule executor for Analyzer and Optimizer
         for (rule_index, rule) in rules.enumerate() {
-            if granular_trace::current().is_some(){granular_trace::event("planning.analyzer_rule.before",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())}));}
+            if granular_trace::current().is_some(){granular_trace::telemetry_allocations(|| granular_trace::event("planning.analyzer_rule.before",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())})));}
             new_plan = granular_trace::measure("planning.analyzer.rule",||rule
                 .analyze(new_plan, config))
                 .map_err(|e| e.context(rule.name()))?;
-            if granular_trace::current().is_some(){granular_trace::event("planning.analyzer_rule.after",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())}));}
+            if granular_trace::current().is_some(){granular_trace::telemetry_allocations(|| granular_trace::event("planning.analyzer_rule.after",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())})));}
             log_plan(rule.name(), &new_plan);
             observer(&new_plan, rule.as_ref());
         }

@@ -413,11 +413,11 @@ where
 {
     let mut expected = ExpectedBatchCursor::new(expected);
     let mut actual = ActualBatchCursor::new(actual);
-    let mut expected_window = Vec::new();
-    let mut actual_window = Vec::new();
+    let mut expected_window = with_scope(Vec::new);
+    let mut actual_window = with_scope(Vec::new);
     let mut expected_offset = 0;
     let mut actual_offset = 0;
-    let ordered_reference = json!({"order_policy":{"kind":"ordered"},"rows":[]});
+    let ordered_reference = with_scope(|| json!({"order_policy":{"kind":"ordered"},"rows":[]}));
 
     loop {
         if expected_offset == expected_window.len() {
@@ -663,8 +663,9 @@ async fn run_mode(
     snapshot_sink: Option<&SnapshotSink>,
     planning_only: bool,
 ) -> Result<Value> {
-    let cell = frozen_cell(cell_id)?;
-    let tables = required_tables(cell_id)?;
+    let (cell, tables) = with_scope(|| -> Result<_> {
+        Ok((frozen_cell(cell_id)?, required_tables(cell_id)?))
+    })?;
     if inputs.len() != tables.len()
         || tables
             .iter()
@@ -690,7 +691,7 @@ async fn run_mode(
         SessionConfig::new().with_target_partitions(partitions),
         runtime,
     );
-    let mut stages = BTreeMap::<String, u64>::new();
+    let mut stages = with_scope(BTreeMap::<String, u64>::new);
     let start = Instant::now();
     for table in tables {
         traced(
@@ -706,7 +707,7 @@ async fn run_mode(
         )
         .await?;
     }
-    stages.insert("registration_ns".into(), elapsed(start));
+    with_scope(|| stages.insert("registration_ns".into(), elapsed(start)));
     let output = cell["kind"] == "output";
     let sql = if output {
         cell["fixture_sql"].as_str()
@@ -716,7 +717,7 @@ async fn run_mode(
     .context("SQL absent")?;
     let start = Instant::now();
     let frame = traced("aux.planning.sql", ctx.sql(sql)).await?;
-    let logical = frame.logical_plan().display_indent_schema().to_string();
+    let logical = with_scope(|| frame.logical_plan().display_indent_schema().to_string());
     let mut plan = traced("aux.planning.physical", frame.create_physical_plan()).await?;
     if !output && !cell["template"]["physical_override"].is_null() {
         if cell["template"]["physical_override"]["operator"] != "RepartitionExec" {
@@ -727,64 +728,73 @@ async fn run_mode(
             Partitioning::RoundRobinBatch(partitions),
         )?);
     }
-    stages.insert("planning_ns".into(), elapsed(start));
-    let physical = displayable(plan.as_ref()).indent(true).to_string();
-    let canonical = crate::canonical_physical_plan(&physical, input_root, inputs)?;
-    let mut snapshot = json!({"schema_version":3,"availability":"WORKER_PRECOLLECTION","cell":cell,"sql":sql,"sql_sha256":sha256(sql.as_bytes()),"logical_plan":logical,"physical_plan":physical,"plan_sha256":sha256(canonical.as_bytes()),"plan_fingerprint":{"version":crate::PLAN_CANONICALIZATION_VERSION,"sha256":sha256(canonical.as_bytes())},"canonical_physical_plan":canonical,"canonicalization_version":crate::PLAN_CANONICALIZATION_VERSION,"nodes":snapshot_plan(&plan),"values":precollection_values(inputs, memory, partitions)?,"input_identity":crate::input_identity(inputs)?});
+    with_scope(|| stages.insert("planning_ns".into(), elapsed(start)));
+    let physical = with_scope(|| displayable(plan.as_ref()).indent(true).to_string());
+    let canonical = with_scope(|| crate::canonical_physical_plan(&physical, input_root, inputs))?;
+    let mut snapshot = with_scope(|| -> Result<Value> { Ok(json!({"schema_version":3,"availability":"WORKER_PRECOLLECTION","cell":cell,"sql":sql,"sql_sha256":sha256(sql.as_bytes()),"logical_plan":logical,"physical_plan":physical,"plan_sha256":sha256(canonical.as_bytes()),"plan_fingerprint":{"version":crate::PLAN_CANONICALIZATION_VERSION,"sha256":sha256(canonical.as_bytes())},"canonical_physical_plan":canonical,"canonicalization_version":crate::PLAN_CANONICALIZATION_VERSION,"nodes":snapshot_plan(&plan),"values":precollection_values(inputs, memory, partitions)?,"input_identity":crate::input_identity(inputs)?})) })?;
     if !output {
-        snapshot["operator_probe_status"] = operator_presence(
-            cell["template_id"].as_str().context("template id")?,
-            snapshot["nodes"].as_array().context("plan nodes")?,
-        )?;
+        with_scope(|| -> Result<()> {
+            snapshot["operator_probe_status"] = operator_presence(
+                cell["template_id"].as_str().context("template id")?,
+                snapshot["nodes"].as_array().context("plan nodes")?,
+            )?;
+            Ok(())
+        })?;
     }
     datafusion::physical_plan::granular_instrumentation::register_plan(trace, plan.as_ref());
     let started = Instant::now();
     let persisted = if let Some(sink) = snapshot_sink {
-        traced("aux.pre_execution.persist", sink(snapshot.clone())).await
+        let future = with_scope(|| sink(snapshot.clone()));
+        traced("aux.pre_execution.persist", future).await
     } else {
-        granular_trace::measure("aux.pre_execution.persist_local", || -> Result<Value> {
-            let bytes = serde_json::to_vec(&snapshot)?;
-            let path = artifact_root.join("pre-collection.json");
-            let mut file = OpenOptions::new()
-                .create_new(true)
-                .write(true)
-                .open(&path)?;
-            file.write_all(&bytes)?;
-            file.sync_all()?;
-            Ok(
-                json!({"path":path,"sha256":sha256(&bytes),"bytes":bytes.len(),"durability":"LOCAL_ONLY"}),
-            )
+        granular_trace::measure("aux.pre_execution.persist_local", || {
+            with_scope(|| -> Result<Value> {
+                let bytes = serde_json::to_vec(&snapshot)?;
+                let path = artifact_root.join("pre-collection.json");
+                let mut file = OpenOptions::new()
+                    .create_new(true)
+                    .write(true)
+                    .open(&path)?;
+                file.write_all(&bytes)?;
+                file.sync_all()?;
+                Ok(json!({
+                    "path": path,
+                    "sha256": sha256(&bytes),
+                    "bytes": bytes.len(),
+                    "durability": "LOCAL_ONLY"
+                }))
+            })
         })
     };
-    stages.insert("pre_execution_persist_ns".into(), elapsed(started));
+    with_scope(|| stages.insert("pre_execution_persist_ns".into(), elapsed(started)));
     let receipt = match persisted {
         Ok(v) => v,
         Err(error) => {
-            return Ok(
+            return Ok(with_scope(||
                 json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":false,"correctness_success":false,"execution_status":"NOT_STARTED","feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":{"category":"PRE_EXECUTION_PERSIST_FAILURE","message":format!("{error:#}")}}),
-            )
+            ))
         }
     };
     if planning_only {
-        return Ok(
+        return Ok(with_scope(||
             json!({"schema_version":3,"scope":"auxiliary_preinvoke_metadata_only","cell":cell,"query_executed":false,"execution_status":"NOT_STARTED","pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan)}),
-        );
+        ));
     }
     if output {
         let mut result =
             run_output(cell, plan, ctx, artifact_root, snapshot, stages, reference).await?;
-        result["pre_collection_artifact"] = receipt;
+        with_scope(|| result["pre_collection_artifact"] = receipt);
         return Ok(result);
     }
-    let mut digest = match StreamingDigest::new(
+    let mut digest = match with_scope(|| StreamingDigest::new(
         plan.schema().as_ref(),
         artifact_root.join("canonical-hash-sort"),
-    ) {
+    )) {
         Ok(v) => v,
         Err(error) => {
-            return Ok(
+            return Ok(with_scope(||
                 json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":false,"correctness_success":false,"execution_status":"NOT_STARTED","pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":{"category":"AUXILIARY_SINK_SETUP_FAILURE","message":format!("{error:#}")}}),
-            )
+            ))
         }
     };
     let start = Instant::now();
@@ -793,10 +803,10 @@ async fn run_mode(
     let mut stream = match execute_stream(plan.clone(), ctx.task_ctx()) {
         Ok(stream) => stream,
         Err(error) => {
-            stages.insert("query_stream_with_sink_ns".into(), elapsed(start));
-            return Ok(
+            with_scope(|| stages.insert("query_stream_with_sink_ns".into(), elapsed(start)));
+            return Ok(with_scope(||
                 json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":false,"correctness_success":false,"pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":aux_execution_failure(&error,"stream_create"),"native_metrics_snapshot_status":"partial_after_stream_creation_failure"}),
-            );
+            ));
         }
     };
     let mut execution_error: Option<Value> = None;
@@ -807,55 +817,62 @@ async fn run_mode(
         match next {
             Some(Ok(batch)) => {
                 let t = Instant::now();
-                let result =
-                    granular_trace::measure("aux.sink.schema_and_digest", || digest.batch(&batch));
+                let result = granular_trace::measure("aux.sink.schema_and_digest", || {
+                    with_scope(|| digest.batch(&batch))
+                });
                 sink_ns += elapsed(t);
                 if let Err(e) = result {
-                    execution_error = Some(
+                    execution_error = Some(with_scope(||
                         json!({"category":"AUXILIARY_VALIDATION_FAILURE","stage":"sink_schema_digest","message":format!("{e:#}")}),
-                    );
+                    ));
                     break;
                 }
             }
             Some(Err(e)) => {
-                execution_error = Some(aux_execution_failure(&e, "stream_next"));
+                execution_error = Some(with_scope(|| aux_execution_failure(&e, "stream_next")));
                 break;
             }
             None => break,
         }
     }
     drop(stream);
-    stages.insert("query_stream_with_sink_ns".into(), elapsed(start));
-    stages.insert("stream_next_elapsed_ns".into(), next_ns);
-    stages.insert("sink_schema_digest_ns".into(), sink_ns);
+    with_scope(|| {
+        stages.insert("query_stream_with_sink_ns".into(), elapsed(start));
+        stages.insert("stream_next_elapsed_ns".into(), next_ns);
+        stages.insert("sink_schema_digest_ns".into(), sink_ns);
+    });
     let partial_count = digest.count;
     let t = Instant::now();
-    let digest = granular_trace::measure("aux.sink.external_sort.finalize", || digest.finish());
-    stages.insert("sink_sort_finalize_ns".into(), elapsed(t));
+    let digest = granular_trace::measure("aux.sink.external_sort.finalize", || {
+        with_scope(|| digest.finish())
+    });
+    with_scope(|| stages.insert("sink_sort_finalize_ns".into(), elapsed(t)));
     let digest = match digest {
         Ok(v) => v,
         Err(e) => {
             let query_success = execution_error.is_none();
-            let validation_failure = json!({"category":"AUXILIARY_VALIDATION_FAILURE","stage":"sink_sort_finalize","message":format!("{e:#}")});
-            let failure = execution_error.unwrap_or_else(|| validation_failure.clone());
-            return Ok(
+            let validation_failure = with_scope(|| json!({"category":"AUXILIARY_VALIDATION_FAILURE","stage":"sink_sort_finalize","message":format!("{e:#}")}));
+            let failure = with_scope(|| execution_error.unwrap_or_else(|| validation_failure.clone()));
+            return Ok(with_scope(||
                 json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":query_success,"correctness_success":false,"pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"partial_rows":partial_count,"failure":failure,"sink_finalization_failure":validation_failure}),
-            );
+            ));
         }
     };
-    let validation = reference_status(
+    let validation = with_scope(|| reference_status(
         &digest,
         reference,
         cell["template"]["result_policy"] == "ordered",
-    );
-    Ok(
+    ));
+    Ok(with_scope(||
         json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":execution_error.is_none(),"correctness_success":validation["success"],"correctness":validation,"pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"digest":digest,"nodes":snapshot_plan(&plan),"failure":execution_error,"timing_semantics":{"query_stream_with_sink_ns":"wall elapsed including validation sink; not pure query processing","stream_next_elapsed_ns":"sum of sequential next awaits; includes waits and upstream work","sink_schema_digest_ns":"sequential sink wall elapsed; instrumentation CPU is not subtracted"}}),
-    )
+    ))
 }
 
 fn aux_execution_failure(error: &(dyn std::error::Error + 'static), stage: &str) -> Value {
-    let category = crate::execution_failure_category(error);
-    json!({"category":if category=="EXECUTION_ERROR"{"AUXILIARY_EXECUTION"}else{category},"stage":stage,"message":error.to_string()})
+    with_scope(|| {
+        let category = crate::execution_failure_category(error);
+        json!({"category":if category=="EXECUTION_ERROR"{"AUXILIARY_EXECUTION"}else{category},"stage":stage,"message":error.to_string()})
+    })
 }
 
 async fn run_output(
@@ -884,17 +901,17 @@ async fn run_output(
     match outcome {
         Ok(v) => Ok(v),
         Err(e) => {
-            let classified = if phase == "fixture_collect" {
-                crate::execution_failure_category(e.as_ref())
-            } else {
-                "AUXILIARY_OUTPUT_FAILURE"
-            };
-            let category = if classified == "EXECUTION_ERROR" {
-                "AUXILIARY_OUTPUT_FAILURE"
-            } else {
-                classified
-            };
             Ok(with_scope(|| {
+                let classified = if phase == "fixture_collect" {
+                    crate::execution_failure_category(e.as_ref())
+                } else {
+                    "AUXILIARY_OUTPUT_FAILURE"
+                };
+                let category = if classified == "EXECUTION_ERROR" {
+                    "AUXILIARY_OUTPUT_FAILURE"
+                } else {
+                    classified
+                };
                 json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":query_success,"correctness_success":false,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":{"category":category,"stage":phase,"message":format!("{e:#}")},"native_metrics_snapshot_status":if query_success{"after_fixture_stream_completion"}else{"partial_after_stream_drop"}})
             }))
         }
@@ -936,7 +953,7 @@ async fn run_output_inner(
     drop(stream);
     *query_success = true;
     *phase = "fixture_digest";
-    stages.insert("fixture_prepare_collect_ns".into(), elapsed(start));
+    with_scope(|| stages.insert("fixture_prepare_collect_ns".into(), elapsed(start)));
     if count as u64
         != cell["row_count"]
             .as_u64()
@@ -945,15 +962,15 @@ async fn run_output_inner(
         bail!("output fixture rowcount mismatch")
     }
     let t = Instant::now();
-    let mut expected = StreamingDigest::new(
+    let mut expected = with_scope(|| StreamingDigest::new(
         plan.schema().as_ref(),
         artifact_root.join("fixture-hash-sort"),
-    )?;
+    ))?;
     for batch in &batches {
-        expected.batch(batch)?;
+        with_scope(|| expected.batch(batch))?;
     }
-    let fixture_digest = expected.finish()?;
-    stages.insert("fixture_digest_ns".into(), elapsed(t));
+    let fixture_digest = with_scope(|| expected.finish())?;
+    with_scope(|| stages.insert("fixture_digest_ns".into(), elapsed(t)));
     *phase = "encode";
     let format = cell["format"].as_str().context("format absent")?;
     let mut encoded = vec![];
@@ -982,7 +999,7 @@ async fn run_output_inner(
         }
         _ => bail!("unrecognized output format"),
     }
-    stages.insert("encode_in_memory_ns".into(), elapsed(start));
+    with_scope(|| stages.insert("encode_in_memory_ns".into(), elapsed(start)));
     if encoded.len() > MAX_OUTPUT_BYTES {
         bail!("OUTPUT_ENCODED_MEMORY_CAP")
     }
@@ -999,16 +1016,18 @@ async fn run_output_inner(
         .write(true)
         .open(&path)?;
     granular_trace::measure("output.local.write", || file.write_all(&encoded))?;
-    stages.insert("local_create_write_ns".into(), elapsed(start));
+    with_scope(|| stages.insert("local_create_write_ns".into(), elapsed(start)));
     *phase = "fsync";
     let start = Instant::now();
     granular_trace::measure("output.local.fsync", || file.sync_all())?;
     drop(file);
-    stages.insert("local_fsync_close_ns".into(), elapsed(start));
+    with_scope(|| stages.insert("local_fsync_close_ns".into(), elapsed(start)));
     *phase = "hash";
     let start = Instant::now();
-    let hash = granular_trace::measure("output.hash", || Ok::<_, anyhow::Error>(sha256(&encoded)))?;
-    stages.insert("output_hash_ns".into(), elapsed(start));
+    let hash = granular_trace::measure("output.hash", || {
+        with_scope(|| Ok::<_, anyhow::Error>(sha256(&encoded)))
+    })?;
+    with_scope(|| stages.insert("output_hash_ns".into(), elapsed(start)));
     *phase = "roundtrip_validation";
     let start = Instant::now();
     granular_trace::measure("output.roundtrip.decode", || -> Result<()> {
@@ -1016,7 +1035,7 @@ async fn run_output_inner(
             let reader = with_scope(|| FileReader::try_new(Cursor::new(&encoded), None))?;
             validate_roundtrip(&batches, reader)
         } else {
-                let context = granular_trace::current().map(|context| {
+                let context = with_scope(|| granular_trace::current().map(|context| {
                     let location = path.to_string_lossy();
                     let id = granular_trace::boundary_id(&location);
                     context.metadata_ref(
@@ -1034,7 +1053,7 @@ async fn run_output_inner(
                     ids.page = None;
                     ids.batch = None;
                     context.with_exact_ids(ids)
-                });
+                }));
                 let _entered = context.as_ref().map(|c| c.enter());
                 let builder = with_scope(|| {
                     ParquetRecordBatchReaderBuilder::try_new(File::open(&path)?)
@@ -1044,12 +1063,12 @@ async fn run_output_inner(
                 if builder.metadata().num_row_groups() != 1 {
                     bail!("OUTPUT_ROUNDTRIP_EXPECTED_ONE_ROW_GROUP");
                 }
-                let group_context = context.as_ref().map(|c| {
+                let group_context = with_scope(|| context.as_ref().map(|c| {
                     c.with_ids(granular_trace::Ids {
                         row_group: Some(0),
                         ..Default::default()
                     })
-                });
+                }));
                 let _group_entered = group_context.as_ref().map(|c| c.enter());
                 let reader = with_scope(|| {
                     builder.with_batch_size(ROUNDTRIP_ROW_WINDOW).build()
@@ -1057,8 +1076,8 @@ async fn run_output_inner(
                 validate_roundtrip(&batches, reader)
         }
     })?;
-    stages.insert("roundtrip_decode_validate_ns".into(), elapsed(start));
-    let fixture_validation = reference_status(&fixture_digest, reference, true);
+    with_scope(|| stages.insert("roundtrip_decode_validate_ns".into(), elapsed(start)));
+    let fixture_validation = with_scope(|| reference_status(&fixture_digest, reference, true));
     Ok(with_scope(|| {
         json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":true,"correctness_success":fixture_validation["success"],"correctness":{"status":"ENCODING_ROUNDTRIP_VALIDATED","fixture_sql_validation":fixture_validation,"assurance":"decoded output values compared with prepared fixture; independent fixture SQL assurance is reported separately"},"feature_snapshots":{"postplan":snapshot},"fixture_digest":fixture_digest,"stages_ns":stages,"nodes":snapshot_plan(&plan),"artifact":{"path":path,"bytes":encoded.len(),"sha256":hash,"format":format,"upload_status":"NOT_PERFORMED_BY_AUXILIARY_MODULE","size_ratio":{"encoded_bytes":encoded.len(),"fixture_arrow_array_bytes":fixture_digest["batch_array_bytes_sum"],"encoded_to_arrow_array_ratio":fixture_digest["batch_array_bytes_sum"].as_u64().filter(|n|*n>0).map(|n|encoded.len() as f64/n as f64),"semantics":"Output representation ratio against Arrow array memory; codec compression ratio must use direct codec input/output byte counters, not this denominator."}},"timing_semantics":{"encode_in_memory_ns":"encoding includes nested codec compression, not disk write","fixture_prepare_collect_ns":"separate workload fixture query, excluded from encoding time","roundtrip_decode_validate_ns":"post-encode validation overhead"}})
     }))

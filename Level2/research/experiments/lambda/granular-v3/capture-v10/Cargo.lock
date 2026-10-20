@@ -2903,8 +2903,6 @@ dependencies = [
 [[package]]
 name = "lambda_runtime"
 version = "0.14.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "edb1a631df22d6d81314268a94fda06ab15b3fa1fcea660e7c5c162caa8fba6b"
 dependencies = [
  "async-stream",
  "base64",
@@ -2919,6 +2917,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_path_to_error",
+ "telemetry-fixed-heap",
  "tokio",
  "tokio-stream",
  "tower",

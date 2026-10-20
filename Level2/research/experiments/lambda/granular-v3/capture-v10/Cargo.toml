@@ -50,6 +50,7 @@ name = "local-run"
 path = "src/bin/local_run.rs"
 
 [patch.crates-io]
+lambda_runtime = { path = "vendor/lambda_runtime-0.14.4" }
 tempfile = { path = "vendor/tempfile-3.27.0" }
 datafusion-physical-expr = { path = "vendor/datafusion-physical-expr-50.3.0" }
 datafusion = { path = "vendor/datafusion-50.3.0" }
@@ -74,3 +75,11 @@ path = "src/bin/target_process_probe.rs"
 [[bin]]
 name = "remote-trace-probe"
 path = "src/bin/remote_trace_probe.rs"
+
+[[bin]]
+name = "remote-query-probe"
+path = "src/bin/remote_query_probe.rs"
+
+[[bin]]
+name = "runtime-response-probe"
+path = "src/bin/runtime_response_probe.rs"

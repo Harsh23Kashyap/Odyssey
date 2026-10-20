@@ -335,7 +335,7 @@ impl Optimizer {
             log_plan(&format!("Optimizer input (pass {i})"), &new_plan);
 
             for rule in &self.rules {
-                if granular_trace::current().is_some() { granular_trace::event("planning.logical_rule.before", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())})); }
+                if granular_trace::current().is_some() { granular_trace::telemetry_allocations(|| granular_trace::event("planning.logical_rule.before", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())}))); }
                 let mut granular_rule = granular_trace::span("planning.logical_optimizer.rule");
                 // If skipping failed rules, copy plan before attempting to rewrite
                 // as rewriting is destructive
@@ -371,7 +371,7 @@ impl Optimizer {
 
                 if result.is_err() { if let Some(timing)=granular_rule.as_mut(){timing.error();} }
                 drop(granular_rule);
-                if let Ok(transformed)=&result { if granular_trace::current().is_some() { granular_trace::event("planning.logical_rule.after", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(transformed.data.display_indent_schema().to_string())})); } }
+                if let Ok(transformed)=&result { if granular_trace::current().is_some() { granular_trace::telemetry_allocations(|| granular_trace::event("planning.logical_rule.after", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(transformed.data.display_indent_schema().to_string())}))); } }
                 // Handle results
                 match (result, prev_plan) {
                     // OptimizerRule was successful

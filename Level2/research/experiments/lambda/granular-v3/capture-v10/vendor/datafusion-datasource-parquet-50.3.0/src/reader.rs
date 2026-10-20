@@ -107,7 +107,14 @@ impl AsyncFileReader for ParquetFileReader {
         let bytes_scanned = range.end - range.start;
         self.file_metrics.bytes_scanned.add(bytes_scanned as usize);
         granular_trace::counter("parquet.read.range", range.start, range.end);
-        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.bytes", self.inner.get_bytes(range)))
+        let future = self.inner.get_bytes(range);
+        granular_trace::telemetry_allocations(|| {
+            Box::pin(granular_trace::instrument_optional(
+                granular_trace::current(),
+                "parquet.read.bytes",
+                future,
+            ))
+        })
     }
 
     fn get_byte_ranges(
@@ -120,14 +127,28 @@ impl AsyncFileReader for ParquetFileReader {
         let total: u64 = ranges.iter().map(|r| r.end - r.start).sum();
         self.file_metrics.bytes_scanned.add(total as usize);
         for range in &ranges {granular_trace::counter("parquet.read.range", range.start, range.end);}
-        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.ranges", self.inner.get_byte_ranges(ranges)))
+        let future = self.inner.get_byte_ranges(ranges);
+        granular_trace::telemetry_allocations(|| {
+            Box::pin(granular_trace::instrument_optional(
+                granular_trace::current(),
+                "parquet.read.ranges",
+                future,
+            ))
+        })
     }
 
     fn get_metadata<'a>(
         &'a mut self,
         options: Option<&'a ArrowReaderOptions>,
     ) -> BoxFuture<'a, parquet::errors::Result<Arc<ParquetMetaData>>> {
-        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.metadata.load", self.inner.get_metadata(options)))
+        let future = self.inner.get_metadata(options);
+        granular_trace::telemetry_allocations(|| {
+            Box::pin(granular_trace::instrument_optional(
+                granular_trace::current(),
+                "parquet.metadata.load",
+                future,
+            ))
+        })
     }
 }
 
