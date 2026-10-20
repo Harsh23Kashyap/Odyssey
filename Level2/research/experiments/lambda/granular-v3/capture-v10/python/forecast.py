@@ -2,6 +2,7 @@
 from collections import defaultdict
 from datetime import datetime, timezone
 import json
+import hashlib
 import math
 from pathlib import Path
 import shutil
@@ -34,10 +35,11 @@ def storage_arrangement(config):
 
 LOCAL_TRACE_RELATIVE = Path('evidence/qualification/local-Q6-SF1-N1-r2/trace/trace-index.json')
 R9_CAMPAIGN_ID = 'lambda-granular-v3-capture-r9'
+MAX_LIVE_PRICE_SOURCE_BYTES = 16 * 1024 * 1024
 
 
 def verify_live_price_sources(root, regional, transfer):
-    """Verify that saved price bytes still match each public AWS current index."""
+    """Verify archived price bytes against the complete current public index body."""
     root = Path(root).resolve()
     checked_at = datetime.now(timezone.utc).isoformat()
     sources = list(regional['prices'].values()) + [transfer]
@@ -46,25 +48,66 @@ def verify_live_price_sources(root, regional, transfer):
         local = root / source['path']
         if local.is_symlink() or not local.is_file() or digest(local) != source['sha256']:
             raise ValueError('PRICE_SOURCE_BYTES_CHANGED:' + source['path'])
-        request = Request(source['url'], method='HEAD', headers={'User-Agent': 'lambda-granular-v3-price-check/1'})
+        expected_bytes = local.stat().st_size
+        if expected_bytes > MAX_LIVE_PRICE_SOURCE_BYTES:
+            raise ValueError('PRICE_SOURCE_EXCEEDS_STREAMING_GET_CAP:' + source['path'])
+        request = Request(source['url'], method='HEAD', headers={
+            'User-Agent': 'lambda-granular-v3-price-check/1', 'Accept-Encoding': 'identity'})
         with urlopen(request, timeout=30) as response:
             headers = response.headers
             length = headers.get('Content-Length')
-            if response.status != 200 or length is None or int(length) != local.stat().st_size:
+            if response.status != 200 or length is None or int(length) != expected_bytes:
                 raise ValueError('LIVE_PRICE_INDEX_IDENTITY_MISMATCH:' + source['path'])
             version_id = headers.get('x-amz-version-id')
             etag = headers.get('ETag')
             last_modified = headers.get('Last-Modified')
             if not (version_id and etag and last_modified):
                 raise ValueError('LIVE_PRICE_INDEX_VERSION_HEADERS_MISSING:' + source['path'])
-            rows.append({'url': source['url'], 'path': source['path'], 'sha256': source['sha256'],
-                'bytes': local.stat().st_size, 'publication_date': source.get('publication_date'),
-                'http_status': response.status, 'content_length': int(length), 'etag': etag,
-                'version_id': version_id, 'last_modified': last_modified,
-                'saved_bytes_match_current_index_length': True,
-                'limitation': 'HEAD metadata confirms current endpoint version metadata and byte length; SHA-256 is verified against the archived local payload, not recomputed from a newly downloaded response body.'})
-    output = {'schema_version': 1, 'checked_at_utc': checked_at,
-        'scope': 'PUBLIC_AWS_PRICING_INDEX_HEAD_CHECK; NO_AWS_ACCOUNT_API_CALL', 'sources': rows}
+        get_request = Request(source['url'], method='GET', headers={
+            'User-Agent': 'lambda-granular-v3-price-check/1', 'Accept-Encoding': 'identity',
+            'If-Match': etag, 'If-Unmodified-Since': last_modified})
+        get_hash = hashlib.sha256()
+        get_bytes = 0
+        with urlopen(get_request, timeout=30) as response:
+            get_headers = response.headers
+            get_length = get_headers.get('Content-Length')
+            get_version = get_headers.get('x-amz-version-id')
+            get_etag = get_headers.get('ETag')
+            get_last_modified = get_headers.get('Last-Modified')
+            if response.status != 200:
+                raise ValueError('LIVE_PRICE_GET_STATUS_MISMATCH:' + source['path'])
+            if get_length is not None and int(get_length) != expected_bytes:
+                raise ValueError('LIVE_PRICE_GET_LENGTH_MISMATCH:' + source['path'])
+            if (get_version != version_id or get_etag != etag
+                    or get_last_modified != last_modified):
+                raise ValueError('LIVE_PRICE_GET_HEAD_IDENTITY_MISMATCH:' + source['path'])
+            while True:
+                block = response.read(64 * 1024)
+                if not block:
+                    break
+                get_bytes += len(block)
+                if get_bytes > expected_bytes:
+                    raise ValueError('LIVE_PRICE_GET_LENGTH_MISMATCH:' + source['path'])
+                get_hash.update(block)
+        downloaded_sha = get_hash.hexdigest()
+        if get_bytes != expected_bytes:
+            raise ValueError('LIVE_PRICE_GET_LENGTH_MISMATCH:' + source['path'])
+        if downloaded_sha != source['sha256']:
+            raise ValueError('LIVE_PRICE_BODY_SHA256_MISMATCH:' + source['path'])
+        rows.append({'url': source['url'], 'path': source['path'], 'sha256': source['sha256'],
+            'bytes': expected_bytes, 'publication_date': source.get('publication_date'),
+            'http_status': 200, 'content_length': int(length), 'etag': etag,
+            'version_id': version_id, 'last_modified': last_modified,
+            'verification_mode': 'HEAD_AND_STREAMING_GET_SHA256_V1',
+            'get_http_status': 200, 'get_content_length': int(get_length) if get_length is not None else None,
+            'get_bytes_read': get_bytes, 'get_sha256': downloaded_sha,
+            'get_etag': get_etag, 'get_version_id': get_version,
+            'get_last_modified': get_last_modified,
+            'saved_bytes_match_current_index_length': True,
+            'saved_bytes_match_current_index_body': True,
+            'limitation': 'The current public endpoint body was fully streamed and SHA-256 matched the archived payload; HEAD and conditional GET headers bind the observed current version metadata.'})
+    output = {'schema_version': 2, 'checked_at_utc': checked_at,
+        'scope': 'PUBLIC_AWS_PRICING_INDEX_HEAD_AND_STREAMING_GET_CHECK; NO_AWS_ACCOUNT_API_CALL', 'sources': rows}
     path = root / 'evidence/sources/pricing/current-head-check.json'
     supersede_json(path, output, root / 'evidence/sources/pricing/history')
     return path
