@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
-    collections::{BTreeMap, HashMap},
+    collections::{BTreeMap, HashMap, VecDeque},
     path::Path,
     sync::Arc,
     time::Instant,
@@ -636,36 +636,64 @@ fn match_rows(actual: &[BTreeMap<String, Value>], expected: &[Value], subset: bo
     if actual.len() > expected.len() || (!subset && actual.len() != expected.len()) {
         return false;
     }
-    fn augment(
-        i: usize,
-        edges: &[Vec<usize>],
-        seen: &mut [bool],
-        assigned: &mut [Option<usize>],
-    ) -> bool {
-        for &j in &edges[i] {
-            if seen[j] {
-                continue;
-            }
-            seen[j] = true;
-            if assigned[j].is_none() || augment(assigned[j].unwrap(), edges, seen, assigned) {
-                assigned[j] = Some(i);
-                return true;
+    let mut assigned = vec![None; expected.len()];
+    let mut seen_left = vec![0usize; actual.len()];
+    let mut seen_right = vec![0usize; expected.len()];
+    let mut parent_left = vec![None; actual.len()];
+    let mut parent_right = vec![None; expected.len()];
+    let mut queue = VecDeque::with_capacity(actual.len());
+    let mut generation = 0usize;
+
+    for root in 0..actual.len() {
+        generation = generation.wrapping_add(1);
+        if generation == 0 {
+            seen_left.fill(0);
+            seen_right.fill(0);
+            generation = 1;
+        }
+        queue.clear();
+        queue.push_back(root);
+        seen_left[root] = generation;
+        parent_left[root] = None;
+        let mut free_right = None;
+
+        'search: while let Some(left) = queue.pop_front() {
+            for right in 0..expected.len() {
+                if seen_right[right] == generation
+                    || !same_row_json(&actual[left], &expected[right])
+                {
+                    continue;
+                }
+                seen_right[right] = generation;
+                parent_right[right] = Some(left);
+                if let Some(matched_left) = assigned[right] {
+                    if seen_left[matched_left] != generation {
+                        seen_left[matched_left] = generation;
+                        parent_left[matched_left] = Some(right);
+                        queue.push_back(matched_left);
+                    }
+                } else {
+                    free_right = Some(right);
+                    break 'search;
+                }
             }
         }
-        false
+
+        let Some(mut right) = free_right else {
+            return false;
+        };
+        loop {
+            let left = parent_right[right].expect("augmenting path has a parent");
+            let previously_matched = parent_left[left];
+            assigned[right] = Some(left);
+            if let Some(previous_right) = previously_matched {
+                right = previous_right;
+            } else {
+                break;
+            }
+        }
     }
-    let edges = actual
-        .iter()
-        .map(|a| {
-            expected
-                .iter()
-                .enumerate()
-                .filter_map(|(j, e)| same_row_json(a, e).then_some(j))
-                .collect::<Vec<_>>()
-        })
-        .collect::<Vec<_>>();
-    let mut assigned = vec![None; expected.len()];
-    (0..actual.len()).all(|i| augment(i, &edges, &mut vec![false; expected.len()], &mut assigned))
+    true
 }
 pub fn validate_rows(rows: &[BTreeMap<String, Value>], reference: &Value) -> Result<()> {
     let expected = reference["rows"]
@@ -1068,6 +1096,18 @@ mod tests {
         ];
         let reference = json!({"order_policy":{"keys":["k"]},"rows":[{"k":1,"v":3},{"k":1,"v":2}]});
         assert!(validate_rows(&rows, &reference).is_ok());
+    }
+    #[test]
+    fn unordered_tolerant_matching_finds_augmenting_assignment_without_edge_matrix() {
+        let actual = vec![
+            BTreeMap::from([("x".into(), json!(0.00000075))]),
+            BTreeMap::from([("x".into(), json!(-0.0000009))]),
+        ];
+        let reference = json!({
+            "order_policy":{"kind":"unordered"},
+            "rows":[{"x":0.0},{"x":0.0000015}]
+        });
+        assert!(validate_rows(&actual, &reference).is_ok());
     }
 }
 

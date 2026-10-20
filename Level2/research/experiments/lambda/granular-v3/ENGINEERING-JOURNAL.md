@@ -125103,3 +125103,22 @@ cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"'
 **What this establishes:** expected result rows are no longer cloned into a second map tree just for correctness comparison.
 
 **What it does not establish:** actual output row maps still coexist with the parsed reference `Value`, and the matching algorithm retains bounded edge/assignment vectors. The observation tree, trace/collector/sampler state, SDK/runtime allocations, and aggregate live memory remain outside a single hard cap. The shared 64 MiB admission gate remains **NOT MET**.
+
+### R10 bound unordered-result matching workspace
+
+**Date:** 2026-10-20 UTC. **Scope:** local worker correctness matcher and library regression tests only. No AWS call, deployment, query dispatch, external archive upload, or reserve access occurred.
+
+The previous unordered-multiset matcher first built a `Vec<Vec<usize>>` of every compatible actual-to-reference row pair. That edge matrix can require O(actual rows × expected rows) integers in addition to both row datasets. The matcher now performs a breadth-first augmenting-path search and checks row compatibility on demand. It keeps one assignment/index/parent array per side and a queue, so its retained matching workspace grows linearly with actual plus expected row counts. It preserves one-to-one multiplicity and handles overlapping floating-point tolerance matches; pair comparison work can still be quadratic in the worst case, but it no longer stores the quadratic edge set.
+
+**Verification command, from `capture-v10`:**
+
+~~~sh
+cargo fmt --all
+cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"' --config 'source.vendored-sources.directory="vendor/registry-vendored"' --lib
+~~~
+
+**Observed result:** formatting completed and the library suite passed **39 tests, 0 failed**. The added regression uses non-transitive tolerance neighborhoods that require rematching one row to preserve the one-to-one assignment; existing unordered, tie, ordering, and numeric-contract tests also pass. Existing vendored DataFusion/Parquet warnings remain.
+
+**What this establishes:** unordered result validation no longer allocates a materialized compatibility-edge matrix; its retained search workspace scales linearly with row counts.
+
+**What it does not establish:** actual row maps and reference JSON remain resident; search time may be quadratic; row-index arrays, queue, JSON object maps, observation, recorder, extension, sampler, and SDK/runtime state are not combined under a strict allocator cap. The shared 64 MiB admission gate remains **NOT MET**.
