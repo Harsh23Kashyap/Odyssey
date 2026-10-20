@@ -101,6 +101,14 @@ fn canonical_rows_digest(rows: &[BTreeMap<String, Value>]) -> Result<String> {
     Ok(format!("{:x}", hasher.finalize()))
 }
 
+fn rows_into_json(rows: Vec<BTreeMap<String, Value>>) -> Value {
+    Value::Array(
+        rows.into_iter()
+            .map(|row| Value::Object(row.into_iter().collect()))
+            .collect(),
+    )
+}
+
 fn materialize_result_batches(
     batches: &[datafusion::arrow::record_batch::RecordBatch],
     schema: &datafusion::arrow::datatypes::Schema,
@@ -887,7 +895,10 @@ pub async fn execute(
                         error = json!({"category":"MISSING_REFERENCE"})
                     };
                     stages.insert("result_validate_ns".into(), elapsed(t));
-                    result_rows = json!(rows);
+                    // Validation and hashing are complete. Move the owned row
+                    // keys and values into the compatibility JSON result tree
+                    // rather than serializing and cloning the whole dataset.
+                    result_rows = rows_into_json(rows);
                 }
                 Err(e) => {
                     let message = e.to_string();
@@ -939,6 +950,22 @@ mod tests {
             materialize_result_batches_with_limits(&[batch], schema.as_ref(), 1024, 10).unwrap();
         let previous = sha256(&serde_json::to_vec(&rows).unwrap());
         assert_eq!(canonical_rows_digest(&rows).unwrap(), previous);
+    }
+
+    #[test]
+    fn compatibility_result_json_moves_rows_without_changing_values_or_order() {
+        let rows = vec![
+            BTreeMap::from([("a".into(), json!(1)), ("z".into(), json!("first"))]),
+            BTreeMap::from([("a".into(), Value::Null), ("z".into(), json!("second"))]),
+        ];
+        let encoded = rows_into_json(rows);
+        assert_eq!(
+            encoded,
+            json!([
+                {"a":1,"z":"first"},
+                {"a":null,"z":"second"}
+            ])
+        );
     }
 
     #[test]

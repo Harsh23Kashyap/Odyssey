@@ -125065,3 +125065,22 @@ cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"'
 **What this establishes:** the temporary JSON bytes for each parsed batch are released before decimal normalization and size accounting, without changing tested result and validation behavior.
 
 **What it does not establish:** no aggregate peak-memory measurement was made; the full result-row maps, correctness reference, observation JSON tree, recorder and runtime allocations remain. The shared 64 MiB admission gate remains **NOT MET**.
+
+### R10 compatibility result-tree copy reduction
+
+**Date:** 2026-10-20 UTC. **Scope:** local worker result conversion and library tests only. No AWS call, deployment, query dispatch, external archive upload, or reserve access occurred.
+
+After result rows passed correctness validation, `json!(rows)` serialized the entire `Vec<BTreeMap<String, Value>>` into a second JSON tree, duplicating owned strings and nested values at the point of conversion. The new `rows_into_json` consumes the vector and moves each row's keys and values into the compatibility `result_rows` array of JSON objects. This preserves the field, values, and row order while avoiding a full clone of the result payload. Rebuilding the per-row map nodes can still allocate; this is not a fixed-arena conversion and is not an allocator cap.
+
+**Verification command, from `capture-v10`:**
+
+~~~sh
+cargo fmt --all
+cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"' --config 'source.vendored-sources.directory="vendor/registry-vendored"' --lib
+~~~
+
+**Observed result:** formatting completed and the library suite passed **38 tests, 0 failed**. The added regression test compares the moved JSON value with the expected result, including row order and null values. Existing vendored DataFusion/Parquet warnings remain.
+
+**What this establishes:** the compatibility result payload no longer needs a second cloned copy of all row keys and nested values after validation.
+
+**What it does not establish:** row maps still coexist with the parsed correctness reference until validation ends; JSON object map nodes still allocate; the observation tree, trace/collector/sampler state, SDK/runtime allocations, and aggregate live memory remain outside a single hard cap. The shared 64 MiB admission gate remains **NOT MET**.
