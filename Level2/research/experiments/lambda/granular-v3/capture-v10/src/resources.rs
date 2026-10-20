@@ -1,8 +1,13 @@
 //! Process samples use their own clock domain; they are not query-isolated CPU or memory.
 use crate::elapsed;
 use granular_trace::{PoolClass, PoolLease, TelemetryMemoryPool};
-use serde::{ser::SerializeMap, Serialize, Serializer};
-use serde_json::{json, Value};
+use serde::{Serialize, Serializer, ser::SerializeMap};
+use serde_json::{Value, json};
+#[cfg(unix)]
+use std::os::{
+    fd::{FromRawFd, IntoRawFd},
+    unix::ffi::OsStrExt,
+};
 use std::{
     io::{BufWriter, Read, Write},
     path::{Path, PathBuf},
@@ -220,64 +225,158 @@ struct WorkspaceUsage {
 }
 fn workspace_usage(root: &Path) -> WorkspaceUsage {
     let mut totals = RoleBytes::default();
-    let mut pending = vec![root.to_path_buf()];
+    // Keep only bounded directory handles. openat/fstatat operate relative to
+    // each handle, so traversal never constructs a Vec<PathBuf> or per-entry
+    // joined PathBuf. The stack capacity equals the directory admission cap.
+    let mut pending: [Option<PendingDirectory>; WORKSPACE_DIRECTORY_CAP] =
+        std::array::from_fn(|_| None);
+    let mut pending_len = 0;
+    #[cfg(unix)]
+    let root_fd = {
+        let path = std::ffi::CString::new(root.as_os_str().as_bytes());
+        path.ok()
+            .map(|path| unsafe {
+                libc::open(
+                    path.as_ptr(),
+                    libc::O_RDONLY | libc::O_DIRECTORY | libc::O_CLOEXEC,
+                )
+            })
+            .unwrap_or(-1)
+    };
+    #[cfg(unix)]
+    if root_fd >= 0 {
+        // SAFETY: open returned a new descriptor which is transferred into File.
+        pending[0] = Some(PendingDirectory {
+            file: unsafe { std::fs::File::from_raw_fd(root_fd) },
+            root_role: None,
+            root_component_seen: false,
+        });
+        pending_len = 1;
+    }
     let mut examined = 0;
     let mut directories = 0;
     let mut errors = 0;
     let mut traversal_truncated = false;
-    while let Some(dir) = pending.pop() {
+    #[cfg(unix)]
+    if pending_len == 0 {
+        errors += 1;
+    }
+    while pending_len > 0 {
         if examined >= WORKSPACE_ENTRY_CAP || directories >= WORKSPACE_DIRECTORY_CAP {
             break;
         }
+        pending_len -= 1;
+        let directory = pending[pending_len]
+            .take()
+            .expect("occupied directory stack slot");
         directories += 1;
-        match std::fs::read_dir(dir) {
-            Ok(entries) => {
-                for entry in entries {
-                    if examined >= WORKSPACE_ENTRY_CAP {
-                        break;
+        #[cfg(unix)]
+        {
+            let fd = directory.file.into_raw_fd();
+            // SAFETY: fd is owned and fdopendir takes ownership on success.
+            let stream = unsafe { libc::fdopendir(fd) };
+            if stream.is_null() {
+                unsafe {
+                    libc::close(fd);
+                }
+                errors += 1;
+                continue;
+            }
+            let _stream = DirectoryStream(stream);
+            loop {
+                set_errno(0);
+                // SAFETY: stream remains valid until DirectoryStream drops.
+                let entry = unsafe { libc::readdir(stream) };
+                if entry.is_null() {
+                    if get_errno() != 0 {
+                        errors += 1;
                     }
-                    examined += 1;
-                    match entry {
-                        Ok(entry) => match entry.file_type() {
-                            Ok(kind) if kind.is_dir() => {
-                                if pending.len() + directories < WORKSPACE_DIRECTORY_CAP {
-                                    pending.push(entry.path());
+                    break;
+                }
+                // SAFETY: d_name is NUL-terminated by readdir and valid until next call.
+                let name = unsafe { std::ffi::CStr::from_ptr((*entry).d_name.as_ptr()) };
+                let bytes = name.to_bytes();
+                if bytes == b"." || bytes == b".." {
+                    continue;
+                }
+                if examined >= WORKSPACE_ENTRY_CAP {
+                    break;
+                }
+                examined += 1;
+                let mut stat = std::mem::MaybeUninit::<libc::stat>::uninit();
+                // SAFETY: name and stat pointers are valid; no symlink following matches file_type().
+                if unsafe {
+                    libc::fstatat(
+                        fd,
+                        name.as_ptr(),
+                        stat.as_mut_ptr(),
+                        libc::AT_SYMLINK_NOFOLLOW,
+                    )
+                } != 0
+                {
+                    errors += 1;
+                    continue;
+                }
+                let stat = unsafe { stat.assume_init() };
+                let kind = stat.st_mode & libc::S_IFMT;
+                if kind == libc::S_IFDIR {
+                    if pending_len + directories < WORKSPACE_DIRECTORY_CAP {
+                        // SAFETY: openat returns a fresh descriptor on success.
+                        let child_fd = unsafe {
+                            libc::openat(
+                                fd,
+                                name.as_ptr(),
+                                libc::O_RDONLY
+                                    | libc::O_DIRECTORY
+                                    | libc::O_CLOEXEC
+                                    | libc::O_NOFOLLOW,
+                            )
+                        };
+                        if child_fd < 0 {
+                            errors += 1;
+                        } else {
+                            // SAFETY: child_fd ownership moves into File.
+                            pending[pending_len] = Some(PendingDirectory {
+                                file: unsafe { std::fs::File::from_raw_fd(child_fd) },
+                                root_role: if directory.root_component_seen {
+                                    directory.root_role
                                 } else {
-                                    traversal_truncated = true;
-                                }
-                            }
-                            Ok(kind) if kind.is_file() => {
-                                let path = entry.path();
-                                let relative = path.strip_prefix(root).unwrap_or(&path);
-                                let category = match relative
-                                    .components()
-                                    .next()
-                                    .and_then(|c| c.as_os_str().to_str())
-                                {
-                                    Some("trace") => 0,
-                                    Some("spill") => 1,
-                                    Some("auxiliary") => 2,
-                                    _ if path.extension().is_some_and(|e| e == "parquet") => 3,
-                                    _ => 4,
-                                };
-                                if let Ok(m) = entry.metadata() {
-                                    let total = totals.0[category].get_or_insert(0);
-                                    if let Some(next) = total.checked_add(m.len()) {
-                                        *total = next;
-                                    } else {
-                                        errors += 1;
-                                    }
-                                } else {
-                                    errors += 1;
-                                }
-                            }
-                            _ => errors += 1,
-                        },
-                        Err(_) => errors += 1,
+                                    role_for_name(bytes)
+                                },
+                                root_component_seen: true,
+                            });
+                            pending_len += 1;
+                        }
+                    } else {
+                        traversal_truncated = true;
                     }
+                } else if kind == libc::S_IFREG {
+                    let category = directory.root_role.unwrap_or_else(|| {
+                        if !directory.root_component_seen {
+                            if let Some(role) = role_for_name(bytes) {
+                                return role;
+                            }
+                        }
+                        let path = Path::new(std::ffi::OsStr::from_bytes(bytes));
+                        if path
+                            .extension()
+                            .is_some_and(|extension| extension == "parquet")
+                        {
+                            3
+                        } else {
+                            4
+                        }
+                    });
+                    let total = totals.0[category].get_or_insert(0);
+                    if let Some(next) = total.checked_add(stat.st_size.max(0) as u64) {
+                        *total = next;
+                    } else {
+                        errors += 1;
+                    }
+                } else {
+                    errors += 1;
                 }
             }
-            Err(_) => errors += 1,
         }
     }
     WorkspaceUsage {
@@ -288,7 +387,7 @@ fn workspace_usage(root: &Path) -> WorkspaceUsage {
         examined_directories: directories,
         directory_cap: WORKSPACE_DIRECTORY_CAP,
         errors,
-        availability: if pending.is_empty()
+        availability: if pending_len == 0
             && !traversal_truncated
             && examined < WORKSPACE_ENTRY_CAP
             && errors == 0
@@ -298,6 +397,52 @@ fn workspace_usage(root: &Path) -> WorkspaceUsage {
             "PARTIAL"
         },
     }
+}
+
+#[cfg(unix)]
+struct PendingDirectory {
+    file: std::fs::File,
+    root_role: Option<usize>,
+    root_component_seen: bool,
+}
+#[cfg(unix)]
+struct DirectoryStream(*mut libc::DIR);
+#[cfg(unix)]
+impl Drop for DirectoryStream {
+    fn drop(&mut self) {
+        unsafe {
+            libc::closedir(self.0);
+        }
+    }
+}
+#[cfg(unix)]
+fn role_for_name(name: &[u8]) -> Option<usize> {
+    match name {
+        b"trace" => Some(0),
+        b"spill" => Some(1),
+        b"auxiliary" => Some(2),
+        _ => None,
+    }
+}
+#[cfg(target_os = "linux")]
+fn set_errno(value: i32) {
+    unsafe {
+        *libc::__errno_location() = value;
+    }
+}
+#[cfg(target_os = "linux")]
+fn get_errno() -> i32 {
+    unsafe { *libc::__errno_location() }
+}
+#[cfg(target_os = "macos")]
+fn set_errno(value: i32) {
+    unsafe {
+        *libc::__error() = value;
+    }
+}
+#[cfg(target_os = "macos")]
+fn get_errno() -> i32 {
+    unsafe { *libc::__error() }
 }
 #[derive(Serialize)]
 struct SampleRecord<'a> {
@@ -490,6 +635,35 @@ mod tests {
             std::fs::create_dir(root.join(i.to_string())).unwrap();
         }
         assert_eq!(workspace_usage(&root).availability, "PARTIAL");
+        std::fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn workspace_walk_preserves_role_precedence_and_exact_file_bytes() {
+        let root =
+            std::env::temp_dir().join(format!("granular-workspace-roles-{}", uuid::Uuid::new_v4()));
+        for directory in [
+            "trace",
+            "spill/nested",
+            "auxiliary",
+            "other/trace",
+            "other/spill",
+        ] {
+            std::fs::create_dir_all(root.join(directory)).unwrap();
+        }
+        std::fs::write(root.join("trace/chunk.parquet"), [0; 7]).unwrap();
+        std::fs::write(root.join("spill/nested/input.parquet"), [0; 11]).unwrap();
+        std::fs::write(root.join("auxiliary/item"), [0; 3]).unwrap();
+        std::fs::write(root.join("direct.parquet"), [0; 5]).unwrap();
+        std::fs::write(root.join("other/trace/item"), [0; 2]).unwrap();
+        std::fs::write(root.join("other/spill/item.parquet"), [0; 6]).unwrap();
+        let usage = workspace_usage(&root);
+        assert_eq!(usage.availability, "MEASURED");
+        assert_eq!(
+            usage.bytes_by_role.0,
+            [Some(7), Some(11), Some(3), Some(11), Some(2)]
+        );
+        assert_eq!(usage.examined_directories, 8);
+        assert_eq!(usage.examined_entries, 13);
         std::fs::remove_dir_all(root).unwrap();
     }
     #[test]
