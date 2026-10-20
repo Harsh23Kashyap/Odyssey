@@ -1658,27 +1658,27 @@
     {
       "boundary": "operator.execute",
       "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
-      "line": 45
+      "line": 59
     },
     {
       "boundary": "operator.stream_identity",
       "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
-      "line": 46
+      "line": 60
     },
     {
       "boundary": "operator.poll",
       "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
-      "line": 60
+      "line": 74
     },
     {
       "boundary": "operator.stream_poll_identity",
       "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
-      "line": 61
+      "line": 75
     },
     {
       "boundary": "operator.stream_drop",
       "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
-      "line": 73
+      "line": 87
     },
     {
       "boundary": "join.dynamic_filter.bounds",
@@ -2033,22 +2033,22 @@
     {
       "boundary": "spill.file.identity",
       "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
-      "line": 354
+      "line": 355
     },
     {
       "boundary": "spill.ipc.writer_schema",
       "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
-      "line": 355
+      "line": 358
     },
     {
       "boundary": "spill.ipc.encode_write",
       "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
-      "line": 368
+      "line": 371
     },
     {
       "boundary": "spill.ipc.finish",
       "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
-      "line": 382
+      "line": 385
     },
     {
       "boundary": "spill.file.allocate",
@@ -2163,7 +2163,7 @@
     {
       "boundary": "parquet.stream.stop.dynamic_pruning",
       "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
-      "line": 473
+      "line": 480
     },
     {
       "boundary": "parquet.pruning.page_index",
@@ -2188,17 +2188,17 @@
     {
       "boundary": "parquet.read.range",
       "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
-      "line": 122
+      "line": 129
     },
     {
       "boundary": "parquet.read.range",
       "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
-      "line": 238
+      "line": 259
     },
     {
       "boundary": "parquet.read.range",
       "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
-      "line": 251
+      "line": 272
     },
     {
       "boundary": "parquet.pruning.range",
@@ -2287,7 +2287,7 @@
   },
   "worker_catalog": {
     "path": "config/worker-measurement-catalog.json",
-    "sha256": "fb3d0642e179d4dafea123171bfad93b5bf80477c3d04b6c50b792ed0d65ba17",
+    "sha256": "ba6cae6f294959070a7ae7ec07c584544f1ce4f58233e840cf56f4e0c2c50d90",
     "scope": "Separate direct worker/application boundaries; pinned vendor hook inventory unchanged."
   }
 }

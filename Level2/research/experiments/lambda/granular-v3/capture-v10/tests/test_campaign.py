@@ -23,7 +23,7 @@ class CampaignTests(unittest.TestCase):
         self.cloudwatch = copy.deepcopy(self.config)
         self.cloudwatch['platform_capture'] = {'mode': 'cloudwatch_only'}
         self.cloudwatch['telemetry_resource_contract']['extension']['deployed'] = False
-        self.cloudwatch['telemetry_resource_contract']['combined_telemetry_rss']['worker_resource_sampler_scope'] = 'WORKER_PROCESS_ONLY_EXCLUDES_EXTENSION'
+        self.cloudwatch['telemetry_resource_contract']['combined_telemetry_rss']['worker_resource_sampler_scope'] = 'WORKER_PROCESS_ONLY_EXCLUDES_EXTERNAL_HELPER'
 
     def test_status_marks_stale_gates_and_keeps_reserve_sealed(self):
         from actions import digest
@@ -127,12 +127,19 @@ class CampaignTests(unittest.TestCase):
         from campaign import telemetry_resource_contract
         import copy
         contract=telemetry_resource_contract(self.config)
-        self.assertEqual(contract['recorder']['controlled_buffer_budget_bytes'],32*1024**2)
+        self.assertEqual(contract['recorder']['controlled_buffer_budget_bytes'],16*1024**2)
+        self.assertEqual(contract['recorder']['remote_producer_arena_bytes'],4*1024**2)
+        self.assertEqual(contract['recorder']['shared_ring_mapping_bytes'],1_052_672)
         self.assertEqual(contract['recorder']['producer_wait_ms'],100)
+        self.assertEqual(contract['extension']['helper_rlimit_as_bytes'],40*1024**2)
+        self.assertEqual(contract['extension']['rust_global_alloc_cap_bytes'],31*1024**2)
+        self.assertTrue(contract['extension']['rust_cap_nested_in_helper_rlimit_as'])
         self.assertEqual(contract['extension']['raw_batch_cap_bytes'],256*1024)
         self.assertEqual(contract['extension']['pending_disk_spool_cap_bytes'],64*1024**2)
+        self.assertEqual(contract['accounting_envelope_bytes'],56*1024**2)
+        self.assertEqual(contract['unassigned_headroom_bytes'],8*1024**2)
         self.assertIsNone(contract['combined_telemetry_rss']['hard_cap_bytes'])
-        self.assertEqual(contract['combined_telemetry_rss']['worker_resource_sampler_scope'], 'WORKER_PROCESS_INCLUDES_INTERNAL_EXTENSION' if self.config.get('platform_capture',{}).get('mode')=='telemetry_api_internal' else 'WORKER_PROCESS_ONLY_EXCLUDES_EXTENSION')
+        self.assertEqual(contract['combined_telemetry_rss']['worker_resource_sampler_scope'], 'WORKER_PROCESS_INCLUDES_INTERNAL_EXTENSION' if self.config.get('platform_capture',{}).get('mode')=='telemetry_api_internal' else 'WORKER_PROCESS_ONLY_EXCLUDES_EXTERNAL_HELPER')
         changed=copy.deepcopy(self.config)
         changed['telemetry_resource_contract']['combined_telemetry_rss']['hard_cap_bytes']=64*1024**2
         with self.assertRaisesRegex(ValueError,'TELEMETRY_RESOURCE_SCOPE_CONTRACT_MISMATCH'):
@@ -143,6 +150,12 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(sum(row['limit_bytes'] for row in manifest['classes']),64*1024**2)
         self.assertFalse(manifest['physical_rss_hard_cap'])
         self.assertEqual(manifest['producer_wait_ms'],100)
+        self.assertEqual(manifest['accounting_model']['worker_fixed_heap_bytes'],16*1024**2)
+        self.assertEqual(manifest['accounting_model']['producer_arena_bytes'],4*1024**2)
+        self.assertEqual(manifest['accounting_model']['helper_rlimit_as_bytes'],40*1024**2)
+        self.assertEqual(manifest['accounting_model']['helper_rust_global_alloc_cap_bytes'],31*1024**2)
+        self.assertEqual(manifest['accounting_model']['shared_ring_mapping_bytes'],1_052_672)
+        self.assertEqual(manifest['accounting_model']['unassigned_headroom_bytes'],8*1024**2)
         changed=copy.deepcopy(self.config)
         changed['telemetry_memory_pool_manifest']['sha256']='0'*64
         with self.assertRaisesRegex(ValueError,'MANIFEST_MISSING_OR_CHANGED'):
@@ -282,11 +295,64 @@ class CampaignTests(unittest.TestCase):
              'qualification':{'benchmark_eligible':True},
              'observation':{'query_success':True,'plan_parity_status':'MATCH',
                 'trace_identity_coverage':{'contract':IDENTITY_CONTRACT,'complete':True},
-                'trace_index':{'configured_memory_budget_bytes':32*1024**2,
-                               'boundaries':{'1':'parquet.codec.decompress','2':'parquet.batch.decode_to_arrow'}}}}
+                'trace_index':{'remote_producer_arena_bytes':4*1024**2,
+                               'shared_ring_mapping_bytes':1_052_672,
+                               'configured_producer_wait_ms':100,
+                               'boundaries':{'1':'parquet.codec.decompress','2':'parquet.batch.decode_to_arrow'}},
+                'worker_telemetry_heap':{'capacity_bytes':16*1024**2,'fixed_metadata_bytes':4096,
+                    'allocatable_bytes':16*1024**2-4096,'requested_live_bytes':512,
+                    'requested_peak_bytes':2048,'charged_live_bytes':1024,'charged_peak_bytes':4096,
+                    'denied_allocations':0,'live_values_are_per_query':False,
+                    'measurement_scope':'WORKER_PROCESS_LIFETIME_CUMULATIVE',
+                    'peak_scope':'PROCESS_LIFETIME_NOT_QUERY',
+                    'snapshot_boundary':'AFTER_TRACE_FINALIZATION_BEFORE_OBSERVATION_SERIALIZATION_AND_UPLOAD'}}}
         with tempfile.TemporaryDirectory() as tmp, patch('campaign.require_gate'), patch('campaign.read_records',return_value=[row]):
             with self.assertRaisesRegex(ValueError,'DIRECT_SOURCE_BOUNDARY_COVERAGE_MISSING'):
                 qualify_capture(Path(tmp),self.config)
+
+    def test_capture_qualification_writes_remote_limits_and_worker_heap_admission(self):
+        from campaign import qualify_capture
+        from trace_reader import IDENTITY_CONTRACT
+        from unittest.mock import patch
+        required = ['parquet.batch.decode_to_arrow', 'parquet.batch.reader_ordinal',
+            'parquet.codec.decompress', 'parquet.codec.bytes', 'parquet.page.decode_setup',
+            'parquet.page.reader_ordinal', 'parquet.page.native_type', 'parquet.page.offsets',
+            'parquet.page.sizes', 'parquet.values.decode', 'parquet.column.read_records']
+        row={'record_type':'OUTCOME','block':'readiness','cell_id':'Q1-sf1-m10240-n1','attempt_id':'attempt-1',
+             'qualification':{'benchmark_eligible':True},
+             'observation':{'query_success':True,'plan_parity_status':'MATCH',
+                'trace_identity_coverage':{'contract':IDENTITY_CONTRACT,'complete':True},
+                'trace_index':{'remote_producer_arena_bytes':4*1024**2,
+                    'shared_ring_mapping_bytes':1_052_672,'configured_producer_wait_ms':100,
+                    'boundaries':{str(i):name for i,name in enumerate(required)}},
+                'worker_telemetry_heap':{'capacity_bytes':16*1024**2,'fixed_metadata_bytes':4096,
+                    'allocatable_bytes':16*1024**2-4096,'requested_live_bytes':512,
+                    'requested_peak_bytes':2048,'charged_live_bytes':1024,'charged_peak_bytes':4096,
+                    'denied_allocations':0,'live_values_are_per_query':False,
+                    'measurement_scope':'WORKER_PROCESS_LIFETIME_CUMULATIVE',
+                    'peak_scope':'PROCESS_LIFETIME_NOT_QUERY',
+                    'snapshot_boundary':'AFTER_TRACE_FINALIZATION_BEFORE_OBSERVATION_SERIALIZATION_AND_UPLOAD'}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'evidence/orders').mkdir(parents=True);(root/'evidence/qualification').mkdir(parents=True)
+            (root/'evidence/orders/overhead.json').write_text('{}')
+            with patch('campaign.require_gate'), patch('campaign.read_records',return_value=[row]), \
+                 patch('qualification.overhead_report',return_value={'feasibility_coverage':{'complete':True}}), \
+                 patch('controller.cell_terminal_states',return_value={}), \
+                 patch('qualification.write_admission_supplement',return_value={'artifact_paths':[]}):
+                result=qualify_capture(root,self.config)
+            self.assertEqual(result['status'],'QUALIFIED_INSTRUMENTED_TIMINGS')
+            report=json.loads((root/'evidence/qualification/overhead.json').read_text())
+            admission=report['telemetry_resource_admission']
+            self.assertEqual(admission['observed_remote_trace_limits'],[
+                {'producer_arena_bytes':4*1024**2,'shared_ring_mapping_bytes':1_052_672,'configured_producer_wait_ms':100}])
+            self.assertEqual(admission['worker_heap_snapshot_scope'],'PROCESS_LIFETIME_CUMULATIVE_NOT_PER_QUERY')
+            self.assertEqual(admission['worker_heap_observations'][0]['attempt_id'],'attempt-1')
+            self.assertEqual(admission['worker_heap_observations'][0]['denied_allocations'],0)
+
+            row['observation']['worker_telemetry_heap']['denied_allocations']=1
+            with patch('campaign.require_gate'), patch('campaign.read_records',return_value=[row]):
+                with self.assertRaisesRegex(ValueError,'WORKER_FIXED_HEAP_SNAPSHOT_MISSING_OR_INVALID'):
+                    qualify_capture(root,self.config)
 
     def test_faults_are_bounded_separate_from_real_oom_claims(self):
         from controller import validate_fault_outcome
@@ -382,6 +448,17 @@ class CampaignTests(unittest.TestCase):
                 self.assertEqual(archive.getinfo('granular-telemetry/musl-COPYRIGHT.txt').external_attr >> 16 & 0o777, 0o644)
             self.assertEqual(manifest['extension_payload_install_path'], '/opt/granular-telemetry/telemetry-extension')
             self.assertEqual(manifest['launcher_sha256'], digest(artifact_dir/'telemetry-limit-launcher'))
+            self.assertEqual(manifest['schema_version'],4)
+            self.assertEqual(manifest['launcher_rlimit_as_bytes'],40*1024**2)
+            self.assertEqual(manifest['remote_trace_memory_identity'],{
+                'worker_fixed_heap_bytes':16*1024**2,
+                'worker_producer_arena_bytes':4*1024**2,
+                'helper_rlimit_as_bytes':40*1024**2,
+                'helper_rust_global_alloc_cap_bytes':31*1024**2,
+                'shared_ring_mapping_bytes':1_052_672,
+                'ring_slots':4096,'ring_record_bytes':176,
+                'trace_protocol_version':1,'producer_wait_ms':100,
+            })
 
     def test_external_launcher_rejects_pt_interp(self):
         from campaign import build
@@ -546,6 +623,14 @@ class CampaignTests(unittest.TestCase):
         config['telemetry_resource_contract']['extension']['deployed']=True
         with self.assertRaisesRegex(ValueError,'TELEMETRY_EXTENSION_DEPLOYMENT_SCOPE_MISMATCH'):
             telemetry_resource_contract(config)
+
+    def test_telemetry_contract_hash_binds_both_budget_manifests(self):
+        import copy
+        from campaign import telemetry_resource_contract
+        changed=copy.deepcopy(self.config)
+        changed['telemetry_allocation_contract']['sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'TELEMETRY_ALLOCATION_CONTRACT_MISSING_OR_CHANGED'):
+            telemetry_resource_contract(changed)
 
     def test_late_report_reconciles_without_reinvoking(self):
         from controller import reconcile_platform_report

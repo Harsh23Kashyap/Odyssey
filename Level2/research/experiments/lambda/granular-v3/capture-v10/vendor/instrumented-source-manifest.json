@@ -1,7 +1,8 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-10-18T21:02:10.058316+00:00",
+  "generated_at": "2026-10-20T17:50:38.872132+00:00",
   "source_packages": [
+    "lambda_runtime-0.14.4",
     "datafusion-physical-expr-50.3.0",
     "tempfile-3.27.0",
     "parquet-56.2.1",
@@ -11,6 +12,26 @@
     "datafusion-optimizer-50.3.0"
   ],
   "changed_files": [
+    {
+      "file": "lambda_runtime-0.14.4/Cargo.toml",
+      "upstream_sha256": "b79ec6600dba1174701fa0acb375f35b8b90ec4f6160406ba133b44f931ff2c0",
+      "instrumented_sha256": "d13cb6bf7a723b1b269691ae9d4bdb3fa4ba4a86009e8b4fb39574d0393965f2"
+    },
+    {
+      "file": "lambda_runtime-0.14.4/LICENSE-APACHE",
+      "upstream_sha256": null,
+      "instrumented_sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    },
+    {
+      "file": "lambda_runtime-0.14.4/src/layers/panic.rs",
+      "upstream_sha256": "7b364c3780e89c0267fb88a3588d748b320cd13c2645d168a23468b333d4513d",
+      "instrumented_sha256": "0f2bd4a37757fd255a73f4c2afc74f20b446c63fdc5ed41f37a80bb571ef75d0"
+    },
+    {
+      "file": "lambda_runtime-0.14.4/src/requests.rs",
+      "upstream_sha256": "d90f4e765bc208baf5ca2f750827b6e2ea73044206acce3a4e89b95eaebbab86",
+      "instrumented_sha256": "47b0143e269c99a17727bd2c30063a391f9a55e4130a27584d4b228a2a22c5a7"
+    },
     {
       "file": "datafusion-physical-expr-50.3.0/Cargo.toml",
       "upstream_sha256": "971338069a58d8ecf8438b5fe4365d658b8a7058e5f486ad509169a3dd09055e",
@@ -84,12 +105,12 @@
     {
       "file": "tempfile-3.27.0/src/dir/mod.rs",
       "upstream_sha256": "d144325a6528a9a6e7c78a42e0eec42ee401c3b834ef5851376323725756f219",
-      "instrumented_sha256": "40abdf314ae66c354e8dd1a6bc139bc0d613b5a05cfb61ffc71bd194174a9e9a"
+      "instrumented_sha256": "e5fae54b99bbf81fc80499f60dfff9e8b9dae52ad4fbba23a48fe337eabc3a29"
     },
     {
       "file": "tempfile-3.27.0/src/file/mod.rs",
       "upstream_sha256": "b6752b11a575021eeab87cb8b5b6914aaff86ad8d49a9678a8f4c95b5a21ef81",
-      "instrumented_sha256": "dcb2e17edde17503faf9b93359d11e8209f5e0c499fd4300c68e97fcd54f7e33"
+      "instrumented_sha256": "cc86bb4f7f90b1947a38278862f6cec17609a487014b710b8d4323f5f7c11bfc"
     },
     {
       "file": "parquet-56.2.1/Cargo.toml",
@@ -184,7 +205,7 @@
     {
       "file": "parquet-56.2.1/src/arrow/record_reader/mod.rs",
       "upstream_sha256": "79d1a9a741532d0e056c5e279b123d8620372cf4e4a55d18ceb451dbd77bb814",
-      "instrumented_sha256": "a56097c8ed35dfe8eaa1261ed4fc74b82d0f494084708240c1cfd9b12c6f3566"
+      "instrumented_sha256": "7d4508e659134f4a1e1c05e9fd19cdb66edd6b78df010c32f34e4f797239ba3b"
     },
     {
       "file": "parquet-56.2.1/src/column/page.rs",
@@ -194,7 +215,7 @@
     {
       "file": "parquet-56.2.1/src/column/reader.rs",
       "upstream_sha256": "fe58781d7318402b9e922f329ce00e589c457ce5eb9abf23933d71831dde4d13",
-      "instrumented_sha256": "f26129cbf3bf3f4f753977e49a6807f8363287265a1eefb0ee83be3d14b329fb"
+      "instrumented_sha256": "64cb86a1a5f501f106a4ec703c5ed37d6d7fbac0840061c7d37447764216d52e"
     },
     {
       "file": "parquet-56.2.1/src/column/writer/mod.rs",
@@ -209,12 +230,12 @@
     {
       "file": "parquet-56.2.1/src/file/serialized_reader.rs",
       "upstream_sha256": "ca38fccf7aef9cc1bf759ab91e2bda89dcb77dcaeb2abf065c2820656ea28e68",
-      "instrumented_sha256": "5cf4b1ab64abaadf1b6b8e81a4267bb17f9b8dc2f0c9ef356e93bef4bf424971"
+      "instrumented_sha256": "9fac0f59be52ddf031a809f88df724cf8dbeea9e16edd03b349da4ff63712427"
     },
     {
       "file": "datafusion-physical-plan-50.3.0/Cargo.toml",
       "upstream_sha256": "59acf9b05371310207b25bcd9c77eae842bb324643a974ad8564746a6d12c784",
-      "instrumented_sha256": "b26689673e5cf3a48b4945cbcda9506b241265221f8a2417ce38fbd09474f6e0"
+      "instrumented_sha256": "01e1a2f5148c9bdebbcde52c2e897f5f8c395c8a35dfe98423f53cf7d6f9791b"
     },
     {
       "file": "datafusion-physical-plan-50.3.0/src/aggregates/mod.rs",
@@ -279,7 +300,7 @@
     {
       "file": "datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
       "upstream_sha256": null,
-      "instrumented_sha256": "0bfb79a7242f73abefdefe56400eb26beb90f797a119cc5b7a972ad2b4b6a6de"
+      "instrumented_sha256": "fd860ad643e600bcbd24f546e3579d9ce248d70c3b3968555d928a43496738c8"
     },
     {
       "file": "datafusion-physical-plan-50.3.0/src/joins/cross_join.rs",
@@ -394,7 +415,7 @@
     {
       "file": "datafusion-physical-plan-50.3.0/src/spill/mod.rs",
       "upstream_sha256": "7d863585bf0d65a400c18ab1e5abc17a1b1e4261123efb262a18393eb3d6b851",
-      "instrumented_sha256": "26e5ec553a6ca35e8ec534d74437763ffcf47b9b95ffede0805781a643d7bd98"
+      "instrumented_sha256": "dd7bf1a1701c70151b1b0025380c9ff72fc66492c85651597b32493c26231085"
     },
     {
       "file": "datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
@@ -439,17 +460,17 @@
     {
       "file": "datafusion-datasource-parquet-50.3.0/src/opener.rs",
       "upstream_sha256": "d9bb0d6ec698ba56dc05282b295e4ca84abd0cc3e7cdfdce0a88f6c889d0d6f6",
-      "instrumented_sha256": "fdc5d2e2655a80a60b80040e0cfbfe05b93dc8173c0492c900a790a40d35972f"
+      "instrumented_sha256": "cfcae222db03c537b8a09c308667eb1b8dab6b282eab9bb9cc5c6c73e4126653"
     },
     {
       "file": "datafusion-datasource-parquet-50.3.0/src/page_filter.rs",
       "upstream_sha256": "55e7937893457a944adb803dcded308dafca4ee1d56f3332c3c34c659c36f0f3",
-      "instrumented_sha256": "43fb85a4c2189d2b8a3b0d5a66fd55212630ca603ed2047d7ef245218092bd4f"
+      "instrumented_sha256": "f60f2eddf2d7ad6c31b5f6ad550c85780c42d8c28dd9316b87babd0ae0e54d8e"
     },
     {
       "file": "datafusion-datasource-parquet-50.3.0/src/reader.rs",
       "upstream_sha256": "cf7971952c5aa1dc857bf84e59288830adfd431429ca2ba849a882584592533b",
-      "instrumented_sha256": "7b6d0b8b3145be655e99ff7c8b3a609d00f46e13eff2d6d42195658b4216d2d7"
+      "instrumented_sha256": "a931eb31c2737e1dcc5d4cc32c33ea54e7432afed9be7a965e0447ec4dd2421e"
     },
     {
       "file": "datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
@@ -479,7 +500,7 @@
     {
       "file": "datafusion-50.3.0/src/physical_planner.rs",
       "upstream_sha256": "1d9690be847fa8b1747b2658d8517719ad8bb121857e9370e5872884c80506ef",
-      "instrumented_sha256": "ddb9a0d0f4303763240f234d26dfbbe1495ce1363a1a7038e5e44344f83626c1"
+      "instrumented_sha256": "384f252f18ee49e18b4fa6d445b60c1e963488ca0d727acdb97fa568895a8b64"
     },
     {
       "file": "datafusion-optimizer-50.3.0/Cargo.toml",
@@ -489,7 +510,7 @@
     {
       "file": "datafusion-optimizer-50.3.0/src/analyzer/mod.rs",
       "upstream_sha256": "7baffff0dccd44156d689ef0f0f8c05038a95128a2b3816b9bb770a287780c30",
-      "instrumented_sha256": "923ee663bf9cea4f059fc6f5c7605b989f966bfd8f29500d58a12a921c22451a"
+      "instrumented_sha256": "25de9b82c52bd8a32046df51c13c887124827ca072706089a191d239f59ffaf1"
     },
     {
       "file": "datafusion-optimizer-50.3.0/src/granular_planning.rs",
@@ -504,9 +525,9 @@
     {
       "file": "datafusion-optimizer-50.3.0/src/optimizer.rs",
       "upstream_sha256": "3e757029c2f8bef64e48c9cad2d1ca710ddf50ba7e2603cc423d9b36504a5b1e",
-      "instrumented_sha256": "3e6e6865263064a204c53802665515a024741fd4bc85d81e89f4163f7f885bf8"
+      "instrumented_sha256": "632f11d5cdacb7969a18ae5cdfca05273bdb06fb1e41d030a549e947ff7f2f16"
     }
   ],
-  "patch_sha256": "2fc759f7348d3398669331798d388b0046ef937a4da25f16f6a479d68a61609f",
+  "patch_sha256": "3ddc3c534ed5f14ed61e31b2eb9e3e26864bd5b3354f18b888db13b0f48d1b44",
   "qualification": "Actual source qualification is receipt-bound; inventory alone does not admit any runtime boundary"
 }

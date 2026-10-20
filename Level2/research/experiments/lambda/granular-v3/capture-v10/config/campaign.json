@@ -100,10 +100,10 @@
     "relative_tolerance": 1e-08
   },
   "deployment_owner_clarification": {
-    "approval_path": null,
     "campaign_id": "lambda-granular-v3-capture-r10",
-    "required_before_deployment": "Owner review of the reservation-budget enforcement boundary, unbounded runtime/SDK allocations, and any telemetry memory policy claim.",
-    "status": "BLOCKED_PENDING_OWNER_CLARIFICATION"
+    "status": "USER_SCOPE_AUTHORIZED_QUALIFICATION_PENDING",
+    "authorization_basis": "Direct user instruction authorizes including AWS SDK, TLS, runtime, and native paths in the requested strict memory scope; it does not claim qualification or approve a policy deviation.",
+    "required_before_deployment": "A passing local pinned-x86 qualification receipt bound to the exact build and limits. Any policy deviation requires separate owner review; deployed readiness and overhead gates remain required before main campaign dispatch."
   },
   "documentation": {
     "canonical_journal": "../ENGINEERING-JOURNAL.md",
@@ -218,23 +218,30 @@
   },
   "telemetry_memory_pool_manifest": {
     "path": "config/telemetry-memory-pool-v1.json",
-    "sha256": "699f84a5100991b76c6d487e8c4cc494566d7a906b444d62e3bf215cbac6660e"
+    "sha256": "bb71f8c9a3c66ad68ee869759c439dea02d03bab7be4bb4f06cd811b3aa5a4ff"
   },
   "telemetry_resource_contract": {
-    "change_reason": "R10 uses a 100 ms producer wait and an external telemetry exporter. The worker reservation ledger and the exporter's 31 MiB Rust allocation sub-budget do not yet enforce the approved combined 64 MiB scope including native SDK/TLS/runtime paths.",
+    "change_reason": "R10 uses a remote worker-to-helper trace ring and a 100 ms producer wait. The worker fixed heap is 16 MiB, the producer arena is a nested 4 MiB, the shared ring mapping is 1,052,672 bytes counted once inside the helper 40 MiB RLIMIT_AS, and the helper Rust GlobalAlloc cap is nested at 31 MiB. Strict combined qualification remains NOT_MET.",
     "combined_telemetry_rss": {
       "aws_max_memory_used_scope": "AWS_LAMBDA_ENVIRONMENT_PLATFORM_REPORT_NOT_PER_PROCESS_ATTRIBUTION",
       "hard_cap_bytes": null,
-      "policy": "SHARED_64_MIB_PROJECT_RESERVATION_BUDGET_NOT_PHYSICAL_RSS_CAP",
-      "worker_resource_sampler_scope": "WORKER_PROCESS_ONLY_EXCLUDES_EXTENSION"
+      "policy": "64_MIB_ACCOUNTING_ENVELOPE_NOT_PHYSICAL_RSS_CAP",
+      "worker_resource_sampler_scope": "WORKER_PROCESS_ONLY_EXCLUDES_EXTERNAL_HELPER"
     },
     "extension": {
       "deployed": true,
       "deployed_field_semantics": "Required deployment condition of this profile; actual deployment and delivery are established only by receipts and gates.",
       "deployment_kind": "EXTERNAL_EXTENSION_PROCESS",
+      "helper_rlimit_as_bytes": 41943040,
+      "rust_global_alloc_cap_bytes": 32505856,
+      "rust_cap_nested_in_helper_rlimit_as": true,
+      "shared_ring_mapping_bytes": 1052672,
+      "shared_ring_slots": 4096,
+      "shared_ring_record_bytes": 176,
+      "trace_protocol_version": 1,
       "max_events_per_batch": 1000,
       "max_platform_record_bytes": 1048576,
-      "parsed_json_sdk_tls_memory": "RUST_GLOBAL_ALLOC_SUB_BUDGET_31_MIB_NATIVE_SCOPE_UNQUALIFIED",
+      "parsed_json_sdk_tls_memory": "RUST_GLOBAL_ALLOC_CAP_31_MIB_NESTED_IN_40_MIB_RLIMIT_AS; NATIVE_AND_RSS_QUALIFICATION_PENDING",
       "parser_workspace_reservation_bytes": 12582912,
       "pending_disk_spool_cap_bytes": 67108864,
       "pending_file_cap": 2048,
@@ -244,15 +251,30 @@
       "uploader_threads": 1
     },
     "recorder": {
-      "backpressure_policy": "Bound each full-queue producer wait to100ms, then mark capture incomplete; preserve every admitted hook and durable prefix. Wait duration is instrumentation overhead, not intrinsic query work.",
-      "controlled_buffer_budget_bytes": 33554432,
-      "local_spool_cap_bytes": 536870912,
+      "backpressure_policy": "Bound each full-ring producer wait to 100 ms, then mark capture incomplete; preserve every admitted hook and durable prefix. Wait duration is instrumentation overhead, not intrinsic query work.",
+      "controlled_buffer_budget_bytes": 16777216,
+      "worker_fixed_heap_bytes": 16777216,
+      "remote_producer_arena_bytes": 4194304,
+      "producer_arena_nested_in_worker_heap": true,
+      "shared_ring_mapping_bytes": 1052672,
       "producer_wait_ms": 100,
-      "queue_high_water_semantics": "Conservative reservation count includes concurrent in-flight sends and may exceed exact bounded channel capacity; it is not exact channel occupancy.",
-      "scope": "SHARED_LEDGER_RECORDER_CLASS_EVENT_QUEUE_CHUNK_CONTROL_AND_SINK",
+      "queue_high_water_semantics": "Ring reservation counters include concurrent in-flight sends; they are not exact committed-record counts.",
+      "scope": "WORKER_FIXED_HEAP_WITH_REMOTE_SHARED_RING_PRODUCER",
       "total_process_rss_hard_cap": false
     },
-    "version": "shared-reservation-pool-v1",
-    "request_reference_cap_bytes": 131072
+    "version": "remote-shared-ring-v1",
+    "request_reference_cap_bytes": 131072,
+    "accounting_envelope_bytes": 58720256,
+    "unassigned_headroom_bytes": 8388608,
+    "strict_64_mib_allocation_gate": "NOT_MET",
+    "qualification_stage_policy": {
+      "readiness": "Local pinned-x86 protocol and memory qualification can admit first readiness deployment.",
+      "main_campaign": "Deployed readiness, stress, overhead, fault, and resource gates remain required.",
+      "no_deployed_qualification_required_for_first_readiness": true
+    }
+  },
+  "telemetry_allocation_contract": {
+    "path": "config/telemetry-allocation-contract-v2.json",
+    "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
   }
 }

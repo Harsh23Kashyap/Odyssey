@@ -6,36 +6,40 @@
   "source_identities": [
     {
       "path": "src/application_timing.rs",
-      "sha256": "5b98b5f76e7869c3a9bd8666696817421953e3d742066eb1ef7b2468aec8e1bc"
+      "sha256": "18061437f8ff3354409cb5d4d107cfc9d7c77d3289f3e85520f8b58b2711457a"
     },
     {
       "path": "src/input_verification.rs",
-      "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088"
+      "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52"
     },
     {
       "path": "src/s3.rs",
-      "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+      "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
     },
     {
       "path": "src/bin/bootstrap.rs",
-      "sha256": "e270bec79dee30de4cf52db7095078b3f47d16e1d7d4fc9e23af67a2b5c40a6c"
+      "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af"
     },
     {
       "path": "src/lib.rs",
-      "sha256": "67adaf5712100f8673ad0ca7b8273c2c4dec085784d9dfac3bb441d8b63f0e75"
+      "sha256": "5bcc244f568cb9fa5db1da0cc3160fa66d32de9dd67fc19fe359437af31a4a9a"
+    },
+    {
+      "path": "src/auxiliary.rs",
+      "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
     }
   ],
   "generator": {
     "path": "tests/worker_measurement_inventory.py",
-    "sha256": "2483914762711dcaeac078658cf1df3d481a3860bbc7af999a7864305cdd2852"
+    "sha256": "12de7c605f9e820de4bcdcf6bacfc68ba9f2ea14512dd8388d1dca970fef80bc"
   },
   "measurements": [
     {
       "name": "application_stages_ns.handler_ns",
       "source": {
         "path": "src/application_timing.rs",
-        "line": 63,
-        "sha256": "5b98b5f76e7869c3a9bd8666696817421953e3d742066eb1ef7b2468aec8e1bc",
+        "line": 66,
+        "sha256": "18061437f8ff3354409cb5d4d107cfc9d7c77d3289f3e85520f8b58b2711457a",
         "anchor": "let full = ns(end.duration_since(self.start))"
       },
       "start": "Shared Instant immediately before Worker::invoke await",
@@ -50,8 +54,8 @@
       "name": "application_stages_ns.handler_prefix_ns",
       "source": {
         "path": "src/application_timing.rs",
-        "line": 64,
-        "sha256": "5b98b5f76e7869c3a9bd8666696817421953e3d742066eb1ef7b2468aec8e1bc",
+        "line": 67,
+        "sha256": "18061437f8ff3354409cb5d4d107cfc9d7c77d3289f3e85520f8b58b2711457a",
         "anchor": "let prefix = slot"
       },
       "start": "Same shared application start Instant",
@@ -66,8 +70,8 @@
       "name": "application_stages_ns.finalization_suffix_ns",
       "source": {
         "path": "src/application_timing.rs",
-        "line": 65,
-        "sha256": "5b98b5f76e7869c3a9bd8666696817421953e3d742066eb1ef7b2468aec8e1bc",
+        "line": 68,
+        "sha256": "18061437f8ff3354409cb5d4d107cfc9d7c77d3289f3e85520f8b58b2711457a",
         "anchor": "let suffix = slot"
       },
       "start": "Exactly saved prefix endpoint",
@@ -82,8 +86,8 @@
       "name": "application_start/prefix/end_offset_ns",
       "source": {
         "path": "src/application_timing.rs",
-        "line": 100,
-        "sha256": "5b98b5f76e7869c3a9bd8666696817421953e3d742066eb1ef7b2468aec8e1bc",
+        "line": 103,
+        "sha256": "18061437f8ff3354409cb5d4d107cfc9d7c77d3289f3e85520f8b58b2711457a",
         "anchor": "application_prefix_offset_ns"
       },
       "start": "Invocation observer origin before pre-invoke resource sample",
@@ -99,7 +103,7 @@
       "source": {
         "path": "src/application_timing.rs",
         "line": 9,
-        "sha256": "5b98b5f76e7869c3a9bd8666696817421953e3d742066eb1ef7b2468aec8e1bc",
+        "sha256": "18061437f8ff3354409cb5d4d107cfc9d7c77d3289f3e85520f8b58b2711457a",
         "anchor": "fn checkpoint"
       },
       "start": "Before resources::snapshot",
@@ -114,9 +118,9 @@
       "name": "application_completion_observer.serialize_ns",
       "source": {
         "path": "src/bin/bootstrap.rs",
-        "line": 701,
-        "sha256": "e270bec79dee30de4cf52db7095078b3f47d16e1d7d4fc9e23af67a2b5c40a6c",
-        "anchor": "let encoded = serde_json::to_vec(value)"
+        "line": 1141,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
+        "anchor": "let mut writer=BoundedVecWriter::new(MAX_COMPLETION_JSON_BYTES);"
       },
       "start": "Before one serialization of completion JSON",
       "end": "After serialization result",
@@ -130,8 +134,8 @@
       "name": "application_completion_observer.publish_ns",
       "source": {
         "path": "src/bin/bootstrap.rs",
-        "line": 706,
-        "sha256": "e270bec79dee30de4cf52db7095078b3f47d16e1d7d4fc9e23af67a2b5c40a6c",
+        "line": 1158,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
         "anchor": "let uploaded ="
       },
       "start": "Before conditional completion PUT/reconciliation",
@@ -146,8 +150,8 @@
       "name": "application_completion_observer.marker_ns",
       "source": {
         "path": "src/bin/bootstrap.rs",
-        "line": 716,
-        "sha256": "e270bec79dee30de4cf52db7095078b3f47d16e1d7d4fc9e23af67a2b5c40a6c",
+        "line": 1169,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
         "anchor": "let marker_start"
       },
       "start": "Before local advisory marker publication",
@@ -162,8 +166,8 @@
       "name": "s3.objects.headers_ns",
       "source": {
         "path": "src/s3.rs",
-        "line": 373,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf",
+        "line": 543,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
         "anchor": "record[\"headers_ns\"]"
       },
       "start": "Immediately before GetObject.send await",
@@ -178,8 +182,8 @@
       "name": "s3.objects.local_create_ns",
       "source": {
         "path": "src/s3.rs",
-        "line": 376,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf",
+        "line": 547,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
         "anchor": "record[\"local_create_ns\"]"
       },
       "start": "Before asynchronous local File::create",
@@ -194,8 +198,8 @@
       "name": "s3.objects.body_read_ns",
       "source": {
         "path": "src/s3.rs",
-        "line": 245,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf",
+        "line": 407,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
         "anchor": "record[\"body_read_ns\"] = json!"
       },
       "start": "Before each timeout(reader.read) await",
@@ -210,8 +214,8 @@
       "name": "s3.objects.local_write_ns",
       "source": {
         "path": "src/s3.rs",
-        "line": 289,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf",
+        "line": 453,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
         "anchor": "record[\"local_write_ns\"] = json!"
       },
       "start": "Before each write_all await",
@@ -226,8 +230,8 @@
       "name": "s3.objects.local_flush_ns",
       "source": {
         "path": "src/s3.rs",
-        "line": 316,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf",
+        "line": 483,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
         "anchor": "record[\"local_flush_ns\"] = json!"
       },
       "start": "Before local flush await",
@@ -242,8 +246,8 @@
       "name": "s3.objects.failure.duration_ns",
       "source": {
         "path": "src/s3.rs",
-        "line": 209,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf",
+        "line": 366,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
         "anchor": "fn input_io_failure"
       },
       "start": "Direct failed IO call start",
@@ -258,8 +262,8 @@
       "name": "s3.objects.failed_call_partial_bytes",
       "source": {
         "path": "src/s3.rs",
-        "line": 219,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf",
+        "line": 377,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
         "anchor": "failed_call_partial_bytes"
       },
       "start": "Failed read or write_all operation",
@@ -274,8 +278,8 @@
       "name": "input_verification.duration_ns",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 204,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088",
+        "line": 262,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52",
         "anchor": "record[\"duration_ns\"]"
       },
       "start": "Per-file verification start",
@@ -290,11 +294,11 @@
       "name": "input_verification.metadata_ns",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 144,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088",
+        "line": 195,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52",
         "anchor": "record[\"metadata_ns\"]"
       },
-      "start": "Before filesystem metadata await",
+      "start": "Before synchronous std::fs::metadata",
       "end": "After metadata success/error",
       "unit": "nanoseconds",
       "numeric_type": "u64 integer",
@@ -306,8 +310,8 @@
       "name": "input_verification.size_check_ns",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 163,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088",
+        "line": 216,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52",
         "anchor": "record[\"size_check_ns\"]"
       },
       "start": "Before expected/actual length comparison",
@@ -322,11 +326,11 @@
       "name": "input_verification.open_ns",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 178,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088",
+        "line": 231,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52",
         "anchor": "record[\"open_ns\"]"
       },
-      "start": "Before File::open await",
+      "start": "Before synchronous std::fs::File::open",
       "end": "After success/error result",
       "unit": "nanoseconds",
       "numeric_type": "u64 integer",
@@ -338,15 +342,15 @@
       "name": "input_verification.read_ns",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 62,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088",
+        "line": 98,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52",
         "anchor": "record[\"read_ns\"]"
       },
       "start": "Before each file read await",
       "end": "After returned count/error",
       "unit": "nanoseconds",
       "numeric_type": "u64 integer",
-      "semantics": "Sum of sequential read calls including EOF and failure. Successful byte prefix retained; checksum null if incomplete.",
+      "semantics": "Sum of synchronous regular-file read calls performed inside AsyncRead::poll, including EOF and failure. The adapter uses the caller buffer without Tokio file buffering or blocking tasks. Includes filesystem cache and syscall effects; not pure storage service time. Successful byte prefix retained; checksum null if incomplete.",
       "availability": "MEASURED if reached; null if not reached",
       "overlap": "Nested detail; do not add again to its containing stage"
     },
@@ -354,8 +358,8 @@
       "name": "input_verification.hash_ns",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 108,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088",
+        "line": 147,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52",
         "anchor": "record[\"hash_ns\"]"
       },
       "start": "Before each SHA256 update and its trace scope",
@@ -370,8 +374,8 @@
       "name": "input_verification.hash_finalize_ns",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 112,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088",
+        "line": 152,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52",
         "anchor": "record[\"hash_finalize_ns\"]"
       },
       "start": "Before finalize plus hex formatting",
@@ -386,8 +390,8 @@
       "name": "input_verification.checksum_compare_ns",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 185,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088",
+        "line": 239,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52",
         "anchor": "record[\"checksum_compare_ns\"]"
       },
       "start": "Before actual/expected SHA256 comparison",
@@ -402,8 +406,8 @@
       "name": "input_verification.failure.duration_ns",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 23,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088",
+        "line": 54,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52",
         "anchor": "fn failure"
       },
       "start": "Failing operation start",
@@ -413,6 +417,246 @@
       "semantics": "Typed failed-call elapsed retained before propagation. Completed earlier files remain in InputVerificationError.records and saved failure observation.",
       "availability": "MEASURED if reached; null if not reached",
       "overlap": "Nested detail; do not add again to its containing stage"
+    },
+    {
+      "name": "auxiliary_output.stages_ns.fixture_prepare_collect_ns",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 956,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32",
+        "anchor": "stages.insert(\"fixture_prepare_collect_ns\".into(), elapsed(start))"
+      },
+      "start": "Before auxiliary fixture stream collection",
+      "end": "After stream completion and fixture batches collected",
+      "unit": "nanoseconds",
+      "numeric_type": "u64 integer",
+      "semantics": "Fixture-query preparation/collection wall, including async stream polling; workload query and Arrow batches, not telemetry allocation. Separate from encoding.",
+      "availability": "MEASURED if reached; null if not reached",
+      "overlap": "Outside the main query confirmation path; do not add to encoding or finalization."
+    },
+    {
+      "name": "auxiliary_output.stages_ns.fixture_digest_ns",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 973,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32",
+        "anchor": "stages.insert(\"fixture_digest_ns\".into(), elapsed(t))"
+      },
+      "start": "Before synchronous fixture digest over collected batches",
+      "end": "After digest finish",
+      "unit": "nanoseconds",
+      "numeric_type": "u64 integer",
+      "semantics": "Fixture digest work over already-collected batches. Does not include fixture query collection or output encoding.",
+      "availability": "MEASURED if reached; null if not reached",
+      "overlap": "Outside the main query confirmation path."
+    },
+    {
+      "name": "auxiliary_output.stages_ns.encode_in_memory_ns",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 1002,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32",
+        "anchor": "stages.insert(\"encode_in_memory_ns\".into(), elapsed(start))"
+      },
+      "start": "Before IPC or Parquet writer setup",
+      "end": "After writer finish/close",
+      "unit": "nanoseconds",
+      "numeric_type": "u64 integer",
+      "semantics": "In-memory encoding duration including nested codec compression. Excludes local file write, fsync, output hash, roundtrip validation, and upload.",
+      "availability": "MEASURED if reached; null if not reached",
+      "overlap": "Nested output.ipc.* or output.parquet.* hooks are detail; do not add them again to this stage."
+    },
+    {
+      "name": "auxiliary_output.stages_ns.local_create_write_ns",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 1019,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32",
+        "anchor": "stages.insert(\"local_create_write_ns\".into(), elapsed(start))"
+      },
+      "start": "Before local output file create/open",
+      "end": "After encoded bytes write_all completes",
+      "unit": "nanoseconds",
+      "numeric_type": "u64 integer",
+      "semantics": "Local file create/open plus write_all. Separate from in-memory encoding, fsync, output hash, roundtrip validation, and S3 upload.",
+      "availability": "MEASURED if reached; null if not reached",
+      "overlap": "Contains output.local.write; do not add the nested hook again."
+    },
+    {
+      "name": "auxiliary_output.stages_ns.local_fsync_close_ns",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 1024,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32",
+        "anchor": "stages.insert(\"local_fsync_close_ns\".into(), elapsed(start))"
+      },
+      "start": "Before local file sync_all",
+      "end": "After sync_all and file drop",
+      "unit": "nanoseconds",
+      "numeric_type": "u64 integer",
+      "semantics": "Local fsync and close/drop stage. Separate from create/write, encoding, hash, roundtrip validation, and upload.",
+      "availability": "MEASURED if reached; null if not reached",
+      "overlap": "Contains output.local.fsync; do not add the nested hook again."
+    },
+    {
+      "name": "auxiliary_output.stages_ns.output_hash_ns",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 1030,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32",
+        "anchor": "stages.insert(\"output_hash_ns\".into(), elapsed(start))"
+      },
+      "start": "Before SHA256 of encoded bytes",
+      "end": "After digest result",
+      "unit": "nanoseconds",
+      "numeric_type": "u64 integer",
+      "semantics": "Hashing the encoded output buffer. Separate from the encoder, local disk write/fsync, roundtrip validation, and S3 source/upload hashing.",
+      "availability": "MEASURED if reached; null if not reached",
+      "overlap": "Contains output.hash; do not add the nested hook again."
+    },
+    {
+      "name": "auxiliary_output.stages_ns.roundtrip_decode_validate_ns",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 1079,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32",
+        "anchor": "stages.insert(\"roundtrip_decode_validate_ns\".into(), elapsed(start))"
+      },
+      "start": "Before local encoded-output decode/reader construction",
+      "end": "After decoded values are compared with fixture batches",
+      "unit": "nanoseconds",
+      "numeric_type": "u64 integer",
+      "semantics": "Roundtrip decode and value validation after encoding. Parquet validation reads the locally written output file; IPC validation reads encoded memory. Separate from encode, write/fsync, hash, and upload.",
+      "availability": "MEASURED if reached; null if not reached",
+      "overlap": "Contains output.roundtrip.decode; do not add the nested hook again."
+    },
+    {
+      "name": "worker_telemetry_heap.capacity_bytes",
+      "source": {
+        "path": "src/bin/bootstrap.rs",
+        "line": 411,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
+        "anchor": "\"capacity_bytes\": snapshot.capacity_bytes"
+      },
+      "start": "FixedHeap::snapshot after trace finalization, before observation serialization/upload",
+      "end": "The same point-in-time snapshot",
+      "unit": "bytes",
+      "numeric_type": "declared below",
+      "semantics": "Fixed worker heap gauge/counter. Peaks and denied allocations are cumulative since process initialization; live values include retained process state and are not per-query peaks. Later observation/runtime serialization is outside this snapshot.",
+      "availability": "MEASURED if terminal observation assembly is reached; missing on earlier termination",
+      "overlap": "Not a duration. Nested arena charges are already included; do not sum live/peak across warm invocations."
+    },
+    {
+      "name": "worker_telemetry_heap.fixed_metadata_bytes",
+      "source": {
+        "path": "src/bin/bootstrap.rs",
+        "line": 412,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
+        "anchor": "\"fixed_metadata_bytes\": snapshot.fixed_metadata_bytes"
+      },
+      "start": "FixedHeap::snapshot after trace finalization, before observation serialization/upload",
+      "end": "The same point-in-time snapshot",
+      "unit": "bytes",
+      "numeric_type": "declared below",
+      "semantics": "Fixed worker heap gauge/counter. Peaks and denied allocations are cumulative since process initialization; live values include retained process state and are not per-query peaks. Later observation/runtime serialization is outside this snapshot.",
+      "availability": "MEASURED if terminal observation assembly is reached; missing on earlier termination",
+      "overlap": "Not a duration. Nested arena charges are already included; do not sum live/peak across warm invocations."
+    },
+    {
+      "name": "worker_telemetry_heap.allocatable_bytes",
+      "source": {
+        "path": "src/bin/bootstrap.rs",
+        "line": 413,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
+        "anchor": "\"allocatable_bytes\": snapshot.allocatable_bytes"
+      },
+      "start": "FixedHeap::snapshot after trace finalization, before observation serialization/upload",
+      "end": "The same point-in-time snapshot",
+      "unit": "bytes",
+      "numeric_type": "declared below",
+      "semantics": "Fixed worker heap gauge/counter. Peaks and denied allocations are cumulative since process initialization; live values include retained process state and are not per-query peaks. Later observation/runtime serialization is outside this snapshot.",
+      "availability": "MEASURED if terminal observation assembly is reached; missing on earlier termination",
+      "overlap": "Not a duration. Nested arena charges are already included; do not sum live/peak across warm invocations."
+    },
+    {
+      "name": "worker_telemetry_heap.requested_live_bytes",
+      "source": {
+        "path": "src/bin/bootstrap.rs",
+        "line": 414,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
+        "anchor": "\"requested_live_bytes\": snapshot.requested_live_bytes"
+      },
+      "start": "FixedHeap::snapshot after trace finalization, before observation serialization/upload",
+      "end": "The same point-in-time snapshot",
+      "unit": "bytes",
+      "numeric_type": "declared below",
+      "semantics": "Fixed worker heap gauge/counter. Peaks and denied allocations are cumulative since process initialization; live values include retained process state and are not per-query peaks. Later observation/runtime serialization is outside this snapshot.",
+      "availability": "MEASURED if terminal observation assembly is reached; missing on earlier termination",
+      "overlap": "Not a duration. Nested arena charges are already included; do not sum live/peak across warm invocations."
+    },
+    {
+      "name": "worker_telemetry_heap.requested_peak_bytes",
+      "source": {
+        "path": "src/bin/bootstrap.rs",
+        "line": 415,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
+        "anchor": "\"requested_peak_bytes\": snapshot.requested_peak_bytes"
+      },
+      "start": "FixedHeap::snapshot after trace finalization, before observation serialization/upload",
+      "end": "The same point-in-time snapshot",
+      "unit": "bytes",
+      "numeric_type": "declared below",
+      "semantics": "Fixed worker heap gauge/counter. Peaks and denied allocations are cumulative since process initialization; live values include retained process state and are not per-query peaks. Later observation/runtime serialization is outside this snapshot.",
+      "availability": "MEASURED if terminal observation assembly is reached; missing on earlier termination",
+      "overlap": "Not a duration. Nested arena charges are already included; do not sum live/peak across warm invocations."
+    },
+    {
+      "name": "worker_telemetry_heap.charged_live_bytes",
+      "source": {
+        "path": "src/bin/bootstrap.rs",
+        "line": 416,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
+        "anchor": "\"charged_live_bytes\": snapshot.charged_live_bytes"
+      },
+      "start": "FixedHeap::snapshot after trace finalization, before observation serialization/upload",
+      "end": "The same point-in-time snapshot",
+      "unit": "bytes",
+      "numeric_type": "declared below",
+      "semantics": "Fixed worker heap gauge/counter. Peaks and denied allocations are cumulative since process initialization; live values include retained process state and are not per-query peaks. Later observation/runtime serialization is outside this snapshot.",
+      "availability": "MEASURED if terminal observation assembly is reached; missing on earlier termination",
+      "overlap": "Not a duration. Nested arena charges are already included; do not sum live/peak across warm invocations."
+    },
+    {
+      "name": "worker_telemetry_heap.charged_peak_bytes",
+      "source": {
+        "path": "src/bin/bootstrap.rs",
+        "line": 417,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
+        "anchor": "\"charged_peak_bytes\": snapshot.charged_peak_bytes"
+      },
+      "start": "FixedHeap::snapshot after trace finalization, before observation serialization/upload",
+      "end": "The same point-in-time snapshot",
+      "unit": "bytes",
+      "numeric_type": "declared below",
+      "semantics": "Fixed worker heap gauge/counter. Peaks and denied allocations are cumulative since process initialization; live values include retained process state and are not per-query peaks. Later observation/runtime serialization is outside this snapshot.",
+      "availability": "MEASURED if terminal observation assembly is reached; missing on earlier termination",
+      "overlap": "Not a duration. Nested arena charges are already included; do not sum live/peak across warm invocations."
+    },
+    {
+      "name": "worker_telemetry_heap.denied_allocations",
+      "source": {
+        "path": "src/bin/bootstrap.rs",
+        "line": 418,
+        "sha256": "00a7e3152332505e9aae3ad5380d0b3ba8ad752a6fd42af691618e3fa650b0af",
+        "anchor": "\"denied_allocations\": snapshot.denied_allocations"
+      },
+      "start": "FixedHeap::snapshot after trace finalization, before observation serialization/upload",
+      "end": "The same point-in-time snapshot",
+      "unit": "allocation attempts",
+      "numeric_type": "declared below",
+      "semantics": "Fixed worker heap gauge/counter. Peaks and denied allocations are cumulative since process initialization; live values include retained process state and are not per-query peaks. Later observation/runtime serialization is outside this snapshot.",
+      "availability": "MEASURED if terminal observation assembly is reached; missing on earlier termination",
+      "overlap": "Not a duration. Nested arena charges are already included; do not sum live/peak across warm invocations."
     }
   ],
   "hook_locations": [
@@ -420,8 +664,8 @@
       "boundary": "input.verify.read",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 67,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088"
+        "line": 104,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -429,8 +673,8 @@
       "boundary": "input.verify.read",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 78,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088"
+        "line": 115,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -438,8 +682,8 @@
       "boundary": "input.verify.hash",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 104,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088"
+        "line": 143,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -447,8 +691,8 @@
       "boundary": "input.verify.file",
       "source": {
         "path": "src/input_verification.rs",
-        "line": 201,
-        "sha256": "68a41893b96dfc7358a6c9a8d95e25d020820554ac7daff8a2173e721b0f9088"
+        "line": 258,
+        "sha256": "10987af54e5c8afea5d2d06335a7ec2c7975a3124b61672e7bdfa4f0de1e3a52"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -456,8 +700,8 @@
       "boundary": "s3.sdk.transmit",
       "source": {
         "path": "src/s3.rs",
-        "line": 157,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 300,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -465,8 +709,8 @@
       "boundary": "s3.sdk.headers",
       "source": {
         "path": "src/s3.rs",
-        "line": 166,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 309,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -474,8 +718,8 @@
       "boundary": "s3.sdk.attempt.end",
       "source": {
         "path": "src/s3.rs",
-        "line": 181,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 324,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -483,8 +727,8 @@
       "boundary": "s3.body.read",
       "source": {
         "path": "src/s3.rs",
-        "line": 248,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 411,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -492,8 +736,8 @@
       "boundary": "s3.body.read",
       "source": {
         "path": "src/s3.rs",
-        "line": 252,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 415,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -501,8 +745,8 @@
       "boundary": "s3.body.read",
       "source": {
         "path": "src/s3.rs",
-        "line": 265,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 428,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -510,8 +754,8 @@
       "boundary": "s3.local.write",
       "source": {
         "path": "src/s3.rs",
-        "line": 296,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 463,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -519,8 +763,8 @@
       "boundary": "s3.local.write",
       "source": {
         "path": "src/s3.rs",
-        "line": 299,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 466,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -528,8 +772,8 @@
       "boundary": "s3.local.flush.result",
       "source": {
         "path": "src/s3.rs",
-        "line": 317,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 484,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -537,8 +781,8 @@
       "boundary": "s3.object",
       "source": {
         "path": "src/s3.rs",
-        "line": 368,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 538,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -546,8 +790,8 @@
       "boundary": "s3.semaphore.acquired",
       "source": {
         "path": "src/s3.rs",
-        "line": 370,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 540,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -555,8 +799,8 @@
       "boundary": "s3.local.create.result",
       "source": {
         "path": "src/s3.rs",
-        "line": 377,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 548,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -564,8 +808,8 @@
       "boundary": "s3.local.close",
       "source": {
         "path": "src/s3.rs",
-        "line": 380,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 551,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -573,8 +817,35 @@
       "boundary": "s3.output.source.sha256",
       "source": {
         "path": "src/s3.rs",
-        "line": 455,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 798,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
+      },
+      "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
+    },
+    {
+      "boundary": "s3.output.put",
+      "source": {
+        "path": "src/s3.rs",
+        "line": 831,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
+      },
+      "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
+    },
+    {
+      "boundary": "s3.output.reconcile.head",
+      "source": {
+        "path": "src/s3.rs",
+        "line": 865,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
+      },
+      "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
+    },
+    {
+      "boundary": "s3.output.verify.get",
+      "source": {
+        "path": "src/s3.rs",
+        "line": 910,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -582,8 +853,8 @@
       "boundary": "s3.output.verify.body.read",
       "source": {
         "path": "src/s3.rs",
-        "line": 571,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 932,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -591,8 +862,8 @@
       "boundary": "s3.output.verify.body.read",
       "source": {
         "path": "src/s3.rs",
-        "line": 580,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 941,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -600,8 +871,8 @@
       "boundary": "s3.output.verify.body.read",
       "source": {
         "path": "src/s3.rs",
-        "line": 589,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 950,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -609,8 +880,8 @@
       "boundary": "s3.output.verify.sha256.update",
       "source": {
         "path": "src/s3.rs",
-        "line": 606,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 967,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
     },
@@ -618,10 +889,100 @@
       "boundary": "s3.output.complete",
       "source": {
         "path": "src/s3.rs",
-        "line": 630,
-        "sha256": "754268eefb0fc92786148821fbcd1f2bea47c91a9c56067ea42ad4a8dec8accf"
+        "line": 997,
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
       },
       "event_semantics": "Read/write result events carry known count or requested count in value_a and direct elapsed ns in value_b. On failure a zero read payload is not a measured transferred-byte count; structured failure fields retain unknown partial bytes. Async scopes are inclusive and can overlap."
+    },
+    {
+      "boundary": "output.ipc.writer_setup",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 980,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
+    },
+    {
+      "boundary": "output.ipc.batch_encode",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 984,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
+    },
+    {
+      "boundary": "output.ipc.finish",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 986,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
+    },
+    {
+      "boundary": "output.parquet.writer_setup",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 992,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
+    },
+    {
+      "boundary": "output.parquet.batch_encode",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 996,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
+    },
+    {
+      "boundary": "output.parquet.finish",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 998,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
+    },
+    {
+      "boundary": "output.local.write",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 1018,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
+    },
+    {
+      "boundary": "output.local.fsync",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 1022,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
+    },
+    {
+      "boundary": "output.hash",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 1027,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
+    },
+    {
+      "boundary": "output.roundtrip.decode",
+      "source": {
+        "path": "src/auxiliary.rs",
+        "line": 1033,
+        "sha256": "ec39ed019b389de905711f5ce18c569db11e3e5c3076289ec9559b16fe7c7a32"
+      },
+      "event_semantics": "Synchronous direct measure closure around the named writer setup, batch encode, finish/close, local write, fsync, hash, or roundtrip decode operation. Enclosing stage_ns values include their nested hook; do not sum. Encoding hooks include Arrow/Parquet writer work and nested codec compression. No auxiliary upload boundary exists; publication/upload is a separate S3 worker path."
     }
   ],
   "returned_checksum_fields": [

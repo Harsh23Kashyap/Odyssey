@@ -287,21 +287,33 @@ mod tests {
     }
 
     #[test]
-    fn combined_allocation_contract_reconciles_and_stays_explicitly_unqualified() {
+    fn remote_helper_contract_keeps_rust_cap_nested_and_proof_external() {
         let contract: serde_json::Value = serde_json::from_str(include_str!(
             "../../config/telemetry-allocation-contract-v2.json"
         ))
         .unwrap();
         let worker = contract["worker_arena_cap_bytes"].as_u64().unwrap();
-        let extension = contract["external_extension_rust_heap_cap_bytes"]
+        let helper = contract["helper_process_rlimit_as_bytes"].as_u64().unwrap();
+        let rust_cap = contract["external_extension_rust_heap_cap_bytes"]
             .as_u64()
             .unwrap();
-        let reserve = contract["safety_reserve_bytes"].as_u64().unwrap();
+        let headroom = contract["unassigned_headroom_bytes"].as_u64().unwrap();
         let total = contract["combined_allocation_cap_bytes"].as_u64().unwrap();
-        assert_eq!(worker + extension + reserve, total);
-        assert_eq!(extension, DEFAULT_CAP_BYTES as u64);
+        assert_eq!(worker + helper + headroom, total);
+        assert_eq!(worker, 16 * 1024 * 1024);
+        assert_eq!(contract["worker_producer_arena_bytes"], 4 * 1024 * 1024);
+        assert_eq!(rust_cap, DEFAULT_CAP_BYTES as u64);
+        assert_eq!(helper, 40 * 1024 * 1024);
+        assert_eq!(contract["shared_ring_mapping_bytes"], 1_052_672);
+        assert_eq!(contract["trace_protocol_version"], 1);
+        assert_eq!(contract["ring_slots"], 4096);
+        assert_eq!(contract["ring_record_bytes"], 176);
         assert_eq!(total, 64 * 1024 * 1024);
-        assert_eq!(contract["status"], "LOCAL_POC_NOT_QUALIFIED");
+        assert_eq!(contract["accounting_envelope_bytes"], 56 * 1024 * 1024);
+        assert_eq!(contract["qualification_policy"], "REQUIRED_BEFORE_READINESS_DEPLOYMENT");
+        assert_eq!(contract["qualification_receipt_path"], "evidence/qualification/telemetry-allocation-x86.json");
+        assert!(contract.get("status").is_none());
+        assert!(contract.get("qualification_receipt").is_none());
         assert_eq!(contract["physical_rss_hard_cap"], false);
     }
 }

@@ -1,60 +1,89 @@
 {
-  "schema_version": 1,
-  "contract_id": "lambda-granular-v3-telemetry-allocation-v2-poc",
-  "status": "LOCAL_POC_NOT_QUALIFIED",
+  "schema_version": 2,
+  "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
+  "qualification_policy": "REQUIRED_BEFORE_READINESS_DEPLOYMENT",
+  "qualification_receipt_path": "evidence/qualification/telemetry-allocation-x86.json",
   "requested_scope": [
     "worker telemetry allocations",
     "AWS SDK allocations used by telemetry export",
     "TLS allocations used by telemetry export",
     "telemetry exporter runtime allocations",
-    "native allocation paths and process memory observations"
+    "native allocation paths and process memory observations",
+    "cross-process shared trace ring mapping"
   ],
-  "qualification_receipt": null,
   "combined_allocation_cap_bytes": 67108864,
-  "worker_arena_cap_bytes": 33554432,
+  "accounting_envelope_bytes": 58720256,
+  "unassigned_headroom_bytes": 8388608,
+  "worker_arena_cap_bytes": 16777216,
+  "worker_producer_arena_bytes": 4194304,
+  "helper_process_rlimit_as_bytes": 41943040,
   "external_extension_rust_heap_cap_bytes": 32505856,
-  "safety_reserve_bytes": 1048576,
-  "arithmetic_reconciles": true,
-  "cap_semantics": "combined requested live allocation payload: worker telemetry arena plus external extension Rust GlobalAlloc payload",
+  "shared_ring_mapping_bytes": 1052672,
+  "safety_reserve_bytes": 8388608,
+  "trace_protocol_version": 1,
+  "ring_slots": 4096,
+  "ring_record_bytes": 176,
+  "producer_wait_ms": 100,
+  "cap_semantics": "A bounded accounting envelope: worker 16 MiB fixed heap plus helper 40 MiB RLIMIT_AS envelope, leaving 8 MiB unassigned headroom within 64 MiB. The 4 MiB producer arena is nested in the worker heap; the 31 MiB Rust allocator cap and 1,052,672-byte shared ring mapping are nested in the helper RLIMIT_AS. This does not claim a physical RSS cap.",
   "physical_rss_hard_cap": false,
   "external_extension_allocator": {
     "binary": "telemetry-extension",
     "cap_bytes": 32505856,
+    "nested_in_process_limit_bytes": 41943040,
     "high_water_report_prefix": "GRANULAR_TELEMETRY_RUST_ALLOCATOR",
-    "coverage": "Rust GlobalAlloc requests in the external telemetry exporter process, including Rust dependencies when they use that global allocator",
+    "coverage": "Rust GlobalAlloc requests routed through the helper allocator, including dependencies using that global allocator.",
     "does_not_prove": [
-      "native malloc/calloc/realloc calls that bypass Rust GlobalAlloc",
-      "direct mmap allocations",
-      "thread stacks",
-      "allocator metadata or fragmentation",
-      "Lambda execution-environment RSS"
+      "physical RSS or allocator fragmentation",
+      "native allocations bypassing Rust GlobalAlloc within the RLIMIT_AS envelope",
+      "AWS Lambda execution-environment RSS"
     ]
   },
   "worker_arena": {
-    "cap_bytes": 33554432,
-    "current_coverage": "Recorder arena only; remaining worker telemetry allocations are not yet routed through this arena",
-    "required_before_qualification": "Route every in-scope worker telemetry allocation through the bounded arena and fail closed on exhaustion"
+    "cap_bytes": 16777216,
+    "nested_remote_producer_arena_bytes": 4194304,
+    "current_coverage": "Fixed heap is installed for worker telemetry allocation scopes; scope completeness and all worker telemetry allocation ownership remain unqualified.",
+    "required_before_qualification": "Prove all in-scope worker telemetry allocation paths are captured or explicitly accounted, with no System fallback under telemetry scope exhaustion."
+  },
+  "external_extension_process_limit": {
+    "status": "PINNED_X86_NOT_QUALIFIED",
+    "limit_bytes": 41943040,
+    "mechanism": "Static x86_64 musl launcher installs Linux RLIMIT_AS before execve loads Rust exporter; Rust main rechecks inherited cap.",
+    "scope": "Helper process virtual address space including current mappings, shared ring mapping, runtime, native allocation mappings, and thread mappings.",
+    "rust_global_alloc_cap_bytes": 32505856,
+    "relationship_to_rust_cap": "Nested enforcement in one process; the 31 MiB Rust GlobalAlloc cap is inside the 40 MiB RLIMIT_AS envelope, not an additional process budget.",
+    "inherited_limit_policy": "Preserve a stricter inherited ceiling; refuse startup if current VmSize does not fit; verify effective limit by readback.",
+    "remaining_requirements": [
+      "Qualify protocol and allocation saturation under the pinned x86 Lambda runtime.",
+      "Complete worker telemetry allocation ownership audit.",
+      "Record native/RSS measurements separately from requested-allocation caps."
+    ]
   },
   "qualification_requirements": [
-    "qualify the owner-requested SDK/TLS/runtime/native allocation scope, not only Rust GlobalAlloc payloads",
-    "verify every in-scope telemetry allocation is assigned to exactly one budget bucket",
-    "stress concurrent live allocations and reallocations in the external exporter",
-    "prove no ordinary allocator fallback after cap exhaustion",
-    "prove worker arena and exporter cap sum never exceeds the combined cap",
-    "audit native allocation bypasses and separately report RSS"
+    "Run a local pinned x86 protocol and memory qualification against the exact current worker package and helper layer before first readiness deployment.",
+    "Bind qualification evidence to source freeze, build manifest, worker package, telemetry layer, architecture, protocol version, all nested limits, ring mapping bytes, and producer wait.",
+    "Qualify the owner-requested SDK/TLS/runtime/native helper scope, not only Rust GlobalAlloc payloads.",
+    "Verify every in-scope telemetry allocation is assigned to exactly one budget boundary.",
+    "Stress simultaneous producer/helper allocations and fail-closed exhaustion behavior.",
+    "Report physical RSS separately; do not claim RLIMIT_AS is an RSS cap.",
+    "Require deployed readiness, stress, overhead, fault, and resource qualification before main campaign dispatch."
   ],
-  "external_extension_process_limit": {
-    "status": "NATIVE_ARM_FULL_PROTOCOL_FEASIBILITY_NOT_STRESS_OR_LAMBDA_QUALIFIED",
-    "limit_bytes": 32505856,
-    "mechanism": "Static musl launcher installs Linux RLIMIT_AS before execve loads Rust exporter; Rust main rechecks inherited cap",
-    "scope": "Standalone external exporter virtual address space, including current mappings and subsequent Rust/native allocations and thread mappings",
-    "relationship_to_rust_cap": "Overlapping enforcement for one process; do not add the process and Rust caps as separate memory consumption",
-    "inherited_limit_policy": "Preserve an existing stricter soft/hard ceiling; refuse startup if current VmSize cannot fit; verify effective limit by readback",
-    "remaining_requirements": [
-      "Qualify concurrent saturation and exhaustion handling beyond the small synthetic protocol fixture",
-      "Complete all in-scope worker allocation accounting",
-      "Qualify the pinned x86 Lambda implementation"
-    ],
-    "validation_report": "evidence/qualification/memory-probe/full-exporter-arm-docker-v2/result/report.json"
-  }
+  "historical_evidence": {
+    "arm_poc_report": "evidence/qualification/memory-probe/full-exporter-arm-docker-v2/result/report.json",
+    "use": "Historical feasibility evidence only; not a pinned x86 Lambda qualification receipt."
+  },
+  "qualification_receipt_binding": [
+    "contract_id",
+    "source_freeze_sha256",
+    "build_manifest_sha256",
+    "worker_package_sha256",
+    "telemetry_layer_sha256",
+    "architecture",
+    "trace_protocol_version",
+    "worker_fixed_heap_bytes",
+    "worker_producer_arena_bytes",
+    "helper_rlimit_as_bytes",
+    "helper_rust_global_alloc_cap_bytes",
+    "shared_ring_mapping_bytes",
+    "producer_wait_ms"
+  ]
 }

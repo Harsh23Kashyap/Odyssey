@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import uuid
@@ -25,11 +26,18 @@ def main():
     parser.add_argument('--launcher', required=True, type=Path)
     parser.add_argument('--probe', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--architecture', choices=('arm64', 'amd64'), default='arm64')
+    parser.add_argument('--image', help='immutable Docker image digest; required for amd64')
     parser.add_argument('--rounds', type=int, default=1,
                         help='sequential captures in one worker/helper process (1..8)')
     parser.add_argument('--fault-case', choices=('collector_sink_failure', 'trace_cap'),
                         help='inject a raw-retention fault exercise (single round only)')
     args = parser.parse_args()
+    if args.architecture == 'amd64' and not args.image:
+        parser.error('amd64 requires an explicitly pinned --image')
+    container_image = args.image or IMAGE
+    if not re.fullmatch(r'[a-z0-9][a-z0-9./:_-]*@sha256:[0-9a-f]{64}', container_image):
+        parser.error('image must use an immutable sha256 digest')
     if not 1 <= args.rounds <= 8:
         parser.error('rounds must be 1..8')
     if args.fault_case is not None and args.rounds != 1:
@@ -49,14 +57,15 @@ def main():
         destination.chmod(0o755)
         with destination.open('rb') as stream:
             header = stream.read(20)
-        if header[:4] != b'\x7fELF' or int.from_bytes(header[18:20], 'little') != 183:
-            parser.error(f'{name} must be native aarch64 Linux ELF')
+        machine = 183 if args.architecture == 'arm64' else 62
+        if header[:4] != b'\x7fELF' or int.from_bytes(header[18:20], 'little') != machine:
+            parser.error(f'{name} must be {args.architecture} Linux ELF')
         binaries[name] = identity(destination)
     results = output / 'result'
     results.mkdir()
     container = 'edinburgh-remote-protocol-' + uuid.uuid4().hex
     command = ['docker', 'run', '--name', container, '--rm', '--pull=never',
-        '--platform=linux/arm64', '--network=none', '--read-only',
+        '--platform=linux/' + args.architecture, '--network=none', '--read-only',
         '--memory=192m', '--memory-swap=192m', '--cpus=2', '--pids-limit=96',
         '--cap-drop=ALL', '--security-opt=no-new-privileges',
         '--add-host=sandbox.localdomain:127.0.0.1',
@@ -67,7 +76,7 @@ def main():
         '--mount', f'type=bind,src={inputs},dst=/input,readonly',
         '--mount', f'type=bind,src={inputs / "telemetry-extension"},dst=/opt/granular-telemetry/telemetry-extension,readonly',
         '--mount', f'type=bind,src={results},dst=/output',
-        IMAGE, 'python3', '/sources/python/remote_trace_protocol_fixture.py',
+        container_image, 'python3', '/sources/python/remote_trace_protocol_fixture.py',
         '--binary', '/input/telemetry-limit-launcher',
         '--probe-binary', '/input/remote-trace-probe',
         '--source-root', '/sources', '--output', '/output/fixture',
@@ -76,6 +85,7 @@ def main():
         command.extend(['--fault-case', args.fault_case])
     receipt = {'schema_version': 1, 'status': 'STARTED', 'command': command,
         'binaries': binaries, 'runner': identity(Path(__file__)), 'rounds': args.rounds,
+        'architecture': args.architecture, 'container_image': container_image,
         'fault_case': args.fault_case,
         'scope': 'Local protocol integration; 40 MiB helper process address-space limit; '
                  '192 MiB container also holds mock servers and test controller. '

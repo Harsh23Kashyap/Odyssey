@@ -12,7 +12,8 @@ import zipfile
 from actions import (atomic_create, atomic_create_json, campaign_lock, digest, json_bytes,
                      render_journal, run_action, subprocess_checked, supersede_json)
 from archive import create_manifest, freeze_sources, source_paths, verify_manifest, verify_sources
-from controller import block_ledger_binding, cells, deploy, export_block, ledger_path, platform_capture_mode, read_records, resolve_attempt, run_block
+from controller import (block_ledger_binding, build_artifact_path, cells, deploy, export_block,
+                        ledger_path, platform_capture_mode, read_records, resolve_attempt, run_block)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,18 +32,72 @@ def telemetry_resource_contract(config, root=ROOT):
             or digest(manifest_path) != manifest_ref.get('sha256')):
         raise ValueError('TELEMETRY_MEMORY_POOL_MANIFEST_MISSING_OR_CHANGED')
     manifest = json.loads(manifest_path.read_text())
+    allocation_ref = config.get('telemetry_allocation_contract', {})
+    allocation_relative = Path(allocation_ref.get('path', ''))
+    if allocation_relative.is_absolute() or '..' in allocation_relative.parts:
+        raise ValueError('TELEMETRY_ALLOCATION_CONTRACT_PATH_INVALID')
+    allocation_path = root / allocation_relative
+    if (allocation_path.is_symlink() or not allocation_path.resolve().is_relative_to(root)
+            or not allocation_ref.get('path') or not allocation_path.is_file()
+            or digest(allocation_path) != allocation_ref.get('sha256')):
+        raise ValueError('TELEMETRY_ALLOCATION_CONTRACT_MISSING_OR_CHANGED')
+    allocation = json.loads(allocation_path.read_text())
+    strict_gate_state = 'NOT_MET'
     class_rows = manifest.get('classes', [])
     caps = {row.get('id'): row.get('limit_bytes') for row in class_rows
-            if isinstance(row, dict) and row.get('id') != 'safety_reserve'}
-    expected_caps = {'recorder':32*1024**2,'internal_collector_state':8*1024**2,
-                     'telemetry_parse':12*1024**2,'platform_upload':8*1024**2,
-                     'sampler':2*1024**2,'result_index':1*1024**2}
-    safety = next((r.get('limit_bytes') for r in class_rows if r.get('id') == 'safety_reserve'), None)
-    if (manifest.get('schema_version') != 1 or manifest.get('total_budget_bytes') != 64*1024**2
+            if isinstance(row, dict)}
+    expected_caps = {'worker_fixed_heap':16*1024**2,'helper_rlimit_as':40*1024**2,
+                     'unassigned_headroom':8*1024**2}
+    accounting = manifest.get('accounting_model', {})
+    nested = manifest.get('nested_limits', {})
+    if (manifest.get('schema_version') != 2
+            or manifest.get('policy_id') != 'lambda-granular-v3-remote-helper-pool-v2'
+            or manifest.get('total_budget_bytes') != 64*1024**2
             or manifest.get('physical_rss_hard_cap') is not False or caps != expected_caps
-            or safety != 1*1024**2 or sum(caps.values()) + safety != manifest.get('total_budget_bytes')
+            or sum(caps.values()) != manifest.get('total_budget_bytes')
+            or manifest.get('strict_64_mib_allocation_gate') != strict_gate_state
             or manifest.get('producer_wait_ms') != 100):
         raise ValueError('TELEMETRY_MEMORY_POOL_MANIFEST_INVALID')
+    expected_nested = {'worker_producer_arena_bytes':4*1024**2,
+                       'helper_rust_global_alloc_bytes':31*1024**2,
+                       'shared_ring_mapping_bytes':1_052_672,
+                       'shared_ring_slots':4096,'shared_ring_record_bytes':176,
+                       'trace_protocol_version':1}
+    if (accounting.get('worker_fixed_heap_bytes') != 16*1024**2
+            or accounting.get('helper_rlimit_as_bytes') != 40*1024**2
+            or accounting.get('helper_rust_global_alloc_cap_bytes') != 31*1024**2
+            or accounting.get('producer_arena_bytes') != 4*1024**2
+            or accounting.get('producer_arena_is_nested_in_worker_heap') is not True
+            or accounting.get('shared_ring_mapping_bytes') != 1_052_672
+            or accounting.get('shared_ring_is_counted_once') is not True
+            or accounting.get('shared_ring_is_inside_helper_rlimit_as') is not True
+            or accounting.get('total_envelope_bytes') != 56*1024**2
+            or accounting.get('unassigned_headroom_bytes') != 8*1024**2
+            or nested != expected_nested):
+        raise ValueError('TELEMETRY_MEMORY_POOL_NESTED_LIMITS_INVALID')
+    if (allocation.get('schema_version') != 2
+            or allocation.get('contract_id') != 'lambda-granular-v3-remote-helper-telemetry-allocation-v1'
+            or allocation.get('combined_allocation_cap_bytes') != 64*1024**2
+            or allocation.get('accounting_envelope_bytes') != 56*1024**2
+            or allocation.get('unassigned_headroom_bytes') != 8*1024**2
+            or allocation.get('worker_arena_cap_bytes') != 16*1024**2
+            or allocation.get('worker_producer_arena_bytes') != 4*1024**2
+            or allocation.get('helper_process_rlimit_as_bytes') != 40*1024**2
+            or allocation.get('external_extension_rust_heap_cap_bytes') != 31*1024**2
+            or allocation.get('shared_ring_mapping_bytes') != 1_052_672
+            or allocation.get('safety_reserve_bytes') != 8*1024**2
+            or allocation.get('trace_protocol_version') != 1
+            or allocation.get('ring_slots') != 4096
+            or allocation.get('ring_record_bytes') != 176
+            or allocation.get('producer_wait_ms') != 100
+            or allocation.get('physical_rss_hard_cap') is not False
+            or allocation.get('qualification_policy') != 'REQUIRED_BEFORE_READINESS_DEPLOYMENT'
+            or allocation.get('qualification_receipt_path') != 'evidence/qualification/telemetry-allocation-x86.json'
+            or allocation.get('qualification_receipt_binding') != [
+                'contract_id','source_freeze_sha256','build_manifest_sha256','worker_package_sha256','telemetry_layer_sha256',
+                'architecture','trace_protocol_version','worker_fixed_heap_bytes','worker_producer_arena_bytes',
+                'helper_rlimit_as_bytes','helper_rust_global_alloc_cap_bytes','shared_ring_mapping_bytes','producer_wait_ms']):
+        raise ValueError('TELEMETRY_ALLOCATION_CONTRACT_LIMITS_INVALID')
     mode = platform_capture_mode(config)
     expected_kind = {'telemetry_api': 'EXTERNAL_EXTENSION_PROCESS',
                      'telemetry_api_internal': 'INTERNAL_RUNTIME_THREADS'}.get(mode)
@@ -51,11 +106,22 @@ def telemetry_resource_contract(config, root=ROOT):
     if (mode == 'cloudwatch_only' and extension.get('deployed') is not False
             or mode in ('telemetry_api', 'telemetry_api_internal') and extension.get('deployed', True) is not True):
         raise ValueError('TELEMETRY_EXTENSION_DEPLOYMENT_SCOPE_MISMATCH')
-    if (contract.get('version') != 'shared-reservation-pool-v1'
+    if (contract.get('version') != 'remote-shared-ring-v1'
             or contract.get('request_reference_cap_bytes') != 128 * 1024
-            or recorder.get('controlled_buffer_budget_bytes') != 32 * 1024 ** 2
+            or recorder.get('controlled_buffer_budget_bytes') != 16 * 1024 ** 2
+            or recorder.get('worker_fixed_heap_bytes') != 16 * 1024 ** 2
+            or recorder.get('remote_producer_arena_bytes') != 4 * 1024 ** 2
+            or recorder.get('producer_arena_nested_in_worker_heap') is not True
+            or recorder.get('shared_ring_mapping_bytes') != 1_052_672
             or recorder.get('total_process_rss_hard_cap') is not False
             or recorder.get('producer_wait_ms') != 100
+            or extension.get('helper_rlimit_as_bytes') != 40 * 1024 ** 2
+            or extension.get('rust_global_alloc_cap_bytes') != 31 * 1024 ** 2
+            or extension.get('rust_cap_nested_in_helper_rlimit_as') is not True
+            or extension.get('shared_ring_mapping_bytes') != 1_052_672
+            or extension.get('shared_ring_slots') != 4096
+            or extension.get('shared_ring_record_bytes') != 176
+            or extension.get('trace_protocol_version') != 1
             or extension.get('raw_batch_cap_bytes') != 256 * 1024
             or extension.get('pending_disk_spool_cap_bytes') != 64 * 1024 ** 2
             or extension.get('pending_file_cap') != 2048
@@ -65,8 +131,11 @@ def telemetry_resource_contract(config, root=ROOT):
             or extension.get('max_platform_record_bytes') != 1024 * 1024
             or extension.get('receiver_threads') != 1 or extension.get('uploader_threads') != 1
             or combined.get('hard_cap_bytes', 'missing') is not None
-            or combined.get('policy') != 'SHARED_64_MIB_PROJECT_RESERVATION_BUDGET_NOT_PHYSICAL_RSS_CAP'
-            or combined.get('worker_resource_sampler_scope') != ('WORKER_PROCESS_INCLUDES_INTERNAL_EXTENSION' if mode == 'telemetry_api_internal' else 'WORKER_PROCESS_ONLY_EXCLUDES_EXTENSION')):
+            or combined.get('policy') != '64_MIB_ACCOUNTING_ENVELOPE_NOT_PHYSICAL_RSS_CAP'
+            or combined.get('worker_resource_sampler_scope') != ('WORKER_PROCESS_INCLUDES_INTERNAL_EXTENSION' if mode == 'telemetry_api_internal' else 'WORKER_PROCESS_ONLY_EXCLUDES_EXTERNAL_HELPER')
+            or contract.get('accounting_envelope_bytes') != 56 * 1024 ** 2
+            or contract.get('unassigned_headroom_bytes') != 8 * 1024 ** 2
+            or contract.get('strict_64_mib_allocation_gate') != strict_gate_state):
         raise ValueError('TELEMETRY_RESOURCE_SCOPE_CONTRACT_MISMATCH')
     return contract
 
@@ -190,6 +259,19 @@ def prepare(root, config):
               'required_before_launch': 'Timestamped price/rate/storage/request forecast with source links; no actual cost claimed.'}
     path = root / 'evidence/budget/attempt-plan.json'; atomic_create_json(path, budget); outputs.append(path)
     return {'status': 'PREPARED_NOT_EXECUTED', 'artifact_paths': outputs}
+
+
+def requires_worker_rebuild(root, source):
+    """Only root controller code and tests can change without rebuilding Rust.
+
+    Config and SQL are embedded with include_str!/include_bytes!, and vendored
+    dependency patches, Cargo configuration and build tools affect compilation.
+    Keep every other frozen input in the conservative reuse comparison.
+    """
+    root = Path(root).resolve()
+    source = Path(source).resolve()
+    source.relative_to(root)
+    return not any(source.is_relative_to(root / name) for name in ('python', 'tests'))
 
 
 def source_identity(root, allow_pending_approvals=False):
@@ -330,8 +412,7 @@ def build(root, directory):
         if not old_freeze or not old_freeze.is_file() or digest(old_freeze) != old_hash:
             raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_FROZEN_BUILD_NOT_RECOVERABLE')
         old_rows = {item['path']: item for item in json.loads(old_freeze.read_text())['artifacts']}
-        worker_inputs = [p for p in source_paths(root) if p.is_relative_to(root / 'src') or p.is_relative_to(root / 'crates')
-                         or p.name in ('Cargo.toml', 'Cargo.lock', 'requirements.txt', 'requirements-control.txt')]
+        worker_inputs = [p for p in source_paths(root) if requires_worker_rebuild(root, p)]
         for source in worker_inputs:
             rel = str(source.relative_to(root)); old = old_rows.get(rel)
             if old is None or old['sha256'] != digest(source) or old['bytes'] != source.stat().st_size:
@@ -402,13 +483,25 @@ def build(root, directory):
                 package.writestr(item, source.read_bytes())
         atomic_create(layer, buffer.getvalue())
     manifest = root / 'evidence/build/manifest.json'
-    manifest_record = {'schema_version': 3, 'architecture': 'x86_64', 'package_sha256': digest(destination),
+    manifest_record = {'schema_version': 4, 'architecture': 'x86_64', 'package_sha256': digest(destination),
                                  'bootstrap_sha256': digest(binary), 'extension_sha256': digest(extension) if extension else None,
                                  'launcher_sha256': digest(launcher) if extension else None,
                                  'launcher_source_sha256': digest(launcher_source) if extension else None,
                                  'launcher_license_sha256': digest(launcher_license) if extension else None,
                                  'launcher_command': launcher_command,
                                  'extension_payload_install_path': '/opt/granular-telemetry/telemetry-extension' if extension else None,
+                                 'remote_trace_memory_identity': ({
+                                     'worker_fixed_heap_bytes': 16 * 1024 ** 2,
+                                     'worker_producer_arena_bytes': 4 * 1024 ** 2,
+                                     'helper_rlimit_as_bytes': 40 * 1024 ** 2,
+                                     'helper_rust_global_alloc_cap_bytes': 31 * 1024 ** 2,
+                                     'shared_ring_mapping_bytes': 1_052_672,
+                                     'ring_slots': 4096,
+                                     'ring_record_bytes': 176,
+                                     'trace_protocol_version': 1,
+                                     'producer_wait_ms': 100,
+                                 } if extension else None),
+                                 'launcher_rlimit_as_bytes': 40 * 1024 ** 2 if extension else None,
                                  'telemetry_layer_sha256': digest(layer) if extension else None,
                                  'extension_install_path': 'INTERNAL_RUNTIME_THREADS_IN_BOOTSTRAP' if capture_mode == 'telemetry_api_internal' else ('/opt/extensions/granular-telemetry' if extension else None),
                                  'platform_capture_mode': capture_mode,
@@ -436,9 +529,15 @@ def launch_preconditions(root):
     allocation = json.loads(allocation_path.read_text()) if allocation_path.is_file() else {}
     require_telemetry_allocation_qualification(root, allocation)
     owner_gate = campaign.get('deployment_owner_clarification', {})
-    if (owner_gate.get('status') != 'APPROVED'
-            or owner_gate.get('campaign_id') != campaign.get('campaign_id')
-            or not owner_gate.get('approval_path')):
+    owner_identity_matches = owner_gate.get('campaign_id') == campaign.get('campaign_id')
+    recorded_approval = owner_gate.get('status') == 'APPROVED' and bool(owner_gate.get('approval_path'))
+    user_scope_authorized = (
+        owner_gate.get('status') == 'USER_SCOPE_AUTHORIZED_QUALIFICATION_PENDING'
+        and owner_gate.get('authorization_basis') == (
+            'Direct user instruction authorizes including AWS SDK, TLS, runtime, and native paths in the requested strict memory scope; it does not claim qualification or approve a policy deviation.'
+        )
+    )
+    if not owner_identity_matches or not (recorded_approval or user_scope_authorized):
         raise RuntimeError('DEPLOYMENT_BLOCKED_PENDING_OWNER_CLARIFICATION')
     from auxiliary_schema import require_compatible
     require_compatible(root)
@@ -468,21 +567,56 @@ def launch_preconditions(root):
 
 
 def require_telemetry_allocation_qualification(root, allocation):
-    proof = allocation.get('qualification_receipt')
-    if allocation.get('status') != 'QUALIFIED' or not isinstance(proof, dict):
-        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_NOT_QUALIFIED')
-    relative = Path(proof.get('path', ''))
     root = Path(root).resolve()
+    expected_receipt = allocation.get('qualification_receipt_path')
+    if expected_receipt != 'evidence/qualification/telemetry-allocation-x86.json':
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_CONTRACT_INVALID')
+    relative = Path(expected_receipt)
     path = root / relative
-    if (not proof.get('path') or relative.is_absolute() or '..' in relative.parts
-            or path.is_symlink() or not path.resolve().is_relative_to(root) or not path.is_file()
-            or digest(path) != proof.get('sha256')):
-        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_PROOF_MISSING_OR_CHANGED')
+    if (relative.is_absolute() or '..' in relative.parts or path.is_symlink()
+            or not path.resolve().is_relative_to(root) or not path.is_file()):
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_NOT_QUALIFIED')
     receipt = json.loads(path.read_text())
     required_scope = set(allocation.get('requested_scope', []))
     covered_scope = set(receipt.get('covered_scope', []))
+    build_path = root / 'evidence/build/manifest.json'
+    freeze_path = root / 'evidence/source/freeze.json'
+    if (not build_path.is_file() or build_path.is_symlink()
+            or not freeze_path.is_file() or freeze_path.is_symlink()):
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_BUILD_IDENTITY_MISSING')
+    build = json.loads(build_path.read_text())
+    remote_identity = {
+        'worker_fixed_heap_bytes': 16 * 1024 ** 2,
+        'worker_producer_arena_bytes': 4 * 1024 ** 2,
+        'helper_rlimit_as_bytes': 40 * 1024 ** 2,
+        'helper_rust_global_alloc_cap_bytes': 31 * 1024 ** 2,
+        'shared_ring_mapping_bytes': 1_052_672,
+        'ring_slots': 4096,
+        'ring_record_bytes': 176,
+        'trace_protocol_version': 1,
+        'producer_wait_ms': 100,
+    }
+    try:
+        worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+        telemetry_layer = build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+    except (OSError, ValueError) as error:
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_BUILD_ARTIFACT_MISSING') from error
+    identity_matches = (
+        receipt.get('qualification_stage') == 'LOCAL_PINNED_X86_READINESS'
+        and receipt.get('architecture') == 'x86_64'
+        and receipt.get('source_freeze_sha256') == digest(freeze_path) == build.get('source_freeze_sha256')
+        and receipt.get('build_manifest_sha256') == digest(build_path)
+        and receipt.get('worker_package_sha256') == digest(worker_package) == build.get('package_sha256')
+        and receipt.get('telemetry_layer_sha256') == digest(telemetry_layer) == build.get('telemetry_layer_sha256')
+        and receipt.get('remote_trace_memory_identity') == remote_identity
+        and build.get('architecture') == 'x86_64'
+        and build.get('remote_trace_memory_identity') == remote_identity
+        and build.get('launcher_rlimit_as_bytes') == 40 * 1024 ** 2
+        and build.get('extension_payload_install_path') == '/opt/granular-telemetry/telemetry-extension'
+    )
     if (receipt.get('contract_id') != allocation.get('contract_id')
-            or receipt.get('outcome') != 'PASS' or not required_scope.issubset(covered_scope)):
+            or receipt.get('outcome') != 'PASS' or not required_scope.issubset(covered_scope)
+            or not identity_matches):
         raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_SCOPE_NOT_PROVEN')
 
 
@@ -502,9 +636,32 @@ def qualify_capture(root, config):
     if not identity_rows or any(r['observation'].get('trace_identity_coverage', {}).get('contract') != IDENTITY_CONTRACT
             or r['observation'].get('trace_identity_coverage', {}).get('complete') is not True for r in identity_rows):
         raise ValueError('PARQUET_IDENTITY_COVERAGE_NOT_QUALIFIED')
-    observed_recorder_budgets = {r['observation'].get('trace_index', {}).get('configured_memory_budget_bytes') for r in identity_rows}
-    if observed_recorder_budgets != {resource_contract['recorder']['controlled_buffer_budget_bytes']}:
-        raise ValueError('RECORDER_CONTROLLED_BUFFER_BUDGET_MISMATCH')
+    observed_remote_limits = {
+        (r['observation'].get('trace_index', {}).get('remote_producer_arena_bytes'),
+         r['observation'].get('trace_index', {}).get('shared_ring_mapping_bytes'),
+         r['observation'].get('trace_index', {}).get('configured_producer_wait_ms'))
+        for r in identity_rows
+    }
+    expected_remote_limits = {(resource_contract['recorder']['remote_producer_arena_bytes'],
+                               resource_contract['recorder']['shared_ring_mapping_bytes'],
+                               resource_contract['recorder']['producer_wait_ms'])}
+    if observed_remote_limits != expected_remote_limits:
+        raise ValueError('REMOTE_TRACE_MEMORY_LIMITS_MISMATCH')
+    expected_worker_heap_bytes = resource_contract['recorder']['worker_fixed_heap_bytes']
+    for row in identity_rows:
+        heap = row['observation'].get('worker_telemetry_heap')
+        heap_counters = ('fixed_metadata_bytes', 'allocatable_bytes', 'requested_live_bytes',
+                         'requested_peak_bytes', 'charged_live_bytes', 'charged_peak_bytes',
+                         'denied_allocations')
+        if (not isinstance(heap, dict)
+                or heap.get('capacity_bytes') != expected_worker_heap_bytes
+                or heap.get('measurement_scope') != 'WORKER_PROCESS_LIFETIME_CUMULATIVE'
+                or heap.get('peak_scope') != 'PROCESS_LIFETIME_NOT_QUERY'
+                or heap.get('snapshot_boundary') != 'AFTER_TRACE_FINALIZATION_BEFORE_OBSERVATION_SERIALIZATION_AND_UPLOAD'
+                or heap.get('live_values_are_per_query') is not False
+                or any(type(heap.get(name)) is not int or heap[name] < 0 for name in heap_counters)
+                or heap.get('denied_allocations') != 0):
+            raise ValueError('WORKER_FIXED_HEAP_SNAPSHOT_MISSING_OR_INVALID')
     if any(r['observation'].get('plan_parity_status') != 'MATCH' for r in eligible if r['block'] == 'readiness'):
         raise ValueError('PREINVOKE_PLAN_CATALOG_PARITY_NOT_QUALIFIED')
     required_boundaries = {'parquet.batch.decode_to_arrow', 'parquet.batch.reader_ordinal',
@@ -535,7 +692,23 @@ def qualify_capture(root, config):
     atomic_create_json(evidence, dict(report, source_boundaries=sorted(measured),
                                     identity_contract=IDENTITY_CONTRACT, identity_verified_attempts=len(identity_rows),
                                     telemetry_resource_admission={'contract': resource_contract,
-                                        'observed_recorder_controlled_buffer_budgets_bytes': sorted(observed_recorder_budgets),
+                                        'observed_remote_trace_limits': [
+                                            {'producer_arena_bytes': arena,
+                                             'shared_ring_mapping_bytes': ring,
+                                             'configured_producer_wait_ms': wait_ms}
+                                            for arena, ring, wait_ms in sorted(observed_remote_limits)],
+                                        'worker_heap_snapshot_scope': 'PROCESS_LIFETIME_CUMULATIVE_NOT_PER_QUERY',
+                                        'worker_heap_observations': [
+                                            {'attempt_id': row.get('attempt_id'),
+                                             'capacity_bytes': row['observation']['worker_telemetry_heap']['capacity_bytes'],
+                                             'requested_live_bytes': row['observation']['worker_telemetry_heap']['requested_live_bytes'],
+                                             'requested_peak_bytes': row['observation']['worker_telemetry_heap']['requested_peak_bytes'],
+                                             'charged_live_bytes': row['observation']['worker_telemetry_heap']['charged_live_bytes'],
+                                             'charged_peak_bytes': row['observation']['worker_telemetry_heap']['charged_peak_bytes'],
+                                             'denied_allocations': row['observation']['worker_telemetry_heap']['denied_allocations'],
+                                             'measurement_scope': row['observation']['worker_telemetry_heap']['measurement_scope'],
+                                             'peak_scope': row['observation']['worker_telemetry_heap']['peak_scope']}
+                                            for row in identity_rows],
                                         'extension_bounds_basis': 'NOT_DEPLOYED_CONFIGURED_EXTENSION_LIMITS_INACTIVE' if platform_capture_mode(config) == 'cloudwatch_only' else ('INTERNAL_RUNTIME_THREAD_COLLECTOR_SAME_PROCESS_RESOURCES_SINGLE_RECEIVER_UPLOADER' if platform_capture_mode(config) == 'telemetry_api_internal' else 'PINNED_EXTENSION_SOURCE_CONSTANTS_AND_SINGLE_RECEIVER_UPLOADER_TOPOLOGY'),
                                         'total_telemetry_rss_cap_enforced': False}))
     from qualification import write_admission_supplement

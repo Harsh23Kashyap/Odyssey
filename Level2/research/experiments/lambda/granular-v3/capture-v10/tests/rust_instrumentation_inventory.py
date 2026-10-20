@@ -9,6 +9,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "vendor"
 PACKAGES = [
+    "lambda_runtime-0.14.4",
     "datafusion-physical-expr-50.3.0",
     "tempfile-3.27.0",
     "parquet-56.2.1",

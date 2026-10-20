@@ -1,3 +1,365 @@
+--- a/lambda_runtime-0.14.4/Cargo.toml
++++ b/lambda_runtime-0.14.4/Cargo.toml
+@@ -141,6 +141,9 @@
+ version = "0.5"
+ features = ["util"]
+ 
++[dependencies.telemetry-fixed-heap]
++path = "../../crates/telemetry-fixed-heap"
++
+ [dependencies.tracing]
+ version = "0.1"
+ features = ["log"]
+--- a/lambda_runtime-0.14.4/LICENSE-APACHE
++++ b/lambda_runtime-0.14.4/LICENSE-APACHE
+@@ -0,0 +1,201 @@
++                              Apache License
++                        Version 2.0, January 2004
++                     http://www.apache.org/licenses/
++
++TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++1. Definitions.
++
++   "License" shall mean the terms and conditions for use, reproduction,
++   and distribution as defined by Sections 1 through 9 of this document.
++
++   "Licensor" shall mean the copyright owner or entity authorized by
++   the copyright owner that is granting the License.
++
++   "Legal Entity" shall mean the union of the acting entity and all
++   other entities that control, are controlled by, or are under common
++   control with that entity. For the purposes of this definition,
++   "control" means (i) the power, direct or indirect, to cause the
++   direction or management of such entity, whether by contract or
++   otherwise, or (ii) ownership of fifty percent (50%) or more of the
++   outstanding shares, or (iii) beneficial ownership of such entity.
++
++   "You" (or "Your") shall mean an individual or Legal Entity
++   exercising permissions granted by this License.
++
++   "Source" form shall mean the preferred form for making modifications,
++   including but not limited to software source code, documentation
++   source, and configuration files.
++
++   "Object" form shall mean any form resulting from mechanical
++   transformation or translation of a Source form, including but
++   not limited to compiled object code, generated documentation,
++   and conversions to other media types.
++
++   "Work" shall mean the work of authorship, whether in Source or
++   Object form, made available under the License, as indicated by a
++   copyright notice that is included in or attached to the work
++   (an example is provided in the Appendix below).
++
++   "Derivative Works" shall mean any work, whether in Source or Object
++   form, that is based on (or derived from) the Work and for which the
++   editorial revisions, annotations, elaborations, or other modifications
++   represent, as a whole, an original work of authorship. For the purposes
++   of this License, Derivative Works shall not include works that remain
++   separable from, or merely link (or bind by name) to the interfaces of,
++   the Work and Derivative Works thereof.
++
++   "Contribution" shall mean any work of authorship, including
++   the original version of the Work and any modifications or additions
++   to that Work or Derivative Works thereof, that is intentionally
++   submitted to Licensor for inclusion in the Work by the copyright owner
++   or by an individual or Legal Entity authorized to submit on behalf of
++   the copyright owner. For the purposes of this definition, "submitted"
++   means any form of electronic, verbal, or written communication sent
++   to the Licensor or its representatives, including but not limited to
++   communication on electronic mailing lists, source code control systems,
++   and issue tracking systems that are managed by, or on behalf of, the
++   Licensor for the purpose of discussing and improving the Work, but
++   excluding communication that is conspicuously marked or otherwise
++   designated in writing by the copyright owner as "Not a Contribution."
++
++   "Contributor" shall mean Licensor and any individual or Legal Entity
++   on behalf of whom a Contribution has been received by Licensor and
++   subsequently incorporated within the Work.
++
++2. Grant of Copyright License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   copyright license to reproduce, prepare Derivative Works of,
++   publicly display, publicly perform, sublicense, and distribute the
++   Work and such Derivative Works in Source or Object form.
++
++3. Grant of Patent License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   (except as stated in this section) patent license to make, have made,
++   use, offer to sell, sell, import, and otherwise transfer the Work,
++   where such license applies only to those patent claims licensable
++   by such Contributor that are necessarily infringed by their
++   Contribution(s) alone or by combination of their Contribution(s)
++   with the Work to which such Contribution(s) was submitted. If You
++   institute patent litigation against any entity (including a
++   cross-claim or counterclaim in a lawsuit) alleging that the Work
++   or a Contribution incorporated within the Work constitutes direct
++   or contributory patent infringement, then any patent licenses
++   granted to You under this License for that Work shall terminate
++   as of the date such litigation is filed.
++
++4. Redistribution. You may reproduce and distribute copies of the
++   Work or Derivative Works thereof in any medium, with or without
++   modifications, and in Source or Object form, provided that You
++   meet the following conditions:
++
++   (a) You must give any other recipients of the Work or
++       Derivative Works a copy of this License; and
++
++   (b) You must cause any modified files to carry prominent notices
++       stating that You changed the files; and
++
++   (c) You must retain, in the Source form of any Derivative Works
++       that You distribute, all copyright, patent, trademark, and
++       attribution notices from the Source form of the Work,
++       excluding those notices that do not pertain to any part of
++       the Derivative Works; and
++
++   (d) If the Work includes a "NOTICE" text file as part of its
++       distribution, then any Derivative Works that You distribute must
++       include a readable copy of the attribution notices contained
++       within such NOTICE file, excluding those notices that do not
++       pertain to any part of the Derivative Works, in at least one
++       of the following places: within a NOTICE text file distributed
++       as part of the Derivative Works; within the Source form or
++       documentation, if provided along with the Derivative Works; or,
++       within a display generated by the Derivative Works, if and
++       wherever such third-party notices normally appear. The contents
++       of the NOTICE file are for informational purposes only and
++       do not modify the License. You may add Your own attribution
++       notices within Derivative Works that You distribute, alongside
++       or as an addendum to the NOTICE text from the Work, provided
++       that such additional attribution notices cannot be construed
++       as modifying the License.
++
++   You may add Your own copyright statement to Your modifications and
++   may provide additional or different license terms and conditions
++   for use, reproduction, or distribution of Your modifications, or
++   for any such Derivative Works as a whole, provided Your use,
++   reproduction, and distribution of the Work otherwise complies with
++   the conditions stated in this License.
++
++5. Submission of Contributions. Unless You explicitly state otherwise,
++   any Contribution intentionally submitted for inclusion in the Work
++   by You to the Licensor shall be under the terms and conditions of
++   this License, without any additional terms or conditions.
++   Notwithstanding the above, nothing herein shall supersede or modify
++   the terms of any separate license agreement you may have executed
++   with Licensor regarding such Contributions.
++
++6. Trademarks. This License does not grant permission to use the trade
++   names, trademarks, service marks, or product names of the Licensor,
++   except as required for reasonable and customary use in describing the
++   origin of the Work and reproducing the content of the NOTICE file.
++
++7. Disclaimer of Warranty. Unless required by applicable law or
++   agreed to in writing, Licensor provides the Work (and each
++   Contributor provides its Contributions) on an "AS IS" BASIS,
++   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++   implied, including, without limitation, any warranties or conditions
++   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++   PARTICULAR PURPOSE. You are solely responsible for determining the
++   appropriateness of using or redistributing the Work and assume any
++   risks associated with Your exercise of permissions under this License.
++
++8. Limitation of Liability. In no event and under no legal theory,
++   whether in tort (including negligence), contract, or otherwise,
++   unless required by applicable law (such as deliberate and grossly
++   negligent acts) or agreed to in writing, shall any Contributor be
++   liable to You for damages, including any direct, indirect, special,
++   incidental, or consequential damages of any character arising as a
++   result of this License or out of the use or inability to use the
++   Work (including but not limited to damages for loss of goodwill,
++   work stoppage, computer failure or malfunction, or any and all
++   other commercial damages or losses), even if such Contributor
++   has been advised of the possibility of such damages.
++
++9. Accepting Warranty or Additional Liability. While redistributing
++   the Work or Derivative Works thereof, You may choose to offer,
++   and charge a fee for, acceptance of support, warranty, indemnity,
++   or other liability obligations and/or rights consistent with this
++   License. However, in accepting such obligations, You may act only
++   on Your own behalf and on Your sole responsibility, not on behalf
++   of any other Contributor, and only if You agree to indemnify,
++   defend, and hold each Contributor harmless for any liability
++   incurred by, or claims asserted against, such Contributor by reason
++   of your accepting any such warranty or additional liability.
++
++END OF TERMS AND CONDITIONS
++
++APPENDIX: How to apply the Apache License to your work.
++
++   To apply the Apache License to your work, attach the following
++   boilerplate notice, with the fields enclosed by brackets "[]"
++   replaced with your own identifying information. (Don't include
++   the brackets!)  The text should be enclosed in the appropriate
++   comment syntax for the file format. We also recommend that a
++   file or class name and description of purpose be included on the
++   same "printed page" as the copyright notice for easier
++   identification within third-party archives.
++
++Copyright [yyyy] [name of copyright owner]
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++   http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
+--- a/lambda_runtime-0.14.4/src/layers/panic.rs
++++ b/lambda_runtime-0.14.4/src/layers/panic.rs
+@@ -1,7 +1,10 @@
+ use crate::{diagnostic::type_name_of_val, Diagnostic, LambdaEvent};
+ use futures::{future::CatchUnwind, FutureExt};
+ use pin_project::pin_project;
+-use std::{any::Any, fmt::Debug, future::Future, marker::PhantomData, panic::AssertUnwindSafe, pin::Pin, task};
++use std::{
++    any::Any, fmt::Debug, future::Future, marker::PhantomData, panic::AssertUnwindSafe, pin::Pin,
++    task,
++};
+ use tower::Service;
+ use tracing::error;
+ 
+@@ -38,7 +41,10 @@
+     type Future = CatchPanicFuture<'a, S::Future>;
+ 
+     fn poll_ready(&mut self, cx: &mut task::Context<'_>) -> task::Poll<Result<(), Self::Error>> {
+-        self.inner.poll_ready(cx).map_err(|err| err.into())
++        self.inner.poll_ready(cx).map_err(|err| {
++            let _scope = telemetry_fixed_heap::AllocationScope::enter();
++            err.into()
++        })
+     }
+ 
+     fn call(&mut self, req: LambdaEvent<Payload>) -> Self::Future {
+@@ -52,6 +58,7 @@
+                 CatchPanicFuture::Future(fut, PhantomData)
+             }
+             Err(error) => {
++                let _scope = telemetry_fixed_heap::AllocationScope::enter();
+                 error!(?error, "user handler panicked");
+                 CatchPanicFuture::Error(error)
+             }
+@@ -80,23 +87,29 @@
+                 Poll::Ready(ready) => match ready {
+                     Ok(Ok(success)) => Poll::Ready(Ok(success)),
+                     Ok(Err(error)) => {
++                        let _scope = telemetry_fixed_heap::AllocationScope::enter();
+                         error!("{error:?}");
+                         Poll::Ready(Err(error.into()))
+                     }
+                     Err(error) => {
++                        let _scope = telemetry_fixed_heap::AllocationScope::enter();
+                         error!(?error, "user handler panicked");
+                         Poll::Ready(Err(Self::build_panic_diagnostic(&error)))
+                     }
+                 },
+                 Poll::Pending => Poll::Pending,
+             },
+-            CatchPanicFutureProj::Error(error) => Poll::Ready(Err(Self::build_panic_diagnostic(error))),
++            CatchPanicFutureProj::Error(error) => {
++                let _scope = telemetry_fixed_heap::AllocationScope::enter();
++                Poll::Ready(Err(Self::build_panic_diagnostic(error)))
++            }
+         }
+     }
+ }
+ 
+ impl<F> CatchPanicFuture<'_, F> {
+     fn build_panic_diagnostic(err: &Box<dyn Any + Send>) -> Diagnostic {
++        let _scope = telemetry_fixed_heap::AllocationScope::enter();
+         let error_message = if let Some(msg) = err.downcast_ref::<&str>() {
+             format!("Lambda panicked: {msg}")
+         } else if let Some(msg) = err.downcast_ref::<String>() {
+--- a/lambda_runtime-0.14.4/src/requests.rs
++++ b/lambda_runtime-0.14.4/src/requests.rs
+@@ -1,4 +1,6 @@
+-use crate::{types::ToStreamErrorTrailer, Diagnostic, Error, FunctionResponse, IntoFunctionResponse};
++use crate::{
++    types::ToStreamErrorTrailer, Diagnostic, Error, FunctionResponse, IntoFunctionResponse,
++};
+ use bytes::Bytes;
+ use http::{header::CONTENT_TYPE, Method, Request, Uri};
+ use lambda_runtime_api_client::{body::Body, build_request};
+@@ -67,9 +69,13 @@
+     E: Into<Error> + Send + Debug,
+ {
+     fn into_req(self) -> Result<Request<Body>, Error> {
++        let _scope = telemetry_fixed_heap::AllocationScope::enter();
+         match self.body.into_response() {
+             FunctionResponse::BufferedResponse(body) => {
+-                let uri = format!("/2018-06-01/runtime/invocation/{}/response", self.request_id);
++                let uri = format!(
++                    "/2018-06-01/runtime/invocation/{}/response",
++                    self.request_id
++                );
+                 let uri = Uri::from_str(&uri)?;
+ 
+                 let body = serde_json::to_vec(&body)?;
+@@ -79,14 +85,20 @@
+                 Ok(req)
+             }
+             FunctionResponse::StreamingResponse(mut response) => {
+-                let uri = format!("/2018-06-01/runtime/invocation/{}/response", self.request_id);
++                let uri = format!(
++                    "/2018-06-01/runtime/invocation/{}/response",
++                    self.request_id
++                );
+                 let uri = Uri::from_str(&uri)?;
+ 
+                 let mut builder = build_request().method(Method::POST).uri(uri);
+                 let req_headers = builder.headers_mut().unwrap();
+ 
+                 req_headers.insert("Transfer-Encoding", "chunked".parse()?);
+-                req_headers.insert("Lambda-Runtime-Function-Response-Mode", "streaming".parse()?);
++                req_headers.insert(
++                    "Lambda-Runtime-Function-Response-Mode",
++                    "streaming".parse()?,
++                );
+                 // Report midstream errors using error trailers.
+                 // See the details in Lambda Developer Doc: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html#runtimes-custom-response-streaming
+                 req_headers.append("Trailer", "Lambda-Runtime-Function-Error-Type".parse()?);
+@@ -148,7 +160,11 @@
+ }
+ 
+ impl<'a> EventErrorRequest<'a> {
+-    pub(crate) fn new(request_id: &'a str, diagnostic: impl Into<Diagnostic>) -> EventErrorRequest<'a> {
++    pub(crate) fn new(
++        request_id: &'a str,
++        diagnostic: impl Into<Diagnostic>,
++    ) -> EventErrorRequest<'a> {
++        let _scope = telemetry_fixed_heap::AllocationScope::enter();
+         EventErrorRequest {
+             request_id,
+             diagnostic: diagnostic.into(),
+@@ -158,6 +174,7 @@
+ 
+ impl IntoRequest for EventErrorRequest<'_> {
+     fn into_req(self) -> Result<Request<Body>, Error> {
++        let _scope = telemetry_fixed_heap::AllocationScope::enter();
+         let uri = format!("/2018-06-01/runtime/invocation/{}/error", self.request_id);
+         let uri = Uri::from_str(&uri)?;
+         let body = serde_json::to_vec(&self.diagnostic)?;
+@@ -181,7 +198,10 @@
+         let req = NextEventRequest;
+         let req = req.into_req().unwrap();
+         assert_eq!(req.method(), Method::GET);
+-        assert_eq!(req.uri(), &Uri::from_static("/2018-06-01/runtime/invocation/next"));
++        assert_eq!(
++            req.uri(),
++            &Uri::from_static("/2018-06-01/runtime/invocation/next")
++        );
+         assert!(match req.headers().get("User-Agent") {
+             Some(header) => header.to_str().unwrap().starts_with("aws-lambda-rust/"),
+             None => false,
 --- a/datafusion-physical-expr-50.3.0/Cargo.toml
 +++ b/datafusion-physical-expr-50.3.0/Cargo.toml
 @@ -160,3 +160,6 @@
@@ -206,7 +568,7 @@
  mod imp;
 +
 +fn granular_remove_dir_all(path:&std::path::Path)->std::io::Result<()> {
-+    let context=granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()}));
++    let context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()})));
 +    let _entered=context.as_ref().map(|c|c.enter());
 +    granular_trace::measure("tempfile.directory.remove_recursive",||remove_dir_all(path))
 +}
@@ -237,7 +599,7 @@
 +
 +/// Forward the same unlink operation, preserving both close errors and Drop's ignored errors.
 +fn granular_remove_file(path:&std::path::Path)->std::io::Result<()> {
-+    let context=granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()}));
++    let context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||c.with_ids(granular_trace::Ids{file:Some(granular_trace::boundary_id(&path.to_string_lossy())),..Default::default()})));
 +    let _entered=context.as_ref().map(|c|c.enter());
 +    let result=granular_trace::measure("tempfile.file.unlink",||fs::remove_file(path));
 +    if let Err(error)=&result {granular_trace::counter("tempfile.file.unlink_errno",error.raw_os_error().map(|v|v as u64).unwrap_or(u64::MAX),0);}
@@ -1037,7 +1399,7 @@
      /// Returns bitmap data for nullable columns.
      /// For non-nullable columns, the bitmap is discarded.
      pub fn consume_bitmap(&mut self) -> Option<Buffer> {
-+        let context=granular_trace::current().map(|c|{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)});
++        let context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)}));
 +        let _entered=context.as_ref().map(|c|c.enter());
 +        let _scope=granular_trace::span("parquet.null.bitmap_consume");
          let mask = self
@@ -1055,7 +1417,7 @@
                  general_err!("Definition levels should exist when data is less than levels!")
              })?;
  
-+            let context=granular_trace::current().map(|c|{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)});
++            let context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||{let mut ids=c.ids();ids.column=Some(granular_trace::boundary_id(&self.column_desc.path().string()));ids.page=None;c.with_exact_ids(ids)}));
 +            let _entered=context.as_ref().map(|c|c.enter());
 +            let _scope=granular_trace::span("parquet.null.pad_values");
 +            granular_trace::counter("parquet.null.padding_values_levels",values_read as u64,levels_read as u64);
@@ -1093,12 +1455,12 @@
          rep_level_decoder: Option<R>,
      ) -> Self {
 +        let granular_context = page_reader.granular_column_context().or_else(|| {
-+            granular_trace::current().map(|context| {
++            granular_trace::current().map(|context| granular_trace::telemetry_allocations(|| {
 +                let mut ids = context.ids();
 +                ids.column = Some(granular_trace::boundary_id(&descr.path().string()));
 +                ids.page = None;
 +                context.with_exact_ids(ids)
-+            })
++            }))
 +        });
          Self {
              descr,
@@ -1459,7 +1821,7 @@
          props: ReaderPropertiesPtr,
      ) -> Result<Self> {
 -        let decompressor = create_codec(meta.compression(), props.codec_options())?;
-+        let granular_context = granular_trace::current().map(|context| {
++        let granular_context = granular_trace::current().map(|context| granular_trace::telemetry_allocations(|| {
 +            let column_name = meta.column_path().string();
 +            let column_id = granular_trace::boundary_id(&column_name);
 +            let context = context.with_ids(granular_trace::Ids { column: Some(column_id), ..Default::default() });
@@ -1468,7 +1830,7 @@
 +            context.counter("parquet.column.byte_range", meta.byte_range().0, meta.byte_range().1);
 +            context.counter("parquet.column.values", meta.num_values() as u64, total_rows as u64);
 +            context
-+        });
++        }));
 +        let granular_reader_id = granular_context.as_ref().map(|context| {
 +            let id = context.allocate_identity();
 +            context.counter("parquet.column.reader", id, 0);
@@ -1617,13 +1979,17 @@
                          let page_meta = if let Ok(page_meta) = (&header).try_into() {
 --- a/datafusion-physical-plan-50.3.0/Cargo.toml
 +++ b/datafusion-physical-plan-50.3.0/Cargo.toml
-@@ -211,3 +211,9 @@
+@@ -211,3 +211,13 @@
      "cfg(tarpaulin)",
      "cfg(tarpaulin_include)",
  ]
 +
 +[dependencies.granular-trace]
 +path = "../../crates/granular-trace"
++
++[dependencies.serde]
++version = "1"
++features = ["derive"]
 +
 +[dependencies.serde_json]
 +version = "1"
@@ -2152,7 +2518,7 @@
                          continue;
 --- a/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs
 +++ b/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,87 @@
 +//! Campaign-local instrumentation. No optimizer nodes are inserted.
 +use std::{any::Any, pin::Pin, sync::{Arc, OnceLock}, task::{Context, Poll}};
 +use arrow::{datatypes::SchemaRef, record_batch::RecordBatch};
@@ -2171,10 +2537,10 @@
 +pub fn install()->std::result::Result<(),String>{INSTALLED.get_or_init(||datafusion_common_runtime::set_join_set_tracer(&TRACER).map_err(|e|e.to_string())).clone()}
 +impl JoinSetTracer for ContextTracer {
 +    fn trace_future(&self,future:BoxFuture<'static,Box<dyn Any+Send>>)->BoxFuture<'static,Box<dyn Any+Send>> {
-+        match granular_trace::current(){Some(context)=>Box::pin(context.child_task().instrument("datafusion.spawned_task",future)),None=>future}
++        match granular_trace::current(){Some(context)=>granular_trace::telemetry_allocations(||Box::pin(context.child_task().instrument("datafusion.spawned_task",future))),None=>future}
 +    }
 +    fn trace_block(&self,block:Box<dyn FnOnce()->Box<dyn Any+Send>+Send>)->Box<dyn FnOnce()->Box<dyn Any+Send>+Send>{
-+        match granular_trace::current(){Some(context)=>{let context=context.child_task();Box::new(move||{let _entered=context.enter();let _scope=context.span("datafusion.blocking_task");block()})},None=>block}
++        match granular_trace::current(){Some(context)=>{let context=context.child_task();granular_trace::telemetry_allocations(||Box::new(move||{let _entered=context.enter();let _scope=context.span("datafusion.blocking_task");block()}))},None=>block}
 +    }
 +}
 +
@@ -2187,7 +2553,14 @@
 +        context.metadata(format!("plan/node/{id}"),serde_json::json!({"node_id":id,"name":plan.name(),"parent":parent,"input_index":edge,"output_partitions":plan.properties().output_partitioning().partition_count()}));
 +        for (edge,child) in plan.children().into_iter().enumerate(){visit(context,child.as_ref(),seen,Some(id),edge);}
 +    }
-+    visit(context,plan,&mut std::collections::BTreeMap::new(),None,0);
++    granular_trace::telemetry_allocations(|| visit(context,plan,&mut std::collections::BTreeMap::new(),None,0));
++}
++
++#[derive(serde::Serialize)]
++struct ExecutionNodeMetadata<'a> {
++    operator: &'a str,
++    node_id: u64,
++    partition: usize,
 +}
 +
 +pub(crate) fn execute<P:ExecutionPlan+?Sized>(plan:&P,partition:usize,task_context:Arc<TaskContext>)->Result<SendableRecordBatchStream>{
@@ -2195,13 +2568,20 @@
 +    let address=plan as *const P as *const () as usize;
 +    let node=context.node_for(address);
 +    let context=context.with_ids(Ids{node:Some(node),partition:Some(partition as u64),..Ids::default()});
-+    context.metadata(format!("execution/node/{node}/partition/{partition}"),serde_json::json!({"operator":plan.name(),"node_id":node,"partition":partition}));
++    context.metadata_ref(
++        format_args!("execution/node/{node}/partition/{partition}"),
++        &ExecutionNodeMetadata {
++            operator: plan.name(),
++            node_id: node,
++            partition,
++        },
++    );
 +    let stream_id=context.allocate_identity();
 +    let mut span=context.span("operator.execute");
 +    granular_trace::counter("operator.stream_identity",stream_id,context.ids().task.unwrap_or(u64::MAX));
 +    let result=plan.execute(partition,task_context);
 +    if result.is_err(){span.error();}drop(span);
-+    result.map(|inner|Box::pin(TracedStream{schema:inner.schema(),inner,context,ended:false,batch:0,stream_id}) as SendableRecordBatchStream)
++    result.map(|inner|granular_trace::telemetry_allocations(||Box::pin(TracedStream{schema:inner.schema(),inner,context,ended:false,batch:0,stream_id}) as SendableRecordBatchStream))
 +}
 +
 +struct TracedStream{schema:SchemaRef,inner:SendableRecordBatchStream,context:TraceContext,ended:bool,batch:u64,stream_id:u64}
@@ -3788,18 +4168,21 @@
              exec_datafusion_err!("(Hint: you may increase the file descriptor limit with shell command 'ulimit -n 4096') Failed to create partition file at {path:?}: {e:?}")
          })?;
  
-@@ -318,7 +350,9 @@
+@@ -318,7 +350,12 @@
              IpcWriteOptions::try_new(alignment, false, metadata_version)?;
          write_options = write_options.try_with_compression(compression_type.into())?;
  
 -        let writer = StreamWriter::try_new_with_options(file, schema, write_options)?;
-+        let id=granular_trace::boundary_id(&path.to_string_lossy());
-+        granular_trace::event("spill.file.identity",serde_json::json!({"file_id":id,"path":path}));
++        let id=granular_trace::telemetry_allocations(|| {
++            let id=granular_trace::boundary_id(&path.to_string_lossy());
++            granular_trace::event("spill.file.identity",serde_json::json!({"file_id":id,"path":path}));
++            id
++        });
 +        let writer = granular_trace::measure("spill.ipc.writer_schema",||StreamWriter::try_new_with_options(GranularSpillFile{file,id}, schema, write_options))?;
          Ok(Self {
              num_batches: 0,
              num_rows: 0,
-@@ -331,6 +365,7 @@
+@@ -331,6 +368,7 @@
      ///
      /// Returns a tuple containing the change in the number of rows and bytes written.
      pub fn write(&mut self, batch: &RecordBatch) -> Result<(usize, usize)> {
@@ -3807,7 +4190,7 @@
          self.writer.write(batch)?;
          self.num_batches += 1;
          let delta_num_rows = batch.num_rows();
-@@ -338,11 +373,13 @@
+@@ -338,11 +376,13 @@
          let delta_num_bytes: usize = batch.get_array_memory_size();
          self.num_bytes += delta_num_bytes;
          Ok((delta_num_rows, delta_num_bytes))
@@ -4073,11 +4456,11 @@
          let extensions = file_meta.extensions.clone();
          let file_location = file_meta.location().clone();
          let file_name = file_location.to_string();
-+        let granular_file_context = granular_trace::current().map(|context| {
++        let granular_file_context = granular_trace::current().map(|context| granular_trace::telemetry_allocations(|| {
 +            let id = granular_trace::boundary_id(&file_name);
 +            context.metadata(format!("parquet/file/{id}"), serde_json::json!({"location":file_name,"range":format!("{:?}",file_range),"id":id}));
 +            context.with_ids(granular_trace::Ids {file:Some(id),..Default::default()})
-+        });
++        }));
          let file_metrics =
              ParquetFileMetrics::new(self.partition_index, &file_name, &self.metrics);
  
@@ -4086,7 +4469,7 @@
          let encryption_context = self.get_encryption_context();
  
 -        Ok(Box::pin(async move {
-+        Ok(Box::pin(granular_trace::instrument_optional(granular_file_context, "parquet.file.open", async move {
++        let future = async move {
              let file_decryption_properties = encryption_context
                  .get_file_decryption_properties(&file_location)
                  .await?;
@@ -4119,16 +4502,21 @@
  
              if let Some(file_pruner) = file_pruner {
                  Ok(EarlyStoppingStream::new(
-@@ -421,7 +427,7 @@
+@@ -421,6 +427,13 @@
              } else {
                  Ok(stream.boxed())
              }
--        }))
-+        })))
++        };
++        Ok(granular_trace::telemetry_allocations(|| {
++            Box::pin(granular_trace::instrument_optional(
++                granular_file_context,
++                "parquet.file.open",
++                future,
++            ))
+         }))
      }
  }
- 
-@@ -464,6 +470,7 @@
+@@ -464,6 +477,7 @@
          // Since dynamic filters may have been updated, see if we can stop
          // reading this stream entirely.
          if self.file_pruner.should_prune()? {
@@ -4150,7 +4538,7 @@
                      }
                  };
  
-+                let granular_context=granular_trace::current().map(|c|c.with_ids(granular_trace::Ids{row_group:Some(row_group_index as u64),column:converter.parquet_column_index().map(|index|granular_trace::boundary_id(&parquet_schema.column(index).path().string())),..Default::default()}));
++                let granular_context=granular_trace::current().map(|c|granular_trace::telemetry_allocations(||c.with_ids(granular_trace::Ids{row_group:Some(row_group_index as u64),column:converter.parquet_column_index().map(|index|granular_trace::boundary_id(&parquet_schema.column(index).path().string())),..Default::default()})));
 +                let _entered=granular_context.as_ref().map(|c|c.enter());
                  let selection = prune_pages_in_one_row_group(
                      row_group_index,
@@ -4171,23 +4559,37 @@
      let mut sum_row = *page_row_counts.first().unwrap();
 --- a/datafusion-datasource-parquet-50.3.0/src/reader.rs
 +++ b/datafusion-datasource-parquet-50.3.0/src/reader.rs
-@@ -106,7 +106,8 @@
+@@ -106,7 +106,15 @@
      ) -> BoxFuture<'_, parquet::errors::Result<Bytes>> {
          let bytes_scanned = range.end - range.start;
          self.file_metrics.bytes_scanned.add(bytes_scanned as usize);
 -        self.inner.get_bytes(range)
 +        granular_trace::counter("parquet.read.range", range.start, range.end);
-+        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.bytes", self.inner.get_bytes(range)))
++        let future = self.inner.get_bytes(range);
++        granular_trace::telemetry_allocations(|| {
++            Box::pin(granular_trace::instrument_optional(
++                granular_trace::current(),
++                "parquet.read.bytes",
++                future,
++            ))
++        })
      }
  
      fn get_byte_ranges(
-@@ -118,14 +119,15 @@
+@@ -118,14 +126,29 @@
      {
          let total: u64 = ranges.iter().map(|r| r.end - r.start).sum();
          self.file_metrics.bytes_scanned.add(total as usize);
 -        self.inner.get_byte_ranges(ranges)
 +        for range in &ranges {granular_trace::counter("parquet.read.range", range.start, range.end);}
-+        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.read.ranges", self.inner.get_byte_ranges(ranges)))
++        let future = self.inner.get_byte_ranges(ranges);
++        granular_trace::telemetry_allocations(|| {
++            Box::pin(granular_trace::instrument_optional(
++                granular_trace::current(),
++                "parquet.read.ranges",
++                future,
++            ))
++        })
      }
  
      fn get_metadata<'a>(
@@ -4195,11 +4597,18 @@
          options: Option<&'a ArrowReaderOptions>,
      ) -> BoxFuture<'a, parquet::errors::Result<Arc<ParquetMetaData>>> {
 -        self.inner.get_metadata(options)
-+        Box::pin(granular_trace::instrument_optional(granular_trace::current(), "parquet.metadata.load", self.inner.get_metadata(options)))
++        let future = self.inner.get_metadata(options);
++        granular_trace::telemetry_allocations(|| {
++            Box::pin(granular_trace::instrument_optional(
++                granular_trace::current(),
++                "parquet.metadata.load",
++                future,
++            ))
++        })
      }
  }
  
-@@ -233,7 +235,8 @@
+@@ -233,7 +256,8 @@
      ) -> BoxFuture<'_, parquet::errors::Result<Bytes>> {
          let bytes_scanned = range.end - range.start;
          self.file_metrics.bytes_scanned.add(bytes_scanned as usize);
@@ -4209,7 +4618,7 @@
      }
  
      fn get_byte_ranges(
-@@ -245,7 +248,8 @@
+@@ -245,7 +269,8 @@
      {
          let total: u64 = ranges.iter().map(|r| r.end - r.start).sum();
          self.file_metrics.bytes_scanned.add(total as usize);
@@ -4304,7 +4713,7 @@
  
          let mut new_plan = Arc::clone(&plan);
          for optimizer in optimizers {
-+            if granular_trace::current().is_some(){granular_trace::event("planning.physical_rule.before", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())}));}
++            if granular_trace::current().is_some(){granular_trace::telemetry_allocations(|| granular_trace::event("planning.physical_rule.before", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())})));}
              let before_schema = new_plan.schema();
 -            new_plan = optimizer
 -                .optimize(new_plan, session_state.config_options())
@@ -4317,7 +4726,7 @@
                  optimizer.name(),
                  displayable(new_plan.as_ref()).indent(false)
              );
-+            if granular_trace::current().is_some(){granular_trace::event("planning.physical_rule.after", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())}));}
++            if granular_trace::current().is_some(){granular_trace::telemetry_allocations(|| granular_trace::event("planning.physical_rule.after", serde_json::json!({"rule":optimizer.name(),"plan_sha256":crate::granular_planning::plan_hash(displayable(new_plan.as_ref()).indent(true).to_string())})));}
              observer(new_plan.as_ref(), optimizer.as_ref())
          }
  
@@ -4346,11 +4755,11 @@
 -            new_plan = rule
 -                .analyze(new_plan, config)
 +        for (rule_index, rule) in rules.enumerate() {
-+            if granular_trace::current().is_some(){granular_trace::event("planning.analyzer_rule.before",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())}));}
++            if granular_trace::current().is_some(){granular_trace::telemetry_allocations(|| granular_trace::event("planning.analyzer_rule.before",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())})));}
 +            new_plan = granular_trace::measure("planning.analyzer.rule",||rule
 +                .analyze(new_plan, config))
                  .map_err(|e| e.context(rule.name()))?;
-+            if granular_trace::current().is_some(){granular_trace::event("planning.analyzer_rule.after",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())}));}
++            if granular_trace::current().is_some(){granular_trace::telemetry_allocations(|| granular_trace::event("planning.analyzer_rule.after",serde_json::json!({"rule":rule.name(),"rule_index":rule_index,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())})));}
              log_plan(rule.name(), &new_plan);
              observer(&new_plan, rule.as_ref());
          }
@@ -4372,7 +4781,7 @@
              log_plan(&format!("Optimizer input (pass {i})"), &new_plan);
  
              for rule in &self.rules {
-+                if granular_trace::current().is_some() { granular_trace::event("planning.logical_rule.before", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())})); }
++                if granular_trace::current().is_some() { granular_trace::telemetry_allocations(|| granular_trace::event("planning.logical_rule.before", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(new_plan.display_indent_schema().to_string())}))); }
 +                let mut granular_rule = granular_trace::span("planning.logical_optimizer.rule");
                  // If skipping failed rules, copy plan before attempting to rewrite
                  // as rewriting is destructive
@@ -4383,7 +4792,7 @@
  
 +                if result.is_err() { if let Some(timing)=granular_rule.as_mut(){timing.error();} }
 +                drop(granular_rule);
-+                if let Ok(transformed)=&result { if granular_trace::current().is_some() { granular_trace::event("planning.logical_rule.after", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(transformed.data.display_indent_schema().to_string())})); } }
++                if let Ok(transformed)=&result { if granular_trace::current().is_some() { granular_trace::telemetry_allocations(|| granular_trace::event("planning.logical_rule.after", serde_json::json!({"rule":rule.name(),"pass":i,"plan_sha256":crate::granular_planning::plan_hash(transformed.data.display_indent_schema().to_string())}))); } }
                  // Handle results
                  match (result, prev_plan) {
                      // OptimizerRule was successful

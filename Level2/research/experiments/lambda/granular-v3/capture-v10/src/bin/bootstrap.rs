@@ -401,8 +401,26 @@ struct Worker {
     process: String,
     first: AtomicBool,
     campaign: String,
+    telemetry_heap: &'static telemetry_fixed_heap::FixedHeap,
     telemetry_pool: Arc<TelemetryMemoryPool>,
     _result_index_reservation: PoolLease,
+}
+
+fn worker_heap_observation(snapshot: telemetry_fixed_heap::HeapSnapshot) -> Value {
+    json!({
+        "capacity_bytes": snapshot.capacity_bytes,
+        "fixed_metadata_bytes": snapshot.fixed_metadata_bytes,
+        "allocatable_bytes": snapshot.allocatable_bytes,
+        "requested_live_bytes": snapshot.requested_live_bytes,
+        "requested_peak_bytes": snapshot.requested_peak_bytes,
+        "charged_live_bytes": snapshot.charged_live_bytes,
+        "charged_peak_bytes": snapshot.charged_peak_bytes,
+        "denied_allocations": snapshot.denied_allocations,
+        "measurement_scope": "WORKER_PROCESS_LIFETIME_CUMULATIVE",
+        "peak_scope": "PROCESS_LIFETIME_NOT_QUERY",
+        "snapshot_boundary": "AFTER_TRACE_FINALIZATION_BEFORE_OBSERVATION_SERIALIZATION_AND_UPLOAD",
+        "live_values_are_per_query": false
+    })
 }
 fn safe_id(v: &str) -> bool {
     !v.is_empty()
@@ -900,6 +918,7 @@ impl Worker {
         observation["trace_seal_ns"] = json!(trace_seal);
         observation["trace_complete"] = json!(trace_complete);
         observation["trace_index"] = trace_index;
+        observation["worker_telemetry_heap"] = worker_heap_observation(self.telemetry_heap.snapshot());
         observation["helper_trace_manifest_identity"] = helper_trace_manifest;
         observation["resources"] = json!({
             "availability":"HELPER_PENDING_RUNTIME_DONE",
@@ -1030,7 +1049,10 @@ impl Worker {
 mod runtime_telemetry;
 
 fn main() -> Result<()> {
-    let _worker_heap = WORKER_ALLOCATOR.initialize(WORKER_TELEMETRY_HEAP_BYTES)?;
+    let worker_heap = WORKER_ALLOCATOR.initialize(WORKER_TELEMETRY_HEAP_BYTES)?;
+    if worker_heap.capacity() != WORKER_TELEMETRY_HEAP_BYTES {
+        bail!("worker fixed heap capacity disagrees with frozen 16 MiB contract")
+    }
     let frozen: Value = edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
         serde_json::from_str(include_str!("../../config/campaign.json"))
     })?;
@@ -1079,6 +1101,7 @@ fn main() -> Result<()> {
                     process: uuid::Uuid::new_v4().to_string(),
                     first: AtomicBool::new(true),
                     campaign: std::env::var("CAMPAIGN_ID")?,
+                    telemetry_heap: worker_heap,
                     telemetry_pool: telemetry_pool.clone(),
                     _result_index_reservation: result_index_reservation,
                 }))
@@ -1195,6 +1218,28 @@ fn main() -> Result<()> {
 
 #[cfg(test)]
 mod platform_capture_tests {
+    #[test]
+    fn worker_heap_formatter_labels_process_lifetime_and_finite_boundary() {
+        let value = super::worker_heap_observation(telemetry_fixed_heap::HeapSnapshot {
+            capacity_bytes: 16 * 1024 * 1024,
+            fixed_metadata_bytes: 4096,
+            allocatable_bytes: 16 * 1024 * 1024 - 4096,
+            requested_live_bytes: 512,
+            requested_peak_bytes: 2048,
+            charged_live_bytes: 1024,
+            charged_peak_bytes: 4096,
+            denied_allocations: 0,
+        });
+        assert_eq!(value["capacity_bytes"], 16 * 1024 * 1024);
+        assert_eq!(value["requested_live_bytes"], 512);
+        assert_eq!(value["charged_peak_bytes"], 4096);
+        assert_eq!(value["denied_allocations"], 0);
+        assert_eq!(value["measurement_scope"], "WORKER_PROCESS_LIFETIME_CUMULATIVE");
+        assert_eq!(value["peak_scope"], "PROCESS_LIFETIME_NOT_QUERY");
+        assert_eq!(value["snapshot_boundary"], "AFTER_TRACE_FINALIZATION_BEFORE_OBSERVATION_SERIALIZATION_AND_UPLOAD");
+        assert_eq!(value["live_values_are_per_query"], false);
+    }
+
     #[test]
     fn terminal_trace_conversion_releases_recorder_reservation_before_finalization() {
         let pool = granular_trace::TelemetryMemoryPool::approved_v1().unwrap();

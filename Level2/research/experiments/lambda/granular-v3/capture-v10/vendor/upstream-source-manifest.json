@@ -2,6 +2,78 @@
   "source": "local Cargo registry pinned release source",
   "files": [
     {
+      "path": "lambda_runtime-0.14.4/.cargo_vcs_info.json",
+      "sha256": "52a3dd97dd2186cfc44352b3c93c6160c68216bd10a0ae766f611bb5095d612c"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/Cargo.lock",
+      "sha256": "9046571533e441e0d297002254251126f856602ff16d30e81f112b65cbb5457d"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/Cargo.toml",
+      "sha256": "b79ec6600dba1174701fa0acb375f35b8b90ec4f6160406ba133b44f931ff2c0"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/Cargo.toml.orig",
+      "sha256": "83a758560aeeb70bb6ab44bf6d63116a4e9cab3f54d48692e8ccfef4f02b8127"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/README.md",
+      "sha256": "265c5678a9f510537d1f9aaf1ee16a4db81220099337b6912339c2b6eb183ee4"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/deserializer.rs",
+      "sha256": "250417a3137e8f4f6afa9a6dbcf9079bfa2a7891d2362887f1a3f45026a53583"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/diagnostic.rs",
+      "sha256": "9fc67f24159f8c2047c8697819ab000edf32c8a26b707d9cdd702ab8ff4cd9f1"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/layers/api_client.rs",
+      "sha256": "07fa46c5c203323e4a04daeab8fe9eafd1b1fd2251536fd9fcd5181bde21c836"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/layers/api_response.rs",
+      "sha256": "f83b91d7ad50b624339dd5dee3e94330fb7c9cd2efd12c500dde63b39b661376"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/layers/mod.rs",
+      "sha256": "b4aebd4de9153838780b5cc796422f5c0977c30265aa396e70132b7e13faeee3"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/layers/otel.rs",
+      "sha256": "37dc5b15303c49b8687c09a0f3d1197dcd67baaa5bab186004943418d88ae789"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/layers/panic.rs",
+      "sha256": "7b364c3780e89c0267fb88a3588d748b320cd13c2645d168a23468b333d4513d"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/layers/trace.rs",
+      "sha256": "c0b1de6ca00225f9503528c6a43cff4d2c955999ab14ce762a4779eeec26e514"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/lib.rs",
+      "sha256": "c69258d37aa19b6c42dc416b9dc0e9b914b7ab195ee1ae1acecfcb9bd2037979"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/requests.rs",
+      "sha256": "d90f4e765bc208baf5ca2f750827b6e2ea73044206acce3a4e89b95eaebbab86"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/runtime.rs",
+      "sha256": "1dd7019ff1e8cb2d31417c0e84bbf40dcab6dc9bb3c82845e05d17f7dfc11d50"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/streaming.rs",
+      "sha256": "b54efb412d3f6583ffceb5a6ddf525eebaac2696b979574b4905f37766dd59ea"
+    },
+    {
+      "path": "lambda_runtime-0.14.4/src/types.rs",
+      "sha256": "5077741f1187dac17e8adab8c24e94b4e3b8988c47517acf04461e193dc262fd"
+    },
+    {
       "path": "datafusion-physical-expr-50.3.0/.cargo-ok",
       "sha256": "afbf9d0f3560b0fd7795e81c42a0a79ee6b6fc67e064f77826aee642cad28d91"
     },

@@ -244,7 +244,7 @@ mod tests {
     }
 
     #[test]
-    fn implementation_caps_match_versioned_json_manifest() {
+    fn remote_helper_accounting_manifest_is_distinct_from_legacy_pool_classes() {
         let manifest: serde_json::Value = serde_json::from_str(include_str!(
             "../../../config/telemetry-memory-pool-v1.json"
         ))
@@ -252,21 +252,20 @@ mod tests {
         let rows = manifest["classes"].as_array().unwrap();
         let mut limits = std::collections::BTreeMap::new();
         for row in rows {
-            if row["id"] == "safety_reserve" {
-                continue;
-            }
             limits.insert(
                 row["id"].as_str().unwrap().to_owned(),
                 row["limit_bytes"].as_u64().unwrap() as usize,
             );
         }
-        assert_eq!(
-            limits,
-            TelemetryMemoryPool::approved_v1()
-                .unwrap()
-                .snapshot()
-                .limit_by_class
-        );
+        assert_eq!(manifest["schema_version"], 2);
+        assert_eq!(limits["worker_fixed_heap"], 16 * MIB);
+        assert_eq!(limits["helper_rlimit_as"], 40 * MIB);
+        assert_eq!(limits["unassigned_headroom"], 8 * MIB);
+        assert_eq!(limits.values().sum::<usize>(), TOTAL_BYTES);
+        assert_eq!(manifest["accounting_model"]["producer_arena_bytes"], 4 * MIB);
+        assert_eq!(manifest["accounting_model"]["helper_rust_global_alloc_cap_bytes"], 31 * MIB);
+        assert_eq!(manifest["accounting_model"]["shared_ring_mapping_bytes"], 1_052_672);
+        assert_eq!(manifest["strict_64_mib_allocation_gate"], "NOT_MET");
         assert_eq!(manifest["producer_wait_ms"], 100);
     }
 

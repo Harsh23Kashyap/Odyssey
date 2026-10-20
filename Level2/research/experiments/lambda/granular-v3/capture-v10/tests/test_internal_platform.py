@@ -42,7 +42,7 @@ class ExternalPlatformTests(unittest.TestCase):
 
     def test_resource_sampler_excludes_separate_extension_process(self):
         contract = telemetry_resource_contract(self.config)
-        self.assertEqual(contract['combined_telemetry_rss']['worker_resource_sampler_scope'], 'WORKER_PROCESS_ONLY_EXCLUDES_EXTENSION')
+        self.assertEqual(contract['combined_telemetry_rss']['worker_resource_sampler_scope'], 'WORKER_PROCESS_ONLY_EXCLUDES_EXTERNAL_HELPER')
         self.assertIsNone(contract['combined_telemetry_rss']['hard_cap_bytes'])
         config = copy.deepcopy(self.config)
         config['telemetry_resource_contract']['combined_telemetry_rss']['worker_resource_sampler_scope'] = 'WORKER_PROCESS_INCLUDES_INTERNAL_EXTENSION'
