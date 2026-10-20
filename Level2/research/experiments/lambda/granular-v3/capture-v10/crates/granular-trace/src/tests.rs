@@ -275,6 +275,100 @@ fn borrowed_metadata_serializes_as_legacy_json_object_and_round_trips() {
 }
 
 #[test]
+fn event_metadata_uses_serialized_charge_and_preserves_nested_wire_values() {
+    // Mirrors the actual planning-rule event fields emitted by vendored
+    // datafusion-optimizer/src/optimizer.rs: rule, pass, and plan_sha256. The
+    // nested `test_detail` payload is added to exercise recursive JSON values;
+    // it is not claimed to be a captured Q3 field. These unique sequence keys
+    // cannot deduplicate. The old owned metadata path charged 256 bytes per
+    // JSON node; with this finite control budget that estimate exceeds the cap
+    // even though the exact serialized-byte charge fits.
+    let mut cfg = config();
+    cfg.control_reserve_bytes = 135 * 1024;
+    let budget = cfg.control_reserve_bytes / 3;
+    let fields: Vec<_> = (0..20)
+        .map(|pass| {
+            serde_json::json!({
+                "rule": "simplify_expressions",
+                "pass": pass,
+                "plan_sha256": "a".repeat(64),
+                "test_detail": {
+                    "optimizer": {
+                        "node_count": pass,
+                        "fingerprint": "b".repeat(32),
+                    }
+                },
+            })
+        })
+        .collect();
+    let mut legacy_charge = 0usize;
+    let mut serialized_charge = 0usize;
+    for (sequence, value) in fields.iter().enumerate() {
+        let key = format!("planning.logical_rule.before/{sequence}");
+        let key = MetadataKey::from_bytes(key.as_bytes()).unwrap();
+        legacy_charge += key.control_storage_bytes()
+            + value_cost(value, MAX_METADATA_ENTRY_BYTES).unwrap()
+            + METADATA_ENTRY_CONTROL_OVERHEAD;
+        serialized_charge += key.control_storage_bytes()
+            + serde_json::to_vec(value).unwrap().len()
+            + METADATA_ENTRY_CONTROL_OVERHEAD;
+    }
+    assert!(legacy_charge > budget, "fixture must exceed legacy estimate");
+    assert!(serialized_charge <= budget, "fixture must fit byte accounting");
+
+    let path = directory("event-metadata-byte-charge");
+    let recorder = Recorder::start(cfg, &path).unwrap();
+    let context = recorder.context();
+    {
+        let _entered = context.enter();
+        for value in fields {
+            event("planning.logical_rule.before", value);
+        }
+    }
+    assert!(
+        context.shared.metadata_bytes.load(Ordering::Acquire) <= budget,
+        "serialized event metadata must fit the live control allowance"
+    );
+    let summary = recorder.finish().unwrap();
+    assert!(summary.complete, "{:?}", summary.failure_reasons);
+    let wire = serde_json::to_value(&summary).unwrap();
+    for pass in 0..20 {
+        let key = format!("planning.logical_rule.before/{pass}");
+        assert_eq!(wire["metadata"][&key]["rule"], "simplify_expressions");
+        assert_eq!(wire["metadata"][&key]["pass"], pass);
+        assert_eq!(wire["metadata"][&key]["plan_sha256"], "a".repeat(64));
+        assert_eq!(
+            wire["metadata"][&key]["test_detail"]["optimizer"]["node_count"],
+            pass
+        );
+        assert_eq!(
+            wire["metadata"][&key]["test_detail"]["optimizer"]["fingerprint"],
+            "b".repeat(32)
+        );
+    }
+    std::fs::remove_dir_all(path).unwrap();
+}
+
+#[test]
+fn event_metadata_control_cap_still_fails_closed() {
+    let path = directory("event-metadata-real-cap");
+    let recorder = Recorder::start(config(), &path).unwrap();
+    let context = recorder.context();
+    {
+        let _entered = context.enter();
+        event("oversized_event", serde_json::json!({"detail": "x".repeat(16_000)}));
+    }
+    let summary = recorder.finish().unwrap();
+    assert!(!summary.complete);
+    assert!(summary
+        .failure_reasons
+        .iter()
+        .any(|reason| reason == "CONTROL_MEMORY_BUDGET_EXCEEDED"));
+    assert!(!summary.metadata.contains_key("oversized_event/0"));
+    std::fs::remove_dir_all(path).unwrap();
+}
+
+#[test]
 fn repeated_borrowed_metadata_uses_the_serialized_bytes_fast_path() {
     use serde::ser::SerializeStruct;
     use std::sync::atomic::AtomicUsize;

@@ -2305,7 +2305,7 @@ pub fn measure<T, E>(name: &'static str, f: impl FnOnce() -> Result<T, E>) -> Re
 pub fn event(name: &'static str, fields: serde_json::Value) {
     if let Some(c) = current() {
         let sequence = c.shared.sequence.load(Ordering::Relaxed);
-        c.metadata(format!("{name}/{sequence}"), fields);
+        c.metadata_ref(format_args!("{name}/{sequence}"), &fields);
         c.event(name, Outcome::Returned, 0, 0);
     }
 }

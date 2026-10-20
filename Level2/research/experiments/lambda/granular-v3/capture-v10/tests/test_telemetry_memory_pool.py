@@ -41,6 +41,7 @@ class TelemetryMemoryPoolTests(unittest.TestCase):
         self.assertIn('maxBytes":262144', (ROOT/'src/bin/telemetry_extension.rs').read_text())
 
     def test_deployment_is_blocked_until_telemetry_scope_is_qualified(self):
+        import tempfile
         config=configuration(ROOT)
         gate=config['deployment_owner_clarification']
         self.assertEqual(gate['status'],'USER_SCOPE_AUTHORIZED_QUALIFICATION_PENDING')
@@ -51,8 +52,16 @@ class TelemetryMemoryPoolTests(unittest.TestCase):
         self.assertEqual(contract['qualification_receipt_path'],'evidence/qualification/telemetry-allocation-x86.json')
         self.assertIn('AWS SDK allocations used by telemetry export',contract['requested_scope'])
         self.assertIn('TLS allocations used by telemetry export',contract['requested_scope'])
-        with self.assertRaisesRegex(RuntimeError,'DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_NOT_QUALIFIED'):
-            launch_preconditions(ROOT)
+        # Test the absent-receipt guard in an isolated root. The real checkout
+        # may contain a historical qualification receipt, which correctly
+        # becomes stale as soon as the frozen source changes.
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture_root=Path(tmp)
+            (fixture_root/'config').mkdir()
+            for name in ('campaign.json','telemetry-allocation-contract-v2.json'):
+                (fixture_root/'config'/name).write_bytes((ROOT/'config'/name).read_bytes())
+            with self.assertRaisesRegex(RuntimeError,'DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_NOT_QUALIFIED'):
+                launch_preconditions(fixture_root)
 
     def test_scope_authorization_is_not_a_qualification_or_deviation_approval(self):
         import tempfile
