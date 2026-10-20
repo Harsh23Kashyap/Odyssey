@@ -148589,3 +148589,12 @@ Progress estimate is now approximately 46% complete and 54% remaining: context/d
 The bounded read-only deployment review is `capture-v10/evidence/deployment/layer-publish-denial-review-r10.json` (SHA-256 `ec6fab6c72f920dc792a28a74d09c5fe4085a25ce6106bc9e61dc0004624d842`). It confirms the denied publish call preceded the function loop; this attempt created no function. It does not assert that the AWS account has no pre-existing functions. The same frozen ZIP deployment expects the external extension layer; a container or internally spawned helper would be an architectural/build change requiring its own qualification, not an equivalent permission-free restart.
 
 The final packet archive action `dcb040e7454344d48b278c1e0d668b67` retained a script failure after uploading and full-GET verifying the payload and manifest. Its receipt-download target directory had already been removed. A new action reconciles the existing immutable objects and repeats verification with a live temporary directory; the original failure is retained. No raw evidence was evicted.
+
+
+### Final local qualification packet preserved remotely
+
+Corrected archival action `d5639e66086047e88c2f5d39c6d82f33` SUCCEEDED. It reconciled the immutable remote objects, independently verified every regular tar member, and completed full GET/SHA-256 verification of the tar, index and v2 receipt. The packet contains 192 selected files plus its index: 193 members and 70,035,878 compressed bytes; tar SHA-256 `c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597`. The S3 prefix is `campaigns/lambda-granular-v3-capture-r10/qualification-host/telemetry-allocation-x86-final-v1`.
+
+Receipt: `capture-v10/evidence/qualification/telemetry-allocation-x86-archive-v1/archive-receipt-v2.json`, SHA-256 `a80d8ddf0e9abe785dc3d20ad791cbee502b8bb39d1853e9ff07075305286245`. It preserves the local readiness PASS and separately records the denied Lambda publication with `main_campaign_admitted=false`. No raw evidence was evicted. The original failed archive action remains failed.
+
+All independent tasks for this local qualification segment are complete. Actual deployed qualification, the three new capture blocks, auxiliary calibration, fitting and evaluation, final analysis replay/report and cloud cleanup remain dependent on successful deployment. They cannot be claimed complete or replaced by local functional fixtures.

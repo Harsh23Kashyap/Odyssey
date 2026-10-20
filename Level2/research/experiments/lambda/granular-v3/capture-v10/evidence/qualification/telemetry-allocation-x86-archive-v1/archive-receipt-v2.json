@@ -1,0 +1,55 @@
+{
+  "build_manifest_sha256": "950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422",
+  "deployment_action_status": "DENIED",
+  "deployment_error": "AWS denied lambda:PublishLayerVersion for the telemetry layer; no query was invoked.",
+  "limitations": [
+    "Local pinned x86 readiness qualification only; no main campaign admission.",
+    "AWS Lambda layer publication was denied; no Lambda query was invoked.",
+    "No physical RSS hard cap is claimed."
+  ],
+  "main_campaign_admitted": false,
+  "objects": [
+    {
+      "bytes": 44743,
+      "full_get": {
+        "bytes": 44743,
+        "sha256": "eedd34f7eb4559005e828b08da19894bcd57ab2a3bb54b21b4e54f904ae222ec",
+        "verified": true
+      },
+      "put_state": "EXISTING_IDENTITY_RECONCILED",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/telemetry-allocation-x86-final-v1/eedd34f7eb4559005e828b08da19894bcd57ab2a3bb54b21b4e54f904ae222ec/selected-files.json",
+      "sha256": "eedd34f7eb4559005e828b08da19894bcd57ab2a3bb54b21b4e54f904ae222ec",
+      "source_path": "evidence/qualification/telemetry-allocation-x86-archive-v1/selected-files.json",
+      "version_id": null
+    },
+    {
+      "bytes": 70035878,
+      "full_get": {
+        "bytes": 70035878,
+        "sha256": "c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597",
+        "verified": true
+      },
+      "put_state": "EXISTING_IDENTITY_RECONCILED",
+      "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/telemetry-allocation-x86-final-v1/c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597/telemetry-allocation-x86-final-packet.tar.gz",
+      "sha256": "c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597",
+      "source_path": "evidence/qualification/telemetry-allocation-x86-archive-v1/telemetry-allocation-x86-final-packet.tar.gz",
+      "version_id": null
+    }
+  ],
+  "packet_archive_bytes": 70035878,
+  "packet_archive_sha256": "c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597",
+  "prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/telemetry-allocation-x86-final-v1",
+  "qualification_outcome": "PASS",
+  "qualification_stage": "LOCAL_PINNED_X86_READINESS",
+  "reconciled_failed_attempt_action_id": "dcb040e7454344d48b278c1e0d668b67",
+  "region": "us-west-1",
+  "s3_bucket": "harsh-lambda-full-v1-356764711652",
+  "schema_version": 1,
+  "selected_file_count": 192,
+  "source_freeze_sha256": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415",
+  "status": "ALL_PACKET_OBJECTS_AND_RECEIPT_FULL_GET_VERIFIED",
+  "supersedes_local_unpublished_receipt_sha256": "6879820a9da65bb0747d69fe8c4abe52d3b9c786ffeb9677de596b8174aace30",
+  "tar_member_count": 193,
+  "telemetry_layer_sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+  "worker_package_sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+}

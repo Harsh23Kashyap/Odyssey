@@ -1,0 +1,26 @@
+{
+  "deployment_action_status": "DENIED_NO_QUERY",
+  "main_campaign_admitted": false,
+  "packet_archive_bytes": 70035878,
+  "packet_archive_sha256": "c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597",
+  "qualification_outcome": "PASS",
+  "receipt_bytes": 2934,
+  "receipt_path": "evidence/qualification/telemetry-allocation-x86-archive-v1/archive-receipt-v2.json",
+  "receipt_s3": {
+    "bytes": 2934,
+    "full_get": {
+      "bytes": 2934,
+      "sha256": "a80d8ddf0e9abe785dc3d20ad791cbee502b8bb39d1853e9ff07075305286245",
+      "verified": true
+    },
+    "put_state": "CREATED_IF_NONE_MATCH",
+    "s3_key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/telemetry-allocation-x86-final-v1/a80d8ddf0e9abe785dc3d20ad791cbee502b8bb39d1853e9ff07075305286245/archive-receipt-v2.json",
+    "sha256": "a80d8ddf0e9abe785dc3d20ad791cbee502b8bb39d1853e9ff07075305286245",
+    "version_id": null
+  },
+  "receipt_sha256": "a80d8ddf0e9abe785dc3d20ad791cbee502b8bb39d1853e9ff07075305286245",
+  "schema_version": 1,
+  "selected_file_count": 192,
+  "status": "ARCHIVE_RECEIPT_FULL_GET_VERIFIED",
+  "tar_member_count": 193
+}
