@@ -397,6 +397,69 @@ pub async fn download(
     )
 }
 /// Collector traffic is intentionally outside workload hooks, avoiding recursive trace export.
+/// Hash one response body with fixed scratch space. A stale or dishonest length
+/// header cannot turn reconciliation into an unbounded retained body buffer.
+pub async fn verify_sha256_body(
+    body: aws_sdk_s3::primitives::ByteStream,
+    expected_sha256: &str,
+    expected_len: u64,
+) -> Result<()> {
+    use sha2::{Digest, Sha256};
+    let mut reader = body.into_async_read();
+    let mut scratch = [0u8; 16 * 1024];
+    let mut hasher = Sha256::new();
+    let mut bytes = 0u64;
+    loop {
+        // One byte beyond the promised length is enough to reject the body.
+        let limit = expected_len
+            .saturating_sub(bytes)
+            .saturating_add(1)
+            .min(scratch.len() as u64) as usize;
+        let read = reader.read(&mut scratch[..limit]).await?;
+        if read == 0 {
+            break;
+        }
+        bytes = bytes
+            .checked_add(read as u64)
+            .context("remote body length overflow")?;
+        anyhow::ensure!(bytes <= expected_len, "remote body exceeds expected length");
+        hasher.update(&scratch[..read]);
+    }
+    anyhow::ensure!(
+        bytes == expected_len,
+        "remote body shorter than expected length"
+    );
+    anyhow::ensure!(
+        format!("{:x}", hasher.finalize()) == expected_sha256,
+        "remote body SHA-256 mismatch"
+    );
+    Ok(())
+}
+
+async fn verify_remote_sha256(
+    client: &Client,
+    bucket: &str,
+    key: &str,
+    version: Option<&str>,
+    etag: Option<&str>,
+    hash: &str,
+    length: u64,
+) -> Result<()> {
+    let response = client
+        .get_object()
+        .bucket(bucket)
+        .key(key)
+        .set_version_id(version.map(str::to_owned))
+        .set_if_match(etag.map(str::to_owned))
+        .send()
+        .await?;
+    anyhow::ensure!(
+        response.content_length() == Some(length as i64),
+        "remote object changed during reconciliation"
+    );
+    verify_sha256_body(response.body, hash, length).await
+}
+
 pub async fn put_immutable(
     client: &Client,
     bucket: &str,
@@ -426,8 +489,18 @@ pub async fn put_immutable(
             {
                 return Err(error.into());
             }
+            verify_remote_sha256(
+                client,
+                bucket,
+                key,
+                existing.version_id(),
+                existing.e_tag(),
+                &hash,
+                len as u64,
+            )
+            .await?;
             Ok(
-                json!({"bucket":bucket,"key":key,"sha256":hash,"bytes":len,"etag":existing.e_tag(),"version_id":existing.version_id(),"upload_ns":elapsed(t),"outcome":"RECONCILED_EXISTING_CONTENT_IDENTITY","original_error":error.to_string(),"full_download_sha256_verification":"CONTROLLER_REQUIRED"}),
+                json!({"bucket":bucket,"key":key,"sha256":hash,"bytes":len,"etag":existing.e_tag(),"version_id":existing.version_id(),"upload_ns":elapsed(t),"outcome":"RECONCILED_EXISTING_CONTENT_IDENTITY","original_error":error.to_string(),"full_download_sha256_verification":"VERIFIED_BEFORE_ACK"}),
             )
         }
     }
@@ -435,7 +508,7 @@ pub async fn put_immutable(
 
 /// Publish an already serialized, size-bounded file without loading a second
 /// full copy into memory. The caller hashes while writing and supplies that
-/// identity; remote ambiguity is reconciled by length and SHA-256 metadata.
+/// identity; remote ambiguity requires a version/ETag-bound streamed body hash.
 pub async fn put_immutable_file(
     client: &Client,
     bucket: &str,
@@ -475,11 +548,21 @@ pub async fn put_immutable_file(
             {
                 return Err(error.into());
             }
+            verify_remote_sha256(
+                client,
+                bucket,
+                key,
+                existing.version_id(),
+                existing.e_tag(),
+                sha256,
+                expected_len,
+            )
+            .await?;
             Ok(
                 json!({"bucket":bucket,"key":key,"sha256":sha256,"bytes":expected_len,
                 "etag":existing.e_tag(),"version_id":existing.version_id(),"upload_ns":elapsed(t),
                 "outcome":"RECONCILED_EXISTING_CONTENT_IDENTITY","original_error":error.to_string(),
-                "full_download_sha256_verification":"CONTROLLER_REQUIRED"}),
+                "full_download_sha256_verification":"VERIFIED_BEFORE_ACK"}),
             )
         }
     }
@@ -734,6 +817,147 @@ pub async fn put_workload_output(
 mod output_upload_tests {
     use super::*;
     use granular_trace::{Recorder, TraceConfig};
+
+    #[tokio::test]
+    async fn reconciliation_body_checks_hash_and_both_length_directions() {
+        use aws_sdk_s3::primitives::ByteStream;
+        let correct = b"verified-body";
+        let digest = crate::sha256(correct);
+        verify_sha256_body(
+            ByteStream::from_static(correct),
+            &digest,
+            correct.len() as u64,
+        )
+        .await
+        .unwrap();
+        let wrong_hash = verify_sha256_body(
+            ByteStream::from_static(b"corrupt--body"),
+            &digest,
+            correct.len() as u64,
+        )
+        .await
+        .unwrap_err();
+        assert!(wrong_hash.to_string().contains("SHA-256 mismatch"));
+        let short = verify_sha256_body(
+            ByteStream::from_static(b"short"),
+            &digest,
+            correct.len() as u64,
+        )
+        .await
+        .unwrap_err();
+        assert!(short.to_string().contains("shorter than expected"));
+        let long = verify_sha256_body(
+            ByteStream::from_static(b"verified-body-extra"),
+            &digest,
+            correct.len() as u64,
+        )
+        .await
+        .unwrap_err();
+        assert!(long.to_string().contains("exceeds expected"));
+        verify_sha256_body(ByteStream::from_static(b""), &crate::sha256(b""), 0)
+            .await
+            .unwrap();
+    }
+
+    #[tokio::test]
+    async fn immutable_reconciliation_rejects_forged_metadata_and_accepts_verified_body() {
+        use aws_sdk_s3::config::{retry::RetryConfig, BehaviorVersion, Credentials, Region};
+        for file_upload in [false, true] {
+            for corrupt in [false, true] {
+                let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+                let address = listener.local_addr().unwrap();
+                let hash = crate::sha256(b"data");
+                let server_hash = hash.clone();
+                let server = tokio::spawn(async move {
+                    for step in 0..3 {
+                        let (mut stream, _) = listener.accept().await.unwrap();
+                        let mut request = Vec::new();
+                        let mut scratch = [0; 1024];
+                        let end = loop {
+                            let n = stream.read(&mut scratch).await.unwrap();
+                            assert!(n > 0);
+                            request.extend_from_slice(&scratch[..n]);
+                            if let Some(offset) = request.windows(4).position(|v| v == b"\r\n\r\n")
+                            {
+                                break offset + 4;
+                            }
+                            assert!(request.len() < 65536);
+                        };
+                        let headers = String::from_utf8_lossy(&request[..end]).to_lowercase();
+                        assert!(headers.starts_with(["put ", "head ", "get "][step]));
+                        if step == 2 {
+                            assert!(headers
+                                .lines()
+                                .next()
+                                .unwrap()
+                                .contains("versionid=immutable-v1"));
+                            assert!(headers.contains("if-match: \"immutable-etag\""));
+                        }
+                        let len = headers
+                            .lines()
+                            .find_map(|line| {
+                                line.strip_prefix("content-length:")
+                                    .map(|n| n.trim().parse::<usize>().unwrap())
+                            })
+                            .unwrap_or(0);
+                        while request.len() < end + len {
+                            let n = stream.read(&mut scratch).await.unwrap();
+                            assert!(n > 0);
+                            request.extend_from_slice(&scratch[..n]);
+                        }
+                        let (status, body) = match step {
+                            0 => (
+                                "412 Precondition Failed",
+                                "<Error><Code>PreconditionFailed</Code></Error>",
+                            ),
+                            1 => ("200 OK", ""),
+                            _ => ("200 OK", if corrupt { "evil" } else { "data" }),
+                        };
+                        let length = if step == 1 { 4 } else { body.len() };
+                        let response = format!("HTTP/1.1 {status}\r\nContent-Length: {length}\r\nx-amz-meta-sha256: {server_hash}\r\nx-amz-version-id: immutable-v1\r\nETag: \"immutable-etag\"\r\nConnection: close\r\n\r\n{body}");
+                        stream.write_all(response.as_bytes()).await.unwrap();
+                        stream.shutdown().await.unwrap();
+                    }
+                });
+                let client = Client::from_conf(
+                    aws_sdk_s3::Config::builder()
+                        .behavior_version(BehaviorVersion::latest())
+                        .region(Region::new("fixture-region"))
+                        .credentials_provider(Credentials::new(
+                            "fixture", "fixture", None, None, "fixture",
+                        ))
+                        .endpoint_url(format!("http://{address}"))
+                        .force_path_style(true)
+                        .retry_config(RetryConfig::standard().with_max_attempts(1))
+                        .build(),
+                );
+                let path = std::env::temp_dir()
+                    .join(format!("immutable-fixture-{}", uuid::Uuid::new_v4()));
+                std::fs::write(&path, b"data").unwrap();
+                let result = tokio::time::timeout(std::time::Duration::from_secs(10), async {
+                    if file_upload {
+                        put_immutable_file(&client, "fixture", "object", &path, &hash, 4).await
+                    } else {
+                        put_immutable(&client, "fixture", "object", b"data".to_vec()).await
+                    }
+                })
+                .await
+                .unwrap();
+                server.await.unwrap();
+                std::fs::remove_file(path).unwrap();
+                if corrupt {
+                    assert!(result.unwrap_err().to_string().contains("SHA-256 mismatch"));
+                } else {
+                    let receipt = result.unwrap();
+                    assert_eq!(
+                        receipt["full_download_sha256_verification"],
+                        "VERIFIED_BEFORE_ACK"
+                    );
+                    assert_eq!(receipt["version_id"], "immutable-v1");
+                }
+            }
+        }
+    }
 
     #[tokio::test]
     async fn bounded_file_hash_uses_streamed_bytes_and_exact_length() {

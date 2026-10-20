@@ -343,21 +343,19 @@ pub async fn put_chunk(
                 .get_object()
                 .bucket(bucket)
                 .key(key)
+                .set_version_id(existing.version_id().map(str::to_owned))
+                .set_if_match(existing.e_tag().map(str::to_owned))
                 .customize()
                 .interceptor(capture.interceptor("GET"))
                 .send()
                 .await
                 .map_err(io::Error::other)?;
-            let stored_bytes = stored
-                .body
-                .collect()
-                .await
-                .map_err(io::Error::other)?
-                .into_bytes();
-            let stored_hash = edinburgh_granular_v3::sha256(&stored_bytes);
-            if stored_bytes.len() as u64 != chunk.bytes || stored_hash != chunk.sha256 {
-                return Err(io::Error::other("COLLECTOR_REMOTE_BODY_HASH_MISMATCH"));
+            if stored.content_length() != Some(chunk.bytes as i64) {
+                return Err(io::Error::other("COLLECTOR_REMOTE_BODY_LENGTH_CHANGED"));
             }
+            edinburgh_granular_v3::s3::verify_sha256_body(stored.body, &chunk.sha256, chunk.bytes)
+                .await
+                .map_err(io::Error::other)?;
             (existing.version_id().map(str::to_string), true)
         }
     };
@@ -673,6 +671,14 @@ mod tests {
                     2 => "head ",
                     _ => "get ",
                 }));
+                if i == 3 {
+                    assert!(headers
+                        .lines()
+                        .next()
+                        .unwrap()
+                        .contains("versionid=fixture-version"));
+                    assert!(headers.contains("if-match: \"fixture-etag\""));
+                }
                 if i < 2 {
                     let body = &bytes[end..end + length];
                     let payload = if headers.lines().any(|line| {
@@ -699,7 +705,7 @@ mod tests {
                 };
                 let length = if i == 2 { 4 } else { body.len() };
                 let response = format!(
-                    "HTTP/1.1 {status}\r\nContent-Length: {length}\r\nContent-Type: application/xml\r\nx-amz-request-id: collector-fixture-{i}\r\nx-amz-meta-sha256: {server_hash}\r\nConnection: close\r\n\r\n{body}"
+                    "HTTP/1.1 {status}\r\nContent-Length: {length}\r\nContent-Type: application/xml\r\nx-amz-request-id: collector-fixture-{i}\r\nx-amz-meta-sha256: {server_hash}\r\nx-amz-version-id: fixture-version\r\nETag: \"fixture-etag\"\r\nConnection: close\r\n\r\n{body}"
                 );
                 stream.write_all(response.as_bytes()).await.unwrap();
                 stream.shutdown().await.unwrap();
