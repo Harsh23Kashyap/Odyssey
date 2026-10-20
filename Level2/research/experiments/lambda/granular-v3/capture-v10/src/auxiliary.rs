@@ -681,9 +681,9 @@ async fn run_mode(
     std::fs::create_dir_all(artifact_root)?;
     let runtime = Arc::new(
         RuntimeEnvBuilder::new()
-            .with_memory_pool(Arc::new(crate::memory::TracingMemoryPool::greedy(
+            .with_memory_pool(crate::memory::TracingMemoryPool::greedy_shared(
                 memory * 1024 * 1024 * 7 / 10,
-            )))
+            ))
             .with_temp_file_path(spill_root.to_path_buf())
             .build()?,
     );

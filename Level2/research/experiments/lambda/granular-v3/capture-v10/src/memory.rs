@@ -28,6 +28,17 @@ impl TracingMemoryPool {
             granular_trace::current(),
         )
     }
+
+    /// Build a DataFusion greedy pool whose policy state remains workload-owned
+    /// while the outer tracing wrapper is allocated in the worker telemetry heap.
+    pub fn greedy_shared(bytes: usize) -> Arc<Self> {
+        // Keep the query memory policy and its Arc control block on the ordinary
+        // workload allocator. Only the tracing wrapper belongs to telemetry.
+        let inner: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(bytes));
+        let context = granular_trace::current();
+        crate::telemetry_allocations::with_scope(|| Arc::new(Self::new(inner, context)))
+    }
+
     pub fn new(inner: Arc<dyn MemoryPool>, context: Option<TraceContext>) -> Self {
         static NEXT: AtomicU64 = AtomicU64::new(1);
         let id = NEXT.fetch_add(1, Ordering::Relaxed);

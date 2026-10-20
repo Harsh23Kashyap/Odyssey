@@ -3,6 +3,7 @@ use edinburgh_granular_v3::{
     InputFile, QuerySpec,
 };
 use serde_json::{json, Value};
+use std::sync::Arc;
 use telemetry_fixed_heap::ScopedGlobalAlloc;
 
 #[global_allocator]
@@ -11,6 +12,42 @@ static TEST_ALLOCATOR: ScopedGlobalAlloc = ScopedGlobalAlloc::new();
 #[tokio::test(flavor = "current_thread")]
 async fn result_rows_keep_workload_allocator_ownership_through_execution_and_assembly() {
     TEST_ALLOCATOR.initialize(1024 * 1024).unwrap();
+
+    // The wrapper is telemetry-owned, while DataFusion's greedy reservation
+    // policy remains the same workload-owned pool underneath it.
+    let pool = edinburgh_granular_v3::memory::TracingMemoryPool::greedy_shared(10);
+    let wrapper_ptr = Arc::as_ptr(&pool).cast::<u8>();
+    assert!(TEST_ALLOCATOR.owns_pointer(wrapper_ptr));
+    let pool: Arc<dyn datafusion::execution::memory_pool::MemoryPool> = pool;
+    assert!(matches!(
+        pool.memory_limit(),
+        datafusion::execution::memory_pool::MemoryLimit::Finite(10)
+    ));
+    let mut reservation =
+        datafusion::execution::memory_pool::MemoryConsumer::new("shared-policy").register(&pool);
+    reservation.try_grow(8).unwrap();
+    assert_eq!(pool.reserved(), 8);
+    assert!(reservation.try_grow(4).is_err());
+    assert_eq!(pool.reserved(), 8);
+    reservation.shrink(3);
+    assert_eq!(pool.reserved(), 5);
+    drop(reservation);
+    assert_eq!(pool.reserved(), 0);
+    drop(pool);
+
+    // DataFusion's native metric registry and metric entry are created in the
+    // telemetry heap, while their counters keep the same update semantics.
+    let metrics = datafusion::physical_plan::metrics::ExecutionPlanMetricsSet::new();
+    let output_rows =
+        datafusion::physical_plan::metrics::MetricBuilder::new(&metrics).output_rows(0);
+    let metric_snapshot = metrics.clone_inner();
+    let metric_ptr = Arc::as_ptr(metric_snapshot.iter().next().unwrap()).cast::<u8>();
+    assert!(TEST_ALLOCATOR.owns_pointer(metric_ptr));
+    output_rows.add(5);
+    assert_eq!(metric_snapshot.output_rows(), Some(5));
+    drop(metric_snapshot);
+    drop(output_rows);
+    drop(metrics);
 
     let rows = json!([{"payload":"workload-result-row"}]);
     let row_payload = rows[0]["payload"].as_str().unwrap().as_ptr();
@@ -93,10 +130,8 @@ async fn result_rows_keep_workload_allocator_ownership_through_execution_and_ass
             .as_ptr()
     ));
 
-    let verification_root = std::env::temp_dir().join(format!(
-        "input-diagnostic-scope-{}",
-        uuid::Uuid::new_v4()
-    ));
+    let verification_root =
+        std::env::temp_dir().join(format!("input-diagnostic-scope-{}", uuid::Uuid::new_v4()));
     std::fs::create_dir(&verification_root).unwrap();
     let missing_input = InputFile {
         table: "ownership_fixture".into(),

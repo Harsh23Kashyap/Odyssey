@@ -832,9 +832,7 @@ pub async fn prepare(
     std::fs::create_dir_all(spill)?;
     let runtime = Arc::new(
         RuntimeEnvBuilder::new()
-            .with_memory_pool(Arc::new(crate::memory::TracingMemoryPool::greedy(
-                pool_bytes,
-            )))
+            .with_memory_pool(crate::memory::TracingMemoryPool::greedy_shared(pool_bytes))
             .with_temp_file_path(spill.to_path_buf())
             .build()?,
     );
