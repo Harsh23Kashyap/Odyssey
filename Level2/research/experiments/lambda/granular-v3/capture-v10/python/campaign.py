@@ -293,6 +293,18 @@ def build(root, directory):
     extension_command = None if capture_mode == 'telemetry_api_internal' else [
         'cargo', 'lambda', 'build', '--release', '--locked', '--offline', '--x86-64', '--features', 'lambda', '--bin', 'telemetry-extension',
         '--lambda-dir', str(lambda_dir), '--output-format', 'binary', '-j', '4']
+    launcher_source = root / 'src/bin/telemetry_limit_launcher.c'
+    launcher_license = root / 'src/bin/musl-COPYRIGHT.txt'
+    launcher = artifact_dir_abs / 'telemetry-limit-launcher'
+    launcher_command = None
+    if extension_command:
+        if not launcher_source.is_file() or not launcher_license.is_file():
+            raise RuntimeError('TELEMETRY_LIMIT_LAUNCHER_SOURCE_OR_LICENSE_MISSING')
+        if not toolchain:
+            raise RuntimeError('PINNED_ZIG_TOOLCHAIN_REQUIRED_FOR_STATIC_TELEMETRY_LAUNCHER')
+        zig = root / toolchain['tools']['zig_executable']['path']
+        launcher_command = [str(zig), 'cc', '-target', 'x86_64-linux-musl', '-static', '-Os',
+                            '-fno-stack-protector', '-Wl,--build-id=none', str(launcher_source), '-o', str(launcher)]
     reused_manifest = None
     cargo_lambda_available = bool(shutil.which('cargo-lambda', path=build_env.get('PATH')))
     if not toolchain and not cargo_lambda_available:
@@ -304,7 +316,7 @@ def build(root, directory):
     else:
         # Controller/archive-only edits do not change the already-built worker.
         # Reuse is admitted only when every worker/compiler input in the prior
-        # frozen closure is byte-identical and both prior ELF identities verify.
+        # frozen closure and all external launcher identities verify.
         prior_path = root / 'evidence/build/manifest.json'
         prior = json.loads(prior_path.read_text()) if prior_path.is_file() else None
         old_hash = prior.get('source_freeze_sha256') if prior else None
@@ -322,21 +334,43 @@ def build(root, directory):
         extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap'
         if digest(binary) != prior.get('bootstrap_sha256') or (extension_command and digest(extension) != prior.get('extension_sha256')):
             raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_BINARY_CHANGED')
+        if extension_command and (not launcher.is_file() or digest(launcher) != prior.get('launcher_sha256')
+                or prior.get('launcher_source_sha256') != digest(launcher_source)
+                or prior.get('launcher_license_sha256') != digest(launcher_license)
+                or prior.get('launcher_command') != launcher_command):
+            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_LAUNCHER_CHANGED_OR_UNVERIFIED')
         reused_manifest = digest(prior_path)
-    if source_identity(root, allow_pending_approvals=True) != verified:
-        raise ValueError('SOURCE_CHANGED_DURING_BUILD; no deployable build gate may be issued')
     binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
     extension = None
     if extension_command:
         extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap'
         if not extension.exists():
             extension = artifact_dir_abs / 'lambda/telemetry-extension/telemetry-extension'
+        if cargo_lambda_available:
+            subprocess_checked(launcher_command, root, directory, 'telemetry-limit-launcher-build', env=build_env)
+    if source_identity(root, allow_pending_approvals=True) != verified:
+        raise ValueError('SOURCE_CHANGED_DURING_BUILD; no deployable build gate may be issued')
     # e_machine 62 is x86-64. Never deploy the host macOS binary accidentally.
     for candidate in (binary, *([extension] if extension else [])):
         with candidate.open('rb') as stream:
             header = stream.read(64)
         if header[:4] != b'\x7fELF' or header[4] != 2 or int.from_bytes(header[18:20], 'little') != 62:
             raise ValueError('PACKAGE_BINARY_IS_NOT_X86_64_ELF:' + str(candidate))
+    if extension:
+        data = launcher.read_bytes()
+        if (len(data) < 64 or data[:4] != b'\x7fELF' or data[4] != 2 or data[5] != 1
+                or data[6] != 1 or int.from_bytes(data[16:18], 'little') not in (2, 3)
+                or int.from_bytes(data[18:20], 'little') != 62
+                or int.from_bytes(data[20:24], 'little') != 1
+                or int.from_bytes(data[52:54], 'little') < 64):
+            raise ValueError('PACKAGE_LAUNCHER_IS_NOT_X86_64_ELF:' + str(launcher))
+        phoff = int.from_bytes(data[32:40], 'little')
+        phentsize = int.from_bytes(data[54:56], 'little')
+        phnum = int.from_bytes(data[56:58], 'little')
+        if phnum == 0 or phoff < 64 or phentsize < 56 or phoff + phentsize * phnum > len(data):
+            raise ValueError('PACKAGE_LAUNCHER_HAS_INVALID_PROGRAM_HEADERS:' + str(launcher))
+        if any(int.from_bytes(data[phoff + i * phentsize:phoff + i * phentsize + 4], 'little') == 3 for i in range(phnum)):
+            raise ValueError('PACKAGE_LAUNCHER_HAS_PT_INTERP:' + str(launcher))
     import io
     def package_binary(name, source, destination):
         buffer = io.BytesIO()
@@ -350,10 +384,25 @@ def build(root, directory):
     layer = artifact_dir_abs / 'telemetry-layer.zip'
     package_binary('bootstrap', binary, destination)
     if extension:
-        package_binary('extensions/granular-telemetry', extension, layer)
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as package:
+            for name, source, mode in (
+                    ('extensions/granular-telemetry', launcher, 0o100755),
+                    ('granular-telemetry/telemetry-extension', extension, 0o100755),
+                    ('granular-telemetry/musl-COPYRIGHT.txt', launcher_license, 0o100644)):
+                item = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+                item.external_attr = mode << 16
+                item.compress_type = zipfile.ZIP_DEFLATED
+                package.writestr(item, source.read_bytes())
+        atomic_create(layer, buffer.getvalue())
     manifest = root / 'evidence/build/manifest.json'
     manifest_record = {'schema_version': 3, 'architecture': 'x86_64', 'package_sha256': digest(destination),
                                  'bootstrap_sha256': digest(binary), 'extension_sha256': digest(extension) if extension else None,
+                                 'launcher_sha256': digest(launcher) if extension else None,
+                                 'launcher_source_sha256': digest(launcher_source) if extension else None,
+                                 'launcher_license_sha256': digest(launcher_license) if extension else None,
+                                 'launcher_command': launcher_command,
+                                 'extension_payload_install_path': '/opt/granular-telemetry/telemetry-extension' if extension else None,
                                  'telemetry_layer_sha256': digest(layer) if extension else None,
                                  'extension_install_path': 'INTERNAL_RUNTIME_THREADS_IN_BOOTSTRAP' if capture_mode == 'telemetry_api_internal' else ('/opt/extensions/granular-telemetry' if extension else None),
                                  'platform_capture_mode': capture_mode,

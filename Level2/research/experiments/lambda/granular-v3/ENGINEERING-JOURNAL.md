@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Current checkpoint — 2026-10-20, shared exporter process limit implemented and locally tested.** R10 remains local-only: no R10 Lambda deployment or invocation has occurred and the reserve remains sealed. Preparation, independent-reference verification, local verification, actual-source freeze, production build and forecast are all current in the refreshed campaign status. The 100 ms producer-wait limit is implemented; the approved 64 MiB total telemetry-memory scope, including SDK/TLS/runtime allocations, remains unqualified. The external exporter now applies overlapping 31 MiB Rust-payload and Linux virtual-address-space limits before runtime startup. Its exact process-limit function passed native ARM Linux SDK/TLS tests. Full concurrent exporter behavior and telemetry inside the worker remain unqualified; the combined 64 MiB requirement is not met. Local TLS upload/reconciliation trials passed at 1 MiB and 8 MiB payloads; these are feasibility evidence, not Lambda or whole-collector qualification. Docker startup is now resolved: Docker 29.2.0 reports a Linux/aarch64 engine. The x86 upload probe ran under emulation, and native ARM Linux probes passed 31/48/63 MiB limits with 8 MiB TLS uploads and full reconciliation. These are local SDK-path results, not full Lambda telemetry qualification. Shared readiness remains 181 total, with 101 charged and up to 80 R10 attempts available. The unchanged global ceiling is 15,584, with 718 charged and 14,866 remaining. Next: exercise the complete collector under the process limit, close worker-side telemetry allocation coverage, and qualify the combined boundary before cloud dispatch. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
+**Current checkpoint — 2026-10-20, shared exporter process limit implemented and locally tested.** R10 remains local-only: no R10 Lambda deployment or invocation has occurred and the reserve remains sealed. The previous source candidate had current preparation, reference, local verification, freeze, build and forecast gates. Static-launcher and fixture source changes now require those affected gates to be refreshed. The 100 ms producer-wait limit is implemented; the approved 64 MiB total telemetry-memory scope, including SDK/TLS/runtime allocations, remains unqualified. The external exporter now applies overlapping 31 MiB Rust-payload and Linux virtual-address-space limits before runtime startup. Its exact process-limit function passed native ARM Linux SDK/TLS tests. Full concurrent exporter behavior and telemetry inside the worker remain unqualified; the combined 64 MiB requirement is not met. Local TLS upload/reconciliation trials passed at 1 MiB and 8 MiB payloads; these are feasibility evidence, not Lambda or whole-collector qualification. Docker startup is now resolved: Docker 29.2.0 reports a Linux/aarch64 engine. The x86 upload probe ran under emulation, and native ARM Linux probes passed 31/48/63 MiB limits with 8 MiB TLS uploads and full reconciliation. These are local SDK-path results, not full Lambda telemetry qualification. Shared readiness remains 181 total, with 101 charged and up to 80 R10 attempts available. The unchanged global ceiling is 15,584, with 718 charged and 14,866 remaining. Next: exercise the complete collector under the process limit, close worker-side telemetry allocation coverage, and qualify the combined boundary before cloud dispatch. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
 
 **Receipt note.** One exploratory cross-build command was run directly in the shell before the receipt workflow was available; its shell result showed a successful x86_64 Linux ELF, but it is not treated as a frozen build. A direct standalone recorder test command also ran outside the action wrapper and had one timing-sensitive writer-barrier test fail. The later receipt-backed integrated `verify-local` run passed the recorder suite. These two direct commands are disclosed here and are not represented as durable action receipts.
 
@@ -122789,6 +122789,15 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | b8e4ab69bdf54358a56bec300397c922 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/b8e4ab69bdf54358a56bec300397c922/terminal.json) |
 | b070957d90bf496da4272421fba6134f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b070957d90bf496da4272421fba6134f/terminal.json) |
 | 15ad008b92864e7b82faf865ea80338a | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/15ad008b92864e7b82faf865ea80338a/terminal.json) |
+| 0660ca9244dc4e27a1917426c2ee2dc2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0660ca9244dc4e27a1917426c2ee2dc2/terminal.json) |
+| ab66944177054c1db932dd9bfeb35327 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ab66944177054c1db932dd9bfeb35327/terminal.json) |
+| 68b5b7bfc7214679a532616d7c73f210 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/68b5b7bfc7214679a532616d7c73f210/terminal.json) |
+| f5340d07c9c04e5d82edb91c9c1a92f9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f5340d07c9c04e5d82edb91c9c1a92f9/terminal.json) |
+| ddcc73afe954499da100722f2bfd47ef | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ddcc73afe954499da100722f2bfd47ef/terminal.json) |
+| bc308f3c768e44d8b7f48dc1f751c535 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bc308f3c768e44d8b7f48dc1f751c535/terminal.json) |
+| 64e7aef2f1d8431da53a5d012ec8455c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/64e7aef2f1d8431da53a5d012ec8455c/terminal.json) |
+| cb0b87499cf141b0a8bd0f65c87a698f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cb0b87499cf141b0a8bd0f65c87a698f/terminal.json) |
+| a382054a5e5c4fd496439cd5c44541b1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a382054a5e5c4fd496439cd5c44541b1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -128569,6 +128578,255 @@ python3 python/campaign.py --root . build
 [Machine receipt](capture-v10/evidence/actions/15ad008b92864e7b82faf865ea80338a/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 0660ca9244dc4e27a1917426c2ee2dc2</summary>
+
+**Why:** Validate static launcher parser and inherited-limit selection without changing the host process limit
+
+**Command:**
+
+~~~sh
+python3 -c 'import pathlib,subprocess,tempfile; root=pathlib.Path.cwd();
+with tempfile.TemporaryDirectory(prefix="granular-launcher-unit-") as t:
+ binary=pathlib.Path(t)/"launcher-test"; subprocess.run(["cc","-std=c11","-Wall","-Wextra","-DLAUNCHER_UNIT_TEST",str(root/"src/bin/telemetry_limit_launcher.c"),"-o",str(binary)],check=True); subprocess.run([str(binary)],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T13:34:15.775724+00:00 · **UTC completion:** 2026-10-20T13:34:17.092502+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0660ca9244dc4e27a1917426c2ee2dc2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · ab66944177054c1db932dd9bfeb35327</summary>
+
+**Why:** Build the actual external exporter for native Linux ARM local qualification under the process ceiling; not a Lambda deployment.
+
+**Command:**
+
+~~~sh
+tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --locked --offline --arm64 --features lambda --bin telemetry-extension --lambda-dir evidence/qualification/memory-probe/full-exporter-arm-v1 --output-format binary -j4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T13:37:41.660154+00:00 · **UTC completion:** 2026-10-20T13:37:41.855655+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['tools/cargo-lambda-v1.9.2/cargo-lambda', 'lambda', 'build', '--release', '--locked', '--offline', '--arm64', '--features', 'lambda', '--bin', 'telemetry-extension', '--lambda-dir', 'evidence/qualification/memory-probe/full-exporter-arm-v1', '--output-format', 'binary', '-j4']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/ab66944177054c1db932dd9bfeb35327/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 68b5b7bfc7214679a532616d7c73f210</summary>
+
+**Why:** Native Linux full exporter build using the pinned Zig path after the recorded missing-PATH failure.
+
+**Command:**
+
+~~~sh
+python3 -c 'import os,subprocess,pathlib; r=pathlib.Path.cwd(); e=os.environ.copy(); e["PATH"]=str(r/"tools/cargo-lambda-v1.9.2")+os.pathsep+str(r/"tools/zig/0.14.1/ziglang")+os.pathsep+e["PATH"]; subprocess.run(["cargo","lambda","build","--release","--locked","--offline","--arm64","--features","lambda","--bin","telemetry-extension","--lambda-dir",str(r/"evidence/qualification/memory-probe/full-exporter-arm-v1"),"--output-format","binary","-j4"],env=e,check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T13:37:59.829783+00:00 · **UTC completion:** 2026-10-20T13:38:34.353861+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/68b5b7bfc7214679a532616d7c73f210/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f5340d07c9c04e5d82edb91c9c1a92f9</summary>
+
+**Why:** Compile and run static launcher parser/limit selection regressions without changing host process limits.
+
+**Command:**
+
+~~~sh
+python3 -c 'import pathlib,subprocess,tempfile; r=pathlib.Path.cwd(); s=r/"src/bin/telemetry_limit_launcher.c"; t=tempfile.TemporaryDirectory(); b=pathlib.Path(t.name)/"launcher-unit"; subprocess.run(["cc","-std=c11","-Wall","-Wextra","-DLAUNCHER_UNIT_TEST",str(s),"-o",str(b)],check=True); subprocess.run([str(b)],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T13:38:13.647329+00:00 · **UTC completion:** 2026-10-20T13:38:14.957341+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f5340d07c9c04e5d82edb91c9c1a92f9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · ddcc73afe954499da100722f2bfd47ef</summary>
+
+**Why:** Build a static native Linux ARM launcher for the full exporter fixture before Rust load.
+
+**Command:**
+
+~~~sh
+tools/zig/0.14.1/ziglang/zig cc -target aarch64-linux-musl -static -Os -fno-stack-protector -Wl,--build-id=none src/bin/telemetry_limit_launcher.c -o evidence/qualification/memory-probe/full-exporter-arm-v1/telemetry-limit-launcher
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T13:38:25.344409+00:00 · **UTC completion:** 2026-10-20T13:38:25.511296+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['tools/zig/0.14.1/ziglang/zig', 'cc', '-target', 'aarch64-linux-musl', '-static', '-Os', '-fno-stack-protector', '-Wl,--build-id=none', 'src/bin/telemetry_limit_launcher.c', '-o', 'evidence/qualification/memory-probe/full-exporter-arm-v1/telemetry-limit-launcher']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/ddcc73afe954499da100722f2bfd47ef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bc308f3c768e44d8b7f48dc1f751c535</summary>
+
+**Why:** Compile static ARM launcher now that the exporter build created its artifact directory.
+
+**Command:**
+
+~~~sh
+tools/zig/0.14.1/ziglang/zig cc -target aarch64-linux-musl -static -Os -fno-stack-protector -Wl,--build-id=none src/bin/telemetry_limit_launcher.c -o evidence/qualification/memory-probe/full-exporter-arm-v1/telemetry-limit-launcher
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T13:38:40.095101+00:00 · **UTC completion:** 2026-10-20T13:38:47.309192+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bc308f3c768e44d8b7f48dc1f751c535/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 64e7aef2f1d8431da53a5d012ec8455c</summary>
+
+**Why:** Compile the production-architecture static launcher and inspect its ELF program headers without deployment.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import subprocess,json,hashlib; r=Path.cwd(); b=r/"evidence/qualification/memory-probe/full-exporter-arm-v1/telemetry-limit-launcher-x86"; subprocess.run([str(r/"tools/zig/0.14.1/ziglang/zig"),"cc","-target","x86_64-linux-musl","-static","-Os","-fno-stack-protector","-Wl,--build-id=none",str(r/"src/bin/telemetry_limit_launcher.c"),"-o",str(b)],check=True); d=b.read_bytes(); off=int.from_bytes(d[32:40],"little"); size=int.from_bytes(d[54:56],"little"); n=int.from_bytes(d[56:58],"little"); kinds=[int.from_bytes(d[off+i*size:off+i*size+4],"little") for i in range(n)]; assert d[:4]==b"\x7fELF" and int.from_bytes(d[18:20],"little")==62 and n>0 and 3 not in kinds; print(json.dumps({"sha256":hashlib.sha256(d).hexdigest(),"program_header_types":kinds,"bytes":len(d),"static_no_interpreter":True}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T13:39:39.218849+00:00 · **UTC completion:** 2026-10-20T13:39:46.081501+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/64e7aef2f1d8431da53a5d012ec8455c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cb0b87499cf141b0a8bd0f65c87a698f</summary>
+
+**Why:** Verify campaign build/package regressions after static-launcher integration.
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -p test_campaign.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T13:39:57.913366+00:00 · **UTC completion:** 2026-10-20T13:39:58.114268+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cb0b87499cf141b0a8bd0f65c87a698f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a382054a5e5c4fd496439cd5c44541b1</summary>
+
+**Why:** Exercise full exporter registration, telemetry, artifact/chunk IPC, TLS persistence and shutdown under pre-exec31MiB cap in native ARM Linux; synthetic local feasibility only.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/run-full-exporter-container-v1.py --output evidence/qualification/memory-probe/full-exporter-arm-docker-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T13:40:52.444270+00:00 · **UTC completion:** 2026-10-20T13:40:55.555869+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a382054a5e5c4fd496439cd5c44541b1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -129062,3 +129320,22 @@ The production build binds source closure `ed5a995e57f069b2a01b4ff0364e56f4d0fce
 The next executable qualification is a complete local exporter fixture: fake loopback Lambda Extensions API, Telemetry API and S3, platform events, worker artifact/chunk IPC and clean shutdown in isolated `/tmp`. Read-only source inspection identified the required endpoints and fixed paths. This fixture still has to be implemented and run, followed by the worker aggregate-allocation work and pinned Lambda qualification. External-layer deployment permissions must also be freshly checked before any deployment; no old denial or old approval is assumed current.
 
 The user changed scheduled reporting to every 30 minutes, with exactly three columns: percent of total done, percent left, and time left. The existing heartbeat was updated rather than duplicated. Percentages must refer to the whole approved plan and have an evidence-backed estimate basis; pending qualification must not be disguised as a completed phase. No new Lambda attempt, reserve access, external message or expanded permission occurred in this increment.
+
+## 2026-10-20 — Static exporter launcher and full-process fixture
+
+The next local check uses the actual external exporter rather than the smaller SDK probe. A static musl C launcher now installs and reads back a 31 MiB Linux address-space ceiling before `execve` loads the Rust exporter. The Rust entry point retains its own inherited-ceiling check. This covers the exporter loader/startup path after the small static launcher begins; it does not qualify worker-side telemetry or the combined 64 MiB requirement.
+
+The launcher parser and stricter-inherited-limit unit checks passed in action `f5340d07c9c04e5d82edb91c9c1a92f9`. Native ARM Linux exporter compilation passed in action `68b5b7bfc7214679a532616d7c73f210`; static ARM launcher compilation passed in `bc308f3c768e44d8b7f48dc1f751c535`. Two initial commands failed visibly: the first exporter command omitted the pinned Zig directory from PATH, and the first launcher compile ran before its output directory existed. Their failed receipts remain retained; corrected commands were recorded separately.
+
+The layer builder packages the static launcher at `extensions/granular-telemetry`, the Rust payload at `granular-telemetry/telemetry-extension`, and its musl copyright notice. Focused packaging checks passed for valid static ELF and dynamic-loader rejection. Full local verification and a new frozen production package remain required after these source changes. Previous source/build gate identities therefore do not prove the new candidate current.
+
+A local fixture is being completed for registration, telemetry subscription, worker artifact/chunk IPC, HTTPS archive transfer, invocation drain and shutdown. Its fake servers use synthetic payloads and an isolated Docker network; they do not invoke Lambda or produce SQL timing evidence. The runner retains binary/fixture hashes, container identity and raw outcomes. The 256 MiB container limit includes the Python fixture and is distinct from the exporter’s 31 MiB ceiling. No admission claim is made before the actual protocol result is inspected.
+
+
+### Native Linux full-exporter first result
+
+Action `a382054a5e5c4fd496439cd5c44541b1` completed successfully using the real ARM exporter and static launcher in an isolated Docker Linux VM. The launcher installed soft/hard limits of 32,505,856 bytes with 196,608 mapped bytes before exec. The Rust exporter read back that same limit with 15,691,776 mapped bytes at entry. Its startup/shutdown Rust allocator snapshots show zero denied allocations and a peak of 1,223,059 requested live bytes. That allocator peak is a subset of process mappings, not total process memory.
+
+The fake Runtime service observed registration, subscription, invocation and shutdown. The worker IPC artifact and chunk received successful acknowledgements whose content hashes match the uploaded synthetic files. One platform batch was accepted/exported, the request was joined, and final status reported zero receive/export/malformed/drop/unjoined/status errors, zero pending bytes/files and zero orphan files, with shutdown flush complete. Raw outputs are under `capture-v10/evidence/qualification/memory-probe/full-exporter-arm-docker-v1/result/`. This is one small protocol feasibility run, not stress, exhaustion, native x86, Lambda or combined-memory qualification. The source fixture verifier is being strengthened before a repeat; the raw first-run evidence remains unchanged.
+
+The production-architecture x86 static launcher compiled and passed explicit no-PT_INTERP inspection in action `64e7aef2f1d8431da53a5d012ec8455c`. All 49 campaign Python tests passed in action `cb0b87499cf141b0a8bd0f65c87a698f`. These are limited checks; full verification/build gates remain stale for the new candidate.

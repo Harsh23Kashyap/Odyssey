@@ -357,14 +357,47 @@ class CampaignTests(unittest.TestCase):
             artifact_dir=root/'evidence/build/artifacts'/digest(freeze); header = bytearray(64); header[:4] = b'\x7fELF'; header[4] = 2; header[18] = 62
             for relative in ('lambda/bootstrap/bootstrap', 'lambda/telemetry-extension/bootstrap'):
                 path = artifact_dir / relative; path.parent.mkdir(parents=True); path.write_bytes(header)
-            with patch('campaign.require_verified_sources', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.freeze_sources', return_value=freeze), patch('campaign.subprocess_checked'), patch('campaign.os.system', return_value=0):
+            (root/'src/bin').mkdir(parents=True)
+            (root/'src/bin/telemetry_limit_launcher.c').write_text('int main(void){return 0;}')
+            (root/'src/bin/musl-COPYRIGHT.txt').write_text('musl license fixture')
+            zig=root/'tools/zig'; zig.parent.mkdir(); zig.write_bytes(b'zig-fixture')
+            (root/'config').mkdir()
+            cargo=root/'tools/cargo-lambda'; cargo.write_bytes(b'x'); cargo.chmod(0o755)
+            (root/'config/build-toolchain.json').write_text(json.dumps({'tools': {
+                'cargo_lambda_executable': {'path':'tools/cargo-lambda','bytes':1,'sha256':digest(root/'tools/cargo-lambda')},
+                'zig_executable': {'path':'tools/zig','bytes':zig.stat().st_size,'sha256':digest(zig)}}}))
+            launcher_header=bytearray(120); launcher_header[:4]=b'\x7fELF'; launcher_header[4:7]=bytes((2,1,1)); launcher_header[16:18]=(2).to_bytes(2,'little'); launcher_header[18:20]=(62).to_bytes(2,'little'); launcher_header[20:24]=(1).to_bytes(4,'little'); launcher_header[32:40]=(64).to_bytes(8,'little'); launcher_header[52:54]=(64).to_bytes(2,'little'); launcher_header[54:56]=(56).to_bytes(2,'little'); launcher_header[56:58]=(1).to_bytes(2,'little'); launcher_header[64:68]=(1).to_bytes(4,'little')
+            def fake_command(argv, *args, **kwargs):
+                if any(Path(arg).name == 'telemetry_limit_launcher.c' for arg in argv):
+                    Path(argv[-1]).write_bytes(launcher_header)
+            with patch('campaign.require_verified_sources', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.source_identity', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.freeze_sources', return_value=freeze), patch('campaign.subprocess_checked', side_effect=fake_command):
                 build(root, root / 'action')
             manifest=json.loads((root/'evidence/build/manifest.json').read_text())
             with zipfile.ZipFile(root / manifest['worker_package_path']) as archive:
                 self.assertEqual(archive.namelist(), ['bootstrap'])
             with zipfile.ZipFile(root / manifest['telemetry_layer_path']) as archive:
-                self.assertEqual(archive.namelist(), ['extensions/granular-telemetry'])
+                self.assertEqual(archive.namelist(), ['extensions/granular-telemetry', 'granular-telemetry/telemetry-extension', 'granular-telemetry/musl-COPYRIGHT.txt'])
                 self.assertTrue(archive.getinfo('extensions/granular-telemetry').external_attr >> 16 & 0o111)
+                self.assertTrue(archive.getinfo('granular-telemetry/telemetry-extension').external_attr >> 16 & 0o111)
+                self.assertEqual(archive.getinfo('granular-telemetry/musl-COPYRIGHT.txt').external_attr >> 16 & 0o777, 0o644)
+            self.assertEqual(manifest['extension_payload_install_path'], '/opt/granular-telemetry/telemetry-extension')
+            self.assertEqual(manifest['launcher_sha256'], digest(artifact_dir/'telemetry-limit-launcher'))
+
+    def test_external_launcher_rejects_pt_interp(self):
+        from campaign import build
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); freeze=root/'evidence/source/freeze.json'; freeze.parent.mkdir(parents=True); freeze.write_text('{"schema_version":3,"status":"FROZEN","artifacts":[],"pending_approval_references":[]}\n')
+            from actions import digest
+            artifact_dir=root/'evidence/build/artifacts'/digest(freeze); header=bytearray(120);header[:4]=b'\x7fELF';header[4:7]=bytes((2,1,1));header[16:18]=(2).to_bytes(2,'little');header[18:20]=(62).to_bytes(2,'little');header[20:24]=(1).to_bytes(4,'little');header[32:40]=(64).to_bytes(8,'little');header[52:54]=(64).to_bytes(2,'little');header[54:56]=(56).to_bytes(2,'little');header[56:58]=(1).to_bytes(2,'little');header[64:68]=(3).to_bytes(4,'little')
+            for relative in ('lambda/bootstrap/bootstrap','lambda/telemetry-extension/bootstrap'):
+                path=artifact_dir/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(header[:64])
+            (root/'src/bin').mkdir(parents=True);(root/'src/bin/telemetry_limit_launcher.c').write_text('int main(void){return 0;}');(root/'src/bin/musl-COPYRIGHT.txt').write_text('license')
+            zig=root/'tools/zig';zig.parent.mkdir();zig.write_bytes(b'zig');cargo=root/'tools/cargo-lambda';cargo.write_bytes(b'x');cargo.chmod(0o755);(root/'config').mkdir()
+            (root/'config/build-toolchain.json').write_text(json.dumps({'tools':{'cargo_lambda_executable':{'path':'tools/cargo-lambda','bytes':1,'sha256':digest(cargo)},'zig_executable':{'path':'tools/zig','bytes':3,'sha256':digest(zig)}}}))
+            with patch('campaign.require_verified_sources',return_value={'schema_version':3,'artifacts':[]}),patch('campaign.source_identity',return_value={'schema_version':3,'artifacts':[]}),patch('campaign.freeze_sources',return_value=freeze),patch('campaign.subprocess_checked',side_effect=lambda argv,*a,**k: Path(argv[-1]).write_bytes(header) if any(Path(arg).name == 'telemetry_limit_launcher.c' for arg in argv) else None):
+                with self.assertRaisesRegex(ValueError,'PACKAGE_LAUNCHER_HAS_PT_INTERP'):
+                    build(root,root/'action')
 
     def test_layer_publish_is_content_bound_and_resumable_without_presigned_url(self):
         import copy
