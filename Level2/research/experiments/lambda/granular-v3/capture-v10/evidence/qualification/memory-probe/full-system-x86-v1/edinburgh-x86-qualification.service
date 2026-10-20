@@ -1,0 +1,15 @@
+[Unit]
+Description=Offline Edinburgh x86 Linux telemetry qualification fixtures
+After=local-fs.target docker.service
+Requires=docker.service
+OnFailure=poweroff.target
+ConditionPathExists=/var/lib/edinburgh-x86-qualification/provisioned
+ConditionPathExists=!/var/lib/edinburgh-x86-qualification/test-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/edinburgh-x86-qualification-run
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=multi-user.target
