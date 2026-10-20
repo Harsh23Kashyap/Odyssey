@@ -21,6 +21,9 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
+#[path = "telemetry_extension_allocator.rs"]
+pub(crate) mod telemetry_extension_allocator;
+
 // Keep intake aligned with the Telemetry API subscription's maxBytes below.
 // This bounds raw JSON before parsing; parser allocator overhead remains outside
 // a hard allocator-level cap and is documented in the v1 pool manifest.
@@ -1217,8 +1220,41 @@ pub fn start_internal(pool: Arc<TelemetryMemoryPool>) -> Result<thread::JoinHand
     }
 }
 
-fn main() -> Result<()> {
-    run_extension(false, None, vec![])
+pub fn run_standalone(
+    allocator: &telemetry_extension_allocator::CappedSystemAllocator,
+) -> Result<()> {
+    configure_rust_allocator_cap(allocator)?;
+    report_rust_allocator(allocator, "startup");
+    let result = run_extension(false, None, vec![]);
+    report_rust_allocator(allocator, "shutdown");
+    result
+}
+
+fn configure_rust_allocator_cap(
+    allocator: &telemetry_extension_allocator::CappedSystemAllocator,
+) -> Result<()> {
+    let Some(raw) = std::env::var_os(telemetry_extension_allocator::CAP_ENV) else {
+        return Ok(());
+    };
+    let raw = raw
+        .to_str()
+        .context("telemetry extension Rust allocator cap must be UTF-8")?;
+    let cap = raw
+        .parse::<usize>()
+        .context("telemetry extension Rust allocator cap must be an integer byte count")?;
+    allocator
+        .set_limit_before_threads(cap)
+        .map_err(anyhow::Error::msg)?;
+    Ok(())
+}
+
+fn report_rust_allocator(
+    allocator: &telemetry_extension_allocator::CappedSystemAllocator,
+    boundary: &str,
+) {
+    // This is requested Rust GlobalAlloc byte accounting, not native allocator
+    // overhead, stack, mmap, fragmentation, or process RSS measurement.
+    allocator.write_report(boundary);
 }
 
 fn registration(internal: bool) -> (&'static str, &'static [u8]) {

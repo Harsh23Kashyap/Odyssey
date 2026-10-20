@@ -6,7 +6,8 @@ import math
 from pathlib import Path
 import shutil
 import statistics
-from actions import atomic_create_json, digest
+from urllib.request import Request, urlopen
+from actions import atomic_create_json, digest, supersede_json
 from controller import cells, shared_budget_summary
 from workloads import catalog
 
@@ -33,6 +34,40 @@ def storage_arrangement(config):
 
 LOCAL_TRACE_RELATIVE = Path('evidence/qualification/local-Q6-SF1-N1-r2/trace/trace-index.json')
 R9_CAMPAIGN_ID = 'lambda-granular-v3-capture-r9'
+
+
+def verify_live_price_sources(root, regional, transfer):
+    """Verify that saved price bytes still match each public AWS current index."""
+    root = Path(root).resolve()
+    checked_at = datetime.now(timezone.utc).isoformat()
+    sources = list(regional['prices'].values()) + [transfer]
+    rows = []
+    for source in sources:
+        local = root / source['path']
+        if local.is_symlink() or not local.is_file() or digest(local) != source['sha256']:
+            raise ValueError('PRICE_SOURCE_BYTES_CHANGED:' + source['path'])
+        request = Request(source['url'], method='HEAD', headers={'User-Agent': 'lambda-granular-v3-price-check/1'})
+        with urlopen(request, timeout=30) as response:
+            headers = response.headers
+            length = headers.get('Content-Length')
+            if response.status != 200 or length is None or int(length) != local.stat().st_size:
+                raise ValueError('LIVE_PRICE_INDEX_IDENTITY_MISMATCH:' + source['path'])
+            version_id = headers.get('x-amz-version-id')
+            etag = headers.get('ETag')
+            last_modified = headers.get('Last-Modified')
+            if not (version_id and etag and last_modified):
+                raise ValueError('LIVE_PRICE_INDEX_VERSION_HEADERS_MISSING:' + source['path'])
+            rows.append({'url': source['url'], 'path': source['path'], 'sha256': source['sha256'],
+                'bytes': local.stat().st_size, 'publication_date': source.get('publication_date'),
+                'http_status': response.status, 'content_length': int(length), 'etag': etag,
+                'version_id': version_id, 'last_modified': last_modified,
+                'saved_bytes_match_current_index_length': True,
+                'limitation': 'HEAD metadata confirms current endpoint version metadata and byte length; SHA-256 is verified against the archived local payload, not recomputed from a newly downloaded response body.'})
+    output = {'schema_version': 1, 'checked_at_utc': checked_at,
+        'scope': 'PUBLIC_AWS_PRICING_INDEX_HEAD_CHECK; NO_AWS_ACCOUNT_API_CALL', 'sources': rows}
+    path = root / 'evidence/sources/pricing/current-head-check.json'
+    supersede_json(path, output, root / 'evidence/sources/pricing/history')
+    return path
 
 
 def trace_size_reference(root, config):
@@ -116,6 +151,7 @@ def forecast(root, config, output_path=None):
     for source in sources:
         if digest(root / source['path']) != source['sha256']:
             raise ValueError('PRICE_SOURCE_BYTES_CHANGED')
+    price_head_check = verify_live_price_sources(root, price, transfer)
     def rate(service, usage):
         values = [row for row in price['prices'][service]['dimensions']
                   if row['attributes'].get('usagetype') == usage and row['begin'] == '0']
@@ -194,6 +230,8 @@ def forecast(root, config, output_path=None):
         'campaign_id': config['campaign_id'], 'config_sha256': digest(root / 'config/campaign.json'),
         'kind': 'ASSUMPTION_BOUND_SCENARIO_FORECAST_NOT_ACTUAL_COST_OR_GUARANTEED_BILL_CEILING',
         'price_sources': [{k: value for k, value in source.items() if k != 'dimensions'} for source in sources],
+        'price_currentness_check': {'path': str(price_head_check.relative_to(root)),
+            'sha256': digest(price_head_check), 'checked_at_utc': json.loads(price_head_check.read_text())['checked_at_utc']},
         'rates_usd': rates, 'allocations': allocations, 'planned_attempts_if_no_failure': minimum,
         'storage_arrangement': storage, 'shared_attempt_accounting': shared_budget,
         'attempt_scenario_scope': 'Scenarios conservatively use the full unchanged global ceiling, including already charged history; remaining_global and amended per-block limits govern actual future dispatch.',
@@ -223,6 +261,9 @@ def forecast(root, config, output_path=None):
             'Full raw traces may exceed local disk; controller must guard free space before each invoke and preserve remote originals.',
             'Storage charges continue until data are deleted; archive retention is open-ended and 1/12 month scenarios are illustrations.',
             'Main capture preinvoke model inference is controller-side, not extra Lambda invocation. Build/local preparation time is excluded.']}
-    atomic_create_json(path, output)
+    if output_path is None:
+        supersede_json(path, output, root / 'evidence/budget/history')
+    else:
+        atomic_create_json(path, output)
     return {'status': 'FORECAST_ARCHIVED_NO_CLOUD_EXECUTION', 'maximum_attempts': maximum,
-            'planned_attempts_if_no_failure': minimum, 'artifact_paths': [path]}
+            'planned_attempts_if_no_failure': minimum, 'artifact_paths': [price_head_check, path]}

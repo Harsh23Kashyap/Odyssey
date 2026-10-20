@@ -390,6 +390,12 @@ def launch_preconditions(root):
         raise ValueError('FORECAST_CONFIGURATION_CHANGED')
     if not forecast.get('created_utc') or not forecast.get('price_sources') or not forecast.get('request_count_upper_bound') == 15584:
         raise ValueError('CURRENT_PRICE_REQUEST_STORAGE_FORECAST_REQUIRED')
+    price_check = forecast.get('price_currentness_check', {})
+    check_path = Path(root) / price_check.get('path', '')
+    if (not price_check.get('path') or check_path.is_symlink() or not check_path.is_file()
+            or digest(check_path) != price_check.get('sha256')
+            or json.loads(check_path.read_text()).get('checked_at_utc') != price_check.get('checked_at_utc')):
+        raise ValueError('LIVE_PRICE_INDEX_CURRENTNESS_RECEIPT_MISSING_OR_CHANGED')
     for name in ('lambda_compute_usd_upper_bound', 's3_requests_usd_upper_bound', 'archive_storage_gb_upper_bound'):
         if not isinstance(forecast.get(name), (int, float)) or forecast[name] < 0:
             raise ValueError('INCOMPLETE_FORECAST:' + name)

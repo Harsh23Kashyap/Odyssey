@@ -2,6 +2,7 @@
 name = "edinburgh-granular-v3"
 version = "0.3.0"
 edition = "2021"
+autobins = false
 
 [features]
 default = []
@@ -34,7 +35,7 @@ required-features = ["lambda"]
 
 [[bin]]
 name = "telemetry-extension"
-path = "src/bin/telemetry_extension.rs"
+path = "src/bin/telemetry_extension_main.rs"
 required-features = ["lambda"]
 
 [[bin]]

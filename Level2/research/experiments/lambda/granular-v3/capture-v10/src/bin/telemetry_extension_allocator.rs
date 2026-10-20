@@ -1,0 +1,303 @@
+//! Requested-byte cap for Rust global allocations in the standalone extension.
+//!
+//! This observes allocations made through Rust's `GlobalAlloc` interface. It
+//! does not count native `malloc`/`mmap`, stacks, allocator fragmentation, or
+//! process RSS. The configured limit is therefore a Rust-allocation budget,
+//! not a physical-memory limit.
+
+use std::alloc::{GlobalAlloc, Layout, System};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+
+pub const DEFAULT_CAP_BYTES: usize = 31 * 1024 * 1024;
+const MAX_CAP_BYTES: usize = DEFAULT_CAP_BYTES;
+pub const CAP_ENV: &str = "GRANULAR_TELEMETRY_RUST_ALLOC_CAP_BYTES";
+
+pub struct CappedSystemAllocator {
+    limit: AtomicUsize,
+    live: AtomicUsize,
+    high_water: AtomicUsize,
+    denied_allocations: AtomicU64,
+}
+
+impl CappedSystemAllocator {
+    pub const fn new(limit: usize) -> Self {
+        Self {
+            limit: AtomicUsize::new(limit),
+            live: AtomicUsize::new(0),
+            high_water: AtomicUsize::new(0),
+            denied_allocations: AtomicU64::new(0),
+        }
+    }
+
+    /// Change the cap before starting worker threads. Existing live bytes must
+    /// fit under the new cap. Production starts with the maximum cap already
+    /// active, then this may lower it from the environment.
+    pub fn set_limit_before_threads(&self, limit: usize) -> Result<(), &'static str> {
+        if limit == 0 || limit > MAX_CAP_BYTES {
+            return Err("Rust allocator cap must be in 1..=31 MiB");
+        }
+        if self.live.load(Ordering::Acquire) > limit {
+            return Err("Rust allocator cap is below current live allocation bytes");
+        }
+        self.limit.store(limit, Ordering::Release);
+        Ok(())
+    }
+
+    pub fn snapshot(&self) -> AllocatorSnapshot {
+        AllocatorSnapshot {
+            cap_bytes: self.limit.load(Ordering::Acquire),
+            live_bytes: self.live.load(Ordering::Acquire),
+            high_water_bytes: self.high_water.load(Ordering::Acquire),
+            denied_allocations: self.denied_allocations.load(Ordering::Acquire),
+        }
+    }
+
+    /// Write the current accounting without heap formatting. The report's
+    /// own bytes therefore do not change the high-water value being reported.
+    pub fn write_report(&self, boundary: &str) {
+        let snapshot = self.snapshot();
+        let mut buffer = [0u8; 192];
+        let mut len = 0;
+        append(
+            &mut buffer,
+            &mut len,
+            b"GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=",
+        );
+        append(&mut buffer, &mut len, boundary.as_bytes());
+        append(&mut buffer, &mut len, b" cap_bytes=");
+        append_number(&mut buffer, &mut len, snapshot.cap_bytes);
+        append(&mut buffer, &mut len, b" live_bytes=");
+        append_number(&mut buffer, &mut len, snapshot.live_bytes);
+        append(&mut buffer, &mut len, b" high_water_bytes=");
+        append_number(&mut buffer, &mut len, snapshot.high_water_bytes);
+        append(&mut buffer, &mut len, b" denied_allocations=");
+        append_number(&mut buffer, &mut len, snapshot.denied_allocations as usize);
+        append(&mut buffer, &mut len, b" coverage=rust_global_alloc_only\n");
+        #[cfg(target_os = "linux")]
+        unsafe {
+            let _ = libc::write(libc::STDERR_FILENO, buffer.as_ptr().cast(), len);
+        }
+    }
+
+    fn reserve(&self, amount: usize) -> bool {
+        if amount == 0 {
+            return true;
+        }
+        let mut old = self.live.load(Ordering::Acquire);
+        loop {
+            let Some(next) = old
+                .checked_add(amount)
+                .filter(|next| *next <= self.limit.load(Ordering::Acquire))
+            else {
+                self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+                return false;
+            };
+            match self
+                .live
+                .compare_exchange_weak(old, next, Ordering::AcqRel, Ordering::Acquire)
+            {
+                Ok(_) => {
+                    self.high_water.fetch_max(next, Ordering::AcqRel);
+                    return true;
+                }
+                Err(actual) => old = actual,
+            }
+        }
+    }
+
+    fn release(&self, amount: usize) {
+        if amount != 0 {
+            let previous = self.live.fetch_sub(amount, Ordering::AcqRel);
+            debug_assert!(
+                previous >= amount,
+                "allocator live-byte accounting underflow"
+            );
+        }
+    }
+}
+
+fn append(buffer: &mut [u8], length: &mut usize, bytes: &[u8]) {
+    let count = bytes.len().min(buffer.len().saturating_sub(*length));
+    buffer[*length..*length + count].copy_from_slice(&bytes[..count]);
+    *length += count;
+}
+
+fn append_number(buffer: &mut [u8], length: &mut usize, mut value: usize) {
+    let mut digits = [0u8; 20];
+    let mut count = 0;
+    loop {
+        digits[count] = b'0' + (value % 10) as u8;
+        count += 1;
+        value /= 10;
+        if value == 0 {
+            break;
+        }
+    }
+    while count != 0 {
+        count -= 1;
+        append(buffer, length, &digits[count..count + 1]);
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct AllocatorSnapshot {
+    pub cap_bytes: usize,
+    pub live_bytes: usize,
+    pub high_water_bytes: usize,
+    pub denied_allocations: u64,
+}
+
+unsafe impl GlobalAlloc for CappedSystemAllocator {
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        if !self.reserve(layout.size()) {
+            return std::ptr::null_mut();
+        }
+        let pointer = unsafe { System.alloc(layout) };
+        if pointer.is_null() {
+            self.release(layout.size());
+            self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+        }
+        pointer
+    }
+
+    unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
+        if !self.reserve(layout.size()) {
+            return std::ptr::null_mut();
+        }
+        let pointer = unsafe { System.alloc_zeroed(layout) };
+        if pointer.is_null() {
+            self.release(layout.size());
+            self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+        }
+        pointer
+    }
+
+    unsafe fn dealloc(&self, pointer: *mut u8, layout: Layout) {
+        unsafe { System.dealloc(pointer, layout) };
+        self.release(layout.size());
+    }
+
+    unsafe fn realloc(&self, pointer: *mut u8, old_layout: Layout, new_size: usize) -> *mut u8 {
+        let old_size = old_layout.size();
+        if new_size > old_size {
+            let increase = new_size - old_size;
+            if !self.reserve(increase) {
+                return std::ptr::null_mut();
+            }
+            let pointer = unsafe { System.realloc(pointer, old_layout, new_size) };
+            if pointer.is_null() {
+                self.release(increase);
+                self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+            }
+            pointer
+        } else {
+            let pointer = unsafe { System.realloc(pointer, old_layout, new_size) };
+            if !pointer.is_null() {
+                self.release(old_size - new_size);
+            } else {
+                self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+            }
+            pointer
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn layout(size: usize, alignment: usize) -> Layout {
+        Layout::from_size_align(size, alignment).unwrap()
+    }
+
+    #[test]
+    fn tracks_alloc_zeroed_dealloc_and_high_water() {
+        let allocator = CappedSystemAllocator::new(64);
+        unsafe {
+            let first = allocator.alloc(layout(16, 8));
+            assert!(!first.is_null());
+            let zeroed = allocator.alloc_zeroed(layout(24, 8));
+            assert!(!zeroed.is_null());
+            assert!(std::slice::from_raw_parts(zeroed, 24)
+                .iter()
+                .all(|byte| *byte == 0));
+            let snapshot = allocator.snapshot();
+            assert_eq!(snapshot.live_bytes, 40);
+            assert_eq!(snapshot.high_water_bytes, 40);
+            allocator.dealloc(first, layout(16, 8));
+            assert_eq!(allocator.snapshot().live_bytes, 24);
+            allocator.dealloc(zeroed, layout(24, 8));
+            assert_eq!(allocator.snapshot().live_bytes, 0);
+            assert_eq!(allocator.snapshot().high_water_bytes, 40);
+        }
+    }
+
+    #[test]
+    fn realloc_growth_and_shrink_update_live_bytes() {
+        let allocator = CappedSystemAllocator::new(64);
+        unsafe {
+            let pointer = allocator.alloc(layout(16, 8));
+            assert!(!pointer.is_null());
+            let grown = allocator.realloc(pointer, layout(16, 8), 40);
+            assert!(!grown.is_null());
+            assert_eq!(allocator.snapshot().live_bytes, 40);
+            let shrunk = allocator.realloc(grown, layout(40, 8), 8);
+            assert!(!shrunk.is_null());
+            assert_eq!(allocator.snapshot().live_bytes, 8);
+            allocator.dealloc(shrunk, layout(8, 8));
+            assert_eq!(allocator.snapshot().live_bytes, 0);
+            assert_eq!(allocator.snapshot().high_water_bytes, 40);
+        }
+    }
+
+    #[test]
+    fn cap_exhaustion_fails_closed_and_failed_realloc_preserves_old_allocation() {
+        let allocator = CappedSystemAllocator::new(32);
+        unsafe {
+            let pointer = allocator.alloc(layout(24, 8));
+            assert!(!pointer.is_null());
+            assert!(allocator.alloc(layout(9, 8)).is_null());
+            let failed_growth = allocator.realloc(pointer, layout(24, 8), 40);
+            assert!(failed_growth.is_null());
+            assert_eq!(allocator.snapshot().live_bytes, 24);
+            assert_eq!(allocator.snapshot().denied_allocations, 2);
+            allocator.dealloc(pointer, layout(24, 8));
+            assert_eq!(allocator.snapshot().live_bytes, 0);
+        }
+    }
+
+    #[test]
+    fn configurable_cap_cannot_exceed_slice_or_drop_below_live_bytes() {
+        let allocator = CappedSystemAllocator::new(DEFAULT_CAP_BYTES);
+        unsafe {
+            let pointer = allocator.alloc(layout(16, 8));
+            assert!(!pointer.is_null());
+            assert!(allocator.set_limit_before_threads(8).is_err());
+            assert!(allocator
+                .set_limit_before_threads(MAX_CAP_BYTES + 1)
+                .is_err());
+            allocator.set_limit_before_threads(32).unwrap();
+            assert_eq!(allocator.snapshot().cap_bytes, 32);
+            allocator.dealloc(pointer, layout(16, 8));
+        }
+    }
+
+    #[test]
+    fn combined_allocation_contract_reconciles_and_stays_explicitly_unqualified() {
+        let contract: serde_json::Value = serde_json::from_str(include_str!(
+            "../../config/telemetry-allocation-contract-v2.json"
+        ))
+        .unwrap();
+        let worker = contract["worker_arena_cap_bytes"].as_u64().unwrap();
+        let extension = contract["external_extension_rust_heap_cap_bytes"]
+            .as_u64()
+            .unwrap();
+        let reserve = contract["safety_reserve_bytes"].as_u64().unwrap();
+        let total = contract["combined_allocation_cap_bytes"].as_u64().unwrap();
+        assert_eq!(worker + extension + reserve, total);
+        assert_eq!(extension, DEFAULT_CAP_BYTES as u64);
+        assert_eq!(total, 64 * 1024 * 1024);
+        assert_eq!(contract["status"], "LOCAL_POC_NOT_QUALIFIED");
+        assert_eq!(contract["physical_rss_hard_cap"], false);
+    }
+}

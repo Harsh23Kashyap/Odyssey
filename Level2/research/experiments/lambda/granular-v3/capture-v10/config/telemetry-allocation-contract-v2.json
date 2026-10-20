@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "contract_id": "lambda-granular-v3-telemetry-allocation-v2-poc",
+  "status": "LOCAL_POC_NOT_QUALIFIED",
+  "combined_allocation_cap_bytes": 67108864,
+  "worker_arena_cap_bytes": 33554432,
+  "external_extension_rust_heap_cap_bytes": 32505856,
+  "safety_reserve_bytes": 1048576,
+  "arithmetic_reconciles": true,
+  "cap_semantics": "combined requested live allocation payload: worker telemetry arena plus external extension Rust GlobalAlloc payload",
+  "physical_rss_hard_cap": false,
+  "external_extension_allocator": {
+    "binary": "telemetry-extension",
+    "cap_bytes": 32505856,
+    "high_water_report_prefix": "GRANULAR_TELEMETRY_RUST_ALLOCATOR",
+    "coverage": "Rust GlobalAlloc requests in the external telemetry exporter process, including Rust dependencies when they use that global allocator",
+    "does_not_prove": [
+      "native malloc/calloc/realloc calls that bypass Rust GlobalAlloc",
+      "direct mmap allocations",
+      "thread stacks",
+      "allocator metadata or fragmentation",
+      "Lambda execution-environment RSS"
+    ]
+  },
+  "worker_arena": {
+    "cap_bytes": 33554432,
+    "current_coverage": "Recorder arena only; remaining worker telemetry allocations are not yet routed through this arena",
+    "required_before_qualification": "Route every in-scope worker telemetry allocation through the bounded arena and fail closed on exhaustion"
+  },
+  "qualification_requirements": [
+    "verify every in-scope telemetry allocation is assigned to exactly one budget bucket",
+    "stress concurrent live allocations and reallocations in the external exporter",
+    "prove no ordinary allocator fallback after cap exhaustion",
+    "prove worker arena and exporter cap sum never exceeds the combined cap",
+    "audit native allocation bypasses and separately report RSS"
+  ]
+}

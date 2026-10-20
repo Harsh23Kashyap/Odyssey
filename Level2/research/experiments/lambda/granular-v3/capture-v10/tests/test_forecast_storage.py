@@ -5,11 +5,52 @@ import hashlib
 import tempfile
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
-from forecast import storage_arrangement, trace_size_reference, LOCAL_TRACE_RELATIVE, R9_CAMPAIGN_ID
+from forecast import storage_arrangement, trace_size_reference, LOCAL_TRACE_RELATIVE, R9_CAMPAIGN_ID, verify_live_price_sources
 from forecast import forecast as run_forecast
 
 
 class ForecastStorageTests(unittest.TestCase):
+    def test_live_price_head_check_binds_saved_bytes_and_version_headers(self):
+        from unittest.mock import patch
+
+        class Response:
+            status = 200
+            headers = {'Content-Length': '5', 'ETag': '"etag"',
+                       'x-amz-version-id': 'version-1', 'Last-Modified': 'Tue, 20 Oct 2026 11:00:00 GMT'}
+            def __enter__(self): return self
+            def __exit__(self, *_): return False
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); source = root / 'prices.json'; source.write_bytes(b'price')
+            sha = hashlib.sha256(b'price').hexdigest()
+            regional = {'prices': {'AWSLambda': {'path': 'prices.json', 'sha256': sha, 'url': 'https://aws.test/prices', 'publication_date': '2026-10-20T00:00:00Z'}}}
+            transfer = {'path': 'prices.json', 'sha256': sha, 'url': 'https://aws.test/transfer', 'publication_date': '2026-10-20T00:00:00Z'}
+            with patch('forecast.urlopen', return_value=Response()) as request:
+                result = verify_live_price_sources(root, regional, transfer)
+            record = json.loads(result.read_text())
+            self.assertEqual(len(record['sources']), 2)
+            self.assertEqual(record['sources'][0]['version_id'], 'version-1')
+            self.assertEqual(record['sources'][0]['sha256'], sha)
+            self.assertEqual(request.call_count, 2)
+
+    def test_live_price_head_check_rejects_source_length_mismatch(self):
+        from unittest.mock import patch
+
+        class Response:
+            status = 200
+            headers = {'Content-Length': '99', 'ETag': '"etag"',
+                       'x-amz-version-id': 'version-1', 'Last-Modified': 'Tue, 20 Oct 2026 11:00:00 GMT'}
+            def __enter__(self): return self
+            def __exit__(self, *_): return False
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); source = root / 'prices.json'; source.write_bytes(b'price')
+            sha = hashlib.sha256(b'price').hexdigest()
+            regional = {'prices': {'AWSLambda': {'path': 'prices.json', 'sha256': sha, 'url': 'https://aws.test/prices'}}}
+            with patch('forecast.urlopen', return_value=Response()):
+                with self.assertRaisesRegex(ValueError, 'LIVE_PRICE_INDEX_IDENTITY_MISMATCH'):
+                    verify_live_price_sources(root, regional, {'path': 'prices.json', 'sha256': sha, 'url': 'https://aws.test/transfer'})
+
     def test_forecast_output_override_must_remain_inside_campaign(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / 'campaign'; root.mkdir()
