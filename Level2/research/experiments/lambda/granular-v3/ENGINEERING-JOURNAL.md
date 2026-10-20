@@ -124948,3 +124948,21 @@ This slice migrates four production metadata call sites: the two memory-pool met
 - `cargo check --features lambda --bin bootstrap` — passed. Existing warnings remain in vendored Parquet/DataFusion code and two project unused-code warnings (`collector_s3::complete`, telemetry extension `main`).
 
 **Limits:** This prototype does not establish the approved 64 MiB total telemetry-memory cap. Legacy metadata still receives already allocated `String`/`Value`; metadata map nodes and `Arc` controls use ordinary allocations; other metadata/event APIs remain; semantic comparison can create a temporary JSON `Value` whose allocator overhead is not measured; custom caller serializers may allocate internally; and the separate bootstrap output path still constructs values outside this API. Recorder arena backing and its same-size pool reservation describe the same bytes and must not be added together. Keep the admission gate **NOT MET** until every in-scope telemetry allocation and its overlapping lifetime is bounded and the aggregate is verified.
+
+### R10 verification sweep after review fixes
+
+**Date:** 2026-10-20 UTC. **Scope:** local format, test, and Lambda-target compile checks for the current source. No AWS call, deployment, query dispatch, reserve access, or external artifact upload occurred.
+
+**Commands and results:**
+
+- `cargo fmt --all` from `capture-v10` — passed.
+- `cargo test --offline --config "source.crates-io.replace-with=\"vendored-sources\"" --config "source.vendored-sources.directory=\"vendor/registry-vendored\"" --lib` from `capture-v10` — **37 passed, 0 failed**.
+- `cargo test --offline --config "source.crates-io.replace-with=\"vendored-sources\"" --config "source.vendored-sources.directory=\"../../vendor/registry-vendored\"" -- --test-threads=1` from `capture-v10/crates/granular-trace` — **52 passed, 0 failed**; doc tests passed (0).
+- `PYTHONPATH=python python3 -m unittest discover -s tests -q` from `capture-v10` — **360 tests passed, 0 failed**.
+- `cargo check --offline --config "source.crates-io.replace-with=\"vendored-sources\"" --config "source.vendored-sources.directory=\"vendor/registry-vendored\"" --features lambda --bin bootstrap --bin telemetry-extension` from `capture-v10` — passed. Existing warnings remain in vendored Parquet/DataFusion code; the project also reports two unused-code warnings for `Capture::complete` and the telemetry extension `main` under this check invocation.
+
+An earlier concurrent recorder-suite run had one timing-sensitive writer-pause test failure; its isolated rerun passed. A subsequent serial run exposed two assertions that sampled shared arena bytes while the writer thread could append event chunks. The assertions were narrowed to the metadata-control reservation ledger, which is the quantity those deduplication checks are intended to validate. The final serial recorder suite then passed all 52 tests. These intermediate outcomes are included to preserve the verification history.
+
+**What this establishes:** the current local Python modules/tests pass; the worker library tests pass; the recorder tests pass serially; and both Lambda binary targets type-check against the vendored DataFusion/Parquet source closure.
+
+**What remains unresolved:** this does not prove the strict 64 MiB total telemetry-memory limit. Worker result row trees, compatibility metadata values and controls, terminal summary copies, extension/sampler/observer buffers, and AWS SDK/runtime allocations remain outside a single verified hard cap. The admission gate remains **NOT MET**. Cloud build/source/config checks downstream of the current edits must be refreshed before any readiness dispatch. The sealed reserve remains unopened.
