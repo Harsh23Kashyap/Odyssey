@@ -6,9 +6,18 @@ import tempfile
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
 from forecast import storage_arrangement, trace_size_reference, LOCAL_TRACE_RELATIVE, R9_CAMPAIGN_ID
+from forecast import forecast as run_forecast
 
 
 class ForecastStorageTests(unittest.TestCase):
+    def test_forecast_output_override_must_remain_inside_campaign(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / 'campaign'; root.mkdir()
+            destination = root / 'evidence/budget/forecast-r2.json'
+            with self.assertRaisesRegex(ValueError, 'FORECAST_OUTPUT_MUST_STAY_WITHIN_CAMPAIGN_ROOT'):
+                run_forecast(root, {}, Path(temporary) / 'outside.json')
+            self.assertFalse(destination.exists())
+
     def test_legacy_contract_preserved(self):
         result = storage_arrangement({})
         self.assertEqual(result['contract'], 'full-local-v1')

@@ -565,7 +565,7 @@ def dispatch(args, root, config, directory):
         return write_usage_report(root, config, directory / 'observed-usage.json')
     if command == 'forecast':
         from forecast import forecast
-        return forecast(root, config)
+        return forecast(root, config, args.output)
     if command == 'inputs':
         from input_archive import archive_inputs
         return archive_inputs(root, config)

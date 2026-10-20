@@ -96,8 +96,17 @@ def trace_size_reference(root, config):
         'limitation':'Local trace-size illustration only; does not qualify R10 instrumentation or predict Lambda trace size.'}
 
 
-def forecast(root, config):
-    root = Path(root)
+def forecast(root, config, output_path=None):
+    root = Path(root).resolve()
+    if output_path is None:
+        path = root / 'evidence/budget/launch-forecast.json'
+    else:
+        path = Path(output_path)
+        if not path.is_absolute():
+            path = root / path
+        path = path.resolve()
+        if not path.is_relative_to(root):
+            raise ValueError('FORECAST_OUTPUT_MUST_STAY_WITHIN_CAMPAIGN_ROOT')
     storage = storage_arrangement(config)
     shared_budget = shared_budget_summary(root, config)
     price_path = root / 'evidence/sources/pricing/regional-price-index.json'
@@ -214,7 +223,6 @@ def forecast(root, config):
             'Full raw traces may exceed local disk; controller must guard free space before each invoke and preserve remote originals.',
             'Storage charges continue until data are deleted; archive retention is open-ended and 1/12 month scenarios are illustrations.',
             'Main capture preinvoke model inference is controller-side, not extra Lambda invocation. Build/local preparation time is excluded.']}
-    path = root / 'evidence/budget/launch-forecast.json'
     atomic_create_json(path, output)
     return {'status': 'FORECAST_ARCHIVED_NO_CLOUD_EXECUTION', 'maximum_attempts': maximum,
             'planned_attempts_if_no_failure': minimum, 'artifact_paths': [path]}
