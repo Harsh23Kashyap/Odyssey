@@ -19,6 +19,7 @@ use std::os::unix::fs::OpenOptionsExt;
 
 pub const RECORD_BYTES: usize = 176;
 pub const MAX_MAPPING_BYTES: usize = 16 * 1024 * 1024;
+pub const MAX_PUBLISH_WAIT: std::time::Duration = std::time::Duration::from_millis(100);
 const MAGIC: [u8; 8] = *b"TSRING01";
 const VERSION: u32 = 1;
 const CLOSED: u64 = 1 << 63;
@@ -331,6 +332,84 @@ impl Ring {
             producer_closed: head & CLOSED != 0,
             overflow: flags & FLAG_OVERFLOW != 0,
             incomplete: flags & FLAG_INCOMPLETE != 0,
+        }
+    }
+}
+
+/// Outcome of one bounded producer admission and publication attempt.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PublishReceipt {
+    /// Number of `Full` responses observed before the record was committed.
+    pub retries: u64,
+    /// Wall-clock time measured by a monotonic clock, including any scheduler
+    /// overshoot from cooperative pauses. This is not a hard real-time bound.
+    pub elapsed: std::time::Duration,
+}
+
+/// Failure to publish within the requested cooperative wait policy.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PublishError {
+    InvalidWait,
+    Full(PublishReceipt),
+    Closed,
+    CorruptSlot,
+}
+
+fn wait_expired(ring: &Ring, retries: u64, started: std::time::Instant) -> PublishError {
+    if ring.snapshot().producer_closed {
+        return PublishError::Closed;
+    }
+    ring.mark_overflow();
+    PublishError::Full(PublishReceipt {
+        retries,
+        elapsed: started.elapsed(),
+    })
+}
+
+/// Publish one fixed-size record, retrying a full ring until the cooperative
+/// wait budget expires. A final full result marks the ring incomplete and
+/// overflowed. A transient full response does not. The configured budget is
+/// limited to 100 ms; pauses are at most 100 μs or the time remaining, and the
+/// nominal deadline is checked before each retry. OS scheduling can still
+/// cause elapsed time to overshoot.
+pub fn publish(
+    ring: &Ring,
+    payload: &[u8; RECORD_BYTES],
+    wait_budget: std::time::Duration,
+) -> Result<PublishReceipt, PublishError> {
+    if wait_budget > MAX_PUBLISH_WAIT {
+        return Err(PublishError::InvalidWait);
+    }
+    let started = std::time::Instant::now();
+    let mut retries = 0u64;
+    loop {
+        // Permit the initial attempt even with a zero budget. Once an attempt
+        // has observed Full, however, do not admit a new reservation after
+        // the nominal deadline—even if a slot became free while descheduled.
+        if retries > 0 && started.elapsed() >= wait_budget {
+            return Err(wait_expired(ring, retries, started));
+        }
+        match ring.try_reserve() {
+            Ok(reservation) => {
+                reservation.commit(payload);
+                return Ok(PublishReceipt {
+                    retries,
+                    elapsed: started.elapsed(),
+                });
+            }
+            Err(ReserveError::Closed) => return Err(PublishError::Closed),
+            Err(ReserveError::CorruptSlot) => return Err(PublishError::CorruptSlot),
+            Err(ReserveError::Full) => {
+                retries = retries.saturating_add(1);
+                if started.elapsed() >= wait_budget {
+                    return Err(wait_expired(ring, retries, started));
+                }
+                // Cooperative delay only; the scheduler may resume this
+                // producer after the nominal deadline. Actual elapsed time is
+                // reported on success and remains deliberately observable.
+                let remaining = wait_budget.saturating_sub(started.elapsed());
+                std::thread::sleep(remaining.min(std::time::Duration::from_micros(100)));
+            }
         }
     }
 }
@@ -801,5 +880,95 @@ mod tests {
         bytes[0] = b'X';
         std::fs::write(&path.0, bytes).unwrap();
         assert!(open(&path.0).is_err());
+    }
+
+    #[test]
+    fn zero_budget_full_marks_overflow_and_preserves_committed_prefix() {
+        let path = Temp::new();
+        let ring = create(&path.0, 1).unwrap();
+        let mut consumer = ring.claim_consumer().unwrap();
+        ring.try_reserve().unwrap().commit(&record(41));
+        let failure = publish(&ring, &record(42), std::time::Duration::ZERO).unwrap_err();
+        assert!(matches!(failure, PublishError::Full(receipt) if receipt.retries == 1));
+        let snapshot = ring.snapshot();
+        assert!(snapshot.overflow && snapshot.incomplete);
+        assert_eq!(snapshot.committed, 1);
+        assert!(matches!(consumer.try_pop(), Pop::Record(bytes) if bytes == record(41)));
+    }
+
+    #[test]
+    fn invalid_wait_is_rejected_without_mutating_ring() {
+        let path = Temp::new();
+        let ring = create(&path.0, 2).unwrap();
+        let before = ring.snapshot();
+        assert_eq!(
+            publish(
+                &ring,
+                &record(1),
+                MAX_PUBLISH_WAIT + std::time::Duration::from_nanos(1)
+            ),
+            Err(PublishError::InvalidWait)
+        );
+        assert_eq!(ring.snapshot(), before);
+    }
+
+    #[test]
+    fn delayed_consumer_frees_slot_for_retrying_producer_without_overflow() {
+        let path = Temp::new();
+        let ring = create(&path.0, 1).unwrap();
+        ring.try_reserve().unwrap().commit(&record(51));
+        let consumer_ring = ring.clone();
+        let consumer = thread::spawn(move || {
+            thread::sleep(std::time::Duration::from_millis(10));
+            let mut consumer = consumer_ring.claim_consumer().unwrap();
+            assert!(matches!(consumer.try_pop(), Pop::Record(bytes) if bytes == record(51)));
+        });
+        let _receipt = publish(&ring, &record(52), std::time::Duration::from_millis(80)).unwrap();
+        consumer.join().unwrap();
+        assert!(!ring.snapshot().overflow);
+        assert!(!ring.snapshot().incomplete);
+        let mut consumer = ring.claim_consumer().unwrap();
+        assert!(matches!(consumer.try_pop(), Pop::Record(bytes) if bytes == record(52)));
+    }
+
+    #[test]
+    fn closed_ring_has_distinct_failure_without_overflow() {
+        let path = Temp::new();
+        let ring = create(&path.0, 2).unwrap();
+        ring.close_producers();
+        assert_eq!(
+            publish(&ring, &record(1), std::time::Duration::from_millis(5)),
+            Err(PublishError::Closed)
+        );
+        assert!(!ring.snapshot().overflow);
+    }
+
+    #[test]
+    fn corrupt_slot_has_distinct_failure_without_overflow() {
+        let path = Temp::new();
+        let ring = create(&path.0, 2).unwrap();
+        ring.0.slot(0).sequence.store(9, Ordering::Release);
+        assert_eq!(
+            publish(&ring, &record(1), std::time::Duration::from_millis(5)),
+            Err(PublishError::CorruptSlot)
+        );
+        assert!(ring.snapshot().incomplete);
+        assert!(!ring.snapshot().overflow);
+        assert_eq!(ring.snapshot().reserved, 0);
+    }
+
+    #[test]
+    fn full_ring_without_consumer_returns_after_bounded_wait() {
+        let path = Temp::new();
+        let ring = create(&path.0, 1).unwrap();
+        ring.try_reserve().unwrap().commit(&record(61));
+        let failure =
+            publish(&ring, &record(62), std::time::Duration::from_millis(10)).unwrap_err();
+        assert!(matches!(failure, PublishError::Full(receipt)
+            if receipt.retries > 1 && receipt.elapsed >= std::time::Duration::from_millis(10)
+                && receipt.elapsed < std::time::Duration::from_secs(1)));
+        let snapshot = ring.snapshot();
+        assert!(snapshot.overflow && snapshot.incomplete);
+        assert_eq!(snapshot.committed, 1);
     }
 }

@@ -1,5 +1,5 @@
 use std::{env, fs, io::Write, path::PathBuf, process, thread};
-use telemetry_shared_ring::{Pop, Ring, RECORD_BYTES};
+use telemetry_shared_ring::{publish, Pop, PublishError, Ring, MAX_PUBLISH_WAIT, RECORD_BYTES};
 
 fn main() {
     if let Err(error) = run() {
@@ -48,6 +48,52 @@ fn run() -> std::io::Result<()> {
                 reservation.commit(&payload);
             }
             println!("wrote {count}: {:?}", ring.snapshot());
+        }
+        "publish" => {
+            // SAFETY: this qualification run assumes all participants use the
+            // ring protocol and do not truncate or edit the backing file.
+            let ring = unsafe { Ring::open(&path) }?;
+            let count = next_u64(&mut args, "missing record count")?;
+            let wait_ms = next_u64(&mut args, "missing wait budget milliseconds")?;
+            let wait = std::time::Duration::from_millis(wait_ms);
+            if wait > MAX_PUBLISH_WAIT {
+                return Err(std::io::Error::other(format!(
+                    "publish failed: invalid_wait; max_wait_ms={}",
+                    MAX_PUBLISH_WAIT.as_millis()
+                )));
+            }
+            let mut total_retries = 0u64;
+            let mut total_elapsed_ns = 0u128;
+            for ordinal in 0..count {
+                let mut payload = [0u8; RECORD_BYTES];
+                payload[..8].copy_from_slice(&ordinal.to_le_bytes());
+                let receipt = publish(&ring, &payload, wait).map_err(|error| {
+                    let detail = match error {
+                        PublishError::InvalidWait => "invalid_wait".to_owned(),
+                        PublishError::Full(receipt) => format!(
+                            "full retries={} elapsed_ns={}",
+                            receipt.retries,
+                            receipt.elapsed.as_nanos()
+                        ),
+                        PublishError::Closed => "closed".to_owned(),
+                        PublishError::CorruptSlot => "corrupt_slot".to_owned(),
+                    };
+                    std::io::Error::other(format!(
+                        "publish failed at ordinal={ordinal}: {detail}; prior_retries={total_retries}; prior_elapsed_ns={total_elapsed_ns}"
+                    ))
+                })?;
+                total_retries = total_retries.saturating_add(receipt.retries);
+                total_elapsed_ns = total_elapsed_ns.saturating_add(receipt.elapsed.as_nanos());
+                println!(
+                    "published ordinal={ordinal} retries={} elapsed_ns={}",
+                    receipt.retries,
+                    receipt.elapsed.as_nanos()
+                );
+            }
+            println!(
+                "publish complete count={count} total_retries={total_retries} total_elapsed_ns={total_elapsed_ns}: {:?}",
+                ring.snapshot()
+            );
         }
         "write-tagged" => {
             // SAFETY: this qualification run assumes all participants use the
@@ -166,7 +212,7 @@ fn run() -> std::io::Result<()> {
         "remove" => fs::remove_file(path)?,
         _ => {
             return Err(std::io::Error::other(
-                "usage: ring_qualify create|write|write-tagged|close|abandon|abandon-orderly|hold-consumer|read|slow-read|verify-tagged-read|remove PATH [ARGS]",
+                "usage: ring_qualify create|write|write-tagged|publish|close|abandon|abandon-orderly|hold-consumer|read|slow-read|verify-tagged-read|remove PATH [ARGS]",
             ))
         }
     }
