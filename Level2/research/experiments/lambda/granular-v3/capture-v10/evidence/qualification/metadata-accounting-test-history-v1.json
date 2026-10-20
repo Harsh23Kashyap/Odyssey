@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-20T23:36:44.606154+00:00",
+  "scope": "agent-reported development test history; not substituted for durable qualification",
+  "production_change": "event metadata uses bounded borrowed serialization; policy limits unchanged",
+  "durable_focused_python_action": "781381b2b3eb4d76a2a0af1457890b32",
+  "durable_root_workspace_action": "9363bb794c48405e9f8927421e078544",
+  "failed_root_canonical_action": "c2dcd7797df44eb09b11663653049a4c",
+  "unrecorded_agent_observations": [
+    "cargo test -p granular-trace failed because crate is not a workspace member",
+    "Initial new tests required fixture corrections: registry configuration too small and overly exact 512-byte expectation",
+    "One full recorder run failed writer_seal_pause_above_old_budget_retains_concurrent_burst queue_high_water_events assertion (64..=66), tests.rs:1549",
+    "Isolated retry and final full recorder run passed, reported 75 tests; no retained raw command logs or durable action receipts"
+  ],
+  "admission": false,
+  "next_requirement": "Canonical source-bound verification and renewed exact x86 package runtime qualification"
+}
