@@ -1,0 +1,41 @@
+{
+  "scope": "Exact documentation bytes included under existing qualification closure; no production source change",
+  "files": [
+    {
+      "source_path": "evidence/qualification/worked_parquet_page.py",
+      "snapshot_path": "evidence/qualification/meeting-walkthrough-v1/worked_parquet_page.py",
+      "bytes": 6534,
+      "sha256": "01fc23c4552c937cf58a8f0493cd1c6186932d9691486f061ea4383216e73c67"
+    },
+    {
+      "source_path": "evidence/qualification/explain_parquet_page.py",
+      "snapshot_path": "evidence/qualification/meeting-walkthrough-v1/explain_parquet_page.py",
+      "bytes": 2005,
+      "sha256": "de856a268296afcde47bb5f420a678c71df72933e78efc35ed36160857ccb2cd"
+    },
+    {
+      "source_path": "evidence/documentation/worked-parquet-page-v1.json",
+      "snapshot_path": "evidence/qualification/meeting-walkthrough-v1/worked-parquet-page-v1.json",
+      "bytes": 14257,
+      "sha256": "ffb800ed3da5a919c2915dfe950bc2d5fdcf9b3fae1fef978a353147a1c9e7a9"
+    },
+    {
+      "source_path": "evidence/documentation/worked-parquet-page-v2.json",
+      "snapshot_path": "evidence/qualification/meeting-walkthrough-v1/worked-parquet-page-v2.json",
+      "bytes": 14899,
+      "sha256": "b2b5ad375323f115b57c6ad7e88f01d25f744ae5eb94cda290247696bc3fb6b1"
+    },
+    {
+      "source_path": "evidence/documentation/canonical-journal-redirect.json",
+      "snapshot_path": "evidence/qualification/meeting-walkthrough-v1/canonical-journal-redirect.json",
+      "bytes": 472,
+      "sha256": "37ce17930e427bd465256bea355f4d1ec859244bb40e5568985d041116ca161a"
+    },
+    {
+      "source_path": "evidence/documentation/history/stale-capture-v10-journal-d014131ad57a6e5a5a0a0306fc382e00fa72d3d86102fcd956cb49f7eb730070.md",
+      "snapshot_path": "evidence/qualification/meeting-walkthrough-v1/stale-capture-v10-journal-d014131ad57a6e5a5a0a0306fc382e00fa72d3d86102fcd956cb49f7eb730070.md",
+      "bytes": 2854,
+      "sha256": "d014131ad57a6e5a5a0a0306fc382e00fa72d3d86102fcd956cb49f7eb730070"
+    }
+  ]
+}

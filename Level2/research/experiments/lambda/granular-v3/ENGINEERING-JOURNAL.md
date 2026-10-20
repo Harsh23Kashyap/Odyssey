@@ -123456,6 +123456,22 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e0e58688b96e4d7080f9472721e1c7dd | record-current-worker-telemetry-allocation-ownership-review-v5 | SUCCEEDED | [receipt](capture-v10/evidence/actions/e0e58688b96e4d7080f9472721e1c7dd/terminal.json) |
 | 726eb246d2864d0eb2682b2f6596f3bc | bind-current-worker-ownership-review-receipt-v5 | SUCCEEDED | [receipt](capture-v10/evidence/actions/726eb246d2864d0eb2682b2f6596f3bc/terminal.json) |
 | 3a763962aa8941029905be93dfb54a3e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3a763962aa8941029905be93dfb54a3e/terminal.json) |
+| bf293164b3764cb0becf351dee978158 | deploy | FAILED | [receipt](capture-v10/evidence/actions/bf293164b3764cb0becf351dee978158/terminal.json) |
+| dcb040e7454344d48b278c1e0d668b67 | archive-final-telemetry-allocation-qualification-packet-v1 | FAILED | [receipt](capture-v10/evidence/actions/dcb040e7454344d48b278c1e0d668b67/terminal.json) |
+| d5639e66086047e88c2f5d39c6d82f33 | finalize-telemetry-allocation-packet-v1-after-failed-receipt-get | SUCCEEDED | [receipt](capture-v10/evidence/actions/d5639e66086047e88c2f5d39c6d82f33/terminal.json) |
+| 373dd489338e45cf9bc66d07f303a5f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/373dd489338e45cf9bc66d07f303a5f1/terminal.json) |
+| 168eea39ee11483f99795236dd2dbfb2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/168eea39ee11483f99795236dd2dbfb2/terminal.json) |
+| 9afb81198530487f80642ea5d815501c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9afb81198530487f80642ea5d815501c/terminal.json) |
+| 98196f7cd59c45d1879af1b8ba40cc2f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/98196f7cd59c45d1879af1b8ba40cc2f/terminal.json) |
+| ef781dc06e614bc591528796f840fda0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ef781dc06e614bc591528796f840fda0/terminal.json) |
+| ab067b5da95140d1abca6982fbec5f4f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ab067b5da95140d1abca6982fbec5f4f/terminal.json) |
+| 78f1fc732e924e0eb45d1e4d230b9d37 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/78f1fc732e924e0eb45d1e4d230b9d37/terminal.json) |
+| b312f57c0ae44bc0849b2524b30bf8d6 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b312f57c0ae44bc0849b2524b30bf8d6/terminal.json) |
+| 209fa25693f6453ab1c6c2bea87e9d2a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/209fa25693f6453ab1c6c2bea87e9d2a/terminal.json) |
+| f56130ee2d44461cb0eaa784dfb8b8a7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f56130ee2d44461cb0eaa784dfb8b8a7/terminal.json) |
+| fdeb8acd2b4048fb83d32aa949e81fd7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fdeb8acd2b4048fb83d32aa949e81fd7/terminal.json) |
+| afd21b81726f437ca6cce8d2ba9b8191 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/afd21b81726f437ca6cce8d2ba9b8191/terminal.json) |
+| 1c4b186b0c494677a3800c3eca5cbfb1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1c4b186b0c494677a3800c3eca5cbfb1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -147201,6 +147217,465 @@ python3 evidence/qualification/memory-probe/allocation-proof-candidate-v1/admit_
 [Machine receipt](capture-v10/evidence/actions/3a763962aa8941029905be93dfb54a3e/terminal.json)
 
 </details>
+
+<details><summary>deploy · FAILED · bf293164b3764cb0becf351dee978158</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpS9Achl/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' deploy
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:03:06.486473+00:00 · **UTC completion:** 2026-10-20T23:03:37.458116+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "An error occurred (AccessDeniedException) when calling the PublishLayerVersion operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:PublishLayerVersion on resource: arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-telemetry because no identity-based policy allows the lambda:PublishLayerVersion action", "type": "ClientError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/bf293164b3764cb0becf351dee978158/terminal.json)
+
+</details>
+
+<details><summary>archive-final-telemetry-allocation-qualification-packet-v1 · FAILED · dcb040e7454344d48b278c1e0d668b67</summary>
+
+**Why:** Preserve the final local x86 telemetry-allocation qualification packet, supporting source/audits/replays, v5 ownership review, admission and denied deployment receipts in the approved immutable S3 campaign prefix with conditional writes and full GET SHA verification. No query, source mutation, VM, or reserve activity.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/archive_telemetry_allocation_packet_v1.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:05:13.082016+00:00 · **UTC completion:** 2026-10-20T23:06:32.005929+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "AWS_COMMAND_FAILED exit=255 args=['s3api', 'get-object', '--bucket', 'harsh-lambda-full-v1-356764711652', '--key'] stderr=\naws: [ERROR]: [Errno 2] No such file or directory: '/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/telemetry-alloc-packet-get-f022jj6e/31860c5bb0ba97ace54febcd0e39f5c4f945d908d76d6fe47292e57214257782.get'\n", "type": "RuntimeError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/dcb040e7454344d48b278c1e0d668b67/terminal.json)
+
+</details>
+
+<details><summary>finalize-telemetry-allocation-packet-v1-after-failed-receipt-get · SUCCEEDED · d5639e66086047e88c2f5d39c6d82f33</summary>
+
+**Why:** Preserve the prior failed archiver action. Reconcile content-addressed qualification packet objects, full-GET and SHA verify each, then immutably publish and full-GET verify the archive receipt with the temp directory alive. No source/package rebuild, query, VM, or reserve activity.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/finalize_telemetry_allocation_packet_v1.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:07:19.977922+00:00 · **UTC completion:** 2026-10-20T23:08:12.331290+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "archive_bytes": 70035878,
+  "archive_sha256": "c047b5681848df93954a4ff6ade187fc74e631c6cb1b617ef6bc0a5c9464e597",
+  "deployment_action_status": "DENIED_NO_QUERY",
+  "main_campaign_admitted": false,
+  "qualification_outcome": "PASS",
+  "receipt_sha256": "a80d8ddf0e9abe785dc3d20ad791cbee502b8bb39d1853e9ff07075305286245",
+  "s3_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/telemetry-allocation-x86-final-v1",
+  "selected_file_count": 192,
+  "status": "ALL_PACKET_OBJECTS_AND_RECEIPT_FULL_GET_VERIFIED",
+  "tar_member_count": 193
+}
+```
+
+- [Artifact: evidence/qualification/telemetry-allocation-x86-archive-v1/archive-receipt-v2.json](capture-v10/evidence/qualification/telemetry-allocation-x86-archive-v1/archive-receipt-v2.json) · SHA-256 `a80d8ddf0e9abe785dc3d20ad791cbee502b8bb39d1853e9ff07075305286245`
+- [Artifact: evidence/qualification/telemetry-allocation-x86-archive-v1/archive-verification-v2.json](capture-v10/evidence/qualification/telemetry-allocation-x86-archive-v1/archive-verification-v2.json) · SHA-256 `d63df664ded6e42fe25e6fec01463d55c11ed4a74051ba1b5cacbe378a2f8223`
+
+[Machine receipt](capture-v10/evidence/actions/d5639e66086047e88c2f5d39c6d82f33/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 373dd489338e45cf9bc66d07f303a5f1</summary>
+
+**Why:** Preserve stale phase-local journal note and replace it with a pointer to the single canonical engineering journal; production source closure excludes this documentation file
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;import hashlib,json;from datetime import datetime,timezone;p=Path("ENGINEERING-JOURNAL.md");raw=p.read_bytes();h=hashlib.sha256(raw).hexdigest();folder=Path("evidence/documentation/history");folder.mkdir(parents=True,exist_ok=True);archive=folder/("stale-capture-v10-journal-"+h+".md");archive.write_bytes(raw) if not archive.exists() else None;assert archive.read_bytes()==raw;pointer="# Engineering journal\n\nThe single canonical journal is [../ENGINEERING-JOURNAL.md](../ENGINEERING-JOURNAL.md).\n\nRead that file for current status, exact commands, results, failures and the next action.\nThe former standalone note is preserved as historical evidence at ["+str(archive)+"]("+str(archive)+").\n";p.write_text(pointer);receipt={"created_utc":datetime.now(timezone.utc).isoformat(),"historical_note_path":str(archive),"historical_note_sha256":h,"pointer_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"canonical":"../ENGINEERING-JOURNAL.md","source_freeze_changed":False};out=Path("evidence/documentation/canonical-journal-redirect.json");out.write_text(json.dumps(receipt,indent=2)+"\n");print(json.dumps(receipt))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:11:26.587691+00:00 · **UTC completion:** 2026-10-20T23:11:26.616498+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/373dd489338e45cf9bc66d07f303a5f1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 168eea39ee11483f99795236dd2dbfb2</summary>
+
+**Why:** Extract one actual Parquet page with codec bytes, decompression duration and value-decoder calls from the existing complete local Q6 archive for the required meeting walkthrough; no new execution or AWS invocation
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/worked_parquet_page.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:12:53.562244+00:00 · **UTC completion:** 2026-10-20T23:12:54.550804+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/168eea39ee11483f99795236dd2dbfb2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9afb81198530487f80642ea5d815501c</summary>
+
+**Why:** Prepare evidence-only Q3 SF1 join fixture using existing exact R10 worker/helper packages and manifest-verified local inputs; no VM or AWS execution
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/full_bootstrap_fixture.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:13:44.483097+00:00 · **UTC completion:** 2026-10-20T23:13:44.934009+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9afb81198530487f80642ea5d815501c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 98196f7cd59c45d1879af1b8ba40cc2f</summary>
+
+**Why:** Run bounded Q3 copied-harness static and mock route preflight only; this does not start Docker, worker, or VM
+
+**Command:**
+
+~~~sh
+python3 -m py_compile evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/full_bootstrap_fixture.py evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/full_bootstrap_container.py evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/prepare_second_boot.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:13:48.437895+00:00 · **UTC completion:** 2026-10-20T23:13:48.481233+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/98196f7cd59c45d1879af1b8ba40cc2f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ef781dc06e614bc591528796f840fda0</summary>
+
+**Why:** Run fixture local mock-route contract checks only; worker and VM remain unstarted
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/full_bootstrap_container.py --self-test
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:13:51.141508+00:00 · **UTC completion:** 2026-10-20T23:13:52.766044+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ef781dc06e614bc591528796f840fda0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ab067b5da95140d1abca6982fbec5f4f</summary>
+
+**Why:** Refresh evidence-only Q3 fixture bindings after harness adaptation; no VM or AWS execution
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/full_bootstrap_fixture.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:14:02.335231+00:00 · **UTC completion:** 2026-10-20T23:14:02.779305+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ab067b5da95140d1abca6982fbec5f4f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 78f1fc732e924e0eb45d1e4d230b9d37</summary>
+
+**Why:** Join the actual traced Parquet page to its stored codec/column/type metadata without inferring a name from numeric IDs; preserve original analysis and raw archive identity
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/explain_parquet_page.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:14:05.264475+00:00 · **UTC completion:** 2026-10-20T23:14:05.320480+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/78f1fc732e924e0eb45d1e4d230b9d37/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · b312f57c0ae44bc0849b2524b30bf8d6</summary>
+
+**Why:** Stage a fresh no-NIC Q3 fixture guest leaf from the sealed pinned VM; preparation only, never starts QEMU
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/prepare_second_boot.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --fixture-root evidence/qualification/memory-probe/full-bootstrap-join-q3-v1 --fixture-manifest-sha256 25a9ece32328d8fc16290ed3d46a890fae5e41eda8ecd4090ef81973e953dbd0 --bundle-root evidence/build/full-bootstrap-x86-v6/materialized-001 --bundle-manifest-sha256 38bc7e8b9a124bf04fe0d767150660bd219ab2d80c0a48a59ff7de1c20a1408d --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir /tmp/edinburgh-qual/full-bootstrap-join-q3-v1/run-001 --output-share evidence/qualification/memory-probe/full-bootstrap-join-q3-v1-prepared/output-share
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:14:10.899770+00:00 · **UTC completion:** 2026-10-20T23:14:11.421351+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/prepare_second_boot.py', '--parent-disk', 'evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2', '--parent-seal', 'evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json', '--parent-sha256', '5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7', '--fixture-root', 'evidence/qualification/memory-probe/full-bootstrap-join-q3-v1', '--fixture-manifest-sha256', '25a9ece32328d8fc16290ed3d46a890fae5e41eda8ecd4090ef81973e953dbd0', '--bundle-root', 'evidence/build/full-bootstrap-x86-v6/materialized-001', '--bundle-manifest-sha256', '38bc7e8b9a124bf04fe0d767150660bd219ab2d80c0a48a59ff7de1c20a1408d', '--host-guard', 'evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py', '--work-dir', '/tmp/edinburgh-qual/full-bootstrap-join-q3-v1/run-001', '--output-share', 'evidence/qualification/memory-probe/full-bootstrap-join-q3-v1-prepared/output-share']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b312f57c0ae44bc0849b2524b30bf8d6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 209fa25693f6453ab1c6c2bea87e9d2a</summary>
+
+**Why:** Stage fresh no-NIC Q3 guest leaf from sealed pinned VM; preparation only and does not launch QEMU
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/prepare_second_boot.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --fixture-root evidence/qualification/memory-probe/full-bootstrap-join-q3-v1 --fixture-manifest-sha256 190af0de2988cbef3d9e18bbb61acd66ba57a86e4c9598383465768d6db61676 --bundle-root evidence/build/full-bootstrap-x86-v6/materialized-001 --bundle-manifest-sha256 38bc7e8b9a124bf04fe0d767150660bd219ab2d80c0a48a59ff7de1c20a1408d --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir /tmp/edinburgh-qual/full-bootstrap-join-q3-v1/run-002 --output-share evidence/qualification/memory-probe/full-bootstrap-join-q3-v1-prepared/output-share
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:14:29.720308+00:00 · **UTC completion:** 2026-10-20T23:14:30.197072+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/prepare_second_boot.py', '--parent-disk', 'evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2', '--parent-seal', 'evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json', '--parent-sha256', '5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7', '--fixture-root', 'evidence/qualification/memory-probe/full-bootstrap-join-q3-v1', '--fixture-manifest-sha256', '190af0de2988cbef3d9e18bbb61acd66ba57a86e4c9598383465768d6db61676', '--bundle-root', 'evidence/build/full-bootstrap-x86-v6/materialized-001', '--bundle-manifest-sha256', '38bc7e8b9a124bf04fe0d767150660bd219ab2d80c0a48a59ff7de1c20a1408d', '--host-guard', 'evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py', '--work-dir', '/tmp/edinburgh-qual/full-bootstrap-join-q3-v1/run-002', '--output-share', 'evidence/qualification/memory-probe/full-bootstrap-join-q3-v1-prepared/output-share']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/209fa25693f6453ab1c6c2bea87e9d2a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f56130ee2d44461cb0eaa784dfb8b8a7</summary>
+
+**Why:** Stage fresh no-NIC Q3 guest leaf from sealed pinned VM; preparation only and does not launch QEMU
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/prepare_second_boot.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --fixture-root evidence/qualification/memory-probe/full-bootstrap-join-q3-v1 --fixture-manifest-sha256 f7573e621fc7420428c01d2dcf18613b5ecaa1cd5b099a8de95a3bfa63841a28 --bundle-root evidence/build/full-bootstrap-x86-v6/materialized-001 --bundle-manifest-sha256 38bc7e8b9a124bf04fe0d767150660bd219ab2d80c0a48a59ff7de1c20a1408d --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir /tmp/edinburgh-qual/full-bootstrap-join-q3-v1/run-003 --output-share evidence/qualification/memory-probe/full-bootstrap-join-q3-v1-prepared/output-share
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:14:40.073133+00:00 · **UTC completion:** 2026-10-20T23:14:40.827044+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f56130ee2d44461cb0eaa784dfb8b8a7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fdeb8acd2b4048fb83d32aa949e81fd7</summary>
+
+**Why:** Include new meeting walkthrough and journal reconciliation bytes under the existing qualification archive closure without changing frozen production archive code
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;import hashlib,json;p=Path("evidence/qualification/meeting-walkthrough-v1");p.mkdir(parents=True,exist_ok=True);paths=[Path("evidence/qualification/worked_parquet_page.py"),Path("evidence/qualification/explain_parquet_page.py"),Path("evidence/documentation/worked-parquet-page-v1.json"),Path("evidence/documentation/worked-parquet-page-v2.json"),Path("evidence/documentation/canonical-journal-redirect.json"),*Path("evidence/documentation/history").glob("stale-capture-v10-journal-*.md")];rows=[]
+for src in paths:
+ data=src.read_bytes();target=p/src.name
+ if target.exists():assert target.read_bytes()==data
+ else:target.write_bytes(data)
+ rows.append({"source_path":str(src),"snapshot_path":str(target),"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
+out=p/"snapshot-index.json";out.write_text(json.dumps({"scope":"Exact documentation bytes included under existing qualification closure; no production source change","files":rows},indent=2)+"\n");print(json.dumps({"files":len(rows),"index":str(out)}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:15:20.275595+00:00 · **UTC completion:** 2026-10-20T23:15:20.300845+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fdeb8acd2b4048fb83d32aa949e81fd7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · afd21b81726f437ca6cce8d2ba9b8191</summary>
+
+**Why:** Stage final fresh no-NIC Q3 guest leaf with 2 GiB functional join container limit; does not launch QEMU
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/prepare_second_boot.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --fixture-root evidence/qualification/memory-probe/full-bootstrap-join-q3-v1 --fixture-manifest-sha256 97fb4e2d0c2a8ef895868f4f5b1c0539132c0103e829b18767ef619adbabe55f --bundle-root evidence/build/full-bootstrap-x86-v6/materialized-001 --bundle-manifest-sha256 38bc7e8b9a124bf04fe0d767150660bd219ab2d80c0a48a59ff7de1c20a1408d --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir /tmp/edinburgh-qual/full-bootstrap-join-q3-v1/run-004 --output-share evidence/qualification/memory-probe/full-bootstrap-join-q3-v1-prepared/output-share
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:15:22.812421+00:00 · **UTC completion:** 2026-10-20T23:15:23.626033+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/afd21b81726f437ca6cce8d2ba9b8191/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1c4b186b0c494677a3800c3eca5cbfb1</summary>
+
+**Why:** Final bounded Q3 fixture preflight: Python syntax and local allowlisted mock S3/runtime routes only
+
+**Command:**
+
+~~~sh
+python3 -m py_compile evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/full_bootstrap_fixture.py evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/full_bootstrap_container.py evidence/qualification/memory-probe/full-bootstrap-join-q3-v1/prepare_second_boot.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T23:15:39.010794+00:00 · **UTC completion:** 2026-10-20T23:15:39.055343+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1c4b186b0c494677a3800c3eca5cbfb1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -148598,3 +149073,38 @@ Corrected archival action `d5639e66086047e88c2f5d39c6d82f33` SUCCEEDED. It recon
 Receipt: `capture-v10/evidence/qualification/telemetry-allocation-x86-archive-v1/archive-receipt-v2.json`, SHA-256 `a80d8ddf0e9abe785dc3d20ad791cbee502b8bb39d1853e9ff07075305286245`. It preserves the local readiness PASS and separately records the denied Lambda publication with `main_campaign_admitted=false`. No raw evidence was evicted. The original failed archive action remains failed.
 
 All independent tasks for this local qualification segment are complete. Actual deployed qualification, the three new capture blocks, auxiliary calibration, fitting and evaluation, final analysis replay/report and cloud cleanup remain dependent on successful deployment. They cannot be claimed complete or replaced by local functional fixtures.
+
+
+### Meeting walkthrough: one actual Parquet page, from bytes to values
+
+**Evidence and scope.** Actions `168eea39ee11483f99795236dd2dbfb2` and `78f1fc732e924e0eb45d1e4d230b9d37` extracted this from the already complete local SF1 Q6 trace; no new query or Lambda invocation was needed. The trace reader rechecked every chunk and the complete page/batch identity audit. See `capture-v10/evidence/documentation/worked-parquet-page-v2.json` for exact source/archive/index identities and all three decoder records. These are local QEMU functional observations, not AWS latency measurements or new modeling rows.
+
+```text
+lineitem.parquet, exact file SHA fb17456a…
+  row-group identity 27 → column l_quantity (physical INT64)
+    page identity 3769, native page type DATA_PAGE
+      header offset 119,048,300; payload offset 119,048,323
+      Snappy input: 15,118 bytes
+             │ direct codec span: 123,000 ns = 0.123 ms
+             ▼
+      uncompressed encoded payload: 15,113 bytes
+             │ value-decoder calls: 8,192 + 8,192 + 3,712 values
+             │ summed call duration: 4,974,000 ns = 4.974 ms
+             ▼
+      20,096 values produced by those recorded calls
+             │ later Arrow construction/filtering/SQL work
+             ▼
+      query results (a different boundary)
+```
+
+**How to explain it.** Parquet stores encoded column values in pages. Snappy removes the compression layer and returns encoded bytes; the value decoder interprets those bytes as values. Neither step is the entire SQL query. The reference to INT64 describes Parquet physical storage; the declared Arrow schema represents quantity as decimal(15,2). We do not infer logical row positions or an Arrow batch size from this page's codec byte count.
+
+**Why is the compressed size slightly larger?** This individual page's stored compressed payload is five bytes larger than its uncompressed payload. Codec framing/representation can make a particular page larger. We retain the actual numbers rather than promise every page becomes smaller. Overall file compression and this one page are separate comparisons.
+
+**Do not add these numbers to handler wall time.** Page/decoder/operator intervals are nested or may overlap across partitions. They explain internal work; broad disjoint stages remain the basis of additive handler accounting. The 20,096 total is the sum of the three recorded successful produced-value counters associated with this page identity, not a claim about the number of final SQL rows.
+
+### Documentation and reading reconciliation
+
+Action `373dd489338e45cf9bc66d07f303a5f1` preserved the stale standalone capture-v10 journal note under evidence/documentation/history and replaced it with a pointer to this single canonical journal. The source freeze contains no ENGINEERING-JOURNAL.md entry, so this documentation correction does not alter the production package. It prevents an old note saying allocation review is pending from being mistaken for current status.
+
+The active plan was fully reread to EOF in two untruncated source reads (lines 1–600 and 601–1179), SHA-256 `74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7`. Local qualification and archive completion do not establish the missing deployed gates, three measurement blocks, real fitted prediction example or final campaign replay. A local join walkthrough is being prepared independently while AWS layer publication remains denied.
