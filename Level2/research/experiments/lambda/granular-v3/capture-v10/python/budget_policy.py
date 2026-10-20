@@ -1,11 +1,13 @@
-"""Optional, procedural owner-approved shared readiness allocation amendment.
+"""Validate optional shared-budget amendments and engineering reallocation decisions.
 
-No amendment is active unless config references an exact approved artifact. The
-original local cell controls and global ceiling remain authoritative. This
-validates recorded consent and provenance; it cannot authenticate its human author.
+No amendment is active unless config references an exact hash-bound artifact.
+Direct owner approvals and delegated engineering decisions remain distinct. The
+original local cell controls and global ceiling remain authoritative. Recorded
+provenance is procedural and cannot cryptographically authenticate its human author.
 """
 from pathlib import Path
 import json
+import os
 from actions import digest
 
 TYPE = 'SHARED_READINESS_ALLOCATION_ONLY'
@@ -40,6 +42,18 @@ def shared_allocations(root, config, allocations, campaigns):
             new_shared_readiness_ceiling=181, allocation_sum=sum(baseline.values()),
             new_owner_consent=True, approval=continuation['readiness_approval'],
             approval_semantics='Procedurally recorded direct owner consent; not cryptographic author authentication.')
+        decision_ref=config.get('shared_allocation_engineering_decision')
+        if decision_ref is not None:
+            baseline,decision=_apply_r10_within_global_allocation_decision(
+                root,config,baseline,campaigns,decision_ref)
+            policy.update(status='ENGINEERING_DECISION_WITHIN_GLOBAL_REALLOCATION',
+                engineering_decision=decision,
+                # Preserve the separately recorded direct consent for the +60
+                # readiness amendment. The reallocation itself has no explicit
+                # numeric owner consent.
+                reallocation_explicit_numeric_owner_consent=False,
+                engineering_decision_authority='Delegated routine discretion from direct user instruction; no explicit numeric owner approval is asserted.',
+                allocation_sum=sum(baseline.values()))
         return baseline,policy
     if config.get('campaign_id') == CONTINUATION_CAMPAIGN:
         continuation=validate_phase_continuation(root,config,campaigns)
@@ -145,6 +159,182 @@ CONTINUATION_FIXED = {
     'shared_readiness_ceiling':121, 'global_attempt_ceiling':15584,
     'maximum_remaining_readiness_dispatches':61,
     'local_readiness_cells':40, 'local_readiness_cap':2, 'dispatch_refunds':False}
+
+R10_REALLOCATION_TYPE='ENGINEERING_DECISION_WITHIN_GLOBAL_ALLOCATION_REALLOCATION'
+R10_REALLOCATION_SCOPE='lambda-granular-v3-capture-r10-within-global-allocation'
+R10_REALLOCATION_CONFIG_KEY='shared_allocation_engineering_decision'
+R10_REALLOCATION_HISTORICAL={
+    'readiness':101,'stress':19,'calibration':250,'overhead':348,
+    'auxiliary':0,'discovery':0,'confirmation':0,'reserve':0,'faults':0,
+}
+R10_REALLOCATION_CURRENT={k:0 for k in R10_REALLOCATION_HISTORICAL}
+R10_REALLOCATION_NEW={
+    'readiness':181,'stress':51,'calibration':634,'overhead':2291,
+    'auxiliary':992,'discovery':3840,'confirmation':3840,'reserve':3840,'faults':16,
+}
+R10_REALLOCATION_TRANSFER={'calibration':250,'stress':19,'overhead':-269}
+R10_REALLOCATION_CELLS_CAPS={
+    'readiness':{'cells':40,'cap':2},'stress':{'cells':16,'cap':2},
+    'calibration':{'cells':48,'cap':8},'overhead':{'cells':320,'cap':8},
+    'auxiliary':{'cells':124,'cap':8},'discovery':{'cells':160,'cap':24},
+    'confirmation':{'cells':160,'cap':24},'reserve':{'cells':160,'cap':24},
+    'faults':{'cells':16,'cap':1},
+}
+R10_REALLOCATION_AUTHORIZATION_BASIS='DELEGATED_DISCRETION_FROM_DIRECT_USER_INSTRUCTION'
+R10_REALLOCATION_AUTHORIZATION_CONTEXT=(
+    'The user delegated routine decisions and asked work to continue during sleep. '
+    'This is an engineering allocation decision, not explicit numeric owner consent.'
+)
+
+
+def _strict_same(actual, expected):
+    if isinstance(expected,dict):
+        return (isinstance(actual,dict) and set(actual)==set(expected)
+                and all(_strict_same(actual[k],v) for k,v in expected.items()))
+    if isinstance(expected,list):
+        return (isinstance(actual,list) and len(actual)==len(expected)
+                and all(_strict_same(a,e) for a,e in zip(actual,expected)))
+    return type(actual) is type(expected) and actual==expected
+
+
+def _campaign_inventory(root,campaigns):
+    root=Path(root).resolve()
+    rows=[];seen=set()
+    for item in campaigns:
+        path=Path(item['root']).resolve()
+        if path in seen:
+            raise ValueError('R10_REALLOCATION_DUPLICATE_CAMPAIGN_ROOT')
+        seen.add(path)
+        rows.append({'root_relative':Path(os.path.relpath(path,root)).as_posix(),
+                     'campaign_id':item.get('campaign_id')})
+    return sorted(rows,key=lambda x:(x['root_relative'],x['campaign_id'] or ''))
+
+
+def _safe_engineering_decision_path(root,reference):
+    if not isinstance(reference,dict) or set(reference)!={'decision_path','decision_sha256'}:
+        raise ValueError('R10_REALLOCATION_REFERENCE_FIELDS_INVALID')
+    if (not isinstance(reference['decision_path'],str)
+            or not isinstance(reference['decision_sha256'],str)):
+        raise ValueError('R10_REALLOCATION_REFERENCE_FIELDS_INVALID')
+    relative=Path(reference['decision_path'])
+    if (relative.is_absolute() or relative.suffix!='.json' or '..' in relative.parts
+            or not relative.is_relative_to('evidence/decisions')):
+        raise ValueError('R10_REALLOCATION_DECISION_PATH_INVALID')
+    root=Path(root).resolve()
+    allowed=root/'evidence/decisions'
+    path=root/relative
+    if (not path.is_file() or path.is_symlink()
+            or not path.resolve().is_relative_to(allowed)
+            or any(part.is_symlink() for part in path.parents if part!=root and part.is_relative_to(root))):
+        raise ValueError('R10_REALLOCATION_DECISION_MISSING_OR_SYMLINK')
+    actual=digest(path)
+    if actual!=reference['decision_sha256']:
+        raise ValueError('R10_REALLOCATION_DECISION_HASH_MISMATCH')
+    return path,actual
+
+
+def _apply_r10_within_global_allocation_decision(root,config,allocations,campaigns,reference):
+    """Apply only the reviewed R10 transfer when its optional hash reference is present.
+
+    This records delegated engineering discretion separately from the existing
+    direct +60 readiness consent. It cannot change the global ceiling, any
+    block's cell/cap controls, historical charges, or refund semantics.
+    """
+    root=Path(root).resolve()
+    path,sha=_safe_engineering_decision_path(root,reference)
+    if (config.get('campaign_id')!=CONTINUATION_R10_CAMPAIGN
+            or type(config.get('attempt_ceiling')) is not int or config['attempt_ceiling']!=15584):
+        raise ValueError('R10_REALLOCATION_CURRENT_CAMPAIGN_OR_GLOBAL_CEILING_INVALID')
+    current_blocks=config.get('blocks',{})
+    observed_caps={}
+    for name,expected_caps in R10_REALLOCATION_CELLS_CAPS.items():
+        item=current_blocks.get(name)
+        if (not isinstance(item,dict) or type(item.get('cells')) is not int
+                or type(item.get('cap')) is not int
+                or item['cells']!=expected_caps['cells'] or item['cap']!=expected_caps['cap']):
+            raise ValueError('R10_REALLOCATION_LOCAL_CELL_CAPS_CHANGED')
+        observed_caps[name]={'cells':item['cells'],'cap':item['cap']}
+    if set(current_blocks)!=set(R10_REALLOCATION_CELLS_CAPS):
+        raise ValueError('R10_REALLOCATION_LOCAL_BLOCK_SET_CHANGED')
+
+    current=[item for item in campaigns if Path(item['root']).resolve()==root]
+    if len(current)!=1 or current[0].get('campaign_id')!=CONTINUATION_R10_CAMPAIGN:
+        raise ValueError('R10_REALLOCATION_CURRENT_CAMPAIGN_IDENTITY_CHANGED')
+    current_dispatches=current[0].get('dispatches_by_block',{})
+    historical={key:0 for key in R10_REALLOCATION_HISTORICAL}
+    for item in campaigns:
+        if Path(item['root']).resolve()==root:
+            continue
+        counts=item.get('dispatches_by_block',{})
+        if set(counts)!=set(historical):
+            raise ValueError('R10_REALLOCATION_HISTORICAL_COUNTER_FIELDS_INVALID')
+        for key in historical:
+            value=counts[key]
+            if type(value) is not int or value<0:
+                raise ValueError('R10_REALLOCATION_HISTORICAL_COUNTER_INVALID')
+            historical[key]+=value
+    if set(current_dispatches)!=set(R10_REALLOCATION_CURRENT):
+        raise ValueError('R10_REALLOCATION_CURRENT_COUNTER_FIELDS_INVALID')
+    for key,adoption_count in R10_REALLOCATION_CURRENT.items():
+        actual=current_dispatches[key]
+        if type(actual) is not int or actual<adoption_count:
+            raise ValueError('R10_REALLOCATION_CURRENT_COUNTER_REFUND_OR_INVALID')
+    if not _strict_same(historical,R10_REALLOCATION_HISTORICAL):
+        raise ValueError('R10_REALLOCATION_HISTORICAL_COUNTERS_CHANGED')
+
+    expected_old=dict(allocations)
+    expected_old['readiness']=181
+    expected_base={
+        'readiness':181,'stress':32,'calibration':384,'overhead':2560,
+        'auxiliary':992,'discovery':3840,'confirmation':3840,'reserve':3840,'faults':16,
+    }
+    expected_new=dict(R10_REALLOCATION_NEW)
+    if not _strict_same(expected_old,expected_base):
+        raise ValueError('R10_REALLOCATION_OLD_ALLOCATION_BASELINE_CHANGED')
+    transfers={k:expected_new[k]-expected_old[k] for k in expected_old if expected_new[k]!=expected_old[k]}
+    if transfers!=R10_REALLOCATION_TRANSFER or sum(transfers.values())!=0:
+        raise ValueError('R10_REALLOCATION_TRANSFER_NOT_ZERO_SUM')
+
+    expected={
+        'schema_version':1,
+        'record_type':R10_REALLOCATION_TYPE,
+        'scope':R10_REALLOCATION_SCOPE,
+        'campaign_id':CONTINUATION_R10_CAMPAIGN,
+        'authorization_basis':R10_REALLOCATION_AUTHORIZATION_BASIS,
+        'authorization_context':R10_REALLOCATION_AUTHORIZATION_CONTEXT,
+        'current_campaign_identity':{'root_relative':'.','campaign_id':CONTINUATION_R10_CAMPAIGN},
+        'historical_campaign_inventory':[item for item in _campaign_inventory(root,campaigns)
+                                         if item['root_relative']!='.'],
+        'historical_dispatches_by_block':R10_REALLOCATION_HISTORICAL,
+        'current_campaign_dispatches_at_adoption':R10_REALLOCATION_CURRENT,
+        'old_allocations':expected_old,
+        'new_allocations':expected_new,
+        'transfers':R10_REALLOCATION_TRANSFER,
+        'allocation_sum_before':sum(expected_old.values()),
+        'allocation_sum_after':sum(expected_new.values()),
+        'global_attempt_ceiling':15584,
+        'global_ceiling_unchanged':True,
+        'local_cell_caps_unchanged':observed_caps,
+        'dispatch_refunds':False,
+        'minimum_fresh_attempt_capacity':{'calibration':384,'stress':32},
+        'overhead_expected_attempts':1600,
+        'overhead_fresh_capacity_after_reallocation':expected_new['overhead']-R10_REALLOCATION_HISTORICAL['overhead'],
+    }
+    decision=json.loads(path.read_text())
+    if not _strict_same(decision,expected):
+        raise ValueError('R10_REALLOCATION_DECISION_FIELDS_OR_IDENTITIES_INVALID')
+    if expected['allocation_sum_before']!=expected['allocation_sum_after']:
+        raise ValueError('R10_REALLOCATION_ALLOCATION_SUM_CHANGED')
+    if expected['overhead_fresh_capacity_after_reallocation']<expected['overhead_expected_attempts']:
+        raise ValueError('R10_REALLOCATION_OVERHEAD_FORECAST_NOT_COVERED')
+    return expected_new,{
+        'path':str(path.relative_to(root)),'sha256':sha,'record_type':R10_REALLOCATION_TYPE,
+        'old_allocations':expected_old,'new_allocations':expected_new,'transfers':transfers,
+        'allocation_sum_before':sum(expected_old.values()),'allocation_sum_after':sum(expected_new.values()),
+        'global_attempt_ceiling':15584,'historical_dispatches_by_block':historical,
+        'current_campaign_dispatches_at_adoption':R10_REALLOCATION_CURRENT,
+        'current_campaign_dispatches_by_block':current_dispatches,
+    }
 
 
 def _consent_file(root, reference, path_key='path', sha_key='sha256'):
