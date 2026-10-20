@@ -1,7 +1,7 @@
 //! Frozen auxiliary workloads. Their timings never enter the main confirmation cohort.
 //! Streaming hashes preserve multiplicity probabilistically; they are not a numeric
 //! tolerance check and never authorize floating-point correctness claims.
-use crate::{elapsed, sha256, snapshot_plan, traced, InputFile};
+use crate::{elapsed, sha256, snapshot_plan, telemetry_allocations::with_scope, traced, InputFile};
 use anyhow::{bail, Context, Result};
 use datafusion::{
     arrow::{
@@ -337,6 +337,118 @@ fn rows(batch: &RecordBatch) -> Result<Vec<BTreeMap<String, Value>>> {
         }
     }
     Ok(rows)
+}
+
+const ROUNDTRIP_ROW_WINDOW: usize = 128;
+
+struct ExpectedBatchCursor<'a> {
+    batches: std::slice::Iter<'a, RecordBatch>,
+    current: Option<&'a RecordBatch>,
+    offset: usize,
+}
+
+impl<'a> ExpectedBatchCursor<'a> {
+    fn new(batches: &'a [RecordBatch]) -> Self {
+        Self { batches: batches.iter(), current: None, offset: 0 }
+    }
+
+    fn next_window(&mut self) -> Result<Option<Vec<BTreeMap<String, Value>>>> {
+        loop {
+            if let Some(batch) = self.current {
+                if self.offset < batch.num_rows() {
+                    let count = (batch.num_rows() - self.offset).min(ROUNDTRIP_ROW_WINDOW);
+                    let output = with_scope(|| rows(&batch.slice(self.offset, count)))?;
+                    self.offset += count;
+                    return Ok(Some(output));
+                }
+            }
+            self.current = self.batches.next();
+            self.offset = 0;
+            if self.current.is_none() {
+                return Ok(None);
+            }
+        }
+    }
+}
+
+struct ActualBatchCursor<I> {
+    batches: I,
+    current: Option<RecordBatch>,
+    offset: usize,
+}
+
+impl<I> ActualBatchCursor<I>
+where
+    I: Iterator<Item = std::result::Result<RecordBatch, datafusion::arrow::error::ArrowError>>,
+{
+    fn new(batches: I) -> Self {
+        Self { batches, current: None, offset: 0 }
+    }
+
+    fn next_window(&mut self) -> Result<Option<Vec<BTreeMap<String, Value>>>> {
+        loop {
+            if let Some(batch) = self.current.as_ref() {
+                if self.offset < batch.num_rows() {
+                    let count = (batch.num_rows() - self.offset).min(ROUNDTRIP_ROW_WINDOW);
+                    let output = with_scope(|| rows(&batch.slice(self.offset, count)))?;
+                    self.offset += count;
+                    return Ok(Some(output));
+                }
+            }
+            self.current = with_scope(|| self.batches.next()).transpose()?;
+            self.offset = 0;
+            if self.current.is_none() {
+                return Ok(None);
+            }
+        }
+    }
+}
+
+fn validate_roundtrip<I>(
+    expected: &[RecordBatch],
+    actual: I,
+) -> Result<()>
+where
+    I: Iterator<Item = std::result::Result<RecordBatch, datafusion::arrow::error::ArrowError>>,
+{
+    let mut expected = ExpectedBatchCursor::new(expected);
+    let mut actual = ActualBatchCursor::new(actual);
+    let mut expected_window = Vec::new();
+    let mut actual_window = Vec::new();
+    let mut expected_offset = 0;
+    let mut actual_offset = 0;
+    let ordered_reference = json!({"order_policy":{"kind":"ordered"},"rows":[]});
+
+    loop {
+        if expected_offset == expected_window.len() {
+            expected_window = expected.next_window()?.unwrap_or_default();
+            expected_offset = 0;
+        }
+        if actual_offset == actual_window.len() {
+            actual_window = actual.next_window()?.unwrap_or_default();
+            actual_offset = 0;
+        }
+        if expected_window.is_empty() || actual_window.is_empty() {
+            if expected_window.is_empty() && actual_window.is_empty() {
+                return Ok(());
+            }
+            bail!("reference row count mismatch");
+        }
+        let count = (expected_window.len() - expected_offset)
+            .min(actual_window.len() - actual_offset);
+        let reference = with_scope(|| json!({
+            "order_policy": ordered_reference["order_policy"],
+            "rows": expected_window[expected_offset..expected_offset + count].to_vec(),
+        }));
+        with_scope(|| {
+            crate::validate_rows(
+                &actual_window[actual_offset..actual_offset + count],
+                &reference,
+            )
+        })?;
+        expected_offset += count;
+        actual_offset += count;
+    }
 }
 
 fn add256(total: &mut [u8; 32], value: &[u8]) {
@@ -782,9 +894,9 @@ async fn run_output(
             } else {
                 classified
             };
-            Ok(
-                json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":query_success,"correctness_success":false,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":{"category":category,"stage":phase,"message":format!("{e:#}")},"native_metrics_snapshot_status":if query_success{"after_fixture_stream_completion"}else{"partial_after_stream_drop"}}),
-            )
+            Ok(with_scope(|| {
+                json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":query_success,"correctness_success":false,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":{"category":category,"stage":phase,"message":format!("{e:#}")},"native_metrics_snapshot_status":if query_success{"after_fixture_stream_completion"}else{"partial_after_stream_drop"}})
+            }))
         }
     }
 }
@@ -899,12 +1011,11 @@ async fn run_output_inner(
     stages.insert("output_hash_ns".into(), elapsed(start));
     *phase = "roundtrip_validation";
     let start = Instant::now();
-    let readback: Vec<RecordBatch> =
-        granular_trace::measure("output.roundtrip.decode", || -> Result<_> {
-            if format == "ipc" {
-                Ok(FileReader::try_new(Cursor::new(&encoded), None)?
-                    .collect::<std::result::Result<_, _>>()?)
-            } else {
+    granular_trace::measure("output.roundtrip.decode", || -> Result<()> {
+        if format == "ipc" {
+            let reader = with_scope(|| FileReader::try_new(Cursor::new(&encoded), None))?;
+            validate_roundtrip(&batches, reader)
+        } else {
                 let context = granular_trace::current().map(|context| {
                     let location = path.to_string_lossy();
                     let id = granular_trace::boundary_id(&location);
@@ -925,7 +1036,9 @@ async fn run_output_inner(
                     context.with_exact_ids(ids)
                 });
                 let _entered = context.as_ref().map(|c| c.enter());
-                let builder = ParquetRecordBatchReaderBuilder::try_new(File::open(&path)?)?;
+                let builder = with_scope(|| {
+                    ParquetRecordBatchReaderBuilder::try_new(File::open(&path)?)
+                })?;
                 // The approved output fixtures are smaller than the writer's
                 // row-group limit. Verify this before giving a batch one group ID.
                 if builder.metadata().num_row_groups() != 1 {
@@ -938,37 +1051,64 @@ async fn run_output_inner(
                     })
                 });
                 let _group_entered = group_context.as_ref().map(|c| c.enter());
-                Ok(builder.build()?.collect::<std::result::Result<_, _>>()?)
-            }
-        })?;
-    let expected_rows: Vec<_> = batches
-        .iter()
-        .map(rows)
-        .collect::<Result<Vec<_>>>()?
-        .into_iter()
-        .flatten()
-        .collect();
-    let actual_rows: Vec<_> = readback
-        .iter()
-        .map(rows)
-        .collect::<Result<Vec<_>>>()?
-        .into_iter()
-        .flatten()
-        .collect();
-    crate::validate_rows(
-        &actual_rows,
-        &json!({"order_policy":{"kind":"ordered"},"rows":expected_rows}),
-    )?;
+                let reader = with_scope(|| {
+                    builder.with_batch_size(ROUNDTRIP_ROW_WINDOW).build()
+                })?;
+                validate_roundtrip(&batches, reader)
+        }
+    })?;
     stages.insert("roundtrip_decode_validate_ns".into(), elapsed(start));
     let fixture_validation = reference_status(&fixture_digest, reference, true);
-    Ok(
-        json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":true,"correctness_success":fixture_validation["success"],"correctness":{"status":"ENCODING_ROUNDTRIP_VALIDATED","fixture_sql_validation":fixture_validation,"assurance":"decoded output values compared with prepared fixture; independent fixture SQL assurance is reported separately"},"feature_snapshots":{"postplan":snapshot},"fixture_digest":fixture_digest,"stages_ns":stages,"nodes":snapshot_plan(&plan),"artifact":{"path":path,"bytes":encoded.len(),"sha256":hash,"format":format,"upload_status":"NOT_PERFORMED_BY_AUXILIARY_MODULE","size_ratio":{"encoded_bytes":encoded.len(),"fixture_arrow_array_bytes":fixture_digest["batch_array_bytes_sum"],"encoded_to_arrow_array_ratio":fixture_digest["batch_array_bytes_sum"].as_u64().filter(|n|*n>0).map(|n|encoded.len() as f64/n as f64),"semantics":"Output representation ratio against Arrow array memory; codec compression ratio must use direct codec input/output byte counters, not this denominator."}},"timing_semantics":{"encode_in_memory_ns":"encoding includes nested codec compression, not disk write","fixture_prepare_collect_ns":"separate workload fixture query, excluded from encoding time","roundtrip_decode_validate_ns":"post-encode validation overhead"}}),
-    )
+    Ok(with_scope(|| {
+        json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":true,"correctness_success":fixture_validation["success"],"correctness":{"status":"ENCODING_ROUNDTRIP_VALIDATED","fixture_sql_validation":fixture_validation,"assurance":"decoded output values compared with prepared fixture; independent fixture SQL assurance is reported separately"},"feature_snapshots":{"postplan":snapshot},"fixture_digest":fixture_digest,"stages_ns":stages,"nodes":snapshot_plan(&plan),"artifact":{"path":path,"bytes":encoded.len(),"sha256":hash,"format":format,"upload_status":"NOT_PERFORMED_BY_AUXILIARY_MODULE","size_ratio":{"encoded_bytes":encoded.len(),"fixture_arrow_array_bytes":fixture_digest["batch_array_bytes_sum"],"encoded_to_arrow_array_ratio":fixture_digest["batch_array_bytes_sum"].as_u64().filter(|n|*n>0).map(|n|encoded.len() as f64/n as f64),"semantics":"Output representation ratio against Arrow array memory; codec compression ratio must use direct codec input/output byte counters, not this denominator."}},"timing_semantics":{"encode_in_memory_ns":"encoding includes nested codec compression, not disk write","fixture_prepare_collect_ns":"separate workload fixture query, excluded from encoding time","roundtrip_decode_validate_ns":"post-encode validation overhead"}})
+    }))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn int_batch(values: Vec<i64>) -> RecordBatch {
+        use datafusion::arrow::{array::Int64Array, datatypes::{Field, Schema}};
+        let schema = Arc::new(Schema::new(vec![Field::new("value", DataType::Int64, false)]));
+        RecordBatch::try_new(schema, vec![Arc::new(Int64Array::from(values))]).unwrap()
+    }
+
+    #[test]
+    fn roundtrip_streaming_validation_handles_batch_boundaries_and_order() {
+        let expected = vec![int_batch((0..129).collect()), int_batch(vec![129, 130])];
+        let actual = vec![int_batch((0..64).collect()), int_batch((64..131).collect())];
+        assert!(validate_roundtrip(&expected, actual.into_iter().map(Ok)).is_ok());
+
+        let reordered = vec![int_batch((0..128).collect()), int_batch(vec![130, 129])];
+        assert!(validate_roundtrip(&expected, reordered.into_iter().map(Ok)).is_err());
+    }
+
+    #[test]
+    fn roundtrip_streaming_validation_rejects_missing_and_extra_rows() {
+        let expected = vec![int_batch(vec![1, 2, 3])];
+        assert!(validate_roundtrip(&expected, vec![int_batch(vec![1, 2])].into_iter().map(Ok)).is_err());
+        assert!(validate_roundtrip(&expected, vec![int_batch(vec![1, 2, 3, 4])].into_iter().map(Ok)).is_err());
+    }
+
+    #[test]
+    fn roundtrip_streaming_validation_keeps_null_string_and_float_tolerance() {
+        use datafusion::arrow::{array::{Float64Array, StringArray}, datatypes::{Field, Schema}};
+        let schema = Arc::new(Schema::new(vec![
+            Field::new("label", DataType::Utf8, true),
+            Field::new("score", DataType::Float64, false),
+        ]));
+        let expected = RecordBatch::try_new(schema.clone(), vec![
+            Arc::new(StringArray::from(vec![Some("café"), None])),
+            Arc::new(Float64Array::from(vec![10.0, 20.0])),
+        ]).unwrap();
+        let actual = RecordBatch::try_new(schema, vec![
+            Arc::new(StringArray::from(vec![Some("café"), None])),
+            Arc::new(Float64Array::from(vec![10.000001, 20.0])),
+        ]).unwrap();
+        assert!(validate_roundtrip(&[expected], std::iter::once(Ok(actual))).is_ok());
+    }
+
     #[test]
     fn auxiliary_precollection_values_come_from_inputs_and_resources() {
         let input = InputFile {

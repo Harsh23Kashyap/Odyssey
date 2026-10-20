@@ -1,6 +1,9 @@
 //! Publication preserves the completed query observation on every ordinary failure.
 //! SQL/fixture correctness and remote-output success are independent observations.
-use crate::{elapsed, sha256};
+use crate::{
+    elapsed, sha256,
+    telemetry_allocations::{with_scope, AllocationScope},
+};
 use anyhow::{ensure, Context, Result};
 use serde_json::{json, Value};
 use std::{
@@ -40,10 +43,12 @@ pub fn request_contract(
 }
 
 fn timing(result: &mut Value, name: &str, start: Instant) {
+    let _scope = AllocationScope::enter();
     result["stages_ns"][name] = json!(elapsed(start));
     result["output_publication"]["stage_availability"][name] = json!("MEASURED");
 }
 fn failure(mut result: Value, category: &str, stage: &str, error: impl std::fmt::Display) -> Value {
+    let _scope = AllocationScope::enter();
     result["output_success"] = json!(false);
     result["output_publication"]["status"] = json!("FAILED");
     let detail = json!({"category":category,"stage":stage,"message":error.to_string()});
@@ -56,6 +61,8 @@ fn failure(mut result: Value, category: &str, stage: &str, error: impl std::fmt:
 }
 
 async fn checked_path(result: &Value, root: &Path) -> Result<PathBuf> {
+    // Local metadata validation is synchronous so its allocations stay scoped.
+    let _scope = AllocationScope::enter();
     let name = match result["cell"]["format"].as_str() {
         Some("ipc") => "fixture.arrow",
         Some("parquet") => "fixture.parquet",
@@ -72,15 +79,13 @@ async fn checked_path(result: &Value, root: &Path) -> Result<PathBuf> {
         path.is_absolute() && path == expected,
         "output path differs from declared workspace artifact"
     );
-    let metadata = tokio::fs::symlink_metadata(&path)
-        .await
-        .context("output path metadata")?;
+    let metadata = std::fs::symlink_metadata(&path).context("output path metadata")?;
     ensure!(
         metadata.is_file() && !metadata.file_type().is_symlink(),
         "output path is not a regular non-symlink file"
     );
-    let canonical_root = tokio::fs::canonicalize(root).await?;
-    let canonical = tokio::fs::canonicalize(&path).await?;
+    let canonical_root = std::fs::canonicalize(root)?;
+    let canonical = std::fs::canonicalize(&path)?;
     ensure!(
         canonical.parent() == Some(canonical_root.as_path()),
         "output path escaped canonical workspace"
@@ -93,6 +98,7 @@ async fn checked_path(result: &Value, root: &Path) -> Result<PathBuf> {
 }
 
 fn check_source(result: &Value, bytes: &[u8]) -> Result<()> {
+    let _scope = AllocationScope::enter();
     let expected = result["artifact"]["sha256"]
         .as_str()
         .context("validated artifact SHA absent")?;
@@ -112,6 +118,7 @@ fn check_source(result: &Value, bytes: &[u8]) -> Result<()> {
     Ok(())
 }
 fn check_receipt(result: &Value, receipt: &Value, bucket: &str, key: &str) -> Result<()> {
+    let _scope = AllocationScope::enter();
     ensure!(
         receipt["outcome"] == "VERIFIED" && receipt["verification"] == "FULL_DOWNLOAD_SHA256_MATCH",
         "output receipt lacks complete remote verification"
@@ -166,9 +173,10 @@ where
     F: FnOnce(String, Vec<u8>) -> Fut,
     Fut: Future<Output = Result<Value>>,
 {
-    result["output_capture_contract"] = json!(CONTRACT);
-    result["output_success"] = json!(false);
-    result["output_publication"] = json!({"status":"NOT_STARTED","failure":null,
+    with_scope(|| {
+        result["output_capture_contract"] = json!(CONTRACT);
+        result["output_success"] = json!(false);
+        result["output_publication"] = json!({"status":"NOT_STARTED","failure":null,
         "stage_availability":TIMERS.iter().map(|n|(n.to_string(),json!("NOT_STARTED"))).collect::<serde_json::Map<_,_>>(),
         "stage_boundaries":{
             "output_path_validate_ns":"Validate exact frozen filename, regular non-symlink file, canonical containment and metadata size bound.",
@@ -177,12 +185,15 @@ where
             "output_upload_ns":"Existing S3 helper: source hash, immutable PUT/reconciliation and full remote GET SHA-256 verification, including failed attempts.",
             "output_receipt_validate_ns":"Check returned destination, original source identity and completed full-download verification receipt."},
         "semantics":"Disjoint attempted wall intervals in integer monotonic nanoseconds. output_upload_ns includes S3 upload and remote verification. Query and correctness flags are preserved independently."});
+    });
     if !result.get("artifact").is_some_and(Value::is_object)
         && (result["query_success"] != true
             || result["correctness_success"] != true
             || !result["failure"].is_null())
     {
-        result["output_publication"]["status"] = json!("NOT_STARTED_UPSTREAM_FAILURE");
+        with_scope(|| {
+            result["output_publication"]["status"] = json!("NOT_STARTED_UPSTREAM_FAILURE")
+        });
         return result;
     }
     let started = Instant::now();
@@ -192,12 +203,14 @@ where
         Ok(v) => v,
         Err(e) => return failure(result, "OUTPUT_PATH_INVALID", "path_validate", e),
     };
-    let key = format!(
-        "{}/output/{}",
-        prefix,
-        path.file_name().unwrap().to_string_lossy()
-    );
-    result["output_publication"]["destination"] = json!({"bucket":bucket,"key":key});
+    let key = with_scope(|| {
+        format!(
+            "{}/output/{}",
+            prefix,
+            path.file_name().unwrap().to_string_lossy()
+        )
+    });
+    with_scope(|| result["output_publication"]["destination"] = json!({"bucket":bucket,"key":key}));
     let started = Instant::now();
     let bytes = read(path).await;
     timing(&mut result, TIMERS[1], started);
@@ -217,7 +230,7 @@ where
         );
     }
     let started = Instant::now();
-    let receipt = upload(key.clone(), bytes).await;
+    let receipt = upload(with_scope(|| key.clone()), bytes).await;
     timing(&mut result, TIMERS[3], started);
     let receipt = match receipt {
         Ok(v) => v,
@@ -230,6 +243,7 @@ where
             )
         }
     };
+    let _final_scope = AllocationScope::enter();
     // Retain even a malformed receipt for diagnosis, but do not publish it as an
     // accepted artifact for the controller to mirror.
     result["output_publication"]["returned_receipt"] = receipt.clone();
