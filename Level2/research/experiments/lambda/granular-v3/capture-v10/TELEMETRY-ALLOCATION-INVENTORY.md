@@ -1,6 +1,8 @@
 # R10 telemetry allocation inventory and strict-cap migration plan
 
-**Gate status: NOT MET.** Each production `Recorder` now creates a fresh 32 MiB arena for its event ring slots and fixed trace-chunk staging buffer. Its lifetime is one invocation, avoiding monotonic allocation carryover across warm Lambda invocations. The 32 MiB backing is represented by the same 32 MiB `Recorder` lease in the shared `TelemetryMemoryPool`; arena capacity and that lease describe the same bytes and must not be added together. Other pool classes still provide logical reservations, while ordinary allocator-backed indexes, metadata, JSON/serde values, extension, sampler, result, and upload paths remain. Therefore combined reservations and this recorder arena do **not** prove a 64 MiB total telemetry allocation bound.
+**Gate status: NOT MET.** Each production `Recorder` creates a fresh 32 MiB arena for its event ring slots and fixed trace-chunk staging buffer. Its lifetime is one invocation, avoiding monotonic allocation carryover across warm Lambda invocations. The 32 MiB backing is represented by the same 32 MiB `Recorder` lease in the worker's `TelemetryMemoryPool`; arena capacity and that lease describe the same bytes and must not be added together. Other worker pool classes still provide logical reservations around ordinary allocator-backed indexes, metadata, JSON/serde values, sampler and result paths. The configured external extension now owns telemetry S3 export, including snapshots, chunks, indexes, observations and completion records. Its process-wide Rust allocator caps requested Rust payloads at 31 MiB; this does not intercept native AWS-LC, stacks or all OS/runtime memory. These partial boundaries do **not** prove the approved combined 64 MiB scope.
+
+**Current feasibility evidence — 2026-10-20.** The separate `telemetry-memory-probe` uses the production file-upload and conditional-PUT reconciliation helpers against a trusted loopback TLS fixture. On macOS/arm64, the 1 MiB and 8 MiB trials completed PUT / repeated PUT / HEAD / GET with approximately 1.02 MiB peak Rust payload and approximately 21 MiB process high-water RSS. These are SDK upload-path observations; they do not exercise the full concurrent collector or enforce a Linux limit. An x86_64 Linux probe has been cross-built. Linux execution and `RLIMIT_AS` feasibility remain pending the local Docker startup permission. The probe cannot issue a campaign qualification receipt or modify the production budget.
 
 ## Target architecture
 
@@ -8,7 +10,9 @@ The end state is one invocation-scoped 64 MiB backing allocation, or equivalent 
 
 Arena slices must first back fixed-format records, inline bounded strings, and serialization buffers. They cannot safely be re-wrapped as standard growable collections. Variable collections should use fixed-capacity tables/rings with counts, or arena-backed slices with explicit maximum lengths. Names should be interned to small IDs where possible. Use typed `Serialize` implementations that write directly to bounded sinks; avoid building intermediate JSON trees.
 
-## Allocation inventory
+## Allocation inventory and migration history
+
+The following rows retain the earlier migration detail. References to the internal collector describe the retained fallback implementation; the active campaign now selects the separate external extension. Worker telemetry S3 uploads described in earlier rows have moved to metadata-only IPC. The remaining worker allocation migrations and native/process-boundary requirements are still open.
 
 | Area | Project-owned allocation sites and current state | Required migration |
 |---|---|---|
