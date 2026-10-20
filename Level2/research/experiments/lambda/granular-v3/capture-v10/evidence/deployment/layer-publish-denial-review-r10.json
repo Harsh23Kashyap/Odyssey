@@ -1,0 +1,128 @@
+{
+  "actions_taken": {
+    "aws_mutations": false,
+    "aws_reads": false,
+    "iam_grant_requested_or_applied": false,
+    "messages_sent": false
+  },
+  "attempt": {
+    "action_id": "bf293164b3764cb0becf351dee978158",
+    "argv": [
+      "/Users/harshkashyap/.cache/uv/builds-v0/.tmpS9Achl/bin/python",
+      "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+      "deploy"
+    ],
+    "caller_arn": "arn:aws:iam::356764711652:user/harsh",
+    "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "elapsed_ns": 30948610542,
+    "error_message": "An error occurred (AccessDeniedException) when calling the PublishLayerVersion operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:PublishLayerVersion on resource: arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-telemetry because no identity-based policy allows the lambda:PublishLayerVersion action",
+    "error_type": "ClientError",
+    "exit_code": null,
+    "failed_api": "lambda:PublishLayerVersion",
+    "region": "us-west-1",
+    "resource_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-telemetry"
+  },
+  "deployment_order_review": {
+    "attempt_created_lambda_functions": false,
+    "basis": "Control-flow ordering plus the recorded PublishLayerVersion AccessDenied; this is not an account-wide inventory and makes no claim about pre-existing functions.",
+    "deployment_receipts_present": [
+      "evidence/deployment/requested-layer-publish-permission-r10.json",
+      "evidence/deployment/telemetry-layer-publish-started.json"
+    ],
+    "finding": "The attempt failed inside deploy_layer at PublishLayerVersion, before the function loop and before any CreateFunction call.",
+    "no_success_receipts": [
+      "evidence/deployment/telemetry-layer.json",
+      "evidence/deployment/index.json",
+      "evidence/deployment/<memory-mb>.json"
+    ],
+    "sequence": [
+      "verify frozen sources and package",
+      "session identity/client setup",
+      "deploy_layer",
+      "only after layer returns, iterate configured memory sizes and create/reconcile functions"
+    ],
+    "source": "python/controller.py:460-493"
+  },
+  "frozen_payload": {
+    "allocation_receipt_outcome": "PASS",
+    "architecture": "x86_64",
+    "build_manifest_sha256": "950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422",
+    "main_campaign_admitted": false,
+    "pending_marker": {
+      "description": "campaign=lambda-granular-v3-capture-r10;source=a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415;sha256=59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "layer_name": "harsh-lambda-granular-v3-r10-telemetry",
+      "package_sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "status": "PUBLISH_STARTED"
+    },
+    "qualification_stage": "LOCAL_PINNED_X86_READINESS",
+    "source_freeze_sha256": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415",
+    "telemetry_layer_sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+    "worker_package_sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+  },
+  "gates": {
+    "deployment_preconditions": "The attempt reached the AWS PublishLayerVersion API, so campaign.py launch_preconditions completed for this attempt.",
+    "local_x86_allocation": "PASS; bound to the same freeze/build/worker/layer identities in this receipt.",
+    "main_campaign": "NOT_ADMITTED; this local readiness qualification is not deployed readiness or main-campaign qualification."
+  },
+  "inputs": {
+    "allocation_receipt": {
+      "path": "evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "a4e288c5f6db4e11d0269a4ce07d24547e1ec6138316339070dc145cda578ab8"
+    },
+    "build_manifest": {
+      "path": "evidence/build/manifest.json",
+      "sha256": "950ed73a67a2868a5a117549507c79e8f9819b4626f7e8482b6b7176de7c3422"
+    },
+    "deploy_action": {
+      "path": "evidence/actions/bf293164b3764cb0becf351dee978158/terminal.json",
+      "sha256": "bb4eab8f3a876af40c23523829f1c1b00e5df645f341c5602dc3e3090c112c57"
+    },
+    "existing_iam_request": {
+      "path": "evidence/deployment/requested-layer-publish-permission-r10.json",
+      "sha256": "5d4c2675fe87dae2ef8bb1ea8c6ddc699d119ad83a88b584ee5d57b71f6dab01"
+    },
+    "pending_publish_marker": {
+      "path": "evidence/deployment/telemetry-layer-publish-started.json",
+      "sha256": "0c4d04352e9fd27ab9559a8d56fa6457127b865fc9792f7bfe344d7f06d12041"
+    },
+    "source_freeze": {
+      "path": "evidence/source/freeze.json",
+      "sha256": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415"
+    }
+  },
+  "least_privilege_request": {
+    "path": "evidence/deployment/requested-layer-publish-permission-r10.json",
+    "sha256": "5d4c2675fe87dae2ef8bb1ea8c6ddc699d119ad83a88b584ee5d57b71f6dab01",
+    "statement": {
+      "Action": [
+        "lambda:PublishLayerVersion"
+      ],
+      "Effect": "Allow",
+      "Resource": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-telemetry",
+      "Sid": "PublishOnlyEdinburghGranularR10Telemetry"
+    },
+    "status": "REQUEST_DOCUMENT_PRESENT_NOT_EVIDENCE_OF_ATTACHMENT_OR_GRANT",
+    "suffices_for_observed_denial_only": true
+  },
+  "next_deploy_permissions_not_yet_proven": [
+    "The observed denial proves only lambda:PublishLayerVersion is currently missing for the specified layer ARN.",
+    "The source will later call CreateFunction for configured function names and passes the configured execution-role ARN. The current attempt did not reach that call, so it does not establish whether lambda:CreateFunction or iam:PassRole are available."
+  ],
+  "resume_steps": [
+    "An authorized IAM administrator attaches the exact existing identity-policy statement to arn:aws:iam::356764711652:user/harsh; do not broaden the resource or add unrelated actions.",
+    "After the administrator confirms the permission is effective, rerun python3 python/campaign.py deploy against the same unchanged frozen source/build. Existing deploy logic first searches for an exact layer description and reuses/validates one match; if none exists it retries publication. The existing PUBLISH_STARTED marker is an immutable same-content marker and should be retained.",
+    "Require the deploy action to succeed and inspect the resulting telemetry-layer.json, per-memory deployment records, and index.json for the exact layer/source/package identity and x86_64/provided.al2023 compatibility before running readiness.",
+    "Run only the readiness path first. Main-campaign dispatch remains gated on deployed readiness, stress, overhead, faults, and resource qualification; do not proceed to discovery/confirmation/reserve unless those gates are successful and current."
+  ],
+  "reviewed_at_utc": "2026-10-20T23:06:10Z",
+  "same_frozen_package_alternative": {
+    "basis": "The frozen function configuration includes the layer ARN; AWS documents that for ZIP-based functions an external extension is packaged as a layer and started from /opt/extensions. Container-image packaging is a separate deployment format and would require architecture/package requalification.",
+    "finding": "No supported same-frozen-ZIP route was identified to run this external Lambda extension without publishing and attaching the extension layer.",
+    "source_urls": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/extensions-configuration.html"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "READ_ONLY_DEPLOYMENT_DENIAL_REVIEW_NO_AWS_MUTATIONS_NO_MESSAGES_SENT"
+}
