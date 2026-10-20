@@ -1,0 +1,483 @@
+{
+  "application_handler_wall_ns": 49887375,
+  "correctness_success": false,
+  "environment": "LOCAL_NOT_LAMBDA",
+  "feature_snapshot": {
+    "availability": "PREINVOKE",
+    "available_at": "PREINVOKE",
+    "canonical_physical_plan": "SortExec: TopK(fetch=10), expr=[revenue@1 DESC, o_orderdate@2 ASC NULLS LAST], preserve_partitioning=[false]\n  ProjectionExec: expr=[l_orderkey@0 as l_orderkey, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)@3 as revenue, o_orderdate@1 as o_orderdate, o_shippriority@2 as o_shippriority]\n    AggregateExec: mode=Single, gby=[l_orderkey@2 as l_orderkey, o_orderdate@0 as o_orderdate, o_shippriority@1 as o_shippriority], aggr=[sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)]\n      CoalesceBatchesExec: target_batch_size=8192\n        HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(o_orderkey@0, l_orderkey@0)], projection=[o_orderdate@1, o_shippriority@2, l_orderkey@3, l_extendedprice@4, l_discount@5]\n          CoalesceBatchesExec: target_batch_size=8192\n            HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(c_custkey@0, o_custkey@1)], projection=[o_orderkey@1, o_orderdate@3, o_shippriority@4]\n              CoalesceBatchesExec: target_batch_size=8192\n                FilterExec: c_mktsegment@1 = BUILDING, projection=[c_custkey@0]\n                  DataSourceExec: file_groups={1 group: [[<INPUT_ROOT>/customer.parquet:0..27771496]]}, projection=[c_custkey, c_mktsegment], file_type=parquet, predicate=c_mktsegment@1 = BUILDING, pruning_predicate=c_mktsegment_null_count@2 != row_count@3 AND c_mktsegment_min@0 <= BUILDING AND BUILDING <= c_mktsegment_max@1, required_guarantees=[c_mktsegment in (BUILDING)]\n              CoalesceBatchesExec: target_batch_size=8192\n                FilterExec: o_orderdate@2 < 1995-03-15\n                  DataSourceExec: file_groups={1 group: [[<INPUT_ROOT>/orders.parquet:0..130019275]]}, projection=[o_orderkey, o_custkey, o_orderdate, o_shippriority], file_type=parquet, predicate=o_orderdate@2 < 1995-03-15 AND DynamicFilterPhysicalExpr [ true ], pruning_predicate=o_orderdate_null_count@1 != row_count@2 AND o_orderdate_min@0 < 1995-03-15, required_guarantees=[]\n          CoalesceBatchesExec: target_batch_size=8192\n            FilterExec: l_shipdate@3 > 1995-03-15, projection=[l_orderkey@0, l_extendedprice@1, l_discount@2]\n              DataSourceExec: file_groups={1 group: [[<INPUT_ROOT>/lineitem.parquet:0..475958737]]}, projection=[l_orderkey, l_extendedprice, l_discount, l_shipdate], file_type=parquet, predicate=l_shipdate@3 > 1995-03-15 AND DynamicFilterPhysicalExpr [ true ], pruning_predicate=l_shipdate_null_count@1 != row_count@2 AND l_shipdate_max@0 > 1995-03-15, required_guarantees=[]\n",
+    "canonicalization_version": "canonical-input-files-v2",
+    "input_identity": "4b5ea7c9a27898aa6309e7a038f9090407b390abbd823f0dec57cfad1fc8f235",
+    "logical_plan": "Limit: skip=0, fetch=10 [l_orderkey:Int64, revenue:Decimal128(38, 4);N, o_orderdate:Date32, o_shippriority:Int32]\n  Sort: revenue DESC NULLS FIRST, orders.o_orderdate ASC NULLS LAST [l_orderkey:Int64, revenue:Decimal128(38, 4);N, o_orderdate:Date32, o_shippriority:Int32]\n    Projection: lineitem.l_orderkey, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount) AS revenue, orders.o_orderdate, orders.o_shippriority [l_orderkey:Int64, revenue:Decimal128(38, 4);N, o_orderdate:Date32, o_shippriority:Int32]\n      Aggregate: groupBy=[[lineitem.l_orderkey, orders.o_orderdate, orders.o_shippriority]], aggr=[[sum(lineitem.l_extendedprice * (Int64(1) - lineitem.l_discount))]] [l_orderkey:Int64, o_orderdate:Date32, o_shippriority:Int32, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount):Decimal128(38, 4);N]\n        Filter: customer.c_mktsegment = Utf8(\"BUILDING\") AND customer.c_custkey = orders.o_custkey AND lineitem.l_orderkey = orders.o_orderkey AND orders.o_orderdate < CAST(Utf8(\"1995-03-15\") AS Date32) AND lineitem.l_shipdate > CAST(Utf8(\"1995-03-15\") AS Date32) [c_custkey:Int64, c_name:Utf8View, c_address:Utf8View, c_nationkey:Int64, c_phone:Utf8View, c_acctbal:Decimal128(15, 2), c_mktsegment:Utf8View, c_comment:Utf8View, o_orderkey:Int64, o_custkey:Int64, o_orderstatus:Utf8View, o_totalprice:Decimal128(15, 2), o_orderdate:Date32, o_orderpriority:Utf8View, o_clerk:Utf8View, o_shippriority:Int32, o_comment:Utf8View, l_orderkey:Int64, l_partkey:Int64, l_suppkey:Int64, l_linenumber:Int32, l_quantity:Decimal128(15, 2), l_extendedprice:Decimal128(15, 2), l_discount:Decimal128(15, 2), l_tax:Decimal128(15, 2), l_returnflag:Utf8View, l_linestatus:Utf8View, l_shipdate:Date32, l_commitdate:Date32, l_receiptdate:Date32, l_shipinstruct:Utf8View, l_shipmode:Utf8View, l_comment:Utf8View]\n          Cross Join:  [c_custkey:Int64, c_name:Utf8View, c_address:Utf8View, c_nationkey:Int64, c_phone:Utf8View, c_acctbal:Decimal128(15, 2), c_mktsegment:Utf8View, c_comment:Utf8View, o_orderkey:Int64, o_custkey:Int64, o_orderstatus:Utf8View, o_totalprice:Decimal128(15, 2), o_orderdate:Date32, o_orderpriority:Utf8View, o_clerk:Utf8View, o_shippriority:Int32, o_comment:Utf8View, l_orderkey:Int64, l_partkey:Int64, l_suppkey:Int64, l_linenumber:Int32, l_quantity:Decimal128(15, 2), l_extendedprice:Decimal128(15, 2), l_discount:Decimal128(15, 2), l_tax:Decimal128(15, 2), l_returnflag:Utf8View, l_linestatus:Utf8View, l_shipdate:Date32, l_commitdate:Date32, l_receiptdate:Date32, l_shipinstruct:Utf8View, l_shipmode:Utf8View, l_comment:Utf8View]\n            Cross Join:  [c_custkey:Int64, c_name:Utf8View, c_address:Utf8View, c_nationkey:Int64, c_phone:Utf8View, c_acctbal:Decimal128(15, 2), c_mktsegment:Utf8View, c_comment:Utf8View, o_orderkey:Int64, o_custkey:Int64, o_orderstatus:Utf8View, o_totalprice:Decimal128(15, 2), o_orderdate:Date32, o_orderpriority:Utf8View, o_clerk:Utf8View, o_shippriority:Int32, o_comment:Utf8View]\n              TableScan: customer [c_custkey:Int64, c_name:Utf8View, c_address:Utf8View, c_nationkey:Int64, c_phone:Utf8View, c_acctbal:Decimal128(15, 2), c_mktsegment:Utf8View, c_comment:Utf8View]\n              TableScan: orders [o_orderkey:Int64, o_custkey:Int64, o_orderstatus:Utf8View, o_totalprice:Decimal128(15, 2), o_orderdate:Date32, o_orderpriority:Utf8View, o_clerk:Utf8View, o_shippriority:Int32, o_comment:Utf8View]\n            TableScan: lineitem [l_orderkey:Int64, l_partkey:Int64, l_suppkey:Int64, l_linenumber:Int32, l_quantity:Decimal128(15, 2), l_extendedprice:Decimal128(15, 2), l_discount:Decimal128(15, 2), l_tax:Decimal128(15, 2), l_returnflag:Utf8View, l_linestatus:Utf8View, l_shipdate:Date32, l_commitdate:Date32, l_receiptdate:Date32, l_shipinstruct:Utf8View, l_shipmode:Utf8View, l_comment:Utf8View]",
+    "nodes": [
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(10)",
+          "total_byte_size": "Absent"
+        },
+        "family": "sort",
+        "metrics": [],
+        "name": "SortExec(TopK)",
+        "node_id": 0,
+        "parent_ids": [],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"revenue\", index: 1 }, options: SortOptions { descending: true, nulls_first: true } }, PhysicalSortExpr { expr: Column { name: \"o_orderdate\", index: 2 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"o_orderdate\", index: 2 }, Column { name: \"revenue\", index: 1 }} }] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"revenue\", index: 1 }, options: SortOptions { descending: true, nulls_first: true } }, PhysicalSortExpr { expr: Column { name: \"o_orderdate\", index: 2 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"o_orderdate\", index: 2 }, Column { name: \"revenue\", index: 1 }} }] }, leading_map: {Column { name: \"revenue\", index: 1 }: [0]} }, constraints: Constraints { inner: [Unique([0, 1, 2])] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"revenue\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: Some(LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"revenue\", index: 1 }, options: SortOptions { descending: true, nulls_first: true } }, PhysicalSortExpr { expr: Column { name: \"o_orderdate\", index: 2 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"o_orderdate\", index: 2 }, Column { name: \"revenue\", index: 1 }} }) }",
+        "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"revenue\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": null,
+          "estimated_rows": 10,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Absent, max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Inexact(Date32(\"1998-08-02\")), min_value: Inexact(Date32(\"1992-01-01\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Inexact(Int32(0)), min_value: Inexact(Int32(0)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(120000)",
+          "total_byte_size": "Inexact(3840000)"
+        },
+        "family": "projection",
+        "metrics": [],
+        "name": "ProjectionExec",
+        "node_id": 1,
+        "parent_ids": [
+          0
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [Unique([0, 1, 2])] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"revenue\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"revenue\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 3840000,
+          "estimated_rows": 120000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Absent, max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Inexact(Date32(\"1998-08-02\")), min_value: Inexact(Date32(\"1992-01-01\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Inexact(Int32(0)), min_value: Inexact(Int32(0)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(120000)",
+          "total_byte_size": "Absent"
+        },
+        "family": "aggregate",
+        "metrics": [],
+        "name": "AggregateExec",
+        "node_id": 2,
+        "parent_ids": [
+          1
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [Unique([0, 1, 2])] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": null,
+          "estimated_rows": 120000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Date32(\"1998-08-02\")), min_value: Inexact(Date32(\"1992-01-01\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int32(0)), min_value: Inexact(Int32(0)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10489950),15,2)), min_value: Inexact(Decimal128(Some(90099),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(120000)",
+          "total_byte_size": "Absent"
+        },
+        "family": "other",
+        "metrics": [],
+        "name": "CoalesceBatchesExec",
+        "node_id": 3,
+        "parent_ids": [
+          2
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": null,
+          "estimated_rows": 120000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Date32(\"1998-08-02\")), min_value: Inexact(Date32(\"1992-01-01\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int32(0)), min_value: Inexact(Int32(0)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10489950),15,2)), min_value: Inexact(Decimal128(Some(90099),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(120000)",
+          "total_byte_size": "Absent"
+        },
+        "family": "join",
+        "metrics": [],
+        "name": "HashJoinExec",
+        "node_id": 4,
+        "parent_ids": [
+          3
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": null,
+          "estimated_rows": 120000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Date32(\"1998-08-02\")), min_value: Inexact(Date32(\"1992-01-01\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int32(0)), min_value: Inexact(Int32(0)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(120000)",
+          "total_byte_size": "Absent"
+        },
+        "family": "other",
+        "metrics": [],
+        "name": "CoalesceBatchesExec",
+        "node_id": 5,
+        "parent_ids": [
+          4
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": null,
+          "estimated_rows": 120000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Date32(\"1998-08-02\")), min_value: Inexact(Date32(\"1992-01-01\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int32(0)), min_value: Inexact(Int32(0)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(120000)",
+          "total_byte_size": "Absent"
+        },
+        "family": "join",
+        "metrics": [],
+        "name": "HashJoinExec",
+        "node_id": 6,
+        "parent_ids": [
+          5
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": null,
+          "estimated_rows": 120000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(300000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(60000)",
+          "total_byte_size": "Inexact(10403509)"
+        },
+        "family": "other",
+        "metrics": [],
+        "name": "CoalesceBatchesExec",
+        "node_id": 7,
+        "parent_ids": [
+          6
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"c_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"c_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 10403509,
+          "estimated_rows": 60000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(300000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(60000)",
+          "total_byte_size": "Inexact(10403509)"
+        },
+        "family": "filter",
+        "metrics": [],
+        "name": "FilterExec",
+        "node_id": 8,
+        "parent_ids": [
+          7
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"c_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"c_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 10403509,
+          "estimated_rows": 60000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(300000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Utf8View(\"MACHINERY\")), min_value: Inexact(Utf8View(\"AUTOMOBILE\")), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(300000)",
+          "total_byte_size": "Inexact(52017545)"
+        },
+        "family": "scan",
+        "metrics": [],
+        "name": "DataSourceExec",
+        "node_id": 9,
+        "parent_ids": [
+          8
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {Literal { value: Utf8View(\"BUILDING\"), field: Field { name: \"lit\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} } }: 0, Column { name: \"c_mktsegment\", index: 1 }: 0}, classes: [EquivalenceClass { exprs: {Column { name: \"c_mktsegment\", index: 1 }, Literal { value: Utf8View(\"BUILDING\"), field: Field { name: \"lit\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} } }}, constant: Some(Uniform(Some(Utf8View(\"BUILDING\")))) }] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"c_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"c_mktsegment\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"c_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"c_mktsegment\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 52017545,
+          "estimated_rows": 300000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(299999)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Date32(\"1998-08-02\")), min_value: Inexact(Date32(\"1992-01-01\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int32(0)), min_value: Inexact(Int32(0)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(600000)",
+          "total_byte_size": "Inexact(51100004)"
+        },
+        "family": "other",
+        "metrics": [],
+        "name": "CoalesceBatchesExec",
+        "node_id": 10,
+        "parent_ids": [
+          6
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 51100004,
+          "estimated_rows": 600000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(299999)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Date32(\"1998-08-02\")), min_value: Inexact(Date32(\"1992-01-01\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int32(0)), min_value: Inexact(Int32(0)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(600000)",
+          "total_byte_size": "Inexact(51100004)"
+        },
+        "family": "filter",
+        "metrics": [],
+        "name": "FilterExec",
+        "node_id": 11,
+        "parent_ids": [
+          10
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 51100004,
+          "estimated_rows": 600000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(299999)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Date32(\"1998-08-02\")), min_value: Inexact(Date32(\"1992-01-01\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int32(0)), min_value: Inexact(Int32(0)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(3000000)",
+          "total_byte_size": "Inexact(255500017)"
+        },
+        "family": "scan",
+        "metrics": [],
+        "name": "DataSourceExec",
+        "node_id": 12,
+        "parent_ids": [
+          11
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_custkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 255500017,
+          "estimated_rows": 3000000,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10489950),15,2)), min_value: Inexact(Decimal128(Some(90099),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(2399600)",
+          "total_byte_size": "Inexact(154841303)"
+        },
+        "family": "other",
+        "metrics": [],
+        "name": "CoalesceBatchesExec",
+        "node_id": 13,
+        "parent_ids": [
+          4
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 154841303,
+          "estimated_rows": 2399600,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10489950),15,2)), min_value: Inexact(Decimal128(Some(90099),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(2399600)",
+          "total_byte_size": "Inexact(154841303)"
+        },
+        "family": "filter",
+        "metrics": [],
+        "name": "FilterExec",
+        "node_id": 14,
+        "parent_ids": [
+          13
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 154841303,
+          "estimated_rows": 2399600,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(12000000)), min_value: Inexact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10489950),15,2)), min_value: Inexact(Decimal128(Some(90099),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Date32(\"1998-12-01\")), min_value: Inexact(Date32(\"1992-01-02\")), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(11997996)",
+          "total_byte_size": "Inexact(774206512)"
+        },
+        "family": "scan",
+        "metrics": [],
+        "name": "DataSourceExec",
+        "node_id": 15,
+        "parent_ids": [
+          14
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_shipdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_shipdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 774206512,
+          "estimated_rows": 11997996,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      }
+    ],
+    "physical_plan": "SortExec: TopK(fetch=10), expr=[revenue@1 DESC, o_orderdate@2 ASC NULLS LAST], preserve_partitioning=[false]\n  ProjectionExec: expr=[l_orderkey@0 as l_orderkey, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)@3 as revenue, o_orderdate@1 as o_orderdate, o_shippriority@2 as o_shippriority]\n    AggregateExec: mode=Single, gby=[l_orderkey@2 as l_orderkey, o_orderdate@0 as o_orderdate, o_shippriority@1 as o_shippriority], aggr=[sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)]\n      CoalesceBatchesExec: target_batch_size=8192\n        HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(o_orderkey@0, l_orderkey@0)], projection=[o_orderdate@1, o_shippriority@2, l_orderkey@3, l_extendedprice@4, l_discount@5]\n          CoalesceBatchesExec: target_batch_size=8192\n            HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(c_custkey@0, o_custkey@1)], projection=[o_orderkey@1, o_orderdate@3, o_shippriority@4]\n              CoalesceBatchesExec: target_batch_size=8192\n                FilterExec: c_mktsegment@1 = BUILDING, projection=[c_custkey@0]\n                  DataSourceExec: file_groups={1 group: [[Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf2/customer.parquet:0..27771496]]}, projection=[c_custkey, c_mktsegment], file_type=parquet, predicate=c_mktsegment@1 = BUILDING, pruning_predicate=c_mktsegment_null_count@2 != row_count@3 AND c_mktsegment_min@0 <= BUILDING AND BUILDING <= c_mktsegment_max@1, required_guarantees=[c_mktsegment in (BUILDING)]\n              CoalesceBatchesExec: target_batch_size=8192\n                FilterExec: o_orderdate@2 < 1995-03-15\n                  DataSourceExec: file_groups={1 group: [[Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf2/orders.parquet:0..130019275]]}, projection=[o_orderkey, o_custkey, o_orderdate, o_shippriority], file_type=parquet, predicate=o_orderdate@2 < 1995-03-15 AND DynamicFilterPhysicalExpr [ true ], pruning_predicate=o_orderdate_null_count@1 != row_count@2 AND o_orderdate_min@0 < 1995-03-15, required_guarantees=[]\n          CoalesceBatchesExec: target_batch_size=8192\n            FilterExec: l_shipdate@3 > 1995-03-15, projection=[l_orderkey@0, l_extendedprice@1, l_discount@2]\n              DataSourceExec: file_groups={1 group: [[Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf2/lineitem.parquet:0..475958737]]}, projection=[l_orderkey, l_extendedprice, l_discount, l_shipdate], file_type=parquet, predicate=l_shipdate@3 > 1995-03-15 AND DynamicFilterPhysicalExpr [ true ], pruning_predicate=l_shipdate_null_count@1 != row_count@2 AND l_shipdate_max@0 > 1995-03-15, required_guarantees=[]\n",
+    "plan_fingerprint": {
+      "sha256": "8c660bf0f6fa289b687d15715a60bcf194c7e541f55d183e6e20133d3dc5f815",
+      "version": "canonical-input-files-v2"
+    },
+    "plan_sha256": "8c660bf0f6fa289b687d15715a60bcf194c7e541f55d183e6e20133d3dc5f815",
+    "pool_bytes": 7516192768,
+    "prediction": null,
+    "prediction_status": "CAPTURE_ONLY",
+    "schema_version": 3,
+    "spec": {
+      "memory_mb": 10240,
+      "query": "Q3",
+      "scale_factor": 2,
+      "target_partitions": 1
+    },
+    "sql_sha256": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd",
+    "values": {
+      "aggregates": 1,
+      "input_bytes": 633749508,
+      "input_rows": 15297996,
+      "joins": 2,
+      "memory_mb": 10240,
+      "object_count": 3,
+      "projected_column_fraction": 0.30303030303030304,
+      "repartitions": 0,
+      "scans": 3,
+      "sorts": 1,
+      "target_partitions": 1
+    }
+  },
+  "plan_only": true,
+  "planning_only": true,
+  "query_executed": false,
+  "query_success": true,
+  "request_id": "74432a1a-d905-4ab0-b9ea-14d80fc1dce1",
+  "sampler": {
+    "buffer_bytes": 65536,
+    "clock_domain": "sampler-d2f2e6a6-eae7-4c19-acb7-65f341dbcc71",
+    "complete": true,
+    "missed_ticks": 0,
+    "overhead_ns": 209542,
+    "samples": 1,
+    "target_interval_ns": 100000000,
+    "utc_anchor_ns": "1792359136510833000"
+  },
+  "trace_complete": true,
+  "trace_index": {
+    "attempted_events": 0,
+    "boundaries": {},
+    "chunks": [],
+    "clock_origin_unix_ns": "1792359136510663000",
+    "collector_costs": {
+      "accounting": "NONRECURSIVE_PER_CHUNK; inclusive elapsed timers; all encoding calls accumulated; final index serialization/sync is outside this finite record",
+      "chunks": [],
+      "clock_domain": "worker:74432a1a-d905-4ab0-b9ea-14d80fc1dce1",
+      "final_uploader_join_ns": 167,
+      "uploader_thread_cpu_ns": null,
+      "writer_elapsed_ns": 109242583,
+      "writer_thread_cpu_ns": 64458
+    },
+    "complete": true,
+    "configured_memory_budget_bytes": 67108864,
+    "control_reserved_bytes": 0,
+    "enabled": false,
+    "failure_reasons": [],
+    "invocation_id": "74432a1a-d905-4ab0-b9ea-14d80fc1dce1",
+    "local_spool_high_water_bytes": 0,
+    "local_spool_remaining_bytes": 0,
+    "metadata": {},
+    "open_spans": 0,
+    "producer_max_wait_ns": 0,
+    "producer_wait_count": 0,
+    "producer_wait_ns": 0,
+    "queue_capacity": 141699,
+    "queue_high_water_events": 0,
+    "record_bytes": 176,
+    "rejected_events": 0,
+    "schema_version": 3,
+    "sink_acknowledgements": [],
+    "sink_duration_ns": 0,
+    "sink_uploads": [],
+    "upload_descriptor_reservation_bytes": 0,
+    "upload_queue_capacity": 0,
+    "written_events": 0
+  },
+  "trace_seal_ns": 65025125
+}

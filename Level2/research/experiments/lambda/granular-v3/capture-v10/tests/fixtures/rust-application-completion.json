@@ -1,0 +1,153 @@
+{
+  "bytes": 4065,
+  "completion": {
+    "application_end_offset_ns": 677542,
+    "application_prefix_offset_ns": 617875,
+    "application_result_ok": true,
+    "application_stages_ns": {
+      "finalization_suffix_ns": 59667,
+      "handler_ns": 59708,
+      "handler_prefix_ns": 41
+    },
+    "application_start_offset_ns": 617834,
+    "attempt_id": "00000000-0000-0000-0000-000000000002",
+    "availability": {
+      "finalization_suffix_ns": "MEASURED",
+      "handler_ns": "MEASURED",
+      "handler_prefix_ns": "MEASURED"
+    },
+    "block": "readiness",
+    "boundary": "application-future-wall-v1",
+    "build_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "campaign_id": "lambda-granular-v3-capture-r9",
+    "cell_id": "fixture",
+    "clock": "std::time::Instant; integer nanoseconds; invocation scoped",
+    "clock_domain": "00000000-0000-0000-0000-000000000003:00000000-0000-0000-0000-000000000001",
+    "config_id": "2222222222222222222222222222222222222222222222222222222222222222",
+    "contract": "application-future-wall-v1",
+    "identities": {
+      "build": "1111111111111111111111111111111111111111111111111111111111111111",
+      "config": "2222222222222222222222222222222222222222222222222222222222222222",
+      "data": "3333333333333333333333333333333333333333333333333333333333333333",
+      "sql": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "outside_boundary": [
+      "after-invoke resource sample",
+      "completion encoding/publication",
+      "terminal marker publication",
+      "Lambda runtime response serialization/transport",
+      "AWS/controller boundaries"
+    ],
+    "process_uuid": "00000000-0000-0000-0000-000000000003",
+    "request_id": "00000000-0000-0000-0000-000000000001",
+    "resource_checkpoints": {
+      "after_invoke": {
+        "availability": "MEASURED",
+        "duration_ns": 28042,
+        "raw": {
+          "cgroup": {
+            "scope": "reported_cgroup_not_assumed_query_isolated",
+            "values": {
+              "cpu.stat": null,
+              "memory.current": null,
+              "memory.events": null,
+              "memory.peak": null
+            }
+          },
+          "open_fds": null,
+          "proc_io": null,
+          "proc_status": null,
+          "rusage": {
+            "involuntary_context_switches": 138,
+            "major_faults": 0,
+            "max_rss_native": 9142272,
+            "max_rss_unit": "bytes",
+            "minor_faults": 753,
+            "system_cpu_ns": 10792000,
+            "user_cpu_ns": 5923000,
+            "voluntary_context_switches": 0
+          },
+          "scope": "process_including_collector",
+          "tmp_free_bytes": 89728913408
+        },
+        "raw_size_bytes": 479,
+        "sample_end_offset_ns": 759292,
+        "sample_start_offset_ns": 731250,
+        "scope": "Process including recorder/internal collector; cgroup not assumed query-isolated. Sampling overhead is included in this sample window."
+      },
+      "after_prefix": {
+        "availability": "MEASURED",
+        "duration_ns": 28084,
+        "raw": {
+          "cgroup": {
+            "scope": "reported_cgroup_not_assumed_query_isolated",
+            "values": {
+              "cpu.stat": null,
+              "memory.current": null,
+              "memory.events": null,
+              "memory.peak": null
+            }
+          },
+          "open_fds": null,
+          "proc_io": null,
+          "proc_status": null,
+          "rusage": {
+            "involuntary_context_switches": 137,
+            "major_faults": 0,
+            "max_rss_native": 8978432,
+            "max_rss_unit": "bytes",
+            "minor_faults": 741,
+            "system_cpu_ns": 10552000,
+            "user_cpu_ns": 5704000,
+            "voluntary_context_switches": 0
+          },
+          "scope": "process_including_collector",
+          "tmp_free_bytes": 89728913408
+        },
+        "raw_size_bytes": 479,
+        "sample_end_offset_ns": 646459,
+        "sample_start_offset_ns": 618375,
+        "scope": "Process including recorder/internal collector; cgroup not assumed query-isolated. Sampling overhead is included in this sample window."
+      },
+      "before_invoke": {
+        "availability": "MEASURED",
+        "duration_ns": 578208,
+        "raw": {
+          "cgroup": {
+            "scope": "reported_cgroup_not_assumed_query_isolated",
+            "values": {
+              "cpu.stat": null,
+              "memory.current": null,
+              "memory.events": null,
+              "memory.peak": null
+            }
+          },
+          "open_fds": null,
+          "proc_io": null,
+          "proc_status": null,
+          "rusage": {
+            "involuntary_context_switches": 99,
+            "major_faults": 0,
+            "max_rss_native": 8388608,
+            "max_rss_unit": "bytes",
+            "minor_faults": 685,
+            "system_cpu_ns": 8890000,
+            "user_cpu_ns": 5360000,
+            "voluntary_context_switches": 0
+          },
+          "scope": "process_including_collector",
+          "tmp_free_bytes": 89728913408
+        },
+        "raw_size_bytes": 477,
+        "sample_end_offset_ns": 578250,
+        "sample_start_offset_ns": 42,
+        "scope": "Process including recorder/internal collector; cgroup not assumed query-isolated. Sampling overhead is included in this sample window."
+      },
+      "observer_origin": "invocation-local monotonic origin before before-invoke sample",
+      "sampler_scope": "Existing100ms sampler ends before finalization; these bounded checkpoints do not claim continuous finalizer sampling."
+    }
+  },
+  "scope": "SYNTHETIC_LOCAL_CONTRACT_FIXTURE_NO_QUERY_NO_LAMBDA",
+  "serialized_json": "{\"application_end_offset_ns\":677542,\"application_prefix_offset_ns\":617875,\"application_result_ok\":true,\"application_stages_ns\":{\"finalization_suffix_ns\":59667,\"handler_ns\":59708,\"handler_prefix_ns\":41},\"application_start_offset_ns\":617834,\"attempt_id\":\"00000000-0000-0000-0000-000000000002\",\"availability\":{\"finalization_suffix_ns\":\"MEASURED\",\"handler_ns\":\"MEASURED\",\"handler_prefix_ns\":\"MEASURED\"},\"block\":\"readiness\",\"boundary\":\"application-future-wall-v1\",\"build_id\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"campaign_id\":\"lambda-granular-v3-capture-r9\",\"cell_id\":\"fixture\",\"clock\":\"std::time::Instant; integer nanoseconds; invocation scoped\",\"clock_domain\":\"00000000-0000-0000-0000-000000000003:00000000-0000-0000-0000-000000000001\",\"config_id\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"contract\":\"application-future-wall-v1\",\"identities\":{\"build\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"config\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"data\":\"3333333333333333333333333333333333333333333333333333333333333333\",\"sql\":\"4444444444444444444444444444444444444444444444444444444444444444\"},\"outside_boundary\":[\"after-invoke resource sample\",\"completion encoding/publication\",\"terminal marker publication\",\"Lambda runtime response serialization/transport\",\"AWS/controller boundaries\"],\"process_uuid\":\"00000000-0000-0000-0000-000000000003\",\"request_id\":\"00000000-0000-0000-0000-000000000001\",\"resource_checkpoints\":{\"after_invoke\":{\"availability\":\"MEASURED\",\"duration_ns\":28042,\"raw\":{\"cgroup\":{\"scope\":\"reported_cgroup_not_assumed_query_isolated\",\"values\":{\"cpu.stat\":null,\"memory.current\":null,\"memory.events\":null,\"memory.peak\":null}},\"open_fds\":null,\"proc_io\":null,\"proc_status\":null,\"rusage\":{\"involuntary_context_switches\":138,\"major_faults\":0,\"max_rss_native\":9142272,\"max_rss_unit\":\"bytes\",\"minor_faults\":753,\"system_cpu_ns\":10792000,\"user_cpu_ns\":5923000,\"voluntary_context_switches\":0},\"scope\":\"process_including_collector\",\"tmp_free_bytes\":89728913408},\"raw_size_bytes\":479,\"sample_end_offset_ns\":759292,\"sample_start_offset_ns\":731250,\"scope\":\"Process including recorder/internal collector; cgroup not assumed query-isolated. Sampling overhead is included in this sample window.\"},\"after_prefix\":{\"availability\":\"MEASURED\",\"duration_ns\":28084,\"raw\":{\"cgroup\":{\"scope\":\"reported_cgroup_not_assumed_query_isolated\",\"values\":{\"cpu.stat\":null,\"memory.current\":null,\"memory.events\":null,\"memory.peak\":null}},\"open_fds\":null,\"proc_io\":null,\"proc_status\":null,\"rusage\":{\"involuntary_context_switches\":137,\"major_faults\":0,\"max_rss_native\":8978432,\"max_rss_unit\":\"bytes\",\"minor_faults\":741,\"system_cpu_ns\":10552000,\"user_cpu_ns\":5704000,\"voluntary_context_switches\":0},\"scope\":\"process_including_collector\",\"tmp_free_bytes\":89728913408},\"raw_size_bytes\":479,\"sample_end_offset_ns\":646459,\"sample_start_offset_ns\":618375,\"scope\":\"Process including recorder/internal collector; cgroup not assumed query-isolated. Sampling overhead is included in this sample window.\"},\"before_invoke\":{\"availability\":\"MEASURED\",\"duration_ns\":578208,\"raw\":{\"cgroup\":{\"scope\":\"reported_cgroup_not_assumed_query_isolated\",\"values\":{\"cpu.stat\":null,\"memory.current\":null,\"memory.events\":null,\"memory.peak\":null}},\"open_fds\":null,\"proc_io\":null,\"proc_status\":null,\"rusage\":{\"involuntary_context_switches\":99,\"major_faults\":0,\"max_rss_native\":8388608,\"max_rss_unit\":\"bytes\",\"minor_faults\":685,\"system_cpu_ns\":8890000,\"user_cpu_ns\":5360000,\"voluntary_context_switches\":0},\"scope\":\"process_including_collector\",\"tmp_free_bytes\":89728913408},\"raw_size_bytes\":477,\"sample_end_offset_ns\":578250,\"sample_start_offset_ns\":42,\"scope\":\"Process including recorder/internal collector; cgroup not assumed query-isolated. Sampling overhead is included in this sample window.\"},\"observer_origin\":\"invocation-local monotonic origin before before-invoke sample\",\"sampler_scope\":\"Existing100ms sampler ends before finalization; these bounded checkpoints do not claim continuous finalizer sampling.\"}}",
+  "sha256": "51252010f610c185932e4110da879d4ae2e40ef1009a41eed203e12b0709f2f9"
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "policy_id": "lambda-granular-v3-telemetry-pool-v1",
+  "total_budget_bytes": 67108864,
+  "physical_rss_hard_cap": false,
+  "strict_64_mib_allocation_gate": "NOT_MET",
+  "gate_reason": "The pool is a capacity-admission ledger, not an allocator. Project-owned ordinary Rust/serde allocations are not all routed through a shared bounded allocator. A 64 MiB total telemetry allocation claim is prohibited until that is fixed and qualified.",
+  "enforcement_boundary": "shared atomic reservation ledger for bounded project-owned telemetry capacities; not a process allocator or OS RSS limit",
+  "producer_wait_ms": 100,
+  "full_trace_policy": "unsampled; every declared hook attempts to emit; on queue/capacity exhaustion stop detailed capture, retain the durable prefix, and mark trace incomplete",
+  "classes": [
+    {
+      "id": "recorder",
+      "limit_bytes": 33554432,
+      "includes": [
+        "event queue capacity",
+        "trace chunk buffer",
+        "recorder control/index bookkeeping",
+        "recorder sink and upload descriptors"
+      ]
+    },
+    {
+      "id": "internal_collector_state",
+      "limit_bytes": 8388608,
+      "includes": [
+        "HTTP intake framing",
+        "durable spool descriptors",
+        "bounded status and correlation state",
+        "internal extension receiver state"
+      ]
+    },
+    {
+      "id": "telemetry_parse",
+      "limit_bytes": 12582912,
+      "includes": [
+        "one parsed telemetry batch and bounded event grouping workspace"
+      ]
+    },
+    {
+      "id": "platform_upload",
+      "limit_bytes": 8388608,
+      "includes": [
+        "one bounded upload staging window and platform record serialization workspace"
+      ]
+    },
+    {
+      "id": "sampler",
+      "limit_bytes": 2097152,
+      "includes": [
+        "bounded resource sample serialization and sampler writer buffer"
+      ]
+    },
+    {
+      "id": "result_index",
+      "limit_bytes": 1048576,
+      "includes": [
+        "result and archive descriptor bookkeeping"
+      ]
+    },
+    {
+      "id": "safety_reserve",
+      "limit_bytes": 1048576,
+      "allocatable": false,
+      "includes": [
+        "accounting slack reserved for fixed project-owned bookkeeping"
+      ]
+    }
+  ],
+  "unbounded_or_not_strictly_metered": [
+    "OS process RSS and allocator fragmentation",
+    "Lambda runtime and stock Rust runtime allocations",
+    "AWS SDK client/TLS/DNS/HTTP internals",
+    "serde_json internal object allocations within the input-bounded parse workspace",
+    "DataFusion, Arrow, Parquet, and other workload allocations (not telemetry memory)",
+    "kernel socket/page-cache memory"
+  ],
+  "note": "The 64 MiB value is a reservation policy only and DOES NOT satisfy the approved total telemetry-owned allocation gate. Recent bounded paths limit procfs text, selected file staging, trace index retention, and serialized output sizes, but these local bounds do not combine into an enforced aggregate allocation ceiling. Do not admit the capture as meeting the approved 64 MiB requirement until a shared allocator or equivalent hard allocation accounting covers every telemetry-owned allocation and overlapping lifetime.",
+  "implementation_hooks": {
+    "recorder": "crates/granular-trace/src/lib.rs:Recorder::start_with_sink reserves PoolClass::Recorder using TraceConfig.memory_budget_bytes",
+    "internal_collector_state": "src/bin/telemetry_extension.rs:start_internal reserves PoolClass::CollectorState for the internal collector lifetime",
+    "telemetry_parse": "src/bin/telemetry_extension.rs:start_internal reserves PoolClass::Parser; HTTP intake is capped at 256 KiB and subscription maxBytes is 256 KiB",
+    "platform_upload": "src/bin/telemetry_extension.rs:start_internal reserves PoolClass::PlatformUpload; each serialized platform record is capped at 1 MiB",
+    "sampler": "src/resources.rs:Sampler::start_with_pool holds PoolClass::Sampler for its lifetime",
+    "result_index": "src/bin/bootstrap.rs:main holds PoolClass::ResultIndex for the worker lifetime",
+    "safety_reserve": "not allocatable by PoolClass; reserve is removed from usable_limit_bytes"
+  },
+  "full_trace_exhaustion": "Existing recorder queue/storage fail-stop path stops later detailed events, closes/flushes already admitted events during finish, and marks TraceSummary.complete=false with typed failure reasons; no sampling is applied."
+}

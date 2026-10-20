@@ -1,0 +1,683 @@
+import copy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
+from actions import atomic_create_json, run_action
+from campaign import configuration, gate_statuses, mark_gate, require_gate, telemetry_resource_contract
+from controller import CellState, cells, read_records
+from historical import metric_unit
+from qualification import platform_report, qualify, overhead_report
+from workloads import catalog
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CampaignTests(unittest.TestCase):
+    def setUp(self):
+        self.config = configuration(ROOT)
+        import copy
+        self.cloudwatch = copy.deepcopy(self.config)
+        self.cloudwatch['platform_capture'] = {'mode': 'cloudwatch_only'}
+        self.cloudwatch['telemetry_resource_contract']['extension']['deployed'] = False
+        self.cloudwatch['telemetry_resource_contract']['combined_telemetry_rss']['worker_resource_sampler_scope'] = 'WORKER_PROCESS_ONLY_EXCLUDES_EXTENSION'
+
+    def test_status_marks_stale_gates_and_keeps_reserve_sealed(self):
+        from actions import digest
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'config').mkdir()
+            (root / 'config/campaign.json').write_text('{}')
+            source_path = root / 'campaign-input.py'
+            source_path.write_text('initial')
+            receipt_path = root / 'evidence/actions/fake/terminal.json'
+            receipt_path.parent.mkdir(parents=True)
+            receipt_path.write_text(json.dumps({
+                'status': 'SUCCEEDED', 'outputs': [],
+                'inputs': [{'path': str(source_path), 'sha256': digest(source_path)}],
+            }))
+            gate_dir = root / 'evidence/gates'
+            gate_dir.mkdir(parents=True)
+            (gate_dir / 'prepare.json').write_text(json.dumps({
+                'receipt_path': 'evidence/actions/fake/terminal.json',
+                'receipt_sha256': digest(receipt_path),
+                'config_sha256': digest(root / 'config/campaign.json'),
+            }))
+            # Ordinary status must not parse or expose reserve receipt contents.
+            (gate_dir / 'reserve.json').write_text('{ deliberately sealed')
+            names, statuses = gate_statuses(root)
+            self.assertEqual(names, ['prepare', 'reserve'])
+            self.assertEqual(statuses['prepare']['state'], 'CURRENT')
+            source_path.write_text('changed after gate')
+            _, statuses = gate_statuses(root)
+            self.assertEqual(statuses['prepare']['state'], 'STALE_OR_INVALID')
+            self.assertTrue(statuses['prepare']['reason'].startswith('GATE_INPUT_CHANGED:'))
+            self.assertEqual(statuses['reserve'], {'state': 'SEALED', 'details_omitted': True})
+
+    def test_original_plan_snapshot_locator_reads_content_with_portable_paths(self):
+        from actions import digest
+        from controller import load_original_plan_snapshot
+        from plan_diff import compare_plan_snapshots
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();(root/'config').mkdir();(root/'evidence/plans').mkdir(parents=True)
+            snapshot={'canonical_physical_plan':'Scan input', 'plan_sha256':__import__('hashlib').sha256(b'Scan input').hexdigest(),
+                      'canonicalization_version':'canonical-input-files-v2', 'plan_fingerprint':{'version':'canonical-input-files-v2','sha256':__import__('hashlib').sha256(b'Scan input').hexdigest()}, 'nodes':[{'node_id':0,'name':'DataSourceExec','parent_ids':[],'properties':'PlanProperties { partitioning: UnknownPartitioning(1) }','schema':'Schema { fields: [], metadata: {} }'}], 'values':{'input_bytes':1000,'input_rows':100,'object_count':1,'memory_mb':1769,'target_partitions':1}}
+            path=root/'evidence/plans/cell.json';atomic_create_json(path,snapshot)
+            for absolute in (False,True):
+                locator={'path':str(path if absolute else path.relative_to(root)),'sha256':digest(path),'cell_id':'cell'}
+                catalog=root/'config'/('absolute.json' if absolute else 'relative.json')
+                atomic_create_json(catalog,{'cells':{'cell':{'snapshot':locator}}})
+                saved={'catalog_source':{'path':str(catalog.relative_to(root)),'sha256':digest(catalog),'cell_id':'cell'}}
+                loaded=load_original_plan_snapshot(root,saved)
+                self.assertEqual(loaded,snapshot)
+                self.assertNotEqual(compare_plan_snapshots(loaded,snapshot)['status'],'UNAVAILABLE')
+            path.write_text('{}')
+            with self.assertRaisesRegex(ValueError,'ORIGINAL_PLAN_SNAPSHOT_BYTES_CHANGED'):
+                load_original_plan_snapshot(root,saved)
+
+    def test_controller_preserves_hash_match_but_abstains_on_feature_or_node_disagreement(self):
+        import copy,hashlib
+        from controller import annotate_plan_parity
+        from plan_diff import compare_plan_snapshots,qualified_plan_parity
+        for kind in ('main','auxiliary'):
+            values={'input_bytes':1000,'input_rows':100,'object_count':1,'memory_mb':1769,'target_partitions':1}
+            if kind=='main':values['scans']=1
+            text='DataSourceExec fixture'
+            original={'values':values,'nodes':[{'node_id':0,'name':'DataSourceExec','parent_ids':[],'properties':'PlanProperties { partitioning: UnknownPartitioning(1) }','schema':'Schema { fields: [], metadata: {} }'}],
+                'canonical_physical_plan':text,'plan_fingerprint':{'version':'canonical-input-files-v2','sha256':hashlib.sha256(text.encode()).hexdigest()}}
+            for case in ('match','changed_feature','missing_features','missing_text','changed_node'):
+                worker=copy.deepcopy(original)
+                if case=='changed_feature':worker['values']['memory_mb']=10240
+                elif case=='missing_features':worker.pop('values')
+                elif case=='missing_text':worker.pop('canonical_physical_plan')
+                elif case=='changed_node':worker['nodes'][0]['name']='FilterExec'
+                observation={'feature_snapshots':{'preinvoke':copy.deepcopy(original),'postplan':worker},
+                             'prediction_receipt_sha256':'original-receipt'}
+                before=copy.deepcopy(observation)
+                report=compare_plan_snapshots(original,worker)
+                annotate_plan_parity(observation,original,report,'plan-comparison.json','a'*64)
+                with self.subTest(kind=kind,case=case):
+                    self.assertEqual(observation['plan_fingerprint_parity_status'],'MATCH')
+                    self.assertEqual(qualified_plan_parity(observation),case=='match')
+                    self.assertEqual(observation['plan_parity_status'],'MATCH' if case=='match' else 'MISMATCH' if case in ('changed_feature','changed_node') else 'UNAVAILABLE')
+                    self.assertEqual(observation['feature_snapshots'],before['feature_snapshots'])
+                    self.assertEqual(observation['prediction_receipt_sha256'],'original-receipt')
+
+    def test_original_plan_snapshot_rejects_locator_escape(self):
+        from actions import digest
+        from controller import load_original_plan_snapshot
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/'root';root.mkdir();outside=Path(tmp)/'outside.json';outside.write_text('{}')
+            catalog=root/'catalog.json';atomic_create_json(catalog,{'cells':{'cell':{'snapshot':{'path':'../outside.json','sha256':digest(outside)}}}})
+            with self.assertRaisesRegex(ValueError,'ARCHIVE_PATH_ESCAPE'):
+                load_original_plan_snapshot(root,{'catalog_source':{'path':'catalog.json','sha256':digest(catalog),'cell_id':'cell'}})
+
+    def test_budget_and_all_matrices(self):
+        self.assertEqual(sum(v['cells']*v['cap'] for v in self.config['blocks'].values()), 15584)
+        for block, control in self.config['blocks'].items():
+            matrix = cells(self.config, block, catalog())
+            self.assertEqual(len(matrix), control['cells'])
+            self.assertEqual(matrix, cells(self.config, block, catalog()))
+            self.assertTrue(all(row['scale_factor'] <= 10 for row in matrix))
+
+    def test_telemetry_resource_contract_does_not_claim_combined_rss_cap(self):
+        from campaign import telemetry_resource_contract
+        import copy
+        contract=telemetry_resource_contract(self.config)
+        self.assertEqual(contract['recorder']['controlled_buffer_budget_bytes'],32*1024**2)
+        self.assertEqual(contract['recorder']['producer_wait_ms'],100)
+        self.assertEqual(contract['extension']['raw_batch_cap_bytes'],256*1024)
+        self.assertEqual(contract['extension']['pending_disk_spool_cap_bytes'],64*1024**2)
+        self.assertIsNone(contract['combined_telemetry_rss']['hard_cap_bytes'])
+        self.assertEqual(contract['combined_telemetry_rss']['worker_resource_sampler_scope'], 'WORKER_PROCESS_INCLUDES_INTERNAL_EXTENSION' if self.config.get('platform_capture',{}).get('mode')=='telemetry_api_internal' else 'WORKER_PROCESS_ONLY_EXCLUDES_EXTENSION')
+        changed=copy.deepcopy(self.config)
+        changed['telemetry_resource_contract']['combined_telemetry_rss']['hard_cap_bytes']=64*1024**2
+        with self.assertRaisesRegex(ValueError,'TELEMETRY_RESOURCE_SCOPE_CONTRACT_MISMATCH'):
+            telemetry_resource_contract(changed)
+
+    def test_shared_telemetry_pool_manifest_is_hash_bound_and_sums_to_64_mib(self):
+        manifest=json.loads((ROOT/'config/telemetry-memory-pool-v1.json').read_text())
+        self.assertEqual(sum(row['limit_bytes'] for row in manifest['classes']),64*1024**2)
+        self.assertFalse(manifest['physical_rss_hard_cap'])
+        self.assertEqual(manifest['producer_wait_ms'],100)
+        changed=copy.deepcopy(self.config)
+        changed['telemetry_memory_pool_manifest']['sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'MANIFEST_MISSING_OR_CHANGED'):
+            telemetry_resource_contract(changed)
+
+    def test_archived_input_heads_revalidate_without_a_fresh_remote_claim(self):
+        from input_archive import verify_remote_inputs
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'config').mkdir();(root/'evidence/inputs').mkdir(parents=True)
+            source={'scale_factor':1,'table':'lineitem','s3_key':'sf1/lineitem.parquet','sha256':'abc','size_bytes':12}
+            (root/'config/dataset-manifest.json').write_text(json.dumps({'files':[source]}))
+            cfg={'aws':{'bucket':'b','input_prefix':'p'}}
+            head={'scale_factor':1,'table':'lineitem','bucket':'b','key':'p/sf1/lineitem.parquet',
+                  'expected_sha256':'abc','metadata_sha256':None,'version_id':'version',
+                  'raw_head':{'ContentLength':12,'VersionId':'version','Metadata':{}}}
+            path=root/'evidence/inputs/remote-heads.json';path.write_text(json.dumps({'files':[head]}))
+            with patch('controller.session_clients',side_effect=AssertionError('No fresh network call')):
+                result=verify_remote_inputs(root,cfg)
+            self.assertEqual(result['status'],'ARCHIVED_HEAD_LOCATORS_REVALIDATED_WITH_CURRENT_MANIFEST')
+            self.assertIn('no fresh remote observation',result['scope'])
+            head['raw_head']['ContentLength']=13;path.write_text(json.dumps({'files':[head]}))
+            with self.assertRaisesRegex(ValueError,'ARCHIVED_HEAD_IDENTITY_MISMATCH'):
+                verify_remote_inputs(root,cfg)
+
+    def test_main_independent_partition_axis(self):
+        main = cells(self.config, 'discovery')
+        self.assertEqual(len({(c['query'], c['scale_factor'], c['memory_mb'], c['target_partitions']) for c in main}), 160)
+        self.assertEqual({c['memory_mb'] for c in main}, {1769, 3072, 6144, 10240})
+
+    def test_pending_dispatch_blocks_resume(self):
+        state = CellState({'cap': 24, 'conditioning': 2, 'retained': 10})
+        state.consume({'record_type': 'DISPATCH', 'attempt_id': 'a'})
+        with self.assertRaisesRegex(RuntimeError, 'UNRESOLVED'):
+            state.can_dispatch()
+
+    def test_failed_attempts_are_not_refunded_or_zero_samples(self):
+        state = CellState({'cap': 2, 'conditioning': 0, 'retained': 1})
+        for identity in ('a', 'b'):
+            state.consume({'record_type': 'DISPATCH', 'attempt_id': identity})
+            state.consume({'record_type': 'RESOLUTION', 'attempt_id': identity, 'qualification': {'benchmark_eligible': False}})
+        self.assertFalse(state.can_dispatch())
+        self.assertEqual(state.retained, 0)
+
+    def test_conditioning_and_process_change(self):
+        state = CellState({'cap': 24, 'conditioning': 2, 'retained': 10})
+        for index, process in enumerate(('p', 'p', 'p', 'q', 'q', 'q')):
+            observation = {'process_uuid': process, 'lifecycle': 'warm'}
+            cohort = state.cohort(observation, True)
+            state.consume({'record_type': 'DISPATCH', 'attempt_id': str(index)})
+            state.consume({'record_type': 'OUTCOME', 'attempt_id': str(index), 'observation': observation,
+                           'qualification': {'benchmark_eligible': True}, 'cohort': cohort})
+        self.assertEqual(state.retained, 2)
+        self.assertEqual(state.conditioned, 2)
+
+    def test_unknown_process_not_retained(self):
+        state = CellState({'cap': 24, 'conditioning': 2, 'retained': 10})
+        self.assertEqual(state.cohort({'lifecycle': 'unknown'}, True), 'lifecycle_unknown')
+
+    def test_reset_lifecycle_restarts_conditioning_even_if_process_identity_repeats(self):
+        state = CellState({'cap': 24, 'conditioning': 2, 'retained': 10})
+        cohorts = []
+        for i, classification in enumerate(('warm', 'warm', 'reset', 'warm', 'warm')):
+            observation = {'process_uuid': 'p', 'lifecycle': classification}
+            cohort = state.cohort(observation, True); cohorts.append(cohort)
+            state.consume({'record_type': 'DISPATCH', 'attempt_id': str(i)})
+            state.consume({'record_type': 'OUTCOME', 'attempt_id': str(i), 'observation': observation,
+                'qualification': {'benchmark_eligible': True}, 'cohort': cohort})
+        self.assertEqual(cohorts, ['conditioning', 'conditioning', 'conditioning', 'conditioning', 'retained'])
+
+    def test_duplicate_outcome_rejected(self):
+        state = CellState({'cap': 2, 'conditioning': 0, 'retained': 1})
+        state.consume({'record_type': 'DISPATCH', 'attempt_id': 'a'})
+        row = {'record_type': 'OUTCOME', 'attempt_id': 'a', 'qualification': {'benchmark_eligible': False}}
+        state.consume(row)
+        with self.assertRaisesRegex(ValueError, 'DUPLICATE'):
+            state.consume(row)
+
+    def test_torn_ledger_never_silently_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'ledger.jsonl'; path.write_text('{"record_type":"DISPATCH"}\n{"broken"')
+            with self.assertRaisesRegex(ValueError, 'TORN_RECORD'):
+                read_records(path)
+
+    def test_missing_platform_is_missing_not_zero(self):
+        report = platform_report('', 'request')
+        self.assertFalse(report['join_complete'])
+        self.assertNotIn('duration_ms', report)
+
+    def test_report_join_does_not_match_wrong_request(self):
+        raw = 'REPORT RequestId: r\tDuration: 3 ms\tBilled Duration: 4 ms\tMemory Size: 1769 MB\tMax Memory Used: 100 MB\t'
+        self.assertTrue(platform_report(raw, 'r')['join_complete'])
+        self.assertFalse(platform_report(raw, 'wrong')['join_complete'])
+
+    def test_qualification_requires_independent_flags_and_outer_closure(self):
+        request = {'campaign_id': 'c', 'block': 'discovery', 'cell_id': 'cell', 'attempt_id': 'a',
+                   'spec': {'memory_mb': 1769}, 'expected_identities': {'build': 'hash'}, 'trace_enabled': True}
+        observation = dict(request, schema_version=3, identities={'build': 'hash'}, request_id='r',
+            query_success=True, correctness_success=True, trace_complete=True, cleanup_success=True,
+            feature_snapshots={'postplan': {'plan_sha256': 'plan', 'physical_plan': 'physical'}},
+            boundary={'handler': 'application_handler_prefix_v3'})
+        names = ['fetch_ns', 'input_verify_ns', 'table_register_ns', 'planning_ns', 'query_collect_ns', 'result_validate_ns', 'cleanup_ns']
+        observation['stages_ns'] = {name: 1 for name in names}; observation['stages_ns']['handler_ns'] = 7
+        observation['outer_stage_names'] = names
+        platform = {'request_id': 'r', 'join_complete': True, 'memory_mb': 1769}
+        self.assertTrue(qualify(request, observation, platform, True)['benchmark_eligible'])
+        self.assertFalse(qualify(request, observation, platform, False)['benchmark_eligible'])
+        observation['stages_ns']['handler_ns'] = 6
+        self.assertIn('OUTER_STAGE_CLOSURE_MISMATCH', qualify(request, observation, platform, True)['qualification_errors'])
+
+    def test_higher_overhead_reported_not_auto_rejected(self):
+        report = overhead_report([{'cell_id': 'c', 'treatment': 'off', 'handler_total_ns': 100},
+                                  {'cell_id': 'c', 'treatment': 'on', 'handler_total_ns': 200}], self.config)
+        self.assertFalse(report['preferred_targets_met'])
+        self.assertFalse(report['overhead_is_a_rejection_gate'])
+        self.assertEqual(report['measurement_scope']['estimand'],'INCREMENTAL_DETAILED_EVENT_TRACING_OVERHEAD')
+        self.assertFalse(report['measurement_scope']['differing_control']['off']['trace_enabled'])
+        extension_scope = 'external Telemetry API extension absent in both treatments' if self.config.get('platform_capture', {}).get('mode') == 'cloudwatch_only' else 'same internal Telemetry API collector in the worker process' if self.config.get('platform_capture',{}).get('mode')=='telemetry_api_internal' else 'same external Telemetry API extension'
+        self.assertIn(extension_scope,report['measurement_scope']['common_controls'])
+
+    def test_capture_qualification_rejects_boundary_only_legacy_identity_evidence(self):
+        from campaign import qualify_capture
+        from unittest.mock import patch
+        row={'record_type':'OUTCOME','block':'readiness','cell_id':'Q1-sf1-m10240-n1',
+             'qualification':{'benchmark_eligible':True},
+             'observation':{'query_success':True,'plan_parity_status':'MATCH',
+                            'trace_index':{'boundaries':{'1':'parquet.codec.decompress','2':'parquet.batch.decode_to_arrow'}}}}
+        with tempfile.TemporaryDirectory() as tmp, patch('campaign.require_gate'), patch('campaign.read_records',return_value=[row]):
+            with self.assertRaisesRegex(ValueError,'PARQUET_IDENTITY_COVERAGE_NOT_QUALIFIED'):
+                qualify_capture(Path(tmp),self.config)
+
+    def test_capture_qualification_requires_page_metadata_and_values_boundary_coverage(self):
+        from campaign import qualify_capture
+        from trace_reader import IDENTITY_CONTRACT
+        from unittest.mock import patch
+        row={'record_type':'OUTCOME','block':'readiness','cell_id':'Q1-sf1-m10240-n1',
+             'qualification':{'benchmark_eligible':True},
+             'observation':{'query_success':True,'plan_parity_status':'MATCH',
+                'trace_identity_coverage':{'contract':IDENTITY_CONTRACT,'complete':True},
+                'trace_index':{'configured_memory_budget_bytes':32*1024**2,
+                               'boundaries':{'1':'parquet.codec.decompress','2':'parquet.batch.decode_to_arrow'}}}}
+        with tempfile.TemporaryDirectory() as tmp, patch('campaign.require_gate'), patch('campaign.read_records',return_value=[row]):
+            with self.assertRaisesRegex(ValueError,'DIRECT_SOURCE_BOUNDARY_COVERAGE_MISSING'):
+                qualify_capture(Path(tmp),self.config)
+
+    def test_faults_are_bounded_separate_from_real_oom_claims(self):
+        from controller import validate_fault_outcome
+        matrix = cells(self.config, 'faults')
+        self.assertEqual(len(matrix), 16)
+        self.assertEqual({row['memory_mb'] for row in matrix}, {10240})
+        result = validate_fault_outcome('storage_guard', {'query_success': False, 'failure': {'stage': 'setup', 'message': 'STORAGE_EXHAUSTED injected guard'}})
+        self.assertTrue(result['passed'])
+        self.assertFalse(result['benchmark_sample'])
+        self.assertFalse(validate_fault_outcome('incorrect_reference', {'query_success': False})['passed'])
+
+    def test_unknown_native_metrics_not_relabelled(self):
+        self.assertEqual(metric_unit({'name': 'future_metric_time'}), ('UNKNOWN', 'NOT_INFERRED'))
+        self.assertEqual(metric_unit({'name': 'start_timestamp'})[0], 'unix_epoch_ns')
+        self.assertEqual(metric_unit({'name': 'elapsed_compute'})[0], 'ns')
+
+    def test_overhead_accounts_for_infeasibility_without_hiding_missing_capture(self):
+        statuses = {f'c{i}-{t}': {'feasibility_status': 'FEASIBLE_COMPLETE'} for i in range(160) for t in ('on', 'off')}
+        statuses['c159-on']['feasibility_status'] = 'CONFIRMED_INFEASIBLE_IN_CAPTURE'
+        pairs = [{'cell_id': f'c{i}', 'treatment': t, 'handler_total_ns': 100} for i in range(159) for t in ('on', 'off')]
+        pairs.append({'cell_id': 'c159', 'treatment': 'off', 'handler_total_ns': 100})
+        report = overhead_report(pairs, self.config, statuses)
+        self.assertTrue(report['feasibility_coverage']['complete'])
+        self.assertEqual(report['paired_cells'], 159)
+        self.assertEqual(len(report['feasibility_coverage']['feasibility_transitions']), 1)
+        statuses['c159-on']['feasibility_status'] = 'UNKNOWN'
+        self.assertFalse(overhead_report(pairs, self.config, statuses)['feasibility_coverage']['complete'])
+
+    def test_action_snapshots_explicit_source_and_journal_retains_command(self):
+        from actions import render_journal
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); source = root / 'script.py'; source.write_text('answer = 42\n')
+            receipt = run_action(root, 'example', ['python', 'script.py', 'two words'], lambda _: {'status': 'DONE'}, inputs=[source], why='Keep the reason.')
+            source.write_text('answer = 0\n')
+            directory = root / 'evidence/actions' / receipt['action_id']
+            snapshot = json.loads((directory / 'input-snapshots.json').read_text())[0]
+            self.assertEqual((root / snapshot['archived_path']).read_text(), 'answer = 42\n')
+            journal = render_journal(root).read_text()
+            self.assertIn("python script.py 'two words'", journal)
+            self.assertIn('Keep the reason.', journal)
+
+    def test_platform_timeout_remains_failure_not_zero_time_or_fake_worker_identity(self):
+        from controller import settle_function_failure
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); base = root / 'attempt'; base.mkdir()
+            state = CellState({'cap': 2, 'conditioning': 0, 'retained': 1})
+            dispatch = {'record_type': 'DISPATCH', 'attempt_id': 'a', 'deployment_identity': {'version': '1', 'package_sha256': 'build'}}
+            state.consume(dispatch)
+            request = {'campaign_id': 'c', 'block': 'stress', 'cell_id': 'cell', 'attempt_id': 'a',
+                'spec': {'memory_mb': 1769}, 'expected_identities': {'build': 'build'}, 'preinvoke_snapshot': {}}
+            log = 'REPORT RequestId: r\tDuration: 900000 ms\tBilled Duration: 900001 ms\tMemory Size: 1769 MB\tMax Memory Used: 100 MB\tStatus: timeout'
+            result = settle_function_failure(root, 'stress', {'cell_id': 'cell'}, state, base, request,
+                dispatch, {'FunctionError': 'Unhandled', 'ExecutedVersion': '1'}, {'errorType': 'Sandbox.Timedout'}, log, 1)
+            self.assertEqual(result['observation']['failure']['category'], 'TIMEOUT')
+            self.assertEqual(result['observation']['stages_ns'], {})
+            self.assertIsNone(result['observation']['worker_identities'])
+            self.assertTrue(result['qualification']['failure_identity_complete'])
+            self.assertFalse(result['qualification']['benchmark_eligible'])
+            self.assertEqual(state.retained, 0)
+
+    def test_worker_and_external_extension_are_separate_archives(self):
+        from campaign import build
+        from unittest.mock import patch
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); header = bytearray(64); header[:4] = b'\x7fELF'; header[4] = 2; header[18] = 62
+            for relative in ('bootstrap/bootstrap', 'telemetry-extension/bootstrap'):
+                path = root / 'evidence/build/lambda' / relative; path.parent.mkdir(parents=True); path.write_bytes(header)
+            with patch('campaign.require_verified_sources', return_value={'schema_version': 3, 'artifacts': []}), patch('campaign.subprocess_checked'), patch('campaign.os.system', return_value=0):
+                build(root, root / 'action')
+            with zipfile.ZipFile(root / 'evidence/build/worker.zip') as archive:
+                self.assertEqual(archive.namelist(), ['bootstrap'])
+            with zipfile.ZipFile(root / 'evidence/build/telemetry-layer.zip') as archive:
+                self.assertEqual(archive.namelist(), ['extensions/granular-telemetry'])
+                self.assertTrue(archive.getinfo('extensions/granular-telemetry').external_attr >> 16 & 0o111)
+
+    def test_layer_publish_is_content_bound_and_resumable_without_presigned_url(self):
+        import copy
+        import base64
+        from actions import digest
+        from controller import deploy_layer, function_config, validate_function
+        class Client:
+            calls = 0
+            def list_layer_versions(self, **kwargs): return {'LayerVersions': []}
+            def publish_layer_version(self, **kwargs):
+                self.calls += 1
+                self.value = {'Version': 1, 'LayerVersionArn': 'arn:owned:1', 'Description': kwargs['Description'],
+                    'CompatibleRuntimes': kwargs['CompatibleRuntimes'], 'CompatibleArchitectures': kwargs['CompatibleArchitectures'],
+                    'Content': {'CodeSha256': base64.b64encode(bytes.fromhex(digest(package))).decode(), 'Location': 'presigned-secret'}}
+                return self.value
+            def get_layer_version(self, **kwargs): return self.value
+        with tempfile.TemporaryDirectory() as tmp:
+            full_config=copy.deepcopy(self.config);full_config.pop('platform_capture',None)
+            full_config['telemetry_resource_contract']['extension']['deployed']=True
+            root = Path(tmp); package = root / 'evidence/build/telemetry-layer.zip'; package.parent.mkdir(parents=True); package.write_bytes(b'layer-fixture')
+            client = Client(); first = deploy_layer(root, full_config, client, 'source')
+            self.assertNotIn('Location', first['content']); self.assertNotIn('presigned-secret', json.dumps(first))
+            self.assertEqual(deploy_layer(root, full_config, client, 'source'), first); self.assertEqual(client.calls, 1)
+            expected = function_config(full_config, 1769, 'a'*64, first['arn'], first['package_sha256'])
+            actual = dict(expected, Layers=[{'Arn': first['arn']}], CodeSha256=base64.b64encode(bytes.fromhex('a'*64)).decode())
+            validate_function(actual, expected, 'a'*64)
+            actual['Layers'] = []
+            with self.assertRaisesRegex(ValueError, 'Layers'):
+                validate_function(actual, expected, 'a'*64)
+
+    def test_cloudwatch_profile_deploys_functions_without_any_layer_api(self):
+        import base64
+        import hashlib
+        from unittest.mock import patch
+        from controller import deploy
+        class Missing(Exception):pass
+        class Client:
+            class exceptions:ResourceNotFoundException=Missing
+            def __init__(self):self.functions={};self.created=[]
+            def __getattr__(self,name):raise AssertionError('Unexpected AWS API: '+name)
+            def get_function_configuration(self,FunctionName,**kwargs):
+                if FunctionName not in self.functions:raise Missing()
+                return self.functions[FunctionName]
+            def create_function(self,**kwargs):
+                self.assert_no_layer(kwargs)
+                actual={k:v for k,v in kwargs.items() if k not in ('Code','Publish','Tags')}
+                actual.update(FunctionArn='arn:owned:'+kwargs['FunctionName'],Version='1',
+                    CodeSha256=base64.b64encode(hashlib.sha256(kwargs['Code']['ZipFile']).digest()).decode())
+                self.functions[kwargs['FunctionName']]=actual;self.created.append(kwargs)
+                return {'Version':'1'}
+            def assert_no_layer(self,kwargs):
+                if kwargs['Layers'] or kwargs['Environment']['Variables']['TELEMETRY_BUILD_ID']:
+                    raise AssertionError('Layer leaked into CloudWatch-only function')
+            def get_waiter(self,name):return self
+            def wait(self,**kwargs):pass
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);package=root/'evidence/build/worker.zip';package.parent.mkdir(parents=True);package.write_bytes(b'worker')
+            client=Client()
+            with patch('controller.verify_sources',return_value='source'),patch('controller.session_clients',return_value=(None,client,None,{'Account':self.cloudwatch['aws']['account']})):
+                result=deploy(root,self.cloudwatch)
+            self.assertEqual(len(client.created),4)
+            self.assertEqual(result['telemetry_extension_status'],'NOT_DEPLOYED')
+            index=json.loads((root/'evidence/deployment/index.json').read_text())
+            self.assertIsNone(index['telemetry_layer'])
+            self.assertTrue(all(r['telemetry_layer_arn'] is None and r['telemetry_layer_sha256'] is None for r in index['functions']))
+            self.assertFalse((root/'evidence/deployment/telemetry-layer-publish-started.json').exists())
+
+    def test_cloudwatch_request_has_null_telemetry_identity_and_keeps_worker_trace(self):
+        from controller import build_request
+        from actions import digest
+        from unittest.mock import patch
+        def existing_or_worker(path):
+            if Path(path).name=='telemetry-layer.zip':raise AssertionError('Unused layer cannot become request identity')
+            return 'a'*64 if Path(path).name=='worker.zip' else digest(path)
+        with patch('controller.digest',side_effect=existing_or_worker):
+            request=build_request(ROOT,self.cloudwatch,'readiness',cells(self.cloudwatch,'readiness')[0],'a')
+        self.assertIsNone(request['expected_identities']['telemetry'])
+        self.assertTrue(request['trace_enabled'])
+        self.assertEqual(request['preinvoke_snapshot']['plan_fingerprint']['version'],'canonical-input-files-v2')
+
+    def test_cloudwatch_cleanup_never_calls_layer_api(self):
+        from controller import cleanup,deploy_layer,function_config
+        from unittest.mock import patch
+        class Client:
+            def __getattr__(self,name):raise AssertionError('Layer API forbidden: '+name)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);atomic_create_json(root/'evidence/deployment/index.json',{'functions':[],'telemetry_layer':None})
+            client=Client()
+            self.assertIsNone(deploy_layer(root,self.cloudwatch,client,'source'))
+            with patch('controller.session_clients',return_value=(None,client,None,None)):
+                result=cleanup(root,self.cloudwatch)
+            self.assertEqual(result['telemetry_extension_status'],'NOT_DEPLOYED_NO_LAYER_API_CALLED')
+            with self.assertRaisesRegex(ValueError,'CLOUDWATCH_ONLY_LAYER_MUST_BE_ABSENT'):
+                function_config(self.cloudwatch,1769,'a'*64,'arn:unexpected','b'*64)
+
+    def test_shared_budget_counts_original_and_variant_dispatches_once(self):
+        from controller import shared_dispatch_count,ledger_path
+        from actions import append_jsonl
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);variant=root/'variant';variant.mkdir()
+            base={'attempt_ceiling':15584,'blocks':{'readiness':{},'reserve':{}}}
+            atomic_create_json(root/'config/campaign.json',base)
+            config=dict(base,related_campaign_roots=['..','..','.'])
+            for folder,block,attempt in ((root,'readiness','base-a'),(root,'reserve','base-b'),(variant,'readiness','variant-a')):
+                append_jsonl(ledger_path(folder,block),{'record_type':'DISPATCH','attempt_id':attempt})
+                append_jsonl(ledger_path(folder,block),{'record_type':'OUTCOME','attempt_id':attempt})
+            self.assertEqual(shared_dispatch_count(variant,config),3)
+            self.assertEqual(shared_dispatch_count(root,base),2)
+
+    def test_status_reports_local_ledgers_when_shared_budget_approval_is_unresolved(self):
+        from campaign import current_status
+        from actions import append_jsonl
+        from controller import ledger_path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); config={'campaign_id':'r10-test','blocks':{'readiness':{},'reserve':{}}}
+            append_jsonl(ledger_path(root,'readiness'),{'record_type':'DISPATCH','attempt_id':'a1'})
+            with patch('controller.shared_budget_summary',side_effect=ValueError('BUDGET_APPROVAL_MISSING')):
+                result=current_status(root,config)
+            self.assertEqual(result['shared_budget']['status'],'UNRESOLVED_FAIL_CLOSED')
+            self.assertEqual(result['shared_budget']['error'],'BUDGET_APPROVAL_MISSING')
+            self.assertEqual(result['blocks']['readiness']['dispatches'],1)
+            self.assertEqual(result['blocks']['readiness']['pending'],['a1'])
+            self.assertEqual(result['blocks']['reserve']['status'],'SEALED')
+
+    def test_cloudwatch_resource_contract_requires_explicitly_undeployed_extension(self):
+        from campaign import telemetry_resource_contract
+        import copy
+        config=copy.deepcopy(self.cloudwatch)
+        self.assertFalse(telemetry_resource_contract(config)['extension']['deployed'])
+        config['telemetry_resource_contract']['extension']['deployed']=True
+        with self.assertRaisesRegex(ValueError,'TELEMETRY_EXTENSION_DEPLOYMENT_SCOPE_MISMATCH'):
+            telemetry_resource_contract(config)
+
+    def test_late_report_reconciles_without_reinvoking(self):
+        from controller import reconcile_platform_report
+        from unittest.mock import patch
+        class Logs:
+            calls = 0
+            def filter_log_events(self, **kwargs):
+                self.calls += 1
+                message = 'REPORT RequestId: request\tDuration: 3 ms\tBilled Duration: 4 ms\tMemory Size: 1769 MB\tMax Memory Used: 100 MB'
+                return {'events': [] if self.calls == 1 else [{'eventId': 'one', 'message': message}]}
+        with tempfile.TemporaryDirectory() as tmp, patch('controller.time.sleep'):
+            root = Path(tmp); client = Logs()
+            value = reconcile_platform_report(root, self.config, root, {'attempt_id': 'a', 'dispatch_started_utc_ns': 10**12},
+                                              1769, 'request', '', logs_client=client)
+            self.assertTrue(value['join_complete']); self.assertEqual(client.calls, 2)
+            self.assertEqual(len(list(root.rglob('poll-*.json'))), 2)
+
+    def test_missing_report_remains_pending(self):
+        from controller import reconcile_platform_report
+        from unittest.mock import patch
+        class Logs:
+            def filter_log_events(self, **kwargs): return {'events': []}
+        with tempfile.TemporaryDirectory() as tmp, patch('controller.time.sleep'):
+            with self.assertRaisesRegex(RuntimeError, 'REPORT_PENDING'):
+                reconcile_platform_report(Path(tmp), self.config, Path(tmp), {'attempt_id': 'a', 'dispatch_started_utc_ns': 10**12},
+                                          1769, 'request', '', logs_client=Logs())
+
+    def test_spill_headroom_is_prior_measured_and_frozen_per_block(self):
+        from controller import storage_guard_catalog
+        from actions import append_jsonl
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); ledger = root / 'evidence/raw/readiness.jsonl'
+            row = {'record_type': 'OUTCOME', 'qualification': {'identity_complete': True},
+                'observation': {'spec': {'query': 'Q9', 'scale_factor': 10, 'target_partitions': 2},
+                    'nodes': [{'node_id': 1, 'metrics': [{'variant': 'SpilledBytes', 'unit': 'bytes',
+                        'availability': 'MEASURED', 'value': str(100*1024**2), 'partition_id': 0, 'labels': []}]}]}}
+            append_jsonl(ledger, row); first = storage_guard_catalog(root, 'discovery')
+            self.assertEqual(first['allowance_bytes']['Q9-sf10-n2'], 150*1024**2)
+            row['observation']['nodes'][0]['metrics'][0]['value'] = str(200*1024**2); append_jsonl(ledger, row)
+            self.assertEqual(storage_guard_catalog(root, 'discovery'), first)
+
+    def test_engine_pool_limit_is_typed_infeasibility_distinct_from_oom(self):
+        from controller import cell_terminal_states
+        records = []
+        for identity in ('one', 'two'):
+            records.extend([{'record_type': 'DISPATCH', 'cell_id': 'c', 'attempt_id': identity},
+                {'record_type': 'OUTCOME', 'cell_id': 'c', 'attempt_id': identity, 'cohort': 'excluded',
+                 'observation': {'failure': {'category': 'ENGINE_MEMORY_EXHAUSTED'}},
+                 'qualification': {'identity_complete': True, 'platform_join_complete': True, 'benchmark_eligible': False}}])
+        result = cell_terminal_states({'conditioning': 0, 'retained': 1, 'cap': 2}, [{'cell_id': 'c'}], records)['c']
+        self.assertEqual(result['feasibility_status'], 'CONFIRMED_INFEASIBLE_IN_CAPTURE')
+        self.assertEqual(result['failure_counts'], {'ENGINE_MEMORY_EXHAUSTED': 2})
+
+    def test_local_storage_failure_is_preserved_and_qualifies_resource_infeasibility(self):
+        from controller import cell_terminal_states
+        records = []
+        for identity in ('one', 'two'):
+            records.extend([{'record_type': 'DISPATCH', 'cell_id': 'c', 'attempt_id': identity},
+                {'record_type': 'OUTCOME', 'cell_id': 'c', 'attempt_id': identity, 'cohort': 'excluded',
+                 'observation': {'failure': {'category': 'LOCAL_STORAGE_EXHAUSTED'}},
+                 'qualification': {'identity_complete': True, 'platform_join_complete': True, 'benchmark_eligible': False}}])
+        result = cell_terminal_states({'conditioning': 0, 'retained': 1, 'cap': 2}, [{'cell_id': 'c'}], records)['c']
+        self.assertEqual(result['feasibility_status'], 'CONFIRMED_INFEASIBLE_IN_CAPTURE')
+        self.assertEqual(result['failure_counts'], {'LOCAL_STORAGE_EXHAUSTED': 2})
+
+    def test_verification_gate_binds_source_bytes_and_file_set(self):
+        from campaign import source_identity, require_verified_sources
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); (root/'config').mkdir(); (root/'config/campaign.json').write_text('{}')
+            (root/'src').mkdir(); source = root/'src/lib.rs'; source.write_text('original')
+            def checked(directory):
+                path = directory/'verified-source-identity.json'; atomic_create_json(path, source_identity(root))
+                return {'artifact_paths': [path]}
+            receipt = run_action(root, 'verify-local', ['python', 'verify'], checked)
+            mark_gate(root, 'verify-local', receipt)
+            self.assertEqual(require_verified_sources(root), source_identity(root))
+            source.write_text('changed')
+            with self.assertRaisesRegex(ValueError, 'LOCAL_VERIFICATION_STALE_SOURCE'):
+                require_verified_sources(root)
+            source.write_text('original'); added = root/'src/new.rs'; added.write_text('new')
+            with self.assertRaisesRegex(ValueError, 'LOCAL_VERIFICATION_STALE_SOURCE'):
+                require_verified_sources(root)
+            added.unlink(); source.unlink()
+            with self.assertRaisesRegex(ValueError, 'LOCAL_VERIFICATION_STALE_SOURCE'):
+                require_verified_sources(root)
+
+    def test_local_verification_records_pending_approvals_but_release_closure_stays_strict(self):
+        from campaign import source_identity
+        from archive import source_paths
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'config').mkdir()
+            config={'shared_budget_amendment':{'approval_path':'evidence/receipts/approvals/readiness.json','approval_sha256':'a'*64},
+                    'local_archive_cache':{'mode':'s3_durable_bounded','approval_path':'evidence/receipts/approvals/cache.json','approval_sha256':'b'*64}}
+            atomic_create_json(root/'config/campaign.json',config)
+            with self.assertRaisesRegex(ValueError,'SOURCE_APPROVAL_BYTES_MISSING:shared_budget_amendment'):
+                source_paths(root)
+            identity=source_identity(root,allow_pending_approvals=True)
+            self.assertEqual([row['name'] for row in identity['pending_approval_references']],
+                             ['shared_budget_amendment','local_archive_cache'])
+            self.assertTrue(all(row['status']=='APPROVAL_BYTES_MISSING_LOCAL_VERIFICATION_ONLY'
+                                for row in identity['pending_approval_references']))
+
+    def test_verification_without_source_identity_is_not_build_eligible(self):
+        from campaign import require_verified_sources
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); (root/'config').mkdir(); (root/'config/campaign.json').write_text('{}')
+            receipt = run_action(root, 'verify-local', ['python', 'verify'], lambda _: {'status': 'OLD_GATE'})
+            mark_gate(root, 'verify-local', receipt)
+            with self.assertRaisesRegex(ValueError, 'LOCAL_VERIFICATION_SOURCE_IDENTITY_REQUIRED'):
+                require_verified_sources(root)
+
+    def test_model_freeze_requires_auxiliary_capture_and_platform_gate(self):
+        from campaign import dispatch
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch('campaign.require_gate') as gate, patch('campaign.export_block') as export, patch('campaign.subprocess_checked') as command:
+                result = dispatch(SimpleNamespace(command='freeze'), root, {}, root / 'action')
+            names = [call.args[1] for call in gate.call_args_list]
+            self.assertIn('auxiliary', names); self.assertIn('platform-auxiliary', names)
+            self.assertIn('auxiliary', [call.args[1] for call in export.call_args_list])
+            argv = command.call_args.args[0]; self.assertIn('--aux-input', argv)
+            self.assertIn(root / 'evidence/derived/auxiliary.jsonl', result['artifact_paths'])
+
+    def test_gate_checks_outputs_and_real_terminal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); (root/'config').mkdir(); (root/'config/campaign.json').write_text('{}')
+            output = root/'result.json'; atomic_create_json(output, {'done': True})
+            receipt = run_action(root, 'test', ['python', 'test'], lambda _: {'artifact_paths': [output]})
+            mark_gate(root, 'test', receipt); require_gate(root, 'test')
+            output.write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'GATE_OUTPUT_CHANGED'):
+                require_gate(root, 'test')
+
+    def test_copied_reference_coverage_qualifies_only_variant_local_bytes(self):
+        from campaign import dispatch
+        from actions import digest
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'variant'
+            refs = root / 'evidence/references'; refs.mkdir(parents=True)
+            records = []
+            for query in self.config['matrix']['queries']:
+                for scale in self.config['matrix']['scale_factors']:
+                    name = f'{query}-SF{scale}.json'
+                    reference = refs / name
+                    reference.write_text(json.dumps({'oracle': {'source': 'actual_local_execution'}}))
+                    records.append({'query': query, 'scale_factor': scale,
+                        'status': 'DUCKDB_REFERENCE_GENERATED', 'path': str(Path(tmp) / 'original' / name),
+                        'sha256': digest(reference)})
+            coverage = refs / 'coverage.json'
+            coverage.write_text(json.dumps({'generated': 20, 'records': records}))
+            original_coverage = coverage.read_bytes()
+            with patch('campaign.require_gate'), patch('campaign.subprocess_checked', side_effect=AssertionError('Oracle must not rerun')):
+                result = dispatch(SimpleNamespace(command='references'), root, self.config, root / 'action')
+            self.assertEqual(coverage.read_bytes(), original_coverage)
+            self.assertEqual(len(result['artifact_paths']), 21)
+            self.assertTrue(all(path.is_relative_to(root) for path in result['artifact_paths']))
+            self.assertEqual(result['reference_reuse'][0]['original_path'], records[0]['path'])
+            (refs / Path(records[0]['path']).name).write_text('{}')
+            with patch('campaign.require_gate'), self.assertRaisesRegex(ValueError, 'REFERENCE_COVERAGE_IDENTITY_MISMATCH'):
+                dispatch(SimpleNamespace(command='references'), root, self.config, root / 'action')
+
+    def test_close_snapshots_canonical_parent_journal_inside_variant_archive(self):
+        from campaign import dispatch
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp); root = parent / 'variant'
+            (root / 'evidence/actions').mkdir(parents=True)
+            journal = parent / 'ENGINEERING-JOURNAL.md'; journal.write_text('# One canonical journal\n')
+            cfg = {'blocks': {}, 'documentation': {'canonical_journal': '../ENGINEERING-JOURNAL.md'}}
+            with patch('campaign.require_gate'), patch('campaign.create_manifest') as create, patch('campaign.verify_manifest'):
+                dispatch(SimpleNamespace(command='close'), root, cfg, root / 'action')
+            snapshot = root / 'evidence/closure/journal-at-close.json'
+            saved = json.loads(snapshot.read_text())
+            self.assertEqual(saved['text'], journal.read_text())
+            self.assertEqual(saved['source_path'], '../ENGINEERING-JOURNAL.md')
+            self.assertIn(snapshot, create.call_args.args[1])
+            self.assertNotIn(journal, create.call_args.args[1])
+
+
+if __name__ == '__main__':
+    unittest.main()

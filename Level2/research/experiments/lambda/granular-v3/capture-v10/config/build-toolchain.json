@@ -1,0 +1,79 @@
+{
+  "build_note": "Tool archive and wheel are preserved; extracted tool hashes must match this manifest before use. Exploratory build is not a source-freeze or deployment gate.",
+  "cargo_lambda_expected_release_sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
+  "cargo_lambda_release_url": "https://github.com/cargo-lambda/cargo-lambda/releases/download/v1.9.2/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+  "cargo_lambda_version": "1.9.2",
+  "cargo_version": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "commands": {
+    "bootstrap": [
+      "cargo",
+      "lambda",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--x86-64",
+      "--features",
+      "lambda",
+      "--bin",
+      "bootstrap",
+      "--lambda-dir",
+      "evidence/build/lambda",
+      "--output-format",
+      "binary",
+      "-j",
+      "4"
+    ],
+    "extension": [
+      "cargo",
+      "lambda",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--x86-64",
+      "--features",
+      "lambda",
+      "--bin",
+      "telemetry-extension",
+      "--lambda-dir",
+      "evidence/build/lambda",
+      "--output-format",
+      "binary",
+      "-j",
+      "4"
+    ]
+  },
+  "docker_engine_available": false,
+  "host": "aarch64-apple-darwin",
+  "install_method": "official Cargo Lambda GitHub release tarball plus phase-local extraction of PyPI ziglang wheel",
+  "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "schema_version": 1,
+  "status": "PINNED_LOCAL_BUILD_TOOLCHAIN",
+  "target": "x86_64-unknown-linux-gnu",
+  "tools": {
+    "cargo_lambda_archive": {
+      "bytes": 12616969,
+      "path": "evidence/build/toolchain/cargo-lambda-v1.9.2.aarch64-apple-darwin.tar.gz",
+      "sha256": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083"
+    },
+    "cargo_lambda_executable": {
+      "bytes": 28174416,
+      "path": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+      "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56"
+    },
+    "zig_executable": {
+      "bytes": 181186528,
+      "path": "tools/zig/0.14.1/ziglang/zig",
+      "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+    },
+    "zig_wheel": {
+      "bytes": 82418439,
+      "path": "evidence/build/toolchain/zig-wheel/ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+      "sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+    }
+  },
+  "zig_version": "0.14.1",
+  "zig_wheel_name": "ziglang-0.14.1-py3-none-macosx_12_0_arm64.whl",
+  "zig_wheel_sha256": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+}

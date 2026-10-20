@@ -1,0 +1,47 @@
+{
+  "cells": [
+    {
+      "cell_id": "Q1-sf1-m10240-n1",
+      "comparison_sha256": "fdabd3a60d77ff0528a47b2a4d1abd40fa7571f63f52288bf0e8bdb308c92984",
+      "observation_sha256": "1ed8497eb350d3fea731b5b11f3dd7438805e010609c4c6450b2cf20aadc6e11",
+      "source_action": "capture-v4/4487016894cf4795ad6c23923ee87316"
+    },
+    {
+      "cell_id": "Q18-sf10-m10240-n1",
+      "comparison_sha256": "2694c63538c3f8ead4790c5fbc2333398e487f472c9be6cbf27bd2ff4619d48f",
+      "observation_sha256": "465d820ad50ef923b6a3a4ec6d1fcf4c5080f7b1409832568b86fca0040543dc",
+      "source_action": "capture-v4/4487016894cf4795ad6c23923ee87316"
+    },
+    {
+      "cell_id": "Q3-sf2-m10240-n1",
+      "comparison_sha256": "8f1ecc367556051d07e9d74d5d4cd17951f38c89af6c0c21465a74df39f12096",
+      "observation_sha256": "d56c3e3fdcef3e6e50f52b146e5cbac206d4437762ebcc4bb6c24dac40478451",
+      "source_action": "capture-v4/4487016894cf4795ad6c23923ee87316"
+    },
+    {
+      "cell_id": "Q9-sf10-m10240-n2",
+      "comparison_sha256": "d35b070c1de744b53e1440254ed23c78912d61f900b757c59fe231dbca70dbfa",
+      "observation_sha256": "20edd8969600baa25b9f9d1ed119ed07c198d500631275e3b3cbd726a951a1cd",
+      "source_action": "capture-v4/4487016894cf4795ad6c23923ee87316"
+    },
+    {
+      "cell_id": "T01-sf1-m1769-n1",
+      "comparison_sha256": "a1f5ecc8d80d36379d756ec2d4a1b3b7814018bf4f54ff76dfb2ea1ddb98232a",
+      "observation_sha256": "30ddbb1eb6d6b90e71374ecf854b21ddfe5ae022337d06c68c91e7ada3bd7b44",
+      "source_action": "capture-v4/4487016894cf4795ad6c23923ee87316"
+    },
+    {
+      "cell_id": "T14-sf10-m10240-n2",
+      "comparison_sha256": "63721b381cb81d7379d25a7b78c44fe8b6b2fcc122a4418cbac2804445a91ca9",
+      "observation_sha256": "8e96f6c9d264207956c272afdcc21d78fd51a0d7fbc62d392d74c4c98392f16a",
+      "source_action": "capture-v4/4487016894cf4795ad6c23923ee87316"
+    },
+    {
+      "cell_id": "Wparquet-100000-m10240",
+      "comparison_sha256": "f597fc1460f918f7054126c47933b8094035ea899a3b0ef5e371ec18e970feac",
+      "observation_sha256": "b3c1b2d635247ed6fa7474f075b210d7dd2e8f88e02092b226633add6c028325",
+      "source_action": "capture-v4/4487016894cf4795ad6c23923ee87316"
+    }
+  ],
+  "scope": "Independent native metadata-only evidence, no query collection or cloud invocation. Original bytes retained."
+}

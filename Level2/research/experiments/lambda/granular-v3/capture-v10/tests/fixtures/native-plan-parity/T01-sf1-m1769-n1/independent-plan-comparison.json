@@ -1,0 +1,151 @@
+{
+  "added_nodes": [],
+  "canonical_text_diff": [],
+  "catalog_fingerprint": {
+    "computed_sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+    "original": {
+      "sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+      "version": "canonical-input-files-v2"
+    },
+    "validation": "VERIFIED"
+  },
+  "catalog_nodes_status": "AVAILABLE",
+  "catalog_snapshot": {
+    "availability": "PREINVOKE",
+    "available_at": "PREINVOKE",
+    "canonical_physical_plan": "DataSourceExec: file_groups={1 group: [[<INPUT_ROOT>/lineitem.parquet:0..231669547]]}, projection=[l_orderkey], file_type=parquet\n",
+    "canonical_plan_sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+    "canonicalization_version": "canonical-input-files-v2",
+    "catalog_binary_sha256": "53d2a5e307ab9a219101e35453593e7cd0e72a1675e21e6687fdfd7e42d44729",
+    "catalog_preinvoke": true,
+    "cell": {
+      "catalog_file_sha256": "61e2064b5e17dbd2a020d195a0309c63447a1c723f3d5987d80dcbff83e98bc4",
+      "cell_id": "T01-sf1-m1769-n1",
+      "kind": "operator",
+      "memory_mb": 1769,
+      "scale_factor": 1,
+      "target_partitions": 1,
+      "template": {
+        "name": "scan_narrow",
+        "physical_override": null,
+        "result_policy": "unordered_multiset",
+        "sink": "streaming_validate",
+        "sql": "SELECT l_orderkey FROM lineitem",
+        "sql_sha256": "f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661",
+        "tables": [
+          "lineitem"
+        ],
+        "template_id": "T01"
+      },
+      "template_id": "T01"
+    },
+    "feature_sha256": "aaaa5d895ac9975eb5c26bcf0eb2cf30622db0f0792b022822a1328ff93feae3",
+    "input_identity": "af5a55618ddf45d8a547e444fbfa39cac9abec8dce9848791fd44def1b9d881a",
+    "logical_plan": "Projection: lineitem.l_orderkey [l_orderkey:Int64]\n  TableScan: lineitem [l_orderkey:Int64, l_partkey:Int64, l_suppkey:Int64, l_linenumber:Int32, l_quantity:Decimal128(15, 2), l_extendedprice:Decimal128(15, 2), l_discount:Decimal128(15, 2), l_tax:Decimal128(15, 2), l_returnflag:Utf8View, l_linestatus:Utf8View, l_shipdate:Date32, l_commitdate:Date32, l_receiptdate:Date32, l_shipinstruct:Utf8View, l_shipmode:Utf8View, l_comment:Utf8View]",
+    "manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "nodes": [
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(6000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Exact(6001215)",
+          "total_byte_size": "Exact(377368755)"
+        },
+        "family": "scan",
+        "metrics": [],
+        "name": "DataSourceExec",
+        "node_id": 0,
+        "parent_ids": [],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 377368755,
+          "estimated_rows": 6001215,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      }
+    ],
+    "operator_probe_status": {
+      "absence_semantics": "Optimizer removal/fusion is explicit absence, not zero operator duration; query correctness is checked separately.",
+      "all_expected_present": true,
+      "operators": [
+        {
+          "node_ids": [
+            0
+          ],
+          "operator": "DataSourceExec",
+          "status": "PRESENT_IN_PLAN"
+        }
+      ],
+      "protocol": "aux-operator-presence-v1",
+      "template_id": "T01"
+    },
+    "original_availability": "PREINVOKE",
+    "physical_plan": "DataSourceExec: file_groups={1 group: [[Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf1/lineitem.parquet:0..231669547]]}, projection=[l_orderkey], file_type=parquet\n",
+    "plan_fingerprint": {
+      "sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+      "version": "canonical-input-files-v2"
+    },
+    "plan_sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+    "query_executed": false,
+    "schema_version": 3,
+    "sql": "SELECT l_orderkey FROM lineitem",
+    "sql_sha256": "f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661",
+    "values": {
+      "input_bytes": 231669547,
+      "input_rows": 6001215,
+      "memory_mb": 1769,
+      "object_count": 1,
+      "target_partitions": 1
+    },
+    "workload_catalog_sha256": "61e2064b5e17dbd2a020d195a0309c63447a1c723f3d5987d80dcbff83e98bc4"
+  },
+  "catalog_snapshot_sha256": "e217abbc23875ab4419f3592c1e52f278fa3f61c46e87faf9c1c55bd3bbde0aa",
+  "changed_nodes": [],
+  "edges": {
+    "added": [],
+    "removed": []
+  },
+  "feature_comparison": {
+    "changes": [],
+    "status": "MATCH"
+  },
+  "fingerprint_comparison": "MATCH",
+  "limitation": "Postplan diagnostic only. Does not create a predispatch prediction or retroactively repair plan parity.",
+  "node_comparison_semantics": "Same preorder node IDs; insertion may shift later IDs. No semantic rematching is inferred.",
+  "observed_operator_probe_status": {
+    "absence_semantics": "Optimizer removal/fusion is explicit absence, not zero operator duration; query correctness is checked separately.",
+    "all_expected_present": true,
+    "operators": [
+      {
+        "node_ids": [
+          0
+        ],
+        "operator": "DataSourceExec",
+        "status": "PRESENT_IN_PLAN"
+      }
+    ],
+    "protocol": "aux-operator-presence-v1",
+    "template_id": "T01"
+  },
+  "prediction_inputs_replaced": false,
+  "removed_nodes": [],
+  "schema_version": 1,
+  "status": "MATCH",
+  "structure_comparison": "MATCH",
+  "worker_fingerprint": {
+    "computed_sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+    "original": {
+      "sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+      "version": "canonical-input-files-v2"
+    },
+    "validation": "VERIFIED"
+  },
+  "worker_nodes_status": "AVAILABLE",
+  "worker_precollection_prediction": {
+    "status": "NOT_ENABLED_CAPTURE_ONLY"
+  },
+  "worker_snapshot_sha256": "6bfe3cef8033578a566cd1587e7cc5907cbe7cb6bd76ed9968c0a5010fa18c72"
+}

@@ -1,0 +1,194 @@
+{
+  "added_nodes": [],
+  "canonical_text_diff": [],
+  "catalog_fingerprint": {
+    "computed_sha256": "e574b0ae58c7cce606b99ead6002b37d01586e38e091a0d6c9ab53c024c26313",
+    "original": {
+      "sha256": "e574b0ae58c7cce606b99ead6002b37d01586e38e091a0d6c9ab53c024c26313",
+      "version": "canonical-input-files-v2"
+    },
+    "validation": "VERIFIED"
+  },
+  "catalog_nodes_status": "AVAILABLE",
+  "catalog_snapshot": {
+    "availability": "PREINVOKE",
+    "available_at": "PREINVOKE",
+    "canonical_physical_plan": "RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=2\n  DataSourceExec: file_groups={2 groups: [[<INPUT_ROOT>/lineitem.parquet:0..1273385272], [<INPUT_ROOT>/lineitem.parquet:1273385272..2546770543]]}, projection=[l_orderkey, l_linenumber, l_extendedprice], file_type=parquet\n",
+    "canonical_plan_sha256": "e574b0ae58c7cce606b99ead6002b37d01586e38e091a0d6c9ab53c024c26313",
+    "canonicalization_version": "canonical-input-files-v2",
+    "catalog_binary_sha256": "53d2a5e307ab9a219101e35453593e7cd0e72a1675e21e6687fdfd7e42d44729",
+    "catalog_preinvoke": true,
+    "cell": {
+      "catalog_file_sha256": "61e2064b5e17dbd2a020d195a0309c63447a1c723f3d5987d80dcbff83e98bc4",
+      "cell_id": "T14-sf10-m10240-n2",
+      "kind": "operator",
+      "memory_mb": 10240,
+      "scale_factor": 10,
+      "target_partitions": 2,
+      "template": {
+        "name": "physical_repartition",
+        "physical_override": {
+          "must_observe_operator": true,
+          "operator": "RepartitionExec",
+          "partitioning": "RoundRobinBatch",
+          "partitions_source": "target_partitions"
+        },
+        "result_policy": "unordered_multiset",
+        "sink": "streaming_validate",
+        "sql": "SELECT l_orderkey, l_linenumber, l_extendedprice FROM lineitem",
+        "sql_sha256": "ac9b44dcadceed94f3b85868d433c0b26f817b1c25313159e660fca217da0268",
+        "tables": [
+          "lineitem"
+        ],
+        "template_id": "T14"
+      },
+      "template_id": "T14"
+    },
+    "feature_sha256": "60615d4549dec8943df09142b73af2ec581b53ca3fec56189c40c4dbd419de69",
+    "input_identity": "f7cf4425d148223c3504edea112a60c15c0361c970116edfb83b79de73c33d61",
+    "logical_plan": "Projection: lineitem.l_orderkey, lineitem.l_linenumber, lineitem.l_extendedprice [l_orderkey:Int64, l_linenumber:Int32, l_extendedprice:Decimal128(15, 2)]\n  TableScan: lineitem [l_orderkey:Int64, l_partkey:Int64, l_suppkey:Int64, l_linenumber:Int32, l_quantity:Decimal128(15, 2), l_extendedprice:Decimal128(15, 2), l_discount:Decimal128(15, 2), l_tax:Decimal128(15, 2), l_returnflag:Utf8View, l_linestatus:Utf8View, l_shipdate:Date32, l_commitdate:Date32, l_receiptdate:Date32, l_shipinstruct:Utf8View, l_shipmode:Utf8View, l_comment:Utf8View]",
+    "manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "nodes": [
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(60000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Int32(7)), min_value: Exact(Int32(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Decimal128(Some(10494950),15,2)), min_value: Exact(Decimal128(Some(90091),15,2)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Exact(59986052)",
+          "total_byte_size": "Exact(4133898984)"
+        },
+        "family": "repartition",
+        "metrics": [],
+        "name": "RepartitionExec",
+        "node_id": 0,
+        "parent_ids": [],
+        "partition_count": 2,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: RoundRobinBatch(2), emission_type: Incremental, boundedness: Bounded, evaluation_type: Eager, scheduling_type: Cooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 4133898984,
+          "estimated_rows": 59986052,
+          "partition_count": 2
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(60000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Int32(7)), min_value: Exact(Int32(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Decimal128(Some(10494950),15,2)), min_value: Exact(Decimal128(Some(90091),15,2)), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Exact(59986052)",
+          "total_byte_size": "Exact(4133898984)"
+        },
+        "family": "scan",
+        "metrics": [],
+        "name": "DataSourceExec",
+        "node_id": 1,
+        "parent_ids": [
+          0
+        ],
+        "partition_count": 2,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(2), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 4133898984,
+          "estimated_rows": 59986052,
+          "partition_count": 2
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      }
+    ],
+    "operator_probe_status": {
+      "absence_semantics": "Optimizer removal/fusion is explicit absence, not zero operator duration; query correctness is checked separately.",
+      "all_expected_present": true,
+      "operators": [
+        {
+          "node_ids": [
+            1
+          ],
+          "operator": "DataSourceExec",
+          "status": "PRESENT_IN_PLAN"
+        },
+        {
+          "node_ids": [
+            0
+          ],
+          "operator": "RepartitionExec",
+          "status": "PRESENT_IN_PLAN"
+        }
+      ],
+      "protocol": "aux-operator-presence-v1",
+      "template_id": "T14"
+    },
+    "original_availability": "PREINVOKE",
+    "physical_plan": "RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=2\n  DataSourceExec: file_groups={2 groups: [[Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf10/lineitem.parquet:0..1273385272], [Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf10/lineitem.parquet:1273385272..2546770543]]}, projection=[l_orderkey, l_linenumber, l_extendedprice], file_type=parquet\n",
+    "plan_fingerprint": {
+      "sha256": "e574b0ae58c7cce606b99ead6002b37d01586e38e091a0d6c9ab53c024c26313",
+      "version": "canonical-input-files-v2"
+    },
+    "plan_sha256": "e574b0ae58c7cce606b99ead6002b37d01586e38e091a0d6c9ab53c024c26313",
+    "query_executed": false,
+    "schema_version": 3,
+    "sql": "SELECT l_orderkey, l_linenumber, l_extendedprice FROM lineitem",
+    "sql_sha256": "ac9b44dcadceed94f3b85868d433c0b26f817b1c25313159e660fca217da0268",
+    "values": {
+      "input_bytes": 2546770543,
+      "input_rows": 59986052,
+      "memory_mb": 10240,
+      "object_count": 1,
+      "target_partitions": 2
+    },
+    "workload_catalog_sha256": "61e2064b5e17dbd2a020d195a0309c63447a1c723f3d5987d80dcbff83e98bc4"
+  },
+  "catalog_snapshot_sha256": "a2aeb47e01f65ac685727178c8a72e6f4f49ac900f7e735ee644ccf78433c3fd",
+  "changed_nodes": [],
+  "edges": {
+    "added": [],
+    "removed": []
+  },
+  "feature_comparison": {
+    "changes": [],
+    "status": "MATCH"
+  },
+  "fingerprint_comparison": "MATCH",
+  "limitation": "Postplan diagnostic only. Does not create a predispatch prediction or retroactively repair plan parity.",
+  "node_comparison_semantics": "Same preorder node IDs; insertion may shift later IDs. No semantic rematching is inferred.",
+  "observed_operator_probe_status": {
+    "absence_semantics": "Optimizer removal/fusion is explicit absence, not zero operator duration; query correctness is checked separately.",
+    "all_expected_present": true,
+    "operators": [
+      {
+        "node_ids": [
+          1
+        ],
+        "operator": "DataSourceExec",
+        "status": "PRESENT_IN_PLAN"
+      },
+      {
+        "node_ids": [
+          0
+        ],
+        "operator": "RepartitionExec",
+        "status": "PRESENT_IN_PLAN"
+      }
+    ],
+    "protocol": "aux-operator-presence-v1",
+    "template_id": "T14"
+  },
+  "prediction_inputs_replaced": false,
+  "removed_nodes": [],
+  "schema_version": 1,
+  "status": "MATCH",
+  "structure_comparison": "MATCH",
+  "worker_fingerprint": {
+    "computed_sha256": "e574b0ae58c7cce606b99ead6002b37d01586e38e091a0d6c9ab53c024c26313",
+    "original": {
+      "sha256": "e574b0ae58c7cce606b99ead6002b37d01586e38e091a0d6c9ab53c024c26313",
+      "version": "canonical-input-files-v2"
+    },
+    "validation": "VERIFIED"
+  },
+  "worker_nodes_status": "AVAILABLE",
+  "worker_precollection_prediction": {
+    "status": "NOT_ENABLED_CAPTURE_ONLY"
+  },
+  "worker_snapshot_sha256": "105af785aba35ee936a9ce6a6d2a21186e425cb1e8e352e09285d13773ec7af0"
+}

@@ -1,0 +1,270 @@
+{
+  "added_nodes": [],
+  "canonical_text_diff": [],
+  "catalog_fingerprint": {
+    "computed_sha256": "4229fbeba59c914e66f39ac8a09432d3e1a83a9aa279195960e8669f4a29ceea",
+    "original": {
+      "sha256": "4229fbeba59c914e66f39ac8a09432d3e1a83a9aa279195960e8669f4a29ceea",
+      "version": "canonical-input-files-v2"
+    },
+    "validation": "VERIFIED"
+  },
+  "catalog_nodes_status": "AVAILABLE",
+  "catalog_snapshot": {
+    "availability": "PREINVOKE",
+    "available_at": "PREINVOKE",
+    "canonical_physical_plan": "SortExec: expr=[l_returnflag@0 ASC NULLS LAST, l_linestatus@1 ASC NULLS LAST], preserve_partitioning=[false]\n  ProjectionExec: expr=[l_returnflag@0 as l_returnflag, l_linestatus@1 as l_linestatus, sum(lineitem.l_quantity)@2 as sum_qty, sum(lineitem.l_extendedprice)@3 as sum_base_price, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)@4 as sum_disc_price, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount * Int64(1) + lineitem.l_tax)@5 as sum_charge, avg(lineitem.l_quantity)@6 as avg_qty, avg(lineitem.l_extendedprice)@7 as avg_price, avg(lineitem.l_discount)@8 as avg_disc, count(Int64(1))@9 as count_order]\n    AggregateExec: mode=Single, gby=[l_returnflag@5 as l_returnflag, l_linestatus@6 as l_linestatus], aggr=[sum(lineitem.l_quantity), sum(lineitem.l_extendedprice), sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount), sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount * Int64(1) + lineitem.l_tax), avg(lineitem.l_quantity), avg(lineitem.l_extendedprice), avg(lineitem.l_discount), count(Int64(1))]\n      ProjectionExec: expr=[l_extendedprice@1 * (Some(1),20,0 - l_discount@2) as __common_expr_1, l_quantity@0 as l_quantity, l_extendedprice@1 as l_extendedprice, l_discount@2 as l_discount, l_tax@3 as l_tax, l_returnflag@4 as l_returnflag, l_linestatus@5 as l_linestatus]\n        CoalesceBatchesExec: target_batch_size=8192\n          FilterExec: l_shipdate@6 <= 1998-09-02, projection=[l_quantity@0, l_extendedprice@1, l_discount@2, l_tax@3, l_returnflag@4, l_linestatus@5]\n            DataSourceExec: file_groups={1 group: [[<INPUT_ROOT>/lineitem.parquet:0..231669547]]}, projection=[l_quantity, l_extendedprice, l_discount, l_tax, l_returnflag, l_linestatus, l_shipdate], file_type=parquet, predicate=l_shipdate@6 <= 1998-09-02, pruning_predicate=l_shipdate_null_count@1 != row_count@2 AND l_shipdate_min@0 <= 1998-09-02, required_guarantees=[]\n",
+    "canonical_plan_sha256": "4229fbeba59c914e66f39ac8a09432d3e1a83a9aa279195960e8669f4a29ceea",
+    "canonicalization_version": "canonical-input-files-v2",
+    "catalog_binary_sha256": "53d2a5e307ab9a219101e35453593e7cd0e72a1675e21e6687fdfd7e42d44729",
+    "catalog_preinvoke": true,
+    "feature_sha256": "49c1fdd4ab9944cea2b7367a369485466d54f4700d993a22a4a36398815071b0",
+    "input_identity": "af5a55618ddf45d8a547e444fbfa39cac9abec8dce9848791fd44def1b9d881a",
+    "logical_plan": "Sort: lineitem.l_returnflag ASC NULLS LAST, lineitem.l_linestatus ASC NULLS LAST [l_returnflag:Utf8View, l_linestatus:Utf8View, sum_qty:Decimal128(25, 2);N, sum_base_price:Decimal128(25, 2);N, sum_disc_price:Decimal128(38, 4);N, sum_charge:Decimal128(38, 6);N, avg_qty:Decimal128(19, 6);N, avg_price:Decimal128(19, 6);N, avg_disc:Decimal128(19, 6);N, count_order:Int64]\n  Projection: lineitem.l_returnflag, lineitem.l_linestatus, sum(lineitem.l_quantity) AS sum_qty, sum(lineitem.l_extendedprice) AS sum_base_price, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount) AS sum_disc_price, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount * Int64(1) + lineitem.l_tax) AS sum_charge, avg(lineitem.l_quantity) AS avg_qty, avg(lineitem.l_extendedprice) AS avg_price, avg(lineitem.l_discount) AS avg_disc, count(Int64(1)) AS count(*) AS count_order [l_returnflag:Utf8View, l_linestatus:Utf8View, sum_qty:Decimal128(25, 2);N, sum_base_price:Decimal128(25, 2);N, sum_disc_price:Decimal128(38, 4);N, sum_charge:Decimal128(38, 6);N, avg_qty:Decimal128(19, 6);N, avg_price:Decimal128(19, 6);N, avg_disc:Decimal128(19, 6);N, count_order:Int64]\n    Aggregate: groupBy=[[lineitem.l_returnflag, lineitem.l_linestatus]], aggr=[[sum(lineitem.l_quantity), sum(lineitem.l_extendedprice), sum(lineitem.l_extendedprice * (Int64(1) - lineitem.l_discount)), sum(lineitem.l_extendedprice * (Int64(1) - lineitem.l_discount) * (Int64(1) + lineitem.l_tax)), avg(lineitem.l_quantity), avg(lineitem.l_extendedprice), avg(lineitem.l_discount), count(Int64(1))]] [l_returnflag:Utf8View, l_linestatus:Utf8View, sum(lineitem.l_quantity):Decimal128(25, 2);N, sum(lineitem.l_extendedprice):Decimal128(25, 2);N, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount):Decimal128(38, 4);N, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount * Int64(1) + lineitem.l_tax):Decimal128(38, 6);N, avg(lineitem.l_quantity):Decimal128(19, 6);N, avg(lineitem.l_extendedprice):Decimal128(19, 6);N, avg(lineitem.l_discount):Decimal128(19, 6);N, count(Int64(1)):Int64]\n      Filter: lineitem.l_shipdate <= CAST(Utf8(\"1998-12-01\") AS Date32) - IntervalMonthDayNano(\"IntervalMonthDayNano { months: 0, days: 90, nanoseconds: 0 }\") [l_orderkey:Int64, l_partkey:Int64, l_suppkey:Int64, l_linenumber:Int32, l_quantity:Decimal128(15, 2), l_extendedprice:Decimal128(15, 2), l_discount:Decimal128(15, 2), l_tax:Decimal128(15, 2), l_returnflag:Utf8View, l_linestatus:Utf8View, l_shipdate:Date32, l_commitdate:Date32, l_receiptdate:Date32, l_shipinstruct:Utf8View, l_shipmode:Utf8View, l_comment:Utf8View]\n        TableScan: lineitem [l_orderkey:Int64, l_partkey:Int64, l_suppkey:Int64, l_linenumber:Int32, l_quantity:Decimal128(15, 2), l_extendedprice:Decimal128(15, 2), l_discount:Decimal128(15, 2), l_tax:Decimal128(15, 2), l_returnflag:Utf8View, l_linestatus:Utf8View, l_shipdate:Date32, l_commitdate:Date32, l_receiptdate:Date32, l_shipinstruct:Utf8View, l_shipmode:Utf8View, l_comment:Utf8View]",
+    "manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "nodes": [
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Absent, max_value: Inexact(Utf8View(\"R\")), min_value: Inexact(Utf8View(\"A\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Inexact(Utf8View(\"O\")), min_value: Inexact(Utf8View(\"F\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(1200243)",
+          "total_byte_size": "Absent"
+        },
+        "family": "sort",
+        "metrics": [],
+        "name": "SortExec",
+        "node_id": 0,
+        "parent_ids": [],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"l_returnflag\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }, PhysicalSortExpr { expr: Column { name: \"l_linestatus\", index: 1 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"l_returnflag\", index: 0 }, Column { name: \"l_linestatus\", index: 1 }} }] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"l_returnflag\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }, PhysicalSortExpr { expr: Column { name: \"l_linestatus\", index: 1 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"l_returnflag\", index: 0 }, Column { name: \"l_linestatus\", index: 1 }} }] }, leading_map: {Column { name: \"l_returnflag\", index: 0 }: [0]} }, constraints: Constraints { inner: [Unique([0, 1])] }, schema: Schema { fields: [Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_qty\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_base_price\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_disc_price\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_charge\", data_type: Decimal128(38, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_qty\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_price\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_disc\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"count_order\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: Some(LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"l_returnflag\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }, PhysicalSortExpr { expr: Column { name: \"l_linestatus\", index: 1 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"l_returnflag\", index: 0 }, Column { name: \"l_linestatus\", index: 1 }} }) }",
+        "schema": "Schema { fields: [Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_qty\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_base_price\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_disc_price\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_charge\", data_type: Decimal128(38, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_qty\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_price\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_disc\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"count_order\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": null,
+          "estimated_rows": 1200243,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Absent, max_value: Inexact(Utf8View(\"R\")), min_value: Inexact(Utf8View(\"A\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Inexact(Utf8View(\"O\")), min_value: Inexact(Utf8View(\"F\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(1200243)",
+          "total_byte_size": "Absent"
+        },
+        "family": "projection",
+        "metrics": [],
+        "name": "ProjectionExec",
+        "node_id": 1,
+        "parent_ids": [
+          0
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [Unique([0, 1])] }, schema: Schema { fields: [Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_qty\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_base_price\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_disc_price\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_charge\", data_type: Decimal128(38, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_qty\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_price\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_disc\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"count_order\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_qty\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_base_price\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_disc_price\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_charge\", data_type: Decimal128(38, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_qty\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_price\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_disc\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"count_order\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": null,
+          "estimated_rows": 1200243,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Absent, max_value: Inexact(Utf8View(\"R\")), min_value: Inexact(Utf8View(\"A\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Inexact(Utf8View(\"O\")), min_value: Inexact(Utf8View(\"F\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(1200243)",
+          "total_byte_size": "Absent"
+        },
+        "family": "aggregate",
+        "metrics": [],
+        "name": "AggregateExec",
+        "node_id": 2,
+        "parent_ids": [
+          1
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [Unique([0, 1])] }, schema: Schema { fields: [Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_quantity)\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_extendedprice)\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount * Int64(1) + lineitem.l_tax)\", data_type: Decimal128(38, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg(lineitem.l_quantity)\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg(lineitem.l_extendedprice)\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg(lineitem.l_discount)\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"count(Int64(1))\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_quantity)\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_extendedprice)\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount * Int64(1) + lineitem.l_tax)\", data_type: Decimal128(38, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg(lineitem.l_quantity)\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg(lineitem.l_extendedprice)\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg(lineitem.l_discount)\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"count(Int64(1))\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": null,
+          "estimated_rows": 1200243,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(5000),15,2)), min_value: Inexact(Decimal128(Some(100),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10494950),15,2)), min_value: Inexact(Decimal128(Some(90100),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(8),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Utf8View(\"R\")), min_value: Inexact(Utf8View(\"A\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Utf8View(\"O\")), min_value: Inexact(Utf8View(\"F\")), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(1200243)",
+          "total_byte_size": "Inexact(75473751)"
+        },
+        "family": "projection",
+        "metrics": [],
+        "name": "ProjectionExec",
+        "node_id": 3,
+        "parent_ids": [
+          2
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"__common_expr_1\", data_type: Decimal128(38, 4), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_quantity\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_tax\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"__common_expr_1\", data_type: Decimal128(38, 4), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_quantity\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_tax\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 75473751,
+          "estimated_rows": 1200243,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(5000),15,2)), min_value: Inexact(Decimal128(Some(100),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10494950),15,2)), min_value: Inexact(Decimal128(Some(90100),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(8),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Utf8View(\"R\")), min_value: Inexact(Utf8View(\"A\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Utf8View(\"O\")), min_value: Inexact(Utf8View(\"F\")), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(1200243)",
+          "total_byte_size": "Inexact(75473751)"
+        },
+        "family": "other",
+        "metrics": [],
+        "name": "CoalesceBatchesExec",
+        "node_id": 4,
+        "parent_ids": [
+          3
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_quantity\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_tax\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_quantity\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_tax\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 75473751,
+          "estimated_rows": 1200243,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(5000),15,2)), min_value: Inexact(Decimal128(Some(100),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10494950),15,2)), min_value: Inexact(Decimal128(Some(90100),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(8),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Utf8View(\"R\")), min_value: Inexact(Utf8View(\"A\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Utf8View(\"O\")), min_value: Inexact(Utf8View(\"F\")), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(1200243)",
+          "total_byte_size": "Inexact(75473751)"
+        },
+        "family": "filter",
+        "metrics": [],
+        "name": "FilterExec",
+        "node_id": 5,
+        "parent_ids": [
+          4
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_quantity\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_tax\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_quantity\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_tax\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 75473751,
+          "estimated_rows": 1200243,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      },
+      {
+        "estimates": {
+          "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(5000),15,2)), min_value: Inexact(Decimal128(Some(100),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10494950),15,2)), min_value: Inexact(Decimal128(Some(90100),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(10),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Decimal128(Some(8),15,2)), min_value: Inexact(Decimal128(Some(0),15,2)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Utf8View(\"R\")), min_value: Inexact(Utf8View(\"A\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Utf8View(\"O\")), min_value: Inexact(Utf8View(\"F\")), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Date32(\"1998-12-01\")), min_value: Inexact(Date32(\"1992-01-02\")), sum_value: Absent, distinct_count: Absent }]",
+          "num_rows": "Inexact(6001215)",
+          "total_byte_size": "Inexact(377368755)"
+        },
+        "family": "scan",
+        "metrics": [],
+        "name": "DataSourceExec",
+        "node_id": 6,
+        "parent_ids": [
+          5
+        ],
+        "partition_count": 1,
+        "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_quantity\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_tax\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_shipdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+        "schema": "Schema { fields: [Field { name: \"l_quantity\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_tax\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_shipdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+        "static_feature_availability": "WORKER_PRECOLLECTION",
+        "static_features": {
+          "estimated_bytes": 377368755,
+          "estimated_rows": 6001215,
+          "partition_count": 1
+        },
+        "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+      }
+    ],
+    "physical_plan": "SortExec: expr=[l_returnflag@0 ASC NULLS LAST, l_linestatus@1 ASC NULLS LAST], preserve_partitioning=[false]\n  ProjectionExec: expr=[l_returnflag@0 as l_returnflag, l_linestatus@1 as l_linestatus, sum(lineitem.l_quantity)@2 as sum_qty, sum(lineitem.l_extendedprice)@3 as sum_base_price, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount)@4 as sum_disc_price, sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount * Int64(1) + lineitem.l_tax)@5 as sum_charge, avg(lineitem.l_quantity)@6 as avg_qty, avg(lineitem.l_extendedprice)@7 as avg_price, avg(lineitem.l_discount)@8 as avg_disc, count(Int64(1))@9 as count_order]\n    AggregateExec: mode=Single, gby=[l_returnflag@5 as l_returnflag, l_linestatus@6 as l_linestatus], aggr=[sum(lineitem.l_quantity), sum(lineitem.l_extendedprice), sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount), sum(lineitem.l_extendedprice * Int64(1) - lineitem.l_discount * Int64(1) + lineitem.l_tax), avg(lineitem.l_quantity), avg(lineitem.l_extendedprice), avg(lineitem.l_discount), count(Int64(1))]\n      ProjectionExec: expr=[l_extendedprice@1 * (Some(1),20,0 - l_discount@2) as __common_expr_1, l_quantity@0 as l_quantity, l_extendedprice@1 as l_extendedprice, l_discount@2 as l_discount, l_tax@3 as l_tax, l_returnflag@4 as l_returnflag, l_linestatus@5 as l_linestatus]\n        CoalesceBatchesExec: target_batch_size=8192\n          FilterExec: l_shipdate@6 <= 1998-09-02, projection=[l_quantity@0, l_extendedprice@1, l_discount@2, l_tax@3, l_returnflag@4, l_linestatus@5]\n            DataSourceExec: file_groups={1 group: [[Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf1/lineitem.parquet:0..231669547]]}, projection=[l_quantity, l_extendedprice, l_discount, l_tax, l_returnflag, l_linestatus, l_shipdate], file_type=parquet, predicate=l_shipdate@6 <= 1998-09-02, pruning_predicate=l_shipdate_null_count@1 != row_count@2 AND l_shipdate_min@0 <= 1998-09-02, required_guarantees=[]\n",
+    "plan_fingerprint": {
+      "sha256": "4229fbeba59c914e66f39ac8a09432d3e1a83a9aa279195960e8669f4a29ceea",
+      "version": "canonical-input-files-v2"
+    },
+    "plan_sha256": "4229fbeba59c914e66f39ac8a09432d3e1a83a9aa279195960e8669f4a29ceea",
+    "pool_bytes": 7516192768,
+    "prediction": null,
+    "prediction_status": "CAPTURE_ONLY",
+    "query_executed": false,
+    "schema_version": 3,
+    "spec": {
+      "memory_mb": 10240,
+      "query": "Q1",
+      "scale_factor": 1,
+      "target_partitions": 1
+    },
+    "sql_sha256": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+    "values": {
+      "aggregates": 1,
+      "input_bytes": 231669547,
+      "input_rows": 6001215,
+      "joins": 0,
+      "memory_mb": 10240,
+      "object_count": 1,
+      "projected_column_fraction": 0.4375,
+      "repartitions": 0,
+      "scans": 1,
+      "sorts": 1,
+      "target_partitions": 1
+    }
+  },
+  "catalog_snapshot_sha256": "06ea6e69c359d5768543bebece75410c6a2611260b838efc8936e2ab34c33202",
+  "changed_nodes": [
+    {
+      "changes": [
+        {
+          "after": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"l_returnflag\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }, PhysicalSortExpr { expr: Column { name: \"l_linestatus\", index: 1 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"l_linestatus\", index: 1 }, Column { name: \"l_returnflag\", index: 0 }} }] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"l_returnflag\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }, PhysicalSortExpr { expr: Column { name: \"l_linestatus\", index: 1 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"l_linestatus\", index: 1 }, Column { name: \"l_returnflag\", index: 0 }} }] }, leading_map: {Column { name: \"l_returnflag\", index: 0 }: [0]} }, constraints: Constraints { inner: [Unique([0, 1])] }, schema: Schema { fields: [Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_qty\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_base_price\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_disc_price\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_charge\", data_type: Decimal128(38, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_qty\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_price\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_disc\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"count_order\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: Some(LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"l_returnflag\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }, PhysicalSortExpr { expr: Column { name: \"l_linestatus\", index: 1 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"l_linestatus\", index: 1 }, Column { name: \"l_returnflag\", index: 0 }} }) }",
+          "after_available": true,
+          "before": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"l_returnflag\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }, PhysicalSortExpr { expr: Column { name: \"l_linestatus\", index: 1 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"l_returnflag\", index: 0 }, Column { name: \"l_linestatus\", index: 1 }} }] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"l_returnflag\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }, PhysicalSortExpr { expr: Column { name: \"l_linestatus\", index: 1 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"l_returnflag\", index: 0 }, Column { name: \"l_linestatus\", index: 1 }} }] }, leading_map: {Column { name: \"l_returnflag\", index: 0 }: [0]} }, constraints: Constraints { inner: [Unique([0, 1])] }, schema: Schema { fields: [Field { name: \"l_returnflag\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linestatus\", data_type: Utf8View, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_qty\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_base_price\", data_type: Decimal128(25, 2), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_disc_price\", data_type: Decimal128(38, 4), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"sum_charge\", data_type: Decimal128(38, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_qty\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_price\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"avg_disc\", data_type: Decimal128(19, 6), nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"count_order\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: Some(LexOrdering { exprs: [PhysicalSortExpr { expr: Column { name: \"l_returnflag\", index: 0 }, options: SortOptions { descending: false, nulls_first: false } }, PhysicalSortExpr { expr: Column { name: \"l_linestatus\", index: 1 }, options: SortOptions { descending: false, nulls_first: false } }], set: {Column { name: \"l_returnflag\", index: 0 }, Column { name: \"l_linestatus\", index: 1 }} }) }",
+          "before_available": true,
+          "field": "properties"
+        }
+      ],
+      "node_id": 0
+    }
+  ],
+  "edges": {
+    "added": [],
+    "removed": []
+  },
+  "feature_comparison": {
+    "changes": [],
+    "status": "MATCH"
+  },
+  "fingerprint_comparison": "MATCH",
+  "limitation": "Postplan diagnostic only. Does not create a predispatch prediction or retroactively repair plan parity.",
+  "node_comparison_semantics": "Same preorder node IDs; insertion may shift later IDs. No semantic rematching is inferred.",
+  "observed_operator_probe_status": null,
+  "prediction_inputs_replaced": false,
+  "removed_nodes": [],
+  "schema_version": 1,
+  "status": "MISMATCH",
+  "structure_comparison": "MISMATCH",
+  "worker_fingerprint": {
+    "computed_sha256": "4229fbeba59c914e66f39ac8a09432d3e1a83a9aa279195960e8669f4a29ceea",
+    "original": {
+      "sha256": "4229fbeba59c914e66f39ac8a09432d3e1a83a9aa279195960e8669f4a29ceea",
+      "version": "canonical-input-files-v2"
+    },
+    "validation": "VERIFIED"
+  },
+  "worker_nodes_status": "AVAILABLE",
+  "worker_precollection_prediction": {
+    "status": "NOT_ENABLED_CAPTURE_ONLY"
+  },
+  "worker_snapshot_sha256": "f3a62854065baffb212032aa9df79d6f8b1487be01e438720ce4a2465c2b00f5"
+}

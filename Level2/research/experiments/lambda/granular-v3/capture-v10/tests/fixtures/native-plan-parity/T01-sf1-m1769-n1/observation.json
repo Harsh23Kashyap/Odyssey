@@ -1,0 +1,213 @@
+{
+  "application_handler_wall_ns": 30467292,
+  "cell": {
+    "catalog_file_sha256": "61e2064b5e17dbd2a020d195a0309c63447a1c723f3d5987d80dcbff83e98bc4",
+    "cell_id": "T01-sf1-m1769-n1",
+    "kind": "operator",
+    "memory_mb": 1769,
+    "scale_factor": 1,
+    "target_partitions": 1,
+    "template": {
+      "name": "scan_narrow",
+      "physical_override": null,
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "sql": "SELECT l_orderkey FROM lineitem",
+      "sql_sha256": "f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661",
+      "tables": [
+        "lineitem"
+      ],
+      "template_id": "T01"
+    },
+    "template_id": "T01"
+  },
+  "environment": "LOCAL_NOT_LAMBDA",
+  "execution_status": "NOT_STARTED",
+  "feature_snapshots": {
+    "postplan": {
+      "availability": "PREINVOKE",
+      "available_at": "PREINVOKE",
+      "canonical_physical_plan": "DataSourceExec: file_groups={1 group: [[<INPUT_ROOT>/lineitem.parquet:0..231669547]]}, projection=[l_orderkey], file_type=parquet\n",
+      "canonicalization_version": "canonical-input-files-v2",
+      "cell": {
+        "catalog_file_sha256": "61e2064b5e17dbd2a020d195a0309c63447a1c723f3d5987d80dcbff83e98bc4",
+        "cell_id": "T01-sf1-m1769-n1",
+        "kind": "operator",
+        "memory_mb": 1769,
+        "scale_factor": 1,
+        "target_partitions": 1,
+        "template": {
+          "name": "scan_narrow",
+          "physical_override": null,
+          "result_policy": "unordered_multiset",
+          "sink": "streaming_validate",
+          "sql": "SELECT l_orderkey FROM lineitem",
+          "sql_sha256": "f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661",
+          "tables": [
+            "lineitem"
+          ],
+          "template_id": "T01"
+        },
+        "template_id": "T01"
+      },
+      "input_identity": "af5a55618ddf45d8a547e444fbfa39cac9abec8dce9848791fd44def1b9d881a",
+      "logical_plan": "Projection: lineitem.l_orderkey [l_orderkey:Int64]\n  TableScan: lineitem [l_orderkey:Int64, l_partkey:Int64, l_suppkey:Int64, l_linenumber:Int32, l_quantity:Decimal128(15, 2), l_extendedprice:Decimal128(15, 2), l_discount:Decimal128(15, 2), l_tax:Decimal128(15, 2), l_returnflag:Utf8View, l_linestatus:Utf8View, l_shipdate:Date32, l_commitdate:Date32, l_receiptdate:Date32, l_shipinstruct:Utf8View, l_shipmode:Utf8View, l_comment:Utf8View]",
+      "nodes": [
+        {
+          "estimates": {
+            "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(6000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }]",
+            "num_rows": "Exact(6001215)",
+            "total_byte_size": "Exact(377368755)"
+          },
+          "family": "scan",
+          "metrics": [],
+          "name": "DataSourceExec",
+          "node_id": 0,
+          "parent_ids": [],
+          "partition_count": 1,
+          "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+          "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+          "static_feature_availability": "WORKER_PRECOLLECTION",
+          "static_features": {
+            "estimated_bytes": 377368755,
+            "estimated_rows": 6001215,
+            "partition_count": 1
+          },
+          "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+        }
+      ],
+      "operator_probe_status": {
+        "absence_semantics": "Optimizer removal/fusion is explicit absence, not zero operator duration; query correctness is checked separately.",
+        "all_expected_present": true,
+        "operators": [
+          {
+            "node_ids": [
+              0
+            ],
+            "operator": "DataSourceExec",
+            "status": "PRESENT_IN_PLAN"
+          }
+        ],
+        "protocol": "aux-operator-presence-v1",
+        "template_id": "T01"
+      },
+      "physical_plan": "DataSourceExec: file_groups={1 group: [[Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf1/lineitem.parquet:0..231669547]]}, projection=[l_orderkey], file_type=parquet\n",
+      "plan_fingerprint": {
+        "sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+        "version": "canonical-input-files-v2"
+      },
+      "plan_sha256": "c2aad2575c1b1fe59d0f067797338528a37f7995efabf839c324185d31e9d921",
+      "schema_version": 3,
+      "sql": "SELECT l_orderkey FROM lineitem",
+      "sql_sha256": "f825faa9bd9897b66dd58825b3e3ea44d4ee9baaab456305ccf26c66226c6661",
+      "values": {
+        "input_bytes": 231669547,
+        "input_rows": 6001215,
+        "memory_mb": 1769,
+        "object_count": 1,
+        "target_partitions": 1
+      }
+    }
+  },
+  "nodes": [
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(6000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Exact(6001215)",
+        "total_byte_size": "Exact(377368755)"
+      },
+      "family": "scan",
+      "metrics": [],
+      "name": "DataSourceExec",
+      "node_id": 0,
+      "parent_ids": [],
+      "partition_count": 1,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 377368755,
+        "estimated_rows": 6001215,
+        "partition_count": 1
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    }
+  ],
+  "plan_only": true,
+  "planning_only": true,
+  "planning_success": true,
+  "pre_collection_artifact": {
+    "bytes": 3794,
+    "durability": "LOCAL_ONLY",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/actions/4487016894cf4795ad6c23923ee87316/T01-sf1-m1769-n1/auxiliary/pre-collection.json",
+    "sha256": "9862415e132cd75448c04b077ee4df2e3ea60f0cb311840de71b0f872ed89af4"
+  },
+  "query_executed": false,
+  "request_id": "252d60fe-f665-434c-b0ec-eaf4803f0231",
+  "sampler": {
+    "buffer_bytes": 65536,
+    "clock_domain": "sampler-8a17ec8e-e794-4e51-abb9-b7fddaa9ba3e",
+    "complete": true,
+    "missed_ticks": 0,
+    "overhead_ns": 244625,
+    "samples": 1,
+    "target_interval_ns": 100000000,
+    "utc_anchor_ns": "1792359137169873000"
+  },
+  "schema_version": 3,
+  "scope": "auxiliary_preinvoke_metadata_only",
+  "stages_ns": {
+    "planning_ns": 2540417,
+    "pre_execution_persist_ns": 4487584,
+    "registration_ns": 13648291
+  },
+  "trace_complete": true,
+  "trace_index": {
+    "attempted_events": 0,
+    "boundaries": {},
+    "chunks": [],
+    "clock_origin_unix_ns": "1792359137169697000",
+    "collector_costs": {
+      "accounting": "NONRECURSIVE_PER_CHUNK; inclusive elapsed timers; all encoding calls accumulated; final index serialization/sync is outside this finite record",
+      "chunks": [],
+      "clock_domain": "worker:252d60fe-f665-434c-b0ec-eaf4803f0231",
+      "final_uploader_join_ns": 292,
+      "uploader_thread_cpu_ns": null,
+      "writer_elapsed_ns": 58687208,
+      "writer_thread_cpu_ns": 44709
+    },
+    "complete": true,
+    "configured_memory_budget_bytes": 67108864,
+    "control_reserved_bytes": 1871,
+    "enabled": false,
+    "failure_reasons": [],
+    "invocation_id": "252d60fe-f665-434c-b0ec-eaf4803f0231",
+    "local_spool_high_water_bytes": 0,
+    "local_spool_remaining_bytes": 0,
+    "metadata": {
+      "plan/node/0": {
+        "input_index": 0,
+        "name": "DataSourceExec",
+        "node_id": 0,
+        "output_partitions": 1,
+        "parent": null
+      }
+    },
+    "open_spans": 0,
+    "producer_max_wait_ns": 0,
+    "producer_wait_count": 0,
+    "producer_wait_ns": 0,
+    "queue_capacity": 141699,
+    "queue_high_water_events": 0,
+    "record_bytes": 176,
+    "rejected_events": 0,
+    "schema_version": 3,
+    "sink_acknowledgements": [],
+    "sink_duration_ns": 0,
+    "sink_uploads": [],
+    "upload_descriptor_reservation_bytes": 0,
+    "upload_queue_capacity": 0,
+    "written_events": 0
+  },
+  "trace_seal_ns": 26002708
+}

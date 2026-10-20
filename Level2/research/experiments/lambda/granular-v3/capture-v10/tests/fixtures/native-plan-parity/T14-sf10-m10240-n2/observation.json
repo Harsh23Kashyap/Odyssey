@@ -1,0 +1,285 @@
+{
+  "application_handler_wall_ns": 145085583,
+  "cell": {
+    "catalog_file_sha256": "61e2064b5e17dbd2a020d195a0309c63447a1c723f3d5987d80dcbff83e98bc4",
+    "cell_id": "T14-sf10-m10240-n2",
+    "kind": "operator",
+    "memory_mb": 10240,
+    "scale_factor": 10,
+    "target_partitions": 2,
+    "template": {
+      "name": "physical_repartition",
+      "physical_override": {
+        "must_observe_operator": true,
+        "operator": "RepartitionExec",
+        "partitioning": "RoundRobinBatch",
+        "partitions_source": "target_partitions"
+      },
+      "result_policy": "unordered_multiset",
+      "sink": "streaming_validate",
+      "sql": "SELECT l_orderkey, l_linenumber, l_extendedprice FROM lineitem",
+      "sql_sha256": "ac9b44dcadceed94f3b85868d433c0b26f817b1c25313159e660fca217da0268",
+      "tables": [
+        "lineitem"
+      ],
+      "template_id": "T14"
+    },
+    "template_id": "T14"
+  },
+  "environment": "LOCAL_NOT_LAMBDA",
+  "execution_status": "NOT_STARTED",
+  "feature_snapshots": {
+    "postplan": {
+      "availability": "PREINVOKE",
+      "available_at": "PREINVOKE",
+      "canonical_physical_plan": "RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=2\n  DataSourceExec: file_groups={2 groups: [[<INPUT_ROOT>/lineitem.parquet:0..1273385272], [<INPUT_ROOT>/lineitem.parquet:1273385272..2546770543]]}, projection=[l_orderkey, l_linenumber, l_extendedprice], file_type=parquet\n",
+      "canonicalization_version": "canonical-input-files-v2",
+      "cell": {
+        "catalog_file_sha256": "61e2064b5e17dbd2a020d195a0309c63447a1c723f3d5987d80dcbff83e98bc4",
+        "cell_id": "T14-sf10-m10240-n2",
+        "kind": "operator",
+        "memory_mb": 10240,
+        "scale_factor": 10,
+        "target_partitions": 2,
+        "template": {
+          "name": "physical_repartition",
+          "physical_override": {
+            "must_observe_operator": true,
+            "operator": "RepartitionExec",
+            "partitioning": "RoundRobinBatch",
+            "partitions_source": "target_partitions"
+          },
+          "result_policy": "unordered_multiset",
+          "sink": "streaming_validate",
+          "sql": "SELECT l_orderkey, l_linenumber, l_extendedprice FROM lineitem",
+          "sql_sha256": "ac9b44dcadceed94f3b85868d433c0b26f817b1c25313159e660fca217da0268",
+          "tables": [
+            "lineitem"
+          ],
+          "template_id": "T14"
+        },
+        "template_id": "T14"
+      },
+      "input_identity": "f7cf4425d148223c3504edea112a60c15c0361c970116edfb83b79de73c33d61",
+      "logical_plan": "Projection: lineitem.l_orderkey, lineitem.l_linenumber, lineitem.l_extendedprice [l_orderkey:Int64, l_linenumber:Int32, l_extendedprice:Decimal128(15, 2)]\n  TableScan: lineitem [l_orderkey:Int64, l_partkey:Int64, l_suppkey:Int64, l_linenumber:Int32, l_quantity:Decimal128(15, 2), l_extendedprice:Decimal128(15, 2), l_discount:Decimal128(15, 2), l_tax:Decimal128(15, 2), l_returnflag:Utf8View, l_linestatus:Utf8View, l_shipdate:Date32, l_commitdate:Date32, l_receiptdate:Date32, l_shipinstruct:Utf8View, l_shipmode:Utf8View, l_comment:Utf8View]",
+      "nodes": [
+        {
+          "estimates": {
+            "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(60000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Int32(7)), min_value: Exact(Int32(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Decimal128(Some(10494950),15,2)), min_value: Exact(Decimal128(Some(90091),15,2)), sum_value: Absent, distinct_count: Absent }]",
+            "num_rows": "Exact(59986052)",
+            "total_byte_size": "Exact(4133898984)"
+          },
+          "family": "repartition",
+          "metrics": [],
+          "name": "RepartitionExec",
+          "node_id": 0,
+          "parent_ids": [],
+          "partition_count": 2,
+          "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: RoundRobinBatch(2), emission_type: Incremental, boundedness: Bounded, evaluation_type: Eager, scheduling_type: Cooperative, output_ordering: None }",
+          "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+          "static_feature_availability": "WORKER_PRECOLLECTION",
+          "static_features": {
+            "estimated_bytes": 4133898984,
+            "estimated_rows": 59986052,
+            "partition_count": 2
+          },
+          "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+        },
+        {
+          "estimates": {
+            "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(60000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Int32(7)), min_value: Exact(Int32(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Decimal128(Some(10494950),15,2)), min_value: Exact(Decimal128(Some(90091),15,2)), sum_value: Absent, distinct_count: Absent }]",
+            "num_rows": "Exact(59986052)",
+            "total_byte_size": "Exact(4133898984)"
+          },
+          "family": "scan",
+          "metrics": [],
+          "name": "DataSourceExec",
+          "node_id": 1,
+          "parent_ids": [
+            0
+          ],
+          "partition_count": 2,
+          "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(2), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+          "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+          "static_feature_availability": "WORKER_PRECOLLECTION",
+          "static_features": {
+            "estimated_bytes": 4133898984,
+            "estimated_rows": 59986052,
+            "partition_count": 2
+          },
+          "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+        }
+      ],
+      "operator_probe_status": {
+        "absence_semantics": "Optimizer removal/fusion is explicit absence, not zero operator duration; query correctness is checked separately.",
+        "all_expected_present": true,
+        "operators": [
+          {
+            "node_ids": [
+              1
+            ],
+            "operator": "DataSourceExec",
+            "status": "PRESENT_IN_PLAN"
+          },
+          {
+            "node_ids": [
+              0
+            ],
+            "operator": "RepartitionExec",
+            "status": "PRESENT_IN_PLAN"
+          }
+        ],
+        "protocol": "aux-operator-presence-v1",
+        "template_id": "T14"
+      },
+      "physical_plan": "RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=2\n  DataSourceExec: file_groups={2 groups: [[Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf10/lineitem.parquet:0..1273385272], [Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/plans/catalog-input-layout/tpch-sf10/lineitem.parquet:1273385272..2546770543]]}, projection=[l_orderkey, l_linenumber, l_extendedprice], file_type=parquet\n",
+      "plan_fingerprint": {
+        "sha256": "e574b0ae58c7cce606b99ead6002b37d01586e38e091a0d6c9ab53c024c26313",
+        "version": "canonical-input-files-v2"
+      },
+      "plan_sha256": "e574b0ae58c7cce606b99ead6002b37d01586e38e091a0d6c9ab53c024c26313",
+      "schema_version": 3,
+      "sql": "SELECT l_orderkey, l_linenumber, l_extendedprice FROM lineitem",
+      "sql_sha256": "ac9b44dcadceed94f3b85868d433c0b26f817b1c25313159e660fca217da0268",
+      "values": {
+        "input_bytes": 2546770543,
+        "input_rows": 59986052,
+        "memory_mb": 10240,
+        "object_count": 1,
+        "target_partitions": 2
+      }
+    }
+  },
+  "nodes": [
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(60000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Int32(7)), min_value: Exact(Int32(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Decimal128(Some(10494950),15,2)), min_value: Exact(Decimal128(Some(90091),15,2)), sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Exact(59986052)",
+        "total_byte_size": "Exact(4133898984)"
+      },
+      "family": "repartition",
+      "metrics": [],
+      "name": "RepartitionExec",
+      "node_id": 0,
+      "parent_ids": [],
+      "partition_count": 2,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: RoundRobinBatch(2), emission_type: Incremental, boundedness: Bounded, evaluation_type: Eager, scheduling_type: Cooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 4133898984,
+        "estimated_rows": 59986052,
+        "partition_count": 2
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    },
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Exact(0), max_value: Exact(Int64(60000000)), min_value: Exact(Int64(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Int32(7)), min_value: Exact(Int32(1)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Exact(0), max_value: Exact(Decimal128(Some(10494950),15,2)), min_value: Exact(Decimal128(Some(90091),15,2)), sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Exact(59986052)",
+        "total_byte_size": "Exact(4133898984)"
+      },
+      "family": "scan",
+      "metrics": [],
+      "name": "DataSourceExec",
+      "node_id": 1,
+      "parent_ids": [
+        0
+      ],
+      "partition_count": 2,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(2), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_linenumber\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 4133898984,
+        "estimated_rows": 59986052,
+        "partition_count": 2
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    }
+  ],
+  "plan_only": true,
+  "planning_only": true,
+  "planning_success": true,
+  "pre_collection_artifact": {
+    "bytes": 7714,
+    "durability": "LOCAL_ONLY",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4/evidence/actions/4487016894cf4795ad6c23923ee87316/T14-sf10-m10240-n2/auxiliary/pre-collection.json",
+    "sha256": "2896dd1fcbd78d9d17c45f7793819e1387294a733939b35d02da7d8e140bcf8a"
+  },
+  "query_executed": false,
+  "request_id": "6f7788ac-9ad9-45ec-9c3d-5ee075481d84",
+  "sampler": {
+    "buffer_bytes": 65536,
+    "clock_domain": "sampler-fc8f2cf3-fd13-4814-bb2e-cf22d094c188",
+    "complete": true,
+    "missed_ticks": 0,
+    "overhead_ns": 523000,
+    "samples": 2,
+    "target_interval_ns": 100000000,
+    "utc_anchor_ns": "1792359137253072000"
+  },
+  "schema_version": 3,
+  "scope": "auxiliary_preinvoke_metadata_only",
+  "stages_ns": {
+    "planning_ns": 5791291,
+    "pre_execution_persist_ns": 6404708,
+    "registration_ns": 121820833
+  },
+  "trace_complete": true,
+  "trace_index": {
+    "attempted_events": 0,
+    "boundaries": {},
+    "chunks": [],
+    "clock_origin_unix_ns": "1792359137252901000",
+    "collector_costs": {
+      "accounting": "NONRECURSIVE_PER_CHUNK; inclusive elapsed timers; all encoding calls accumulated; final index serialization/sync is outside this finite record",
+      "chunks": [],
+      "clock_domain": "worker:6f7788ac-9ad9-45ec-9c3d-5ee075481d84",
+      "final_uploader_join_ns": 250,
+      "uploader_thread_cpu_ns": null,
+      "writer_elapsed_ns": 170722000,
+      "writer_thread_cpu_ns": 73000
+    },
+    "complete": true,
+    "configured_memory_budget_bytes": 67108864,
+    "control_reserved_bytes": 3743,
+    "enabled": false,
+    "failure_reasons": [],
+    "invocation_id": "6f7788ac-9ad9-45ec-9c3d-5ee075481d84",
+    "local_spool_high_water_bytes": 0,
+    "local_spool_remaining_bytes": 0,
+    "metadata": {
+      "plan/node/0": {
+        "input_index": 0,
+        "name": "RepartitionExec",
+        "node_id": 0,
+        "output_partitions": 2,
+        "parent": null
+      },
+      "plan/node/1": {
+        "input_index": 0,
+        "name": "DataSourceExec",
+        "node_id": 1,
+        "output_partitions": 2,
+        "parent": 0
+      }
+    },
+    "open_spans": 0,
+    "producer_max_wait_ns": 0,
+    "producer_wait_count": 0,
+    "producer_wait_ns": 0,
+    "queue_capacity": 141699,
+    "queue_high_water_events": 0,
+    "record_bytes": 176,
+    "rejected_events": 0,
+    "schema_version": 3,
+    "sink_acknowledgements": [],
+    "sink_duration_ns": 0,
+    "sink_uploads": [],
+    "upload_descriptor_reservation_bytes": 0,
+    "upload_queue_capacity": 0,
+    "written_events": 0
+  },
+  "trace_seal_ns": 27427166
+}

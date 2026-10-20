@@ -1,0 +1,257 @@
+{
+  "application_timing_contract": "application-future-wall-v1",
+  "attempt_ceiling": 15584,
+  "aws": {
+    "account": "356764711652",
+    "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10",
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "function_prefix": "harsh-lambda-granular-v3-r10",
+    "input_prefix": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "profile": "edinburgh-shyam",
+    "region": "us-west-1",
+    "role_name": "LambdaBasicExecutionRole-harsh"
+  },
+  "blocks": {
+    "auxiliary": {
+      "cap": 8,
+      "cells": 124,
+      "conditioning": 2,
+      "retained": 3,
+      "seed": 3105
+    },
+    "calibration": {
+      "cap": 8,
+      "cells": 48,
+      "conditioning": 2,
+      "retained": 3,
+      "seed": 3103
+    },
+    "confirmation": {
+      "cap": 24,
+      "cells": 160,
+      "conditioning": 2,
+      "retained": 10,
+      "seed": 3107
+    },
+    "discovery": {
+      "cap": 24,
+      "cells": 160,
+      "conditioning": 2,
+      "retained": 10,
+      "seed": 3106
+    },
+    "faults": {
+      "cap": 1,
+      "cells": 16,
+      "conditioning": 0,
+      "retained": 1,
+      "seed": 3109
+    },
+    "overhead": {
+      "cap": 8,
+      "cells": 320,
+      "conditioning": 2,
+      "retained": 3,
+      "seed": 3104
+    },
+    "readiness": {
+      "cap": 2,
+      "cells": 40,
+      "conditioning": 0,
+      "retained": 1,
+      "seed": 3101
+    },
+    "reserve": {
+      "cap": 24,
+      "cells": 160,
+      "conditioning": 2,
+      "retained": 10,
+      "seed": 3108
+    },
+    "stress": {
+      "cap": 2,
+      "cells": 16,
+      "conditioning": 0,
+      "retained": 1,
+      "seed": 3102
+    }
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "controls": {
+    "controller_concurrency": 1,
+    "controller_connect_timeout_seconds": 10,
+    "controller_read_timeout_seconds": 930,
+    "download_concurrency": 2,
+    "fresh_download_each_attempt": true,
+    "lambda_invoke_sdk_retries": 0,
+    "memory_pool_fraction": 0.7,
+    "mode": "capture_only",
+    "s3_max_attempts": 3,
+    "spill_enabled": true,
+    "timeout_seconds": 900,
+    "tmp_mb": 10240,
+    "tokio_threads": 2,
+    "trace_main": "full_events_every_attempt"
+  },
+  "correctness": {
+    "absolute_tolerance": 1e-06,
+    "integral_string_date_null": "exact",
+    "main_independent_reference_count": 20,
+    "relative_tolerance": 1e-08
+  },
+  "deployment_owner_clarification": {
+    "approval_path": null,
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "required_before_deployment": "Owner review of the reservation-budget enforcement boundary, unbounded runtime/SDK allocations, and any telemetry memory policy claim.",
+    "status": "BLOCKED_PENDING_OWNER_CLARIFICATION"
+  },
+  "documentation": {
+    "canonical_journal": "../ENGINEERING-JOURNAL.md",
+    "receipt_namespace": "CAPTURE-R10"
+  },
+  "financial_limit": {
+    "authorization": "USER_APPROVED_NO_HARD_DOLLAR_CEILING",
+    "forecast_required": true,
+    "hard_usd_cap": null
+  },
+  "instrumentation_revision": {
+    "collector_s3_journal_contract": "sdk-attempt-journal-v1",
+    "output_failure_retention_contract": "aux-output-publication-v1",
+    "platform_note": "R9 is preserved as exploratory evidence. R10 has distinct campaign and Lambda names; its shared 64 MiB project reservation pool and 100 ms wait are not admitted until local and deployed qualification.",
+    "prior_campaign": "lambda-granular-v3-capture-r9",
+    "purpose": "Retain direct failed S3 and verification call timing/all returned checksums and measure complete application future with explicit prefix/finalization partition.",
+    "recording_policy": "Every declared hook; no event sampling",
+    "status": "R10_SHARED_POOL_IMPLEMENTED_LOCAL_QUALIFICATION_PENDING"
+  },
+  "local_archive_cache": {
+    "approval_path": "evidence/receipts/approvals/s3-bounded-local-cache-2026-10-19.json",
+    "approval_sha256": "de50cc79b17b3c79be64a61105975373d00163eb5d8305c31fd0406939091569",
+    "derivation_path": "evidence/receipts/approvals/phase-continuation-r9/derivation.json",
+    "derivation_sha256": "ed78af084cf8dbe711ed6a4f83ec4f7c29ecb2715ab51fc5675d68c87d42f935",
+    "max_bytes": 17179869184,
+    "min_free_bytes": 51539607552,
+    "mode": "s3_durable_bounded",
+    "offline_contract": "RETAINED_ANALYSIS_CLOSURE_PLUS_EXPLICIT_RAW_REHYDRATION",
+    "partial_trace_policy": "PIN_UNTIL_DIRECTLY_VERIFIED",
+    "raw_evidence_authority": "S3_FULL_SHA256_VERIFIED"
+  },
+  "matrix": {
+    "memory_mb": [
+      1769,
+      3072,
+      6144,
+      10240
+    ],
+    "queries": [
+      "Q1",
+      "Q3",
+      "Q6",
+      "Q9",
+      "Q18"
+    ],
+    "scale_factors": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "target_partitions": [
+      1,
+      2
+    ]
+  },
+  "platform_capture": {
+    "admission": "REQUIRES_DEPLOYED_REGISTRATION_SUBSCRIPTION_RAW_RUNTIME_DONE_AND_REPORT_JOIN",
+    "cloudwatch_report_required": true,
+    "external_extension": "NOT_DEPLOYED",
+    "internal_extension": "REQUIRED_RUNTIME_THREADS",
+    "mode": "telemetry_api_internal",
+    "raw_telemetry_api_events": "REQUIRED",
+    "shutdown_event": "UNSUPPORTED_INTERNAL_EXTENSION",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api.html"
+    ],
+    "unexported_termination_suffix": "MAY_BE_LOST_EXPLICITLY_INCOMPLETE",
+    "worker_full_trace_required": true
+  },
+  "qualification": {
+    "direct_codec_coverage_required": true,
+    "overhead_exceedance_policy": "REPORT_INSTRUMENTED_TIMINGS_USER_ACCEPTS_HIGHER_OVERHEAD",
+    "preferred_median_instrumentation_overhead_fraction": 0.05,
+    "preferred_p95_instrumentation_overhead_fraction": 0.1,
+    "trace_event_loss_allowed": 0
+  },
+  "related_campaign_roots": [
+    "..",
+    "../cloudwatch-only-v1",
+    "../cloudwatch-only-v2",
+    "../capture-v3",
+    "../capture-v4",
+    "../capture-v5",
+    "../capture-v6",
+    "../capture-v7",
+    "../capture-v8",
+    "../capture-v9"
+  ],
+  "reserve": {
+    "access": "integrity_only_until_explicit_unseal_receipt",
+    "path": "evidence/sealed-reserve",
+    "secrecy": "procedural_not_cryptographic"
+  },
+  "r10_readiness_amendment": {
+    "approval_path": "evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json",
+    "approval_sha256": "3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"
+  },
+  "schema_version": 3,
+  "shared_budget_amendment": {
+    "approval_path": "evidence/receipts/approvals/shared-readiness-121-2026-10-19.json",
+    "approval_sha256": "e04f9a66d42e6ef958ae1b74f37c6cf8f112668a328d94b6913ea141e581ec1d",
+    "derivation_path": "evidence/receipts/approvals/phase-continuation-r9/derivation.json",
+    "derivation_sha256": "ed78af084cf8dbe711ed6a4f83ec4f7c29ecb2715ab51fc5675d68c87d42f935"
+  },
+  "targets": {
+    "cell_ape_pct": 15,
+    "handler_mape_pct": 10,
+    "minimum_cell_coverage_fraction": 0.9,
+    "query_mean_ape_pct": 15
+  },
+  "telemetry_memory_pool_manifest": {
+    "path": "config/telemetry-memory-pool-v1.json",
+    "sha256": "699f84a5100991b76c6d487e8c4cc494566d7a906b444d62e3bf215cbac6660e"
+  },
+  "telemetry_resource_contract": {
+    "change_reason": "R10 rebuild uses a shared 64 MiB code-owned telemetry reservation pool and 100 ms producer wait. It is not a kernel-enforced total RSS cap; stock runtime, SDK, allocator and serde internals remain outside the physical guarantee.",
+    "combined_telemetry_rss": {
+      "aws_max_memory_used_scope": "AWS_LAMBDA_ENVIRONMENT_PLATFORM_REPORT_NOT_PER_PROCESS_ATTRIBUTION",
+      "hard_cap_bytes": null,
+      "policy": "SHARED_64_MIB_PROJECT_RESERVATION_BUDGET_NOT_PHYSICAL_RSS_CAP",
+      "worker_resource_sampler_scope": "WORKER_PROCESS_INCLUDES_INTERNAL_EXTENSION"
+    },
+    "extension": {
+      "deployed": true,
+      "deployed_field_semantics": "Required deployment condition of this profile; actual deployment and delivery are established only by receipts and gates.",
+      "deployment_kind": "INTERNAL_RUNTIME_THREADS",
+      "max_events_per_batch": 1000,
+      "max_platform_record_bytes": 1048576,
+      "parsed_json_sdk_tls_memory": "ADDITIONAL_NOT_COVERED_BY_RECORDER_BUFFER_BUDGET",
+      "parser_workspace_reservation_bytes": 12582912,
+      "pending_disk_spool_cap_bytes": 67108864,
+      "pending_file_cap": 2048,
+      "platform_upload_workspace_reservation_bytes": 8388608,
+      "raw_batch_cap_bytes": 262144,
+      "receiver_threads": 1,
+      "uploader_threads": 1
+    },
+    "recorder": {
+      "backpressure_policy": "Bound each full-queue producer wait to100ms, then mark capture incomplete; preserve every admitted hook and durable prefix. Wait duration is instrumentation overhead, not intrinsic query work.",
+      "controlled_buffer_budget_bytes": 33554432,
+      "local_spool_cap_bytes": 536870912,
+      "producer_wait_ms": 100,
+      "queue_high_water_semantics": "Conservative reservation count includes concurrent in-flight sends and may exceed exact bounded channel capacity; it is not exact channel occupancy.",
+      "scope": "SHARED_LEDGER_RECORDER_CLASS_EVENT_QUEUE_CHUNK_CONTROL_AND_SINK",
+      "total_process_rss_hard_cap": false
+    },
+    "version": "shared-reservation-pool-v1"
+  }
+}
