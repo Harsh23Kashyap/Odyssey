@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Current checkpoint — 2026-10-20, refreshed after sampler verification and rebuild.** R10 remains local-only: no R10 Lambda deployment or invocation has occurred and the reserve remains sealed. Preparation, independent-reference verification, local verification, actual-source freeze, production build and forecast are all current in the refreshed campaign status. The 100 ms producer-wait limit is implemented; the approved 64 MiB total telemetry-memory scope, including SDK/TLS/runtime allocations, remains unqualified. The active external exporter has a 31 MiB Rust allocation cap, but native allocations, process overhead and remaining worker telemetry allocations are not jointly bounded. Local TLS upload/reconciliation trials passed at 1 MiB and 8 MiB payloads; these are feasibility evidence, not Lambda or whole-collector qualification. Linux execution is waiting for Docker Desktop startup to finish. Shared readiness remains 181 total, with 101 charged and up to 80 R10 attempts available. The unchanged global ceiling is 15,584, with 718 charged and 14,866 remaining. Next: test a real Linux process boundary, close the full worker/exporter memory scope, rebuild and requalify before cloud dispatch. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
+**Current checkpoint — 2026-10-20, Linux execution prerequisite blocked.** R10 remains local-only: no R10 Lambda deployment or invocation has occurred and the reserve remains sealed. Preparation, independent-reference verification, local verification, actual-source freeze, production build and forecast are all current in the refreshed campaign status. The 100 ms producer-wait limit is implemented; the approved 64 MiB total telemetry-memory scope, including SDK/TLS/runtime allocations, remains unqualified. The active external exporter has a 31 MiB Rust allocation cap, but native allocations, process overhead and remaining worker telemetry allocations are not jointly bounded. Local TLS upload/reconciliation trials passed at 1 MiB and 8 MiB payloads; these are feasibility evidence, not Lambda or whole-collector qualification. Linux execution is waiting for Docker Desktop startup to finish. Shared readiness remains 181 total, with 101 charged and up to 80 R10 attempts available. The unchanged global ceiling is 15,584, with 718 charged and 14,866 remaining. Next: test a real Linux process boundary, close the full worker/exporter memory scope, rebuild and requalify before cloud dispatch. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
 
 **Receipt note.** One exploratory cross-build command was run directly in the shell before the receipt workflow was available; its shell result showed a successful x86_64 Linux ELF, but it is not treated as a frozen build. A direct standalone recorder test command also ran outside the action wrapper and had one timing-sensitive writer-barrier test fail. The later receipt-backed integrated `verify-local` run passed the recorder suite. These two direct commands are disclosed here and are not represented as durable action receipts.
 
@@ -122770,6 +122770,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 69465e97c828435dbb7d8d427da2cef3 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/69465e97c828435dbb7d8d427da2cef3/terminal.json) |
 | 70b7cf57a7df4fc89cd638ac6c10e025 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/70b7cf57a7df4fc89cd638ac6c10e025/terminal.json) |
 | 530df3cc30e94b91b59c891382bebb55 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/530df3cc30e94b91b59c891382bebb55/terminal.json) |
+| 1dfbcb1b850143b0bc32151d6eafd8cb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1dfbcb1b850143b0bc32151d6eafd8cb/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -127959,6 +127960,39 @@ python3 python/campaign.py --root . build
 [Machine receipt](capture-v10/evidence/actions/530df3cc30e94b91b59c891382bebb55/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 1dfbcb1b850143b0bc32151d6eafd8cb</summary>
+
+**Why:** Revalidate the Linux runtime blocker without restarting Docker or handling administrator credentials
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,subprocess,datetime; rows=[]
+for command in (["docker","desktop","status"],["docker","info","--format","{{.ServerVersion}}"]):
+ try:
+  r=subprocess.run(command,capture_output=True,text=True,timeout=20); rows.append({"argv":command,"exit_code":r.returncode,"stdout":r.stdout,"stderr":r.stderr})
+ except subprocess.TimeoutExpired:
+  rows.append({"argv":command,"state":"OBSERVATION_TIMEOUT_NOT_PROOF_OF_STOP"})
+print(json.dumps({"checked_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"scope":"LOCAL_LINUX_RUNTIME_PREREQUISITE_ONLY","checks":rows},indent=2))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T12:51:24.548359+00:00 · **UTC completion:** 2026-10-20T12:51:46.243893+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1dfbcb1b850143b0bc32151d6eafd8cb/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -128364,3 +128398,14 @@ Independent read-only review checked schema/null compatibility, UTF-8 repair and
 ### Remaining limits
 
 This is a reduction in ordinary telemetry allocation paths, not proof of the combined 64 MiB contract. Directory traversal still uses capped-count PathBuf/Vec storage; the writer, sampler thread/runtime, compatibility Value callers and external SDK/native/process memory remain in scope and unqualified. Stack buffers also consume memory and must be included in the final boundary. No R10 cloud deployment, query attempt or reserve inspection occurred. This increment makes no new performance or model-accuracy claim.
+
+
+## 2026-10-20 12:51 UTC — Linux execution prerequisite audit
+
+The sampler migration, verified rebuild and branch push in the preceding turn were concrete progress. This continuation rechecked the same outstanding Linux prerequisite. No build, campaign, memory-probe or archive process remains live. A Desktop backend process exists, but it is not evidence of a functioning Linux engine.
+
+The official `docker desktop start --timeout 25` returned exit 0 with “Docker Desktop is already running”. Subsequent `docker desktop status` returned exit 1 and could not retrieve status. `docker info --format '{{.ServerVersion}}'` returned exit 1 because `/Users/harshkashyap/.docker/run/docker.sock` does not exist. These two fresh read-only checks are retained by [action 1dfbcb1b850143b0bc32151d6eafd8cb](capture-v10/evidence/actions/1dfbcb1b850143b0bc32151d6eafd8cb/terminal.json) with exact output in its `command.stdout.log`. Native UI attempts selecting Docker by name and by `/Applications/Docker.app` each timed out; the earlier administrator-startup prompt has not been freshly observed as resolved. No credential was entered, permission granted, daemon killed or backend restarted.
+
+The missing Linux execution capability has recurred across the user-triggered build/forecast turn and the two following goal continuations. The independent sampler work is now complete and pushed. The next critical-path evidence is actual Linux process-limit execution, followed by selecting and proving a complete combined worker/exporter boundary. Existing macOS upload-path measurements and Linux cross-compilation cannot establish Linux enforcement. The whole campaign remains incomplete; no acceptance requirement is waived.
+
+**Required external change:** finish Docker Desktop startup, including any macOS prompt personally, and obtain a successful `docker info`. Then resume the goal. Resume first revalidates the engine, executes the saved Linux probe against the local TLS fixture with explicit architecture/emulation provenance, and uses those measurements to decide the full cap design before deployment qualification. The prepared binaries, all six current local gates, approved attempt budgets and sealed reserve remain preserved. No Lambda attempt or reserve inspection occurred in this audit.
