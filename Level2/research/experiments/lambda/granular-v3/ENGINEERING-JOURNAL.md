@@ -125046,3 +125046,22 @@ cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"'
 **What this establishes:** small extension JSON records no longer reserve the full 1 MiB staging capacity, while serialization remains capped and the output contract is preserved.
 
 **What it does not establish:** this change does not bound the serde value tree, allocator metadata, extension-wide overlapping lifetimes, sampler churn, Tokio/AWS SDK allocations, or aggregate worker-plus-extension memory. The strict shared 64 MiB gate remains **NOT MET** and no Lambda dispatch is eligible.
+
+### R10 Arrow batch staging lifetime
+
+**Date:** 2026-10-20 UTC. **Scope:** local worker result materialization and existing library regression suite only. No AWS call, deployment, query dispatch, external archive upload, or reserve access occurred.
+
+`materialize_result_batches_with_limits` converts one Arrow batch to capped JSON bytes, parses those bytes into row maps, normalizes decimal representations, and accounts for the final wire size. The encoded `Vec<u8>` was previously kept alive through decimal normalization and byte accounting even though the parsed row maps already held the batch values. It is now explicitly dropped immediately after parsing, before those later allocations. This reduces one overlapping temporary buffer per batch while preserving the byte and row caps, values, ordering, and serialized result behavior. The full result-row vector remains materialized for correctness validation and the compatibility result field; streaming that larger representation remains a separate unresolved engineering task.
+
+**Verification command, from `capture-v10`:**
+
+~~~sh
+cargo fmt --all
+cargo test --offline --config 'source.crates-io.replace-with="vendored-sources"' --config 'source.vendored-sources.directory="vendor/registry-vendored"' --lib
+~~~
+
+**Observed result:** formatting completed and the library suite passed **37 tests, 0 failed**. Existing vendored DataFusion/Parquet warnings remain.
+
+**What this establishes:** the temporary JSON bytes for each parsed batch are released before decimal normalization and size accounting, without changing tested result and validation behavior.
+
+**What it does not establish:** no aggregate peak-memory measurement was made; the full result-row maps, correctness reference, observation JSON tree, recorder and runtime allocations remain. The shared 64 MiB admission gate remains **NOT MET**.

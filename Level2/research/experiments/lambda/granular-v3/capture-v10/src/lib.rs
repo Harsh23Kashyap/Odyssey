@@ -127,6 +127,10 @@ fn materialize_result_batches_with_limits(
         writer.finish()?;
         let bytes = writer.into_inner().into_inner();
         let mut batch_rows: Vec<BTreeMap<String, Value>> = serde_json::from_slice(&bytes)?;
+        // The parsed row maps replace this batch's JSON staging buffer. Drop
+        // it before decimal normalization and final-size accounting so those
+        // allocations do not overlap the encoded batch bytes.
+        drop(bytes);
         for row in &mut batch_rows {
             for field in schema.fields() {
                 let value = row.entry(field.name().clone()).or_insert(Value::Null);
