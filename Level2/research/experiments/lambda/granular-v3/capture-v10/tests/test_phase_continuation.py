@@ -157,6 +157,9 @@ class R10ContinuationTests(unittest.TestCase):
   self.config=copy.deepcopy(self.config)
   self.config['campaign_id']=CONTINUATION_R10_CAMPAIGN
   self.config['related_campaign_roots']=list(HISTORICAL_ROOTS)+['../capture-v9']
+  # Keep the R10 +60 owner-consent fixture separate from the optional
+  # delegated engineering decision, which has dedicated source-closure tests.
+  self.config.pop('shared_allocation_engineering_decision',None)
   approval_ref=self.config['r10_readiness_amendment']
   approval_target=self.root/approval_ref['approval_path'];approval_target.parent.mkdir(parents=True,exist_ok=True)
   approval_target.write_bytes((PACKAGE/approval_ref['approval_path']).read_bytes())
@@ -171,6 +174,34 @@ class R10ContinuationTests(unittest.TestCase):
    self.config[name]['derivation_sha256']=digest(self.proofpath)
   self.proofpath=self.folder/'derivation.json';self.proofpath.write_bytes((self.r9root/'evidence/receipts/approvals/phase-continuation-r9/derivation.json').read_bytes())
   config_path=self.root/'config/campaign.json';config_path.parent.mkdir(parents=True);config_path.write_text(json.dumps(self.config))
+
+ def activate_test_decision(self, content=b'{"fixture":"synthetic decision source"}\n'):
+  decision=self.root/'evidence/decisions/fixture.json';decision.parent.mkdir(parents=True,exist_ok=True)
+  decision.write_bytes(content)
+  self.config['shared_allocation_engineering_decision']={
+   'decision_path':'evidence/decisions/fixture.json','decision_sha256':digest(decision)}
+  (self.root/'config/campaign.json').write_text(json.dumps(self.config))
+  return decision
+
+ def test_r10_active_engineering_decision_bytes_are_in_source_closure(self):
+  decision=self.activate_test_decision()
+  self.assertIn(decision.resolve(),{path.resolve() for path in source_paths(self.root)})
+
+ def test_r10_missing_engineering_decision_bytes_fail_source_closure(self):
+  decision=self.activate_test_decision();decision.unlink()
+  with self.assertRaisesRegex(ValueError,'R10_REALLOCATION_DECISION_MISSING_OR_SYMLINK'):
+   source_paths(self.root)
+
+ def test_r10_changed_engineering_decision_bytes_fail_source_closure(self):
+  decision=self.activate_test_decision();decision.write_bytes(decision.read_bytes()+b' ')
+  with self.assertRaisesRegex(ValueError,'R10_REALLOCATION_DECISION_HASH_MISMATCH'):
+   source_paths(self.root)
+
+ def test_r10_symlinked_engineering_decision_fails_source_closure(self):
+  decision=self.activate_test_decision();target=self.root/'evidence/decisions/other.json'
+  target.write_bytes(decision.read_bytes());decision.unlink();decision.symlink_to(target)
+  with self.assertRaisesRegex(ValueError,'R10_REALLOCATION_DECISION_MISSING_OR_SYMLINK'):
+   source_paths(self.root)
 
  def test_r10_owner_approval_is_in_archived_source_closure(self):
   path=(self.root/self.config['r10_readiness_amendment']['approval_path']).resolve()

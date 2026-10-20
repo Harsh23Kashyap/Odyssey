@@ -334,6 +334,11 @@ def source_paths(root, allow_pending_approvals=False):
             if not approval.is_file() or digest(approval) != reference.get('approval_sha256'):
                 raise ValueError('R10_READINESS_APPROVAL_BYTES_MISSING_OR_CHANGED')
             sources.append(approval)
+            decision_reference = config.get('shared_allocation_engineering_decision')
+            if decision_reference is not None:
+                from budget_policy import _safe_engineering_decision_path
+                decision, _ = _safe_engineering_decision_path(root, decision_reference)
+                sources.append(decision)
     return sorted(set(sources))
 
 
