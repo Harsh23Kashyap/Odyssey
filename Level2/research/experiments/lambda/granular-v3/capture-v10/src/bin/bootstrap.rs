@@ -2,6 +2,8 @@
 mod application_timing;
 #[path = "../collector_s3.rs"]
 mod collector_s3;
+#[path = "../worker_chunk_ipc.rs"]
+mod worker_chunk_ipc;
 use anyhow::{bail, Context, Result};
 use edinburgh_granular_v3::{
     elapsed, execute, prepare, resources, s3, sha256, verify_inputs, InputFile, QuerySpec,
@@ -296,42 +298,70 @@ fn take_request_reference(
 
 struct RemoteSink {
     fail: bool,
-    client: aws_sdk_s3::Client,
-    bucket: String,
     prefix: String,
-    runtime: Option<tokio::runtime::Runtime>,
+    attempt_id: String,
 }
 impl ChunkSink for RemoteSink {
     fn persist(&mut self, path: &Path, chunk: &ChunkRecord) -> std::io::Result<String> {
-        let capture = collector_s3::Capture::new();
-        let result = if self.fail {
-            Err(std::io::Error::other("FAULT_INJECTED_SINK_FAILURE"))
-        } else {
-            let key = format!("{}/{}", self.prefix, chunk.filename);
-            self.runtime
-                .get_or_insert_with(|| {
-                    tokio::runtime::Builder::new_current_thread()
-                        .enable_all()
-                        .build()
-                        .expect("export runtime")
-                })
-                .block_on(collector_s3::put_chunk(
-                    &self.client,
-                    &self.bucket,
-                    &key,
-                    path,
-                    chunk,
-                    &capture,
-                ))
-        };
-        let journal = path
-            .parent()
-            .ok_or_else(|| std::io::Error::other("chunk parent unavailable"))?
-            .join("collector-s3.jsonl");
-        // The finite SDK-attempt journal is durable before recorder ACK/delete is allowed.
-        collector_s3::append(&journal, chunk, &capture, result.is_ok())?;
-        result
+        if self.fail {
+            return Err(std::io::Error::other("FAULT_INJECTED_SINK_FAILURE"));
+        }
+        let key = format!("{}/{}", self.prefix, chunk.filename);
+        worker_chunk_ipc::upload(&worker_chunk_ipc::WorkerChunkUpload {
+            attempt_id: self.attempt_id.clone(),
+            path: path.to_path_buf(),
+            key,
+            chunk: chunk.clone(),
+        })
     }
+}
+
+fn upload_telemetry_artifact(path: &Path, key: String, attempt_id: &str) -> Result<Value> {
+    use std::os::unix::fs::OpenOptionsExt;
+    let before = std::fs::symlink_metadata(path)?;
+    if !before.file_type().is_file() || before.len() == 0 {
+        bail!(
+            "telemetry artifact is not a non-empty regular file: {}",
+            path.display()
+        );
+    }
+    if before.len() > worker_chunk_ipc::ARTIFACT_CAP {
+        bail!("telemetry artifact exceeds IPC cap: {}", path.display());
+    }
+    let mut file = std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open(path)?;
+    let mut hasher = CappedSha256Writer::new(worker_chunk_ipc::ARTIFACT_CAP as usize);
+    let bytes = std::io::copy(&mut file, &mut hasher)?;
+    let digest = hasher.finish();
+    if bytes != before.len() {
+        bail!(
+            "telemetry artifact changed while hashing: {}",
+            path.display()
+        );
+    }
+    let request = worker_chunk_ipc::WorkerArtifactUpload {
+        attempt_id: attempt_id.to_owned(),
+        path: path.to_path_buf(),
+        key,
+        bytes,
+        sha256: digest,
+    };
+    let encoded = worker_chunk_ipc::upload_artifact(&request)?;
+    Ok(serde_json::from_str(&encoded).context("extension returned invalid artifact reference")?)
+}
+
+fn write_telemetry_json(path: &Path, value: &Value) -> Result<(u64, u64)> {
+    let started = Instant::now();
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    let file = File::create(path)?;
+    let mut writer = BoundedHashFileWriter::new(file, MAX_OBSERVATION_JSON_BYTES);
+    serde_json::to_writer(&mut writer, value)?;
+    let (_digest, bytes) = writer.finish()?;
+    Ok((bytes, elapsed(started)))
 }
 
 struct Worker {
@@ -578,10 +608,8 @@ impl Worker {
         let trace_dir = work.join("trace");
         let sink = RemoteSink {
             fail: r.fault_case.as_deref() == Some("collector_sink_failure"),
-            client: self.client.clone(),
-            bucket: r.artifact_bucket.clone(),
             prefix: format!("{}/trace", r.artifact_prefix),
-            runtime: None,
+            attempt_id: r.attempt_id.clone(),
         };
         let workspace_setup_ns = elapsed(workspace_start);
         let recorder_start = Instant::now();
@@ -650,8 +678,8 @@ impl Worker {
   if r.fault_case.as_deref()==Some("incorrect_reference"){if let Some(row)=reference["rows"].as_array_mut().and_then(|rows|rows.first_mut()).and_then(Value::as_object_mut){if let Some(key)=row.keys().next().cloned(){row.insert(key,json!("FAULT_INJECTED_WRONG_RESULT"));}}reference["tie_groups"]=json!([]);}
   if let Some(cell)=&r.auxiliary_cell_id{
    failure_stage="auxiliary_execution";
-   let sink_client=self.client.clone();let sink_bucket=r.artifact_bucket.clone();let sink_key=format!("{}/pre-collection.json",r.artifact_prefix);
-   let snapshot_sink:edinburgh_granular_v3::auxiliary::SnapshotSink=Box::new(move |snapshot|{let client=sink_client.clone();let bucket=sink_bucket.clone();let key=sink_key.clone();Box::pin(async move{s3::put_immutable(&client,&bucket,&key,serde_json::to_vec(&snapshot)?).await})});
+   let sink_attempt=r.attempt_id.clone();let sink_key=format!("{}/pre-collection.json",r.artifact_prefix);let sink_path=work.join("pre-collection.json");
+   let snapshot_sink:edinburgh_granular_v3::auxiliary::SnapshotSink=Box::new(move |snapshot|{let attempt=sink_attempt.clone();let key=sink_key.clone();let path=sink_path.clone();Box::pin(async move{let snapshot=serde_json::to_value(snapshot)?;write_telemetry_json(&path,&snapshot)?;upload_telemetry_artifact(&path,key,&attempt)})});
    let mut result=edinburgh_granular_v3::auxiliary::run(cell,&work,&work.join("spill"),&work.join("auxiliary"),&r.inputs,&context,Some(&reference),Some(&snapshot_sink)).await?;
    if is_output {
     let client=self.client.clone();let bucket=r.artifact_bucket.clone();let upload_context=context.clone();
@@ -661,7 +689,7 @@ impl Worker {
    return Ok(result)
   }
   failure_stage="query_prepare";let prepared=prepare(r.spec.clone(),&work,&work.join("spill"),&r.inputs).await?;
-  let snapshot=serde_json::to_vec(&prepared.snapshot)?;let t=Instant::now();let receipt=s3::put_immutable(&self.client,&r.artifact_bucket,&format!("{}/pre-collection.json",r.artifact_prefix),snapshot).await?;stages.insert("pre_execution_persist_ns".into(),json!(elapsed(t)));
+  let snapshot_path=work.join("pre-collection.json");let snapshot_value=serde_json::to_value(&prepared.snapshot)?;let (_snapshot_bytes,serialization_ns)=write_telemetry_json(&snapshot_path,&snapshot_value)?;let t=Instant::now();let receipt=upload_telemetry_artifact(&snapshot_path,format!("{}/pre-collection.json",r.artifact_prefix),&r.attempt_id)?;stages.insert("pre_execution_serialize_ns".into(),json!(serialization_ns));stages.insert("pre_execution_persist_ns".into(),json!(elapsed(t)));
   failure_stage="query_collect";let mut result=execute(prepared,Some(&reference),&context).await;result["pre_collection_artifact"]=receipt;Ok(result)
  }).await;
         let mut observation = match operation {
@@ -800,13 +828,11 @@ impl Worker {
             let path = work.join(name);
             if path.exists() {
                 let upload_start = Instant::now();
-                let artifact = s3::put_immutable_path(
-                    &self.client,
-                    &r.artifact_bucket,
-                    &format!("{}/{name}", r.artifact_prefix),
+                let artifact = upload_telemetry_artifact(
                     &path,
-                )
-                .await?;
+                    format!("{}/{name}", r.artifact_prefix),
+                    &r.attempt_id,
+                )?;
                 artifact_export_costs.push(json!({"name":name,"bytes":tokio::fs::metadata(&path).await?.len(),"local_read_ns":null,"immutable_upload_ns":elapsed(upload_start),"scope":"File hashing uses one bounded 64 KiB buffer; upload streams from path. Includes SDK retries and immutable verification in parent interval"}));
                 if name == "trace/uploads.jsonl" {
                     upload_journal_artifact = Some(artifact.clone());
@@ -821,16 +847,26 @@ impl Worker {
             let entry = entry?;
             if entry.path().extension().is_some_and(|e| e == "gtrace") {
                 let name = entry.file_name().to_string_lossy().into_owned();
-                artifacts.push(
-                    s3::put_immutable_path(
-                        &self.client,
-                        &r.artifact_bucket,
-                        &format!("{}/partial-trace/{name}", r.artifact_prefix),
-                        &entry.path(),
-                    )
-                    .await?,
-                );
+                artifacts.push(upload_telemetry_artifact(
+                    &entry.path(),
+                    format!("{}/partial-trace/{name}", r.artifact_prefix),
+                    &r.attempt_id,
+                )?);
             }
+        }
+        let extension_ack_journal = Path::new("/tmp/granular-correlations")
+            .join(format!("{}.extension-artifact-acks.jsonl", r.attempt_id));
+        let extension_ack_artifact = if extension_ack_journal.exists() {
+            Some(upload_telemetry_artifact(
+                &extension_ack_journal,
+                format!("{}/trace/extension-artifact-acks.jsonl", r.artifact_prefix),
+                &r.attempt_id,
+            )?)
+        } else {
+            None
+        };
+        if let Some(artifact) = extension_ack_artifact.as_ref() {
+            artifacts.push(artifact.clone());
         }
         let upload_journal_complete = observed_upload_records.is_some()
             && (upload_journal_artifact.is_some() || observed_upload_records == Some(0));
@@ -851,6 +887,10 @@ impl Worker {
             && (collector_s3_artifact.is_some() || observed_upload_records == Some(0));
         observation["collector_s3_journal"] = json!({"status":collector_s3_status,"artifact":collector_s3_artifact,
             "scope":"Nonrecursive recorder chunk PUT/HEAD SDK attempts; durable journal precedes ACK/local deletion. Final artifact export is a separate finite boundary."});
+        observation["extension_artifact_ack_journal"] = json!({
+            "artifact": extension_ack_artifact,
+            "scope": "Durably fsynced extension upload ACK identities through the journal snapshot upload. The observation and completion uploads append later ACKs and therefore form a finite, explicitly reported suffix."
+        });
         observation["artifacts"] = json!(artifacts);
         observation["artifact_export_costs"] = json!(artifact_export_costs);
         observation["archive_complete"] =
@@ -864,15 +904,16 @@ impl Worker {
         let (observation_sha256, observation_bytes) = observation_writer.finish()?;
         let observation_serialize_ns = elapsed(encode);
         let observation_upload_start = Instant::now();
-        let artifact = s3::put_immutable_file(
-            &self.client,
-            &r.artifact_bucket,
-            &format!("{}/observation.json", r.artifact_prefix),
+        let artifact = upload_telemetry_artifact(
             &observation_path,
-            &observation_sha256,
-            observation_bytes,
-        )
-        .await?;
+            format!("{}/observation.json", r.artifact_prefix),
+            &r.attempt_id,
+        )?;
+        if artifact["sha256"].as_str() != Some(observation_sha256.as_str())
+            || artifact["bytes"].as_u64() != Some(observation_bytes)
+        {
+            bail!("extension observation artifact identity mismatch")
+        }
         let observation_upload_ns = elapsed(observation_upload_start);
         let final_cleanup_start = Instant::now();
         let cleanup = tokio::fs::remove_dir_all(&work).await;
@@ -935,6 +976,7 @@ fn main() -> Result<()> {
                         return Err(lambda_runtime::Error::from("internal telemetry collector terminated"));
                     }
                     let request_id=event.context.request_id.clone();
+                    let attempt_id=event.payload["attempt_id"].as_str().unwrap_or("").to_owned();
                     let frozen:Value=serde_json::from_str(include_str!("../../config/campaign.json")).map_err(|e|lambda_runtime::Error::from(e.to_string()))?;
                     let destination=application_timing::observer_destination(&frozen,&event.payload,&request_id);
                     let identity=json!({"request_id":request_id,"campaign_id":event.payload["campaign_id"],"block":event.payload["block"],"cell_id":event.payload["cell_id"],"attempt_id":event.payload["attempt_id"],"process_uuid":worker.process,"build_id":std::env::var("BUILD_ID").ok(),"config_id":std::env::var("CONFIG_ID").ok(),"identities":event.payload["expected_identities"]});
@@ -965,7 +1007,7 @@ fn main() -> Result<()> {
                                     file.sync_all()?;
                                     completion_json=Some(serialized);
                                     completion_identity=json!({"bucket":bucket,"key":key,"sha256":completion_hash,"bytes":completion_len});
-                                    let start=Instant::now();let uploaded=s3::put_immutable_file(&worker.client,&bucket,&key,&path,&completion_hash,completion_len as u64).await;observer["publish_ns"]=json!(elapsed(start));
+                                    let start=Instant::now();let uploaded=upload_telemetry_artifact(&path,key.clone(),&attempt_id);observer["publish_ns"]=json!(elapsed(start));
                                     let _=std::fs::remove_file(path);
                                     match uploaded {Ok(artifact)=>{let status=if artifact["outcome"]=="ACKNOWLEDGED"{"ACKNOWLEDGED"}else{"RECONCILED"};completion_artifact=artifact;json!({"status":status})},Err(error)=>json!({"status":"FAILED","failure_phase":"publication","error":format!("{error:#}")})}
                                 },

@@ -94,8 +94,10 @@ struct State {
     metadata_overflow: bool,
     put_attempts: u16,
     head_attempts: u16,
+    get_attempts: u16,
     put_started: u64,
     head_started: u64,
+    get_started: u64,
 }
 #[derive(Clone)]
 pub struct Capture {
@@ -113,8 +115,10 @@ impl Capture {
                 metadata_overflow: false,
                 put_attempts: 0,
                 head_attempts: 0,
+                get_attempts: 0,
                 put_started: 0,
                 head_started: 0,
+                get_started: 0,
             })),
         }
     }
@@ -131,23 +135,27 @@ impl Capture {
         let now = self.start.elapsed().as_nanos().min(u64::MAX as u128) as u64;
         let mut s = self.state.lock().expect("collector capture mutex");
         if phase == "before_attempt" {
-            if operation == "PUT" {
-                s.put_attempts = s.put_attempts.saturating_add(1);
-                s.put_started = now;
-            } else {
-                s.head_attempts = s.head_attempts.saturating_add(1);
-                s.head_started = now;
+            match operation {
+                "PUT" => {
+                    s.put_attempts = s.put_attempts.saturating_add(1);
+                    s.put_started = now;
+                }
+                "HEAD" => {
+                    s.head_attempts = s.head_attempts.saturating_add(1);
+                    s.head_started = now;
+                }
+                "GET" => {
+                    s.get_attempts = s.get_attempts.saturating_add(1);
+                    s.get_started = now;
+                }
+                _ => unreachable!("validated operation"),
             }
         }
-        let attempt = if operation == "PUT" {
-            s.put_attempts
-        } else {
-            s.head_attempts
-        };
-        let started = if operation == "PUT" {
-            s.put_started
-        } else {
-            s.head_started
+        let (attempt, started) = match operation {
+            "PUT" => (s.put_attempts, s.put_started),
+            "HEAD" => (s.head_attempts, s.head_started),
+            "GET" => (s.get_attempts, s.get_started),
+            _ => unreachable!("validated operation"),
         };
         if s.used == MAX_EVENTS {
             s.dropped += 1;
@@ -183,7 +191,7 @@ impl Capture {
         s.used += 1;
     }
     pub fn interceptor(&self, operation: &'static str) -> AttemptInterceptor {
-        assert!(matches!(operation, "PUT" | "HEAD"));
+        assert!(matches!(operation, "PUT" | "HEAD" | "GET"));
         AttemptInterceptor {
             capture: self.clone(),
             operation,
@@ -328,6 +336,28 @@ pub async fn put_chunk(
             {
                 return Err(io::Error::other(error));
             }
+            // HEAD metadata is only a claim supplied by the uploader. Verify
+            // the stored bytes before treating an ambiguous conditional PUT
+            // as a successful reconciliation.
+            let stored = client
+                .get_object()
+                .bucket(bucket)
+                .key(key)
+                .customize()
+                .interceptor(capture.interceptor("GET"))
+                .send()
+                .await
+                .map_err(io::Error::other)?;
+            let stored_bytes = stored
+                .body
+                .collect()
+                .await
+                .map_err(io::Error::other)?
+                .into_bytes();
+            let stored_hash = edinburgh_granular_v3::sha256(&stored_bytes);
+            if stored_bytes.len() as u64 != chunk.bytes || stored_hash != chunk.sha256 {
+                return Err(io::Error::other("COLLECTOR_REMOTE_BODY_HASH_MISMATCH"));
+            }
             (existing.version_id().map(str::to_string), true)
         }
     };
@@ -354,6 +384,7 @@ struct Record<'a> {
     clock: &'static str,
     put_attempts: u16,
     head_attempts: u16,
+    get_attempts: u16,
     events: &'a [Event],
     capture_complete: bool,
     events_not_retained: u64,
@@ -387,6 +418,7 @@ fn append_with_cap(
         clock: "monotonic offset from this logical persist call; ns",
         put_attempts: s.put_attempts,
         head_attempts: s.head_attempts,
+        get_attempts: s.get_attempts,
         events: &s.events[..s.used],
         capture_complete: s.dropped == 0 && !s.metadata_overflow,
         events_not_retained: s.dropped,
@@ -423,7 +455,7 @@ pub fn journal_status(path: &Path, logical_uploads: Option<usize>) -> io::Result
     if !path.exists() {
         return Ok(
             json!({"availability":if logical_uploads==Some(0){"NOT_APPLICABLE"}else{"MISSING"},
-        "complete":logical_uploads==Some(0),"records":0,"put_attempts":0,"head_attempts":0,"bytes":0}),
+        "complete":logical_uploads==Some(0),"records":0,"put_attempts":0,"head_attempts":0,"get_attempts":0,"bytes":0}),
         );
     }
     let bytes = std::fs::metadata(path)?.len();
@@ -434,6 +466,7 @@ pub fn journal_status(path: &Path, logical_uploads: Option<usize>) -> io::Result
     let mut records = 0u64;
     let mut put = 0u64;
     let mut head = 0u64;
+    let mut get = 0u64;
     let mut complete = true;
     loop {
         let mut line = Vec::new();
@@ -455,11 +488,12 @@ pub fn journal_status(path: &Path, logical_uploads: Option<usize>) -> io::Result
         head += v["head_attempts"]
             .as_u64()
             .ok_or_else(|| io::Error::other("missing HEAD attempts"))?;
+        get += v["get_attempts"].as_u64().unwrap_or(0);
         records += 1;
     }
     complete &= logical_uploads.is_some_and(|n| n as u64 == records);
     Ok(
-        json!({"availability":"MEASURED","complete":complete,"records":records,"put_attempts":put,"head_attempts":head,
+        json!({"availability":"MEASURED","complete":complete,"records":records,"put_attempts":put,"head_attempts":head,"get_attempts":get,
         "bytes":bytes,"journal_cap_bytes":JOURNAL_LIMIT,"maximum_events_per_chunk":MAX_EVENTS,
         "scratch_bytes":std::mem::size_of::<State>(),"memory_accounting":"fixed capture within recorder sink/control reservation; event payloads are not trace events"}),
     )
@@ -608,7 +642,7 @@ mod tests {
         let hash = edinburgh_granular_v3::sha256(b"data");
         let server_hash = hash.clone();
         let server = tokio::spawn(async move {
-            for i in 0..3 {
+            for i in 0..4 {
                 let (mut stream, _) = listener.accept().await.unwrap();
                 let mut bytes = Vec::new();
                 let mut buf = [0; 1024];
@@ -634,7 +668,11 @@ mod tests {
                     assert!(n > 0);
                     bytes.extend_from_slice(&buf[..n]);
                 }
-                assert!(headers.starts_with(if i < 2 { "put " } else { "head " }));
+                assert!(headers.starts_with(match i {
+                    0 | 1 => "put ",
+                    2 => "head ",
+                    _ => "get ",
+                }));
                 if i < 2 {
                     let body = &bytes[end..end + length];
                     let payload = if headers.lines().any(|line| {
@@ -654,8 +692,10 @@ mod tests {
                         "412 Precondition Failed",
                         "<Error><Code>PreconditionFailed</Code></Error>",
                     )
-                } else {
+                } else if i == 2 {
                     ("200 OK", "")
+                } else {
+                    ("200 OK", "data")
                 };
                 let length = if i == 2 { 4 } else { body.len() };
                 let response = format!(
@@ -707,19 +747,20 @@ mod tests {
         let status = journal_status(&p.join("collector-s3.jsonl"), Some(1)).unwrap();
         assert_eq!(status["put_attempts"], 2);
         assert_eq!(status["head_attempts"], 1);
+        assert_eq!(status["get_attempts"], 1);
         assert_eq!(status["complete"], true);
         let record: Value =
             serde_json::from_str(&std::fs::read_to_string(p.join("collector-s3.jsonl")).unwrap())
                 .unwrap();
         let events = record["events"].as_array().unwrap();
-        assert_eq!(events.len(), 12);
+        assert_eq!(events.len(), 16);
         assert_eq!(
             events
                 .iter()
                 .filter(|e| e["phase"] == "response_headers")
                 .map(|e| e["status"].as_u64().unwrap())
                 .collect::<Vec<_>>(),
-            vec![503, 412, 200]
+            vec![503, 412, 200, 200]
         );
         assert!(events
             .windows(2)

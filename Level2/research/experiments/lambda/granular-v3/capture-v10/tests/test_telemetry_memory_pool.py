@@ -6,7 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'python'))
-from campaign import configuration, launch_preconditions, telemetry_resource_contract
+from campaign import configuration, launch_preconditions, require_telemetry_allocation_qualification, telemetry_resource_contract
 
 
 class TelemetryMemoryPoolTests(unittest.TestCase):
@@ -44,13 +44,21 @@ class TelemetryMemoryPoolTests(unittest.TestCase):
         self.assertEqual(contract['extension']['raw_batch_cap_bytes'],256*1024)
         self.assertIn('maxBytes":262144', (ROOT/'src/bin/telemetry_extension.rs').read_text())
 
-    def test_deployment_is_blocked_until_campaign_specific_owner_clarification(self):
+    def test_deployment_is_blocked_until_telemetry_scope_is_qualified(self):
         config=configuration(ROOT)
         gate=config['deployment_owner_clarification']
         self.assertEqual(gate['status'],'BLOCKED_PENDING_OWNER_CLARIFICATION')
         self.assertEqual(gate['campaign_id'],config['campaign_id'])
-        with self.assertRaisesRegex(RuntimeError,'DEPLOYMENT_BLOCKED_PENDING_OWNER_CLARIFICATION'):
+        contract=json.loads((ROOT/'config/telemetry-allocation-contract-v2.json').read_text())
+        self.assertEqual(contract['status'],'LOCAL_POC_NOT_QUALIFIED')
+        self.assertIsNone(contract['qualification_receipt'])
+        self.assertIn('AWS SDK allocations used by telemetry export',contract['requested_scope'])
+        self.assertIn('TLS allocations used by telemetry export',contract['requested_scope'])
+        with self.assertRaisesRegex(RuntimeError,'DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_NOT_QUALIFIED'):
             launch_preconditions(ROOT)
+        claimed=contract|{'status':'QUALIFIED'}
+        with self.assertRaisesRegex(RuntimeError,'DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_NOT_QUALIFIED'):
+            require_telemetry_allocation_qualification(ROOT,claimed)
 
 
 if __name__=='__main__':

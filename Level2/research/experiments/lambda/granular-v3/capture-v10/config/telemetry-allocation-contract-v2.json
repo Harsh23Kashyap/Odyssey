@@ -2,6 +2,14 @@
   "schema_version": 1,
   "contract_id": "lambda-granular-v3-telemetry-allocation-v2-poc",
   "status": "LOCAL_POC_NOT_QUALIFIED",
+  "requested_scope": [
+    "worker telemetry allocations",
+    "AWS SDK allocations used by telemetry export",
+    "TLS allocations used by telemetry export",
+    "telemetry exporter runtime allocations",
+    "native allocation paths and process memory observations"
+  ],
+  "qualification_receipt": null,
   "combined_allocation_cap_bytes": 67108864,
   "worker_arena_cap_bytes": 33554432,
   "external_extension_rust_heap_cap_bytes": 32505856,
@@ -28,6 +36,7 @@
     "required_before_qualification": "Route every in-scope worker telemetry allocation through the bounded arena and fail closed on exhaustion"
   },
   "qualification_requirements": [
+    "qualify the owner-requested SDK/TLS/runtime/native allocation scope, not only Rust GlobalAlloc payloads",
     "verify every in-scope telemetry allocation is assigned to exactly one budget bucket",
     "stress concurrent live allocations and reallocations in the external exporter",
     "prove no ordinary allocator fallback after cap exhaustion",

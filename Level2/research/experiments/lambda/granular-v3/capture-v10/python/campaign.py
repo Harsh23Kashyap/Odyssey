@@ -373,6 +373,9 @@ def build(root, directory):
 def launch_preconditions(root):
     campaign_path = Path(root) / 'config/campaign.json'
     campaign = json.loads(campaign_path.read_text())
+    allocation_path = Path(root) / 'config/telemetry-allocation-contract-v2.json'
+    allocation = json.loads(allocation_path.read_text()) if allocation_path.is_file() else {}
+    require_telemetry_allocation_qualification(root, allocation)
     owner_gate = campaign.get('deployment_owner_clarification', {})
     if (owner_gate.get('status') != 'APPROVED'
             or owner_gate.get('campaign_id') != campaign.get('campaign_id')
@@ -403,6 +406,25 @@ def launch_preconditions(root):
     catalog = json.loads((Path(root) / 'config/preinvoke-catalog.json').read_text())
     if len(catalog.get('cells', {})) != 160:
         raise ValueError('COMPLETE_PREINVOKE_PLAN_CATALOG_REQUIRED')
+
+
+def require_telemetry_allocation_qualification(root, allocation):
+    proof = allocation.get('qualification_receipt')
+    if allocation.get('status') != 'QUALIFIED' or not isinstance(proof, dict):
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_NOT_QUALIFIED')
+    relative = Path(proof.get('path', ''))
+    root = Path(root).resolve()
+    path = root / relative
+    if (not proof.get('path') or relative.is_absolute() or '..' in relative.parts
+            or path.is_symlink() or not path.resolve().is_relative_to(root) or not path.is_file()
+            or digest(path) != proof.get('sha256')):
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_PROOF_MISSING_OR_CHANGED')
+    receipt = json.loads(path.read_text())
+    required_scope = set(allocation.get('requested_scope', []))
+    covered_scope = set(receipt.get('covered_scope', []))
+    if (receipt.get('contract_id') != allocation.get('contract_id')
+            or receipt.get('outcome') != 'PASS' or not required_scope.issubset(covered_scope)):
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_SCOPE_NOT_PROVEN')
 
 
 def qualify_capture(root, config):

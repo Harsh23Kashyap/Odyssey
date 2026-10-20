@@ -164,10 +164,10 @@
     "admission": "REQUIRES_DEPLOYED_REGISTRATION_SUBSCRIPTION_RAW_RUNTIME_DONE_AND_REPORT_JOIN",
     "cloudwatch_report_required": true,
     "external_extension": "NOT_DEPLOYED",
-    "internal_extension": "REQUIRED_RUNTIME_THREADS",
-    "mode": "telemetry_api_internal",
+    "internal_extension": "NOT_USED_EXTERNAL_EXTENSION",
+    "mode": "telemetry_api",
     "raw_telemetry_api_events": "REQUIRED",
-    "shutdown_event": "UNSUPPORTED_INTERNAL_EXTENSION",
+    "shutdown_event": "AWS_EXTERNAL_EXTENSION_SHUTDOWN_EVENT",
     "sources": [
       "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html",
       "https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api.html"
@@ -226,7 +226,7 @@
       "aws_max_memory_used_scope": "AWS_LAMBDA_ENVIRONMENT_PLATFORM_REPORT_NOT_PER_PROCESS_ATTRIBUTION",
       "hard_cap_bytes": null,
       "policy": "SHARED_64_MIB_PROJECT_RESERVATION_BUDGET_NOT_PHYSICAL_RSS_CAP",
-      "worker_resource_sampler_scope": "WORKER_PROCESS_INCLUDES_INTERNAL_EXTENSION"
+      "worker_resource_sampler_scope": "WORKER_PROCESS_ONLY_EXCLUDES_EXTENSION"
     },
     "extension": {
       "deployed": true,

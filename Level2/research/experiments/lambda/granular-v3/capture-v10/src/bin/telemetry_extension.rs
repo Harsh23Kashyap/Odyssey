@@ -1,6 +1,10 @@
 //! Raw platform telemetry: bounded durable intake, independent export, and replay.
 //! An HTTP ACK means local fsync, not remote archival or complete AWS delivery.
 use anyhow::{bail, Context, Result};
+#[path = "../collector_s3.rs"]
+mod collector_s3;
+#[path = "../worker_chunk_ipc.rs"]
+mod worker_chunk_ipc;
 use granular_trace::{
     PoolClass, PoolLease, TelemetryMemoryPool, COLLECTOR_STATE_BYTES, PARSER_BYTES,
     PLATFORM_UPLOAD_BYTES,
@@ -15,6 +19,7 @@ use std::{
     path::{Path, PathBuf},
     sync::{
         atomic::{AtomicBool, AtomicU64, Ordering},
+        mpsc::{self, Receiver},
         Arc, Condvar, Mutex,
     },
     thread,
@@ -292,7 +297,7 @@ struct Shared {
     remote_status_revision: AtomicU64,
     orphans: Mutex<Vec<PathBuf>>,
     changed: Condvar,
-    stop: AtomicBool,
+    stop: Arc<AtomicBool>,
     receiver_done: AtomicBool,
     deadline_ms: AtomicU64,
     wake: tokio::sync::Notify,
@@ -612,7 +617,7 @@ mod tests {
             remote_status_revision: AtomicU64::new(0),
             orphans: Mutex::new(vec![]),
             changed: Condvar::new(),
-            stop: AtomicBool::new(false),
+            stop: Arc::new(AtomicBool::new(false)),
             receiver_done: AtomicBool::new(false),
             deadline_ms: AtomicU64::new(u64::MAX),
             wake: tokio::sync::Notify::new(),
@@ -1078,7 +1083,185 @@ fn wait_for_invocation_drain(
     }
 }
 
-fn uploader(root: PathBuf, shared: Arc<Shared>, bucket: String, campaign: String) -> Result<()> {
+fn persist_worker_chunk(
+    client: &aws_sdk_s3::Client,
+    runtime: &tokio::runtime::Runtime,
+    bucket: &str,
+    campaign: &str,
+    request: &worker_chunk_ipc::WorkerChunkUpload,
+) -> std::io::Result<String> {
+    use sha2::{Digest, Sha256};
+    use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+
+    worker_chunk_ipc::validate_metadata(request, campaign)?;
+    let trace_dir = request.path.parent().expect("validated trace parent");
+    let attempt_dir = trace_dir.parent().expect("validated attempt parent");
+    for directory in [attempt_dir, trace_dir] {
+        let metadata = std::fs::symlink_metadata(directory)?;
+        if !metadata.file_type().is_dir() {
+            return Err(std::io::Error::other(
+                "IPC_TRACE_DIRECTORY_NOT_REAL_DIRECTORY",
+            ));
+        }
+    }
+    let canonical_attempt = std::fs::canonicalize(attempt_dir)?;
+    let canonical_trace = std::fs::canonicalize(trace_dir)?;
+    let canonical_file = std::fs::canonicalize(&request.path)?;
+    if canonical_trace.parent() != Some(canonical_attempt.as_path())
+        || canonical_file.parent() != Some(canonical_trace.as_path())
+        || canonical_file.file_name() != request.path.file_name()
+    {
+        return Err(std::io::Error::other("IPC_CANONICAL_PATH_MISMATCH"));
+    }
+    let before = std::fs::symlink_metadata(&request.path)?;
+    if !before.file_type().is_file() || before.len() != request.chunk.bytes {
+        return Err(std::io::Error::other(
+            "IPC_CHUNK_FILE_TYPE_OR_SIZE_MISMATCH",
+        ));
+    }
+    let mut file = std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open(&request.path)?;
+    let mut hasher = Sha256::new();
+    let copied = std::io::copy(&mut file, &mut HashingWriter(&mut hasher))?;
+    let actual_hash = format!("{:x}", hasher.finalize());
+    if copied != request.chunk.bytes || actual_hash != request.chunk.sha256 {
+        return Err(std::io::Error::other("IPC_CHUNK_HASH_OR_SIZE_MISMATCH"));
+    }
+    let after_hash = file.metadata()?;
+    if after_hash.ino() != before.ino()
+        || after_hash.dev() != before.dev()
+        || after_hash.len() != before.len()
+    {
+        return Err(std::io::Error::other("IPC_CHUNK_CHANGED_DURING_VALIDATION"));
+    }
+
+    let capture = collector_s3::Capture::new();
+    let result = runtime.block_on(collector_s3::put_chunk(
+        client,
+        bucket,
+        &request.key,
+        &request.path,
+        &request.chunk,
+        &capture,
+    ));
+    let journal = trace_dir.join("collector-s3.jsonl");
+    collector_s3::append(&journal, &request.chunk, &capture, result.is_ok())?;
+    result
+}
+
+fn persist_worker_artifact(
+    client: &aws_sdk_s3::Client,
+    runtime: &tokio::runtime::Runtime,
+    bucket: &str,
+    campaign: &str,
+    request: &worker_chunk_ipc::WorkerArtifactUpload,
+) -> std::io::Result<String> {
+    use sha2::{Digest, Sha256};
+    use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+    worker_chunk_ipc::validate_artifact_metadata(request, campaign)?;
+    let attempt_root = PathBuf::from(format!("/tmp/harsh-granular-v3-{}", request.attempt_id));
+    let correlations = PathBuf::from("/tmp/granular-correlations");
+    let allowed_root = if request.path.starts_with(&correlations) {
+        correlations
+    } else {
+        attempt_root
+    };
+    let canonical_root = std::fs::canonicalize(allowed_root)?;
+    let canonical_path = std::fs::canonicalize(&request.path)?;
+    if !canonical_path.starts_with(&canonical_root) {
+        return Err(std::io::Error::other(
+            "IPC_CANONICAL_ARTIFACT_PATH_MISMATCH",
+        ));
+    }
+    let before = std::fs::symlink_metadata(&request.path)?;
+    if !before.file_type().is_file() || before.len() != request.bytes {
+        return Err(std::io::Error::other(
+            "IPC_ARTIFACT_FILE_TYPE_OR_SIZE_MISMATCH",
+        ));
+    }
+    let mut file = std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open(&request.path)?;
+    let mut hasher = Sha256::new();
+    let copied = std::io::copy(&mut file, &mut HashingWriter(&mut hasher))?;
+    let actual_hash = format!("{:x}", hasher.finalize());
+    if copied != request.bytes || actual_hash != request.sha256 {
+        return Err(std::io::Error::other("IPC_ARTIFACT_HASH_OR_SIZE_MISMATCH"));
+    }
+    let after = file.metadata()?;
+    if after.ino() != before.ino() || after.dev() != before.dev() || after.len() != before.len() {
+        return Err(std::io::Error::other(
+            "IPC_ARTIFACT_CHANGED_DURING_VALIDATION",
+        ));
+    }
+    drop(file);
+
+    let artifact = runtime
+        .block_on(edinburgh_granular_v3::s3::put_immutable_path(
+            client,
+            bucket,
+            &request.key,
+            &request.path,
+        ))
+        .map_err(std::io::Error::other)?;
+    let reference = serde_json::to_string(&artifact).map_err(std::io::Error::other)?;
+    append_artifact_ack_journal(request, &reference)?;
+    Ok(reference)
+}
+
+fn append_artifact_ack_journal(
+    request: &worker_chunk_ipc::WorkerArtifactUpload,
+    reference: &str,
+) -> std::io::Result<()> {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+    let path = PathBuf::from("/tmp/granular-correlations").join(format!(
+        "{}.extension-artifact-acks.jsonl",
+        request.attempt_id
+    ));
+    std::fs::create_dir_all(path.parent().expect("fixed journal parent"))?;
+    let mut file = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open(path)?;
+    let record = serde_json::json!({
+        "schema_version": 1,
+        "attempt_id": request.attempt_id,
+        "key": request.key,
+        "bytes": request.bytes,
+        "sha256": request.sha256,
+        "artifact_reference": reference,
+        "status": "IMMUTABLE_UPLOAD_VERIFIED"
+    });
+    serde_json::to_writer(&mut file, &record).map_err(std::io::Error::other)?;
+    file.write_all(b"\n")?;
+    file.sync_all()
+}
+
+struct HashingWriter<'a>(&'a mut sha2::Sha256);
+impl std::io::Write for HashingWriter<'_> {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        use sha2::Digest;
+        self.0.update(bytes);
+        Ok(bytes.len())
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+fn uploader(
+    root: PathBuf,
+    shared: Arc<Shared>,
+    bucket: String,
+    campaign: String,
+    worker_uploads: Receiver<worker_chunk_ipc::ExtensionUploadCommand>,
+) -> Result<()> {
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()?;
@@ -1090,6 +1273,22 @@ fn uploader(root: PathBuf, shared: Arc<Shared>, bucket: String, campaign: String
     loop {
         if shared.stop.load(Ordering::Acquire) && shared.deadline_remaining().is_zero() {
             break;
+        }
+        match worker_uploads.try_recv() {
+            Ok(command) => {
+                let result = match &command.request {
+                    worker_chunk_ipc::WorkerUploadRequest::Chunk(request) => {
+                        persist_worker_chunk(&client, &runtime, &bucket, &campaign, request)
+                    }
+                    worker_chunk_ipc::WorkerUploadRequest::Artifact(request) => {
+                        persist_worker_artifact(&client, &runtime, &bucket, &campaign, request)
+                    }
+                };
+                let _ = command.reply.send(result);
+                continue;
+            }
+            Err(mpsc::TryRecvError::Disconnected) => {}
+            Err(mpsc::TryRecvError::Empty) => {}
         }
         let revision = shared.status.lock().unwrap().revision;
         if revision > shared.remote_status_revision.load(Ordering::Acquire)
@@ -1309,7 +1508,7 @@ fn run_extension(
         remote_status_revision: AtomicU64::new(0),
         orphans: Mutex::new(orphans),
         changed: Condvar::new(),
-        stop: AtomicBool::new(false),
+        stop: Arc::new(AtomicBool::new(false)),
         receiver_done: AtomicBool::new(false),
         deadline_ms: AtomicU64::new(u64::MAX),
         wake: tokio::sync::Notify::new(),
@@ -1317,6 +1516,12 @@ fn run_extension(
         _pool_reservations: pool_reservations,
     });
     shared.update(|_| {});
+    let (worker_upload_tx, worker_upload_rx) = mpsc::sync_channel(1);
+    let worker_chunk_server = worker_chunk_ipc::WorkerChunkServer::start(
+        campaign.clone(),
+        worker_upload_tx,
+        shared.stop.clone(),
+    )?;
     let listener = TcpListener::bind("0.0.0.0:4243")?;
     listener.set_nonblocking(true)?;
     let receiver_shared = shared.clone();
@@ -1343,7 +1548,8 @@ fn run_extension(
         receiver_shared.changed.notify_all();
     });
     let upload_shared = shared.clone();
-    let upload = thread::spawn(move || uploader(root, upload_shared, bucket, campaign));
+    let upload =
+        thread::spawn(move || uploader(root, upload_shared, bucket, campaign, worker_upload_rx));
     let subscription = serde_json::to_vec(
         &json!({"schemaVersion":"2025-01-29","types":["platform"],"buffering":{"maxItems":1000,"maxBytes":262144,"timeoutMs":1000},"destination":{"protocol":"HTTP","URI":"http://sandbox.localdomain:4243"}}),
     )?;
@@ -1431,6 +1637,7 @@ fn run_extension(
             "shutdown deadline left acknowledged batches pending; local status retained",
         );
     }
+    worker_chunk_server.shutdown()?;
     Ok(())
 }
 
