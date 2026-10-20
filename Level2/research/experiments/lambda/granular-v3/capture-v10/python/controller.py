@@ -791,6 +791,15 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
         artifacts.append(json.loads(item) if isinstance(item, str) else item)
     for item in artifacts:
         mirrored.append(mirror_artifact(root, base, s3, config['aws']['bucket'], item))
+    # Runtime completion can publish raw fallback chunks absent from the
+    # original sink ACKs. Join those before constructing the replay directory,
+    # preserving the original incomplete trace status throughout.
+    platform = reconcile_platform_report(root, config, base, dispatch, request['spec']['memory_mb'], observation.get('request_id'), log)
+    from helper_capture import ingest as ingest_helper_capture
+    helper_capture = timed_call('post_runtime_helper_join_and_archive', ingest_helper_capture,
+        root, request, observation, base, s3, mirror_artifact)
+    if helper_capture is not None:
+        mirrored.extend(helper_capture['artifacts'])
     from qualification import audit_collector_s3_journal
     collector_audit = timed_call('collector_s3_journal_audit', audit_collector_s3_journal,
                                 root, config, request, observation, mirrored)
@@ -833,12 +842,6 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
                     if item['sha256'] == chunk['sha256']:
                         item.update(path=str(compressed.relative_to(root)), compression=metadata,
                                     decoded_sha256=item['sha256'], decoded_bytes=item['bytes'])
-    platform = reconcile_platform_report(root, config, base, dispatch, request['spec']['memory_mb'], observation.get('request_id'), log)
-    from helper_capture import ingest as ingest_helper_capture
-    helper_capture = timed_call('post_runtime_helper_join_and_archive', ingest_helper_capture,
-        root, request, observation, base, s3, mirror_artifact)
-    if helper_capture is not None:
-        mirrored.extend(helper_capture['artifacts'])
     atomic_create_json(base / 'artifact-index.json', {'artifacts': mirrored})
     archive_complete = observation.get('archive_complete') is True and bool(mirrored)
     if helper_capture is not None:
@@ -848,6 +851,10 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
     helper_resource_audit = observation.get('helper_capture', {}).get('resource_identity_audit')
     if helper_resource_audit is not None and helper_resource_audit.get('complete') is not True:
         valid['qualification_errors'].append('HELPER_RESOURCE_IDENTITY_INVALID')
+        valid['benchmark_eligible'] = False
+    helper_retention_audit = observation.get('helper_capture', {}).get('retention_integrity_audit')
+    if helper_retention_audit is not None and helper_retention_audit.get('complete') is not True:
+        valid['qualification_errors'].append('HELPER_RAW_RETENTION_INVALID')
         valid['benchmark_eligible'] = False
     if request['trace_enabled'] and observation.get('query_success') and observation.get('trace_identity_coverage', {}).get('complete') is not True:
         valid['qualification_errors'].append('TRACE_IDENTITY_COVERAGE_INVALID')

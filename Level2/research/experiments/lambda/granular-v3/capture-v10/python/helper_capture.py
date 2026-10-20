@@ -12,6 +12,105 @@ from actions import atomic_create_json, digest
 
 RECEIPT_CAP = 512 * 1024
 SAMPLE_ROW_CAP = 512 * 1024
+RETENTION_ROW_CAP = 16 * 1024
+RETENTION_FILE_CAP = 16 * 1024 * 1024
+CHUNK_COUNT_CAP = 2048
+
+
+def audit_retained_chunks(path, index, request):
+    """Validate raw preservation independently of successful trace delivery.
+
+    Reads one bounded journal row at a time. A retained raw chunk preserves
+    failure evidence; it cannot repair a failed original sink or trace.
+    """
+    chunks = index.get('chunks')
+    if not isinstance(chunks, list) or len(chunks) > CHUNK_COUNT_CAP:
+        raise ValueError('HELPER_RETENTION_INDEX_COUNT')
+    expected = {}
+    for chunk in chunks:
+        ordinal = chunk.get('ordinal')
+        if (type(ordinal) is not int or not 0 <= ordinal < CHUNK_COUNT_CAP
+                or ordinal in expected or chunk.get('filename') != f'chunk-{ordinal:08}.gtrace'
+                or type(chunk.get('bytes')) is not int or not 0 < chunk['bytes'] <= 8 * 1024 * 1024
+                or not _sha256(chunk.get('sha256'))):
+            raise ValueError('HELPER_RETENTION_INDEX_IDENTITY')
+        expected[ordinal] = chunk
+    acks = index.get('sink_acknowledgements', [])
+    uploads = index.get('sink_uploads', [])
+    if not isinstance(acks, list) or not isinstance(uploads, list) or max(len(acks), len(uploads)) > CHUNK_COUNT_CAP:
+        raise ValueError('HELPER_RETENTION_ACK_COUNT')
+    acknowledged = {}
+    for encoded in acks:
+        ack = json.loads(encoded) if isinstance(encoded, str) else encoded
+        if not isinstance(ack, dict) or ack.get('key') in acknowledged:
+            raise ValueError('HELPER_RETENTION_ACK_IDENTITY')
+        acknowledged[ack.get('key')] = ack
+    successful_uploads = set()
+    upload_counts = {}
+    for upload in uploads:
+        if not isinstance(upload, dict) or type(upload.get('ordinal')) is not int:
+            raise ValueError('HELPER_RETENTION_UPLOAD_IDENTITY')
+        upload_counts[upload['ordinal']] = upload_counts.get(upload['ordinal'], 0) + 1
+        if upload.get('outcome') == 'ACKNOWLEDGED_AND_DELETED' and upload.get('error') is None:
+            if upload['ordinal'] in successful_uploads:
+                raise ValueError('HELPER_RETENTION_DUPLICATE_UPLOAD')
+            successful_uploads.add(upload['ordinal'])
+    seen, references, errors = set(), [], set()
+    total = 0
+    with path.open('rb') as stream:
+        while True:
+            line = stream.readline(RETENTION_ROW_CAP + 1)
+            if not line:
+                break
+            total += len(line)
+            if len(line) > RETENTION_ROW_CAP or total > RETENTION_FILE_CAP or len(seen) >= CHUNK_COUNT_CAP:
+                raise ValueError('HELPER_RETENTION_JOURNAL_LIMIT')
+            row = json.loads(line)
+            ordinal = row.get('ordinal')
+            chunk = expected.get(ordinal) if type(ordinal) is int else None
+            if chunk is None or ordinal in seen:
+                raise ValueError('HELPER_RETENTION_ROW_IDENTITY')
+            seen.add(ordinal)
+            if (row.get('original_filename') != chunk['filename']
+                    or type(row.get('expected_bytes')) is not int or row['expected_bytes'] != chunk['bytes']
+                    or row.get('expected_sha256') != chunk['sha256'] or row.get('matches_index') is not True):
+                errors.add('RETENTION_INDEX_MISMATCH')
+                continue
+            outcome = row.get('outcome')
+            if outcome not in ('RETAINED_UPLOAD', 'ORIGINAL_ACKNOWLEDGED'):
+                errors.add('RAW_CHUNK_NOT_DURABLE')
+                continue
+            key = (request['artifact_prefix'] + '/trace/retained-chunks/'
+                   + f'{ordinal:08}-{chunk["sha256"]}.gtrace' if outcome == 'RETAINED_UPLOAD'
+                   else request['artifact_prefix'] + '/trace/' + chunk['filename'])
+            ref = row.get('artifact_reference')
+            if isinstance(ref, str):
+                ref = json.loads(ref)
+            if (row.get('key') != key or row.get('bucket') != request['artifact_bucket']
+                    or type(row.get('bytes')) is not int or row['bytes'] != chunk['bytes']
+                    or row.get('sha256') != chunk['sha256'] or not isinstance(ref, dict)
+                    or ref.get('key', ref.get('s3_key')) != key
+                    or ref.get('bucket', request['artifact_bucket']) != request['artifact_bucket']
+                    or type(ref.get('bytes')) is not int or ref['bytes'] != chunk['bytes']
+                    or ref.get('sha256') != chunk['sha256']):
+                raise ValueError('HELPER_RETENTION_ARTIFACT_IDENTITY')
+            if outcome == 'ORIGINAL_ACKNOWLEDGED':
+                ack = acknowledged.get(key)
+                if (ack is None or ordinal not in successful_uploads or upload_counts.get(ordinal) != 1
+                        or ref != ack
+                        or ack.get('bucket') != request['artifact_bucket']
+                        or type(ack.get('bytes')) is not int or ack['bytes'] != chunk['bytes']
+                        or ack.get('sha256') != chunk['sha256']):
+                    raise ValueError('HELPER_RETENTION_ORIGINAL_ACK_MISSING')
+            references.append(ref)
+    if seen != set(expected):
+        errors.add('RETENTION_CHUNK_COVERAGE')
+    return {'complete': not errors, 'chunk_count': len(seen), 'errors': sorted(errors),
+            'scope': 'Raw chunk identity and durability only; does not establish trace completeness.'}, references
+
+
+def _sha256(value):
+    return isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
 
 
 def audit_target_samples(path, receipt):
@@ -122,6 +221,14 @@ def validate_receipt(request, observation, receipt):
     if receipt['final_workspace_cleanup'] and not (receipt['trace_complete'] and receipt['resources_complete']):
         raise ValueError('HELPER_RECEIPT_CLEANUP_BEFORE_CAPTURE_COMPLETE')
     required = set()
+    if 'retained_chunks_complete' in receipt or 'retained_chunk_count' in receipt:
+        if (type(receipt.get('retained_chunks_complete')) is not bool
+                or type(receipt.get('retained_chunk_count')) is not int
+                or not 0 <= receipt['retained_chunk_count'] <= CHUNK_COUNT_CAP):
+            raise ValueError('HELPER_RECEIPT_RETENTION_SHAPE')
+        if receipt['archive_complete'] and not receipt['retained_chunks_complete']:
+            raise ValueError('HELPER_RECEIPT_ARCHIVE_WITHOUT_RETENTION')
+        required.add(request['artifact_prefix'] + '/trace/retained-chunks.jsonl')
     if receipt['archive_complete']:
         required.update(request['artifact_prefix'] + '/trace/' + name for name in
                         ('trace-index.json', 'chunks.jsonl', 'uploads.jsonl',
@@ -174,21 +281,48 @@ def ingest(root, request, observation, base, s3, mirror, *, polls=12, pause=time
                  'sha256': sha, 'version_id': response.get('VersionId'), 'etag': response.get('ETag')}
     mirrored = [mirror(root, base, s3, request['artifact_bucket'], reference)]
     resource_audit = None
+    saved_by_key = {}
     for item in artifacts:
         saved = mirror(root, base, s3, request['artifact_bucket'], item)
         mirrored.append(saved)
+        saved_by_key[item.get('key', item.get('s3_key'))] = root / saved['path']
         if item.get('key', item.get('s3_key')) == request['artifact_prefix'] + '/trace/target-process.jsonl':
             resource_audit = audit_target_samples(root / saved['path'], receipt)
+    retention_audit = None
+    archive_complete = receipt['archive_complete']
+    if 'retained_chunks_complete' in receipt:
+        index_path = saved_by_key.get(request['artifact_prefix'] + '/trace/trace-index.json')
+        try:
+            if index_path is None or index_path.stat().st_size > RETENTION_FILE_CAP:
+                raise ValueError('HELPER_RETENTION_INDEX_MISSING_OR_OVERSIZED')
+            index = json.loads(index_path.read_bytes())
+            retention_audit, raw_refs = audit_retained_chunks(
+                saved_by_key[request['artifact_prefix'] + '/trace/retained-chunks.jsonl'], index, request)
+        except (ValueError, TypeError, AttributeError, KeyError, RecursionError):
+            # Preserve controls and the durable worker outcome even if the new
+            # retention proof is malformed. A subsequent reconcile can inspect
+            # these original bytes; no reinvocation repairs them.
+            retention_audit = {'complete': False, 'chunk_count': None,
+                'errors': ['RETENTION_INTEGRITY_INVALID'],
+                'scope': 'Retention proof rejected; original control artifacts preserved.'}
+            raw_refs = []
+        if retention_audit['chunk_count'] != receipt['retained_chunk_count']:
+            retention_audit['errors'].append('RETENTION_DECLARED_COUNT_MISMATCH')
+            retention_audit['complete'] = False
+        for item in raw_refs:
+            mirrored.append(mirror(root, base, s3, request['artifact_bucket'], item))
+        archive_complete = archive_complete and retention_audit['complete']
     resources_complete = receipt['resources_complete'] and resource_audit is not None and resource_audit['complete']
     audit = {'schema_version': 1, 'attempt_id': request['attempt_id'],
         'aws_request_id': observation['request_id'], 'status': receipt['status'],
         'trace_complete': receipt['trace_complete'], 'resources_complete': resources_complete,
         'declared_resources_complete': receipt['resources_complete'], 'resource_identity_audit': resource_audit,
-        'archive_complete': receipt['archive_complete'], 'final_workspace_cleanup': receipt['final_workspace_cleanup'],
+        'archive_complete': archive_complete, 'retention_integrity_audit': retention_audit,
+        'final_workspace_cleanup': receipt['final_workspace_cleanup'],
         'worker_prefix_unchanged': True, 'receipt': reference,
         'scope': 'Request-bound post-runtime helper evidence; no timing values summarized.'}
     path = base / 'helper-capture-join.json'
     atomic_create_json(path, audit)
     observation['helper_capture'] = dict(audit, evidence={'path': str(path.relative_to(root)), 'sha256': digest(path)})
     return {'artifacts': mirrored, 'final_workspace_cleanup': receipt['final_workspace_cleanup'],
-            'archive_complete': receipt['archive_complete'], 'resources_complete': resources_complete}
+            'archive_complete': archive_complete, 'resources_complete': resources_complete}

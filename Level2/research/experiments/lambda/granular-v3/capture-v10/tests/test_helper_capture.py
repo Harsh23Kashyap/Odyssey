@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
-from helper_capture import RECEIPT_CAP, ingest, validate_receipt, audit_target_samples
+from helper_capture import RECEIPT_CAP, RETENTION_ROW_CAP, ingest, validate_receipt, audit_target_samples, audit_retained_chunks
 
 
 class MissingObject(Exception):
@@ -195,6 +195,137 @@ class HelperCaptureTests(unittest.TestCase):
 
     def test_legacy_observation_does_not_fetch(self):
         self.assertIsNone(ingest(None, {}, {}, None, None, None))
+
+    def retention_fixture(self, original=False):
+        chunk = dict(ordinal=0, filename='chunk-00000000.gtrace', bytes=184, sha256='a' * 64)
+        key = self.request['artifact_prefix'] + '/trace/' + (
+            chunk['filename'] if original else 'retained-chunks/00000000-' + chunk['sha256'] + '.gtrace')
+        ref = dict(bucket='bucket', key=key, bytes=184, sha256=chunk['sha256'])
+        row = dict(ordinal=0, original_filename=chunk['filename'], expected_bytes=184,
+            expected_sha256=chunk['sha256'], matches_index=True,
+            outcome='ORIGINAL_ACKNOWLEDGED' if original else 'RETAINED_UPLOAD',
+            artifact_reference=copy.deepcopy(ref), **ref)
+        index = dict(chunks=[chunk], sink_acknowledgements=[json.dumps(ref)] if original else [],
+            sink_uploads=[dict(ordinal=0, outcome='ACKNOWLEDGED_AND_DELETED', error=None)] if original else [])
+        return row, index
+
+    def retention_audit(self, rows, index):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'retained.jsonl'
+            path.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+            return audit_retained_chunks(path, index, self.request)
+
+    def test_retained_upload_preserves_raw_without_reclassifying_trace(self):
+        row, index = self.retention_fixture()
+        index['complete'] = False
+        audit, refs = self.retention_audit([row], index)
+        self.assertTrue(audit['complete'])
+        self.assertEqual(refs, [row['artifact_reference']])
+        self.assertFalse(index['complete'])
+        self.assertNotIn('trace_complete', audit)
+
+    def test_original_durability_requires_both_ack_and_deleted_outcome(self):
+        row, index = self.retention_fixture(original=True)
+        self.assertTrue(self.retention_audit([row], index)[0]['complete'])
+        for field in ('sink_acknowledgements', 'sink_uploads'):
+            invalid = copy.deepcopy(index)
+            invalid[field] = []
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'ORIGINAL_ACK_MISSING'):
+                self.retention_audit([row], invalid)
+
+    def test_retention_live_serialized_reference_and_exact_ack_parity(self):
+        row, index = self.retention_fixture(original=True)
+        row['artifact_reference'] = json.dumps(row['artifact_reference'])
+        self.assertTrue(self.retention_audit([row], index)[0]['complete'])
+        changed = json.loads(row['artifact_reference'])
+        changed['version_id'] = 'wrong-version'
+        row['artifact_reference'] = json.dumps(changed)
+        with self.assertRaisesRegex(ValueError, 'ORIGINAL_ACK_MISSING'):
+            self.retention_audit([row], index)
+        row, index = self.retention_fixture(original=True)
+        index['sink_uploads'].append(dict(ordinal=0, outcome='FAILED', error='timeout'))
+        with self.assertRaisesRegex(ValueError, 'ORIGINAL_ACK_MISSING'):
+            self.retention_audit([row], index)
+
+    def test_retention_missing_or_failed_rows_remain_incomplete(self):
+        row, index = self.retention_fixture()
+        self.assertFalse(self.retention_audit([], index)[0]['complete'])
+        row['outcome'] = 'RETAINED_UPLOAD_FAILED: timeout'
+        audit, refs = self.retention_audit([row], index)
+        self.assertFalse(audit['complete'])
+        self.assertEqual(refs, [])
+        self.assertIn('RAW_CHUNK_NOT_DURABLE', audit['errors'])
+
+    def test_retention_rejects_duplicate_and_out_of_range_ordinals(self):
+        row, index = self.retention_fixture()
+        with self.assertRaisesRegex(ValueError, 'ROW_IDENTITY'):
+            self.retention_audit([row, row], index)
+        for ordinal in (True, -1, 2048):
+            invalid = copy.deepcopy(index)
+            invalid['chunks'][0]['ordinal'] = ordinal
+            with self.subTest(ordinal=ordinal), self.assertRaisesRegex(ValueError, 'INDEX_IDENTITY'):
+                self.retention_audit([row], invalid)
+
+    def test_retention_rejects_cross_prefix_and_wrong_hash_artifacts(self):
+        row, index = self.retention_fixture()
+        for field, value in [('key', 'other/chunk'), ('bucket', 'other'), ('bytes', True), ('sha256', 'b' * 64)]:
+            invalid = copy.deepcopy(row)
+            invalid[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'ARTIFACT_IDENTITY'):
+                self.retention_audit([invalid], index)
+
+    def test_retention_line_is_bounded_and_index_mismatch_is_visible(self):
+        row, index = self.retention_fixture()
+        row['expected_sha256'] = 'b' * 64
+        audit, refs = self.retention_audit([row], index)
+        self.assertFalse(audit['complete'])
+        self.assertEqual(refs, [])
+        row['extra'] = 'x' * RETENTION_ROW_CAP
+        with self.assertRaisesRegex(ValueError, 'JOURNAL_LIMIT'):
+            self.retention_audit([row], index)
+
+    def test_new_receipt_requires_retention_journal_and_typed_count(self):
+        receipt = copy.deepcopy(self.receipt)
+        receipt.update(retained_chunks_complete=True, retained_chunk_count=0)
+        with self.assertRaisesRegex(ValueError, 'REQUIRED_ARTIFACT_MISSING'):
+            validate_receipt(self.request, self.observation, receipt)
+        receipt['artifacts'].append(dict(bucket='bucket',
+            key=self.request['artifact_prefix'] + '/trace/retained-chunks.jsonl', bytes=0, sha256='a' * 64))
+        self.assertEqual(len(validate_receipt(self.request, self.observation, receipt)), 8)
+        receipt['retained_chunk_count'] = True
+        with self.assertRaisesRegex(ValueError, 'RETENTION_SHAPE'):
+            validate_receipt(self.request, self.observation, receipt)
+
+    def test_ingest_partial_trace_mirrors_retained_bytes_and_records_malformed_proof(self):
+        for malformed in (False, True):
+            row, index = self.retention_fixture()
+            row['artifact_reference'] = json.dumps(row['artifact_reference'])
+            receipt = copy.deepcopy(self.receipt)
+            receipt.update(status='INCOMPLETE', trace_complete=False, final_workspace_cleanup=False,
+                           retained_chunks_complete=True, retained_chunk_count=1)
+            journal_key = self.request['artifact_prefix'] + '/trace/retained-chunks.jsonl'
+            receipt['artifacts'].append(dict(bucket='bucket', key=journal_key, bytes=1, sha256='b' * 64))
+            response = self.response(json.dumps(receipt).encode())
+            class Storage:
+                def get_object(self, **kwargs): return response
+            mirrored_keys = []
+            def mirror(root, base, s3, bucket, reference):
+                key = reference['key']
+                mirrored_keys.append(key)
+                path = str(len(mirrored_keys))
+                value = ('invalid-json' if malformed else json.dumps(row)) if key == journal_key else (
+                    json.dumps(index) if key.endswith('/trace-index.json') else json.dumps(self.sample()))
+                (root / path).write_text(value + '\n')
+                return dict(path=path, sha256=reference['sha256'])
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                result = ingest(root, self.request, copy.deepcopy(self.observation), root, Storage(), mirror, polls=1)
+                audit = json.loads((root / 'helper-capture-join.json').read_text())
+            self.assertFalse(audit['trace_complete'])
+            self.assertEqual(result['archive_complete'], not malformed)
+            self.assertFalse(result['final_workspace_cleanup'])
+            self.assertEqual(row['key'] in mirrored_keys, not malformed)
+            self.assertEqual(audit['retention_integrity_audit']['complete'], not malformed)
 
 
 if __name__ == '__main__':
