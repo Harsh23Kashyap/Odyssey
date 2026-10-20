@@ -123202,10 +123202,18 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | b87fdb3c144c4664be30288b3661924c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b87fdb3c144c4664be30288b3661924c/terminal.json) |
 | 01a5034dde5a4c8b8535b239d3d01185 | archive-offline-x86-run003-mixed-result-evidence-to-s3 | FAILED | [receipt](capture-v10/evidence/actions/01a5034dde5a4c8b8535b239d3d01185/terminal.json) |
 | 625a14fd1ab0484caca9112c4345cc13 | archive-offline-x86-run003-mixed-result-evidence-to-s3 | SUCCEEDED | [receipt](capture-v10/evidence/actions/625a14fd1ab0484caca9112c4345cc13/terminal.json) |
-| 284c5f14580d4df99774695b15c6c88a | archive-offline-x86-run003-mixed-result-evidence-to-s3 | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/284c5f14580d4df99774695b15c6c88a/started.json) |
+| 284c5f14580d4df99774695b15c6c88a | archive-offline-x86-run003-mixed-result-evidence-to-s3 | SUCCEEDED | [receipt](capture-v10/evidence/actions/284c5f14580d4df99774695b15c6c88a/terminal.json) |
 | 3feccfa92227480292cb223eaede71d6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3feccfa92227480292cb223eaede71d6/terminal.json) |
 | f07c5ea270bb49e5b56a67386e47bc31 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f07c5ea270bb49e5b56a67386e47bc31/terminal.json) |
 | 268019b39646458a9ed3e5d1c36d8dc4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/268019b39646458a9ed3e5d1c36d8dc4/terminal.json) |
+| f0fdde2096d74c89b353c64fbdcbb326 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f0fdde2096d74c89b353c64fbdcbb326/terminal.json) |
+| 59f7fbba615b456b93224f0ff61783c4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/59f7fbba615b456b93224f0ff61783c4/terminal.json) |
+| b2241451c1674bc7a746c236018007b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b2241451c1674bc7a746c236018007b7/terminal.json) |
+| 8da69a70d5ff44df8ccb0f47e0263fef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8da69a70d5ff44df8ccb0f47e0263fef/terminal.json) |
+| 61f5d39398f040d58d4186f4b3ac5ea0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/61f5d39398f040d58d4186f4b3ac5ea0/terminal.json) |
+| 0cbcacc45ec643e0b10a0363180ca79e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0cbcacc45ec643e0b10a0363180ca79e/terminal.json) |
+| 788c8329f0f24b45ac60229f3e7931e0 | audit-current-duckdb-reference-inputs-against-dataset-manifest | SUCCEEDED | [receipt](capture-v10/evidence/actions/788c8329f0f24b45ac60229f3e7931e0/terminal.json) |
+| 0f968eac58db42a0890f24e9c5a2f483 | candidate-helper-retest-x86-v1-archive | SUCCEEDED | [receipt](capture-v10/evidence/actions/0f968eac58db42a0890f24e9c5a2f483/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -140566,7 +140574,7 @@ python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/re
 
 </details>
 
-<details><summary>archive-offline-x86-run003-mixed-result-evidence-to-s3 · STARTED / NO TERMINAL RECEIPT · 284c5f14580d4df99774695b15c6c88a</summary>
+<details><summary>archive-offline-x86-run003-mixed-result-evidence-to-s3 · SUCCEEDED · 284c5f14580d4df99774695b15c6c88a</summary>
 
 **Why:** Conditionally archive run-003 mixed guest results, verifier/host receipts and selected host tools; full GET SHA-256 verify each object. No VM, cloud runtime, reserve, or deployment actions.
 
@@ -140578,9 +140586,9 @@ python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/re
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-20T19:29:25.993676+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-20T19:29:25.993676+00:00 · **UTC completion:** 2026-10-20T19:33:46.092680+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -140588,8 +140596,10 @@ python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/re
 {}
 ```
 
+- [Artifact: evidence/qualification/memory-probe/full-system-x86-v1/archive-run003-upload-v1/archive-receipt.json](capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/archive-run003-upload-v1/archive-receipt.json) · SHA-256 `b248c1a79d2507ef09d1f8909c227d1c56b58e162db37eeb7698bb214edb887d`
+- [Artifact: evidence/qualification/memory-probe/full-system-x86-v1/archive-run003-upload-v1/archive-verification.json](capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/archive-run003-upload-v1/archive-verification.json) · SHA-256 `45031ebc1020465790262f6a64c6dbced1157f35fdb8d547decf66e4820d4ffb`
 
-[Machine receipt](capture-v10/evidence/actions/284c5f14580d4df99774695b15c6c88a/started.json)
+[Machine receipt](capture-v10/evidence/actions/284c5f14580d4df99774695b15c6c88a/terminal.json)
 
 </details>
 
@@ -140671,6 +140681,235 @@ git -c core.editor=true commit -m 'Verify guest qualification archives without e
 
 
 [Machine receipt](capture-v10/evidence/actions/268019b39646458a9ed3e5d1c36d8dc4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f0fdde2096d74c89b353c64fbdcbb326</summary>
+
+**Why:** Stage factual x86 mixed-result and corrected source-build journal checkpoint only
+
+**Command:**
+
+~~~sh
+git add -- ../ENGINEERING-JOURNAL.md
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:29:54.808200+00:00 · **UTC completion:** 2026-10-20T19:29:54.905307+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f0fdde2096d74c89b353c64fbdcbb326/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 59f7fbba615b456b93224f0ff61783c4</summary>
+
+**Why:** Commit exact x86 failure and current candidate scope without accepting admission
+
+**Command:**
+
+~~~sh
+git -c core.editor=true commit -m 'Record x86 runtime findings and bounded helper candidate'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:29:55.039260+00:00 · **UTC completion:** 2026-10-20T19:29:55.105695+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/59f7fbba615b456b93224f0ff61783c4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b2241451c1674bc7a746c236018007b7</summary>
+
+**Why:** Push verified host verifier and engineering journal checkpoints while candidate runtime tests continue
+
+**Command:**
+
+~~~sh
+git push origin codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:29:55.243921+00:00 · **UTC completion:** 2026-10-20T19:30:06.706578+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b2241451c1674bc7a746c236018007b7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8da69a70d5ff44df8ccb0f47e0263fef</summary>
+
+**Why:** Assemble complete noncanonical runtime candidate fixture from retained dc82 source objects, exact helper candidate delta and unchanged x86 probe/launcher bytes
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/candidate-helper-retest-x86-v1/assemble_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:32:23.819711+00:00 · **UTC completion:** 2026-10-20T19:32:24.088338+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8da69a70d5ff44df8ccb0f47e0263fef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 61f5d39398f040d58d4186f4b3ac5ea0</summary>
+
+**Why:** Prepare fresh no-NIC multithreaded x86 overlay for explicitly noncanonical bounded-uploader candidate, preserving consumed failed parent and unchanged probes
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/candidate-helper-retest-x86-v1/prepare_candidate_boot.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-system-x86-v1/run-003/consumed-offline-parent-seal.json --guard-receipt evidence/qualification/memory-probe/full-system-x86-v1/run-003/host-guard-offline.json --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --candidate-root evidence/qualification/memory-probe/candidate-helper-retest-x86-v1/inputs/candidate-v1 --candidate-manifest-sha256 86e084eb88ff55a29d868645bb4bcd0dad887bf3a8c1b006e7da411178f4ff36 --unchanged-binary-manifest evidence/qualification/memory-probe/remote-protocol-x86-v3/x86-v3-binaries.json --unchanged-binary-manifest-sha256 7b2da676b824a31c69e48c85991e35ba1ecfccac6f97b43cc9cf029c130deafb --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir evidence/qualification/memory-probe/candidate-helper-retest-x86-v1/run-001 --output-share evidence/qualification/memory-probe/candidate-helper-retest-x86-v1/run-001-output
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:33:12.506037+00:00 · **UTC completion:** 2026-10-20T19:33:13.164999+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/61f5d39398f040d58d4186f4b3ac5ea0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0cbcacc45ec643e0b10a0363180ca79e</summary>
+
+**Why:** Execute candidate-only x86 helper functional retest under unchanged 40MiB/31MiB limits in fresh network-disabled overlay; no Lambda or admission claim
+
+**Command:**
+
+~~~sh
+bash '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/candidate-helper-retest-x86-v1/run-001/launch-through-guard.sh'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:33:17.704630+00:00 · **UTC completion:** 2026-10-20T19:38:39.780477+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0cbcacc45ec643e0b10a0363180ca79e/terminal.json)
+
+</details>
+
+<details><summary>audit-current-duckdb-reference-inputs-against-dataset-manifest · SUCCEEDED · 788c8329f0f24b45ac60229f3e7931e0</summary>
+
+**Why:** Read-only compare all current query/scale reference input declarations with the current dataset manifest; no DuckDB rerun, reserve access, or campaign dispatch.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/validation/audit_current_oracle_inputs.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/validation/current-oracle-input-manifest-audit.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:35:39.660239+00:00 · **UTC completion:** 2026-10-20T19:35:39.728494+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/validation/current-oracle-input-manifest-audit.json](capture-v10/evidence/validation/current-oracle-input-manifest-audit.json) · SHA-256 `cb6d8e8ca82664c50ab0c184ecd9cea61cb7056979191323100ef28edc678ca9`
+
+[Machine receipt](capture-v10/evidence/actions/788c8329f0f24b45ac60229f3e7931e0/terminal.json)
+
+</details>
+
+<details><summary>candidate-helper-retest-x86-v1-archive · SUCCEEDED · 0f968eac58db42a0890f24e9c5a2f483</summary>
+
+**Why:** Preserve failed candidate helper x86 run-001 raw results and host receipts in the existing immutable qualification-host S3 campaign prefix; all selected identities require full GET/SHA verification.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/qualification-host-v1/candidate_helper_retest_archive_v1.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:48:17.541142+00:00 · **UTC completion:** 2026-10-20T19:50:01.479591+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "archive_bytes": 78220218,
+  "archive_sha256": "a264b6ca19b8ac7069f08533fbb2114d6c3a0b1a3fbe04d2cb0e068d7051b86b",
+  "candidate_classification": "NOT_CANONICAL_NOT_ADMISSION",
+  "guest_exit_code": 1,
+  "guest_status": "RESULTS_ARCHIVED_WITH_FAILURE",
+  "receipt_full_get_sha256_verified": true,
+  "receipt_sha256": "43f624b288e370e099197e005f86545f243047bb23a9272826d572258440145c",
+  "s3_status": "ALL_SELECTED_OBJECTS_AND_RECEIPT_FULL_GET_VERIFIED",
+  "selected_objects": 14
+}
+```
+
+- [Artifact: evidence/build/qualification-host-v1/candidate-helper-retest-x86-v1/run-001/s3-archive-receipt.json](capture-v10/evidence/build/qualification-host-v1/candidate-helper-retest-x86-v1/run-001/s3-archive-receipt.json) · SHA-256 `43f624b288e370e099197e005f86545f243047bb23a9272826d572258440145c`
+- [Artifact: evidence/build/qualification-host-v1/candidate-helper-retest-x86-v1/run-001/s3-archive-verification.json](capture-v10/evidence/build/qualification-host-v1/candidate-helper-retest-x86-v1/run-001/s3-archive-verification.json) · SHA-256 `d6aa592ecd3173b76a2c51e07e3302a90e0e522de4fdee2163bb63436a7300bd`
+
+[Machine receipt](capture-v10/evidence/actions/0f968eac58db42a0890f24e9c5a2f483/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -141745,3 +141984,28 @@ The consumed run-003 offline disk was sealed as `5a0a0321726472b76b64b16ec20838c
 A read-only ECR fallback inspection was denied (`ecr:DescribeRepositories`, action `7dc43b3be9c947b1be2548e4e8dac47e`). No repository, image, policy, or Lambda resource was created. This denial does not establish whether separate ECR write actions are allowed. Local qualification continues without requesting new user input.
 
 At 19:25 UTC the weighted project estimate remains approximately 40% complete / 60% remaining. The existing serial capture forecast is approximately 220 hours with unvalidated placeholders; it is not a reliable current calendar ETA. The current runtime qualification failure must be resolved before refreshing that forecast with real timings.
+
+
+## Continuation — 2026-10-20T19:47:31Z — candidate helper address-space diagnosis
+
+The user delegated routine decisions and requested independent continuation while sleeping. No further question is needed for the current local qualification work.
+
+The retained candidate-v1 guest archive was independently verified against its receipt and all 273 artifact-hash rows. Its SHA-256 is `a264b6ca19b8ac7069f08533fbb2114d6c3a0b1a3fbe04d2cb0e068d7051b86b`, 78,220,218 bytes. The audit is `capture-v10/evidence/qualification/memory-probe/candidate-helper-retest-x86-v1/run-001/archive-audit.json`. This remains a failed, noncanonical candidate experiment, not admission evidence.
+
+The actual helper reached VmSize 40,920 KiB and nine threads. Container PID usage peaked at 19 of 96, with no recorded PID-limit or memory-event increments. This supports investigating native address-space pressure; it does not prove a complete allocation decomposition. The first sampler also matched 4,073 unrelated rows by command-line text; the audit excludes those and retains 146 actual-helper rows.
+
+Warm protocol, Q6 and trace-cap cases failed. Sink-failure handling and runtime-response cases passed. Two supplemental commands exited 126 because the host recipe had not restored executable permission; those exits are setup failures rather than allocator-test results. A separate v2 recipe fixes verified guest-copy permissions and process identification and remains unlaunched.
+
+A simple helper arena reduction from 12 MiB to 10 MiB is rejected: eager constructor reservations already use 11,255,912 bytes. The next engineering investigation compacts metadata-key storage while preserving entry/key/chunk limits, and checks whether a helper-only native allocator policy can reduce virtual mappings. No trace-retention reduction, memory-limit increase, deployment, main-campaign invocation, or reserve inspection is authorized by this diagnostic finding.
+
+
+### Native allocator candidate — source rationale
+
+ELF inspection identifies the helper as dynamically linked glibc and its launcher as static musl. The next isolated experiment sets `MALLOC_ARENA_MAX=1` only in the helper child environment, without changing query-worker allocation behavior, recorder size or trace limits. The GNU C Library manual states that the equivalent `glibc.malloc.arena_max` setting controls process arena count regardless of CPU count: https://sourceware.org/glibc/manual/latest/html_node/Memory-Allocation-Tunables.html (read 2026-10-20). This is a hypothesis about reducing native virtual mappings, not a measured fix. A bounded stack environment array will avoid a new allocation-dependent launcher setup path. The original helper binary and 12 MiB recorder arena remain the controlled baseline for this experiment.
+
+
+### Candidate helper x86 run-001 archive
+
+Action `0f968eac58db42a0890f24e9c5a2f483` archived 14 candidate-run evidence objects under `s3://harsh-lambda-full-v1-356764711652/campaigns/lambda-granular-v3-capture-r10/qualification-host/candidate-helper-retest-x86-v1/run-001/`. The 78,220,218-byte guest archive (SHA-256 `a264b6ca19b8ac7069f08533fbb2114d6c3a0b1a3fbe04d2cb0e068d7051b86b`), guest receipt, 273-file archive audit, verifier, launch/preparation evidence, and host logs were uploaded conditionally and each full-GET/SHA verified. The S3 archive receipt itself was also fully GET verified; local receipt: `capture-v10/evidence/build/qualification-host-v1/candidate-helper-retest-x86-v1/run-001/s3-archive-receipt.json`.
+
+This preserves a failed result: guest exit 1, status `RESULTS_ARCHIVED_WITH_FAILURE`, classification `NOT_CANONICAL_NOT_ADMISSION`. Warm-2, Q6, and trace-cap cases failed; sink-fault and runtime-response passed; supplemental RLIMIT and fixed-heap launches exited 126. The verifier identified 146 actual helper rows (maximum VmSize 40,920 KiB, VmRSS 28,144 KiB, 9 threads, cgroup PID current 19/96, memory current max 119,595,008 bytes, no event increments); 4,073 argv-matching false positives were excluded from helper metrics. This is candidate-only diagnostic evidence, not a canonical package, Lambda qualification, or memory-admission pass. No reserve data was accessed.
