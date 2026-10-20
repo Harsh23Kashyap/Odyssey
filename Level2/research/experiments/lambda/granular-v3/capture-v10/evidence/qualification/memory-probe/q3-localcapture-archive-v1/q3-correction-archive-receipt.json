@@ -1,0 +1,148 @@
+{
+  "base_packet_sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+  "correction": {
+    "analysis_report": {
+      "bytes": 22457,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-analysis-v1/analysis-report.json",
+      "sha256": "8356c9603f45533c2e81ee002eff85c8bc1e5825169d71945f0fd2f3a71b581e"
+    },
+    "base_packet_sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+    "interpretation_correction": {
+      "later_run005_execution": "Action c4b38264554b4172a23dff5c0cdc3ae0 subsequently ran the QEMU wrapper; its host guard records PROCESS_EXITED, and the guest archive is at the run-005-specific output-share path.",
+      "packet_index_note": "The base packet selection-index and receipt contain an overstatement calling the run-005 preparation status stale. This supplement corrects that wording; base packet bytes are unchanged.",
+      "run004": "Separate prepared attempt; it remained PREPARED_NOT_LAUNCHED and is preserved independently.",
+      "run005_preparation_receipt": "PREPARED_NOT_LAUNCHED is a correct pre-launch record and is not stale or contradictory."
+    },
+    "limitations": [
+      "The analysis is one local no-NIC QEMU/mock-S3 functional run, not AWS Lambda performance evidence.",
+      "Trace remains incomplete, helper receipt is INCOMPLETE, and no Lambda admission is established."
+    ],
+    "observed_result": {
+      "classification": "LOCAL_FUNCTIONAL_CAPTURE_ONLY_NOT_LAMBDA_ADMISSION",
+      "correctness_success": true,
+      "helper_receipt_status": "INCOMPLETE",
+      "query_success": true,
+      "trace_complete": false,
+      "trace_failure": "CONTROL_MEMORY_BUDGET_EXCEEDED",
+      "trace_success": false
+    },
+    "run005_actual_output_share": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-join-q3-v1-prepared/run-005/output-share",
+    "run005_raw_archive_sha256": "13c896a549bb73dc6d263d496582cecf44173eafa392bf28094b96e907a080a3",
+    "s3_body_verification": {
+      "bytes": 10808,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-analysis-v1/s3-body-verification.json",
+      "sha256": "e97355b7727f18efb5a685f91979b754887bc6028a75b3a32588820005cbc980"
+    },
+    "schema_version": 1,
+    "source_references": {
+      "attempt_id": "fixture-full-bootstrap-join-q3-sf1-v1-001",
+      "block": "readiness",
+      "build_id": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+      "campaign_id": "lambda-granular-v3-capture-r10",
+      "cell_id": "Q3-sf1-m10240-n2",
+      "helper_layer_sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "reference_sha256": "288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00",
+      "sql_sha256": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd",
+      "worker_package_sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+    },
+    "status": "CHRONOLOGY_CLARIFICATION_AND_ANALYSIS_COMPANION"
+  },
+  "objects": [
+    {
+      "bytes": 22457,
+      "full_get": {
+        "bytes": 22457,
+        "sha256": "8356c9603f45533c2e81ee002eff85c8bc1e5825169d71945f0fd2f3a71b581e",
+        "verified": true
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/8356c9603f45533c2e81ee002eff85c8bc1e5825169d71945f0fd2f3a71b581e/analysis-report.json",
+      "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-analysis-v1/analysis-report.json",
+      "put_state": "EXISTING_IDENTITY_RECONCILED",
+      "sha256": "8356c9603f45533c2e81ee002eff85c8bc1e5825169d71945f0fd2f3a71b581e",
+      "version_id": null
+    },
+    {
+      "bytes": 10808,
+      "full_get": {
+        "bytes": 10808,
+        "sha256": "e97355b7727f18efb5a685f91979b754887bc6028a75b3a32588820005cbc980",
+        "verified": true
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/e97355b7727f18efb5a685f91979b754887bc6028a75b3a32588820005cbc980/s3-body-verification.json",
+      "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-analysis-v1/s3-body-verification.json",
+      "put_state": "EXISTING_IDENTITY_RECONCILED",
+      "sha256": "e97355b7727f18efb5a685f91979b754887bc6028a75b3a32588820005cbc980",
+      "version_id": null
+    },
+    {
+      "bytes": 14335,
+      "full_get": {
+        "bytes": 14335,
+        "sha256": "14c1e0a2f1d5695928b01599dd26481ae83411027ccd72546cd620c16536cb22",
+        "verified": true
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/14c1e0a2f1d5695928b01599dd26481ae83411027ccd72546cd620c16536cb22/analyze_raw_q3.py",
+      "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-analysis-v1/analyze_raw_q3.py",
+      "put_state": "EXISTING_IDENTITY_RECONCILED",
+      "sha256": "14c1e0a2f1d5695928b01599dd26481ae83411027ccd72546cd620c16536cb22",
+      "version_id": null
+    },
+    {
+      "bytes": 2922,
+      "full_get": {
+        "bytes": 2922,
+        "sha256": "e17f549a0af99bec485cbbaf29580919c132583a632232c8f7c9c6bef207978e",
+        "verified": true
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/e17f549a0af99bec485cbbaf29580919c132583a632232c8f7c9c6bef207978e/q3-run005-chronology-correction-v1.json",
+      "path": "evidence/qualification/memory-probe/q3-localcapture-archive-v1/q3-run005-chronology-correction-v1.json",
+      "put_state": "EXISTING_IDENTITY_RECONCILED",
+      "sha256": "e17f549a0af99bec485cbbaf29580919c132583a632232c8f7c9c6bef207978e",
+      "version_id": null
+    },
+    {
+      "bytes": 763,
+      "full_get": {
+        "bytes": 763,
+        "sha256": "7800facc7b3026aee46b33ca53d9ecf4af7f8d4e4b62c18dd40e6eed44246f5e",
+        "verified": true
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/7800facc7b3026aee46b33ca53d9ecf4af7f8d4e4b62c18dd40e6eed44246f5e/terminal.json",
+      "path": "evidence/actions/c4b38264554b4172a23dff5c0cdc3ae0/terminal.json",
+      "put_state": "EXISTING_IDENTITY_RECONCILED",
+      "sha256": "7800facc7b3026aee46b33ca53d9ecf4af7f8d4e4b62c18dd40e6eed44246f5e",
+      "version_id": null
+    },
+    {
+      "bytes": 3400,
+      "full_get": {
+        "bytes": 3400,
+        "sha256": "2ed3fc07f7898f9c052ff19ed3166836a92e28821b492c2bc81eb990ff442a46",
+        "verified": true
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/2ed3fc07f7898f9c052ff19ed3166836a92e28821b492c2bc81eb990ff442a46/preparation-receipt.json",
+      "path": "/tmp/edinburgh-qual/full-bootstrap-join-q3-v1/run-005/preparation-receipt.json",
+      "put_state": "EXISTING_IDENTITY_RECONCILED",
+      "sha256": "2ed3fc07f7898f9c052ff19ed3166836a92e28821b492c2bc81eb990ff442a46",
+      "version_id": null
+    },
+    {
+      "bytes": 1045,
+      "full_get": {
+        "bytes": 1045,
+        "sha256": "6c9b4f2217ee3ca9fd87c63e5f34253178141ed10afb8caf633b583ec2c0b10b",
+        "verified": true
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/6c9b4f2217ee3ca9fd87c63e5f34253178141ed10afb8caf633b583ec2c0b10b/host-guard-full-bootstrap-v9.json",
+      "path": "/tmp/edinburgh-qual/full-bootstrap-join-q3-v1/run-005/host-guard-full-bootstrap-v9.json",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "6c9b4f2217ee3ca9fd87c63e5f34253178141ed10afb8caf633b583ec2c0b10b",
+      "version_id": null
+    }
+  ],
+  "prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements",
+  "region": "us-west-1",
+  "s3_bucket": "harsh-lambda-full-v1-356764711652",
+  "schema_version": 1,
+  "status": "CORRECTION_AND_ANALYSIS_FULL_GET_VERIFIED"
+}

@@ -1,0 +1,57 @@
+{
+  "classification": "LOCAL_FUNCTIONAL_CAPTURE_ONLY_NOT_LAMBDA_ADMISSION",
+  "objects": [
+    {
+      "bytes": 38956,
+      "full_get": {
+        "bytes": 38956,
+        "sha256": "31a923798ba3603b4d2859c6300d74a187c75b2167102c0b16d1af07053d0967",
+        "verified": true
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/31a923798ba3603b4d2859c6300d74a187c75b2167102c0b16d1af07053d0967/selection-index.json",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "31a923798ba3603b4d2859c6300d74a187c75b2167102c0b16d1af07053d0967",
+      "source_path": "evidence/qualification/memory-probe/q3-localcapture-archive-v1/selection-index.json",
+      "version_id": null
+    },
+    {
+      "bytes": 637058888,
+      "full_get": {
+        "bytes": 637058888,
+        "sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+        "verified": true
+      },
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b/q3-localcapture-packet.tar.gz",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+      "source_path": "evidence/qualification/memory-probe/q3-localcapture-archive-v1/q3-localcapture-packet.tar.gz",
+      "version_id": null
+    }
+  ],
+  "omissions": [
+    "No Lambda execution or resource prediction is established.",
+    "Q3 table inputs and staged worker/helper binaries are omitted from this bounded packet and remain bound by fixture/build manifests.",
+    "The run-005 preparation receipt incorrectly retains PREPARED_NOT_LAUNCHED; the later guard and raw results establish that run-005 executed."
+  ],
+  "outcome": {
+    "correctness_success": true,
+    "must_not_be_reclassified_as_fixture_failure": true,
+    "query_success": true,
+    "trace_failure": "CONTROL_MEMORY_BUDGET_EXCEEDED",
+    "trace_success": false
+  },
+  "packet_bytes": 637058888,
+  "packet_sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+  "prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1",
+  "region": "us-west-1",
+  "s3_bucket": "harsh-lambda-full-v1-356764711652",
+  "schema_version": 1,
+  "selected_file_count": 167,
+  "source_references": {
+    "bundle_manifest_sha256": "38bc7e8b9a124bf04fe0d767150660bd219ab2d80c0a48a59ff7de1c20a1408d",
+    "fixture_manifest_sha256": "214659bce36714c22e19dabdc39cb251fb32152f3c813457b50f485fe45ad09b",
+    "guard_action_id": "c4b38264554b4172a23dff5c0cdc3ae0",
+    "parent_disk_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7"
+  },
+  "status": "PACKET_AND_INDEX_FULL_GET_VERIFIED"
+}

@@ -1,0 +1,26 @@
+{
+  "classification": "LOCAL_FUNCTIONAL_CAPTURE_ONLY_NOT_LAMBDA_ADMISSION",
+  "outcome": {
+    "correctness_success": true,
+    "must_not_be_reclassified_as_fixture_failure": true,
+    "query_success": true,
+    "trace_failure": "CONTROL_MEMORY_BUDGET_EXCEEDED",
+    "trace_success": false
+  },
+  "receipt_path": "evidence/qualification/memory-probe/q3-localcapture-archive-v1/archive-receipt.json",
+  "receipt_s3": {
+    "bytes": 2780,
+    "full_get": {
+      "bytes": 2780,
+      "sha256": "23f85d44866cfc2fdc3ebab5d9d3074277e116a8ed1166d0703eb7bc9a302bf5",
+      "verified": true
+    },
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/23f85d44866cfc2fdc3ebab5d9d3074277e116a8ed1166d0703eb7bc9a302bf5/archive-receipt.json",
+    "put_state": "CREATED_IF_NONE_MATCH",
+    "sha256": "23f85d44866cfc2fdc3ebab5d9d3074277e116a8ed1166d0703eb7bc9a302bf5",
+    "version_id": null
+  },
+  "receipt_sha256": "23f85d44866cfc2fdc3ebab5d9d3074277e116a8ed1166d0703eb7bc9a302bf5",
+  "schema_version": 1,
+  "status": "ARCHIVE_RECEIPT_FULL_GET_VERIFIED"
+}

@@ -1,0 +1,17 @@
+{
+  "all_paths_safe": true,
+  "all_sizes_and_sha256_match_selection_index": true,
+  "archive_member_count": 168,
+  "archive_sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+  "classification": "LOCAL_FUNCTIONAL_CAPTURE_ONLY_NOT_LAMBDA_ADMISSION",
+  "outcome": {
+    "correctness_success": true,
+    "must_not_be_reclassified_as_fixture_failure": true,
+    "query_success": true,
+    "trace_failure": "CONTROL_MEMORY_BUDGET_EXCEEDED",
+    "trace_success": false
+  },
+  "schema_version": 1,
+  "selected_regular_file_count": 167,
+  "status": "ALL_ARCHIVE_MEMBERS_VERIFIED"
+}

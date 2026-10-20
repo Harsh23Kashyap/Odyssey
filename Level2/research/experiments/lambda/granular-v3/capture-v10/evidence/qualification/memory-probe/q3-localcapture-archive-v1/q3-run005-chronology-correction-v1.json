@@ -1,0 +1,47 @@
+{
+  "analysis_report": {
+    "bytes": 22457,
+    "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-analysis-v1/analysis-report.json",
+    "sha256": "8356c9603f45533c2e81ee002eff85c8bc1e5825169d71945f0fd2f3a71b581e"
+  },
+  "base_packet_sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+  "interpretation_correction": {
+    "later_run005_execution": "Action c4b38264554b4172a23dff5c0cdc3ae0 subsequently ran the QEMU wrapper; its host guard records PROCESS_EXITED, and the guest archive is at the run-005-specific output-share path.",
+    "packet_index_note": "The base packet selection-index and receipt contain an overstatement calling the run-005 preparation status stale. This supplement corrects that wording; base packet bytes are unchanged.",
+    "run004": "Separate prepared attempt; it remained PREPARED_NOT_LAUNCHED and is preserved independently.",
+    "run005_preparation_receipt": "PREPARED_NOT_LAUNCHED is a correct pre-launch record and is not stale or contradictory."
+  },
+  "limitations": [
+    "The analysis is one local no-NIC QEMU/mock-S3 functional run, not AWS Lambda performance evidence.",
+    "Trace remains incomplete, helper receipt is INCOMPLETE, and no Lambda admission is established."
+  ],
+  "observed_result": {
+    "classification": "LOCAL_FUNCTIONAL_CAPTURE_ONLY_NOT_LAMBDA_ADMISSION",
+    "correctness_success": true,
+    "helper_receipt_status": "INCOMPLETE",
+    "query_success": true,
+    "trace_complete": false,
+    "trace_failure": "CONTROL_MEMORY_BUDGET_EXCEEDED",
+    "trace_success": false
+  },
+  "run005_actual_output_share": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-join-q3-v1-prepared/run-005/output-share",
+  "run005_raw_archive_sha256": "13c896a549bb73dc6d263d496582cecf44173eafa392bf28094b96e907a080a3",
+  "s3_body_verification": {
+    "bytes": 10808,
+    "path": "evidence/qualification/memory-probe/full-bootstrap-join-q3-analysis-v1/s3-body-verification.json",
+    "sha256": "e97355b7727f18efb5a685f91979b754887bc6028a75b3a32588820005cbc980"
+  },
+  "schema_version": 1,
+  "source_references": {
+    "attempt_id": "fixture-full-bootstrap-join-q3-sf1-v1-001",
+    "block": "readiness",
+    "build_id": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "cell_id": "Q3-sf1-m10240-n2",
+    "helper_layer_sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+    "reference_sha256": "288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00",
+    "sql_sha256": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd",
+    "worker_package_sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c"
+  },
+  "status": "CHRONOLOGY_CLARIFICATION_AND_ANALYSIS_COMPANION"
+}

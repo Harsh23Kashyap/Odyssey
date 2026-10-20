@@ -1,0 +1,218 @@
+{
+  "archive_sha256": "13c896a549bb73dc6d263d496582cecf44173eafa392bf28094b96e907a080a3",
+  "schema_version": 1,
+  "verified_input_gets": [
+    {
+      "bytes": 13922989,
+      "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/customer.parquet",
+      "sha256": "65a93959e8cd5925b19538c74cb5d09535f9a45e14990e5fe802bdec9b3b71f2",
+      "verified_against_request": true
+    },
+    {
+      "bytes": 63488225,
+      "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/orders.parquet",
+      "sha256": "135b0ca7e786dc256ba05fd9aa4f6728451bdbf02dff831af038fbbe9e5750dc",
+      "verified_against_request": true
+    },
+    {
+      "bytes": 231669547,
+      "key": "inputs/378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b/sf1/lineitem.parquet",
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "verified_against_request": true
+    }
+  ],
+  "verified_puts": [
+    {
+      "bytes": 735,
+      "key": "campaigns/lambda-granular-v3-capture-r10/platform-status/81578054-e6e4-47f3-b16b-8858521c53a5/3e70e5fe-28fa-4f35-b491-1808879c8981.json",
+      "md5_etag_verified": true,
+      "sha256": "648772c534ab13ef92f189f3eb88946450239c13ee5457be1808d10a249a3994"
+    },
+    {
+      "bytes": 61784,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000000.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "527454588e498a4f2e545b0a3991295249fe69ec34c34206ccc4e44cc2c63aee"
+    },
+    {
+      "bytes": 74280,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000001.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "5a44c0eb0a8679e00e26a0fd7d328b07e40015f15f5ae3c7b2eb0c135dfbcb3b"
+    },
+    {
+      "bytes": 255912,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000002.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "1c7f5a33c0b6623918fef77561c4901742bff7f9b20c1789f7c446d6321c55ee"
+    },
+    {
+      "bytes": 268760,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000003.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "9d7d297f7aa099498e3de27072b0af3a0f10a989062629d4a26309a968833a12"
+    },
+    {
+      "bytes": 125320,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000004.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "92fd1672334ada797ab99db4e46aa906557e7453f791858cf9f1009f8f7d0bd8"
+    },
+    {
+      "bytes": 316808,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000005.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "94bb4bdc8122ebca1efe0060f9a88228de65e71da3816f109a620990494a99ea"
+    },
+    {
+      "bytes": 325960,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000006.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "3b2dfb5cd3f3342cc39253b23a54fa20b3bbb7fca2c9033179d6c42cd97d0909"
+    },
+    {
+      "bytes": 321912,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000007.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "fdececb64ed24e454fe44f6577adf3b1c7dc7a830b953afe5f5ecbb1a71db220"
+    },
+    {
+      "bytes": 312936,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000008.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "d02337ea505349af251d5250554fc89072c7b9f10b4394d8f351ac043d59a16b"
+    },
+    {
+      "bytes": 321736,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000009.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "2d570f42faf0a9b5cdd578b462746fb1bfc333013707c29c891fab54781ff47a"
+    },
+    {
+      "bytes": 271752,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000010.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "2ea97790b72202feb21731469d70d610f50eb007df2cece8c0e6a75b444f992a"
+    },
+    {
+      "bytes": 80264,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000011.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "0d2777840173d089c03b9462912e3a5042e60f654ec6671348a2edceb376490f"
+    },
+    {
+      "bytes": 67173,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/pre-collection.json",
+      "md5_etag_verified": true,
+      "sha256": "6a76dcc41623cd6bc81c734e5f3560a58bffe3b8468cd39f383c2779b5d7a286"
+    },
+    {
+      "bytes": 115464,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000012.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "d62748a785b1f93fc388cd47345e81ed23261cca81c6463ad05dfe8e1bd65a0f"
+    },
+    {
+      "bytes": 143976,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunk-00000013.gtrace",
+      "md5_etag_verified": true,
+      "sha256": "d54b48cdbabfaa6ba8ed37cb21cde0c7676c5ea4d60061e4d9ea57d4d8197968"
+    },
+    {
+      "bytes": 69414,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/finalization.json",
+      "md5_etag_verified": true,
+      "sha256": "cfe13de76a266dd0ad2392cd2e0addc0c639e984fe1d0784d465095706ba9161"
+    },
+    {
+      "bytes": 111867,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/trace-index.json",
+      "md5_etag_verified": true,
+      "sha256": "86593ed8d6a55487da18cc3ea9e08be396b39c2b2f21e9dfa8fc5dd1f5fa4f66"
+    },
+    {
+      "bytes": 2757,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/chunks.jsonl",
+      "md5_etag_verified": true,
+      "sha256": "02df80b04c6a037d1059f9eec69622cb373bd7770ba38f170eff4737c0be91b9"
+    },
+    {
+      "bytes": 12334,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/uploads.jsonl",
+      "md5_etag_verified": true,
+      "sha256": "91c6bd8607c96cbb1e443e5099cf4be097761787bcfff6b29a4405aa00414126"
+    },
+    {
+      "bytes": 18280,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/collector-s3.jsonl",
+      "md5_etag_verified": true,
+      "sha256": "40a22abdc8b40f2a4b83e9dedb72e277a59b1650b1c8cfde0668342cf7a198e5"
+    },
+    {
+      "bytes": 12483,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/retained-chunks.jsonl",
+      "md5_etag_verified": true,
+      "sha256": "7718f41b21ac5d3a5f4359f29ae6131dfba9e3eb754240b62fea68b4fb60a763"
+    },
+    {
+      "bytes": 4934,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/helper-trace-artifacts.json",
+      "md5_etag_verified": true,
+      "sha256": "e4eaf156914ff90621cf791a3fec4a335de5c296263808a39c8e9b94e1127d02"
+    },
+    {
+      "bytes": 6448,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/extension-artifact-acks.jsonl",
+      "md5_etag_verified": true,
+      "sha256": "65c0a007413607b6c6b32c1f25f41edaf7147331fd331d0cc4ce8767c9517c17"
+    },
+    {
+      "bytes": 613799,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/observation.json",
+      "md5_etag_verified": true,
+      "sha256": "6f3c37d5c27f76da0718739c40d13e852f959f07d90f98949935dab2d7508b16"
+    },
+    {
+      "bytes": 10317,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/application-completion/fixture-full-bootstrap-join-q3-request-v1.json",
+      "md5_etag_verified": true,
+      "sha256": "f19353186df88452df263211ec21424eca7ef96ed3bcb1ddda078345d6b63a0e"
+    },
+    {
+      "bytes": 739,
+      "key": "campaigns/lambda-granular-v3-capture-r10/platform-status/81578054-e6e4-47f3-b16b-8858521c53a5/cc3b7ba9-82d2-417a-88e6-c3d21597305c.json",
+      "md5_etag_verified": true,
+      "sha256": "92d89c2bd8c0edf811d8977b48d1bcc27a46f8c23146389040fe99fdbc558ed1"
+    },
+    {
+      "bytes": 194,
+      "key": "campaigns/lambda-granular-v3-capture-r10/platform-raw/81578054-e6e4-47f3-b16b-8858521c53a5/51c2f95c-b5a9-4fd7-93cf-8f6cc5a721af.json",
+      "md5_etag_verified": true,
+      "sha256": "90eed6c44bae4f13ccfb128d6d869f5a7aa53a01d7befebf3552025707177cef"
+    },
+    {
+      "bytes": 577,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/platform/51c2f95c-b5a9-4fd7-93cf-8f6cc5a721af-fixture-full-bootstrap-join-q3-request-v1.json",
+      "md5_etag_verified": true,
+      "sha256": "4431955f8654658ce3013b317b6d2fe98017cd39df969e9126988a99b15504cf"
+    },
+    {
+      "bytes": 1022925,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/target-process.jsonl",
+      "md5_etag_verified": true,
+      "sha256": "f92aa80689764b31ab0e83abdee6d9c76ac3f91405a53907c9e9969a38b9e3d8"
+    },
+    {
+      "bytes": 9826,
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-full-bootstrap-join-q3-sf1-v1-001/trace/helper-capture-receipt.json",
+      "md5_etag_verified": true,
+      "sha256": "0a939977ba3c9cefeee1507b9e7c866c544ac4cfa88105ac7c0c5a8d13334649"
+    },
+    {
+      "bytes": 1177,
+      "key": "campaigns/lambda-granular-v3-capture-r10/platform-status/81578054-e6e4-47f3-b16b-8858521c53a5/d135304e-433d-4bdc-a89d-eb12930dd031.json",
+      "md5_etag_verified": true,
+      "sha256": "79ddd016456c716f5272e7f1b2f27cc6a5b1ce59b1277b4ac5ace5b43ba09f82"
+    }
+  ]
+}

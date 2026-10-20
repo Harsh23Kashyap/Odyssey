@@ -1,0 +1,63 @@
+{
+  "base_packet_sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+  "member_verification": {
+    "all_paths_safe": true,
+    "all_sizes_and_sha256_match_selection_index": true,
+    "archive_member_count": 168,
+    "archive_sha256": "e3c94068d337a5625883984eb23b7d185517884f967ce289ea1438fc83c3e92b",
+    "classification": "LOCAL_FUNCTIONAL_CAPTURE_ONLY_NOT_LAMBDA_ADMISSION",
+    "outcome": {
+      "correctness_success": true,
+      "must_not_be_reclassified_as_fixture_failure": true,
+      "query_success": true,
+      "trace_failure": "CONTROL_MEMORY_BUDGET_EXCEEDED",
+      "trace_success": false
+    },
+    "schema_version": 1,
+    "selected_regular_file_count": 167,
+    "status": "ALL_ARCHIVE_MEMBERS_VERIFIED"
+  },
+  "objects": [
+    {
+      "bytes": 4067,
+      "full_get_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/e4d6755b7121507320136094446c73f9d93354a2f9221f692011673065effd64/archive_q3_member_verify_supplement_v1.py",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "e4d6755b7121507320136094446c73f9d93354a2f9221f692011673065effd64",
+      "source": "evidence/qualification/memory-probe/archive_q3_member_verify_supplement_v1.py",
+      "version_id": null
+    },
+    {
+      "bytes": 600,
+      "full_get_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/ee2aa18b7c658ae7e75d9f993a1e340fb392e4e345e5cd889d5e8b1936d9140e/member-verification.json",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "ee2aa18b7c658ae7e75d9f993a1e340fb392e4e345e5cd889d5e8b1936d9140e",
+      "source": "evidence/qualification/memory-probe/q3-localcapture-archive-v1/member-verification.json",
+      "version_id": null
+    },
+    {
+      "bytes": 2166,
+      "full_get_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/f96b7273942160f3b4ef55f5653c5fd42101e5f2e0f55d5fcac09c377f0db3ab/terminal.json",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "f96b7273942160f3b4ef55f5653c5fd42101e5f2e0f55d5fcac09c377f0db3ab",
+      "source": "evidence/actions/d85b500d2abe486097fe876c78a115aa/terminal.json",
+      "version_id": null
+    },
+    {
+      "bytes": 2922,
+      "full_get_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements/e17f549a0af99bec485cbbaf29580919c132583a632232c8f7c9c6bef207978e/q3-run005-chronology-correction-v1.json",
+      "put_state": "EXISTING_IDENTITY_RECONCILED",
+      "sha256": "e17f549a0af99bec485cbbaf29580919c132583a632232c8f7c9c6bef207978e",
+      "source": "evidence/qualification/memory-probe/q3-localcapture-archive-v1/q3-run005-chronology-correction-v1.json",
+      "version_id": null
+    }
+  ],
+  "prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/q3-localcapture-join-v1/supplements",
+  "region": "us-west-1",
+  "s3_bucket": "harsh-lambda-full-v1-356764711652",
+  "schema_version": 1,
+  "status": "MEMBER_VERIFICATION_SUPPLEMENT_FULL_GET_VERIFIED"
+}
