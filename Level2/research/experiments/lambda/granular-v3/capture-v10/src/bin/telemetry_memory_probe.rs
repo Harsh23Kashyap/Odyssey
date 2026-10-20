@@ -3,6 +3,8 @@
 
 #[path = "telemetry_extension_allocator.rs"]
 mod telemetry_extension_allocator;
+#[path = "telemetry_process_limit.rs"]
+mod telemetry_process_limit;
 
 use anyhow::{bail, Context, Result};
 use aws_sdk_s3::{
@@ -108,56 +110,13 @@ fn validate_loopback_endpoint(endpoint: &str) -> Result<()> {
     Ok(())
 }
 
-#[cfg(target_os = "linux")]
 fn set_address_space_limit(mib: u64) -> Result<()> {
-    use std::mem::MaybeUninit;
-    let bytes = mib.checked_mul(1024 * 1024).context("RLIMIT_AS overflow")?;
-    let mut old = MaybeUninit::<libc::rlimit>::uninit();
-    if unsafe { libc::getrlimit(libc::RLIMIT_AS, old.as_mut_ptr()) } != 0 {
-        return Err(std::io::Error::last_os_error()).context("getrlimit RLIMIT_AS");
-    }
-    let old = unsafe { old.assume_init() };
-    let requested = bytes as libc::rlim_t;
-    if requested < current_vmsize_bytes()? as libc::rlim_t {
-        bail!("RLIMIT_AS {bytes} is below current VmSize; setting it would not evict mappings");
-    }
-    let limit = libc::rlimit {
-        rlim_cur: requested,
-        rlim_max: old.rlim_max.min(requested),
-    };
-    if unsafe { libc::setrlimit(libc::RLIMIT_AS, &limit) } != 0 {
-        return Err(std::io::Error::last_os_error()).context("setrlimit RLIMIT_AS");
-    }
-    let mut actual = MaybeUninit::<libc::rlimit>::uninit();
-    if unsafe { libc::getrlimit(libc::RLIMIT_AS, actual.as_mut_ptr()) } != 0 {
-        return Err(std::io::Error::last_os_error()).context("read back RLIMIT_AS");
-    }
-    let actual = unsafe { actual.assume_init() };
-    if actual.rlim_cur != requested {
-        bail!("RLIMIT_AS readback differs from requested value");
-    }
-    eprintln!(
-        "TELEMETRY_PROBE_RLIMIT_AS requested_bytes={bytes} readback_bytes={}",
-        actual.rlim_cur
-    );
-    Ok(())
-}
-
-#[cfg(not(target_os = "linux"))]
-fn set_address_space_limit(_: u64) -> Result<()> {
-    bail!("RLIMIT_AS probe is supported only on Linux")
+    telemetry_process_limit::set_limit(mib, "TELEMETRY_PROBE_RLIMIT_AS").map_err(anyhow::Error::msg)
 }
 
 struct StatusBuffer {
     bytes: [u8; 4096],
     len: usize,
-}
-
-fn current_vmsize_bytes() -> Result<u64> {
-    let status = read_proc_status()?;
-    parse_status_kib(status.as_str()?, "VmSize")?
-        .checked_mul(1024)
-        .context("VmSize overflow")
 }
 
 fn read_proc_status() -> Result<StatusBuffer> {

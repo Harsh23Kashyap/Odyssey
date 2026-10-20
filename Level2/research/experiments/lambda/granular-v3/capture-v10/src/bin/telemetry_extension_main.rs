@@ -6,6 +6,8 @@
 
 #[path = "telemetry_extension.rs"]
 mod implementation;
+#[path = "telemetry_process_limit.rs"]
+mod telemetry_process_limit;
 
 #[cfg(not(test))]
 #[global_allocator]
@@ -21,6 +23,10 @@ static TELEMETRY_ALLOCATOR: implementation::telemetry_extension_allocator::Cappe
     );
 
 fn main() {
+    if let Err(error) = telemetry_process_limit::initialize() {
+        eprintln!("GRANULAR_TELEMETRY_EXTENSION_FAILED address-space cap: {error}");
+        std::process::exit(1);
+    }
     let result = implementation::run_standalone(&TELEMETRY_ALLOCATOR);
     if let Err(error) = result {
         eprintln!("GRANULAR_TELEMETRY_EXTENSION_FAILED {error:#}");
