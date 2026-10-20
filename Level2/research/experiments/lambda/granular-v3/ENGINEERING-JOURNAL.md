@@ -6,11 +6,11 @@
 
 The worker now uses its fixed telemetry allocation heap and remote shared-ring producer. The helper owns trace writing/export and PID-bound sampling. The candidate allocation subdivision is a 16 MiB worker heap, the ring's actual separate mapping (under 1 MiB), and a **40 MiB whole-helper virtual-address ceiling installed before Rust startup**. The helper also retains a separate 31 MiB Rust-allocation counter. This candidate subdivision is inside the total 64 MiB arithmetic; full ownership, lifecycle and workload qualification remain required. The old 31 MiB whole-helper subdivision failed native writer-arena allocation and is superseded for this integration.
 
-Local checks at the documented checkpoints passed **402 Python tests, 73 recorder tests, 70 worker executable tests and 45 helper executable tests**. The recorder suite now starts the full production arena/index/ACK configuration and verifies effective capacity of 2,048 chunks. Trace defaults remain 8 MiB chunks, a 16 GiB total cap, 512 MiB local spool and 100 ms producer wait, with a one-second flush target. Native runs use actual Linux worker/helper binaries and local TLS mocks with network disabled. They caught an undersized sampler stack and a worker verifier incorrectly expecting chunk references duplicated in the flat control manifest. Both were corrected; a fresh native probe build and full protocol rerun are the immediate next action. These are qualification failures and repairs, not completed Lambda measurements.
+Local checks at the documented checkpoints passed **402 Python tests, 73 recorder tests, 70 worker executable tests and 45 helper executable tests**. The recorder suite now starts the full production arena/index/ACK configuration and verifies effective capacity of 2,048 chunks. Trace defaults remain 8 MiB chunks, a 16 GiB total cap, 512 MiB local spool and 100 ms producer wait, with a one-second flush target. Native runs use actual Linux worker/helper binaries and local TLS mocks with network disabled. They caught an undersized sampler stack and a worker verifier incorrectly expecting chunk references duplicated in the flat control manifest. Both were corrected. Native protocol v7 now passed the real worker/helper path, with all 1,000 events, eight target samples, complete late evidence and workspace cleanup. Combined-memory workload/stress and warm/error lifecycle qualification are the immediate next actions. These are qualification failures and repairs, not completed Lambda measurements.
 
-Next: finish the native pre-runtime trace ACK / post-runtime resource receipt / archive cleanup protocol, then qualify combined memory, workload correctness, warm invocation isolation, failures and overhead. Current source still needs its own full source freeze and x86 release. Discovery, current confirmation, sealed reserve capture, new models, final archive closure and scoped cleanup remain outstanding. Historical dispatch accounting is unchanged; readiness ceiling is 181 and global ceiling 15,584. Local qualification does not spend a Lambda invocation.
+Next: extend the now-passing native pre-runtime trace ACK / post-runtime resource receipt / archive cleanup protocol to warm invocations, failures and stress; qualify combined memory, workload correctness and overhead. Current source still needs its own full source freeze and x86 release. Discovery, current confirmation, sealed reserve capture, new models, final archive closure and scoped cleanup remain outstanding. Historical dispatch accounting is unchanged; readiness ceiling is 181 and global ceiling 15,584. Local qualification does not spend a Lambda invocation.
 
-Reviewed Python evidence verification was pushed and remote-verified at `0e1b4a207f1e0730d4ac38b1c1bd1e007b7e42b9`. Later integration changes are still separate working-tree changes. New native raw evidence is local and awaits S3 archival. The last AWS check reported an expired session; credentials must be checked again before cloud actions. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
+Reviewed Python evidence verification was pushed and remote-verified at `0e1b4a207f1e0730d4ac38b1c1bd1e007b7e42b9`. The remote-ownership increment was subsequently pushed and verified at `9be500594dcfe4f0724fa519af314f56b7a73b88`; its open qualification gates remain in force. New native raw evidence is local and awaits S3 archival. The last AWS check reported an expired session; credentials must be checked again before cloud actions. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
 
 **Receipt note.** One exploratory cross-build command was run directly in the shell before the receipt workflow was available; its shell result showed a successful x86_64 Linux ELF, but it is not treated as a frozen build. A direct standalone recorder test command also ran outside the action wrapper and had one timing-sensitive writer-barrier test fail. The later receipt-backed integrated `verify-local` run passed the recorder suite. These two direct commands are disclosed here and are not represented as durable action receipts.
 
@@ -122933,8 +122933,15 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 4410672921e348f7bff58b3f657293f4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4410672921e348f7bff58b3f657293f4/terminal.json) |
 | 0f9ab8dfeb374131a74fa05889272bf8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0f9ab8dfeb374131a74fa05889272bf8/terminal.json) |
 | 44f3d3f733d741a094ce33411bda3c13 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/44f3d3f733d741a094ce33411bda3c13/terminal.json) |
-| 1290a9a2f0fd4f4889534b53ff315ab9 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/1290a9a2f0fd4f4889534b53ff315ab9/started.json) |
+| 1290a9a2f0fd4f4889534b53ff315ab9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1290a9a2f0fd4f4889534b53ff315ab9/terminal.json) |
 | 328810467d374f7cab8acffc6cc87786 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/328810467d374f7cab8acffc6cc87786/terminal.json) |
+| ddce04f3c3da4cea90881ffbf42d2d78 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ddce04f3c3da4cea90881ffbf42d2d78/terminal.json) |
+| e4f7f74649b24ba1824bfc1b8c8287bb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e4f7f74649b24ba1824bfc1b8c8287bb/terminal.json) |
+| dd8c6efb78fa43c382b6b841439a15f4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd8c6efb78fa43c382b6b841439a15f4/terminal.json) |
+| e48beb1827ca458ea47de88728786afe | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e48beb1827ca458ea47de88728786afe/terminal.json) |
+| 7d64d115cf3842578949a5c98d771c6d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7d64d115cf3842578949a5c98d771c6d/terminal.json) |
+| bbe98053f92f423a941d792caf27b0f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bbe98053f92f423a941d792caf27b0f2/terminal.json) |
+| af702c1d2a4e4da8bdb3f4a584bbcdf0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/af702c1d2a4e4da8bdb3f4a584bbcdf0/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -132844,7 +132851,7 @@ python3 python/native_remote_trace_runner.py --extension evidence/qualification/
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 1290a9a2f0fd4f4889534b53ff315ab9</summary>
+<details><summary>engineering-command · SUCCEEDED · 1290a9a2f0fd4f4889534b53ff315ab9</summary>
 
 **Why:** Build realworker probe with chunkACK verification from hashedindex rather than duplicate flatcontrolmanifest refs
 
@@ -132856,9 +132863,9 @@ env PATH=tools/cargo-lambda-v1.9.2:tools/zig/0.14.1/ziglang:/opt/homebrew/bin:/u
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-20T16:30:28.531144+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-20T16:30:28.531144+00:00 · **UTC completion:** 2026-10-20T16:32:11.294817+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -132867,7 +132874,7 @@ env PATH=tools/cargo-lambda-v1.9.2:tools/zig/0.14.1/ziglang:/opt/homebrew/bin:/u
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/1290a9a2f0fd4f4889534b53ff315ab9/started.json)
+[Machine receipt](capture-v10/evidence/actions/1290a9a2f0fd4f4889534b53ff315ab9/terminal.json)
 
 </details>
 
@@ -132895,6 +132902,197 @@ cargo test --offline --locked --features lambda --bin bootstrap worker_remote_tr
 
 
 [Machine receipt](capture-v10/evidence/actions/328810467d374f7cab8acffc6cc87786/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · ddce04f3c3da4cea90881ffbf42d2d78</summary>
+
+**Why:** Stage boundedremote producer/helper integration, native qualification harness and documentedopenadmission gates on researchbranch only
+
+**Command:**
+
+~~~sh
+git add Cargo.toml Cargo.lock crates/granular-trace/Cargo.toml crates/granular-trace/Cargo.lock crates/granular-trace/src/lib.rs crates/granular-trace/src/tests.rs crates/telemetry-shared-ring/src/lib.rs src/telemetry_allocations.rs src/lib.rs src/s3.rs src/resources.rs src/worker_chunk_ipc.rs src/bin/bootstrap.rs src/bin/worker_remote_trace.rs src/bin/remote_trace_session.rs src/bin/remote_trace_probe.rs src/bin/telemetry_extension.rs src/bin/telemetry_process_limit.rs src/bin/telemetry_limit_launcher.c vendor/datafusion-physical-plan-50.3.0/Cargo.toml vendor/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs python/exporter_memory_fixture.py tests/test_exporter_memory_fixture.py python/remote_trace_protocol_fixture.py python/native_remote_trace_runner.py ../ENGINEERING-JOURNAL.md
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:31:52.756147+00:00 · **UTC completion:** 2026-10-20T16:31:52.891875+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['git', 'add', 'Cargo.toml', 'Cargo.lock', 'crates/granular-trace/Cargo.toml', 'crates/granular-trace/Cargo.lock', 'crates/granular-trace/src/lib.rs', 'crates/granular-trace/src/tests.rs', 'crates/telemetry-shared-ring/src/lib.rs', 'src/telemetry_allocations.rs', 'src/lib.rs', 'src/s3.rs', 'src/resources.rs', 'src/worker_chunk_ipc.rs', 'src/bin/bootstrap.rs', 'src/bin/worker_remote_trace.rs', 'src/bin/remote_trace_session.rs', 'src/bin/remote_trace_probe.rs', 'src/bin/telemetry_extension.rs', 'src/bin/telemetry_process_limit.rs', 'src/bin/telemetry_limit_launcher.c', 'vendor/datafusion-physical-plan-50.3.0/Cargo.toml', 'vendor/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs', 'python/exporter_memory_fixture.py', 'tests/test_exporter_memory_fixture.py', 'python/remote_trace_protocol_fixture.py', 'python/native_remote_trace_runner.py', '../ENGINEERING-JOURNAL.md']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/ddce04f3c3da4cea90881ffbf42d2d78/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e4f7f74649b24ba1824bfc1b8c8287bb</summary>
+
+**Why:** Explicitly stage only the two edited pinnedvendor sources; previousadd stagedallnamedfiles but returnedparentignore warning
+
+**Command:**
+
+~~~sh
+git add -f vendor/datafusion-physical-plan-50.3.0/Cargo.toml vendor/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:32:18.214363+00:00 · **UTC completion:** 2026-10-20T16:32:18.223029+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e4f7f74649b24ba1824bfc1b8c8287bb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd8c6efb78fa43c382b6b841439a15f4</summary>
+
+**Why:** Commit remoteownership integration with qualificationfailures and remaininggates documented; thisisnotcampaignadmission
+
+**Command:**
+
+~~~sh
+git commit -m 'Integrate bounded worker and helper trace ownership'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:32:18.319226+00:00 · **UTC completion:** 2026-10-20T16:32:18.405272+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd8c6efb78fa43c382b6b841439a15f4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e48beb1827ca458ea47de88728786afe</summary>
+
+**Why:** Verify realworker hashedindex ACK validation and helper late resource receipt with40MiBcap and2MiBsamplerstack
+
+**Command:**
+
+~~~sh
+python3 python/native_remote_trace_runner.py --extension evidence/qualification/memory-probe/remote-protocol-arm-v6/telemetry-extension/bootstrap --launcher evidence/qualification/memory-probe/remote-launcher40-arm-v1/telemetry-limit-launcher --probe evidence/qualification/memory-probe/remote-protocol-arm-v7/remote-trace-probe/bootstrap --output evidence/qualification/memory-probe/remote-protocol-native-v7
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:32:24.737557+00:00 · **UTC completion:** 2026-10-20T16:32:28.393226+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e48beb1827ca458ea47de88728786afe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7d64d115cf3842578949a5c98d771c6d</summary>
+
+**Why:** Push coherentlocalownershiprefactor on authorizedresearchbranch with explicitunqualifiedgate status
+
+**Command:**
+
+~~~sh
+git push origin HEAD:codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:32:25.880196+00:00 · **UTC completion:** 2026-10-20T16:32:32.341668+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7d64d115cf3842578949a5c98d771c6d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bbe98053f92f423a941d792caf27b0f2</summary>
+
+**Why:** Verify remote branch head after publishing boundedtraceownership increment
+
+**Command:**
+
+~~~sh
+git ls-remote origin refs/heads/codex/lambda-granular-v3-r10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:32:56.237087+00:00 · **UTC completion:** 2026-10-20T16:32:57.570894+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bbe98053f92f423a941d792caf27b0f2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · af702c1d2a4e4da8bdb3f4a584bbcdf0</summary>
+
+**Why:** Independently auditactual nativeuploaded target-process samples with productioncontroller identity/clock checker, no newinvocation
+
+**Command:**
+
+~~~sh
+python3 -c 'import json,sys;from pathlib import Path;sys.path.insert(0,"python");from helper_capture import audit_target_samples;root=Path("evidence/qualification/memory-probe/remote-protocol-native-v7");base=root/"result/fixture";v=json.loads((base/"evidence.json").read_text());event=next(e for e in v["s3_events"] if e.get("key","").endswith("/trace/target-process.jsonl"));source=base/event["body_path"].split("/output/fixture/",1)[1];audit=audit_target_samples(source,v["late_receipt"]);(root/"target-identity-audit.json").write_text(json.dumps(audit,indent=2)+"\n");print(audit);assert audit["complete"]'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T16:33:16.244022+00:00 · **UTC completion:** 2026-10-20T16:33:16.273156+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/af702c1d2a4e4da8bdb3f4a584bbcdf0/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -133690,3 +133888,25 @@ The effective sink index calculation now includes all 1,664 live bookkeeping byt
 Recorder action `5bc1f2f73f984fc78cb407346f968f9e` passed all **73 tests**, including actual full-production arena/index/ACK startup without writing 16 GiB. The descriptor-queue exhaustion test needed enough index budget to reach the queue first after ACK accounting was corrected; it still requires the exact queue-full failure and a single gated sink call. Executable action `c11380be49d141d7be563611697fad2e` passed **70 bootstrap tests and 45 helper tests**. Earlier failures caught a stale 8 MiB expected assertion and an incorrect test field path; both were fixed rather than counted as passes.
 
 Native ARM release action `2ccf3824803b45be98d5ca3a9db9c66c` succeeded for the corrected production-capacity checkpoint. Its Linux protocol run confirmed the 40 MiB launcher and Rust whole-process readback, with the separate Rust-allocation cap still 31 MiB, but then aborted with a real `target-process-sampler` stack overflow. The proposed 512 KiB sampler stack was therefore inadequate. It is now explicitly 2 MiB, matching the earlier successful native sampler foundation's default-size category; the other bounded helper thread stacks remain in place. The larger sampler stack remains inside the helper's unchanged 40 MiB process cap. A new native build and rerun are required. This failure is why unit tests alone do not admit the instrument. No Lambda was invoked during these checks, and reserve artifacts were not opened.
+
+
+### First passing real remote-ownership protocol — native v7
+
+Action `e48beb1827ca458ea47de88728786afe` completed successfully. This uses the actual fixed-heap worker `RemoteTrace`, shared ring, helper writer, TLS SDK uploader, target sampler, static launcher, matching runtime-done processing, late receipt and cleanup. The mocks run inside an isolated network-disabled Linux container; there was no AWS invocation and no real AWS credential use.
+
+Verified observations:
+
+- All **1,000 attempted test events** are present in the trace index; effective index capacity is 2,048.
+- The worker received its trace index and manifest before the runtime-done event.
+- The helper archived **eight** PID/start-tick-bound resource samples after the matching runtime boundary.
+- The late receipt reported trace, resources and archive complete; all seven raw control/resource references were checked against mock S3 bytes and SHA-256 identities.
+- Workspace removal occurred after receipt prerequisites; both worker and helper exited with code zero.
+- The helper launcher/readback enforced 41,943,040 bytes (40 MiB) for the whole process; its separate Rust allocator reported 13,641,041 peak requested bytes and no denied allocations. That Rust figure is not total memory.
+- The worker fixed heap had capacity 16,777,216 bytes and charged peak 4,218,968 bytes, with no denied allocations for this small probe.
+- Independent offline action `af702c1d2a4e4da8bdb3f4a584bbcdf0` applied the production controller's target identity/clock/order checker to the actual uploaded resource bytes and passed.
+
+The preceding v6 run uploaded a valid complete trace but its worker-side verifier incorrectly demanded per-chunk references inside the flat control manifest. Chunk ACKs intentionally live in the hashed trace index. The verifier now checks those indexed ACK identities, byte counts and hashes against chunks, plus the distinct upload outcomes, without duplicating the chunk list in the manifest. Regression action `328810467d374f7cab8acffc6cc87786` passed, including wrong hash/size/key and duplicate/missing ACK cases.
+
+Native sources, binaries, raw objects, logs, clocks, commands and surviving partial workspaces are retained under `capture-v10/evidence/qualification/memory-probe/remote-protocol-native-v7/`. The fixture's 192 MiB container allowance also holds Python mocks; it is not used as proof of a 64 MiB telemetry cap. This one successful small protocol run does not qualify warm reuse, full query workloads, saturation, cancellation, runtime termination, or combined ownership. Those remain open before cloud admission.
+
+Remote verification action `bbe98053f92f423a941d792caf27b0f2` observed ownership commit `9be500594dcfe4f0724fa519af314f56b7a73b88` on the authorized research branch. Evidence upload to S3 is still separate from Git publication.
