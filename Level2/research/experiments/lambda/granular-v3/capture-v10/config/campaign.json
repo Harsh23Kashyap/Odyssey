@@ -277,5 +277,9 @@
   "telemetry_allocation_contract": {
     "path": "config/telemetry-allocation-contract-v2.json",
     "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+  },
+  "shared_allocation_engineering_decision": {
+    "decision_path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+    "decision_sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41"
   }
 }

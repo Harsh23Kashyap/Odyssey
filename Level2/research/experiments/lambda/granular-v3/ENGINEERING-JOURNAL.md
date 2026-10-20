@@ -6,19 +6,19 @@
 
 The allocation design is a **16 MiB worker fixed heap plus a 40 MiB whole-helper virtual-address envelope**, leaving 8 MiB unassigned within 64 MiB. The 4 MiB producer arena is inside the worker heap. The helper's 31 MiB Rust allocator cap and its 1,052,672-byte shared ring mapping are inside the helper envelope. Do not add these nested quantities twice or describe the envelope as a whole-invocation RSS cap.
 
-The current source passed complete canonical local verification: 423 Python tests, 74 library / 76 worker / 46 helper / 19 protocol-probe tests, the other workspace targets, 73 standalone recorder tests, 19 shared-ring tests, and nine fixed-heap unit tests plus one doctest. The stable external-process requirement correction is included. This source is frozen as `80d5223d…713c0`; its x86 release packaging is complete. The current worker/layer packages, qualification bundle and full source/dependency closure were archived to S3 and verified by full download and SHA-256. The preceding `3a629465…42aae` release and its canonical worker/layer packages remain preserved and hash-verified in S3; they are not silently relabeled as the corrected source. Actual deployment still requires matching receipts and gates.
+**Last fully verified source and release:** freeze `dc82bb46bf4eac6b93518be091c4504b720eed94cd041c5c64a9f62807336413` includes the scoped auxiliary snapshot callback factory. Canonical verification `75e7ecea4c714e76b9408984de2c4501` / inner `ec6f211c5a63465d9a0c989a543fe485` passed 423 Python tests, 74 library / 77 worker / 46 helper / 19 protocol tests, 73 standalone recorder tests, 19 shared-ring tests, and nine fixed-heap tests plus one doctest. Release action `363debaafee34cf8b88b2dadc38522e5` / inner `6514609dce8c41f58010aa62a3cb070a` built worker ZIP `1f98bf7ec8e478c3db185bb4dc40a65712b0990f16bebd292e4c5dde7f72f74b`. Its complete source/dependency archive was full-GET/SHA verified on S3. Built is not deployed or admitted. Subsequent uploader and vendor allocation-scope edits remain a separate mutable candidate and require fresh verification/freeze.
 
-Supplemental ARM Linux checks passed direct kernel address-space exhaustion at 40 MiB and production-capacity 16 MiB fixed-heap saturation/recovery. These are narrowly labeled mechanism checks. They do not establish simultaneous worker/helper saturation, complete telemetry ownership or an x86 runtime pass. Ordinary tiny-Q6, warm-reuse and fault-preservation receipts are retained separately. Qualification fixtures are not Lambda benchmark results.
+**Latest x86 Linux finding:** candidate helper v1 (one uploader blocking thread, 512 KiB blocking stack) still failed warm reuse, Q6 and trace-cap cases near the 40 MiB address-space cap. Actual helper maximum VmSize was 40,920 KiB, RSS 28,144 KiB, nine threads. Container PID usage peaked at 19/96 with no recorded PID-limit or OOM-event increments. Sink-failure handling and runtime-response cases passed. Supplemental exits 126 were guest executable-permission setup errors. The entire candidate remains FAILED / NOT_CANONICAL_NOT_ADMISSION. Archive action `0f968eac58db42a0890f24e9c5a2f483` conditionally uploaded and full-GET/SHA verified all 14 selected objects, including the 78,220,218-byte raw archive and 273-file audit.
 
-**Current external limitations:** AWS explicitly denied the approved temporary qualification host's `RunInstances --dry-run`. GitHub refused publishing a new workflow because the existing sign-in lacks workflow scope; the workflow is preserved locally and no runner job ran. No permissions or credential scopes were changed. A local full-system x86 Linux guest is being prepared instead: QEMU 11.1.1 is installed, its 9p device is present, and the dated official Ubuntu image has downloaded completely with matching SHA-256. The provisioning boot completed and powered down after Docker and pinned-image setup. The powered-off parent disk was sealed (action `0ff5908f6f81482798ecd4c1d63dd799`) before booting its separate offline overlay. The first offline functional run completed with preserved host-setup failures; a fresh two-vCPU guest is being provisioned for the corrected run. The qualification test boot has no NIC. This is emulated functional testing, not native x86 performance evidence.
+**Immediate next action:** test a helper-only native allocator policy through the static launcher, keeping the same helper binary, 12 MiB recorder arena, trace capacities and 40 MiB envelope. The corrected v2 guest recipe fixes supplemental permissions and sampler identity. A compact-key storage experiment is retained as rejected evidence: at the unchanged 12 MiB arena it does not reduce virtual address space, and reducing the arena would change capacity. It is not a production fix. Complete-worker SF1 Q6, simultaneous pressure/exhaustion and final ownership checks remain pending.
 
-**Next actions:** inspect the offline x86 mechanism/protocol results and complete the separate exact-bootstrap fixture; establish the complete memory-ownership and saturation evidence; then perform admitted deployed readiness, overhead and fault qualification. Full main/auxiliary measurements, frozen model selection, independent confirmation, sealed reserve capture, archive closure, offline replay and scoped cleanup remain required. No admission gate will be replaced by an assumed pass.
+Supplemental ARM Linux checks previously passed direct kernel address-space exhaustion at 40 MiB and production-capacity 16 MiB fixed-heap saturation/recovery. These narrowly establish mechanisms, not complete x86 worker/helper qualification or Lambda performance. Local x86 testing uses a network-disabled QEMU guest and Docker fixture isolation; emulated timings are not benchmark results.
 
-The global historical dispatch total remains 718; the shared readiness ceiling is 181 and the global ceiling is 15,584. Local tests and archive transfers consume no Lambda attempts. The last ordinary checkpoint was pushed and independently remote-verified as `79e28d5d347b412ca5b0a1fd61ce456189d1bb5b` on `codex/lambda-granular-v3-r10`; later uncommitted work remains explicitly separate. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
+**External limitations:** the approved temporary EC2 qualification-host dry-run was denied; publishing the alternative GitHub workflow was denied for missing workflow scope. No credential scope or IAM policy was changed, no EC2 host was created, and no workflow ran. Local x86 qualification continues independently. The existing layer-publication permission is not assumed to be granted.
 
-**Latest Linux result:** run-003 reached the exact x86 binaries. Runtime response, direct 40 MiB kernel exhaustion, the 16 MiB fixed-heap saturation/recovery supplement, and the collector-sink fault passed. Warm trace reuse, tiny Q6 and trace-cap cases failed: the helper uploader panicked when Tokio file I/O could not spawn a blocking worker thread under the unchanged 40 MiB address-space limit. The whole run is FAILED, with mixed per-case outcomes retained. A bounded uploader-runtime candidate is being implemented and will be retested before another final source freeze. This is a real x86 runtime finding, not the earlier host CPU/permission problem.
+**Remaining campaign work:** after local admission, perform admitted deployed readiness, stress, overhead and fault qualification, then auxiliary/calibration measurements, discovery, frozen model selection, independent confirmation and sealed reserve capture. Complete archive closure, offline replay, reports and scoped cleanup afterward. No admission gate is replaced by an assumed pass.
 
-**Latest source correction:** an ownership audit found the auxiliary pre-collection callback's outer `Box` was constructed outside its telemetry allocation scope. The new `auxiliary_snapshot_sink` factory now scopes both the callback box and the deferred future's captured clones/box. Its JSON write and helper upload remain lazy and use their existing synchronous telemetry scopes; no scope guard spans query execution. Independent agent review found the factory boundaries correct. Targeted regression `5a3a6ca1529747e3a928827865ac76b7` and full canonical verification `75e7ecea4c714e76b9408984de2c4501` / inner `ec6f211c5a63465d9a0c989a543fe485` passed. The current source freeze is `dc82bb46bf4eac6b93518be091c4504b720eed94cd041c5c64a9f62807336413` (freeze action `f88e6ff4ad18442c86b768cd0a8b2023`), and its release build completed as outer action `363debaafee34cf8b88b2dadc38522e5`, inner `6514609dce8c41f58010aa62a3cb070a`. That package is built, not deployed. Subsequent uploader-runtime candidate edits are not part of this freeze. The 80d build and run-003 functional fixtures remain attached to their original source identities; they do not certify the newer worker package.
+Historical dispatches remain 718; R10 dispatches remain zero; shared readiness ceiling is 181 and global ceiling is 15,584. A reviewed zero-sum reallocation of calibration/stress/overhead capacity is active under delegated routine discretion; it does not refund historical attempts or increase the global ceiling. Local checks and archive transfers consume no Lambda attempts. Journal/study-guide checkpoint `2e3b161855938945c5a8b24a9f50dce198760a43` was pushed and independently remote-verified on `codex/lambda-granular-v3-r10`. [Shareable plan for Shyam](SHYAM-NEXT-PHASE-PLAN.md).
 
 The chronological entries below preserve prior checkpoints, failures and superseded designs. Their old “next” actions and smaller test counts are historical; this section states the current work.
 
@@ -123214,6 +123214,12 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 0cbcacc45ec643e0b10a0363180ca79e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0cbcacc45ec643e0b10a0363180ca79e/terminal.json) |
 | 788c8329f0f24b45ac60229f3e7931e0 | audit-current-duckdb-reference-inputs-against-dataset-manifest | SUCCEEDED | [receipt](capture-v10/evidence/actions/788c8329f0f24b45ac60229f3e7931e0/terminal.json) |
 | 0f968eac58db42a0890f24e9c5a2f483 | candidate-helper-retest-x86-v1-archive | SUCCEEDED | [receipt](capture-v10/evidence/actions/0f968eac58db42a0890f24e9c5a2f483/terminal.json) |
+| b6b328a07d2c4c67bdcafa64b0d37f74 | propose-r10-within-global-allocation-reallocation | FAILED | [receipt](capture-v10/evidence/actions/b6b328a07d2c4c67bdcafa64b0d37f74/terminal.json) |
+| 1dbb28a67b224fb08715e6473da58709 | propose-r10-within-global-allocation-reallocation | SUCCEEDED | [receipt](capture-v10/evidence/actions/1dbb28a67b224fb08715e6473da58709/terminal.json) |
+| 9d55b573efc545f39b74bdedb06de3bd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d55b573efc545f39b74bdedb06de3bd/terminal.json) |
+| ae9049b972a34251a53427bf08d5d95f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ae9049b972a34251a53427bf08d5d95f/terminal.json) |
+| bc2c8c8b06734cc684c11b4aebd446a3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bc2c8c8b06734cc684c11b4aebd446a3/terminal.json) |
+| b939f19e122f44b89f16d500fdd316a0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b939f19e122f44b89f16d500fdd316a0/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -140912,6 +140918,183 @@ python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/re
 [Machine receipt](capture-v10/evidence/actions/0f968eac58db42a0890f24e9c5a2f483/terminal.json)
 
 </details>
+
+<details><summary>propose-r10-within-global-allocation-reallocation · FAILED · b6b328a07d2c4c67bdcafa64b0d37f74</summary>
+
+**Why:** Record an inactive, hash-bound R10 zero-sum allocation proposal for root review after confirming the validator semantics; do not activate config or dispatch attempts.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/qualification-host-v1/propose_r10_reallocation.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:51:16.595509+00:00 · **UTC completion:** 2026-10-20T19:51:16.598796+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "object is not iterable", "type": "TypeError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b6b328a07d2c4c67bdcafa64b0d37f74/terminal.json)
+
+</details>
+
+<details><summary>propose-r10-within-global-allocation-reallocation · SUCCEEDED · 1dbb28a67b224fb08715e6473da58709</summary>
+
+**Why:** Record an inactive, hash-bound R10 zero-sum allocation proposal for root review after confirming the validator semantics; do not activate config or dispatch attempts.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/qualification-host-v1/propose_r10_reallocation.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:51:21.711801+00:00 · **UTC completion:** 2026-10-20T19:51:21.715527+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "allocation_transfer_sum": 0,
+  "decision_path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+  "decision_sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41",
+  "global_attempt_ceiling_unchanged": 15584,
+  "historical_inventory_rows": 10,
+  "instructions_path": "evidence/decisions/r10-within-global-reallocation-activation-instructions.md",
+  "numeric_owner_consent_for_reallocation": false,
+  "proposal_status": "INACTIVE_NOT_CONFIG_REFERENCED"
+}
+```
+
+- [Artifact: evidence/decisions/r10-within-global-reallocation-proposed.json](capture-v10/evidence/decisions/r10-within-global-reallocation-proposed.json) · SHA-256 `075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41`
+- [Artifact: evidence/decisions/r10-within-global-reallocation-activation-instructions.md](capture-v10/evidence/decisions/r10-within-global-reallocation-activation-instructions.md) · SHA-256 `3a6b9eb082afca8caea59db5d4472b8b0bf05fb38ecdf20d4ae49cbee309417c`
+
+[Machine receipt](capture-v10/evidence/actions/1dbb28a67b224fb08715e6473da58709/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9d55b573efc545f39b74bdedb06de3bd</summary>
+
+**Why:** Activate reviewed zero-sum calibration/stress/overhead allocation transfer under delegated routine discretion; retain global 15584, historical charges and local caps; no dispatch
+
+**Command:**
+
+~~~sh
+python3 evidence/decisions/activate_reviewed_reallocation.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:52:24.956863+00:00 · **UTC completion:** 2026-10-20T19:52:24.982643+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9d55b573efc545f39b74bdedb06de3bd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ae9049b972a34251a53427bf08d5d95f</summary>
+
+**Why:** Validate active reallocation against actual immutable historical dispatch ledgers and current zero-dispatch campaign state; status only
+
+**Command:**
+
+~~~sh
+python3 python/campaign.py status
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:52:28.580276+00:00 · **UTC completion:** 2026-10-20T19:52:29.495477+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ae9049b972a34251a53427bf08d5d95f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · bc2c8c8b06734cc684c11b4aebd446a3</summary>
+
+**Why:** Recheck focused allocation-policy regression suite after activating exact reviewed decision; no cloud dispatch
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -p test_budget_reallocation.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:52:51.969738+00:00 · **UTC completion:** 2026-10-20T19:52:52.049113+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_budget_reallocation.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/bc2c8c8b06734cc684c11b4aebd446a3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b939f19e122f44b89f16d500fdd316a0</summary>
+
+**Why:** Correct prior test launcher import path; run allocation-policy regressions with repository python modules available
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python python3 -m unittest discover -s tests -p test_budget_reallocation.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-20T19:53:02.555702+00:00 · **UTC completion:** 2026-10-20T19:53:02.804002+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b939f19e122f44b89f16d500fdd316a0/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -142009,3 +142192,17 @@ ELF inspection identifies the helper as dynamically linked glibc and its launche
 Action `0f968eac58db42a0890f24e9c5a2f483` archived 14 candidate-run evidence objects under `s3://harsh-lambda-full-v1-356764711652/campaigns/lambda-granular-v3-capture-r10/qualification-host/candidate-helper-retest-x86-v1/run-001/`. The 78,220,218-byte guest archive (SHA-256 `a264b6ca19b8ac7069f08533fbb2114d6c3a0b1a3fbe04d2cb0e068d7051b86b`), guest receipt, 273-file archive audit, verifier, launch/preparation evidence, and host logs were uploaded conditionally and each full-GET/SHA verified. The S3 archive receipt itself was also fully GET verified; local receipt: `capture-v10/evidence/build/qualification-host-v1/candidate-helper-retest-x86-v1/run-001/s3-archive-receipt.json`.
 
 This preserves a failed result: guest exit 1, status `RESULTS_ARCHIVED_WITH_FAILURE`, classification `NOT_CANONICAL_NOT_ADMISSION`. Warm-2, Q6, and trace-cap cases failed; sink-fault and runtime-response passed; supplemental RLIMIT and fixed-heap launches exited 126. The verifier identified 146 actual helper rows (maximum VmSize 40,920 KiB, VmRSS 28,144 KiB, 9 threads, cgroup PID current 19/96, memory current max 119,595,008 bytes, no event increments); 4,073 argv-matching false positives were excluded from helper metrics. This is candidate-only diagnostic evidence, not a canonical package, Lambda qualification, or memory-admission pass. No reserve data was accessed.
+
+
+### Inactive R10 shared-allocation proposal
+
+Action `1dbb28a67b224fb08715e6473da58709` created an unreferenced proposal at `capture-v10/evidence/decisions/r10-within-global-reallocation-proposed.json` (SHA-256 `075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41`) and exact, non-applied config activation instructions beside it. The proposal preserves the 15,584 global ceiling and local cell/cap controls, transfers 250 calibration and 19 stress attempts from overhead for a zero-sum allocation change, and records delegated engineering discretion without asserting explicit numeric owner consent. Historical campaign roots were read from config files only; no reserve data was accessed. A synthetic policy validation matched the proposal's recorded inventory and dispatch totals. The config reference remains absent, so the proposal is inactive; root review is required before activation.
+
+
+## Reviewed allocation transfer — active, no dispatch
+
+Root reviewed the fixed validator, no-refund counters, historical inventory, local cell caps and independent agent review before activating decision SHA `075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41`. Activation action `9d55b573efc545f39b74bdedb06de3bd` references the exact artifact in `config/campaign.json`; the previous configuration bytes are retained separately. This uses the user's instruction “DONT AKS ME QUESTIONS, U CAN DO AS U PLEASE” as delegated engineering discretion. It does not assert a new explicit numeric owner approval. The earlier direct +60 readiness consent stays separately recorded.
+
+Actual-ledger status action `ae9049b972a34251a53427bf08d5d95f` succeeded: calibration remaining 384, stress remaining 32, overhead remaining 1,943, readiness remaining 80, global remaining 14,866 after 718 historical dispatches. The transfer is +250 calibration, +19 stress, −269 overhead; its sum is zero. Per-cell limits and the global 15,584 ceiling are unchanged. Overhead's normal 1,600-attempt target remains funded, with less retry allowance. All R10 blocks still have zero dispatches.
+
+Configuration-dependent prepare/reference/verify/freeze/build/forecast gates now correctly report stale and must be regenerated after source stabilization. No gate was carried forward through this change, and no Lambda invocation occurred.
