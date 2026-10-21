@@ -21,6 +21,8 @@ These local fixtures establish functional instrumentation behavior, not AWS perf
 
 ## Detailed checkpoint history (newest first)
 
+**01:50 UTC — blocked audit:** the same AWS publishing-permission dependency remains across three consecutive goal turns. The last actual gated publish was denied (`a8dec6114494447a984b68f3e643573d`). Read-only policy simulation `317d80243ccd4ab5b693d79e35d5c8e5` was itself denied `iam:SimulatePrincipalPolicy`, so it does not establish a new publishing-policy result. Local qualification, archive closure, disk recovery and documentation work are complete; no live measurement job is waiting. Further meaningful progress requires an external permission change. Goal is blocked, not completed. No IAM mutation, layer publish, query dispatch or reserve access occurred during this audit.
+
 **01:49 UTC — independent local work closed and pushed:** boundary/teaching provenance archive action `25d66fa50d124b6399f38a28a795c0ce` succeeded. Its 169-file packet preserves 17 action records, including failed preparations; archive, index and receipt passed conditional-write and full-GET SHA verification. The teaching pair has zero worker, VM or AWS executions. The current frozen worker and build are unchanged. Branch push through `ae1c76b25` succeeded. No additional local qualification run is needed to repeat already retained coverage. AWS layer publication remains the external dependency before normal gated deployment, readiness and the main measurements; no reserve inspection or new R10 query dispatch occurred. The entire research phase remains incomplete, with no new fitted model or confirmation result.
 
 **01:45 UTC — local coverage reconciled; extra VM avoided:** corrected inventory `03fec87e9b4c4962bee30665242e6205` maps the current `bd575dd3f7ab4693bf8a47ee14a14392` fixture receipts to compressed/uncompressed pages, dictionary and nullable values, predicates/projection, exact typed values and corrupt-page error capture. These are native-host instrumentation regressions; Q3 v8b/Q9 v2b separately establish exact-x86-worker integration. They do not imply every fixture ran on Lambda. The earlier proposed A/B VM run would duplicate the local coverage objective, so it was not launched. A small teaching pair was still materialized (`7b1f8b55d01a45e6bee75abb03e58a8a`) and independently inspected (`6dd8c09867b948268f1a8c917f072ba9`): 4,096 equal rows, 32 row groups, Snappy file 26,885 bytes versus uncompressed 134,869 bytes, and DuckDB Q6 revenue 12,288.0 for both (2,048 qualifying rows). Every column chunk codec and file SHA was checked; an exact-file logical JSON checksum is retained. This is repetitive synthetic file-format teaching data, not TPC-H scale-factor data, a codec-speed benchmark, a DataFusion worker run or a Lambda measurement. The study guide includes the worked example and limits.
@@ -123839,6 +123841,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 03fec87e9b4c4962bee30665242e6205 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/03fec87e9b4c4962bee30665242e6205/terminal.json) |
 | 7b1f8b55d01a45e6bee75abb03e58a8a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7b1f8b55d01a45e6bee75abb03e58a8a/terminal.json) |
 | 6dd8c09867b948268f1a8c917f072ba9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6dd8c09867b948268f1a8c917f072ba9/terminal.json) |
+| 25d66fa50d124b6399f38a28a795c0ce | archive-local-boundary-teaching-provenance-v1 | SUCCEEDED | [receipt](capture-v10/evidence/actions/25d66fa50d124b6399f38a28a795c0ce/terminal.json) |
+| 317d80243ccd4ab5b693d79e35d5c8e5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/317d80243ccd4ab5b693d79e35d5c8e5/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -156014,6 +156018,73 @@ uv run --python 3.13 --with pyarrow==21.0.0 --with duckdb==1.4.1 -- python evide
 
 
 [Machine receipt](capture-v10/evidence/actions/6dd8c09867b948268f1a8c917f072ba9/terminal.json)
+
+</details>
+
+<details><summary>archive-local-boundary-teaching-provenance-v1 · SUCCEEDED · 25d66fa50d124b6399f38a28a795c0ce</summary>
+
+**Why:** Archive the corrected current local boundary coverage audit, all small local decoder teaching fixture and preparation files, exact root materialization pair/verification, and related actual action records including failures. Label teaching fixture scope separately from DataFusion worker/VM/AWS execution. Conditional S3 write and full GET only; no queries/reserve/build/tests.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/design/local-boundary-coverage-audit-current-v1/archive_local_boundary_teaching.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T01:46:13.703046+00:00 · **UTC completion:** 2026-10-21T01:46:28.938140+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "archive_bytes": 119607,
+  "archive_sha256": "ec0c259a6c51612f81240dc737997f5e19ed4178e032c6b4c204f870b184b001",
+  "index_sha256": "3e7535bc9ff6560fcf372c6f8a4fcc9c78640b44695698df58ca9ff3e0b42b7e",
+  "receipt_sha256": "03f7f26f2f7cb09011c53b23d5a6b1b79685f947fc8f389b002ffd0fe4d45fed",
+  "s3_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/local-boundary-teaching-provenance-v1/ec0c259a6c51612f81240dc737997f5e19ed4178e032c6b4c204f870b184b001",
+  "selected_file_count": 169
+}
+```
+
+- [Artifact: evidence/design/local-boundary-coverage-audit-current-v1/archive-v1/local-boundary-teaching-provenance.tar.gz](capture-v10/evidence/design/local-boundary-coverage-audit-current-v1/archive-v1/local-boundary-teaching-provenance.tar.gz) · SHA-256 `ec0c259a6c51612f81240dc737997f5e19ed4178e032c6b4c204f870b184b001`
+- [Artifact: evidence/design/local-boundary-coverage-audit-current-v1/archive-v1/selection-index.json](capture-v10/evidence/design/local-boundary-coverage-audit-current-v1/archive-v1/selection-index.json) · SHA-256 `3e7535bc9ff6560fcf372c6f8a4fcc9c78640b44695698df58ca9ff3e0b42b7e`
+- [Artifact: evidence/design/local-boundary-coverage-audit-current-v1/archive-v1/archive-receipt.json](capture-v10/evidence/design/local-boundary-coverage-audit-current-v1/archive-v1/archive-receipt.json) · SHA-256 `03f7f26f2f7cb09011c53b23d5a6b1b79685f947fc8f389b002ffd0fe4d45fed`
+- [Artifact: evidence/design/local-boundary-coverage-audit-current-v1/archive-v1/archive-verification.json](capture-v10/evidence/design/local-boundary-coverage-audit-current-v1/archive-v1/archive-verification.json) · SHA-256 `9bf3630939f9d3750d2f11d079f0332e2c4fddc5cd9ca45e20e34345c3819cf2`
+
+[Machine receipt](capture-v10/evidence/actions/25d66fa50d124b6399f38a28a795c0ce/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 317d80243ccd4ab5b693d79e35d5c8e5</summary>
+
+**Why:** Read-only final permission revalidation before blocked audit; no layer publication or query invocation
+
+**Command:**
+
+~~~sh
+aws iam simulate-principal-policy --profile edinburgh-shyam --policy-source-arn arn:aws:iam::356764711652:user/harsh --action-names lambda:PublishLayerVersion --resource-arns arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-telemetry --query EvaluationResults --output json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T01:49:33.189555+00:00 · **UTC completion:** 2026-10-21T01:49:34.613055+00:00
+
+**Actual status:** FAILED; **exit code:** 254
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['aws', 'iam', 'simulate-principal-policy', '--profile', 'edinburgh-shyam', '--policy-source-arn', 'arn:aws:iam::356764711652:user/harsh', '--action-names', 'lambda:PublishLayerVersion', '--resource-arns', 'arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-telemetry', '--query', 'EvaluationResults', '--output', 'json']' returned non-zero exit status 254.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/317d80243ccd4ab5b693d79e35d5c8e5/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
