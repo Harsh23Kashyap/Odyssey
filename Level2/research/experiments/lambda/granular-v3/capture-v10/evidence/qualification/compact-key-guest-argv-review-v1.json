@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "fixture": "/private/tmp/edinburgh-qual/full-bootstrap-sf1-q9-v2b",
+      "guest_sha256": "11bdc10df88cba9777feae18f57b60e91c437fcf67a71a816344371f670fe4f1",
+      "query": "Q9",
+      "review_boundary": "AFTER_Q9_LAUNCH",
+      "work": "/private/tmp/edinburgh-qual/full-bootstrap-sf1-q9-v2b-prepared/run-002",
+      "wrapper_sha256": "04c19237ccb1a9f7e99401d667eb1603f925577082185f322cc46c9d170f64ee"
+    },
+    {
+      "fixture": "/private/tmp/edinburgh-qual/full-bootstrap-sf1-q3-v8b",
+      "guest_sha256": "7e9c7f7f57ed1b4b2426cd370cd7ae7965734d7c13165cb9ba28904fa3d43a02",
+      "query": "Q3",
+      "review_boundary": "BEFORE_Q3_LAUNCH",
+      "work": "/private/tmp/edinburgh-qual/full-bootstrap-sf1-q3-v8b-prepared/run-001",
+      "wrapper_sha256": "620d7c63826e954e50add77642d8ed20c5a3a0b21dcb455a7fb3df1714b7c240"
+    }
+  ],
+  "scope": "Copied immutable scripts only; no mutable overlay or output inspection",
+  "status": "STATIC_ARGV_SUPPLEMENT_PASS"
+}
