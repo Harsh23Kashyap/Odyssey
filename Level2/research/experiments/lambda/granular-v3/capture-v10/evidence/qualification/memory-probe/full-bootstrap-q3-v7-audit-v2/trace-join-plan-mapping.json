@@ -1,0 +1,78 @@
+{
+  "joins": [
+    {
+      "node_id": 8,
+      "observed_trace_partitions": [
+        0,
+        1
+      ],
+      "operator": "HashJoinExec",
+      "output_schema": "[Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_extendedprice\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"l_discount\", data_type: Decimal128(15, 2), nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }",
+      "parent_ids": [
+        7
+      ],
+      "partition_count": 2,
+      "plan_mapping": "outer Q3 join: orders to lineitem, based on output schema and captured physical plan",
+      "trace_hook_event_counts": {
+        "join.build.collect_and_construct": 2,
+        "join.build.concat": 2,
+        "join.build.evaluate_keys": 36,
+        "join.build.hash_and_insert": 36,
+        "join.build.hash_keys": 36,
+        "join.build.rows_keys": 18,
+        "join.build.table_insert": 36,
+        "join.dynamic_filter.bounds": 2,
+        "join.indices.align": 1408,
+        "join.output.materialize": 1408,
+        "join.output.unmatched_build": 4,
+        "join.probe.candidate_pairs": 704,
+        "join.probe.equality_and_filter_indices": 1408,
+        "join.probe.evaluate_keys": 706,
+        "join.probe.hash_keys": 706,
+        "join.probe.hash_matches": 704,
+        "join.probe.hash_table_lookup": 1408,
+        "join.probe.lookup": 1408,
+        "join.probe.process_batch": 1408
+      }
+    },
+    {
+      "node_id": 11,
+      "observed_trace_partitions": [
+        0,
+        1
+      ],
+      "operator": "HashJoinExec",
+      "output_schema": "[Field { name: \"o_orderkey\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_orderdate\", data_type: Date32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"o_shippriority\", data_type: Int32, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }",
+      "parent_ids": [
+        10
+      ],
+      "partition_count": 2,
+      "plan_mapping": "inner Q3 join: customer to orders, based on output schema and captured physical plan",
+      "trace_hook_event_counts": {
+        "join.build.collect_and_construct": 2,
+        "join.build.concat": 2,
+        "join.build.evaluate_keys": 8,
+        "join.build.hash_and_insert": 8,
+        "join.build.hash_keys": 8,
+        "join.build.rows_keys": 4,
+        "join.build.table_insert": 8,
+        "join.dynamic_filter.bounds": 2,
+        "join.indices.align": 256,
+        "join.output.materialize": 256,
+        "join.output.unmatched_build": 4,
+        "join.probe.candidate_pairs": 128,
+        "join.probe.equality_and_filter_indices": 256,
+        "join.probe.evaluate_keys": 128,
+        "join.probe.hash_keys": 128,
+        "join.probe.hash_matches": 128,
+        "join.probe.hash_table_lookup": 256,
+        "join.probe.lookup": 256,
+        "join.probe.process_batch": 256
+      }
+    }
+  ],
+  "limitation": "Custom boundary events/counters remain instrumentation evidence. They do not replace native DataFusion operator metrics or establish counter-field semantics beyond the emitted fields.",
+  "mapping_basis": "Exact set equality between node_id values on join.* trace events and HashJoinExec IDs in captured node snapshot, then output schema and captured physical plan shape.",
+  "scope": "Custom worker granular-trace hooks joined by node_id to captured post-planning ExecutionPlan snapshot; not DataFusion native operator metrics.",
+  "status": "PASS"
+}
