@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-10-20T23:54:01.507604+00:00",
+  "scope": "Finite review of the production event-metadata delta relative to previously reviewed a1af package; no physical-RSS claim",
+  "source_freeze_sha256": "1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565",
+  "source_file": "crates/granular-trace/src/lib.rs",
+  "source_file_sha256": "085b1695b8a2602fb7e2f8818dd6be59b093b833d289ca2ad183a02cda76c4dc",
+  "production_delta": "event replaces metadata(format!(...), fields) with metadata_ref(format_args!(...), &fields). Event emission following metadata is unchanged.",
+  "reviewed_properties": [
+    "Existing metadata_ref enters the fixed-heap allocation scope, uses fixed key formatting, counts serialized bytes, and writes bounded arena bytes",
+    "No new thread, runtime, allocator, network operation, queue or policy change is introduced",
+    "The fields object remains borrowed during serialization and is not retained as a recursive owned JSON tree",
+    "Observed planning rule call sites construct event JSON under granular_trace::telemetry_allocations, preserving caller allocation scope",
+    "Unique event metadata keys and fields are preserved; capacity exhaustion remains fail closed and has a regression check"
+  ],
+  "evidence_limits": [
+    "This is source review, not exact-package runtime admission",
+    "Current package still requires functional protocol/pressure/complex-query evidence",
+    "No claim all possible allocations or physical RSS are measured"
+  ],
+  "runtime_admitted": false
+}
