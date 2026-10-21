@@ -2,6 +2,33 @@
 
 ## Current status and next action
 
+**Current package:** compact-key source freeze `1f9c308d…`, canonical build manifest `aa591fec…`. All local verification passed; the actual x86 worker/helper packages were built and independently hash/ZIP checked.
+
+| Area | Verified state | Next dependency |
+|---|---|---|
+| Source/build archive | Full GET verification and offline base+delta reconstruction passed. | Retain runtime evidence separately. |
+| Real SF1 Q9 local fixture | Correct answer; complete trace; 302,677 events/22 chunks independently replayed. | Archive runtime packet and audit supplement. |
+| Real SF1 Q3 local fixture | Correct answer; complete trace; 200,341 events/18 chunks independently replayed. | Archive runtime packet and audit supplement. |
+| Cleanup timeline | Prefix snapshot remains false; later helper receipts prove completed cleanup for both runs. Reconciliation action `fa21f70aab944aab9f2a87b68204abbc`. | Preserve both boundaries. |
+| Protocol suite | Guest exit 0; all six cases report their expected outcomes. Independent raw audit underway. | Retain component-only scope; join exact identities. |
+| Pressure qualification | Guest exit 1; synthetic 50,000-event trace incomplete (49,912 retained). No allocation denial reported. | Diagnose exact loss/backpressure cause; no admission. |
+| AWS campaign | No new R10 query dispatch; historical total remains 718/15,584. | Admission gates, free-disk guard and telemetry-layer publish permission. |
+| New model/confirmation/reserve | Not collected or fitted. Reserve remains unopened. | Complete admitted cloud capture and frozen analysis protocol. |
+
+These local fixtures establish functional instrumentation behavior, not AWS performance or fresh model accuracy. Both are cold and benchmark-ineligible. Next: finish protocol/pressure runtime qualification, assemble current admission evidence, then continue the remaining plan. The previous Lambda v2 accuracy remains historical.
+
+## Detailed checkpoint history (newest first)
+
+**Pressure-v6 failed and remains unqualified:** guard `98990b3004d94a30a0990e511fd4a21e` terminated normally; guest exit 1. Raw archive SHA `8e36addc09ba94627386879211915e72e9b05a39487db49daa401fc32643c03a` (1,253,827 bytes). The synthetic worker reports 50,000 attempted events, 49,912 written, incomplete trace, approximately 14.8 MB charged peak and zero denied allocations. The helper logs verify its 40 MiB limit at startup. These facts do not establish the cause; read-only diagnosis is underway. No cap/deadline change, acceptance, or new canonical readiness receipt is authorized by this result. Real Q3/Q9 complete captures and protocol integration remain valid separate evidence.
+
+**Protocol-v9 terminal result:** guard `9b985e4ae3c34d75861229737023c61b` reaped the guest, exit 0. Raw archive SHA `e2e8b3c16c497941cd2897a53fbbf1bd461549873a7274a521f5f643eb1a56a5` (28,185,901 bytes). Its six-case summary reports normal capture, two rounds with the same worker/helper and distinct sampler domains, correct tiny Q6, expected incomplete capture on collector-sink and trace-cap faults, and successful runtime response serialization. This is component integration only; its own `combined_64_mib_qualified=false` remains unchanged. Independent raw audit is underway. The pressure-v6 guest was subsequently launched serially; it has not yet produced a terminal result.
+
+The entries below retain earlier states and failures. A pending claim in an older entry is not the current status; use the table above and later terminal receipts.
+
+**Both compact-key query fixtures passed independent trace replay:** Q9 audit `8c2c2f59c98a44cd9a5cafa9ffb3320d` verified 302,677 events across 22 chunks, six matching input GETs and 41 matching PUT bodies; its join hook nodes exactly match plan nodes 9/13/20/25/33. Q3 guard `fd8e65668db44896bc2e6d1c6f1223ba` exited 0; raw archive SHA `772e51c38dc9826e41c466f264a213e9b28afb3ed575e523ea46b1d8c31104a5` (3,778,780 bytes). Independent audit `4d1d987ca6da4dec9079dcc0e4187115` verified 200,341 events across 18 chunks, three matching GET bodies and 37 matching PUT bodies; join hook nodes exactly match plan nodes 8/11. Both have complete spans, correct results and cold lifecycle; both remain `benchmark_eligible=false`. Earlier runtime prefix snapshots retain `final_workspace_cleanup=false`; the later helper receipts in BOTH exact raw archives explicitly report `final_workspace_cleanup=true`, COMPLETE and no errors. These are different observation boundaries, not contradictory fields to overwrite. Platform joins remain unavailable in the local mock fixture. The versioned reconciliation supplement is recorded by action `fa21f70aab944aab9f2a87b68204abbc`.
+
+**Protocol execution:** after Q3 termination, the exact root-preflighted protocol-v9 guest was launched serially and is active. No pressure VM runs concurrently. No AWS query dispatch has occurred. The complete cloud campaign and model evaluation remain pending.
+
 **Fresh Q9 compact-key runtime succeeded:** guard `35efcfa4e61749b890681ab5dac9d9e9` terminated normally; raw receipt reports guest exit 0 and archive `0ba5138d54122effe14ba722a6bf4020ca0302dc960a23794af11a47855c09e4` (5,620,960 bytes). Observation reports query/correctness/trace/archive/cleanup success, cold lifecycle and `benchmark_eligible=false`. Helper reports COMPLETE with 22 retained chunks. This is the new exact 1f9c/aa591 package in the disconnected local x86 fixture, not AWS performance or model evidence. Independent full trace replay and durable runtime-packet archival are in progress. Q3v8b root preflight `30fa56e0ac2c4925b6dc0d51a4843d5b` passed and its serial guest is running.
 
 **Compact-key archive reconstruction passed:** source/build delta action `f0d11c72fb234087a9c601c2ef3a4b55` conditionally uploaded and full-GET verified the 78,822,678-byte delta, SHA `03a12cae5ff50326625cec0024f10f2aa4114ee025ae7497934ba4f593c6a20c`. Offline audit `0564e46650fe40e884cfe12869bedcc6` streamed every member in the referenced base and delta, resolving all 24,515 freeze rows and all 96 fixture observations. Audit supplement `5bede5ced02446479eaf5132c0cfda67` is independently uploaded/full-GET verified. Reconstruction requires the referenced base plus delta.
@@ -123660,8 +123687,19 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 4923bb54241e41a78658f0efa3577442 | archive-full-bootstrap-q9-v2b-local-runtime-packet | FAILED | [receipt](capture-v10/evidence/actions/4923bb54241e41a78658f0efa3577442/terminal.json) |
 | 8c2c2f59c98a44cd9a5cafa9ffb3320d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c2c2f59c98a44cd9a5cafa9ffb3320d/terminal.json) |
 | 728feb37d0864265b0920b98d52a4a80 | archive-full-bootstrap-q9-v2b-local-runtime-packet | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/728feb37d0864265b0920b98d52a4a80/started.json) |
-| 9b985e4ae3c34d75861229737023c61b | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/9b985e4ae3c34d75861229737023c61b/started.json) |
+| 9b985e4ae3c34d75861229737023c61b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9b985e4ae3c34d75861229737023c61b/terminal.json) |
 | d43f3de85c754fc89179ba42539197e7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d43f3de85c754fc89179ba42539197e7/terminal.json) |
+| 4cbec457ec60444086d033798f64b662 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4cbec457ec60444086d033798f64b662/terminal.json) |
+| 9cd3998978b64dabac93ec6f3dcfddc4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/9cd3998978b64dabac93ec6f3dcfddc4/terminal.json) |
+| 1e051378d3fc49488040d33423ec78dd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1e051378d3fc49488040d33423ec78dd/terminal.json) |
+| 4d1d987ca6da4dec9079dcc0e4187115 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4d1d987ca6da4dec9079dcc0e4187115/terminal.json) |
+| 6129877eb0e04446b7e8e5a96b391a6d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6129877eb0e04446b7e8e5a96b391a6d/terminal.json) |
+| fa21f70aab944aab9f2a87b68204abbc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fa21f70aab944aab9f2a87b68204abbc/terminal.json) |
+| 98990b3004d94a30a0990e511fd4a21e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/98990b3004d94a30a0990e511fd4a21e/terminal.json) |
+| 6b7cc0735a734393b23199c5fadd6fa5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6b7cc0735a734393b23199c5fadd6fa5/terminal.json) |
+| 97279983ee644248a97a73a3ae7e8094 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/97279983ee644248a97a73a3ae7e8094/terminal.json) |
+| a7e1b65711e0487dbeb72bed1ffe5ab6 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a7e1b65711e0487dbeb72bed1ffe5ab6/terminal.json) |
+| 8795f44cdca74656bbaa42b576d313c7 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8795f44cdca74656bbaa42b576d313c7/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -152380,7 +152418,7 @@ python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/re
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 9b985e4ae3c34d75861229737023c61b</summary>
+<details><summary>engineering-command · SUCCEEDED · 9b985e4ae3c34d75861229737023c61b</summary>
 
 **Why:** Execute root-preflighted compact-key protocol suite serially in disconnected x86 guest after Q3 termination; six normal/fault/runtime-response cases
 
@@ -152392,9 +152430,9 @@ bash evidence/qualification/memory-probe/remote-protocol-x86-v9/run-001-prepared
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-21T00:30:15.917334+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-21T00:30:15.917334+00:00 · **UTC completion:** 2026-10-21T00:32:35.771298+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -152403,7 +152441,7 @@ bash evidence/qualification/memory-probe/remote-protocol-x86-v9/run-001-prepared
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/9b985e4ae3c34d75861229737023c61b/started.json)
+[Machine receipt](capture-v10/evidence/actions/9b985e4ae3c34d75861229737023c61b/terminal.json)
 
 </details>
 
@@ -152431,6 +152469,311 @@ python3 evidence/qualification/memory-probe/full-bootstrap-q9-v2b-independent-au
 
 
 [Machine receipt](capture-v10/evidence/actions/d43f3de85c754fc89179ba42539197e7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4cbec457ec60444086d033798f64b662</summary>
+
+**Why:** Create a versioned Q3 v8b independent audit tool by adapting the completed Q9 raw audit with explicit Q3 fixture/archive identities; source audit remains unchanged.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; a=Path("evidence/qualification/memory-probe/full-bootstrap-q9-v2b-independent-audit-v1/audit_q9_v2b.py").read_text(); pairs=[("full-bootstrap-q9-v2b-independent-audit-v4","full-bootstrap-q3-v8b-independent-audit-v1"),("full-bootstrap-sf1-q9-v2b","full-bootstrap-sf1-q3-v8b"),("full-bootstrap-29e8e396-5cd7-427a-8099-4b5981542d42","full-bootstrap-04ad8cb9-bcb1-4d3b-bb7e-4c4dcf50e510"),("0ba5138d54122effe14ba722a6bf4020ca0302dc960a23794af11a47855c09e4","772e51c38dc9826e41c466f264a213e9b28afb3ed575e523ea46b1d8c31104a5"),("5620960","3778780"),("run-002","run-001"),("Q9-SF1","Q3-SF1"),("Q9","Q3"),("175","10"),("audit_q9_v2b.py","audit_q3_v8b.py"),("Q9 v2b","Q3 v8b")]; [(None if x in a else (_ for _ in ()).throw(ValueError("missing token: "+x))) for x,y in pairs]; out=a; [(None) for _ in ()]; out=__import__("functools").reduce(lambda s,p:s.replace(*p),pairs,out); p=Path("evidence/qualification/memory-probe/full-bootstrap-q3-v8b-independent-audit-v1"); p.mkdir(parents=True,exist_ok=False); (p/"audit_q3_v8b.py").write_text(out)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:30:46.523120+00:00 · **UTC completion:** 2026-10-21T00:30:46.557745+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'from pathlib import Path; a=Path(\"evidence/qualification/memory-probe/full-bootstrap-q9-v2b-independent-audit-v1/audit_q9_v2b.py\").read_text(); pairs=[(\"full-bootstrap-q9-v2b-independent-audit-v4\",\"full-bootstrap-q3-v8b-independent-audit-v1\"),(\"full-bootstrap-sf1-q9-v2b\",\"full-bootstrap-sf1-q3-v8b\"),(\"full-bootstrap-29e8e396-5cd7-427a-8099-4b5981542d42\",\"full-bootstrap-04ad8cb9-bcb1-4d3b-bb7e-4c4dcf50e510\"),(\"0ba5138d54122effe14ba722a6bf4020ca0302dc960a23794af11a47855c09e4\",\"772e51c38dc9826e41c466f264a213e9b28afb3ed575e523ea46b1d8c31104a5\"),(\"5620960\",\"3778780\"),(\"run-002\",\"run-001\"),(\"Q9-SF1\",\"Q3-SF1\"),(\"Q9\",\"Q3\"),(\"175\",\"10\"),(\"audit_q9_v2b.py\",\"audit_q3_v8b.py\"),(\"Q9 v2b\",\"Q3 v8b\")]; [(None if x in a else (_ for _ in ()).throw(ValueError(\"missing token: \"+x))) for x,y in pairs]; out=a; [(None) for _ in ()]; out=__import__(\"functools\").reduce(lambda s,p:s.replace(*p),pairs,out); p=Path(\"evidence/qualification/memory-probe/full-bootstrap-q3-v8b-independent-audit-v1\"); p.mkdir(parents=True,exist_ok=False); (p/\"audit_q3_v8b.py\").write_text(out)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4cbec457ec60444086d033798f64b662/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 9cd3998978b64dabac93ec6f3dcfddc4</summary>
+
+**Why:** Create a separate versioned Q3 v8b audit script from the completed Q9 raw audit with pinned Q3 archive and query inputs.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; a=Path("evidence/qualification/memory-probe/full-bootstrap-q9-v2b-independent-audit-v1/audit_q9_v2b.py").read_text(); pairs=[("full-bootstrap-sf1-q9-v2b-independent-audit-v4","full-bootstrap-sf1-q3-v8b-independent-audit-v1"),("full-bootstrap-sf1-q9-v2b","full-bootstrap-sf1-q3-v8b"),("full-bootstrap-29e8e396-5cd7-427a-8099-4b5981542d42","full-bootstrap-04ad8cb9-bcb1-4d3b-bb7e-4c4dcf50e510"),("0ba5138d54122effe14ba722a6bf4020ca0302dc960a23794af11a47855c09e4","772e51c38dc9826e41c466f264a213e9b28afb3ed575e523ea46b1d8c31104a5"),("5620960","3778780"),("run-002","run-001"),("Q9-SF1","Q3-SF1"),("Q9","Q3"),("175","10"),("audit_q9_v2b.py","audit_q3_v8b.py"),("Q9 v2b","Q3 v8b")]; out=a; [(None if x in a else (_ for _ in ()).throw(ValueError("missing token: "+x))) for x,y in pairs]; import functools; out=functools.reduce(lambda s,p:s.replace(*p),pairs,out); p=Path("evidence/qualification/memory-probe/full-bootstrap-q3-v8b-independent-audit-v1"); p.mkdir(parents=True,exist_ok=False); (p/"audit_q3_v8b.py").write_text(out)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:30:57.453085+00:00 · **UTC completion:** 2026-10-21T00:30:57.485909+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'from pathlib import Path; a=Path(\"evidence/qualification/memory-probe/full-bootstrap-q9-v2b-independent-audit-v1/audit_q9_v2b.py\").read_text(); pairs=[(\"full-bootstrap-sf1-q9-v2b-independent-audit-v4\",\"full-bootstrap-sf1-q3-v8b-independent-audit-v1\"),(\"full-bootstrap-sf1-q9-v2b\",\"full-bootstrap-sf1-q3-v8b\"),(\"full-bootstrap-29e8e396-5cd7-427a-8099-4b5981542d42\",\"full-bootstrap-04ad8cb9-bcb1-4d3b-bb7e-4c4dcf50e510\"),(\"0ba5138d54122effe14ba722a6bf4020ca0302dc960a23794af11a47855c09e4\",\"772e51c38dc9826e41c466f264a213e9b28afb3ed575e523ea46b1d8c31104a5\"),(\"5620960\",\"3778780\"),(\"run-002\",\"run-001\"),(\"Q9-SF1\",\"Q3-SF1\"),(\"Q9\",\"Q3\"),(\"175\",\"10\"),(\"audit_q9_v2b.py\",\"audit_q3_v8b.py\"),(\"Q9 v2b\",\"Q3 v8b\")]; out=a; [(None if x in a else (_ for _ in ()).throw(ValueError(\"missing token: \"+x))) for x,y in pairs]; import functools; out=functools.reduce(lambda s,p:s.replace(*p),pairs,out); p=Path(\"evidence/qualification/memory-probe/full-bootstrap-q3-v8b-independent-audit-v1\"); p.mkdir(parents=True,exist_ok=False); (p/\"audit_q3_v8b.py\").write_text(out)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/9cd3998978b64dabac93ec6f3dcfddc4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1e051378d3fc49488040d33423ec78dd</summary>
+
+**Why:** Create a separate versioned Q3 v8b audit script from the completed Q9 raw audit with pinned Q3 archive and query inputs.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; a=Path("evidence/qualification/memory-probe/full-bootstrap-q9-v2b-independent-audit-v1/audit_q9_v2b.py").read_text(); pairs=[("full-bootstrap-sf1-q9-v2b-independent-audit-v4","full-bootstrap-sf1-q3-v8b-independent-audit-v1"),("full-bootstrap-sf1-q9-v2b","full-bootstrap-sf1-q3-v8b"),("full-bootstrap-29e8e396-5cd7-427a-8099-4b5981542d42","full-bootstrap-04ad8cb9-bcb1-4d3b-bb7e-4c4dcf50e510"),("0ba5138d54122effe14ba722a6bf4020ca0302dc960a23794af11a47855c09e4","772e51c38dc9826e41c466f264a213e9b28afb3ed575e523ea46b1d8c31104a5"),("5620960","3778780"),("run-002","run-001"),("Q9-SF1","Q3-SF1"),("Q9","Q3"),("175","10")]; import functools; out=functools.reduce(lambda s,p:s.replace(*p),pairs,a); p=Path("evidence/qualification/memory-probe/full-bootstrap-q3-v8b-independent-audit-v1"); p.mkdir(parents=True,exist_ok=False); (p/"audit_q3_v8b.py").write_text(out)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:31:10.194462+00:00 · **UTC completion:** 2026-10-21T00:31:10.219125+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1e051378d3fc49488040d33423ec78dd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4d1d987ca6da4dec9079dcc0e4187115</summary>
+
+**Why:** Independently replay completed Q3 v8b raw archive, request input bindings, mock S3 body hashes, and trace sequence/span/operator identities.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-q3-v8b-independent-audit-v1/audit_q3_v8b.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:31:13.364146+00:00 · **UTC completion:** 2026-10-21T00:31:15.884593+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4d1d987ca6da4dec9079dcc0e4187115/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6129877eb0e04446b7e8e5a96b391a6d</summary>
+
+**Why:** Preserve completed Q3 v8b independent audit report, raw archive, and run receipts in versioned evidence tree with SHA manifest.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-q3-v8b-independent-audit-v1/preserve_audit_outputs.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:31:29.112520+00:00 · **UTC completion:** 2026-10-21T00:31:29.147478+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6129877eb0e04446b7e8e5a96b391a6d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fa21f70aab944aab9f2a87b68204abbc</summary>
+
+**Why:** Compare Q3 v8b and Q9 v2b runtime-prefix cleanup snapshots with archived late helper completion receipts without rewriting either v1 audit.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-q3-q9-cleanup-reconcile-v2/reconcile_cleanup_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:32:18.966216+00:00 · **UTC completion:** 2026-10-21T00:32:18.999935+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fa21f70aab944aab9f2a87b68204abbc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 98990b3004d94a30a0990e511fd4a21e</summary>
+
+**Why:** Run independently preflighted compact-key simultaneous pressure fixture serially after protocol guest terminated; exact bounded telemetry package
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-001-prepared/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:33:31.049660+00:00 · **UTC completion:** 2026-10-21T00:34:58.727532+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/98990b3004d94a30a0990e511fd4a21e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6b7cc0735a734393b23199c5fadd6fa5</summary>
+
+**Why:** Inspect bounded listing of the completed local protocol v9 archive before independent scenario audit.
+
+**Command:**
+
+~~~sh
+tar -tzf evidence/qualification/memory-probe/remote-protocol-x86-v9/run-001-output-share/remote-protocol-v9-2336bf87-1f0f-4503-b90f-7aeb21e5e251.tar.gz
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:33:52.886565+00:00 · **UTC completion:** 2026-10-21T00:33:52.988065+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6b7cc0735a734393b23199c5fadd6fa5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 97279983ee644248a97a73a3ae7e8094</summary>
+
+**Why:** Safely extract and inspect completed protocol v9 archive after validating its pinned SHA, size, successful guest exit, and component-only classification.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-audit-v1/audit_protocol_v9.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:34:18.836403+00:00 · **UTC completion:** 2026-10-21T00:34:19.290694+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/97279983ee644248a97a73a3ae7e8094/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a7e1b65711e0487dbeb72bed1ffe5ab6</summary>
+
+**Why:** Independently audit protocol v9 raw scenario reports, frozen source/canonical build/probe binary identities, all mock S3 body hashes, positive assertions, injected failure semantics, and runtime response serialization.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-audit-v1/audit_protocol_v9.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:36:24.312424+00:00 · **UTC completion:** 2026-10-21T00:36:24.979373+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-audit-v1/audit_protocol_v9.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a7e1b65711e0487dbeb72bed1ffe5ab6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 8795f44cdca74656bbaa42b576d313c7</summary>
+
+**Why:** Rerun independent protocol v9 scenario audit with S3 body paths resolved beneath the archived cases directory.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-audit-v1/audit_protocol_v9.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:36:37.857513+00:00 · **UTC completion:** 2026-10-21T00:36:38.336588+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-audit-v1/audit_protocol_v9.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/8795f44cdca74656bbaa42b576d313c7/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
