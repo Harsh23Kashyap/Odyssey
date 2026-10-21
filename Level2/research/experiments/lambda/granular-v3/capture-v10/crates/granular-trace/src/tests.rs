@@ -1,5 +1,14 @@
 use super::*;
 
+#[allow(dead_code)]
+enum OldMetadataKeyForTest {
+    Fixed {
+        len: u16,
+        bytes: [u8; MAX_METADATA_KEY_BYTES],
+    },
+    Owned(String),
+}
+
 #[test]
 fn arena_chunk_buffer_keeps_fixed_encoding_and_rejects_overflow() {
     let arena = Arc::new(TelemetryArena::new(MAGIC.len() + RECORD_BYTES).unwrap());
@@ -131,10 +140,8 @@ fn remote_chunk_index_capacity_accounts_for_upload_ack_control() {
     };
     let live_budget = cfg.control_reserve_bytes / 3;
     let upload_descriptors = (upload_capacity(&cfg) + 2) * UPLOAD_DESCRIPTOR_RESERVE;
-    let per_chunk_live = CHUNK_CONTROL_ENTRY_RESERVE
-        + UPLOAD_AUDIT_RESERVE
-        + UPLOAD_ACK_MAX_BYTES
-        + 128;
+    let per_chunk_live =
+        CHUNK_CONTROL_ENTRY_RESERVE + UPLOAD_AUDIT_RESERVE + UPLOAD_ACK_MAX_BYTES + 128;
     assert!(live_budget >= MAX_CHUNKS * per_chunk_live + upload_descriptors);
     assert_eq!(max_chunk_entries(&cfg, true), MAX_CHUNKS);
 
@@ -187,7 +194,9 @@ fn remote_writer_startup_allocates_full_production_index_and_ack_capacity() {
         .run(
             rx,
             &output,
-            Some(Box::new(InspectSink { remote: remote.clone() })),
+            Some(Box::new(InspectSink {
+                remote: remote.clone(),
+            })),
         )
         .unwrap();
     assert!(summary.complete, "{:?}", summary.failure_reasons);
@@ -305,7 +314,7 @@ fn event_metadata_uses_serialized_charge_and_preserves_nested_wire_values() {
     let mut serialized_charge = 0usize;
     for (sequence, value) in fields.iter().enumerate() {
         let key = format!("planning.logical_rule.before/{sequence}");
-        let key = MetadataKey::from_bytes(key.as_bytes()).unwrap();
+        let key = MetadataKey::inline_probe(key.as_bytes()).unwrap();
         legacy_charge += key.control_storage_bytes()
             + value_cost(value, MAX_METADATA_ENTRY_BYTES).unwrap()
             + METADATA_ENTRY_CONTROL_OVERHEAD;
@@ -313,8 +322,14 @@ fn event_metadata_uses_serialized_charge_and_preserves_nested_wire_values() {
             + serde_json::to_vec(value).unwrap().len()
             + METADATA_ENTRY_CONTROL_OVERHEAD;
     }
-    assert!(legacy_charge > budget, "fixture must exceed legacy estimate");
-    assert!(serialized_charge <= budget, "fixture must fit byte accounting");
+    assert!(
+        legacy_charge > budget,
+        "fixture must exceed legacy estimate"
+    );
+    assert!(
+        serialized_charge <= budget,
+        "fixture must fit byte accounting"
+    );
 
     let path = directory("event-metadata-byte-charge");
     let recorder = Recorder::start(cfg, &path).unwrap();
@@ -356,7 +371,10 @@ fn event_metadata_control_cap_still_fails_closed() {
     let context = recorder.context();
     {
         let _entered = context.enter();
-        event("oversized_event", serde_json::json!({"detail": "x".repeat(16_000)}));
+        event(
+            "oversized_event",
+            serde_json::json!({"detail": "x".repeat(16_000)}),
+        );
     }
     let summary = recorder.finish().unwrap();
     assert!(!summary.complete);
@@ -492,6 +510,166 @@ fn arena_metadata_registry_reports_capacity_and_keeps_lexical_wire_order() {
     let wire = serde_json::to_string(&summary).unwrap();
     assert!(wire.find("a-first").unwrap() < wire.find("z-last").unwrap());
     std::fs::remove_dir_all(path).unwrap();
+}
+
+#[test]
+fn q9_captured_metadata_shape_fits_the_worker_control_budget() {
+    // This is the exact 329-entry metadata object from the failed Q9 native
+    // run's trace index (archive SHA-256 is embedded in the fixture). The
+    // ownership split follows the current call sites: plan/ and parquet/
+    // still use the owned compatibility API; the other entries use borrowed
+    // serialization. It does not replay the Q9 query or its event timeline.
+    let fixture: serde_json::Value =
+        serde_json::from_str(include_str!("../tests/fixtures/q9-metadata-329.json")).unwrap();
+    let entries = fixture["entries"].as_object().unwrap();
+    assert_eq!(entries.len(), 329);
+    assert!(entries
+        .keys()
+        .all(|key| key.len() <= INLINE_METADATA_KEY_BYTES));
+    assert!(std::mem::size_of::<MetadataKey>() < 128);
+
+    let (ring_path, ring) = remote_ring("q9-metadata-shape", 8);
+    let mut config = remote_producer_config("q9-metadata-shape");
+    config.control_reserve_bytes = 2 * 1024 * 1024;
+    config.node_capacity = MAX_NODE_REGISTRY_ENTRIES;
+    config.boundary_capacity = MAX_BOUNDARIES;
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "1792540931637311000".into(),
+        },
+        4 * 1024 * 1024,
+        config,
+    )
+    .unwrap();
+    let context = producer.context();
+    let mut legacy_estimate = 0usize;
+    for (key, value) in entries {
+        if key.starts_with("plan/") || key.starts_with("parquet/") {
+            legacy_estimate += std::mem::size_of::<OldMetadataKeyForTest>()
+                + value_cost(value, MAX_METADATA_ENTRY_BYTES).unwrap()
+                + METADATA_ENTRY_CONTROL_OVERHEAD;
+            context.metadata(key.clone(), value.clone());
+        } else {
+            let serialized = serde_json::to_vec(value).unwrap();
+            legacy_estimate += std::mem::size_of::<OldMetadataKeyForTest>()
+                + serialized.len()
+                + METADATA_ENTRY_CONTROL_OVERHEAD;
+            context.metadata_ref(key.as_str(), value);
+        }
+    }
+
+    let control_limit = 2 * 1024 * 1024 / 3;
+    let compact_control = context.shared.metadata_bytes.load(Ordering::Acquire);
+    assert!(compact_control <= control_limit);
+    assert!(legacy_estimate <= control_limit);
+    assert!(
+        legacy_estimate - compact_control >= entries.len() * 400,
+        "short-key compaction should reclaim at least 400 control bytes per entry"
+    );
+    assert!(context.shared.arena.used_bytes() <= 4 * 1024 * 1024);
+
+    let finalization = producer.seal().unwrap();
+    assert!(
+        finalization.complete_at_seal,
+        "{:?}",
+        finalization.failure_reasons
+    );
+    assert_eq!(finalization.metadata.len(), entries.len());
+    let wire = serde_json::to_value(finalization).unwrap();
+    assert_eq!(wire["metadata"], fixture["entries"]);
+
+    drop(context);
+    drop(ring);
+    std::fs::remove_file(ring_path).unwrap();
+}
+
+#[test]
+fn live_long_utf8_metadata_key_is_bounded_deduplicated_and_ordered() {
+    let (ring_path, ring) = remote_ring("long-utf8-metadata-key", 8);
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "1234567890123".into(),
+        },
+        256 * 1024,
+        remote_producer_config("long-utf8-metadata-key"),
+    )
+    .unwrap();
+    let context = producer.context();
+    let long_key = "é".repeat(MAX_METADATA_KEY_BYTES / 2);
+    assert_eq!(long_key.len(), MAX_METADATA_KEY_BYTES);
+    context.metadata_ref("a-short", &1_u64);
+    context.metadata_ref(long_key.as_str(), &serde_json::json!({"retained": true}));
+    let after_first = context.shared.metadata_bytes.load(Ordering::Acquire);
+    let arena_after_first = context.shared.arena.used_bytes();
+    context.metadata_ref(long_key.as_str(), &serde_json::json!({"retained": true}));
+    assert_eq!(
+        context.shared.metadata_bytes.load(Ordering::Acquire),
+        after_first
+    );
+    assert_eq!(context.shared.arena.used_bytes(), arena_after_first);
+
+    let finalization = producer.seal().unwrap();
+    assert!(
+        finalization.complete_at_seal,
+        "{:?}",
+        finalization.failure_reasons
+    );
+    assert!(finalization.metadata.contains_key(&long_key));
+    let wire = serde_json::to_string(&finalization).unwrap();
+    assert!(wire.find("a-short").unwrap() < wire.find(&long_key).unwrap());
+    drop(context);
+    drop(ring);
+    std::fs::remove_file(ring_path).unwrap();
+}
+
+#[test]
+fn live_metadata_key_cap_and_arena_exhaustion_fail_closed() {
+    let arena = Arc::new(TelemetryArena::new(32).unwrap());
+    let too_large = "k".repeat(MAX_METADATA_KEY_BYTES + 1);
+    assert!(MetadataKey::from_live_bytes(&arena, too_large.as_bytes())
+        .unwrap()
+        .is_none());
+    assert!(MetadataKey::from_live_bytes(&arena, "é".repeat(40).as_bytes()).is_err());
+    assert!(arena.is_failed());
+}
+
+#[test]
+fn compact_metadata_key_forms_share_textual_equality_and_order() {
+    let arena = Arc::new(TelemetryArena::new(1024).unwrap());
+
+    let inline = MetadataKey::inline_probe(b"same-key").unwrap();
+    let mut block = arena.allocate_block(8, 1).unwrap();
+    block.as_mut_slice().copy_from_slice(b"same-key");
+    let arena_key = MetadataKey::Arena(Arc::new(block));
+    let historical = MetadataKey::from_historical_string("same-key".to_owned());
+    assert!(matches!(&historical, MetadataKey::Inline { .. }));
+    assert_eq!(inline, arena_key);
+    assert_eq!(arena_key, historical);
+    assert_eq!(inline.cmp(&historical), std::cmp::Ordering::Equal);
+
+    // 65 bytes is the first arena-backed live-key size; a historical owned
+    // representation with the same text must compare and sort identically.
+    let key_65 = "k".repeat(INLINE_METADATA_KEY_BYTES + 1);
+    let arena_key_65 = MetadataKey::from_live_bytes(&arena, key_65.as_bytes())
+        .unwrap()
+        .unwrap();
+    assert!(matches!(&arena_key_65, MetadataKey::Arena(_)));
+    let owned_65 = MetadataKey::Owned(key_65.clone());
+    assert_eq!(arena_key_65, owned_65);
+    assert_eq!(arena_key_65.cmp(&owned_65), std::cmp::Ordering::Equal);
+    assert!(arena_key_65 < inline);
+
+    let key_513 = "x".repeat(MAX_METADATA_KEY_BYTES + 1);
+    assert!(MetadataKey::from_live_bytes(&arena, key_513.as_bytes())
+        .unwrap()
+        .is_none());
+    let historical_513 = MetadataKey::from_historical_string(key_513.clone());
+    assert_eq!(historical_513.as_str(), key_513);
+    assert!(historical_513 > arena_key_65);
 }
 
 #[test]
@@ -2634,7 +2812,7 @@ fn blocked_remote_metadata_makes_seal_return_timed_out_without_waiting_on_maps()
         .metadata
         .lock()
         .unwrap()
-        .contains_key(&MetadataKey::from_bytes(b"blocked").unwrap()));
+        .contains_key(&MetadataKey::inline_probe(b"blocked").unwrap()));
     drop(ctx);
     drop(ring);
     std::fs::remove_file(path).unwrap();

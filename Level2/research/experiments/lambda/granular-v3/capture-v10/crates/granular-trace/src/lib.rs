@@ -19,6 +19,7 @@ pub fn telemetry_allocations<T>(build: impl FnOnce() -> T) -> T {
 
 use sha2::{Digest, Sha256};
 use std::{
+    borrow::Borrow,
     cell::RefCell,
     collections::BTreeMap,
     future::Future,
@@ -62,6 +63,7 @@ const MAX_FAILURE_REASONS: usize = 32;
 const FAILURE_REASON_BYTES: usize = 256;
 const MAX_METADATA_ENTRIES: usize = 4096;
 const MAX_METADATA_KEY_BYTES: usize = 512;
+const INLINE_METADATA_KEY_BYTES: usize = 64;
 const MAX_METADATA_ENTRY_BYTES: usize = 256 * 1024;
 // Account for the key representation, Arc control block and conservative
 // ordered-map node/link overhead in the live control ledger. This is a policy
@@ -447,8 +449,19 @@ impl ArenaMetadataRegistry {
             .find_map(|(candidate, value)| (candidate == key).then_some(value))
     }
 
+    fn get_str(&self, key: &str) -> Option<&MetadataValue> {
+        self.slots()
+            .iter()
+            .flatten()
+            .find_map(|(candidate, value)| (candidate.as_str() == key).then_some(value))
+    }
+
     fn contains_key(&self, key: &MetadataKey) -> bool {
         self.get(key).is_some()
+    }
+
+    fn contains_key_str(&self, key: &str) -> bool {
+        self.get_str(key).is_some()
     }
 
     fn insert(&mut self, key: MetadataKey, value: MetadataValue) -> bool {
@@ -1215,58 +1228,108 @@ pub struct CollectorCosts {
     pub chunks: Vec<ChunkControlRecord>,
 }
 
-/// Fixed-size key storage for live metadata. This avoids allocating a String
-/// for borrowed metadata keys while retaining ordinary lexical JSON key order.
-#[derive(Clone, Debug, Eq, PartialEq)]
+/// Compact key storage for live metadata. Most keys fit inline; longer keys
+/// retain their exact UTF-8 bytes in the producer arena. This keeps the slot
+/// table independent of the 512-byte maximum while preserving lexical order.
+#[derive(Clone, Debug)]
 enum MetadataKey {
-    Fixed {
-        len: u16,
-        bytes: [u8; MAX_METADATA_KEY_BYTES],
+    Inline {
+        len: u8,
+        bytes: [u8; INLINE_METADATA_KEY_BYTES],
     },
+    Arena(Arc<ArenaBlock>),
     /// Historical summaries had no key-length limit. Keep those keys readable
     /// while live instrumentation continues to reject keys above 512 bytes.
     Owned(String),
 }
 
 impl MetadataKey {
-    fn from_bytes(bytes: &[u8]) -> Option<Self> {
-        if bytes.len() > MAX_METADATA_KEY_BYTES || std::str::from_utf8(bytes).is_err() {
+    fn valid_live_bytes(bytes: &[u8]) -> bool {
+        bytes.len() <= MAX_METADATA_KEY_BYTES && std::str::from_utf8(bytes).is_ok()
+    }
+
+    fn from_live_bytes(
+        arena: &Arc<TelemetryArena>,
+        bytes: &[u8],
+    ) -> Result<Option<Self>, crate::arena::ArenaError> {
+        if !Self::valid_live_bytes(bytes) {
+            return Ok(None);
+        }
+        if bytes.len() <= INLINE_METADATA_KEY_BYTES {
+            let mut inline = [0; INLINE_METADATA_KEY_BYTES];
+            inline[..bytes.len()].copy_from_slice(bytes);
+            return Ok(Some(Self::Inline {
+                len: bytes.len() as u8,
+                bytes: inline,
+            }));
+        }
+        let mut block = arena.allocate_block(bytes.len(), 1)?;
+        block.as_mut_slice().copy_from_slice(bytes);
+        Ok(Some(Self::Arena(Arc::new(block))))
+    }
+
+    fn inline_probe(bytes: &[u8]) -> Option<Self> {
+        if bytes.len() > INLINE_METADATA_KEY_BYTES || std::str::from_utf8(bytes).is_err() {
             return None;
         }
-        let mut owned = [0; MAX_METADATA_KEY_BYTES];
-        owned[..bytes.len()].copy_from_slice(bytes);
-        Some(Self::Fixed {
-            len: bytes.len() as u16,
-            bytes: owned,
+        let mut inline = [0; INLINE_METADATA_KEY_BYTES];
+        inline[..bytes.len()].copy_from_slice(bytes);
+        Some(Self::Inline {
+            len: bytes.len() as u8,
+            bytes: inline,
         })
     }
 
-    fn from_historical_string(value: String) -> Self {
-        if let Some(key) = Self::from_bytes(value.as_bytes()) {
-            key
+    fn control_storage_bytes_for_len(len: usize) -> usize {
+        let compact = std::mem::size_of::<Self>();
+        if len <= INLINE_METADATA_KEY_BYTES {
+            compact
         } else {
-            Self::Owned(value)
-        }
-    }
-
-    fn as_str(&self) -> &str {
-        match self {
-            Self::Fixed { len, bytes } => {
-                // SAFETY: construction validates UTF-8 and deserialization uses
-                // the same constructor.
-                unsafe { std::str::from_utf8_unchecked(&bytes[..usize::from(*len)]) }
-            }
-            Self::Owned(value) => value,
+            compact.saturating_add(len)
         }
     }
 
     fn control_storage_bytes(&self) -> usize {
         match self {
-            Self::Fixed { .. } => std::mem::size_of::<Self>(),
+            Self::Inline { .. } => std::mem::size_of::<Self>(),
+            Self::Arena(bytes) => std::mem::size_of::<Self>().saturating_add(bytes.len()),
             Self::Owned(value) => {
                 std::mem::size_of::<Self>().saturating_add(value.capacity().saturating_add(1))
             }
         }
+    }
+
+    fn from_historical_string(value: String) -> Self {
+        Self::inline_probe(value.as_bytes()).unwrap_or(Self::Owned(value))
+    }
+
+    fn as_str(&self) -> &str {
+        match self {
+            Self::Inline { len, bytes } => {
+                // SAFETY: construction validates UTF-8 and deserialization uses
+                // the same constructor.
+                unsafe { std::str::from_utf8_unchecked(&bytes[..usize::from(*len)]) }
+            }
+            Self::Arena(bytes) => {
+                // SAFETY: live construction validates UTF-8 before retaining
+                // this immutable arena block.
+                unsafe { std::str::from_utf8_unchecked(bytes.as_slice()) }
+            }
+            Self::Owned(value) => value,
+        }
+    }
+}
+
+impl PartialEq for MetadataKey {
+    fn eq(&self, other: &Self) -> bool {
+        self.as_str() == other.as_str()
+    }
+}
+impl Eq for MetadataKey {}
+
+impl Borrow<str> for MetadataKey {
+    fn borrow(&self) -> &str {
+        self.as_str()
     }
 }
 
@@ -1372,14 +1435,7 @@ pub struct MetadataMap {
 
 impl MetadataMap {
     pub fn contains_key(&self, key: &str) -> bool {
-        MetadataKey::from_bytes(key.as_bytes()).map_or_else(
-            || {
-                self.entries
-                    .keys()
-                    .any(|candidate| candidate.as_str() == key)
-            },
-            |key| self.entries.contains_key(&key),
-        )
+        self.entries.contains_key(key)
     }
 
     pub fn len(&self) -> usize {
@@ -1426,6 +1482,11 @@ impl KeyBuffer {
     }
     fn as_bytes(&self) -> &[u8] {
         &self.bytes[..self.len]
+    }
+    fn as_str(&self) -> &str {
+        // `KeyBuffer` is written through `fmt::Write::write_str`, so its bytes
+        // are valid UTF-8 by construction.
+        unsafe { std::str::from_utf8_unchecked(self.as_bytes()) }
     }
 }
 impl std::fmt::Write for KeyBuffer {
@@ -1781,10 +1842,10 @@ impl TraceContext {
             return;
         };
         let key = key.into();
-        let Some(key) = MetadataKey::from_bytes(key.as_bytes()) else {
+        if !MetadataKey::valid_live_bytes(key.as_bytes()) {
             self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
             return;
-        };
+        }
         // Reject oversized retained payloads before adding them to the shared index.
         // The caller may already own the input Value; this bound controls recorder retention.
         let Some(value_bytes) = value_cost(&value, MAX_METADATA_ENTRY_BYTES) else {
@@ -1794,8 +1855,7 @@ impl TraceContext {
         if self.shared.remote_mutation_aborted("METADATA_AFTER_SEAL") {
             return;
         }
-        let size = key
-            .control_storage_bytes()
+        let size = MetadataKey::control_storage_bytes_for_len(key.len())
             .saturating_add(value_bytes)
             .saturating_add(METADATA_ENTRY_CONTROL_OVERHEAD);
         if size > MAX_METADATA_ENTRY_BYTES {
@@ -1804,12 +1864,12 @@ impl TraceContext {
         }
         if let Ok(map) = self.shared.metadata.lock() {
             if map
-                .get(&key)
+                .get_str(&key)
                 .is_some_and(|existing| existing.equals_value(&value))
             {
                 return;
             }
-            if !map.contains_key(&key) && map.len() >= map.capacity() {
+            if !map.contains_key_str(&key) && map.len() >= map.capacity() {
                 self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
                 return;
             }
@@ -1817,6 +1877,17 @@ impl TraceContext {
         if !self.shared.reserve_control(size) {
             return;
         }
+        let key = match MetadataKey::from_live_bytes(&self.shared.arena, key.as_bytes()) {
+            Ok(Some(key)) => key,
+            Ok(None) => {
+                self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
+                return;
+            }
+            Err(_) => {
+                self.shared.fail("METADATA_ARENA_EXHAUSTED");
+                return;
+            }
+        };
         if let Ok(mut m) = self.shared.metadata.lock() {
             if !m.insert(key, MetadataValue::Owned(value)) {
                 self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
@@ -1850,13 +1921,13 @@ impl TraceContext {
             self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
             return;
         }
-        let Some(key) = MetadataKey::from_bytes(key_buffer.as_bytes()) else {
+        if !MetadataKey::valid_live_bytes(key_buffer.as_bytes()) {
             self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
             return;
-        };
+        }
 
         let value_limit = MAX_METADATA_ENTRY_BYTES
-            .saturating_sub(key.as_str().len())
+            .saturating_sub(key_buffer.len)
             .saturating_sub(256);
         let mut counting = CountingWriter {
             bytes: 0,
@@ -1869,8 +1940,7 @@ impl TraceContext {
         if self.shared.remote_mutation_aborted("METADATA_AFTER_SEAL") {
             return;
         }
-        let retained_size = key
-            .control_storage_bytes()
+        let retained_size = MetadataKey::control_storage_bytes_for_len(key_buffer.len)
             .saturating_add(counting.bytes)
             .saturating_add(METADATA_ENTRY_CONTROL_OVERHEAD);
         if retained_size > MAX_METADATA_ENTRY_BYTES {
@@ -1881,7 +1951,7 @@ impl TraceContext {
         // Fast path for an already-recorded key. We count first so that a
         // compatibility Value fallback is bounded by the metadata byte cap.
         let existing = match self.shared.metadata.lock() {
-            Ok(map) => map.get(&key).cloned(),
+            Ok(map) => map.get_str(key_buffer.as_str()).cloned(),
             Err(_) => {
                 self.shared.fail("METADATA_LOCK_POISONED");
                 return;
@@ -1907,7 +1977,7 @@ impl TraceContext {
                     return;
                 }
             };
-            if !map.contains_key(&key) && map.len() >= map.capacity() {
+            if !map.contains_key_str(key_buffer.as_str()) && map.len() >= map.capacity() {
                 self.shared.fail("METADATA_ENTRY_CAP_EXCEEDED");
                 return;
             }
@@ -1915,6 +1985,18 @@ impl TraceContext {
         if !self.shared.reserve_control(retained_size) {
             return;
         }
+
+        let key = match MetadataKey::from_live_bytes(&self.shared.arena, key_buffer.as_bytes()) {
+            Ok(Some(key)) => key,
+            Ok(None) => {
+                self.shared.fail("METADATA_KEY_CAP_EXCEEDED");
+                return;
+            }
+            Err(_) => {
+                self.shared.fail("METADATA_ARENA_EXHAUSTED");
+                return;
+            }
+        };
 
         let mut block = match self.shared.arena.allocate_block(counting.bytes, 1) {
             Ok(block) => block,
