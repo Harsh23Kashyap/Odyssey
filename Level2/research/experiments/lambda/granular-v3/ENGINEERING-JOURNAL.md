@@ -11,13 +11,15 @@
 | Real SF1 Q3 local fixture | Correct answer; complete trace; 200,341 events/18 chunks independently replayed. | Archive runtime packet and audit supplement. |
 | Cleanup timeline | Prefix snapshot remains false; later helper receipts prove completed cleanup for both runs. Reconciliation action `fa21f70aab944aab9f2a87b68204abbc`. | Preserve both boundaries. |
 | Protocol suite | Guest exit 0; all six cases report their expected outcomes. Independent raw audit underway. | Retain component-only scope; join exact identities. |
-| Pressure qualification | Guest exit 1; synthetic 50,000-event trace incomplete (49,912 retained). No allocation denial reported. | Diagnose exact loss/backpressure cause; no admission. |
+| Pressure qualification | First run timed out (49,912/50,000 events); unchanged repeat exited 0 with all 50,000 retained. | Independently audit paired outcomes and simultaneous-memory evidence; no admission yet. |
 | AWS campaign | No new R10 query dispatch; historical total remains 718/15,584. | Admission gates, free-disk guard and telemetry-layer publish permission. |
 | New model/confirmation/reserve | Not collected or fitted. Reserve remains unopened. | Complete admitted cloud capture and frozen analysis protocol. |
 
 These local fixtures establish functional instrumentation behavior, not AWS performance or fresh model accuracy. Both are cold and benchmark-ineligible. Next: finish protocol/pressure runtime qualification, assemble current admission evidence, then continue the remaining plan. The previous Lambda v2 accuracy remains historical.
 
 ## Detailed checkpoint history (newest first)
+
+**Unchanged pressure repeat passed, original failure retained:** root repeat preflight `89a5d08f51834cdeb99135e6c61522f8` passed; guard `1c173467e98d47f8b12b3be4495b7615` reaped run-002, guest exit 0. Raw SHA `eb2fc3fc3b432cd3f5e976ba639a1667a524eba61ae6b28880701cf7658f0909` (1,236,381 bytes). The same candidate, probe, 50,000-event unpaced loop, 16 MiB worker/31 MiB helper Rust/40 MiB helper address-space caps, 8 MiB chunks and 100 ms deadline were unchanged. It reports all 50,000 events written, zero rejected, worker peak 14,812,792 bytes and zero allocation denials; its separate fallible exhaustion check passed. The first run’s exact reason is `PRODUCER_BACKPRESSURE_TIMEOUT`, with 101.448 ms maximum producer wait and a roughly 206 ms first-chunk seal interval (file write and hashing included). This is consistent with temporary writer backlog but does not isolate the scheduling/storage cause. Both outcomes remain evidence; one successful repeat does not establish universal burst reliability. Independent paired overlap/memory/trace audit is underway before any new admission receipt.
 
 **Pressure-v6 failed and remains unqualified:** guard `98990b3004d94a30a0990e511fd4a21e` terminated normally; guest exit 1. Raw archive SHA `8e36addc09ba94627386879211915e72e9b05a39487db49daa401fc32643c03a` (1,253,827 bytes). The synthetic worker reports 50,000 attempted events, 49,912 written, incomplete trace, approximately 14.8 MB charged peak and zero denied allocations. The helper logs verify its 40 MiB limit at startup. These facts do not establish the cause; read-only diagnosis is underway. No cap/deadline change, acceptance, or new canonical readiness receipt is authorized by this result. Real Q3/Q9 complete captures and protocol integration remain valid separate evidence.
 
@@ -123700,6 +123702,17 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 97279983ee644248a97a73a3ae7e8094 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/97279983ee644248a97a73a3ae7e8094/terminal.json) |
 | a7e1b65711e0487dbeb72bed1ffe5ab6 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a7e1b65711e0487dbeb72bed1ffe5ab6/terminal.json) |
 | 8795f44cdca74656bbaa42b576d313c7 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8795f44cdca74656bbaa42b576d313c7/terminal.json) |
+| 72470532b1a749609635b0766b524d61 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/72470532b1a749609635b0766b524d61/terminal.json) |
+| 23264687efc04489aa3db95ae9a327d7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/23264687efc04489aa3db95ae9a327d7/terminal.json) |
+| 56d7a46e7b4e47bdb19616d0a313c48d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/56d7a46e7b4e47bdb19616d0a313c48d/terminal.json) |
+| 21ee96e7126c49e3ab2e9a589b4fa369 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/21ee96e7126c49e3ab2e9a589b4fa369/terminal.json) |
+| 89a5d08f51834cdeb99135e6c61522f8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/89a5d08f51834cdeb99135e6c61522f8/terminal.json) |
+| 1c173467e98d47f8b12b3be4495b7615 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1c173467e98d47f8b12b3be4495b7615/terminal.json) |
+| 09aac8730f064abba94141e1674af78c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/09aac8730f064abba94141e1674af78c/terminal.json) |
+| 4ab8cc3e4136475fb3a5b8d8a6a7ef92 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4ab8cc3e4136475fb3a5b8d8a6a7ef92/terminal.json) |
+| d3172dc9946947e78e74c0e93d836fc2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d3172dc9946947e78e74c0e93d836fc2/terminal.json) |
+| c3251d3dce29468395c694db381ee0de | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c3251d3dce29468395c694db381ee0de/terminal.json) |
+| 24e51277d8f144dd90c03988d8eba2be | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/24e51277d8f144dd90c03988d8eba2be/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -152774,6 +152787,309 @@ python3 evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-a
 
 
 [Machine receipt](capture-v10/evidence/actions/8795f44cdca74656bbaa42b576d313c7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 72470532b1a749609635b0766b524d61</summary>
+
+**Why:** Rerun independent protocol v9 audit comparing the late receipt trace_complete field with raw worker trace index state.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-audit-v1/audit_protocol_v9.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:36:50.268039+00:00 · **UTC completion:** 2026-10-21T00:36:50.785557+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-audit-v1/audit_protocol_v9.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/72470532b1a749609635b0766b524d61/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 23264687efc04489aa3db95ae9a327d7</summary>
+
+**Why:** Rerun protocol v9 audit with injected sink and trace-cap cases expected to preserve explicit INCOMPLETE late receipts rather than normal COMPLETE cleanup.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-audit-v1/audit_protocol_v9.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:37:05.522387+00:00 · **UTC completion:** 2026-10-21T00:37:06.059207+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/23264687efc04489aa3db95ae9a327d7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 56d7a46e7b4e47bdb19616d0a313c48d</summary>
+
+**Why:** Prepare one fresh pressure-v6 diagnostic repeat with identical candidate, binaries, 50000 synthetic events, and unchanged memory and 100 ms limits; preserve run-001 failure and do not launch a VM
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/prepare_pressure_v6_run001.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --parent-guard-receipt evidence/qualification/memory-probe/full-system-x86-v1/run-003/host-guard-offline.json --candidate-root evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1 --candidate-manifest-sha256 923ee460150dcf3802d1260478e0e1753123f838e0869d389ad883db7ab5f796 --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-prepared --output-share evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-output-share --run-label run-002
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:37:48.744849+00:00 · **UTC completion:** 2026-10-21T00:37:49.476852+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/56d7a46e7b4e47bdb19616d0a313c48d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 21ee96e7126c49e3ab2e9a589b4fa369</summary>
+
+**Why:** Locate prior finite telemetry ownership review and current freeze artifacts
+
+**Command:**
+
+~~~sh
+zsh -lc 'pwd; rg -n "finite.*ownership|ownership.*review|a1af|telemetry ownership|allocation ownership" evidence/qualification evidence 2>/dev/null | head -250; rg --files evidence/qualification | rg "review|ownership|allocation" | head -160'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:38:00.640443+00:00 · **UTC completion:** 2026-10-21T00:38:00.764532+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/21ee96e7126c49e3ab2e9a589b4fa369/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 89a5d08f51834cdeb99135e6c61522f8</summary>
+
+**Why:** Root preflight one unchanged pressure diagnostic repeat with new overlay/seed; preserve original timeout and no admission claim
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/freeze1f9c-candidate-preflight-v2/verify_pressure_repeat.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:39:17.213807+00:00 · **UTC completion:** 2026-10-21T00:39:17.543082+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/89a5d08f51834cdeb99135e6c61522f8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1c173467e98d47f8b12b3be4495b7615</summary>
+
+**Why:** Run one unchanged 50000-event pressure diagnostic repeat after original timeout; same caps/deadline/binaries, fresh serial no-NIC guest, failure retained
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-prepared/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:39:27.946550+00:00 · **UTC completion:** 2026-10-21T00:40:55.230250+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1c173467e98d47f8b12b3be4495b7615/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 09aac8730f064abba94141e1674af78c</summary>
+
+**Why:** Record a read-only finite worker telemetry source-ownership review bound to current frozen source and build, with prior reviewed-byte mapping
+
+**Command:**
+
+~~~sh
+python3 evidence/design/telemetry-allocation-ownership-current-v6/review_current.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:40:54.399263+00:00 · **UTC completion:** 2026-10-21T00:40:54.437636+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/design/telemetry-allocation-ownership-current-v6/review_current.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/09aac8730f064abba94141e1674af78c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4ab8cc3e4136475fb3a5b8d8a6a7ef92</summary>
+
+**Why:** Verify and durably record the current finite source ownership review and exact prior-review hash mapping
+
+**Command:**
+
+~~~sh
+python3 evidence/design/telemetry-allocation-ownership-current-v6/review_current.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:41:13.658971+00:00 · **UTC completion:** 2026-10-21T00:41:13.704056+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4ab8cc3e4136475fb3a5b8d8a6a7ef92/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d3172dc9946947e78e74c0e93d836fc2</summary>
+
+**Why:** Re-run the finite source ownership review verifier against the current frozen source/build after binding artifact identities
+
+**Command:**
+
+~~~sh
+python3 evidence/design/telemetry-allocation-ownership-current-v6/review_current.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:41:36.228534+00:00 · **UTC completion:** 2026-10-21T00:41:36.272014+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d3172dc9946947e78e74c0e93d836fc2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c3251d3dce29468395c694db381ee0de</summary>
+
+**Why:** Independently reverify successful pressure-v6 run-002 raw archive against its sidecar, unchanged prepared candidate, and candidate-bound offline verifier; no admission claim
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/supplemental/verify_pressure_v4_archive.py --archive evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-output-share/pressure-v6-run-002-9e6b10a7-7208-4b2b-b74e-e34c2e210c2c.tar.gz --archive-receipt evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-output-share/pressure-v6-run-002-9e6b10a7-7208-4b2b-b74e-e34c2e210c2c.receipt.json --preparation-receipt evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-prepared/preparation-receipt.json --candidate-manifest evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/candidate-manifest.json --output evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-audit-001/root-independent-verification.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:41:36.381547+00:00 · **UTC completion:** 2026-10-21T00:41:36.448391+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/supplemental/verify_pressure_v4_archive.py', '--archive', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-output-share/pressure-v6-run-002-9e6b10a7-7208-4b2b-b74e-e34c2e210c2c.tar.gz', '--archive-receipt', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-output-share/pressure-v6-run-002-9e6b10a7-7208-4b2b-b74e-e34c2e210c2c.receipt.json', '--preparation-receipt', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-prepared/preparation-receipt.json', '--candidate-manifest', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/candidate-v1/candidate-manifest.json', '--output', 'evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-audit-001/root-independent-verification.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c3251d3dce29468395c694db381ee0de/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 24e51277d8f144dd90c03988d8eba2be</summary>
+
+**Why:** Verify the finite telemetry ownership review receipt hashes and frozen source/build bindings
+
+**Command:**
+
+~~~sh
+python3 -c 'import hashlib,json,pathlib; r=json.load(open("evidence/design/telemetry-allocation-ownership-current-v6/review-receipt.json")); root=pathlib.Path("."); items=[r["review_json"],r["review_markdown"],r["review_script"],r["action_receipt"]]; assert all(hashlib.sha256((root/x["path"]).read_bytes()).hexdigest()==x["sha256"] for x in items); assert r["source_freeze_sha256"]=="1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f"; assert r["build_manifest_sha256"]=="aa591fec9af9082f813bf0d35f499d15d5a060e872332d36c1ee28cc3fc8cdf3"; print("PASS review receipt hashes and bindings")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:41:59.881456+00:00 · **UTC completion:** 2026-10-21T00:41:59.910136+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/24e51277d8f144dd90c03988d8eba2be/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
