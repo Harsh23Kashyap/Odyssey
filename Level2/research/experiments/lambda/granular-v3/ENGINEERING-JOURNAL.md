@@ -11,13 +11,21 @@
 | Real SF1 Q3 local fixture | Correct answer; complete trace; 200,341 events/18 chunks independently replayed. | Archive runtime packet and audit supplement. |
 | Cleanup timeline | Prefix snapshot remains false; later helper receipts prove completed cleanup for both runs. Reconciliation action `fa21f70aab944aab9f2a87b68204abbc`. | Preserve both boundaries. |
 | Protocol suite | Guest exit 0; all six cases report their expected outcomes. Independent raw audit underway. | Retain component-only scope; join exact identities. |
-| Pressure qualification | First run timed out (49,912/50,000 events); unchanged repeat exited 0 with all 50,000 retained. | Independently audit paired outcomes and simultaneous-memory evidence; no admission yet. |
+| Pressure qualification | Independent paired audit passed narrow overlap/cap checks; first timeout retained, repeat captured all 50,000. | Assemble finite admission evidence after archive closure; no reliability claim. |
+| Ownership review | Current 26-file delta review plus 18-source scope clarification recorded; no concrete known in-scope escape found. | Bind finite review and runtime evidence; retain stated limits. |
+| Local disk | Rebuildable host libraries/executables reclaimed with manifests; free space remains below the 48 GiB dispatch guard. | Prune only remotely verified duplicate caches. |
 | AWS campaign | No new R10 query dispatch; historical total remains 718/15,584. | Admission gates, free-disk guard and telemetry-layer publish permission. |
 | New model/confirmation/reserve | Not collected or fitted. Reserve remains unopened. | Complete admitted cloud capture and frozen analysis protocol. |
 
 These local fixtures establish functional instrumentation behavior, not AWS performance or fresh model accuracy. Both are cold and benchmark-ineligible. Next: finish protocol/pressure runtime qualification, assemble current admission evidence, then continue the remaining plan. The previous Lambda v2 accuracy remains historical.
 
 ## Detailed checkpoint history (newest first)
+
+**Paired pressure and ownership evidence:** action `85b2073e385143958f9916bcdb8448c9` independently checked both pressure archives, matching candidate/binaries and 31 archived source snapshots each. The successful repeat has 50,000/50,000 events, no worker allocation denials, 14,681,552-byte live/14,812,792-byte peak worker charge, and a gated TLS PUT overlapping helper work for 539.904 ms. The helper’s 102 external samples and eight maps files were joined by namespace PID suffix, start ticks and exact executable identity; maximum sampled VmSize was 39,588 KiB under its 40 MiB address-space limit. The old verifier’s two PID/NSpid equality failures are preserved; they compared distinct namespace views rather than joining them. The first timeout remains a failure. These are narrow component/source facts, not universal capture reliability or standalone combined admission.
+
+Current finite ownership review actions `4ab8cc3e4136475fb3a5b8d8a6a7ef92`/`d3172dc9946947e78e74c0e93d836fc2` map 25/26 prior-reviewed files unchanged and inspect the changed trace library. Clarification `4cd657df058d47b99d39909108d69703` binds 18 source files and explains helper SDK/TLS/runtime enforcement, scoped worker response serialization, application-runtime/query memory exclusions and all seven scoped vendor event(Value) callsites. No physical RSS cap or future custom-code coverage is claimed. Infallible Arc allocation failure has not been forced; it is distinct from arena typed exhaustion and remains documented.
+
+**Rebuildable cache reclamation:** `d94ba80aada446a992aaa1d74fbf24a2` removed only inactive host .rlib/.rmeta/.o files (25,889 files; 7,384,128,040 logical bytes) after passing verification. `20198eea42d94c9cb2585e7b4afa704b` recorded SHA-256 identities then removed 65 rebuildable host test executables (3,656,777,576 logical bytes). Source, frozen x86 packages, test receipts and raw evidence remain intact. Logical sizes differ from physical disk reclaimed. The free-disk dispatch gate remains closed; no threshold was lowered.
 
 **Unchanged pressure repeat passed, original failure retained:** root repeat preflight `89a5d08f51834cdeb99135e6c61522f8` passed; guard `1c173467e98d47f8b12b3be4495b7615` reaped run-002, guest exit 0. Raw SHA `eb2fc3fc3b432cd3f5e976ba639a1667a524eba61ae6b28880701cf7658f0909` (1,236,381 bytes). The same candidate, probe, 50,000-event unpaced loop, 16 MiB worker/31 MiB helper Rust/40 MiB helper address-space caps, 8 MiB chunks and 100 ms deadline were unchanged. It reports all 50,000 events written, zero rejected, worker peak 14,812,792 bytes and zero allocation denials; its separate fallible exhaustion check passed. The first run’s exact reason is `PRODUCER_BACKPRESSURE_TIMEOUT`, with 101.448 ms maximum producer wait and a roughly 206 ms first-chunk seal interval (file write and hashing included). This is consistent with temporary writer backlog but does not isolate the scheduling/storage cause. Both outcomes remain evidence; one successful repeat does not establish universal burst reliability. Independent paired overlap/memory/trace audit is underway before any new admission receipt.
 
@@ -123713,6 +123721,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | d3172dc9946947e78e74c0e93d836fc2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d3172dc9946947e78e74c0e93d836fc2/terminal.json) |
 | c3251d3dce29468395c694db381ee0de | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c3251d3dce29468395c694db381ee0de/terminal.json) |
 | 24e51277d8f144dd90c03988d8eba2be | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/24e51277d8f144dd90c03988d8eba2be/terminal.json) |
+| 793ed5605efe49b78003e8bb3f285385 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/793ed5605efe49b78003e8bb3f285385/terminal.json) |
+| 85b2073e385143958f9916bcdb8448c9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/85b2073e385143958f9916bcdb8448c9/terminal.json) |
+| d94ba80aada446a992aaa1d74fbf24a2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d94ba80aada446a992aaa1d74fbf24a2/terminal.json) |
+| f4c540cbe8504cf997fad75100ecf730 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f4c540cbe8504cf997fad75100ecf730/terminal.json) |
+| 20198eea42d94c9cb2585e7b4afa704b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/20198eea42d94c9cb2585e7b4afa704b/terminal.json) |
+| 4cd657df058d47b99d39909108d69703 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cd657df058d47b99d39909108d69703/terminal.json) |
+| 3a1d8324be9b4efabf96cf4f965e9e2e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3a1d8324be9b4efabf96cf4f965e9e2e/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -153090,6 +153105,197 @@ python3 -c 'import hashlib,json,pathlib; r=json.load(open("evidence/design/telem
 
 
 [Machine receipt](capture-v10/evidence/actions/24e51277d8f144dd90c03988d8eba2be/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 793ed5605efe49b78003e8bb3f285385</summary>
+
+**Why:** Independent paired audit of pressure-v6 run-001 failure and unchanged run-002 success; validates archived hashes, candidate/source bindings, corrected PID namespace join, held PUT, process limits, maps, trace completeness, and fail-closed exhaustion without changing gates.
+
+**Command:**
+
+~~~sh
+python3 /tmp/pressure_v6_pair_audit.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:44:24.185667+00:00 · **UTC completion:** 2026-10-21T00:44:24.296358+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/793ed5605efe49b78003e8bb3f285385/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 85b2073e385143958f9916bcdb8448c9</summary>
+
+**Why:** Independent paired audit with source snapshots and runtime binary identities checked for both pressure-v6 runs; corrected outer-host/container PID namespace join; no source or limit changes.
+
+**Command:**
+
+~~~sh
+python3 /tmp/pressure_v6_pair_audit_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:44:52.707951+00:00 · **UTC completion:** 2026-10-21T00:44:52.813327+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/85b2073e385143958f9916bcdb8448c9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d94ba80aada446a992aaa1d74fbf24a2</summary>
+
+**Why:** Reclaim only inactive rebuildable host verification static libraries/metadata/objects after current tests and frozen artifact archiving; preserve executables, source and raw evidence
+
+**Command:**
+
+~~~sh
+python3 evidence/build/reclaim_inactive_host_qualification_libraries_v7.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:45:40.495382+00:00 · **UTC completion:** 2026-10-21T00:45:46.393718+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d94ba80aada446a992aaa1d74fbf24a2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · f4c540cbe8504cf997fad75100ecf730</summary>
+
+**Why:** Verify the additive allocation scope clarification against immutable frozen source objects and exact build/source bindings
+
+**Command:**
+
+~~~sh
+python3 evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/review_scope.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:46:21.401623+00:00 · **UTC completion:** 2026-10-21T00:46:21.435862+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/review_scope.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f4c540cbe8504cf997fad75100ecf730/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 20198eea42d94c9cb2585e7b4afa704b</summary>
+
+**Why:** Reclaim completed rebuildable macOS test executables after retaining per-file SHA manifests and current passing receipts; retain all frozen x86 artifacts/source/raw evidence
+
+**Command:**
+
+~~~sh
+python3 evidence/build/reclaim_inactive_host_test_binaries_v8.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:46:22.894105+00:00 · **UTC completion:** 2026-10-21T00:46:25.403784+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/20198eea42d94c9cb2585e7b4afa704b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4cd657df058d47b99d39909108d69703</summary>
+
+**Why:** Verify the additive allocation scope clarification against immutable frozen source objects and exact build/source bindings
+
+**Command:**
+
+~~~sh
+python3 evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/review_scope.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:46:46.952269+00:00 · **UTC completion:** 2026-10-21T00:46:46.995283+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4cd657df058d47b99d39909108d69703/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3a1d8324be9b4efabf96cf4f965e9e2e</summary>
+
+**Why:** Check scope clarification receipt content hashes and current source/build bindings
+
+**Command:**
+
+~~~sh
+python3 -c 'import hashlib,json,pathlib; r=json.load(open("evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/receipt.json")); root=pathlib.Path("."); xs=[r["scope_report"],r["readme"],r["verifier"],r["action_receipt"]]; assert all(hashlib.sha256((root/x["path"]).read_bytes()).hexdigest()==x["sha256"] for x in xs); assert r["source_freeze_sha256"]=="1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f"; assert r["build_manifest_sha256"]=="aa591fec9af9082f813bf0d35f499d15d5a060e872332d36c1ee28cc3fc8cdf3"; d=json.load(open(r["scope_report"]["path"])); assert d["disposition"]["concrete_in_scope_source_escape_found"] is False; assert len(d["reviewed_source_bindings"])==18; print("PASS scope receipt and 18 frozen source bindings")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:47:01.410661+00:00 · **UTC completion:** 2026-10-21T00:47:01.438157+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3a1d8324be9b4efabf96cf4f965e9e2e/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_SCOPE_CLARIFICATION_NOT_QUALIFICATION",
+  "scope_report": {
+    "path": "evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/scope-clarification.json",
+    "sha256": "a45c9ef2ced053ea09fd5d5a62b141ca4a5b68521ba1ae573c1e5e48598c115e"
+  },
+  "readme": {
+    "path": "evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/README.md",
+    "sha256": "01d17f756ce64fd2fd17ea65531513d32334213c9426f49975adc07e46c190fc"
+  },
+  "verifier": {
+    "path": "evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/review_scope.py",
+    "sha256": "d5fba0c8320e3d08a8ced7f8942ddc91efb2c2c6ddacec8596637b6763a821c4"
+  },
+  "action_receipt": {
+    "action_id": "4cd657df058d47b99d39909108d69703",
+    "path": "evidence/actions/4cd657df058d47b99d39909108d69703/terminal.json",
+    "sha256": "93ea8774c85bf15706e253ad9c79b148493f6c4d14ea20825bc5807ba7a352d1"
+  },
+  "source_freeze_sha256": "1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f",
+  "build_manifest_sha256": "aa591fec9af9082f813bf0d35f499d15d5a060e872332d36c1ee28cc3fc8cdf3"
+}

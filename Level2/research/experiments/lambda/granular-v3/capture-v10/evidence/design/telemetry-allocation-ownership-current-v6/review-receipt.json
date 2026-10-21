@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_REVIEW_RECORDED_NOT_QUALIFICATION",
+  "review_json": {
+    "path": "evidence/design/telemetry-allocation-ownership-current-v6/ownership-review.json",
+    "sha256": "f138457699e9ca7bc88188b3655ddf4f27055b7cce7941f07272d60658f04362"
+  },
+  "review_markdown": {
+    "path": "evidence/design/telemetry-allocation-ownership-current-v6/ownership-review.md",
+    "sha256": "763297ca7964c2a63a67b85374aaba8d096e2efdc7096a12b3d0b5e5ebf1271a"
+  },
+  "review_script": {
+    "path": "evidence/design/telemetry-allocation-ownership-current-v6/review_current.py",
+    "sha256": "763d4a746d299ff57d62f3a3d34f51d35734ff96fd70cb8bc685f8c3f1787149"
+  },
+  "action_receipt": {
+    "action_id": "d3172dc9946947e78e74c0e93d836fc2",
+    "path": "evidence/actions/d3172dc9946947e78e74c0e93d836fc2/terminal.json",
+    "sha256": "60d6d8663d0195f980d11048e37ebb8e10c20d7e2ba9015c366cacb3d8f50f94"
+  },
+  "source_freeze_sha256": "1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f",
+  "build_manifest_sha256": "aa591fec9af9082f813bf0d35f499d15d5a060e872332d36c1ee28cc3fc8cdf3"
+}

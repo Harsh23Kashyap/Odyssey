@@ -1,0 +1,408 @@
+{
+  "admission": {
+    "combined_64_mib_proven": false,
+    "physical_rss_cap_proven": false,
+    "runtime_qualified": false
+  },
+  "canonical_build": {
+    "build_action_id": "3d466e8af8ea43dc938f4b8eb48ee246",
+    "deployment_status": "BUILT_NOT_DEPLOYED",
+    "helper_sha256": "22806e8768d63eedab3348a62d2d04c13bf516727b54019e5e820fcb524806fc",
+    "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+    "manifest_path": "evidence/build/manifest.json",
+    "manifest_sha256": "aa591fec9af9082f813bf0d35f499d15d5a060e872332d36c1ee28cc3fc8cdf3",
+    "package_sha256": "445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078",
+    "worker_sha256": "5aae3502e9d252b423503dfda438e9fd2ad66649a680b8b96a3c0519c07fc8aa"
+  },
+  "findings": [
+    {
+      "assessment": "No concrete key-ordering or UTF-8 invariant break found in the inspected path.",
+      "basis": "Live keys are validated as UTF-8 and capped at 512 bytes; <=64-byte keys are inline; longer live keys copy exact validated bytes to the fixed arena. Equality, ordering, and Borrow<str> all compare the same as_str() text. Historical deserialization keeps long keys in Owned(String), preserving compatibility and the same lexical order.",
+      "id": "compact-key-and-ordering",
+      "limit": "No test suite was run as part of this read-only review; this is source reasoning only."
+    },
+    {
+      "assessment": "Replacement accounting is cumulative and arena bytes are monotonic, which is conservative for repeated replacements but can exhaust the control/arena budgets before the final live map would.",
+      "basis": "metadata_ref reserves control bytes for each non-duplicate replacement before key/value arena writes; reserve_control only increments metadata_bytes, and TelemetryArena does not reclaim blocks. Exact serialization duplicates return before new reservations.",
+      "id": "retention-and-replacement",
+      "limit": "The control ledger is a policy charge, not exact allocator/RSS accounting; historical Owned keys and caller-owned Values have different paths."
+    },
+    {
+      "assessment": "The changed metadata_ref implementation enters AllocationScope; the newly introduced Arc allocation for long keys and the Arc for retained values occur within that scope. Rust Arc allocation is infallible at the API level, so exhaustion of the scoped global heap may follow Rust allocation-failure behavior rather than the arena's typed fail-closed return path.",
+      "basis": "MetadataKey::from_live_bytes uses Arc::new(ArenaBlock); metadata_ref also installs Arc::new for the value block. The arena allocation itself returns a typed error and marks the trace incomplete; Arc::new has no try_new branch here.",
+      "id": "scoped-allocation-and-failure-edge",
+      "limit": "This review did not force allocator exhaustion or establish the runtime outcome of Arc allocation failure. Do not treat arena/control accounting as proof of graceful behavior for every heap-denial path."
+    },
+    {
+      "assessment": "The direct metadata_ref serializer is inside AllocationScope and its emitted byte count is bounded before arena retention; serializer-internal temporary allocations remain ordinary scoped global-heap activity. The legacy event(name, Value) wrapper receives an already-owned Value, so allocations made by its caller precede this method's scope unless caller separately scopes construction.",
+      "basis": "metadata_ref counts with serde_json::to_writer, uses a fixed stack KeyBuffer, then serializes to an ArenaSliceWriter. On semantic replacement fallback it calls serde_json::to_value inside the scope. Public event accepts serde_json::Value by value and only then calls metadata_ref.",
+      "id": "serialization-and-caller-boundary",
+      "limit": "The reviewed worker source did not show production callsites of the legacy event(Value) wrapper; API-level boundary remains. Generic Serialize implementations may allocate internally; scope sees those only when the worker global allocator is active."
+    },
+    {
+      "assessment": "This review maps prior finite file reviews to exact current bytes and inspects the sole changed file. It is not an all-allocation-site audit.",
+      "basis": "25 of 26 v5-reviewed files and all 9 v4 DataFusion metric files are byte-identical to the current freeze. Only crates/granular-trace/src/lib.rs differs in the prior v5 set.",
+      "id": "finite-scope",
+      "limit": "No claim of all telemetry allocations in dependencies/runtime, physical RSS cap, combined 64 MiB qualification, or current runtime admission. Lambda runtime event deserialization/response transport and native/SDK allocations remain outside the demonstrated worker fixed-heap ownership scope."
+    }
+  ],
+  "newly_inspected_current_source": {
+    "bytes": 148128,
+    "freeze_archived_path": "evidence/source/objects/2c010040236e3d6e79e74c0385087879b60a56e1ac9a5d6a00a780ce6eb3f016",
+    "path": "crates/granular-trace/src/lib.rs",
+    "reviewed_ranges": [
+      "1231-1347",
+      "1433-1472",
+      "1840-2036",
+      "2387-2393"
+    ],
+    "sha256": "2c010040236e3d6e79e74c0385087879b60a56e1ac9a5d6a00a780ce6eb3f016"
+  },
+  "prior_review_comparison": [
+    {
+      "changed_or_missing_count": 1,
+      "exact_bytes_reused_count": 25,
+      "review_id": "telemetry-allocation-ownership-current-v5",
+      "review_json_sha256": "1d6ce6d462925ecda193c0f568edcc02ba6b5b72d8157a1e8f01f6f41deb1529",
+      "reviewed_source_files": [
+        {
+          "current_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+          "path": "config/campaign.json",
+          "prior_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+          "reviewed_ranges": [
+            "platform_capture and runtime configuration"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+          "path": "config/telemetry-allocation-contract-v2.json",
+          "prior_sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+          "reviewed_ranges": [
+            "1-64"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2",
+          "path": "src/telemetry_allocations.rs",
+          "prior_sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2",
+          "reviewed_ranges": [
+            "1-22"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+          "path": "src/bin/bootstrap.rs",
+          "prior_sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+          "reviewed_ranges": [
+            "37-40",
+            "540-840",
+            "841-1078",
+            "1083-1253"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+          "path": "src/bin/worker_remote_trace.rs",
+          "prior_sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+          "reviewed_ranges": [
+            "110-238",
+            "240-460",
+            "462-503",
+            "505-610"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "ef2d8f7831dbea7d1a74f48bb0bd6bc4e3e852cf57f73a7678643fab70d2a5b8",
+          "path": "src/worker_chunk_ipc.rs",
+          "prior_sha256": "ef2d8f7831dbea7d1a74f48bb0bd6bc4e3e852cf57f73a7678643fab70d2a5b8",
+          "reviewed_ranges": [
+            "1-80",
+            "199-378",
+            "381-510",
+            "597-730"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949",
+          "path": "src/auxiliary_output.rs",
+          "prior_sha256": "4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949",
+          "reviewed_ranges": [
+            "1-270"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+          "path": "src/lib.rs",
+          "prior_sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+          "reviewed_ranges": [
+            "120-149",
+            "540-588",
+            "821-905",
+            "930-1033"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
+          "path": "src/s3.rs",
+          "prior_sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
+          "reviewed_ranges": [
+            "1-1007"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "b57dea925c487393faa5c4abe433ac1e3cd5199a3d644e384c6abc078171befd",
+          "path": "src/input_verification.rs",
+          "prior_sha256": "b57dea925c487393faa5c4abe433ac1e3cd5199a3d644e384c6abc078171befd",
+          "reviewed_ranges": [
+            "1-281"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3",
+          "path": "src/auxiliary.rs",
+          "prior_sha256": "2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3",
+          "reviewed_ranges": [
+            "330-460",
+            "650-885",
+            "890-1090"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f",
+          "path": "src/resources.rs",
+          "prior_sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f",
+          "reviewed_ranges": [
+            "1-390"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae",
+          "path": "src/memory.rs",
+          "prior_sha256": "4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae",
+          "reviewed_ranges": [
+            "30-44"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9",
+          "path": "crates/telemetry-fixed-heap/src/lib.rs",
+          "prior_sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9",
+          "reviewed_ranges": [
+            "722-875",
+            "1014-1057"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725",
+          "path": "crates/granular-trace/src/arena.rs",
+          "prior_sha256": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725",
+          "reviewed_ranges": [
+            "1-160"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "2c010040236e3d6e79e74c0385087879b60a56e1ac9a5d6a00a780ce6eb3f016",
+          "path": "crates/granular-trace/src/lib.rs",
+          "prior_sha256": "20bcf78f974bac718e7679b943bb20dc52df9f6bc7ca4e7be580e30639c4bb3b",
+          "reviewed_ranges": [
+            "13-20",
+            "1765-1890",
+            "1957-1989",
+            "2049-2195",
+            "2266-2284",
+            "2689-2715"
+          ],
+          "status": "changed_or_missing"
+        },
+        {
+          "current_sha256": "ccf52d82ebfe157aac377bb29126d9dc45866dbbe68eea14b9ace5ffe3b366f0",
+          "path": "src/bin/telemetry_extension.rs",
+          "prior_sha256": "ccf52d82ebfe157aac377bb29126d9dc45866dbbe68eea14b9ace5ffe3b366f0",
+          "reviewed_ranges": [
+            "1470-1477",
+            "1590-1612"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "1c0b4fadc7350f5dc59747a667458706367fd8e70e4fdb1bb312264d19000502",
+          "path": "src/bin/telemetry_extension_allocator.rs",
+          "prior_sha256": "1c0b4fadc7350f5dc59747a667458706367fd8e70e4fdb1bb312264d19000502",
+          "reviewed_ranges": [
+            "1-120"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5",
+          "path": "src/bin/telemetry_extension_main.rs",
+          "prior_sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5",
+          "reviewed_ranges": [
+            "1-80"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f",
+          "path": "src/bin/telemetry_process_limit.rs",
+          "prior_sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f",
+          "reviewed_ranges": [
+            "1-132"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8",
+          "path": "src/bin/telemetry_limit_launcher.c",
+          "prior_sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8",
+          "reviewed_ranges": [
+            "1-184"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d",
+          "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+          "prior_sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d",
+          "reviewed_ranges": [
+            "62-210",
+            "370-450",
+            "546-637"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "e7d82f63ebe57311f529a14e1e666b670c02639386e5bf9060bee53f67a59c84",
+          "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/builder.rs",
+          "prior_sha256": "e7d82f63ebe57311f529a14e1e666b670c02639386e5bf9060bee53f67a59c84",
+          "reviewed_ranges": [
+            "66-103",
+            "168-213"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "37e963d4e5d31fe88817f5eb2fed61e1678c44a37e01061a5681ebe02edd102a",
+          "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/mod.rs",
+          "prior_sha256": "37e963d4e5d31fe88817f5eb2fed61e1678c44a37e01061a5681ebe02edd102a",
+          "reviewed_ranges": [
+            "50-112",
+            "145-195",
+            "278-401"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b",
+          "path": "vendor/datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+          "prior_sha256": "7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b",
+          "reviewed_ranges": [
+            "520-539"
+          ],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985",
+          "path": "vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs",
+          "prior_sha256": "7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985",
+          "reviewed_ranges": [
+            "77-165"
+          ],
+          "status": "exact_bytes_reused"
+        }
+      ]
+    },
+    {
+      "changed_or_missing_count": 0,
+      "exact_bytes_reused_count": 9,
+      "review_id": "telemetry-allocation-ownership-current-v4",
+      "review_json_sha256": "1a4562550eb95a0b5ba68b659956240c4b3b360104b8aef253e7169a2d43034d",
+      "reviewed_source_files": [
+        {
+          "current_sha256": "4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae",
+          "path": "src/memory.rs",
+          "prior_sha256": "4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae",
+          "reviewed_ranges": [],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+          "path": "src/lib.rs",
+          "prior_sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+          "reviewed_ranges": [],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3",
+          "path": "src/auxiliary.rs",
+          "prior_sha256": "2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3",
+          "reviewed_ranges": [],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "7c447b36f5c5f87b4a0552084084ecf50612b08ba1dccab63d91b56a7efd5137",
+          "path": "tests/execute_result_allocator_ownership.rs",
+          "prior_sha256": "7c447b36f5c5f87b4a0552084084ecf50612b08ba1dccab63d91b56a7efd5137",
+          "reviewed_ranges": [],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "37e963d4e5d31fe88817f5eb2fed61e1678c44a37e01061a5681ebe02edd102a",
+          "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/mod.rs",
+          "prior_sha256": "37e963d4e5d31fe88817f5eb2fed61e1678c44a37e01061a5681ebe02edd102a",
+          "reviewed_ranges": [],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "e7d82f63ebe57311f529a14e1e666b670c02639386e5bf9060bee53f67a59c84",
+          "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/builder.rs",
+          "prior_sha256": "e7d82f63ebe57311f529a14e1e666b670c02639386e5bf9060bee53f67a59c84",
+          "reviewed_ranges": [],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d",
+          "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+          "prior_sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d",
+          "reviewed_ranges": [],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b",
+          "path": "vendor/datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+          "prior_sha256": "7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b",
+          "reviewed_ranges": [],
+          "status": "exact_bytes_reused"
+        },
+        {
+          "current_sha256": "7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985",
+          "path": "vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs",
+          "prior_sha256": "7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985",
+          "reviewed_ranges": [],
+          "status": "exact_bytes_reused"
+        }
+      ]
+    }
+  ],
+  "review_id": "telemetry-allocation-ownership-current-v6",
+  "review_type": "FINITE_READ_ONLY_SOURCE_OWNERSHIP_REVIEW",
+  "schema_version": 1,
+  "separate_pressure_outcome": "BACKPRESSURE_TIMEOUT is a pressure/protocol outcome, not evidence of allocator denial or heap exhaustion.",
+  "source_freeze_sha256": "1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f",
+  "status": "SOURCE_REVIEW_RECORDED_NOT_QUALIFICATION"
+}
