@@ -1,0 +1,47 @@
+{
+  "artifacts": [
+    {
+      "bytes": 29780107,
+      "path": "evidence/build/artifacts/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/worker.zip",
+      "sha256": "445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078"
+    },
+    {
+      "bytes": 5834980,
+      "path": "evidence/build/artifacts/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/telemetry-layer.zip",
+      "sha256": "b71dbcb06060c38aebee7e3bb1f4232dc2ff6333528c92e79100e3c5809750cb"
+    },
+    {
+      "bytes": 86281352,
+      "path": "evidence/build/artifacts/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/lambda/bootstrap/bootstrap",
+      "sha256": "5aae3502e9d252b423503dfda438e9fd2ad66649a680b8b96a3c0519c07fc8aa"
+    },
+    {
+      "bytes": 14477872,
+      "path": "evidence/build/artifacts/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/lambda/telemetry-extension/bootstrap",
+      "sha256": "22806e8768d63eedab3348a62d2d04c13bf516727b54019e5e820fcb524806fc"
+    },
+    {
+      "bytes": 23456,
+      "path": "evidence/build/artifacts/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    }
+  ],
+  "build_action": "3d466e8af8ea43dc938f4b8eb48ee246",
+  "build_terminal_sha256": "751fcf7e101508727a21607e32db0e2e39f658e118e6ef946b4017b6326f99bb",
+  "launch_authorized": false,
+  "limits": {
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "producer_wait_ms": 100,
+    "ring_record_bytes": 176,
+    "ring_slots": 4096,
+    "shared_ring_mapping_bytes": 1052672,
+    "trace_protocol_version": 1,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "manifest_sha256": "aa591fec9af9082f813bf0d35f499d15d5a060e872332d36c1ee28cc3fc8cdf3",
+  "runtime_qualification": "PENDING",
+  "source_freeze_sha256": "1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f",
+  "status": "ROOT_REVIEWED_PACKAGE_IDENTITIES_ONLY"
+}
