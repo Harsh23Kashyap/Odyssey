@@ -7,10 +7,10 @@
 | Area | Verified state | Next dependency |
 |---|---|---|
 | Source/build archive | Full GET verification and offline base+delta reconstruction passed. | Retain runtime evidence separately. |
-| Real SF1 Q9 local fixture | Correct answer; complete trace; 302,677 events/22 chunks independently replayed. | Archive runtime packet and audit supplement. |
+| Real SF1 Q9 local fixture | Correct answer; 302,677 events/22 chunks independently replayed; exact runtime packet full-GET verified on S3. | Preserve final supplementary review/audit closure. |
 | Real SF1 Q3 local fixture | Correct answer; complete trace; 200,341 events/18 chunks independently replayed. | Archive runtime packet and audit supplement. |
 | Cleanup timeline | Prefix snapshot remains false; later helper receipts prove completed cleanup for both runs. Reconciliation action `fa21f70aab944aab9f2a87b68204abbc`. | Preserve both boundaries. |
-| Protocol suite | Guest exit 0; all six cases report their expected outcomes. Independent raw audit underway. | Retain component-only scope; join exact identities. |
+| Protocol suite | All six expected outcomes independently audited; 465 raw members and 93 PUT bodies verified. | Archive exact packet; retain component-only scope. |
 | Pressure qualification | Independent paired audit passed narrow overlap/cap checks; first timeout retained, repeat captured all 50,000. | Assemble finite admission evidence after archive closure; no reliability claim. |
 | Ownership review | Current 26-file delta review plus 18-source scope clarification recorded; no concrete known in-scope escape found. | Bind finite review and runtime evidence; retain stated limits. |
 | Local disk | Rebuildable host libraries/executables reclaimed with manifests; free space remains below the 48 GiB dispatch guard. | Prune only remotely verified duplicate caches. |
@@ -20,6 +20,10 @@
 These local fixtures establish functional instrumentation behavior, not AWS performance or fresh model accuracy. Both are cold and benchmark-ineligible. Next: finish protocol/pressure runtime qualification, assemble current admission evidence, then continue the remaining plan. The previous Lambda v2 accuracy remains historical.
 
 ## Detailed checkpoint history (newest first)
+
+**Q9 runtime archive closed:** action `728feb37d0864265b0920b98d52a4a80` conditionally stored and full-GET verified the exact 131-file Q9v2b packet, 755,215,098 bytes, SHA `b4b63ba885103ff4f5870ac80a1da61691f4cbd27f217931d0e5a64b46cebf07`. Index SHA is `710e45f7bc17c398ef2345ebddab11e7710912dcb9ce1dcfba241e355ee3a53a`; receipt SHA is `97259377d3b60977f60d592ddf35c12ccfbb2cecfac6bb2434a95094f27cb88c`. The transfer was slow but stayed live and was not restarted. Q3 packet preparation proceeds independently from the other agent’s protocol/paired-pressure archive queue, with at most two network jobs.
+
+**Protocol independent replay:** `23264687efc04489aa3db95ae9a327d7` verified 465 raw archive members, exact frozen source/build/probe identities and 93 PUT bodies. The six cases have the expected outcomes; injected sink/cap failures remain incomplete with failed cleanup by design. This remains component integration, not a combined admission receipt.
 
 **Paired pressure and ownership evidence:** action `85b2073e385143958f9916bcdb8448c9` independently checked both pressure archives, matching candidate/binaries and 31 archived source snapshots each. The successful repeat has 50,000/50,000 events, no worker allocation denials, 14,681,552-byte live/14,812,792-byte peak worker charge, and a gated TLS PUT overlapping helper work for 539.904 ms. The helper’s 102 external samples and eight maps files were joined by namespace PID suffix, start ticks and exact executable identity; maximum sampled VmSize was 39,588 KiB under its 40 MiB address-space limit. The old verifier’s two PID/NSpid equality failures are preserved; they compared distinct namespace views rather than joining them. The first timeout remains a failure. These are narrow component/source facts, not universal capture reliability or standalone combined admission.
 
@@ -123696,7 +123700,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | b4c18a274aef4269818ddb686991dd78 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b4c18a274aef4269818ddb686991dd78/terminal.json) |
 | 4923bb54241e41a78658f0efa3577442 | archive-full-bootstrap-q9-v2b-local-runtime-packet | FAILED | [receipt](capture-v10/evidence/actions/4923bb54241e41a78658f0efa3577442/terminal.json) |
 | 8c2c2f59c98a44cd9a5cafa9ffb3320d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c2c2f59c98a44cd9a5cafa9ffb3320d/terminal.json) |
-| 728feb37d0864265b0920b98d52a4a80 | archive-full-bootstrap-q9-v2b-local-runtime-packet | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/728feb37d0864265b0920b98d52a4a80/started.json) |
+| 728feb37d0864265b0920b98d52a4a80 | archive-full-bootstrap-q9-v2b-local-runtime-packet | SUCCEEDED | [receipt](capture-v10/evidence/actions/728feb37d0864265b0920b98d52a4a80/terminal.json) |
 | 9b985e4ae3c34d75861229737023c61b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9b985e4ae3c34d75861229737023c61b/terminal.json) |
 | d43f3de85c754fc89179ba42539197e7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d43f3de85c754fc89179ba42539197e7/terminal.json) |
 | 4cbec457ec60444086d033798f64b662 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4cbec457ec60444086d033798f64b662/terminal.json) |
@@ -123728,6 +123732,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 20198eea42d94c9cb2585e7b4afa704b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/20198eea42d94c9cb2585e7b4afa704b/terminal.json) |
 | 4cd657df058d47b99d39909108d69703 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cd657df058d47b99d39909108d69703/terminal.json) |
 | 3a1d8324be9b4efabf96cf4f965e9e2e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3a1d8324be9b4efabf96cf4f965e9e2e/terminal.json) |
+| 28deeb13ae5946cdae09a0afff19ab6d | archive-full-bootstrap-q3-v8b-local-success | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/28deeb13ae5946cdae09a0afff19ab6d/started.json) |
+| 28fb61bb7a914c8bb0163a806be29f55 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/28fb61bb7a914c8bb0163a806be29f55/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -152419,7 +152425,7 @@ python3 evidence/qualification/memory-probe/full-bootstrap-q9-v2b-independent-au
 
 </details>
 
-<details><summary>archive-full-bootstrap-q9-v2b-local-runtime-packet · STARTED / NO TERMINAL RECEIPT · 728feb37d0864265b0920b98d52a4a80</summary>
+<details><summary>archive-full-bootstrap-q9-v2b-local-runtime-packet · SUCCEEDED · 728feb37d0864265b0920b98d52a4a80</summary>
 
 **Why:** Preserve the exact successful Q9 v2b no-NIC fixture output, fixture and bundle identities, consumed run-002 overlay, preparation/guard/root-preflight/action/argv evidence with immutable conditional S3 writes and full GET SHA verification. Do not upload duplicate dataset or Docker payloads; keep their identities. Local functional fixture only, no Lambda or benchmark qualification.
 
@@ -152431,18 +152437,30 @@ python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/re
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-21T00:30:09.062440+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-21T00:30:09.062440+00:00 · **UTC completion:** 2026-10-21T00:48:57.623671+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "archive_bytes": 755215098,
+  "archive_sha256": "b4b63ba885103ff4f5870ac80a1da61691f4cbd27f217931d0e5a64b46cebf07",
+  "index_sha256": "710e45f7bc17c398ef2345ebddab11e7710912dcb9ce1dcfba241e355ee3a53a",
+  "receipt_sha256": "97259377d3b60977f60d592ddf35c12ccfbb2cecfac6bb2434a95094f27cb88c",
+  "s3_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-bootstrap-sf1-q9-v2b/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/aa591fec9af9082f813bf0d35f499d15d5a060e872332d36c1ee28cc3fc8cdf3/b4b63ba885103ff4f5870ac80a1da61691f4cbd27f217931d0e5a64b46cebf07",
+  "s3_status": "ARCHIVE_INDEX_RECEIPT_FULL_GET_VERIFIED",
+  "selected_files": 131
+}
 ```
 
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-sf1-q9-v2b/archive-v1/q9-v2b-runtime-evidence.tar.gz](capture-v10/evidence/qualification/memory-probe/full-bootstrap-sf1-q9-v2b/archive-v1/q9-v2b-runtime-evidence.tar.gz) · SHA-256 `b4b63ba885103ff4f5870ac80a1da61691f4cbd27f217931d0e5a64b46cebf07`
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-sf1-q9-v2b/archive-v1/selection-index.json](capture-v10/evidence/qualification/memory-probe/full-bootstrap-sf1-q9-v2b/archive-v1/selection-index.json) · SHA-256 `710e45f7bc17c398ef2345ebddab11e7710912dcb9ce1dcfba241e355ee3a53a`
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-sf1-q9-v2b/archive-v1/archive-receipt.json](capture-v10/evidence/qualification/memory-probe/full-bootstrap-sf1-q9-v2b/archive-v1/archive-receipt.json) · SHA-256 `97259377d3b60977f60d592ddf35c12ccfbb2cecfac6bb2434a95094f27cb88c`
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-sf1-q9-v2b/archive-v1/archive-verification.json](capture-v10/evidence/qualification/memory-probe/full-bootstrap-sf1-q9-v2b/archive-v1/archive-verification.json) · SHA-256 `a5b7ccf97021bd4b72d0309aac2111510c94d4c530081bae66c23ea80eec4a42`
 
-[Machine receipt](capture-v10/evidence/actions/728feb37d0864265b0920b98d52a4a80/started.json)
+[Machine receipt](capture-v10/evidence/actions/728feb37d0864265b0920b98d52a4a80/terminal.json)
 
 </details>
 
@@ -153296,6 +153314,60 @@ python3 -c 'import hashlib,json,pathlib; r=json.load(open("evidence/design/telem
 
 
 [Machine receipt](capture-v10/evidence/actions/3a1d8324be9b4efabf96cf4f965e9e2e/terminal.json)
+
+</details>
+
+<details><summary>archive-full-bootstrap-q3-v8b-local-success · STARTED / NO TERMINAL RECEIPT · 28deeb13ae5946cdae09a0afff19ab6d</summary>
+
+**Why:** Preserve exact Q3 v8b mounted fixture, current 9-file bundle, raw successful results, consumed overlay and preparation/guard records. Hash all fixture payloads, omit duplicate large Parquet/Docker bytes while retaining SHA/size references, validate archive members, and conditionally upload with full GET SHA verification. Use low gzip level; no new VM, production or reserve action.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-sf1-q3-v8b/archive-q3-v8b-success.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:49:26.524506+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/28deeb13ae5946cdae09a0afff19ab6d/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 28fb61bb7a914c8bb0163a806be29f55</summary>
+
+**Why:** Persist and rerun the independent v6 paired audit from an immutable in-repository tool path for archive provenance.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/simultaneous-pressure-x86-v6/run-002-audit-v2/pressure_v6_pair_audit.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T00:49:27.831708+00:00 · **UTC completion:** 2026-10-21T00:49:27.934452+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/28fb61bb7a914c8bb0163a806be29f55/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
