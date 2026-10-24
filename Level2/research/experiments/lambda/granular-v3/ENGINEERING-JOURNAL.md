@@ -2,9 +2,9 @@
 
 ## Current status and next action
 
-**Latest status — deployed generation failed readiness; runtime repair is unqualified:** controller revision `ae20bd689` passed normal `verify-local` action `0bcb4fc55f074ff0a470d173bd111fb7` (486 Python tests plus Rust workspace, isolated foundations, recorder, schema and references). Freeze `67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed` and build manifest `90e743376365d3b616eafe15a1b1de9d6f0c43a26504c91d18737dc10a67f9` passed; the build explicitly reused byte-identical frozen worker binaries, and deployment action `fecdf86273654bbc85ce5394447af4c3` published the current generation. Readiness smoke action `15d6cd07e4b04ba8b045af2061d13927` dispatched `c2209c6f-0a47-4469-9598-ca8463414e0d` and failed before returning a worker observation: the telemetry extension logged three bounded file-buffer allocation failures followed by a 65,543-byte allocation abort. Lambda reported 235 MB maximum memory use, so this does not establish whole-function or query-level OOM; query execution and correctness remain unknown. The attempted readiness cell has 0 complete and 1 exhausted; its prior dispatch and this failed dispatch consume the cap of two and remain charged. No further invocation is planned. A source repair now reserves the exact buffer size and emits diagnostics only on failure, leaving memory, allocator, queue and producer-wait limits unchanged. Focused Rust tests (68; action `4a4c1cf707554d39aa444f96a951d9cd`) and the classifier Python suite (56; action `56c5423de8eb48ba84d478bc29921e8d`) passed. Full verification action `dec66818a006402e873767efd474639c` passed 488 Python tests and the listed Rust suites. A new source freeze is running in session 63791, with no terminal action receipt yet; the repair remains unbuilt, undeployed and runtime-unqualified. No readiness qualification or campaign admission is claimed.
+**Latest status — new buffer-repair source is built, not deployed or runtime-qualified:** freeze action `03e262ec3d6d4898b2c69f32d755b86b` passed for source freeze `4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0`; x86 build action `ad4680ad1d6d4178a51b59045710f3d0` succeeded as `BUILT_NOT_DEPLOYED`, with manifest `7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a`. A separate unexecuted Q3/Q9 offline fixture recipe is prepared in `evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/`, pinned to those exact identities and using new stage/output paths. Root package-identity review is still required before staging; root review is required again before any VM launch. No QEMU, deployment, or AWS invocation has occurred for this build. The earlier deployed generation remains `67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed` / manifest `90e743376365d3b616eafe15a1b1de9d6f0c43a26504c91d18737dc10a67f9`; its readiness invocation crashed in telemetry export after three bounded file-buffer allocation failures and a 65,543-byte allocation abort. Lambda max memory was 235 MB, so query execution and correctness remain unknown and this is not evidence of whole-function or query-level OOM. That Q3/SF2/10,240 MB/N1 cell remains 0 complete and exhausted at its two-dispatch cap; both attempts remain charged, and no further invocation is planned. The exact-size buffer repair has passed local full verification, but it remains unqualified at runtime. Memory, allocator, queue, producer-wait and other proof caps remain unchanged. Discovery, confirmation and reserve have not started; reserve remains unopened.
 
-**Current deployed candidate, not qualified or admitted:** source freeze `67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed` and build manifest `90e743376365d3b616eafe15a1b1de9d6f0c43a26504c91d18737dc10a67f9` passed local verification/build. The build used `REUSED_IDENTICAL_FROZEN_WORKER_BINARIES`, checked against prior manifest `b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da`; worker package SHA `360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687`, telemetry layer SHA `28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201`. Deployment action `fecdf86273654bbc85ce5394447af4c3` published the current generation. Readiness attempt `c2209c6f-0a47-4469-9598-ca8463414e0d` crashed in telemetry export before returning a worker observation, after three bounded file-buffer allocation failures and a 65,543-byte allocation abort; Lambda reported 235 MB maximum memory. This does not establish whole-function or query-level OOM; query execution and correctness are unknown. The current cell is 0 complete and 1 exhausted, with both attempts charged. A source repair reserves the exact buffer size and logs only failures while retaining all current memory, allocator, queue and producer-wait limits. Focused Rust/Python tests and full verification passed; the latter is action `dec66818a006402e873767efd474639c` (488 Python tests plus the listed Rust suites). A new source freeze is running in session 63791, without a terminal action receipt yet. The repair is unbuilt, undeployed and runtime-unqualified. No further invocation is planned.
+**Previously deployed candidate (historical; not qualified or admitted):** source freeze `67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed` and build manifest `90e743376365d3b616eafe15a1b1de9d6f0c43a26504c91d18737dc10a67f9` passed local verification/build. The build used `REUSED_IDENTICAL_FROZEN_WORKER_BINARIES`, checked against prior manifest `b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da`; worker package SHA `360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687`, telemetry layer SHA `28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201`. Deployment action `fecdf86273654bbc85ce5394447af4c3` published the current generation. Readiness attempt `c2209c6f-0a47-4469-9598-ca8463414e0d` crashed in telemetry export before returning a worker observation, after three bounded file-buffer allocation failures and a 65,543-byte allocation abort; Lambda reported 235 MB maximum memory. This does not establish whole-function or query-level OOM; query execution and correctness are unknown. The current cell is 0 complete and 1 exhausted, with both attempts charged. A source repair reserves the exact buffer size and logs only failures while retaining all current memory, allocator, queue and producer-wait limits. Focused Rust/Python tests and full verification passed; the latter is action `dec66818a006402e873767efd474639c` (488 Python tests plus the listed Rust suites). At that earlier checkpoint, source freeze session 63791 had not yet produced a terminal receipt; the current freeze/build result is recorded above. No further invocation is planned.
 | Area | Verified state | Next dependency |
 |---|---|---|
 | Source/build archive | Full GET verification and offline base+delta reconstruction passed. | Retain runtime evidence separately. |
@@ -21,6 +21,8 @@
 The local fixtures establish functional instrumentation behavior, not AWS performance or fresh model accuracy. The current deployed generation passed local verification and strict identical-worker reuse checks, but its only readiness invocation failed in telemetry export before a worker observation was returned. Query execution and correctness are unknown; controller `query_success=false` means there is no worker record, not that SQL failure was measured. CloudWatch shows `Extension.Crash`, 235 MB maximum function memory, three bounded file-buffer allocation errors and a final 65,543-byte allocation abort. This supports telemetry extension/helper allocation exhaustion under its configured limits, not whole-function Lambda OOM or query OOM. Prefix salvage found zero S3 objects; no worker trace or archive was recovered. Current readiness accounting is 0 complete / 1 exhausted; both attempts are charged. The source repair reserves the exact buffer size and emits failure-only diagnostics without changing memory, allocator, queue or producer-wait limits. Focused Rust (68 tests) and classifier Python (56 tests) passed, as did current full verification action `dec66818a006402e873767efd474639c` (488 Python tests plus the listed Rust suites). A new source freeze is running in session 63791, not yet represented by a terminal action receipt. The repair is not built, deployed or runtime-qualified, and no further invocation is planned. The previous Lambda v2 accuracy remains historical.
 
 ## Detailed checkpoint history (newest first)
+**25 October — buffer-repair source freeze and x86 build passed; offline fixture operations prepared:** freeze action `03e262ec3d6d4898b2c69f32d755b86b` produced freeze SHA `4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0`; build action `ad4680ad1d6d4178a51b59045710f3d0` succeeded as `BUILT_NOT_DEPLOYED` with manifest SHA `7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a`. New Q3/Q9 stage and prepare scripts are in `capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/`; they are pinned to the exact current build and use separate paths. They have not been executed. Package identity review is pending; no QEMU, deployment or AWS invocation has occurred for this build. Runtime qualification is not established, and the prior readiness cell remains exhausted with no further invocation planned.
+
 **25 October — exact-size exporter buffer repair, local verification passed; new freeze in progress:** the deployed attempt `c2209c6f-0a47-4469-9598-ca8463414e0d` failed in telemetry export with three bounded file-buffer allocation errors followed by a 65,543-byte allocation abort. Lambda max memory was 235 MB; worker observation, query execution and correctness remain unknown. The Q3/SF2 readiness cell is exhausted at 0 complete / 1 exhausted, with both attempts charged and no further invocation planned. The current source repair reserves the requested buffer size and emits diagnostics only on failure; memory, allocator, queue, and producer-wait limits are unchanged. Focused extension Rust tests passed 68/68 (`4a4c1cf707554d39aa444f96a951d9cd`); the classifier Python suite passed 56/56 (`56c5423de8eb48ba84d478bc29921e8d`). Full `verify-local` action `dec66818a006402e873767efd474639c` passed 488 Python tests and the declared Rust suites. The next source-freeze operation is in PTY session 63791; that session ID is not a terminal action receipt, and no freeze/build/deployment/runtime qualification is claimed yet.
 
 **25 October — current readiness smoke failed in telemetry extension; no more invocations planned:** local verification action `0bcb4fc55f074ff0a470d173bd111fb7` passed 486 Python tests and all listed Rust/workspace/foundation/recorder/schema/reference checks. Freeze `67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed`, build manifest `90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9`, and deployment action `fecdf86273654bbc85ce5394447af4c3` all succeeded. Strict reuse was explicit: `REUSED_IDENTICAL_FROZEN_WORKER_BINARIES`, with worker SHA `360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687` and telemetry layer SHA `28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201`. Smoke action `15d6cd07e4b04ba8b045af2061d13927` dispatched attempt `c2209c6f-0a47-4469-9598-ca8463414e0d` (request `28a04349-50da-4ee8-ba2c-b99f5d6767ab`) and returned `Extension.Crash`. CloudWatch GetLogEvents action `ddd8f3d723124142a69354e300d3a0d1` retrieved the 14 events for the exact log stream/window; they match the synchronous invoke tail. The 40 MiB external-exporter RLIMIT_AS was effective, the Rust global allocator cap was 31 MiB, and the exporter logged three `bounded file buffer allocation failed` errors before `memory allocation of 65543 bytes failed`. REPORT says 235 MB maximum Lambda memory used, which rules against whole-function Lambda memory exhaustion as the observed cause. The exact failing allocation cannot be attributed uniquely to the 31 MiB Rust cap versus OS failure under RLIMIT_AS: the terminal allocator high-water/denial counters were not emitted. The worker returned no observation, so query execution/correctness are unknown; `query_success=false` is controller missing-record status, not a measured SQL failure. S3 attempt-prefix salvage listing `48fefcca82ac485c9c9822959f415bf8` was complete with zero objects, so no worker archive/trace was recovered. Standard `campaign.py platform --block readiness` action `48ff8662ab7c41a2893e880642f274cd` stopped before the AWS API call because the host Python lacked `botocore[crt]`; the exact log was instead read by AWS CLI through actions `2d840759a3a64b3d8ea9e65e43f72663` and `ddd8f3d723124142a69354e300d3a0d1`. Current attempted readiness accounting is 0 complete and 1 exhausted: the prior dispatch and this failure consume the cell's cap of two. No further invocation is planned. This is not successful query evidence, an observed query OOM, runtime qualification, or campaign admission.
@@ -124092,12 +124094,22 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 6513191138a244ed9567a45082e1174c | references | SUCCEEDED | [receipt](capture-v10/evidence/actions/6513191138a244ed9567a45082e1174c/terminal.json) |
 | dec66818a006402e873767efd474639c | verify-local | SUCCEEDED | [receipt](capture-v10/evidence/actions/dec66818a006402e873767efd474639c/terminal.json) |
 | 03e262ec3d6d4898b2c69f32d755b86b | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/03e262ec3d6d4898b2c69f32d755b86b/terminal.json) |
-| ad4680ad1d6d4178a51b59045710f3d0 | build | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/started.json) |
+| ad4680ad1d6d4178a51b59045710f3d0 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json) |
 | 492376ec5500489a96bf4ed1dd565c01 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/492376ec5500489a96bf4ed1dd565c01/terminal.json) |
 | 569b6d5a74d64eaea25c4aacbdd5000d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/569b6d5a74d64eaea25c4aacbdd5000d/terminal.json) |
 | 551ee179f05549b8a3e54ff6616ff9bb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/551ee179f05549b8a3e54ff6616ff9bb/terminal.json) |
 | dea97ef8cd774f2a88d994291be9ad96 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dea97ef8cd774f2a88d994291be9ad96/terminal.json) |
 | 6c41f939a5e644b38ad5e4fbce3fe849 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6c41f939a5e644b38ad5e4fbce3fe849/terminal.json) |
+| 2eb14cd0cdaf46cc8101cbfc7a6ed98f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2eb14cd0cdaf46cc8101cbfc7a6ed98f/terminal.json) |
+| f348b3e6e7d84965baa38f257472b8db | qualification-package-identity-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/f348b3e6e7d84965baa38f257472b8db/terminal.json) |
+| 76b3c3559c074564b7005350836f0514 | preserve-readiness-failure-c2209-narrow-packet | SUCCEEDED | [receipt](capture-v10/evidence/actions/76b3c3559c074564b7005350836f0514/terminal.json) |
+| 0cd6a92003434e779e2be9f7146ea3c3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0cd6a92003434e779e2be9f7146ea3c3/terminal.json) |
+| 77b0768b13c149d1817b98dd70d7eeaf | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/77b0768b13c149d1817b98dd70d7eeaf/terminal.json) |
+| c3ce66bcbf174fe49c2764e55a20a013 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c3ce66bcbf174fe49c2764e55a20a013/terminal.json) |
+| ab1c3c1592804c83952df8654e7929a7 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/ab1c3c1592804c83952df8654e7929a7/started.json) |
+| a97340ccc72447269f30ddaa4af4b372 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a97340ccc72447269f30ddaa4af4b372/terminal.json) |
+| f1d20834228a409693f6a0cd592ac404 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f1d20834228a409693f6a0cd592ac404/terminal.json) |
+| 015f81cb954c468eb07f45cf84fd7e68 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/015f81cb954c468eb07f45cf84fd7e68/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -162442,7 +162454,7 @@ cargo test --offline --locked --features lambda --bin telemetry-extension
 
 </details>
 
-<details><summary>build · STARTED / NO TERMINAL RECEIPT · ad4680ad1d6d4178a51b59045710f3d0</summary>
+<details><summary>build · SUCCEEDED · ad4680ad1d6d4178a51b59045710f3d0</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -162454,18 +162466,24 @@ cargo test --offline --locked --features lambda --bin telemetry-extension
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-24T21:11:30.046170+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-24T21:11:30.046170+00:00 · **UTC completion:** 2026-10-24T21:17:47.319048+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "status": "BUILT_NOT_DEPLOYED"
+}
 ```
 
+- [Artifact: evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/worker.zip](capture-v10/evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/worker.zip) · SHA-256 `e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595`
+- [Artifact: evidence/build/manifest.json](capture-v10/evidence/build/manifest.json) · SHA-256 `7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a`
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0`
+- [Artifact: evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/telemetry-layer.zip](capture-v10/evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/telemetry-layer.zip) · SHA-256 `83d582df10af6a11f886e7428c2321e8bf3f1ef9ac18146877114d4a403e8898`
 
-[Machine receipt](capture-v10/evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/started.json)
+[Machine receipt](capture-v10/evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json)
 
 </details>
 
@@ -162601,6 +162619,296 @@ python3 -c 'import json; from pathlib import Path; cargo=Path("Cargo.toml").read
 
 
 [Machine receipt](capture-v10/evidence/actions/6c41f939a5e644b38ad5e4fbce3fe849/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2eb14cd0cdaf46cc8101cbfc7a6ed98f</summary>
+
+**Why:** Review exact current x86 packages for local buffer-repair qualification.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/review_build.py --build-action ad4680ad1d6d4178a51b59045710f3d0 --expected-manifest-sha256 7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:23:27.106661+00:00 · **UTC completion:** 2026-10-24T21:23:31.976279+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2eb14cd0cdaf46cc8101cbfc7a6ed98f/terminal.json)
+
+</details>
+
+<details><summary>qualification-package-identity-review · SUCCEEDED · f348b3e6e7d84965baa38f257472b8db</summary>
+
+**Why:** Independently compare the exact frozen package, ELF and ZIP identities before preparing a local runtime retest.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/review_build.py' --build-action ad4680ad1d6d4178a51b59045710f3d0 --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/package-review-v1.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:23:27.187895+00:00 · **UTC completion:** 2026-10-24T21:23:31.687844+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "ROOT_REVIEWED_PACKAGE_IDENTITIES_ONLY"
+}
+```
+
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/package-review-v1.json](capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/package-review-v1.json) · SHA-256 `3c9aa1571b8791e729b290002e5d9e7c0e8a8e0656074fc213dd08089bb7157e`
+
+[Machine receipt](capture-v10/evidence/actions/f348b3e6e7d84965baa38f257472b8db/terminal.json)
+
+</details>
+
+<details><summary>preserve-readiness-failure-c2209-narrow-packet · SUCCEEDED · 76b3c3559c074564b7005350836f0514</summary>
+
+**Why:** Preserve only the selected failed c2209 attempt, four-row readiness ledger, interpretation correction, CloudWatch read receipts and current-generation restart review evidence using the reviewed immutable conditional S3 PUT/full GET utility. No reserve, invocation, deployment, raw-trace closure or qualification upgrade.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/readiness-failure-c2209-v1/preserve_readiness_failure_c2209_v1.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:23:36.552911+00:00 · **UTC completion:** 2026-10-24T21:23:58.881964+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "archive_bytes": 1584327,
+  "archive_sha256": "621a3a525fd39084e4ba3dc8aa35719d56d0d8b257dcb93622ba422d3ad87e50",
+  "main_campaign_admitted": false,
+  "packet_members": 49,
+  "qualification_upgraded": false,
+  "raw_trace_objects_preserved": 0,
+  "s3_status": "NARROW_PACKET_INDEX_AND_INITIAL_RECEIPT_FULL_GET_VERIFIED",
+  "selected_source_files": 46,
+  "selection_index_sha256": "55d40223354c2599ea7720a23bb6a681f178ebb58dcf8a4f419657c4bb804aad",
+  "uploaded_receipt_sha256": "12c440530b606ed71218556766392a397b740677181e65b9130996061fe8916d"
+}
+```
+
+- [Artifact: evidence/qualification/readiness-failure-c2209-v1/archive-v1/c2209-failed-attempt-evidence.tar.gz](capture-v10/evidence/qualification/readiness-failure-c2209-v1/archive-v1/c2209-failed-attempt-evidence.tar.gz) · SHA-256 `621a3a525fd39084e4ba3dc8aa35719d56d0d8b257dcb93622ba422d3ad87e50`
+- [Artifact: evidence/qualification/readiness-failure-c2209-v1/archive-v1/selection-index.json](capture-v10/evidence/qualification/readiness-failure-c2209-v1/archive-v1/selection-index.json) · SHA-256 `55d40223354c2599ea7720a23bb6a681f178ebb58dcf8a4f419657c4bb804aad`
+- [Artifact: evidence/qualification/readiness-failure-c2209-v1/archive-v1/preservation-receipt.json](capture-v10/evidence/qualification/readiness-failure-c2209-v1/archive-v1/preservation-receipt.json) · SHA-256 `12c440530b606ed71218556766392a397b740677181e65b9130996061fe8916d`
+- [Artifact: evidence/qualification/readiness-failure-c2209-v1/archive-v1/preservation-verification.json](capture-v10/evidence/qualification/readiness-failure-c2209-v1/archive-v1/preservation-verification.json) · SHA-256 `d93006e2ed18a368a61f120eaac9fddbfea25aee530317b07cc1a8fe1325df5a`
+
+[Machine receipt](capture-v10/evidence/actions/76b3c3559c074564b7005350836f0514/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0cd6a92003434e779e2be9f7146ea3c3</summary>
+
+**Why:** Stage Q3 current-build local fixture after root package identity review; no VM launch.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/stage_q3.py --root-review-action 2eb14cd0cdaf46cc8101cbfc7a6ed98f --root-review-report evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/package-review-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:23:55.120315+00:00 · **UTC completion:** 2026-10-24T21:23:56.867592+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0cd6a92003434e779e2be9f7146ea3c3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 77b0768b13c149d1817b98dd70d7eeaf</summary>
+
+**Why:** Verify byte-identical supplemental pressure-probe inputs before current-build reuse; no compilation or execution.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/reuse_pressure_probe_if_identical.py --old-build-dir evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/pressure-current-v1/build-output-001 --expected-build-manifest-sha256 7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a --output evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:24:31.104762+00:00 · **UTC completion:** 2026-10-24T21:24:43.928537+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/reuse_pressure_probe_if_identical.py', '--old-build-dir', 'evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/pressure-current-v1/build-output-001', '--expected-build-manifest-sha256', '7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a', '--output', 'evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/77b0768b13c149d1817b98dd70d7eeaf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c3ce66bcbf174fe49c2764e55a20a013</summary>
+
+**Why:** Prepare current repaired Q3 offline qualification VM; no cloud dispatch.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/prepare_q3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:27:21.570056+00:00 · **UTC completion:** 2026-10-24T21:27:22.717154+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c3ce66bcbf174fe49c2764e55a20a013/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · ab1c3c1592804c83952df8654e7929a7</summary>
+
+**Why:** Run reviewed no-network x86 Q3 repaired-build qualification with unchanged telemetry caps and guarded 900-second limit.
+
+**Command:**
+
+~~~sh
+bash /tmp/edinburgh-qual/buffer-repair-v1/q3-001/vm/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:27:34.973342+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ab1c3c1592804c83952df8654e7929a7/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a97340ccc72447269f30ddaa4af4b372</summary>
+
+**Why:** Stage repaired-build Q9 fixture under exact reviewed build identities; no cloud or VM launch.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/stage_q9.py --root-review-action 2eb14cd0cdaf46cc8101cbfc7a6ed98f --root-review-report evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/package-review-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:28:20.738446+00:00 · **UTC completion:** 2026-10-24T21:28:22.772217+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a97340ccc72447269f30ddaa4af4b372/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f1d20834228a409693f6a0cd592ac404</summary>
+
+**Why:** Prepare repaired-build Q9 guarded offline overlay after fixture staging.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/prepare_q9.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:28:32.317723+00:00 · **UTC completion:** 2026-10-24T21:28:33.307010+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f1d20834228a409693f6a0cd592ac404/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 015f81cb954c468eb07f45cf84fd7e68</summary>
+
+**Why:** Recheck the existing pressure probe for exact current-source reuse, recovering the prior Cargo source configuration from its hash-bound historical source freeze; no compilation or execution.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/reuse_pressure_probe_if_identical.py --old-build-dir evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/pressure-current-v1/build-output-001 --expected-build-manifest-sha256 7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a --output evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:28:41.876114+00:00 · **UTC completion:** 2026-10-24T21:28:59.735615+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/015f81cb954c468eb07f45cf84fd7e68/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -164133,3 +164441,8 @@ After the full Rust/workspace verification rebuilt the selected caches, V4 recov
 ### Read-only helper ELF address-space footprint
 
 The pinned prior helper ELF (`420612739ee0c0aa3234d5c0128a84f4ed59dee15ae0b42db2af6609849bf263`) was inspected without building or changing its profile. Its four 4 KiB-aligned `PT_LOAD` mappings have a summed page-rounded span of 14,508,032 bytes (13.84 MiB), which is mapped into the helper's virtual address space and counts inside the unchanged 40 MiB whole-process ceiling. This includes 9,625,670 bytes of executable `.text`, read-only code/data such as `.rodata`, unwind tables and writable segments; the 31 MiB Rust requested-byte cap is nested within the process limit, not another budget. Section headers contain 874,160 bytes of `.eh_frame`, 153,804 bytes of `.eh_frame_hdr`, and 6,828 bytes of `.gcc_except_table`, all loadable, and no `.debug_*` sections. The existing release profile already uses `strip=debuginfo`, thin LTO and one codegen unit; debug stripping therefore has no observed debug sections left to reclaim from this binary. The pinned build applies `opt-level=z` to the application package only while dependencies retain the normal release optimization level. A dependency-wide size-optimization profile is only an unimplemented fallback hypothesis if the bounded-read fix still fails with the full CA fixture; its size, performance and behavior effects are unmeasured and would require a distinct build and full requalification. This footprint review does not establish the cause of the earlier allocation failure or validate the full-CA runtime path. Exact measurements are in [the helper ELF footprint report](capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/helper-elf-footprint-v1/analysis.json), with [recorded program headers](capture-v10/evidence/actions/492376ec5500489a96bf4ed1dd565c01/command.stdout.log), [section headers](capture-v10/evidence/actions/569b6d5a74d64eaea25c4aacbdd5000d/command.stdout.log), [dependency graph](capture-v10/evidence/actions/551ee179f05549b8a3e54ff6616ff9bb/command.stdout.log), and [pinned profile output](capture-v10/evidence/actions/6c41f939a5e644b38ad5e4fbce3fe849/command.stdout.log).
+
+
+### Resumed after renewed AWS authorization
+
+A fresh `aws sts get-caller-identity --profile edinburgh-shyam` succeeded and returned the approved account `356764711652` and user `harsh`. This verifies authentication only. The repaired build remains subject to runtime qualification before deployment. Q3 preparation action `c3ce66bcbf174fe49c2764e55a20a013` succeeded for build manifest `7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a`. The root reviewed the generated no-NIC launcher (two virtual CPUs, 2 GiB VM, fresh overlay, read-only fixture mounts, 900-second guard) and started the current-build Q3 qualification through the recorded-command wrapper. Runtime outcome is pending; a launch is not a passing result. Full-truststore fixture preparation continues independently. No reserve was opened and no new Lambda query was dispatched during this resumption.
