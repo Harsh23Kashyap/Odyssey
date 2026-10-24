@@ -23,6 +23,8 @@ These local fixtures establish functional instrumentation behavior, not AWS perf
 
 ## Detailed checkpoint history (newest first)
 
+**25 October — Q9 qualification failed and preserved:** host action `5342648070a440538a962f49c3bd7b19` exited and reaped its VM; guest exit is 1. Its archive SHA is `98771b051d680b58a6305f91df9d35b0e8062e6a2c3f9e468de5b477f0b4e32d`, 1,758,184 bytes. The fixture rejected the helper receipt as incomplete. The preserved helper receipt has archive_complete=true, retained_chunks_complete=true and 17 chunks, but trace_complete=false with PRODUCER_BACKPRESSURE_TIMEOUT and EVENT_COUNT_MISMATCH. The trace index records 89,951 attempted, 77,768 written and 12,183 rejected events. Maximum producer wait is 100,775,000 ns against the unchanged 100 ms budget. Chunk 15 sealed 7,317,384 bytes over 341,678,000 ns including write/sync/hash; that is a concrete potential drain-stall mechanism, pending independent review. No successful qualification, complete trace or model row is claimed. The fixture stops before exporting observation.json; the runtime response, correlation records and raw mock-S3 objects remain in the archive. The initial diagnostic reader encountered this missing member, then located the helper receipt at its preserved correlation path. No rerun or threshold relaxation has been made.
+
 **25 October — current Q3 guest completed:** host action `9c0e0e2ac8cd4e6bb48c67dbddbe01fb` ended and reaped QEMU. The guest receipt reports exit 0; fixture status is SUCCEEDED, observation query/correctness/trace/archive flags are true, and the helper receipt reports COMPLETE with 19 retained chunks and no errors. Archive is 3,808,013 bytes, SHA-256 `5949e7c20a737bda614eb5243382169798113f420d3f9b0971e9246205c4f5a5`. These are initial direct reads pending independent raw-byte and sequence audit. Q9 is now running in its own fresh no-NIC overlay with the same current artifacts. Neither local fixture is Lambda performance evidence or benchmark-eligible.
 
 **25 October — resumed current-runtime qualification:** fresh Q3 and Q9 fixtures are staged from the current frozen artifacts. Q9 overlay preparation `bcb119d2861a4cc493413d2d158686b2` succeeded. The Q3 no-NIC x86 VM is now running under the existing 900-second guard with the unchanged 16 MiB worker heap and 40 MiB helper address-space limit. Host launch is not a passing guest result. No new Lambda deployment or invocation has occurred, and the reserve remains unopened.
@@ -123967,6 +123969,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | b98cca0af44644ed81dc69c8a2221bff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b98cca0af44644ed81dc69c8a2221bff/terminal.json) |
 | bcb119d2861a4cc493413d2d158686b2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bcb119d2861a4cc493413d2d158686b2/terminal.json) |
 | 9c0e0e2ac8cd4e6bb48c67dbddbe01fb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c0e0e2ac8cd4e6bb48c67dbddbe01fb/terminal.json) |
+| 5342648070a440538a962f49c3bd7b19 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5342648070a440538a962f49c3bd7b19/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -159089,6 +159092,33 @@ bash /tmp/edinburgh-qual/finalization-actor-v1/q3-001/vm/launch-through-guard.sh
 
 
 [Machine receipt](capture-v10/evidence/actions/9c0e0e2ac8cd4e6bb48c67dbddbe01fb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5342648070a440538a962f49c3bd7b19</summary>
+
+**Why:** Execute guarded offline Q9 qualification of the same frozen runtime after Q3 VM has exited
+
+**Command:**
+
+~~~sh
+bash /tmp/edinburgh-qual/finalization-actor-v1/q9-001/vm/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:01:16.409536+00:00 · **UTC completion:** 2026-10-24T19:03:04.165103+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5342648070a440538a962f49c3bd7b19/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
