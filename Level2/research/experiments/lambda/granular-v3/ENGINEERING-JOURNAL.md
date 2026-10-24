@@ -14,12 +14,16 @@
 | Pressure qualification | All 23 paired audit checks passed; both the first timeout and the complete repeat are archived and full-GET verified. | Reviewed finite accounting decision; no universal reliability claim. |
 | Local memory qualification | Current 16 MiB worker + 40 MiB helper enforcement-envelope receipt passed after root and independent review; prior receipt preserved. | Final proof and independent review archived; deployed overhead/platform gates remain separate. |
 | Local disk | All 11 selected old overlay leaves were backed up, full-GET/reconstruction verified, then pruned; post-check `2ee238bcfaef438d8fcff402d9c7a72b` confirms the unchanged 48 GiB guard passes. | Controller rechecks free space before every dispatch; backing ancestors remain retained. |
-| AWS campaign | Fresh gated deployment `a8dec6114494447a984b68f3e643573d` denied `lambda:PublishLayerVersion`; no new R10 query dispatch. Historical total remains 718/15,584. | Account permission remains external; disk recovery and the independent offline audit are complete. |
+| AWS campaign | Access restored on 24 October. All four R10 workers and telemetry layer deployed; S3 package delivery action `51499ffd9127417db14ab5391bc5bf24` succeeded. One bounded readiness attempt is running. | Validate deployed readiness, stress and overhead before main-campaign admission. |
 | New model/confirmation/reserve | Not collected or fitted. Reserve remains unopened. | Complete admitted cloud capture and frozen analysis protocol. |
 
-These local fixtures establish functional instrumentation behavior, not AWS performance or fresh model accuracy. Both are cold and benchmark-ineligible. Next: resume the normal gated deployment path when the AWS layer-publishing permission changes. All selected old-image cleanup is complete, and existing retained local fixture evidence already covers the required decoder cases; no additional VM campaign is needed to establish those local facts. The applied qualification proof and independent review are already archived. Full local launch preconditions passed separately (`ffb8a595ba544b80b38fd8df56d0185d`). Runtime packets and the final audit supplement are now archived. The previous Lambda v2 accuracy remains historical.
+These local fixtures establish functional instrumentation behavior, not AWS performance or fresh model accuracy. Both are cold and benchmark-ineligible. Next: complete the deployed readiness and qualification sequence. All selected old-image cleanup is complete, and existing retained local fixture evidence already covers the required decoder cases; no additional VM campaign is needed to establish those local facts. The applied qualification proof and independent review are already archived. Full local launch preconditions passed separately (`ffb8a595ba544b80b38fd8df56d0185d`). Runtime packets and the final audit supplement are now archived. The previous Lambda v2 accuracy remains historical.
 
 ## Detailed checkpoint history (newest first)
+
+**24 October — R10 cache routing repaired and verified:** readiness action `2c413321ba25486f8bb1084ca8bc8b59` returned `PAUSED_LOCAL_ARCHIVE_CACHE` with zero new attempts. Direct inspection identified `CACHE_OWNER_APPROVAL_MISMATCH`: the cache validator handled R9 continuation but omitted R10. The minimal R10 branch delegates to the existing strict continuation proof, retaining the original consent bytes, 16 GiB local-cache cap, 48 GiB disk guard, 181 shared-readiness ceiling and 15,584 global ceiling. Focused regression action `383c589d20f34a4b89e8ae285974b280` passed. Full local verification `243f9b371fe34086a1cc2d077fd3fbb8` passed 462 Python tests and its declared Rust suites. Earlier isolated-Python failure lacked NumPy and is preserved. Refreeze `154508b027dd44fa931acae5928d004c` succeeded with no pending approvals; x86 build `d6ea8a9f1c2641c1b119a5c6fbeea60e` is running. Existing deployment receipts remain attributed to the original freeze. A controller-only reuse comparison is being prepared; no rebind or new runtime-qualification result is claimed yet.
+
+**24 October — deployment succeeded; readiness started:** all 1,769/3,072/6,144/10,240 MB functions have versioned deployment receipts and exact package/configuration checks. Delivery action `51499ffd9127417db14ab5391bc5bf24` succeeded using the 29,780,107-byte ZIP, full-GET SHA `445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078`. The normal `campaign.py readiness --limit 1` command is now running. This is deployed qualification, not discovery, model confirmation or a completed measurement. The earlier IAM denial is historical and superseded by actual publication.
 
 **24 October — access restored; deployment transport recovery:** STS verified the approved account and user. The exact R10 telemetry layer version 1 was published and its package identity recorded in `capture-v10/evidence/deployment/telemetry-layer.json`. Two inline worker uploads ended with connection/write timeouts during CreateFunction; a subsequent AWS list returned no matching R10 functions. The S3 delivery wrapper preserves the normal gated controller and exact frozen ZIP, uploads conditionally, verifies a complete GET SHA/length, then substitutes the S3 object in CreateFunction. Its run is still pending. No readiness or benchmark result is claimed. Authentication and layer-publish permission are no longer the current observed blocker.
 
@@ -123847,6 +123851,15 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 6dd8c09867b948268f1a8c917f072ba9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6dd8c09867b948268f1a8c917f072ba9/terminal.json) |
 | 25d66fa50d124b6399f38a28a795c0ce | archive-local-boundary-teaching-provenance-v1 | SUCCEEDED | [receipt](capture-v10/evidence/actions/25d66fa50d124b6399f38a28a795c0ce/terminal.json) |
 | 317d80243ccd4ab5b693d79e35d5c8e5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/317d80243ccd4ab5b693d79e35d5c8e5/terminal.json) |
+| ad847bfea9d04f66ad6b43f1975a4bdf | deploy | FAILED | [receipt](capture-v10/evidence/actions/ad847bfea9d04f66ad6b43f1975a4bdf/terminal.json) |
+| c4408d0b5b1c473ea7ea74980b34cd25 | deploy | FAILED | [receipt](capture-v10/evidence/actions/c4408d0b5b1c473ea7ea74980b34cd25/terminal.json) |
+| 04aa46e0f664407f97888e2fa0173d87 | deploy | FAILED | [receipt](capture-v10/evidence/actions/04aa46e0f664407f97888e2fa0173d87/terminal.json) |
+| e4346745c4094ca98718a056833bce17 | deploy | FAILED | [receipt](capture-v10/evidence/actions/e4346745c4094ca98718a056833bce17/terminal.json) |
+| 51499ffd9127417db14ab5391bc5bf24 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/51499ffd9127417db14ab5391bc5bf24/terminal.json) |
+| bd298c8cf25d48289c16a17b3cc4cb4d | deploy | SUCCEEDED | [receipt](capture-v10/evidence/actions/bd298c8cf25d48289c16a17b3cc4cb4d/terminal.json) |
+| 2c413321ba25486f8bb1084ca8bc8b59 | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/2c413321ba25486f8bb1084ca8bc8b59/terminal.json) |
+| 3b04a9ed37824c2682b63c29aa35d04e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/3b04a9ed37824c2682b63c29aa35d04e/terminal.json) |
+| 383c589d20f34a4b89e8ae285974b280 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/383c589d20f34a4b89e8ae285974b280/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -156089,6 +156102,270 @@ aws iam simulate-principal-policy --profile edinburgh-shyam --policy-source-arn 
 
 
 [Machine receipt](capture-v10/evidence/actions/317d80243ccd4ab5b693d79e35d5c8e5/terminal.json)
+
+</details>
+
+<details><summary>deploy · FAILED · ad847bfea9d04f66ad6b43f1975a4bdf</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpivaOwW/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' deploy
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-21T03:46:56.719838+00:00 · **UTC completion:** 2026-10-21T03:47:39.305727+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "An error occurred (AccessDeniedException) when calling the PublishLayerVersion operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:PublishLayerVersion on resource: arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-telemetry because no identity-based policy allows the lambda:PublishLayerVersion action", "type": "ClientError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/ad847bfea9d04f66ad6b43f1975a4bdf/terminal.json)
+
+</details>
+
+<details><summary>deploy · FAILED · c4408d0b5b1c473ea7ea74980b34cd25</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpLfrgIv/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' deploy
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T17:30:19.705959+00:00 · **UTC completion:** 2026-10-24T17:30:57.946248+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Your session has expired or credentials have changed. Please reauthenticate using 'aws login'.", "type": "LoginRefreshRequired"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c4408d0b5b1c473ea7ea74980b34cd25/terminal.json)
+
+</details>
+
+<details><summary>deploy · FAILED · 04aa46e0f664407f97888e2fa0173d87</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp5DEnXy/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' deploy
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T17:37:05.248456+00:00 · **UTC completion:** 2026-10-24T17:38:03.328551+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Connection was closed before we received a valid response from endpoint URL: \"https://lambda.us-west-1.amazonaws.com/2015-03-31/functions\".", "type": "ConnectionClosedError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/04aa46e0f664407f97888e2fa0173d87/terminal.json)
+
+</details>
+
+<details><summary>deploy · FAILED · e4346745c4094ca98718a056833bce17</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpN7xn8g/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' deploy
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T17:38:24.381706+00:00 · **UTC completion:** 2026-10-24T17:39:12.587450+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Connection was closed before we received a valid response from endpoint URL: \"https://lambda.us-west-1.amazonaws.com/2015-03-31/functions\".", "type": "ConnectionClosedError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e4346745c4094ca98718a056833bce17/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 51499ffd9127417db14ab5391bc5bf24</summary>
+
+**Why:** Use full-GET hash-verified S3 delivery of the exact frozen worker ZIP after two inline upload timeouts; preserve all normal deploy gates and configuration
+
+**Command:**
+
+~~~sh
+uv run --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python evidence/deployment/s3-package-delivery-v1/deploy_via_s3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T17:39:33.007542+00:00 · **UTC completion:** 2026-10-24T17:43:46.227461+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/51499ffd9127417db14ab5391bc5bf24/terminal.json)
+
+</details>
+
+<details><summary>deploy · SUCCEEDED · bd298c8cf25d48289c16a17b3cc4cb4d</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpiIdcmT/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' deploy
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T17:39:33.222589+00:00 · **UTC completion:** 2026-10-24T17:43:46.154552+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "functions": 4,
+  "telemetry_extension_status": "DEPLOYED"
+}
+```
+
+- [Artifact: evidence/deployment/index.json](capture-v10/evidence/deployment/index.json) · SHA-256 `6d31961fae525ddb94e020dd89d95deca5580c031849d5f2410107a14593f175`
+- [Artifact: evidence/deployment/telemetry-layer.json](capture-v10/evidence/deployment/telemetry-layer.json) · SHA-256 `fa4ecbc9d4c4c494439f9704865711c9491fdfb17830c13f00a79ed101ad1ea9`
+
+[Machine receipt](capture-v10/evidence/actions/bd298c8cf25d48289c16a17b3cc4cb4d/terminal.json)
+
+</details>
+
+<details><summary>readiness · SUCCEEDED · 2c413321ba25486f8bb1084ca8bc8b59</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp1bLKIV/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' readiness --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T17:43:52.436155+00:00 · **UTC completion:** 2026-10-24T17:44:30.824202+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "readiness",
+  "new_attempts": 0,
+  "reason": "VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY",
+  "retry_allowed": false,
+  "state": "PAUSED_LOCAL_ARCHIVE_CACHE"
+}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2c413321ba25486f8bb1084ca8bc8b59/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 3b04a9ed37824c2682b63c29aa35d04e</summary>
+
+**Why:** Expose exact pre-dispatch cache approval failure without query dispatch or policy changes
+
+**Command:**
+
+~~~sh
+python3 -c 'import json; from pathlib import Path; import sys; sys.path.insert(0,"python"); from remote_archive import enforce_cache; print(enforce_cache(Path.cwd(),json.loads(Path("config/campaign.json").read_text())))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T17:45:16.467327+00:00 · **UTC completion:** 2026-10-24T17:45:16.518985+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'import json; from pathlib import Path; import sys; sys.path.insert(0,\"python\"); from remote_archive import enforce_cache; print(enforce_cache(Path.cwd(),json.loads(Path(\"config/campaign.json\").read_text())))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3b04a9ed37824c2682b63c29aa35d04e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 383c589d20f34a4b89e8ae285974b280</summary>
+
+**Why:** Regression for R10 phase-bound cache approval; validate inherited consent without weakening storage policy
+
+**Command:**
+
+~~~sh
+python3 -m unittest discover -s tests -p test_remote_archive.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T17:46:55.543690+00:00 · **UTC completion:** 2026-10-24T17:46:55.944754+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/383c589d20f34a4b89e8ae285974b280/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
