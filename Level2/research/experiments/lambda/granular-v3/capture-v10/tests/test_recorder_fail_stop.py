@@ -65,8 +65,14 @@ class RecorderFailStopTests(unittest.TestCase):
         return config, cell, guards
 
     def append_settled(self, root, block, outcome, state=None):
+        config = json.loads((Path(root) / 'config/campaign.json').read_text())
+        package = Path(root) / 'evidence/build/worker.zip'
+        generation = resolve_generation(root, config, package)
+        index = json.loads((generation.directory / 'index.json').read_text())
+        row = index['functions'][0]
         dispatch = {'record_type': 'DISPATCH', 'block': block, 'cell_id': outcome['cell_id'],
-                    'attempt_id': outcome['attempt_id']}
+                    'attempt_id': outcome['attempt_id'], 'deployment_identity': {
+                        key: row[key] for key in ('function_name', 'version', 'package_sha256')}}
         for row in (dispatch, outcome):
             append_jsonl(ledger_path(root, block), row)
             if state is not None:
