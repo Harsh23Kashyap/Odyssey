@@ -1,0 +1,5 @@
+#cloud-config
+runcmd:
+  - [ bash, -ec, "systemctl disable --now edinburgh-x86-qualification.service || true" ]
+  - [ bash, -ec, "test -e /var/lib/edinburgh-x86-qualification/test-done" ]
+  - [ bash, -ec, "mkdir -p /mnt/qual-tools && mount -t 9p -o trans=virtio,version=9p2000.L,ro qual-tools /mnt/qual-tools && exec bash /mnt/qual-tools/guest_remote_protocol_suite.sh" ]
