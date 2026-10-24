@@ -23,6 +23,12 @@ These local fixtures establish functional instrumentation behavior, not AWS perf
 
 ## Detailed checkpoint history (newest first)
 
+**25 October — independent archive audit and S3 preservation:** corrected audit action `a8f5605486df436ba38b165d350bbe13` succeeded. It streamed and hashed every mock-S3 PUT, decoded the wire records and compared the current references. Q3 has 200,747 unique sequence IDs covering 0–200,746 with no duplicate IDs or decoded unfinished spans; all result rows match. Q9 has 77,768 unique accepted IDs and 12,183 unrecorded attempted events; 53 spans remain unfinished in the saved records even though the producer live-span counter is zero. Producer live state and durable-record completeness are different facts. Q9 reference rows match, but trace qualification remains failed. The earlier strict-order audit action `c6029a5b73204665a60bb5ed1ba4ecf8` failed because it assumed wire order equals sequence order. Source assigns sequence before concurrent publication; the corrected audit reports permutations separately from missing IDs. It does not infer when rejected events occurred. Q9 observation was recovered from verified mock-S3 `object-0028.bin`, not a nonexistent top-level observation.json.
+
+Preservation action `f18fc24c19644f65b5ea612cac574780` uploaded the paired raw evidence, index and receipt using conditional writes and verified full GET hashes. Packet SHA `bf308211dff2385bd9ac4d0b9cecf5af06dae1c46c80192663cfa4d9e7ccec9f`, 8,713,251 bytes; 182 selected files contain 23,226,940 original bytes. Consumed overlays, seed files, Parquet/image payloads and the complete source bundle remain explicitly pending full closure. No complete campaign-archive or runtime-admission claim follows from this preservation subset.
+
+**25 October — bounded drain correction selected for implementation:** two independent reviews identify synchronous file write/sync/hash in the sole shared-ring consumer as the Q9 bottleneck. Shrinking chunks alone would reduce the reachable archive size under the fixed 2,048-entry index, and the observed sync interval alone exceeded 100 ms. The selected repair separates ring draining from file persistence using a fixed FIFO of wire records allocated from the same 12 MiB helper arena. The proposed 16,384 × 176-byte payload reservation is 2,883,584 bytes, not another 8 MiB chunk buffer. Its thread stack remains inside the helper whole-process address-space ceiling. Queue exhaustion must propagate normal backpressure and an explicit incomplete capture; no event dropping, deadline increase, ring expansion or memory-cap increase is allowed. Startup allocation/spawn failure remains a failure. Implementation must preserve FIFO sequence, terminal states, bounded shutdown, hashes, durability, all hooks and 16 GiB archive capacity, and record the additional recorder costs. This is a design decision, not an implemented or validated claim.
+
 **25 October — Q9 qualification failed and preserved:** host action `5342648070a440538a962f49c3bd7b19` exited and reaped its VM; guest exit is 1. Its archive SHA is `98771b051d680b58a6305f91df9d35b0e8062e6a2c3f9e468de5b477f0b4e32d`, 1,758,184 bytes. The fixture rejected the helper receipt as incomplete. The preserved helper receipt has archive_complete=true, retained_chunks_complete=true and 17 chunks, but trace_complete=false with PRODUCER_BACKPRESSURE_TIMEOUT and EVENT_COUNT_MISMATCH. The trace index records 89,951 attempted, 77,768 written and 12,183 rejected events. Maximum producer wait is 100,775,000 ns against the unchanged 100 ms budget. Chunk 15 sealed 7,317,384 bytes over 341,678,000 ns including write/sync/hash; that is a concrete potential drain-stall mechanism, pending independent review. No successful qualification, complete trace or model row is claimed. The fixture stops before exporting observation.json; the runtime response, correlation records and raw mock-S3 objects remain in the archive. The initial diagnostic reader encountered this missing member, then located the helper receipt at its preserved correlation path. No rerun or threshold relaxation has been made.
 
 **25 October — current Q3 guest completed:** host action `9c0e0e2ac8cd4e6bb48c67dbddbe01fb` ended and reaped QEMU. The guest receipt reports exit 0; fixture status is SUCCEEDED, observation query/correctness/trace/archive flags are true, and the helper receipt reports COMPLETE with 19 retained chunks and no errors. Archive is 3,808,013 bytes, SHA-256 `5949e7c20a737bda614eb5243382169798113f420d3f9b0971e9246205c4f5a5`. These are initial direct reads pending independent raw-byte and sequence audit. Q9 is now running in its own fresh no-NIC overlay with the same current artifacts. Neither local fixture is Lambda performance evidence or benchmark-eligible.
@@ -123970,6 +123976,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | bcb119d2861a4cc493413d2d158686b2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bcb119d2861a4cc493413d2d158686b2/terminal.json) |
 | 9c0e0e2ac8cd4e6bb48c67dbddbe01fb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c0e0e2ac8cd4e6bb48c67dbddbe01fb/terminal.json) |
 | 5342648070a440538a962f49c3bd7b19 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5342648070a440538a962f49c3bd7b19/terminal.json) |
+| c6029a5b73204665a60bb5ed1ba4ecf8 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c6029a5b73204665a60bb5ed1ba4ecf8/terminal.json) |
+| a8f5605486df436ba38b165d350bbe13 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a8f5605486df436ba38b165d350bbe13/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -159119,6 +159127,62 @@ bash /tmp/edinburgh-qual/finalization-actor-v1/q9-001/vm/launch-through-guard.sh
 
 
 [Machine receipt](capture-v10/evidence/actions/5342648070a440538a962f49c3bd7b19/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c6029a5b73204665a60bb5ed1ba4ecf8</summary>
+
+**Why:** Independently stream-audit both current-runtime archives, including retained Q9 failure; never infer completeness from guest exit or index alone
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/audit_run_archives.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:10:13.578013+00:00 · **UTC completion:** 2026-10-24T19:10:13.879457+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/audit_run_archives.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c6029a5b73204665a60bb5ed1ba4ecf8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a8f5605486df436ba38b165d350bbe13</summary>
+
+**Why:** Audit actual concurrent sequence-ID coverage separately from wire publication order; retain failed strict-order audit as historical evidence
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/audit_run_archives.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:12:29.414621+00:00 · **UTC completion:** 2026-10-24T19:12:29.936168+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a8f5605486df436ba38b165d350bbe13/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
