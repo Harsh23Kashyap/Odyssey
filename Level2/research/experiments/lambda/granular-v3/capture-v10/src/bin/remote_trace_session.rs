@@ -1,8 +1,8 @@
 //! Helper-owned remote trace sessions. This prototype shares the existing
 //! extension upload channel and SDK runtime; it does not establish a whole
 //! helper-process memory bound.
-use super::{Shared, collector_s3, worker_chunk_ipc};
-use anyhow::{Context, Result, anyhow, bail};
+use super::{collector_s3, worker_chunk_ipc, Shared};
+use anyhow::{anyhow, bail, Context, Result};
 use edinburgh_granular_v3::resources;
 use granular_trace::{
     ChunkRecord, ChunkSink, RemoteProducerFinalization, RemoteWriter, RemoteWriterConfig,
@@ -18,9 +18,8 @@ use std::{
     os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
     sync::{
-        Arc,
         atomic::{AtomicBool, Ordering},
-        mpsc,
+        mpsc, Arc,
     },
     thread,
     time::Duration,
@@ -323,8 +322,9 @@ pub fn run(
                             session.trace_artifacts = Some(artifacts);
                         }
                         Err(error) => {
+                            let message = error.to_string();
                             session.complete = false;
-                            session.error = Some(error.to_string());
+                            session.error = Some(message.clone());
                             session.state = "incomplete".into();
                             session.trace_artifacts = Some(TraceArtifacts {
                                 complete: false,
@@ -338,7 +338,7 @@ pub fn run(
                                     "complete":false
                                 }),
                                 artifacts: session.finalization_ref.iter().cloned().collect(),
-                                errors: vec!["TRACE_ARTIFACT_ARCHIVE_FAILED".into()],
+                                errors: vec!["TRACE_ARTIFACT_ARCHIVE_FAILED".into(), message],
                             });
                         }
                     }
@@ -658,7 +658,8 @@ fn start_trace_artifacts(
     let prefix = session.identity.prefix.clone();
     let fault_case = session.identity.fault_case;
     let tx = session.terminal_tx.clone();
-    let _ = thread::Builder::new()
+    let spawn_failure_tx = tx.clone();
+    let spawn_result = thread::Builder::new()
         .name("remote-trace-artifact-archive".into())
         .stack_size(512 * 1024)
         .spawn(move || {
@@ -815,6 +816,11 @@ fn start_trace_artifacts(
             })();
             let _ = tx.send(result);
         });
+    if let Err(error) = spawn_result {
+        let _ = spawn_failure_tx.send(Err(anyhow!(
+            "TRACE_ARTIFACT_ARCHIVE_THREAD_SPAWN_FAILED: {error}"
+        )));
+    }
 }
 
 fn start_sampler_upload(
@@ -827,7 +833,8 @@ fn start_sampler_upload(
     let attempt = session.identity.attempt.clone();
     let prefix = session.identity.prefix.clone();
     let tx = session.sampler_tx.clone();
-    let _ = thread::Builder::new()
+    let spawn_failure_tx = tx.clone();
+    let spawn_result = thread::Builder::new()
         .name("remote-trace-sampler-upload".into())
         .stack_size(512 * 1024)
         .spawn(move || {
@@ -855,6 +862,11 @@ fn start_sampler_upload(
             })();
             let _ = tx.send(result);
         });
+    if let Err(error) = spawn_result {
+        let _ = spawn_failure_tx.send(Err(anyhow!(
+            "TRACE_SAMPLER_UPLOAD_THREAD_SPAWN_FAILED: {error}"
+        )));
+    }
 }
 
 fn start_receipt(
@@ -867,7 +879,8 @@ fn start_receipt(
     let identity = session.identity.clone();
     let trace_dir = session.trace_dir.clone();
     let tx = session.receipt_tx.clone();
-    let _ = thread::Builder::new()
+    let spawn_failure_tx = tx.clone();
+    let spawn_result = thread::Builder::new()
         .name("remote-trace-receipt".into())
         .stack_size(512 * 1024)
         .spawn(move || {
@@ -933,6 +946,9 @@ fn start_receipt(
             })();
             let _ = tx.send(result);
         });
+    if let Err(error) = spawn_result {
+        let _ = spawn_failure_tx.send(Err(anyhow!("TRACE_RECEIPT_THREAD_SPAWN_FAILED: {error}")));
+    }
 }
 
 fn upload_artifact(
@@ -1162,7 +1178,8 @@ fn start_upload_artifact(
     sha256: String,
 ) -> mpsc::Receiver<Result<ArtifactRef>> {
     let (tx, rx) = mpsc::channel();
-    let _ = thread::Builder::new()
+    let spawn_failure_tx = tx.clone();
+    let spawn_result = thread::Builder::new()
         .name("remote-trace-sidecar-upload".into())
         .stack_size(512 * 1024)
         .spawn(move || {
@@ -1177,6 +1194,11 @@ fn start_upload_artifact(
                 );
             let _ = tx.send(result);
         });
+    if let Err(error) = spawn_result {
+        let _ = spawn_failure_tx.send(Err(anyhow!(
+            "TRACE_ARTIFACT_UPLOAD_THREAD_SPAWN_FAILED: {error}"
+        )));
+    }
     rx
 }
 
