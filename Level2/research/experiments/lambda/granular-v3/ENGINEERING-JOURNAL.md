@@ -4,7 +4,7 @@
 
 **Unqualified candidate in progress:** the current branch now includes incomplete-evidence recovery, explicit helper spawn errors, and bounded upload enqueue waiting. Existing deployed workers remain unchanged. New freeze/build/runtime qualification is required before another deployment or readiness dispatch.
 
-**Current controller/source context:** freeze `7598c39b…`, build manifest `3bffbe55…`. Full local verification passed. Worker/helper ZIPs and ELFs are byte-identical to the original qualified runtime (`1f9c308d…` / `aa591fec…`); explicit controller-context reuse receipts preserve that original provenance.
+**Current candidate:** freeze `8221c659…`, successful build `d2390ad946a440ceb9812583a66c8ce2`, manifest `d71d4571…`. Serial local verification `ea3555f7472e4a69ab4b264461e698e1` passed; earlier timing failures remain preserved. The rebuilt worker/helper require fresh runtime qualification. The deployed AWS baseline remains the original `1f9c308d…` runtime; the intermediate `7598c39b…` controller-only rebind does not qualify the new binaries.
 
 | Area | Verified state | Next dependency |
 |---|---|---|
@@ -22,6 +22,10 @@
 These local fixtures establish functional instrumentation behavior, not AWS performance or fresh model accuracy. Both are cold and benchmark-ineligible. Next: complete the deployed readiness and qualification sequence. All selected old-image cleanup is complete, and existing retained local fixture evidence already covers the required decoder cases; no additional VM campaign is needed to establish those local facts. The applied qualification proof and independent review are already archived. Full local launch preconditions passed separately (`ffb8a595ba544b80b38fd8df56d0185d`). Runtime packets and the final audit supplement are now archived. The previous Lambda v2 accuracy remains historical.
 
 ## Detailed checkpoint history (newest first)
+
+**25 October — current Q3 guest completed:** host action `9c0e0e2ac8cd4e6bb48c67dbddbe01fb` ended and reaped QEMU. The guest receipt reports exit 0; fixture status is SUCCEEDED, observation query/correctness/trace/archive flags are true, and the helper receipt reports COMPLETE with 19 retained chunks and no errors. Archive is 3,808,013 bytes, SHA-256 `5949e7c20a737bda614eb5243382169798113f420d3f9b0971e9246205c4f5a5`. These are initial direct reads pending independent raw-byte and sequence audit. Q9 is now running in its own fresh no-NIC overlay with the same current artifacts. Neither local fixture is Lambda performance evidence or benchmark-eligible.
+
+**25 October — resumed current-runtime qualification:** fresh Q3 and Q9 fixtures are staged from the current frozen artifacts. Q9 overlay preparation `bcb119d2861a4cc493413d2d158686b2` succeeded. The Q3 no-NIC x86 VM is now running under the existing 900-second guard with the unchanged 16 MiB worker heap and 40 MiB helper address-space limit. Host launch is not a passing guest result. No new Lambda deployment or invocation has occurred, and the reserve remains unopened.
 
 **25 October — helper upload lifecycle and evidence preservation:** the first repaired candidate built successfully in action `946994fdcf404ae0becb76d4c2313c9d` and was not deployed. Further finite review found that internal queue sends could block before their ACK timer began. The current candidate gives internal enqueue and ACK one shared 120-second deadline, then removes the temporary 512 KiB finalization-upload thread in favor of owner-loop polling. The actor retains one command while the queue is full and never retries after acceptance; queue and ACK failures stay distinct. Review also required rejecting ACKs observed after the deadline and keeping completion false after an earlier finalization failure. Focused actor tests passed before the final consistency change; current complete-suite verification is running. No helper limit, ring capacity, trace coverage or 100 ms producer budget was raised. Removing a thread is intended to reduce transient stack mappings; it does not prove that the separate real-AWS exporter allocation problem is resolved.
 
@@ -123952,6 +123956,17 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | fafde4f594154095a33cf9d5f4e24021 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fafde4f594154095a33cf9d5f4e24021/terminal.json) |
 | a23b5b6849884f6c82e1e88609b3fb92 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a23b5b6849884f6c82e1e88609b3fb92/terminal.json) |
 | ea3555f7472e4a69ab4b264461e698e1 | verify-local | SUCCEEDED | [receipt](capture-v10/evidence/actions/ea3555f7472e4a69ab4b264461e698e1/terminal.json) |
+| 179fd8e22fe1446b8e1368b3f27ad6e3 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/179fd8e22fe1446b8e1368b3f27ad6e3/terminal.json) |
+| d2390ad946a440ceb9812583a66c8ce2 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/d2390ad946a440ceb9812583a66c8ce2/terminal.json) |
+| 2011ce8a83e24d93b9e9df82c0c62da8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2011ce8a83e24d93b9e9df82c0c62da8/terminal.json) |
+| fed871634bb34ca1a44efb126c48995c | qualification-package-identity-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/fed871634bb34ca1a44efb126c48995c/terminal.json) |
+| 9b241d6812424a2abbfdcd373be9a9b6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9b241d6812424a2abbfdcd373be9a9b6/terminal.json) |
+| e86bf19cbf8b4711ab9bde350df85056 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e86bf19cbf8b4711ab9bde350df85056/terminal.json) |
+| f0cf058a014c45ffbc1a7170d4b283f0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f0cf058a014c45ffbc1a7170d4b283f0/terminal.json) |
+| 9dd3eb2d3d85448b94cfd42d53e0af09 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9dd3eb2d3d85448b94cfd42d53e0af09/terminal.json) |
+| b98cca0af44644ed81dc69c8a2221bff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b98cca0af44644ed81dc69c8a2221bff/terminal.json) |
+| bcb119d2861a4cc493413d2d158686b2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bcb119d2861a4cc493413d2d158686b2/terminal.json) |
+| 9c0e0e2ac8cd4e6bb48c67dbddbe01fb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c0e0e2ac8cd4e6bb48c67dbddbe01fb/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -158765,6 +158780,315 @@ env RUST_TEST_THREADS=1 /opt/homebrew/opt/python@3.14/bin/python3.14 python/camp
 - [Artifact: evidence/actions/ea3555f7472e4a69ab4b264461e698e1/fixtures/granular-source-qualification-94815-f961f1d8-30a9-4aa8-b15e-06b29829733b/persist-failure/trace/trace-index.json](capture-v10/evidence/actions/ea3555f7472e4a69ab4b264461e698e1/fixtures/granular-source-qualification-94815-f961f1d8-30a9-4aa8-b15e-06b29829733b/persist-failure/trace/trace-index.json) · SHA-256 `c52dfb9dd74c85ec52e7a6ee76ca4556b3667e69a9a0b919075426d04e1c5b80`
 
 [Machine receipt](capture-v10/evidence/actions/ea3555f7472e4a69ab4b264461e698e1/terminal.json)
+
+</details>
+
+<details><summary>freeze-source · SUCCEEDED · 179fd8e22fe1446b8e1368b3f27ad6e3</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' freeze-source
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:46:00.278646+00:00 · **UTC completion:** 2026-10-24T18:46:21.580384+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "ACTUAL_SOURCE_BYTES_FROZEN"
+}
+```
+
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `8221c6598ee0d0780fba7f21be557ce32300d5e3f35468c9f28cc2db2d337c79`
+
+[Machine receipt](capture-v10/evidence/actions/179fd8e22fe1446b8e1368b3f27ad6e3/terminal.json)
+
+</details>
+
+<details><summary>build · SUCCEEDED · d2390ad946a440ceb9812583a66c8ce2</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' build
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:46:46.522362+00:00 · **UTC completion:** 2026-10-24T18:51:20.538261+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "BUILT_NOT_DEPLOYED"
+}
+```
+
+- [Artifact: evidence/build/artifacts/8221c6598ee0d0780fba7f21be557ce32300d5e3f35468c9f28cc2db2d337c79/worker.zip](capture-v10/evidence/build/artifacts/8221c6598ee0d0780fba7f21be557ce32300d5e3f35468c9f28cc2db2d337c79/worker.zip) · SHA-256 `3ec6765863cf4736f4ac05b35d313251c1f018dc5a5af23b6d7a9dd94c2a1b2a`
+- [Artifact: evidence/build/manifest.json](capture-v10/evidence/build/manifest.json) · SHA-256 `d71d45716a81170a759c8b4c68784f2ff52fe62bae3117b3ab1d1131a374040d`
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `8221c6598ee0d0780fba7f21be557ce32300d5e3f35468c9f28cc2db2d337c79`
+- [Artifact: evidence/build/artifacts/8221c6598ee0d0780fba7f21be557ce32300d5e3f35468c9f28cc2db2d337c79/telemetry-layer.zip](capture-v10/evidence/build/artifacts/8221c6598ee0d0780fba7f21be557ce32300d5e3f35468c9f28cc2db2d337c79/telemetry-layer.zip) · SHA-256 `2eb781748c1031acb6b98d4917a66510c4e719df5b00c08d0336194a2cc193b5`
+
+[Machine receipt](capture-v10/evidence/actions/d2390ad946a440ceb9812583a66c8ce2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2011ce8a83e24d93b9e9df82c0c62da8</summary>
+
+**Why:** Restore all 160 original pre-invocation plan snapshots from verified retained R9 bytes without changing the frozen catalog or worker predictions.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/readiness-failure-9f80/restore_catalog_snapshots.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:50:57.504536+00:00 · **UTC completion:** 2026-10-24T18:50:57.863624+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2011ce8a83e24d93b9e9df82c0c62da8/terminal.json)
+
+</details>
+
+<details><summary>qualification-package-identity-review · SUCCEEDED · fed871634bb34ca1a44efb126c48995c</summary>
+
+**Why:** Independently compare the exact frozen package, ELF and ZIP identities before preparing a local runtime retest.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/review_build.py' --build-action d2390ad946a440ceb9812583a66c8ce2 --output evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/package-review-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:52:05.620096+00:00 · **UTC completion:** 2026-10-24T18:52:08.420273+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "ROOT_REVIEWED_PACKAGE_IDENTITIES_ONLY"
+}
+```
+
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/package-review-v1.json](capture-v10/evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/package-review-v1.json) · SHA-256 `50eb1abeca6fb0aa5b4269493ec36f628e8c7beba79e7512d796a392231d4c35`
+
+[Machine receipt](capture-v10/evidence/actions/fed871634bb34ca1a44efb126c48995c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9b241d6812424a2abbfdcd373be9a9b6</summary>
+
+**Why:** Bind the fresh Q3 retest to the reviewed current x86 packages, source freeze, SF1 inputs, and independent reference.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/create_identity_lock.py --query Q3 --attempt-id fixture-full-bootstrap-sf1-q3-finalization-actor-v1-001 --source-root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --dataset-root /Users/harshkashyap/data/tpch-sf1 --build-action d2390ad946a440ceb9812583a66c8ce2 --root-review-action fed871634bb34ca1a44efb126c48995c --root-review-report evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/package-review-v1.json --output evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/q3-identity-lock-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:53:01.982574+00:00 · **UTC completion:** 2026-10-24T18:53:02.216970+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9b241d6812424a2abbfdcd373be9a9b6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e86bf19cbf8b4711ab9bde350df85056</summary>
+
+**Why:** Stage a fresh exact-package Q3 offline runtime fixture with verified Parquet and pinned image bytes; do not start the guest yet.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/stage_q3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:53:30.561983+00:00 · **UTC completion:** 2026-10-24T18:53:32.087091+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e86bf19cbf8b4711ab9bde350df85056/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f0cf058a014c45ffbc1a7170d4b283f0</summary>
+
+**Why:** Prepare a new no-NIC x86 overlay from the sealed parent and verified fixture/bundle manifests; preserve prior consumed runs.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/prepare_q3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:55:03.253780+00:00 · **UTC completion:** 2026-10-24T18:55:04.129679+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f0cf058a014c45ffbc1a7170d4b283f0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9dd3eb2d3d85448b94cfd42d53e0af09</summary>
+
+**Why:** Bind the fresh Q9 retest to the same reviewed x86 packages and its six verified SF1 inputs and independent reference.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/create_identity_lock.py --query Q9 --attempt-id fixture-full-bootstrap-sf1-q9-finalization-actor-v1-001 --source-root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --dataset-root /Users/harshkashyap/data/tpch-sf1 --build-action d2390ad946a440ceb9812583a66c8ce2 --root-review-action fed871634bb34ca1a44efb126c48995c --root-review-report evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/package-review-v1.json --output evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/q9-identity-lock-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:56:26.780289+00:00 · **UTC completion:** 2026-10-24T18:56:27.035882+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9dd3eb2d3d85448b94cfd42d53e0af09/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b98cca0af44644ed81dc69c8a2221bff</summary>
+
+**Why:** Stage the same exact-package local Q9 fixture with verified inputs, reference and pinned image; no guest launch.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/stage_q9.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:56:34.008830+00:00 · **UTC completion:** 2026-10-24T18:56:35.484387+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b98cca0af44644ed81dc69c8a2221bff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bcb119d2861a4cc493413d2d158686b2</summary>
+
+**Why:** Prepare fresh Q9 offline overlay for current frozen runtime qualification
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/prepare_q9.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:59:20.559288+00:00 · **UTC completion:** 2026-10-24T18:59:21.251768+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bcb119d2861a4cc493413d2d158686b2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9c0e0e2ac8cd4e6bb48c67dbddbe01fb</summary>
+
+**Why:** Execute guarded offline Q3 qualification of frozen 8221 runtime with unchanged telemetry limits
+
+**Command:**
+
+~~~sh
+bash /tmp/edinburgh-qual/finalization-actor-v1/q3-001/vm/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T18:59:25.707277+00:00 · **UTC completion:** 2026-10-24T19:01:09.529654+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9c0e0e2ac8cd4e6bb48c67dbddbe01fb/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
