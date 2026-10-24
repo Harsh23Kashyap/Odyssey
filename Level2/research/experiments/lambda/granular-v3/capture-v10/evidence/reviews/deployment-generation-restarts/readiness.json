@@ -1,0 +1,81 @@
+{
+  "baseline_index_sha256": "18f25fb7b4a00c64272831886414611fd65e47ba9094b952685166c7a53663cb",
+  "baseline_index_status": "IMMUTABLE_PRE_RESTART_BASELINE",
+  "baseline_ledger_prefix_bytes": 67839,
+  "baseline_ledger_prefix_sha256": "2ff02b8c5e2085e2284dae111f99c9e521cb33aa943e81817d9d32aef20f4f66",
+  "block": "readiness",
+  "candidate_created_utc": "2026-10-24T20:55:57Z",
+  "candidate_sha256": "de766d8e47a544fcccfe4318eb130f1314984aeaee4b264f599721590dce694b",
+  "canonical_destination": "evidence/reviews/deployment-generation-restarts/readiness.json",
+  "canonical_receipt_written": true,
+  "current_generation": {
+    "build_manifest_sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337",
+    "source_freeze_sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed",
+    "telemetry_layer_sha256": "28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201",
+    "worker_package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687"
+  },
+  "current_identity_evidence": {
+    "build_manifest_sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
+    "function_names": [
+      "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m1769",
+      "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m3072",
+      "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m6144",
+      "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m10240"
+    ],
+    "function_prefix": "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337",
+    "generation_index_path": "evidence/deployment/generations/67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed/90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9/index.json",
+    "generation_index_sha256": "62e58b55c606799547dc5e3289ea6582968a2db7e80e787e0a02f0b81cfb6552",
+    "qualification_sha256": "3115657412fb07abcbce52e2c4b50ee3bdd4fefef2101bcbda57f964b9d15def",
+    "source_freeze_sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed",
+    "telemetry_layer_sha256": "28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201",
+    "worker_package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687"
+  },
+  "decision": "CONTINUE_WITH_CURRENT_DEPLOYMENT_GENERATION",
+  "fresh_runtime_qualification_claimed": false,
+  "historical_failure_evidence": {
+    "attempt_id": "9f80c58e-9b83-4dd6-8a16-6368ea23e671",
+    "baseline_build_manifest_sha256": "b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da",
+    "baseline_qualification_sha256": "628c3f7e0021bb21c8a3c4ffc7c25d491a0ba74296194ac2e1cfa66be43e3482",
+    "baseline_source_freeze_sha256": "a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1",
+    "failure": {
+      "category": "PLANNING_ERROR",
+      "message": "IPC_UPLOAD_QUEUE_FULL: IPC_UPLOAD_QUEUE_FULL",
+      "stage": "query_prepare"
+    },
+    "helper_capture_diagnostic": {
+      "archive_complete": false,
+      "bytes": 2510,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/9f80c58e-9b83-4dd6-8a16-6368ea23e671/helper-capture-receipt.diagnostic.json",
+      "retained_chunks_complete": false,
+      "sha256": "55209620aadb94663b6d996ef1f663b1cec48db877994fa92b3049b0bc7d5e96",
+      "status": "INCOMPLETE",
+      "trace_complete": false
+    },
+    "request": {
+      "bytes": 55427,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/9f80c58e-9b83-4dd6-8a16-6368ea23e671/request.json",
+      "sha256": "92d7af3412d30d00de12beebf366b6b22108506a2d546d8c6b72b7a7caf24b12"
+    }
+  },
+  "main_campaign_admitted": false,
+  "rationale": "The only settled readiness attempt is retained as a failed, incomplete historical outcome. Its query preparation failed with IPC_UPLOAD_QUEUE_FULL, correctness was false, and its trace/archive/cleanup were incomplete. Its deployed worker package 445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078 differs from the exact worker package 360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687 bound to the passing finite telemetry allocation qualification and the current deployed generation. Keep the old dispatch charged and preserve its outcome; review whether to continue only with the current generation. This review does not turn the failed attempt into a success, does not admit the main campaign, and does not claim fresh runtime qualification.",
+  "reviewed_by": "root-engineering-review",
+  "reviewed_historical_attempts": [
+    {
+      "attempt_id": "9f80c58e-9b83-4dd6-8a16-6368ea23e671",
+      "dispatch_line_sha256": "9ea350ee690a00f9a170e59c816cdde88d0298a1fc3155748935d07c85404cb0",
+      "outcome_line_sha256": "3b5ef4199f0f26d52f1b9072a63e9258b9e26f828cc7d700fedcecb7dfc2df92",
+      "prior_deployment_identity": {
+        "function_name": "harsh-lambda-granular-v3-r10-m10240",
+        "package_sha256": "445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
+    }
+  ],
+  "reviewed_utc": "2026-10-24T20:56:26.014690+00:00",
+  "root_approval_candidate_file_sha256": "28f882e70b831ed40b0f4695ef8f5163ebc3d93c3518554a68326969774a6249",
+  "schema_version": 1,
+  "status": "ENGINEERING_REVIEWED_RESTART_APPROVED"
+}

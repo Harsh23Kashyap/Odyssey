@@ -1,0 +1,15 @@
+{
+  "actual_free_guard_pass": true,
+  "compiler_process_check": "none before/after; rechecked before each unlink",
+  "free_bytes_after": 52779732992,
+  "free_bytes_before": 49726971904,
+  "gate_output_references_checked": 100,
+  "inventory_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-reclaim-20261025/capture-v10-scoped-v4/run-003-output/inventory.json",
+  "minimum_actual_free_guard_bytes": 51539607552,
+  "removed_files": 408,
+  "removed_logical_bytes": 3222165456,
+  "scope": "four explicit capture-v10 Cargo target trees; regular .o/.rlib only",
+  "status": "RECLAIM_COMPLETED",
+  "stop_free_bytes": 53687091200,
+  "unlink_receipts_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-reclaim-20261025/capture-v10-scoped-v4/run-003-output/unlink-receipts.jsonl"
+}

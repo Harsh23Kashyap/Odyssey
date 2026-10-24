@@ -1,0 +1,10 @@
+{
+  "candidate_sha256": "48ed85b0a71f72bd0e701c5a8c454e041e7656d2348f5a00543da67a15f70121",
+  "deployment_changed": false,
+  "engineering_review_sha256": "42f78292c36019c8804f3390af946e74dc6e4bdc2ddf1ec1a0e7f0c77bbcc9c2",
+  "fresh_runtime_qualification": false,
+  "new_generation_deployed": false,
+  "post_deployment_review_required": true,
+  "qualification_sha256": "3115657412fb07abcbce52e2c4b50ee3bdd4fefef2101bcbda57f964b9d15def",
+  "status": "CONTROLLER_CONTEXT_REBOUND_IDENTICAL_RUNTIME_BYTES"
+}

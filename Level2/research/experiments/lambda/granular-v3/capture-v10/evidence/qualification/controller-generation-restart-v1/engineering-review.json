@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "review_type": "ENGINEERING_REVIEW",
+  "decision": "APPROVED_FOR_QUALIFICATION_CONTEXT_REBIND",
+  "candidate_sha256": "48ed85b0a71f72bd0e701c5a8c454e041e7656d2348f5a00543da67a15f70121",
+  "candidate_file_sha256": "be57e8880295e7afe4606e108500203c1813bcd05622e0437f8e12e9ae78ebb3",
+  "reviewer": "root-engineering-review",
+  "reviewed_utc": "2026-10-24T20:50:48Z",
+  "review_basis": [
+    "Full current local verification passed in action 0bcb4fc55f074ff0a470d173bd111fb7.",
+    "Source changes are confined to two controller Python files and three test files; all 24413 worker-input paths and bytes are unchanged.",
+    "Both ZIP packages and all three runtime executables have identical hashes and byte lengths to the original qualified artifacts.",
+    "All 26 original qualification evidence references remain hash-verifiable.",
+    "Independent controller review found no remaining blocker; the new generation identity is locally resolved and not yet deployed."
+  ],
+  "fresh_runtime_qualification_claimed": false,
+  "main_campaign_admitted": false,
+  "scope": "Qualification source/build context only; retain original runtime evidence, preserve old receipt, deploy and validate new generation before reviewed readiness continuation."
+}

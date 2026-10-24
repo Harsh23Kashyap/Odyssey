@@ -1,7 +1,7 @@
 {
   "accounting_envelope_bytes": 58720256,
   "architecture": "x86_64",
-  "build_manifest_sha256": "b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da",
+  "build_manifest_sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
   "build_profiles": {
     "bootstrap_build_profile": {
       "codegen_units": 1,
@@ -21,6 +21,44 @@
   },
   "combined_allocation_cap_bytes": 67108864,
   "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
+  "controller_context_rebind": {
+    "binary_bytes_identical": true,
+    "candidate_path": "evidence/qualification/controller-generation-restart-v1/candidate-rebind.json",
+    "candidate_sha256": "48ed85b0a71f72bd0e701c5a8c454e041e7656d2348f5a00543da67a15f70121",
+    "current_build_manifest_sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
+    "current_source_freeze_sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed",
+    "engineering_review_path": "evidence/qualification/controller-generation-restart-v1/engineering-review.json",
+    "engineering_review_required_and_recorded": true,
+    "engineering_review_sha256": "42f78292c36019c8804f3390af946e74dc6e4bdc2ddf1ec1a0e7f0c77bbcc9c2",
+    "expected_new_generation": {
+      "build_manifest_sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
+      "deployment_after_rebind_required": true,
+      "deployment_index_required_before_rebind": false,
+      "directory": "evidence/deployment/generations/67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed/90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
+      "function_names": [
+        "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m1769",
+        "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m3072",
+        "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m6144",
+        "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m10240"
+      ],
+      "function_prefix": "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337",
+      "source_freeze_sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed",
+      "telemetry_layer_name": "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-telemetry",
+      "telemetry_layer_sha256": "28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201",
+      "worker_package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687"
+    },
+    "fresh_runtime_qualification_claimed": false,
+    "full_original_reference_hashes_verified": true,
+    "meaning": "Controller-only source context rebound after exact runtime-byte identity proof, current source-bound gates, local next-generation identity resolution, and immutable original-deployment-index validation. The new generation is not deployed by this step. Original runtime evidence remains unchanged; no fresh runtime qualification is claimed.",
+    "new_generation_index_pending_deployment": true,
+    "original_deployment_index_path": "evidence/deployment/generations/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da/index.json",
+    "original_deployment_index_sha256": "ecf26bb0242ceece15c5e46783aec369abbb67bbecf3fc9fca18c2c20a2cd906",
+    "original_qualification_sha256": "628c3f7e0021bb21c8a3c4ffc7c25d491a0ba74296194ac2e1cfa66be43e3482",
+    "original_runtime_build_manifest_sha256": "b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da",
+    "original_runtime_source_freeze_sha256": "a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1",
+    "runtime_evidence_unchanged": true,
+    "worker_build_inputs_unchanged": true
+  },
   "covered_scope": [
     "worker telemetry allocations",
     "AWS SDK allocations used by telemetry export",
@@ -33,14 +71,14 @@
   "decision": "Root accepts the exact current build for LOCAL_PINNED_X86_READINESS under the approved additive 16 MiB scoped worker telemetry heap plus 40 MiB helper address-space envelope. Current source ownership, real worker Q3/Q9 traces, protocol/fault cases and simultaneous pressure evidence jointly support this finite decision. This does not establish a physical RSS cap, full-cap saturation, AWS behavior, or main-campaign admission.",
   "evidence": [
     {
-      "bytes": 7875345,
+      "bytes": 7875639,
       "path": "evidence/source/freeze.json",
-      "sha256": "a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1"
+      "sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed"
     },
     {
-      "bytes": 7149,
+      "bytes": 7610,
       "path": "evidence/build/manifest.json",
-      "sha256": "b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da"
+      "sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9"
     },
     {
       "bytes": 13336,
@@ -191,7 +229,7 @@
     "8 MiB remains unassigned within the 64 MiB total; this is not a physical RSS cap.",
     "Pressure and protocol receipts are finite component evidence; they do not qualify AWS behavior, full worker query runtime allocations, physical RSS, or main campaign readiness/stress/overhead/fault gates."
   ],
-  "source_freeze_sha256": "a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1",
+  "source_freeze_sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed",
   "telemetry_layer_sha256": "28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201",
   "unassigned_headroom_bytes": 8388608,
   "worker_package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687"

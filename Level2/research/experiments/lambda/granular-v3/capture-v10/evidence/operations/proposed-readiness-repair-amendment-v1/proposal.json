@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "record_type": "PROPOSED_READINESS_CELL_REPAIR_ALLOWANCE",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "target_cell": "Q3-sf2-m10240-n1",
+  "preserved_failed_dispatches": [
+    {
+      "attempt_id": "9f80c58e-9b83-4dd6-8a16-6368ea23e671",
+      "treatment": "PRESERVE_AS_CHARGED_FAILED_HISTORY"
+    },
+    {
+      "attempt_id": "c2209c6f-0a47-4469-9598-ca8463414e0d",
+      "treatment": "PRESERVE_AS_CHARGED_FAILED_HISTORY"
+    }
+  ],
+  "proposed_additional_dispatches": {
+    "maximum": 2,
+    "scope": "EXACT_TARGET_CELL_ONLY",
+    "prerequisite": "FRESH_RUNTIME_SOURCE_BUILD_AND_LOCAL_QUALIFICATION_COMPLETE",
+    "dispatch_authorized": false
+  },
+  "existing_other_readiness_cells": {
+    "count": 39,
+    "maximum_attempts_per_cell": 2,
+    "change": "NONE"
+  },
+  "ceilings": {
+    "shared_readiness": 181,
+    "global_attempts": 15584,
+    "reset": false,
+    "refunds": false,
+    "bypass": false,
+    "remaining_shared_readiness_dispatches": null,
+    "remaining_global_attempts": null,
+    "remaining_balance_note": "Must be recomputed by the normal live count-only budget check before any proposed dispatch; this proposal assumes no remaining balance."
+  },
+  "runtime_identity": {
+    "source_freeze_sha256": null,
+    "build_manifest_sha256": null,
+    "worker_package_sha256": null,
+    "telemetry_layer_sha256": null,
+    "status": "PENDING_ACTUAL_BUILD_AND_QUALIFICATION",
+    "identity_must_be_populated_from_actual_receipts": true
+  },
+  "required_gates": [
+    "focused Rust tests pass",
+    "Linux full-trust-bundle fixture passes",
+    "current full local verification and qualification pass",
+    "deployed generation matches the exact qualified source/build identity",
+    "fresh live count-only budget check confirms both unchanged ceilings have room",
+    "separate explicit owner authorization and engineering review are recorded"
+  ],
+  "dispatch_semantics": {
+    "failed_rejected_incomplete_or_pending_attempts_remain_charged": true,
+    "automatic_third_attempt": false,
+    "unused_allowance_transferable": false,
+    "new_campaign_or_root": false
+  },
+  "policy_references": [
+    {
+      "path": "evidence/budget/attempt-plan.json",
+      "relevance": "fixed global attempt ceiling"
+    },
+    {
+      "path": "evidence/budget/r10-readiness-allocation-amendment.json",
+      "relevance": "fixed shared readiness ceiling and no-refund accounting"
+    }
+  ],
+  "approval": {
+    "owner_authorized": false,
+    "approval_receipt": null,
+    "dispatch_permitted": false
+  }
+}

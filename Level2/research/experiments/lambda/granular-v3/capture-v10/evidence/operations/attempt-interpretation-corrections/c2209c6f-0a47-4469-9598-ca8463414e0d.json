@@ -1,0 +1,50 @@
+{
+  "attempt_id": "c2209c6f-0a47-4469-9598-ca8463414e0d",
+  "block": "readiness",
+  "cell_id": "Q3-sf2-m10240-n1",
+  "classification_rule": "An explicit errorType beginning Extension. takes precedence over generic allocator text. Generic memory allocation failure wording alone is not query OOM evidence; explicit Runtime.OutOfMemory remains OOM.",
+  "controller_fix": {
+    "path": "python/controller.py",
+    "sha256": "e56124750ec250b1c85e402ed9230192befb98e872e9a35549dec14e9767ca5c"
+  },
+  "corrected_interpretation_category": "TELEMETRY_EXTENSION_FAILURE",
+  "correction_id": "terminal-classification-c2209c6f-0a47-4469-9598-ca8463414e0d",
+  "created_utc": "2026-10-24T21:01:43Z",
+  "immutability": "This receipt supplements interpretation only. It does not edit, replace, or remove any raw DISPATCH or OUTCOME bytes.",
+  "interpretation": "The attempt ended with Lambda Error Type Extension.Crash. The extension log records bounded file-buffer allocation failures followed by an infallible 65,543-byte allocation failure. This establishes an extension crash during telemetry export; the evidence does not identify whether the 31 MiB Rust allocation cap or the 40 MiB address-space limit caused the initial buffer failures, nor the exact call site of the final allocation failure.",
+  "original_recorded_failure_category": "OOM",
+  "query_oom_established": false,
+  "raw_evidence": {
+    "attempt_records": [
+      {
+        "bytes": 787,
+        "line": 3,
+        "record_type": "DISPATCH",
+        "sha256": "4600fdcd0c418e35fcc4850ea1fb8ae3e4048e4352d197a76707d38dd9c55d33"
+      },
+      {
+        "bytes": 44512,
+        "line": 4,
+        "record_type": "OUTCOME",
+        "sha256": "6d3ccc716c4086f57e86bbdd9454f244ead40e580f753a226dac85fe0883a910"
+      }
+    ],
+    "invoke_response": {
+      "bytes": 119,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c2209c6f-0a47-4469-9598-ca8463414e0d/invoke-response.bin",
+      "sha256": "7b0ac576bcb25101b4676fce9a46c2f3ff7989e7714c84613c3b20218c5f868c"
+    },
+    "ledger": {
+      "bytes": 113138,
+      "path": "evidence/raw/readiness.jsonl",
+      "sha256": "687e9987a8517631241504b31861a995f4113d27951896d986c309c731939550"
+    },
+    "platform_tail_log": {
+      "bytes": 1613,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c2209c6f-0a47-4469-9598-ca8463414e0d/platform-tail.log",
+      "sha256": "72d6a3e00390494c798fdadd5e33a3e372dff3780f45469eb447fd527612f52d"
+    }
+  },
+  "schema_version": 1,
+  "status": "INTERPRETATION_CORRECTION_RECORDED_RAW_LEDGER_UNCHANGED"
+}

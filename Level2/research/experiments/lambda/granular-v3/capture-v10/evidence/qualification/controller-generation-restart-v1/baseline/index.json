@@ -1,0 +1,31 @@
+{
+  "claim_scope": "LOCAL_SNAPSHOTS_ONLY_NO_DEPLOYMENT_REUSE_OR_QUALIFICATION_REBIND",
+  "entries": [
+    {
+      "bytes": 7875345,
+      "original_path": "evidence/source/freeze.json",
+      "sha256": "a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1",
+      "snapshot_name": "source-freeze.json"
+    },
+    {
+      "bytes": 7149,
+      "original_path": "evidence/build/manifest.json",
+      "sha256": "b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da",
+      "snapshot_name": "build-manifest.json"
+    },
+    {
+      "bytes": 9920,
+      "original_path": "evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "628c3f7e0021bb21c8a3c4ffc7c25d491a0ba74296194ac2e1cfa66be43e3482",
+      "snapshot_name": "telemetry-allocation-x86.json"
+    },
+    {
+      "bytes": 15579,
+      "original_path": "evidence/deployment/generations/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da/index.json",
+      "sha256": "ecf26bb0242ceece15c5e46783aec369abbb67bbecf3fc9fca18c2c20a2cd906",
+      "snapshot_name": "generation-index.json"
+    }
+  ],
+  "schema_version": 1,
+  "status": "IMMUTABLE_PRE_RESTART_BASELINE"
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "record_type": "READ_ONLY_HELPER_ELF_FOOTPRINT_REVIEW",
+  "status": "MEASURED_EXISTING_ELF_ONLY_NO_PROFILE_EXPERIMENT",
+  "binary": {
+    "path": "evidence/build/artifacts/67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed/lambda/telemetry-extension/bootstrap",
+    "sha256": "420612739ee0c0aa3234d5c0128a84f4ed59dee15ae0b42db2af6609849bf263",
+    "bytes": 14480808,
+    "source_freeze_sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed",
+    "build_manifest_sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9"
+  },
+  "elf": {
+    "page_size_bytes": 4096,
+    "pt_load_alignment_bytes": 4096,
+    "pt_load_segment_count": 4,
+    "pt_load_filesz_sum_bytes": 14478296,
+    "pt_load_memsz_sum_bytes": 14496608,
+    "pt_load_page_rounded_spans_sum_bytes": 14508032,
+    "pt_load_page_rounded_spans_sum_mib": 13.8359375,
+    "segments": [
+      {"flags": "r--", "filesz_bytes": 4219528, "memsz_bytes": 4219528, "page_rounded_span_bytes": 4222976},
+      {"flags": "r-x", "filesz_bytes": 9626624, "memsz_bytes": 9626624, "page_rounded_span_bytes": 9629696},
+      {"flags": "rw-", "filesz_bytes": 601896, "memsz_bytes": 604480, "page_rounded_span_bytes": 606208},
+      {"flags": "rw-", "filesz_bytes": 30248, "memsz_bytes": 45976, "page_rounded_span_bytes": 49152}
+    ],
+    "selected_sections_bytes": {
+      ".text": 9625670,
+      ".rodata": 2259040,
+      ".eh_frame": 874160,
+      ".eh_frame_hdr": 153804,
+      ".gcc_except_table": 6828,
+      ".data.rel.ro": 563672,
+      ".data": 30248,
+      ".bss": 15728,
+      ".comment_non_loadable": 253
+    },
+    "unwind_and_exception_sections_total_bytes": 1034792,
+    "debug_sections_observed": [],
+    "interpretation": "PT_LOAD page spans contribute about 13.84 MiB to the helper's virtual address space. Section bytes are contained within PT_LOAD regions where applicable and must not be added again. The ELF file size is not identical to mapped or resident memory."
+  },
+  "build_profile": {
+    "profile": "release",
+    "root_package_opt_level": "z",
+    "dependencies_opt_level": "Cargo release default (3), no wildcard size override recorded",
+    "lto": "thin",
+    "codegen_units": 1,
+    "strip": "debuginfo",
+    "future_dependency_opt_z": "UNTESTED_HYPOTHESIS_ONLY_NOT_IMPLEMENTED"
+  },
+  "assessment": {
+    "process_limit_bytes": 41943040,
+    "helper_rust_allocator_cap_bytes": 32505856,
+    "limits_changed": false,
+    "debug_stripping_reclaims_this_elf_debug_sections": false,
+    "first_action": "Run the newly added bounded-buffer implementation through the full-CA Linux fixture before considering build-profile changes.",
+    "fallback_hypothesis": "If the full-CA fixture still fails, a separately built dependency-wide opt-level=z profile may reduce linked code or data footprint, but binary-size direction, runtime cost, behavior and address-space benefit are unmeasured and require full requalification.",
+    "unwind_removal": "Not proposed; .eh_frame and related exception metadata are loadable and removing them could change Rust unwinding, panic, or backtrace behavior."
+  },
+  "recorded_read_only_actions": [
+    {"action_id": "492376ec5500489a96bf4ed1dd565c01", "command": "objdump -p <pinned helper ELF>", "stdout": "evidence/actions/492376ec5500489a96bf4ed1dd565c01/command.stdout.log"},
+    {"action_id": "569b6d5a74d64eaea25c4aacbdd5000d", "command": "objdump -h <pinned helper ELF>", "stdout": "evidence/actions/569b6d5a74d64eaea25c4aacbdd5000d/command.stdout.log"},
+    {"action_id": "551ee179f05549b8a3e54ff6616ff9bb", "command": "cargo tree --offline --locked --features lambda --edges normal --prefix none", "stdout": "evidence/actions/551ee179f05549b8a3e54ff6616ff9bb/command.stdout.log"},
+    {"action_id": "dea97ef8cd774f2a88d994291be9ad96", "command": "cargo --version", "stdout": "evidence/actions/dea97ef8cd774f2a88d994291be9ad96/command.stdout.log"},
+    {"action_id": "6c41f939a5e644b38ad5e4fbce3fe849", "command": "record exact manifest and Cargo/build-toolchain profile settings", "stdout": "evidence/actions/6c41f939a5e644b38ad5e4fbce3fe849/command.stdout.log"}
+  ],
+  "execution_boundary": {
+    "source_or_profile_changes": false,
+    "compile_or_build": false,
+    "cloud_actions": false
+  }
+}
