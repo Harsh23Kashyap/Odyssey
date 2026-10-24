@@ -19,6 +19,7 @@ class DeploymentGenerationCohortTests(unittest.TestCase):
     def test_campaign_closure_archives_restart_reviews(self):
         from campaign import CLOSURE_EVIDENCE_DIRECTORIES
         self.assertIn('reviews', CLOSURE_EVIDENCE_DIRECTORIES)
+        self.assertIn('operations', CLOSURE_EVIDENCE_DIRECTORIES)
 
     def fixture(self, root, cap=2):
         config = {
@@ -65,7 +66,7 @@ class DeploymentGenerationCohortTests(unittest.TestCase):
     @staticmethod
     def append_attempt(root, cell, identity, attempt_id='legacy-1', eligible=False, error=False,
                        terminal_failure=None, recorder_failure=False, cohort='readiness',
-                       process_uuid=None):
+                       process_uuid=None, lambda_error_type=None):
         dispatch = {'record_type': 'DISPATCH', 'block': 'readiness', 'cell_id': cell['cell_id'],
                     'attempt_id': attempt_id, 'deployment_identity': identity}
         observation = {'query_success': terminal_failure is None and not error}
@@ -74,6 +75,8 @@ class DeploymentGenerationCohortTests(unittest.TestCase):
         if terminal_failure is not None:
             observation.update(controller_terminal_failure=True, correctness_success=False,
                                failure={'category': terminal_failure, 'stage': 'PLATFORM_TERMINAL_NO_WORKER_RECORD'})
+            if lambda_error_type is not None:
+                observation['failure']['raw_lambda_payload'] = {'errorType': lambda_error_type}
         if recorder_failure:
             observation['trace_index'] = {'enabled': True, 'complete': False,
                 'failure_reasons': ['RECORDER_FAILURE'], 'rejected_events': 1,
@@ -177,6 +180,18 @@ class DeploymentGenerationCohortTests(unittest.TestCase):
             config, cell, generation, current = self.fixture(root, cap=4)
             self.append_attempt(root, cell, {key: current[key] for key in
                 ('function_name', 'version', 'package_sha256')}, terminal_failure='RUNTIME_FAILURE_UNCLASSIFIED')
+            with patch('controller.verify_sources'), patch('controller.session_clients') as clients:
+                with self.assertRaisesRegex(RuntimeError, 'BLOCK_CONTAINS_IDENTITY_OR_CORRECTNESS_FAILURE'):
+                    run_block(root, config, 'readiness', limit=0)
+            clients.assert_not_called()
+
+    def test_extension_error_type_stops_even_if_old_record_says_oom(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config, cell, _generation, current = self.fixture(root)
+            self.append_attempt(root, cell, {key: current[key] for key in
+                ('function_name', 'version', 'package_sha256')}, terminal_failure='OOM',
+                lambda_error_type='Extension.Crash')
             with patch('controller.verify_sources'), patch('controller.session_clients') as clients:
                 with self.assertRaisesRegex(RuntimeError, 'BLOCK_CONTAINS_IDENTITY_OR_CORRECTNESS_FAILURE'):
                     run_block(root, config, 'readiness', limit=0)

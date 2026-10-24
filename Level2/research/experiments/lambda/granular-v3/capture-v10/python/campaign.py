@@ -30,7 +30,7 @@ CLOSURE_EVIDENCE_DIRECTORIES = (
     'predictions', 'reports', 'derived', 'inputs', 'metadata', 'plans', 'plans-r2',
     'historical', 'historical-import', 'platform', 'orders', 'qualification',
     'validation', 'sources', 'dependencies', 'deployment', 'budget', 'receipts',
-    'reviews', 'state', 'calibration', 'discovery', 'confirmation', 'remote-cache',
+    'reviews', 'operations', 'state', 'calibration', 'discovery', 'confirmation', 'remote-cache',
 )
 
 

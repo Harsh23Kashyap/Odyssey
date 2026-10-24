@@ -414,6 +414,28 @@ class CampaignTests(unittest.TestCase):
             self.assertFalse(result['qualification']['benchmark_eligible'])
             self.assertEqual(state.retained, 0)
 
+    def test_terminal_extension_allocation_failure_is_not_query_oom(self):
+        from controller import settle_function_failure
+        def settle(payload, log=''):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp); base = root / 'attempt'; base.mkdir()
+                state = CellState({'cap': 2, 'conditioning': 0, 'retained': 1})
+                dispatch = {'record_type': 'DISPATCH', 'attempt_id': 'a', 'deployment_identity': {
+                    'function_name': 'fixture-g123456789abc-ab12cd34-m1769', 'version': '1', 'package_sha256': 'build'}}
+                state.consume(dispatch)
+                request = {'campaign_id': 'c', 'block': 'stress', 'cell_id': 'cell', 'attempt_id': 'a',
+                    'spec': {'memory_mb': 1769}, 'expected_identities': {'build': 'build'}, 'preinvoke_snapshot': {}}
+                return settle_function_failure(root, 'stress', {'cell_id': 'cell'}, state, base, request,
+                    dispatch, {'FunctionError': 'Unhandled', 'ExecutedVersion': '1'}, payload, log, 1)
+
+        extension = settle({'errorType': 'Extension.Crash'},
+            'GRANULAR_TELEMETRY_INCOMPLETE bounded file buffer allocation failed\nmemory allocation of 65543 bytes failed')
+        self.assertEqual(extension['observation']['failure']['category'], 'TELEMETRY_EXTENSION_FAILURE')
+        generic = settle({'errorType': 'Runtime.ExitError'}, 'memory allocation of 65543 bytes failed')
+        self.assertEqual(generic['observation']['failure']['category'], 'RUNTIME_FAILURE_UNCLASSIFIED')
+        runtime_oom = settle({'errorType': 'Runtime.OutOfMemory'})
+        self.assertEqual(runtime_oom['observation']['failure']['category'], 'OOM')
+
     def test_worker_and_external_extension_are_separate_archives(self):
         from campaign import build
         from unittest.mock import patch

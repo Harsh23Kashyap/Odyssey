@@ -94,6 +94,7 @@ impl CappedSystemAllocator {
                 .filter(|next| *next <= self.limit.load(Ordering::Acquire))
             else {
                 self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+                self.write_failure_report(AllocationFailureKind::RequestedByteCap, amount);
                 return false;
             };
             match self
@@ -118,6 +119,126 @@ impl CappedSystemAllocator {
             );
         }
     }
+
+    fn write_failure_report(&self, kind: AllocationFailureKind, requested_bytes: usize) {
+        let snapshot = self.snapshot();
+        let (vm_size_available, vm_size_bytes) = current_vm_size();
+        let (buffer, len) = format_failure_report(
+            kind,
+            requested_bytes,
+            snapshot,
+            vm_size_available,
+            vm_size_bytes,
+        );
+        #[cfg(unix)]
+        unsafe {
+            let _ = libc::write(libc::STDERR_FILENO, buffer.as_ptr().cast(), len);
+        }
+    }
+}
+
+fn format_failure_report(
+    kind: AllocationFailureKind,
+    requested_bytes: usize,
+    snapshot: AllocatorSnapshot,
+    vm_size_available: bool,
+    vm_size_bytes: usize,
+) -> ([u8; 512], usize) {
+    let mut buffer = [0u8; 512];
+    let mut len = 0;
+    append(
+        &mut buffer,
+        &mut len,
+        b"GRANULAR_TELEMETRY_ALLOC_FAILURE kind=",
+    );
+    append(&mut buffer, &mut len, kind.as_bytes());
+    append(&mut buffer, &mut len, b" requested_bytes=");
+    append_number(&mut buffer, &mut len, requested_bytes);
+    append(&mut buffer, &mut len, b" cap_bytes=");
+    append_number(&mut buffer, &mut len, snapshot.cap_bytes);
+    append(&mut buffer, &mut len, b" live_bytes=");
+    append_number(&mut buffer, &mut len, snapshot.live_bytes);
+    append(&mut buffer, &mut len, b" high_water_bytes=");
+    append_number(&mut buffer, &mut len, snapshot.high_water_bytes);
+    append(&mut buffer, &mut len, b" denied_allocations=");
+    append_number(&mut buffer, &mut len, snapshot.denied_allocations as usize);
+    append(&mut buffer, &mut len, b" vm_size_available=");
+    append_number(&mut buffer, &mut len, usize::from(vm_size_available));
+    append(&mut buffer, &mut len, b" vm_size_bytes=");
+    append_number(&mut buffer, &mut len, vm_size_bytes);
+    append(&mut buffer, &mut len, b"\n");
+    (buffer, len)
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum AllocationFailureKind {
+    RequestedByteCap,
+    UnderlyingSystemFailure,
+}
+
+impl AllocationFailureKind {
+    fn as_bytes(self) -> &'static [u8] {
+        match self {
+            Self::RequestedByteCap => b"REQUESTED_BYTE_CAP",
+            Self::UnderlyingSystemFailure => b"UNDERLYING_SYSTEM_FAILURE",
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn current_vm_size() -> (bool, usize) {
+    const STATUS: &[u8] = b"/proc/self/status\0";
+    let fd = unsafe { libc::open(STATUS.as_ptr().cast(), libc::O_RDONLY | libc::O_CLOEXEC) };
+    if fd < 0 {
+        return (false, 0);
+    }
+    let mut bytes = [0u8; 4096];
+    let count = unsafe { libc::read(fd, bytes.as_mut_ptr().cast(), bytes.len()) };
+    unsafe { libc::close(fd) };
+    if count <= 0 {
+        return (false, 0);
+    }
+    parse_vm_size(&bytes[..count as usize]).map_or((false, 0), |value| (true, value))
+}
+
+#[cfg(not(target_os = "linux"))]
+fn current_vm_size() -> (bool, usize) {
+    (false, 0)
+}
+
+fn parse_vm_size(status: &[u8]) -> Option<usize> {
+    for line in status.split(|byte| *byte == b'\n') {
+        let Some(value) = line.strip_prefix(b"VmSize:") else {
+            continue;
+        };
+        let value = trim_ascii(value);
+        let Some(digits) = value.strip_suffix(b" kB") else {
+            return None;
+        };
+        if digits.is_empty() {
+            return None;
+        }
+        let kib = digits.iter().try_fold(0usize, |number, byte| {
+            if !byte.is_ascii_digit() {
+                return None;
+            }
+            number
+                .checked_mul(10)?
+                .checked_add((*byte - b'0') as usize)
+        })?;
+        return kib.checked_mul(1024);
+    }
+    None
+}
+
+fn trim_ascii(mut value: &[u8]) -> &[u8] {
+    while value.first().is_some_and(u8::is_ascii_whitespace) {
+        value = &value[1..];
+    }
+    while value.last().is_some_and(u8::is_ascii_whitespace) {
+        value = &value[..value.len() - 1];
+    }
+    value
 }
 
 fn append(buffer: &mut [u8], length: &mut usize, bytes: &[u8]) {
@@ -160,6 +281,10 @@ unsafe impl GlobalAlloc for CappedSystemAllocator {
         if pointer.is_null() {
             self.release(layout.size());
             self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+            self.write_failure_report(
+                AllocationFailureKind::UnderlyingSystemFailure,
+                layout.size(),
+            );
         }
         pointer
     }
@@ -172,6 +297,10 @@ unsafe impl GlobalAlloc for CappedSystemAllocator {
         if pointer.is_null() {
             self.release(layout.size());
             self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+            self.write_failure_report(
+                AllocationFailureKind::UnderlyingSystemFailure,
+                layout.size(),
+            );
         }
         pointer
     }
@@ -192,6 +321,7 @@ unsafe impl GlobalAlloc for CappedSystemAllocator {
             if pointer.is_null() {
                 self.release(increase);
                 self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+                self.write_failure_report(AllocationFailureKind::UnderlyingSystemFailure, new_size);
             }
             pointer
         } else {
@@ -200,6 +330,7 @@ unsafe impl GlobalAlloc for CappedSystemAllocator {
                 self.release(old_size - new_size);
             } else {
                 self.denied_allocations.fetch_add(1, Ordering::Relaxed);
+                self.write_failure_report(AllocationFailureKind::UnderlyingSystemFailure, new_size);
             }
             pointer
         }
@@ -212,6 +343,48 @@ mod tests {
 
     fn layout(size: usize, alignment: usize) -> Layout {
         Layout::from_size_align(size, alignment).unwrap()
+    }
+
+    #[test]
+    fn failure_diagnostic_identifies_cap_and_system_failure_without_heap_formatting() {
+        let snapshot = AllocatorSnapshot {
+            cap_bytes: 31 * 1024 * 1024,
+            live_bytes: 4096,
+            high_water_bytes: 8192,
+            denied_allocations: 3,
+        };
+        for (kind, expected) in [
+            (
+                AllocationFailureKind::RequestedByteCap,
+                "REQUESTED_BYTE_CAP",
+            ),
+            (
+                AllocationFailureKind::UnderlyingSystemFailure,
+                "UNDERLYING_SYSTEM_FAILURE",
+            ),
+        ] {
+            let (buffer, len) = format_failure_report(kind, 65543, snapshot, true, 123_904);
+            let report = std::str::from_utf8(&buffer[..len]).unwrap();
+            assert!(report.contains(&format!("kind={expected}")));
+            assert!(report.contains("requested_bytes=65543"));
+            assert!(report.contains("cap_bytes=32505856"));
+            assert!(report.contains("live_bytes=4096"));
+            assert!(report.contains("high_water_bytes=8192"));
+            assert!(report.contains("vm_size_available=1 vm_size_bytes=123904"));
+        }
+    }
+
+    #[test]
+    fn vm_size_parser_skips_other_status_fields_and_rejects_malformed_values() {
+        assert_eq!(
+            parse_vm_size(b"Name:\ttest\nVmPeak:\t20 kB\nVmSize:\t123 kB\n"),
+            Some(123 * 1024)
+        );
+        assert_eq!(parse_vm_size(b"VmSize:\tnope kB\n"), None);
+        assert_eq!(
+            parse_vm_size(b"VmSize:\t999999999999999999999999 kB\n"),
+            None
+        );
     }
 
     #[test]

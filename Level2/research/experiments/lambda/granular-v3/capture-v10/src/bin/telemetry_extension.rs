@@ -80,13 +80,29 @@ fn bounded_owned(value: &str, cap: usize, label: &str) -> Result<String> {
 }
 
 fn read_file_capped(path: &Path, cap: usize) -> Result<Vec<u8>> {
+    let file = std::fs::File::open(path)?;
+    let file_size = file.metadata()?.len();
+    let cap_u64 = u64::try_from(cap).context("bounded telemetry read capacity does not fit u64")?;
+    if file_size > cap_u64 {
+        bail!("file exceeds bounded telemetry read capacity")
+    }
+    let initial_size =
+        usize::try_from(file_size).context("bounded telemetry file size does not fit usize")?;
+    let reserve_size = initial_size
+        .checked_add(1)
+        .filter(|size| cap.checked_add(1).is_some_and(|limit| *size <= limit))
+        .context("bounded telemetry read capacity overflow")?;
     let mut bytes = Vec::new();
     bytes
-        .try_reserve_exact(cap)
+        .try_reserve_exact(reserve_size)
         .map_err(|error| anyhow::anyhow!("bounded file buffer allocation failed: {error}"))?;
-    std::fs::File::open(path)?
-        .take(cap.saturating_add(1) as u64)
-        .read_to_end(&mut bytes)?;
+    let read_limit = cap
+        .checked_add(1)
+        .context("bounded telemetry read capacity overflow")?;
+    file.take(
+        u64::try_from(read_limit).context("bounded telemetry read capacity does not fit u64")?,
+    )
+    .read_to_end(&mut bytes)?;
     if bytes.len() > cap {
         bail!("file exceeds bounded telemetry read capacity")
     }
@@ -769,6 +785,28 @@ mod tests {
         std::fs::write(&path, b"12345").unwrap();
         assert_eq!(read_file_capped(&path, 5).unwrap(), b"12345");
         assert!(read_file_capped(&path, 4).is_err());
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn capped_file_reader_reserves_from_actual_small_file_size() {
+        let (base, _, _) = scratch();
+        let path = base.join("small.bin");
+        std::fs::write(&path, b"tiny").unwrap();
+        let bytes = read_file_capped(&path, 256 * 1024).unwrap();
+        assert_eq!(bytes, b"tiny");
+        assert!(bytes.capacity() < 256 * 1024);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn capped_file_reader_accepts_empty_zero_cap_and_reports_metadata_errors() {
+        let (base, _, _) = scratch();
+        let empty = base.join("empty.bin");
+        std::fs::write(&empty, b"").unwrap();
+        assert!(read_file_capped(&empty, 0).unwrap().is_empty());
+        let absent = base.join("does-not-exist.bin");
+        assert!(read_file_capped(&absent, 10).is_err());
         std::fs::remove_dir_all(base).unwrap();
     }
 

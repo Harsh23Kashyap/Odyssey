@@ -1105,9 +1105,12 @@ def settle_function_failure(root, block, cell, state, base, request, dispatch, r
     if config is not None:
         platform = reconcile_platform_report(root, config, base, dispatch, request['spec']['memory_mb'], request_id, log)
     text = (json.dumps(payload) + '\n' + log).lower()
-    if 'task timed out after' in text or 'sandbox.timedout' in text or re.search(r'\bstatus:\s*timeout\b', text):
+    error_type = payload.get('errorType') if isinstance(payload, dict) else None
+    if isinstance(error_type, str) and error_type.casefold().startswith('extension.'):
+        category = 'TELEMETRY_EXTENSION_FAILURE'
+    elif 'task timed out after' in text or 'sandbox.timedout' in text or re.search(r'\bstatus:\s*timeout\b', text):
         category = 'TIMEOUT'
-    elif any(marker in text for marker in ('runtime.outofmemory', 'out of memory', 'memory allocation of')):
+    elif 'runtime.outofmemory' in text:
         category = 'OOM'
     else:
         category = 'RUNTIME_FAILURE_UNCLASSIFIED'
@@ -1282,6 +1285,20 @@ def unexpected_recorder_failure(block, outcome):
             'attempted_events': attempted, 'written_events': written, 'rejected_events': rejected}
 
 
+def has_extension_terminal_error(observation):
+    failure = observation.get('failure') or {}
+    payload = failure.get('raw_lambda_payload')
+    error_type = payload.get('errorType') if isinstance(payload, dict) else None
+    return isinstance(error_type, str) and error_type.casefold().startswith('extension.')
+
+
+def terminal_failure_requires_review(observation):
+    if observation.get('controller_terminal_failure') is not True:
+        return False
+    category = (observation.get('failure') or {}).get('category')
+    return category not in {'OOM', 'TIMEOUT'} or has_extension_terminal_error(observation)
+
+
 def recorder_pause_result(root, block, failure, new_attempts, existing=False, settlement_error=None):
     """A settled failure consumes its cap and requires a reviewed new capture; no retry."""
     result = {'block': block, 'state': 'PAUSED_RECORDER_FAILURE',
@@ -1326,8 +1343,7 @@ def run_block(root, config, block, limit=None):
             and (r.get('qualification', {}).get('qualification_errors') or
                  (r.get('observation', {}).get('query_success')
                   and r.get('qualification', {}).get('query_correct') is False) or
-                 (r.get('observation', {}).get('controller_terminal_failure') is True
-                  and (r.get('observation', {}).get('failure') or {}).get('category') not in {'OOM', 'TIMEOUT'}))
+                 terminal_failure_requires_review(r.get('observation', {})))
             for r in records if r['record_type'] == 'OUTCOME'):
         raise RuntimeError('BLOCK_CONTAINS_IDENTITY_OR_CORRECTNESS_FAILURE; source/campaign must be reviewed before continuing')
     _, client, s3, _ = session_clients(config)
