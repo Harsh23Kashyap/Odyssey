@@ -124106,10 +124106,12 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 0cd6a92003434e779e2be9f7146ea3c3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0cd6a92003434e779e2be9f7146ea3c3/terminal.json) |
 | 77b0768b13c149d1817b98dd70d7eeaf | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/77b0768b13c149d1817b98dd70d7eeaf/terminal.json) |
 | c3ce66bcbf174fe49c2764e55a20a013 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c3ce66bcbf174fe49c2764e55a20a013/terminal.json) |
-| ab1c3c1592804c83952df8654e7929a7 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/ab1c3c1592804c83952df8654e7929a7/started.json) |
+| ab1c3c1592804c83952df8654e7929a7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ab1c3c1592804c83952df8654e7929a7/terminal.json) |
 | a97340ccc72447269f30ddaa4af4b372 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a97340ccc72447269f30ddaa4af4b372/terminal.json) |
 | f1d20834228a409693f6a0cd592ac404 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f1d20834228a409693f6a0cd592ac404/terminal.json) |
 | 015f81cb954c468eb07f45cf84fd7e68 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/015f81cb954c468eb07f45cf84fd7e68/terminal.json) |
+| cc1126ec941d45d2b89d4aa133c25dfe | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cc1126ec941d45d2b89d4aa133c25dfe/terminal.json) |
+| 9c5699f01ccd4523a75de93e63570cf9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c5699f01ccd4523a75de93e63570cf9/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -162804,7 +162806,7 @@ python3 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/prep
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · ab1c3c1592804c83952df8654e7929a7</summary>
+<details><summary>engineering-command · SUCCEEDED · ab1c3c1592804c83952df8654e7929a7</summary>
 
 **Why:** Run reviewed no-network x86 Q3 repaired-build qualification with unchanged telemetry caps and guarded 900-second limit.
 
@@ -162816,9 +162818,9 @@ bash /tmp/edinburgh-qual/buffer-repair-v1/q3-001/vm/launch-through-guard.sh
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-24T21:27:34.973342+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-24T21:27:34.973342+00:00 · **UTC completion:** 2026-10-24T21:29:15.852218+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -162827,7 +162829,7 @@ bash /tmp/edinburgh-qual/buffer-repair-v1/q3-001/vm/launch-through-guard.sh
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/ab1c3c1592804c83952df8654e7929a7/started.json)
+[Machine receipt](capture-v10/evidence/actions/ab1c3c1592804c83952df8654e7929a7/terminal.json)
 
 </details>
 
@@ -162909,6 +162911,60 @@ python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full
 
 
 [Machine receipt](capture-v10/evidence/actions/015f81cb954c468eb07f45cf84fd7e68/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cc1126ec941d45d2b89d4aa133c25dfe</summary>
+
+**Why:** Run independently reviewed repaired-build Q9 no-network qualification after Q3 VM terminated.
+
+**Command:**
+
+~~~sh
+bash /tmp/edinburgh-qual/buffer-repair-v1/q9-001/vm/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:29:38.038781+00:00 · **UTC completion:** 2026-10-24T21:31:29.112385+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cc1126ec941d45d2b89d4aa133c25dfe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9c5699f01ccd4523a75de93e63570cf9</summary>
+
+**Why:** Independently audit repaired-build Q3 and Q9 archives, full trace sequence and exact source/package identities.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/audit_paired_run_archives.py --build-action ad4680ad1d6d4178a51b59045710f3d0 --expected-manifest-sha256 7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a --q3-archive evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q3-run001-output/full-bootstrap-9753cdce-15ea-4c63-99a7-fc866fd6f3df.tar.gz --q3-archive-sha256 2fc873a5229b094ba7355130a512848d125bc28c2084145b1d6c28258a9d1066 --q3-receipt evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q3-run001-output/full-bootstrap-9753cdce-15ea-4c63-99a7-fc866fd6f3df.receipt.json --q3-receipt-sha256 56f6d875e3ade1721617be153103bb044156866c45f3da5aaa9e3fd97b27b881 --q9-archive evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q9-run001-output/full-bootstrap-43389a6d-a7d0-42d0-888a-b0a6fae30dbe.tar.gz --q9-archive-sha256 bb9cb6f6d178c30d55b2c192cf17d54361724eb2b57469c750ede623718e91bd --q9-receipt evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q9-run001-output/full-bootstrap-43389a6d-a7d0-42d0-888a-b0a6fae30dbe.receipt.json --q9-receipt-sha256 c905d90119a2960d13b03b309bda6dc4126721380ab56a928f846b49e1b3b989
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:31:29.940968+00:00 · **UTC completion:** 2026-10-24T21:31:30.809048+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9c5699f01ccd4523a75de93e63570cf9/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -164446,3 +164502,13 @@ The pinned prior helper ELF (`420612739ee0c0aa3234d5c0128a84f4ed59dee15ae0b42db2
 ### Resumed after renewed AWS authorization
 
 A fresh `aws sts get-caller-identity --profile edinburgh-shyam` succeeded and returned the approved account `356764711652` and user `harsh`. This verifies authentication only. The repaired build remains subject to runtime qualification before deployment. Q3 preparation action `c3ce66bcbf174fe49c2764e55a20a013` succeeded for build manifest `7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a`. The root reviewed the generated no-NIC launcher (two virtual CPUs, 2 GiB VM, fresh overlay, read-only fixture mounts, 900-second guard) and started the current-build Q3 qualification through the recorded-command wrapper. Runtime outcome is pending; a launch is not a passing result. Full-truststore fixture preparation continues independently. No reserve was opened and no new Lambda query was dispatched during this resumption.
+
+
+### Repaired-build Q3 local run completed; Q9 launched
+
+Q3 host action `ab1c3c1592804c83952df8654e7929a7` succeeded. Its guest returned exit 0 and preserved a 3,787,043-byte archive, SHA-256 `2fc873a5229b094ba7355130a512848d125bc28c2084145b1d6c28258a9d1066`, under `capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q3-run001-output/`. The worker observation reports query success, correctness success, trace completeness and archive completeness as true. These are recorded worker claims pending the independent archive audit; they do not establish AWS readiness. Q9 staging action `a97340ccc72447269f30ddaa4af4b372` and preparation action `f1d20834228a409693f6a0cd592ac404` succeeded. After Q3 terminated, root started the independently reviewed Q9 guarded no-network VM with the same caps. Q9 outcome remains pending. Commit `1faa6694a` was pushed successfully to `origin/codex/lambda-granular-v3-r10`.
+
+
+### Repaired-build paired archive audit passed
+
+Q9 host action `cc1126ec941d45d2b89d4aa133c25dfe` completed with guest exit 0. Its 5,509,756-byte archive SHA-256 is `bb9cb6f6d178c30d55b2c192cf17d54361724eb2b57469c750ede623718e91bd`. Independent audit action `9c5699f01ccd4523a75de93e63570cf9` succeeded against the exact current manifest and both query identity locks. The report at `capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/paired-run-archive-audit-v1.json` records Q3 200,667 decoded events and Q9 294,071. Both have zero rejected events, missing sequence IDs, duplicate sequence IDs and open spans. Decoded event counts, chunk journals, retained chunk hashes, collector success, attempt identities and reference identities match. Both helper records are COMPLETE with empty errors and completed final workspace cleanup. The runtime response explicitly defers cleanup to the helper; its earlier false cleanup flag is therefore preserved rather than rewritten. This remains local functional/archive evidence, not Lambda performance or campaign admission. Current-source protocol probe compilation was started after both VMs terminated, for the remaining full-truststore pressure check.
