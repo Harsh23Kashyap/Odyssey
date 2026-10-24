@@ -74,6 +74,9 @@ const UPLOAD_ACK_MAX_BYTES: usize = 512;
 const CHUNK_FILENAME_BYTES: usize = 32;
 const CHUNK_SHA256_BYTES: usize = 64;
 const TRACE_INDEX_FILE_MAX_BYTES: u64 = 16 * 1024 * 1024;
+/// Fixed helper-side handoff between the sole shared-ring consumer and the
+/// disk/index writer. Payload slots live in the same bounded telemetry arena.
+const REMOTE_DRAIN_QUEUE_CAPACITY: usize = 16_384;
 const REMOTE_ADMISSION_CLOSED: u64 = 1 << 63;
 const REMOTE_ADMISSION_COUNT_MASK: u64 = !REMOTE_ADMISSION_CLOSED;
 
@@ -898,10 +901,8 @@ enum WriterSource {
     Local,
     Remote {
         ring: Ring,
-        consumer: Consumer,
-        active_deadline: Instant,
-        drain_deadline: Option<Instant>,
-        drain_timeout: Duration,
+        queue: Arc<RemoteDrainQueue>,
+        deadlines: Arc<RemoteDeadlines>,
     },
 }
 
@@ -937,35 +938,17 @@ impl WriterSource {
                 EventPop::Timeout => Ok(WriterPoll::Idle),
                 EventPop::Closed => Ok(WriterPoll::Drained),
             },
-            Self::Remote {
-                consumer,
-                drain_deadline,
-                active_deadline,
-                ..
-            } => match consumer.try_pop() {
-                Pop::Record(bytes) => Ok(WriterPoll::Event(WriterEvent {
+            Self::Remote { queue, .. } => match queue.pop_timeout(Duration::from_millis(
+                shared.config.flush_interval_ms.min(50),
+            )) {
+                RemoteDrainPop::Record(bytes) => Ok(WriterPoll::Event(WriterEvent {
                     record: wire::EventRecord::decode(&bytes),
                     local_boundary: None,
                     queue_age_ns: None,
                 })),
-                Pop::Abandoned => Ok(WriterPoll::Abandoned),
-                Pop::Drained => Ok(WriterPoll::Drained),
-                Pop::Empty
-                    if Instant::now() >= *active_deadline
-                        || drain_deadline.is_some_and(|deadline| Instant::now() >= deadline) =>
-                {
-                    Ok(WriterPoll::Incomplete("REMOTE_RING_DRAIN_TIMEOUT"))
-                }
-                Pop::PendingReservation
-                    if Instant::now() >= *active_deadline
-                        || drain_deadline.is_some_and(|deadline| Instant::now() >= deadline) =>
-                {
-                    Ok(WriterPoll::Incomplete("REMOTE_RING_PENDING_RESERVATION"))
-                }
-                Pop::Empty | Pop::PendingReservation => {
-                    thread::sleep(Duration::from_micros(100));
-                    Ok(WriterPoll::Idle)
-                }
+                RemoteDrainPop::Timeout => Ok(WriterPoll::Idle),
+                RemoteDrainPop::Drained => Ok(WriterPoll::Drained),
+                RemoteDrainPop::Incomplete(reason) => Ok(WriterPoll::Incomplete(reason)),
             },
         }
     }
@@ -977,18 +960,8 @@ impl WriterSource {
     fn deadline_reached(&mut self) -> bool {
         match self {
             Self::Remote {
-                ring,
-                active_deadline,
-                drain_deadline,
-                drain_timeout,
-                ..
-            } => {
-                if drain_deadline.is_none() && ring.snapshot().producer_closed {
-                    *drain_deadline = Instant::now().checked_add(*drain_timeout);
-                }
-                Instant::now() >= *active_deadline
-                    || drain_deadline.is_some_and(|deadline| Instant::now() >= deadline)
-            }
+                queue, deadlines, ..
+            } => queue.deadline_expired() || deadlines.failure_reason().is_some(),
             Self::Local => false,
         }
     }
@@ -996,18 +969,11 @@ impl WriterSource {
     fn deadline_failure_reason(&self) -> &'static str {
         match self {
             Self::Remote {
-                ring,
-                active_deadline,
-                ..
-            } if Instant::now() >= *active_deadline => "REMOTE_RING_ACTIVE_TIMEOUT",
-            Self::Remote { ring, .. } => {
-                let snapshot = ring.snapshot();
-                if snapshot.reserved > snapshot.committed.saturating_add(snapshot.abandoned) {
-                    "REMOTE_RING_PENDING_RESERVATION"
-                } else {
-                    "REMOTE_RING_DRAIN_TIMEOUT"
-                }
-            }
+                queue, deadlines, ..
+            } if queue.deadline_reason().is_some() => queue.deadline_reason().unwrap(),
+            Self::Remote { deadlines, .. } => deadlines
+                .failure_reason()
+                .unwrap_or("REMOTE_RING_DRAIN_TIMEOUT"),
             Self::Local => "LOCAL_WRITER_TIMEOUT",
         }
     }
@@ -1025,6 +991,34 @@ impl WriterSource {
             Self::Local => None,
         }
     }
+
+    fn queue_capacity(&self, shared: &Shared) -> usize {
+        match self {
+            Self::Remote { queue, .. } => queue.capacity,
+            Self::Local => shared.queue_capacity,
+        }
+    }
+
+    fn queue_high_water(&self, shared: &Shared) -> usize {
+        match self {
+            Self::Remote { queue, .. } => queue.high_water(),
+            Self::Local => shared.queue_high.load(Ordering::Relaxed),
+        }
+    }
+
+    fn queue_kind(&self) -> &'static str {
+        match self {
+            Self::Remote { .. } => "helper_internal_remote_drain_fifo",
+            Self::Local => "local_recorder_event_queue",
+        }
+    }
+
+    fn remote_drain_costs(&self) -> Option<RemoteDrainQueueCosts> {
+        match self {
+            Self::Remote { queue, .. } => Some(queue.costs()),
+            Self::Local => None,
+        }
+    }
 }
 
 struct EventQueue {
@@ -1033,6 +1027,451 @@ struct EventQueue {
     capacity: usize,
     state: Mutex<EventQueueState>,
     changed: Condvar,
+}
+
+#[derive(Default)]
+struct RemoteDrainQueueState {
+    head: usize,
+    tail: usize,
+    len: usize,
+    terminal: Option<RemoteDrainTerminal>,
+    cancelled: bool,
+    high_water: usize,
+    full_wait_count: u64,
+    full_wait_ns: u64,
+    full_wait_max_ns: u64,
+    elapsed_ns: u64,
+    thread_cpu_ns: Option<u64>,
+    started_at: Option<Instant>,
+    status: RemoteDrainQueueStatus,
+}
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum RemoteDrainQueueStatus {
+    #[default]
+    NotStarted,
+    InProgress,
+    CancellationRequested,
+    Complete,
+    Incomplete,
+    Cancelled,
+}
+
+impl RemoteDrainQueueStatus {
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::NotStarted => "NOT_STARTED",
+            Self::InProgress => "IN_PROGRESS",
+            Self::CancellationRequested => "CANCELLATION_REQUESTED",
+            Self::Complete => "COMPLETE",
+            Self::Incomplete => "INCOMPLETE",
+            Self::Cancelled => "CANCELLED",
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+enum RemoteDrainTerminal {
+    Drained,
+    Incomplete(&'static str),
+}
+
+enum RemoteDrainPop {
+    Record([u8; RECORD_BYTES]),
+    Timeout,
+    Drained,
+    Incomplete(&'static str),
+}
+
+/// A fixed FIFO of raw worker wire records. The mutex protects both the slot
+/// bytes and indices; no disk work runs while it is held.
+struct RemoteDrainQueue {
+    _storage: ArenaBlock,
+    slots: std::ptr::NonNull<u8>,
+    capacity: usize,
+    state: Mutex<RemoteDrainQueueState>,
+    readable: Condvar,
+    writable: Condvar,
+    deadline_expired: AtomicBool,
+}
+
+// SAFETY: all reads and writes to the disjoint arena slots are serialized by
+// `state`; the backing ArenaBlock remains alive for the queue's lifetime.
+unsafe impl Send for RemoteDrainQueue {}
+// SAFETY: methods only access slots while holding the queue mutex.
+unsafe impl Sync for RemoteDrainQueue {}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct RemoteDrainQueueCosts {
+    /// Actor lifecycle state at the instant this snapshot was taken.
+    #[serde(default = "remote_drain_status_not_recorded")]
+    pub status: String,
+    /// True when elapsed time is only a snapshot lower bound or the actor did
+    /// not complete a full ring drain.
+    #[serde(default)]
+    pub partial: bool,
+    pub scope: String,
+    pub capacity: usize,
+    pub high_water: usize,
+    pub full_wait_count: u64,
+    pub full_wait_ns: u64,
+    pub full_wait_max_ns: u64,
+    pub drain_thread_elapsed_ns: u64,
+    pub drain_thread_cpu_ns: Option<u64>,
+}
+
+fn remote_drain_status_not_recorded() -> String {
+    "NOT_RECORDED".into()
+}
+
+impl RemoteDrainQueue {
+    fn new(arena: &Arc<TelemetryArena>, capacity: usize) -> io::Result<Self> {
+        let bytes = capacity
+            .checked_mul(RECORD_BYTES)
+            .filter(|bytes| *bytes > 0)
+            .ok_or_else(|| io::Error::other("invalid remote drain queue capacity"))?;
+        let storage = arena
+            .allocate_block(bytes, std::mem::align_of::<u64>())
+            .map_err(|_| {
+                io::Error::other("telemetry arena exhausted allocating remote drain queue")
+            })?;
+        let slots = std::ptr::NonNull::new(storage.as_mut_ptr())
+            .ok_or_else(|| io::Error::other("null remote drain queue storage"))?;
+        Ok(Self {
+            _storage: storage,
+            slots,
+            capacity,
+            state: Mutex::new(RemoteDrainQueueState::default()),
+            readable: Condvar::new(),
+            writable: Condvar::new(),
+            deadline_expired: AtomicBool::new(false),
+        })
+    }
+
+    fn lock(&self) -> std::sync::MutexGuard<'_, RemoteDrainQueueState> {
+        self.state
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
+    fn push_record(
+        &self,
+        record: &[u8; RECORD_BYTES],
+        mut deadline_failure: impl FnMut() -> Option<&'static str>,
+    ) -> Result<(), ()> {
+        let mut state = self.lock();
+        let mut waited_since = None;
+        while state.len == self.capacity {
+            if state.cancelled || state.terminal.is_some() {
+                Self::record_full_wait(&mut state, &mut waited_since);
+                return Err(());
+            }
+            if let Some(reason) = deadline_failure() {
+                state.terminal = Some(RemoteDrainTerminal::Incomplete(reason));
+                self.deadline_expired.store(true, Ordering::Release);
+                self.readable.notify_all();
+                Self::record_full_wait(&mut state, &mut waited_since);
+                return Err(());
+            }
+            waited_since.get_or_insert_with(Instant::now);
+            let waited = self
+                .writable
+                .wait_timeout(state, Duration::from_millis(10))
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            state = waited.0;
+        }
+        if state.cancelled || state.terminal.is_some() {
+            Self::record_full_wait(&mut state, &mut waited_since);
+            return Err(());
+        }
+        if let Some(reason) = deadline_failure() {
+            state.terminal = Some(RemoteDrainTerminal::Incomplete(reason));
+            self.deadline_expired.store(true, Ordering::Release);
+            self.readable.notify_all();
+            Self::record_full_wait(&mut state, &mut waited_since);
+            return Err(());
+        }
+        Self::record_full_wait(&mut state, &mut waited_since);
+        let index = state.tail;
+        // SAFETY: this slot is not occupied because len < capacity. The lock
+        // excludes the consumer until the full record has been copied.
+        unsafe {
+            std::ptr::copy_nonoverlapping(
+                record.as_ptr(),
+                self.slots.as_ptr().add(index * RECORD_BYTES),
+                RECORD_BYTES,
+            );
+        }
+        state.tail = (state.tail + 1) % self.capacity;
+        state.len += 1;
+        state.high_water = state.high_water.max(state.len);
+        self.readable.notify_one();
+        Ok(())
+    }
+
+    fn record_full_wait(state: &mut RemoteDrainQueueState, waited_since: &mut Option<Instant>) {
+        if let Some(started) = waited_since.take() {
+            let elapsed = ns(started.elapsed());
+            state.full_wait_count = state.full_wait_count.saturating_add(1);
+            state.full_wait_ns = state.full_wait_ns.saturating_add(elapsed);
+            state.full_wait_max_ns = state.full_wait_max_ns.max(elapsed);
+        }
+    }
+
+    fn pop_timeout(&self, timeout: Duration) -> RemoteDrainPop {
+        let deadline = Instant::now() + timeout;
+        let mut state = self.lock();
+        loop {
+            if state.len != 0 {
+                let mut record = [0u8; RECORD_BYTES];
+                let index = state.head;
+                // SAFETY: len > 0 guarantees this head slot contains one
+                // published record. The lock excludes the producer.
+                unsafe {
+                    std::ptr::copy_nonoverlapping(
+                        self.slots.as_ptr().add(index * RECORD_BYTES),
+                        record.as_mut_ptr(),
+                        RECORD_BYTES,
+                    );
+                }
+                state.head = (state.head + 1) % self.capacity;
+                state.len -= 1;
+                self.writable.notify_one();
+                return RemoteDrainPop::Record(record);
+            }
+            if let Some(terminal) = state.terminal {
+                return match terminal {
+                    RemoteDrainTerminal::Drained => RemoteDrainPop::Drained,
+                    RemoteDrainTerminal::Incomplete(reason) => RemoteDrainPop::Incomplete(reason),
+                };
+            }
+            if state.cancelled {
+                return RemoteDrainPop::Incomplete("REMOTE_DRAIN_CANCELLED");
+            }
+            let remaining = deadline.saturating_duration_since(Instant::now());
+            if remaining.is_zero() {
+                return RemoteDrainPop::Timeout;
+            }
+            let waited = self
+                .readable
+                .wait_timeout(state, remaining)
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            state = waited.0;
+            if waited.1.timed_out() && state.len == 0 && state.terminal.is_none() {
+                return RemoteDrainPop::Timeout;
+            }
+        }
+    }
+
+    fn finish(&self, terminal: RemoteDrainTerminal, elapsed_ns: u64, thread_cpu_ns: Option<u64>) {
+        let mut state = self.lock();
+        if state.terminal.is_none() {
+            state.terminal = Some(terminal);
+        }
+        state.elapsed_ns = elapsed_ns;
+        state.thread_cpu_ns = thread_cpu_ns;
+        state.status = match terminal {
+            RemoteDrainTerminal::Drained => RemoteDrainQueueStatus::Complete,
+            RemoteDrainTerminal::Incomplete(_) => RemoteDrainQueueStatus::Incomplete,
+        };
+        if matches!(terminal, RemoteDrainTerminal::Incomplete(_)) {
+            self.deadline_expired.store(true, Ordering::Release);
+        }
+        self.readable.notify_all();
+        self.writable.notify_all();
+    }
+
+    fn cancel(&self) {
+        let mut state = self.lock();
+        state.cancelled = true;
+        if matches!(
+            state.status,
+            RemoteDrainQueueStatus::NotStarted | RemoteDrainQueueStatus::InProgress
+        ) {
+            state.status = RemoteDrainQueueStatus::CancellationRequested;
+        }
+        self.readable.notify_all();
+        self.writable.notify_all();
+    }
+
+    fn deadline_expired(&self) -> bool {
+        self.deadline_expired.load(Ordering::Acquire)
+    }
+
+    fn deadline_reason(&self) -> Option<&'static str> {
+        match self.lock().terminal {
+            Some(RemoteDrainTerminal::Incomplete(reason)) => Some(reason),
+            _ => None,
+        }
+    }
+
+    fn high_water(&self) -> usize {
+        self.lock().high_water
+    }
+
+    fn is_cancelled(&self) -> bool {
+        self.lock().cancelled
+    }
+
+    fn costs(&self) -> RemoteDrainQueueCosts {
+        let state = self.lock();
+        let running = matches!(
+            state.status,
+            RemoteDrainQueueStatus::InProgress | RemoteDrainQueueStatus::CancellationRequested
+        );
+        let elapsed_ns = if running {
+            state
+                .started_at
+                .map(|started| ns(started.elapsed()))
+                .unwrap_or(state.elapsed_ns)
+        } else {
+            state.elapsed_ns
+        };
+        RemoteDrainQueueCosts {
+            status: state.status.as_str().to_owned(),
+            partial: running
+                || matches!(
+                    state.status,
+                    RemoteDrainQueueStatus::Incomplete | RemoteDrainQueueStatus::Cancelled
+                ),
+            scope: "helper_internal_raw_wire_fifo; excludes shared_ring_mapping_bytes".into(),
+            capacity: self.capacity,
+            high_water: state.high_water,
+            full_wait_count: state.full_wait_count,
+            full_wait_ns: state.full_wait_ns,
+            full_wait_max_ns: state.full_wait_max_ns,
+            drain_thread_elapsed_ns: elapsed_ns,
+            drain_thread_cpu_ns: if running { None } else { state.thread_cpu_ns },
+        }
+    }
+
+    fn mark_started(&self) {
+        let mut state = self.lock();
+        if state.started_at.is_none() {
+            state.started_at = Some(Instant::now());
+            state.status = if state.cancelled {
+                RemoteDrainQueueStatus::CancellationRequested
+            } else {
+                RemoteDrainQueueStatus::InProgress
+            };
+        }
+    }
+
+    fn finish_cancelled(&self, elapsed_ns: u64, thread_cpu_ns: Option<u64>) {
+        let mut state = self.lock();
+        if state.status == RemoteDrainQueueStatus::CancellationRequested {
+            state.elapsed_ns = elapsed_ns;
+            state.thread_cpu_ns = thread_cpu_ns;
+            state.status = RemoteDrainQueueStatus::Cancelled;
+        }
+    }
+}
+
+fn drain_remote_ring(
+    mut consumer: Consumer,
+    queue: Arc<RemoteDrainQueue>,
+    deadlines: Arc<RemoteDeadlines>,
+    shared: Arc<Shared>,
+) {
+    queue.mark_started();
+    let started = Instant::now();
+    let cpu_started = thread_cpu_ns();
+    let terminal = loop {
+        if queue.is_cancelled() {
+            break None;
+        }
+        if let Some(reason) = deadlines.failure_reason() {
+            shared.fail(reason);
+            break Some(RemoteDrainTerminal::Incomplete(reason));
+        }
+        match consumer.try_pop() {
+            Pop::Record(record) => {
+                if queue
+                    .push_record(&record, || deadlines.failure_reason())
+                    .is_err()
+                {
+                    if let Some(reason) = queue.deadline_reason() {
+                        shared.fail(reason);
+                        break Some(RemoteDrainTerminal::Incomplete(reason));
+                    }
+                    break None;
+                }
+            }
+            Pop::Abandoned => shared.fail("REMOTE_RING_ABANDONED_RESERVATION"),
+            Pop::Drained => break Some(RemoteDrainTerminal::Drained),
+            Pop::Empty | Pop::PendingReservation => {
+                thread::sleep(Duration::from_micros(100));
+            }
+        }
+    };
+    let elapsed_ns = ns(started.elapsed());
+    let cpu_ns = cpu_started
+        .zip(thread_cpu_ns())
+        .and_then(|(before, after)| after.checked_sub(before));
+    if let Some(terminal) = terminal {
+        queue.finish(terminal, elapsed_ns, cpu_ns);
+    } else if queue.is_cancelled() {
+        queue.finish_cancelled(elapsed_ns, cpu_ns);
+    }
+}
+
+struct RemoteDrainWorker {
+    queue: Arc<RemoteDrainQueue>,
+    handle: Option<thread::JoinHandle<()>>,
+}
+
+impl RemoteDrainWorker {
+    fn cancel_and_join(&mut self) -> io::Result<()> {
+        self.queue.cancel();
+        if let Some(handle) = self.handle.take() {
+            handle
+                .join()
+                .map_err(|_| io::Error::other("remote drain thread panicked"))?;
+        }
+        Ok(())
+    }
+}
+
+impl Drop for RemoteDrainWorker {
+    fn drop(&mut self) {
+        let _ = self.cancel_and_join();
+    }
+}
+
+struct RemoteDeadlines {
+    ring: Ring,
+    active_deadline: Instant,
+    drain_deadline: Mutex<Option<Instant>>,
+    drain_timeout: Duration,
+}
+
+impl RemoteDeadlines {
+    fn failure_reason(&self) -> Option<&'static str> {
+        let now = Instant::now();
+        if now >= self.active_deadline {
+            return Some("REMOTE_RING_ACTIVE_TIMEOUT");
+        }
+        if self.ring.snapshot().producer_closed {
+            let mut deadline = self
+                .drain_deadline
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if deadline.is_none() {
+                *deadline = now.checked_add(self.drain_timeout);
+            }
+            if deadline.is_some_and(|value| now >= value) {
+                let snapshot = self.ring.snapshot();
+                return Some(
+                    if snapshot.reserved > snapshot.committed.saturating_add(snapshot.abandoned) {
+                        "REMOTE_RING_PENDING_RESERVATION"
+                    } else {
+                        "REMOTE_RING_DRAIN_TIMEOUT"
+                    },
+                );
+            }
+        }
+        None
+    }
 }
 
 // All slot access occurs while `state` is locked. The slots are disjoint within
@@ -1225,6 +1664,10 @@ pub struct CollectorCosts {
     pub uploader_thread_cpu_ns: Option<u64>,
     pub writer_elapsed_ns: u64,
     pub final_uploader_join_ns: u64,
+    /// Helper-internal bounded handoff costs. This is distinct from the
+    /// shared worker ring mapping and worker-side producer wait metrics.
+    #[serde(default)]
+    pub remote_drain_queue: Option<RemoteDrainQueueCosts>,
     pub chunks: Vec<ChunkControlRecord>,
 }
 
@@ -1587,6 +2030,9 @@ pub struct TraceSummary {
     #[serde(default)]
     pub configured_producer_wait_ms: Option<u64>,
     pub queue_capacity: usize,
+    /// Identifies the queue represented by queue_capacity/high-water fields.
+    #[serde(default)]
+    pub queue_kind: String,
     #[serde(default)]
     pub bounded_chunk_index_capacity: usize,
     /// Fixed arena-backed slots available to live metadata retention.
@@ -1596,6 +2042,9 @@ pub struct TraceSummary {
     /// counter decrement. It is not exact stored queue occupancy. The queue itself remains
     /// bounded to queue_capacity even when this diagnostic exceeds that capacity.
     pub queue_high_water_events: usize,
+    /// False means this helper-side remote FIFO reports exact stored occupancy;
+    /// true means the local recorder counter includes producer reservations and
+    /// an event popped before its writer-side counter decrement.
     #[serde(default)]
     pub queue_high_water_includes_inflight_reservations: Option<bool>,
     pub local_spool_high_water_bytes: u64,
@@ -2934,6 +3383,10 @@ pub struct RemoteWriterConfig {
 pub struct RemoteWriter {
     ring: Ring,
     config: RemoteWriterConfig,
+    #[cfg(test)]
+    test_seal_gate: Option<Arc<TestSealGate>>,
+    #[cfg(test)]
+    test_drain_capacity: Option<usize>,
 }
 
 impl RemoteWriter {
@@ -2967,7 +3420,26 @@ impl RemoteWriter {
                 "invalid remote writer limits or deadlines",
             ));
         }
-        Ok(Self { ring, config })
+        Ok(Self {
+            ring,
+            config,
+            #[cfg(test)]
+            test_seal_gate: None,
+            #[cfg(test)]
+            test_drain_capacity: None,
+        })
+    }
+
+    #[cfg(test)]
+    fn with_test_seal_gate(mut self, gate: Arc<TestSealGate>) -> Self {
+        self.test_seal_gate = Some(gate);
+        self
+    }
+
+    #[cfg(test)]
+    fn with_test_drain_capacity(mut self, capacity: usize) -> Self {
+        self.test_drain_capacity = Some(capacity);
+        self
     }
 
     /// Number of chunk entries this writer can actually retain after applying
@@ -2991,7 +3463,7 @@ impl RemoteWriter {
             thread_cpu: self.config.thread_cpu,
             invocation_id: self.config.invocation_id.clone(),
             #[cfg(test)]
-            test_seal_gate: None,
+            test_seal_gate: self.test_seal_gate.clone(),
             #[cfg(test)]
             test_remote_admission_gate: None,
         }
@@ -3027,6 +3499,23 @@ impl RemoteWriter {
         ready: Option<mpsc::SyncSender<Result<(), String>>>,
     ) -> io::Result<TraceSummary> {
         let config = self.trace_config();
+        let drain_capacity = {
+            #[cfg(test)]
+            {
+                self.test_drain_capacity
+                    .unwrap_or(REMOTE_DRAIN_QUEUE_CAPACITY)
+            }
+            #[cfg(not(test))]
+            {
+                REMOTE_DRAIN_QUEUE_CAPACITY
+            }
+        };
+        if drain_capacity == 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "remote drain queue capacity must be positive",
+            ));
+        }
         let max_chunks = max_chunk_entries(&config, sink.is_some()).min(self.config.max_chunks);
         if max_chunks == 0 {
             return Err(io::Error::new(
@@ -3079,7 +3568,7 @@ impl RemoteWriter {
             reasons: Mutex::new(reasons),
             metadata: Mutex::new(metadata),
             metadata_bytes: AtomicUsize::new(0),
-            queue_capacity: 0,
+            queue_capacity: drain_capacity,
             max_chunks,
             boundary_capacity: 1,
             nodes: Mutex::new(nodes),
@@ -3087,26 +3576,65 @@ impl RemoteWriter {
             _pool_lease: None,
         });
         let consumer = self.ring.claim_consumer()?;
-        write_loop(
+        let drain_queue = Arc::new(RemoteDrainQueue::new(&shared.arena, drain_capacity)?);
+        let deadlines = Arc::new(RemoteDeadlines {
+            ring: self.ring.clone(),
+            active_deadline: Instant::now()
+                .checked_add(Duration::from_millis(self.config.active_timeout_ms))
+                .ok_or_else(|| {
+                    io::Error::new(io::ErrorKind::InvalidInput, "active deadline overflow")
+                })?,
+            drain_deadline: Mutex::new(None),
+            drain_timeout: Duration::from_millis(self.config.drain_timeout_ms),
+        });
+        let drain_shared = shared.clone();
+        let drain_queue_thread = drain_queue.clone();
+        let drain_deadlines = deadlines.clone();
+        let handle = thread::Builder::new()
+            .name("granular-trace-remote-drain".into())
+            .stack_size(512 * 1024)
+            .spawn(move || {
+                let started = Instant::now();
+                let cpu_started = thread_cpu_ns();
+                let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    drain_remote_ring(
+                        consumer,
+                        drain_queue_thread.clone(),
+                        drain_deadlines,
+                        drain_shared.clone(),
+                    );
+                }));
+                if result.is_err() {
+                    drain_shared.fail("REMOTE_DRAIN_THREAD_PANICKED");
+                    drain_queue_thread.finish(
+                        RemoteDrainTerminal::Incomplete("REMOTE_DRAIN_THREAD_PANICKED"),
+                        ns(started.elapsed()),
+                        cpu_started
+                            .zip(thread_cpu_ns())
+                            .and_then(|(before, after)| after.checked_sub(before)),
+                    );
+                }
+            })?;
+        let mut drain_worker = RemoteDrainWorker {
+            queue: drain_queue.clone(),
+            handle: Some(handle),
+        };
+        let result = write_loop(
             shared,
             directory.to_path_buf(),
             sink,
             WriterSource::Remote {
                 ring: self.ring,
-                consumer,
-                active_deadline: Instant::now()
-                    .checked_add(Duration::from_millis(self.config.active_timeout_ms))
-                    .ok_or_else(|| {
-                        io::Error::new(io::ErrorKind::InvalidInput, "active deadline overflow")
-                    })?,
-                drain_deadline: None,
-                drain_timeout: Duration::from_millis(self.config.drain_timeout_ms),
+                queue: drain_queue,
+                deadlines,
             },
             Some(finalization_rx),
             Duration::from_millis(self.config.finalization_wait_ms),
             Some(self.config.invocation_id.clone()),
             ready,
-        )
+        );
+        drain_worker.cancel_and_join()?;
+        result
     }
 }
 
@@ -3989,11 +4517,12 @@ fn write_loop(
         } else {
             Some(shared.config.producer_wait_ms)
         },
-        queue_capacity: shared.queue_capacity,
+        queue_capacity: source.queue_capacity(&shared),
+        queue_kind: source.queue_kind().to_owned(),
         bounded_chunk_index_capacity: shared.max_chunks,
         bounded_metadata_registry_capacity: metadata_registry_capacity,
-        queue_high_water_events: shared.queue_high.load(Ordering::Relaxed),
-        queue_high_water_includes_inflight_reservations: Some(true),
+        queue_high_water_events: source.queue_high_water(&shared),
+        queue_high_water_includes_inflight_reservations: Some(!source.is_remote()),
         local_spool_high_water_bytes: shared.spool_high.load(Ordering::Relaxed),
         sink_duration_ns: uploads.sink_ns,
         sink_acknowledgements: uploads.acknowledgements,
@@ -4013,6 +4542,7 @@ fn write_loop(
             uploader_thread_cpu_ns: uploads.thread_cpu_ns,
             writer_elapsed_ns: ns(writer_begin.elapsed()),
             final_uploader_join_ns,
+            remote_drain_queue: source.remote_drain_costs(),
             chunks: control_chunks,
         },
         chunks,

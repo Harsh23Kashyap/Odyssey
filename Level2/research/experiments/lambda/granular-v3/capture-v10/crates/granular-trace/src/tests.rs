@@ -2122,7 +2122,7 @@ fn remote_admission_gate_makes_seal_linearizable_and_current_incomplete_sticky()
         RemoteWriterConfig {
             invocation_id: "remote-admission-race".into(),
             enabled: true,
-            helper_arena_bytes: 1024 * 1024,
+            helper_arena_bytes: 4 * 1024 * 1024,
             chunk_bytes: 4096,
             control_reserve_bytes: 64 * 1024,
             sink_reserve_bytes: 0,
@@ -2183,7 +2183,7 @@ fn remote_writer_drains_wire_records_and_uses_worker_finalization_metadata() {
         RemoteWriterConfig {
             invocation_id: "remote-writer-test".to_owned(),
             enabled: true,
-            helper_arena_bytes: 1024 * 1024,
+            helper_arena_bytes: 4 * 1024 * 1024,
             chunk_bytes: 4096,
             control_reserve_bytes: 64 * 1024,
             sink_reserve_bytes: 0,
@@ -2243,6 +2243,280 @@ fn remote_writer_drains_wire_records_and_uses_worker_finalization_metadata() {
     std::fs::remove_file(ring_path).unwrap();
 }
 
+fn remote_drain_writer_config(
+    invocation_id: &str,
+    helper_arena_bytes: usize,
+) -> RemoteWriterConfig {
+    RemoteWriterConfig {
+        invocation_id: invocation_id.to_owned(),
+        enabled: true,
+        helper_arena_bytes,
+        chunk_bytes: 8192,
+        control_reserve_bytes: 4 * 1024 * 1024,
+        sink_reserve_bytes: 0,
+        spool_cap_bytes: 32 * 1024 * 1024,
+        total_cap_bytes: 32 * 1024 * 1024,
+        max_chunks: 512,
+        flush_interval_ms: 10,
+        drain_timeout_ms: 2000,
+        active_timeout_ms: 5000,
+        finalization_wait_ms: 2000,
+        thread_cpu: false,
+    }
+}
+
+fn test_seal_gate(ordinal: u64) -> (Arc<TestSealGate>, mpsc::Receiver<()>, mpsc::SyncSender<()>) {
+    let (entered_tx, entered_rx) = mpsc::sync_channel(1);
+    let (release_tx, release_rx) = mpsc::sync_channel(1);
+    (
+        Arc::new(TestSealGate {
+            ordinal,
+            entered: Mutex::new(Some(entered_tx)),
+            release: Mutex::new(release_rx),
+        }),
+        entered_rx,
+        release_tx,
+    )
+}
+
+#[test]
+fn remote_drain_fifo_cancel_wakes_full_producer_and_records_wait_cost() {
+    let arena = Arc::new(TelemetryArena::new(4096).unwrap());
+    let queue = Arc::new(RemoteDrainQueue::new(&arena, 1).unwrap());
+    let first = [0x11; RECORD_BYTES];
+    let second = [0x22; RECORD_BYTES];
+    queue.push_record(&first, || None).unwrap();
+
+    let (started_tx, started_rx) = mpsc::sync_channel(1);
+    let blocked_queue = queue.clone();
+    let producer = thread::spawn(move || {
+        started_tx.send(()).unwrap();
+        blocked_queue.push_record(&second, || None)
+    });
+    started_rx.recv_timeout(Duration::from_secs(1)).unwrap();
+    thread::sleep(Duration::from_millis(30));
+    queue.cancel();
+
+    assert!(producer.join().unwrap().is_err());
+    let costs = queue.costs();
+    assert_eq!(costs.full_wait_count, 1);
+    assert!(costs.full_wait_ns > 0);
+    assert!(costs.full_wait_max_ns > 0);
+    match queue.pop_timeout(Duration::from_millis(1)) {
+        RemoteDrainPop::Record(record) => assert_eq!(record, first),
+        _ => panic!("cancellation must not discard an already queued record"),
+    }
+}
+
+#[test]
+fn remote_drain_costs_report_lifecycle_and_partial_measurements() {
+    let arena = Arc::new(TelemetryArena::new(16 * 1024).unwrap());
+    let queue = RemoteDrainQueue::new(&arena, 1).unwrap();
+    let not_started = queue.costs();
+    assert_eq!(not_started.status, "NOT_STARTED");
+    assert!(!not_started.partial);
+    assert_eq!(not_started.drain_thread_elapsed_ns, 0);
+    assert_eq!(not_started.drain_thread_cpu_ns, None);
+
+    queue.mark_started();
+    thread::sleep(Duration::from_millis(1));
+    let running = queue.costs();
+    assert_eq!(running.status, "IN_PROGRESS");
+    assert!(running.partial);
+    assert!(running.drain_thread_elapsed_ns > 0);
+    assert_eq!(running.drain_thread_cpu_ns, None);
+
+    queue.cancel();
+    let requested = queue.costs();
+    assert_eq!(requested.status, "CANCELLATION_REQUESTED");
+    assert!(requested.partial);
+    queue.finish_cancelled(running.drain_thread_elapsed_ns, None);
+    let cancelled = queue.costs();
+    assert_eq!(cancelled.status, "CANCELLED");
+    assert!(cancelled.partial);
+    assert_eq!(cancelled.drain_thread_cpu_ns, None);
+
+    let complete_queue = RemoteDrainQueue::new(&arena, 1).unwrap();
+    complete_queue.mark_started();
+    complete_queue.finish(RemoteDrainTerminal::Drained, 123, Some(45));
+    let complete = complete_queue.costs();
+    assert_eq!(complete.status, "COMPLETE");
+    assert!(!complete.partial);
+    assert_eq!(complete.drain_thread_elapsed_ns, 123);
+    assert_eq!(complete.drain_thread_cpu_ns, Some(45));
+}
+
+#[test]
+fn remote_drain_fifo_keeps_full_sequence_during_writer_seal_stall() {
+    const EVENTS: u64 = 8192;
+    let (ring_path, ring) = remote_ring("bounded-drain-stall", 4096);
+    let output = directory("bounded-drain-stall-output");
+    let mut producer_config = remote_producer_config("bounded-drain-stall");
+    producer_config.producer_wait_ms = 100;
+    producer_config.finalization_wait_ms = 2000;
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "2718281828459".into(),
+        },
+        256 * 1024,
+        producer_config,
+    )
+    .unwrap();
+    let ctx = producer.context();
+    let (gate, entered, release) = test_seal_gate(0);
+    let mut writer_config = remote_drain_writer_config("bounded-drain-stall", 12 * 1024 * 1024);
+    // Let the writer's timer seal a single partially filled 1 MiB chunk before
+    // the deterministic barrier. The 150 ms barrier remains the actual stall
+    // under test; smaller fixture chunks would add hundreds of fsyncs here.
+    writer_config.chunk_bytes = 1024 * 1024;
+    writer_config.flush_interval_ms = 10;
+    let writer = RemoteWriter::new(ring.clone(), writer_config)
+        .unwrap()
+        .with_test_seal_gate(gate);
+    let (final_tx, final_rx) = mpsc::channel();
+    let (ready_tx, ready_rx) = mpsc::sync_channel(1);
+    let writer_output = output.clone();
+    let writer_thread =
+        thread::spawn(move || writer.run_with_ready(final_rx, &writer_output, None, ready_tx));
+    ready_rx
+        .recv_timeout(Duration::from_secs(3))
+        .unwrap()
+        .unwrap();
+
+    for ordinal in 0..47 {
+        ctx.counter("remote-drain.stall", ordinal, 0);
+    }
+    let writer_entered = entered.recv_timeout(Duration::from_secs(3)).is_ok();
+    for ordinal in 47..EVENTS {
+        ctx.counter("remote-drain.stall", ordinal, 0);
+    }
+    let finalization = producer.seal().unwrap();
+    final_tx.send(finalization).unwrap();
+    drop(final_tx);
+    let ring_drained_to_fifo = wait_for_condition(Duration::from_secs(3), || {
+        let snapshot = ring.snapshot();
+        snapshot.producer_closed && snapshot.consumed == snapshot.committed
+    });
+    // The deterministic seal barrier exceeds the producer's100ms budget. The
+    // helper drain actor must absorb the burst in its fixed FIFO while the
+    // writer performs no chunk/index disk work.
+    thread::sleep(Duration::from_millis(150));
+    let released = release.send(()).is_ok();
+    let summary = writer_thread.join().unwrap().unwrap();
+
+    assert!(writer_entered && ring_drained_to_fifo && released);
+    assert!(summary.complete, "{:?}", summary.failure_reasons);
+    assert_eq!(summary.attempted_events, EVENTS);
+    assert_eq!(summary.written_events, EVENTS);
+    assert_eq!(summary.rejected_events, 0);
+    assert_eq!(summary.configured_producer_wait_ms, Some(100));
+    assert_eq!(summary.queue_kind, "helper_internal_remote_drain_fifo");
+    assert_eq!(summary.queue_capacity, REMOTE_DRAIN_QUEUE_CAPACITY);
+    assert_eq!(
+        summary.queue_high_water_includes_inflight_reservations,
+        Some(false)
+    );
+    assert!(summary.queue_high_water_events > 4096);
+    assert_eq!(summary.rejected_events, 0);
+    assert!(summary.producer_max_wait_ns <= 100_000_000);
+    let drain = summary.collector_costs.remote_drain_queue.as_ref().unwrap();
+    assert_eq!(drain.capacity, REMOTE_DRAIN_QUEUE_CAPACITY);
+    assert_eq!(drain.high_water, summary.queue_high_water_events);
+    assert!(drain.drain_thread_elapsed_ns > 0);
+    let mut rows = records(&output, &summary);
+    rows.sort_by_key(|row| row[0]);
+    assert_eq!(
+        rows.iter().map(|row| row[0]).collect::<Vec<_>>(),
+        (0..EVENTS).collect::<Vec<_>>()
+    );
+
+    drop(ctx);
+    drop(ring);
+    std::fs::remove_dir_all(output).unwrap();
+    std::fs::remove_file(ring_path).unwrap();
+}
+
+#[test]
+fn remote_drain_fifo_exhaustion_backpressures_and_stays_incomplete() {
+    let (ring_path, ring) = remote_ring("bounded-drain-exhaustion", 16);
+    let output = directory("bounded-drain-exhaustion-output");
+    let mut producer_config = remote_producer_config("bounded-drain-exhaustion");
+    producer_config.producer_wait_ms = 100;
+    producer_config.finalization_wait_ms = 2000;
+    let producer = RemoteProducer::new(
+        ring.clone(),
+        RemoteClockOrigin {
+            monotonic: Instant::now(),
+            unix_epoch_ns: "1618033988749".into(),
+        },
+        256 * 1024,
+        producer_config,
+    )
+    .unwrap();
+    let ctx = producer.context();
+    let (gate, entered, release) = test_seal_gate(0);
+    let writer = RemoteWriter::new(
+        ring.clone(),
+        remote_drain_writer_config("bounded-drain-exhaustion", 4 * 1024 * 1024),
+    )
+    .unwrap()
+    .with_test_seal_gate(gate)
+    .with_test_drain_capacity(4);
+    let (final_tx, final_rx) = mpsc::channel();
+    let (ready_tx, ready_rx) = mpsc::sync_channel(1);
+    let writer_output = output.clone();
+    let writer_thread =
+        thread::spawn(move || writer.run_with_ready(final_rx, &writer_output, None, ready_tx));
+    ready_rx
+        .recv_timeout(Duration::from_secs(3))
+        .unwrap()
+        .unwrap();
+
+    for ordinal in 0..47 {
+        ctx.counter("remote-drain.exhaustion", ordinal, 0);
+    }
+    let writer_entered = entered.recv_timeout(Duration::from_secs(3)).is_ok();
+    for ordinal in 47..200 {
+        ctx.counter("remote-drain.exhaustion", ordinal, 0);
+    }
+    let finalization = producer.seal().unwrap();
+    final_tx.send(finalization).unwrap();
+    drop(final_tx);
+    let released = release.send(()).is_ok();
+    let summary = writer_thread.join().unwrap().unwrap();
+
+    assert!(writer_entered && released);
+    assert!(
+        !summary.complete,
+        "bounded FIFO exhaustion must never look complete"
+    );
+    assert!(summary
+        .failure_reasons
+        .iter()
+        .any(|reason| reason == "PRODUCER_BACKPRESSURE_TIMEOUT"));
+    assert!(summary
+        .failure_reasons
+        .iter()
+        .any(|reason| reason == "REMOTE_PRODUCER_INCOMPLETE"));
+    let drain = summary.collector_costs.remote_drain_queue.as_ref().unwrap();
+    assert_eq!(drain.capacity, 4);
+    assert_eq!(drain.high_water, 4);
+    assert_eq!(summary.queue_high_water_events, 4);
+    assert_eq!(
+        summary.queue_high_water_includes_inflight_reservations,
+        Some(false)
+    );
+    assert_eq!(summary.attempted_events, 200);
+    assert!(summary.written_events < summary.attempted_events);
+
+    drop(ctx);
+    drop(ring);
+    std::fs::remove_dir_all(output).unwrap();
+    std::fs::remove_file(ring_path).unwrap();
+}
+
 #[test]
 fn remote_writer_rejects_mismatched_enabled_finalization_flag() {
     let output = directory("remote-enabled-flag-mismatch");
@@ -2271,7 +2545,7 @@ fn remote_writer_rejects_mismatched_enabled_finalization_flag() {
         RemoteWriterConfig {
             invocation_id: "remote-enabled-mismatch".into(),
             enabled: true,
-            helper_arena_bytes: 1024 * 1024,
+            helper_arena_bytes: 4 * 1024 * 1024,
             chunk_bytes: 4096,
             control_reserve_bytes: 64 * 1024,
             sink_reserve_bytes: 0,
@@ -2333,7 +2607,7 @@ fn remote_writer_keeps_durable_prefix_when_reservation_never_resolves() {
         RemoteWriterConfig {
             invocation_id: "remote-pending-test".to_owned(),
             enabled: true,
-            helper_arena_bytes: 1024 * 1024,
+            helper_arena_bytes: 4 * 1024 * 1024,
             chunk_bytes: 4096,
             control_reserve_bytes: 64 * 1024,
             sink_reserve_bytes: 0,
