@@ -25,6 +25,13 @@ BOOTSTRAP_BUILD_PROFILE = {
     'lto': 'thin', 'codegen_units': 1,
 }
 EXTENSION_PROFILE_OVERRIDE = 'profile.release.package."edinburgh-granular-v3".opt-level="z"'
+CLOSURE_EVIDENCE_DIRECTORIES = (
+    'raw', 'attempts', 'sealed-reserve', 'source', 'build', 'references', 'models',
+    'predictions', 'reports', 'derived', 'inputs', 'metadata', 'plans', 'plans-r2',
+    'historical', 'historical-import', 'platform', 'orders', 'qualification',
+    'validation', 'sources', 'dependencies', 'deployment', 'budget', 'receipts',
+    'reviews', 'state', 'calibration', 'discovery', 'confirmation', 'remote-cache',
+)
 
 
 def normalize_command_output(argv):
@@ -377,7 +384,7 @@ def verify_local(root, directory):
     return {'status': 'VERIFIED_LOCAL_ONLY', 'artifact_paths': [output, identity_path, auxiliary_schema_path, *references, *fixture_assertions, *fixture_markers, *fixture_shapes, *fixture_metrics, *fixture_traces]}
 
 
-def build(root, directory):
+def build(root, directory, reuse_identical_worker=False):
     verified = require_verified_sources(root)
     root = Path(root).resolve()
     # Artifact names are keyed by the immutable source closure. Keep previous
@@ -428,14 +435,17 @@ def build(root, directory):
         launcher_command = [str(zig), 'cc', '-target', 'x86_64-linux-musl', '-static', '-Os',
                             '-fno-stack-protector', '-Wl,--build-id=none', str(launcher_source), '-o', str(launcher)]
     reused_manifest = None
+    reuse_reason = None
     cargo_lambda_available = bool(shutil.which('cargo-lambda', path=build_env.get('PATH')))
     if not toolchain and not cargo_lambda_available:
         cargo_lambda_available = os.system('command -v cargo-lambda >/dev/null 2>&1') == 0
-    if cargo_lambda_available:
+    if cargo_lambda_available and not reuse_identical_worker:
         subprocess_checked(command, root, directory, 'lambda-build', env=build_env)
         if extension_command:
             subprocess_checked(extension_command, root, directory, 'telemetry-extension-build', env=build_env)
     else:
+        reuse_error_prefix = ('IDENTICAL_WORKER_REUSE' if reuse_identical_worker
+                              else 'CARGO_LAMBDA_UNAVAILABLE')
         # Controller/archive-only edits do not change the already-built worker.
         # Reuse is admitted only when every worker/compiler input in the prior
         # frozen closure and all external launcher identities verify.
@@ -444,17 +454,29 @@ def build(root, directory):
         old_hash = prior.get('source_freeze_sha256') if prior else None
         old_freeze = root / 'evidence/source/history' / f'freeze.json.{old_hash}.json' if old_hash else None
         if not old_freeze or not old_freeze.is_file() or digest(old_freeze) != old_hash:
-            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_FROZEN_BUILD_NOT_RECOVERABLE')
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_FROZEN_BUILD_NOT_RECOVERABLE')
         old_rows = {item['path']: item for item in json.loads(old_freeze.read_text())['artifacts']}
-        worker_inputs = [p for p in source_paths(root) if requires_worker_rebuild(root, p)]
-        for source in worker_inputs:
-            rel = str(source.relative_to(root)); old = old_rows.get(rel)
+        current_worker_inputs = {str(p.relative_to(root)) for p in source_paths(root)
+                                 if requires_worker_rebuild(root, p)}
+        prior_worker_inputs = set()
+        for rel in old_rows:
+            relative = Path(rel)
+            if relative.is_absolute() or '..' in relative.parts:
+                raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_FROZEN_INPUT_PATH_INVALID:' + rel)
+            candidate = root / relative
+            if requires_worker_rebuild(root, candidate):
+                prior_worker_inputs.add(rel)
+        if prior_worker_inputs != current_worker_inputs:
+            raise RuntimeError(reuse_error_prefix + '_AND_WORKER_INPUT_SET_CHANGED')
+        for rel in sorted(current_worker_inputs):
+            source = root / rel
+            old = old_rows.get(rel)
             if old is None or old['sha256'] != digest(source) or old['bytes'] != source.stat().st_size:
-                raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_WORKER_INPUT_CHANGED:' + rel)
+                raise RuntimeError(reuse_error_prefix + '_AND_WORKER_INPUT_CHANGED:' + rel)
         old_lambda_dir = root / prior.get('lambda_dir', '')
         if (old_lambda_dir.is_symlink() or not old_lambda_dir.is_dir()
                 or not old_lambda_dir.resolve().is_relative_to(root)):
-            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_ARTIFACT_PATH_INVALID')
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_ARTIFACT_PATH_INVALID')
         old_artifact_dir = old_lambda_dir.parent
         old_binary = old_lambda_dir / 'bootstrap/bootstrap'
         old_extension = old_lambda_dir / 'telemetry-extension/bootstrap'
@@ -462,9 +484,9 @@ def build(root, directory):
             old_extension = old_lambda_dir / 'telemetry-extension/telemetry-extension'
         old_launcher = old_artifact_dir / 'telemetry-limit-launcher'
         if not old_binary.is_file() or (extension_command and not old_extension.is_file()):
-            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_BINARY_MISSING')
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_BINARY_MISSING')
         if digest(old_binary) != prior.get('bootstrap_sha256') or (extension_command and digest(old_extension) != prior.get('extension_sha256')):
-            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_BINARY_CHANGED')
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_BINARY_CHANGED')
 
         def normalize_lambda_dir(argv):
             normalized = list(argv or [])
@@ -477,21 +499,21 @@ def build(root, directory):
 
         if (normalize_lambda_dir(prior.get('command')) != normalize_lambda_dir(command)
                 or prior.get('build_toolchain') != toolchain):
-            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_BUILD_COMMAND_MISMATCH')
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_BUILD_COMMAND_MISMATCH')
         if extension_command and (
                 prior.get('extension_build_profile') != EXTENSION_BUILD_PROFILE
                 or prior.get('bootstrap_build_profile') != BOOTSTRAP_BUILD_PROFILE
                 or normalize_lambda_dir(prior.get('extension_command')) != normalize_lambda_dir(extension_command)
                 or prior.get('extension_profile_override') != EXTENSION_PROFILE_OVERRIDE):
-            raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_EXTENSION_PROFILE_MISMATCH')
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_EXTENSION_PROFILE_MISMATCH')
         if extension_command:
             if not old_launcher.is_file() or digest(old_launcher) != prior.get('launcher_sha256'):
-                raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_LAUNCHER_BINARY_CHANGED_OR_MISSING')
+                raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_LAUNCHER_BINARY_CHANGED_OR_MISSING')
             if (prior.get('launcher_source_sha256') != digest(launcher_source)
                     or prior.get('launcher_license_sha256') != digest(launcher_license)):
-                raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_LAUNCHER_SOURCE_CHANGED')
+                raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_LAUNCHER_SOURCE_CHANGED')
             if normalize_command_output(prior.get('launcher_command')) != normalize_command_output(launcher_command):
-                raise RuntimeError('CARGO_LAMBDA_UNAVAILABLE_AND_PRIOR_LAUNCHER_COMMAND_MISMATCH')
+                raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_LAUNCHER_COMMAND_MISMATCH')
         binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
         extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap' if extension_command else None
         binary.parent.mkdir(parents=True, exist_ok=True)
@@ -501,13 +523,15 @@ def build(root, directory):
             shutil.copyfile(old_extension, extension)
             shutil.copyfile(old_launcher, launcher)
         reused_manifest = digest(prior_path)
+        reuse_reason = ('EXPLICIT_IDENTICAL_WORKER_OPT_IN' if reuse_identical_worker
+                        else 'CARGO_LAMBDA_UNAVAILABLE_STRICT_REUSE_FALLBACK')
     binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
     extension = None
     if extension_command:
         extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap'
         if not extension.exists():
             extension = artifact_dir_abs / 'lambda/telemetry-extension/telemetry-extension'
-        if cargo_lambda_available:
+        if cargo_lambda_available and not reuse_identical_worker:
             subprocess_checked(launcher_command, root, directory, 'telemetry-limit-launcher-build', env=build_env)
     if source_identity(root, allow_pending_approvals=True) != verified:
         raise ValueError('SOURCE_CHANGED_DURING_BUILD; no deployable build gate may be issued')
@@ -594,6 +618,8 @@ def build(root, directory):
                                      'policy': 'CARGO_PROFILE_* and rustflags overrides are removed before pinned release builds',
                                  },
                                  'build_toolchain': toolchain,
+                                 'reuse_identical_worker_requested': bool(reuse_identical_worker),
+                                 'reuse_reason': reuse_reason,
                                  'pending_approval_references': json.loads(freeze.read_text()).get('pending_approval_references', [])}
     if reused_manifest:
         manifest_record.update(build_mode='REUSED_IDENTICAL_FROZEN_WORKER_BINARIES', previous_build_manifest_sha256=reused_manifest,
@@ -710,8 +736,25 @@ def qualify_capture(root, config):
         require_gate(root, name)
         require_gate(root, 'platform-' + name)
     require_gate(root, 'operator-mapping')
+    from controller import deployment_generation_cohort
+    records_by_block = {}
+    generation_cohorts = {}
+    for block in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
+        block_records = read_records(ledger_path(root, block))
+        order_path = Path(root) / 'evidence/orders' / (block + '.json')
+        if order_path.is_file():
+            order = json.loads(order_path.read_text())
+            generation_cohorts[block] = deployment_generation_cohort(
+                root, config, block, order, block_records, require_restart_review=True)
+        else:
+            # Direct unit callers may construct qualification rows without campaign
+            # preparation; production gates require the frozen order files.
+            generation_cohorts[block] = None
+        records_by_block[block] = block_records
     records = [r for block in ('readiness', 'stress', 'calibration', 'overhead')
-               for r in read_records(ledger_path(root, block)) if r['record_type'] == 'OUTCOME']
+               for r in records_by_block[block] if r['record_type'] == 'OUTCOME'
+               and (generation_cohorts[block] is None
+                    or r.get('attempt_id') in generation_cohorts[block]['current_attempt_ids'])]
     eligible = [r for r in records if r['qualification'].get('benchmark_eligible')]
     resource_contract = telemetry_resource_contract(config)
     from trace_reader import IDENTITY_CONTRACT
@@ -762,6 +805,8 @@ def qualify_capture(root, config):
     evidence = Path(root) / 'evidence/qualification/overhead.json'
     from qualification import overhead_report
     paired = []
+    overhead_cohort = generation_cohorts['overhead']
+    overhead_current_ids = overhead_cohort['current_attempt_ids'] if overhead_cohort else None
     for record in records:
         if record['block'] == 'overhead' and record['cohort'] == 'retained' and record['qualification'].get('benchmark_eligible'):
             observation = record['observation']; cell, treatment = record['cell_id'].rsplit('-', 1)
@@ -769,12 +814,19 @@ def qualify_capture(root, config):
                            'handler_total_ns': observation['model_stages_ns']['handler_ns'] if config.get('application_timing_contract') else observation['stages_ns']['handler_ns']})
     from controller import cell_terminal_states
     order = json.loads((Path(root) / 'evidence/orders/overhead.json').read_text())
-    statuses = cell_terminal_states(config['blocks']['overhead'], order, read_records(ledger_path(root, 'overhead')))
+    statuses = cell_terminal_states(config['blocks']['overhead'], order,
+                                    records_by_block['overhead'], overhead_current_ids)
     report = overhead_report(paired, config, statuses)
     if not report['feasibility_coverage']['complete']:
         raise ValueError('OVERHEAD_160_CELL_ACCOUNTING_INCOMPLETE; unknown failures cannot be labelled infeasible')
     atomic_create_json(evidence, dict(report, source_boundaries=sorted(measured),
                                     identity_contract=IDENTITY_CONTRACT, identity_verified_attempts=len(identity_rows),
+                                    deployment_generation_cohorts={block: ({
+                                        'identity': cohort['identity'],
+                                        'restart_review_sha256': cohort['restart_review_sha256'],
+                                        'historical_attempt_ids': cohort['historical_attempt_ids'],
+                                        'current_attempt_count': len(cohort['current_attempt_ids']),
+                                    } if cohort else None) for block, cohort in generation_cohorts.items()},
                                     telemetry_resource_admission={'contract': resource_contract,
                                         'observed_remote_trace_limits': [
                                             {'producer_arena_bytes': arena,
@@ -913,7 +965,7 @@ def dispatch(args, root, config, directory):
         atomic_create_json(output, result)
         return {'status': 'ARCHIVE_BYTES_VERIFIED_OFFLINE' if scope == 'full-local' else 'LOCAL_ANALYSIS_AND_REFERENCE_BINDINGS_VERIFIED_OFFLINE', 'artifact_paths': [output]}
     if command == 'build':
-        return build(root, directory)
+        return build(root, directory, reuse_identical_worker=getattr(args, 'reuse_identical_worker', False))
     if command == 'usage':
         from operations import write_usage_report
         return write_usage_report(root, config, directory / 'observed-usage.json')
@@ -1004,7 +1056,8 @@ def dispatch(args, root, config, directory):
         output = root / 'evidence/closure/index.json'
         # Capture all completed action directories; this close action's terminal receipt
         # is written afterward and binds the resulting closure manifest by SHA.
-        includes = [root / 'evidence' / name for name in ('raw', 'attempts', 'sealed-reserve', 'source', 'build', 'references', 'models', 'predictions', 'reports', 'derived', 'inputs', 'metadata', 'plans', 'plans-r2', 'historical', 'historical-import', 'platform', 'orders', 'qualification', 'validation', 'sources', 'dependencies', 'deployment', 'budget', 'receipts', 'state', 'calibration', 'discovery', 'confirmation', 'remote-cache') if (root / 'evidence' / name).exists()]
+        includes = [root / 'evidence' / name for name in CLOSURE_EVIDENCE_DIRECTORIES
+                    if (root / 'evidence' / name).exists()]
         includes += [p for p in sorted((root / 'evidence/actions').iterdir()) if p.is_dir() and p != Path(directory) and (p / 'terminal.json').exists()]
         includes.append(root / 'evidence/gates')
         includes += [path for path in source_paths(root) if not path.is_relative_to(root / 'evidence')]
@@ -1080,8 +1133,12 @@ def main(argv=None):
     parser.add_argument('--archive-scope', choices=['full-local', 'local-analysis', 'remote-complete'], default='full-local')
     parser.add_argument('--archive-path', action='append', help='Exact relative manifest payload path to restore; repeat to select multiple. Omit to restore every referenced raw payload.')
     parser.add_argument('--limit', type=int); parser.add_argument('--attempt-id')
+    parser.add_argument('--reuse-identical-worker', action='store_true',
+                        help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
     parser.add_argument('--proof', type=Path); parser.add_argument('--unseal-receipt', type=Path)
     args = parser.parse_args(raw); root = args.root.resolve(); config = configuration(root)
+    if args.reuse_identical_worker and args.command != 'build':
+        parser.error('--reuse-identical-worker is valid only with the build command')
     if args.limit is not None and args.limit <= 0:
         parser.error('limit must be positive')
     if args.output and not args.output.is_absolute():

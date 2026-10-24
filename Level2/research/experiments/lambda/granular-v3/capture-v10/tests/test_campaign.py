@@ -521,8 +521,11 @@ class CampaignTests(unittest.TestCase):
             (root/'config/build-toolchain.json').write_text(json.dumps(toolchain))
             freeze=root/'evidence/source/freeze.json';freeze.parent.mkdir(parents=True)
             freeze.write_text('{"schema_version":3,"status":"FROZEN","artifacts":[],"pending_approval_references":[]}\n')
+            worker_source=root/'src/worker.rs';worker_source.write_text('fn main() {}\n')
+            worker_inputs=[worker_source]
             history=root/'evidence/source/history';history.mkdir(parents=True)
-            old_freeze_body='{"artifacts":[]}'
+            old_freeze_body=json.dumps({'artifacts':[{'path':'src/worker.rs','bytes':worker_source.stat().st_size,
+                'sha256':digest(worker_source)}]},separators=(',',':'))
             old_hash=__import__('hashlib').sha256(old_freeze_body.encode()).hexdigest()
             old_freeze=history/f'freeze.json.{old_hash}.json';old_freeze.write_text(old_freeze_body)
             old_dir=root/'evidence/build/artifacts'/old_hash
@@ -553,19 +556,31 @@ class CampaignTests(unittest.TestCase):
             build_manifest=root/'evidence/build/manifest.json';build_manifest.parent.mkdir(parents=True,exist_ok=True);build_manifest.write_text(json.dumps(prior))
             verified={'schema_version':3,'artifacts':[]}
             with patch('campaign.require_verified_sources',return_value=verified),patch('campaign.source_identity',return_value=verified),\
-                 patch('campaign.freeze_sources',return_value=freeze),patch('campaign.source_paths',return_value=[]),\
-                 patch('campaign.shutil.which',return_value=None),patch('campaign.subprocess_checked',side_effect=AssertionError('reuse must not compile')):
+                 patch('campaign.freeze_sources',return_value=freeze),patch('campaign.source_paths',return_value=worker_inputs),\
+                 patch('campaign.shutil.which',return_value='/tools/cargo-lambda'),patch('campaign.subprocess_checked',side_effect=AssertionError('reuse must not compile')):
+                worker_source.write_text('fn main() { /* changed */ }\n')
+                with self.assertRaisesRegex(RuntimeError,'IDENTICAL_WORKER_REUSE_AND_WORKER_INPUT_CHANGED:src/worker.rs'):
+                    build(root,root/'action',reuse_identical_worker=True)
+                worker_source.write_text('fn main() {}\n')
+                worker_inputs.clear()
+                worker_source.unlink()
+                with self.assertRaisesRegex(RuntimeError,'IDENTICAL_WORKER_REUSE_AND_WORKER_INPUT_SET_CHANGED'):
+                    build(root,root/'action',reuse_identical_worker=True)
+                worker_source.write_text('fn main() {}\n')
+                worker_inputs.append(worker_source)
                 prior['extension_build_profile']=None
                 build_manifest.write_text(json.dumps(prior))
                 with self.assertRaisesRegex(RuntimeError,'PRIOR_EXTENSION_PROFILE_MISMATCH'):
-                    build(root,root/'action')
+                    build(root,root/'action',reuse_identical_worker=True)
                 prior['extension_build_profile']={'package':'edinburgh-granular-v3','profile':'release','opt_level':'z','lto':'thin','codegen_units':1}
                 build_manifest.write_text(json.dumps(prior))
-                result=build(root,root/'action')
+                result=build(root,root/'action',reuse_identical_worker=True)
             manifest=json.loads(build_manifest.read_text())
             new_dir=root/manifest['lambda_dir']
             self.assertEqual(result['status'],'BUILT_NOT_DEPLOYED')
             self.assertEqual(manifest['build_mode'],'REUSED_IDENTICAL_FROZEN_WORKER_BINARIES')
+            self.assertTrue(manifest['reuse_identical_worker_requested'])
+            self.assertEqual(manifest['reuse_reason'],'EXPLICIT_IDENTICAL_WORKER_OPT_IN')
             self.assertEqual(digest(new_dir/'bootstrap/bootstrap'),digest(bootstrap))
             self.assertEqual(digest(new_dir/'telemetry-extension/bootstrap'),digest(extension))
             self.assertEqual(digest((new_dir.parent/'telemetry-limit-launcher')),digest(old_launcher))

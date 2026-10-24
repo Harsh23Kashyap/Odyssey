@@ -149,10 +149,11 @@ def read_records(path):
 
 class CellState:
     """Pending dispatches block progress. Every dispatch, including failure, consumes cap."""
-    def __init__(self, definition, records=()):
+    def __init__(self, definition, records=(), eligible_attempt_ids=None):
         self.definition = definition
         self.dispatches = {}; self.outcomes = {}; self.process_id = None
         self.conditioned = 0; self.retained = 0
+        self.eligible_attempt_ids = eligible_attempt_ids
         for row in records:
             self.consume(row)
 
@@ -168,7 +169,8 @@ class CellState:
             self.outcomes[identity] = row
             observation = row.get('observation', {})
             process = observation.get('process_uuid', observation.get('lifecycle', {}).get('process_uuid') if isinstance(observation.get('lifecycle'), dict) else None)
-            ok = row.get('qualification', {}).get('benchmark_eligible') is True
+            ok = (row.get('qualification', {}).get('benchmark_eligible') is True
+                  and (self.eligible_attempt_ids is None or identity in self.eligible_attempt_ids))
             lifecycle = observation.get('lifecycle')
             classification = lifecycle.get('classification') if isinstance(lifecycle, dict) else lifecycle
             if process != self.process_id or not ok or classification in ('cold', 'reset', 'unknown'):
@@ -213,6 +215,148 @@ class CellState:
         return 'conditioning' if self.conditioned < self.definition['conditioning'] else 'retained'
 
 
+def deployment_generation_cohort(root, config, block, order, records, require_restart_review=False):
+    """Return current-generation outcomes only after an explicit immutable-prefix review.
+
+    Dispatches remain in the state object and continue to count against every cap.
+    This only prevents a prior deployment's successful outcomes from satisfying a
+    current deployment cohort, and prevents its failures from being misattributed
+    to the current binary. Reserve is deliberately opaque and never inspected.
+    """
+    if block == 'reserve':
+        return None
+    root = Path(root)
+    manifest_path = root / 'evidence/build/manifest.json'
+    if not manifest_path.is_file():
+        # Small isolated unit fixtures without a build retain legacy behavior.
+        return None
+    from deployment_generation import resolve_generation, load_generation_index
+    worker = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+    layer = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(
+        root, 'telemetry_layer_path', 'telemetry-layer.zip')
+    generation = resolve_generation(root, config, worker, layer)
+    index = load_generation_index(generation, config)
+    by_memory = {row['memory_mb']: row for row in index['functions']}
+    cell_memory = {row['cell_id']: row['memory_mb'] for row in order}
+    dispatches = {row['attempt_id']: row for row in records if row['record_type'] == 'DISPATCH'}
+    outcomes = {row['attempt_id']: row for row in records if row['record_type'] in ('OUTCOME', 'RESOLUTION')}
+
+    def is_current(attempt_id):
+        dispatch = dispatches.get(attempt_id)
+        if not dispatch:
+            return False
+        memory = cell_memory.get(dispatch.get('cell_id'))
+        current = by_memory.get(memory)
+        observed = dispatch.get('deployment_identity')
+        if not isinstance(current, dict) or not isinstance(observed, dict):
+            return False
+        return observed == {
+            'function_name': current.get('function_name'),
+            'version': current.get('version'),
+            'package_sha256': current.get('package_sha256'),
+        }
+
+    current_ids = {attempt_id for attempt_id in outcomes if is_current(attempt_id)}
+    historical_ids = sorted(set(outcomes) - current_ids)
+    identity = {
+        'source_freeze_sha256': generation.source_freeze_sha256,
+        'build_manifest_sha256': generation.build_manifest_sha256,
+        'worker_package_sha256': generation.worker_package_sha256,
+        'telemetry_layer_sha256': generation.telemetry_layer_sha256,
+        'function_prefix': generation.function_prefix,
+    }
+    receipt_path = root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json')
+    receipt_sha = None
+    if historical_ids or receipt_path.exists():
+        if receipt_path.is_symlink() or not receipt_path.is_file():
+            if historical_ids and require_restart_review:
+                raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_REVIEW_REQUIRED:' + block)
+            return {'identity': identity, 'current_attempt_ids': current_ids,
+                    'restart_review_sha256': None, 'historical_attempt_ids': historical_ids}
+        receipt_sha = digest(receipt_path)
+        review = json.loads(receipt_path.read_text())
+        ledger = ledger_path(root, block)
+        raw = ledger.read_bytes() if ledger.is_file() else b''
+        prefix_bytes = review.get('baseline_ledger_prefix_bytes')
+        if (review.get('schema_version') != 1
+                or review.get('status') != 'ENGINEERING_REVIEWED_RESTART_APPROVED'
+                or review.get('decision') != 'CONTINUE_WITH_CURRENT_DEPLOYMENT_GENERATION'
+                or review.get('block') != block
+                or review.get('current_generation') != identity
+                or not isinstance(review.get('reviewed_by'), str) or not review['reviewed_by'].strip()
+                or not isinstance(review.get('reviewed_utc'), str) or not review['reviewed_utc'].strip()
+                or not isinstance(review.get('rationale'), str) or not review['rationale'].strip()
+                or isinstance(prefix_bytes, bool) or not isinstance(prefix_bytes, int)
+                or prefix_bytes <= 0 or prefix_bytes > len(raw)
+                or raw[prefix_bytes - 1:prefix_bytes] != b'\n'
+                or hashlib.sha256(raw[:prefix_bytes]).hexdigest() != review.get('baseline_ledger_prefix_sha256')):
+            raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_REVIEW_INVALID:' + block)
+
+        prefix_rows = []
+        prefix_hashes = {}
+        for line in raw[:prefix_bytes].splitlines(keepends=True):
+            if not line.endswith(b'\n'):
+                raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_PREFIX_TORN:' + block)
+            row = json.loads(line)
+            prefix_rows.append(row)
+            if row.get('record_type') in ('DISPATCH', 'OUTCOME', 'RESOLUTION'):
+                prefix_hashes[(row['record_type'], row.get('attempt_id'))] = hashlib.sha256(line).hexdigest()
+        prefix_dispatches = {row['attempt_id']: row for row in prefix_rows if row.get('record_type') == 'DISPATCH'}
+        prefix_outcomes = {row['attempt_id']: row for row in prefix_rows if row.get('record_type') in ('OUTCOME', 'RESOLUTION')}
+        reviewed = []
+        for attempt_id, outcome in prefix_outcomes.items():
+            dispatch = prefix_dispatches.get(attempt_id)
+            if dispatch is None:
+                raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_PREFIX_ORPHAN:' + block)
+            memory = cell_memory.get(dispatch.get('cell_id'))
+            current = by_memory.get(memory)
+            expected_dispatch = ({'function_name': current.get('function_name'), 'version': current.get('version'),
+                                  'package_sha256': current.get('package_sha256')} if current else None)
+            if dispatch.get('deployment_identity') != expected_dispatch:
+                reviewed.append({
+                    'attempt_id': attempt_id,
+                    'dispatch_line_sha256': prefix_hashes[('DISPATCH', attempt_id)],
+                    'outcome_line_sha256': prefix_hashes[(outcome['record_type'], attempt_id)],
+                    'record_type': outcome['record_type'],
+                    'prior_deployment_identity': dispatch.get('deployment_identity'),
+                })
+        if reviewed != review.get('reviewed_historical_attempts'):
+            raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_REVIEWED_ATTEMPTS_MISMATCH:' + block)
+
+        # The baseline is immutable; any later append must belong to this exact
+        # generation. Current failures are still hard stops below.
+        suffix_records = read_records_from_bytes(raw[prefix_bytes:])
+        suffix_dispatches = {row['attempt_id']: row for row in suffix_records if row.get('record_type') == 'DISPATCH'}
+        suffix_outcomes = {row['attempt_id']: row for row in suffix_records if row.get('record_type') in ('OUTCOME', 'RESOLUTION')}
+        for attempt_id in suffix_outcomes:
+            if not is_current(attempt_id):
+                raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_UNREVIEWED_SUFFIX:' + block)
+        for attempt_id, dispatch in suffix_dispatches.items():
+            if attempt_id not in suffix_outcomes:
+                continue  # Pending records are retained and block dispatch below.
+            if not is_current(attempt_id):
+                raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_UNREVIEWED_SUFFIX:' + block)
+        if set(historical_ids) != {row['attempt_id'] for row in reviewed}:
+            raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_HISTORY_CHANGED:' + block)
+    elif historical_ids and require_restart_review:
+        raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_REVIEW_REQUIRED:' + block)
+    return {'identity': identity, 'current_attempt_ids': current_ids,
+            'restart_review_sha256': receipt_sha, 'historical_attempt_ids': historical_ids}
+
+
+def read_records_from_bytes(data):
+    """Parse a complete append-only JSONL suffix without discarding torn bytes."""
+    if data and not data.endswith(b'\n'):
+        raise ValueError('LEDGER_TORN_RECORD:append after reviewed generation prefix')
+    result = []
+    for number, line in enumerate(data.splitlines(), 1):
+        try:
+            result.append(json.loads(line))
+        except json.JSONDecodeError as error:
+            raise ValueError(f'LEDGER_TORN_RECORD:append suffix:{number}') from error
+    return result
+
+
 def block_ledger_binding(root, config, block):
     """Bind a terminal full-grid decision to exact ledger and order bytes."""
     root = Path(root)
@@ -232,14 +376,21 @@ def block_ledger_binding(root, config, block):
         raise ValueError('PLATFORM_LEDGER_CHANGED_DURING_SNAPSHOT')
     if any(row.get('cell_id') not in expected for row in records):
         raise ValueError('PLATFORM_LEDGER_UNKNOWN_CELL')
-    states = {cell: CellState(control, [r for r in records if r['cell_id'] == cell]) for cell in expected}
+    cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
+    current_ids = cohort['current_attempt_ids'] if cohort else None
+    states = {cell: CellState(control, [r for r in records if r['cell_id'] == cell], current_ids)
+              for cell in expected}
     if any(len(state.dispatches) > control['cap'] for state in states.values()):
         raise ValueError('PLATFORM_LEDGER_ATTEMPT_CAP_EXCEEDED')
     terminal = all(not state.pending and (state.complete or len(state.dispatches) >= control['cap'])
                    for state in states.values())
-    return {'block': block, 'ledger_path': str(path.relative_to(root)), 'ledger_sha256': before,
+    binding = {'block': block, 'ledger_path': str(path.relative_to(root)), 'ledger_sha256': before,
             'order_path': str(order_path.relative_to(root)), 'order_sha256': digest(order_path),
             'terminal_full_block': terminal}
+    if cohort:
+        binding['deployment_cohort'] = cohort['identity']
+        binding['restart_review_sha256'] = cohort['restart_review_sha256']
+    return binding
 
 
 def session_clients(config):
@@ -1036,6 +1187,8 @@ def execute_attempt(root, config, block, cell, state, client, s3, deployment):
         with shared_budget_lock(root, config):
             timed_call('shared_budget_validation', assert_dispatch_budget, root, config, block)
             timed_call('dispatch_ledger_fsync', append_jsonl, path, dispatch); state.consume(dispatch)
+            if state.eligible_attempt_ids is not None:
+                state.eligible_attempt_ids.add(attempt_id)
         # Exceptions deliberately leave DISPATCH pending. Absence is not proof of no execution.
         try:
             encoded = timed_call('request_json_encode', lambda: json.dumps(request).encode())
@@ -1152,13 +1305,30 @@ def run_block(root, config, block, limit=None):
     states = {c['cell_id']: CellState(config['blocks'][block], [r for r in records if r['cell_id'] == c['cell_id']]) for c in order}
     if any(s.pending for s in states.values()):
         raise RuntimeError('UNRESOLVED_INVOCATION_REQUIRES_RECONCILIATION')
+    from deployment_generation import resolve_generation, load_generation_index
+    worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+    layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+    generation = resolve_generation(root, config, worker_package, layer_package)
+    deployment = load_generation_index(generation, config)
+    cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
+    current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
+    if current_attempt_ids is not None:
+        states = {c['cell_id']: CellState(config['blocks'][block],
+                    [r for r in records if r['cell_id'] == c['cell_id']], current_attempt_ids) for c in order}
     for record in records:
+        if (current_attempt_ids is not None and record.get('attempt_id') not in current_attempt_ids):
+            continue
         failure = unexpected_recorder_failure(block, record)
         if failure is not None:
             return recorder_pause_result(root, block, failure, 0, existing=True)
-    if block != 'faults' and any(r.get('qualification', {}).get('qualification_errors') or
-           (r.get('observation', {}).get('query_success') and r.get('qualification', {}).get('query_correct') is False)
-           for r in records if r['record_type'] == 'OUTCOME'):
+    if block != 'faults' and any(
+            (current_attempt_ids is None or r.get('attempt_id') in current_attempt_ids)
+            and (r.get('qualification', {}).get('qualification_errors') or
+                 (r.get('observation', {}).get('query_success')
+                  and r.get('qualification', {}).get('query_correct') is False) or
+                 (r.get('observation', {}).get('controller_terminal_failure') is True
+                  and (r.get('observation', {}).get('failure') or {}).get('category') not in {'OOM', 'TIMEOUT'}))
+            for r in records if r['record_type'] == 'OUTCOME'):
         raise RuntimeError('BLOCK_CONTAINS_IDENTITY_OR_CORRECTNESS_FAILURE; source/campaign must be reviewed before continuing')
     _, client, s3, _ = session_clients(config)
     from remote_archive import CacheHoldError, enabled
@@ -1177,11 +1347,6 @@ def run_block(root, config, block, limit=None):
             enforce_cache(root, config)
         except CacheHoldError:
             return cache_pause_result(root, block, 0)
-    from deployment_generation import resolve_generation, load_generation_index
-    worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
-    layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    generation = resolve_generation(root, config, worker_package, layer_package)
-    deployment = load_generation_index(generation, config)
     by_memory = {r['memory_mb']: r for r in deployment['functions']}
     for memory, row in by_memory.items():
         actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
@@ -1339,12 +1504,15 @@ def export_block(root, block, output, unseal=None):
     rows = []; source_sha = digest(path); records = read_records(path)
     config = json.loads((root / 'config/campaign.json').read_text())
     order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())
-    terminal = cell_terminal_states(config['blocks'][block], order, records)
+    cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
+    current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
+    terminal = cell_terminal_states(config['blocks'][block], order, records, current_attempt_ids)
     for record in records:
         if record['record_type'] not in ('OUTCOME', 'RESOLUTION'):
             continue
         obs = record.get('observation', {}); flags = record.get('qualification', {})
         feature = obs.get('feature_snapshots', {}).get('preinvoke', {})
+        is_current_generation = current_attempt_ids is None or record.get('attempt_id') in current_attempt_ids
         row = dict(schema_version=3, campaign_id=obs.get('campaign_id', config['campaign_id']), block=block, cell_id=record['cell_id'], attempt_id=record['attempt_id'],
                    cohort=record.get('cohort'), request_id=obs.get('request_id'),
                    features=feature, feature_snapshots=obs.get('feature_snapshots', {}), stages_ns=obs.get('stages_ns', {}), nodes=obs.get('nodes', []),
@@ -1366,13 +1534,27 @@ def export_block(root, block, output, unseal=None):
                    source_ledger=str(path.relative_to(root)), source_sha256=source_sha,
                    cell_terminal_status=terminal[record['cell_id']]['terminal_status'],
                    cell_feasibility_status=terminal[record['cell_id']]['feasibility_status'],
+                   deployment_generation_status='CURRENT' if is_current_generation else 'HISTORICAL_REVIEWED',
+                   deployment_generation_identity=cohort['identity'] if cohort else None,
+                   restart_review_sha256=cohort['restart_review_sha256'] if cohort else None,
                    **flags, **obs.get('spec', {}))
+        if not is_current_generation:
+            row['historical_benchmark_eligible'] = row.get('benchmark_eligible')
+            row['benchmark_eligible'] = False
         rows.append(row)
     atomic_create(output, b''.join(json.dumps(r, separators=(',', ':'), allow_nan=False).encode() + b'\n' for r in rows))
     terminal_path = Path(output).with_suffix('.cells.json')
     atomic_create_json(terminal_path, {'block': block, 'source_sha256': source_sha, 'cells': terminal})
     provenance_path = Path(output).with_suffix('.provenance.json')
-    provenance = derivation_provenance(root, [output, terminal_path], [path, root / 'evidence/orders' / (block + '.json')],
+    provenance_inputs = [path, root / 'evidence/orders' / (block + '.json')]
+    if cohort:
+        provenance_inputs.extend([root / 'evidence/source/freeze.json', root / 'evidence/build/manifest.json',
+                                  build_artifact_path(root, 'worker_package_path', 'worker.zip')])
+        if cohort['identity']['telemetry_layer_sha256'] is not None:
+            provenance_inputs.append(build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip'))
+        if cohort['restart_review_sha256']:
+            provenance_inputs.append(root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json'))
+    provenance = derivation_provenance(root, [output, terminal_path], provenance_inputs,
         ['controller.py', 'plan_diff.py', 'rust_debug.py', 'operations.py', 'actions.py'], 'export_block')
     if block == 'reserve':
         from archive import reserve_access_state
@@ -1381,13 +1563,16 @@ def export_block(root, block, output, unseal=None):
     return {'records': len(rows), 'artifact_paths': [output, terminal_path, provenance_path]}
 
 
-def cell_terminal_states(control, order, records):
+def cell_terminal_states(control, order, records, eligible_attempt_ids=None):
     result = {}
     for cell in order:
         related = [r for r in records if r['cell_id'] == cell['cell_id']]
-        state = CellState(control, related)
+        state = CellState(control, related, eligible_attempt_ids)
         final = [r for r in related if r['record_type'] == 'OUTCOME']
         categories = Counter((r.get('observation', {}).get('failure') or {}).get('category', 'UNKNOWN') for r in final)
+        current_final = [r for r in final if eligible_attempt_ids is None or r.get('attempt_id') in eligible_attempt_ids]
+        current_dispatch_count = sum(eligible_attempt_ids is None or attempt_id in eligible_attempt_ids
+                                     for attempt_id in state.dispatches)
         if state.pending:
             status, feasibility = 'PENDING_TRANSPORT_OR_ARCHIVE', 'UNKNOWN'
         elif state.complete:
@@ -1399,12 +1584,16 @@ def cell_terminal_states(control, order, records):
             # Unknown, cold/conditioning, cleanup, correctness, trace and transport failures
             # must not be converted into evidence that the SQL is infeasible.
             resource_failures = {'OOM', 'TIMEOUT', 'STORAGE_EXHAUSTED', 'LOCAL_STORAGE_EXHAUSTED', 'ENGINE_MEMORY_EXHAUSTED'}
-            if (len(final) >= 2 and len(final) == len(state.dispatches) and set(categories) <= resource_failures
+            current_categories = {(r.get('observation', {}).get('failure') or {}).get('category', 'UNKNOWN') for r in current_final}
+            if (len(current_final) >= 2 and len(current_final) == current_dispatch_count
+                    and set(current_categories) <= resource_failures
                     and all((r.get('qualification', {}).get('identity_complete') or r.get('qualification', {}).get('failure_identity_complete'))
-                            and r.get('qualification', {}).get('platform_join_complete') for r in final)):
+                            and r.get('qualification', {}).get('platform_join_complete') for r in current_final)):
                 feasibility = 'CONFIRMED_INFEASIBLE_IN_CAPTURE'
         result[cell['cell_id']] = {'terminal_status': status, 'feasibility_status': feasibility,
                                    'attempts': len(state.dispatches), 'retained': state.retained,
-                                   'failure_counts': dict(categories), 'spec': cell,
+                                   'failure_counts': dict(categories),
+                                   'current_generation_attempts': len(current_final),
+                                   'spec': cell,
                                    'limitation': 'Observed frozen settings only; missing data never implies infeasibility.'}
     return result
