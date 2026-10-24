@@ -1,5 +1,7 @@
 """No-cloud regressions for stopping a campaign after durable recorder loss."""
 import copy
+import base64
+import hashlib
 import io
 import json
 from contextlib import ExitStack, redirect_stdout
@@ -11,6 +13,7 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
 from actions import append_jsonl, atomic_create_json
 from controller import CellState, ledger_path, read_records, run_block, unexpected_recorder_failure
+from deployment_generation import resolve_generation
 
 
 class RecorderFailStopTests(unittest.TestCase):
@@ -27,14 +30,36 @@ class RecorderFailStopTests(unittest.TestCase):
 
     def fixture(self, root, block='readiness', cap=3, retained=1):
         config = {'campaign_id': 'fixture', 'blocks': {block: {'cells': 1, 'cap': cap,
-                   'conditioning': 0, 'retained': retained}}, 'attempt_ceiling': 10}
+                   'conditioning': 0, 'retained': retained}}, 'attempt_ceiling': 10,
+                  'aws': {'account': '123456789012', 'region': 'us-west-1', 'function_prefix': 'fixture'},
+                  'matrix': {'memory_mb': [10240]},
+                  'platform_capture': {'mode': 'cloudwatch_only'}}
         cell = {'cell_id': 'Q6-sf5-m10240-n2', 'query': 'Q6', 'scale_factor': 5,
                 'memory_mb': 10240, 'target_partitions': 2}
         atomic_create_json(root / 'config/campaign.json', config)
         atomic_create_json(root / 'evidence/orders' / (block + '.json'), [cell])
-        atomic_create_json(root / 'evidence/deployment/index.json', {'functions': [
-            {'memory_mb': 10240, 'function_name': 'fixture', 'version': '1',
-             'package_sha256': 'a' * 64, 'telemetry_layer_arn': None, 'telemetry_layer_sha256': None}]})
+        freeze = root / 'evidence/source/freeze.json'; freeze.parent.mkdir(parents=True, exist_ok=True)
+        freeze.write_text('{"status":"FROZEN"}\n')
+        package = root / 'evidence/build/worker.zip'; package.parent.mkdir(parents=True, exist_ok=True)
+        package.write_bytes(b'fixture-worker-package')
+        package_sha = hashlib.sha256(package.read_bytes()).hexdigest()
+        source_sha = hashlib.sha256(freeze.read_bytes()).hexdigest()
+        manifest = root / 'evidence/build/manifest.json'
+        manifest.write_text(json.dumps({'source_freeze_sha256': source_sha, 'package_sha256': package_sha,
+                                        'telemetry_layer_sha256': None}))
+        generation = resolve_generation(root, config, package)
+        function_name = generation.function_prefix + '-m10240'
+        actual = {'FunctionName': function_name,
+                  'CodeSha256': base64.b64encode(bytes.fromhex(package_sha)).decode(), 'Layers': []}
+        row = {'memory_mb': 10240, 'function_name': function_name, 'version': '1', 'package_sha256': package_sha,
+               'source_freeze_sha256': source_sha, 'build_manifest_sha256': generation.build_manifest_sha256,
+               'telemetry_layer_arn': None, 'telemetry_layer_sha256': None, 'configuration': actual}
+        index = {'schema_version': 1, 'account': config['aws']['account'], 'functions': [row],
+                 'generation': {'source_freeze_sha256': source_sha,
+                    'build_manifest_sha256': generation.build_manifest_sha256,
+                    'worker_package_sha256': package_sha, 'telemetry_layer_sha256': None,
+                    'function_prefix': generation.function_prefix}, 'telemetry_layer': None}
+        atomic_create_json(generation.directory / 'index.json', index)
         guards = {'allowance_bytes': {}, 'default_bytes': 64 * 1024 ** 2, 'semantics': 'fixture'}
         atomic_create_json(root / 'evidence/orders' / (block + '-storage-guard.json'), guards)
         return config, cell, guards

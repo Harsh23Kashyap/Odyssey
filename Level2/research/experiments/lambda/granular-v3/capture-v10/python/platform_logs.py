@@ -113,27 +113,35 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
     atomic_create_json(directory / 'started.json', {'schema_version': 3, 'block': block, 'capture_id': capture_id,
         'start_time_ms': start_ms, 'end_time_ms': end_ms, 'max_pages_per_group': max_pages_per_group,
         'ledger_sha256': binding['ledger_sha256'], 'ledger_binding': binding, 'status': 'STARTED'})
-    memories = sorted({json.loads((root / r['request_path']).read_text())['spec']['memory_mb'] for r in dispatches})
+    groups_by_memory = {}
+    for dispatch in dispatches:
+        memory = json.loads((root / dispatch['request_path']).read_text())['spec']['memory_mb']
+        deployment_identity = dispatch.get('deployment_identity')
+        function_name = deployment_identity.get('function_name') if isinstance(deployment_identity, dict) else None
+        if not isinstance(function_name, str) or not function_name or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', function_name):
+            raise ValueError('PLATFORM_DISPATCH_DEPLOYMENT_IDENTITY_MISSING_OR_INVALID')
+        groups_by_memory.setdefault(memory, set()).add('/aws/lambda/' + function_name)
     all_events, pages, groups = [], [], []
-    for memory in memories:
-        group = '/aws/lambda/' + config['aws']['function_prefix'] + '-m' + str(memory)
-        token = None; seen_tokens = set(); complete = False
-        for ordinal in range(max_pages_per_group):
-            args = {'logGroupName': group, 'startTime': start_ms, 'endTime': end_ms, 'limit': 10000}
-            if token:
-                args['nextToken'] = token
-            response = logs_client.filter_log_events(**args)
-            path = raw_directory / f'm{memory}-page-{ordinal:05d}.json'
-            atomic_create_json(path, {'request': args, 'response': response})
-            pages.append({'path': str(path.relative_to(root)), 'sha256': digest(path)})
-            all_events.extend(response.get('events', []))
-            token = response.get('nextToken')
-            if token is None:
-                complete = True; break
-            if token in seen_tokens:
-                raise ValueError('CLOUDWATCH_PAGINATION_TOKEN_REPEATED; raw pages preserved')
-            seen_tokens.add(token)
-        groups.append({'log_group': group, 'pagination_complete': complete, 'next_token': token})
+    for memory in sorted(groups_by_memory):
+        for group in sorted(groups_by_memory[memory]):
+            token = None; seen_tokens = set(); complete = False
+            for ordinal in range(max_pages_per_group):
+                args = {'logGroupName': group, 'startTime': start_ms, 'endTime': end_ms, 'limit': 10000}
+                if token:
+                    args['nextToken'] = token
+                response = logs_client.filter_log_events(**args)
+                group_id = hashlib.sha256(group.encode()).hexdigest()[:12]
+                path = raw_directory / f'm{memory}-{group_id}-page-{ordinal:05d}.json'
+                atomic_create_json(path, {'request': args, 'response': response})
+                pages.append({'path': str(path.relative_to(root)), 'sha256': digest(path)})
+                all_events.extend(response.get('events', []))
+                token = response.get('nextToken')
+                if token is None:
+                    complete = True; break
+                if token in seen_tokens:
+                    raise ValueError('CLOUDWATCH_PAGINATION_TOKEN_REPEATED; raw pages preserved')
+                seen_tokens.add(token)
+            groups.append({'log_group': group, 'pagination_complete': complete, 'next_token': token})
     result = join_reports(attempts, all_events)
     if cloudwatch_only:
         # This profile never subscribes to the Telemetry API or looks for its S3

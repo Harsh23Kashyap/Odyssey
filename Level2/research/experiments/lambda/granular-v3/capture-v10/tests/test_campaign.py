@@ -399,7 +399,8 @@ class CampaignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); base = root / 'attempt'; base.mkdir()
             state = CellState({'cap': 2, 'conditioning': 0, 'retained': 1})
-            dispatch = {'record_type': 'DISPATCH', 'attempt_id': 'a', 'deployment_identity': {'version': '1', 'package_sha256': 'build'}}
+            dispatch = {'record_type': 'DISPATCH', 'attempt_id': 'a', 'deployment_identity': {
+                'function_name': 'fixture-g123456789abc-ab12cd34-m1769', 'version': '1', 'package_sha256': 'build'}}
             state.consume(dispatch)
             request = {'campaign_id': 'c', 'block': 'stress', 'cell_id': 'cell', 'attempt_id': 'a',
                 'spec': {'memory_mb': 1769}, 'expected_identities': {'build': 'build'}, 'preinvoke_snapshot': {}}
@@ -641,12 +642,18 @@ class CampaignTests(unittest.TestCase):
             def wait(self,**kwargs):pass
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);package=root/'evidence/build/worker.zip';package.parent.mkdir(parents=True);package.write_bytes(b'worker')
+            freeze=root/'evidence/source/freeze.json';freeze.parent.mkdir(parents=True);freeze.write_text('{"status":"FROZEN"}\n')
+            from actions import digest
+            (root/'evidence/build/manifest.json').write_text(json.dumps({'source_freeze_sha256':digest(freeze),
+                'package_sha256':digest(package),'telemetry_layer_sha256':None}))
+            legacy_index=root/'evidence/deployment/index.json';legacy_index.parent.mkdir(parents=True);legacy_index.write_text('{"legacy_receipt":"preserve"}\n')
             client=Client()
-            with patch('controller.verify_sources',return_value='source'),patch('controller.session_clients',return_value=(None,client,None,{'Account':self.cloudwatch['aws']['account']})):
+            with patch('controller.verify_sources',return_value=digest(freeze)),patch('controller.session_clients',return_value=(None,client,None,{'Account':self.cloudwatch['aws']['account']})):
                 result=deploy(root,self.cloudwatch)
             self.assertEqual(len(client.created),4)
             self.assertEqual(result['telemetry_extension_status'],'NOT_DEPLOYED')
-            index=json.loads((root/'evidence/deployment/index.json').read_text())
+            index=json.loads(result['artifact_paths'][0].read_text())
+            self.assertEqual(json.loads(legacy_index.read_text()),{'legacy_receipt':'preserve'})
             self.assertIsNone(index['telemetry_layer'])
             self.assertTrue(all(r['telemetry_layer_arn'] is None and r['telemetry_layer_sha256'] is None for r in index['functions']))
             self.assertFalse((root/'evidence/deployment/telemetry-layer-publish-started.json').exists())
@@ -682,14 +689,26 @@ class CampaignTests(unittest.TestCase):
     def test_cloudwatch_cleanup_never_calls_layer_api(self):
         from controller import cleanup,deploy_layer,function_config
         from unittest.mock import patch
+        import copy
         class Client:
             def __getattr__(self,name):raise AssertionError('Layer API forbidden: '+name)
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);atomic_create_json(root/'evidence/deployment/index.json',{'functions':[],'telemetry_layer':None})
+            root=Path(tmp);freeze=root/'evidence/source/freeze.json';freeze.parent.mkdir(parents=True);freeze.write_text('{"status":"FROZEN"}\n')
+            package=root/'evidence/build/worker.zip';package.parent.mkdir(parents=True);package.write_bytes(b'worker')
+            from actions import digest
+            manifest=root/'evidence/build/manifest.json';manifest.write_text(json.dumps({'source_freeze_sha256':digest(freeze),
+                'package_sha256':digest(package),'telemetry_layer_sha256':None}))
+            from deployment_generation import resolve_generation
+            cleanup_config=copy.deepcopy(self.cloudwatch);cleanup_config['matrix']['memory_mb']=[]
+            generation=resolve_generation(root,cleanup_config,package)
+            atomic_create_json(generation.directory/'index.json',{'schema_version':1,'account':self.cloudwatch['aws']['account'],'generation':{
+                'source_freeze_sha256':generation.source_freeze_sha256,'build_manifest_sha256':generation.build_manifest_sha256,
+                'worker_package_sha256':generation.worker_package_sha256,'telemetry_layer_sha256':None,
+                'function_prefix':generation.function_prefix},'functions':[],'telemetry_layer':None})
             client=Client()
             self.assertIsNone(deploy_layer(root,self.cloudwatch,client,'source'))
             with patch('controller.session_clients',return_value=(None,client,None,None)):
-                result=cleanup(root,self.cloudwatch)
+                result=cleanup(root,cleanup_config)
             self.assertEqual(result['telemetry_extension_status'],'NOT_DEPLOYED_NO_LAYER_API_CALLED')
             with self.assertRaisesRegex(ValueError,'CLOUDWATCH_ONLY_LAYER_MUST_BE_ABSENT'):
                 function_config(self.cloudwatch,1769,'a'*64,'arn:unexpected','b'*64)
@@ -752,7 +771,8 @@ class CampaignTests(unittest.TestCase):
                 return {'events': [] if self.calls == 1 else [{'eventId': 'one', 'message': message}]}
         with tempfile.TemporaryDirectory() as tmp, patch('controller.time.sleep'):
             root = Path(tmp); client = Logs()
-            value = reconcile_platform_report(root, self.config, root, {'attempt_id': 'a', 'dispatch_started_utc_ns': 10**12},
+            value = reconcile_platform_report(root, self.config, root, {'attempt_id': 'a', 'dispatch_started_utc_ns': 10**12,
+                                              'deployment_identity': {'function_name': 'fixture-g123456789abc-ab12cd34-m1769'}},
                                               1769, 'request', '', logs_client=client)
             self.assertTrue(value['join_complete']); self.assertEqual(client.calls, 2)
             self.assertEqual(len(list(root.rglob('poll-*.json'))), 2)
@@ -764,7 +784,8 @@ class CampaignTests(unittest.TestCase):
             def filter_log_events(self, **kwargs): return {'events': []}
         with tempfile.TemporaryDirectory() as tmp, patch('controller.time.sleep'):
             with self.assertRaisesRegex(RuntimeError, 'REPORT_PENDING'):
-                reconcile_platform_report(Path(tmp), self.config, Path(tmp), {'attempt_id': 'a', 'dispatch_started_utc_ns': 10**12},
+                reconcile_platform_report(Path(tmp), self.config, Path(tmp), {'attempt_id': 'a', 'dispatch_started_utc_ns': 10**12,
+                                          'deployment_identity': {'function_name': 'fixture-g123456789abc-ab12cd34-m1769'}},
                                           1769, 'request', '', logs_client=Logs())
 
     def test_spill_headroom_is_prior_measured_and_frozen_per_block(self):

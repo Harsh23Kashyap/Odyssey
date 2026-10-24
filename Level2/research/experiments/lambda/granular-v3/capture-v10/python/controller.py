@@ -387,11 +387,11 @@ def stop_requested(root, config):
     return {'path':str(path.relative_to(Path(root))),'sha256':digest(path),'state':'STOP_REQUESTED'}
 
 
-def function_config(config, memory, code_sha=None, layer_arn=None, layer_sha=None):
+def function_config(config, memory, code_sha=None, layer_arn=None, layer_sha=None, function_prefix=None):
     aws, controls = config['aws'], config['controls']
     if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') and (layer_arn is not None or layer_sha is not None):
         raise ValueError('CLOUDWATCH_ONLY_LAYER_MUST_BE_ABSENT')
-    return {'FunctionName': aws['function_prefix'] + '-m' + str(memory), 'Runtime': 'provided.al2023',
+    return {'FunctionName': (function_prefix or aws['function_prefix']) + '-m' + str(memory), 'Runtime': 'provided.al2023',
             'Role': f"arn:aws:iam::{aws['account']}:role/{aws['role_name']}", 'Handler': 'bootstrap',
             'Timeout': controls['timeout_seconds'], 'MemorySize': memory, 'Architectures': ['x86_64'],
             'EphemeralStorage': {'Size': controls['tmp_mb']},
@@ -412,20 +412,29 @@ def validate_function(actual, expected, code_sha):
         raise ValueError('DEPLOYMENT_NOT_READY')
 
 
-def deploy_layer(root, config, client, source_sha):
+def deploy_layer(root, config, client, source_sha, generation=None):
     if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal'):
         return None
     package = build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip'); package_sha = digest(package)
-    name = config['aws']['function_prefix'] + '-telemetry'
+    name = (generation.function_prefix if generation else config['aws']['function_prefix']) + '-telemetry'
     description = f"campaign={config['campaign_id']};source={source_sha};sha256={package_sha}"
     def verify(actual):
         if (actual.get('Description') != description or actual.get('CompatibleArchitectures') != ['x86_64']
                 or actual.get('CompatibleRuntimes') != ['provided.al2023']
                 or actual.get('Content', {}).get('CodeSha256') != base64.b64encode(bytes.fromhex(package_sha)).decode()):
             raise ValueError('TELEMETRY_LAYER_IDENTITY_MISMATCH')
-    path = Path(root) / 'evidence/deployment/telemetry-layer.json'
+    path = (generation.directory / 'telemetry-layer.json') if generation else Path(root) / 'evidence/deployment/telemetry-layer.json'
     if path.exists():
-        record = json.loads(path.read_text()); verify(client.get_layer_version(LayerName=name, VersionNumber=record['version']))
+        record = json.loads(path.read_text())
+        if (generation and (record.get('source_freeze_sha256') != generation.source_freeze_sha256
+                or record.get('build_manifest_sha256') != generation.build_manifest_sha256
+                or record.get('package_sha256') != generation.telemetry_layer_sha256
+                or record.get('layer_name') != name)):
+            raise ValueError('DEPLOYMENT_GENERATION_LAYER_RECEIPT_MISMATCH')
+        actual = client.get_layer_version(LayerName=name, VersionNumber=record['version'])
+        if (record.get('arn') != actual.get('LayerVersionArn') or record.get('version') != actual.get('Version')):
+            raise ValueError('DEPLOYMENT_GENERATION_LAYER_RECEIPT_REFERENCE_MISMATCH')
+        verify(actual)
         return record
     matches = []; marker = None
     for _ in range(100):
@@ -445,13 +454,15 @@ def deploy_layer(root, config, client, source_sha):
         actual = client.get_layer_version(LayerName=name, VersionNumber=matches[0]['Version'])
     else:
         atomic_create_json(path.with_name('telemetry-layer-publish-started.json'),
-            {'layer_name': name, 'description': description, 'package_sha256': package_sha, 'status': 'PUBLISH_STARTED'})
+            {'layer_name': name, 'description': description, 'package_sha256': package_sha,
+             **({'build_manifest_sha256': generation.build_manifest_sha256} if generation else {}), 'status': 'PUBLISH_STARTED'})
         actual = client.publish_layer_version(LayerName=name, Description=description,
             Content={'ZipFile': package.read_bytes()}, CompatibleRuntimes=['provided.al2023'], CompatibleArchitectures=['x86_64'])
     verify(actual)
     # Never persist the temporary presigned Content.Location download URL.
     record = {'layer_name': name, 'version': actual['Version'], 'arn': actual['LayerVersionArn'],
-        'package_sha256': package_sha, 'source_freeze_sha256': source_sha, 'description': description,
+        'package_sha256': package_sha, 'source_freeze_sha256': source_sha,
+        **({'build_manifest_sha256': generation.build_manifest_sha256} if generation else {}), 'description': description,
         'content': {k: v for k, v in actual['Content'].items() if k != 'Location'}}
     atomic_create_json(path, record)
     return record
@@ -460,16 +471,25 @@ def deploy_layer(root, config, client, source_sha):
 def deploy(root, config):
     root = Path(root); source_sha = verify_sources(root)
     package = build_artifact_path(root, 'worker_package_path', 'worker.zip'); package_sha = digest(package)
+    layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+    from deployment_generation import resolve_generation, generation_index_path, validate_generation_index
+    generation = resolve_generation(root, config, package, layer_package)
+    if generation.source_freeze_sha256 != source_sha or generation.worker_package_sha256 != package_sha:
+        raise ValueError('DEPLOYMENT_GENERATION_ACTIVE_IDENTITY_MISMATCH')
+    generation.directory.mkdir(parents=True, exist_ok=True)
     _, client, s3, identity = session_clients(config)
-    layer = deploy_layer(root, config, client, source_sha)
+    layer = deploy_layer(root, config, client, source_sha, generation)
     layer_arn = layer['arn'] if layer else None
     layer_sha = layer['package_sha256'] if layer else None
     rows = []
     for memory in config['matrix']['memory_mb']:
-        expected = function_config(config, memory, package_sha, layer_arn, layer_sha)
-        destination = root / 'evidence/deployment' / (str(memory) + '.json')
+        expected = function_config(config, memory, package_sha, layer_arn, layer_sha, generation.function_prefix)
+        destination = generation.directory / (str(memory) + '.json')
         if destination.exists():
             row = json.loads(destination.read_text())
+            if (row.get('source_freeze_sha256') != source_sha or row.get('build_manifest_sha256') != generation.build_manifest_sha256
+                    or row.get('package_sha256') != package_sha or row.get('function_name') != expected['FunctionName']):
+                raise ValueError('DEPLOYMENT_GENERATION_FUNCTION_RECEIPT_MISMATCH')
             actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
             validate_function(actual, expected, package_sha); rows.append(row); continue
         try:
@@ -498,27 +518,43 @@ def deploy(root, config):
                'telemetry_layer_arn': layer_arn, 'telemetry_layer_sha256': layer_sha,
                'platform_capture_mode': platform_capture_mode(config),
                'telemetry_extension_status': 'INTERNAL_RUNTIME_THREADS' if platform_capture_mode(config) == 'telemetry_api_internal' else ('DEPLOYED' if layer else 'NOT_DEPLOYED'),
-               'package_sha256': package_sha, 'configuration': actual, 'source_freeze_sha256': source_sha}
+               'package_sha256': package_sha, 'configuration': actual, 'source_freeze_sha256': source_sha,
+               'build_manifest_sha256': generation.build_manifest_sha256}
         atomic_create_json(destination, row); rows.append(row)
-    destination = root / 'evidence/deployment/index.json'
-    atomic_create_json(destination, {'schema_version': 3, 'account': identity['Account'], 'functions': rows, 'telemetry_layer': layer,
-        'platform_capture_mode': platform_capture_mode(config), 'telemetry_extension_status': 'INTERNAL_RUNTIME_THREADS' if platform_capture_mode(config) == 'telemetry_api_internal' else ('DEPLOYED' if layer else 'NOT_DEPLOYED')})
+    destination = generation_index_path(generation)
+    index = {'schema_version': 1, 'account': identity['Account'], 'generation': {
+        'source_freeze_sha256': generation.source_freeze_sha256,
+        'build_manifest_sha256': generation.build_manifest_sha256,
+        'worker_package_sha256': generation.worker_package_sha256,
+        'telemetry_layer_sha256': generation.telemetry_layer_sha256,
+        'function_prefix': generation.function_prefix}, 'functions': rows, 'telemetry_layer': layer,
+        'platform_capture_mode': platform_capture_mode(config), 'telemetry_extension_status': 'INTERNAL_RUNTIME_THREADS' if platform_capture_mode(config) == 'telemetry_api_internal' else ('DEPLOYED' if layer else 'NOT_DEPLOYED')}
+    validate_generation_index(index, generation, config)
+    if destination.exists():
+        validate_generation_index(json.loads(destination.read_text()), generation, config)
+    else:
+        atomic_create_json(destination, index)
     return {'functions': len(rows), 'telemetry_extension_status': 'INTERNAL_RUNTIME_THREADS' if platform_capture_mode(config) == 'telemetry_api_internal' else ('DEPLOYED' if layer else 'NOT_DEPLOYED'),
-            'artifact_paths': [destination, *([root / 'evidence/deployment/telemetry-layer.json'] if layer else [])]}
+            'artifact_paths': [destination, *([generation.directory / 'telemetry-layer.json'] if layer else [])]}
 
 
 def cleanup(root, config):
     """Delete only exactly matching dedicated v3 functions; retain every S3 artifact."""
     root = Path(root)
-    deployment = json.loads((root / 'evidence/deployment/index.json').read_text())
+    from deployment_generation import resolve_generation, load_generation_index
+    package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+    layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+    generation = resolve_generation(root, config, package, layer_package)
+    deployment = load_generation_index(generation, config)
     _, client, _, _ = session_clients(config)
     outputs = []
+    cleanup_root = root / 'evidence/cleanup/generations' / generation.source_freeze_sha256 / generation.build_manifest_sha256
     for row in deployment['functions']:
         name = row['function_name']
-        if name != config['aws']['function_prefix'] + '-m' + str(row['memory_mb']):
+        if name != generation.function_prefix + '-m' + str(row['memory_mb']):
             raise ValueError('CLEANUP_NAME_NOT_OWNED')
-        before = root / 'evidence/cleanup' / (name + '-before.json')
-        after = root / 'evidence/cleanup' / (name + '-after.json')
+        before = cleanup_root / (name + '-before.json')
+        after = cleanup_root / (name + '-after.json')
         try:
             actual = client.get_function_configuration(FunctionName=name)
         except client.exceptions.ResourceNotFoundException:
@@ -526,7 +562,7 @@ def cleanup(root, config):
                 raise ValueError('FUNCTION_ALREADY_ABSENT_WITHOUT_OWNERSHIP_CLEANUP_RECEIPT')
             atomic_create_json(after, {'function_name': name, 'status': 'ABSENT_VERIFIED', 's3_data_deleted': False})
             outputs.append(after); continue
-        validate_function(actual, function_config(config, row['memory_mb'], row['package_sha256'], row['telemetry_layer_arn'], row['telemetry_layer_sha256']), row['package_sha256'])
+        validate_function(actual, function_config(config, row['memory_mb'], row['package_sha256'], row['telemetry_layer_arn'], row['telemetry_layer_sha256'], generation.function_prefix), row['package_sha256'])
         tags = client.list_tags(Resource=actual['FunctionArn']).get('Tags', {})
         if tags.get('campaign') != config['campaign_id'] or tags.get('source_freeze') != row['source_freeze_sha256']:
             raise ValueError('CLEANUP_OWNERSHIP_TAG_MISMATCH')
@@ -545,9 +581,9 @@ def cleanup(root, config):
             raise ValueError('EXPECTED_TELEMETRY_LAYER_RECORD_MISSING')
         return {'status': 'DEDICATED_FUNCTIONS_REMOVED_ARCHIVE_RETAINED',
                 'telemetry_extension_status': 'NOT_DEPLOYED_NO_LAYER_API_CALLED', 'artifact_paths': outputs}
-    if layer['layer_name'] != config['aws']['function_prefix'] + '-telemetry':
+    if layer['layer_name'] != generation.function_prefix + '-telemetry':
         raise ValueError('CLEANUP_LAYER_NAME_NOT_OWNED')
-    before = root / 'evidence/cleanup/telemetry-layer-before.json'; after = root / 'evidence/cleanup/telemetry-layer-after.json'
+    before = cleanup_root / 'telemetry-layer-before.json'; after = cleanup_root / 'telemetry-layer-after.json'
     try:
         actual = client.get_layer_version(LayerName=layer['layer_name'], VersionNumber=layer['version'])
     except client.exceptions.ResourceNotFoundException:
@@ -744,7 +780,11 @@ def reconcile_platform_report(root, config, base, dispatch, memory, request_id, 
     for poll in range(12):
         token = None
         for page in range(20):
-            args = {'logGroupName': '/aws/lambda/' + config['aws']['function_prefix'] + '-m' + str(memory),
+            deployment_identity = dispatch.get('deployment_identity')
+            function_name = deployment_identity.get('function_name') if isinstance(deployment_identity, dict) else None
+            if not isinstance(function_name, str) or not function_name:
+                raise ValueError('PLATFORM_DISPATCH_DEPLOYMENT_IDENTITY_MISSING')
+            args = {'logGroupName': '/aws/lambda/' + function_name,
                 'startTime': dispatch['dispatch_started_utc_ns'] // 1_000_000 - 300000,
                 'filterPattern': '"' + request_id + '"', 'limit': 10000}
             if token:
@@ -1137,11 +1177,15 @@ def run_block(root, config, block, limit=None):
             enforce_cache(root, config)
         except CacheHoldError:
             return cache_pause_result(root, block, 0)
-    deployment = json.loads((root / 'evidence/deployment/index.json').read_text())
+    from deployment_generation import resolve_generation, load_generation_index
+    worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+    layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+    generation = resolve_generation(root, config, worker_package, layer_package)
+    deployment = load_generation_index(generation, config)
     by_memory = {r['memory_mb']: r for r in deployment['functions']}
     for memory, row in by_memory.items():
         actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
-        validate_function(actual, function_config(config, memory, row['package_sha256'], row['telemetry_layer_arn'], row['telemetry_layer_sha256']), row['package_sha256'])
+        validate_function(actual, function_config(config, memory, row['package_sha256'], row['telemetry_layer_arn'], row['telemetry_layer_sha256'], generation.function_prefix), row['package_sha256'])
     guards = storage_guard_catalog(root, block)
     guard_path = root / 'evidence/orders' / (block + '-storage-guard.json')
     guard_sha = digest(guard_path)

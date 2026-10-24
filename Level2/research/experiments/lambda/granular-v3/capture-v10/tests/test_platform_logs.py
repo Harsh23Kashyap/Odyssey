@@ -99,14 +99,16 @@ class PlatformTests(unittest.TestCase):
     def test_capture_of_complete_reports_for_partial_block_is_archived_without_gate(self):
         from platform_logs import collect
         class Logs:
-            def filter_log_events(self,**kwargs):return {'events':[]}
+            def __init__(self):self.groups=[]
+            def filter_log_events(self,**kwargs):self.groups.append(kwargs['logGroupName']);return {'events':[]}
         class S3:
             def list_objects_v2(self,**kwargs):return {'Contents':[],'IsTruncated':False}
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);config=fixture(root,cap=1)
             request=root/'request.json';atomic_create_json(request,{'spec':{'memory_mb':1769},'artifact_prefix':'campaigns/test/readiness/c0/a'})
             append_jsonl(ledger_path(root,'readiness'),{'record_type':'DISPATCH','cell_id':'c0','attempt_id':'a',
-                'request_path':'request.json','dispatch_started_utc_ns':1_000_000_000})
+                'request_path':'request.json','dispatch_started_utc_ns':1_000_000_000,
+                'deployment_identity':{'function_name':'harsh-lambda-g123456789abc-ab12cd34-m1769'}})
             append_jsonl(ledger_path(root,'readiness'),{'record_type':'RESOLUTION','cell_id':'c0','attempt_id':'a',
                 'outcome':'DEFINITE_REJECTION_NO_EXECUTION','qualification':{'benchmark_eligible':False}})
             result=collect(root,config,'readiness',logs_client=Logs(),s3_client=S3())
@@ -116,6 +118,19 @@ class PlatformTests(unittest.TestCase):
             index=json.loads(result['artifact_paths'][0].read_text())
             started=json.loads(result['artifact_paths'][0].with_name('started.json').read_text())
             self.assertEqual(index['ledger_binding']['ledger_sha256'],started['ledger_sha256'])
+
+    def test_dispatch_without_recorded_function_name_is_rejected(self):
+        from platform_logs import collect
+        class Logs:
+            def filter_log_events(self, **kwargs): return {'events': []}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); config = fixture(root, cells=1, cap=1, platform_mode='cloudwatch_only')
+            atomic_create_json(root/'request.json', {'spec': {'memory_mb': 1769},
+                'artifact_prefix': 'campaigns/test/readiness/c0/a'})
+            append_jsonl(ledger_path(root, 'readiness'), {'record_type': 'DISPATCH', 'cell_id': 'c0',
+                'attempt_id': 'a', 'request_path': 'request.json', 'dispatch_started_utc_ns': 1_000_000_000})
+            with self.assertRaisesRegex(ValueError, 'PLATFORM_DISPATCH_DEPLOYMENT_IDENTITY_MISSING_OR_INVALID'):
+                collect(root, config, 'readiness', logs_client=Logs())
 
     def test_reserve_gate_uses_sealed_binding_without_exposing_outcomes(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -142,7 +157,8 @@ class PlatformTests(unittest.TestCase):
         atomic_create_json(root/'request.json',{'spec':{'memory_mb':1769},
             'artifact_prefix':'campaigns/test/readiness/c0/a'})
         append_jsonl(ledger_path(root,'readiness'),{'record_type':'DISPATCH','cell_id':'c0',
-            'attempt_id':'a','request_path':'request.json','dispatch_started_utc_ns':1_000_000_000})
+            'attempt_id':'a','request_path':'request.json','dispatch_started_utc_ns':1_000_000_000,
+            'deployment_identity':{'function_name':'harsh-lambda-g123456789abc-ab12cd34-m1769'}})
         append_jsonl(ledger_path(root,'readiness'),{'record_type':'OUTCOME','cell_id':'c0',
             'attempt_id':'a','cohort':'readiness','qualification':{'benchmark_eligible':True},
             'observation':{'request_id':'r','process_uuid':'p','lifecycle':'cold'}})
@@ -178,14 +194,16 @@ class PlatformTests(unittest.TestCase):
     def test_cloudwatch_only_missing_report_fails_without_any_telemetry_s3_calls(self):
         from platform_logs import collect
         class Logs:
-            def filter_log_events(self,**kwargs):return {'events':[]}
+            def __init__(self):self.groups=[]
+            def filter_log_events(self,**kwargs):self.groups.append(kwargs['logGroupName']);return {'events':[]}
         class S3:
             def list_objects_v2(self,**kwargs):raise AssertionError('UNEXPECTED_TELEMETRY_LIST')
             def get_object(self,**kwargs):raise AssertionError('UNEXPECTED_TELEMETRY_READ')
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); config=self.capture_fixture(root)
-            result=collect(root,config,'readiness',logs_client=Logs(),s3_client=S3())
+            logs=Logs();result=collect(root,config,'readiness',logs_client=logs,s3_client=S3())
             self.assertFalse(result['platform_complete']);self.assertFalse(result['platform_gate_eligible'])
+            self.assertEqual(logs.groups,['/aws/lambda/harsh-lambda-g123456789abc-ab12cd34-m1769'])
             self.assertFalse(result['reports_complete'])
             index=json.loads(result['artifact_paths'][0].read_text())
             self.assertEqual(index['joins'][0]['status'],'MISSING_REPORT')
