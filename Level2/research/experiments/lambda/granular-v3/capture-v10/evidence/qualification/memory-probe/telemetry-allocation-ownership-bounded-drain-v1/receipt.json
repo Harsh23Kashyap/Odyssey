@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "review_id": "telemetry-allocation-ownership-bounded-drain-v1",
+  "status": "SOURCE_SCOPE_REVIEW_CURRENT_FREEZE_NOT_QUALIFICATION",
+  "source_freeze_sha256": "a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1",
+  "build_manifest_sha256": "b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da",
+  "files": {
+    "README.md": {
+      "bytes": 4501,
+      "sha256": "d37c585be5da4b35e0524dd520f673f8eb05b436fa674a86a1cbe7611677d181"
+    },
+    "source-ownership-review.json": {
+      "bytes": 15894,
+      "sha256": "53c72c28047755ceaa2114f2cb4cdb458e2f77d451b3fc1febd3e5e8a80303e7"
+    }
+  }
+}

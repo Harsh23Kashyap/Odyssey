@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "review_id": "telemetry-allocation-ownership-bounded-drain-v1",
+  "status": "SOURCE_SCOPE_REVIEW_CURRENT_FREEZE_NOT_QUALIFICATION",
+  "purpose": "Independent source ownership review of frozen telemetry allocation and bounded remote-drain paths. This report is documentary evidence only and does not modify or satisfy the canonical telemetry allocation qualification receipt.",
+  "identity": {
+    "source_freeze_sha256": "a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1",
+    "build_manifest_sha256": "b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da",
+    "architecture": "x86_64",
+    "worker_package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687",
+    "telemetry_layer_sha256": "28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201",
+    "bootstrap_sha256": "09627366ec21bf9b0b3dd0427ed9fd928d3afeb871c477dc68af5ea61588e14f",
+    "extension_sha256": "420612739ee0c0aa3234d5c0128a84f4ed59dee15ae0b42db2af6609849bf263",
+    "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+    "contract_path": "config/telemetry-allocation-contract-v2.json",
+    "contract_sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+    "build_manifest_source_freeze_matches": true
+  },
+  "source_closure_reviewed": [
+    {
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "bytes": 5098,
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+      "matches_freeze": true
+    },
+    {
+      "path": "crates/granular-trace/src/lib.rs",
+      "bytes": 166726,
+      "sha256": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd",
+      "matches_freeze": true
+    },
+    {
+      "path": "crates/granular-trace/src/arena.rs",
+      "bytes": 11213,
+      "sha256": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725",
+      "matches_freeze": true
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "bytes": 36732,
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9",
+      "matches_freeze": true
+    },
+    {
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "bytes": 35967,
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/bin/bootstrap.rs",
+      "bytes": 76366,
+      "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/bin/worker_remote_trace.rs",
+      "bytes": 41773,
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/bin/remote_trace_session.rs",
+      "bytes": 80102,
+      "sha256": "fcb13b04d81f693aa918691edbf8faa844d1d08cab60f36cab083508990e9175",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/bin/telemetry_extension.rs",
+      "bytes": 66528,
+      "sha256": "ccf52d82ebfe157aac377bb29126d9dc45866dbbe68eea14b9ace5ffe3b366f0",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "bytes": 12239,
+      "sha256": "1c0b4fadc7350f5dc59747a667458706367fd8e70e4fdb1bb312264d19000502",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/bin/telemetry_process_limit.rs",
+      "bytes": 6780,
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/bin/telemetry_extension_main.rs",
+      "bytes": 1343,
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/telemetry_allocations.rs",
+      "bytes": 1176,
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2",
+      "matches_freeze": true
+    },
+    {
+      "path": "vendor/lambda_runtime-0.14.4/src/requests.rs",
+      "bytes": 7991,
+      "sha256": "47b0143e269c99a17727bd2c30063a391f9a55e4130a27584d4b228a2a22c5a7",
+      "matches_freeze": true
+    }
+  ],
+  "source_observations": [
+    {
+      "id": "worker_scoped_heap",
+      "finding": "Production bootstrap installs ScopedGlobalAlloc as global allocator and initializes the fixed 16 MiB heap before runtime entry. Scoped allocations use that heap and return null on exhaustion rather than falling back to System. The remote producer is created inside an explicit worker AllocationScope; its 4 MiB TelemetryArena backing allocation is therefore nested under that fixed heap.",
+      "references": [
+        "src/bin/bootstrap.rs:37-40",
+        "src/bin/bootstrap.rs:1083-1087",
+        "src/bin/bootstrap.rs:747-757",
+        "src/bin/worker_remote_trace.rs:202-217",
+        "crates/telemetry-fixed-heap/src/lib.rs:714-763",
+        "crates/telemetry-fixed-heap/src/lib.rs:811-835"
+      ]
+    },
+    {
+      "id": "helper_bounded_drain_storage",
+      "finding": "The helper creates its configured 12 MiB TelemetryArena, then reserves 16,384 fixed raw wire-record slots through ArenaBlock. At 176 bytes per slot the queue consumes 2,883,584 bytes (2.75 MiB) within that same arena. Allocation failure is propagated before writer startup. Existing 8 MiB chunk staging and bounded index/catalog storage use the same arena; no second payload Vec is introduced for the new queue.",
+      "references": [
+        "src/bin/remote_trace_session.rs:29-34",
+        "src/bin/remote_trace_session.rs:595-604",
+        "crates/granular-trace/src/lib.rs:1127-1149",
+        "crates/granular-trace/src/lib.rs:3578-3579",
+        "crates/granular-trace/src/arena.rs:31-35",
+        "crates/granular-trace/src/arena.rs:64-84"
+      ]
+    },
+    {
+      "id": "helper_global_and_process_limits",
+      "finding": "The external exporter entry point installs CappedSystemAllocator, then applies and reads back RLIMIT_AS before entering the extension runtime. The Rust allocator cap is 31 MiB for requested GlobalAlloc bytes; helper RLIMIT_AS is 40 MiB and covers the helper process address space, including native mappings and thread stacks. These are nested process limits, not additive caps, and neither is an RSS cap. Arc/other infallible Rust allocation APIs may terminate the process on denied GlobalAlloc requests rather than return a typed queue error; this remains within the capped allocation boundary and is fail-stop, but the fresh runtime evidence must show such termination cannot be mistaken for a complete receipt.",
+      "references": [
+        "src/bin/telemetry_extension_main.rs:12-30",
+        "src/bin/telemetry_extension_allocator.rs:1-6",
+        "src/bin/telemetry_extension_allocator.rs:11-20",
+        "src/bin/telemetry_process_limit.rs:64-115",
+        "config/telemetry-allocation-contract-v2.json:27-58",
+        "crates/granular-trace/src/lib.rs:3578-3617",
+        "src/bin/worker_remote_trace.rs:311-348"
+      ]
+    },
+    {
+      "id": "new_drain_actor_stack",
+      "finding": "The remote ring drain thread requests a 512 KiB stack. It uses a fixed-size stack record while transferring through the arena-backed FIFO. The stack is not part of the 31 MiB Rust GlobalAlloc counter, but it is within the helper process RLIMIT_AS envelope. Spawn errors propagate; panic, cancellation, deadline, abandoned reservation, and incomplete drain paths set failure/incomplete state.",
+      "references": [
+        "crates/granular-trace/src/lib.rs:1370-1415",
+        "crates/granular-trace/src/lib.rs:1423-1438",
+        "crates/granular-trace/src/lib.rs:3593-3617",
+        "crates/granular-trace/src/lib.rs:4348-4457"
+      ]
+    },
+    {
+      "id": "shared_ring_mapping",
+      "finding": "The approved contract charges the shared physical MAP_SHARED backing once within the 56 MiB additive accounting envelope, nested in the helper address-space ceiling, and leaves 8 MiB unassigned. The worker and helper do each map the shared file into their own virtual address spaces, but that does not duplicate the shared physical backing. The 16 MiB worker fixed heap bounds scoped worker telemetry allocations; it is not a worker whole-process RLIMIT_AS. This is the established contract semantics, not a new source escape or blocker introduced by the drain queue. Current source confirms MAP_SHARED and per-handle mapped_bytes; the new queue does not alter ring size or worker mapping behavior.",
+      "references": [
+        "evidence/qualification/telemetry-allocation-x86.json:614-617",
+        "evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/scope-clarification.json:contract/disposition",
+        "crates/telemetry-shared-ring/src/lib.rs:130-135",
+        "crates/telemetry-shared-ring/src/lib.rs:568-595",
+        "src/bin/worker_remote_trace.rs:181-184",
+        "config/telemetry-allocation-contract-v2.json:17-27"
+      ]
+    },
+    {
+      "id": "worker_scope_boundary",
+      "finding": "This review does not expand the prior approved boundary into a whole-worker-process heap claim. The established scope clarification classifies DataFusion query workload allocations, Lambda invocation-body parsing, and runtime network transport as outside the fixed worker telemetry heap. Known in-scope trace construction/finalization edges are synchronously wrapped in AllocationScope (RemoteTrace::begin and finish); trace context instrumentation enters scope at its allocation-bearing methods. AllocationScope is thread-local and !Send, while ScopedFuture enters only during poll; neither fact creates a new escape in the helper-only drain addition. This finite review does not establish ownership for arbitrary worker async/runtime activity outside the named telemetry scope.",
+      "references": [
+        "evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/scope-clarification.json:worker-lambda-runtime-boundaries",
+        "evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/scope-clarification.json:query-runtime-vs-telemetry",
+        "src/bin/bootstrap.rs:747-757",
+        "src/bin/bootstrap.rs:917-920",
+        "crates/granular-trace/src/lib.rs:2280-2295",
+        "crates/granular-trace/src/lib.rs:2360-2366",
+        "crates/telemetry-fixed-heap/src/lib.rs:718-763"
+      ]
+    },
+    {
+      "id": "helper-native-and-sdk-boundary",
+      "finding": "The helper Rust counter observes GlobalAlloc requests; direct native malloc/mmap, stack reservation, fragmentation, and RSS are outside that counter. The helper RLIMIT_AS bounds address-space requests but source inspection does not identify or measure every native SDK/TLS/runtime path. Runtime pressure, native/RSS observations, and exhaustion behavior still require fresh pinned-x86 evidence bound to this package/layer.",
+      "references": [
+        "src/bin/telemetry_extension_allocator.rs:1-6",
+        "src/bin/telemetry_process_limit.rs:64-115",
+        "config/telemetry-allocation-contract-v2.json:29-67"
+      ]
+    },
+    {
+      "id": "runtime-response-scope",
+      "finding": "The vendored Lambda runtime enters AllocationScope around success/error response construction and JSON serialization. This source evidence does not cover all transport or async runtime allocations beyond those scoped constructors; the bootstrap itself records runtime response serialization as not instrumented outside the handler.",
+      "references": [
+        "vendor/lambda_runtime-0.14.4/src/requests.rs:71-85",
+        "vendor/lambda_runtime-0.14.4/src/requests.rs:162-188",
+        "src/bin/bootstrap.rs:1075-1077"
+      ]
+    },
+    {
+      "id": "stale_allocator_module_comment",
+      "finding": "The telemetry-fixed-heap module header says this foundation is not installed by the worker or exporter, but the frozen bootstrap installs it as the worker global allocator and initializes it before runtime entry. This is a documentation mismatch, not a runtime ownership failure.",
+      "references": [
+        "crates/telemetry-fixed-heap/src/lib.rs:1-6",
+        "src/bin/bootstrap.rs:37-40",
+        "src/bin/bootstrap.rs:1083-1087"
+      ]
+    }
+  ],
+  "prior_functional_evidence": {
+    "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/paired-run-archive-audit-v2.json",
+    "sha256": "bf85dc951050bde476919aea1e03d61c796793983f839c4d0479495af58f4003",
+    "status": "PAIRED_ARCHIVES_AUDITED",
+    "purpose": "paired archived Q3/Q9 run audit for the explicitly selected current build; not Lambda resource qualification",
+    "qualification_credit": "NONE; paired Q3/Q9 archive correctness does not establish simultaneous memory-pressure or allocation ownership qualification."
+  },
+  "review_execution": {
+    "source_files_compared_to_frozen_artifacts": 14,
+    "source_hash_mismatches": 0,
+    "tests_run": false,
+    "builds_run": false,
+    "vm_started_by_reviewer": false,
+    "cloud_calls_by_reviewer": false,
+    "production_source_modified": false,
+    "canonical_qualification_receipt_modified": false
+  },
+  "qualification_conclusion": "NOT_QUALIFIED. The source review finds no new uncovered telemetry allocation introduced by the helper bounded-drain queue under the approved additive accounting semantics. Current runtime/pressure qualification is still required because the current freeze/build/package/layer differ from historical receipts; this report itself does not satisfy qualification.",
+  "contract_reconciliation": {
+    "approved_scope_clarification": {
+      "path": "evidence/design/telemetry-allocation-ownership-current-v6/scope-clarification-v1/scope-clarification.json",
+      "source_freeze_sha256": "1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f",
+      "status": "SOURCE_SCOPE_CLARIFICATION_NOT_QUALIFICATION",
+      "interpretations_preserved": [
+        "shared physical ring backing charged once to helper address-space envelope",
+        "DataFusion query workload outside worker telemetry heap",
+        "Lambda input parse and response network transport outside worker fixed-heap scope",
+        "no concrete in-scope source escape found in that finite review"
+      ]
+    },
+    "historical_canonical_receipt": {
+      "path": "evidence/qualification/telemetry-allocation-x86.json",
+      "source_freeze_sha256": "7598c39be51ddaa706f1744cdd0e3d9e0c98488b16251bf83314b5db744e31b6",
+      "build_manifest_sha256": "3bffbe554182026501f1e339728ed4d1c55ba03f29c3e59548f3145ef076b91c",
+      "worker_package_sha256": "445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078",
+      "stage": "LOCAL_PINNED_X86_READINESS",
+      "interpretation": "The receipt defines the approved 56 MiB additive enforcement envelope (worker 16 MiB fixed telemetry heap plus helper 40 MiB RLIMIT_AS), with the 4 MiB producer arena and 31 MiB helper Rust cap nested, the shared ring charged once to helper address space, and 8 MiB unassigned. It explicitly disclaims physical/synchronized RSS, full saturation, and main-campaign admission. The receipt is not artifact evidence for the current a1e6 freeze/build/package/layer."
+    },
+    "current_change_scope": "The new bounded drain slots and drain actor belong to the helper-side RemoteWriter. Their record storage is in the existing helper arena; helper metadata allocations are routed through the existing 31 MiB allocator cap; the 512 KiB drain stack is within helper RLIMIT_AS. No new worker allocation path or second shared-ring backing was introduced.",
+    "new_uncovered_telemetry_allocation_found": false,
+    "remaining_evidence": "Fresh current-build pinned-x86 pressure/runtime evidence is still required because the current binaries differ from the historical receipt. It should observe the existing policy boundaries and incomplete-on-failure behavior; no broader worker process or RSS requirement is inferred."
+  }
+}

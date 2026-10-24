@@ -1,0 +1,15 @@
+[package]
+name = "supplemental-telemetry-pressure-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+granular-trace = { path = "../../../../../../crates/granular-trace" }
+libc = "=0.2.189"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "raw_value"] }
+sha2 = "0.10"
+telemetry-fixed-heap = { path = "../../../../../../crates/telemetry-fixed-heap" }
+telemetry-shared-ring = { path = "../../../../../../crates/telemetry-shared-ring" }
