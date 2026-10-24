@@ -262,9 +262,18 @@ mod tests {
         assert_eq!(limits["helper_rlimit_as"], 40 * MIB);
         assert_eq!(limits["unassigned_headroom"], 8 * MIB);
         assert_eq!(limits.values().sum::<usize>(), TOTAL_BYTES);
-        assert_eq!(manifest["accounting_model"]["producer_arena_bytes"], 4 * MIB);
-        assert_eq!(manifest["accounting_model"]["helper_rust_global_alloc_cap_bytes"], 31 * MIB);
-        assert_eq!(manifest["accounting_model"]["shared_ring_mapping_bytes"], 1_052_672);
+        assert_eq!(
+            manifest["accounting_model"]["producer_arena_bytes"],
+            4 * MIB
+        );
+        assert_eq!(
+            manifest["accounting_model"]["helper_rust_global_alloc_cap_bytes"],
+            31 * MIB
+        );
+        assert_eq!(
+            manifest["accounting_model"]["shared_ring_mapping_bytes"],
+            1_052_672
+        );
         assert_eq!(manifest["strict_64_mib_allocation_gate"], "NOT_MET");
         assert_eq!(manifest["producer_wait_ms"], 100);
     }
