@@ -663,20 +663,12 @@ impl WorkerChunkServer {
                                                 .map_err(io::Error::other)?;
                                         validate_request(&request, &campaign)?;
                                         let (reply, receiver) = mpsc::sync_channel(1);
-                                        sender
-                                            .try_send(ExtensionUploadCommand { request, reply })
-                                            .map_err(|error| match error {
-                                                mpsc::TrySendError::Full(_) => io::Error::new(
-                                                    io::ErrorKind::WouldBlock,
-                                                    "IPC_UPLOAD_QUEUE_FULL",
-                                                ),
-                                                mpsc::TrySendError::Disconnected(_) => {
-                                                    io::Error::new(
-                                                        io::ErrorKind::BrokenPipe,
-                                                        "IPC_UPLOADER_UNAVAILABLE",
-                                                    )
-                                                }
-                                            })?;
+                                        send_upload_until_available(
+                                            &sender,
+                                            ExtensionUploadCommand { request, reply },
+                                            &server_stop,
+                                            deadline,
+                                        )?;
                                         let reference = wait_for_reply(
                                             receiver,
                                             &server_stop,
@@ -901,6 +893,40 @@ pub fn validate_request(request: &WorkerUploadRequest, campaign: &str) -> io::Re
     }
 }
 
+fn send_upload_until_available(
+    sender: &SyncSender<ExtensionUploadCommand>,
+    mut command: ExtensionUploadCommand,
+    stop: &AtomicBool,
+    deadline: std::time::Instant,
+) -> io::Result<()> {
+    loop {
+        if stop.load(Ordering::Acquire) {
+            return Err(io::Error::new(
+                io::ErrorKind::Interrupted,
+                "IPC_EXTENSION_STOPPING",
+            ));
+        }
+        let remaining = deadline.saturating_duration_since(std::time::Instant::now());
+        if remaining.is_zero() {
+            return Err(io::Error::new(
+                io::ErrorKind::TimedOut,
+                "IPC_UPLOAD_QUEUE_TIMEOUT",
+            ));
+        }
+        match sender.try_send(command) {
+            Ok(()) => return Ok(()),
+            Err(mpsc::TrySendError::Disconnected(_)) => {
+                return Err(io::Error::new(
+                    io::ErrorKind::BrokenPipe,
+                    "IPC_UPLOADER_UNAVAILABLE",
+                ));
+            }
+            Err(mpsc::TrySendError::Full(returned)) => command = returned,
+        }
+        thread::sleep(remaining.min(Duration::from_millis(1)));
+    }
+}
+
 fn wait_for_reply<T>(
     receiver: mpsc::Receiver<io::Result<T>>,
     stop: &AtomicBool,
@@ -1022,6 +1048,23 @@ pub fn validate_trace_request(request: &TraceControlRequest, campaign: &str) -> 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn upload_command(ordinal: u64) -> ExtensionUploadCommand {
+        let mut request = request();
+        request.chunk.ordinal = ordinal;
+        request.chunk.filename = format!("chunk-{ordinal:08}.gtrace");
+        request.path = format!(
+            "/tmp/harsh-granular-v3-attempt-1/trace/{}",
+            request.chunk.filename
+        )
+        .into();
+        request.key = format!("campaigns/campaign-1/trace/{}", request.chunk.filename);
+        let (reply, _receiver) = mpsc::sync_channel(1);
+        ExtensionUploadCommand {
+            request: WorkerUploadRequest::Chunk(request),
+            reply,
+        }
+    }
 
     #[test]
     fn deadline_reader_retains_reply_after_peer_disconnect() {
@@ -1212,6 +1255,97 @@ mod tests {
         assert_eq!(reference, "s3://bucket/object#sha256=abc");
         worker.join().unwrap();
         server.shutdown().unwrap();
+    }
+
+    #[test]
+    fn upload_enqueue_waits_for_full_queue_and_sends_command_once() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        assert!(sender.try_send(upload_command(0)).is_ok());
+        let command = upload_command(1);
+        let stop = Arc::new(AtomicBool::new(false));
+        let sender_for_retry = sender.clone();
+        let stop_for_retry = stop.clone();
+        let retry = thread::spawn(move || {
+            send_upload_until_available(
+                &sender_for_retry,
+                command,
+                &stop_for_retry,
+                std::time::Instant::now() + Duration::from_secs(2),
+            )
+        });
+        thread::sleep(Duration::from_millis(20));
+        assert!(!retry.is_finished(), "full queue should wait for its slot");
+
+        let first = receiver.recv_timeout(Duration::from_secs(1)).unwrap();
+        let WorkerUploadRequest::Chunk(first) = first.request else {
+            panic!("expected the original queued chunk")
+        };
+        assert_eq!(first.chunk.ordinal, 0);
+
+        let second = receiver.recv_timeout(Duration::from_secs(1)).unwrap();
+        let WorkerUploadRequest::Chunk(second) = second.request else {
+            panic!("expected the retried chunk")
+        };
+        assert_eq!(second.chunk.ordinal, 1);
+        retry.join().unwrap().unwrap();
+        assert!(matches!(receiver.try_recv(), Err(mpsc::TryRecvError::Empty)));
+    }
+
+    #[test]
+    fn upload_enqueue_stops_when_extension_is_stopping() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        assert!(sender.try_send(upload_command(0)).is_ok());
+        let error = send_upload_until_available(
+            &sender,
+            upload_command(1),
+            &AtomicBool::new(true),
+            std::time::Instant::now() + Duration::from_secs(1),
+        )
+        .unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::Interrupted);
+        assert_eq!(error.to_string(), "IPC_EXTENSION_STOPPING");
+        let queued = receiver.try_recv().unwrap();
+        assert!(matches!(
+            queued.request,
+            WorkerUploadRequest::Chunk(WorkerChunkUpload { chunk: ChunkRecord { ordinal: 0, .. }, .. })
+        ));
+        assert!(matches!(receiver.try_recv(), Err(mpsc::TryRecvError::Empty)));
+    }
+
+    #[test]
+    fn upload_enqueue_observes_expired_deadline() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        assert!(sender.try_send(upload_command(0)).is_ok());
+        let error = send_upload_until_available(
+            &sender,
+            upload_command(1),
+            &AtomicBool::new(false),
+            std::time::Instant::now(),
+        )
+        .unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::TimedOut);
+        assert_eq!(error.to_string(), "IPC_UPLOAD_QUEUE_TIMEOUT");
+        let queued = receiver.try_recv().unwrap();
+        assert!(matches!(
+            queued.request,
+            WorkerUploadRequest::Chunk(WorkerChunkUpload { chunk: ChunkRecord { ordinal: 0, .. }, .. })
+        ));
+        assert!(matches!(receiver.try_recv(), Err(mpsc::TryRecvError::Empty)));
+    }
+
+    #[test]
+    fn upload_enqueue_reports_disconnected_uploader() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        drop(receiver);
+        let error = send_upload_until_available(
+            &sender,
+            upload_command(1),
+            &AtomicBool::new(false),
+            std::time::Instant::now() + Duration::from_secs(1),
+        )
+        .unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::BrokenPipe);
+        assert_eq!(error.to_string(), "IPC_UPLOADER_UNAVAILABLE");
     }
 
     #[test]
