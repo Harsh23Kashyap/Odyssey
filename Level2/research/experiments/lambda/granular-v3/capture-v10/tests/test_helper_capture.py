@@ -296,6 +296,36 @@ class HelperCaptureTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'RETENTION_SHAPE'):
             validate_receipt(self.request, self.observation, receipt)
 
+    def test_actual_incomplete_receipt_allows_missing_zero_chunk_journal(self):
+        receipt = dict(schema_version=1, attempt_id='attempt-1', aws_request_id='request-1',
+            artifact_prefix=self.request['artifact_prefix'], worker_pid=3, worker_start_ticks=102420,
+            status='INCOMPLETE', trace_complete=False, resources_complete=True, archive_complete=False,
+            final_workspace_cleanup=False, retained_chunks_complete=False, retained_chunk_count=0,
+            sampler_summary={'complete': True, 'samples': 1220, 'sampler_pid': 2,
+                'clock_domain': 'target-sampler-domain', 'utc_anchor_ns': '1792865259624453759'},
+            artifacts=[dict(bucket='bucket', key=self.request['artifact_prefix'] + '/trace/target-process.jsonl',
+                bytes=6297197, sha256='d' * 64)])
+        self.assertEqual(validate_receipt(self.request, self.observation, receipt), receipt['artifacts'])
+
+    def test_missing_retention_journal_exception_rejects_contradictory_receipts(self):
+        actual_shape = dict(schema_version=1, attempt_id='attempt-1', aws_request_id='request-1',
+            artifact_prefix=self.request['artifact_prefix'], worker_pid=3, worker_start_ticks=102420,
+            status='INCOMPLETE', trace_complete=False, resources_complete=True, archive_complete=False,
+            final_workspace_cleanup=False, retained_chunks_complete=False, retained_chunk_count=0,
+            sampler_summary={'complete': True, 'samples': 1, 'sampler_pid': 2,
+                'clock_domain': 'domain', 'utc_anchor_ns': '123'},
+            artifacts=[dict(bucket='bucket', key=self.request['artifact_prefix'] + '/trace/target-process.jsonl',
+                bytes=1, sha256='d' * 64)])
+        for changes, error in (
+                ({'retained_chunk_count': 1}, 'REQUIRED_ARTIFACT_MISSING'),
+                ({'retained_chunks_complete': True}, 'REQUIRED_ARTIFACT_MISSING'),
+                ({'trace_complete': True}, 'REQUIRED_ARTIFACT_MISSING'),
+                ({'archive_complete': True}, 'ARCHIVE_WITHOUT_RETENTION')):
+            receipt = copy.deepcopy(actual_shape)
+            receipt.update(changes)
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, error):
+                validate_receipt(self.request, self.observation, receipt)
+
     def test_ingest_partial_trace_mirrors_retained_bytes_and_records_malformed_proof(self):
         for malformed in (False, True):
             row, index = self.retention_fixture()

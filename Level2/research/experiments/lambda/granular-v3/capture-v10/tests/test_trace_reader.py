@@ -59,6 +59,30 @@ class TraceFixture:
 
 
 class TraceIdentityTests(unittest.TestCase):
+    def test_partial_unavailable_index_returns_explicit_incomplete_audit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            (directory/'trace-index.json').write_text(json.dumps({
+                'availability':'UNAVAILABLE','complete':False,
+                'failure_reasons':['status timed out; last helper state draining']}))
+            result=inspect(directory)
+        self.assertFalse(result['complete'])
+        self.assertIsNone(result['events'])
+        self.assertIsNone(result['unfinished_spans'])
+        self.assertIn('trace index missing fields: attempted_events,written_events,boundaries,chunks',
+                      result['errors'])
+        self.assertFalse(result['identity_coverage']['complete'])
+
+    def test_malformed_complete_index_is_not_treated_as_empty_trace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            (directory/'trace-index.json').write_text(json.dumps({'complete':True}))
+            result=inspect(directory)
+        self.assertFalse(result['complete'])
+        self.assertIsNone(result['events'])
+        self.assertIn('trace index missing fields: attempted_events,written_events,boundaries,chunks',
+                      result['errors'])
+
     def test_dictionary_and_first_data_page_have_distinct_identity_despite_same_native_index(self):
         fixture=TraceFixture()
         fixture.page(100,ordinal=0,native_index=0,page_type=2)

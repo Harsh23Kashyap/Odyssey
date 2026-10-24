@@ -226,9 +226,16 @@ def validate_receipt(request, observation, receipt):
                 or type(receipt.get('retained_chunk_count')) is not int
                 or not 0 <= receipt['retained_chunk_count'] <= CHUNK_COUNT_CAP):
             raise ValueError('HELPER_RECEIPT_RETENTION_SHAPE')
+        retention_incomplete_exception = (
+            receipt['retained_chunks_complete'] is False
+            and receipt['retained_chunk_count'] == 0
+            and receipt['archive_complete'] is False
+            and receipt['trace_complete'] is False
+            and receipt['status'] == 'INCOMPLETE')
         if receipt['archive_complete'] and not receipt['retained_chunks_complete']:
             raise ValueError('HELPER_RECEIPT_ARCHIVE_WITHOUT_RETENTION')
-        required.add(request['artifact_prefix'] + '/trace/retained-chunks.jsonl')
+        if not retention_incomplete_exception:
+            required.add(request['artifact_prefix'] + '/trace/retained-chunks.jsonl')
     if receipt['archive_complete']:
         required.update(request['artifact_prefix'] + '/trace/' + name for name in
                         ('trace-index.json', 'chunks.jsonl', 'uploads.jsonl',

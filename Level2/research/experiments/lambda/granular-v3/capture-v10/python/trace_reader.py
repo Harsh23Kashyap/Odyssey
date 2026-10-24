@@ -119,8 +119,27 @@ def inspect(directory,export=None,integrity_only=False):
     if 'sealed-reserve' in directory.resolve().parts and not integrity_only:raise ValueError('RESERVE_ACCESS_DENIED')
     if integrity_only and export:raise ValueError('INTEGRITY_AUDIT_CANNOT_EXPORT')
     index=json.loads((directory/'trace-index.json').read_text())
+    # Failed finalization can leave a deliberately partial index (for example,
+    # only availability and failure_reasons). Surface that as an incomplete
+    # audit instead of raising KeyError or inventing zero event counts.
+    missing=[name for name in ('attempted_events','written_events','complete','boundaries','chunks')
+             if name not in index]
+    malformed=[]
+    if missing:malformed.append('trace index missing fields: '+','.join(missing))
+    if 'complete' in index and type(index['complete']) is not bool:
+        malformed.append('trace index complete flag is not boolean')
+    if 'boundaries' in index and not isinstance(index['boundaries'],dict):
+        malformed.append('trace index boundaries is not an object')
+    if 'chunks' in index and not isinstance(index['chunks'],list):
+        malformed.append('trace index chunks is not an array')
+    for name in ('attempted_events','written_events'):
+        if name in index and (type(index[name]) is not int or index[name]<0 or index[name]>250_000_000):
+            malformed.append('trace index '+name+' is outside bounded audit capacity')
+    if malformed:
+        return {'schema_version':3,'complete':False,'errors':malformed,'events':None,
+                'unfinished_spans':None,'identity_coverage':{'contract':IDENTITY_CONTRACT,
+                'complete':False,'errors':['TRACE_INDEX_INCOMPLETE_OR_INVALID']}}
     expected=index['attempted_events']
-    if not isinstance(expected,int) or expected<0 or expected>250_000_000:raise ValueError('trace event count exceeds bounded audit capacity')
     seen=bytearray((expected+7)//8);seen_count=0;counts={};duration_sums={};errors=[]
     output=Path(export).open('x') if export else None
     # Disk-backed span joins keep complete 16 GiB traces from exhausting audit RAM.
