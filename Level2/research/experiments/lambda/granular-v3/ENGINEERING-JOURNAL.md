@@ -124007,6 +124007,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e2d8694cebb546b397874d177ce63d80 | verify-local | SUCCEEDED | [receipt](capture-v10/evidence/actions/e2d8694cebb546b397874d177ce63d80/terminal.json) |
 | 57d6e09a6c764a128dfe942c74b24276 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/57d6e09a6c764a128dfe942c74b24276/terminal.json) |
 | d2d92d065dc94909b4bce358d36eccf4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d2d92d065dc94909b4bce358d36eccf4/terminal.json) |
+| a3c01e2645a64422910a93c0a5e0fba6 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3c01e2645a64422910a93c0a5e0fba6/terminal.json) |
+| 41db78fdb0cb4a6b8ac163c5953a09b1 | qualification-package-identity-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/41db78fdb0cb4a6b8ac163c5953a09b1/terminal.json) |
+| 9faf2652c789455bb0c49b2848a5e032 | build-current-x86-protocol-probes | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/9faf2652c789455bb0c49b2848a5e032/started.json) |
+| 358e6ad8df344618806bb17c82027579 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/358e6ad8df344618806bb17c82027579/terminal.json) |
+| 6f5d1d76bbb54068ad211b5be23755c1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6f5d1d76bbb54068ad211b5be23755c1/terminal.json) |
+| ab07007715534ec3a13e57a51361ac3b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ab07007715534ec3a13e57a51361ac3b/terminal.json) |
+| 4cdd1112c31a4cf5b4673da2a7e88fdb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cdd1112c31a4cf5b4673da2a7e88fdb/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -159856,6 +159863,204 @@ python3 evidence/qualification/compiler-cache-reclaim-20261025/reclaim.py
 [Machine receipt](capture-v10/evidence/actions/d2d92d065dc94909b4bce358d36eccf4/terminal.json)
 
 </details>
+
+<details><summary>build · SUCCEEDED · a3c01e2645a64422910a93c0a5e0fba6</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' build
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:34:51.035372+00:00 · **UTC completion:** 2026-10-24T19:39:25.733586+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "BUILT_NOT_DEPLOYED"
+}
+```
+
+- [Artifact: evidence/build/artifacts/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/worker.zip](capture-v10/evidence/build/artifacts/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/worker.zip) · SHA-256 `360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687`
+- [Artifact: evidence/build/manifest.json](capture-v10/evidence/build/manifest.json) · SHA-256 `b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da`
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1`
+- [Artifact: evidence/build/artifacts/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/telemetry-layer.zip](capture-v10/evidence/build/artifacts/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/telemetry-layer.zip) · SHA-256 `28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201`
+
+[Machine receipt](capture-v10/evidence/actions/a3c01e2645a64422910a93c0a5e0fba6/terminal.json)
+
+</details>
+
+<details><summary>qualification-package-identity-review · SUCCEEDED · 41db78fdb0cb4a6b8ac163c5953a09b1</summary>
+
+**Why:** Independently compare the exact frozen package, ELF and ZIP identities before preparing a local runtime retest.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/review_build.py' --build-action a3c01e2645a64422910a93c0a5e0fba6 --output evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/package-review-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:40:26.821077+00:00 · **UTC completion:** 2026-10-24T19:40:31.663472+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "ROOT_REVIEWED_PACKAGE_IDENTITIES_ONLY"
+}
+```
+
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/package-review-v1.json](capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/package-review-v1.json) · SHA-256 `11a9f211d2f84c8b329b0135c2d330857e7772a42cd51c6b6a2c3b4b406ec3ba`
+
+[Machine receipt](capture-v10/evidence/actions/41db78fdb0cb4a6b8ac163c5953a09b1/terminal.json)
+
+</details>
+
+<details><summary>build-current-x86-protocol-probes · STARTED / NO TERMINAL RECEIPT · 9faf2652c789455bb0c49b2848a5e032</summary>
+
+**Why:** Build the current frozen x86 protocol probe binaries after the canonical build gate; record identities only, without runtime execution.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/build_protocol_probes.py' --expected-build-manifest-sha256 b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:43:46.000965+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9faf2652c789455bb0c49b2848a5e032/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 358e6ad8df344618806bb17c82027579</summary>
+
+**Why:** Stage exact current-build Q3 fixture after package identity review; no guest or cloud execution
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/stage_q3.py --build-action a3c01e2645a64422910a93c0a5e0fba6 --expected-manifest-sha256 b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da --root-review-action 41db78fdb0cb4a6b8ac163c5953a09b1 --root-review-report evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/package-review-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:43:52.520017+00:00 · **UTC completion:** 2026-10-24T19:43:54.381422+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/358e6ad8df344618806bb17c82027579/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6f5d1d76bbb54068ad211b5be23755c1</summary>
+
+**Why:** Prepare isolated Q3 overlay against sealed parent for exact current build
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/prepare_q3.py --build-action a3c01e2645a64422910a93c0a5e0fba6 --expected-manifest-sha256 b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:44:05.769812+00:00 · **UTC completion:** 2026-10-24T19:44:06.988978+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6f5d1d76bbb54068ad211b5be23755c1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ab07007715534ec3a13e57a51361ac3b</summary>
+
+**Why:** Stage exact current-build Q9 fixture after package identity review without runtime execution
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/stage_q9.py --build-action a3c01e2645a64422910a93c0a5e0fba6 --expected-manifest-sha256 b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da --root-review-action 41db78fdb0cb4a6b8ac163c5953a09b1 --root-review-report evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/package-review-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:44:24.534018+00:00 · **UTC completion:** 2026-10-24T19:44:26.525412+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ab07007715534ec3a13e57a51361ac3b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4cdd1112c31a4cf5b4673da2a7e88fdb</summary>
+
+**Why:** Prepare isolated Q9 overlay with sealed parent and explicit current build identities
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/prepare_q9.py --build-action a3c01e2645a64422910a93c0a5e0fba6 --expected-manifest-sha256 b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T19:44:48.321370+00:00 · **UTC completion:** 2026-10-24T19:44:49.352886+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4cdd1112c31a4cf5b4673da2a7e88fdb/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -161301,3 +161506,14 @@ The producer recorded 25,189 attempted events, 17,027 committed and 8,162 reject
 **Root cause and next correction.** `granular_trace::event()` creates a unique planning-event metadata key and uses the owned metadata path. Its conservative recursive charge assigns 256 bytes per JSON node in addition to key/control overhead; a 2 MiB control reservation admits only one third as live bookkeeping. Q3's retained metadata has about 56 KiB of serialized values but much greater recursive charges. The proposed narrow correction uses the existing borrowed arena serialization path for event fields, preserving each unique key, JSON field and event. No process cap, producer deadline or trace coverage is relaxed. Targeted regression checks and complete rebuild/qualification are required before accepting that change.
 
 The incomplete run nevertheless supplies a genuine diagnostic join example: two native HashJoinExec nodes completed, with per-partition output counts 15,977 + 14,542 and 82,631 + 64,495. Native join build/probe metrics remain separate per node/partition and must not be summed as query wall time. The final result count is 10 after grouping, ordering and limit. Full event tracing for this run remains incomplete, and this limitation travels with every derived example.
+
+
+### Current bounded-drain build: qualification resumed
+
+Entry recorded at 2026-10-24T19:45:00.661628+00:00. The x86 build action `a3c01e2645a64422910a93c0a5e0fba6` succeeded as BUILT_NOT_DEPLOYED. Its build manifest SHA-256 is `b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da`; package identity review `41db78fdb0cb4a6b8ac163c5953a09b1` does not authorize deployment or establish runtime correctness.
+
+Before staging, review caught an operations-helper bug: the build action was being checked as a 64-character digest even though action IDs contain 32 hexadecimal characters. The shared validator was corrected without changing frozen production source. Q3 staging `358e6ad8df344618806bb17c82027579`, Q3 isolated-overlay preparation `6f5d1d76bbb54068ad211b5be23755c1`, and Q9 staging `ab07007715534ec3a13e57a51361ac3b` succeeded. Their exact commands and outputs remain in capture-v10/evidence/actions. These are preparation receipts, not successful query observations.
+
+The current-source protocol probes are building with pinned offline tooling. Independent read-only preflight checks the staged Q3 packages, SQL, references, parent disk and no-network launch guard. Guest query execution waits until compilation finishes. No new Lambda invocation, reserve inspection or deployment is established by these steps.
+
+Protocol probe build `9faf2652c789455bb0c49b2848a5e032` succeeded with source closure unchanged. This establishes fresh x86 binary identity, not runtime behavior. Q9 preparation `4cdd1112c31a4cf5b4673da2a7e88fdb` also succeeded. Root admitted the isolated Q3/SF1/N2 launch after independent hash/limit preflight and compilation completion. The inherited guard phase label still reads full-bootstrap-v9; unique bounded-drain-v1 paths and current-build identities establish its actual generation. The guest result remains pending.
