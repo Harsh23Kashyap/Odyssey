@@ -1288,7 +1288,10 @@ mod tests {
         };
         assert_eq!(second.chunk.ordinal, 1);
         retry.join().unwrap().unwrap();
-        assert!(matches!(receiver.try_recv(), Err(mpsc::TryRecvError::Empty)));
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
     }
 
     #[test]
@@ -1307,9 +1310,15 @@ mod tests {
         let queued = receiver.try_recv().unwrap();
         assert!(matches!(
             queued.request,
-            WorkerUploadRequest::Chunk(WorkerChunkUpload { chunk: ChunkRecord { ordinal: 0, .. }, .. })
+            WorkerUploadRequest::Chunk(WorkerChunkUpload {
+                chunk: ChunkRecord { ordinal: 0, .. },
+                ..
+            })
         ));
-        assert!(matches!(receiver.try_recv(), Err(mpsc::TryRecvError::Empty)));
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
     }
 
     #[test]
@@ -1328,9 +1337,15 @@ mod tests {
         let queued = receiver.try_recv().unwrap();
         assert!(matches!(
             queued.request,
-            WorkerUploadRequest::Chunk(WorkerChunkUpload { chunk: ChunkRecord { ordinal: 0, .. }, .. })
+            WorkerUploadRequest::Chunk(WorkerChunkUpload {
+                chunk: ChunkRecord { ordinal: 0, .. },
+                ..
+            })
         ));
-        assert!(matches!(receiver.try_recv(), Err(mpsc::TryRecvError::Empty)));
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
     }
 
     #[test]
