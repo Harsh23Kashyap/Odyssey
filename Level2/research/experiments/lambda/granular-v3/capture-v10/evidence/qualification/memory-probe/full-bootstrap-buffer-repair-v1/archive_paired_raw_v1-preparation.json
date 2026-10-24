@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "record_type": "PREPARED_BUFFER_REPAIR_PAIRED_ARCHIVE_PRESERVATION",
+  "status": "PREPARED_NOT_EXECUTED",
+  "script": {
+    "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive_paired_raw_v1.py",
+    "sha256": "50a686e6ab044c108a853fd0a4f61831199d8afa82b10c89e48bf38a408a819a"
+  },
+  "derived_from_template": {
+    "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/archive_paired_raw_v2.py",
+    "sha256": "0251cf0803ae27ac290d6b69eca07c8f4218a3773b586a1376dfe10113da0ecd"
+  },
+  "runtime_identity": {
+    "source_freeze_sha256": "4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0",
+    "build_manifest_sha256": "7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a",
+    "build_action_id": "ad4680ad1d6d4178a51b59045710f3d0",
+    "worker_package_sha256": "e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595",
+    "telemetry_layer_sha256": "83d582df10af6a11f886e7428c2321e8bf3f1ef9ac18146877114d4a403e8898",
+    "bootstrap_sha256": "0f4740143af0de45683468702f4bc223b4193db4499fbc82e1b2b1de1cbe8be7",
+    "telemetry_extension_sha256": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad",
+    "telemetry_limit_launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+  },
+  "runs": {
+    "q3": {
+      "host_action_id": "ab1c3c1592804c83952df8654e7929a7",
+      "archive": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q3-run001-output/full-bootstrap-9753cdce-15ea-4c63-99a7-fc866fd6f3df.tar.gz",
+      "archive_sha256": "2fc873a5229b094ba7355130a512848d125bc28c2084145b1d6c28258a9d1066",
+      "archive_bytes": 3787043,
+      "receipt_sha256": "56f6d875e3ade1721617be153103bb044156866c45f3da5aaa9e3fd97b27b881"
+    },
+    "q9": {
+      "host_action_id": "cc1126ec941d45d2b89d4aa133c25dfe",
+      "archive": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q9-run001-output/full-bootstrap-43389a6d-a7d0-42d0-888a-b0a6fae30dbe.tar.gz",
+      "archive_sha256": "bb9cb6f6d178c30d55b2c192cf17d54361724eb2b57469c750ede623718e91bd",
+      "archive_bytes": 5509756,
+      "receipt_sha256": "c905d90119a2960d13b03b309bda6dc4126721380ab56a928f846b49e1b3b989"
+    }
+  },
+  "paired_archive_audit": {
+    "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/paired-run-archive-audit-v1.json",
+    "sha256": "7f4cb8a426443d2e54ae447c71d678d7cbd596994649996b1ce588309a3fb38a",
+    "action_id": "9c5699f01ccd4523a75de93e63570cf9",
+    "status": "PAIRED_ARCHIVES_AUDITED"
+  },
+  "source_review": {
+    "path": "evidence/qualification/memory-probe/buffer-repair-v1/source-review-receipt.json",
+    "sha256": "505246cbe42ca003ecf019a037fed0bdc988cc9cf6a842e6abab9ab766818237",
+    "status": "SOURCE_DELTA_REVIEW_ONLY_NOT_RUNTIME_QUALIFICATION"
+  },
+  "selection_estimate": {
+    "selected_file_count_excluding_generated_index": 199,
+    "selected_frozen_source_file_count": 102,
+    "selected_member_bytes_excluding_generated_index": 156987149,
+    "archive_and_member_size_cap_bytes": 268435456,
+    "includes_current_package_elfs_and_archives": true,
+    "includes_q3_q9_identity_locks_and_run_receipts": true,
+    "includes_paired_audit_and_source_review": true
+  },
+  "destination": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "region": "us-west-1",
+    "expected_bucket_owner": "356764711652",
+    "profile": "edinburgh-shyam",
+    "prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-bootstrap-buffer-repair-v1/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a/archive-paired-raw-v1"
+  },
+  "scope_and_exclusions": {
+    "scope": "Selected paired local no-NIC Q3/Q9 raw archives, receipts, independent paired archive audit, current build/package identities and ELFs, current source review, source snapshot, and bounded host/stage evidence.",
+    "full_closure_claimed": false,
+    "runtime_qualification_claimed": false,
+    "benchmark_or_campaign_admission_claimed": false,
+    "excludes": [
+      "dataset inputs and payloads",
+      "query oracle/reference result files",
+      "seed ISO and seed-user-data.yaml",
+      "consumed Q3/Q9 overlays and QMP scratch paths",
+      "reserve receipts, ledgers, and reserve action evidence",
+      "downloaded image and extracted image payload",
+      "build toolchain binaries and dependency caches"
+    ]
+  },
+  "review_only_command": [
+    "python3",
+    "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive_paired_raw_v1.py"
+  ],
+  "limitations": [
+    "The recipe is prepared but unexecuted; it has not contacted AWS.",
+    "The packet is a bounded selection, not full input/data/source/raw-S3 closure.",
+    "Paired local archive correctness is not Lambda resource qualification or campaign admission.",
+    "The archive tool will use create-only conditional S3 PUT and full GET SHA/size verification if separately reviewed and executed."
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "admission_eligible": false,
+  "archive_integrity": {
+    "archive_bytes": 1515055,
+    "archive_sha256": "9ce7abccd671506458cb4029ba207c7191efae48e351f69a616bc1a4ee1f6e13",
+    "directories": 19,
+    "hash_inventory_rows": 84,
+    "hashes_match": true,
+    "regular_file_members": 85
+  },
+  "checks": {
+    "candidate_classification_is_nonadmission": true,
+    "candidate_manifest_bound_to_preparation": true,
+    "candidate_manifest_raw_copy_matches_input": true,
+    "current_producer_arena_and_wait_limits_observed": true,
+    "exact_helper_launcher_and_gate_fixture_hashes": true,
+    "executed_launcher_and_probe_snapshots_match_manifest": true,
+    "fixture_completion_bit_matches_recomputed_fields": true,
+    "gated_chunk_put_positive_and_long_enough": true,
+    "guest_preexec_candidate_hash_inventory": true,
+    "held_put_is_the_verified_successful_chunk": true,
+    "helper_process_limit_and_rust_allocator_caps": true,
+    "helper_process_maps_files_present_and_bounded": false,
+    "helper_process_namespace_identity_binary_and_vmsize": false,
+    "positive_platform_upload": true,
+    "runtime_report_fixture_sha_matches_executed_fixture": true,
+    "s3_object_bodies_match_hashes": true,
+    "s3_put_bodies_match_archived_bytes": true,
+    "sampler_scope_and_clock_domains": true,
+    "scope_labels_preserved": true,
+    "separate_fallible_exhaustion_witness": true,
+    "sidecar_receipt_matches_successful_guest_archive": true,
+    "trace_runtime_done_receipt_and_artifact_acknowledgements": true,
+    "worker_and_helper_pressure_metrics": true,
+    "worker_trace_complete_before_runtime_done": true
+  },
+  "classification": "SUPPLEMENTAL_LOCAL_X86_PRESSURE_OVERLAP_ONLY_NOT_ADMISSION",
+  "combined_64_mib_qualified": false,
+  "limitations": [
+    "This verifies synthetic worker fixed-heap pressure overlapping one gated local TLS chunk PUT.",
+    "The worker charged-live and helper VmSize observations are not a synchronized total allocator maximum.",
+    "The guest pre-execution candidate inventory and host-side /proc/PID/exe digest both bind the selected helper bytes, with start_ticks checked around the read.",
+    "This supplemental protocol pass is not combined 64 MiB qualification.",
+    "This does not qualify the complete worker/exporter 64 MiB budget or Lambda deployment.",
+    "The fixture and verifier are supplemental engineering evidence, not campaign outcome measurements."
+  ],
+  "narrow_pass": false,
+  "notes": {
+    "allocator_caps": {
+      "allocator_snapshots": [
+        {
+          "boundary": "startup",
+          "cap_bytes": 32505856,
+          "denied_allocations": 0,
+          "high_water_bytes": 548,
+          "live_bytes": 548
+        },
+        {
+          "boundary": "shutdown",
+          "cap_bytes": 32505856,
+          "denied_allocations": 0,
+          "high_water_bytes": 14692547,
+          "live_bytes": 253062
+        }
+      ],
+      "launcher": {
+        "effective_bytes": 41943040,
+        "hard_bytes": 41943040,
+        "requested_bytes": 41943040,
+        "vm_size_before_bytes": 192512
+      }
+    },
+    "held_put": {
+      "body_bytes": 4967960,
+      "held_put_matches": 1,
+      "hold_ns": 525995000,
+      "overlap_window_ns": 536387000
+    },
+    "helper_process_identity": {
+      "host_pid": 1355,
+      "maps_snapshots": 8,
+      "matched_rows": 97,
+      "max_vm_cap_kib": 40960,
+      "max_vm_kib": 39904,
+      "nspid_hierarchy": [
+        1355,
+        12
+      ],
+      "reason": "host_pid_start_ticks_or_namespace_mismatch",
+      "start_ticks": 7281
+    },
+    "narrow_pass_criteria": [
+      "candidate_manifest_bound_to_preparation",
+      "candidate_manifest_raw_copy_matches_input",
+      "exact_helper_launcher_and_gate_fixture_hashes",
+      "guest_preexec_candidate_hash_inventory",
+      "executed_launcher_and_probe_snapshots_match_manifest",
+      "scope_labels_preserved",
+      "worker_and_helper_pressure_metrics",
+      "gated_chunk_put_positive_and_long_enough",
+      "s3_put_bodies_match_archived_bytes",
+      "held_put_is_the_verified_successful_chunk",
+      "current_producer_arena_and_wait_limits_observed",
+      "worker_trace_complete_before_runtime_done",
+      "trace_runtime_done_receipt_and_artifact_acknowledgements",
+      "sampler_scope_and_clock_domains",
+      "helper_process_namespace_identity_binary_and_vmsize",
+      "helper_process_limit_and_rust_allocator_caps",
+      "positive_platform_upload",
+      "separate_fallible_exhaustion_witness",
+      "fixture_completion_bit_matches_recomputed_fields",
+      "candidate_classification_is_nonadmission"
+    ],
+    "pressure_metrics": {
+      "helper_pid": 12,
+      "helper_samples": 5,
+      "worker_cap_bytes": 16777216,
+      "worker_live_bytes": 14681552,
+      "worker_peak_bytes": 14681552,
+      "worker_pid": 20
+    },
+    "separate_fallible_exhaustion": {
+      "exit_code": 0,
+      "interpretation": "Separate supplemental fixed-heap allocator witness; does not establish recorder or production allocation exhaustion behavior.",
+      "observed": true,
+      "scope": "separate supplemental fixed-heap allocator check; not production recorder exhaustion"
+    },
+    "stored_fixture_completion": {
+      "complete_bit_consistent": true,
+      "fixture_qualification_state": "UNQUALIFIED_FOR_COMBINED_64_MIB",
+      "interpretation": "Fixture completion is independently recomputed from parsed post-run fields; this does not qualify a combined 64 MiB budget.",
+      "recomputed_fixture_completion": true,
+      "stored_complete": true,
+      "stored_error": null
+    }
+  },
+  "schema_version": 1,
+  "status": "SUPPLEMENTAL_VERIFICATION_FAILED"
+}

@@ -1,0 +1,258 @@
+{
+  "admission_eligible": false,
+  "archive_integrity": {
+    "archive_bytes": 1515055,
+    "archive_sha256": "9ce7abccd671506458cb4029ba207c7191efae48e351f69a616bc1a4ee1f6e13",
+    "directories": 19,
+    "hash_inventory_rows": 84,
+    "hashes_match": true,
+    "regular_file_members": 85
+  },
+  "checks": {
+    "candidate_classification_is_nonadmission": true,
+    "candidate_manifest_bound_to_preparation": true,
+    "candidate_manifest_raw_copy_matches_input": true,
+    "current_producer_arena_and_wait_limits_observed": true,
+    "exact_helper_launcher_and_gate_fixture_hashes": true,
+    "executed_launcher_and_probe_snapshots_match_manifest": true,
+    "fixture_completion_bit_matches_recomputed_fields": true,
+    "full_default_truststore_and_helper_inheritance": true,
+    "gated_chunk_put_positive_and_long_enough": true,
+    "guest_preexec_candidate_hash_inventory": true,
+    "held_put_is_the_verified_successful_chunk": true,
+    "helper_process_limit_and_rust_allocator_caps": true,
+    "helper_process_maps_files_present_and_bounded": true,
+    "helper_process_namespace_identity_binary_and_vmsize": true,
+    "positive_platform_upload": true,
+    "runtime_report_fixture_sha_matches_executed_fixture": true,
+    "s3_object_bodies_match_hashes": true,
+    "s3_put_bodies_match_archived_bytes": true,
+    "sampler_scope_and_clock_domains": true,
+    "scope_labels_preserved": true,
+    "separate_fallible_exhaustion_witness": true,
+    "sidecar_receipt_matches_successful_guest_archive": true,
+    "trace_runtime_done_receipt_and_artifact_acknowledgements": true,
+    "worker_and_helper_pressure_metrics": true,
+    "worker_trace_complete_before_runtime_done": true
+  },
+  "classification": "SUPPLEMENTAL_LOCAL_X86_PRESSURE_OVERLAP_ONLY_NOT_ADMISSION",
+  "combined_64_mib_qualified": false,
+  "identity_mapping": {
+    "distinct_outer_samples_during_held_put": 7,
+    "guest_runtime_identity": {
+      "exe": "/opt/granular-telemetry/telemetry-extension",
+      "host_pid": 12,
+      "namespace_pid": 12,
+      "nspid_hierarchy": [
+        12
+      ],
+      "start_ticks": 7281
+    },
+    "held_put_sample_clock_max_ns": 75671862494,
+    "held_put_sample_clock_min_ns": 75255368494,
+    "maps_snapshot_rows": 8,
+    "max_vmsize_cap_kib": 40960,
+    "max_vmsize_kib": 39904,
+    "outer_exe_bytes": 14482552,
+    "outer_exe_sha256": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad",
+    "outer_sampler_identity": {
+      "exe": "/opt/granular-telemetry/telemetry-extension",
+      "host_pid": 1355,
+      "namespace_pid": 12,
+      "nspid_hierarchy": [
+        1355,
+        12
+      ],
+      "start_ticks": 7281
+    },
+    "pid_reuse_or_ambiguity": false,
+    "status": "MAPPED_UNIQUE_OUTER_PROCESS",
+    "target_leaf_pid_rows": 97,
+    "unique_outer_identity_count": 1
+  },
+  "independent_audit": {
+    "archive_sha256": "9ce7abccd671506458cb4029ba207c7191efae48e351f69a616bc1a4ee1f6e13",
+    "build_manifest_sha256": "7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a",
+    "candidate_manifest_sha256": "0d935e0931bc6ff77705874046cf57a0a549933a247ab1b5993eb32dd51bc24c",
+    "host_guard_receipt_sha256": "a8de484214350e9b4bb1e7e9a317cbda2fcd57f6a729eedc454571d794040fcd",
+    "host_guard_status": "PROCESS_EXITED",
+    "method": "Strict candidate verifier with guest-to-outer-VM PID/NSpid coordinate translation only",
+    "monotonic_clock_basis": {
+      "fixture_source": "supplemental/pressure_v4_protocol_fixture.py",
+      "fixture_source_sha256": "e3cf68514cc06121c3618376f48635fd0523a0f07adb11b81deb177289628984",
+      "guest_recipe_source": "supplemental/guest_full_truststore_v1.sh",
+      "guest_recipe_source_sha256": "fce48eafbc3638b393ed6e85fc3060da8c71991ad65a75fa0d2aa4c9f069cedf",
+      "interpretation": "Both monotonic_ns readings are taken on the same Linux VM kernel. The frozen Docker invocation does not request a separate time namespace, so this is a same-kernel monotonic comparison, not a cross-machine clock comparison.",
+      "outer_sampler_source": "supplemental/candidate_process_sampler.py",
+      "outer_sampler_source_sha256": "dcf01f3b11c43a37a30be756fc65020715bd555b2276fa8972cb7fc5870cd50d"
+    },
+    "source_freeze_sha256": "4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0",
+    "strict_verification_report_path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/strict-verification-run001-v1.json",
+    "strict_verification_report_sha256": "7c4ec553dc18c53df03ec5f457092eb56e84a45d3426e4b25a8c8405b35869e9",
+    "strict_verifier_manifest_sha256": "bf1c6d74c3c80602dd870f9bd1ae8f08609ec0ef672f667d1d335d37370ae4c3",
+    "strict_verifier_path": "evidence/build/full-truststore-candidate-v1/supplemental/verify_pressure_v4_archive.py",
+    "strict_verifier_sha256": "bf1c6d74c3c80602dd870f9bd1ae8f08609ec0ef672f667d1d335d37370ae4c3",
+    "truststore_provenance_sha256": "0b1314460bfa6dd328dee885b22fb7fdc040fd04af850246e99684e96071dc49"
+  },
+  "limitations": [
+    "This verifies synthetic worker fixed-heap pressure overlapping one gated local TLS chunk PUT.",
+    "The worker charged-live and helper VmSize observations are not a synchronized total allocator maximum.",
+    "The guest pre-execution candidate inventory and host-side /proc/PID/exe digest both bind the selected helper bytes, with start_ticks checked around the read.",
+    "This supplemental protocol pass is not combined 64 MiB qualification.",
+    "This does not qualify the complete worker/exporter 64 MiB budget or Lambda deployment.",
+    "The fixture and verifier are supplemental engineering evidence, not campaign outcome measurements."
+  ],
+  "narrow_pass": true,
+  "notes": {
+    "allocator_caps": {
+      "allocator_snapshots": [
+        {
+          "boundary": "startup",
+          "cap_bytes": 32505856,
+          "denied_allocations": 0,
+          "high_water_bytes": 548,
+          "live_bytes": 548
+        },
+        {
+          "boundary": "shutdown",
+          "cap_bytes": 32505856,
+          "denied_allocations": 0,
+          "high_water_bytes": 14692547,
+          "live_bytes": 253062
+        }
+      ],
+      "launcher": {
+        "effective_bytes": 41943040,
+        "hard_bytes": 41943040,
+        "requested_bytes": 41943040,
+        "vm_size_before_bytes": 192512
+      }
+    },
+    "full_default_truststore_and_helper_inheritance": {
+      "checks": {
+        "combined_exact_append_and_hash_count": true,
+        "default_ca_exact_archived_bytes": true,
+        "default_ca_size_sha_count": true,
+        "default_ca_source_path": true,
+        "helper_inherited_ssl_cert_file": true,
+        "mock_cert_size_sha_count": true,
+        "pinned_container_identity": true,
+        "tls_peer_verified_from_mock_certificate": true
+      },
+      "combined_certificate_count": 151,
+      "combined_truststore_bytes": 225625,
+      "combined_truststore_sha256": "befab6f85554f4da4611bfe4c8c24ec5b4e93fa74bc8910ab7bce32c978c45c8",
+      "container_image_inspect": {
+        "Architecture": "amd64",
+        "Id": "sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d",
+        "Os": "linux",
+        "RepoDigests": [
+          "python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d"
+        ]
+      },
+      "default_ca_bytes": 224449,
+      "default_ca_certificate_count": 150,
+      "default_ca_sha256": "714d457d580922dbf1d0be8bd35ba236a842b50b0072ae791582a19adef772a5",
+      "mock_certificate_bytes": 1176,
+      "mock_certificate_sha256": "9175fb59ce83192d09cb0e04b604275fb7644e7077e57e7384a536174e99f414"
+    },
+    "held_put": {
+      "body_bytes": 4967960,
+      "held_put_matches": 1,
+      "hold_ns": 525995000,
+      "overlap_window_ns": 536387000
+    },
+    "helper_process_identity": {
+      "guest_to_host_mapping": {
+        "distinct_outer_samples_during_held_put": 7,
+        "guest_runtime_identity": {
+          "exe": "/opt/granular-telemetry/telemetry-extension",
+          "host_pid": 12,
+          "namespace_pid": 12,
+          "nspid_hierarchy": [
+            12
+          ],
+          "start_ticks": 7281
+        },
+        "held_put_sample_clock_max_ns": 75671862494,
+        "held_put_sample_clock_min_ns": 75255368494,
+        "maps_snapshot_rows": 8,
+        "max_vmsize_cap_kib": 40960,
+        "max_vmsize_kib": 39904,
+        "outer_exe_bytes": 14482552,
+        "outer_exe_sha256": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad",
+        "outer_sampler_identity": {
+          "exe": "/opt/granular-telemetry/telemetry-extension",
+          "host_pid": 1355,
+          "namespace_pid": 12,
+          "nspid_hierarchy": [
+            1355,
+            12
+          ],
+          "start_ticks": 7281
+        },
+        "pid_reuse_or_ambiguity": false,
+        "status": "MAPPED_UNIQUE_OUTER_PROCESS",
+        "target_leaf_pid_rows": 97,
+        "unique_outer_identity_count": 1
+      },
+      "host_pid": 1355,
+      "maps_snapshots": 8,
+      "matched_rows": 97,
+      "max_vm_cap_kib": 40960,
+      "max_vm_kib": 39904,
+      "nspid_hierarchy": [
+        1355,
+        12
+      ],
+      "reason": null,
+      "start_ticks": 7281
+    },
+    "narrow_pass_criteria": [
+      "candidate_manifest_bound_to_preparation",
+      "candidate_manifest_raw_copy_matches_input",
+      "exact_helper_launcher_and_gate_fixture_hashes",
+      "guest_preexec_candidate_hash_inventory",
+      "executed_launcher_and_probe_snapshots_match_manifest",
+      "scope_labels_preserved",
+      "worker_and_helper_pressure_metrics",
+      "gated_chunk_put_positive_and_long_enough",
+      "s3_put_bodies_match_archived_bytes",
+      "held_put_is_the_verified_successful_chunk",
+      "current_producer_arena_and_wait_limits_observed",
+      "worker_trace_complete_before_runtime_done",
+      "trace_runtime_done_receipt_and_artifact_acknowledgements",
+      "sampler_scope_and_clock_domains",
+      "helper_process_namespace_identity_binary_and_vmsize",
+      "helper_process_limit_and_rust_allocator_caps",
+      "positive_platform_upload",
+      "separate_fallible_exhaustion_witness",
+      "fixture_completion_bit_matches_recomputed_fields",
+      "candidate_classification_is_nonadmission"
+    ],
+    "pressure_metrics": {
+      "helper_pid": 12,
+      "helper_samples": 5,
+      "worker_cap_bytes": 16777216,
+      "worker_live_bytes": 14681552,
+      "worker_peak_bytes": 14681552,
+      "worker_pid": 20
+    },
+    "separate_fallible_exhaustion": {
+      "exit_code": 0,
+      "interpretation": "Separate supplemental fixed-heap allocator witness; does not establish recorder or production allocation exhaustion behavior.",
+      "observed": true,
+      "scope": "separate supplemental fixed-heap allocator check; not production recorder exhaustion"
+    },
+    "stored_fixture_completion": {
+      "complete_bit_consistent": true,
+      "fixture_qualification_state": "UNQUALIFIED_FOR_COMBINED_64_MIB",
+      "interpretation": "Fixture completion is independently recomputed from parsed post-run fields; this does not qualify a combined 64 MiB budget.",
+      "recomputed_fixture_completion": true,
+      "stored_complete": true,
+      "stored_error": null
+    }
+  },
+  "schema_version": 1,
+  "status": "SUPPLEMENTAL_PRESSURE_PROTOCOL_PASS_NOT_ADMISSION"
+}

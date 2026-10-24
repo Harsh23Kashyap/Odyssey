@@ -1,0 +1,259 @@
+{
+  "conditional_probe_reuse_result": {
+    "action_id": "015f81cb954c468eb07f45cf84fd7e68",
+    "binary_sha256": "cb47a24e7e99f583af6b7f0d2a1e51bbd8ad7fc63fdf4079ec5561c39b4db8cd",
+    "interpretation": "identical binary reused after source/toolchain/Cargo configuration checks; not a fresh build or runtime qualification",
+    "status": "SUCCEEDED"
+  },
+  "current_build": {
+    "action_id": "ad4680ad1d6d4178a51b59045710f3d0",
+    "helper_elf_sha256": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad",
+    "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+    "layer_sha256": "83d582df10af6a11f886e7428c2321e8bf3f1ef9ac18146877114d4a403e8898",
+    "manifest_sha256": "7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a",
+    "telemetry_layer_sha256": "83d582df10af6a11f886e7428c2321e8bf3f1ef9ac18146877114d4a403e8898",
+    "worker_package_sha256": "e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595"
+  },
+  "current_source_freeze_sha256": "4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0",
+  "planned_order": [
+    "reuse_pressure_probe_if_identical.py OR build_pressure_probe.py fallback",
+    "build_current_protocol_probes.py",
+    "prepare_full_truststore_bundle.py",
+    "prepare_full_truststore_candidate.py",
+    "prepare_full_truststore_run001.py",
+    "audit_full_truststore_v1.py after an authorized VM run"
+  ],
+  "prepared_files": [
+    {
+      "bytes": 4477,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/README.md",
+      "sha256": "bdbb87fe5283e3c018d8c17c6cd5672b2199500eef19d64ace7e963830c64e0a"
+    },
+    {
+      "bytes": 23109,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/__pycache__/build_pressure_probe.cpython-314.pyc",
+      "sha256": "35f8134d882190475be9ed6e164c97387bacd37749017406327a2eb494f02f22"
+    },
+    {
+      "bytes": 3639,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/adaptation-provenance.json",
+      "sha256": "0b1314460bfa6dd328dee885b22fb7fdc040fd04af850246e99684e96071dc49"
+    },
+    {
+      "bytes": 26710,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/audit_full_truststore_v1.py",
+      "sha256": "5b8ea729895218c1909851e44ce6ff841147fd099deaa8f91a458c878830c920"
+    },
+    {
+      "bytes": 14479,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/build_current_protocol_probes.py",
+      "sha256": "16bea4cb2256e5b75dd09a8ebdd35d3172b2164b75156da0b6b297398370ba51"
+    },
+    {
+      "bytes": 13851,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/build_pressure_probe.py",
+      "sha256": "c123d204c628a363af29546b245ab24714c6d45fee634919b1dff848f37e960a"
+    },
+    {
+      "bytes": 19701,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_bundle.py",
+      "sha256": "c40defa00019bc8f62bb60ea7962f2ad9838614e1fd5588f378473f1e4f27d1c"
+    },
+    {
+      "bytes": 35068,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_candidate.py",
+      "sha256": "2f96ce4482bc39563f4dbcfc0dea45b80230164c6e756ad04d3abab63cba5f82"
+    },
+    {
+      "bytes": 11920,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_run001.py",
+      "sha256": "11432e213da9985fd1f9a91aec6519ba976ca378866216ffda02e9c4081b3c62"
+    },
+    {
+      "bytes": 5979,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe/Cargo.lock",
+      "sha256": "a18dfd45375ca7bb0202e3c59306b274f933a34eaedb6e8e1696976e4fb2ed6e"
+    },
+    {
+      "bytes": 534,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe/Cargo.toml",
+      "sha256": "9c5605e1163c0aa1cc265d2844890515f59f2e422b284ae148e2d46795212d8b"
+    },
+    {
+      "bytes": 7743,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe/src/main.rs",
+      "sha256": "6a38b3a5b6e83bc91dc3262b1a4ace8d159d42f9ffe933f5e290c38d1affd83f"
+    },
+    {
+      "bytes": 1498,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/build-command.json",
+      "sha256": "0536286c57061f00c791b7d0c3fa2c22d5e86b47454f9e06fe188ebde836e533"
+    },
+    {
+      "bytes": 5187,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/build-receipt.json",
+      "sha256": "b4fad9abbcc304ff3c7c4f912396c3a2767f770e6fa3717976507bcd2d47f4e9"
+    },
+    {
+      "bytes": 882224,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/pressure-probe-x86_64",
+      "sha256": "cb47a24e7e99f583af6b7f0d2a1e51bbd8ad7fc63fdf4079ec5561c39b4db8cd"
+    },
+    {
+      "bytes": 3196,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-hashes-after.json",
+      "sha256": "2b62468308692deb3587fb2e74280a1f6dc2df4d2e7767eee900a1c525edf3e3"
+    },
+    {
+      "bytes": 3196,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-hashes-before.json",
+      "sha256": "2b62468308692deb3587fb2e74280a1f6dc2df4d2e7767eee900a1c525edf3e3"
+    },
+    {
+      "bytes": 521,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/granular-trace/Cargo.toml",
+      "sha256": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39"
+    },
+    {
+      "bytes": 11213,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/granular-trace/src/arena.rs",
+      "sha256": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725"
+    },
+    {
+      "bytes": 166726,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/granular-trace/src/lib.rs",
+      "sha256": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd"
+    },
+    {
+      "bytes": 10016,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/granular-trace/src/memory_pool.rs",
+      "sha256": "348b04e448e39bc07af848f66cc44808a336a0f18cc4a999590814caf8d1e7a1"
+    },
+    {
+      "bytes": 110766,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/granular-trace/src/tests.rs",
+      "sha256": "cd46e7e2dc05103c65db2b33077fb7ce51258ef1f7b43e92dbdac6489a4ab531"
+    },
+    {
+      "bytes": 7036,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/granular-trace/src/wire.rs",
+      "sha256": "f4f07ff11c86482cb351a81131ff15d2c2ca77bfd2460b47aac274012b4bbb68"
+    },
+    {
+      "bytes": 109,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/telemetry-fixed-heap/Cargo.toml",
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+    },
+    {
+      "bytes": 8502,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/telemetry-fixed-heap/src/bin/heap_qualify.rs",
+      "sha256": "94fbc519d79845e00742bd79877ce683155e812bb79c96d2333b03c5b055afda"
+    },
+    {
+      "bytes": 36732,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/telemetry-fixed-heap/src/lib.rs",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "bytes": 147,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/telemetry-shared-ring/Cargo.toml",
+      "sha256": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43"
+    },
+    {
+      "bytes": 11824,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/telemetry-shared-ring/src/bin/ring_qualify.rs",
+      "sha256": "09b2470f7f065ca6a1709b061137112cfd37e149c9ce987a6e919bcda536e68a"
+    },
+    {
+      "bytes": 35967,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/crates/telemetry-shared-ring/src/lib.rs",
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    },
+    {
+      "bytes": 13851,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/build_pressure_probe.py",
+      "sha256": "c123d204c628a363af29546b245ab24714c6d45fee634919b1dff848f37e960a"
+    },
+    {
+      "bytes": 5979,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe/Cargo.lock",
+      "sha256": "a18dfd45375ca7bb0202e3c59306b274f933a34eaedb6e8e1696976e4fb2ed6e"
+    },
+    {
+      "bytes": 534,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe/Cargo.toml",
+      "sha256": "9c5605e1163c0aa1cc265d2844890515f59f2e422b284ae148e2d46795212d8b"
+    },
+    {
+      "bytes": 7743,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe/src/main.rs",
+      "sha256": "6a38b3a5b6e83bc91dc3262b1a4ace8d159d42f9ffe933f5e290c38d1affd83f"
+    },
+    {
+      "bytes": 3476,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/snapshot-manifest.json",
+      "sha256": "144417a92e7ebe6eeb53a1412c2e08d273de58bb48fbd60c624c8a6668939495"
+    },
+    {
+      "bytes": 41773,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 61261,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001/source-snapshot/src/worker_chunk_ipc.rs",
+      "sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a"
+    },
+    {
+      "bytes": 10812,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/protocol-build-output-current/remote-query-probe.build.log",
+      "sha256": "179c632d9336e3c35a8e5672ae4aab973f05702b84656f38ca5d1ca78385e89e"
+    },
+    {
+      "bytes": 890864,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/protocol-build-output-current/remote-trace-probe/remote-trace-probe/bootstrap",
+      "sha256": "4c0693661dc9ffef4c9069aa148c9f3bb0505fbb2b3a7ac6e8df5bbf45ee00f9"
+    },
+    {
+      "bytes": 11151,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/protocol-build-output-current/remote-trace-probe.build.log",
+      "sha256": "1743243cf723ab6dd3620620c1c5e53b2ea53112cab2fd653d1bb48e50e9a1b5"
+    },
+    {
+      "bytes": 16997,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/reuse_pressure_probe_if_identical.py",
+      "sha256": "020f4af3f979e55d4b999be71876a20920b21bea71deb11b6d893e40b66ccf3f"
+    },
+    {
+      "bytes": 9731,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/template/guest_full_truststore_v1.sh",
+      "sha256": "fce48eafbc3638b393ed6e85fc3060da8c71991ad65a75fa0d2aa4c9f069cedf"
+    },
+    {
+      "bytes": 73945,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/template/harness/pressure_v4_protocol_fixture.py",
+      "sha256": "e3cf68514cc06121c3618376f48635fd0523a0f07adb11b81deb177289628984"
+    },
+    {
+      "bytes": 12426,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/template/host-tools/candidate_process_sampler.py",
+      "sha256": "dcf01f3b11c43a37a30be756fc65020715bd555b2276fa8972cb7fc5870cd50d"
+    },
+    {
+      "bytes": 38280,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/template/verifier/verify_pressure_v4_archive.py",
+      "sha256": "bf1c6d74c3c80602dd870f9bd1ae8f08609ec0ef672f667d1d335d37370ae4c3"
+    }
+  ],
+  "probe_reuse_decision": "conditional only: all 14 production input files were read-only matched; the reuse script must also verify all three probe Cargo files, exact pinned tool identities/versions, Cargo configuration, build gate, current action/manifest hashes before copying/rebinding",
+  "prohibited_in_this_preparation": [
+    "run Cargo builds",
+    "run Docker fixture",
+    "launch QEMU",
+    "access AWS/cloud",
+    "write canonical qualification receipt"
+  ],
+  "schema_version": 1,
+  "scope": "offline staging and guarded QEMU preparation recipes only",
+  "status": "PROBE_REUSE_VERIFIED; FULL_TRUSTSTORE_STAGING_NOT_EXECUTED"
+}

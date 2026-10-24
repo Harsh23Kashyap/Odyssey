@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Latest status — new buffer-repair source is built, not deployed or runtime-qualified:** freeze action `03e262ec3d6d4898b2c69f32d755b86b` passed for source freeze `4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0`; x86 build action `ad4680ad1d6d4178a51b59045710f3d0` succeeded as `BUILT_NOT_DEPLOYED`, with manifest `7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a`. A separate unexecuted Q3/Q9 offline fixture recipe is prepared in `evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/`, pinned to those exact identities and using new stage/output paths. Root package-identity review is still required before staging; root review is required again before any VM launch. No QEMU, deployment, or AWS invocation has occurred for this build. The earlier deployed generation remains `67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed` / manifest `90e743376365d3b616eafe15a1b1de9d6f0c43a26504c91d18737dc10a67f9`; its readiness invocation crashed in telemetry export after three bounded file-buffer allocation failures and a 65,543-byte allocation abort. Lambda max memory was 235 MB, so query execution and correctness remain unknown and this is not evidence of whole-function or query-level OOM. That Q3/SF2/10,240 MB/N1 cell remains 0 complete and exhausted at its two-dispatch cap; both attempts remain charged, and no further invocation is planned. The exact-size buffer repair has passed local full verification, but it remains unqualified at runtime. Memory, allocator, queue, producer-wait and other proof caps remain unchanged. Discovery, confirmation and reserve have not started; reserve remains unopened.
+**Latest status — repaired build passed local Q3/Q9 and full certificate-store pressure audits; six-case protocol run is active:** current source freeze is `4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0`, build manifest `7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a` (build action `ad4680ad1d6d4178a51b59045710f3d0`, BUILT_NOT_DEPLOYED). Independent paired audit `9c5699f01ccd4523a75de93e63570cf9` verified correct Q3/Q9 results and complete 200,667/294,071-event traces with zero missing/duplicate sequences, rejected events or open spans. The paired evidence packet is full-GET verified on S3 by action `54e0d10f55df4d718d888bddfc3a612a`. Full certificate-store pressure audit `d05acc108f8f4588985e53196bcdfc2e` passed all 25 checks with a 150-certificate default truststore plus the mock certificate, exact helper/process identities, and maximum observed helper VmSize 39,904 KiB below its 40,960 KiB limit. The separate six-case protocol guest is running from its fresh, current-build candidate; its outcome remains pending. Memory and producer-wait limits remain unchanged. This new build has not been deployed or admitted to the Lambda campaign. The previously failed Q3/SF2/10,240 MB/N1 readiness cell remains exhausted at two charged dispatches; no cap reset or new invocation is authorized by these local results. Discovery, confirmation and reserve have not started; reserve remains unopened. Next: finish protocol audit, preserve its evidence, and review a current-build local-readiness receipt without claiming main campaign admission.
 
 **Previously deployed candidate (historical; not qualified or admitted):** source freeze `67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed` and build manifest `90e743376365d3b616eafe15a1b1de9d6f0c43a26504c91d18737dc10a67f9` passed local verification/build. The build used `REUSED_IDENTICAL_FROZEN_WORKER_BINARIES`, checked against prior manifest `b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da`; worker package SHA `360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687`, telemetry layer SHA `28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201`. Deployment action `fecdf86273654bbc85ce5394447af4c3` published the current generation. Readiness attempt `c2209c6f-0a47-4469-9598-ca8463414e0d` crashed in telemetry export before returning a worker observation, after three bounded file-buffer allocation failures and a 65,543-byte allocation abort; Lambda reported 235 MB maximum memory. This does not establish whole-function or query-level OOM; query execution and correctness are unknown. The current cell is 0 complete and 1 exhausted, with both attempts charged. A source repair reserves the exact buffer size and logs only failures while retaining all current memory, allocator, queue and producer-wait limits. Focused Rust/Python tests and full verification passed; the latter is action `dec66818a006402e873767efd474639c` (488 Python tests plus the listed Rust suites). At that earlier checkpoint, source freeze session 63791 had not yet produced a terminal receipt; the current freeze/build result is recorded above. No further invocation is planned.
 | Area | Verified state | Next dependency |
@@ -124115,6 +124115,19 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 8b424c7f3dfd408abec2eab73cb295b9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8b424c7f3dfd408abec2eab73cb295b9/terminal.json) |
 | 99b56859b0b6426ba838a334f8f9097b | build-current-x86-protocol-probes | SUCCEEDED | [receipt](capture-v10/evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json) |
 | 1acdaea894fb4b9e99ad75c962dd4901 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/1acdaea894fb4b9e99ad75c962dd4901/terminal.json) |
+| 324f70360ac54bab8b5b707bbc2bd15e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/324f70360ac54bab8b5b707bbc2bd15e/terminal.json) |
+| be0c39bdcaa14c0aa654a910a39ccec6 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/be0c39bdcaa14c0aa654a910a39ccec6/terminal.json) |
+| a721fc6c9015427abb88800bcf03d5bb | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a721fc6c9015427abb88800bcf03d5bb/terminal.json) |
+| ecf0adf595cd45108abe8374a0b490e5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ecf0adf595cd45108abe8374a0b490e5/terminal.json) |
+| dd5296404531428a88778f145a59000d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd5296404531428a88778f145a59000d/terminal.json) |
+| 01b80fec58f14c5d91057611cf2006c4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/01b80fec58f14c5d91057611cf2006c4/terminal.json) |
+| b78d3d9599f140e4908a68083932cd6a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b78d3d9599f140e4908a68083932cd6a/terminal.json) |
+| 90514782c7d846e895430c678ed4c0ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90514782c7d846e895430c678ed4c0ff/terminal.json) |
+| 54e0d10f55df4d718d888bddfc3a612a | preserve-buffer-repair-q3-q9-selected-local-archive-packet | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/54e0d10f55df4d718d888bddfc3a612a/started.json) |
+| 40a15de497494d12a080e0a7e23930b1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/40a15de497494d12a080e0a7e23930b1/terminal.json) |
+| b759aab5897143f2ac2217e7cfc503e8 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b759aab5897143f2ac2217e7cfc503e8/terminal.json) |
+| c20add00ee9744348d015c59e162c6e4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c20add00ee9744348d015c59e162c6e4/terminal.json) |
+| d05acc108f8f4588985e53196bcdfc2e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d05acc108f8f4588985e53196bcdfc2e/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -163064,6 +163077,369 @@ python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full
 [Machine receipt](capture-v10/evidence/actions/1acdaea894fb4b9e99ad75c962dd4901/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · 324f70360ac54bab8b5b707bbc2bd15e</summary>
+
+**Why:** Retry full-truststore bundle staging after strict root-resolved action input and output identity checks; no build or runtime execution.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_bundle.py --build-action evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json --probe-action evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:36:02.951157+00:00 · **UTC completion:** 2026-10-24T21:36:03.062069+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_bundle.py', '--build-action', 'evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json', '--probe-action', 'evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/324f70360ac54bab8b5b707bbc2bd15e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · be0c39bdcaa14c0aa654a910a39ccec6</summary>
+
+**Why:** Retry bundle staging with exact root-resolved action identities, current build-gate receipt binding, and output hash checks.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_bundle.py --build-action evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json --probe-action evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:36:35.266309+00:00 · **UTC completion:** 2026-10-24T21:36:35.361853+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_bundle.py', '--build-action', 'evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json', '--probe-action', 'evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/be0c39bdcaa14c0aa654a910a39ccec6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a721fc6c9015427abb88800bcf03d5bb</summary>
+
+**Why:** Retry full-truststore bundle staging after strict action identity checks and current-gate verification; no build or runtime execution.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_bundle.py --build-action evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json --probe-action evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:36:53.087913+00:00 · **UTC completion:** 2026-10-24T21:36:53.249203+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_bundle.py', '--build-action', 'evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json', '--probe-action', 'evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a721fc6c9015427abb88800bcf03d5bb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ecf0adf595cd45108abe8374a0b490e5</summary>
+
+**Why:** Stage the full-truststore bundle with exact current build-gate and protocol action identities, action-output hashes, and current builder source hash; no runtime execution.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_bundle.py --build-action evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json --probe-action evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:37:05.413918+00:00 · **UTC completion:** 2026-10-24T21:37:17.507658+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ecf0adf595cd45108abe8374a0b490e5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd5296404531428a88778f145a59000d</summary>
+
+**Why:** Assemble current-build full-truststore pressure candidate from reviewed immutable bundle and strict reused probe closure.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_candidate.py --bundle-dir evidence/build/full-truststore-v1 --bundle-archive evidence/build/full-truststore-v1/full-truststore-v1.tar.gz --bundle-manifest-sha256 48044e336e0f2ea52cf8b11f9fd1eb87d2fde8a9ecb0d57b904996e3bade03b4 --pressure-build evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/probe-reuse-output-001 --freeze-json evidence/source/freeze.json --canonical-build-manifest evidence/build/manifest.json --canonical-build-manifest-sha256 7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a --probe-identity evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/protocol-build-output-current/protocol-current-binary-identity.json --probe-identity-sha256 ab97987e00869336d43a043108d061652ed1cda46869136bf219e90464b8f857 --canonical-build-action evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json --probe-build-action evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json --output evidence/build/full-truststore-candidate-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:38:02.689785+00:00 · **UTC completion:** 2026-10-24T21:38:04.682104+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd5296404531428a88778f145a59000d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 01b80fec58f14c5d91057611cf2006c4</summary>
+
+**Why:** Prepare fresh guarded no-network full-truststore pressure VM from current repaired-build candidate; do not launch.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/prepare_full_truststore_run001.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --parent-guard-receipt evidence/qualification/memory-probe/full-system-x86-v1/run-003/host-guard-offline.json --candidate-root evidence/build/full-truststore-candidate-v1 --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --work-dir /tmp/edinburgh-qual/full-truststore-v1/run-001 --output-share evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output --parent-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --candidate-manifest-sha256 0d935e0931bc6ff77705874046cf57a0a549933a247ab1b5993eb32dd51bc24c --run-label run-001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:38:26.502427+00:00 · **UTC completion:** 2026-10-24T21:38:27.225073+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/01b80fec58f14c5d91057611cf2006c4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b78d3d9599f140e4908a68083932cd6a</summary>
+
+**Why:** Prepare the current buffer-repair six-case protocol candidate bound to freeze 4b8ed543, build 7705b0dd, and current protocol probes; create fresh candidate and guarded VM metadata only, without launching QEMU
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/prepare_protocol_suite.py --bundle-root /tmp/edinburgh-qual/buffer-repair-v1/q9-001/bundle --bundle-manifest-sha256 6e0edc50521f6a1a2030f1e71496e09b66e5be56c2a8f6071fb9c8e91a9a9630 --canonical-build-manifest-sha256 7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a --probe-identity evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/protocol-build-output-current/protocol-current-binary-identity.json --probe-identity-sha256 ab97987e00869336d43a043108d061652ed1cda46869136bf219e90464b8f857 --freeze-json evidence/source/freeze.json --canonical-build-action evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json --probe-build-action evidence/actions/99b56859b0b6426ba838a334f8f9097b/terminal.json --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-disk-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --candidate evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/candidate-run001 --work-dir /tmp/edinburgh-qual/buffer-repair-v1/protocol-sixcase/run001-vm --output-share evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run001-output
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:38:58.606270+00:00 · **UTC completion:** 2026-10-24T21:38:59.874531+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b78d3d9599f140e4908a68083932cd6a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 90514782c7d846e895430c678ed4c0ff</summary>
+
+**Why:** Run independently reviewed current-build full-certificate-store pressure fixture in a no-NIC x86 guest with unchanged worker/helper limits.
+
+**Command:**
+
+~~~sh
+bash /tmp/edinburgh-qual/full-truststore-v1/run-001/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:39:46.104254+00:00 · **UTC completion:** 2026-10-24T21:41:18.829761+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/90514782c7d846e895430c678ed4c0ff/terminal.json)
+
+</details>
+
+<details><summary>preserve-buffer-repair-q3-q9-selected-local-archive-packet · STARTED / NO TERMINAL RECEIPT · 54e0d10f55df4d718d888bddfc3a612a</summary>
+
+**Why:** Preserve exact current buffer-repair Q3/Q9 raw archives, receipts, paired archive audit, reviewed source/package identities and bounded host evidence with create-only conditional S3 writes and full GET SHA/size checks. Dataset inputs, seed/overlay media and reserve evidence are excluded. This selected packet does not claim full closure or runtime qualification.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive_paired_raw_v1.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:41:21.976729+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/54e0d10f55df4d718d888bddfc3a612a/started.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 40a15de497494d12a080e0a7e23930b1</summary>
+
+**Why:** Strictly verify archived current-build full-certificate-store pressure run; preserve any failed checks for independent audit.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/full-truststore-candidate-v1/supplemental/verify_pressure_v4_archive.py' --archive '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.tar.gz' --archive-receipt '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.receipt.json' --preparation-receipt /tmp/edinburgh-qual/full-truststore-v1/run-001/preparation-receipt.json --candidate-manifest '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/full-truststore-candidate-v1/candidate-manifest.json' --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/strict-verification-run001-v1.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:41:26.040991+00:00 · **UTC completion:** 2026-10-24T21:41:26.108499+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/full-truststore-candidate-v1/supplemental/verify_pressure_v4_archive.py', '--archive', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.tar.gz', '--archive-receipt', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.receipt.json', '--preparation-receipt', '/tmp/edinburgh-qual/full-truststore-v1/run-001/preparation-receipt.json', '--candidate-manifest', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/full-truststore-candidate-v1/candidate-manifest.json', '--output', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/strict-verification-run001-v1.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/40a15de497494d12a080e0a7e23930b1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · b759aab5897143f2ac2217e7cfc503e8</summary>
+
+**Why:** Independently verify current full-truststore pressure evidence with explicit PID namespace mapping and required TLS truststore checks.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/audit_full_truststore_v1.py' --archive '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.tar.gz' --archive-receipt '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.receipt.json' --preparation-receipt /tmp/edinburgh-qual/full-truststore-v1/run-001/preparation-receipt.json --host-guard-receipt /tmp/edinburgh-qual/full-truststore-v1/run-001/host-guard-simultaneous-full-truststore-v1-run-001.json --candidate-manifest '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/full-truststore-candidate-v1/candidate-manifest.json' --candidate-manifest-sha256 0d935e0931bc6ff77705874046cf57a0a549933a247ab1b5993eb32dd51bc24c --strict-verification-report '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/strict-verification-run001-v1.json' --strict-verification-report-sha256 7c4ec553dc18c53df03ec5f457092eb56e84a45d3426e4b25a8c8405b35869e9 --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/independent-audit-run001-v1.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:41:36.421176+00:00 · **UTC completion:** 2026-10-24T21:41:36.471539+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/audit_full_truststore_v1.py', '--archive', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.tar.gz', '--archive-receipt', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.receipt.json', '--preparation-receipt', '/tmp/edinburgh-qual/full-truststore-v1/run-001/preparation-receipt.json', '--host-guard-receipt', '/tmp/edinburgh-qual/full-truststore-v1/run-001/host-guard-simultaneous-full-truststore-v1-run-001.json', '--candidate-manifest', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/full-truststore-candidate-v1/candidate-manifest.json', '--candidate-manifest-sha256', '0d935e0931bc6ff77705874046cf57a0a549933a247ab1b5993eb32dd51bc24c', '--strict-verification-report', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/strict-verification-run001-v1.json', '--strict-verification-report-sha256', '7c4ec553dc18c53df03ec5f457092eb56e84a45d3426e4b25a8c8405b35869e9', '--output', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/independent-audit-run001-v1.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b759aab5897143f2ac2217e7cfc503e8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c20add00ee9744348d015c59e162c6e4</summary>
+
+**Why:** Rerun independent full-truststore audit in pinned NumPy environment with project module path; prior import failure preserved.
+
+**Command:**
+
+~~~sh
+python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/audit_full_truststore_v1.py' --archive '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.tar.gz' --archive-receipt '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.receipt.json' --preparation-receipt /tmp/edinburgh-qual/full-truststore-v1/run-001/preparation-receipt.json --host-guard-receipt /tmp/edinburgh-qual/full-truststore-v1/run-001/host-guard-simultaneous-full-truststore-v1-run-001.json --candidate-manifest '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/full-truststore-candidate-v1/candidate-manifest.json' --candidate-manifest-sha256 0d935e0931bc6ff77705874046cf57a0a549933a247ab1b5993eb32dd51bc24c --strict-verification-report '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/strict-verification-run001-v1.json' --strict-verification-report-sha256 7c4ec553dc18c53df03ec5f457092eb56e84a45d3426e4b25a8c8405b35869e9 --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/independent-audit-run001-v1.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:41:56.456846+00:00 · **UTC completion:** 2026-10-24T21:41:56.656723+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/audit_full_truststore_v1.py', '--archive', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.tar.gz', '--archive-receipt', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.receipt.json', '--preparation-receipt', '/tmp/edinburgh-qual/full-truststore-v1/run-001/preparation-receipt.json', '--host-guard-receipt', '/tmp/edinburgh-qual/full-truststore-v1/run-001/host-guard-simultaneous-full-truststore-v1-run-001.json', '--candidate-manifest', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/full-truststore-candidate-v1/candidate-manifest.json', '--candidate-manifest-sha256', '0d935e0931bc6ff77705874046cf57a0a549933a247ab1b5993eb32dd51bc24c', '--strict-verification-report', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/strict-verification-run001-v1.json', '--strict-verification-report-sha256', '7c4ec553dc18c53df03ec5f457092eb56e84a45d3426e4b25a8c8405b35869e9', '--output', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/independent-audit-run001-v1.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c20add00ee9744348d015c59e162c6e4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d05acc108f8f4588985e53196bcdfc2e</summary>
+
+**Why:** Audit preserved pressure evidence after adding missing ssl import; earlier tool bytes and both import failures retained.
+
+**Command:**
+
+~~~sh
+python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/audit_full_truststore_v1.py' --archive '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.tar.gz' --archive-receipt '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-001-output/full-truststore-v1-run-001-b80e8885-2875-4758-beff-2d7a395af2fa.receipt.json' --preparation-receipt /tmp/edinburgh-qual/full-truststore-v1/run-001/preparation-receipt.json --host-guard-receipt /tmp/edinburgh-qual/full-truststore-v1/run-001/host-guard-simultaneous-full-truststore-v1-run-001.json --candidate-manifest '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/full-truststore-candidate-v1/candidate-manifest.json' --candidate-manifest-sha256 0d935e0931bc6ff77705874046cf57a0a549933a247ab1b5993eb32dd51bc24c --strict-verification-report '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/strict-verification-run001-v1.json' --strict-verification-report-sha256 7c4ec553dc18c53df03ec5f457092eb56e84a45d3426e4b25a8c8405b35869e9 --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/independent-audit-run001-v1.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:42:16.441857+00:00 · **UTC completion:** 2026-10-24T21:42:16.627327+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d05acc108f8f4588985e53196bcdfc2e/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -164614,3 +164990,19 @@ Q9 host action `cc1126ec941d45d2b89d4aa133c25dfe` completed with guest exit 0. I
 ### Current protocol probes built; full-truststore staging preflight stopped
 
 Outer action `8b424c7f3dfd408abec2eab73cb295b9` and inner build action `99b56859b0b6426ba838a334f8f9097b` succeeded. All three x86 protocol probes are bound to the current frozen worker-source closure and unchanged build manifest. They are supplemental fixture binaries, not replacements for the production worker. Bundle staging action `1acdaea894fb4b9e99ad75c962dd4901` failed before producing a bundle because its recipe expected a relative freeze-input path while the actual canonical build receipt records the exact absolute workspace path. The remedy is an exact-root path normalization in the operations recipe; the source/build hashes and successful build receipt remain unchanged. The failed action remains preserved. The independent source-delta review is saved at `capture-v10/evidence/qualification/memory-probe/buffer-repair-v1/source-review-receipt.json`, SHA-256 `505246cbe42ca003ecf019a037fed0bdc988cc9cf6a842e6abab9ab766818237`; it confirms unchanged limits and failure-only fixed-storage diagnostics without claiming runtime qualification.
+
+
+### Full certificate-store pressure candidate prepared
+
+Bundle staging action `ecf0adf595cd45108abe8374a0b490e5` succeeded after exact receipt-path/output bindings were corrected. The archive is 99,520,436 bytes, SHA-256 `02716e9ba89e3f7563f676fe13925ff2b00144e299c82073213830084713126d`; selected-manifest SHA-256 `48044e336e0f2ea52cf8b11f9fd1eb87d2fde8a9ecb0d57b904996e3bade03b4`. Candidate action `dd5296404531428a88778f145a59000d` succeeded, producing 1,107 hash-bound files under `capture-v10/evidence/build/full-truststore-candidate-v1/`, candidate manifest SHA-256 `0d935e0931bc6ff77705874046cf57a0a549933a247ab1b5993eb32dd51bc24c`. VM preparation action `01b80fec58f14c5d91057611cf2006c4` succeeded without launching the guest. Its fresh overlay uses the sealed no-NIC x86 parent, two virtual CPUs, 2 GiB VM memory and the existing host guard. Helper 40 MiB address-space, helper 31 MiB allocator, worker 16 MiB heap and 100 ms producer wait remain unchanged. The fixture archives the pinned container default CA bundle, adds its mock-server certificate, requires hostname/certificate verification and records the inherited SSL_CERT_FILE. Independent launch review is pending; this preparation establishes no runtime result.
+
+Coverage review also found that the pressure fixture does not include the tiny Q6 query and standalone runtime-response cases. A separate current-build six-case protocol suite is therefore being prepared rather than treating pressure success as complete protocol coverage.
+
+
+### Full certificate-store pressure run and independent audit passed
+
+Host action `90514782c7d846e895430c678ed4c0ff` completed with guest exit 0. The raw archive is 1,515,055 bytes, SHA-256 `9ce7abccd671506458cb4029ba207c7191efae48e351f69a616bc1a4ee1f6e13`. The frozen strict verifier retained two failed checks because it compares container PID coordinates directly with outer-VM process observations; its report is preserved unchanged at `full-truststore-v1/strict-verification-run001-v1.json`, SHA-256 `7c4ec553dc18c53df03ec5f457092eb56e84a45d3426e4b25a8c8405b35869e9`. Independent audit first stopped on an absent project-module path (`b759aab5897143f2ac2217e7cfc503e8`), then on a missing ssl import (`c20add00ee9744348d015c59e162c6e4`). The pre-fix auditor bytes are retained under SHA-256 `5b8ea729895218c1909851e44ce6ff841147fd099deaa8f91a458c878830c920`; only the missing standard-library import was added. No raw measurement or frozen candidate changed.
+
+Independent audit action `d05acc108f8f4588985e53196bcdfc2e` passed all 25 checks with explicit unique PID/NSpid mapping: container PID 12 maps to outer PID 1355 with identical start ticks and exact helper ELF hash. It verified 97 matching process samples and eight maps snapshots, including seven samples during the held successful chunk PUT. Maximum observed helper VmSize was 39,904 KiB, below the enforced 40,960 KiB cap. Worker charged-live pressure was 14,681,552 bytes within the 16,777,216-byte scoped heap; the held chunk body was 4,967,960 bytes and the hold lasted 525,995,000 ns. The pinned container default CA bundle has 150 certificates and 224,449 bytes (SHA-256 `714d457d580922dbf1d0be8bd35ba236a842b50b0072ae791582a19adef772a5`); appending the one mock-server certificate produced a 225,625-byte 151-certificate bundle. All eight truststore/TLS/inheritance checks passed. This is `SUPPLEMENTAL_PRESSURE_PROTOCOL_PASS_NOT_ADMISSION`, not a combined physical RSS claim or AWS performance result.
+
+Current-build six-case preparation action `b78d3d9599f140e4908a68083932cd6a` succeeded with 988 candidate files and manifest SHA-256 `80c05a630a25dd22240a7f0774b7209f826900648aa7cb21f709f7d3d6bd05c4`. Root read the generated guest script and no-NIC launcher, confirmed the six normal/warm/query/fault/response cases and unchanged limits, and launched it only after the pressure guest terminated. The six-case runtime result is pending.

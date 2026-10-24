@@ -1,0 +1,58 @@
+{
+  "adapted_guest_recipe": {
+    "bytes": 9731,
+    "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/template/guest_full_truststore_v1.sh",
+    "sha256": "fce48eafbc3638b393ed6e85fc3060da8c71991ad65a75fa0d2aa4c9f069cedf"
+  },
+  "adapted_harness": {
+    "bytes": 73945,
+    "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/template/harness/pressure_v4_protocol_fixture.py",
+    "sha256": "e3cf68514cc06121c3618376f48635fd0523a0f07adb11b81deb177289628984"
+  },
+  "constraints": {
+    "limits": "Preserve existing 4 MiB producer arena, 100 ms wait, 32,505,856-byte Rust allocator, 41,943,040-byte helper address-space cap, 16 MiB worker fixed heap, 8 MiB chunks, 16 GiB cap; no cap changes.",
+    "network": "Docker network none; loopback-only services",
+    "tls": "No verification disabling; client context must enforce CERT_REQUIRED and hostname checks"
+  },
+  "container_image": {
+    "corroborating_pressure_guest_script": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/pressure-current-v1/template/guest_pressure_current_v1.sh",
+    "corroborating_pressure_guest_script_sha256": "a8cc37dfc1744f227035a380b3f88d393704eb2d756abda5a369a5c581ba3781",
+    "reference": "python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d",
+    "source_prepared_guest_script": "evidence/qualification/memory-probe/full-bootstrap-x86-v9-prepared/run-001/tools/guest_second_run.sh",
+    "source_prepared_guest_script_sha256": "5063c7ad9aeaed23325c8073e147c6b3bc3906f2b6074332782b07652f5f4271",
+    "use": "Image digest is pinned; read /etc/ssl/certs/ca-certificates.crt inside this container. Do not substitute host/Noble CA data."
+  },
+  "current_build": {
+    "action_id": "ad4680ad1d6d4178a51b59045710f3d0",
+    "manifest_sha256": "7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a",
+    "source_freeze_sha256": "4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0",
+    "status": "SUCCEEDED"
+  },
+  "execution": "No fixture, QEMU, container, build, or cloud action was run.",
+  "probe_reuse_basis": {
+    "comparison": "read-only byte and SHA-256 comparison against current frozen source",
+    "production_input_count": 14,
+    "remaining_runtime_checks": [
+      "three supplemental Cargo project files",
+      "pinned Cargo Lambda and Zig binary identities and versions",
+      "root Cargo source configuration"
+    ],
+    "result": "all 14 production input files match"
+  },
+  "protocol_contract": "Same CLI parameters and protocol cases as source harness; TLS peer verification remains required.",
+  "schema_version": 1,
+  "scope": "Evidence-only harness adaptation; does not admit the candidate or qualify combined 64 MiB usage.",
+  "source_harness": {
+    "bytes": 68477,
+    "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/pressure-current-v1/template/harness/pressure_v4_protocol_fixture.py",
+    "sha256": "4ab8d768b3808be92f093a5f5e4ce6ae3b93fb12ed990711b14d71338877c1f4"
+  },
+  "status": "PREPARED_NOT_EXECUTED",
+  "truststore_outputs": [
+    "default-ca-certificates.crt: byte-for-byte copy of pinned container /etc/ssl/certs/ca-certificates.crt",
+    "public-certificate.pem: generated mock server certificate",
+    "combined-truststore.pem: default bundle followed by generated mock certificate",
+    "truststore-metadata.json: source and combined sizes, SHA-256 values, PEM counts, image digest, verified peer hash",
+    "helper-inherited-environment.json: /proc/<helper-pid>/environ observation for SSL_CERT_FILE and image identity"
+  ]
+}
