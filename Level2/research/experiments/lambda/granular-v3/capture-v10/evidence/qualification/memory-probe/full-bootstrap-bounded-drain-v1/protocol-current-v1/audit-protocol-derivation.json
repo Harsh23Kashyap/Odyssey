@@ -1,0 +1,7 @@
+{
+  "template": "evidence/qualification/memory-probe/remote-protocol-x86-v9-independent-audit-v1/audit_protocol_v9.py",
+  "template_sha256": "3733ce51617e85b86ffb9fc563664243e40aab8ad214664eb022d63a0cd972a1",
+  "tool": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/audit_protocol_v10.py",
+  "tool_sha256": "6ddf4c60caf98cbc19d5fc3643164e6f9bd85b8b802215f71c61fd3e3008b344",
+  "changes": "Current paths and identities; current probe schema; create-only output; bounded safe extraction and receipt binding. Scenario assertions retained."
+}
