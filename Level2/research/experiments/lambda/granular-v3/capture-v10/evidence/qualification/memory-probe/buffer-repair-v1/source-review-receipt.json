@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "review_id": "telemetry-buffer-repair-source-delta-v1",
+  "status": "SOURCE_DELTA_REVIEW_ONLY_NOT_RUNTIME_QUALIFICATION",
+  "review_scope": "Read-only review of d85b957a4's bounded file-buffer and allocator failure-diagnostic changes, compared with the earlier telemetry allocation ownership review.",
+  "identity": {
+    "reviewed_commit": "d85b957a46c29ddf14273ffa214493765df01598",
+    "workspace_head_at_review": "0df11eb6c1b9057550df2b2f5406f125d9eb9841",
+    "source_freeze_sha256": "4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0",
+    "build_manifest_sha256": "7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a",
+    "build_manifest_source_freeze_matches": true,
+    "architecture": "x86_64",
+    "worker_package_sha256": "e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595",
+    "telemetry_layer_sha256": "83d582df10af6a11f886e7428c2321e8bf3f1ef9ac18146877114d4a403e8898",
+    "extension_sha256": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad",
+    "build_profiles": {
+      "bootstrap": {
+        "profile": "release",
+        "opt_level": 3,
+        "lto": "thin",
+        "codegen_units": 1
+      },
+      "extension": {
+        "profile": "release",
+        "opt_level": "z",
+        "lto": "thin",
+        "codegen_units": 1
+      }
+    },
+    "source_files": [
+      {
+        "path": "src/bin/telemetry_extension.rs",
+        "bytes": 68157,
+        "sha256": "9c35f34aa897d2cdb29eebf92898cea31e8ff5fae08a3e6020e1e2bbb3c950ed",
+        "matches_current_freeze": true
+      },
+      {
+        "path": "src/bin/telemetry_extension_allocator.rs",
+        "bytes": 18297,
+        "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6",
+        "matches_current_freeze": true
+      },
+      {
+        "path": "src/bin/telemetry_extension_main.rs",
+        "bytes": 1343,
+        "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5",
+        "matches_current_freeze": true
+      },
+      {
+        "path": "src/bin/telemetry_process_limit.rs",
+        "bytes": 6780,
+        "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f",
+        "matches_current_freeze": true
+      },
+      {
+        "path": "config/telemetry-allocation-contract-v2.json",
+        "bytes": 5098,
+        "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+        "matches_current_freeze": true
+      }
+    ]
+  },
+  "prior_review": {
+    "path": "evidence/qualification/memory-probe/telemetry-allocation-ownership-bounded-drain-v1/source-ownership-review.json",
+    "sha256": "53c72c28047755ceaa2114f2cb4cdb458e2f77d451b3fc1febd3e5e8a80303e7",
+    "prior_source_freeze_sha256": "a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1",
+    "comparison_note": "The prior review covers worker and helper allocation ownership and correctly stated the nested caps. It predates this file-buffer sizing and failure-diagnostic delta; this review checks only that delta and rechecks the relevant limits."
+  },
+  "source_delta_findings": [
+    {
+      "id": "capped_file_read_reserves_from_metadata_size",
+      "finding": "read_file_capped opens the file before reading metadata, rejects metadata sizes above cap, converts sizes with checked conversions, and requests an initial Vec reserve of metadata_size+1 after checked arithmetic. It no longer eagerly reserves cap bytes for a tiny file.",
+      "references": [
+        "src/bin/telemetry_extension.rs:82-108",
+        "src/bin/telemetry_extension.rs:789-796"
+      ],
+      "bounded_read_and_error_semantics": "The read is limited to cap+1 bytes and then rejects a result longer than cap. cap+1 overflow is checked. Empty file with cap=0 succeeds; metadata/open failure and oversize input return errors.",
+      "review_caveat": "Metadata and read are not an atomic snapshot. If a file grows after metadata, Take(cap+1) still bounds bytes read and oversize content is rejected, but Vec may grow beyond the initial metadata_size+1 reserve up to the cap+1 read ceiling. The reviewed callsites are expected to consume finalized bounded artifact files; this source review did not establish concurrent mutation behavior."
+    },
+    {
+      "id": "failure_diagnostics_are_failure_only_and_fixed_storage",
+      "finding": "The allocator emits GRANULAR_TELEMETRY_ALLOC_FAILURE only when its requested-byte cap rejects an allocation or System allocation/reallocation returns null. Formatting uses fixed stack arrays, byte-copy helpers and integer formatting; Linux VmSize sampling uses a fixed 4096-byte stack buffer with libc open/read/close on /proc/self/status, followed by allocation-free parsing and libc write. No String, Vec, format!, or ordinary success-path allocation logging is used in production failure diagnostics.",
+      "references": [
+        "src/bin/telemetry_extension_allocator.rs:96-153",
+        "src/bin/telemetry_extension_allocator.rs:160-269",
+        "src/bin/telemetry_extension_allocator.rs:282-344"
+      ],
+      "diagnostic_labels": [
+        "REQUESTED_BYTE_CAP",
+        "UNDERLYING_SYSTEM_FAILURE"
+      ],
+      "interpretation_limit": "UNDERLYING_SYSTEM_FAILURE records a null result from System allocation/reallocation; VmSize is an observation, not proof that RLIMIT_AS caused that failure. VmSize is unavailable on non-Linux targets and may be unavailable if /proc reading fails."
+    },
+    {
+      "id": "limits_unchanged",
+      "finding": "Current contract and source retain the 16 MiB scoped worker telemetry heap, 40 MiB helper RLIMIT_AS, 31 MiB helper Rust GlobalAlloc request cap, and 100 ms producer wait. The process address-space limit and Rust requested-byte cap remain distinct nested bounds; neither should be described as a physical RSS cap.",
+      "values": {
+        "worker_arena_cap_bytes": 16777216,
+        "helper_process_rlimit_as_bytes": 41943040,
+        "helper_rust_global_alloc_cap_bytes": 32505856,
+        "producer_wait_ms": 100
+      },
+      "references": [
+        "config/telemetry-allocation-contract-v2.json:17-27",
+        "src/bin/telemetry_extension_allocator.rs:11-13",
+        "src/bin/telemetry_extension_main.rs:14-23",
+        "src/bin/telemetry_process_limit.rs:64-115",
+        "config/telemetry-allocation-contract-v2.json:producer_wait_ms"
+      ]
+    },
+    {
+      "id": "failure_diagnostics_do_not_change_caps",
+      "finding": "The diagnostic addition does not change allocator limit constants, environment cap upper bound, launcher RLIMIT value, worker arena contract, or producer wait. The helper continues to apply the 40 MiB address-space cap before entering its standalone extension runtime; the global allocator defaults to 31 MiB and may only be lowered by its existing configuration path."
+    }
+  ],
+  "review_execution": {
+    "method": "Read-only source, contract, build-manifest, prior-review and freeze-identity inspection; d85b957a4 commit diff inspected.",
+    "tests_run_by_this_review": false,
+    "builds_run_by_this_review": false,
+    "cloud_calls_by_this_review": false,
+    "production_source_modified": false,
+    "canonical_qualification_receipt_modified": false,
+    "runtime_qualification_assertion": false
+  },
+  "conclusion": "For the reviewed delta, the prior ownership model remains consistent: a small file no longer eagerly reserves the configured maximum, reads and oversize behavior remain bounded by cap+1, and allocation-failure diagnostics use fixed storage without ordinary heap logging. The receipt is a source review only. It does not establish runtime behavior under 40 MiB address-space pressure, system allocation failure, deployment identity, or any current-runtime qualification result."
+}
