@@ -75,6 +75,12 @@ def policy(root, config):
             validate_phase_continuation(root, config)
         except (ValueError, KeyError, OSError) as error:
             raise CacheHoldError('CACHE_PHASE_CONSENT_DERIVATION_INVALID:' + str(error)) from error
+    elif config.get('campaign_id') == 'lambda-granular-v3-capture-r10':
+        from budget_policy import validate_phase_continuation_r10
+        try:
+            validate_phase_continuation_r10(root, config)
+        except (ValueError, KeyError, OSError) as error:
+            raise CacheHoldError('CACHE_PHASE_CONSENT_DERIVATION_INVALID:' + str(error)) from error
     elif evidence.get('owner_approved') is not True or evidence.get('campaign_id') != config['campaign_id']:
         raise CacheHoldError('CACHE_OWNER_APPROVAL_MISMATCH')
     for name in ('max_bytes', 'min_free_bytes'):

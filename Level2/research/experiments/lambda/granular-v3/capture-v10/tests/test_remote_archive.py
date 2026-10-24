@@ -102,6 +102,23 @@ def attempt_fixture(root, s3, block='readiness', identifier='attempt-1', complet
 
 
 class RemoteArchiveTests(unittest.TestCase):
+    def test_r10_cache_requires_validated_phase_continuation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            config = config_fixture(root)
+            config['campaign_id'] = 'lambda-granular-v3-capture-r10'
+            with patch('budget_policy.validate_phase_continuation_r10') as validate:
+                self.assertEqual(cache.policy(root, config)['max_bytes'], 1024**2)
+                validate.assert_called_once_with(root, config)
+            for error in (ValueError('tampered consent'), KeyError('missing consent'), OSError('missing file')):
+                with patch('budget_policy.validate_phase_continuation_r10', side_effect=error):
+                    with self.assertRaisesRegex(cache.CacheHoldError, 'CACHE_PHASE_CONSENT_DERIVATION_INVALID'):
+                        cache.policy(root, config)
+            config['local_archive_cache']['max_bytes'] *= 2
+            with patch('budget_policy.validate_phase_continuation_r10'):
+                with self.assertRaisesRegex(cache.CacheHoldError, 'APPROVAL_POLICY'):
+                    cache.policy(root, config)
+
     def test_local_payload_hash_is_reused_only_for_unchanged_file_identity(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'payload';path.write_bytes(b'raw')
