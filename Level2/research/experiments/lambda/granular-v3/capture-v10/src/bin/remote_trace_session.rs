@@ -75,7 +75,7 @@ struct Session {
     durable_bytes: u64,
     finalization_tx: Option<mpsc::Sender<RemoteProducerFinalization>>,
     unsealed_at_runtime_done: bool,
-    finalization_upload_rx: Option<mpsc::Receiver<Result<ArtifactRef>>>,
+    finalization_upload: Option<PendingArtifactUpload>,
     finalization_ref: Option<ArtifactRef>,
     writer_rx: mpsc::Receiver<std::io::Result<TraceSummary>>,
     sampler: Option<resources::TargetSampler>,
@@ -105,6 +105,106 @@ struct ArtifactRef {
     bytes: u64,
     sha256: String,
     artifact_reference: String,
+}
+
+struct PendingArtifactUpload {
+    command: Option<worker_chunk_ipc::ExtensionUploadCommand>,
+    ack_rx: mpsc::Receiver<std::io::Result<String>>,
+    key: String,
+    bytes: u64,
+    sha256: String,
+    deadline: std::time::Instant,
+}
+
+impl PendingArtifactUpload {
+    fn new(
+        attempt: String,
+        path: PathBuf,
+        key: String,
+        bytes: u64,
+        sha256: String,
+        deadline: std::time::Instant,
+    ) -> Self {
+        let (reply, ack_rx) = mpsc::sync_channel(1);
+        Self {
+            command: Some(worker_chunk_ipc::ExtensionUploadCommand {
+                request: worker_chunk_ipc::WorkerUploadRequest::Artifact(
+                    worker_chunk_ipc::WorkerArtifactUpload {
+                        attempt_id: attempt,
+                        path,
+                        key: key.clone(),
+                        bytes,
+                        sha256: sha256.clone(),
+                    },
+                ),
+                reply,
+            }),
+            ack_rx,
+            key,
+            bytes,
+            sha256,
+            deadline,
+        }
+    }
+
+    fn start(attempt: String, path: PathBuf, key: String, bytes: u64, sha256: String) -> Self {
+        Self::new(
+            attempt,
+            path,
+            key,
+            bytes,
+            sha256,
+            std::time::Instant::now() + Duration::from_secs(120),
+        )
+    }
+
+    /// Make one nonblocking enqueue/ack step. A full queue returns its command
+    /// to this object; once accepted, it is never enqueued again.
+    fn poll(
+        &mut self,
+        sender: &mpsc::SyncSender<worker_chunk_ipc::ExtensionUploadCommand>,
+    ) -> Option<Result<ArtifactRef>> {
+        if let Some(command) = self.command.take() {
+            if std::time::Instant::now() >= self.deadline {
+                self.command = Some(command);
+                return Some(Err(anyhow!("TRACE_FINALIZATION_UPLOAD_QUEUE_TIMEOUT")));
+            }
+            match sender.try_send(command) {
+                Ok(()) => {}
+                Err(mpsc::TrySendError::Full(command)) => {
+                    self.command = Some(command);
+                    return None;
+                }
+                Err(mpsc::TrySendError::Disconnected(_)) => {
+                    return Some(Err(anyhow!("TRACE_FINALIZATION_UPLOAD_QUEUE_DISCONNECTED")));
+                }
+            }
+        }
+
+        // Deadline semantics are based on when this owner observes the ACK.
+        // We cannot establish when a buffered ACK reached the channel.
+        if std::time::Instant::now() >= self.deadline {
+            return Some(Err(anyhow!("TRACE_FINALIZATION_UPLOAD_ACK_TIMEOUT")));
+        }
+
+        let acknowledgement = self.ack_rx.try_recv();
+        if std::time::Instant::now() >= self.deadline {
+            return Some(Err(anyhow!("TRACE_FINALIZATION_UPLOAD_ACK_TIMEOUT")));
+        }
+        match acknowledgement {
+            Ok(Ok(artifact_reference)) => Some(Ok(ArtifactRef {
+                key: self.key.clone(),
+                bytes: self.bytes,
+                sha256: self.sha256.clone(),
+                artifact_reference,
+            })),
+            Ok(Err(error)) => Some(Err(anyhow::Error::from(error))),
+            Err(mpsc::TryRecvError::Disconnected) => {
+                Some(Err(anyhow!("TRACE_FINALIZATION_UPLOAD_ACK_DISCONNECTED")))
+            }
+            Err(mpsc::TryRecvError::Empty) => None,
+        }
+    }
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -166,8 +266,10 @@ impl ChunkSink for UploadSink {
         }
         let key = format!("{}/trace/{}", self.prefix, chunk.filename);
         let (reply, receive) = mpsc::sync_channel(1);
-        self.sender
-            .send(worker_chunk_ipc::ExtensionUploadCommand {
+        let deadline = std::time::Instant::now() + Duration::from_secs(120);
+        send_upload_until_available(
+            &self.sender,
+            worker_chunk_ipc::ExtensionUploadCommand {
                 request: worker_chunk_ipc::WorkerUploadRequest::Chunk(
                     worker_chunk_ipc::WorkerChunkUpload {
                         attempt_id: self.attempt.clone(),
@@ -177,14 +279,19 @@ impl ChunkSink for UploadSink {
                     },
                 ),
                 reply,
-            })
-            .map_err(|_| std::io::Error::other("TRACE_UPLOAD_CHANNEL_CLOSED"))?;
-        receive
-            .recv_timeout(Duration::from_secs(120))
-            .map_err(|_| {
-                std::io::Error::new(std::io::ErrorKind::TimedOut, "TRACE_CHUNK_UPLOAD_TIMEOUT")
-            })?
+            },
+            deadline,
+            "TRACE_CHUNK_UPLOAD_QUEUE_TIMEOUT",
+        )?;
+        let remaining = deadline.saturating_duration_since(std::time::Instant::now());
+        receive.recv_timeout(remaining).map_err(|_| {
+            std::io::Error::new(std::io::ErrorKind::TimedOut, "TRACE_CHUNK_UPLOAD_TIMEOUT")
+        })?
     }
+}
+
+fn writer_completion_after_error(summary_complete: bool, prior_error: Option<&str>) -> bool {
+    summary_complete && prior_error.is_none()
 }
 
 pub fn run(
@@ -217,7 +324,10 @@ pub fn run(
             if let Ok(result) = session.writer_rx.try_recv() {
                 match result {
                     Ok(summary) => {
-                        session.complete = summary.complete;
+                        session.complete = writer_completion_after_error(
+                            summary.complete,
+                            session.error.as_deref(),
+                        );
                         session.durable_chunks = summary.sink_acknowledgements.len() as u32;
                         session.durable_bytes = summary
                             .chunks
@@ -251,11 +361,13 @@ pub fn run(
                     }
                 }
             }
-            if let Some(receiver) = session.finalization_upload_rx.take() {
-                match receiver.try_recv() {
-                    Ok(Ok(reference)) => session.finalization_ref = Some(reference),
-                    Ok(Err(error)) => {
-                        session.error = Some(error.to_string());
+            if let Some(mut pending) = session.finalization_upload.take() {
+                match pending.poll(&uploads) {
+                    None => session.finalization_upload = Some(pending),
+                    Some(Ok(reference)) => session.finalization_ref = Some(reference),
+                    Some(Err(error)) => {
+                        let message = bounded_text(&error.to_string(), 1024);
+                        session.error = Some(message.clone());
                         session.complete = false;
                         session.state = "incomplete".into();
                         session.terminal_done = true;
@@ -268,29 +380,7 @@ pub fn run(
                             retained_chunk_count: 0,
                             collector_s3_status: serde_json::json!({"availability":"ERROR","complete":false}),
                             artifacts: Vec::new(),
-                            errors: vec!["TRACE_FINALIZATION_UPLOAD_FAILED".into()],
-                        });
-                    }
-                    Err(mpsc::TryRecvError::Empty) => {
-                        session.finalization_upload_rx = Some(receiver)
-                    }
-                    Err(mpsc::TryRecvError::Disconnected) => {
-                        session.error = Some("TRACE_FINALIZATION_UPLOAD_CHANNEL_CLOSED".into());
-                        session.complete = false;
-                        session.terminal_done = true;
-                        session.trace_artifacts = Some(TraceArtifacts {
-                            complete: false,
-                            archive_complete: false,
-                            chunks: session.durable_chunks,
-                            bytes: session.durable_bytes,
-                            retained_chunks_complete: false,
-                            retained_chunk_count: 0,
-                            collector_s3_status: serde_json::json!({
-                                "availability":"ERROR",
-                                "complete":false
-                            }),
-                            artifacts: Vec::new(),
-                            errors: vec!["TRACE_FINALIZATION_UPLOAD_CHANNEL_CLOSED".into()],
+                            errors: vec!["TRACE_FINALIZATION_UPLOAD_FAILED".into(), message],
                         });
                     }
                 }
@@ -567,7 +657,7 @@ fn handle(
                 durable_bytes: 0,
                 finalization_tx: Some(final_tx),
                 unsealed_at_runtime_done: false,
-                finalization_upload_rx: None,
+                finalization_upload: None,
                 finalization_ref: None,
                 writer_rx,
                 sampler: Some(sampler),
@@ -615,8 +705,7 @@ fn handle(
             validate_finalization(&session.identity, &finalization)?;
             let final_path = session.trace_dir.join("finalization.json");
             let key = format!("{}/trace/finalization.json", session.identity.prefix);
-            session.finalization_upload_rx = Some(start_upload_artifact(
-                uploads,
+            session.finalization_upload = Some(PendingArtifactUpload::start(
                 session.identity.attempt.clone(),
                 final_path,
                 key,
@@ -960,8 +1049,10 @@ fn upload_artifact(
     sha256: String,
 ) -> Result<String> {
     let (reply, rx) = mpsc::sync_channel(1);
-    sender
-        .send(worker_chunk_ipc::ExtensionUploadCommand {
+    let deadline = std::time::Instant::now() + Duration::from_secs(120);
+    send_upload_until_available(
+        sender,
+        worker_chunk_ipc::ExtensionUploadCommand {
             request: worker_chunk_ipc::WorkerUploadRequest::Artifact(
                 worker_chunk_ipc::WorkerArtifactUpload {
                     attempt_id: attempt.into(),
@@ -972,11 +1063,43 @@ fn upload_artifact(
                 },
             ),
             reply,
-        })
-        .map_err(|_| anyhow!("TRACE_UPLOAD_CHANNEL_CLOSED"))?;
+        },
+        deadline,
+        "TRACE_ARTIFACT_UPLOAD_QUEUE_TIMEOUT",
+    )
+    .map_err(anyhow::Error::from)?;
+    let remaining = deadline.saturating_duration_since(std::time::Instant::now());
     Ok(rx
-        .recv_timeout(Duration::from_secs(120))
+        .recv_timeout(remaining)
         .context("TRACE_ARTIFACT_UPLOAD_TIMEOUT")??)
+}
+
+fn send_upload_until_available(
+    sender: &mpsc::SyncSender<worker_chunk_ipc::ExtensionUploadCommand>,
+    mut command: worker_chunk_ipc::ExtensionUploadCommand,
+    deadline: std::time::Instant,
+    timeout_code: &'static str,
+) -> std::io::Result<()> {
+    loop {
+        let remaining = deadline.saturating_duration_since(std::time::Instant::now());
+        if remaining.is_zero() {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::TimedOut,
+                timeout_code,
+            ));
+        }
+        match sender.try_send(command) {
+            Ok(()) => return Ok(()),
+            Err(mpsc::TrySendError::Disconnected(_)) => {
+                return Err(std::io::Error::new(
+                    std::io::ErrorKind::BrokenPipe,
+                    "TRACE_UPLOAD_CHANNEL_CLOSED",
+                ));
+            }
+            Err(mpsc::TrySendError::Full(returned)) => command = returned,
+        }
+        thread::sleep(remaining.min(Duration::from_millis(1)));
+    }
 }
 
 fn write_retained_chunks(
@@ -1167,39 +1290,6 @@ fn original_acknowledgement(
 
 fn bounded_text(value: &str, cap: usize) -> String {
     value.chars().take(cap).collect()
-}
-
-fn start_upload_artifact(
-    sender: mpsc::SyncSender<worker_chunk_ipc::ExtensionUploadCommand>,
-    attempt: String,
-    path: PathBuf,
-    key: String,
-    bytes: u64,
-    sha256: String,
-) -> mpsc::Receiver<Result<ArtifactRef>> {
-    let (tx, rx) = mpsc::channel();
-    let spawn_failure_tx = tx.clone();
-    let spawn_result = thread::Builder::new()
-        .name("remote-trace-sidecar-upload".into())
-        .stack_size(512 * 1024)
-        .spawn(move || {
-            let result =
-                upload_artifact(&sender, &attempt, path, key.clone(), bytes, sha256.clone()).map(
-                    |artifact_reference| ArtifactRef {
-                        key,
-                        bytes,
-                        sha256,
-                        artifact_reference,
-                    },
-                );
-            let _ = tx.send(result);
-        });
-    if let Err(error) = spawn_result {
-        let _ = spawn_failure_tx.send(Err(anyhow!(
-            "TRACE_ARTIFACT_UPLOAD_THREAD_SPAWN_FAILED: {error}"
-        )));
-    }
-    rx
 }
 
 fn write_json_new(path: &Path, value: &impl Serialize) -> Result<()> {
@@ -1461,6 +1551,318 @@ fn has_required_trace_payload_archives(artifacts: &[ArtifactRef], trace_complete
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn successful_writer_cannot_clear_an_earlier_finalization_failure() {
+        assert!(writer_completion_after_error(true, None));
+        assert!(!writer_completion_after_error(false, None));
+        assert!(!writer_completion_after_error(
+            true,
+            Some("TRACE_FINALIZATION_UPLOAD_ACK_TIMEOUT")
+        ));
+        assert!(!writer_completion_after_error(
+            false,
+            Some("TRACE_FINALIZATION_UPLOAD_QUEUE_DISCONNECTED")
+        ));
+    }
+
+    fn test_upload_command(ordinal: u64) -> worker_chunk_ipc::ExtensionUploadCommand {
+        let (reply, _receiver) = mpsc::sync_channel(1);
+        worker_chunk_ipc::ExtensionUploadCommand {
+            request: worker_chunk_ipc::WorkerUploadRequest::Artifact(
+                worker_chunk_ipc::WorkerArtifactUpload {
+                    attempt_id: format!("attempt-{ordinal}"),
+                    path: PathBuf::from(format!("/tmp/artifact-{ordinal}")),
+                    key: format!("campaigns/campaign-1/artifact-{ordinal}"),
+                    bytes: 1,
+                    sha256: "a".repeat(64),
+                },
+            ),
+            reply,
+        }
+    }
+
+    #[test]
+    fn bounded_upload_enqueue_waits_and_enqueues_once() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        assert!(sender.try_send(test_upload_command(0)).is_ok());
+        let retry_sender = sender.clone();
+        let retry = thread::spawn(move || {
+            send_upload_until_available(
+                &retry_sender,
+                test_upload_command(1),
+                std::time::Instant::now() + Duration::from_secs(2),
+                "TEST_QUEUE_TIMEOUT",
+            )
+        });
+        thread::sleep(Duration::from_millis(20));
+        assert!(!retry.is_finished());
+        let first = receiver.recv_timeout(Duration::from_secs(1)).unwrap();
+        let worker_chunk_ipc::WorkerUploadRequest::Artifact(first) = first.request else {
+            panic!("expected first artifact command")
+        };
+        assert_eq!(first.attempt_id, "attempt-0");
+        let second = receiver.recv_timeout(Duration::from_secs(1)).unwrap();
+        let worker_chunk_ipc::WorkerUploadRequest::Artifact(second) = second.request else {
+            panic!("expected retried artifact command")
+        };
+        assert_eq!(second.attempt_id, "attempt-1");
+        retry.join().unwrap().unwrap();
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+    }
+
+    #[test]
+    fn bounded_upload_enqueue_times_out_without_losing_queued_command() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        assert!(sender.try_send(test_upload_command(0)).is_ok());
+        let error = send_upload_until_available(
+            &sender,
+            test_upload_command(1),
+            std::time::Instant::now(),
+            "TEST_QUEUE_TIMEOUT",
+        )
+        .unwrap_err();
+        assert_eq!(error.kind(), std::io::ErrorKind::TimedOut);
+        assert_eq!(error.to_string(), "TEST_QUEUE_TIMEOUT");
+        let queued = receiver.try_recv().unwrap();
+        let worker_chunk_ipc::WorkerUploadRequest::Artifact(queued) = queued.request else {
+            panic!("expected original queued command")
+        };
+        assert_eq!(queued.attempt_id, "attempt-0");
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+    }
+
+    #[test]
+    fn bounded_upload_enqueue_reports_disconnected_channel() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        drop(receiver);
+        let error = send_upload_until_available(
+            &sender,
+            test_upload_command(1),
+            std::time::Instant::now() + Duration::from_secs(1),
+            "TEST_QUEUE_TIMEOUT",
+        )
+        .unwrap_err();
+        assert_eq!(error.kind(), std::io::ErrorKind::BrokenPipe);
+        assert_eq!(error.to_string(), "TRACE_UPLOAD_CHANNEL_CLOSED");
+    }
+
+    fn pending_finalization(deadline: std::time::Instant) -> PendingArtifactUpload {
+        PendingArtifactUpload::new(
+            "attempt-finalization".into(),
+            PathBuf::from("/tmp/finalization.json"),
+            "campaigns/campaign-1/trace/finalization.json".into(),
+            42,
+            "b".repeat(64),
+            deadline,
+        )
+    }
+
+    #[test]
+    fn finalization_actor_retains_command_when_queue_is_full_then_enqueues_once() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        assert!(sender.try_send(test_upload_command(0)).is_ok());
+        let mut pending = pending_finalization(std::time::Instant::now() + Duration::from_secs(2));
+
+        assert!(pending.poll(&sender).is_none());
+        assert!(pending.command.is_some());
+        let first = receiver.try_recv().unwrap();
+        let worker_chunk_ipc::WorkerUploadRequest::Artifact(first) = first.request else {
+            panic!("expected queued artifact")
+        };
+        assert_eq!(first.attempt_id, "attempt-0");
+
+        assert!(pending.poll(&sender).is_none());
+        assert!(pending.command.is_none());
+        let command = receiver.try_recv().unwrap();
+        let worker_chunk_ipc::WorkerUploadRequest::Artifact(artifact) = command.request else {
+            panic!("expected finalization artifact")
+        };
+        assert_eq!(artifact.attempt_id, "attempt-finalization");
+        assert_eq!(artifact.key, "campaigns/campaign-1/trace/finalization.json");
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+
+        command.reply.send(Ok("durable-ack".into())).unwrap();
+        let reference = pending.poll(&sender).unwrap().unwrap();
+        assert_eq!(
+            reference.key,
+            "campaigns/campaign-1/trace/finalization.json"
+        );
+        assert_eq!(reference.bytes, 42);
+        assert_eq!(reference.sha256, "b".repeat(64));
+        assert_eq!(reference.artifact_reference, "durable-ack");
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+    }
+
+    #[test]
+    fn finalization_actor_queue_timeout_does_not_enqueue() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        assert!(sender.try_send(test_upload_command(0)).is_ok());
+        let mut pending = pending_finalization(std::time::Instant::now());
+        let error = pending.poll(&sender).unwrap().unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("TRACE_FINALIZATION_UPLOAD_QUEUE_TIMEOUT"));
+        assert!(pending.command.is_some());
+        let queued = receiver.try_recv().unwrap();
+        let worker_chunk_ipc::WorkerUploadRequest::Artifact(queued) = queued.request else {
+            panic!("expected original queued artifact")
+        };
+        assert_eq!(queued.attempt_id, "attempt-0");
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+    }
+
+    #[test]
+    fn finalization_actor_reports_disconnected_upload_queue() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        drop(receiver);
+        let mut pending = pending_finalization(std::time::Instant::now() + Duration::from_secs(1));
+        let error = pending.poll(&sender).unwrap().unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("TRACE_FINALIZATION_UPLOAD_QUEUE_DISCONNECTED"));
+    }
+
+    #[test]
+    fn finalization_actor_reports_disconnected_ack_channel() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        let mut pending = pending_finalization(std::time::Instant::now() + Duration::from_secs(1));
+        assert!(pending.poll(&sender).is_none());
+        let command = receiver.try_recv().unwrap();
+        drop(command);
+        let error = pending.poll(&sender).unwrap().unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("TRACE_FINALIZATION_UPLOAD_ACK_DISCONNECTED"));
+    }
+
+    #[test]
+    fn finalization_actor_propagates_ack_error() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        let mut pending = pending_finalization(std::time::Instant::now() + Duration::from_secs(1));
+        assert!(pending.poll(&sender).is_none());
+        let command = receiver.try_recv().unwrap();
+        command
+            .reply
+            .send(Err(std::io::Error::other("upload rejected")))
+            .unwrap();
+        let error = pending.poll(&sender).unwrap().unwrap_err();
+        assert!(error.to_string().contains("upload rejected"));
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+    }
+
+    #[test]
+    fn finalization_actor_ack_timeout_does_not_reenqueue() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        let mut pending = pending_finalization(std::time::Instant::now() + Duration::from_secs(1));
+        assert!(pending.poll(&sender).is_none());
+        let command = receiver.try_recv().unwrap();
+        pending.deadline = std::time::Instant::now();
+        let error = pending.poll(&sender).unwrap().unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("TRACE_FINALIZATION_UPLOAD_ACK_TIMEOUT"));
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+        drop(command);
+    }
+
+    #[test]
+    fn finalization_actor_buffered_success_ack_observed_after_deadline_times_out() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        let mut pending = pending_finalization(std::time::Instant::now() + Duration::from_secs(1));
+        assert!(pending.poll(&sender).is_none());
+        let command = receiver.try_recv().unwrap();
+        command.reply.send(Ok("durable-ack".into())).unwrap();
+        pending.deadline = std::time::Instant::now();
+
+        let error = pending.poll(&sender).unwrap().unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("TRACE_FINALIZATION_UPLOAD_ACK_TIMEOUT"));
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+    }
+
+    #[test]
+    fn finalization_actor_buffered_error_ack_observed_after_deadline_times_out() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        let mut pending = pending_finalization(std::time::Instant::now() + Duration::from_secs(1));
+        assert!(pending.poll(&sender).is_none());
+        let command = receiver.try_recv().unwrap();
+        command
+            .reply
+            .send(Err(std::io::Error::other("late upload failure")))
+            .unwrap();
+        pending.deadline = std::time::Instant::now();
+
+        let error = pending.poll(&sender).unwrap().unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("TRACE_FINALIZATION_UPLOAD_ACK_TIMEOUT"));
+        assert!(matches!(
+            receiver.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
+    }
+
+    #[test]
+    fn finalization_actor_repeated_polls_after_full_queue_and_ack_timeout_never_reenqueue() {
+        let (sender, receiver) = mpsc::sync_channel(1);
+        assert!(sender.try_send(test_upload_command(0)).is_ok());
+        let mut pending = pending_finalization(std::time::Instant::now() + Duration::from_secs(1));
+
+        assert!(pending.poll(&sender).is_none());
+        assert!(pending.command.is_some());
+        let blocker = receiver.try_recv().unwrap();
+        let worker_chunk_ipc::WorkerUploadRequest::Artifact(blocker) = blocker.request else {
+            panic!("expected queue blocker")
+        };
+        assert_eq!(blocker.attempt_id, "attempt-0");
+
+        assert!(pending.poll(&sender).is_none());
+        assert!(pending.command.is_none());
+        let accepted = receiver.try_recv().unwrap();
+        let worker_chunk_ipc::WorkerUploadRequest::Artifact(accepted) = accepted.request else {
+            panic!("expected accepted finalization upload")
+        };
+        assert_eq!(accepted.attempt_id, "attempt-finalization");
+
+        pending.deadline = std::time::Instant::now();
+        for _ in 0..3 {
+            let error = pending.poll(&sender).unwrap().unwrap_err();
+            assert!(error
+                .to_string()
+                .contains("TRACE_FINALIZATION_UPLOAD_ACK_TIMEOUT"));
+            assert!(matches!(
+                receiver.try_recv(),
+                Err(mpsc::TryRecvError::Empty)
+            ));
+        }
+        drop(accepted);
+    }
 
     #[test]
     fn production_trace_capacity_and_deadlines_are_explicit() {
