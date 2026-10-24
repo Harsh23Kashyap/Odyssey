@@ -1737,9 +1737,10 @@ fn writer_seal_pause_above_old_budget_retains_concurrent_burst() {
     assert!(!failed_while_held);
     assert!(summary.complete, "{summary:?}");
     assert_eq!(summary.queue_capacity, 64);
-    // The channel is exactly64 slots; each concurrent producer may also hold one
-    // transient send reservation in this conservative diagnostic counter.
-    assert!((64..=66).contains(&summary.queue_high_water_events));
+    // The queue stores exactly64 events. Two producers may each hold one
+    // reservation; one popped event may still await the writer's decrement.
+    // This diagnostic is therefore bounded by64 +2 +1, not stored occupancy.
+    assert!((64..=67).contains(&summary.queue_high_water_events));
     assert_eq!(
         summary.queue_high_water_includes_inflight_reservations,
         Some(true)
@@ -1815,8 +1816,8 @@ fn writer_seal_pause_beyond_budget_is_typed_incomplete() {
         .iter()
         .any(|r| r == "EVENT_COUNT_MISMATCH"));
     assert_eq!(summary.queue_capacity, 64);
-    // This diagnostic includes concurrent in-flight reservations, so it can
-    // exceed the channel's 64 stored slots by up to one slot per producer.
+    // One producer reservation and one popped event awaiting decrement may
+    // accompany the queue's64 stored events in this diagnostic counter.
     assert!((64..=66).contains(&summary.queue_high_water_events));
     assert_eq!(
         summary.queue_high_water_includes_inflight_reservations,

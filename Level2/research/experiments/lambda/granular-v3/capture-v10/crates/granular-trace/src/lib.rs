@@ -1592,8 +1592,9 @@ pub struct TraceSummary {
     /// Fixed arena-backed slots available to live metadata retention.
     #[serde(default)]
     pub bounded_metadata_registry_capacity: usize,
-    /// Reservation high-water includes concurrent in-flight sends; not exact channel occupancy.
-    /// It may exceed queue_capacity, while the channel itself remains bounded to that capacity.
+    /// High-water includes producer reservations and a popped event awaiting the writer's
+    /// counter decrement. It is not exact stored queue occupancy. The queue itself remains
+    /// bounded to queue_capacity even when this diagnostic exceeds that capacity.
     pub queue_high_water_events: usize,
     #[serde(default)]
     pub queue_high_water_includes_inflight_reservations: Option<bool>,
