@@ -1,0 +1,21 @@
+{
+  "status": "OFFLINE_REAUDIT_ORIGINAL_OBSERVATION",
+  "raw_ledger_changed": false,
+  "lambda_invoked": false,
+  "audit": {
+    "schema_version": 1,
+    "required": true,
+    "complete": true,
+    "errors": [],
+    "records": 16,
+    "put_attempts": 16,
+    "head_attempts": 0,
+    "bytes": 24540,
+    "scope": "Independent mirrored-byte, logical chunk and SDK attempt audit. SDK attempts overlap collector work; no unavailable DNS/TLS/backoff time is invented.",
+    "artifact": {
+      "path": "evidence/attempts/readiness/Q6-sf2-m10240-n1/284fd32e-193b-4f8a-a508-42f71e85308d/objects/5988d60dfdccb56f7fe30338f0b10ceb699e0f127f27565b2d41424eba5ca4dd",
+      "sha256": "5988d60dfdccb56f7fe30338f0b10ceb699e0f127f27565b2d41424eba5ca4dd"
+    },
+    "status": "VERIFIED"
+  }
+}

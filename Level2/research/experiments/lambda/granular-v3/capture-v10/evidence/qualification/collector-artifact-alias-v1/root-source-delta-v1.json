@@ -1,0 +1,13 @@
+{
+  "status": "ROOT_REVIEWED_CONTROLLER_ONLY_DELTA",
+  "old_freeze_sha256": "10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4",
+  "new_freeze_sha256": "c613a56d42e300419908371dbc0974990b50015c302cf0b2911344c7179292ef",
+  "frozen_paths_compared": 24520,
+  "changed_paths": [
+    "python/qualification.py",
+    "tests/test_collector_journal.py"
+  ],
+  "worker_input_changes": false,
+  "attempt_limits_changed": false,
+  "raw_ledger_rewritten": false
+}
