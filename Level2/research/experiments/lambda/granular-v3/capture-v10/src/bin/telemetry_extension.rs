@@ -213,6 +213,23 @@ struct GroupedEvent<'a> {
 const GROUPED_EVENT_STORAGE_CAP_BYTES: usize =
     std::mem::size_of::<GroupedEvent<'static>>() * EVENT_COUNT_CAP;
 
+// Keep the admission ceiling, but reserve only for events actually received.
+// The borrowed input cannot grow while grouping, so one slot per event suffices.
+fn grouping_storage<'a>(event_count: usize) -> Result<Vec<GroupedEvent<'a>>> {
+    if event_count > EVENT_COUNT_CAP {
+        bail!("platform grouping event count exceeds subscription bound")
+    }
+    if GROUPED_EVENT_STORAGE_CAP_BYTES > PARSER_BYTES {
+        bail!("fixed platform grouping table exceeds parser memory allocation")
+    }
+    let mut groups = Vec::new();
+    groups.try_reserve_exact(event_count)?;
+    if groups.capacity() > EVENT_COUNT_CAP {
+        bail!("platform grouping allocation exceeded its fixed capacity")
+    }
+    Ok(groups)
+}
+
 struct RawEventList<'a>(&'a [GroupedEvent<'a>]);
 impl Serialize for RawEventList<'_> {
     fn serialize<S: Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {
@@ -669,6 +686,17 @@ mod tests {
     }
 
     #[test]
+    fn grouping_storage_reserves_actual_count_without_reducing_coverage() {
+        assert_eq!(std::mem::size_of::<GroupedEvent<'static>>(), 672);
+        for count in [0, 1, 3, EVENT_COUNT_CAP] {
+            let groups = grouping_storage(count).unwrap();
+            assert_eq!(groups.capacity(), count);
+            assert!(groups.is_empty());
+        }
+        assert!(grouping_storage(EVENT_COUNT_CAP + 1).is_err());
+    }
+
+    #[test]
     fn bounded_json_reserves_record_size_and_enforces_exact_cap() {
         let value = serde_json::json!({"status":"ok","count":3});
         let expected = serde_json::to_vec(&value).unwrap();
@@ -986,17 +1014,7 @@ async fn export_batch(
             return Ok(());
         }
     };
-    let mut groups = Vec::<GroupedEvent<'_>>::new();
-    // Each per-event grouping key is inline and fixed-size. The complete
-    // maximum-capacity table is included in the parser reservation; any
-    // future growth of either dimension must update that admission check.
-    if GROUPED_EVENT_STORAGE_CAP_BYTES > PARSER_BYTES {
-        bail!("fixed platform grouping table exceeds parser memory allocation")
-    }
-    groups.try_reserve_exact(EVENT_COUNT_CAP)?;
-    if groups.capacity() > EVENT_COUNT_CAP {
-        bail!("platform grouping allocation exceeded its fixed capacity")
-    }
+    let mut groups = grouping_storage(events.0.len())?;
     let mut unjoined = 0u64;
     let mut dropped = 0u64;
     let mut runtime_done = Vec::<String>::new();
