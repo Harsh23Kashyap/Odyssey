@@ -1,0 +1,236 @@
+{
+  "accounting_envelope_bytes": 58720256,
+  "architecture": "x86_64",
+  "build_manifest_sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
+  "build_profiles": {
+    "bootstrap_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": 3,
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "extension_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": "z",
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+  },
+  "combined_allocation_cap_bytes": 67108864,
+  "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
+  "controller_context_rebind": {
+    "binary_bytes_identical": true,
+    "candidate_path": "evidence/qualification/controller-generation-restart-v1/candidate-rebind.json",
+    "candidate_sha256": "48ed85b0a71f72bd0e701c5a8c454e041e7656d2348f5a00543da67a15f70121",
+    "current_build_manifest_sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
+    "current_source_freeze_sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed",
+    "engineering_review_path": "evidence/qualification/controller-generation-restart-v1/engineering-review.json",
+    "engineering_review_required_and_recorded": true,
+    "engineering_review_sha256": "42f78292c36019c8804f3390af946e74dc6e4bdc2ddf1ec1a0e7f0c77bbcc9c2",
+    "expected_new_generation": {
+      "build_manifest_sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
+      "deployment_after_rebind_required": true,
+      "deployment_index_required_before_rebind": false,
+      "directory": "evidence/deployment/generations/67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed/90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9",
+      "function_names": [
+        "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m1769",
+        "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m3072",
+        "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m6144",
+        "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m10240"
+      ],
+      "function_prefix": "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337",
+      "source_freeze_sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed",
+      "telemetry_layer_name": "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-telemetry",
+      "telemetry_layer_sha256": "28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201",
+      "worker_package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687"
+    },
+    "fresh_runtime_qualification_claimed": false,
+    "full_original_reference_hashes_verified": true,
+    "meaning": "Controller-only source context rebound after exact runtime-byte identity proof, current source-bound gates, local next-generation identity resolution, and immutable original-deployment-index validation. The new generation is not deployed by this step. Original runtime evidence remains unchanged; no fresh runtime qualification is claimed.",
+    "new_generation_index_pending_deployment": true,
+    "original_deployment_index_path": "evidence/deployment/generations/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da/index.json",
+    "original_deployment_index_sha256": "ecf26bb0242ceece15c5e46783aec369abbb67bbecf3fc9fca18c2c20a2cd906",
+    "original_qualification_sha256": "628c3f7e0021bb21c8a3c4ffc7c25d491a0ba74296194ac2e1cfa66be43e3482",
+    "original_runtime_build_manifest_sha256": "b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da",
+    "original_runtime_source_freeze_sha256": "a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1",
+    "runtime_evidence_unchanged": true,
+    "worker_build_inputs_unchanged": true
+  },
+  "covered_scope": [
+    "worker telemetry allocations",
+    "AWS SDK allocations used by telemetry export",
+    "TLS allocations used by telemetry export",
+    "telemetry exporter runtime allocations",
+    "native allocation paths and process memory observations",
+    "cross-process shared trace ring mapping"
+  ],
+  "created_utc": "2026-10-24T20:18:25.387422+00:00",
+  "decision": "Root accepts the exact current build for LOCAL_PINNED_X86_READINESS under the approved additive 16 MiB scoped worker telemetry heap plus 40 MiB helper address-space envelope. Current source ownership, real worker Q3/Q9 traces, protocol/fault cases and simultaneous pressure evidence jointly support this finite decision. This does not establish a physical RSS cap, full-cap saturation, AWS behavior, or main-campaign admission.",
+  "evidence": [
+    {
+      "bytes": 7875639,
+      "path": "evidence/source/freeze.json",
+      "sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed"
+    },
+    {
+      "bytes": 7610,
+      "path": "evidence/build/manifest.json",
+      "sha256": "90e743376365d3b616eafe15b1ae1bde9d6f0c43a26504c91d18737dc10a67f9"
+    },
+    {
+      "bytes": 13336,
+      "path": "evidence/actions/a3c01e2645a64422910a93c0a5e0fba6/terminal.json",
+      "sha256": "6a0dc45c2ab5d85b2757fe4089719f64bf789a613b95498d498a5ced3ee63de7"
+    },
+    {
+      "bytes": 5098,
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+    },
+    {
+      "bytes": 2593,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/package-review-v1.json",
+      "sha256": "11a9f211d2f84c8b329b0135c2d330857e7772a42cd51c6b6a2c3b4b406ec3ba"
+    },
+    {
+      "bytes": 29782117,
+      "path": "evidence/build/artifacts/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/worker.zip",
+      "sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687"
+    },
+    {
+      "bytes": 5838422,
+      "path": "evidence/build/artifacts/a1e6b5b1be3556b473d8ab41e8d658ef2fc79d39b7fc33c7b9719c7b38f5fac1/telemetry-layer.zip",
+      "sha256": "28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201"
+    },
+    {
+      "bytes": 15894,
+      "path": "evidence/qualification/memory-probe/telemetry-allocation-ownership-bounded-drain-v1/source-ownership-review.json",
+      "sha256": "53c72c28047755ceaa2114f2cb4cdb458e2f77d451b3fc1febd3e5e8a80303e7"
+    },
+    {
+      "bytes": 646,
+      "path": "evidence/qualification/memory-probe/telemetry-allocation-ownership-bounded-drain-v1/receipt.json",
+      "sha256": "2bcd9c72d1fad2b171b4c31e41e69fad053320370c18c87561338948e67a961e"
+    },
+    {
+      "bytes": 29122,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/paired-run-archive-audit-v2.json",
+      "sha256": "bf85dc951050bde476919aea1e03d61c796793983f839c4d0479495af58f4003"
+    },
+    {
+      "bytes": 3774570,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/q3-run001-output/full-bootstrap-7204fb5d-4698-4bcc-be09-1f7e9848c494.tar.gz",
+      "sha256": "6e9d7e806b4e0c48cc8bf9bc3305cd379d7e0c45b42b4282c9a6eca5d5a182e9"
+    },
+    {
+      "bytes": 405,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/q3-run001-output/full-bootstrap-7204fb5d-4698-4bcc-be09-1f7e9848c494.receipt.json",
+      "sha256": "4bc19e8f6d18650fc8cf3306a3c2b4ab887e149acab8d94bf90aa414b5c74a1a"
+    },
+    {
+      "bytes": 5717027,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/q9-run001-output/full-bootstrap-2ab31c66-cfab-415a-973f-ebc10e684b72.tar.gz",
+      "sha256": "049a41ad5326872d740464a95e8a4ff3dfd430d1327637d877c9fdac1571f035"
+    },
+    {
+      "bytes": 405,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/q9-run001-output/full-bootstrap-2ab31c66-cfab-415a-973f-ebc10e684b72.receipt.json",
+      "sha256": "2c78a232637c5c86063fb608b16346cbd85f59c7c6908663b7c83e4c912f3c9e"
+    },
+    {
+      "bytes": 13548,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/audit-report.json",
+      "sha256": "87ba2447b7bd3f747226228ca23fee9030ba14e0fbd27b7ec21849c596611c88"
+    },
+    {
+      "bytes": 28235272,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/q3-run001-output/remote-protocol-v10-5fb3d59b-918b-4c11-a02e-3506fb80adb6.tar.gz",
+      "sha256": "86cc68428d885f2eefbdd0336a4cad98b5b55389a54e8fa404c986f37c172e3f"
+    },
+    {
+      "bytes": 666,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/protocol-current-v1/q3-run001-output/remote-protocol-v10-5fb3d59b-918b-4c11-a02e-3506fb80adb6.receipt.json",
+      "sha256": "c538a3304e1cd0d3de8cfd20fe17e128ca0c8926c8c84757edee2b30ad2397c4"
+    },
+    {
+      "bytes": 202017,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/pressure-current-v1/candidate-001/candidate-manifest.json",
+      "sha256": "fc6f6dea65aff26386c99fa2021eccbb234aa6b6f70e568bb35f0d21e08a68ae"
+    },
+    {
+      "bytes": 9870,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/pressure-current-v1/independent-audit-run001-v1.json",
+      "sha256": "ff67d43f7b48e9eeab895e3c6fff7b134f29a86b7fad01454e16c96ccf592bab"
+    },
+    {
+      "bytes": 1244779,
+      "path": "/tmp/edinburgh-qual/pressure-current-v1/run001-output/pressure-current-v1-run-001-73e495ad-b024-4e07-be82-1b8d3eef94dc.tar.gz",
+      "sha256": "de6db92f058828d7a01d579750a2d6e966d20b401f10382ac9be75e3d775f3b9"
+    },
+    {
+      "bytes": 564,
+      "path": "/tmp/edinburgh-qual/pressure-current-v1/run001-output/pressure-current-v1-run-001-73e495ad-b024-4e07-be82-1b8d3eef94dc.receipt.json",
+      "sha256": "102b7a530d1b34564f0e725b56eb3806635b76b0c7c097d8dd67d57376534a08"
+    },
+    {
+      "bytes": 4069,
+      "path": "/tmp/edinburgh-qual/pressure-current-v1/run001/vm/preparation-receipt.json",
+      "sha256": "68c14b559ffdbf3394bccb38b99f7ccea38ec18dbec347775017c4ed7c662825"
+    },
+    {
+      "bytes": 1118,
+      "path": "/tmp/edinburgh-qual/pressure-current-v1/run001/vm/host-guard-simultaneous-pressure-current-v1-run-001.json",
+      "sha256": "8da7a4729a153fd34ae1264ee9a47b927012ec317baa4e91a2439f32defd2640"
+    },
+    {
+      "bytes": 29297,
+      "path": "evidence/qualification/history/telemetry-allocation-x86.json.488b44b57c3c2148e37662eb61a5e242407ec7cf03add54a10fd86380e0dc596.json",
+      "sha256": "488b44b57c3c2148e37662eb61a5e242407ec7cf03add54a10fd86380e0dc596"
+    },
+    {
+      "bytes": 38280,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/pressure-current-v1/candidate-001/supplemental/verify_pressure_v4_archive.py",
+      "sha256": "bf1c6d74c3c80602dd870f9bd1ae8f08609ec0ef672f667d1d335d37370ae4c3"
+    },
+    {
+      "bytes": 9244,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/local-readiness-candidate-v1.json",
+      "sha256": "891d64eff48d525bca8adc8c8aca5fa72c08fa0e1d73915872305e3cd340678f"
+    }
+  ],
+  "main_campaign_admitted": false,
+  "outcome": "PASS",
+  "physical_rss_hard_cap": false,
+  "qualification_stage": "LOCAL_PINNED_X86_READINESS",
+  "remote_trace_memory_identity": {
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "producer_wait_ms": 100,
+    "ring_record_bytes": 176,
+    "ring_slots": 4096,
+    "shared_ring_mapping_bytes": 1052672,
+    "trace_protocol_version": 1,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "review_script_sha256": "d0ec68043ddf41edfc2d1878448730278ac6a4256a078b3a97a34cbabfd28f0a",
+  "root_review": {
+    "candidate_sha256": "891d64eff48d525bca8adc8c8aca5fa72c08fa0e1d73915872305e3cd340678f",
+    "method": "All candidate evidence references rehashed before promotion; old canonical reference redirected to immutable history rather than a self-reference.",
+    "original_receipt_sha256": "488b44b57c3c2148e37662eb61a5e242407ec7cf03add54a10fd86380e0dc596"
+  },
+  "schema_version": 1,
+  "scope_limits": [
+    "56 MiB additive accounting envelope: 16 MiB worker fixed heap plus 40 MiB helper RLIMIT_AS.",
+    "The 4 MiB producer arena is nested in worker fixed heap; helper 31 MiB Rust allocator cap and shared ring mapping are nested in helper RLIMIT_AS.",
+    "8 MiB remains unassigned within the 64 MiB total; this is not a physical RSS cap.",
+    "Pressure and protocol receipts are finite component evidence; they do not qualify AWS behavior, full worker query runtime allocations, physical RSS, or main campaign readiness/stress/overhead/fault gates."
+  ],
+  "source_freeze_sha256": "67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed",
+  "telemetry_layer_sha256": "28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201",
+  "unassigned_headroom_bytes": 8388608,
+  "worker_package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687"
+}

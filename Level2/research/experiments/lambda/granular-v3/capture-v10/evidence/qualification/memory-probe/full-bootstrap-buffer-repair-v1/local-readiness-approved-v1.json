@@ -1,0 +1,249 @@
+{
+  "accounting_envelope_bytes": 58720256,
+  "architecture": "x86_64",
+  "build_manifest_sha256": "7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a",
+  "build_profiles": {
+    "bootstrap_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": 3,
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "extension_build_profile": {
+      "codegen_units": 1,
+      "lto": "thin",
+      "opt_level": "z",
+      "package": "edinburgh-granular-v3",
+      "profile": "release"
+    },
+    "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
+  },
+  "canonical_receipt_precondition_sha256": "3115657412fb07abcbce52e2c4b50ee3bdd4fefef2101bcbda57f964b9d15def",
+  "combined_allocation_cap_bytes": 67108864,
+  "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
+  "covered_scope": [
+    "worker telemetry allocations",
+    "AWS SDK allocations used by telemetry export",
+    "TLS allocations used by telemetry export",
+    "telemetry exporter runtime allocations",
+    "native allocation paths and process memory observations",
+    "cross-process shared trace ring mapping"
+  ],
+  "created_utc": "2026-10-25T10:39:53.894892+00:00",
+  "decision": "Root accepts the exact current build for LOCAL_PINNED_X86_READINESS under the finite additive 16 MiB worker telemetry heap plus 40 MiB helper address-space envelope. Evidence is local component evidence only; it establishes neither a physical RSS cap, full 64 MiB saturation, AWS qualification, nor main-campaign admission.",
+  "evidence": [
+    {
+      "bytes": 7875639,
+      "path": "evidence/source/freeze.json",
+      "sha256": "4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0"
+    },
+    {
+      "bytes": 7218,
+      "path": "evidence/build/manifest.json",
+      "sha256": "7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a"
+    },
+    {
+      "bytes": 13353,
+      "path": "evidence/actions/ad4680ad1d6d4178a51b59045710f3d0/terminal.json",
+      "sha256": "f074354c63bfa0a43c8a653a29c27b48ef9eb9357a3dbd0bf7621b67c3331856"
+    },
+    {
+      "bytes": 7759,
+      "path": "evidence/qualification/memory-probe/buffer-repair-v1/source-review-receipt.json",
+      "sha256": "505246cbe42ca003ecf019a037fed0bdc988cc9cf6a842e6abab9ab766818237"
+    },
+    {
+      "bytes": 15894,
+      "path": "evidence/qualification/memory-probe/telemetry-allocation-ownership-bounded-drain-v1/source-ownership-review.json",
+      "sha256": "53c72c28047755ceaa2114f2cb4cdb458e2f77d451b3fc1febd3e5e8a80303e7"
+    },
+    {
+      "bytes": 27147,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/paired-run-archive-audit-v1.json",
+      "sha256": "7f4cb8a426443d2e54ae447c71d678d7cbd596994649996b1ce588309a3fb38a"
+    },
+    {
+      "bytes": 3787043,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q3-run001-output/full-bootstrap-9753cdce-15ea-4c63-99a7-fc866fd6f3df.tar.gz",
+      "sha256": "2fc873a5229b094ba7355130a512848d125bc28c2084145b1d6c28258a9d1066"
+    },
+    {
+      "bytes": 405,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q3-run001-output/full-bootstrap-9753cdce-15ea-4c63-99a7-fc866fd6f3df.receipt.json",
+      "sha256": "56f6d875e3ade1721617be153103bb044156866c45f3da5aaa9e3fd97b27b881"
+    },
+    {
+      "bytes": 5509756,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q9-run001-output/full-bootstrap-43389a6d-a7d0-42d0-888a-b0a6fae30dbe.tar.gz",
+      "sha256": "bb9cb6f6d178c30d55b2c192cf17d54361724eb2b57469c750ede623718e91bd"
+    },
+    {
+      "bytes": 405,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/q9-run001-output/full-bootstrap-43389a6d-a7d0-42d0-888a-b0a6fae30dbe.receipt.json",
+      "sha256": "c905d90119a2960d13b03b309bda6dc4126721380ab56a928f846b49e1b3b989"
+    },
+    {
+      "bytes": 2543,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/preservation-receipt.json",
+      "sha256": "b5f465e8344f016174d8bd9afb16ee6c18965af6e5806dd267d3d48894153c58"
+    },
+    {
+      "bytes": 86390125,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/buffer-repair-paired-q3-q9-evidence.tar.gz",
+      "sha256": "a9da7c3cfc2904bdfd1a17a6f494113da707c3b516cfaf1513e1d506dee293d8"
+    },
+    {
+      "bytes": 38840,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/selection-index.json",
+      "sha256": "00ba144214f3f3864d91ebafeecc00234cbed99e612a2064cabe437b4d78d875"
+    },
+    {
+      "bytes": 844,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/preservation-verification.json",
+      "sha256": "48d0b246fc2d8728af1dabcc2d128c2fd5bac678898a71ea364e9e22a3a26775"
+    },
+    {
+      "bytes": 14889,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/audit-report-current-v3.json",
+      "sha256": "8f6afe358cd4e384b7396d08541f6419106014e248fe216be3d4594f1ef19c8f"
+    },
+    {
+      "bytes": 28246052,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run002-output/remote-buffer-repair-protocol-v1-3d253911-4486-4ab3-84d3-09f800bdb309.tar.gz",
+      "sha256": "e10670caadffb7c025f126b41d604dcf2626f2ef134fdb8b65c3c6e3638b0b41"
+    },
+    {
+      "bytes": 692,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run002-output/remote-buffer-repair-protocol-v1-3d253911-4486-4ab3-84d3-09f800bdb309.receipt.json",
+      "sha256": "dcbe9309af5f5d2c19d7c1eed54491649faae06f96b0320ef24c4c19029a24af"
+    },
+    {
+      "bytes": 5028,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run002-work/preparation-receipt.json",
+      "sha256": "066a8bcc0ddf057048d975022df5085ef1a8a1e7ad6de1aaa7febcc600349d32"
+    },
+    {
+      "bytes": 1688,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run002-work/host-guard-buffer-repair-protocol-v1.json",
+      "sha256": "87aa0aa376e364c54153863a6ea0b90bc07e3ae09d0127a055deb63937f2e647"
+    },
+    {
+      "bytes": 13960,
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py",
+      "sha256": "f9e90f4c8cdfc035c4a10227dbd26f2a943fd71fe0757a6c403ef351c687d2f7"
+    },
+    {
+      "bytes": 1964,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run002-work/run-fresh-no-nic.sh",
+      "sha256": "417d7d66cfa7dce44d5b636d713bff204381b52ef31f87bfa8c3182014aa9530"
+    },
+    {
+      "bytes": 55,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run002-work/qmp-path.txt",
+      "sha256": "2fd90015345541f2dbca5965832ac50ed89d1d551d329a0284b77574e11e2d5d"
+    },
+    {
+      "bytes": 29782289,
+      "path": "evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/worker.zip",
+      "sha256": "e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595"
+    },
+    {
+      "bytes": 5839313,
+      "path": "evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/telemetry-layer.zip",
+      "sha256": "83d582df10af6a11f886e7428c2321e8bf3f1ef9ac18146877114d4a403e8898"
+    },
+    {
+      "bytes": 86281224,
+      "path": "evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/lambda/bootstrap/bootstrap",
+      "sha256": "0f4740143af0de45683468702f4bc223b4193db4499fbc82e1b2b1de1cbe8be7"
+    },
+    {
+      "bytes": 14482552,
+      "path": "evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/lambda/telemetry-extension/bootstrap",
+      "sha256": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad"
+    },
+    {
+      "bytes": 23456,
+      "path": "evidence/build/artifacts/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    {
+      "bytes": 2593,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/package-review-v1.json",
+      "sha256": "3c9aa1571b8791e729b290002e5d9e7c0e8a8e0656074fc213dd08089bb7157e"
+    },
+    {
+      "bytes": 11268,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/independent-audit-run002-v1.json",
+      "sha256": "5989c281de9dab285adce76d66b3987dc651e5fa017841fcb72bd0cf03a8be75"
+    },
+    {
+      "bytes": 570,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-002-output/full-truststore-v1-run-002-68d26cfc-9048-468b-92aa-eb5eb2b8e404.receipt.json",
+      "sha256": "b7ec9d4835eb66e02add77512886d355031a51fff62fe53b99113828e653019f"
+    },
+    {
+      "bytes": 1512307,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-002-output/full-truststore-v1-run-002-68d26cfc-9048-468b-92aa-eb5eb2b8e404.tar.gz",
+      "sha256": "7eac7ee3b8e60e7f4d863d6dde3d5a534c192402a429f9b71fd2411498185b8d"
+    },
+    {
+      "bytes": 4998,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-002-work/preparation-receipt.json",
+      "sha256": "c407eac2d12e175e0b3a40a7b152960b9de295da5e17c7132496096cfeaa4236"
+    },
+    {
+      "bytes": 1764,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/run-002-work/host-guard-simultaneous-full-truststore-v1-run-002.json",
+      "sha256": "9f40958ed76986d493824661cbb24abb5db3ed2ac541628a464a37283828b260"
+    },
+    {
+      "bytes": 13126,
+      "path": "evidence/qualification/history/telemetry-allocation-x86.json.3115657412fb07abcbce52e2c4b50ee3bdd4fefef2101bcbda57f964b9d15def.json",
+      "sha256": "3115657412fb07abcbce52e2c4b50ee3bdd4fefef2101bcbda57f964b9d15def"
+    },
+    {
+      "bytes": 5098,
+      "path": "config/telemetry-allocation-contract-v2.json",
+      "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+    },
+    {
+      "bytes": 19058,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/prepare_local_readiness_candidate_v1.py",
+      "sha256": "71e4491e2db0b1f26692a2c39569efabb5a06dd19946a1e17d39e8195cf35821"
+    }
+  ],
+  "main_campaign_admitted": false,
+  "outcome": "PASS",
+  "physical_rss_hard_cap": false,
+  "qualification_stage": "LOCAL_PINNED_X86_READINESS",
+  "remote_trace_memory_identity": {
+    "helper_rlimit_as_bytes": 41943040,
+    "helper_rust_global_alloc_cap_bytes": 32505856,
+    "producer_wait_ms": 100,
+    "ring_record_bytes": 176,
+    "ring_slots": 4096,
+    "shared_ring_mapping_bytes": 1052672,
+    "trace_protocol_version": 1,
+    "worker_fixed_heap_bytes": 16777216,
+    "worker_producer_arena_bytes": 4194304
+  },
+  "review_script_sha256": "71e4491e2db0b1f26692a2c39569efabb5a06dd19946a1e17d39e8195cf35821",
+  "root_review": {
+    "candidate_sha256": "cfbf211ba4f1f9d68c40ccaed2bb090c87906d97f17576c654b0fbaf474c65fb",
+    "method": "Rehashed candidate evidence, preserved active canonical bytes by hash, then validated the replaced canonical receipt against the current build gate.",
+    "original_receipt_sha256": "3115657412fb07abcbce52e2c4b50ee3bdd4fefef2101bcbda57f964b9d15def"
+  },
+  "schema_version": 1,
+  "scope_limits": [
+    "56 MiB additive accounting envelope: 16 MiB worker fixed heap plus 40 MiB helper RLIMIT_AS.",
+    "4 MiB producer arena is nested in worker heap; helper allocator/runtime are within the 40 MiB helper address-space bound.",
+    "8 MiB remains unassigned; this is not a physical RSS cap or full-cap saturation proof.",
+    "These finite local component receipts do not establish AWS behavior or main-campaign readiness, stress, overhead, or fault qualification."
+  ],
+  "source_freeze_sha256": "4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0",
+  "telemetry_layer_sha256": "83d582df10af6a11f886e7428c2321e8bf3f1ef9ac18146877114d4a403e8898",
+  "unassigned_headroom_bytes": 8388608,
+  "worker_package_sha256": "e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595"
+}

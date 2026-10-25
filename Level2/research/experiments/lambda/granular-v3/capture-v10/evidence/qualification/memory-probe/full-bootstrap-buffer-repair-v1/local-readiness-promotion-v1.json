@@ -1,0 +1,10 @@
+{
+  "status": "LOCAL_PINNED_X86_READINESS_ACCEPTED_NOT_MAIN_ADMISSION",
+  "canonical_sha256": "629444ca6720f3bd5a3340987f5ea7eb36d9bd8407ee99a69f4d97d0d637c310",
+  "approved_receipt_path": "evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/local-readiness-approved-v1.json",
+  "historical_receipt_sha256": "3115657412fb07abcbce52e2c4b50ee3bdd4fefef2101bcbda57f964b9d15def",
+  "candidate_sha256": "cfbf211ba4f1f9d68c40ccaed2bb090c87906d97f17576c654b0fbaf474c65fb",
+  "evidence_count": 36,
+  "main_campaign_admitted": false,
+  "created_utc": "2026-10-25T10:39:53.951082+00:00"
+}
