@@ -1,0 +1,662 @@
+{
+  "build": {
+    "action_id": "03ebeba75d084672aa2d8708528c9261",
+    "manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+    "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3"
+  },
+  "execution_claims": {
+    "archive_extraction_performed": false,
+    "cloud_calls_by_auditor": false,
+    "vm_started_by_auditor": false,
+    "vm_stopped_by_auditor": false
+  },
+  "interpretation": "Archive and identity checks only. Query correctness, runtime qualification, and Lambda resource behavior remain separate claims.",
+  "purpose": "current Q3/Q9 no-NIC fixture raw archive integrity, bounded completeness, and identity audit; not platform qualification",
+  "runs": {
+    "Q3": {
+      "archive": {
+        "bytes": 3800941,
+        "expected_receipt_sha256": "831ca7d68ae73e0339c801e25bf184c6fb8a5556ec325735a2425e4db8781cd8",
+        "expected_sha256_matches": true,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-run004-output/full-bootstrap-1233973f-c184-421e-845a-3b1b2fbe4778.tar.gz",
+        "receipt": {
+          "expected_sha256_matches": true,
+          "guest_exit_code": 0,
+          "identity_matches_archive": true,
+          "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-run004-output/full-bootstrap-1233973f-c184-421e-845a-3b1b2fbe4778.receipt.json",
+          "raw_results_bytes": 38365434,
+          "scope": "no-NIC QEMU host functional actual-bootstrap fixture; not Lambda resource prediction",
+          "sha256": "831ca7d68ae73e0339c801e25bf184c6fb8a5556ec325735a2425e4db8781cd8",
+          "status": "RESULTS_ARCHIVED"
+        },
+        "sha256": "aac9823dc0491dd85c05691dbf745979a68b68babf5b4951a8af1e9ed556e0db"
+      },
+      "bounded_read": {
+        "extracted": false,
+        "max_archive_bytes": 67108864,
+        "max_member_and_uncompressed_total_bytes": 67108864,
+        "max_selected_json_bytes": 2097152,
+        "member_count": 66,
+        "mock_s3_put_bytes_streamed_and_hashed": 37606517,
+        "mock_s3_put_count": 38,
+        "mock_s3_puts_verified": 38,
+        "regular_file_bytes": 38365434
+      },
+      "identity": {
+        "attempt_id_helper": "fixture-platform-group-allocation-v1-q3-004",
+        "attempt_id_observation": "fixture-platform-group-allocation-v1-q3-004",
+        "attempt_ids_match": true,
+        "aws_request_id_helper": "fixture-platform-group-allocation-v1-q3-004",
+        "build": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304",
+        "candidate_attempt_id_from_lock": "fixture-platform-group-allocation-v1-q3-004",
+        "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "identity_lock_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-identity-lock-v3.json",
+        "identity_lock_sha256": "68b56819afa4e8651cc2ea8eab3b808f647fc1fe2b2890f8bed9ee798e198dfa",
+        "invocation_id_trace": "fixture-platform-group-allocation-v1-q3-004",
+        "lock_identity_matches_archive": true,
+        "observation_rows_match_reference": true,
+        "reference_file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/references/Q3-SF1.json",
+        "reference_sha256": "288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00",
+        "reference_sha_matches_observation": true,
+        "request_id_done": "fixture-platform-group-allocation-v1-q3-004",
+        "request_id_observation": "fixture-platform-group-allocation-v1-q3-004",
+        "request_ids_match": true,
+        "sql_sha_matches_reference": true,
+        "telemetry": "92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba"
+      },
+      "lifecycle": {
+        "done_application_future_returned": true,
+        "helper_archive_complete": true,
+        "helper_errors": [],
+        "helper_final_workspace_cleanup": true,
+        "helper_resources_complete": true,
+        "helper_retained_chunks_complete": true,
+        "helper_status": "COMPLETE",
+        "helper_trace_complete": true,
+        "observation_cleanup_success": true,
+        "runtime_response_cleanup_semantics": "DEFERRED_TO_HELPER_AFTER_RUNTIME_DONE",
+        "runtime_response_final_workspace_cleanup": false
+      },
+      "mock_s3_locator": {
+        "chunks_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-platform-group-allocation-v1-q3-004/trace/chunks.jsonl",
+        "collector_s3_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-platform-group-allocation-v1-q3-004/trace/collector-s3.jsonl",
+        "finalization_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-platform-group-allocation-v1-q3-004/trace/finalization.json",
+        "observation_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-platform-group-allocation-v1-q3-004/observation.json",
+        "observation_object_member": "s3-objects/object-0030.bin",
+        "retained_chunks_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-platform-group-allocation-v1-q3-004/trace/retained-chunks.jsonl",
+        "trace_index_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-platform-group-allocation-v1-q3-004/trace/trace-index.json",
+        "uploads_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-platform-group-allocation-v1-q3-004/trace/uploads.jsonl"
+      },
+      "observation": {
+        "archive_complete": true,
+        "attempt_id": "fixture-platform-group-allocation-v1-q3-004",
+        "benchmark_eligible": false,
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "cell_id": "Q3-sf1-m10240-n2",
+        "cleanup_success": true,
+        "correctness_success": true,
+        "failure": null,
+        "query": null,
+        "query_success": true,
+        "request_id": "fixture-platform-group-allocation-v1-q3-004",
+        "result_digest": "17f8fc6894e4d57b8f3362e2150027c80aff41925d5f3bcae659fce25ad361f9",
+        "trace_complete": true
+      },
+      "trace_audit": {
+        "accepted_sequence_id_duplicates": 0,
+        "accepted_sequence_ids_form_zero_based_prefix": true,
+        "accepted_sequence_max": 200914,
+        "accepted_sequence_min": 0,
+        "accepted_sequence_missing_id_sample": [],
+        "accepted_sequence_missing_ids_within_min_max": 0,
+        "attempted_equals_written_plus_rejected": true,
+        "attempted_events": 200915,
+        "chunk_bytes_sum": 35361192,
+        "chunk_count": 19,
+        "chunk_ordinals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "chunks_journal_matches_decoded_index": true,
+        "chunks_journal_unique_ordinals": true,
+        "collector_all_successful": true,
+        "collector_put_records": 19,
+        "complete": true,
+        "decoded_count_matches_written": true,
+        "decoded_open_spans": 0,
+        "decoded_open_spans_matches_index": true,
+        "decoded_trace_record_count": 200915,
+        "failure_reasons": [],
+        "first_wire_sequence": 0,
+        "index_chunk_wire_endpoints_contiguous": false,
+        "largest_chunk_decoded": {
+          "bytes": 7063768,
+          "events": 40135,
+          "filename": "chunk-00000013.gtrace",
+          "first_sequence": 16211,
+          "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf1-m10240-n2/fixture-platform-group-allocation-v1-q3-004/trace/chunk-00000013.gtrace",
+          "last_sequence": 56345,
+          "ordinal": 13,
+          "sha256": "dabf80671fd174924396dd51a8056b91ea4a14c7ace37d30d37b30b1fada2205",
+          "wire_order_adjacent_inversions": 348,
+          "wire_order_nonconsecutive_pairs": 1023
+        },
+        "largest_chunk_writer_costs": {
+          "actual_buffer_age_ns": 998935000,
+          "chunk_hash_ns": 63516000,
+          "directory_sync_ns": 113000,
+          "durable_offset_ns": 14555450000,
+          "event_encoding_calls": 40135,
+          "event_encoding_ns": 115503000,
+          "file_close_ns": 66000,
+          "file_create_ns": 414000,
+          "file_sync_ns": 21638000,
+          "file_write_ns": 69742000,
+          "first_buffered_offset_ns": 13397113000,
+          "index_encode_write_sync_ns": 3862000,
+          "max_event_encoding_ns": 5614000,
+          "max_observed_event_queue_age_available": false,
+          "max_observed_event_queue_age_ns": 0,
+          "ordinal": 13,
+          "seal_elapsed_ns_derived": 159402000,
+          "seal_start_offset_ns": 14396048000,
+          "writer_thread_id": 25
+        },
+        "last_wire_sequence": 200914,
+        "local_spool_high_water_bytes": 14036720,
+        "open_spans_index": 0,
+        "per_chunk_wire_order": [
+          {
+            "ordinal": 0,
+            "wire_order_adjacent_inversions": 1,
+            "wire_order_nonconsecutive_pairs": 3
+          },
+          {
+            "ordinal": 1,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 2,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 3,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 4,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 5,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 6,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 7,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 8,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 9,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 10,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 11,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 12,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 13,
+            "wire_order_adjacent_inversions": 348,
+            "wire_order_nonconsecutive_pairs": 1023
+          },
+          {
+            "ordinal": 14,
+            "wire_order_adjacent_inversions": 305,
+            "wire_order_nonconsecutive_pairs": 896
+          },
+          {
+            "ordinal": 15,
+            "wire_order_adjacent_inversions": 255,
+            "wire_order_nonconsecutive_pairs": 752
+          },
+          {
+            "ordinal": 16,
+            "wire_order_adjacent_inversions": 234,
+            "wire_order_nonconsecutive_pairs": 683
+          },
+          {
+            "ordinal": 17,
+            "wire_order_adjacent_inversions": 148,
+            "wire_order_nonconsecutive_pairs": 433
+          },
+          {
+            "ordinal": 18,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          }
+        ],
+        "rejected_event_order_known_from_archive": false,
+        "rejected_events": 0,
+        "retained_index_matches_decoded_chunks": true,
+        "ring_event_queue_capacity_field": 16384,
+        "ring_finalization": {
+          "attempted_events": 200915,
+          "committed_events": 200915,
+          "complete_at_seal": true,
+          "configured_producer_wait_ms": 100,
+          "failure_reasons": [],
+          "producer_max_wait_ns": 0,
+          "producer_wait_count": 0,
+          "producer_wait_ns": 0,
+          "rejected_events": 0,
+          "ring_abandoned": 0,
+          "ring_capacity": 4096,
+          "ring_closed": true,
+          "ring_consumed": 200915,
+          "ring_incomplete": false,
+          "ring_overflow": false,
+          "ring_reserved": 200915
+        },
+        "sequence_allocation_source": "granular-trace emit_admitted allocates with atomic fetch_add before boundary insertion and publish_remote; concurrent wire publication can reorder sequence IDs",
+        "span_record_consistency": {
+          "accepted_open_spans_at_end": 0,
+          "duplicate_begin_span_records": 0,
+          "unmatched_end_span_records": 0
+        },
+        "unrecorded_event_count": 0,
+        "upload_acknowledgements": 19,
+        "upload_failed_records": 0,
+        "upload_queue_capacity": 128,
+        "wire_order_adjacent_inversions": 1291,
+        "wire_order_nonconsecutive_pairs": 3791,
+        "written_events": 200915
+      }
+    },
+    "Q9": {
+      "archive": {
+        "bytes": 5648206,
+        "expected_receipt_sha256": "272adf02f51196b1b4f951db01a3296ead2c2ede995cc9c600fa3117499a7472",
+        "expected_sha256_matches": true,
+        "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-run001-output/full-bootstrap-1cf139cb-45e9-4b0f-832c-b9a233c77e43.tar.gz",
+        "receipt": {
+          "expected_sha256_matches": true,
+          "guest_exit_code": 0,
+          "identity_matches_archive": true,
+          "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-run001-output/full-bootstrap-1cf139cb-45e9-4b0f-832c-b9a233c77e43.receipt.json",
+          "raw_results_bytes": 57754355,
+          "scope": "no-NIC QEMU host functional actual-bootstrap fixture; not Lambda resource prediction",
+          "sha256": "272adf02f51196b1b4f951db01a3296ead2c2ede995cc9c600fa3117499a7472",
+          "status": "RESULTS_ARCHIVED"
+        },
+        "sha256": "dcfd0bd8898231f353305bafd91dd98e317e17a38bafcd613f17b7f690391742"
+      },
+      "bounded_read": {
+        "extracted": false,
+        "max_archive_bytes": 67108864,
+        "max_member_and_uncompressed_total_bytes": 67108864,
+        "max_selected_json_bytes": 2097152,
+        "member_count": 71,
+        "mock_s3_put_bytes_streamed_and_hashed": 56503755,
+        "mock_s3_put_count": 43,
+        "mock_s3_puts_verified": 43,
+        "regular_file_bytes": 57754355
+      },
+      "identity": {
+        "attempt_id_helper": "fixture-platform-group-allocation-v1-q9-001",
+        "attempt_id_observation": "fixture-platform-group-allocation-v1-q9-001",
+        "attempt_ids_match": true,
+        "aws_request_id_helper": "fixture-platform-group-allocation-v1-q9-001",
+        "build": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304",
+        "candidate_attempt_id_from_lock": "fixture-platform-group-allocation-v1-q9-001",
+        "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "identity_lock_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-identity-lock-v3.json",
+        "identity_lock_sha256": "87935534df5f296cb93a3f041829853cd2aba9203ccfcb35d20f08ad1ef2dc56",
+        "invocation_id_trace": "fixture-platform-group-allocation-v1-q9-001",
+        "lock_identity_matches_archive": true,
+        "observation_rows_match_reference": true,
+        "reference_file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/references/Q9-SF1.json",
+        "reference_sha256": "6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a",
+        "reference_sha_matches_observation": true,
+        "request_id_done": "fixture-platform-group-allocation-v1-q9-001",
+        "request_id_observation": "fixture-platform-group-allocation-v1-q9-001",
+        "request_ids_match": true,
+        "sql_sha_matches_reference": true,
+        "telemetry": "92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba"
+      },
+      "lifecycle": {
+        "done_application_future_returned": true,
+        "helper_archive_complete": true,
+        "helper_errors": [],
+        "helper_final_workspace_cleanup": true,
+        "helper_resources_complete": true,
+        "helper_retained_chunks_complete": true,
+        "helper_status": "COMPLETE",
+        "helper_trace_complete": true,
+        "observation_cleanup_success": true,
+        "runtime_response_cleanup_semantics": "DEFERRED_TO_HELPER_AFTER_RUNTIME_DONE",
+        "runtime_response_final_workspace_cleanup": false
+      },
+      "mock_s3_locator": {
+        "chunks_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q9-sf1-m10240-n2/fixture-platform-group-allocation-v1-q9-001/trace/chunks.jsonl",
+        "collector_s3_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q9-sf1-m10240-n2/fixture-platform-group-allocation-v1-q9-001/trace/collector-s3.jsonl",
+        "finalization_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q9-sf1-m10240-n2/fixture-platform-group-allocation-v1-q9-001/trace/finalization.json",
+        "observation_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q9-sf1-m10240-n2/fixture-platform-group-allocation-v1-q9-001/observation.json",
+        "observation_object_member": "s3-objects/object-0035.bin",
+        "retained_chunks_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q9-sf1-m10240-n2/fixture-platform-group-allocation-v1-q9-001/trace/retained-chunks.jsonl",
+        "trace_index_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q9-sf1-m10240-n2/fixture-platform-group-allocation-v1-q9-001/trace/trace-index.json",
+        "uploads_key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q9-sf1-m10240-n2/fixture-platform-group-allocation-v1-q9-001/trace/uploads.jsonl"
+      },
+      "observation": {
+        "archive_complete": true,
+        "attempt_id": "fixture-platform-group-allocation-v1-q9-001",
+        "benchmark_eligible": false,
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "cell_id": "Q9-sf1-m10240-n2",
+        "cleanup_success": true,
+        "correctness_success": true,
+        "failure": null,
+        "query": null,
+        "query_success": true,
+        "request_id": "fixture-platform-group-allocation-v1-q9-001",
+        "result_digest": "cdea5b11cd6a8ce4cb72bad0147189156397ca27c9100c8268e970e2308b9e97",
+        "trace_complete": true
+      },
+      "trace_audit": {
+        "accepted_sequence_id_duplicates": 0,
+        "accepted_sequence_ids_form_zero_based_prefix": true,
+        "accepted_sequence_max": 302858,
+        "accepted_sequence_min": 0,
+        "accepted_sequence_missing_id_sample": [],
+        "accepted_sequence_missing_ids_within_min_max": 0,
+        "attempted_equals_written_plus_rejected": true,
+        "attempted_events": 302859,
+        "chunk_bytes_sum": 53303376,
+        "chunk_count": 24,
+        "chunk_ordinals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "chunks_journal_matches_decoded_index": true,
+        "chunks_journal_unique_ordinals": true,
+        "collector_all_successful": true,
+        "collector_put_records": 24,
+        "complete": true,
+        "decoded_count_matches_written": true,
+        "decoded_open_spans": 0,
+        "decoded_open_spans_matches_index": true,
+        "decoded_trace_record_count": 302859,
+        "failure_reasons": [],
+        "first_wire_sequence": 0,
+        "index_chunk_wire_endpoints_contiguous": true,
+        "largest_chunk_decoded": {
+          "bytes": 7846088,
+          "events": 44580,
+          "filename": "chunk-00000016.gtrace",
+          "first_sequence": 65435,
+          "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q9-sf1-m10240-n2/fixture-platform-group-allocation-v1-q9-001/trace/chunk-00000016.gtrace",
+          "last_sequence": 110014,
+          "ordinal": 16,
+          "sha256": "cc174e3b53fb3696b5c4739e5c94d14354a48059fe0840e3bf981966317e5ce9",
+          "wire_order_adjacent_inversions": 278,
+          "wire_order_nonconsecutive_pairs": 818
+        },
+        "largest_chunk_writer_costs": {
+          "actual_buffer_age_ns": 1005778000,
+          "chunk_hash_ns": 28350000,
+          "directory_sync_ns": 99000,
+          "durable_offset_ns": 17820589000,
+          "event_encoding_calls": 44580,
+          "event_encoding_ns": 136299000,
+          "file_close_ns": 102000,
+          "file_create_ns": 2479000,
+          "file_sync_ns": 31721000,
+          "file_write_ns": 100006000,
+          "first_buffered_offset_ns": 16649420000,
+          "index_encode_write_sync_ns": 2583000,
+          "max_event_encoding_ns": 6605000,
+          "max_observed_event_queue_age_available": false,
+          "max_observed_event_queue_age_ns": 0,
+          "ordinal": 16,
+          "seal_elapsed_ns_derived": 165391000,
+          "seal_start_offset_ns": 17655198000,
+          "writer_thread_id": 25
+        },
+        "last_wire_sequence": 302858,
+        "local_spool_high_water_bytes": 14309344,
+        "open_spans_index": 0,
+        "per_chunk_wire_order": [
+          {
+            "ordinal": 0,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 1,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 2,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 3,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 4,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 5,
+            "wire_order_adjacent_inversions": 2,
+            "wire_order_nonconsecutive_pairs": 6
+          },
+          {
+            "ordinal": 6,
+            "wire_order_adjacent_inversions": 1,
+            "wire_order_nonconsecutive_pairs": 3
+          },
+          {
+            "ordinal": 7,
+            "wire_order_adjacent_inversions": 1,
+            "wire_order_nonconsecutive_pairs": 3
+          },
+          {
+            "ordinal": 8,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 9,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 10,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 11,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 12,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 13,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          },
+          {
+            "ordinal": 14,
+            "wire_order_adjacent_inversions": 128,
+            "wire_order_nonconsecutive_pairs": 378
+          },
+          {
+            "ordinal": 15,
+            "wire_order_adjacent_inversions": 253,
+            "wire_order_nonconsecutive_pairs": 748
+          },
+          {
+            "ordinal": 16,
+            "wire_order_adjacent_inversions": 278,
+            "wire_order_nonconsecutive_pairs": 818
+          },
+          {
+            "ordinal": 17,
+            "wire_order_adjacent_inversions": 175,
+            "wire_order_nonconsecutive_pairs": 518
+          },
+          {
+            "ordinal": 18,
+            "wire_order_adjacent_inversions": 185,
+            "wire_order_nonconsecutive_pairs": 547
+          },
+          {
+            "ordinal": 19,
+            "wire_order_adjacent_inversions": 170,
+            "wire_order_nonconsecutive_pairs": 503
+          },
+          {
+            "ordinal": 20,
+            "wire_order_adjacent_inversions": 119,
+            "wire_order_nonconsecutive_pairs": 349
+          },
+          {
+            "ordinal": 21,
+            "wire_order_adjacent_inversions": 115,
+            "wire_order_nonconsecutive_pairs": 343
+          },
+          {
+            "ordinal": 22,
+            "wire_order_adjacent_inversions": 127,
+            "wire_order_nonconsecutive_pairs": 375
+          },
+          {
+            "ordinal": 23,
+            "wire_order_adjacent_inversions": 0,
+            "wire_order_nonconsecutive_pairs": 0
+          }
+        ],
+        "rejected_event_order_known_from_archive": false,
+        "rejected_events": 0,
+        "retained_index_matches_decoded_chunks": true,
+        "ring_event_queue_capacity_field": 16384,
+        "ring_finalization": {
+          "attempted_events": 302859,
+          "committed_events": 302859,
+          "complete_at_seal": true,
+          "configured_producer_wait_ms": 100,
+          "failure_reasons": [],
+          "producer_max_wait_ns": 0,
+          "producer_wait_count": 0,
+          "producer_wait_ns": 0,
+          "rejected_events": 0,
+          "ring_abandoned": 0,
+          "ring_capacity": 4096,
+          "ring_closed": true,
+          "ring_consumed": 302859,
+          "ring_incomplete": false,
+          "ring_overflow": false,
+          "ring_reserved": 302859
+        },
+        "sequence_allocation_source": "granular-trace emit_admitted allocates with atomic fetch_add before boundary insertion and publish_remote; concurrent wire publication can reorder sequence IDs",
+        "span_record_consistency": {
+          "accepted_open_spans_at_end": 0,
+          "duplicate_begin_span_records": 0,
+          "unmatched_end_span_records": 0
+        },
+        "unrecorded_event_count": 0,
+        "upload_acknowledgements": 24,
+        "upload_failed_records": 0,
+        "upload_queue_capacity": 128,
+        "wire_order_adjacent_inversions": 1554,
+        "wire_order_nonconsecutive_pairs": 4591,
+        "written_events": 302859
+      }
+    }
+  },
+  "schema_version": 1,
+  "status": "PAIRED_ARCHIVES_AUDITED",
+  "tool": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/audit_paired_run_archives_v1.py",
+  "tool_template": {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/audit_run_archives.py",
+    "sha256": "bb7ba6b56e1aff02c7d02e96e67dc78e409ed9994f690b420fed3eae6c8eab09"
+  }
+}

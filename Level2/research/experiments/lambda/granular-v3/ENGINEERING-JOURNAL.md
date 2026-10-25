@@ -124174,8 +124174,22 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | f905714bb2a1456eb41e71b367a74255 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f905714bb2a1456eb41e71b367a74255/terminal.json) |
 | 390f12b3370a4c3d93f16ccddeed3701 | verify-local | SUCCEEDED | [receipt](capture-v10/evidence/actions/390f12b3370a4c3d93f16ccddeed3701/terminal.json) |
 | a462524ec1fc4c1bb05d8bf487ba67c8 | freeze-source | SUCCEEDED | [receipt](capture-v10/evidence/actions/a462524ec1fc4c1bb05d8bf487ba67c8/terminal.json) |
-| 03ebeba75d084672aa2d8708528c9261 | build | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/03ebeba75d084672aa2d8708528c9261/started.json) |
+| 03ebeba75d084672aa2d8708528c9261 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/03ebeba75d084672aa2d8708528c9261/terminal.json) |
 | 78bc774652614ed28d56fa7fc21456ef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/78bc774652614ed28d56fa7fc21456ef/terminal.json) |
+| e54a7cdbe6a148fbaa25e0e19d30c699 | qualification-package-identity-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/e54a7cdbe6a148fbaa25e0e19d30c699/terminal.json) |
+| a343f396da5e4244aa048249c2c8ee3b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a343f396da5e4244aa048249c2c8ee3b/terminal.json) |
+| b0865d6739bc4106847286c2e9593c27 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b0865d6739bc4106847286c2e9593c27/terminal.json) |
+| 12e47588644b4e0ba7116bc19df8b658 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/12e47588644b4e0ba7116bc19df8b658/terminal.json) |
+| 4d16dc80ecce452c8caed06367905c92 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4d16dc80ecce452c8caed06367905c92/terminal.json) |
+| 4c95349ad8a54ed1b44c73947d1c77dd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4c95349ad8a54ed1b44c73947d1c77dd/terminal.json) |
+| 987dcd9c327340f58da3cb5230598741 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/987dcd9c327340f58da3cb5230598741/terminal.json) |
+| f5d20df138b04a29ae01d3586bae3150 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f5d20df138b04a29ae01d3586bae3150/terminal.json) |
+| 604761c7c7a94f16b6349dc764f8f75a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/604761c7c7a94f16b6349dc764f8f75a/terminal.json) |
+| 9714bb4599514badaf86bc3bb29ce8b4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9714bb4599514badaf86bc3bb29ce8b4/terminal.json) |
+| e0b4c6af536840f8b6762a93443d7c06 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e0b4c6af536840f8b6762a93443d7c06/terminal.json) |
+| bd24289013024b4baddefa65265149aa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bd24289013024b4baddefa65265149aa/terminal.json) |
+| 08bbe6e6059b47f9aa7f0b18e69b7036 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08bbe6e6059b47f9aa7f0b18e69b7036/terminal.json) |
+| 3bfb95774a2944d5ae29e430366232e3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3bfb95774a2944d5ae29e430366232e3/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -165016,7 +165030,7 @@ cargo test --locked --offline --features lambda --bin telemetry-extension -j 4
 
 </details>
 
-<details><summary>build · STARTED / NO TERMINAL RECEIPT · 03ebeba75d084672aa2d8708528c9261</summary>
+<details><summary>build · SUCCEEDED · 03ebeba75d084672aa2d8708528c9261</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -165028,18 +165042,24 @@ cargo test --locked --offline --features lambda --bin telemetry-extension -j 4
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-25T12:19:06.134128+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-25T12:19:06.134128+00:00 · **UTC completion:** 2026-10-25T12:22:18.113755+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "status": "BUILT_NOT_DEPLOYED"
+}
 ```
 
+- [Artifact: evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/worker.zip](capture-v10/evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/worker.zip) · SHA-256 `eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304`
+- [Artifact: evidence/build/manifest.json](capture-v10/evidence/build/manifest.json) · SHA-256 `058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976`
+- [Artifact: evidence/source/freeze.json](capture-v10/evidence/source/freeze.json) · SHA-256 `8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3`
+- [Artifact: evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-layer.zip](capture-v10/evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-layer.zip) · SHA-256 `92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba`
 
-[Machine receipt](capture-v10/evidence/actions/03ebeba75d084672aa2d8708528c9261/started.json)
+[Machine receipt](capture-v10/evidence/actions/03ebeba75d084672aa2d8708528c9261/terminal.json)
 
 </details>
 
@@ -165067,6 +165087,389 @@ python3 evidence/qualification/platform-group-allocation-v1/summarize_smoke.py
 
 
 [Machine receipt](capture-v10/evidence/actions/78bc774652614ed28d56fa7fc21456ef/terminal.json)
+
+</details>
+
+<details><summary>qualification-package-identity-review · SUCCEEDED · e54a7cdbe6a148fbaa25e0e19d30c699</summary>
+
+**Why:** Independently compare the exact frozen package, ELF and ZIP identities before preparing a local runtime retest.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-bootstrap-finalization-actor-v1/review_build.py' --build-action 03ebeba75d084672aa2d8708528c9261 --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/package-review-v1.json'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:10:45.883114+00:00 · **UTC completion:** 2026-10-25T13:10:51.003136+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "ROOT_REVIEWED_PACKAGE_IDENTITIES_ONLY"
+}
+```
+
+- [Artifact: evidence/qualification/platform-group-allocation-v1/worker-fixtures/package-review-v1.json](capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/package-review-v1.json) · SHA-256 `ae81dd66136e2b97a342a1b6cff8327bd1bd222de982dbc48f5eb14cdc185d8c`
+
+[Machine receipt](capture-v10/evidence/actions/e54a7cdbe6a148fbaa25e0e19d30c699/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a343f396da5e4244aa048249c2c8ee3b</summary>
+
+**Why:** Stage a hash-bound, noncanonical platform grouping fixture candidate with current source/build inputs for root review; do not run the fixture.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/stage_candidate_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:11:26.638739+00:00 · **UTC completion:** 2026-10-25T13:11:26.715014+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a343f396da5e4244aa048249c2c8ee3b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b0865d6739bc4106847286c2e9593c27</summary>
+
+**Why:** Root-review syntax check of the derived real platform-event TLS qualification harness; no execution or admission claimed
+
+**Command:**
+
+~~~sh
+python3 -m py_compile evidence/qualification/platform-group-allocation-v1/platform_batch_export_fixture_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:11:32.385557+00:00 · **UTC completion:** 2026-10-25T13:11:32.425151+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b0865d6739bc4106847286c2e9593c27/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 12e47588644b4e0ba7116bc19df8b658</summary>
+
+**Why:** Prepare only the no-NIC QEMU candidate overlay, seed ISO, and guarded launch wrapper for root review; do not launch QEMU or Docker.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/prepare_run_v1.py --candidate-root evidence/qualification/platform-group-allocation-v1/candidate-run001 --candidate-manifest-sha256 75be91eb81004536df5ab3a3549aa348e5818a80e3b9215b93f9ef3e23d1caf0 --parent-disk-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --parent-seal-sha256 1f76529994d8947ee269886c51c0345ba1fea486a948553b1550f31fed7e8021 --parent-guard-sha256 f3c7aece0c04a46fe1e3b0bad5851022aca33d898a34aecd78d94865afc67fb7 --host-guard-sha256 f9e90f4c8cdfc035c4a10227dbd26f2a943fd71fe0757a6c403ef351c687d2f7 --run-label run-001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:11:40.323891+00:00 · **UTC completion:** 2026-10-25T13:11:40.682793+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/12e47588644b4e0ba7116bc19df8b658/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4d16dc80ecce452c8caed06367905c92</summary>
+
+**Why:** Stage revised run-002 hash-bound noncanonical candidate after root review identified guest mount/output/status integration corrections; preserve run-001 candidate and do not run fixture.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/stage_candidate_v1.py --run-label run-002
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:13:07.733166+00:00 · **UTC completion:** 2026-10-25T13:13:07.813126+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4d16dc80ecce452c8caed06367905c92/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4c95349ad8a54ed1b44c73947d1c77dd</summary>
+
+**Why:** Stage corrected run-003 noncanonical platform batch fixture candidate for root review; retain earlier run-001 and run-002 candidates without modification.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/stage_candidate_v1.py --run-label run-003
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:14:53.034437+00:00 · **UTC completion:** 2026-10-25T13:14:53.110401+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4c95349ad8a54ed1b44c73947d1c77dd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 987dcd9c327340f58da3cb5230598741</summary>
+
+**Why:** Prepare corrected run-003 no-NIC QEMU overlay, seed with guaranteed guest poweroff after fixture, and guarded launch wrapper; do not launch VM or Docker.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/prepare_run_v1.py --candidate-root evidence/qualification/platform-group-allocation-v1/candidate-run-003 --candidate-manifest-sha256 5d9e96071de13eb15a952185c225bad628030ea8c625b8d55add893609db7475 --parent-disk-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --parent-seal-sha256 1f76529994d8947ee269886c51c0345ba1fea486a948553b1550f31fed7e8021 --parent-guard-sha256 f3c7aece0c04a46fe1e3b0bad5851022aca33d898a34aecd78d94865afc67fb7 --host-guard-sha256 f9e90f4c8cdfc035c4a10227dbd26f2a943fd71fe0757a6c403ef351c687d2f7 --run-label run-003
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:15:05.603732+00:00 · **UTC completion:** 2026-10-25T13:15:05.840683+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/987dcd9c327340f58da3cb5230598741/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · f5d20df138b04a29ae01d3586bae3150</summary>
+
+**Why:** Run reviewed isolated x86 platform-event parse/group/TLS export qualification for the new helper under its unchanged 40MiB limit; no AWS or reserve access
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/platform-group-allocation-v1/run-003-work/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:16:00.630842+00:00 · **UTC completion:** 2026-10-25T13:16:00.681722+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['bash', 'evidence/qualification/platform-group-allocation-v1/run-003-work/launch-through-guard.sh']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f5d20df138b04a29ae01d3586bae3150/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 604761c7c7a94f16b6349dc764f8f75a</summary>
+
+**Why:** Prepare corrected run-004 no-NIC QEMU overlay, seed, and guarded launch with QMP path satisfying pinned vm_guard validation; reuse reviewed candidate-run-003 and do not launch QEMU or Docker.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/prepare_run_v1.py --candidate-root evidence/qualification/platform-group-allocation-v1/candidate-run-003 --candidate-manifest-sha256 5d9e96071de13eb15a952185c225bad628030ea8c625b8d55add893609db7475 --parent-disk-sha256 5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7 --parent-seal-sha256 1f76529994d8947ee269886c51c0345ba1fea486a948553b1550f31fed7e8021 --parent-guard-sha256 f3c7aece0c04a46fe1e3b0bad5851022aca33d898a34aecd78d94865afc67fb7 --host-guard-sha256 f9e90f4c8cdfc035c4a10227dbd26f2a943fd71fe0757a6c403ef351c687d2f7 --run-label run-004
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:16:49.829284+00:00 · **UTC completion:** 2026-10-25T13:16:50.074880+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/604761c7c7a94f16b6349dc764f8f75a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9714bb4599514badaf86bc3bb29ce8b4</summary>
+
+**Why:** Execute reviewed candidate003 in fresh004 noNIC x86 VM after correcting guard-compatible QMP path; preserve earlier preflight rejection
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/platform-group-allocation-v1/run-004-work/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:17:10.516719+00:00 · **UTC completion:** 2026-10-25T13:18:15.060433+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9714bb4599514badaf86bc3bb29ce8b4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e0b4c6af536840f8b6762a93443d7c06</summary>
+
+**Why:** Root independently rehash all prepared current-build Q3/Q9 fixture and bundle bytes and guarded-launch identities before any VM launch
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/worker-fixtures/root_review.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:17:29.912825+00:00 · **UTC completion:** 2026-10-25T13:17:30.426684+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e0b4c6af536840f8b6762a93443d7c06/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bd24289013024b4baddefa65265149aa</summary>
+
+**Why:** Run root-reviewed new-build Q3 SF1 x86 correctness and full-trace fixture in a fresh noNIC VM; not a Lambda performance sample
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-004/vm/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:17:37.732069+00:00 · **UTC completion:** 2026-10-25T13:19:23.670384+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bd24289013024b4baddefa65265149aa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 08bbe6e6059b47f9aa7f0b18e69b7036</summary>
+
+**Why:** Run root-reviewed new-build Q9 SF1 x86 correctness and full-trace fixture in a separate fresh noNIC VM; not a Lambda performance sample
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-001/vm/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:17:38.884135+00:00 · **UTC completion:** 2026-10-25T13:19:32.346848+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/08bbe6e6059b47f9aa7f0b18e69b7036/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3bfb95774a2944d5ae29e430366232e3</summary>
+
+**Why:** Stage run-005 candidate with local Linux work/results directories so the dropped-capability Docker user does not need to write through the host 9p share; preserve earlier candidates and failure records.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/stage_candidate_v1.py --run-label run-005
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T13:24:44.441809+00:00 · **UTC completion:** 2026-10-25T13:24:44.518364+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3bfb95774a2944d5ae29e430366232e3/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -166712,3 +167115,17 @@ Build `03ebeba75d084672aa2d8708528c9261` completed successfully with status `BUI
 ### 25 October, 12:53 UTC heartbeat check
 
 Verified branch head `d597f68e2`, completed local verification/freeze/build receipts and absence of a live build/campaign process. The derived platform-export harness is prepared only. Root review identified a race reading child environment before launcher exec and requested a post-registration observation plus explicit helper readback upper bound. Docker daemon connection failed; no VM, AWS deployment, invocation or reserve access occurred during this check. Overall milestone estimate remains approximately46%/54%; ETA remains pending runtime qualification.
+
+
+## Continued qualification preparation — actual export-path coverage
+
+Goal resumed active; the previous heartbeat produced concrete source-review corrections rather than a qualification claim. Root syntax check `b0865d6739bc4106847286c2e9593c27` passed for derived harness `8659311fb962c6da422ae07a03264c19b74cc4875149f1ea3af5c846a76631f8`. Commit `249c10f73` was pushed successfully. The first prepared guest recipe had three integration errors caught before launch: an extra candidate directory in its mount path, treating the harness output directory as a JSON file, and checking `final_status` instead of `status`. The prepared v1 artifacts remain preserved; corrected v2 staging is required. No VM or AWS query was launched by those prepared artifacts. In parallel, exact-current-build Q3/Q9 materialization is being prepared under durable evidence paths. Package review independently matches the x86 ELF files and ZIP members to manifest `058aa84b...`; this is package evidence only.
+
+
+## New-build Q3/Q9 runs completed; independent audit pending
+
+Root prelaunch action `e0b4c6af536840f8b6762a93443d7c06` rehashed all staged fixture and bundle bytes, source/build identities and guarded launch assets for Q3-004 and Q9-001. Recorded no-NIC x86 launches completed: Q3 `bd24289013024b4baddefa65265149aa`, Q9 `08bbe6e6059b47f9aa7f0b18e69b7036`. Both guest receipts report exit zero. Q3 raw archive is 3,800,941 bytes, SHA `aac9823dc0491dd85c05691dbf745979a68b68babf5b4951a8af1e9ed556e0db`; Q9 is 5,648,206 bytes, SHA `dcfd0bd8898231f353305bafd91dd98e317e17a38bafcd613f17b7f690391742`. Root read the preserved observation JSON directly from each archive: query success, correctness, trace completeness and archive completeness are true with no failure. Full independent event-sequence, identity and cleanup audits are still pending; these are local functional runs and are not AWS/model samples.
+
+The first focused-platform launch request `f5d20df138b04a29ae01d3586bae3150` was rejected by the host guard before QEMU because the QMP socket prefix violated its required `/tmp/edinburgh-qual-` contract. Fresh guarded run004 `9714bb4599514badaf86bc3bb29ce8b4` completed its VM lifecycle, but its container exited one with a PermissionError opening `/output/fixture`, before helper startup. Host guard exit zero proves VM completion, not fixture success. Its failed outputs remain preserved. The dedicated test is being adapted to the earlier working pattern: local Linux-owned container workspace/results, followed by a bounded archive to the 9p share. No helper cap, trace coverage, cloud budget or reserve policy is changed.
+
+Independent paired archive audit now verifies both new-build runs: Q3 wrote 200,915 events and Q9 wrote 302,859 events; each has zero rejected events, duplicate or missing accepted sequence IDs, decoded open spans, and unrecorded events. The report is `capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/paired-run-archive-audit-v1.json`. It also binds reference rows, exact package/config/data/reference identities and helper final cleanup. This establishes the audited local functional evidence, not platform/AWS qualification.

@@ -1,0 +1,20 @@
+{
+  "status": "ROOT_PRELAUNCH_IDENTITIES_VERIFIED",
+  "source_freeze": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+  "build_manifest": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+  "fixtures": [
+    {
+      "fixture": "q3-004",
+      "prepared_receipt_sha256": "bf613b236374b7b00dff8f46db124a11db137b2dd3ea413377d3828c896ce18f",
+      "fixture_manifest_sha256": "69cc6b7d6e95eafb4a5288fd72b12f94ffccfb0b90f5e369f1f79dd1dbe3254c",
+      "file_identities_verified": true
+    },
+    {
+      "fixture": "q9-001",
+      "prepared_receipt_sha256": "31668820b5076c970594cf2c92df4feefbb4f2e36fbe9231e2bf8ca0b2b20eb5",
+      "fixture_manifest_sha256": "863a8b28c6a5f93e179cb8f4f1090a07ac3e102fb30faea6c98591686d8fac3a",
+      "file_identities_verified": true
+    }
+  ],
+  "runtime_qualification_claimed": false
+}

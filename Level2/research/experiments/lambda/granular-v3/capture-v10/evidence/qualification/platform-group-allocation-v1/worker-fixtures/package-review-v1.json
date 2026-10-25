@@ -1,0 +1,60 @@
+{
+  "artifacts": {
+    "bootstrap": {
+      "bytes": 86281352,
+      "elf_class": 64,
+      "elf_machine": 62,
+      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/lambda/bootstrap/bootstrap",
+      "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+    },
+    "extension": {
+      "bytes": 14482872,
+      "elf_class": 64,
+      "elf_machine": 62,
+      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/lambda/telemetry-extension/bootstrap",
+      "sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2"
+    },
+    "launcher": {
+      "bytes": 23456,
+      "elf_class": 64,
+      "elf_machine": 62,
+      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    "layer": {
+      "bytes": 5839464,
+      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-layer.zip",
+      "sha256": "92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba"
+    },
+    "worker": {
+      "bytes": 29782172,
+      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/worker.zip",
+      "sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304"
+    }
+  },
+  "build_action": "03ebeba75d084672aa2d8708528c9261",
+  "build_terminal_sha256": "dc5d2cb513f0f8e02c9580448f0c43582032e1a28f5f121e8c3e52e1d03f87ea",
+  "launch_authorized": false,
+  "layer_members": [
+    {
+      "bytes": 23456,
+      "name": "extensions/granular-telemetry",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    {
+      "bytes": 14482872,
+      "name": "granular-telemetry/telemetry-extension",
+      "sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2"
+    },
+    {
+      "bytes": 6204,
+      "name": "granular-telemetry/musl-COPYRIGHT.txt",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    }
+  ],
+  "manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+  "runtime_qualification_claimed": false,
+  "scope": "Package bytes, ELF architecture and frozen build context; separate runtime qualification is required.",
+  "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+  "status": "ROOT_REVIEWED_PACKAGE_IDENTITIES_ONLY"
+}
