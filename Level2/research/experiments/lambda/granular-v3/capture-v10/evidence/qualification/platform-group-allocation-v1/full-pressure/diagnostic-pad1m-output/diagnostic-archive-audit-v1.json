@@ -1,0 +1,44 @@
+{
+  "admission_eligible": false,
+  "all_checks_passed": false,
+  "archive": {
+    "archive_bytes": 1544149,
+    "archive_sha256": "bf5c8adb83a90d76efb2905e046b3e2ce4067a2578641d949ebfac2368b693af",
+    "inventory_hashes_match": true,
+    "inventory_rows": 71,
+    "member_count": 72
+  },
+  "archive_receipt_sha256": "71b28e234c7a5b59eceb5770519669274a3402300419950aa49561eb086f44e7",
+  "candidate_manifest_sha256": "ad1602aeadece59a6b86bb032414ef914b1044a51d5238190519510567715b08",
+  "check_count": 11,
+  "checks": {
+    "archive_manifest_and_prep_copies_exact": true,
+    "bounded_helper_maps_match_samples": false,
+    "diagnostic_role_and_expected_pad": true,
+    "diagnostic_startup_and_no_allocation_failure_capture": false,
+    "fixture_completed_without_error": false,
+    "helper_limits_and_allocator_no_denial": false,
+    "preparation_candidate_binding": true,
+    "raw_and_normalized_s3_fixture_artifacts_present": false,
+    "same_process_pressure_overlap_passed": false,
+    "sampler_process_join_across_pid_namespaces": false,
+    "sidecar_success_and_candidate_binding": false
+  },
+  "classification": "UNQUALIFIED_LOCAL_DIAGNOSTIC_ONLY",
+  "helper": {
+    "allocator_snapshots": null,
+    "bytes": 29114328,
+    "diagnostic_vm_pad_bytes": 1048576,
+    "extension_stderr_bytes": 9372,
+    "extension_stderr_sha256": "b536b0690f560ce0a5e27ed93572691be8baed2530cfdf153215958bb39dd856",
+    "helper_samples_with_pid_namespace_join": 0,
+    "max_joined_vmsize_kib": null,
+    "sha256": "77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec"
+  },
+  "passed_checks": 3,
+  "preparation_receipt_sha256": "7bec3a945480bd8c90c9c37e87873a54eb1ead428051c5b8048ea8d2e24a137d",
+  "qualification_claim": false,
+  "schema_version": 1,
+  "scope": "bounded offline archive and process evidence audit; not combined 64 MiB qualification, AWS deployment evidence, or readiness/admission",
+  "status": "DIAGNOSTIC_ARCHIVE_AUDIT_INCOMPLETE_OR_FAILED"
+}

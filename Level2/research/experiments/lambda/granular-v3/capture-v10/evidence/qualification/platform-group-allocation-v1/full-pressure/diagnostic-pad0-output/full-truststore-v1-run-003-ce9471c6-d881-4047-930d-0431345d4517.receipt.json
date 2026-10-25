@@ -1,0 +1,13 @@
+{
+  "admission_eligible": false,
+  "archive": "full-truststore-v1-run-003-ce9471c6-d881-4047-930d-0431345d4517.tar.gz",
+  "archive_bytes": 1511005,
+  "archive_sha256": "d5650dba6a2a2c5f6e547be1ac17f42fac8853d511783cd68b3bf01e696fc927",
+  "candidate_id": "current-platform-group-allocator-stack-diagnostic-pad0",
+  "classification": "NOT_CANONICAL_NOT_ADMISSION",
+  "guest_exit_code": 0,
+  "raw_results_bytes": 13105803,
+  "schema_version": 1,
+  "scope": "supplemental current-source pressure overlap protocol only; not combined 64 MiB qualification",
+  "status": "RESULTS_ARCHIVED"
+}

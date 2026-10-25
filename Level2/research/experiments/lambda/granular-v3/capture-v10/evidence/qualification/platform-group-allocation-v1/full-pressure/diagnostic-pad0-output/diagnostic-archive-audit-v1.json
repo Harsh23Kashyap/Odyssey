@@ -1,0 +1,59 @@
+{
+  "admission_eligible": false,
+  "all_checks_passed": true,
+  "archive": {
+    "archive_bytes": 1511005,
+    "archive_sha256": "d5650dba6a2a2c5f6e547be1ac17f42fac8853d511783cd68b3bf01e696fc927",
+    "inventory_hashes_match": true,
+    "inventory_rows": 82,
+    "member_count": 83
+  },
+  "archive_receipt_sha256": "26ca7e1233b4706bc2c7777b94a3507a192ebe6b1337ed3a36e6273da25d15e0",
+  "candidate_manifest_sha256": "67bcdc1d5ee5f38ff819b2d45159ab71fcf8853a14d0111beccb67f3566a27ac",
+  "check_count": 11,
+  "checks": {
+    "archive_manifest_and_prep_copies_exact": true,
+    "bounded_helper_maps_match_samples": true,
+    "diagnostic_role_and_expected_pad": true,
+    "diagnostic_startup_and_no_allocation_failure_capture": true,
+    "fixture_completed_without_error": true,
+    "helper_limits_and_allocator_no_denial": true,
+    "preparation_candidate_binding": true,
+    "raw_and_normalized_s3_fixture_artifacts_present": true,
+    "same_process_pressure_overlap_passed": true,
+    "sampler_process_join_across_pid_namespaces": true,
+    "sidecar_success_and_candidate_binding": true
+  },
+  "classification": "UNQUALIFIED_LOCAL_DIAGNOSTIC_ONLY",
+  "helper": {
+    "allocator_snapshots": [
+      {
+        "boundary": "startup",
+        "cap_bytes": 32505856,
+        "denied_allocations": 0,
+        "high_water_bytes": 549,
+        "live_bytes": 548
+      },
+      {
+        "boundary": "shutdown",
+        "cap_bytes": 32505856,
+        "denied_allocations": 0,
+        "high_water_bytes": 14999623,
+        "live_bytes": 253062
+      }
+    ],
+    "bytes": 29114328,
+    "diagnostic_vm_pad_bytes": 0,
+    "extension_stderr_bytes": 1898,
+    "extension_stderr_sha256": "e71ed320c0989153a2bc88d0f3a19f1399955a168fafd248b9e68522bd25f8fc",
+    "helper_samples_with_pid_namespace_join": 101,
+    "max_joined_vmsize_kib": 40268,
+    "sha256": "77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec"
+  },
+  "passed_checks": 11,
+  "preparation_receipt_sha256": "1dd6b5b909bd8cc541859ff9c42de568ae1928c969057f563f5cf7825e87b27b",
+  "qualification_claim": false,
+  "schema_version": 1,
+  "scope": "bounded offline archive and process evidence audit; not combined 64 MiB qualification, AWS deployment evidence, or readiness/admission",
+  "status": "PAD0_DIAGNOSTIC_ARCHIVE_AUDITED_NO_ALLOCATOR_FAILURE"
+}

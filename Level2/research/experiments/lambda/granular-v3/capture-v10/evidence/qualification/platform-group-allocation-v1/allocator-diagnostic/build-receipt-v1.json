@@ -1,0 +1,126 @@
+{
+  "binary": {
+    "bytes": 29114328,
+    "file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda/telemetry-allocator-diagnostic/bootstrap: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, with debug_info, not stripped",
+    "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda/telemetry-allocator-diagnostic/bootstrap",
+    "sha256": "77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec"
+  },
+  "build_action_id": "bd07d7369cda4a1b93906117cc6e0a2e",
+  "build_command": [
+    "env",
+    "PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin",
+    "CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target",
+    "CARGO_LAMBDA_COMPILER=zig",
+    "tools/cargo-lambda-v1.9.2/cargo-lambda",
+    "lambda",
+    "build",
+    "--manifest-path",
+    "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml",
+    "--release",
+    "--locked",
+    "--offline",
+    "--x86-64",
+    "--bin",
+    "telemetry-allocator-diagnostic",
+    "--output-format",
+    "binary",
+    "--lambda-dir",
+    "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda",
+    "-j",
+    "4"
+  ],
+  "build_exit_code": 0,
+  "build_offline": true,
+  "build_stderr_sha256": "170d07f184271c867aade7c6e957cdd4538f039ff8688097e381cb54591e8317",
+  "build_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "canonical_artifact_modified": false,
+  "canonical_build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+  "cargo_version": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "classification": "UNQUALIFIED_LOCAL_ALLOCATOR_STACK_DIAGNOSTIC_ONLY",
+  "cloud_invocation_performed": false,
+  "host_platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "inputs": [
+    {
+      "bytes": 7876205,
+      "path": "evidence/source/freeze.json",
+      "sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3"
+    },
+    {
+      "bytes": 7218,
+      "path": "evidence/build/manifest.json",
+      "sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976"
+    },
+    {
+      "bytes": 2454,
+      "path": "Cargo.toml",
+      "sha256": "cf0308cf2b96a7c41d67f3ab66aae885f1dc35f71b59a1529a9d3525acddfb51"
+    },
+    {
+      "bytes": 119744,
+      "path": "Cargo.lock",
+      "sha256": "49bc2ac372e9392707a4b557c2c1bc7977fef0b938a4dd827afe6398a3cba608"
+    },
+    {
+      "bytes": 68783,
+      "path": "src/bin/telemetry_extension.rs",
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "bytes": 6780,
+      "path": "src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 80102,
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "fcb13b04d81f693aa918691edbf8faa844d1d08cab60f36cab083508990e9175"
+    },
+    {
+      "bytes": 61261,
+      "path": "src/worker_chunk_ipc.rs",
+      "sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a"
+    },
+    {
+      "bytes": 166726,
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd"
+    },
+    {
+      "bytes": 35967,
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    },
+    {
+      "bytes": 1583,
+      "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml",
+      "sha256": "0cd3395022d571b37250c90a6b3f7a5359e9d824c390aefe1ff8c745439c44c7"
+    },
+    {
+      "bytes": 120024,
+      "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.lock",
+      "sha256": "adc3033bfbb05068fcdea8cdda0f5efd12b7fc86b445aec06c2c766ce919a566"
+    },
+    {
+      "bytes": 10458,
+      "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/src/main.rs",
+      "sha256": "38bbd746018f221b44afa2717fca1b3985c69563b51a73bad65dd006a642f30c"
+    },
+    {
+      "bytes": 28174416,
+      "path": "tools/cargo-lambda-v1.9.2/cargo-lambda",
+      "sha256": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56"
+    },
+    {
+      "bytes": 181186528,
+      "path": "tools/zig/0.14.1/ziglang/zig",
+      "sha256": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+    }
+  ],
+  "limits_changed": false,
+  "runtime_execution_performed": false,
+  "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2",
+  "schema_version": 1,
+  "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+  "status": "DIAGNOSTIC_X86_64_BUILD_SUCCEEDED_UNEXECUTED",
+  "zig_version": "0.14.1"
+}

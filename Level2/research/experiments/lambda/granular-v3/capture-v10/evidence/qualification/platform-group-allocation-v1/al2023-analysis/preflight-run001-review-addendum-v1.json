@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-10-25T16:34:06.798550+00:00",
+  "independent_overlay_verification": {
+    "overlay_manifest_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04",
+    "overlay_plan_sha256": "79da90c4545f913a75113d859ddba470d7e2e9bc4e8e29dfbe2218cfb60394bd",
+    "path": "images/python312-overlay-run001-verification.json",
+    "sha256": "7493c83def8b99f78a031ef26154152afcb3cee917c5026dfb441d998e7a4709",
+    "status": "INDEPENDENT_SELECTED_OVERLAY_HASH_VERIFICATION_PASSED",
+    "verified_directory_count": 40,
+    "verified_file_bytes": 61195800,
+    "verified_file_count": 599
+  },
+  "interpretation": "This addendum binds the preparation receipt to the independent overlay file verification performed after initial staging; original prep receipt is unchanged.",
+  "pinned_inputs": {
+    "base_archive_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+    "base_config_sha256": "5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+    "candidate_admission_eligible": false,
+    "candidate_classification": "NOT_CANONICAL_NOT_ADMISSION",
+    "candidate_id": "current-platform-group-full-pressure-v2",
+    "candidate_manifest_sha256": "a87cd682a1528ceb30bee618b6974485f0788c8425f1bf5465987a642f1a4120",
+    "diagnostic_elf_sha256": "77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec",
+    "overlay_manifest_sha256": "44773d5ce97f8f5c015d5ba75a4b1f5d52fdb5796d092081c06f1ed97f02ca04"
+  },
+  "preparation_receipt": {
+    "path": "preflight-run001-work/preparation-receipt.json",
+    "sha256": "f55a7aff55445327d204d59627013a84a63d9f8a7689c5430eb0c927c595516e",
+    "status": "PREPARED_NOT_LAUNCHED",
+    "vm_launched": false
+  },
+  "run_state": {
+    "docker_started": false,
+    "guarded_launch_prepared": true,
+    "lambda_invoked": false,
+    "vm_launched": false
+  },
+  "schema_version": 1,
+  "status": "PREPARED_INPUTS_RECONCILED_FOR_ROOT_REVIEW"
+}

@@ -1,0 +1,46 @@
+[package]
+name = "telemetry-allocator-diagnostic"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+edinburgh-granular-v3 = { path = "../../../../", features = ["lambda"] }
+anyhow = "1"
+aws-config = "1"
+aws-sdk-s3 = "1"
+libc = "0.2"
+granular-trace = { path = "../../../../crates/granular-trace" }
+telemetry-shared-ring = { path = "../../../../crates/telemetry-shared-ring" }
+uuid = { version = "1", features = ["v4"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "raw_value"] }
+sha2 = "0.10"
+tokio = { version = "=1.53.1", features = ["full"] }
+ureq = { version = "=3.1.4", default-features = false }
+
+[patch.crates-io]
+lambda_runtime = { path = "../../../../vendor/lambda_runtime-0.14.4" }
+tempfile = { path = "../../../../vendor/tempfile-3.27.0" }
+datafusion-physical-expr = { path = "../../../../vendor/datafusion-physical-expr-50.3.0" }
+datafusion = { path = "../../../../vendor/datafusion-50.3.0" }
+datafusion-optimizer = { path = "../../../../vendor/datafusion-optimizer-50.3.0" }
+datafusion-physical-plan = { path = "../../../../vendor/datafusion-physical-plan-50.3.0" }
+datafusion-datasource-parquet = { path = "../../../../vendor/datafusion-datasource-parquet-50.3.0" }
+parquet = { path = "../../../../vendor/parquet-56.2.1" }
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"
+strip = "debuginfo"
+
+[profile.release.package.edinburgh-granular-v3]
+opt-level = "z"
+
+[profile.release.package.telemetry-allocator-diagnostic]
+opt-level = "z"
+debug = 1
+strip = false

@@ -1,0 +1,48 @@
+{
+  "build": {
+    "build_network_access": "disabled",
+    "command": "env GOPROXY=off GOTOOLCHAIN=local GOFLAGS=-mod=mod go build -trimpath -o <workspace>/evidence/qualification/platform-group-allocation-v1/al2023-analysis/tools/crane ./cmd/crane",
+    "crane_binary_bytes": 16134802,
+    "crane_binary_sha256": "f1048805290147a3ce05de021e784230e92ae7b40fc553d764851699e1de0ee5",
+    "crane_version_output": "(devel)",
+    "go_version": "go version go1.25.6 darwin/arm64",
+    "goos_goarch": [
+      "darwin",
+      "arm64"
+    ],
+    "goproxy": "off",
+    "toolchain": "local"
+  },
+  "created_utc": "2026-10-25T16:05:42.527960+00:00",
+  "note": "The crane CLI reports (devel) because it was built from the module cache without release build metadata; module version and origin commit come from cached v0.20.3 module metadata and sum.",
+  "schema_version": 1,
+  "source": {
+    "go_files": [
+      {
+        "bytes": 2348,
+        "path": "/Users/harshkashyap/go/pkg/mod/github.com/google/go-containerregistry@v0.20.3/go.mod",
+        "sha256": "dc6b0918a411fb346d0ef27bffc2a1c8e67daa679844a0842e6a74fa486ffd18"
+      },
+      {
+        "bytes": 16046,
+        "path": "/Users/harshkashyap/go/pkg/mod/github.com/google/go-containerregistry@v0.20.3/go.sum",
+        "sha256": "bf8ccf3a452254f3d01fd783547baa35731d84327557f6056c81a9bc0cb4728f"
+      },
+      {
+        "bytes": 1043,
+        "path": "/Users/harshkashyap/go/pkg/mod/github.com/google/go-containerregistry@v0.20.3/cmd/crane/main.go",
+        "sha256": "2175c521703fb0d8a0f123c4fdfc9b09e83d3196a828d360a747b7530d660409"
+      }
+    ],
+    "module": "github.com/google/go-containerregistry",
+    "module_zip_sum": "h1:oNx7IdTI936V8CQRveCjaxOiegWwvM7kqkbXTpyiovI=",
+    "origin": {
+      "Hash": "c4dd792fa06c1f8b780ad90c8ab4f38b4eac05bd",
+      "Ref": "refs/tags/v0.20.3",
+      "URL": "https://github.com/google/go-containerregistry",
+      "VCS": "git"
+    },
+    "version": "v0.20.3"
+  },
+  "status": "BUILT_FROM_CACHED_GO_MODULE_OFFLINE"
+}

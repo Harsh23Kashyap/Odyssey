@@ -1,0 +1,94 @@
+{
+  "build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+  "build_performed": false,
+  "cloud_invocation_performed": false,
+  "items": [
+    {
+      "bytes": 2454,
+      "path": "Cargo.toml",
+      "sha256": "cf0308cf2b96a7c41d67f3ab66aae885f1dc35f71b59a1529a9d3525acddfb51"
+    },
+    {
+      "bytes": 119744,
+      "path": "Cargo.lock",
+      "sha256": "49bc2ac372e9392707a4b557c2c1bc7977fef0b938a4dd827afe6398a3cba608"
+    },
+    {
+      "bytes": 68783,
+      "path": "src/bin/telemetry_extension.rs",
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "bytes": 18297,
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "bytes": 6780,
+      "path": "src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 1343,
+      "path": "src/bin/telemetry_extension_main.rs",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "bytes": 8083,
+      "path": "src/bin/telemetry_limit_launcher.c",
+      "sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8"
+    },
+    {
+      "bytes": 7876205,
+      "path": "evidence/source/freeze.json",
+      "sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3"
+    },
+    {
+      "bytes": 7218,
+      "path": "evidence/build/manifest.json",
+      "sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976"
+    },
+    {
+      "bytes": 23456,
+      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    {
+      "bytes": 3006,
+      "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/source-closure.json",
+      "sha256": "ebf8a00394426e5a55c4223e8c38877fbab062cabb5348a67b40ae0375e0f5aa"
+    },
+    {
+      "bytes": 1150,
+      "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml",
+      "sha256": "c8b7d21719bb51af507c7d0b93686aab6c58dcd86f17a27c2bc3904817aef1ca"
+    },
+    {
+      "bytes": 119970,
+      "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.lock",
+      "sha256": "90842ea8b21b4335d52ff05efbe40762ee02396036e9a3f83e3e55ee682581da"
+    },
+    {
+      "bytes": 8628,
+      "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/src/main.rs",
+      "sha256": "140a75c475c8788da3a7192d8cb62990516d5111aa1079e7ec243aa02463684d"
+    },
+    {
+      "bytes": 2696,
+      "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/README.md",
+      "sha256": "f023381524ca07b7f57d73b5267f5af5003bf6bd49c79c487561d7db0f9525e6"
+    },
+    {
+      "bytes": 3530,
+      "path": "evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/record_source_closure.py",
+      "sha256": "61b5a60e508867362980ac93d98ff50abe25c6cfbf9f090a0456a2156d048da6"
+    }
+  ],
+  "launcher_rlimit_as_bytes": 41943040,
+  "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+  "limit_changes": false,
+  "runtime_execution_performed": false,
+  "schema_version": 1,
+  "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+  "status": "UNBUILT_LOCAL_ALLOCATOR_DIAGNOSTIC_SOURCE_CLOSURE"
+}

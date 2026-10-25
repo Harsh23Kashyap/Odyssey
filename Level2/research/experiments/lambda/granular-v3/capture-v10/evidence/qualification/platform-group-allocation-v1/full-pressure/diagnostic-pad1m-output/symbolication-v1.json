@@ -1,0 +1,464 @@
+{
+  "status": "OFFLINE_DIAGNOSTIC_SYMBOLICATION",
+  "binary_sha256": "77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec",
+  "log_sha256": "b536b0690f560ce0a5e27ed93572691be8baed2530cfdf153215958bb39dd856",
+  "mapped_path": "/opt/granular-telemetry/telemetry-extension",
+  "elf_load_segments": [
+    {
+      "offset": 0,
+      "virtual_address": 0,
+      "file_bytes": 4224896,
+      "memory_bytes": 4224896,
+      "flags": 4
+    },
+    {
+      "offset": 4224896,
+      "virtual_address": 4228992,
+      "file_bytes": 9631488,
+      "memory_bytes": 9631488,
+      "flags": 5
+    },
+    {
+      "offset": 13856384,
+      "virtual_address": 13864576,
+      "file_bytes": 602400,
+      "memory_bytes": 602496,
+      "flags": 6
+    },
+    {
+      "offset": 14458784,
+      "virtual_address": 14471072,
+      "file_bytes": 30248,
+      "memory_bytes": 45984,
+      "flags": 6
+    }
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "pc": 107870432586269,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 10697245,
+      "symbol_lookup_address": 10697244,
+      "containing_symbols": [
+        {
+          "address": 10696650,
+          "bytes": 1374,
+          "symbol": "telemetry_allocator_diagnostic::emit_failure::h707ffbc9930fc25a (.llvm.12799977295682115883)"
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "pc": 107870432467444,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 10578420,
+      "symbol_lookup_address": 10578419,
+      "containing_symbols": [
+        {
+          "address": 10578206,
+          "bytes": 231,
+          "symbol": "__rustc::__rust_realloc"
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "pc": 107870429995230,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 8106206,
+      "symbol_lookup_address": 8106205,
+      "containing_symbols": [
+        {
+          "address": 8106160,
+          "bytes": 119,
+          "symbol": "alloc::raw_vec::RawVecInner$LT$A$GT$::finish_grow::h8ec5c0532af64133"
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "pc": 107870429995373,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 8106349,
+      "symbol_lookup_address": 8106348,
+      "containing_symbols": [
+        {
+          "address": 8106288,
+          "bytes": 111,
+          "symbol": "alloc::raw_vec::RawVecInner$LT$A$GT$::reserve::do_reserve_and_handle::hcc5e90ddaec331a8"
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "pc": 107870430001028,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 8112004,
+      "symbol_lookup_address": 8112003,
+      "containing_symbols": [
+        {
+          "address": 8111376,
+          "bytes": 742,
+          "symbol": "bytes::bytes_mut::BytesMut::reserve_inner::h2eb27c98a1dcdf91"
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "pc": 107870426820120,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 4931096,
+      "symbol_lookup_address": 4931095,
+      "containing_symbols": [
+        {
+          "address": 4930688,
+          "bytes": 822,
+          "symbol": "aws_runtime::content_encoding::body::http_body_1_x::unsigned_encoded_chunk::hec2622cd22c9dbdf"
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "pc": 107870427964613,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 6075589,
+      "symbol_lookup_address": 6075588,
+      "containing_symbols": [
+        {
+          "address": 6068944,
+          "bytes": 8527,
+          "symbol": "_$LT$http_body_util..combinators..map_err..MapErr$LT$B$C$F$GT$$u20$as$u20$http_body..Body$GT$::poll_frame::h935ed9ffd936d17d"
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "pc": 107870429930463,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 8041439,
+      "symbol_lookup_address": 8041438,
+      "containing_symbols": [
+        {
+          "address": 8041360,
+          "bytes": 568,
+          "symbol": "aws_smithy_types::body::SdkBody::poll_next::h1493ee0ed46b6952"
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "pc": 107870429919216,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 8030192,
+      "symbol_lookup_address": 8030191,
+      "containing_symbols": [
+        {
+          "address": 8030160,
+          "bytes": 262,
+          "symbol": "aws_smithy_types::body::http_body_1_x::_$LT$impl$u20$http_body..Body$u20$for$u20$aws_smithy_types..body..SdkBody$GT$::poll_frame::hab0c63047980cf0a"
+        }
+      ]
+    },
+    {
+      "frame": 9,
+      "pc": 107870429325130,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 7436106,
+      "symbol_lookup_address": 7436105,
+      "containing_symbols": [
+        {
+          "address": 7434480,
+          "bytes": 10782,
+          "symbol": "hyper::proto::h1::dispatch::Dispatcher$LT$D$C$Bs$C$I$C$T$GT$::poll_write::h9f8a341fbbff9c15"
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "pc": 107870429518446,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 7629422,
+      "symbol_lookup_address": 7629421,
+      "containing_symbols": [
+        {
+          "address": 7624720,
+          "bytes": 8420,
+          "symbol": "_$LT$futures_util..future..future..Map$LT$Fut$C$F$GT$$u20$as$u20$core..future..future..Future$GT$::poll::h6e136e9ffe39b2e0"
+        }
+      ]
+    },
+    {
+      "frame": 11,
+      "pc": 107870429435081,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 7546057,
+      "symbol_lookup_address": 7546056,
+      "containing_symbols": [
+        {
+          "address": 7545936,
+          "bytes": 329,
+          "symbol": "tokio::runtime::task::raw::poll::h24301d67ce9934a8"
+        }
+      ]
+    },
+    {
+      "frame": 12,
+      "pc": 107870433040430,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 11151406,
+      "symbol_lookup_address": 11151405,
+      "containing_symbols": [
+        {
+          "address": 11151232,
+          "bytes": 325,
+          "symbol": "tokio::runtime::scheduler::current_thread::Context::run_task::h90054f1b5c0b0e3e"
+        }
+      ]
+    },
+    {
+      "frame": 13,
+      "pc": 107870432661056,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 10772032,
+      "symbol_lookup_address": 10772031,
+      "containing_symbols": [
+        {
+          "address": 10768075,
+          "bytes": 9208,
+          "symbol": "telemetry_allocator_diagnostic::implementation::persist_worker_chunk::h849e649653944bf0"
+        }
+      ]
+    },
+    {
+      "frame": 14,
+      "pc": 107870432745819,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 10856795,
+      "symbol_lookup_address": 10856794,
+      "containing_symbols": [
+        {
+          "address": 10851585,
+          "bytes": 26189,
+          "symbol": "telemetry_allocator_diagnostic::implementation::uploader::h23cf38e607efe6e4"
+        }
+      ]
+    },
+    {
+      "frame": 15,
+      "pc": 107870432775855,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 10886831,
+      "symbol_lookup_address": 10886830,
+      "containing_symbols": [
+        {
+          "address": 10886768,
+          "bytes": 68,
+          "symbol": "std::sys::backtrace::__rust_begin_short_backtrace::h432b3e36710bb3fa"
+        }
+      ]
+    },
+    {
+      "frame": 16,
+      "pc": 107870432830061,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 10941037,
+      "symbol_lookup_address": 10941036,
+      "containing_symbols": [
+        {
+          "address": 10940921,
+          "bytes": 173,
+          "symbol": "core::ops::function::FnOnce::call_once$u7b$$u7b$vtable.shim$u7d$$u7d$::hcdd8610e88c16eed"
+        }
+      ]
+    },
+    {
+      "frame": 17,
+      "pc": 107870432434413,
+      "mapping": {
+        "start": 107870426116096,
+        "end": 107870435749888,
+        "permissions": "r-xp",
+        "offset": 4222976,
+        "path": "/opt/granular-telemetry/telemetry-extension"
+      },
+      "status": "ELF_ADDRESS_TRANSLATED",
+      "load_bias": 107870421889024,
+      "elf_address": 10545389,
+      "symbol_lookup_address": 10545388,
+      "containing_symbols": [
+        {
+          "address": 10545072,
+          "bytes": 469,
+          "symbol": "<std::sys::thread::unix::Thread>::new::thread_start (.llvm.9868298713507143304)"
+        }
+      ]
+    },
+    {
+      "frame": 18,
+      "pc": 136010267210229,
+      "mapping": {
+        "start": 136010266804224,
+        "end": 136010268205056,
+        "permissions": "r-xp",
+        "offset": 155648,
+        "path": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+      },
+      "status": "OTHER_MAPPING_NOT_SYMBOLICATED"
+    },
+    {
+      "frame": 19,
+      "pc": 136010267732816,
+      "mapping": {
+        "start": 136010266804224,
+        "end": 136010268205056,
+        "permissions": "r-xp",
+        "offset": 155648,
+        "path": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+      },
+      "status": "OTHER_MAPPING_NOT_SYMBOLICATED"
+    }
+  ],
+  "limitations": [
+    "Unqualified diagnostic binary; not production qualification or a model sample.",
+    "Other shared-library mappings are retained but not symbolicated with this binary.",
+    "A containing symbol is evidence for this diagnostic stack, not proof that the AWS failure has the same caller.",
+    "Truncated maps snapshots can leave frames unresolved."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "images": {
+    "provided_al2023": {
+      "immutable_root_reference": "public.ecr.aws/lambda/provided@sha256:612c98f126c2a95e77a016d56fed50a83055e11d636132ee6ebdd461f01b9617",
+      "linux_amd64_manifest_digest": "sha256:2161c8c439f558301813c62d11f013ce43ae425d9a1c18274781b710341583a1",
+      "linux_amd64_reference": "public.ecr.aws/lambda/provided@sha256:2161c8c439f558301813c62d11f013ce43ae425d9a1c18274781b710341583a1",
+      "manifests": {
+        "amd64": {
+          "bytes": 1156,
+          "config_digest": "sha256:5f176494d138ca3d12cede890a65ea8f47fd6fcad536cb27ebb5378a588ac506",
+          "file": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/provided-al2023-amd64-manifest.json",
+          "layer_count": 4,
+          "sha256": "2161c8c439f558301813c62d11f013ce43ae425d9a1c18274781b710341583a1"
+        },
+        "root": {
+          "bytes": 772,
+          "config_digest": null,
+          "file": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/provided-al2023-root-manifest.json",
+          "layer_count": null,
+          "sha256": "612c98f126c2a95e77a016d56fed50a83055e11d636132ee6ebdd461f01b9617"
+        }
+      },
+      "root_index_digest": "sha256:612c98f126c2a95e77a016d56fed50a83055e11d636132ee6ebdd461f01b9617",
+      "tag_observed": "public.ecr.aws/lambda/provided:al2023"
+    },
+    "python_312_donor": {
+      "immutable_root_reference": "public.ecr.aws/lambda/python@sha256:25aee9bac65f131c5d090d3e3a36ccf232d65cf3e6c1dbd0bffd43ca7ce34406",
+      "linux_amd64_manifest_digest": "sha256:c73d459e2dcaefa83c47c095560ad164d732251312b3371c7a49c46f1c4d4ff5",
+      "linux_amd64_reference": "public.ecr.aws/lambda/python@sha256:c73d459e2dcaefa83c47c095560ad164d732251312b3371c7a49c46f1c4d4ff5",
+      "manifests": {
+        "amd64": {
+          "bytes": 1578,
+          "config_digest": "sha256:a857a8c8631a243d6c765f888627ecfb55c3c8d12d1287767384793b4999a7da",
+          "file": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/python312-amd64-manifest.json",
+          "layer_count": 6,
+          "sha256": "c73d459e2dcaefa83c47c095560ad164d732251312b3371c7a49c46f1c4d4ff5"
+        },
+        "root": {
+          "bytes": 772,
+          "config_digest": null,
+          "file": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/python312-root-manifest.json",
+          "layer_count": null,
+          "sha256": "25aee9bac65f131c5d090d3e3a36ccf232d65cf3e6c1dbd0bffd43ca7ce34406"
+        }
+      },
+      "root_index_digest": "sha256:25aee9bac65f131c5d090d3e3a36ccf232d65cf3e6c1dbd0bffd43ca7ce34406",
+      "tag_observed": "public.ecr.aws/lambda/python:3.12"
+    }
+  },
+  "limitations": [
+    "No image layer archive has been pulled yet.",
+    "No AL2023 filesystem or runtime has been inspected or executed.",
+    "Mutable tag resolution is a record of this observation; subsequent use must pass the immutable reference."
+  ],
+  "observed_utc": "2026-10-25T16:05:15.653887+00:00",
+  "registry_read_scope": "ECR Public manifest/digest reads only; no AWS account APIs or Lambda invocation",
+  "schema_version": 1,
+  "status": "DIGEST_PINNED_PUBLIC_ECR_MANIFESTS_VERIFIED",
+  "tool": {
+    "binary_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/tools/crane",
+    "binary_sha256": "f1048805290147a3ce05de021e784230e92ae7b40fc553d764851699e1de0ee5",
+    "build_command": "GOPROXY=off GOTOOLCHAIN=local GOFLAGS=-mod=mod go build -trimpath -o <owned path>/tools/crane ./cmd/crane",
+    "build_network_access": "disabled for compilation",
+    "built_from_module": "github.com/google/go-containerregistry@v0.20.3",
+    "go_version": "go version go1.25.6 darwin/arm64",
+    "module_cache_path": "/Users/harshkashyap/go/pkg/mod/github.com/google/go-containerregistry@v0.20.3",
+    "module_origin_commit": "c4dd792fa06c1f8b780ad90c8ab4f38b4eac05bd",
+    "module_zip_sum": "h1:oNx7IdTI936V8CQRveCjaxOiegWwvM7kqkbXTpyiovI=",
+    "version_output": "(devel)"
+  }
+}

@@ -124248,8 +124248,43 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 6b94ba2d13c744a7b36b2f5ea368f1e0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6b94ba2d13c744a7b36b2f5ea368f1e0/terminal.json) |
 | 43b9c2c9a561462c81ddd118fef9f459 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/43b9c2c9a561462c81ddd118fef9f459/terminal.json) |
 | 5e806a6fbdc24fd58c7b59ff86a10e27 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e806a6fbdc24fd58c7b59ff86a10e27/terminal.json) |
-| c65b864691cf454eb6b43b20141ed0ef | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/c65b864691cf454eb6b43b20141ed0ef/started.json) |
+| c65b864691cf454eb6b43b20141ed0ef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c65b864691cf454eb6b43b20141ed0ef/terminal.json) |
 | b5ce271e1405491f9f75172ed7ad5efa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b5ce271e1405491f9f75172ed7ad5efa/terminal.json) |
+| 512d3a02f3f14c23861a0b8a89e784cd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/512d3a02f3f14c23861a0b8a89e784cd/terminal.json) |
+| 492f68cc71d7467ab99953223461e8f9 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/492f68cc71d7467ab99953223461e8f9/terminal.json) |
+| e490d357754e4b8c92277d1f9ec1a71c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e490d357754e4b8c92277d1f9ec1a71c/terminal.json) |
+| 3fb320b7d311404995cc666dc7777d0b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/3fb320b7d311404995cc666dc7777d0b/terminal.json) |
+| c2829d448cf34177a121c24950893a67 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c2829d448cf34177a121c24950893a67/terminal.json) |
+| cee479dd8f4b4c8ca408674de8bc60f6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cee479dd8f4b4c8ca408674de8bc60f6/terminal.json) |
+| 0e4811573ad841a8961d890d5f5be168 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0e4811573ad841a8961d890d5f5be168/terminal.json) |
+| d2e904c2805a414d888343994cc649d4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d2e904c2805a414d888343994cc649d4/terminal.json) |
+| bc284f34ad3844eb95515b8ae5dd014a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bc284f34ad3844eb95515b8ae5dd014a/terminal.json) |
+| b6a0792fa1f842199650e6a812b9b103 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b6a0792fa1f842199650e6a812b9b103/terminal.json) |
+| bd07d7369cda4a1b93906117cc6e0a2e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bd07d7369cda4a1b93906117cc6e0a2e/terminal.json) |
+| 4ca0e4fb2ff04bfbbefddfa5cfc59cf7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4ca0e4fb2ff04bfbbefddfa5cfc59cf7/terminal.json) |
+| d879b0f4bf2446029d19e37793c15336 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d879b0f4bf2446029d19e37793c15336/terminal.json) |
+| e7bb1d517c5048feaa2cbb0bdda86517 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e7bb1d517c5048feaa2cbb0bdda86517/terminal.json) |
+| dd66fc38ad254a4e9e2f5da9051a228c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd66fc38ad254a4e9e2f5da9051a228c/terminal.json) |
+| 6063da011a254f8bbedeb58875d6b78b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6063da011a254f8bbedeb58875d6b78b/terminal.json) |
+| 10b2275d25e441a0a86838070637739b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/10b2275d25e441a0a86838070637739b/terminal.json) |
+| b91709b915944e5d9e628cc00e89fed8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b91709b915944e5d9e628cc00e89fed8/terminal.json) |
+| 7cd12610dda0479fae4fe8e5db06919a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7cd12610dda0479fae4fe8e5db06919a/terminal.json) |
+| e834e416d70340f3a295ff2a80965082 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e834e416d70340f3a295ff2a80965082/terminal.json) |
+| fb660e666ad14c64a11985a9a1e9ae28 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fb660e666ad14c64a11985a9a1e9ae28/terminal.json) |
+| 6c2744affcac40d1882fb4f7029ffc58 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/6c2744affcac40d1882fb4f7029ffc58/started.json) |
+| b4fb25de5bba4f37b0cd80bce4e8b161 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b4fb25de5bba4f37b0cd80bce4e8b161/terminal.json) |
+| 4e9a5429d923451c873227546c68099f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4e9a5429d923451c873227546c68099f/terminal.json) |
+| 273f45fac8e94297af47b34198c5d1fe | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/273f45fac8e94297af47b34198c5d1fe/terminal.json) |
+| db7bcee560444a159c3deeadafcbc723 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/db7bcee560444a159c3deeadafcbc723/terminal.json) |
+| 379ed1fc3dba490c9c0fd27a2af7b5c9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/379ed1fc3dba490c9c0fd27a2af7b5c9/terminal.json) |
+| ee6f34964c9c4bc7af7f93cf525430f9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ee6f34964c9c4bc7af7f93cf525430f9/terminal.json) |
+| 896bcdc470ae4b2786e7920f26e9585c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/896bcdc470ae4b2786e7920f26e9585c/terminal.json) |
+| acb07aabbee846979fca37c396c2b58c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/acb07aabbee846979fca37c396c2b58c/terminal.json) |
+| 4345d368cac5442eac3d60afa7ffe18b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4345d368cac5442eac3d60afa7ffe18b/terminal.json) |
+| 94c28ee289454711b54259995686f244 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/94c28ee289454711b54259995686f244/terminal.json) |
+| 57d1f36c3ee74d0c957719996e8a323b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/57d1f36c3ee74d0c957719996e8a323b/terminal.json) |
+| a8105e7ec0774e4aa01f351fc69ae843 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a8105e7ec0774e4aa01f351fc69ae843/terminal.json) |
+| c67d7c0d10e542a49829c4a7b03d418f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c67d7c0d10e542a49829c4a7b03d418f/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -167149,7 +167184,7 @@ python evidence/qualification/platform-group-allocation-v1/incident-c961/upload_
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · c65b864691cf454eb6b43b20141ed0ef</summary>
+<details><summary>engineering-command · SUCCEEDED · c65b864691cf454eb6b43b20141ed0ef</summary>
 
 **Why:** Recover digest-pinned AWS Lambda Python 3.12 AL2023 donor image archive with verified crane binary; verify config and every layer diff ID without extraction, Docker, or guest launch
 
@@ -167161,9 +167196,9 @@ python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/reco
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-25T16:11:08.425353+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-25T16:11:08.425353+00:00 · **UTC completion:** 2026-10-25T16:14:12.182694+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -167172,7 +167207,7 @@ python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/reco
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/c65b864691cf454eb6b43b20141ed0ef/started.json)
+[Machine receipt](capture-v10/evidence/actions/c65b864691cf454eb6b43b20141ed0ef/terminal.json)
 
 </details>
 
@@ -167200,6 +167235,977 @@ python3 evidence/qualification/platform-group-allocation-v1/allocator-diagnostic
 
 
 [Machine receipt](capture-v10/evidence/actions/b5ce271e1405491f9f75172ed7ad5efa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 512d3a02f3f14c23861a0b8a89e784cd</summary>
+
+**Why:** Record v4 diagnostic source and lock closure before authorized x86_64 compile; include unchanged launcher and pinned cross toolchain hashes
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/record_source_closure.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:13:27.962437+00:00 · **UTC completion:** 2026-10-25T16:13:28.088180+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/512d3a02f3f14c23861a0b8a89e784cd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 492f68cc71d7467ab99953223461e8f9</summary>
+
+**Why:** Compile the isolated unqualified allocator diagnostic for x86_64 Linux from the exact root-seeded lock, offline, retaining diagnostic crate symbols; do not run the binary
+
+**Command:**
+
+~~~sh
+env 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/opt/homebrew/bin:/usr/bin:/bin' CARGO_LAMBDA_COMPILER=zig tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --manifest-path evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml --release --locked --offline --x86-64 --features lambda --bin telemetry-allocator-diagnostic --output-format binary --lambda-dir evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda --target-dir target -j 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:13:40.387505+00:00 · **UTC completion:** 2026-10-25T16:13:40.405751+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/opt/homebrew/bin:/usr/bin:/bin', 'CARGO_LAMBDA_COMPILER=zig', 'tools/cargo-lambda-v1.9.2/cargo-lambda', 'lambda', 'build', '--manifest-path', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml', '--release', '--locked', '--offline', '--x86-64', '--features', 'lambda', '--bin', 'telemetry-allocator-diagnostic', '--output-format', 'binary', '--lambda-dir', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda', '--target-dir', 'target', '-j', '4']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/492f68cc71d7467ab99953223461e8f9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e490d357754e4b8c92277d1f9ec1a71c</summary>
+
+**Why:** Retry isolated x86_64 diagnostic compile with Cargo added to PATH; root-seeded lock, offline, no execution
+
+**Command:**
+
+~~~sh
+env 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin' CARGO_LAMBDA_COMPILER=zig tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --manifest-path evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml --release --locked --offline --x86-64 --features lambda --bin telemetry-allocator-diagnostic --output-format binary --lambda-dir evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda --target-dir target -j 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:14:01.873738+00:00 · **UTC completion:** 2026-10-25T16:14:01.904649+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin', 'CARGO_LAMBDA_COMPILER=zig', 'tools/cargo-lambda-v1.9.2/cargo-lambda', 'lambda', 'build', '--manifest-path', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml', '--release', '--locked', '--offline', '--x86-64', '--features', 'lambda', '--bin', 'telemetry-allocator-diagnostic', '--output-format', 'binary', '--lambda-dir', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda', '--target-dir', 'target', '-j', '4']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e490d357754e4b8c92277d1f9ec1a71c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 3fb320b7d311404995cc666dc7777d0b</summary>
+
+**Why:** Retry diagnostic x86_64 compile using retained target cache through CARGO_TARGET_DIR; root-seeded lock, offline, no execution
+
+**Command:**
+
+~~~sh
+env 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin' 'CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target' CARGO_LAMBDA_COMPILER=zig tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --manifest-path evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml --release --locked --offline --x86-64 --features lambda --bin telemetry-allocator-diagnostic --output-format binary --lambda-dir evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda -j 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:14:14.450187+00:00 · **UTC completion:** 2026-10-25T16:14:14.882400+00:00
+
+**Actual status:** FAILED; **exit code:** 101
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin', 'CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target', 'CARGO_LAMBDA_COMPILER=zig', 'tools/cargo-lambda-v1.9.2/cargo-lambda', 'lambda', 'build', '--manifest-path', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml', '--release', '--locked', '--offline', '--x86-64', '--features', 'lambda', '--bin', 'telemetry-allocator-diagnostic', '--output-format', 'binary', '--lambda-dir', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda', '-j', '4']' returned non-zero exit status 101.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3fb320b7d311404995cc666dc7777d0b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c2829d448cf34177a121c24950893a67</summary>
+
+**Why:** Inventory verified provided.al2023 archive layer member metadata under bounded caps without extracting image files
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/inspect_al2023_image_layers_v1.py --image-name provided-al2023 --archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar --recovery-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-recovery.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-member-inventory.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:15:07.828593+00:00 · **UTC completion:** 2026-10-25T16:15:07.999484+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c2829d448cf34177a121c24950893a67/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cee479dd8f4b4c8ca408674de8bc60f6</summary>
+
+**Why:** Inventory verified AWS Lambda Python 3.12 donor archive layer member metadata under bounded caps without extracting image files
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/inspect_al2023_image_layers_v1.py --image-name python312 --archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1.tar --recovery-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-member-inventory.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:15:12.556907+00:00 · **UTC completion:** 2026-10-25T16:15:13.166450+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cee479dd8f4b4c8ca408674de8bc60f6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0e4811573ad841a8961d890d5f5be168</summary>
+
+**Why:** Compile the isolated unqualified allocator diagnostic for x86_64 Linux from the root-seeded lock, offline, retaining diagnostic crate symbols; do not execute it
+
+**Command:**
+
+~~~sh
+env 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin' 'CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target' CARGO_LAMBDA_COMPILER=zig tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --manifest-path evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml --release --locked --offline --x86-64 --bin telemetry-allocator-diagnostic --output-format binary --lambda-dir evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda -j 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:15:16.386237+00:00 · **UTC completion:** 2026-10-25T16:16:47.853796+00:00
+
+**Actual status:** FAILED; **exit code:** 101
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin', 'CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target', 'CARGO_LAMBDA_COMPILER=zig', 'tools/cargo-lambda-v1.9.2/cargo-lambda', 'lambda', 'build', '--manifest-path', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml', '--release', '--locked', '--offline', '--x86-64', '--bin', 'telemetry-allocator-diagnostic', '--output-format', 'binary', '--lambda-dir', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda', '-j', '4']' returned non-zero exit status 101.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0e4811573ad841a8961d890d5f5be168/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d2e904c2805a414d888343994cc649d4</summary>
+
+**Why:** Inspect exact DT_NEEDED and SONAME metadata from selected Python donor ELF files via bounded temporary copies, then compare against verified AL2023 base layer library names; no persistent extraction or execution
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/inspect_python_donor_dependencies_v1.py --archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1.tar --recovery-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json --donor-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-member-inventory.json --base-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-member-inventory.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-donor-elf-dependencies-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:16:51.397268+00:00 · **UTC completion:** 2026-10-25T16:16:53.207738+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d2e904c2805a414d888343994cc649d4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · bc284f34ad3844eb95515b8ae5dd014a</summary>
+
+**Why:** Create exact selected Python /var/lang overlay path manifest from verified image layer metadata and dependency report; no extraction or runtime execution
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/create_python_overlay_plan_v1.py --base-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-member-inventory.json --donor-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-member-inventory.json --dependency-report evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-donor-elf-dependencies-v1.json --donor-recovery evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json --base-recovery evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-recovery.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/al2023-python-overlay-plan-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:17:58.391314+00:00 · **UTC completion:** 2026-10-25T16:17:58.517430+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/create_python_overlay_plan_v1.py', '--base-inventory', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-member-inventory.json', '--donor-inventory', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-member-inventory.json', '--dependency-report', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-donor-elf-dependencies-v1.json', '--donor-recovery', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json', '--base-recovery', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-recovery.json', '--output', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/al2023-python-overlay-plan-v1.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/bc284f34ad3844eb95515b8ae5dd014a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · b6a0792fa1f842199650e6a812b9b103</summary>
+
+**Why:** Compile the isolated unqualified allocator diagnostic for x86_64 Linux from the root-seeded lock, offline, retaining diagnostic crate symbols; do not execute it
+
+**Command:**
+
+~~~sh
+env 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin' 'CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target' CARGO_LAMBDA_COMPILER=zig tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --manifest-path evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml --release --locked --offline --x86-64 --bin telemetry-allocator-diagnostic --output-format binary --lambda-dir evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda -j 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:18:13.324150+00:00 · **UTC completion:** 2026-10-25T16:18:14.802662+00:00
+
+**Actual status:** FAILED; **exit code:** 101
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin', 'CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target', 'CARGO_LAMBDA_COMPILER=zig', 'tools/cargo-lambda-v1.9.2/cargo-lambda', 'lambda', 'build', '--manifest-path', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml', '--release', '--locked', '--offline', '--x86-64', '--bin', 'telemetry-allocator-diagnostic', '--output-format', 'binary', '--lambda-dir', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda', '-j', '4']' returned non-zero exit status 101.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/b6a0792fa1f842199650e6a812b9b103/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bd07d7369cda4a1b93906117cc6e0a2e</summary>
+
+**Why:** Compile the isolated unqualified allocator diagnostic for x86_64 Linux from the root-seeded lock, offline, retaining diagnostic crate symbols; do not execute it
+
+**Command:**
+
+~~~sh
+env 'PATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang:/Users/harshkashyap/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin' 'CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target' CARGO_LAMBDA_COMPILER=zig tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --manifest-path evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/Cargo.toml --release --locked --offline --x86-64 --bin telemetry-allocator-diagnostic --output-format binary --lambda-dir evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda -j 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:18:42.100415+00:00 · **UTC completion:** 2026-10-25T16:19:12.091995+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bd07d7369cda4a1b93906117cc6e0a2e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4ca0e4fb2ff04bfbbefddfa5cfc59cf7</summary>
+
+**Why:** Rebuild provided.al2023 member inventory using manifest.json Layers order and verified layer set; no image extraction
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/inspect_al2023_image_layers_v2.py --image-name provided-al2023 --archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar --recovery-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-recovery.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-member-inventory-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:19:00.050509+00:00 · **UTC completion:** 2026-10-25T16:19:00.243171+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4ca0e4fb2ff04bfbbefddfa5cfc59cf7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d879b0f4bf2446029d19e37793c15336</summary>
+
+**Why:** Rebuild Python 3.12 donor member inventory using manifest.json Layers order and verified layer set; no image extraction
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/inspect_al2023_image_layers_v2.py --image-name python312 --archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1.tar --recovery-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-member-inventory-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:19:05.132085+00:00 · **UTC completion:** 2026-10-25T16:19:05.800558+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d879b0f4bf2446029d19e37793c15336/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e7bb1d517c5048feaa2cbb0bdda86517</summary>
+
+**Why:** Inventory provided.al2023 member paths and all /var plus top-level overlay whiteout markers in manifest layer order; no extraction
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/inspect_al2023_image_layers_v3.py --image-name provided-al2023 --archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar --recovery-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-recovery.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-member-inventory-v3.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:20:01.995295+00:00 · **UTC completion:** 2026-10-25T16:20:02.180087+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e7bb1d517c5048feaa2cbb0bdda86517/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd66fc38ad254a4e9e2f5da9051a228c</summary>
+
+**Why:** Inventory AWS Lambda Python 3.12 donor member paths and all /var plus top-level overlay whiteout markers in manifest layer order; no extraction
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/inspect_al2023_image_layers_v3.py --image-name python312 --archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1.tar --recovery-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-member-inventory-v3.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:20:12.010586+00:00 · **UTC completion:** 2026-10-25T16:20:12.648876+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd66fc38ad254a4e9e2f5da9051a228c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6063da011a254f8bbedeb58875d6b78b</summary>
+
+**Why:** Inspect effective donor ELF dependencies using manifest order and OCI whiteout semantics against the pinned AL2023 base; temporary selected ELF copies only
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/inspect_python_donor_dependencies_v3.py --archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1.tar --recovery-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json --donor-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-member-inventory-v3.json --base-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-member-inventory-v3.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-donor-elf-dependencies-v3.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:20:35.109948+00:00 · **UTC completion:** 2026-10-25T16:20:36.737083+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6063da011a254f8bbedeb58875d6b78b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 10b2275d25e441a0a86838070637739b</summary>
+
+**Why:** Record hash-bound offline diagnostic-only build receipt from successful compile action and inspect ELF without executing it
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/record_build_receipt_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:20:47.732449+00:00 · **UTC completion:** 2026-10-25T16:20:47.767864+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/record_build_receipt_v1.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/10b2275d25e441a0a86838070637739b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b91709b915944e5d9e628cc00e89fed8</summary>
+
+**Why:** Record hash-bound offline diagnostic-only build receipt from successful compile action and inspect ELF without executing it
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/record_build_receipt_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:20:58.633076+00:00 · **UTC completion:** 2026-10-25T16:20:58.975060+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b91709b915944e5d9e628cc00e89fed8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7cd12610dda0479fae4fe8e5db06919a</summary>
+
+**Why:** Prepare reviewed Python overlay plan using verified manifest-ordered inventories, OCI whiteout handling, safe in-prefix symlink closure and dependency evidence; no extraction or runtime execution
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/create_python_overlay_plan_v2.py --base-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-member-inventory-v3.json --donor-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-member-inventory-v3.json --dependency-report evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-donor-elf-dependencies-v3.json --donor-recovery evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json --base-recovery evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-recovery.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/al2023-python-overlay-plan-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:21:13.724870+00:00 · **UTC completion:** 2026-10-25T16:21:13.909503+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7cd12610dda0479fae4fe8e5db06919a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e834e416d70340f3a295ff2a80965082</summary>
+
+**Why:** Create minimized stdlib-only Python overlay plan using exact manifest order, OCI whiteout semantics, safe link closure and observed dependency report; omit build products, site packages, test tools and pycache; no extraction or execution
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/create_python_overlay_plan_v3.py --base-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-member-inventory-v3.json --donor-inventory evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-member-inventory-v3.json --dependency-report evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-donor-elf-dependencies-v3.json --donor-recovery evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json --base-recovery evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1-recovery.json --output evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/al2023-python-overlay-plan-v3.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:21:48.073295+00:00 · **UTC completion:** 2026-10-25T16:21:48.277790+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e834e416d70340f3a295ff2a80965082/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fb660e666ad14c64a11985a9a1e9ae28</summary>
+
+**Why:** Prepare two isolated unqualified allocator-stack diagnostic full-pressure candidates (pad 0 and 1 MiB) with distinct sealed-parent no-NIC QEMU overlays and guarded launch recipes; do not launch QEMU or Docker
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/prepare_diagnostic_pressure_variants_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:22:23.822024+00:00 · **UTC completion:** 2026-10-25T16:22:26.526406+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fb660e666ad14c64a11985a9a1e9ae28/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 6c2744affcac40d1882fb4f7029ffc58</summary>
+
+**Why:** Preserve newly verified pinned AL2023 diagnostic image bytes and recovery identities on S3; full GET verifies the reusable input archive
+
+**Command:**
+
+~~~sh
+python evidence/qualification/platform-group-allocation-v1/al2023-analysis/preserve_image_archives_v1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:22:27.674042+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6c2744affcac40d1882fb4f7029ffc58/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b4fb25de5bba4f37b0cd80bce4e8b161</summary>
+
+**Why:** Run isolated no-NIC x86 allocator diagnostic at pad0 against the unchanged full-pressure fixture and 40MiB launcher; diagnostic only, no qualification or model sample
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-work/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:23:36.263964+00:00 · **UTC completion:** 2026-10-25T16:24:59.990094+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b4fb25de5bba4f37b0cd80bce4e8b161/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4e9a5429d923451c873227546c68099f</summary>
+
+**Why:** Run isolated no-NIC x86 allocator diagnostic with explicit1MiB synthetic virtual-address padding, same full-pressure workload and40MiB limit; unqualified diagnostic only
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-work/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:25:16.181197+00:00 · **UTC completion:** 2026-10-25T16:28:07.999074+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4e9a5429d923451c873227546c68099f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 273f45fac8e94297af47b34198c5d1fe</summary>
+
+**Why:** Independently verify completed pad0 diagnostic pressure archive against exact candidate, preparation and archive receipts; no qualification or admission claim
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-work/tools/verify_pressure_v4_archive.py --archive evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-output/full-truststore-v1-run-003-ce9471c6-d881-4047-930d-0431345d4517.tar.gz --archive-receipt evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-output/full-truststore-v1-run-003-ce9471c6-d881-4047-930d-0431345d4517.receipt.json --preparation-receipt evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-work/preparation-receipt.json --candidate-manifest evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad0/candidate-manifest.json --output evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-output/verification-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:25:35.968658+00:00 · **UTC completion:** 2026-10-25T16:25:36.037881+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-work/tools/verify_pressure_v4_archive.py', '--archive', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-output/full-truststore-v1-run-003-ce9471c6-d881-4047-930d-0431345d4517.tar.gz', '--archive-receipt', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-output/full-truststore-v1-run-003-ce9471c6-d881-4047-930d-0431345d4517.receipt.json', '--preparation-receipt', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-work/preparation-receipt.json', '--candidate-manifest', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad0/candidate-manifest.json', '--output', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-output/verification-v1.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/273f45fac8e94297af47b34198c5d1fe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · db7bcee560444a159c3deeadafcbc723</summary>
+
+**Why:** Extract only the reviewed v3 selected Python runtime entries from the verified pinned donor archive; enforce exact manifest-ordered source members, 64 MiB cap, and record hashes without image rootfs extraction
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/extract_python_overlay_v1.py --image-name python312 --archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1.tar --recovery-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-linux-amd64-v1-recovery.json --overlay-plan evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/al2023-python-overlay-plan-v3.json --output-dir evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:26:53.536169+00:00 · **UTC completion:** 2026-10-25T16:26:54.217931+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/db7bcee560444a159c3deeadafcbc723/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 379ed1fc3dba490c9c0fd27a2af7b5c9</summary>
+
+**Why:** Translate the captured padded diagnostic allocation-failure stack against the exact diagnostic ELF and maps; no AWS caller equivalence claim
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/symbolicate_backtrace_v1.py --binary evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/build-output/lambda/telemetry-allocator-diagnostic/bootstrap --log evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/helper-stderr-v1.log --mapped-path /opt/granular-telemetry/telemetry-extension --output evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/symbolication-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:28:19.282444+00:00 · **UTC completion:** 2026-10-25T16:28:19.431752+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/379ed1fc3dba490c9c0fd27a2af7b5c9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ee6f34964c9c4bc7af7f93cf525430f9</summary>
+
+**Why:** Audit pad0 diagnostic full-pressure archive integrity and process/helper/probe outcomes with container-to-guest PID namespace join; report remains unqualified and non-admission
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/audit_pressure_diagnostic_archive_v1.py --archive evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-output/full-truststore-v1-run-003-ce9471c6-d881-4047-930d-0431345d4517.tar.gz --archive-receipt evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-output/full-truststore-v1-run-003-ce9471c6-d881-4047-930d-0431345d4517.receipt.json --preparation-receipt evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-work/preparation-receipt.json --candidate-manifest evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad0/candidate-manifest.json --output evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad0-output/diagnostic-archive-audit-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:28:37.903468+00:00 · **UTC completion:** 2026-10-25T16:28:37.964126+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ee6f34964c9c4bc7af7f93cf525430f9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 896bcdc470ae4b2786e7920f26e9585c</summary>
+
+**Why:** Audit pad1MiB diagnostic pressure failure archive integrity and exact helper/process/probe outcomes; preserve evidence as unqualified and non-admission
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/audit_pressure_diagnostic_archive_v1.py --archive evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/full-truststore-v1-run-004-0ea61e4b-60dc-4da3-948a-b3021600dce5.tar.gz --archive-receipt evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/full-truststore-v1-run-004-0ea61e4b-60dc-4da3-948a-b3021600dce5.receipt.json --preparation-receipt evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-work/preparation-receipt.json --candidate-manifest evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad1m/candidate-manifest.json --output evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/diagnostic-archive-audit-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:29:06.524724+00:00 · **UTC completion:** 2026-10-25T16:29:06.581390+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/audit_pressure_diagnostic_archive_v1.py', '--archive', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/full-truststore-v1-run-004-0ea61e4b-60dc-4da3-948a-b3021600dce5.tar.gz', '--archive-receipt', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/full-truststore-v1-run-004-0ea61e4b-60dc-4da3-948a-b3021600dce5.receipt.json', '--preparation-receipt', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-work/preparation-receipt.json', '--candidate-manifest', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad1m/candidate-manifest.json', '--output', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/diagnostic-archive-audit-v1.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/896bcdc470ae4b2786e7920f26e9585c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · acb07aabbee846979fca37c396c2b58c</summary>
+
+**Why:** Independently verify every extracted Python overlay file SHA, size, mode, directory set and source-plan binding; keep verification receipt outside guest-mounted overlay
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/verify_python_overlay_v1.py --overlay-dir evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001 --overlay-plan evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/al2023-python-overlay-plan-v3.json --output-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001-verification.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:30:58.517155+00:00 · **UTC completion:** 2026-10-25T16:30:58.556464+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/verify_python_overlay_v1.py', '--overlay-dir', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001', '--overlay-plan', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/al2023-python-overlay-plan-v3.json', '--output-receipt', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001-verification.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/acb07aabbee846979fca37c396c2b58c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4345d368cac5442eac3d60afa7ffe18b</summary>
+
+**Why:** Independently verify every extracted Python overlay file SHA, size, mode, directory set and source-plan binding; keep verification receipt outside guest-mounted overlay
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/verify_python_overlay_v1.py --overlay-dir evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001 --overlay-plan evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/al2023-python-overlay-plan-v3.json --output-receipt evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/python312-overlay-run001-verification.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:31:14.439776+00:00 · **UTC completion:** 2026-10-25T16:31:14.556841+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4345d368cac5442eac3d60afa7ffe18b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 94c28ee289454711b54259995686f244</summary>
+
+**Why:** Prepare exact offline sealed-parent no-NIC AL2023 preflight work/output/seed/overlay/guarded-launch bundle for root review only; verify base, overlay, candidate and separate diagnostic inputs; do not launch VM
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/prepare_al2023_preflight_run_v1.py --run-label preflight-run001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:31:24.323148+00:00 · **UTC completion:** 2026-10-25T16:31:24.611385+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/prepare_al2023_preflight_run_v1.py', '--run-label', 'preflight-run001']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/94c28ee289454711b54259995686f244/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 57d1f36c3ee74d0c957719996e8a323b</summary>
+
+**Why:** Prepare exact offline sealed-parent no-NIC AL2023 preflight work/output/seed/overlay/guarded-launch bundle for root review only; verify base, overlay, candidate and separate diagnostic inputs; do not launch VM
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/al2023-analysis/prepare_al2023_preflight_run_v1.py --run-label preflight-run001
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:31:59.493984+00:00 · **UTC completion:** 2026-10-25T16:32:00.258117+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/57d1f36c3ee74d0c957719996e8a323b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a8105e7ec0774e4aa01f351fc69ae843</summary>
+
+**Why:** Audit the archived pad1MiB diagnostic realloc failure, captured stack/maps and symbolication before changing production source; unqualified diagnostic-only evidence
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/audit_pressure_diagnostic_failure_v1.py --archive evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/full-truststore-v1-run-004-0ea61e4b-60dc-4da3-948a-b3021600dce5.tar.gz --archive-receipt evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/full-truststore-v1-run-004-0ea61e4b-60dc-4da3-948a-b3021600dce5.receipt.json --preparation-receipt evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-work/preparation-receipt.json --candidate-manifest evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad1m/candidate-manifest.json --symbolication evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/symbolication-v1.json --output evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/failure-archive-audit-v1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:33:30.269666+00:00 · **UTC completion:** 2026-10-25T16:33:30.328450+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', 'evidence/qualification/platform-group-allocation-v1/allocator-diagnostic/audit_pressure_diagnostic_failure_v1.py', '--archive', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/full-truststore-v1-run-004-0ea61e4b-60dc-4da3-948a-b3021600dce5.tar.gz', '--archive-receipt', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/full-truststore-v1-run-004-0ea61e4b-60dc-4da3-948a-b3021600dce5.receipt.json', '--preparation-receipt', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-work/preparation-receipt.json', '--candidate-manifest', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-candidate-pad1m/candidate-manifest.json', '--symbolication', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/symbolication-v1.json', '--output', 'evidence/qualification/platform-group-allocation-v1/full-pressure/diagnostic-pad1m-output/failure-archive-audit-v1.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a8105e7ec0774e4aa01f351fc69ae843/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c67d7c0d10e542a49829c4a7b03d418f</summary>
+
+**Why:** Check pinned provided.al2023 loader, library, Python-overlay imports and CA identity in an isolated no-NIC x86 guest; preflight only, no query or qualification claim
+
+**Command:**
+
+~~~sh
+bash evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run001-work/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T16:33:35.197622+00:00 · **UTC completion:** 2026-10-25T16:33:35.248027+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['bash', 'evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run001-work/launch-through-guard.sh']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c67d7c0d10e542a49829c4a7b03d418f/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -168911,3 +169917,39 @@ The official ECR Public AL2023 base and Python 3.12 donor manifests were resolve
 A separate allocator-diagnostic prototype wraps the unchanged exporter and capped allocator. Root reviewed its fixed-stack failure reporting and authorized an offline x86 diagnostic compile after lock reconciliation. It is deliberately unqualified: backtrace warmup and optional virtual-address padding can perturb runtime. It will not replace a production binary, relax the 40 MiB process limit, or create a model sample. Production code is unchanged while the allocation caller remains unconfirmed.
 
 Action `43b9c2c9a561462c81ddd118fef9f459` preserved the failed c961 attempt, platform/request artifacts, and exact eight-row readiness ledger in a new incident packet. No raw record, budget charge, cohort classification, or campaign gate was changed. S3 preservation is a separate action and its result must be read from the remote-verification receipt.
+
+
+### Verified incident preservation and image recovery
+
+Incident preservation action `5e806a6fbdc24fd58c7b59ff86a10e27` succeeded. The 40,025-byte failed-readiness packet SHA `1accb24ef50b6a88dc70d4d9f19814deb28d43277a1b4ff23a4c632ff60d9010` and its 4,585-byte index were conditionally written to the approved S3 bucket and verified through full GET. Both remote checks explicitly retain `model_sample:false` and `main_campaign_admitted:false`.
+
+Both ECR image archives were recovered and layer/config verified without a Docker daemon. Root separately rehashed the final archive bytes: provided AL2023 is 120,753,664 bytes, SHA `36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091`; Python 3.12 donor is 531,168,256 bytes, SHA `b44a0295aae451e156a579dfe2d695d8294baa0582df8ab81f124be965221b57`. Both are below the 512 MiB per-archive bound. This establishes recovered image identity, not successful execution under target libraries.
+
+Diagnostic lock reconciliation now retains the production dependency versions, including syn 3.0.5, adding only the standalone diagnostic package node. Initial attempts failed before compilation because Cargo was absent from the first PATH and Cargo Lambda rejected a redundant package feature flag in the second command. These operational failures are retained; the corrected offline diagnostic compile is separate from any production build.
+
+
+### Allocator diagnostic compiled and first replay completed
+
+Offline x86 diagnostic build `bd07d7369cda4a1b93906117cc6e0a2e` succeeded after preserving the manifest/PATH/feature-related failed attempts. Root independently verified the final 29,114,328-byte ELF SHA `77358a57464200bdcb3cae76d2983f2b821f865886642fff6d7216310a4069ec`, retained debug information, and the dependency-lock comparison: exactly one standalone diagnostic package added, no removed or changed existing packages. No production source or binary changed.
+
+Root reviewed and rehashed both prepared diagnostic candidates, confirmed the unchanged launcher,40MiB process cap,31MiB Rust cap, no-NIC guest and inherited explicit pad setting. Pad0 candidate SHA `67bcdc1d5ee5f38ff819b2d45159ab71fcf8853a14d0111beccb67f3566a27ac` ran in action `b4fb25de5bba4f37b0cd80bce4e8b161`. Guest and fixture exited0; helper final status reports complete drain/capture and no allocation denial, with requested-byte peak14,999,623. This diagnostic did not reproduce the AWS failure. Pad1MiB candidate SHA `ad1602aeadece59a6b86bb032414ef914b1044a51d5238190519510567715b08` is a separate synthetic-pressure run; its terminal result is pending. Neither diagnostic qualifies the production build or supplies model data.
+
+The offline symbolication utility translates captured PCs with ELF PT_LOAD headers and the recorded process mappings, rather than assuming file offsets equal virtual addresses. A synthetic case with unequal file/virtual offsets and parsing of the actual diagnostic ELF passed. Other-library frames and unresolved mappings stay explicit. Symbolication remains diagnostic evidence and cannot by itself prove the AWS failure has the same caller.
+
+
+### Padded diagnostic captured the upload-encoding allocation path
+
+Pad1MiB diagnostic action `4e9a5429d923451c873227546c68099f` completed and preserved its archive; the fixture exited1, so the action completing is not a passing fixture. Its helper failed an underlying realloc of131,086 bytes at VmSize41,771,008, with Rustlive14,343,608 and peak14,409,151. The fixed-buffer backtrace and maps were retained. Root offline symbolication action `379ed1fc3dba490c9c0fd27a2af7b5c9` translated18 helper frames with the exact diagnostic ELF and left two libc frames unsymbolicated.
+
+The local stack is `BytesMut::reserve_inner → aws_runtime::content_encoding::body::http_body_1_x::unsigned_encoded_chunk → SdkBody → Hyper poll_write → persist_worker_chunk`. It identifies the SDK upload chunk encoder as the caller in this synthetic-pressure failure. The earlier HTTP read-buffer hypothesis is not supported by this stack. The actual AWS65,543-byte failure still lacks a stack; equivalence remains unproven. Pinned encoder source explains the compatible sizes: a64KiB data chunk plus hexadecimal size and CRLF grows a temporary BytesMut, and a later append can double its capacity.
+
+Root is reviewing a narrow repair: supply the already computed full-file SHA256 as an explicit S3 checksum header for streamed evidence uploads. The pinned S3 checksum interceptor short-circuits default trailer calculation and disables aws-chunked encoding when an explicit checksum header exists. This preserves server integrity verification, conditional writes and fullGET reconciliation while avoiding that extra encoder copy. It remains a proposed fix until request-level tests, build and runtime qualification establish the behavior. Reducing the file-reader buffer alone would not solve this path because the encoder reassembles64KiB chunks; merely preallocating the encoded buffer would still require more than the AWS failure's remaining65,536 bytes. No production edit or new cloud query has occurred at this checkpoint.
+
+
+### Why those unusual allocation sizes appeared
+
+A64KiB upload chunk contains65,536 bytes. AWS chunk framing first prepends the hexadecimal length `10000` (5 bytes) and CRLF (2 bytes):65,536+5+2=65,543. Appending the final CRLF requires65,545 bytes; the pinned growable buffer can double its65,543-byte capacity to131,086. The padded local stack captured that second growth inside `unsigned_encoded_chunk`. The real AWS log failed at65,543, a compatible earlier growth, but without an AWS stack that correspondence is still an inference.
+
+The selected repair will send Base64 of the already computed32-byte SHA256 digest as the S3 request checksum for streamed evidence uploads. It will retain file streaming, all memory and tracing limits, conditional writes and independent reconciliation. Root approved this narrow implementation after independent source review; request-level integrity/retry tests and runtime requalification are required before it can be called a fix.
+
+AL2023 compatibility preflight action `c67d7c0d10e542a49829c4a7b03d418f` failed before QEMU launch. The generated wrapper had concatenated its shebang and shell setup statements without newlines, causing host ENOENT. Root should have checked the first line as well as hashes and no-NIC arguments. Run001 and its guard failure are preserved; a fresh correctly separated wrapper and new run directory are being prepared. No guest, query, or cloud invocation occurred in that failed launch.
