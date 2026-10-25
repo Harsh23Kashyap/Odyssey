@@ -46,6 +46,20 @@ class CollectorJournalTests(unittest.TestCase):
     def test_distinct_put_retry_and_head_reconciliation_are_verified(self):
         obs,mirrored=self.evidence();report=self.audit(obs,mirrored)
         self.assertTrue(report['complete']);self.assertEqual(report['put_attempts'],2);self.assertEqual(report['head_attempts'],1)
+    def test_bootstrap_artifact_ref_shape_is_verified(self):
+        obs,mirrored=self.evidence()
+        obs['collector_s3_journal']['artifact_ref']=obs['collector_s3_journal'].pop('artifact')
+        report=self.audit(obs,mirrored)
+        self.assertTrue(report['complete']);self.assertEqual(report['bytes'],mirrored[0]['bytes'])
+    def test_equal_artifact_aliases_are_accepted_but_conflicts_rejected(self):
+        obs,mirrored=self.evidence()
+        artifact=copy.deepcopy(obs['collector_s3_journal']['artifact'])
+        obs['collector_s3_journal']['artifact_ref']=copy.deepcopy(artifact)
+        self.assertTrue(self.audit(obs,mirrored)['complete'])
+        obs['collector_s3_journal']['artifact_ref']['sha256']='0'*64
+        report=self.audit(obs,mirrored)
+        self.assertFalse(report['complete'])
+        self.assertIn('COLLECTOR_JOURNAL_ARTIFACT_ALIAS_CONFLICT',report['errors'])
     def test_native_loss_or_metadata_overflow_never_qualifies(self):
         for change in ({'events_not_retained':1},{'metadata_overflow':True},{'capture_complete':False}):
             row=self.record();row.update(change);obs,mirrored=self.evidence([row]);report=self.audit(obs,mirrored)

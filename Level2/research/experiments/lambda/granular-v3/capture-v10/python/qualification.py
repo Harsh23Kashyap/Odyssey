@@ -185,7 +185,15 @@ def audit_collector_s3_journal(root, config, request, observation, mirrored):
     uploads=trace.get('sink_uploads')
     if not isinstance(uploads,list) or any(not isinstance(item,dict) for item in uploads):
         fail('COLLECTOR_UPLOAD_RECORDS_UNAVAILABLE');return report
-    artifact=value.get('artifact')
+    # bootstrap.rs writes the canonical field as `artifact_ref`; `artifact`
+    # remains accepted for observations produced by the earlier Python shape.
+    has_artifact='artifact' in value
+    has_artifact_ref='artifact_ref' in value
+    legacy_artifact=value.get('artifact')
+    artifact_ref=value.get('artifact_ref')
+    if has_artifact and has_artifact_ref and legacy_artifact!=artifact_ref:
+        fail('COLLECTOR_JOURNAL_ARTIFACT_ALIAS_CONFLICT');return report
+    artifact=artifact_ref if has_artifact_ref else legacy_artifact
     if not uploads and artifact is None:
         expected={'availability':'NOT_APPLICABLE','complete':True,'records':0,'put_attempts':0,'head_attempts':0,'bytes':0}
         if any(status.get(k)!=v for k,v in expected.items()):fail('COLLECTOR_NOT_APPLICABLE_STATUS_MISMATCH')
