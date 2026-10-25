@@ -1,0 +1,11 @@
+{
+  "build_manifest_sha256": "7df2125675925d9bce4d7d22dae411a15c72ec0dd0e9bf8c41522d6d203aadc0",
+  "canonical_sha256": "1b1ae89234f32af3618c1cad3becb67bc2bb49ce912abe4eb252b6de39a5d501",
+  "created_utc": "2026-10-25T18:37:31.832007+00:00",
+  "deployment_status": "NOT_DEPLOYED",
+  "historical_canonical_path": "evidence/qualification/history/telemetry-allocation-x86.json.e8cbae4dda938618de7bfb86268ed86bee01a7a57aacebf410aa182cc0fa24c0.json",
+  "historical_canonical_sha256": "e8cbae4dda938618de7bfb86268ed86bee01a7a57aacebf410aa182cc0fa24c0",
+  "main_campaign_admitted": false,
+  "source_freeze_sha256": "c613a56d42e300419908371dbc0974990b50015c302cf0b2911344c7179292ef",
+  "status": "CANONICAL_LOCAL_READINESS_REBOUND"
+}

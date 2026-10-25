@@ -4,17 +4,17 @@
   "decision": "CONTINUE_WITH_CURRENT_DEPLOYMENT_GENERATION",
   "block": "readiness",
   "reviewed_by": "Codex root independent engineering review",
-  "reviewed_utc": "2026-10-25T18:21:27.241720+00:00",
-  "rationale": "Current checksum repair has passed exact-build local qualification and deployed revalidation. Preserve all four historical failed dispatches and immutable ledger bytes; they remain charged to the first-cell limit4, shared181 and global15584. Continue only other eligible cells; this review changes no attempt cap and grants no main-campaign admission.",
+  "reviewed_utc": "2026-10-25T18:43:12.051892+00:00",
+  "rationale": "Current controller alias repair has passed exact-build local qualification and deployed revalidation. Preserve four historical failed dispatches and the excluded Q6 audit-mismatch dispatch and immutable ledger bytes; The four Q3 dispatches remain charged to the first-cell limit4; the Q6 dispatch remains charged to its limit2. All five remain charged to shared181 and global15584. Continue only other eligible cells; this review changes no attempt cap and grants no main-campaign admission.",
   "current_generation": {
-    "source_freeze_sha256": "10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4",
-    "build_manifest_sha256": "3dc2c2eebc693d8958c3e39d3572b540a74448ea7b3f1533efbf53da6fa5287d",
+    "source_freeze_sha256": "c613a56d42e300419908371dbc0974990b50015c302cf0b2911344c7179292ef",
+    "build_manifest_sha256": "7df2125675925d9bce4d7d22dae411a15c72ec0dd0e9bf8c41522d6d203aadc0",
     "worker_package_sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402",
     "telemetry_layer_sha256": "802aea94f4431189fd75e2fdbad714cd724ee03b1012431877a399d7f3c47320",
-    "function_prefix": "harsh-lambda-granular-v3-r10-g10416f686b56-3dc2c2ee"
+    "function_prefix": "harsh-lambda-granular-v3-r10-gc613a56d42e3-7df21256"
   },
-  "baseline_ledger_prefix_bytes": 203788,
-  "baseline_ledger_prefix_sha256": "4632b51961ae3b477c856a1ce35084d73fa2ef84a9f0f9d6f44fe991075d530f",
+  "baseline_ledger_prefix_bytes": 395715,
+  "baseline_ledger_prefix_sha256": "356530facfa7107904a561784b916c52dd9be2d8c2f2885ae28d811504ca30ce",
   "reviewed_historical_attempts": [
     {
       "attempt_id": "9f80c58e-9b83-4dd6-8a16-6368ea23e671",
@@ -58,6 +58,17 @@
         "function_name": "harsh-lambda-granular-v3-r10-g8b178c97e102-058aa84b-m10240",
         "version": "1",
         "package_sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304"
+      }
+    },
+    {
+      "attempt_id": "284fd32e-193b-4f8a-a508-42f71e85308d",
+      "dispatch_line_sha256": "89446043ddf872b5fd25cd2eeeb90997c8b7a3875120788a4929b508b358bb0c",
+      "outcome_line_sha256": "b658ae36254029ce9358da5d40ec0db8cfa89584d8813f8b5fdb98eec6880f29",
+      "record_type": "OUTCOME",
+      "prior_deployment_identity": {
+        "function_name": "harsh-lambda-granular-v3-r10-g10416f686b56-3dc2c2ee-m10240",
+        "version": "1",
+        "package_sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402"
       }
     }
   ],

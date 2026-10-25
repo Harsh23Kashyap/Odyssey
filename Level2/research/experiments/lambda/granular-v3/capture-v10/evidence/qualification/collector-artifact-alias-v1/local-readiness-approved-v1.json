@@ -1,0 +1,8 @@
+{
+  "candidate_sha256": "1b1ae89234f32af3618c1cad3becb67bc2bb49ce912abe4eb252b6de39a5d501",
+  "canonical_sha256": "1b1ae89234f32af3618c1cad3becb67bc2bb49ce912abe4eb252b6de39a5d501",
+  "created_utc": "2026-10-25T18:37:31.831586+00:00",
+  "historical_receipt_sha256": "e8cbae4dda938618de7bfb86268ed86bee01a7a57aacebf410aa182cc0fa24c0",
+  "main_campaign_admitted": false,
+  "status": "LOCAL_PINNED_X86_READINESS_ACCEPTED_NOT_MAIN_ADMISSION"
+}

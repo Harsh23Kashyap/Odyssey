@@ -2,6 +2,8 @@
 
 ## Current status and next action
 
+**Current controller identity:** freeze `c613a56d...` / manifest `7df21256...` passed full verification and strict identical-worker reuse. The local-readiness rebind passed with 157 verified references (`67833e23b4774ef8aa0718f0daa336a4`). Launch forecast and all 32 archived input identities/locators were revalidated through the normal commands. Current-generation deployment is in progress; no new invocation is claimed for this identity yet. The preceding source104 AWS Q6 result and its original excluded audit remain recorded below.
+
 **Latest verified checkpoint:** source `10416f68...` / build `3dc2c2ee...` passed exact-build local x86 readiness with 126 bound references, and all four new Lambda functions are deployed and normally revalidated. The main campaign remains unadmitted. Readiness is resuming only on eligible cells; the first cell remains exhausted at four attempts. The unchanged 48 GiB disk guard now passes after verified S3 cache backup and scoped reclamation.
 
 **Newest implementation checkpoint — checksum repair under test:** the synthetic-pressure diagnostic captured SDK upload chunk encoding as its allocation caller; it does not prove the actual AWS caller. A narrow source repair now supplies the existing SHA256 as an explicit checksum header for the two streamed evidence-upload paths. The request-level tests and full local suite passed. Source freeze `10416f68...` and its production build passed; exact-package Q3/Q9 and six-case protocol checks passed; native AL2023 pressure completed with a retained request-line diagnostic now reviewed. The combined local-readiness receipt is pending. The currently deployed 8b178c97 generation remains failed and unadmitted. No cloud query or reserve access occurred in this diagnosis/repair work.
@@ -124424,6 +124426,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | bdc483a33558467d8d3cb744b1640c9f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bdc483a33558467d8d3cb744b1640c9f/terminal.json) |
 | 4ccbc48cb836467394278e118445ab43 | build | SUCCEEDED | [receipt](capture-v10/evidence/actions/4ccbc48cb836467394278e118445ab43/terminal.json) |
 | efb1c68d93284c70a180d9a48785f986 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/efb1c68d93284c70a180d9a48785f986/terminal.json) |
+| 8ec3bf8504b64bbe989667f86d6370f0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8ec3bf8504b64bbe989667f86d6370f0/terminal.json) |
+| 67833e23b4774ef8aa0718f0daa336a4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/67833e23b4774ef8aa0718f0daa336a4/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -172264,6 +172268,60 @@ python3 -c 'from pathlib import Path; import sys,json; sys.path.insert(0,'"'"'py
 [Machine receipt](capture-v10/evidence/actions/efb1c68d93284c70a180d9a48785f986/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 8ec3bf8504b64bbe989667f86d6370f0</summary>
+
+**Why:** Prepare noncanonical local-readiness candidate from root-reviewed controller-only source delta, successful full verify, and strict identical-worker reuse; no canonical mutation or deployment.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/collector-artifact-alias-v1/prepare_local_readiness_candidate_v1.py --freeze-sha256 c613a56d42e300419908371dbc0974990b50015c302cf0b2911344c7179292ef --manifest-sha256 7df2125675925d9bce4d7d22dae411a15c72ec0dd0e9bf8c41522d6d203aadc0 --canonical-sha256 e8cbae4dda938618de7bfb86268ed86bee01a7a57aacebf410aa182cc0fa24c0 --freeze-action-sha256 dcc5dae70a2d296232f9fa4add6583fdba0c7187997e4595b611f11de9624951 --verify-action-sha256 240af900783f2c40eec0503ea520f5d5e14afbfba16ee3313bcf07ecc823fbef --build-action-sha256 5bebaa298e58b8b699344d80eaf1cd424b48be11adf542224445baeb6daa7d8d --source-delta-sha256 769fb8b2e91dee11a59496689b9095609fbd01be7b0f8cf7579bcecc6f6471f6 --offline-audit-action-sha256 e53af0ee3ea7e35a04b816da5f3ac64d0878fe2563c2430573fbbe67d674892b
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T18:36:29.429071+00:00 · **UTC completion:** 2026-10-25T18:36:42.219501+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8ec3bf8504b64bbe989667f86d6370f0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 67833e23b4774ef8aa0718f0daa336a4</summary>
+
+**Why:** Root reviewed 157 hash-bound references, complete controller-only source delta and strict identical-worker reuse; rebind local qualification with prior canonical retained and no main admission
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/collector-artifact-alias-v1/promote_local_readiness_v1.py --candidate-sha256 1b1ae89234f32af3618c1cad3becb67bc2bb49ce912abe4eb252b6de39a5d501 --canonical-sha256 e8cbae4dda938618de7bfb86268ed86bee01a7a57aacebf410aa182cc0fa24c0 --root-review
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T18:37:31.618507+00:00 · **UTC completion:** 2026-10-25T18:37:31.837857+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/67833e23b4774ef8aa0718f0daa336a4/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -174091,3 +174149,12 @@ Full verification action `a9f9235828cc459d80f25c8d9d13c227` passed. Existing ind
 Strict reuse build `4ccbc48cb836467394278e118445ab43` passed with manifest `7df2125675925d9bce4d7d22dae411a15c72ec0dd0e9bf8c41522d6d203aadc0`. Worker ZIP, telemetry layer ZIP, bootstrap, helper and launcher hashes are all identical to the already tested build. This is binary reuse proved by complete worker-input parity, not a claim that a new worker was tested. Qualification is being rebound to the revised controller identity before another dispatch.
 
 Offline action `efb1c68d93284c70a180d9a48785f986` then called the fixed auditor directly on the original saved AWS observation, without any alias transformation. The journal audit passed all 16 records and 24,540 bytes, with no errors. Original failed audit and ledger remain unchanged. After full verification, regenerable host debug cache was reclaimed in action `bdc483a33558467d8d3cb744b1640c9f`, with all accepted immutable artifacts unchanged.
+
+
+### Controller-only generation accepted and deployed
+
+Qualification rebind `67833e23b4774ef8aa0718f0daa336a4` passed after root reviewed all 157 exact evidence references. Forecast `062888e901074d6482b62130b3e68571`, archived full input identity validation `5546e6192bef427f9774b94855badd4a`, and archived HEAD-locator validation `ddcac574d3e64337a494bdd0f1af6eda` passed. The input commands explicitly validate prior recorded bytes and locators; they do not claim fresh downloads or HEAD calls. Each actual Lambda query still downloads and hashes its inputs.
+
+Deployment preflight `40af17c5cb164cdb856722ea1ecd84d3` and deployment `ff5ae9cc33be4d2f9b9184ef23c4c9c0` succeeded for source c613/build7df. Index SHA `d4137e0be7e616ddad3d1477b86a7d2e795ed4bcbc33cfbcddf0ff47358515ff`. Normal deployment revalidation `0bf7861e8fa849d0a2c023d0c8feb127` verified all four functions. No invocation occurred in those deployment actions.
+
+History review `a3cdd5f96a2a46259b53a4f13237ef68` preserved all ten prior raw ledger rows: four Q3 dispatches remain charged to cap4, and the excluded Q6 dispatch remains charged to its cap2. All five remain charged to shared181/global15584. The controller's single-terminal ledger contract provides no supported correction to a settled outcome, so the original Q6 exclusion remains and its successful re-audit stays separate derived evidence. Readiness resumed through the normal controller with limit1; its outcome is pending at this entry. Main-campaign admission remains false.
