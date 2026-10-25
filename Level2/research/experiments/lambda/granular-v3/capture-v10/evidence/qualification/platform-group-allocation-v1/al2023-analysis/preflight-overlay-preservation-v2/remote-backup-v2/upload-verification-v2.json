@@ -1,0 +1,9 @@
+{
+  "all_compressed_full_get_sha_length_verified": true,
+  "all_decompressed_raw_sha_length_verified": true,
+  "eviction_authorized": false,
+  "raw_object_count": 9,
+  "receipt_sha256": "e2003576289baef694deb1cbb0a56021baf5b9db6357fe735d60f1cfad50a976",
+  "schema_version": 2,
+  "status": "ALL_COMPRESSED_FULL_GETS_AND_RAW_ROUNDTRIPS_VERIFIED"
+}

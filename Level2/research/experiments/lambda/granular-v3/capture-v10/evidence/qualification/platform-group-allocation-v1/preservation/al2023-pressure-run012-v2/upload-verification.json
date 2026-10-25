@@ -1,0 +1,11 @@
+{
+  "receipt_object": {
+    "bytes": 1272,
+    "full_get_sha256_verified": true,
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/platform-group-allocation-v1/al2023-pressure-run012/b84f4ce50866186ffd8da50c297a38e920e675e7f7760438baac6568e2d73063/upload-receipt.json",
+    "put_state": "CREATED_IF_NONE_MATCH",
+    "sha256": "6414a45cac6a7ca16f3ef937c42ef4951d8417c87cf4a309dda7ba69a2ed78eb",
+    "version_id": null
+  },
+  "status": "PACKET_AND_RECEIPT_FULL_GET_VERIFIED"
+}

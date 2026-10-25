@@ -1,0 +1,27 @@
+{
+  "full_campaign_closure_claimed": false,
+  "guest_hash_listing_rows_verified": 81,
+  "main_campaign_admitted": false,
+  "objects": [
+    {
+      "bytes": 510190,
+      "full_get_sha256_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/platform-group-allocation-v1/al2023-pressure-run012/b84f4ce50866186ffd8da50c297a38e920e675e7f7760438baac6568e2d73063/evidence.tar.gz",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "b84f4ce50866186ffd8da50c297a38e920e675e7f7760438baac6568e2d73063",
+      "version_id": null
+    },
+    {
+      "bytes": 39243,
+      "full_get_sha256_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/platform-group-allocation-v1/al2023-pressure-run012/b84f4ce50866186ffd8da50c297a38e920e675e7f7760438baac6568e2d73063/selection-index.json",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "335c198280adb36445910b48b2eeb0d74e335826721a1a3b3f23c96bb20af823",
+      "version_id": null
+    }
+  ],
+  "recorded_successful_put_count": 17,
+  "runtime_qualified": false,
+  "scope": "Selected local AL2023 synthetic pressure-run evidence for root review; not AWS delivery or qualification evidence.",
+  "status": "AL2023_PRESSURE_RUN012_PACKET_FULL_GET_VERIFIED"
+}

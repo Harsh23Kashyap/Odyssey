@@ -1,0 +1,10 @@
+{
+  "approved_receipt_path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/local-readiness-v2/local-readiness-approved-v2.json",
+  "candidate_sha256": "dc5cf4c3ed2111243dfc4a04197146836c8f8280198c9958eb3cb9e7e9d6d225",
+  "canonical_sha256": "e8cbae4dda938618de7bfb86268ed86bee01a7a57aacebf410aa182cc0fa24c0",
+  "created_utc": "2026-10-25T18:16:02.405835+00:00",
+  "evidence_count": 126,
+  "historical_receipt_sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9",
+  "main_campaign_admitted": false,
+  "status": "LOCAL_PINNED_X86_READINESS_ACCEPTED_NOT_MAIN_ADMISSION"
+}

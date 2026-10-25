@@ -1,0 +1,77 @@
+{
+  "allocated_bytes_before": 2388066304,
+  "classification": "BOUNDED_LOCAL_QCOW_LEAF_CACHE_EVICTION_AFTER_COMPRESSED_RESTORE",
+  "compressed_remote_full_get_verified": true,
+  "decompressed_raw_identity_verified": true,
+  "dry_run": false,
+  "filesystem_available_1k_blocks_after": 50974952,
+  "inventory_sha256": "c6fd62a381685f7a9a83e3c1a12869d406d293344ee8732b5410f693149adbb7",
+  "no_live_qemu": true,
+  "no_parent_or_dataset_deletion": true,
+  "no_qcow_children": true,
+  "removed": [
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run003-work/al2023-preflight-overlay-preflight-run003.qcow2",
+      "raw_bytes": 285736960,
+      "raw_sha256": "8199ca212bca784b60265c60ca47b77509b821a445b2b72a9af9605af1ea6fba",
+      "run": "003",
+      "unlinked": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run005-work/al2023-preflight-overlay-preflight-run005.qcow2",
+      "raw_bytes": 406716416,
+      "raw_sha256": "a4000697e5717efda46c05f5e1d39b4dd06dc7344853740516d670f95dca6515",
+      "run": "005",
+      "unlinked": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run006-work/al2023-preflight-overlay-preflight-run006.qcow2",
+      "raw_bytes": 406847488,
+      "raw_sha256": "33c660d7028a5c392f4769b2edc4ff3f65540ec45739d3f251dd4d2bff15a656",
+      "run": "006",
+      "unlinked": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run007-work/al2023-preflight-overlay-preflight-run007.qcow2",
+      "raw_bytes": 408027136,
+      "raw_sha256": "77af23b61b3e5121b30e0e37ea6fdf4a6cf8bf47f6b20046b6beaa5f0e99b043",
+      "run": "007",
+      "unlinked": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run008-work/al2023-preflight-overlay-preflight-run008.qcow2",
+      "raw_bytes": 408027136,
+      "raw_sha256": "6ef39acc231e88324ad1fc2ba8aab774cd75d313764357013b310ab8973bfa92",
+      "run": "008",
+      "unlinked": true
+    },
+    {
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run009-work/al2023-preflight-overlay-preflight-run009.qcow2",
+      "raw_bytes": 408092672,
+      "raw_sha256": "01dc3e54716d5ff851532649aab5e6930d512319748e623672865b6c8aa60ed5",
+      "run": "009",
+      "unlinked": true
+    }
+  ],
+  "schema_version": 2,
+  "selection_manifest_sha256": "e3aad83d14f6483bc588bb094ede59dd8a21a49d8544727a9e9c8972522e9081",
+  "status": "EVICTION_COMPLETED",
+  "target_count": 6,
+  "target_paths": [
+    "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run003-work/al2023-preflight-overlay-preflight-run003.qcow2",
+    "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run005-work/al2023-preflight-overlay-preflight-run005.qcow2",
+    "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run006-work/al2023-preflight-overlay-preflight-run006.qcow2",
+    "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run007-work/al2023-preflight-overlay-preflight-run007.qcow2",
+    "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run008-work/al2023-preflight-overlay-preflight-run008.qcow2",
+    "evidence/qualification/platform-group-allocation-v1/al2023-analysis/preflight-run009-work/al2023-preflight-overlay-preflight-run009.qcow2"
+  ],
+  "target_runs": [
+    "003",
+    "005",
+    "006",
+    "007",
+    "008",
+    "009"
+  ],
+  "upload_verification_sha256": "c8ed21cab5ee1b9283b937a323bbd1c79c77ac6b85a93006763dd998e8e50eca"
+}

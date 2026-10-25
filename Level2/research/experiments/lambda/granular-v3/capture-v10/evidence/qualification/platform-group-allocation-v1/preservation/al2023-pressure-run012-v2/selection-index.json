@@ -1,0 +1,762 @@
+{
+  "archive": {
+    "bytes": 510190,
+    "name": "al2023-pressure-run012-evidence.tar.gz",
+    "sha256": "b84f4ce50866186ffd8da50c297a38e920e675e7f7760438baac6568e2d73063"
+  },
+  "bounds": {
+    "max_expanded_bytes": 67108864,
+    "max_file_bytes": 67108864,
+    "max_files": 128
+  },
+  "excluded": [
+    "VM disks and qcow overlays",
+    "Docker image archives",
+    "private keys",
+    "certificate and truststore bytes",
+    "datasets and reserve evidence"
+  ],
+  "expanded_bytes": 9713706,
+  "expanded_file_count": 39,
+  "files": [
+    {
+      "archive_path": "inputs/evidence/actions/ff6780744c294688a4b2723a2dd13962/terminal.json",
+      "bytes": 767,
+      "sha256": "58bdaf3bed8b41972177d1da4550f99dea9b8bd284f6d4494d60a57d4dcce9f6",
+      "source_path": "evidence/actions/ff6780744c294688a4b2723a2dd13962/terminal.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/audit_pressure_run012_terminal_v1.py",
+      "bytes": 14956,
+      "sha256": "eff7263320899a574d3696a446362c8dad2220e87fae53aa30aedc6ea603a1ab",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/audit_pressure_run012_terminal_v1.py"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run009/candidate/candidate-manifest.json",
+      "bytes": 13306,
+      "sha256": "626bebc547f3f1cb99fd984439d7261b30b7851a8704171021cf5885c23998a6",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run009/candidate/candidate-manifest.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-independent-audit-v1.json",
+      "bytes": 28275,
+      "sha256": "2018e09cdb1f28ba6d622892005e6956d892419b634f62e62cb4d165f485bb17",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-independent-audit-v1.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/artifact-hashes.tsv",
+      "bytes": 9614,
+      "sha256": "9c54f19bb4899873ba1b89e18989cd06496277ebce809274a217b2041d2ac668",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/artifact-hashes.tsv"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-image-inspect.json",
+      "bytes": 1819,
+      "sha256": "a48a7ffbdc0a0883193ef9fe61efeb3e7ca73462d584e1c498f59e401325405d",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-image-inspect.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-load.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-load.stderr.log"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/full-helper-pressure.stderr.log",
+      "bytes": 1309,
+      "sha256": "4a2f149cbea3d0cfc73a6efdd17dc9d6c899a469db0ce3585906bb805555b738",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/full-helper-pressure.stderr.log"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/guest-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/guest-exit-code.txt"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-generation.stderr.log",
+      "bytes": 1054,
+      "sha256": "3f1075ed0400cb43e79dfc6e8fbd599f80ffe188b90c2d4702dc7328d5697136",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-generation.stderr.log"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-setup.json",
+      "bytes": 1866,
+      "sha256": "3dcda54aed6edfd9517d5cdcc0c7781802e43f97c02e312c56ca0a9f4d50dc61",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-setup.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-version.stderr.log"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/certificate-generation.stderr.log",
+      "bytes": 103,
+      "sha256": "a62485ad65ee0f6d20975082f5033d840c61cb3106e8e2b75e4b61830523ec55",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/certificate-generation.stderr.log"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/extension.stderr.log",
+      "bytes": 1763,
+      "sha256": "a141ae721d2654db753f510469348d4fe22079eafb7392482d48c9418c9ca35b",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/extension.stderr.log"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/probe.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/probe.stderr.log"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/report.json",
+      "bytes": 334858,
+      "sha256": "7eb07b7d592aacd7cfdfd2545a4c44de6efd9f85be58c33fb0b34cbfe8f515c0",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/report.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/truststore-metadata.json",
+      "bytes": 2136,
+      "sha256": "1ed0d094029e9fa56b57d5373b2ae7c9262c568c7f7ab0fe3363b7f8b3349deb",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/truststore-metadata.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0001.body",
+      "bytes": 735,
+      "sha256": "d19353256c97ae4579fcf3f695f24ab23db44ddc561d0ec32bc7a091ecda8dab",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0001.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0002.body",
+      "bytes": 5789880,
+      "sha256": "55de462cec6e829eaa450897ed3ffd03e1efdd76b7522711695c9487e734b39a",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0002.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0003.body",
+      "bytes": 131907,
+      "sha256": "a511cadb1c4e72b8b895916cf1acdb83bd6ed371f1aac5e53adbca1db91bfb71",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0003.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0004.body",
+      "bytes": 3010136,
+      "sha256": "46f5d2a988c26963fe1637a58e54ddbad57b2d46b3069a764555184671c86726",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0004.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0005.body",
+      "bytes": 136807,
+      "sha256": "bd0a61c705aa31d6b46e8ec13a01cd6d5a6670dbb5cf743360024273331f1d99",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0005.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0006.body",
+      "bytes": 398,
+      "sha256": "87b85973e2fec75d193af3c5d63f1a3987041bff5b3cf0ab3a0bcfa9b9c0f37b",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0006.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0007.body",
+      "bytes": 1547,
+      "sha256": "9ca778a456a0605849c9e77422edf38532b0d3d3c6aea4ca6bbe71a78ac27804",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0007.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0008.body",
+      "bytes": 2656,
+      "sha256": "b95be25f1f4fbc573e68ad79f0f196a4b3871d2bc3e6f3ae93f4f940f2988ba8",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0008.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0009.body",
+      "bytes": 1504,
+      "sha256": "f95c1705cd9e3893b733327da7f2247bc7339931c7837d5d1ab1be735fd61ee4",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0009.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0010.body",
+      "bytes": 4096,
+      "sha256": "2c2ad2584c42d8a66217eaa709e2eac3f8261b3b2648e89d62d3936f39ab6ab1",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0010.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0011.body",
+      "bytes": 739,
+      "sha256": "3d9fea9e8d6d5ca384928519096610733ba919ea4c4b146baa654a444d08cde6",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0011.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0012.body",
+      "bytes": 160,
+      "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0012.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0013.body",
+      "bytes": 529,
+      "sha256": "61c4b13eb0289244ee2c1fdee4c66b15cabe4d00757c442b229f8ff481a259e9",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0013.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0014.body",
+      "bytes": 201195,
+      "sha256": "61a4d36187660b7055b8c289ee5e15976241eabb4815c6e513362ad69a9660b5",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0014.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0015.body",
+      "bytes": 8124,
+      "sha256": "6fe7761ff13c0d11d3fda0afb49fce5795f1aa50e4eb8019dd0d9a33293d37e9",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0015.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0016.body",
+      "bytes": 1086,
+      "sha256": "5fc837cf4356c336c12fcbcecaab00d477a70ef0617b78880b00fadf42ed49fd",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0016.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0017.body",
+      "bytes": 1084,
+      "sha256": "ac89c41cafec44ba3e67d20a4b0de42b3b2de76af164f8dbd407463df19f9a9a",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0017.body"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/public-certificate-inspection.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/public-certificate-inspection.stderr.log"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/results-copy-status.json",
+      "bytes": 70,
+      "sha256": "5db59e7a3b81839cc9dbd7c689915fa176087a6fad8224b04c1cf1e559ab1cc0",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/results-copy-status.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-root-diagnostic-review-v1.json",
+      "bytes": 1922,
+      "sha256": "ec66616d640d3652ed037e9f7fbdfdb679ebd2115d6b80b596721f96f0795ded",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-root-diagnostic-review-v1.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-work/host-guard-al2023-current-helper-pressure.json",
+      "bytes": 1695,
+      "sha256": "21211b164c86f1b47f65c7ac47a9848b7f4d55e926006c81b379ff5dc797243e",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-work/host-guard-al2023-current-helper-pressure.json"
+    },
+    {
+      "archive_path": "inputs/evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-work/preparation-receipt.json",
+      "bytes": 5608,
+      "sha256": "0007bd5775d21f1d05a23b31c607895cf8090e14e4853927d627dab734874c55",
+      "source_path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-work/preparation-receipt.json"
+    }
+  ],
+  "full_campaign_closure_claimed": false,
+  "global_capture_complete": false,
+  "guest_hash_listing_rows": 81,
+  "guest_hash_listing_validation": [
+    {
+      "bytes": 1819,
+      "path": "pressure-run012-output/pressure-run012/docker-image-inspect.json",
+      "sha256": "a48a7ffbdc0a0883193ef9fe61efeb3e7ca73462d584e1c498f59e401325405d",
+      "verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "pressure-run012-output/pressure-run012/docker-load.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "bytes": 89,
+      "path": "pressure-run012-output/pressure-run012/docker-load.stdout.log",
+      "sha256": "a5c60c404a8a511f71ba6bfb6470b854d1928612dc721c1fcd1dd6ce59dd5ae8",
+      "verified": true
+    },
+    {
+      "bytes": 1309,
+      "path": "pressure-run012-output/pressure-run012/full-helper-pressure.stderr.log",
+      "sha256": "4a2f149cbea3d0cfc73a6efdd17dc9d6c899a469db0ce3585906bb805555b738",
+      "verified": true
+    },
+    {
+      "bytes": 335558,
+      "path": "pressure-run012-output/pressure-run012/full-helper-pressure.stdout.log",
+      "sha256": "ff7fde3bfa4184e21d307c714030887922c5a7057989fd9597743aa8b6112366",
+      "verified": true
+    },
+    {
+      "bytes": 2,
+      "path": "pressure-run012-output/pressure-run012/guest-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "pressure-run012-output/pressure-run012/guest-run.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "bytes": 1054,
+      "path": "pressure-run012-output/pressure-run012/outer-openssl-generation.stderr.log",
+      "sha256": "3f1075ed0400cb43e79dfc6e8fbd599f80ffe188b90c2d4702dc7328d5697136",
+      "verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "pressure-run012-output/pressure-run012/outer-openssl-generation.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "bytes": 1866,
+      "path": "pressure-run012-output/pressure-run012/outer-openssl-setup.json",
+      "sha256": "3dcda54aed6edfd9517d5cdcc0c7781802e43f97c02e312c56ca0a9f4d50dc61",
+      "verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "pressure-run012-output/pressure-run012/outer-openssl-version.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "bytes": 65,
+      "path": "pressure-run012-output/pressure-run012/outer-openssl-version.stdout.log",
+      "sha256": "54668ea977da3703d07ac46186e7c727c114a5243657f46b69a83c69ec005f34",
+      "verified": true
+    },
+    {
+      "bytes": 433,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/certificate-generation-mode.json",
+      "sha256": "0560e0b54f5a11d9964ba970f28d8a1739b192b4fe983b28011b07c5c72bf160",
+      "verified": true
+    },
+    {
+      "bytes": 103,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/certificate-generation.stderr.log",
+      "sha256": "a62485ad65ee0f6d20975082f5033d840c61cb3106e8e2b75e4b61830523ec55",
+      "verified": true
+    },
+    {
+      "bytes": 219550,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/combined-truststore.pem",
+      "sha256": "1aabcb15f3f0da0d8557151a55d44328f0da9f0106ef969bed18102a31feeeaf",
+      "verified": true
+    },
+    {
+      "bytes": 218374,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/default-ca-certificates.crt",
+      "sha256": "9c927a9eefb9117fce0228bc5e4c859e9342ef9e6be8fd44246273c54ce69abb",
+      "verified": true
+    },
+    {
+      "bytes": 334858,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/evidence.json",
+      "sha256": "7eb07b7d592aacd7cfdfd2545a4c44de6efd9f85be58c33fb0b34cbfe8f515c0",
+      "verified": true
+    },
+    {
+      "bytes": 1763,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/extension.stderr.log",
+      "sha256": "a141ae721d2654db753f510469348d4fe22079eafb7392482d48c9418c9ca35b",
+      "verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/extension.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "bytes": 481,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/helper-inherited-environment.json",
+      "sha256": "3b52889fb6f9f6f9def42631483d438635996e086b3d035cac62635684e7fc7b",
+      "verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/probe.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "bytes": 969,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/probe.stdout.log",
+      "sha256": "dd0020431481fe1527065bd054dbcb1c77f3eb83c871fd5edae3b63da151c9bf",
+      "verified": true
+    },
+    {
+      "bytes": 1176,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/public-certificate.pem",
+      "sha256": "39cb9b6e42bed7cc9481034dfc5992d4bce751811126f0ee0fb185621b74ef82",
+      "verified": true
+    },
+    {
+      "bytes": 334858,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/report.json",
+      "sha256": "7eb07b7d592aacd7cfdfd2545a4c44de6efd9f85be58c33fb0b34cbfe8f515c0",
+      "verified": true
+    },
+    {
+      "bytes": 119755,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b",
+      "verified": true
+    },
+    {
+      "bytes": 2473,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/Cargo.toml",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413",
+      "verified": true
+    },
+    {
+      "bytes": 521,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/granular-trace/Cargo.toml",
+      "sha256": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39",
+      "verified": true
+    },
+    {
+      "bytes": 166726,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/granular-trace/src/lib.rs",
+      "sha256": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd",
+      "verified": true
+    },
+    {
+      "bytes": 109,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-fixed-heap/Cargo.toml",
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec",
+      "verified": true
+    },
+    {
+      "bytes": 36732,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-fixed-heap/src/lib.rs",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9",
+      "verified": true
+    },
+    {
+      "bytes": 147,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-shared-ring/Cargo.toml",
+      "sha256": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43",
+      "verified": true
+    },
+    {
+      "bytes": 35967,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-shared-ring/src/lib.rs",
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6",
+      "verified": true
+    },
+    {
+      "bytes": 13514,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+      "verified": true
+    },
+    {
+      "bytes": 34507,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e",
+      "verified": true
+    },
+    {
+      "bytes": 19274,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/helper_capture.py",
+      "sha256": "793b2b0937a7b775e8f5814e243387b73493151f17d3def3ced3bf939d5ba5e3",
+      "verified": true
+    },
+    {
+      "bytes": 49916,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/remote_trace_protocol_fixture.py",
+      "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107",
+      "verified": true
+    },
+    {
+      "bytes": 10285,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66",
+      "verified": true
+    },
+    {
+      "bytes": 7067,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/remote_query_probe.rs",
+      "sha256": "6408b7b6a11856ed6e77ab20a12e38db21c2dc4855703022cb86492787c6a301",
+      "verified": true
+    },
+    {
+      "bytes": 80102,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/remote_trace_session.rs",
+      "sha256": "fcb13b04d81f693aa918691edbf8faa844d1d08cab60f36cab083508990e9175",
+      "verified": true
+    },
+    {
+      "bytes": 68783,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_extension.rs",
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e",
+      "verified": true
+    },
+    {
+      "bytes": 18297,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_extension_allocator.rs",
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6",
+      "verified": true
+    },
+    {
+      "bytes": 1343,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_extension_main.rs",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5",
+      "verified": true
+    },
+    {
+      "bytes": 8083,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_limit_launcher.c",
+      "sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8",
+      "verified": true
+    },
+    {
+      "bytes": 6780,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f",
+      "verified": true
+    },
+    {
+      "bytes": 41773,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf",
+      "verified": true
+    },
+    {
+      "bytes": 33507,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/collector_s3.rs",
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872",
+      "verified": true
+    },
+    {
+      "bytes": 55719,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+      "verified": true
+    },
+    {
+      "bytes": 39849,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/resources.rs",
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f",
+      "verified": true
+    },
+    {
+      "bytes": 29191,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/resources/target_process.rs",
+      "sha256": "520081ff2b8ca5d9b7fa0085bcb9da2c93678616c6e3c5daaafd4ac78ef97e54",
+      "verified": true
+    },
+    {
+      "bytes": 74431,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/s3.rs",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154",
+      "verified": true
+    },
+    {
+      "bytes": 1176,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/telemetry_allocations.rs",
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2",
+      "verified": true
+    },
+    {
+      "bytes": 61261,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/worker_chunk_ipc.rs",
+      "sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a",
+      "verified": true
+    },
+    {
+      "bytes": 5979,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/supplemental/Cargo.lock",
+      "sha256": "caca12fc01a607a2ea208ced8fc7d7e90c88100f27c6b267b2f060ca693d4202",
+      "verified": true
+    },
+    {
+      "bytes": 525,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/supplemental/Cargo.toml",
+      "sha256": "748724438109d074371c35c702b5d07ada5f3666d7dbeee999d10d94b1c69fe0",
+      "verified": true
+    },
+    {
+      "bytes": 7737,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/supplemental/pressure_probe.rs",
+      "sha256": "996a1aa1ee51d7ac3edd3d7e3deaffa02fd458da4a67a8835a5668c51e37e052",
+      "verified": true
+    },
+    {
+      "bytes": 882224,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/supplemental-pressure-probe.bin",
+      "sha256": "e46680e703a0b1cbdd03e56a0cb359ecab671068a27f55e8448478d0a77b9c91",
+      "verified": true
+    },
+    {
+      "bytes": 6013,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/surviving-workspace/correlations/fixture-remote-attempt-1.extension-artifact-acks.jsonl",
+      "sha256": "e676aab7939caf83aed637c44001b0d131773d71dbebd5e39f1649c9630172a4",
+      "verified": true
+    },
+    {
+      "bytes": 8124,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/surviving-workspace/correlations/fixture-remote-request-1.helper-capture.json",
+      "sha256": "6fe7761ff13c0d11d3fda0afb49fce5795f1aa50e4eb8019dd0d9a33293d37e9",
+      "verified": true
+    },
+    {
+      "bytes": 83,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/surviving-workspace/correlations/fixture-remote-request-1.json",
+      "sha256": "e13f777481c6a4f7299bb666a17a108246b1160cc922378e760fa32eafa0b725",
+      "verified": true
+    },
+    {
+      "bytes": 23456,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/telemetry-extension.bin",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+      "verified": true
+    },
+    {
+      "bytes": 2136,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/truststore-metadata.json",
+      "sha256": "1ed0d094029e9fa56b57d5373b2ae7c9262c568c7f7ab0fe3363b7f8b3349deb",
+      "verified": true
+    },
+    {
+      "bytes": 735,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0001.body",
+      "sha256": "d19353256c97ae4579fcf3f695f24ab23db44ddc561d0ec32bc7a091ecda8dab",
+      "verified": true
+    },
+    {
+      "bytes": 5789880,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0002.body",
+      "sha256": "55de462cec6e829eaa450897ed3ffd03e1efdd76b7522711695c9487e734b39a",
+      "verified": true
+    },
+    {
+      "bytes": 131907,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0003.body",
+      "sha256": "a511cadb1c4e72b8b895916cf1acdb83bd6ed371f1aac5e53adbca1db91bfb71",
+      "verified": true
+    },
+    {
+      "bytes": 3010136,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0004.body",
+      "sha256": "46f5d2a988c26963fe1637a58e54ddbad57b2d46b3069a764555184671c86726",
+      "verified": true
+    },
+    {
+      "bytes": 136807,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0005.body",
+      "sha256": "bd0a61c705aa31d6b46e8ec13a01cd6d5a6670dbb5cf743360024273331f1d99",
+      "verified": true
+    },
+    {
+      "bytes": 398,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0006.body",
+      "sha256": "87b85973e2fec75d193af3c5d63f1a3987041bff5b3cf0ab3a0bcfa9b9c0f37b",
+      "verified": true
+    },
+    {
+      "bytes": 1547,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0007.body",
+      "sha256": "9ca778a456a0605849c9e77422edf38532b0d3d3c6aea4ca6bbe71a78ac27804",
+      "verified": true
+    },
+    {
+      "bytes": 2656,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0008.body",
+      "sha256": "b95be25f1f4fbc573e68ad79f0f196a4b3871d2bc3e6f3ae93f4f940f2988ba8",
+      "verified": true
+    },
+    {
+      "bytes": 1504,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0009.body",
+      "sha256": "f95c1705cd9e3893b733327da7f2247bc7339931c7837d5d1ab1be735fd61ee4",
+      "verified": true
+    },
+    {
+      "bytes": 4096,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0010.body",
+      "sha256": "2c2ad2584c42d8a66217eaa709e2eac3f8261b3b2648e89d62d3936f39ab6ab1",
+      "verified": true
+    },
+    {
+      "bytes": 739,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0011.body",
+      "sha256": "3d9fea9e8d6d5ca384928519096610733ba919ea4c4b146baa654a444d08cde6",
+      "verified": true
+    },
+    {
+      "bytes": 160,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0012.body",
+      "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f",
+      "verified": true
+    },
+    {
+      "bytes": 529,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0013.body",
+      "sha256": "61c4b13eb0289244ee2c1fdee4c66b15cabe4d00757c442b229f8ff481a259e9",
+      "verified": true
+    },
+    {
+      "bytes": 201195,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0014.body",
+      "sha256": "61a4d36187660b7055b8c289ee5e15976241eabb4815c6e513362ad69a9660b5",
+      "verified": true
+    },
+    {
+      "bytes": 8124,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0015.body",
+      "sha256": "6fe7761ff13c0d11d3fda0afb49fce5795f1aa50e4eb8019dd0d9a33293d37e9",
+      "verified": true
+    },
+    {
+      "bytes": 1086,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0016.body",
+      "sha256": "5fc837cf4356c336c12fcbcecaab00d477a70ef0617b78880b00fadf42ed49fd",
+      "verified": true
+    },
+    {
+      "bytes": 1084,
+      "path": "pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0017.body",
+      "sha256": "ac89c41cafec44ba3e67d20a4b0de42b3b2de76af164f8dbd407463df19f9a9a",
+      "verified": true
+    },
+    {
+      "bytes": 0,
+      "path": "pressure-run012-output/pressure-run012/public-certificate-inspection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": true
+    },
+    {
+      "bytes": 3206,
+      "path": "pressure-run012-output/pressure-run012/public-certificate-inspection.txt",
+      "sha256": "1f83b244dbbe399effb87924edd4c09d0e6b5aa28b81f4d654fcbe2384b3b804",
+      "verified": true
+    },
+    {
+      "bytes": 1176,
+      "path": "pressure-run012-output/pressure-run012/public-certificate.pem",
+      "sha256": "39cb9b6e42bed7cc9481034dfc5992d4bce751811126f0ee0fb185621b74ef82",
+      "verified": true
+    }
+  ],
+  "main_campaign_admitted": false,
+  "recorded_successful_put_count": 17,
+  "run_label": "pressure-run012",
+  "runtime_qualified": false,
+  "schema_version": 1,
+  "scope": "Selected local AL2023 synthetic pressure-run evidence for root review; not AWS delivery or qualification evidence.",
+  "status": "LOCAL_AL2023_PRESSURE_RUN012_PACKET_PREPARED_NOT_UPLOADED",
+  "suggested_s3_destination": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "key_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/platform-group-allocation-v1/al2023-pressure-run012/",
+    "profile": "edinburgh-shyam",
+    "region": "us-west-1",
+    "upload_authorized_by_this_script": false
+  }
+}

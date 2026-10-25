@@ -1,7 +1,7 @@
 {
   "accounting_envelope_bytes": 58720256,
   "architecture": "x86_64",
-  "build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+  "build_manifest_sha256": "3dc2c2eebc693d8958c3e39d3572b540a74448ea7b3f1533efbf53da6fa5287d",
   "build_profiles": {
     "bootstrap_build_profile": {
       "codegen_units": 1,
@@ -19,7 +19,7 @@
     },
     "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\""
   },
-  "canonical_receipt_precondition_sha256": "1d11d11b7d832ddab2d212ef786dc216d085f9f57dbf4fd69b69589b56e90ddd",
+  "canonical_receipt_precondition_sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9",
   "combined_allocation_cap_bytes": 67108864,
   "contract_id": "lambda-granular-v3-remote-helper-telemetry-allocation-v1",
   "covered_scope": [
@@ -30,278 +30,628 @@
     "native allocation paths and process memory observations",
     "cross-process shared trace ring mapping"
   ],
-  "created_utc": "2026-10-25T14:04:46.295017+00:00",
-  "decision": "Root accepts the exact current build for LOCAL_PINNED_X86_READINESS under the finite additive 16 MiB worker telemetry heap plus 40 MiB helper address-space envelope. Evidence is local component evidence only; it establishes neither a physical RSS cap, full 64 MiB saturation, AWS qualification, nor main-campaign admission.",
+  "created_utc": "2026-10-25T18:14:46.155780+00:00",
+  "decision": "Candidate for LOCAL_PINNED_X86_READINESS on the exact reviewed source/build, supported by current Q3/Q9 archive and six-case component audits plus the root-reviewed AL2023 local simultaneous-pressure fixture. Run012 records successful fixture finalization and an archived two-event platform batch; it does not establish global platform capture, AWS behavior, a physical RSS cap, full 64 MiB saturation, or main-campaign admission. The TLS request-line BrokenPipe diagnostic remains explicitly recorded.",
   "evidence": [
     {
       "bytes": 7876205,
       "path": "evidence/source/freeze.json",
-      "sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3"
+      "sha256": "10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4"
     },
     {
       "bytes": 7218,
       "path": "evidence/build/manifest.json",
-      "sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976"
+      "sha256": "3dc2c2eebc693d8958c3e39d3572b540a74448ea7b3f1533efbf53da6fa5287d"
     },
     {
       "bytes": 13353,
-      "path": "evidence/actions/03ebeba75d084672aa2d8708528c9261/terminal.json",
-      "sha256": "dc5d2cb513f0f8e02c9580448f0c43582032e1a28f5f121e8c3e52e1d03f87ea"
+      "path": "evidence/actions/d391256ddfe84a5da608aaa9e57ba12d/terminal.json",
+      "sha256": "3267d336189f912cbece6a62438a23fa5bcba90c49c77a296507ccea053e2504"
     },
     {
       "bytes": 282,
       "path": "evidence/gates/build.json",
-      "sha256": "4b330f3d1e5abb328414c4c9d0a927dd2b68876d18c2a040014c2b7046dbf6b9"
-    },
-    {
-      "bytes": 18940,
-      "path": "evidence/qualification/approved-cell-cap-controller-v1/controller-only-rebind-approved-v1.json",
-      "sha256": "1d11d11b7d832ddab2d212ef786dc216d085f9f57dbf4fd69b69589b56e90ddd"
+      "sha256": "1afb9d517a461cb3fb95143fbd9e9945af28cc46149d75563e8713323babaec4"
     },
     {
       "bytes": 26387,
-      "path": "evidence/actions/390f12b3370a4c3d93f16ccddeed3701/terminal.json",
-      "sha256": "2fcff078720a970da226d37c1cff9d7d241f010f088736fee8a61abdc5487c0b"
+      "path": "evidence/actions/ad335d141db3418594695abb2314e5b7/terminal.json",
+      "sha256": "3ffbb38b6fbf27c089ab0e8db7add91dfbd051e2acf8d17ee46216ebfeeec83d"
     },
     {
       "bytes": 382,
-      "path": "evidence/actions/390f12b3370a4c3d93f16ccddeed3701/rust-tests-exit.json",
-      "sha256": "f1a50d1345f91706b9bc2da20f41963c685c7e5ceb91b1e0fcf70d8c2dd9262e"
+      "path": "evidence/actions/ad335d141db3418594695abb2314e5b7/rust-tests-exit.json",
+      "sha256": "c7dcb49e460a109de7a735896555c84838677a3e8820beebf48f9480088f346c"
     },
     {
       "bytes": 398,
-      "path": "evidence/actions/390f12b3370a4c3d93f16ccddeed3701/python-tests-exit.json",
-      "sha256": "14c00435183477786b9bfaf61885b1442b3fdf28935dec0c144b93949a764dab"
+      "path": "evidence/actions/ad335d141db3418594695abb2314e5b7/python-tests-exit.json",
+      "sha256": "2ff7a7213fdfd9fcdcd749025398a0d0fb6e9a51a818d943a00e6d703258bb02"
+    },
+    {
+      "bytes": 375,
+      "path": "evidence/actions/ad335d141db3418594695abb2314e5b7/recorder-tests-exit.json",
+      "sha256": "34dab7ac6a1333f72666d9f9ffaf4c61c36116d622d09ea9dce4e3377edcd9b1"
+    },
+    {
+      "bytes": 381,
+      "path": "evidence/actions/ad335d141db3418594695abb2314e5b7/telemetry-fixed-heap-tests-exit.json",
+      "sha256": "033e93deac6dd205dcc5acb7e619144a3eeef377fa171d906e7ef218daa4937b"
+    },
+    {
+      "bytes": 382,
+      "path": "evidence/actions/ad335d141db3418594695abb2314e5b7/telemetry-shared-ring-tests-exit.json",
+      "sha256": "d239480d0c93d56c00f6475d4a12aa0262242e69fc05e4e11a70f50697acb601"
     },
     {
       "bytes": 5056346,
-      "path": "evidence/actions/390f12b3370a4c3d93f16ccddeed3701/verified-source-identity.json",
-      "sha256": "60d792c8c1610e7dbac602edf6b46c2349b96578bb09463640529ad02f0d11c4"
+      "path": "evidence/actions/ad335d141db3418594695abb2314e5b7/verified-source-identity.json",
+      "sha256": "fa6ec44d454ad4272077c5d02d7e3573b20f281ebe673922861299b0ef194a85"
+    },
+    {
+      "bytes": 4100,
+      "path": "evidence/qualification/checksum-requalification-v1/root-source-review.json",
+      "sha256": "e2915d622e6e844f6d2f787f9c82e10df90f458b8cf9c5c6a868ce3192bbe05b"
+    },
+    {
+      "bytes": 22454,
+      "path": "evidence/qualification/checksum-requalification-v1/source-delta-reviewed.patch",
+      "sha256": "f04b1624774e7f2f137461ebbd03b74938fd85ebefa9b6aae9374a1c1e85ac59"
+    },
+    {
+      "bytes": 119744,
+      "path": "evidence/source/objects/49bc2ac372e9392707a4b557c2c1bc7977fef0b938a4dd827afe6398a3cba608",
+      "sha256": "49bc2ac372e9392707a4b557c2c1bc7977fef0b938a4dd827afe6398a3cba608"
+    },
+    {
+      "bytes": 119755,
+      "path": "evidence/source/objects/e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    {
+      "bytes": 2454,
+      "path": "evidence/source/objects/cf0308cf2b96a7c41d67f3ab66aae885f1dc35f71b59a1529a9d3525acddfb51",
+      "sha256": "cf0308cf2b96a7c41d67f3ab66aae885f1dc35f71b59a1529a9d3525acddfb51"
+    },
+    {
+      "bytes": 2473,
+      "path": "evidence/source/objects/a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
     },
     {
       "bytes": 28240,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/paired-run-archive-audit-v1.json",
-      "sha256": "42d97a27c593ce29f2e2455dafbe8352bbae6e3b83490330511c47992c795dad"
+      "path": "evidence/source/objects/e28c37b5597b847f46cfbd7d1924864895e96685eebcd75c6671390ee76ac3d5",
+      "sha256": "e28c37b5597b847f46cfbd7d1924864895e96685eebcd75c6671390ee76ac3d5"
     },
     {
-      "bytes": 68783,
-      "path": "src/bin/telemetry_extension.rs",
-      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+      "bytes": 33507,
+      "path": "evidence/source/objects/0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872",
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
     },
     {
-      "bytes": 2037,
-      "path": "evidence/qualification/platform-group-allocation-v1/source-delta-review.json",
-      "sha256": "76988c9a1c56abefb5f82bdbd0d17b887a8c417d1792be8a0edd080a6fd26a8c"
+      "bytes": 64578,
+      "path": "evidence/source/objects/b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
+      "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
     },
     {
-      "bytes": 2476,
-      "path": "evidence/qualification/platform-group-allocation-v1/source-delta-reviewed.patch",
-      "sha256": "7fab1dd7b8a07537fea48e3159f0a4453783782a9a84fe798416f1b97175c00c"
+      "bytes": 74431,
+      "path": "evidence/source/objects/7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
     },
     {
-      "bytes": 707,
-      "path": "evidence/actions/6ed71b297fef462f9575db91837101c4/terminal.json",
-      "sha256": "d9ee685eea918e5f2707133f384ae20cdeac85ae2a5d235017c2e02aea52ab6a"
+      "bytes": 3003,
+      "path": "evidence/actions/961c23fe9a2448bf8cf80b254d2d6306/package-review.json",
+      "sha256": "154147fae1baf1ba1aef9d24e15c78fdaf80eba1e40751770d82b645053f91cb"
     },
     {
-      "bytes": 7876205,
-      "path": "evidence/source/history/freeze.json.04fd8471cdc116e9a30d2bb4331c000ba59b4222145a129f3dcb720950897cce.json",
-      "sha256": "04fd8471cdc116e9a30d2bb4331c000ba59b4222145a129f3dcb720950897cce"
+      "bytes": 2280,
+      "path": "evidence/actions/961c23fe9a2448bf8cf80b254d2d6306/terminal.json",
+      "sha256": "80d12b5521ed4488ae5c8a5a1a4c478409529bd52c71dcbeb24eea5552fceefd"
     },
     {
-      "bytes": 68157,
-      "path": "evidence/source/objects/9c35f34aa897d2cdb29eebf92898cea31e8ff5fae08a3e6020e1e2bbb3c950ed",
-      "sha256": "9c35f34aa897d2cdb29eebf92898cea31e8ff5fae08a3e6020e1e2bbb3c950ed"
+      "bytes": 86285416,
+      "path": "evidence/build/artifacts/10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4/lambda/bootstrap/bootstrap",
+      "sha256": "13239533d2d66cd9ce5a1215b3aafb0488618537b12ee944869342afc70dbd1b"
     },
     {
-      "bytes": 68783,
-      "path": "evidence/source/objects/95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e",
-      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
-    },
-    {
-      "bytes": 15894,
-      "path": "evidence/qualification/memory-probe/telemetry-allocation-ownership-bounded-drain-v1/source-ownership-review.json",
-      "sha256": "53c72c28047755ceaa2114f2cb4cdb458e2f77d451b3fc1febd3e5e8a80303e7"
-    },
-    {
-      "bytes": 3800941,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-run004-output/full-bootstrap-1233973f-c184-421e-845a-3b1b2fbe4778.tar.gz",
-      "sha256": "aac9823dc0491dd85c05691dbf745979a68b68babf5b4951a8af1e9ed556e0db"
-    },
-    {
-      "bytes": 405,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q3-run004-output/full-bootstrap-1233973f-c184-421e-845a-3b1b2fbe4778.receipt.json",
-      "sha256": "831ca7d68ae73e0339c801e25bf184c6fb8a5556ec325735a2425e4db8781cd8"
-    },
-    {
-      "bytes": 5648206,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-run001-output/full-bootstrap-1cf139cb-45e9-4b0f-832c-b9a233c77e43.tar.gz",
-      "sha256": "dcfd0bd8898231f353305bafd91dd98e317e17a38bafcd613f17b7f690391742"
-    },
-    {
-      "bytes": 405,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/q9-run001-output/full-bootstrap-1cf139cb-45e9-4b0f-832c-b9a233c77e43.receipt.json",
-      "sha256": "272adf02f51196b1b4f951db01a3296ead2c2ede995cc9c600fa3117499a7472"
-    },
-    {
-      "bytes": 15602,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/audit-report-run003-v2.json",
-      "sha256": "9c6578d923da89537de4c8a1ed32edb841af2c62d4346d46c5d1a8778750f010"
-    },
-    {
-      "bytes": 5069,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/run003-work/preparation-receipt.json",
-      "sha256": "65b021cf222f0864e2612ccf7bc144d982275e302026def0e8dbb23c1f862276"
-    },
-    {
-      "bytes": 1648,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/run003-work/host-guard-platform-group-protocol-v1.json",
-      "sha256": "08d1500922a02d64102b765a030655250975fa26331321cc17091c9f2d1a1ef6"
-    },
-    {
-      "bytes": 713,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/run003-output/remote-platform-group-protocol-v1-30a02d68-8b62-4ce0-8604-f1036c71105a.receipt.json",
-      "sha256": "e0504917ba33ab3059da921b2ceca89e6ec934a68d95a28e63ed6b711d04c284"
-    },
-    {
-      "bytes": 28233562,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/run003-output/remote-platform-group-protocol-v1-30a02d68-8b62-4ce0-8604-f1036c71105a.tar.gz",
-      "sha256": "2dcd88b705fcaea2896bd922d6bf43d02047a58babc7dfaefce3ef3fa5ab2d97"
-    },
-    {
-      "bytes": 23167,
-      "path": "evidence/qualification/platform-group-allocation-v1/audit-run-006.json",
-      "sha256": "1128ee0f6264215cf20b36a60c41299e9d2ef97e2791dd4409da9c65b3e7a33e"
-    },
-    {
-      "bytes": 2994,
-      "path": "evidence/qualification/platform-group-allocation-v1/candidate-run-006/candidate-manifest.json",
-      "sha256": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937"
-    },
-    {
-      "bytes": 139559,
-      "path": "evidence/qualification/platform-group-allocation-v1/run-006-output/platform-group-allocation-v1-run-006-268fa6b1-a456-4b3b-be24-806cee7b4511.tar.gz",
-      "sha256": "966eb34f29a551f78f1b39420039f71f0fae864f4ff7be7db198026abb6547ad"
-    },
-    {
-      "bytes": 743,
-      "path": "evidence/qualification/platform-group-allocation-v1/run-006-output/platform-group-allocation-v1-run-006-268fa6b1-a456-4b3b-be24-806cee7b4511.receipt.json",
-      "sha256": "d3c26a70dd2b742a1169355141f0b91f3518cc8a893e7105c2b5a9139007a4e3"
-    },
-    {
-      "bytes": 50600,
-      "path": "evidence/qualification/platform-group-allocation-v1/platform_batch_export_fixture_v1.py",
-      "sha256": "4717d5fa6dc8cbf911990947a984a24c4ea7d5e832275bd2a5c938d36df497c0"
-    },
-    {
-      "bytes": 4920,
-      "path": "evidence/qualification/platform-group-allocation-v1/run-006-work/preparation-receipt.json",
-      "sha256": "f0b5699fdabcf70387d1c6b75ba3f3c555871f65532e883770995ff9610d4132"
-    },
-    {
-      "bytes": 1624,
-      "path": "evidence/qualification/platform-group-allocation-v1/run-006-work/host-guard-platform-group-allocation-run-006.json",
-      "sha256": "270e3813db77cd7b79309c0b465998cf6ae9c339ae7ee633e739b690d88db29c"
-    },
-    {
-      "bytes": 29782172,
-      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/worker.zip",
-      "sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304"
-    },
-    {
-      "bytes": 5839464,
-      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-layer.zip",
-      "sha256": "92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba"
-    },
-    {
-      "bytes": 14482872,
-      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/lambda/telemetry-extension/bootstrap",
-      "sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2"
-    },
-    {
-      "bytes": 86281352,
-      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/lambda/bootstrap/bootstrap",
-      "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+      "bytes": 14489640,
+      "path": "evidence/build/artifacts/10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4/lambda/telemetry-extension/bootstrap",
+      "sha256": "f03b554ddc5dc4885ec7ebebab0c360d340cfcb302ef2adec22707d58800ec12"
     },
     {
       "bytes": 23456,
-      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-limit-launcher",
+      "path": "evidence/build/artifacts/10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4/telemetry-limit-launcher",
       "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
     },
     {
-      "bytes": 2593,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/package-review-v1.json",
-      "sha256": "ae81dd66136e2b97a342a1b6cff8327bd1bd222de982dbc48f5eb14cdc185d8c"
+      "bytes": 29785711,
+      "path": "evidence/build/artifacts/10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4/worker.zip",
+      "sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402"
     },
     {
-      "bytes": 1949,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/postpressure-platform-events-run002-v1.json",
-      "sha256": "79563fbaabe892d538f75fe14f768d66757403ae4c4e02c50330ebb69bfff4eb"
+      "bytes": 5840610,
+      "path": "evidence/build/artifacts/10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4/telemetry-layer.zip",
+      "sha256": "802aea94f4431189fd75e2fdbad714cd724ee03b1012431877a399d7f3c47320"
     },
     {
-      "bytes": 4667,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/probe-reuse-output-current/build-receipt.json",
-      "sha256": "bc9104768cf1874ece6bb9cd55c6a93b083402f120ccf71d6df27cdbc05c3dff"
+      "bytes": 31349,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/q3-q9-current-build-archive-audit-v1.json",
+      "sha256": "20b3783c9703eaa26599de7f08b313cadf608b18c2f3d495cad58497ff768d93"
     },
     {
-      "bytes": 1236,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/identities/probe-reuse-input-equivalence-v1.json",
-      "sha256": "c58100b2ae636c64c18c75251853800710c0a94ed9414f575153f6fcf63ed67b"
+      "bytes": 3807380,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/vm/q3/run001-output/full-bootstrap-7219e775-3a1f-458b-8a36-b11b8af9ad6d.tar.gz",
+      "sha256": "3953f471ca307155abfff1a35e8627c5dd6cd92abbc7978e1603b2679e9fc36c"
     },
     {
-      "bytes": 2413,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/local-reuse-preparation-report.json",
-      "sha256": "ca2d55d18f7bd881ec87801679f71693da86dc0d9e54ffa4a752d1f49c5b0052"
+      "bytes": 405,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/vm/q3/run001-output/full-bootstrap-7219e775-3a1f-458b-8a36-b11b8af9ad6d.receipt.json",
+      "sha256": "d971283b76c69b35ceb6247444841962ffcc80923013738f3e953774290432b6"
     },
     {
-      "bytes": 746,
-      "path": "evidence/actions/ad735526a3304132a94e2ee9e73fd15f/terminal.json",
-      "sha256": "b34bc35f6697c83120c0da6c57b491cf7065b283116b73f1806feec099e4bb35"
+      "bytes": 5688573,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/vm/q9/run001-output/full-bootstrap-0f25f057-6445-4e82-b577-b1cc25e8b5a3.tar.gz",
+      "sha256": "7bebced0c6cb4812510743ab1dd8ff6c236d6eb0750be9864d49c0f1864dc271"
     },
     {
-      "bytes": 858,
-      "path": "evidence/actions/ad735526a3304132a94e2ee9e73fd15f/command.stdout.log",
-      "sha256": "c9b6d200950ee824bb63c4d65a405aaabec4252afe8f3ee54c5deb20e5af85d1"
+      "bytes": 405,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/vm/q9/run001-output/full-bootstrap-0f25f057-6445-4e82-b577-b1cc25e8b5a3.receipt.json",
+      "sha256": "ce2e2df52f3a2b5bcce5cfdcba37565d78abb631cb76afb37d2e47861baf370d"
     },
     {
-      "bytes": 363,
-      "path": "evidence/actions/ad735526a3304132a94e2ee9e73fd15f/command-exit.json",
-      "sha256": "bd2f3c138c4fb4a4bafb5d3ca81c01aef00ccb162b184907c8472125619a3538"
+      "bytes": 364459,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-run003-audit-v1/audit-report-v1.json",
+      "sha256": "9b4263a8737a24243c4d0ceff2fc79e9540397a1d0e4d2ab34084d20d6034c17"
     },
     {
-      "bytes": 11289,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/independent-audit-run002-v1.json",
-      "sha256": "2706be9a0dd4f2deda1f3bf11b1b8ab38855825240ec12d7a348f98f9770273b"
+      "bytes": 28246348,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-vm-run003-output/remote-platform-group-protocol-v1-3841d62e-1b3a-4594-9bd6-7c0db3838258.tar.gz",
+      "sha256": "c41c218741c6a645b2fc33d628b7fdc3377e46da3fde17b6b3b690f8fe12ca40"
     },
     {
-      "bytes": 569,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/run002-output/full-truststore-v1-run-002-9009e416-365f-4341-9a2b-7bce9937d66d.receipt.json",
-      "sha256": "302c384690b3bda76661a71c3a52c6c434c4c48c56adb449bc71b73fb26df05d"
+      "bytes": 722,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-vm-run003-output/remote-platform-group-protocol-v1-3841d62e-1b3a-4594-9bd6-7c0db3838258.receipt.json",
+      "sha256": "3fcbadda57d6864700b8ff3ab6ea15dff4841fa280519f1ee60ed185ddff59a5"
     },
     {
-      "bytes": 4904,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/run002-work/preparation-receipt.json",
-      "sha256": "bff9c8d7c4ef94562d02fa9f1bcc7d72ab8cfe5748dabf81b25acd2860610014"
+      "bytes": 5189,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-vm-run003-work/preparation-receipt.json",
+      "sha256": "64f8d7c5faadc50545dfd10794ff3e27e4896f46870a4ac05bcd4e643458d23d"
     },
     {
-      "bytes": 1677,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/run002-work/host-guard-simultaneous-full-truststore-v1-run-002.json",
-      "sha256": "360898812fe366d8034c734ed6e997f07e00159c3ea27e283dcade810af64d40"
+      "bytes": 1708,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-vm-run003-work/host-guard-platform-group-protocol-v1.json",
+      "sha256": "c9a9eddbb7505225f28de4be56c643fd78ec4e61baaf028953cb663cdaa283c2"
     },
     {
-      "bytes": 1512587,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/run002-output/full-truststore-v1-run-002-9009e416-365f-4341-9a2b-7bce9937d66d.tar.gz",
-      "sha256": "dd8e3560529a840c16d7b39efb16dfc20d221fa99f9e30903dd93fd6ad9adebe"
+      "bytes": 28275,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-independent-audit-v1.json",
+      "sha256": "2018e09cdb1f28ba6d622892005e6956d892419b634f62e62cb4d165f485bb17"
     },
     {
-      "bytes": 201198,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/candidate-manifest.json",
-      "sha256": "a87cd682a1528ceb30bee618b6974485f0788c8425f1bf5465987a642f1a4120"
+      "bytes": 334858,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/report.json",
+      "sha256": "7eb07b7d592aacd7cfdfd2545a4c44de6efd9f85be58c33fb0b34cbfe8f515c0"
     },
     {
-      "bytes": 42631,
-      "path": "evidence/qualification/platform-group-allocation-v1/local-readiness/prepare_local_readiness_candidate_v1.py",
-      "sha256": "4754ba7a6f752f77de34c1fc52049f3b1f24e5e7ecfeb9afd1873066a0c08387"
+      "bytes": 1309,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/full-helper-pressure.stderr.log",
+      "sha256": "4a2f149cbea3d0cfc73a6efdd17dc9d6c899a469db0ce3585906bb805555b738"
+    },
+    {
+      "bytes": 5608,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-work/preparation-receipt.json",
+      "sha256": "0007bd5775d21f1d05a23b31c607895cf8090e14e4853927d627dab734874c55"
+    },
+    {
+      "bytes": 1695,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-work/host-guard-al2023-current-helper-pressure.json",
+      "sha256": "21211b164c86f1b47f65c7ac47a9848b7f4d55e926006c81b379ff5dc797243e"
+    },
+    {
+      "bytes": 1819,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-image-inspect.json",
+      "sha256": "a48a7ffbdc0a0883193ef9fe61efeb3e7ca73462d584e1c498f59e401325405d"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-load.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 89,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-load.stdout.log",
+      "sha256": "a5c60c404a8a511f71ba6bfb6470b854d1928612dc721c1fcd1dd6ce59dd5ae8"
+    },
+    {
+      "bytes": 335558,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/full-helper-pressure.stdout.log",
+      "sha256": "ff7fde3bfa4184e21d307c714030887922c5a7057989fd9597743aa8b6112366"
+    },
+    {
+      "bytes": 2,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/guest-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/guest-run.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1054,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-generation.stderr.log",
+      "sha256": "3f1075ed0400cb43e79dfc6e8fbd599f80ffe188b90c2d4702dc7328d5697136"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-generation.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1866,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-setup.json",
+      "sha256": "3dcda54aed6edfd9517d5cdcc0c7781802e43f97c02e312c56ca0a9f4d50dc61"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-version.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 65,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-version.stdout.log",
+      "sha256": "54668ea977da3703d07ac46186e7c727c114a5243657f46b69a83c69ec005f34"
+    },
+    {
+      "bytes": 433,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/certificate-generation-mode.json",
+      "sha256": "0560e0b54f5a11d9964ba970f28d8a1739b192b4fe983b28011b07c5c72bf160"
+    },
+    {
+      "bytes": 103,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/certificate-generation.stderr.log",
+      "sha256": "a62485ad65ee0f6d20975082f5033d840c61cb3106e8e2b75e4b61830523ec55"
+    },
+    {
+      "bytes": 219550,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/combined-truststore.pem",
+      "sha256": "1aabcb15f3f0da0d8557151a55d44328f0da9f0106ef969bed18102a31feeeaf"
+    },
+    {
+      "bytes": 218374,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/default-ca-certificates.crt",
+      "sha256": "9c927a9eefb9117fce0228bc5e4c859e9342ef9e6be8fd44246273c54ce69abb"
+    },
+    {
+      "bytes": 334858,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/evidence.json",
+      "sha256": "7eb07b7d592aacd7cfdfd2545a4c44de6efd9f85be58c33fb0b34cbfe8f515c0"
+    },
+    {
+      "bytes": 1763,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/extension.stderr.log",
+      "sha256": "a141ae721d2654db753f510469348d4fe22079eafb7392482d48c9418c9ca35b"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/extension.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 481,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/helper-inherited-environment.json",
+      "sha256": "3b52889fb6f9f6f9def42631483d438635996e086b3d035cac62635684e7fc7b"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/probe.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 969,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/probe.stdout.log",
+      "sha256": "dd0020431481fe1527065bd054dbcb1c77f3eb83c871fd5edae3b63da151c9bf"
+    },
+    {
+      "bytes": 1176,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/public-certificate.pem",
+      "sha256": "39cb9b6e42bed7cc9481034dfc5992d4bce751811126f0ee0fb185621b74ef82"
+    },
+    {
+      "bytes": 119755,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    {
+      "bytes": 2473,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/Cargo.toml",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+    },
+    {
+      "bytes": 521,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/granular-trace/Cargo.toml",
+      "sha256": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39"
+    },
+    {
+      "bytes": 166726,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/granular-trace/src/lib.rs",
+      "sha256": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd"
+    },
+    {
+      "bytes": 109,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-fixed-heap/Cargo.toml",
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+    },
+    {
+      "bytes": 36732,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-fixed-heap/src/lib.rs",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "bytes": 147,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-shared-ring/Cargo.toml",
+      "sha256": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43"
+    },
+    {
+      "bytes": 35967,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-shared-ring/src/lib.rs",
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    },
+    {
+      "bytes": 13514,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "bytes": 34507,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    {
+      "bytes": 19274,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/helper_capture.py",
+      "sha256": "793b2b0937a7b775e8f5814e243387b73493151f17d3def3ced3bf939d5ba5e3"
+    },
+    {
+      "bytes": 49916,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/remote_trace_protocol_fixture.py",
+      "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+    },
+    {
+      "bytes": 10285,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+    },
+    {
+      "bytes": 7067,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/remote_query_probe.rs",
+      "sha256": "6408b7b6a11856ed6e77ab20a12e38db21c2dc4855703022cb86492787c6a301"
+    },
+    {
+      "bytes": 80102,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/remote_trace_session.rs",
+      "sha256": "fcb13b04d81f693aa918691edbf8faa844d1d08cab60f36cab083508990e9175"
+    },
+    {
+      "bytes": 68783,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_extension.rs",
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "bytes": 18297,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_extension_allocator.rs",
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "bytes": 1343,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_extension_main.rs",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "bytes": 8083,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_limit_launcher.c",
+      "sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8"
+    },
+    {
+      "bytes": 6780,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "bytes": 41773,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "bytes": 33507,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/collector_s3.rs",
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
+    },
+    {
+      "bytes": 55719,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "bytes": 39849,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/resources.rs",
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "bytes": 29191,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/resources/target_process.rs",
+      "sha256": "520081ff2b8ca5d9b7fa0085bcb9da2c93678616c6e3c5daaafd4ac78ef97e54"
+    },
+    {
+      "bytes": 74431,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/s3.rs",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+    },
+    {
+      "bytes": 1176,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/telemetry_allocations.rs",
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "bytes": 61261,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/worker_chunk_ipc.rs",
+      "sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a"
+    },
+    {
+      "bytes": 5979,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/supplemental/Cargo.lock",
+      "sha256": "caca12fc01a607a2ea208ced8fc7d7e90c88100f27c6b267b2f060ca693d4202"
+    },
+    {
+      "bytes": 525,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/supplemental/Cargo.toml",
+      "sha256": "748724438109d074371c35c702b5d07ada5f3666d7dbeee999d10d94b1c69fe0"
+    },
+    {
+      "bytes": 7737,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/supplemental/pressure_probe.rs",
+      "sha256": "996a1aa1ee51d7ac3edd3d7e3deaffa02fd458da4a67a8835a5668c51e37e052"
+    },
+    {
+      "bytes": 882224,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/supplemental-pressure-probe.bin",
+      "sha256": "e46680e703a0b1cbdd03e56a0cb359ecab671068a27f55e8448478d0a77b9c91"
+    },
+    {
+      "bytes": 6013,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/surviving-workspace/correlations/fixture-remote-attempt-1.extension-artifact-acks.jsonl",
+      "sha256": "e676aab7939caf83aed637c44001b0d131773d71dbebd5e39f1649c9630172a4"
+    },
+    {
+      "bytes": 8124,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/surviving-workspace/correlations/fixture-remote-request-1.helper-capture.json",
+      "sha256": "6fe7761ff13c0d11d3fda0afb49fce5795f1aa50e4eb8019dd0d9a33293d37e9"
+    },
+    {
+      "bytes": 83,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/surviving-workspace/correlations/fixture-remote-request-1.json",
+      "sha256": "e13f777481c6a4f7299bb666a17a108246b1160cc922378e760fa32eafa0b725"
+    },
+    {
+      "bytes": 23456,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/telemetry-extension.bin",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    {
+      "bytes": 2136,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/truststore-metadata.json",
+      "sha256": "1ed0d094029e9fa56b57d5373b2ae7c9262c568c7f7ab0fe3363b7f8b3349deb"
+    },
+    {
+      "bytes": 735,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0001.body",
+      "sha256": "d19353256c97ae4579fcf3f695f24ab23db44ddc561d0ec32bc7a091ecda8dab"
+    },
+    {
+      "bytes": 5789880,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0002.body",
+      "sha256": "55de462cec6e829eaa450897ed3ffd03e1efdd76b7522711695c9487e734b39a"
+    },
+    {
+      "bytes": 131907,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0003.body",
+      "sha256": "a511cadb1c4e72b8b895916cf1acdb83bd6ed371f1aac5e53adbca1db91bfb71"
+    },
+    {
+      "bytes": 3010136,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0004.body",
+      "sha256": "46f5d2a988c26963fe1637a58e54ddbad57b2d46b3069a764555184671c86726"
+    },
+    {
+      "bytes": 136807,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0005.body",
+      "sha256": "bd0a61c705aa31d6b46e8ec13a01cd6d5a6670dbb5cf743360024273331f1d99"
+    },
+    {
+      "bytes": 398,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0006.body",
+      "sha256": "87b85973e2fec75d193af3c5d63f1a3987041bff5b3cf0ab3a0bcfa9b9c0f37b"
+    },
+    {
+      "bytes": 1547,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0007.body",
+      "sha256": "9ca778a456a0605849c9e77422edf38532b0d3d3c6aea4ca6bbe71a78ac27804"
+    },
+    {
+      "bytes": 2656,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0008.body",
+      "sha256": "b95be25f1f4fbc573e68ad79f0f196a4b3871d2bc3e6f3ae93f4f940f2988ba8"
+    },
+    {
+      "bytes": 1504,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0009.body",
+      "sha256": "f95c1705cd9e3893b733327da7f2247bc7339931c7837d5d1ab1be735fd61ee4"
+    },
+    {
+      "bytes": 4096,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0010.body",
+      "sha256": "2c2ad2584c42d8a66217eaa709e2eac3f8261b3b2648e89d62d3936f39ab6ab1"
+    },
+    {
+      "bytes": 739,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0011.body",
+      "sha256": "3d9fea9e8d6d5ca384928519096610733ba919ea4c4b146baa654a444d08cde6"
+    },
+    {
+      "bytes": 160,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0012.body",
+      "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f"
+    },
+    {
+      "bytes": 529,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0013.body",
+      "sha256": "61c4b13eb0289244ee2c1fdee4c66b15cabe4d00757c442b229f8ff481a259e9"
+    },
+    {
+      "bytes": 201195,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0014.body",
+      "sha256": "61a4d36187660b7055b8c289ee5e15976241eabb4815c6e513362ad69a9660b5"
+    },
+    {
+      "bytes": 8124,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0015.body",
+      "sha256": "6fe7761ff13c0d11d3fda0afb49fce5795f1aa50e4eb8019dd0d9a33293d37e9"
+    },
+    {
+      "bytes": 1086,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0016.body",
+      "sha256": "5fc837cf4356c336c12fcbcecaab00d477a70ef0617b78880b00fadf42ed49fd"
+    },
+    {
+      "bytes": 1084,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0017.body",
+      "sha256": "ac89c41cafec44ba3e67d20a4b0de42b3b2de76af164f8dbd407463df19f9a9a"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/public-certificate-inspection.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3206,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/public-certificate-inspection.txt",
+      "sha256": "1f83b244dbbe399effb87924edd4c09d0e6b5aa28b81f4d654fcbe2384b3b804"
+    },
+    {
+      "bytes": 1176,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/public-certificate.pem",
+      "sha256": "39cb9b6e42bed7cc9481034dfc5992d4bce751811126f0ee0fb185621b74ef82"
+    },
+    {
+      "bytes": 1922,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-root-diagnostic-review-v1.json",
+      "sha256": "ec66616d640d3652ed037e9f7fbdfdb679ebd2115d6b80b596721f96f0795ded"
+    },
+    {
+      "bytes": 13306,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run009/candidate/candidate-manifest.json",
+      "sha256": "626bebc547f3f1cb99fd984439d7261b30b7851a8704171021cf5885c23998a6"
     },
     {
       "bytes": 5098,
@@ -309,77 +659,516 @@
       "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
     },
     {
-      "bytes": 18940,
-      "path": "evidence/qualification/history/telemetry-allocation-x86.json.1d11d11b7d832ddab2d212ef786dc216d085f9f57dbf4fd69b69589b56e90ddd.json",
-      "sha256": "1d11d11b7d832ddab2d212ef786dc216d085f9f57dbf4fd69b69589b56e90ddd"
+      "bytes": 29190,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/local-readiness-v2/prepare_local_readiness_candidate_v2.py",
+      "sha256": "4796581f077be02792976705d973e28cc9cdb7c95d2fd19ace27ec70bb47dec1"
     }
   ],
   "full_truststore_pressure_evidence": {
-    "archive": {
-      "bytes": 1512587,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/run002-output/full-truststore-v1-run-002-9009e416-365f-4341-9a2b-7bce9937d66d.tar.gz",
-      "sha256": "dd8e3560529a840c16d7b39efb16dfc20d221fa99f9e30903dd93fd6ad9adebe"
-    },
     "audit": {
-      "bytes": 11289,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/independent-audit-run002-v1.json",
-      "sha256": "2706be9a0dd4f2deda1f3bf11b1b8ab38855825240ec12d7a348f98f9770273b"
+      "bytes": 28275,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-independent-audit-v1.json",
+      "sha256": "2018e09cdb1f28ba6d622892005e6956d892419b634f62e62cb4d165f485bb17"
     },
     "candidate_manifest": {
-      "bytes": 201198,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/candidate-manifest.json",
-      "sha256": "a87cd682a1528ceb30bee618b6974485f0788c8425f1bf5465987a642f1a4120"
+      "bytes": 13306,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run009/candidate/candidate-manifest.json",
+      "sha256": "626bebc547f3f1cb99fd984439d7261b30b7851a8704171021cf5885c23998a6"
     },
-    "guest_input_preflight_exit": {
-      "bytes": 363,
-      "path": "evidence/actions/ad735526a3304132a94e2ee9e73fd15f/command-exit.json",
-      "sha256": "bd2f3c138c4fb4a4bafb5d3ca81c01aef00ccb162b184907c8472125619a3538"
+    "classification": "AL2023_PRESSURE_FIXTURE_COMPLETED_LOCAL_SCOPE_ONLY_NOT_64_MIB_OR_AWS_QUALIFICATION",
+    "final_status_snapshot": {
+      "accepted_batches": 1,
+      "archived_orphan_files": 0,
+      "aws_drop_notifications": 0,
+      "environment_id": "9234b476-cf83-431c-838c-a82ab03768fc",
+      "export_errors": 0,
+      "exported_batches": 1,
+      "helper_capture_archived_requests": [
+        "fixture-remote-request-1"
+      ],
+      "helper_capture_complete_requests": [
+        "fixture-remote-request-1"
+      ],
+      "helper_capture_incomplete_requests": [],
+      "invocation_drain_failures": 0,
+      "last_errors": [],
+      "last_exported_raw_batch": {
+        "bucket": "fixture-bucket",
+        "bytes": 160,
+        "key": "campaigns/fixture-campaign/platform-raw/9234b476-cf83-431c-838c-a82ab03768fc/169f0a96-35a7-4a9f-8a52-5d99f3b5e3ef.json",
+        "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f",
+        "version_id": "fixture-v1"
+      },
+      "malformed_batches": 0,
+      "orphan_files": 0,
+      "pending_bytes": 0,
+      "pending_files": 0,
+      "receive_errors": 0,
+      "remote_status_errors": 0,
+      "revision": 6,
+      "runtime_done_archived_requests": [
+        "fixture-remote-request-1"
+      ],
+      "schema_version": 4,
+      "shutdown_flush_complete": true,
+      "shutdown_requested": true,
+      "spool_high_water_bytes": 160,
+      "status_write_errors": 0,
+      "unjoined_events": 0,
+      "updated_unix_ms": 1792951138530,
+      "upload_elapsed_ns": 33067000
     },
-    "guest_input_preflight_stdout": {
-      "bytes": 858,
-      "path": "evidence/actions/ad735526a3304132a94e2ee9e73fd15f/command.stdout.log",
-      "sha256": "c9b6d200950ee824bb63c4d65a405aaabec4252afe8f3ee54c5deb20e5af85d1"
-    },
-    "guest_input_preflight_terminal": {
-      "bytes": 746,
-      "path": "evidence/actions/ad735526a3304132a94e2ee9e73fd15f/terminal.json",
-      "sha256": "b34bc35f6697c83120c0da6c57b491cf7065b283116b73f1806feec099e4bb35"
+    "fixture_report": {
+      "bytes": 334858,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/report.json",
+      "sha256": "7eb07b7d592aacd7cfdfd2545a4c44de6efd9f85be58c33fb0b34cbfe8f515c0"
     },
     "host_guard": {
-      "bytes": 1677,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/run002-work/host-guard-simultaneous-full-truststore-v1-run-002.json",
-      "sha256": "360898812fe366d8034c734ed6e997f07e00159c3ea27e283dcade810af64d40"
+      "bytes": 1695,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-work/host-guard-al2023-current-helper-pressure.json",
+      "sha256": "21211b164c86f1b47f65c7ac47a9848b7f4d55e926006c81b379ff5dc797243e"
     },
-    "postpressure_platform_event_audit": {
-      "bytes": 1949,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/postpressure-platform-events-run002-v1.json",
-      "sha256": "79563fbaabe892d538f75fe14f768d66757403ae4c4e02c50330ebb69bfff4eb"
+    "interpretation": {
+      "aws_qualification": false,
+      "broken_pipe": "TLS request-line read before parsing a new HTTP request; exact socket initiation cause not established. No recorded upload loss observed.",
+      "combined_64_mib_qualified": false,
+      "fixture_report_complete_means": "the requested local fixture run and retained receipt completed",
+      "global_capture_complete": false,
+      "platform_capture_scope": "ARCHIVED_THIS_BATCH_ONLY; global_capture_complete=false",
+      "rss_claim": false
+    },
+    "platform_normalized_body": {
+      "bytes": 529,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0013.body",
+      "sha256": "61c4b13eb0289244ee2c1fdee4c66b15cabe4d00757c442b229f8ff481a259e9"
+    },
+    "platform_raw_body": {
+      "bytes": 160,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0012.body",
+      "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f"
     },
     "preparation": {
-      "bytes": 4904,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/run002-work/preparation-receipt.json",
-      "sha256": "bff9c8d7c4ef94562d02fa9f1bcc7d72ab8cfe5748dabf81b25acd2860610014"
+      "bytes": 5608,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-work/preparation-receipt.json",
+      "sha256": "0007bd5775d21f1d05a23b31c607895cf8090e14e4853927d627dab734874c55"
     },
-    "probe_reuse_equivalence": {
-      "bytes": 1236,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/identities/probe-reuse-input-equivalence-v1.json",
-      "sha256": "c58100b2ae636c64c18c75251853800710c0a94ed9414f575153f6fcf63ed67b"
+    "root_diagnostic_review": {
+      "bytes": 1922,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-root-diagnostic-review-v1.json",
+      "sha256": "ec66616d640d3652ed037e9f7fbdfdb679ebd2115d6b80b596721f96f0795ded"
     },
-    "probe_reuse_preparation_report": {
-      "bytes": 2413,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/local-reuse-preparation-report.json",
-      "sha256": "ca2d55d18f7bd881ec87801679f71693da86dc0d9e54ffa4a752d1f49c5b0052"
+    "server_stderr_with_broken_pipe_diagnostic": {
+      "bytes": 1309,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/full-helper-pressure.stderr.log",
+      "sha256": "4a2f149cbea3d0cfc73a6efdd17dc9d6c899a469db0ce3585906bb805555b738"
     },
-    "probe_reuse_receipt": {
-      "bytes": 4667,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/probe-reuse-output-current/build-receipt.json",
-      "sha256": "bc9104768cf1874ece6bb9cd55c6a93b083402f120ccf71d6df27cdbc05c3dff"
-    },
-    "sidecar": {
-      "bytes": 569,
-      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/run002-output/full-truststore-v1-run-002-9009e416-365f-4341-9a2b-7bce9937d66d.receipt.json",
-      "sha256": "302c384690b3bda76661a71c3a52c6c434c4c48c56adb449bc71b73fb26df05d"
-    }
+    "verified_copied_output_files": [
+      {
+        "bytes": 1819,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-image-inspect.json",
+        "sha256": "a48a7ffbdc0a0883193ef9fe61efeb3e7ca73462d584e1c498f59e401325405d"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-load.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 89,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/docker-load.stdout.log",
+        "sha256": "a5c60c404a8a511f71ba6bfb6470b854d1928612dc721c1fcd1dd6ce59dd5ae8"
+      },
+      {
+        "bytes": 1309,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/full-helper-pressure.stderr.log",
+        "sha256": "4a2f149cbea3d0cfc73a6efdd17dc9d6c899a469db0ce3585906bb805555b738"
+      },
+      {
+        "bytes": 335558,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/full-helper-pressure.stdout.log",
+        "sha256": "ff7fde3bfa4184e21d307c714030887922c5a7057989fd9597743aa8b6112366"
+      },
+      {
+        "bytes": 2,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/guest-exit-code.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/guest-run.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 1054,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-generation.stderr.log",
+        "sha256": "3f1075ed0400cb43e79dfc6e8fbd599f80ffe188b90c2d4702dc7328d5697136"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-generation.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 1866,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-setup.json",
+        "sha256": "3dcda54aed6edfd9517d5cdcc0c7781802e43f97c02e312c56ca0a9f4d50dc61"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-version.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 65,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/outer-openssl-version.stdout.log",
+        "sha256": "54668ea977da3703d07ac46186e7c727c114a5243657f46b69a83c69ec005f34"
+      },
+      {
+        "bytes": 433,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/certificate-generation-mode.json",
+        "sha256": "0560e0b54f5a11d9964ba970f28d8a1739b192b4fe983b28011b07c5c72bf160"
+      },
+      {
+        "bytes": 103,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/certificate-generation.stderr.log",
+        "sha256": "a62485ad65ee0f6d20975082f5033d840c61cb3106e8e2b75e4b61830523ec55"
+      },
+      {
+        "bytes": 219550,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/combined-truststore.pem",
+        "sha256": "1aabcb15f3f0da0d8557151a55d44328f0da9f0106ef969bed18102a31feeeaf"
+      },
+      {
+        "bytes": 218374,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/default-ca-certificates.crt",
+        "sha256": "9c927a9eefb9117fce0228bc5e4c859e9342ef9e6be8fd44246273c54ce69abb"
+      },
+      {
+        "bytes": 334858,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/evidence.json",
+        "sha256": "7eb07b7d592aacd7cfdfd2545a4c44de6efd9f85be58c33fb0b34cbfe8f515c0"
+      },
+      {
+        "bytes": 1763,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/extension.stderr.log",
+        "sha256": "a141ae721d2654db753f510469348d4fe22079eafb7392482d48c9418c9ca35b"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/extension.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 481,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/helper-inherited-environment.json",
+        "sha256": "3b52889fb6f9f6f9def42631483d438635996e086b3d035cac62635684e7fc7b"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/probe.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 969,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/probe.stdout.log",
+        "sha256": "dd0020431481fe1527065bd054dbcb1c77f3eb83c871fd5edae3b63da151c9bf"
+      },
+      {
+        "bytes": 1176,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/public-certificate.pem",
+        "sha256": "39cb9b6e42bed7cc9481034dfc5992d4bce751811126f0ee0fb185621b74ef82"
+      },
+      {
+        "bytes": 334858,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/report.json",
+        "sha256": "7eb07b7d592aacd7cfdfd2545a4c44de6efd9f85be58c33fb0b34cbfe8f515c0"
+      },
+      {
+        "bytes": 119755,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/Cargo.lock",
+        "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+      },
+      {
+        "bytes": 2473,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/Cargo.toml",
+        "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+      },
+      {
+        "bytes": 521,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/granular-trace/Cargo.toml",
+        "sha256": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39"
+      },
+      {
+        "bytes": 166726,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/granular-trace/src/lib.rs",
+        "sha256": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd"
+      },
+      {
+        "bytes": 109,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-fixed-heap/Cargo.toml",
+        "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+      },
+      {
+        "bytes": 36732,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-fixed-heap/src/lib.rs",
+        "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+      },
+      {
+        "bytes": 147,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-shared-ring/Cargo.toml",
+        "sha256": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43"
+      },
+      {
+        "bytes": 35967,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/crates/telemetry-shared-ring/src/lib.rs",
+        "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+      },
+      {
+        "bytes": 13514,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/actions.py",
+        "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+      },
+      {
+        "bytes": 34507,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/exporter_memory_fixture.py",
+        "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+      },
+      {
+        "bytes": 19274,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/helper_capture.py",
+        "sha256": "793b2b0937a7b775e8f5814e243387b73493151f17d3def3ced3bf939d5ba5e3"
+      },
+      {
+        "bytes": 49916,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/remote_trace_protocol_fixture.py",
+        "sha256": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107"
+      },
+      {
+        "bytes": 10285,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/python/telemetry_memory_fixture.py",
+        "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+      },
+      {
+        "bytes": 7067,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/remote_query_probe.rs",
+        "sha256": "6408b7b6a11856ed6e77ab20a12e38db21c2dc4855703022cb86492787c6a301"
+      },
+      {
+        "bytes": 80102,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/remote_trace_session.rs",
+        "sha256": "fcb13b04d81f693aa918691edbf8faa844d1d08cab60f36cab083508990e9175"
+      },
+      {
+        "bytes": 68783,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_extension.rs",
+        "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+      },
+      {
+        "bytes": 18297,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_extension_allocator.rs",
+        "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+      },
+      {
+        "bytes": 1343,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_extension_main.rs",
+        "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+      },
+      {
+        "bytes": 8083,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_limit_launcher.c",
+        "sha256": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8"
+      },
+      {
+        "bytes": 6780,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/telemetry_process_limit.rs",
+        "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+      },
+      {
+        "bytes": 41773,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/bin/worker_remote_trace.rs",
+        "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+      },
+      {
+        "bytes": 33507,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/collector_s3.rs",
+        "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
+      },
+      {
+        "bytes": 55719,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/lib.rs",
+        "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+      },
+      {
+        "bytes": 39849,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/resources.rs",
+        "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+      },
+      {
+        "bytes": 29191,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/resources/target_process.rs",
+        "sha256": "520081ff2b8ca5d9b7fa0085bcb9da2c93678616c6e3c5daaafd4ac78ef97e54"
+      },
+      {
+        "bytes": 74431,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/s3.rs",
+        "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+      },
+      {
+        "bytes": 1176,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/telemetry_allocations.rs",
+        "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+      },
+      {
+        "bytes": 61261,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/src/worker_chunk_ipc.rs",
+        "sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a"
+      },
+      {
+        "bytes": 5979,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/supplemental/Cargo.lock",
+        "sha256": "caca12fc01a607a2ea208ced8fc7d7e90c88100f27c6b267b2f060ca693d4202"
+      },
+      {
+        "bytes": 525,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/supplemental/Cargo.toml",
+        "sha256": "748724438109d074371c35c702b5d07ada5f3666d7dbeee999d10d94b1c69fe0"
+      },
+      {
+        "bytes": 7737,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/source-snapshot/supplemental/pressure_probe.rs",
+        "sha256": "996a1aa1ee51d7ac3edd3d7e3deaffa02fd458da4a67a8835a5668c51e37e052"
+      },
+      {
+        "bytes": 882224,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/supplemental-pressure-probe.bin",
+        "sha256": "e46680e703a0b1cbdd03e56a0cb359ecab671068a27f55e8448478d0a77b9c91"
+      },
+      {
+        "bytes": 6013,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/surviving-workspace/correlations/fixture-remote-attempt-1.extension-artifact-acks.jsonl",
+        "sha256": "e676aab7939caf83aed637c44001b0d131773d71dbebd5e39f1649c9630172a4"
+      },
+      {
+        "bytes": 8124,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/surviving-workspace/correlations/fixture-remote-request-1.helper-capture.json",
+        "sha256": "6fe7761ff13c0d11d3fda0afb49fce5795f1aa50e4eb8019dd0d9a33293d37e9"
+      },
+      {
+        "bytes": 83,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/surviving-workspace/correlations/fixture-remote-request-1.json",
+        "sha256": "e13f777481c6a4f7299bb666a17a108246b1160cc922378e760fa32eafa0b725"
+      },
+      {
+        "bytes": 23456,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/telemetry-extension.bin",
+        "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+      },
+      {
+        "bytes": 2136,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/truststore-metadata.json",
+        "sha256": "1ed0d094029e9fa56b57d5373b2ae7c9262c568c7f7ab0fe3363b7f8b3349deb"
+      },
+      {
+        "bytes": 735,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0001.body",
+        "sha256": "d19353256c97ae4579fcf3f695f24ab23db44ddc561d0ec32bc7a091ecda8dab"
+      },
+      {
+        "bytes": 5789880,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0002.body",
+        "sha256": "55de462cec6e829eaa450897ed3ffd03e1efdd76b7522711695c9487e734b39a"
+      },
+      {
+        "bytes": 131907,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0003.body",
+        "sha256": "a511cadb1c4e72b8b895916cf1acdb83bd6ed371f1aac5e53adbca1db91bfb71"
+      },
+      {
+        "bytes": 3010136,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0004.body",
+        "sha256": "46f5d2a988c26963fe1637a58e54ddbad57b2d46b3069a764555184671c86726"
+      },
+      {
+        "bytes": 136807,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0005.body",
+        "sha256": "bd0a61c705aa31d6b46e8ec13a01cd6d5a6670dbb5cf743360024273331f1d99"
+      },
+      {
+        "bytes": 398,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0006.body",
+        "sha256": "87b85973e2fec75d193af3c5d63f1a3987041bff5b3cf0ab3a0bcfa9b9c0f37b"
+      },
+      {
+        "bytes": 1547,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0007.body",
+        "sha256": "9ca778a456a0605849c9e77422edf38532b0d3d3c6aea4ca6bbe71a78ac27804"
+      },
+      {
+        "bytes": 2656,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0008.body",
+        "sha256": "b95be25f1f4fbc573e68ad79f0f196a4b3871d2bc3e6f3ae93f4f940f2988ba8"
+      },
+      {
+        "bytes": 1504,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0009.body",
+        "sha256": "f95c1705cd9e3893b733327da7f2247bc7339931c7837d5d1ab1be735fd61ee4"
+      },
+      {
+        "bytes": 4096,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0010.body",
+        "sha256": "2c2ad2584c42d8a66217eaa709e2eac3f8261b3b2648e89d62d3936f39ab6ab1"
+      },
+      {
+        "bytes": 739,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0011.body",
+        "sha256": "3d9fea9e8d6d5ca384928519096610733ba919ea4c4b146baa654a444d08cde6"
+      },
+      {
+        "bytes": 160,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0012.body",
+        "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f"
+      },
+      {
+        "bytes": 529,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0013.body",
+        "sha256": "61c4b13eb0289244ee2c1fdee4c66b15cabe4d00757c442b229f8ff481a259e9"
+      },
+      {
+        "bytes": 201195,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0014.body",
+        "sha256": "61a4d36187660b7055b8c289ee5e15976241eabb4815c6e513362ad69a9660b5"
+      },
+      {
+        "bytes": 8124,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0015.body",
+        "sha256": "6fe7761ff13c0d11d3fda0afb49fce5795f1aa50e4eb8019dd0d9a33293d37e9"
+      },
+      {
+        "bytes": 1086,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0016.body",
+        "sha256": "5fc837cf4356c336c12fcbcecaab00d477a70ef0617b78880b00fadf42ed49fd"
+      },
+      {
+        "bytes": 1084,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0017.body",
+        "sha256": "ac89c41cafec44ba3e67d20a4b0de42b3b2de76af164f8dbd407463df19f9a9a"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/public-certificate-inspection.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 3206,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/public-certificate-inspection.txt",
+        "sha256": "1f83b244dbbe399effb87924edd4c09d0e6b5aa28b81f4d654fcbe2384b3b804"
+      },
+      {
+        "bytes": 1176,
+        "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/public-certificate.pem",
+        "sha256": "39cb9b6e42bed7cc9481034dfc5992d4bce751811126f0ee0fb185621b74ef82"
+      }
+    ]
   },
   "historical_controller_only_rebind": {
     "additional_lifetime_dispatches": 2,
@@ -392,35 +1181,7 @@
     "strict_worker_reuse": true,
     "target_cell_id": "Q3-sf2-m10240-n1"
   },
-  "local_readiness_source_delta": {
-    "added_frozen_paths_from_prior_accepted_freeze": [],
-    "baseline_canonical_sha256": "1d11d11b7d832ddab2d212ef786dc216d085f9f57dbf4fd69b69589b56e90ddd",
-    "changed_frozen_paths_from_prior_accepted_freeze": [
-      "src/bin/telemetry_extension.rs"
-    ],
-    "prior_controller_source_freeze_sha256": "04fd8471cdc116e9a30d2bb4331c000ba59b4222145a129f3dcb720950897cce",
-    "rust_group_allocation_source_sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e",
-    "scope": "Only src/bin/telemetry_extension.rs changed since the previously accepted 04fd source freeze; root-reviewed patch confirms bounded dynamic group allocation with prior limits and worker ownership unchanged.",
-    "source_delta_patch": {
-      "bytes": 2476,
-      "path": "evidence/qualification/platform-group-allocation-v1/source-delta-reviewed.patch",
-      "sha256": "7fab1dd7b8a07537fea48e3159f0a4453783782a9a84fe798416f1b97175c00c"
-    },
-    "source_delta_review": {
-      "bytes": 2037,
-      "path": "evidence/qualification/platform-group-allocation-v1/source-delta-review.json",
-      "sha256": "76988c9a1c56abefb5f82bdbd0d17b887a8c417d1792be8a0edd080a6fd26a8c"
-    },
-    "source_delta_review_action": {
-      "bytes": 707,
-      "path": "evidence/actions/6ed71b297fef462f9575db91837101c4/terminal.json",
-      "sha256": "d9ee685eea918e5f2707133f384ae20cdeac85ae2a5d235017c2e02aea52ab6a"
-    }
-  },
-  "main_campaign_admitted": false,
-  "outcome": "PASS",
-  "physical_rss_hard_cap": false,
-  "platform_group_fixture_evidence": {
+  "historical_platform_group_fixture_evidence": {
     "archive": {
       "bytes": 139559,
       "path": "evidence/qualification/platform-group-allocation-v1/run-006-output/platform-group-allocation-v1-run-006-268fa6b1-a456-4b3b-be24-806cee7b4511.tar.gz",
@@ -457,31 +1218,127 @@
       "sha256": "d3c26a70dd2b742a1169355141f0b91f3518cc8a893e7105c2b5a9139007a4e3"
     }
   },
+  "local_readiness_source_delta": {
+    "baseline_canonical_sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9",
+    "baseline_source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+    "changed_frozen_paths": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "src/collector_s3.rs",
+      "src/s3.rs"
+    ],
+    "limits_changed": false,
+    "runtime_qualification_claimed_by_source_review": false,
+    "scope": "Supply Base64 of the known SHA256 as explicit S3 checksum for streamed collector chunks and immutable evidence files; pinned SDK disables default trailer/aws-chunked encoding for explicit checksum.",
+    "source_delta_patch": {
+      "bytes": 22454,
+      "path": "evidence/qualification/checksum-requalification-v1/source-delta-reviewed.patch",
+      "sha256": "f04b1624774e7f2f137461ebbd03b74938fd85ebefa9b6aae9374a1c1e85ac59"
+    },
+    "source_delta_review": {
+      "bytes": 4100,
+      "path": "evidence/qualification/checksum-requalification-v1/root-source-review.json",
+      "sha256": "e2915d622e6e844f6d2f787f9c82e10df90f458b8cf9c5c6a868ce3192bbe05b"
+    },
+    "source_objects": [
+      {
+        "bytes": 119744,
+        "path": "evidence/source/objects/49bc2ac372e9392707a4b557c2c1bc7977fef0b938a4dd827afe6398a3cba608",
+        "sha256": "49bc2ac372e9392707a4b557c2c1bc7977fef0b938a4dd827afe6398a3cba608"
+      },
+      {
+        "bytes": 119755,
+        "path": "evidence/source/objects/e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b",
+        "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+      },
+      {
+        "bytes": 2454,
+        "path": "evidence/source/objects/cf0308cf2b96a7c41d67f3ab66aae885f1dc35f71b59a1529a9d3525acddfb51",
+        "sha256": "cf0308cf2b96a7c41d67f3ab66aae885f1dc35f71b59a1529a9d3525acddfb51"
+      },
+      {
+        "bytes": 2473,
+        "path": "evidence/source/objects/a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413",
+        "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+      },
+      {
+        "bytes": 28240,
+        "path": "evidence/source/objects/e28c37b5597b847f46cfbd7d1924864895e96685eebcd75c6671390ee76ac3d5",
+        "sha256": "e28c37b5597b847f46cfbd7d1924864895e96685eebcd75c6671390ee76ac3d5"
+      },
+      {
+        "bytes": 33507,
+        "path": "evidence/source/objects/0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872",
+        "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
+      },
+      {
+        "bytes": 64578,
+        "path": "evidence/source/objects/b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516",
+        "sha256": "b147e4705e54c0a5aeb66a2cb190300dc276512021045cb051b7bb41b1e2c516"
+      },
+      {
+        "bytes": 74431,
+        "path": "evidence/source/objects/7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154",
+        "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+      }
+    ]
+  },
+  "main_campaign_admitted": false,
+  "outcome": "PASS",
+  "physical_rss_hard_cap": false,
+  "platform_event_batch_snapshot_evidence": {
+    "normalized_body": {
+      "bytes": 529,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0013.body",
+      "sha256": "61c4b13eb0289244ee2c1fdee4c66b15cabe4d00757c442b229f8ff481a259e9"
+    },
+    "raw_body": {
+      "bytes": 160,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-output/pressure-run012/pressure-fixture/uploaded-objects/object-0012.body",
+      "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f"
+    },
+    "semantics": "ARCHIVED_THIS_BATCH_ONLY; global_capture_complete=false"
+  },
+  "previous_receipt_root_review": {
+    "candidate_sha256": "66162fa8be35d67326b50d9c32bd67670e18c61867dd46b7888582872747a23c",
+    "method": "Rehashed every candidate reference, preserved active canonical bytes by hash, replaced canonical atomically, and validated the exact live build gate.",
+    "original_receipt_sha256": "1d11d11b7d832ddab2d212ef786dc216d085f9f57dbf4fd69b69589b56e90ddd"
+  },
   "prior_root_review": {
     "candidate_sha256": "cfbf211ba4f1f9d68c40ccaed2bb090c87906d97f17576c654b0fbaf474c65fb",
     "method": "Rehashed candidate evidence, preserved active canonical bytes by hash, then validated the replaced canonical receipt against the current build gate.",
     "original_receipt_sha256": "3115657412fb07abcbce52e2c4b50ee3bdd4fefef2101bcbda57f964b9d15def"
   },
   "qualification_evidence_index": {
+    "al2023_pressure_fixture_audit": {
+      "bytes": 28275,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-independent-audit-v1.json",
+      "sha256": "2018e09cdb1f28ba6d622892005e6956d892419b634f62e62cb4d165f485bb17"
+    },
+    "al2023_pressure_root_diagnostic_review": {
+      "bytes": 1922,
+      "path": "evidence/qualification/platform-group-allocation-v1/al2023-analysis/pressure-run012-root-diagnostic-review-v1.json",
+      "sha256": "ec66616d640d3652ed037e9f7fbdfdb679ebd2115d6b80b596721f96f0795ded"
+    },
     "package_identity_review": {
-      "bytes": 2593,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/package-review-v1.json",
-      "sha256": "ae81dd66136e2b97a342a1b6cff8327bd1bd222de982dbc48f5eb14cdc185d8c"
+      "bytes": 3003,
+      "path": "evidence/actions/961c23fe9a2448bf8cf80b254d2d6306/package-review.json",
+      "sha256": "154147fae1baf1ba1aef9d24e15c78fdaf80eba1e40751770d82b645053f91cb"
     },
-    "paired_run_audit": {
-      "bytes": 28240,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/paired-run-archive-audit-v1.json",
-      "sha256": "42d97a27c593ce29f2e2455dafbe8352bbae6e3b83490330511c47992c795dad"
+    "q3_q9_archive_audit": {
+      "bytes": 31349,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/q3-q9-current-build-archive-audit-v1.json",
+      "sha256": "20b3783c9703eaa26599de7f08b313cadf608b18c2f3d495cad58497ff768d93"
     },
-    "platform_batch_fixture_audit": {
-      "bytes": 23167,
-      "path": "evidence/qualification/platform-group-allocation-v1/audit-run-006.json",
-      "sha256": "1128ee0f6264215cf20b36a60c41299e9d2ef97e2791dd4409da9c65b3e7a33e"
+    "root_source_delta_review": {
+      "bytes": 4100,
+      "path": "evidence/qualification/checksum-requalification-v1/root-source-review.json",
+      "sha256": "e2915d622e6e844f6d2f787f9c82e10df90f458b8cf9c5c6a868ce3192bbe05b"
     },
     "six_case_protocol_audit": {
-      "bytes": 15602,
-      "path": "evidence/qualification/platform-group-allocation-v1/worker-fixtures/protocol/audit-report-run003-v2.json",
-      "sha256": "9c6578d923da89537de4c8a1ed32edb841af2c62d4346d46c5d1a8778750f010"
+      "bytes": 364459,
+      "path": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/protocol-run003-audit-v1/audit-report-v1.json",
+      "sha256": "9b4263a8737a24243c4d0ceff2fc79e9540397a1d0e4d2ab34084d20d6034c17"
     }
   },
   "qualification_stage": "LOCAL_PINNED_X86_READINESS",
@@ -496,11 +1353,11 @@
     "worker_fixed_heap_bytes": 16777216,
     "worker_producer_arena_bytes": 4194304
   },
-  "review_script_sha256": "4754ba7a6f752f77de34c1fc52049f3b1f24e5e7ecfeb9afd1873066a0c08387",
+  "review_script_sha256": "4796581f077be02792976705d973e28cc9cdb7c95d2fd19ace27ec70bb47dec1",
   "root_review": {
-    "candidate_sha256": "66162fa8be35d67326b50d9c32bd67670e18c61867dd46b7888582872747a23c",
-    "method": "Rehashed every candidate reference, preserved active canonical bytes by hash, replaced canonical atomically, and validated the exact live build gate.",
-    "original_receipt_sha256": "1d11d11b7d832ddab2d212ef786dc216d085f9f57dbf4fd69b69589b56e90ddd"
+    "candidate_sha256": "dc5cf4c3ed2111243dfc4a04197146836c8f8280198c9958eb3cb9e7e9d6d225",
+    "method": "Rehashed all evidence, preserved active canonical bytes by hash, atomically replaced canonical, and checked the live build/allocation gate.",
+    "original_receipt_sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9"
   },
   "schema_version": 1,
   "scope_limits": [
@@ -509,8 +1366,8 @@
     "8 MiB remains unassigned; this is not a physical RSS cap or full-cap saturation proof.",
     "These finite local component receipts do not establish AWS behavior or main-campaign readiness, stress, overhead, or fault qualification."
   ],
-  "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
-  "telemetry_layer_sha256": "92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba",
+  "source_freeze_sha256": "10416f686b563c0949c298c57192d2b06e84308b6a083ed5cd2dffbe34b3a3b4",
+  "telemetry_layer_sha256": "802aea94f4431189fd75e2fdbad714cd724ee03b1012431877a399d7f3c47320",
   "unassigned_headroom_bytes": 8388608,
-  "worker_package_sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304"
+  "worker_package_sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402"
 }
