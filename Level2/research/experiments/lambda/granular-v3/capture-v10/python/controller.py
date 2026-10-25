@@ -149,8 +149,16 @@ def read_records(path):
 
 class CellState:
     """Pending dispatches block progress. Every dispatch, including failure, consumes cap."""
-    def __init__(self, definition, records=(), eligible_attempt_ids=None):
-        self.definition = definition
+    def __init__(self, definition, records=(), eligible_attempt_ids=None, cell_id=None):
+        records = list(records)
+        self.definition = dict(definition)
+        overrides = self.definition.pop('approved_cell_caps', {})
+        if cell_id is None:
+            identities = {row.get('cell_id') for row in records}
+            if len(identities) == 1:
+                cell_id = next(iter(identities))
+        if cell_id in overrides:
+            self.definition['cap'] = overrides[cell_id]
         self.dispatches = {}; self.outcomes = {}; self.process_id = None
         self.conditioned = 0; self.retained = 0
         self.eligible_attempt_ids = eligible_attempt_ids
@@ -378,11 +386,11 @@ def block_ledger_binding(root, config, block):
         raise ValueError('PLATFORM_LEDGER_UNKNOWN_CELL')
     cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
     current_ids = cohort['current_attempt_ids'] if cohort else None
-    states = {cell: CellState(control, [r for r in records if r['cell_id'] == cell], current_ids)
+    states = {cell: CellState(control, [r for r in records if r['cell_id'] == cell], current_ids, cell_id=cell)
               for cell in expected}
-    if any(len(state.dispatches) > control['cap'] for state in states.values()):
+    if any(len(state.dispatches) > state.definition['cap'] for state in states.values()):
         raise ValueError('PLATFORM_LEDGER_ATTEMPT_CAP_EXCEEDED')
-    terminal = all(not state.pending and (state.complete or len(state.dispatches) >= control['cap'])
+    terminal = all(not state.pending and (state.complete or len(state.dispatches) >= state.definition['cap'])
                    for state in states.values())
     binding = {'block': block, 'ledger_path': str(path.relative_to(root)), 'ledger_sha256': before,
             'order_path': str(order_path.relative_to(root)), 'order_sha256': digest(order_path),
@@ -1319,7 +1327,7 @@ def run_block(root, config, block, limit=None):
     root = Path(root); verify_sources(root)
     order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())
     records = read_records(ledger_path(root, block)); attempted = 0
-    states = {c['cell_id']: CellState(config['blocks'][block], [r for r in records if r['cell_id'] == c['cell_id']]) for c in order}
+    states = {c['cell_id']: CellState(config['blocks'][block], [r for r in records if r['cell_id'] == c['cell_id']], cell_id=c['cell_id']) for c in order}
     if any(s.pending for s in states.values()):
         raise RuntimeError('UNRESOLVED_INVOCATION_REQUIRES_RECONCILIATION')
     from deployment_generation import resolve_generation, load_generation_index
@@ -1331,7 +1339,7 @@ def run_block(root, config, block, limit=None):
     current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
     if current_attempt_ids is not None:
         states = {c['cell_id']: CellState(config['blocks'][block],
-                    [r for r in records if r['cell_id'] == c['cell_id']], current_attempt_ids) for c in order}
+                    [r for r in records if r['cell_id'] == c['cell_id']], current_attempt_ids, cell_id=c['cell_id']) for c in order}
     for record in records:
         if (current_attempt_ids is not None and record.get('attempt_id') not in current_attempt_ids):
             continue
@@ -1491,7 +1499,7 @@ def resolve_attempt(root, block, attempt_id, proof_path, config=None):
                 'worker_final_object_sha256': sha, 'request_sha256': dispatch['request_sha256'],
                 'controller_round_trip_status': 'UNKNOWN_IF_NOT_PERSISTED', 'final_cleanup_status': 'UNKNOWN'})
         cell = next(c for c in json.loads((root / 'evidence/orders' / (block + '.json')).read_text()) if c['cell_id'] == dispatch['cell_id'])
-        state = CellState(config['blocks'][block], [r for r in records if r['cell_id'] == cell['cell_id']])
+        state = CellState(config['blocks'][block], [r for r in records if r['cell_id'] == cell['cell_id']], cell_id=cell['cell_id'])
         timing_path = base / 'invoke-controller-timing.json'
         timing = json.loads(timing_path.read_text())['controller_round_trip_ns'] if timing_path.exists() else None
         with ControllerTimings(base, attempt_id, operation='reconcile_without_reinvoke').activate():
@@ -1583,7 +1591,7 @@ def cell_terminal_states(control, order, records, eligible_attempt_ids=None):
     result = {}
     for cell in order:
         related = [r for r in records if r['cell_id'] == cell['cell_id']]
-        state = CellState(control, related, eligible_attempt_ids)
+        state = CellState(control, related, eligible_attempt_ids, cell_id=cell['cell_id'])
         final = [r for r in related if r['record_type'] == 'OUTCOME']
         categories = Counter((r.get('observation', {}).get('failure') or {}).get('category', 'UNKNOWN') for r in final)
         current_final = [r for r in final if eligible_attempt_ids is None or r.get('attempt_id') in eligible_attempt_ids]
@@ -1593,7 +1601,7 @@ def cell_terminal_states(control, order, records, eligible_attempt_ids=None):
             status, feasibility = 'PENDING_TRANSPORT_OR_ARCHIVE', 'UNKNOWN'
         elif state.complete:
             status, feasibility = 'COMPLETE', 'FEASIBLE_COMPLETE'
-        elif len(state.dispatches) < control['cap']:
+        elif len(state.dispatches) < state.definition['cap']:
             status, feasibility = 'INCOMPLETE', 'UNKNOWN'
         else:
             status, feasibility = 'CAP_EXHAUSTED', 'UNKNOWN'

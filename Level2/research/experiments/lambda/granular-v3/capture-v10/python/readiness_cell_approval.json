@@ -1,0 +1,17 @@
+{
+  "additional_attempts": 2,
+  "approval_answer": "Approve two additional attempts",
+  "approved_at_utc": "2026-10-25T11:49:47.233010+00:00",
+  "block": "readiness",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cell_id": "Q3-sf2-m10240-n1",
+  "dispatch_refunds": false,
+  "global_attempt_ceiling": 15584,
+  "new_cell_cap": 4,
+  "old_cell_cap": 2,
+  "other_cell_caps_unchanged": true,
+  "schema_version": 1,
+  "shared_readiness_ceiling": 181,
+  "source": "Direct owner reply to the bounded readiness-cell amendment question in this chat",
+  "status": "OWNER_APPROVED"
+}

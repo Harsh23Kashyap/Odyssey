@@ -1,12 +1,14 @@
 """Validate optional shared-budget amendments and engineering reallocation decisions.
 
-No amendment is active unless config references an exact hash-bound artifact.
+Shared-budget amendments require exact hash-bound config references. The single-cell
+readiness exception uses separately hash-pinned, frozen controller policy data.
 Direct owner approvals and delegated engineering decisions remain distinct. The
 original local cell controls and global ceiling remain authoritative. Recorded
 provenance is procedural and cannot cryptographically authenticate its human author.
 """
 from pathlib import Path
 import json
+import hashlib
 import os
 from actions import digest
 
@@ -580,3 +582,28 @@ def validate_phase_continuation_r10(root, config, campaigns=None):
         'derivation':{'path':str(derivation.relative_to(root)),'sha256':digest(derivation)},
         'historical_readiness_dispatches':101,'maximum_new_campaign_readiness_dispatches':80,
         'new_shared_readiness_ceiling':181,'readiness_approval':readiness_approval}
+
+
+CELL_CAP_APPROVAL_SHA256 = "af648fe9bdc5b2efc5c3bc44e4e1ce072ada26c8521232168788d5f67ba56342"
+CELL_CAP_APPROVAL_PATH = 'python/readiness_cell_approval.json'
+
+def approved_cell_caps(root, config):
+    """The owner permits two additional lifetime dispatches for one readiness cell."""
+    path = Path(root) / CELL_CAP_APPROVAL_PATH
+    if not path.exists():
+        return {}
+    if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != CELL_CAP_APPROVAL_SHA256:
+        raise ValueError('READINESS_CELL_APPROVAL_BYTES_CHANGED')
+    approval = json.loads(path.read_text())
+    expected = {'schema_version':1, 'status':'OWNER_APPROVED',
+        'campaign_id':'lambda-granular-v3-capture-r10', 'block':'readiness',
+        'cell_id':'Q3-sf2-m10240-n1', 'old_cell_cap':2, 'new_cell_cap':4,
+        'additional_attempts':2, 'shared_readiness_ceiling':181,
+        'global_attempt_ceiling':15584, 'dispatch_refunds':False,
+        'other_cell_caps_unchanged':True, 'approval_answer':'Approve two additional attempts'}
+    if any(approval.get(k) != v for k,v in expected.items()):
+        raise ValueError('READINESS_CELL_APPROVAL_SCOPE_CHANGED')
+    control = config.get('blocks', {}).get('readiness', {})
+    if config.get('campaign_id') != approval['campaign_id'] or config.get('attempt_ceiling') != 15584 or control.get('cells') != 40 or control.get('cap') != 2:
+        raise ValueError('READINESS_CELL_APPROVAL_CONFIGURATION_CHANGED')
+    return {approval['cell_id']: approval['new_cell_cap']}

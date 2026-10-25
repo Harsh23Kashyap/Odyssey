@@ -181,6 +181,10 @@ def configuration(root):
         if block['conditioning'] + block['retained'] > block['cap']:
             raise ValueError('IMPOSSIBLE_BLOCK_CONTROLS')
     telemetry_resource_contract(value, root)
+    from budget_policy import approved_cell_caps
+    overrides = approved_cell_caps(root, value)
+    if overrides:
+        value['blocks']['readiness']['approved_cell_caps'] = overrides
     value['_config_sha256'] = digest(path)
     value['_data_sha256'] = digest(Path(root) / 'config/dataset-manifest.json')
     return value
