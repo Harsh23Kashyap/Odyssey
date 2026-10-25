@@ -1,0 +1,52 @@
+{
+  "status": "ROOT_REVIEWED_LOCAL_PRESSURE_DIAGNOSTIC",
+  "created_utc": "2026-10-25T18:08:24.889388+00:00",
+  "recorded_puts_verified": 17,
+  "final_status": {
+    "schema_version": 4,
+    "environment_id": "9234b476-cf83-431c-838c-a82ab03768fc",
+    "updated_unix_ms": 1792951138530,
+    "revision": 6,
+    "status_write_errors": 0,
+    "accepted_batches": 1,
+    "exported_batches": 1,
+    "remote_status_errors": 0,
+    "last_exported_raw_batch": {
+      "bucket": "fixture-bucket",
+      "bytes": 160,
+      "key": "campaigns/fixture-campaign/platform-raw/9234b476-cf83-431c-838c-a82ab03768fc/169f0a96-35a7-4a9f-8a52-5d99f3b5e3ef.json",
+      "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f",
+      "version_id": "fixture-v1"
+    },
+    "runtime_done_archived_requests": [
+      "fixture-remote-request-1"
+    ],
+    "helper_capture_archived_requests": [
+      "fixture-remote-request-1"
+    ],
+    "helper_capture_incomplete_requests": [],
+    "helper_capture_complete_requests": [
+      "fixture-remote-request-1"
+    ],
+    "invocation_drain_failures": 0,
+    "pending_files": 0,
+    "pending_bytes": 0,
+    "spool_high_water_bytes": 160,
+    "orphan_files": 0,
+    "archived_orphan_files": 0,
+    "receive_errors": 0,
+    "export_errors": 0,
+    "malformed_batches": 0,
+    "unjoined_events": 0,
+    "aws_drop_notifications": 0,
+    "upload_elapsed_ns": 33067000,
+    "last_errors": [],
+    "shutdown_requested": true,
+    "shutdown_flush_complete": true
+  },
+  "broken_pipe_scope": "TLS request-line read before parsing a new HTTP request; exact socket initiation cause not established. No recorded upload loss observed.",
+  "batch_global_false_semantics": "ARCHIVED_THIS_BATCH_ONLY; not final invocation completeness",
+  "scope": "LOCAL_FIXTURE_ONLY",
+  "main_campaign_admitted": false,
+  "source_report_sha256": "7eb07b7d592aacd7cfdfd2545a4c44de6efd9f85be58c33fb0b34cbfe8f515c0"
+}
