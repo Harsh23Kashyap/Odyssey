@@ -9,6 +9,7 @@ default = []
 lambda = ["dep:lambda_runtime", "dep:aws-config", "dep:aws-sdk-s3", "dep:ureq"]
 
 [dependencies]
+base64 = "=0.22.1"
 datafusion = "=50.3.0"
 arrow-json = "=56.2.1"
 parquet = "=56.2.1"

@@ -2093,6 +2093,7 @@ dependencies = [
  "arrow-json",
  "aws-config",
  "aws-sdk-s3",
+ "base64",
  "chrono",
  "clap",
  "datafusion",

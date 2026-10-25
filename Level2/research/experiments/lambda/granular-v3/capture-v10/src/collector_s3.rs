@@ -305,6 +305,7 @@ pub async fn put_chunk(
     chunk: &ChunkRecord,
     capture: &Capture,
 ) -> io::Result<String> {
+    let checksum_sha256 = edinburgh_granular_v3::s3::sha256_checksum_header(&chunk.sha256)?;
     let body = aws_sdk_s3::primitives::ByteStream::from_path(path)
         .await
         .map_err(io::Error::other)?;
@@ -314,6 +315,7 @@ pub async fn put_chunk(
         .key(key)
         .if_none_match("*")
         .metadata("sha256", &chunk.sha256)
+        .checksum_sha256(checksum_sha256)
         .body(body)
         .customize()
         .interceptor(capture.interceptor("PUT"))
@@ -606,8 +608,108 @@ mod tests {
         assert!(append(&p.join("collector-s3.jsonl"), &chunk(), &c, true).is_err());
         std::fs::remove_dir_all(p).unwrap();
     }
-    // The real file-backed SDK body uses AWS signed chunk framing. Verify its
-    // decoded payload without disabling checksum/signing behavior in the client.
+    #[tokio::test]
+    async fn file_backed_put_sends_checksum_header_and_replays_raw_64k_body() {
+        use aws_sdk_s3::config::{retry::RetryConfig, BehaviorVersion, Credentials, Region};
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let payload = vec![0x5a; 64 * 1024];
+        let hash = edinburgh_granular_v3::sha256(&payload);
+        let checksum = edinburgh_granular_v3::s3::sha256_checksum_header(&hash).unwrap();
+        let server_payload = payload.clone();
+        let server_hash = hash.clone();
+        let server_checksum = checksum.clone();
+        let server = tokio::spawn(async move {
+            for attempt in 0..2 {
+                let (mut stream, _) = listener.accept().await.unwrap();
+                let mut request = Vec::new();
+                let mut scratch = [0u8; 4096];
+                let header_end = loop {
+                    let n = stream.read(&mut scratch).await.unwrap();
+                    assert!(n > 0);
+                    request.extend_from_slice(&scratch[..n]);
+                    if let Some(i) = request.windows(4).position(|w| w == b"\r\n\r\n") {
+                        break i + 4;
+                    }
+                };
+                let headers_raw = String::from_utf8_lossy(&request[..header_end]).into_owned();
+                let headers = headers_raw.to_ascii_lowercase();
+                let content_length = headers
+                    .lines()
+                    .find_map(|line| {
+                        line.strip_prefix("content-length:")
+                            .map(|v| v.trim().parse::<usize>().unwrap())
+                    })
+                    .expect("file-backed PUT must provide content length");
+                while request.len() < header_end + content_length {
+                    let n = stream.read(&mut scratch).await.unwrap();
+                    assert!(n > 0);
+                    request.extend_from_slice(&scratch[..n]);
+                }
+                assert!(headers.starts_with("put "));
+                assert_eq!(content_length, server_payload.len());
+                let observed_checksum = headers_raw.lines().find_map(|line| {
+                    let (name, value) = line.split_once(':')?;
+                    name.eq_ignore_ascii_case("x-amz-checksum-sha256")
+                        .then(|| value.trim())
+                });
+                assert_eq!(observed_checksum, Some(server_checksum.as_str()));
+                assert!(headers.contains("if-none-match: *"));
+                assert!(!headers.contains("content-encoding: aws-chunked"));
+                assert!(!headers.contains("x-amz-trailer:"));
+                let body = &request[header_end..header_end + content_length];
+                assert_eq!(body, server_payload);
+                assert_eq!(edinburgh_granular_v3::sha256(body), server_hash);
+                if attempt == 0 {
+                    let error_body = b"<Error><Code>SlowDown</Code></Error>";
+                    let response = format!("HTTP/1.1 503 Slow Down\r\nContent-Length: {}\r\nContent-Type: application/xml\r\nConnection: close\r\n\r\n", error_body.len());
+                    stream.write_all(response.as_bytes()).await.unwrap();
+                    stream.write_all(error_body).await.unwrap();
+                } else {
+                    stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\nx-amz-version-id: checksum-fixture-v1\r\nETag: \"checksum-fixture-etag\"\r\nConnection: close\r\n\r\n").await.unwrap();
+                }
+                stream.shutdown().await.unwrap();
+            }
+        });
+        let client = Client::from_conf(
+            aws_sdk_s3::Config::builder()
+                .behavior_version(BehaviorVersion::latest())
+                .region(Region::new("fixture-region"))
+                .credentials_provider(Credentials::new(
+                    "fixture", "fixture", None, None, "fixture",
+                ))
+                .endpoint_url(format!("http://{address}"))
+                .force_path_style(true)
+                .retry_config(RetryConfig::standard().with_max_attempts(2))
+                .build(),
+        );
+        let p = dir();
+        let file = p.join("chunk.gtrace");
+        std::fs::write(&file, &payload).unwrap();
+        let chunk: ChunkRecord = serde_json::from_value(json!({
+            "ordinal":0,"filename":"chunk.gtrace","bytes":payload.len(),"sha256":hash,
+            "events":0,"first_sequence":0,"last_sequence":0
+        }))
+        .unwrap();
+        let capture = Capture::new();
+        let result = tokio::time::timeout(
+            std::time::Duration::from_secs(15),
+            put_chunk(&client, "fixture", "chunk", &file, &chunk, &capture),
+        )
+        .await
+        .unwrap()
+        .unwrap();
+        server.await.unwrap();
+        assert_eq!(
+            serde_json::from_str::<Value>(&result).unwrap()["reconciled_existing"],
+            false
+        );
+        assert!(capture.complete());
+        std::fs::remove_dir_all(p).unwrap();
+    }
+    // The legacy fixture below continues to cover 503, conditional conflict,
+    // HEAD and GET reconciliation using a small file-backed body.
     fn decode_aws_chunks(mut framed: &[u8]) -> Vec<u8> {
         let mut payload = Vec::new();
         loop {

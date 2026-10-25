@@ -10,6 +10,7 @@ use aws_sdk_s3::{
     },
     Client,
 };
+use base64::Engine as _;
 use granular_trace::{Ids, Outcome, TraceContext};
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -520,22 +521,27 @@ pub async fn download(
     let mut tasks = tokio::task::JoinSet::new();
     for (id, input) in files.iter().enumerate() {
         let input = telemetry_scope(|| input.clone());
-        let (client, bucket, root, sem, active, peak) = telemetry_scope(|| (
-            client.clone(),
-            bucket.to_string(),
-            root.to_path_buf(),
-            sem.clone(),
-            active.clone(),
-            peak.clone(),
-        ));
-        let ctx = telemetry_scope(|| trace.with_ids(Ids {
-            file: Some(id as u64),
-            ..Default::default()
-        }));
+        let (client, bucket, root, sem, active, peak) = telemetry_scope(|| {
+            (
+                client.clone(),
+                bucket.to_string(),
+                root.to_path_buf(),
+                sem.clone(),
+                active.clone(),
+                peak.clone(),
+            )
+        });
+        let ctx = telemetry_scope(|| {
+            trace.with_ids(Ids {
+                file: Some(id as u64),
+                ..Default::default()
+            })
+        });
         let taskctx = telemetry_scope(|| ctx.clone());
         // Charge task storage and instrumentation at construction. The future's
         // later I/O polls run without an allocation guard.
-        telemetry_scope(|| tasks.spawn(ctx.instrument("s3.object",async move{
+        telemetry_scope(|| {
+            tasks.spawn(ctx.instrument("s3.object",async move{
             let ctx=taskctx;let start=Instant::now();let wait=Instant::now();let _permit=sem.acquire_owned().await?;let queue_ns=elapsed(wait);
             let n=active.fetch_add(1,Ordering::SeqCst)+1;peak.fetch_max(n,Ordering::SeqCst);ctx.event("s3.semaphore.acquired",Outcome::Ok,queue_ns,0);
             let mut record=telemetry_scope(|| json!({"object_id":id,"bucket":bucket,"key":input.key,"expected_version_id":input.version_id,"expected_size_bytes":input.size_bytes,"expected_sha256":input.sha256,"queue_wait_ns":queue_ns,"role":"input","bytes":0,"written_bytes":0,"chunks":0,"body_read_ns":null,"local_create_ns":null,"local_write_ns":null,"local_flush_ns":null,"failure":null}));
@@ -553,7 +559,8 @@ pub async fn download(
             active.fetch_sub(1,Ordering::SeqCst);telemetry_scope(|| {record["duration_ns"]=json!(elapsed(start));record["success"]=json!(outcome.is_ok());});
             if let Err(error)=outcome{telemetry_scope(|| record["error"]=json!(format!("{error:#}")));if let Some(failure)=record.get("failure"){ctx.metadata_ref(format_args!("s3-input-failure-{id}"),failure);}}
             Ok::<Value,anyhow::Error>(record)
-        })));
+        }))
+        });
     }
     let mut records = telemetry_scope(Vec::new);
     while let Some(result) = tasks.join_next().await {
@@ -689,6 +696,7 @@ pub async fn put_immutable_file(
     sha256: &str,
     expected_len: u64,
 ) -> Result<Value> {
+    let checksum_sha256 = sha256_checksum_header(sha256)?;
     let metadata = tokio::fs::metadata(path).await?;
     if metadata.len() != expected_len {
         anyhow::bail!("bounded artifact length changed before upload")
@@ -701,6 +709,7 @@ pub async fn put_immutable_file(
         .key(key)
         .if_none_match("*")
         .metadata("sha256", sha256)
+        .checksum_sha256(checksum_sha256)
         .body(body)
         .send()
         .await;
@@ -738,6 +747,41 @@ pub async fn put_immutable_file(
             )
         }
     }
+}
+
+/// Convert the recorder's hexadecimal SHA-256 identity to the
+/// Base64 value required by S3's explicit `x-amz-checksum-sha256` header.
+/// Supplying this header for streamed uploads disables SDK aws-chunked body
+/// framing while retaining server-side checksum verification.
+pub fn sha256_checksum_header(sha256_hex: &str) -> std::io::Result<String> {
+    fn nibble(value: u8) -> Option<u8> {
+        match value {
+            b'0'..=b'9' => Some(value - b'0'),
+            b'a'..=b'f' => Some(value - b'a' + 10),
+            b'A'..=b'F' => Some(value - b'A' + 10),
+            _ => None,
+        }
+    }
+    let input = sha256_hex.as_bytes();
+    if input.len() != 64 {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "SHA-256 identity must contain exactly 64 hexadecimal characters",
+        ));
+    }
+    let mut digest = [0u8; 32];
+    for (index, pair) in input.chunks_exact(2).enumerate() {
+        let high = nibble(pair[0]);
+        let low = nibble(pair[1]);
+        let (Some(high), Some(low)) = (high, low) else {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidInput,
+                "SHA-256 identity contains a non-hexadecimal character",
+            ));
+        };
+        digest[index] = high << 4 | low;
+    }
+    Ok(base64::engine::general_purpose::STANDARD.encode(digest))
 }
 
 /// Hash and upload a local artifact with one fixed-size project-owned buffer.
@@ -861,9 +905,8 @@ pub async fn put_workload_output(
                     })
                 });
                 let head_future = head_request.send();
-                let head_future = telemetry_scope(|| {
-                    hctx.instrument("s3.output.reconcile.head", head_future)
-                });
+                let head_future =
+                    telemetry_scope(|| hctx.instrument("s3.output.reconcile.head", head_future));
                 let existing = head_future.await;
                 telemetry_scope(|| {
                     record["head_ns"] = json!(elapsed(start));
@@ -1014,6 +1057,26 @@ mod output_upload_tests {
     use super::*;
     use granular_trace::{Recorder, TraceConfig};
 
+    #[test]
+    fn checksum_header_encodes_sha256_and_rejects_malformed_hex() {
+        assert_eq!(
+            sha256_checksum_header(&crate::sha256(b"abc")).unwrap(),
+            "ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0="
+        );
+        assert_eq!(
+            sha256_checksum_header(&crate::sha256(b"abc").to_uppercase()).unwrap(),
+            "ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0="
+        );
+        assert_eq!(
+            sha256_checksum_header("not-a-digest").unwrap_err().kind(),
+            std::io::ErrorKind::InvalidInput
+        );
+        assert_eq!(
+            sha256_checksum_header(&"g".repeat(64)).unwrap_err().kind(),
+            std::io::ErrorKind::InvalidInput
+        );
+    }
+
     #[tokio::test]
     async fn reconciliation_body_checks_hash_and_both_length_directions() {
         use aws_sdk_s3::primitives::ByteStream;
@@ -1064,6 +1127,7 @@ mod output_upload_tests {
                 let address = listener.local_addr().unwrap();
                 let hash = crate::sha256(b"data");
                 let server_hash = hash.clone();
+                let server_checksum = sha256_checksum_header(&hash).unwrap();
                 let server = tokio::spawn(async move {
                     for step in 0..3 {
                         let (mut stream, _) = listener.accept().await.unwrap();
@@ -1079,7 +1143,8 @@ mod output_upload_tests {
                             }
                             assert!(request.len() < 65536);
                         };
-                        let headers = String::from_utf8_lossy(&request[..end]).to_lowercase();
+                        let headers_raw = String::from_utf8_lossy(&request[..end]).into_owned();
+                        let headers = headers_raw.to_ascii_lowercase();
                         assert!(headers.starts_with(["put ", "head ", "get "][step]));
                         if step == 2 {
                             assert!(headers
@@ -1100,6 +1165,17 @@ mod output_upload_tests {
                             let n = stream.read(&mut scratch).await.unwrap();
                             assert!(n > 0);
                             request.extend_from_slice(&scratch[..n]);
+                        }
+                        if file_upload && step == 0 {
+                            let observed_checksum = headers_raw.lines().find_map(|line| {
+                                let (name, value) = line.split_once(':')?;
+                                name.eq_ignore_ascii_case("x-amz-checksum-sha256")
+                                    .then(|| value.trim())
+                            });
+                            assert_eq!(observed_checksum, Some(server_checksum.as_str()));
+                            assert!(!headers.contains("content-encoding: aws-chunked"));
+                            assert!(!headers.contains("x-amz-trailer:"));
+                            assert_eq!(&request[end..end + len], b"data");
                         }
                         let (status, body) = match step {
                             0 => (
@@ -1155,6 +1231,146 @@ mod output_upload_tests {
                 }
             }
         }
+    }
+
+    #[tokio::test]
+    async fn malformed_streamed_checksum_is_rejected_before_any_request() {
+        use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            tokio::time::timeout(std::time::Duration::from_millis(250), listener.accept())
+                .await
+                .is_err()
+        });
+        let client = Client::from_conf(
+            aws_sdk_s3::Config::builder()
+                .behavior_version(BehaviorVersion::latest())
+                .region(Region::new("fixture-region"))
+                .credentials_provider(Credentials::new(
+                    "fixture", "fixture", None, None, "fixture",
+                ))
+                .endpoint_url(format!("http://{address}"))
+                .force_path_style(true)
+                .build(),
+        );
+        let path = std::env::temp_dir().join(format!("malformed-sha-{}.bin", uuid::Uuid::new_v4()));
+        tokio::fs::write(&path, b"data").await.unwrap();
+        let error = put_immutable_file(
+            &client,
+            "fixture",
+            "object",
+            &path,
+            "z".repeat(64).as_str(),
+            4,
+        )
+        .await
+        .unwrap_err();
+        assert_eq!(
+            error.downcast_ref::<std::io::Error>().unwrap().kind(),
+            std::io::ErrorKind::InvalidInput
+        );
+        assert!(
+            server.await.unwrap(),
+            "invalid digest must not open an S3 request"
+        );
+        tokio::fs::remove_file(path).await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn streamed_file_server_rejects_a_mismatched_sha256_header() {
+        use aws_sdk_s3::config::{retry::RetryConfig, BehaviorVersion, Credentials, Region};
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let body = b"actual streamed body".to_vec();
+        let wrong_hash = crate::sha256(b"different body");
+        let expected_header = sha256_checksum_header(&wrong_hash).unwrap();
+        let server_body = body.clone();
+        let server = tokio::spawn(async move {
+            for step in 0..2 {
+                let (mut stream, _) = listener.accept().await.unwrap();
+                let mut request = Vec::new();
+                let mut scratch = [0u8; 1024];
+                let end = loop {
+                    let n = stream.read(&mut scratch).await.unwrap();
+                    assert!(n > 0);
+                    request.extend_from_slice(&scratch[..n]);
+                    if let Some(i) = request.windows(4).position(|w| w == b"\r\n\r\n") {
+                        break i + 4;
+                    }
+                };
+                let headers_raw = String::from_utf8_lossy(&request[..end]).into_owned();
+                let headers = headers_raw.to_ascii_lowercase();
+                if step == 0 {
+                    assert!(headers.starts_with("put "));
+                    let length = headers
+                        .lines()
+                        .find_map(|line| {
+                            line.strip_prefix("content-length:")
+                                .map(|n| n.trim().parse::<usize>().unwrap())
+                        })
+                        .expect("stream has content length");
+                    while request.len() < end + length {
+                        let n = stream.read(&mut scratch).await.unwrap();
+                        assert!(n > 0);
+                        request.extend_from_slice(&scratch[..n]);
+                    }
+                    assert_eq!(length, server_body.len());
+                    assert_eq!(&request[end..end + length], server_body);
+                    let observed_checksum = headers_raw.lines().find_map(|line| {
+                        let (name, value) = line.split_once(':')?;
+                        name.eq_ignore_ascii_case("x-amz-checksum-sha256")
+                            .then(|| value.trim())
+                    });
+                    assert_eq!(observed_checksum, Some(expected_header.as_str()));
+                    assert!(!headers.contains("content-encoding: aws-chunked"));
+                    assert!(!headers.contains("x-amz-trailer:"));
+                    assert_ne!(
+                        sha256_checksum_header(&crate::sha256(&request[end..end + length]))
+                            .unwrap(),
+                        expected_header
+                    );
+                    let bad_digest = b"<Error><Code>BadDigest</Code></Error>";
+                    let response = format!("HTTP/1.1 400 Bad Request\r\nContent-Length: {}\r\nContent-Type: application/xml\r\nConnection: close\r\n\r\n", bad_digest.len());
+                    stream.write_all(response.as_bytes()).await.unwrap();
+                    stream.write_all(bad_digest).await.unwrap();
+                } else {
+                    assert!(headers.starts_with("head "));
+                    stream.write_all(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nx-amz-error-code: NoSuchKey\r\nConnection: close\r\n\r\n").await.unwrap();
+                }
+                stream.shutdown().await.unwrap();
+            }
+        });
+        let client = Client::from_conf(
+            aws_sdk_s3::Config::builder()
+                .behavior_version(BehaviorVersion::latest())
+                .region(Region::new("fixture-region"))
+                .credentials_provider(Credentials::new(
+                    "fixture", "fixture", None, None, "fixture",
+                ))
+                .endpoint_url(format!("http://{address}"))
+                .force_path_style(true)
+                .retry_config(RetryConfig::standard().with_max_attempts(1))
+                .build(),
+        );
+        let path = std::env::temp_dir().join(format!("bad-checksum-{}.bin", uuid::Uuid::new_v4()));
+        tokio::fs::write(&path, &body).await.unwrap();
+        let _error = put_immutable_file(
+            &client,
+            "fixture",
+            "object",
+            &path,
+            &wrong_hash,
+            body.len() as u64,
+        )
+        .await
+        .unwrap_err();
+        server.await.unwrap();
+        // The mock returned BadDigest for the mismatched header, then 404 to
+        // the client's non-mutating HEAD reconciliation attempt. The streamed
+        // operation must surface an error instead of acknowledging the object.
+        tokio::fs::remove_file(path).await.unwrap();
     }
 
     #[tokio::test]
