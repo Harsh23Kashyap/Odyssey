@@ -1262,10 +1262,17 @@ def storage_guard_catalog(root, block):
 
 
 def unexpected_recorder_failure(block, outcome):
-    """Use explicit settled recorder evidence, not a query failure or missing trace."""
+    """Use explicit recorder loss or a terminal failure requiring review."""
     if block == 'faults' or outcome.get('record_type') not in ('OUTCOME', 'RESOLUTION'):
         return None
     observation = outcome.get('observation', {})
+    if terminal_failure_requires_review(observation):
+        return {'attempt_id': outcome['attempt_id'], 'cell_id': outcome['cell_id'],
+                'signals': ['TERMINAL_FAILURE_REQUIRES_REVIEW'],
+                'recorded_failure_reasons': [],
+                'query_success': observation.get('query_success'),
+                'qualification_errors': outcome.get('qualification', {}).get('qualification_errors', []),
+                'attempted_events': None, 'written_events': None, 'rejected_events': None}
     trace = observation.get('trace_index')
     # Deliberate instrumentation-off attempts and absent summaries are distinct.
     if not isinstance(trace, dict) or trace.get('enabled') is not True:

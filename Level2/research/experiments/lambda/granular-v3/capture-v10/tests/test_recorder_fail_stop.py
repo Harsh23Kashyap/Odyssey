@@ -28,6 +28,14 @@ class RecorderFailStopTests(unittest.TestCase):
                         'attempted_events': 17, 'written_events': 12 if failed else 17,
                         'rejected_events': 5 if failed else 0}}}
 
+    def extension_terminal_outcome(self, category='TELEMETRY_EXTENSION_FAILURE', error_type='Extension.Crash'):
+        return {'record_type': 'OUTCOME', 'block': 'readiness', 'cell_id': 'Q6-sf5-m10240-n2',
+                'attempt_id': 'extension-crash', 'cohort': 'excluded',
+                'qualification': {'benchmark_eligible': False, 'query_correct': False,
+                                  'qualification_errors': []},
+                'observation': {'controller_terminal_failure': True, 'query_success': False,
+                    'failure': {'category': category, 'raw_lambda_payload': {'errorType': error_type}}}}
+
     def fixture(self, root, block='readiness', cap=3, retained=1):
         config = {'campaign_id': 'fixture', 'blocks': {block: {'cells': 1, 'cap': cap,
                    'conditioning': 0, 'retained': retained}}, 'attempt_ceiling': 10,
@@ -125,6 +133,15 @@ class RecorderFailStopTests(unittest.TestCase):
         row['observation']['trace_index'].update(producer_wait_count=10, queue_high_water_events=64, queue_capacity=64)
         self.assertIsNone(unexpected_recorder_failure('readiness', row))
 
+    def test_extension_crash_without_worker_trace_is_terminal_stop_signal(self):
+        failure = unexpected_recorder_failure('readiness', self.extension_terminal_outcome())
+        self.assertIsNotNone(failure)
+        self.assertEqual(failure['signals'], ['TERMINAL_FAILURE_REQUIRES_REVIEW'])
+        self.assertIsNone(failure['attempted_events'])
+        for category in ('OOM', 'TIMEOUT'):
+            ordinary = self.extension_terminal_outcome(category=category, error_type='Runtime.Error')
+            self.assertIsNone(unexpected_recorder_failure('readiness', ordinary), category)
+
     def test_existing_settled_loss_blocks_before_any_cloud_or_budget_call(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); config, _, _ = self.fixture(root)
@@ -150,6 +167,23 @@ class RecorderFailStopTests(unittest.TestCase):
             self.assertEqual(rows[-1], original); self.assertTrue(rows[-1]['observation']['query_success'])
             state = CellState(config['blocks']['readiness'], rows)
             self.assertEqual(len(state.dispatches), 1); self.assertEqual(state.pending, []); self.assertEqual(state.retained, 0)
+
+    def test_new_extension_crash_without_trace_is_durable_and_not_retried(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); config, _, guards = self.fixture(root)
+            original = self.extension_terminal_outcome()
+            def settle(root, config, block, cell, state, *args):
+                return self.append_settled(root, block, original, state)
+            result, calls = self.run_mocked(root, config, 'readiness', guards, settle)
+            self.assertEqual(calls, 1)
+            self.assertEqual(result['state'], 'PAUSED_RECORDER_FAILURE')
+            self.assertEqual(result['new_attempts'], 1)
+            self.assertFalse(result['retry_allowed'])
+            self.assertEqual(result['recorder_failure']['signals'], ['TERMINAL_FAILURE_REQUIRES_REVIEW'])
+            rows = read_records(ledger_path(root, 'readiness'))
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(rows[-1], original)
+            self.assertNotIn('trace_index', rows[-1]['observation'])
 
     def test_loss_at_attempt_cap_is_paused_not_capture_complete(self):
         with tempfile.TemporaryDirectory() as tmp:

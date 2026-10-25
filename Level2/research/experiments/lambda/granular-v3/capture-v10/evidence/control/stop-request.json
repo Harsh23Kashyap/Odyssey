@@ -1,0 +1,6 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "operation": "STOP_AFTER_CURRENT_ATTEMPT",
+  "reason": "Warm AWS helper failed to allocate Rust alternative signal stacks under the unchanged40MiB address-space limit after a successful Q6; preserve in-flight attempt and stop before further dispatch for native warm-lifecycle diagnosis.",
+  "created_utc": "2026-10-25T18:54:14.617170+00:00"
+}

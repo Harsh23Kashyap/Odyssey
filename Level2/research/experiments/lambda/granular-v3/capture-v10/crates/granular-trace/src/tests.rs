@@ -174,8 +174,8 @@ fn remote_writer_startup_allocates_full_production_index_and_ack_capacity() {
         RemoteWriterConfig {
             invocation_id: "production-index-startup".into(),
             enabled: true,
-            helper_arena_bytes: 12 * 1024 * 1024,
-            chunk_bytes: 8 * 1024 * 1024,
+            helper_arena_bytes: 8 * 1024 * 1024,
+            chunk_bytes: 4 * 1024 * 1024,
             control_reserve_bytes: 12 * 1024 * 1024,
             sink_reserve_bytes: 64 * 1024,
             spool_cap_bytes: 512 * 1024 * 1024,
@@ -201,8 +201,63 @@ fn remote_writer_startup_allocates_full_production_index_and_ack_capacity() {
         .unwrap();
     assert!(summary.complete, "{:?}", summary.failure_reasons);
     assert_eq!(summary.bounded_chunk_index_capacity, MAX_CHUNKS);
-    assert!(summary.telemetry_arena_used_bytes <= 12 * 1024 * 1024);
+    assert!(summary.telemetry_arena_used_bytes <= 8 * 1024 * 1024);
 
+    drop(ring);
+    std::fs::remove_file(ring_path).unwrap();
+    std::fs::remove_dir_all(output).unwrap();
+    std::fs::remove_dir_all(remote).unwrap();
+}
+
+#[test]
+fn production_eight_mib_arena_preserves_multi_chunk_trace_and_full_index() {
+    const EVENTS: u64 = 100_000;
+    let (ring_path, ring) = remote_ring("production-small-arena-multichunk", 4096);
+    let output = directory("production-small-arena-output");
+    let remote = directory("production-small-arena-sink");
+    let mut producer_config = remote_producer_config("production-small-arena");
+    producer_config.producer_wait_ms = 100;
+    producer_config.finalization_wait_ms = 20_000;
+    let producer = RemoteProducer::new(ring.clone(), RemoteClockOrigin {
+        monotonic: Instant::now(), unix_epoch_ns: "3141592653589".into(),
+    }, 4 * 1024 * 1024, producer_config).unwrap();
+    let writer = RemoteWriter::new(ring.clone(), RemoteWriterConfig {
+        invocation_id: "production-small-arena".into(), enabled: true,
+        helper_arena_bytes: 8 * 1024 * 1024, chunk_bytes: 4 * 1024 * 1024,
+        control_reserve_bytes: 12 * 1024 * 1024, sink_reserve_bytes: 64 * 1024,
+        spool_cap_bytes: 512 * 1024 * 1024, total_cap_bytes: 16 * 1024 * 1024 * 1024,
+        max_chunks: MAX_CHUNKS, flush_interval_ms: 1_000,
+        drain_timeout_ms: 20_000, active_timeout_ms: 30_000,
+        finalization_wait_ms: 20_000, thread_cpu: false,
+    }).unwrap();
+    assert_eq!(writer.effective_chunk_capacity(true), MAX_CHUNKS);
+    let (tx, rx) = mpsc::channel();
+    let (ready_tx, ready_rx) = mpsc::sync_channel(1);
+    let writer_output = output.clone();
+    let sink_output = remote.clone();
+    let handle = thread::spawn(move || writer.run_with_ready(
+        rx, &writer_output, Some(Box::new(InspectSink { remote: sink_output })), ready_tx));
+    ready_rx.recv_timeout(Duration::from_secs(5)).unwrap().unwrap();
+    let context = producer.context();
+    for i in 0..EVENTS {
+        context.event("production.multichunk", Outcome::Ok, i, 1);
+        // This checks allocation/layout and lossless chunking, not debug-build throughput.
+        // Keep the real 100 ms timeout; release pressure is qualified separately.
+        if i % 64 == 63 { thread::sleep(Duration::from_millis(1)); }
+    }
+    drop(context);
+    tx.send(producer.seal().unwrap()).unwrap();
+    drop(tx);
+    let summary = handle.join().unwrap().unwrap();
+    assert!(summary.complete, "{:?}", summary.failure_reasons);
+    assert_eq!(summary.attempted_events, EVENTS);
+    assert_eq!(summary.written_events, EVENTS);
+    assert!(summary.chunks.len() >= 5);
+    assert_eq!(summary.sink_acknowledgements.len(), summary.chunks.len());
+    assert_eq!(summary.bounded_chunk_index_capacity, MAX_CHUNKS);
+    assert!(summary.telemetry_arena_used_bytes <= 8 * 1024 * 1024);
+    assert!(summary.chunks.iter().all(|c| c.bytes <= 4 * 1024 * 1024));
+    assert_eq!(records(&remote, &summary).len(), EVENTS as usize);
     drop(ring);
     std::fs::remove_file(ring_path).unwrap();
     std::fs::remove_dir_all(output).unwrap();
