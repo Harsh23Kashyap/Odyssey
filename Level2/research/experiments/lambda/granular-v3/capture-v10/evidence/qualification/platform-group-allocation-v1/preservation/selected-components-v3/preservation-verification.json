@@ -1,0 +1,18 @@
+{
+  "accepted_local_readiness_sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9",
+  "admission_eligible": false,
+  "all_member_hashes_match": true,
+  "archive_bytes": 118489927,
+  "archive_sha256": "58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5",
+  "canonical_evidence_reference_count": 56,
+  "canonical_lambda_qualification_claimed": false,
+  "expanded_bytes": 218852616,
+  "full_campaign_closure_claimed": false,
+  "index_sha256": "a604c5d4bf7a16789bde05c5d57089d7e79f5dc44bcce7d1cde5db677d074965",
+  "main_campaign_admitted": false,
+  "member_count": 113,
+  "promoted_candidate_sha256": "66162fa8be35d67326b50d9c32bd67670e18c61867dd46b7888582872747a23c",
+  "regular_files_only": true,
+  "schema_version": 1,
+  "status": "LOCAL_V3_PACKET_INDEX_AND_ARCHIVE_VERIFIED_NOT_UPLOADED"
+}

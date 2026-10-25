@@ -1,0 +1,8 @@
+{
+  "current_attempts": 0,
+  "historical_attempts_charged": 3,
+  "invoked": false,
+  "ledger_sha256_unchanged": "e86923cf0a7e443289d51573c7e130e3d014b31b12fab8f88e6bc995a3367380",
+  "review_sha256": "d0818ab1cdf9a268c189e7c5f40551eb4259382e7efca1a91635f6dd4adceec2",
+  "status": "ROOT_REVIEWED_READINESS_PREFIX_ACCEPTED"
+}

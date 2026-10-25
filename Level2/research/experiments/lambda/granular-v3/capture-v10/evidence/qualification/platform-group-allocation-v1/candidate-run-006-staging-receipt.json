@@ -1,0 +1,75 @@
+{
+  "binaries_bound": {
+    "extension": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2",
+    "launcher": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+  },
+  "candidate_manifest": {
+    "bytes": 2994,
+    "path": "evidence/qualification/platform-group-allocation-v1/candidate-run-006/candidate-manifest.json",
+    "sha256": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937"
+  },
+  "candidate_manifest_sha256": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937",
+  "candidate_path": "evidence/qualification/platform-group-allocation-v1/candidate-run-006",
+  "canonical_or_production_mutation": false,
+  "file_count": 11,
+  "input_identities": [
+    {
+      "bytes": 23456,
+      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    {
+      "bytes": 14482872,
+      "path": "evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/lambda/telemetry-extension/bootstrap",
+      "sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2"
+    },
+    {
+      "bytes": 73945,
+      "path": "evidence/qualification/memory-probe/full-bootstrap-bounded-drain-v1/full-truststore-v1/template/harness/pressure_v4_protocol_fixture.py",
+      "sha256": "e3cf68514cc06121c3618376f48635fd0523a0f07adb11b81deb177289628984"
+    },
+    {
+      "bytes": 50600,
+      "path": "evidence/qualification/platform-group-allocation-v1/platform_batch_export_fixture_v1.py",
+      "sha256": "4717d5fa6dc8cbf911990947a984a24c4ea7d5e832275bd2a5c938d36df497c0"
+    },
+    {
+      "bytes": 7876205,
+      "path": "evidence/source/freeze.json",
+      "sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3"
+    },
+    {
+      "bytes": 7218,
+      "path": "evidence/build/manifest.json",
+      "sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976"
+    },
+    {
+      "bytes": 13514,
+      "path": "python/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "bytes": 19274,
+      "path": "python/helper_capture.py",
+      "sha256": "793b2b0937a7b775e8f5814e243387b73493151f17d3def3ced3bf939d5ba5e3"
+    },
+    {
+      "bytes": 34507,
+      "path": "python/exporter_memory_fixture.py",
+      "sha256": "689de44199893d8db64e46786e2f3588878eeadc930dfa995c08aaad30762e6e"
+    },
+    {
+      "bytes": 10285,
+      "path": "python/telemetry_memory_fixture.py",
+      "sha256": "5552449e333ebeb354073932b665ccea92e98ff655444217da8de71b18a05e66"
+    },
+    {
+      "bytes": 8663,
+      "path": "evidence/qualification/platform-group-allocation-v1/run_platform_group_fixture_v1.sh",
+      "sha256": "638de4e7b0e67e3c6850edfdac2cf92527c36ac601731e5dff7b7a0c168e3aaf"
+    }
+  ],
+  "schema_version": 1,
+  "source_file_count": 6,
+  "status": "STAGED_NOT_EXECUTED"
+}

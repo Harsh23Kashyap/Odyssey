@@ -1,0 +1,10 @@
+{
+  "status": "LOCAL_PINNED_X86_READINESS_ACCEPTED_NOT_MAIN_ADMISSION",
+  "canonical_sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9",
+  "approved_receipt_path": "evidence/qualification/platform-group-allocation-v1/local-readiness/local-readiness-approved-v1.json",
+  "historical_receipt_sha256": "1d11d11b7d832ddab2d212ef786dc216d085f9f57dbf4fd69b69589b56e90ddd",
+  "candidate_sha256": "66162fa8be35d67326b50d9c32bd67670e18c61867dd46b7888582872747a23c",
+  "evidence_count": 56,
+  "main_campaign_admitted": false,
+  "created_utc": "2026-10-25T14:04:46.340957+00:00"
+}

@@ -1,0 +1,49 @@
+{
+  "canonical_build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+  "cargo_project_input_count": 3,
+  "files": [
+    {
+      "bytes": 13851,
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/build_pressure_probe.py",
+      "sha256": "9d936ff9a7a233e4ee924318729ce8ac486bb69c35fea39b74becd3912672e36"
+    },
+    {
+      "bytes": 5979,
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/probe/Cargo.lock",
+      "sha256": "a18dfd45375ca7bb0202e3c59306b274f933a34eaedb6e8e1696976e4fb2ed6e"
+    },
+    {
+      "bytes": 534,
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/probe/Cargo.toml",
+      "sha256": "9c5605e1163c0aa1cc265d2844890515f59f2e422b284ae148e2d46795212d8b"
+    },
+    {
+      "bytes": 7743,
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/probe/src/main.rs",
+      "sha256": "6a38b3a5b6e83bc91dc3262b1a4ace8d159d42f9ffe933f5e290c38d1affd83f"
+    },
+    {
+      "bytes": 4667,
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/probe-reuse-output-current/build-receipt.json",
+      "sha256": "bc9104768cf1874ece6bb9cd55c6a93b083402f120ccf71d6df27cdbc05c3dff"
+    },
+    {
+      "bytes": 882224,
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/probe-reuse-output-current/pressure-probe-x86_64",
+      "sha256": "cb47a24e7e99f583af6b7f0d2a1e51bbd8ad7fc63fdf4079ec5561c39b4db8cd"
+    },
+    {
+      "bytes": 16997,
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/reuse_pressure_probe_if_identical.py",
+      "sha256": "102f622d27147a594ececa3f5a36238c88b80b13a075fcb84a766807532a87cb"
+    }
+  ],
+  "probe_binary_sha256": "cb47a24e7e99f583af6b7f0d2a1e51bbd8ad7fc63fdf4079ec5561c39b4db8cd",
+  "production_input_count": 14,
+  "reuse_receipt_sha256": "bc9104768cf1874ece6bb9cd55c6a93b083402f120ccf71d6df27cdbc05c3dff",
+  "schema_version": 1,
+  "scope": "Local identity reuse proof only. No VM, Docker fixture, cloud, AWS, reserve, source edits, or runtime execution. This does not qualify pressure behavior or campaign admission.",
+  "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+  "status": "PRESSURE_PROBE_REUSE_VERIFIED_ONLY_BUNDLE_AND_GUEST_PREPARATION_PENDING",
+  "verified_input_count": 18
+}

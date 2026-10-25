@@ -1,0 +1,98 @@
+{
+  "artifact_identities": {
+    "bootstrap": {
+      "bytes": 86281352,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/lambda/bootstrap/bootstrap",
+      "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+    },
+    "helper_layer_zip": {
+      "bytes": 5839464,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-layer.zip",
+      "sha256": "92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba"
+    },
+    "telemetry_extension": {
+      "bytes": 14482872,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/lambda/telemetry-extension/bootstrap",
+      "sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2"
+    },
+    "telemetry_limit_launcher": {
+      "bytes": 23456,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    "worker_zip": {
+      "bytes": 29782172,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/worker.zip",
+      "sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304"
+    }
+  },
+  "build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+  "build_receipt": {
+    "bytes": 13353,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/03ebeba75d084672aa2d8708528c9261/terminal.json",
+    "sha256": "dc5d2cb513f0f8e02c9580448f0c43582032e1a28f5f121e8c3e52e1d03f87ea"
+  },
+  "candidate_attempt_id": "fixture-platform-group-allocation-v1-q3-002",
+  "canonical_config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "container_image_digest": "python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d",
+  "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+  "extracted_binaries": {
+    "bootstrap_sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33",
+    "telemetry_extension_sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2",
+    "telemetry_limit_launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+  },
+  "helper_layer_zip_sha256": "92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba",
+  "input_bindings": {
+    "customer": {
+      "bytes": 13922989,
+      "path": "/Users/harshkashyap/data/tpch-sf1/customer.parquet",
+      "sha256": "65a93959e8cd5925b19538c74cb5d09535f9a45e14990e5fe802bdec9b3b71f2"
+    },
+    "lineitem": {
+      "bytes": 231669547,
+      "path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151"
+    },
+    "orders": {
+      "bytes": 63488225,
+      "path": "/Users/harshkashyap/data/tpch-sf1/orders.parquet",
+      "sha256": "135b0ca7e786dc256ba05fd9aa4f6728451bdbf02dff831af038fbbe9e5750dc"
+    }
+  },
+  "parent_vm_image_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "reference_identity": {
+    "bytes": 7228,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/references/Q3-SF1.json",
+    "sha256": "288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00"
+  },
+  "reference_sha256_by_query": {
+    "Q3": "288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00"
+  },
+  "root_package_identity_review": {
+    "action_id": "e54a7cdbe6a148fbaa25e0e19d30c699",
+    "action_terminal_sha256": "474cafd0a9f35439fee103f0f24cb5491d52aea0cea83c5e7189e93932706125",
+    "report": {
+      "bytes": 2593,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/package-review-v1.json",
+      "sha256": "ae81dd66136e2b97a342a1b6cff8327bd1bd222de982dbc48f5eb14cdc185d8c"
+    }
+  },
+  "root_review": {
+    "journal_current_checkpoint_sha256_or_action_id": "e54a7cdbe6a148fbaa25e0e19d30c699",
+    "launch_authorized": false,
+    "reviewed_at_utc": "2026-10-25T13:13:06.258938+00:00",
+    "reviewer": "root agent",
+    "source_build_package_identity_review_receipt": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/worker-fixtures/package-review-v1.json",
+    "source_build_package_identity_review_receipt_sha256": "ae81dd66136e2b97a342a1b6cff8327bd1bd222de982dbc48f5eb14cdc185d8c"
+  },
+  "runtime_qualification_output": {
+    "receipt_path": "PENDING_ROOT_PREPARATION_PATH",
+    "receipt_sha256": null,
+    "status": "PENDING_OUTPUT_OF_THIS_SUITE"
+  },
+  "schema_version": 1,
+  "source_freeze_manifest_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+  "source_revision": "freeze:8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+  "status": "ROOT_REVIEWED_BUILD_IDENTITIES",
+  "worker_zip_sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304"
+}

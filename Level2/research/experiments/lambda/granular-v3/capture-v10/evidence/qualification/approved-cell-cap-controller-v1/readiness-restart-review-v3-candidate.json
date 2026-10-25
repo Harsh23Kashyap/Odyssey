@@ -1,0 +1,178 @@
+{
+  "baseline_ledger_prefix_bytes": 158462,
+  "baseline_ledger_prefix_sha256": "e86923cf0a7e443289d51573c7e130e3d014b31b12fab8f88e6bc995a3367380",
+  "block": "readiness",
+  "candidate_created_utc": "2026-10-25T14:24:05Z",
+  "candidate_sha256": "5414099ac616f146e7c9519d083e04e167203fc3e5bfbf65c6d7ba6c6815adf9",
+  "canonical_destination": "evidence/reviews/deployment-generation-restarts/readiness.json",
+  "canonical_receipt_written": false,
+  "current_generation": {
+    "build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g8b178c97e102-058aa84b",
+    "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+    "telemetry_layer_sha256": "92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba",
+    "worker_package_sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304"
+  },
+  "current_identity_evidence": {
+    "build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+    "function_names": [
+      "harsh-lambda-granular-v3-r10-g8b178c97e102-058aa84b-m1769",
+      "harsh-lambda-granular-v3-r10-g8b178c97e102-058aa84b-m3072",
+      "harsh-lambda-granular-v3-r10-g8b178c97e102-058aa84b-m6144",
+      "harsh-lambda-granular-v3-r10-g8b178c97e102-058aa84b-m10240"
+    ],
+    "function_prefix": "harsh-lambda-granular-v3-r10-g8b178c97e102-058aa84b",
+    "generation_index_path": "evidence/deployment/generations/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976/index.json",
+    "generation_index_sha256": "244c06cdff4cdc1135294e4e12dc16b5dea2867e2ac6e23a5151e6be54418764",
+    "qualification_sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9",
+    "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+    "telemetry_layer_sha256": "92fe600af0b297c76dd25cdd26d3e79003665def9847be27af55167669f72dba",
+    "worker_package_sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304"
+  },
+  "decision": "CONTINUE_WITH_CURRENT_DEPLOYMENT_GENERATION",
+  "evidence": [
+    {
+      "bytes": 7876205,
+      "path": "evidence/source/freeze.json",
+      "sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3"
+    },
+    {
+      "bytes": 7218,
+      "path": "evidence/build/manifest.json",
+      "sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976"
+    },
+    {
+      "bytes": 25439,
+      "path": "evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9"
+    },
+    {
+      "bytes": 16588,
+      "path": "evidence/deployment/generations/8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3/058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976/index.json",
+      "sha256": "244c06cdff4cdc1135294e4e12dc16b5dea2867e2ac6e23a5151e6be54418764"
+    },
+    {
+      "bytes": 158462,
+      "path": "evidence/raw/readiness.jsonl",
+      "sha256": "e86923cf0a7e443289d51573c7e130e3d014b31b12fab8f88e6bc995a3367380"
+    },
+    {
+      "bytes": 6521,
+      "path": "evidence/reviews/deployment-generation-restarts/readiness.json",
+      "sha256": "62688e9affcd17610068e7aed617ef1b548f459c351328e4934c6b9abbee7564"
+    },
+    {
+      "bytes": 5519,
+      "path": "evidence/orders/readiness.json",
+      "sha256": "3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c"
+    },
+    {
+      "bytes": 12636,
+      "path": "evidence/qualification/approved-cell-cap-controller-v1/prepare_readiness_restart_review_v3.py",
+      "sha256": "f2bec6f6a2180bddbd101743ac1b767248b0feb659d3640f6aa9a9b9b8b15e9f"
+    }
+  ],
+  "fresh_runtime_qualification_claimed": false,
+  "historical_attempts": [
+    "9f80c58e-9b83-4dd6-8a16-6368ea23e671",
+    "c2209c6f-0a47-4469-9598-ca8463414e0d",
+    "ce54c5eb-0333-4a2b-8f80-e58992de4b52"
+  ],
+  "historical_flags_as_recorded": [
+    {
+      "attempt_id": "9f80c58e-9b83-4dd6-8a16-6368ea23e671",
+      "observation_flags_as_recorded": {
+        "archive_complete": false,
+        "benchmark_eligible": false,
+        "cleanup_success": false,
+        "correctness_success": false
+      },
+      "qualification_flags_as_recorded": {
+        "archive_complete": false,
+        "benchmark_eligible": false,
+        "cleanup_success": false,
+        "query_correct": false
+      }
+    },
+    {
+      "attempt_id": "c2209c6f-0a47-4469-9598-ca8463414e0d",
+      "observation_flags_as_recorded": {
+        "archive_complete": false,
+        "benchmark_eligible": false,
+        "cleanup_success": null,
+        "correctness_success": false
+      },
+      "qualification_flags_as_recorded": {
+        "archive_complete": false,
+        "benchmark_eligible": false,
+        "cleanup_success": null,
+        "query_correct": false
+      }
+    },
+    {
+      "attempt_id": "ce54c5eb-0333-4a2b-8f80-e58992de4b52",
+      "observation_flags_as_recorded": {
+        "archive_complete": false,
+        "benchmark_eligible": false,
+        "cleanup_success": null,
+        "correctness_success": false
+      },
+      "qualification_flags_as_recorded": {
+        "archive_complete": false,
+        "benchmark_eligible": false,
+        "cleanup_success": null,
+        "query_correct": false
+      }
+    }
+  ],
+  "historical_prefix_evidence": {
+    "ledger_bytes": 158462,
+    "ledger_path": "evidence/raw/readiness.jsonl",
+    "ledger_sha256": "e86923cf0a7e443289d51573c7e130e3d014b31b12fab8f88e6bc995a3367380",
+    "previous_review_path": "evidence/reviews/deployment-generation-restarts/readiness.json",
+    "previous_review_sha256": "62688e9affcd17610068e7aed617ef1b548f459c351328e4934c6b9abbee7564",
+    "prior_review_prefix_bytes": 113138,
+    "prior_review_prefix_sha256": "687e9987a8517631241504b31861a995f4113d27951896d986c309c731939550"
+  },
+  "main_campaign_admitted": false,
+  "rationale": "Preserve all three settled attempts from older deployment generations as historical failed or incomplete records. Their dispatches remain charged against lifetime cell caps; no failure is refunded or cleared. The new generation is bound to the accepted local controller-only qualification and deployed function index. This does not admit the main campaign or claim fresh runtime qualification.",
+  "reviewed_by": "root-engineering-review",
+  "reviewed_historical_attempts": [
+    {
+      "attempt_id": "9f80c58e-9b83-4dd6-8a16-6368ea23e671",
+      "dispatch_line_sha256": "9ea350ee690a00f9a170e59c816cdde88d0298a1fc3155748935d07c85404cb0",
+      "outcome_line_sha256": "3b5ef4199f0f26d52f1b9072a63e9258b9e26f828cc7d700fedcecb7dfc2df92",
+      "prior_deployment_identity": {
+        "function_name": "harsh-lambda-granular-v3-r10-m10240",
+        "package_sha256": "445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
+    },
+    {
+      "attempt_id": "c2209c6f-0a47-4469-9598-ca8463414e0d",
+      "dispatch_line_sha256": "4600fdcd0c418e35fcc4850ea1fb8ae3e4048e4352d197a76707d38dd9c55d33",
+      "outcome_line_sha256": "6d3ccc716c4086f57e86bbdd9454f244ead40e580f753a226dac85fe0883a910",
+      "prior_deployment_identity": {
+        "function_name": "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m10240",
+        "package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
+    },
+    {
+      "attempt_id": "ce54c5eb-0333-4a2b-8f80-e58992de4b52",
+      "dispatch_line_sha256": "eb7f0e422b8e8fe523e2f990a063a56a2a03a1c6d151a4363deceba57a75bbcd",
+      "outcome_line_sha256": "5378d6e4d3b4af39f63a8939dc8f7bb5f171b7f786213e3291214c17df11177d",
+      "prior_deployment_identity": {
+        "function_name": "harsh-lambda-granular-v3-r10-g04fd8471cdc1-8de7bc96-m10240",
+        "package_sha256": "e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
+    }
+  ],
+  "reviewed_utc": "PENDING_ROOT_ENGINEERING_REVIEW",
+  "schema_version": 1,
+  "status": "CANDIDATE_PENDING_ROOT_ENGINEERING_REVIEW"
+}

@@ -1,0 +1,294 @@
+{
+  "audit_status": "FAIL",
+  "candidate_manifest_sha256": "9830a359ea45262bf7d682d9029b8e2ff1b199bdaf8d23a2da6c705bbfa0566b",
+  "canonical_or_production_mutation": false,
+  "checks": [
+    {
+      "detail": {
+        "actual": "9830a359ea45262bf7d682d9029b8e2ff1b199bdaf8d23a2da6c705bbfa0566b",
+        "expected": "9830a359ea45262bf7d682d9029b8e2ff1b199bdaf8d23a2da6c705bbfa0566b"
+      },
+      "name": "candidate_manifest_sha256",
+      "status": "PASS"
+    },
+    {
+      "detail": "11 rows checked",
+      "name": "candidate_inventory",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "admission_eligible": false,
+        "base_harness_sha256": "e3cf68514cc06121c3618376f48635fd0523a0f07adb11b81deb177289628984",
+        "build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+        "candidate_id": "platform-group-allocation-current-8b178c97-v5",
+        "derived_harness_sha256": "8659311fb962c6da422ae07a03264c19b74cc4875149f1ea3af5c846a76631f8",
+        "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+        "telemetry_extension_sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2",
+        "telemetry_limit_launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+      },
+      "name": "candidate_scope_and_build_binding",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "candidate": "9830a359ea45262bf7d682d9029b8e2ff1b199bdaf8d23a2da6c705bbfa0566b",
+        "guest": {
+          "accelerator": "tcg,thread=multi",
+          "architecture": "x86_64",
+          "combined_accounting_bytes": 58720256,
+          "container_image": "python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d",
+          "helper_address_space_bytes": 41943040,
+          "helper_rust_allocator_bytes": 32505856,
+          "nic": "none",
+          "ram_bytes": 2147483648,
+          "vcpus": 2,
+          "worker_heap_bytes": 16777216
+        },
+        "output_share_mode": "0o777",
+        "status": "PREPARED_NOT_LAUNCHED"
+      },
+      "name": "prepared_run_scope",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-005-work/run-platform-group-allocation-v1-no-nic.sh",
+        "sha256": "116ffc000656dc6b9542a3548acf27294eef8b2b1c69c1d4a4871de655a02c33"
+      },
+      "name": "qemu_wrapper_identity",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-005-work/launch-through-guard.sh",
+        "sha256": "ea659fcf8a19a70d9cf5f32801ef6db5e5d3038d57aef71b3762a08a4c059b89"
+      },
+      "name": "guarded_launch_identity",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-005-work/platform-group-allocation-v1-overlay.qcow2",
+        "sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc"
+      },
+      "name": "overlay_identity",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-005-work/seed.iso",
+        "sha256": "3120cad9c97285fc5c92a64ae7329eb8870c1ee2962154e25188fd2ec20d2329"
+      },
+      "name": "seed_iso_identity",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "wrapper": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/run-005-work/run-platform-group-allocation-v1-no-nic.sh"
+      },
+      "name": "qemu_nic_disabled",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "bytes": 83,
+        "path": "/tmp/edinburgh-qual-platform-group-allocation-6a2498d518da4bf4b66e1c59450adb55.sock"
+      },
+      "name": "guard_qmp_path",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-005-work/seed/user-data"
+      },
+      "name": "guest_poweroff_recipe",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-005-work/serial.log",
+        "tail": "emd-fsck@dev-disk-by\\x\u2026\u001b[0mm Check on /dev/disk/by-label/UEFI.\n\n[\u001b[0;32m  OK  \u001b[0m] Unmounted \u001b[0;1;39mmnt-qual\\x2dcandidate.mount\u001b[0m - /mnt/qual-candidate.\n\n[\u001b[0;32m  OK  \u001b[0m] Unmounted \u001b[0;1;39mmnt-qual\\x2doutput.mount\u001b[0m - /mnt/qual-output.\n\n[\u001b[0;32m  OK  \u001b[0m] Unmounted \u001b[0;1;39mmnt-qual\\x2dtools.mount\u001b[0m - /mnt/qual-tools.\n\n[\u001b[0;32m  OK  \u001b[0m] Unmounted \u001b[0;1;39mboot.mount\u001b[0m - /boot.\n\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mumount.target\u001b[0m - Unmount All Filesystems.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-fsck@dev-disk-by\\x\u2026\u001b[0mm Check on /dev/disk/by-label/BOOT.\n\n[\u001b[0;32m  OK  \u001b[0m] Removed slice \u001b[0;1;39msystem-systemd\\x2dfs\u2026slice\u001b[0m - Slice /system/systemd-fsck.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped target \u001b[0;1;39mlocal-fs-pre.target\u001b[0m\u2026Preparation for Local File Systems.\n\n         Stopping \u001b[0;1;39mlvm2-monitor.service\u001b[0m - Mo\u2026ing dmeventd or progress polling...\n\n         Stopping \u001b[0;1;39mmultipathd.service\u001b[0m - Devi\u2026pper Multipath Device Controller...\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-tmpfiles-setup-dev\u2026\u001b[0mCreate Static Device Nodes in /dev.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-tmpfiles-setup-dev\u2026\u001b[0mic Device Nodes in /dev gracefully.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39mmultipathd.service\u001b[0m - Devic\u2026Mapper Multipath Device Controller.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-remount-fs.service\u001b[0m\u2026mount Root and Kernel File Systems.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-fsck-root.service\u001b[0m - File System Check on Root Device.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39mlvm2-monitor.service\u001b[0m - Mon\u2026using dmeventd or progress polling.\n\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mshutdown.target\u001b[0m - System Shutdown.\n\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mfinal.target\u001b[0m - Late Shutdown Services.\n\n[\u001b[0;32m  OK  \u001b[0m] Finished \u001b[0;1;39msystemd-poweroff.service\u001b[0m - System Power Off.\n\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mpoweroff.target\u001b[0m - System Power Off.\n\n[   65.289473] reboot: Power down\n"
+      },
+      "name": "guest_serial_poweroff_evidence",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "exit": 0,
+        "reaped": true,
+        "status": "PROCESS_EXITED",
+        "termination_actions": []
+      },
+      "name": "guard_completed_and_reaped",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "actual": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/run-005-work/run-platform-group-allocation-v1-no-nic.sh",
+        "expected": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/run-005-work/run-platform-group-allocation-v1-no-nic.sh"
+      },
+      "name": "guard_bound_qemu_wrapper",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "archive_sha256_actual": "bee044072ee04a061645e52bf50305cf3ad81b29afc9c57a49252e8704358da4",
+        "receipt": {
+          "admission_eligible": false,
+          "archive": "platform-group-allocation-v1-run-005-3b390ce5-63cd-4796-aac0-7ff09d1b2d6c.tar.gz",
+          "archive_bytes": 3713,
+          "archive_sha256": "bee044072ee04a061645e52bf50305cf3ad81b29afc9c57a49252e8704358da4",
+          "candidate_id": "platform-group-allocation-current-8b178c97-v5",
+          "candidate_manifest_sha256": "9830a359ea45262bf7d682d9029b8e2ff1b199bdaf8d23a2da6c705bbfa0566b",
+          "classification": "NOT_CANONICAL_NOT_ADMISSION",
+          "guest_exit_code": 1,
+          "raw_results_bytes": 9921,
+          "results_preserved_in_guest_overlay": false,
+          "schema_version": 1,
+          "scope": "local real-helper platform batch/export fixture only; not AWS delivery, RSS or combined 64 MiB qualification",
+          "status": "RESULTS_ARCHIVED_WITH_FAILURE"
+        }
+      },
+      "name": "archive_receipt_binding",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "expanded_bytes": 9921,
+        "members": 14
+      },
+      "name": "archive_member_safety",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "guest_exit_code": 1,
+        "receipt": 1
+      },
+      "name": "guest_exit_status",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "exit_code_text": "1"
+      },
+      "name": "container_exit_status",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "copied_manifest_sha256": "9830a359ea45262bf7d682d9029b8e2ff1b199bdaf8d23a2da6c705bbfa0566b",
+        "validation_log": {}
+      },
+      "name": "guest_local_candidate_copy_validation",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "bad_entries": [],
+        "hash_file_present": true
+      },
+      "name": "guest_artifact_hash_inventory",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "fixture_error": "NameError: name 'tempfile' is not defined",
+        "scope": "LOCAL_REAL_PLATFORM_BATCH_GROUP_PARSE_AND_TLS_EXPORT",
+        "status": "FAIL"
+      },
+      "name": "fixture_reports_pass",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "base_harness_sha256": null,
+        "build_manifest_sha256": null,
+        "container_image": null,
+        "derived_harness_sha256": null,
+        "extension_sha256": null,
+        "launcher_sha256": null,
+        "source_freeze_sha256": null,
+        "used_real_aws_credentials": null
+      },
+      "name": "fixture_current_artifact_binding",
+      "status": "FAIL"
+    },
+    {
+      "detail": "missing evidence: /var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/platform-group-audit-gwt3sqo9/fixture/helper.stdout.log",
+      "name": "helper_stdout",
+      "status": "INCOMPLETE"
+    },
+    {
+      "detail": "missing evidence: /var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/platform-group-audit-gwt3sqo9/fixture/helper.stderr.log",
+      "name": "helper_stderr",
+      "status": "INCOMPLETE"
+    },
+    {
+      "detail": {
+        "environment": null,
+        "helper_pid": null,
+        "samples": null
+      },
+      "name": "sampled_vmsize_and_process_identity",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "events": null
+      },
+      "name": "runtime_lifecycle",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "correlation": {
+          "artifact_prefix": "campaigns/fixture-campaign/requests/fixture-remote-request-1"
+        },
+        "raw_sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f",
+        "request_id": null
+      },
+      "name": "raw_input_two_event_identity",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "event": null,
+        "put_count": 0,
+        "reported": {}
+      },
+      "name": "saved_raw_put_bytes_and_hash",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "decoded": {},
+        "put_count": 0,
+        "reported": {}
+      },
+      "name": "saved_normalized_json_and_hash",
+      "status": "FAIL"
+    },
+    {
+      "detail": {
+        "puts": []
+      },
+      "name": "tls_put_records_and_response_completion",
+      "status": "FAIL"
+    },
+    {
+      "detail": "ValueError: not a bounded regular file: /var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/platform-group-audit-gwt3sqo9/fixture/truststore-metadata.json",
+      "name": "truststore_and_peer_certificate",
+      "status": "FAIL"
+    }
+  ],
+  "fail_count": 13,
+  "incomplete_count": 2,
+  "output_share": "evidence/qualification/platform-group-allocation-v1/run-005-output",
+  "pass_count": 16,
+  "run_label": "run-005",
+  "schema_version": 1,
+  "scope": "independent read-only local real-helper platform-batch and TLS-export evidence audit; not AWS delivery, RSS or combined 64 MiB proof, qualification admission, or deployment",
+  "work_dir": "evidence/qualification/platform-group-allocation-v1/run-005-work"
+}

@@ -1,0 +1,34 @@
+{
+  "canonical_local_readiness_sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9",
+  "full_campaign_closure_claimed": false,
+  "main_campaign_admitted": false,
+  "members_verified": 113,
+  "objects": [
+    {
+      "bytes": 118489927,
+      "full_get_sha256_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-runtime-8b178c97/selected-components-v3/58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5/packet.tar.gz",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5",
+      "version_id": null
+    },
+    {
+      "bytes": 42348,
+      "full_get_sha256_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-runtime-8b178c97/selected-components-v3/58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5/selection-index.json",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "a604c5d4bf7a16789bde05c5d57089d7e79f5dc44bcce7d1cde5db677d074965",
+      "version_id": null
+    },
+    {
+      "bytes": 827,
+      "full_get_sha256_verified": true,
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-runtime-8b178c97/selected-components-v3/58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5/local-verification.json",
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "sha256": "39ae660af7dbed7de7c428b094852058fd5af5762fba03377e617cf891f09a34",
+      "version_id": null
+    }
+  ],
+  "scope": "Selected local qualification evidence, not full source/campaign closure, main admission, or AWS benchmark success",
+  "status": "SELECTED_COMPONENT_PACKET_FULL_GET_VERIFIED"
+}

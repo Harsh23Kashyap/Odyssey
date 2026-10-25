@@ -1,0 +1,102 @@
+{
+  "items": [
+    {
+      "bytes": 86281352,
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "interpreter": "/lib64/ld-linux-x86-64.so.2 (PT_INTERP present; path from ELF segment contents verified in prior local inspection; recheck with readelf in Linux guest)",
+      "max_glibc_symbol": "2.28",
+      "needed": [
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libdl.so.2",
+        "ld-linux-x86-64.so.2"
+      ],
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/binaries/bootstrap",
+      "sha256": "e47d96429f37121969611045fbccb0778668fabd841d65fa6840263bda272e33"
+    },
+    {
+      "bytes": 14482872,
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "interpreter": "/lib64/ld-linux-x86-64.so.2 (PT_INTERP present; path from ELF segment contents verified in prior local inspection; recheck with readelf in Linux guest)",
+      "max_glibc_symbol": "2.28",
+      "needed": [
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libdl.so.2"
+      ],
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/binaries/telemetry-extension",
+      "sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2"
+    },
+    {
+      "bytes": 890864,
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "interpreter": "/lib64/ld-linux-x86-64.so.2 (PT_INTERP present; path from ELF segment contents verified in prior local inspection; recheck with readelf in Linux guest)",
+      "max_glibc_symbol": "2.28",
+      "needed": [
+        "libpthread.so.0",
+        "libc.so.6",
+        "libdl.so.2",
+        "ld-linux-x86-64.so.2"
+      ],
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/binaries/remote_trace_probe",
+      "sha256": "4c0693661dc9ffef4c9069aa148c9f3bb0505fbb2b3a7ac6e8df5bbf45ee00f9"
+    },
+    {
+      "bytes": 68504736,
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "interpreter": "/lib64/ld-linux-x86-64.so.2 (PT_INTERP present; path from ELF segment contents verified in prior local inspection; recheck with readelf in Linux guest)",
+      "max_glibc_symbol": "2.28",
+      "needed": [
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libdl.so.2",
+        "ld-linux-x86-64.so.2"
+      ],
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/binaries/remote_query_probe",
+      "sha256": "0c97d2a1b1606d24992b014ec3fd99fbde05038b824c47ad53c3d9abc4301880"
+    },
+    {
+      "bytes": 2279720,
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "interpreter": "/lib64/ld-linux-x86-64.so.2 (PT_INTERP present; path from ELF segment contents verified in prior local inspection; recheck with readelf in Linux guest)",
+      "max_glibc_symbol": "2.28",
+      "needed": [
+        "libm.so.6",
+        "libpthread.so.0",
+        "libc.so.6",
+        "libdl.so.2",
+        "ld-linux-x86-64.so.2"
+      ],
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/binaries/runtime_response_probe",
+      "sha256": "730f8792bb6777e20749ab12613e4b5cd3f24d0aa21117ab67d7711237f6ea91"
+    },
+    {
+      "bytes": 23456,
+      "file": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped",
+      "interpreter": null,
+      "max_glibc_symbol": null,
+      "needed": [],
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/binaries/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    {
+      "bytes": 882224,
+      "file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+      "interpreter": "/lib64/ld-linux-x86-64.so.2 (PT_INTERP present; path from ELF segment contents verified in prior local inspection; recheck with readelf in Linux guest)",
+      "max_glibc_symbol": "2.28",
+      "needed": [
+        "libpthread.so.0",
+        "libc.so.6",
+        "libdl.so.2",
+        "ld-linux-x86-64.so.2"
+      ],
+      "path": "evidence/qualification/platform-group-allocation-v1/full-pressure/candidate-run002/supplemental/pressure-probe-x86_64",
+      "sha256": "cb47a24e7e99f583af6b7f0d2a1e51bbd8ad7fc63fdf4079ec5561c39b4db8cd"
+    }
+  ],
+  "schema": 1,
+  "scope": "local file identity and ELF metadata only; no AL2023 image resolved or executed"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PACKET_AND_RECEIPT_FULL_GET_VERIFIED",
+  "receipt": {
+    "key": "campaigns/lambda-granular-v3-capture-r10/qualification/current-runtime-8b178c97/selected-components-v3/58fd71d81e658f52c4e72ed4ebece0bf12765aa242ddf91cb022bf2df31eb4e5/upload-receipt.json",
+    "sha256": "57bbcf9f93e09faefd32a483f85ec284d459a0c4e0423a6f85ffc87525336bec",
+    "bytes": 1716,
+    "put_state": "CREATED_IF_NONE_MATCH",
+    "version_id": null,
+    "full_get_sha256_verified": true
+  }
+}

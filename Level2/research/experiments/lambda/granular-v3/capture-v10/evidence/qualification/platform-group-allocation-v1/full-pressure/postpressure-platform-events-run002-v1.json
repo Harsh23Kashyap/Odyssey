@@ -1,0 +1,36 @@
+{
+  "admission_eligible": false,
+  "all_checks_pass": true,
+  "archive_bytes": 1512587,
+  "archive_sha256": "dd8e3560529a840c16d7b39efb16dfc20d221fa99f9e30903dd93fd6ad9adebe",
+  "checks": {
+    "normalized_platform_put_exact_key_status_body_hash": true,
+    "normalized_records_link_exact_raw_batch_and_events": true,
+    "platform_puts_follow_successfully_released_held_chunk": true,
+    "raw_events_json_match_runtime_done_and_report": true,
+    "raw_platform_put_exact_key_status_body_hash": true,
+    "runtime_completion_and_helper_shutdown_clean": true,
+    "telemetry_batch_ack_matches_raw_body": true
+  },
+  "held_chunk_key": "campaigns/fixture-campaign/requests/fixture-remote-request-1/trace/chunk-00000000.gtrace",
+  "helper_errors": [],
+  "helper_final_workspace_cleanup": true,
+  "helper_status": "COMPLETE",
+  "normalized_platform_event": {
+    "bytes": 529,
+    "key": "campaigns/fixture-campaign/requests/fixture-remote-request-1/platform/6c9ca3c6-1b61-4cb9-bcec-2c3d214e1dfd-fixture-remote-request-1.json",
+    "member": "pressure-overlap/uploaded-objects/object-0013.body",
+    "raw_batch_key": "campaigns/fixture-campaign/platform-raw/6ae5b977-2bc6-4239-9689-d17ba5a467fb/6c9ca3c6-1b61-4cb9-bcec-2c3d214e1dfd.json",
+    "sha256": "32b551cf8793981f538219ddaf01dd054f6e8dfb3ca65684089512c87cd3674a"
+  },
+  "raw_platform_event": {
+    "bytes": 160,
+    "key": "campaigns/fixture-campaign/platform-raw/6ae5b977-2bc6-4239-9689-d17ba5a467fb/6c9ca3c6-1b61-4cb9-bcec-2c3d214e1dfd.json",
+    "member": "pressure-overlap/uploaded-objects/object-0012.body",
+    "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f"
+  },
+  "report_sha256": "6137316ae4dd3e367e1c3bfef052901b848b982fe938c5cf9be54e74327ef57c",
+  "schema_version": 1,
+  "scope": "Supplemental local mock evidence only; not AWS telemetry capture, campaign outcome, or admission.",
+  "status": "PASS_SUPPLEMENTAL_POSTPRESSURE_PLATFORM_EVENT_ARCHIVE_CHECK"
+}

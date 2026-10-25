@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NO_IMAGE_PIN_NO_REGISTRY_QUERY",
+  "scope": "local planning and binary metadata only",
+  "requested_runtime_base": "public.ecr.aws/lambda/provided:al2023",
+  "runtime_base_digest": null,
+  "python_donor": "public.ecr.aws/lambda/python:3.12",
+  "python_donor_digest": null,
+  "platform": "linux/amd64",
+  "max_image_archive_bytes_each": 536870912,
+  "archive_verification": "reuse the existing daemonless pinned archive verifier pattern; verify selected manifest config and each uncompressed layer diff ID",
+  "docker_daemon_used": false,
+  "registry_queried": false,
+  "container_or_vm_launched": false,
+  "aws_or_lambda_queried": false,
+  "python_delivery": "donor supplies interpreter and standard library only; target AL2023 remains authoritative for loader, glibc, OpenSSL, and CA trust",
+  "ca_bundle": "must be discovered and hashed inside exact pinned target image; Debian path is not assumed",
+  "evidence": [
+    "local-elf-runtime-inventory-v1.json",
+    "README.md"
+  ],
+  "limitations": [
+    "No immutable AL2023 image digest has been resolved.",
+    "ELF metadata screening does not prove runtime compatibility.",
+    "No AL2023 Python runtime, CA bundle, or fixture execution has been inspected.",
+    "No result changes the Lambda invocation budget or deployment qualification."
+  ]
+}
