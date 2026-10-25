@@ -1,0 +1,9 @@
+# Current protocol and pressure component packet
+
+This packet is intentionally selected evidence, not full closure or campaign admission. `prepare_packet.py` hashes and bounds selected files and writes a deterministic local tarball plus index. `upload_after_review.py` contains the pinned conditional create-only PUT and full GET flow, but refuses to run without `root-upload-authorization.json` bound to the exact reviewed manifest, archive, and index. Neither script has been run for upload.
+
+Scope includes the current six-case protocol and full-truststore pressure run 002 raw archives and durable host-guard/preparation evidence, the full 36-item promoted local-readiness evidence set, and retained run 001 history including its passing and failed audits. Candidate probe/ELF identities, selected candidate source, canonical build and promoted approval evidence, root promotion action records, and the pinned PUT/GET utility are included. Dataset inputs, downloaded container images/toolchains, VM overlays, ISO seed media, reserve evidence, model results, and QMP socket objects are excluded; text QMP pointers may be retained. The selection is below the 512 MiB member-byte limit.
+
+The local readiness promotion is accepted for local pinned x86 readiness only. It does not admit the main campaign or establish AWS behavior, physical RSS, full 64 MiB saturation, or Lambda qualification. The pressure run's independent pass and separate strict-verification result are both preserved verbatim.
+
+Create the new deterministic local packet with `python3 prepare_packet.py`; it writes `selection-manifest-review-v2.json` and `prepared-local-v2/` without replacing the earlier v1 selection or packet. Root review is required before creating `root-upload-authorization-v2.json`; then `python3 upload_after_review.py` will perform conditional create-only PUTs and full GET SHA/size verification using the pinned utility. AWS is not contacted during local preparation.

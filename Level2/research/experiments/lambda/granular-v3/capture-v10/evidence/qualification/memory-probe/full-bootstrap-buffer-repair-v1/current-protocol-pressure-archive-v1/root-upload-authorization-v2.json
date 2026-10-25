@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "a3258778edaf6063356a5ba8c1be4b23a7ecaccaf2af0bb8b8738f86fa9b60b5",
+  "scope": "Create-only S3 preservation of selected component evidence to the approved campaign account/bucket. No Lambda invocation or campaign admission.",
+  "selection_index_sha256": "8f3b90c5f393620e3fc4fe7e07dbb861e20d1b37e45f0e8b70ebb566219953fa",
+  "selection_manifest_sha256": "8f3b90c5f393620e3fc4fe7e07dbb861e20d1b37e45f0e8b70ebb566219953fa",
+  "status": "ROOT_REVIEWED_UPLOAD_AUTHORIZED",
+  "uploader_sha256": "5285d5ee018d3ba9b8699dfe5896af32aec667508c321af5b1b5ef184f00ae0a",
+  "verification_action_id": "bae2d4ffafd645c69e8651ca244ddf3c"
+}

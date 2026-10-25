@@ -1,0 +1,11 @@
+{
+  "archive_bytes": 265261012,
+  "archive_sha256": "a3258778edaf6063356a5ba8c1be4b23a7ecaccaf2af0bb8b8738f86fa9b60b5",
+  "cloud_calls": false,
+  "full_closure_claimed": false,
+  "member_count": 132,
+  "selected_file_count": 131,
+  "selection_index_sha256": "8f3b90c5f393620e3fc4fe7e07dbb861e20d1b37e45f0e8b70ebb566219953fa",
+  "selection_manifest_sha256": "8f3b90c5f393620e3fc4fe7e07dbb861e20d1b37e45f0e8b70ebb566219953fa",
+  "status": "LOCAL_SELECTED_PACKET_VERIFIED"
+}

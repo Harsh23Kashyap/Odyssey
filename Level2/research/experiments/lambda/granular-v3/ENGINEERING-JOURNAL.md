@@ -124142,6 +124142,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 34cb1eb2b74e42e2a7695f6e19b4ea74 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/34cb1eb2b74e42e2a7695f6e19b4ea74/terminal.json) |
 | ce8852c25f874e82908a7412bfe718ee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ce8852c25f874e82908a7412bfe718ee/terminal.json) |
 | dc93dfb2661048d3b5fa3b467173ecb8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dc93dfb2661048d3b5fa3b467173ecb8/terminal.json) |
+| 61cf5b30cf7b4ee5bc4cf848ba630183 | inspect-current-generation-s3-deployment | FAILED | [receipt](capture-v10/evidence/actions/61cf5b30cf7b4ee5bc4cf848ba630183/terminal.json) |
+| 3d2d6ce4b90f4765ac43095de41547a0 | forecast | SUCCEEDED | [receipt](capture-v10/evidence/actions/3d2d6ce4b90f4765ac43095de41547a0/terminal.json) |
+| bae2d4ffafd645c69e8651ca244ddf3c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bae2d4ffafd645c69e8651ca244ddf3c/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -163854,6 +163857,95 @@ python evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/promo
 [Machine receipt](capture-v10/evidence/actions/dc93dfb2661048d3b5fa3b467173ecb8/terminal.json)
 
 </details>
+
+<details><summary>inspect-current-generation-s3-deployment · FAILED · 61cf5b30cf7b4ee5bc4cf848ba630183</summary>
+
+**Why:** Deploy the exact locally qualified source/build generation using conditional-put, full-GET-verified S3 objects to avoid inline worker ZIP upload. Create only absent generation resources, verify published layer/function identities and record immutable generation receipts. No invocation or new runtime qualification is claimed.
+
+**Command:**
+
+~~~sh
+evidence/qualification/buffer-repair-generation-v1/deploy_generation_from_s3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T10:44:37.570604+00:00 · **UTC completion:** 2026-10-25T10:44:37.702601+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "GATE_INPUT_CHANGED:/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", "type": "ValueError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/61cf5b30cf7b4ee5bc4cf848ba630183/terminal.json)
+
+</details>
+
+<details><summary>forecast · SUCCEEDED · 3d2d6ce4b90f4765ac43095de41547a0</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' forecast
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T10:45:25.772912+00:00 · **UTC completion:** 2026-10-25T10:45:43.647021+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "maximum_attempts": 15584,
+  "planned_attempts_if_no_failure": 8292,
+  "status": "FORECAST_ARCHIVED_NO_CLOUD_EXECUTION"
+}
+```
+
+- [Artifact: evidence/sources/pricing/current-head-check.json](capture-v10/evidence/sources/pricing/current-head-check.json) · SHA-256 `d9cc3bddf32da6780599e1f22ea8dd2dd797bd03b14f5233bb65d346efb980ad`
+- [Artifact: evidence/budget/launch-forecast.json](capture-v10/evidence/budget/launch-forecast.json) · SHA-256 `df07d026b7632021e26a34bf24eba1b0720e82a0d212743e40175cebc563fbfe`
+
+[Machine receipt](capture-v10/evidence/actions/3d2d6ce4b90f4765ac43095de41547a0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bae2d4ffafd645c69e8651ca244ddf3c</summary>
+
+**Why:** Independently stream-verify every prepared component packet member and current source identity before root upload authorization; no cloud calls.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/current-protocol-pressure-archive-v1/verify_prepared_packet_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T10:46:21.051376+00:00 · **UTC completion:** 2026-10-25T10:46:21.952915+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bae2d4ffafd645c69e8651ca244ddf3c/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -165443,3 +165535,10 @@ Protocol replay preparation action `3197fa7233694681ad2e510b380c2022` validates 
 Durable protocol host action `d70954d861fd499c89a1e4e7c75af127` completed with guest exit 0. Raw archive is 28,246,052 bytes, SHA-256 `e10670caadffb7c025f126b41d604dcf2626f2ef134fdb8b65c3c6e3638b0b41`. Audit `34cb1eb2b74e42e2a7695f6e19b4ea74` passed all six cases and 93 mock-S3 bodies, additionally binding exact durable preparation and completed host guard bytes. Root reviewed the current issuer and promoter. Candidate issuance `ce8852c25f874e82908a7412bfe718ee` produced SHA-256 `cfbf211ba4f1f9d68c40ccaed2bb090c87906d97f17576c654b0fbaf474c65fb`. Promotion `dc93dfb2661048d3b5fa3b467173ecb8` preserved canonical 311565... in hash-named history, rewrote its evidence reference to that immutable history path, installed canonical 629444..., and passed current campaign.require_telemetry_allocation_qualification plus current build-gate checks. Its 36 distinct evidence references are present and rehashed. This is LOCAL_PINNED_X86_READINESS_ACCEPTED_NOT_MAIN_ADMISSION.
 
 The next AWS STS check returned session-expired. An attempted unsupported --no-browser login option failed before authentication; ordinary aws login then opened a fresh browser sign-in. Owner authentication remains required. Separately, the exact failed readiness cell remains at its approved two-attempt limit. A bounded proposal is saved as `capture-v10/evidence/operations/readiness-repair-amendment-current-build-v1.md`; explicit approval is pending. Neither a new deployment generation nor local qualification resets attempt accounting.
+
+
+### Current component packet independently verified; launch prerequisites refreshed
+
+The prepared component packet v2 contains 131 selected files (401,722,761 uncompressed bytes), including all 36 promoted readiness evidence references, durable run002 guard/preparation/raw/audit records, and retained run001 history. It excludes data/image/toolchain payloads, VM media, reserve and model results. Archive is 265,261,012 bytes, SHA-256 `a3258778edaf6063356a5ba8c1be4b23a7ecaccaf2af0bb8b8738f86fa9b60b5`; index SHA-256 `8f3b90c5f393620e3fc4fe7e07dbb861e20d1b37e45f0e8b70ebb566219953fa`. Root independent action `bae2d4ffafd645c69e8651ca244ddf3c` streamed every archive member without extraction and rehashed all selected source files. The selected packet is verified locally, not yet uploaded and not full campaign closure. Root authorization binds exact archive/index/manifest/uploader hashes; the recorded upload wrapper refuses existing receipt outputs.
+
+Forecast action `3d2d6ce4b90f4765ac43095de41547a0` refreshed the current-source launch forecast, keeping maximum15,584/planned8,292 attempts. Inputs action `e285e0a53801454ba72e338dfde4a5a7` revalidated archived full-read identities for 32 objects and 6,932,308,562 bytes; input-heads action `f5f6d41a1232423c9d09c69d465e461c` revalidated the prior HEAD identity archive. These are offline revalidations, not fresh S3 observations. Every worker still downloads and hashes actual input bytes. The first current deployment inspection stopped on the stale forecast gate before any cloud mutation; prerequisites were refreshed through normal commands rather than bypassed. A fresh create-only S3-backed deployment recipe is prepared at `capture-v10/evidence/qualification/buffer-repair-generation-v1/deploy_generation_from_s3.py`, pinned to current build and accepted qualification bytes and rehashing all qualification evidence. Inspection performs no AWS calls or mutations. Application awaits authentication.
