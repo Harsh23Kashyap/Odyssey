@@ -1,0 +1,47 @@
+{
+  "status": "FAILED_SMOKE_NOT_A_MODEL_SAMPLE",
+  "attempt_id": "ce54c5eb-0333-4a2b-8f80-e58992de4b52",
+  "qualification": {
+    "benchmark_eligible": false,
+    "query_correct": false,
+    "trace_complete": false,
+    "archive_complete": false,
+    "identity_complete": false,
+    "failure_identity_complete": true,
+    "platform_join_complete": true,
+    "qualification_errors": [],
+    "missing_worker_observation": true
+  },
+  "failure": {
+    "category": "TELEMETRY_EXTENSION_FAILURE",
+    "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+    "raw_lambda_payload": {
+      "errorType": "Extension.Crash",
+      "errorMessage": "RequestId: 73e3b1a1-f656-406c-b863-c551bea473d4 Error: signal: aborted"
+    },
+    "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+  },
+  "platform": {
+    "request_id": "73e3b1a1-f656-406c-b863-c551bea473d4",
+    "raw_report": "REPORT RequestId: 73e3b1a1-f656-406c-b863-c551bea473d4\tDuration: 1350.79 ms\tBilled Duration: 1766 ms\tMemory Size: 10240 MB\tMax Memory Used: 279 MB\tInit Duration: 414.26 ms\tStatus: error\tError Type: Extension.Crash",
+    "duration_ms": 1350.79,
+    "billed_duration_ms": 1766.0,
+    "init_duration_ms": 414.26,
+    "memory_mb": 10240.0,
+    "max_memory_used_mb": 279.0,
+    "join_complete": true
+  },
+  "log_sha256": "cf245f3a517d9d4b4ac4a80b2979c888623a70355c86220588f9ff4be3760ff8",
+  "lifetime_dispatches_for_cell": 3,
+  "approved_cell_cap": 4,
+  "source_match": {
+    "grouped_event_bytes": 672,
+    "eager_slots": 1000,
+    "requested_bytes": 672000
+  },
+  "limitations": [
+    "Source-size match identifies the eager allocation; additional allocations may still fail.",
+    "Local tests do not establish AWS resolution.",
+    "No retry performed by this report."
+  ]
+}
