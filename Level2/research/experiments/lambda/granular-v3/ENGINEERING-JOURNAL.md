@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Latest status — repaired build passed local Q3/Q9 and full certificate-store pressure audits; six-case protocol run is active:** current source freeze is `4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0`, build manifest `7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a` (build action `ad4680ad1d6d4178a51b59045710f3d0`, BUILT_NOT_DEPLOYED). Independent paired audit `9c5699f01ccd4523a75de93e63570cf9` verified correct Q3/Q9 results and complete 200,667/294,071-event traces with zero missing/duplicate sequences, rejected events or open spans. The paired evidence packet is full-GET verified on S3 by action `54e0d10f55df4d718d888bddfc3a612a`. Full certificate-store pressure audit `d05acc108f8f4588985e53196bcdfc2e` passed all 25 checks with a 150-certificate default truststore plus the mock certificate, exact helper/process identities, and maximum observed helper VmSize 39,904 KiB below its 40,960 KiB limit. The separate six-case protocol guest is running from its fresh, current-build candidate; its outcome remains pending. Memory and producer-wait limits remain unchanged. This new build has not been deployed or admitted to the Lambda campaign. The previously failed Q3/SF2/10,240 MB/N1 readiness cell remains exhausted at two charged dispatches; no cap reset or new invocation is authorized by these local results. Discovery, confirmation and reserve have not started; reserve remains unopened. Next: finish protocol audit, preserve its evidence, and review a current-build local-readiness receipt without claiming main campaign admission.
+**Latest status — repaired build passed local Q3/Q9 and full certificate-store pressure audits; six-case protocol audit passed:** current source freeze is `4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0`, build manifest `7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a` (build action `ad4680ad1d6d4178a51b59045710f3d0`, BUILT_NOT_DEPLOYED). Independent paired audit `9c5699f01ccd4523a75de93e63570cf9` verified correct Q3/Q9 results and complete 200,667/294,071-event traces with zero missing/duplicate sequences, rejected events or open spans. The paired evidence packet is full-GET verified on S3 by action `54e0d10f55df4d718d888bddfc3a612a`. Full certificate-store pressure audit `d05acc108f8f4588985e53196bcdfc2e` passed all 25 checks with a 150-certificate default truststore plus the mock certificate, exact helper/process identities, and maximum observed helper VmSize 39,904 KiB below its 40,960 KiB limit. The separate six-case protocol guest completed as action `7620ae8c7d874c4eb80bd9f277eb61f6`; stable auditor action `75727944f8ae41a0890b938f6c206b5b` passed all six scenarios and verified 93 mock-S3 bodies. Memory and producer-wait limits remain unchanged. This new build has not been deployed or admitted to the Lambda campaign. The previously failed Q3/SF2/10,240 MB/N1 readiness cell remains exhausted at two charged dispatches; no cap reset or new invocation is authorized by these local results. Discovery, confirmation and reserve have not started; reserve remains unopened. Next: preserve protocol/pressure evidence and review a current-build local-readiness receipt without claiming main campaign admission.
 
 **Previously deployed candidate (historical; not qualified or admitted):** source freeze `67d0adcac029e30cf275d461929c40b1d9f975278c5fb8bdac7d6de6abb49aed` and build manifest `90e743376365d3b616eafe15a1b1de9d6f0c43a26504c91d18737dc10a67f9` passed local verification/build. The build used `REUSED_IDENTICAL_FROZEN_WORKER_BINARIES`, checked against prior manifest `b994bc8910adb65464bffa6423f941521fa26aafcc7bfd4cdccff79761b928da`; worker package SHA `360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687`, telemetry layer SHA `28ceb340f805bd893bb45d17f8e447d33bdafa2c9b1bce12e44a4f0532b17201`. Deployment action `fecdf86273654bbc85ce5394447af4c3` published the current generation. Readiness attempt `c2209c6f-0a47-4469-9598-ca8463414e0d` crashed in telemetry export before returning a worker observation, after three bounded file-buffer allocation failures and a 65,543-byte allocation abort; Lambda reported 235 MB maximum memory. This does not establish whole-function or query-level OOM; query execution and correctness are unknown. The current cell is 0 complete and 1 exhausted, with both attempts charged. A source repair reserves the exact buffer size and logs only failures while retaining all current memory, allocator, queue and producer-wait limits. Focused Rust/Python tests and full verification passed; the latter is action `dec66818a006402e873767efd474639c` (488 Python tests plus the listed Rust suites). At that earlier checkpoint, source freeze session 63791 had not yet produced a terminal receipt; the current freeze/build result is recorded above. No further invocation is planned.
 | Area | Verified state | Next dependency |
@@ -124123,11 +124123,14 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 01b80fec58f14c5d91057611cf2006c4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/01b80fec58f14c5d91057611cf2006c4/terminal.json) |
 | b78d3d9599f140e4908a68083932cd6a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b78d3d9599f140e4908a68083932cd6a/terminal.json) |
 | 90514782c7d846e895430c678ed4c0ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90514782c7d846e895430c678ed4c0ff/terminal.json) |
-| 54e0d10f55df4d718d888bddfc3a612a | preserve-buffer-repair-q3-q9-selected-local-archive-packet | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/54e0d10f55df4d718d888bddfc3a612a/started.json) |
+| 54e0d10f55df4d718d888bddfc3a612a | preserve-buffer-repair-q3-q9-selected-local-archive-packet | SUCCEEDED | [receipt](capture-v10/evidence/actions/54e0d10f55df4d718d888bddfc3a612a/terminal.json) |
 | 40a15de497494d12a080e0a7e23930b1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/40a15de497494d12a080e0a7e23930b1/terminal.json) |
 | b759aab5897143f2ac2217e7cfc503e8 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/b759aab5897143f2ac2217e7cfc503e8/terminal.json) |
 | c20add00ee9744348d015c59e162c6e4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c20add00ee9744348d015c59e162c6e4/terminal.json) |
 | d05acc108f8f4588985e53196bcdfc2e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d05acc108f8f4588985e53196bcdfc2e/terminal.json) |
+| 7620ae8c7d874c4eb80bd9f277eb61f6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7620ae8c7d874c4eb80bd9f277eb61f6/terminal.json) |
+| b207077895a14b2eb1406c5181869b3e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b207077895a14b2eb1406c5181869b3e/terminal.json) |
+| 75727944f8ae41a0890b938f6c206b5b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/75727944f8ae41a0890b938f6c206b5b/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -163300,7 +163303,7 @@ bash /tmp/edinburgh-qual/full-truststore-v1/run-001/launch-through-guard.sh
 
 </details>
 
-<details><summary>preserve-buffer-repair-q3-q9-selected-local-archive-packet · STARTED / NO TERMINAL RECEIPT · 54e0d10f55df4d718d888bddfc3a612a</summary>
+<details><summary>preserve-buffer-repair-q3-q9-selected-local-archive-packet · SUCCEEDED · 54e0d10f55df4d718d888bddfc3a612a</summary>
 
 **Why:** Preserve exact current buffer-repair Q3/Q9 raw archives, receipts, paired archive audit, reviewed source/package identities and bounded host evidence with create-only conditional S3 writes and full GET SHA/size checks. Dataset inputs, seed/overlay media and reserve evidence are excluded. This selected packet does not claim full closure or runtime qualification.
 
@@ -163312,18 +163315,34 @@ python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/re
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-24T21:41:21.976729+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-24T21:41:21.976729+00:00 · **UTC completion:** 2026-10-24T21:43:10.722489+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "archive_bytes": 86390125,
+  "archive_sha256": "a9da7c3cfc2904bdfd1a17a6f494113da707c3b516cfaf1513e1d506dee293d8",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "full_closure_claimed": false,
+  "prefix": "campaigns/lambda-granular-v3-capture-r10/qualification-host/full-bootstrap-buffer-repair-v1/4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0/7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a/archive-paired-raw-v1",
+  "receipt_sha256": "b5f465e8344f016174d8bd9afb16ee6c18965af6e5806dd267d3d48894153c58",
+  "runtime_qualification_claimed": false,
+  "s3_status": "BUFFER_REPAIR_COMPONENT_PACKET_AND_RECEIPT_FULL_GET_VERIFIED",
+  "selected_file_count": 199,
+  "selected_member_bytes": 156987149,
+  "selection_index_sha256": "00ba144214f3f3864d91ebafeecc00234cbed99e612a2064cabe437b4d78d875"
+}
 ```
 
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/buffer-repair-paired-q3-q9-evidence.tar.gz](capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/buffer-repair-paired-q3-q9-evidence.tar.gz) · SHA-256 `a9da7c3cfc2904bdfd1a17a6f494113da707c3b516cfaf1513e1d506dee293d8`
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/selection-index.json](capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/selection-index.json) · SHA-256 `00ba144214f3f3864d91ebafeecc00234cbed99e612a2064cabe437b4d78d875`
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/preservation-receipt.json](capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/preservation-receipt.json) · SHA-256 `b5f465e8344f016174d8bd9afb16ee6c18965af6e5806dd267d3d48894153c58`
+- [Artifact: evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/preservation-verification.json](capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/archive-paired-raw-v1/preservation-verification.json) · SHA-256 `48d0b246fc2d8728af1dabcc2d128c2fd5bac678898a71ea364e9e22a3a26775`
 
-[Machine receipt](capture-v10/evidence/actions/54e0d10f55df4d718d888bddfc3a612a/started.json)
+[Machine receipt](capture-v10/evidence/actions/54e0d10f55df4d718d888bddfc3a612a/terminal.json)
 
 </details>
 
@@ -163438,6 +163457,87 @@ python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/res
 
 
 [Machine receipt](capture-v10/evidence/actions/d05acc108f8f4588985e53196bcdfc2e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7620ae8c7d874c4eb80bd9f277eb61f6</summary>
+
+**Why:** Run reviewed current-build six-case no-network protocol suite after full-truststore VM terminated; preserve functional/fault outcomes.
+
+**Command:**
+
+~~~sh
+bash /tmp/edinburgh-qual/buffer-repair-v1/protocol-sixcase/run001-vm/launch-through-guard.sh
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:42:44.692104+00:00 · **UTC completion:** 2026-10-24T21:45:05.151165+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7620ae8c7d874c4eb80bd9f277eb61f6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b207077895a14b2eb1406c5181869b3e</summary>
+
+**Why:** Independently audit all six current-build protocol cases and preserved mock S3 bodies against exact binary/source identities.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/audit_protocol_sixcase_current.py --archive evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run001-output/remote-buffer-repair-protocol-v1-b9b4350f-d5fe-4e61-95c6-3d2d74fc748b.tar.gz --archive-sha256 47c29b01d10a93b32af44888933a0605d78cd5e38a472c1310caca80cf0a0d06 --archive-bytes 28239662 --receipt evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run001-output/remote-buffer-repair-protocol-v1-b9b4350f-d5fe-4e61-95c6-3d2d74fc748b.receipt.json --receipt-sha256 5f4dd7d32251b266d6e96262937a17b011227ceee1ff7ddaf00da67be2660d79
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-24T21:45:16.700398+00:00 · **UTC completion:** 2026-10-24T21:45:17.605201+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b207077895a14b2eb1406c5181869b3e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 75727944f8ae41a0890b938f6c206b5b</summary>
+
+**Why:** Reaudit same preserved six-case archive with stable versioned auditor and corrected archive hash output; no query rerun.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/audit_protocol_sixcase_current_v2.py --archive evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run001-output/remote-buffer-repair-protocol-v1-b9b4350f-d5fe-4e61-95c6-3d2d74fc748b.tar.gz --archive-sha256 47c29b01d10a93b32af44888933a0605d78cd5e38a472c1310caca80cf0a0d06 --archive-bytes 28239662 --receipt evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/run001-output/remote-buffer-repair-protocol-v1-b9b4350f-d5fe-4e61-95c6-3d2d74fc748b.receipt.json --receipt-sha256 5f4dd7d32251b266d6e96262937a17b011227ceee1ff7ddaf00da67be2660d79
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-25T10:28:51.125455+00:00 · **UTC completion:** 2026-10-25T10:28:52.090940+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/75727944f8ae41a0890b938f6c206b5b/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -165006,3 +165106,10 @@ Host action `90514782c7d846e895430c678ed4c0ff` completed with guest exit 0. The 
 Independent audit action `d05acc108f8f4588985e53196bcdfc2e` passed all 25 checks with explicit unique PID/NSpid mapping: container PID 12 maps to outer PID 1355 with identical start ticks and exact helper ELF hash. It verified 97 matching process samples and eight maps snapshots, including seven samples during the held successful chunk PUT. Maximum observed helper VmSize was 39,904 KiB, below the enforced 40,960 KiB cap. Worker charged-live pressure was 14,681,552 bytes within the 16,777,216-byte scoped heap; the held chunk body was 4,967,960 bytes and the hold lasted 525,995,000 ns. The pinned container default CA bundle has 150 certificates and 224,449 bytes (SHA-256 `714d457d580922dbf1d0be8bd35ba236a842b50b0072ae791582a19adef772a5`); appending the one mock-server certificate produced a 225,625-byte 151-certificate bundle. All eight truststore/TLS/inheritance checks passed. This is `SUPPLEMENTAL_PRESSURE_PROTOCOL_PASS_NOT_ADMISSION`, not a combined physical RSS claim or AWS performance result.
 
 Current-build six-case preparation action `b78d3d9599f140e4908a68083932cd6a` succeeded with 988 candidate files and manifest SHA-256 `80c05a630a25dd22240a7f0774b7209f826900648aa7cb21f709f7d3d6bd05c4`. Root read the generated guest script and no-NIC launcher, confirmed the six normal/warm/query/fault/response cases and unchanged limits, and launched it only after the pressure guest terminated. The six-case runtime result is pending.
+
+
+### Current six-case protocol audit passed
+
+Host action `7620ae8c7d874c4eb80bd9f277eb61f6` completed with guest exit 0. Raw archive SHA-256 is `47c29b01d10a93b32af44888933a0605d78cd5e38a472c1310caca80cf0a0d06`, size 28,239,662 bytes. Initial auditor action `b207077895a14b2eb1406c5181869b3e` passed the component checks, but its stdout archive hash label was overwritten by a local binary-loop variable. The raw archive identity inside the report remained correct. The original report is preserved. A separate v2 auditor corrects the output variable, writes to fresh report/extraction paths and includes its own source hash. Stable source before/after execution was `d1a4345c32247e707283c3b3f2dee073687f9ea74c8fd7e297635391712c1bbb`; action `75727944f8ae41a0890b938f6c206b5b` passed against the same raw archive without rerunning queries.
+
+The v2 audit checked all 988 candidate files, source/build/probe identities, normal single-round trace, same-worker/helper two-round reuse, tiny Q6 input verification and correctness, explicitly incomplete collector-sink and trace-cap failures, and the separate runtime-response serialization case. All 93 saved mock-S3 bodies matched their byte counts and hashes; runtime request ordering and three polls matched. Report: `capture-v10/evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/protocol-sixcase-v1/audit-report-current-v2.json`. This remains PASS_COMPONENTS_ONLY. Current-build qualification issuance/promotion is a separate pending review; no new Lambda invocation is implied.

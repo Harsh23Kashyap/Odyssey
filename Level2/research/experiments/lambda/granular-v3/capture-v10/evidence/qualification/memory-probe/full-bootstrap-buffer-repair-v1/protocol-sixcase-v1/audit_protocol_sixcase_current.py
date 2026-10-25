@@ -10,6 +10,12 @@ BASE=ROOT/'evidence/qualification/memory-probe/full-bootstrap-buffer-repair-v1/p
 OUT=Path('/tmp/remote-protocol-buffer-repair-sixcase-independent-audit-v1')
 REPORT=Path(__file__).resolve().parent/'audit-report-current.json'
 EXPECTED_CASES=('normal-single-round','warm-two-rounds','tiny-q6-query','collector-sink-failure','trace-cap-failure')
+EXPECTED_CANDIDATE_MANIFEST_SHA256='80c05a630a25dd22240a7f0774b7209f826900648aa7cb21f709f7d3d6bd05c4'
+EXPECTED_FREEZE_SHA256='4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0'
+EXPECTED_BUILD_MANIFEST_SHA256='7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a'
+EXPECTED_PROBE_IDENTITY_SHA256='ab97987e00869336d43a043108d061652ed1cda46869136bf219e90464b8f857'
+EXPECTED_CANONICAL_BUILD_ACTION_ID='ad4680ad1d6d4178a51b59045710f3d0'
+EXPECTED_PROBE_BUILD_ACTION_ID='99b56859b0b6426ba838a334f8f9097b'
 
 def sha(p):
  h=hashlib.sha256()
@@ -29,12 +35,16 @@ def main():
  parser.add_argument('--receipt-sha256',required=True)
  args=parser.parse_args()
  global ARCH,RECEIPT
+ require(not args.archive.is_symlink() and not args.receipt.is_symlink(),'archive or receipt path is a symlink')
  ARCH=args.archive.resolve(strict=True); RECEIPT=args.receipt.resolve(strict=True)
+ require(ARCH.parent== (BASE/'run001-output').resolve(strict=True),'archive is outside the reviewed run output directory')
+ require(RECEIPT==ARCH.with_name(ARCH.name.removesuffix('.tar.gz')+'.receipt.json'),'receipt is not the archive sibling receipt')
  expected=args.archive_sha256
  require(ident(ARCH)=={'bytes':args.archive_bytes,'sha256':expected},'archive hash/size mismatch')
  require(sha(RECEIPT)==args.receipt_sha256,'archive receipt hash mismatch')
  receipt=read(RECEIPT)
  require(receipt.get('archive_sha256')==expected and receipt.get('archive_bytes')==ARCH.stat().st_size,'receipt archive identity mismatch')
+ require(receipt.get('archive')==ARCH.name and receipt.get('run_id')==ARCH.name.removesuffix('.tar.gz'),'receipt filename/run identity mismatch')
  require(not REPORT.exists(),'report already exists; preserve history')
  if receipt.get('status')!='RESULTS_ARCHIVED' or receipt.get('guest_exit_code')!=0 or receipt.get('admission_eligible') is not False:
   raise SystemExit('archive receipt is not successful scoped component-only evidence')
@@ -55,16 +65,21 @@ def main():
  inventory=[{'path':p.relative_to(raw).as_posix(),**ident(p)} for p in raw_files]
  summary=read(raw/'protocol-suite-summary.json'); candidate=BASE/'candidate-run001'
  manifest=read(candidate/'candidate-manifest.json'); frozen=read(candidate/'identities/fixture-source-freeze-manifest.json')
+ require(sha(candidate/'candidate-manifest.json')==EXPECTED_CANDIDATE_MANIFEST_SHA256,'candidate manifest is not the reviewed current candidate')
+ require(manifest.get('source_freeze_sha256')==EXPECTED_FREEZE_SHA256 and manifest.get('canonical_build_manifest_sha256')==EXPECTED_BUILD_MANIFEST_SHA256,'candidate freeze/build binding differs from reviewed identities')
+ require(sha(candidate/'identities/x86-buffer-repair-probe-binary-identity.json')==EXPECTED_PROBE_IDENTITY_SHA256,'probe identity file hash differs from reviewed current identity')
  selected=read(candidate/'identities/selected-files.sha256.json'); binary_id=read(candidate/'identities/x86-buffer-repair-probe-binary-identity.json')
  canonical_action=candidate/'identities/canonical-build-action.json'; probe_action=candidate/'identities/probe-build-action.json'
  source_freeze=ROOT/'evidence/source/freeze.json'; build_manifest=ROOT/'evidence/build/manifest.json'
  require(sha(source_freeze)==manifest['source_freeze_sha256'],'current source freeze differs from fixture identity')
  require(sha(build_manifest)==manifest['canonical_build_manifest_sha256'],'current canonical build manifest differs from fixture identity')
  require(sha(canonical_action)==manifest['canonical_build_action_sha256'],'embedded canonical build action hash mismatch')
- ca=read(canonical_action); require(ca.get('status')=='SUCCEEDED' and ca.get('result',{}).get('status')=='BUILT_NOT_DEPLOYED','canonical build receipt is not successful local build')
+ ca=read(canonical_action); require(ca.get('action_id')==EXPECTED_CANONICAL_BUILD_ACTION_ID,'canonical action id differs from reviewed current build')
+ require(ca.get('status')=='SUCCEEDED' and ca.get('result',{}).get('status')=='BUILT_NOT_DEPLOYED','canonical build receipt is not successful local build')
  build_terminal=ROOT/'evidence/actions'/ca['action_id']/'terminal.json'
  require(build_terminal.is_file() and sha(build_terminal)==sha(canonical_action),'canonical action copy differs from durable action record')
- pa=read(probe_action); probe_terminal=ROOT/'evidence/actions'/pa['action_id']/'terminal.json'
+ pa=read(probe_action); require(pa.get('action_id')==EXPECTED_PROBE_BUILD_ACTION_ID,'probe build action id differs from reviewed current build')
+ probe_terminal=ROOT/'evidence/actions'/pa['action_id']/'terminal.json'
  require(probe_terminal.is_file() and sha(probe_terminal)==sha(probe_action) and pa.get('status')=='SUCCEEDED','probe build action identity/status mismatch')
  require(binary_id['source_freeze_sha256']==manifest['source_freeze_sha256'] and binary_id['canonical_build_manifest_sha256']==manifest['canonical_build_manifest_sha256'],'probe identity not bound to current source/build')
  require(frozen.get('source_freeze_sha256')==manifest['source_freeze_sha256'],'candidate source manifest freeze mismatch')
@@ -121,6 +136,12 @@ def main():
   for artifact in late.get('artifacts',[]):
    ev=puts.get(artifact['key']); require(ev and ev['bytes']==artifact['bytes'] and ev['sha256']==artifact['sha256'],'late receipt artifact differs from PUT '+case)
   require(late.get('trace_complete')==idx.get('complete'),'late helper trace completion differs from recorded index '+case)
+  # Verify the worker's fixed heap report independently for every scenario. These
+  # fixtures exercise trace paths; only tiny-q6-query runs a query.
+  w=d.get('worker_before_runtime_done',{})
+  heap=w.get('heap',{})
+  require(heap.get('capacity_bytes')==16*1024*1024 and heap.get('denied_allocations')==0,
+          'worker fixed-heap/zero-denial assertion failed '+case)
   # Evaluate positive and intentionally injected negative scenarios separately.
   if case in ('normal-single-round','warm-two-rounds'):
    require(idx.get('complete') is True and d.get('fault_case') is None and d.get('workspace_removed_after_receipt') is True,'normal trace scenario not clean '+case)
@@ -130,7 +151,6 @@ def main():
    require(d.get('requested_rounds')==2 and len(rounds)==2 and d.get('worker_identity_same_across_rounds') is True and d.get('helper_pid_same_across_rounds') is True and d.get('sampler_clock_domains_distinct') is True,'warm reuse assertions failed')
    require(rounds[0].get('worker_pid')==rounds[1].get('worker_pid') and rounds[0].get('worker_start_ticks')==rounds[1].get('worker_start_ticks'),'worker identity differs across warm rounds')
   if case=='tiny-q6-query':
-   w=d.get('worker_before_runtime_done',{})
    require(idx.get('complete') is True and w.get('query_success') is True and w.get('correctness_success') is True and w.get('input_verification_success') is True and w.get('failure') is None,'tiny Q6 positive assertion failure')
   if case=='collector-sink-failure':
    uploads=idx.get('sink_uploads',[])
@@ -143,6 +163,7 @@ def main():
    'written_events':idx.get('written_events'),'worker_identity_same_across_rounds':d.get('worker_identity_same_across_rounds'),
    'helper_pid_same_across_rounds':d.get('helper_pid_same_across_rounds'),'sampler_clock_domains_distinct':d.get('sampler_clock_domains_distinct'),
    'query_assertions':{k:d.get('worker_before_runtime_done',{}).get(k) for k in ('query_success','correctness_success','input_verification_success','input_rows','expected_revenue')},
+   'worker_heap':{k:d.get('worker_before_runtime_done',{}).get('heap',{}).get(k) for k in ('capacity_bytes','denied_allocations')},
    'late_helper':{'status':late.get('status'),'trace_complete':late.get('trace_complete'),'final_workspace_cleanup':late.get('final_workspace_cleanup'),'retained_chunk_count':late.get('retained_chunk_count'),'errors':late.get('errors')},
    'put_count':len(events),'verified_artifact_count':len(verified)}
   all_puts+=len(events);all_objects+=len(actual_paths)
@@ -165,7 +186,7 @@ def main():
    'candidate_manifest_sha256':sha(candidate/'candidate-manifest.json'),'candidate_manifest_file_count':len(listed),'frozen_source_file_count':len(frozen_files),
    'binary_sha256':binary_hashes,'canonical_artifact_sha256':canonical_hashes,'probe_artifact_sha256':{k:v['sha256'] for k,v in binary_id['probe_binaries'].items()}},
   'scenario_results':cases,'runtime_response_serialization':runtime_case,'s3_mock_body_audit':{'put_events':all_puts,'body_files_verified':all_objects},
-  'suite_summary':summary,'result':'PASS_COMPONENTS_ONLY','interpretation':'The isolated normal, warm-reuse, tiny Q6, injected collector-sink failure, trace-cap failure, and runtime-response serialization scenarios were independently checked against raw reports, preserved mock S3 bodies, frozen source/build identities, and candidate binaries. The package/runtime remains unqualified for combined 64 MiB admission.'}
+  'suite_summary':summary,'result':'PASS_COMPONENTS_ONLY','interpretation':'Only tiny Q6 executes and checks query input/correctness; the normal, warm-reuse, sink-failure, and trace-cap cases exercise trace behavior and assert zero denied worker-heap allocations. All six protocol scenarios were independently checked against raw reports, preserved mock S3 bodies, frozen source/build identities, and candidate binaries. The package/runtime remains unqualified for combined 64 MiB admission.'}
  REPORT.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
  print(json.dumps({'result':report['result'],'report':str(REPORT),'archive_sha256':expected,'member_count':len(archive_members),'extracted_files':len(inventory),'scenario_names':sorted(cases),'put_events':all_puts,'verified_s3_bodies':all_objects,'runtime_poll_count':rr['poll_count'],'combined_64_mib_qualified':False},sort_keys=True))
 if __name__=='__main__':main()

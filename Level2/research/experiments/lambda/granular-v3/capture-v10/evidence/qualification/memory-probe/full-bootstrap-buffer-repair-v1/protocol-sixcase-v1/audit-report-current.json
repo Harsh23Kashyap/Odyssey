@@ -1,0 +1,380 @@
+{
+  "archive": {
+    "extracted_file_count": 364,
+    "identity": {
+      "bytes": 28239662,
+      "sha256": "47c29b01d10a93b32af44888933a0605d78cd5e38a472c1310caca80cf0a0d06"
+    },
+    "inventory_sha256": "4c3a7826b832297c72cbc95acc5cd8665ccdf337890248bd892df9cc7a96d879",
+    "member_count": 465,
+    "receipt": {
+      "admission_eligible": false,
+      "archive": "remote-buffer-repair-protocol-v1-b9b4350f-d5fe-4e61-95c6-3d2d74fc748b.tar.gz",
+      "archive_bytes": 28239662,
+      "archive_sha256": "47c29b01d10a93b32af44888933a0605d78cd5e38a472c1310caca80cf0a0d06",
+      "classification": "LOCAL_PROTOCOL_INTEGRATION_ONLY_NOT_ADMISSION",
+      "guest_exit_code": 0,
+      "raw_results_bytes": 102930655,
+      "run_id": "remote-buffer-repair-protocol-v1-b9b4350f-d5fe-4e61-95c6-3d2d74fc748b",
+      "schema_version": 1,
+      "scope": "Current source-freeze-4b8ed543 x86 helper/launcher plus rebuilt protocol probes in a no-NIC QEMU guest; component integration only, not combined 64 MiB qualification.",
+      "status": "RESULTS_ARCHIVED"
+    }
+  },
+  "identities": {
+    "binary_sha256": {
+      "bootstrap": "0f4740143af0de45683468702f4bc223b4193db4499fbc82e1b2b1de1cbe8be7",
+      "remote_query_probe": "0c97d2a1b1606d24992b014ec3fd99fbde05038b824c47ad53c3d9abc4301880",
+      "remote_trace_probe": "4c0693661dc9ffef4c9069aa148c9f3bb0505fbb2b3a7ac6e8df5bbf45ee00f9",
+      "runtime_response_probe": "730f8792bb6777e20749ab12613e4b5cd3f24d0aa21117ab67d7711237f6ea91",
+      "telemetry-extension": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad",
+      "telemetry-limit-launcher": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    "candidate_manifest_file_count": 988,
+    "candidate_manifest_sha256": "80c05a630a25dd22240a7f0774b7209f826900648aa7cb21f709f7d3d6bd05c4",
+    "canonical_artifact_sha256": {
+      "bootstrap": "0f4740143af0de45683468702f4bc223b4193db4499fbc82e1b2b1de1cbe8be7",
+      "telemetry-extension": "3d00f5100d8c64008399f620539af830f693ce4ea08ca2be13b61d5e42a324ad",
+      "telemetry-limit-launcher": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+    },
+    "canonical_build_action_id": "ad4680ad1d6d4178a51b59045710f3d0",
+    "canonical_build_action_sha256": "f074354c63bfa0a43c8a653a29c27b48ef9eb9357a3dbd0bf7621b67c3331856",
+    "canonical_build_manifest_sha256": "7705b0dde56eb805a37f8e07c9014cabbb58e10dce1ff9ea263bf2c59465f99a",
+    "frozen_source_file_count": 973,
+    "probe_artifact_sha256": {
+      "remote_query_probe": "0c97d2a1b1606d24992b014ec3fd99fbde05038b824c47ad53c3d9abc4301880",
+      "remote_trace_probe": "4c0693661dc9ffef4c9069aa148c9f3bb0505fbb2b3a7ac6e8df5bbf45ee00f9",
+      "runtime_response_probe": "730f8792bb6777e20749ab12613e4b5cd3f24d0aa21117ab67d7711237f6ea91"
+    },
+    "probe_build_action_id": "99b56859b0b6426ba838a334f8f9097b",
+    "probe_build_action_sha256": "d7e7291757b079be8a957e1cd25d31b22d0c79b45f5e4cf6aaa23b90c8a2b7fa",
+    "source_freeze_sha256": "4b8ed54372a49ae885e5f874b388a488590bc465dba52b5cf0f8b6abb6b1c6f0"
+  },
+  "interpretation": "Only tiny Q6 executes and checks query input/correctness; the normal, warm-reuse, sink-failure, and trace-cap cases exercise trace behavior and assert zero denied worker-heap allocations. All six protocol scenarios were independently checked against raw reports, preserved mock S3 bodies, frozen source/build identities, and candidate binaries. The package/runtime remains unqualified for combined 64 MiB admission.",
+  "result": "PASS_COMPONENTS_ONLY",
+  "runtime_response_serialization": {
+    "poll_count": 3,
+    "request_sequence": [
+      {
+        "bytes": null,
+        "error_type": null,
+        "method": "GET",
+        "path": "/2018-06-01/runtime/invocation/next",
+        "sha256": null
+      },
+      {
+        "bytes": 65567,
+        "error_type": null,
+        "method": "POST",
+        "path": "/2018-06-01/runtime/invocation/local-runtime-response-success-0001/response",
+        "sha256": "58bb3c2aeec0fec5054953c1836c34d3b3e269857f3375756495db643b8ce46d"
+      },
+      {
+        "bytes": null,
+        "error_type": null,
+        "method": "GET",
+        "path": "/2018-06-01/runtime/invocation/next",
+        "sha256": null
+      },
+      {
+        "bytes": 262262,
+        "error_type": "unhandled",
+        "method": "POST",
+        "path": "/2018-06-01/runtime/invocation/local-runtime-response-error-0002/error",
+        "sha256": "f8c667870cba5ed5eb98583ff089631ecf3e2830ff8ff0eb75d12c5a2eacc160"
+      },
+      {
+        "bytes": null,
+        "error_type": null,
+        "method": "GET",
+        "path": "/2018-06-01/runtime/invocation/next",
+        "sha256": null
+      }
+    ],
+    "response_ownership": {
+      "error_calls": 1,
+      "error_format_allocator_owns_witness": true,
+      "error_format_calls": 1,
+      "error_handler_charged_peak_bytes": 197120,
+      "error_message_bytes": 262144,
+      "heap": {
+        "capacity_bytes": 16777216,
+        "charged_live_bytes": 0,
+        "charged_peak_bytes": 1049552,
+        "denied_allocations": 0,
+        "requested_live_bytes": 0,
+        "requested_peak_bytes": 1049152
+      },
+      "runtime_stop_error": "error reading a body from connection",
+      "schema_version": 1,
+      "scope": "Local Lambda runtime response serialization probe only; no AWS provider, service, or non-loopback endpoint.",
+      "status": "RUNTIME_STOPPED_AFTER_TWO_RESPONSES",
+      "success_calls": 1,
+      "success_handler_requested_live_bytes": 0,
+      "success_payload_bytes": 65536,
+      "success_serialize_end_charged_peak_bytes": 197120,
+      "success_serialize_end_requested_live_bytes": 131285,
+      "success_serialize_entry_requested_live_bytes": 283
+    },
+    "scope": "Serialization ownership fixture for the actual vendored Lambda runtime on loopback. It does not qualify total worker/helper memory or AWS behavior.",
+    "status": "SUCCEEDED"
+  },
+  "s3_mock_body_audit": {
+    "body_files_verified": 93,
+    "put_events": 93
+  },
+  "scenario_results": {
+    "collector-sink-failure": {
+      "attempted_events": 1000,
+      "complete": true,
+      "failure_reasons": [
+        "TRACE_SINK_FAILED",
+        "REMOTE_PRODUCER_INCOMPLETE",
+        "UNACKNOWLEDGED_TRACE_CHUNKS"
+      ],
+      "fault_case": "collector_sink_failure",
+      "helper_pid_same_across_rounds": true,
+      "late_helper": {
+        "errors": [
+          "TRACE_SINK_FAILED",
+          "REMOTE_PRODUCER_INCOMPLETE",
+          "UNACKNOWLEDGED_TRACE_CHUNKS",
+          "COLLECTOR_S3_JOURNAL_INCOMPLETE",
+          "TRACE_CAPTURE_INCOMPLETE"
+        ],
+        "final_workspace_cleanup": false,
+        "retained_chunk_count": 1,
+        "status": "INCOMPLETE",
+        "trace_complete": false
+      },
+      "put_count": 16,
+      "query_assertions": {
+        "correctness_success": null,
+        "expected_revenue": null,
+        "input_rows": null,
+        "input_verification_success": null,
+        "query_success": null
+      },
+      "requested_rounds": 1,
+      "sampler_clock_domains_distinct": true,
+      "trace_complete": false,
+      "verified_artifact_count": 8,
+      "worker_heap": {
+        "capacity_bytes": 16777216,
+        "denied_allocations": 0
+      },
+      "worker_identity_same_across_rounds": true,
+      "written_events": 1000
+    },
+    "normal-single-round": {
+      "attempted_events": 1000,
+      "complete": true,
+      "failure_reasons": [],
+      "fault_case": null,
+      "helper_pid_same_across_rounds": true,
+      "late_helper": {
+        "errors": [],
+        "final_workspace_cleanup": true,
+        "retained_chunk_count": 1,
+        "status": "COMPLETE",
+        "trace_complete": true
+      },
+      "put_count": 16,
+      "query_assertions": {
+        "correctness_success": null,
+        "expected_revenue": null,
+        "input_rows": null,
+        "input_verification_success": null,
+        "query_success": null
+      },
+      "requested_rounds": 1,
+      "sampler_clock_domains_distinct": true,
+      "trace_complete": true,
+      "verified_artifact_count": 8,
+      "worker_heap": {
+        "capacity_bytes": 16777216,
+        "denied_allocations": 0
+      },
+      "worker_identity_same_across_rounds": true,
+      "written_events": 1000
+    },
+    "tiny-q6-query": {
+      "attempted_events": 29092,
+      "complete": true,
+      "failure_reasons": [],
+      "fault_case": null,
+      "helper_pid_same_across_rounds": true,
+      "late_helper": {
+        "errors": [],
+        "final_workspace_cleanup": true,
+        "retained_chunk_count": 1,
+        "status": "COMPLETE",
+        "trace_complete": true
+      },
+      "put_count": 16,
+      "query_assertions": {
+        "correctness_success": true,
+        "expected_revenue": 12288.0,
+        "input_rows": 4096,
+        "input_verification_success": true,
+        "query_success": true
+      },
+      "requested_rounds": 1,
+      "sampler_clock_domains_distinct": true,
+      "trace_complete": true,
+      "verified_artifact_count": 8,
+      "worker_heap": {
+        "capacity_bytes": 16777216,
+        "denied_allocations": 0
+      },
+      "worker_identity_same_across_rounds": true,
+      "written_events": 29092
+    },
+    "trace-cap-failure": {
+      "attempted_events": 50000,
+      "complete": true,
+      "failure_reasons": [
+        "TRACE_STORAGE_CAP_EXCEEDED",
+        "TRACE_WRITE_FAILED",
+        "REMOTE_PRODUCER_INCOMPLETE",
+        "TRACE_WRITER_FAILED",
+        "EVENT_COUNT_MISMATCH"
+      ],
+      "fault_case": "trace_cap",
+      "helper_pid_same_across_rounds": true,
+      "late_helper": {
+        "errors": [
+          "TRACE_STORAGE_CAP_EXCEEDED",
+          "TRACE_WRITE_FAILED",
+          "REMOTE_PRODUCER_INCOMPLETE",
+          "TRACE_WRITER_FAILED",
+          "EVENT_COUNT_MISMATCH",
+          "TRACE_CAPTURE_INCOMPLETE"
+        ],
+        "final_workspace_cleanup": false,
+        "retained_chunk_count": 1,
+        "status": "INCOMPLETE",
+        "trace_complete": false
+      },
+      "put_count": 16,
+      "query_assertions": {
+        "correctness_success": null,
+        "expected_revenue": null,
+        "input_rows": null,
+        "input_verification_success": null,
+        "query_success": null
+      },
+      "requested_rounds": 1,
+      "sampler_clock_domains_distinct": true,
+      "trace_complete": false,
+      "verified_artifact_count": 8,
+      "worker_heap": {
+        "capacity_bytes": 16777216,
+        "denied_allocations": 0
+      },
+      "worker_identity_same_across_rounds": true,
+      "written_events": 47662
+    },
+    "warm-two-rounds": {
+      "attempted_events": 1000,
+      "complete": true,
+      "failure_reasons": [],
+      "fault_case": null,
+      "helper_pid_same_across_rounds": true,
+      "late_helper": {
+        "errors": [],
+        "final_workspace_cleanup": true,
+        "retained_chunk_count": 1,
+        "status": "COMPLETE",
+        "trace_complete": true
+      },
+      "put_count": 29,
+      "query_assertions": {
+        "correctness_success": null,
+        "expected_revenue": null,
+        "input_rows": null,
+        "input_verification_success": null,
+        "query_success": null
+      },
+      "requested_rounds": 2,
+      "sampler_clock_domains_distinct": true,
+      "trace_complete": true,
+      "verified_artifact_count": 8,
+      "worker_heap": {
+        "capacity_bytes": 16777216,
+        "denied_allocations": 0
+      },
+      "worker_identity_same_across_rounds": true,
+      "written_events": 1000
+    }
+  },
+  "schema_version": 1,
+  "scope": "INDEPENDENT_LOCAL_PROTOCOL COMPONENT AUDIT ONLY; NOT COMBINED 64 MIB QUALIFICATION, AWS, OR CAMPAIGN OUTCOMES",
+  "suite_summary": {
+    "admission_eligible": false,
+    "cases": [
+      {
+        "case": "normal-single-round",
+        "complete": true,
+        "fault_case": null,
+        "probe_sha256": "4c0693661dc9ffef4c9069aa148c9f3bb0505fbb2b3a7ac6e8df5bbf45ee00f9",
+        "report_present": true,
+        "requested_rounds": 1,
+        "trace_complete": true
+      },
+      {
+        "case": "warm-two-rounds",
+        "complete": true,
+        "fault_case": null,
+        "helper_pid_same_across_rounds": true,
+        "probe_sha256": "4c0693661dc9ffef4c9069aa148c9f3bb0505fbb2b3a7ac6e8df5bbf45ee00f9",
+        "report_present": true,
+        "requested_rounds": 2,
+        "sampler_clock_domains_distinct": true,
+        "trace_complete": true,
+        "worker_identity_same_across_rounds": true
+      },
+      {
+        "case": "tiny-q6-query",
+        "complete": true,
+        "correctness_success": true,
+        "fault_case": null,
+        "input_verification_success": true,
+        "probe_sha256": "0c97d2a1b1606d24992b014ec3fd99fbde05038b824c47ad53c3d9abc4301880",
+        "query_success": true,
+        "report_present": true,
+        "requested_rounds": 1,
+        "trace_complete": true
+      },
+      {
+        "case": "collector-sink-failure",
+        "complete": true,
+        "fault_case": "collector_sink_failure",
+        "probe_sha256": "4c0693661dc9ffef4c9069aa148c9f3bb0505fbb2b3a7ac6e8df5bbf45ee00f9",
+        "report_present": true,
+        "requested_rounds": 1,
+        "trace_complete": false
+      },
+      {
+        "case": "trace-cap-failure",
+        "complete": true,
+        "fault_case": "trace_cap",
+        "probe_sha256": "4c0693661dc9ffef4c9069aa148c9f3bb0505fbb2b3a7ac6e8df5bbf45ee00f9",
+        "report_present": true,
+        "requested_rounds": 1,
+        "trace_complete": false
+      },
+      {
+        "case": "runtime-response-serialization",
+        "probe_status": "RUNTIME_STOPPED_AFTER_TWO_RESPONSES",
+        "receipt_present": true,
+        "scope": "Serialization ownership fixture for the actual vendored Lambda runtime on loopback. It does not qualify total worker/helper memory or AWS behavior.",
+        "status": "SUCCEEDED"
+      }
+    ],
+    "combined_64_mib_qualified": false,
+    "interpretation": "Each scenario is a separate isolated container; the two-round warm case alone verifies same-worker/helper reuse. Synthetic query and fault cases are functional probes, not campaign outcomes.",
+    "schema_version": 1,
+    "status": "RAW_CASE_SUMMARY_NOT_QUALIFICATION"
+  }
+}
