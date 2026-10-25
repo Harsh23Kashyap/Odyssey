@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NOT_RUN",
+  "scope": "derived local loopback telemetry-export harness only",
+  "prior_harness": {
+    "path": "evidence/qualification/platform-group-allocation-v1/platform_batch_export_fixture_v1.py",
+    "sha256": "8659311fb962c6da422ae07a03264c19b74cc4875149f1ea3af5c846a76631f8",
+    "bytes": 50584,
+    "preserved_snapshot": "candidate-run-005/supplemental/platform_batch_export_fixture_v1.py"
+  },
+  "updated_harness": {
+    "path": "evidence/qualification/platform-group-allocation-v1/platform_batch_export_fixture_v1.py",
+    "sha256": "4717d5fa6dc8cbf911990947a984a24c4ea7d5e832275bd2a5c938d36df497c0",
+    "bytes": 50600
+  },
+  "delta": [
+    "Added the missing tempfile import used to create the per-run mock TLS certificate directory.",
+    "No request fixture, allocation, TLS, sampling, memory, or shutdown behavior changed."
+  ],
+  "why": "Run-005 retained failure identified NameError: tempfile is not defined before helper startup; Ruff F821 confirmed the undefined name.",
+  "ruff": {
+    "command": "/opt/homebrew/bin/ruff check --select F821,F822,F823 <derived harness and Python ops>",
+    "status": "PASS",
+    "action_id": "25eb93d6df6144f8b13843cb0b11dd4d"
+  },
+  "local_mockserver_selfcheck": {
+    "path": "evidence/qualification/platform-group-allocation-v1/selfcheck_platform_mockserver_v1.py",
+    "status": "PASS",
+    "action_id": "336b2c23b06b4aac9b63067d7ded647f",
+    "scope": "loopback TLS mock PUT held for at least 100 ms, saved body hash, completion record; not helper or production execution"
+  },
+  "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+  "build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+  "candidate_run006": {
+    "candidate_id": "platform-group-allocation-current-8b178c97-v6",
+    "candidate_manifest_sha256": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937",
+    "candidate_path": "evidence/qualification/platform-group-allocation-v1/candidate-run-006",
+    "stage_action_id": "8eef52a2c93049faa980c521ff107f25",
+    "status": "STAGED_NOT_EXECUTED"
+  },
+  "run006_preparation": {
+    "path": "evidence/qualification/platform-group-allocation-v1/run-006-work/preparation-receipt.json",
+    "status": "PREPARED_NOT_LAUNCHED",
+    "action_id": "1cf89bf15c234c2fa7397ebfbc3133ae"
+  },
+  "production_source_modified": false,
+  "fixture_executed": false
+}

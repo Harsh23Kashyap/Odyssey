@@ -1,0 +1,581 @@
+{
+  "audit_status": "PASS",
+  "candidate_manifest_sha256": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937",
+  "canonical_or_production_mutation": false,
+  "checks": [
+    {
+      "detail": {
+        "actual": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937",
+        "expected": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937"
+      },
+      "name": "candidate_manifest_sha256",
+      "status": "PASS"
+    },
+    {
+      "detail": "11 rows checked",
+      "name": "candidate_inventory",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "admission_eligible": false,
+        "base_harness_sha256": "e3cf68514cc06121c3618376f48635fd0523a0f07adb11b81deb177289628984",
+        "build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+        "candidate_id": "platform-group-allocation-current-8b178c97-v6",
+        "derived_harness_sha256": "4717d5fa6dc8cbf911990947a984a24c4ea7d5e832275bd2a5c938d36df497c0",
+        "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+        "telemetry_extension_sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2",
+        "telemetry_limit_launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb"
+      },
+      "name": "candidate_scope_and_build_binding",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "candidate": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937",
+        "guest": {
+          "accelerator": "tcg,thread=multi",
+          "architecture": "x86_64",
+          "combined_accounting_bytes": 58720256,
+          "container_image": "python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d",
+          "helper_address_space_bytes": 41943040,
+          "helper_rust_allocator_bytes": 32505856,
+          "nic": "none",
+          "ram_bytes": 2147483648,
+          "vcpus": 2,
+          "worker_heap_bytes": 16777216
+        },
+        "output_share_mode": "0o777",
+        "status": "PREPARED_NOT_LAUNCHED"
+      },
+      "name": "prepared_run_scope",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-006-work/run-platform-group-allocation-v1-no-nic.sh",
+        "sha256": "9b7939776dc36dea621adaada627c2047074a43c206583b5bfcd252ceb9145ff"
+      },
+      "name": "qemu_wrapper_identity",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-006-work/launch-through-guard.sh",
+        "sha256": "7b42f5f76796d901916bf870b1144ab92daf131384fec52743aebf03fe79160e"
+      },
+      "name": "guarded_launch_identity",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "note": "QEMU writes guest changes into the overlay after launch",
+        "path": "evidence/qualification/platform-group-allocation-v1/run-006-work/platform-group-allocation-v1-overlay.qcow2",
+        "postrun_sha256": "a985681a4517cf83f93085351cc2fc7911c1a0ebb9d17d5209396a8a7390cd2c",
+        "prelaunch_sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc",
+        "prepared_file_sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc"
+      },
+      "name": "overlay_identity",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-006-work/seed.iso",
+        "sha256": "025aef9d792c08533447389a48bf23b48578684c2d93c00e2902bf18fba68114"
+      },
+      "name": "seed_iso_identity",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "wrapper": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/run-006-work/run-platform-group-allocation-v1-no-nic.sh"
+      },
+      "name": "qemu_nic_disabled",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "bytes": 83,
+        "path": "/tmp/edinburgh-qual-platform-group-allocation-9c1faa4695324a1c9d308220a49ace9a.sock"
+      },
+      "name": "guard_qmp_path",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-006-work/seed/user-data"
+      },
+      "name": "guest_poweroff_recipe",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "path": "evidence/qualification/platform-group-allocation-v1/run-006-work/serial.log",
+        "tail": "emd-fsck@dev-disk-by\\x\u2026\u001b[0mm Check on /dev/disk/by-label/UEFI.\n\n[\u001b[0;32m  OK  \u001b[0m] Unmounted \u001b[0;1;39mmnt-qual\\x2dcandidate.mount\u001b[0m - /mnt/qual-candidate.\n\n[\u001b[0;32m  OK  \u001b[0m] Unmounted \u001b[0;1;39mmnt-qual\\x2doutput.mount\u001b[0m - /mnt/qual-output.\n\n[\u001b[0;32m  OK  \u001b[0m] Unmounted \u001b[0;1;39mmnt-qual\\x2dtools.mount\u001b[0m - /mnt/qual-tools.\n\n[\u001b[0;32m  OK  \u001b[0m] Unmounted \u001b[0;1;39mboot.mount\u001b[0m - /boot.\n\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mumount.target\u001b[0m - Unmount All Filesystems.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-fsck@dev-disk-by\\x\u2026\u001b[0mm Check on /dev/disk/by-label/BOOT.\n\n[\u001b[0;32m  OK  \u001b[0m] Removed slice \u001b[0;1;39msystem-systemd\\x2dfs\u2026slice\u001b[0m - Slice /system/systemd-fsck.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped target \u001b[0;1;39mlocal-fs-pre.target\u001b[0m\u2026Preparation for Local File Systems.\n\n         Stopping \u001b[0;1;39mlvm2-monitor.service\u001b[0m - Mo\u2026ing dmeventd or progress polling...\n\n         Stopping \u001b[0;1;39mmultipathd.service\u001b[0m - Devi\u2026pper Multipath Device Controller...\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-tmpfiles-setup-dev\u2026\u001b[0mCreate Static Device Nodes in /dev.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-tmpfiles-setup-dev\u2026\u001b[0mic Device Nodes in /dev gracefully.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39mmultipathd.service\u001b[0m - Devic\u2026Mapper Multipath Device Controller.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-remount-fs.service\u001b[0m\u2026mount Root and Kernel File Systems.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39msystemd-fsck-root.service\u001b[0m - File System Check on Root Device.\n\n[\u001b[0;32m  OK  \u001b[0m] Stopped \u001b[0;1;39mlvm2-monitor.service\u001b[0m - Mon\u2026using dmeventd or progress polling.\n\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mshutdown.target\u001b[0m - System Shutdown.\n\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mfinal.target\u001b[0m - Late Shutdown Services.\n\n[\u001b[0;32m  OK  \u001b[0m] Finished \u001b[0;1;39msystemd-poweroff.service\u001b[0m - System Power Off.\n\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mpoweroff.target\u001b[0m - System Power Off.\n\n[   63.184686] reboot: Power down\n"
+      },
+      "name": "guest_serial_poweroff_evidence",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "exit": 0,
+        "reaped": true,
+        "status": "PROCESS_EXITED",
+        "termination_actions": []
+      },
+      "name": "guard_completed_and_reaped",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "actual": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/run-006-work/run-platform-group-allocation-v1-no-nic.sh",
+        "expected": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/run-006-work/run-platform-group-allocation-v1-no-nic.sh"
+      },
+      "name": "guard_bound_qemu_wrapper",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "archive_sha256_actual": "966eb34f29a551f78f1b39420039f71f0fae864f4ff7be7db198026abb6547ad",
+        "receipt": {
+          "admission_eligible": false,
+          "archive": "platform-group-allocation-v1-run-006-268fa6b1-a456-4b3b-be24-806cee7b4511.tar.gz",
+          "archive_bytes": 139559,
+          "archive_sha256": "966eb34f29a551f78f1b39420039f71f0fae864f4ff7be7db198026abb6547ad",
+          "candidate_id": "platform-group-allocation-current-8b178c97-v6",
+          "candidate_manifest_sha256": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937",
+          "classification": "NOT_CANONICAL_NOT_ADMISSION",
+          "guest_exit_code": 0,
+          "raw_results_bytes": 253075,
+          "results_preserved_in_guest_overlay": false,
+          "schema_version": 1,
+          "scope": "local real-helper platform batch/export fixture only; not AWS delivery, RSS or combined 64 MiB qualification",
+          "status": "RESULTS_ARCHIVED"
+        }
+      },
+      "name": "archive_receipt_binding",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "expanded_bytes": 253075,
+        "members": 27
+      },
+      "name": "archive_member_safety",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "guest_exit_code": 0,
+        "receipt": 0
+      },
+      "name": "guest_exit_status",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "exit_code_text": "0"
+      },
+      "name": "container_exit_status",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "copied_manifest_sha256": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937",
+        "validation_log": {
+          "admission_eligible": false,
+          "candidate_id": "platform-group-allocation-current-8b178c97-v6",
+          "candidate_manifest_sha256": "efa263d0658a4460610b14f4210e805a421365cf6da65c9ca8e7e7b77ce83937",
+          "classification": "NOT_CANONICAL_NOT_ADMISSION",
+          "file_count": 11
+        }
+      },
+      "name": "guest_local_candidate_copy_validation",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "bad_entries": [],
+        "hash_file_present": true
+      },
+      "name": "guest_artifact_hash_inventory",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "fixture_error": null,
+        "scope": "LOCAL_REAL_PLATFORM_BATCH_GROUP_PARSE_AND_TLS_EXPORT",
+        "status": "PASS"
+      },
+      "name": "fixture_reports_pass",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "base_harness_sha256": "e3cf68514cc06121c3618376f48635fd0523a0f07adb11b81deb177289628984",
+        "build_manifest_sha256": "058aa84b25035fde26c1d0fd7881160712b81d3eb84ea7f23eeabe03b3814976",
+        "container_image": "python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d",
+        "derived_harness_sha256": "4717d5fa6dc8cbf911990947a984a24c4ea7d5e832275bd2a5c938d36df497c0",
+        "extension_sha256": "5a6c9f40a8ae6466e74f60515051fe88843dde3ae4acede1b5072a269f6332b2",
+        "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+        "source_freeze_sha256": "8b178c97e102f3bbe6390e0a07987d7525b4bd4d7d8beb4958ad6a54a8761eb3",
+        "used_real_aws_credentials": false
+      },
+      "name": "fixture_current_artifact_binding",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "stderr_sha256": "156f21e44b62dabd0996f7f404f1eb238afd19362de9c91c551309b850f4c01c",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "helper_logs_hash_binding",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "stderr_bytes": 1710
+      },
+      "name": "allocator_failure_marker_absent",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "denials": [],
+        "reported": [
+          {
+            "boundary": "startup",
+            "cap_bytes": 32505856,
+            "denied_allocations": 0,
+            "high_water_bytes": 548,
+            "live_bytes": 548
+          },
+          {
+            "boundary": "shutdown",
+            "cap_bytes": 32505856,
+            "denied_allocations": 0,
+            "high_water_bytes": 814401,
+            "live_bytes": 252006
+          }
+        ],
+        "stderr_records": [
+          {
+            "boundary": "startup",
+            "cap_bytes": 32505856,
+            "denied_allocations": 0,
+            "high_water_bytes": 548,
+            "live_bytes": 548
+          },
+          {
+            "boundary": "shutdown",
+            "cap_bytes": 32505856,
+            "denied_allocations": 0,
+            "high_water_bytes": 814401,
+            "live_bytes": 252006
+          }
+        ]
+      },
+      "name": "raw_allocator_records_startup_shutdown_denials",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "launcher_records": [
+          [
+            41943040,
+            41943040,
+            41943040,
+            192512
+          ]
+        ],
+        "readback": {
+          "effective_bytes": 41943040,
+          "hard_bytes": 41943040,
+          "process_vm_size_bytes": 17985536,
+          "readback_bytes": 41943040,
+          "requested_bytes": 41943040
+        },
+        "readback_records": [
+          [
+            41943040,
+            41943040,
+            41943040,
+            41943040,
+            17985536
+          ]
+        ],
+        "reported": {
+          "effective_bytes": 41943040,
+          "hard_bytes": 41943040,
+          "requested_bytes": 41943040,
+          "vm_size_before_bytes": 192512
+        }
+      },
+      "name": "raw_rlimit_records_and_contract",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "accepted_batches": 1,
+        "archived_orphan_files": 0,
+        "aws_drop_notifications": 0,
+        "environment_id": "b4013e7c-f132-4715-83bb-b42c1c98ffe4",
+        "export_errors": 0,
+        "exported_batches": 1,
+        "helper_capture_archived_requests": [],
+        "helper_capture_complete_requests": [],
+        "helper_capture_incomplete_requests": [],
+        "invocation_drain_failures": 0,
+        "last_errors": [],
+        "last_exported_raw_batch": {
+          "bucket": "fixture-bucket",
+          "bytes": 160,
+          "key": "campaigns/fixture-campaign/platform-raw/b4013e7c-f132-4715-83bb-b42c1c98ffe4/0381c76e-5a4b-4c6c-a839-fd260d4c173d.json",
+          "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f",
+          "version_id": "fixture-v1"
+        },
+        "malformed_batches": 0,
+        "orphan_files": 0,
+        "pending_bytes": 0,
+        "pending_files": 0,
+        "receive_errors": 0,
+        "remote_status_errors": 0,
+        "revision": 5,
+        "runtime_done_archived_requests": [
+          "fixture-remote-request-1"
+        ],
+        "schema_version": 4,
+        "shutdown_flush_complete": true,
+        "shutdown_requested": true,
+        "spool_high_water_bytes": 160,
+        "status_write_errors": 0,
+        "unjoined_events": 0,
+        "updated_unix_ms": 1792935288022,
+        "upload_elapsed_ns": 315712000
+      },
+      "name": "raw_final_shutdown_flush",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "environment": {
+          "exe": "/opt/granular-telemetry/telemetry-extension",
+          "helper_pid": 11,
+          "malloc_arena_max": "1",
+          "ssl_cert_file": "/output/fixture/combined-ca-bundle.pem",
+          "start_ticks": 4241,
+          "verification": "PASS"
+        },
+        "helper_pid": 11,
+        "samples": [
+          {
+            "exe": "/opt/granular-telemetry/telemetry-extension",
+            "monotonic_ns": 43054281424,
+            "nspid_hierarchy": [
+              11
+            ],
+            "pid": 11,
+            "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+            "start_ticks": 4241,
+            "threads": 5,
+            "vmrss_kib": 12296,
+            "vmsize_kib": 21220,
+            "within_40_mib_vmsize": true
+          },
+          {
+            "exe": "/opt/granular-telemetry/telemetry-extension",
+            "monotonic_ns": 43108539424,
+            "nspid_hierarchy": [
+              11
+            ],
+            "pid": 11,
+            "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+            "start_ticks": 4241,
+            "threads": 5,
+            "vmrss_kib": 12296,
+            "vmsize_kib": 21220,
+            "within_40_mib_vmsize": true
+          },
+          {
+            "exe": "/opt/granular-telemetry/telemetry-extension",
+            "monotonic_ns": 43162877424,
+            "nspid_hierarchy": [
+              11
+            ],
+            "pid": 11,
+            "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+            "start_ticks": 4241,
+            "threads": 5,
+            "vmrss_kib": 12296,
+            "vmsize_kib": 21220,
+            "within_40_mib_vmsize": true
+          },
+          {
+            "exe": "/opt/granular-telemetry/telemetry-extension",
+            "monotonic_ns": 43216862424,
+            "nspid_hierarchy": [
+              11
+            ],
+            "pid": 11,
+            "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+            "start_ticks": 4241,
+            "threads": 5,
+            "vmrss_kib": 12296,
+            "vmsize_kib": 21220,
+            "within_40_mib_vmsize": true
+          },
+          {
+            "exe": "/opt/granular-telemetry/telemetry-extension",
+            "monotonic_ns": 43270194424,
+            "nspid_hierarchy": [
+              11
+            ],
+            "pid": 11,
+            "scope": "external /proc observation; VmRSS is not the 40 MiB RLIMIT_AS contract",
+            "start_ticks": 4241,
+            "threads": 5,
+            "vmrss_kib": 12296,
+            "vmsize_kib": 21220,
+            "within_40_mib_vmsize": true
+          }
+        ]
+      },
+      "name": "sampled_vmsize_and_process_identity",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "events": [
+          "register",
+          "subscribe",
+          "shutdown"
+        ]
+      },
+      "name": "runtime_lifecycle",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "correlation": {
+          "artifact_prefix": "campaigns/fixture-campaign/requests/fixture-remote-request-1"
+        },
+        "raw_sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f",
+        "request_id": "fixture-remote-request-1"
+      },
+      "name": "raw_input_two_event_identity",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "event": {
+          "body_path": "/output/fixture/uploaded-objects/object-0002.body",
+          "bucket": "fixture-bucket",
+          "bytes": 160,
+          "host": "127.0.0.1:37957",
+          "key": "campaigns/fixture-campaign/platform-raw/b4013e7c-f132-4715-83bb-b42c1c98ffe4/0381c76e-5a4b-4c6c-a839-fd260d4c173d.json",
+          "method": "PUT",
+          "response_completed": true,
+          "response_completed_monotonic_ns": 43030234424,
+          "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f",
+          "status": 200,
+          "tls": "TLSv1.3"
+        },
+        "put_count": 1,
+        "reported": {
+          "bytes": 160,
+          "key": "campaigns/fixture-campaign/platform-raw/b4013e7c-f132-4715-83bb-b42c1c98ffe4/0381c76e-5a4b-4c6c-a839-fd260d4c173d.json",
+          "sha256": "b44fd376f13aeb4b7d8064040440d0dc0717049e9c3afe3bc6625092b3b49b7f",
+          "tls": "TLSv1.3"
+        }
+      },
+      "name": "saved_raw_put_bytes_and_hash",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "decoded": {
+          "contains_original_platform_units": true,
+          "delivery_status": "ARCHIVED_THIS_BATCH_ONLY",
+          "environment_id": "b4013e7c-f132-4715-83bb-b42c1c98ffe4",
+          "events": [
+            {
+              "record": {
+                "requestId": "fixture-remote-request-1"
+              },
+              "type": "platform.runtimeDone"
+            },
+            {
+              "record": {
+                "requestId": "fixture-remote-request-1"
+              },
+              "type": "platform.report"
+            }
+          ],
+          "global_capture_complete": false,
+          "raw_batch_key": "campaigns/fixture-campaign/platform-raw/b4013e7c-f132-4715-83bb-b42c1c98ffe4/0381c76e-5a4b-4c6c-a839-fd260d4c173d.json",
+          "schema_version": 3,
+          "source": "AWS_TELEMETRY_API"
+        },
+        "put_count": 1,
+        "reported": {
+          "bytes": 529,
+          "event_count": 2,
+          "events_equal_input": true,
+          "held_response_ns": 274874000,
+          "key": "campaigns/fixture-campaign/requests/fixture-remote-request-1/platform/0381c76e-5a4b-4c6c-a839-fd260d4c173d-fixture-remote-request-1.json",
+          "response_released": true,
+          "sha256": "6c6cfb94f7aaef5ac30e05c4890302910e4d83ad1708b35fa998c059284b48a8",
+          "tls": "TLSv1.3"
+        }
+      },
+      "name": "saved_normalized_json_and_hash",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "puts": [
+          {
+            "completed": true,
+            "hold_ns": null,
+            "key": "campaigns/fixture-campaign/platform-raw/b4013e7c-f132-4715-83bb-b42c1c98ffe4/0381c76e-5a4b-4c6c-a839-fd260d4c173d.json",
+            "tls": "TLSv1.3"
+          },
+          {
+            "completed": true,
+            "hold_ns": null,
+            "key": "campaigns/fixture-campaign/requests/fixture-remote-request-1/platform/0381c76e-5a4b-4c6c-a839-fd260d4c173d-fixture-remote-request-1.json",
+            "tls": "TLSv1.3"
+          }
+        ]
+      },
+      "name": "tls_put_records_and_response_completion",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "metadata": {
+          "combined_bundle_bytes": 225625,
+          "combined_bundle_sha256": "2a2af15bdeb0b000cda10852eab34933822f28c254facb271302453ab6ae7ee8",
+          "container_image": "python@sha256:2ed6491b93cd49272ee6de2b5a38440c3448360322c089fc23e370722d74179d",
+          "default_ca_bytes": 224449,
+          "default_ca_sha256": "714d457d580922dbf1d0be8bd35ba236a842b50b0072ae791582a19adef772a5",
+          "mock_certificate_bytes": 1176,
+          "mock_certificate_sha256": "c385c8f4fc51bc4d951529c897b3c7a9c053d2c4665b4957b0ad4d8606c4091b",
+          "ssl_cert_file": "/output/fixture/combined-ca-bundle.pem",
+          "tls_verification": "required; system defaults plus generated loopback mock certificate"
+        },
+        "peer_certificate_der_sha256": "3da1b8fc52a801f3d6ff5f754d7b82d2c0657cd2b8d9595b92ba1d6d7e80aca4"
+      },
+      "name": "truststore_and_peer_certificate",
+      "status": "PASS"
+    }
+  ],
+  "fail_count": 0,
+  "incomplete_count": 0,
+  "output_share": "evidence/qualification/platform-group-allocation-v1/run-006-output",
+  "pass_count": 34,
+  "run_label": "run-006",
+  "schema_version": 1,
+  "scope": "independent read-only local real-helper platform-batch and TLS-export evidence audit; not AWS delivery, RSS or combined 64 MiB proof, qualification admission, or deployment",
+  "work_dir": "evidence/qualification/platform-group-allocation-v1/run-006-work"
+}
