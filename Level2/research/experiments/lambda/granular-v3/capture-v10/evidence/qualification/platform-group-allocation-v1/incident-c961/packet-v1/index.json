@@ -1,0 +1,96 @@
+{
+  "attempt_id": "c961ce7f-29ad-4ea5-99bd-b308b49c4be3",
+  "files": [
+    {
+      "bytes": 490,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/application-timing-unavailable.json",
+      "sha256": "9b910989f45be4b0bba3aef207f7d30170a864478669eceb83aaf758f8e18afc"
+    },
+    {
+      "bytes": 1185,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/artifact-index.json",
+      "sha256": "b02cb5705a5910b7ed4a09d579cb66d314bb1e44f7c96eeaa13ee07800c38413"
+    },
+    {
+      "bytes": 8424,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/controller-timings/76c958879cff49fbb921eb08122a42e5/events.jsonl",
+      "sha256": "fbb4a37faba5d4c2784870aac97fd4b91417a9f2842fcf096eea5a9444e75a11"
+    },
+    {
+      "bytes": 241,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/controller-timings/76c958879cff49fbb921eb08122a42e5/sealed.json",
+      "sha256": "fa95a90809ef5777e54abba676a81ec940031917328b56753fcea86bf83fe12f"
+    },
+    {
+      "bytes": 394,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/controller-timings/76c958879cff49fbb921eb08122a42e5/started.json",
+      "sha256": "da378e44ce6fd9626c49d4677a7ca9bd7be2d1e0c1bc484050665f040a342f2c"
+    },
+    {
+      "bytes": 336,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/invoke-controller-timing.json",
+      "sha256": "72f6f1acb7c5c0342c0c70202a804be20fe69f630a817ecb7236917142255909"
+    },
+    {
+      "bytes": 4203,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/invoke-metadata.json",
+      "sha256": "b9c563c380c7d504ccc27381b5def9edab80410e5290f9898d6712470c319c13"
+    },
+    {
+      "bytes": 119,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/invoke-response.bin",
+      "sha256": "22f097fd93d3c5ec4103c44eedc0b7e95f2f118e4bee4e4a4232962410f280b7"
+    },
+    {
+      "bytes": 1325,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/orphan-salvage/a2154caaf9444fd6bac0c8e8f53a235e/list-0000.json",
+      "sha256": "c15d87ca47436bd995fcfc4abd5405b2d3df19b705b5028b746d26b42d6e6984"
+    },
+    {
+      "bytes": 644,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/orphan-salvage/a2154caaf9444fd6bac0c8e8f53a235e/objects/4b6327be0bbd4196d01a39146b84dfb1265a9429d738b9ab23b22a52ff746e4d",
+      "sha256": "4b6327be0bbd4196d01a39146b84dfb1265a9429d738b9ab23b22a52ff746e4d"
+    },
+    {
+      "bytes": 1399,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/orphan-salvage/a2154caaf9444fd6bac0c8e8f53a235e/result.json",
+      "sha256": "c2a85015464ee589b9d2ae10ad011624c98e4ac2cca831733105ed4196977a54"
+    },
+    {
+      "bytes": 355,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/orphan-salvage/a2154caaf9444fd6bac0c8e8f53a235e/started.json",
+      "sha256": "06f44e5a9334ee16cc4232698a701f1a3d18bda299c30e9b10388bdc04d1b3a0"
+    },
+    {
+      "bytes": 1288,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/platform-tail.log",
+      "sha256": "c73f575ca69accdc0765c36fcd3616eff1a1bea5b993adf7ce272eb0cbd02c77"
+    },
+    {
+      "bytes": 55427,
+      "path": "evidence/attempts/readiness/Q3-sf2-m10240-n1/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/request.json",
+      "sha256": "1f8508b0c16e52bd406d974f53312de4bbfd8d37255db9158b204e759d47784d"
+    },
+    {
+      "bytes": 203788,
+      "path": "snapshots/readiness-ledger-eight-rows.jsonl",
+      "sha256": "4632b51961ae3b477c856a1ce35084d73fa2ef84a9f0f9d6f44fe991075d530f"
+    },
+    {
+      "bytes": 25439,
+      "path": "evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "2b2261bb94cb8476c89b5c1a1f9f8b2cdaa0adac77c8fa25b5154845bbd1c1e9"
+    },
+    {
+      "bytes": 8502,
+      "path": "evidence/reviews/deployment-generation-restarts/readiness.json",
+      "sha256": "d0818ab1cdf9a268c189e7c5f40551eb4259382e7efca1a91635f6dd4adceec2"
+    }
+  ],
+  "ledger_rows": 8,
+  "main_campaign_admitted": false,
+  "model_sample": false,
+  "request_id": "5d7f493b-f457-4b82-a5ec-dc1e2c28733e",
+  "scope": "Failure evidence only; no successful query or complete trace claimed",
+  "status": "FAILED_READINESS_INCIDENT_SNAPSHOT"
+}

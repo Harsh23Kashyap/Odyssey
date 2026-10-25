@@ -1,0 +1,23 @@
+{
+  "status": "INCIDENT_PACKET_FULL_GET_VERIFIED",
+  "objects": [
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/failed-readiness/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/1accb24ef50b6a88dc70d4d9f19814deb28d43277a1b4ff23a4c632ff60d9010/incident.tar.gz",
+      "sha256": "1accb24ef50b6a88dc70d4d9f19814deb28d43277a1b4ff23a4c632ff60d9010",
+      "bytes": 40025,
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "version_id": null,
+      "full_get_sha256_verified": true
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/failed-readiness/c961ce7f-29ad-4ea5-99bd-b308b49c4be3/1accb24ef50b6a88dc70d4d9f19814deb28d43277a1b4ff23a4c632ff60d9010/index.json",
+      "sha256": "186f31416cc44dea04334c762f8ced522f98d4fa0efa685c8cf575991ea864f4",
+      "bytes": 4585,
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "version_id": null,
+      "full_get_sha256_verified": true
+    }
+  ],
+  "model_sample": false,
+  "main_campaign_admitted": false
+}
