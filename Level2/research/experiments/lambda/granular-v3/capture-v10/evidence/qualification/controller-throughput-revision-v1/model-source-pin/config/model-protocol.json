@@ -1,0 +1,121 @@
+{
+  "C_crossfit": "independent five-fold operator cross-fitting inside every candidate training set; never reuse global OOF features across outer folds",
+  "alpha_grid": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "alpha_tie": "stronger regularization on exact ties",
+  "auxiliary_fold_policy": "Exclude auxiliary resource tuples appearing in each held-out main fold. Held-out scale or memory excludes that dimension; held-query diagnostics exclude all auxiliary cells lacking explicit unrelated-query provenance.",
+  "candidates": {
+    "A": "Refit the existing fetch/query/other stagewise ridge architecture",
+    "B": "Separate ridge predictions for validated disjoint measured outer stages",
+    "C": "B with query wall prediction from cross-fitted predicted operator work summaries"
+  },
+  "confirmation": "original immutable predictions created before invocation; plan-parity mismatch abstains from resource-selection claim",
+  "confirmation_population_policy": {
+    "denominator": "All qualified retained complete cells before runtime/catalog plan-parity filtering.",
+    "mean_error_targets": "Handler and every-query target statuses are NOT_ASSESSED if any complete cell abstains; no reduced-subset global PASS.",
+    "missing_point_predictions": "Missing original receipts abort evaluation. Absent handler predictions make global targets NOT_ASSESSED; no denominator reduction.",
+    "parity_abstentions": "Retained in the global below-15% coverage denominator as nonpasses; conditional errors and counts remain separate.",
+    "version": "PRE_PARITY_COMPLETE_CELLS_ABSTENTIONS_NONPASSES_V1"
+  },
+  "evaluation_targets": {
+    "at_least_percent_cells_below_15_ape": 90,
+    "every_query_mean_ape_below_percent": 15,
+    "handler_mape_below_percent": 10
+  },
+  "feature_availability": "PREINVOKE_OR_CATALOG_ONLY",
+  "features_source": "immutable original preinvoke snapshots; worker postplan snapshots cannot replace them",
+  "formula_b": "Frozen historical post-execution diagnostic only: exact archived coefficients; DataSource scanning_total plus non-DataSource ElapsedCompute. Never use its realized features in preinvoke models; measured metric coverage reported, missing entire features unavailable.",
+  "formula_b_sources": [
+    {
+      "path": ".implementation/lambda-full-v1/Level2/lambda-model-v2/python/formula_b.py",
+      "sha256": "8501ca14477d398b19b2a566db8085831d5d43f1643aeab57bc7d682febf5c41"
+    },
+    {
+      "path": ".implementation/lambda-full-v1/Level2/tpch-benchmark/src/plan_walk.rs",
+      "sha256": "75f82b982ae3e274c7baf1a2a980be04216b7b827e0d7739c9ceb05bc7cdce51"
+    }
+  ],
+  "group": "entire query/scale/memory/partitions cell, including all repetitions and operator observations",
+  "inner_folds": 5,
+  "native_mapping": {
+    "others": "ElapsedCompute/elapsed_compute",
+    "qualification": "actual successful/correct calibration records with exact same build identity and pinned source hashes; checksum-protected mapping validation",
+    "repartition": "Time/repartition_time",
+    "scan": "Time/time_elapsed_scanning_total",
+    "semantics": "Native scopes differ. ElapsedCompute excludes child compute but includes descheduling; scan-total has a broader scan scope. Per-partition sums can overlap; never interpret their sum as wall time or thread CPU.",
+    "unit": "integer ns",
+    "unmeasured_policy": "Native Time/ElapsedCompute raw zero or NOT_MEASURED/null is unavailable, never zero duration. Missing any selected partition metric or repetition makes the whole node target unavailable; retain node and coverage, train only supported measured targets.",
+    "version": "datafusion50.3-native-work-v1"
+  },
+  "node_fallback": "pooled model when family has fewer than five distinct training cells; absent validated targets make C unavailable",
+  "node_features": [
+    "input_rows",
+    "input_bytes",
+    "partition_count",
+    "memory_mb",
+    "target_partitions"
+  ],
+  "node_features_note": "Input size is the known whole-query dataset size, not a fabricated per-operator cardinality. Optional estimates stay in the raw catalog with availability; absent estimates are not zero.",
+  "node_target": "operator_work_ns; validated native boundary, never inferred from subtracting overlaps",
+  "outer_folds": 5,
+  "plan_catalog": "160 metadata-only main physical plans plus a separate auxiliary catalog with 124 cells (112 operator probes, 12 output fixture configurations); canonical-input-files-v2 normalizes complete known input-file tokens inside DataSourceExec file_groups in the Rust planner, with independent checksum verification in Python. Ranges, ordering, expressions and unknown paths remain unchanged. Runtime plan parity is required for resource-selection claims and auxiliary operator training. Output fixture plans are archived but excluded from C operator training. Earlier v1 catalogs are preserved as superseded evidence.",
+  "plan_input_parity": {
+    "catalog_preparation": "Assert worker-emitted input/resource values equal independent manifest and frozen cell values before granting PREINVOKE catalog availability.",
+    "confirmation": "Keep every pre-parity feasible completed cell in the global coverage denominator. Missing or mismatched structured evidence is an abstention, never a pass.",
+    "contract": "verified-canonical-nodes-features-v2",
+    "discovery_and_auxiliary": "Exclude unqualified original preinvoke inputs from model fitting; retain raw records and exclusion reasons.",
+    "fingerprint_only_status": "DIAGNOSTIC_NOT_SUFFICIENT_FOR_MODEL_QUALIFICATION",
+    "node_debug_normalization": {
+      "allowlisted_unordered_fields": [
+        "EquivalenceGroup.map",
+        "OrderingEquivalenceCache.leading_map",
+        "LexOrdering.set",
+        "Schema.metadata",
+        "Field.metadata"
+      ],
+      "duplicates": "No dict-based collapsing; duplicate allowlisted keys/members and duplicate struct fields are rejected.",
+      "failure": "Missing, malformed, unsupported or partially parsed properties/schema is UNAVAILABLE.",
+      "ordered_fields": "Every other field/container remains ordered, including EquivalenceClass.exprs, sort expressions, hash-partition keys, Vecs and tuples.",
+      "raw_evidence": "Original strings, snapshots, fingerprints and predictions stay unchanged; raw_changed_nodes is separate from normalized semantic differences.",
+      "source_proof": "evidence/sources/property-normalization/a6a5dcddf80044e5921bbe6c91159006/proof.json",
+      "source_proof_sha256": "014baf85f798f5cc2d3087252b0ec6d0d9f4223ae660f0fecaf9fb9e17b57f57",
+      "version": "rust-debug-pinned-unordered-v1"
+    },
+    "prediction_inputs": "Original snapshot and before-dispatch prediction remain unchanged.",
+    "required": [
+      "supported canonicalization version",
+      "both canonical text SHA256 values independently verified",
+      "equal fingerprints",
+      "equal node structure and static fields",
+      "equal complete finite preinvoke feature maps"
+    ]
+  },
+  "prediction_evidence": "Original receipt checksum anchored in DISPATCH; issued_utc_ns must precede dispatch_started_utc_ns.",
+  "preprocessing": "training fold only; log1p byte,row and predicted-work features; population standard deviation; constant columns use scale 1",
+  "primary_selection": "smallest parameter count among candidates within one absolute MAPE percentage point from best, inclusive; A/B/C tie order",
+  "reporting_extensions": {
+    "auxiliary_operator_presence": "Every actual T01\u2013T14 physical plan reports expected names as PRESENT_IN_PLAN or NOT_PRESENT_IN_PLAN with exact node IDs. Optimizer absence never becomes zero-time target and is independent from SQL correctness.",
+    "billed_cost_regret": "Actual exact-request CloudWatch billed duration \u00d7 archived regional marginal compute and extra ephemeral-storage tariffs plus one request. Excludes free-tier/discounts/S3/log costs; not invoice total. Selection uses frozen handler prediction rounded to milliseconds: a labeled heuristic, not a fitted billed-duration predictor. Existing handler\u00d7memory proxy is reported separately.",
+    "historical_v2_transfer": "Exact frozen coefficients/inference and source manifests bound into original predispatch receipts. Only fetch target mapping currently compatible. Original frozen lib.rs cannot be recovered; execution abstains. Current legacy checkpoint is pre-cleanup and cannot replace old after-cleanup handler target; handler and other abstain.",
+    "metrics": "Report median APE and median absolute error alongside MAPE, MAE, RMSE, signed bias, p90/p95 and threshold coverage; zero actuals excluded only from percentage metrics.",
+    "output_upload": "Only workload-output upload is traced: SDK attempts/headers/errors, immutable PUT, reconciliation HEAD if needed, full streaming GET SHA256 verification. Collector exports keep nonrecursive path. output_upload_ns includes upload plus verification; inner durations overlap that outer stage and are not added again.",
+    "worked_examples": "Actual fitted coefficients, transformations, training-only means/scales, weighted terms, inversion and stage sum for one discovery and one original confirmation prediction; no fabricated coefficients or results."
+  },
+  "reserve": "normal model commands refuse all reserve paths and block identifiers",
+  "retained_repetitions": 10,
+  "schema_version": 3,
+  "scope": "fully instrumented runtime on the captured workload grid; no unseen-SQL claim",
+  "secondary_confirmation": "Original predispatch receipt contains both independently fitted models and explicit primary handler / secondary query objectives. Evaluate both once without switching primary.",
+  "secondary_query_selection": "Independent five-fold outer/inner grouped query-MAPE objective, including fresh operator crossfit inside every training fold. Select alpha and architecture using query error, freeze separate secondary coefficients before confirmation; never replace primary handler model after evaluation.",
+  "target_transform": "log1p integer-nanosecond duration; inverse expm1 clipped log prediction [-20,700] and nonnegative output",
+  "unsupported_nodes": "Retained with explicit unsupported status, never zero time; static total and family counts enter query-wall regression. Supported operator names frozen from training model; unmodeled remainder stays in query wall target.",
+  "zero_timing_policy": "zero measured stage permitted in regression and absolute-error reports; excluded with explicit count from percentage metrics; missing is never zero",
+  "primary_target_boundary": "application-future-wall-v1",
+  "raw_prefix_compatibility": "Raw stages_ns.handler_ns remains application_handler_prefix_v4; use explicit model_stages_ns and fullapp contract for primary handler modeling.",
+  "finalization_target": "Direct same-Instant prefix checkpoint to completed application future, including internal trace seal/artifact exports; observer publication/runtime transport excluded."
+}

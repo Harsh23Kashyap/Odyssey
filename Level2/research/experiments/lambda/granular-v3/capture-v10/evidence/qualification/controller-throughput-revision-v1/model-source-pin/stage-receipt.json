@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "STAGED_AND_TESTED_NOT_APPLIED_TO_FROZEN_SOURCE",
+  "scope": "Python-only staged candidate source revision for Candidate C native mapping source identity qualification",
+  "exact_allowed_native_sources": [
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs",
+      "frozen_sha256": "d79b9404333895ad34e2e3fda9fcf6c70c16b535a1cdb59f04efd528861fcf2d",
+      "bytes": 31366,
+      "current_and_archived_match": true
+    },
+    {
+      "path": "vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs",
+      "frozen_sha256": "7d0614ddb5b04604e2381150286b68da1017573daf0423b4ae2c3571d9bd7985",
+      "bytes": 7913,
+      "current_and_archived_match": true
+    }
+  ],
+  "source_freeze_gate": "VALID",
+  "source_constraint_note": "config/model-protocol.json specifies the pinned-source-hash requirement but does not enumerate literal paths. The exact two allowed paths are taken from production campaign dispatch and checked against their exact rows in evidence/source/freeze.json.",
+  "changes": [
+    "campaign mapping generation requires the successful freeze-source gate and verifies the frozen source closure before hashing; validates emitted mapping IDs against the exact two frozen paths and hashes after generation; model freeze repeats the gate, source closure, mapping-ID and current-byte checks before consuming the mapping",
+    "models validator requires unique source paths and lowercase 64-character SHA256 identities",
+    "copied existing model fixture identities updated to valid SHA256 shape",
+    "new production-dispatch regression tests build actual temporary readiness and source-freeze receipts; only broad source-tree verify and unrelated dispatch gates are mocked"
+  ],
+  "tests": [
+    {
+      "command": "PYTHONPATH=python python3 evidence/qualification/controller-throughput-revision-v1/model-source-pin/tests/test_model_source_pin.py",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "command": "PYTHONPATH=python python3 evidence/qualification/controller-throughput-revision-v1/model-source-pin/tests/test_models.py",
+      "passed": 29,
+      "failed": 0
+    }
+  ],
+  "portable_test_root_discovery": "searches parents for Cargo.toml plus config/campaign.json and python directory; chooses staged Python modules if adjacent, otherwise active source root",
+  "no_rust_or_cargo": true,
+  "no_aws_or_reserve": true,
+  "frozen_source_edited": false,
+  "staged_file_sha256": {
+    "python/campaign.py": "04592130aaf6ce59864d5955710e3704ce66d9999af29e8f9512249b6a5fab8f",
+    "python/models.py": "d45d3316e49512686e73259291a577300cbc727c5680eb40b88217b0df9bdd83",
+    "tests/test_models.py": "51f12a10cbb21202328a53e81b52bdc22968a296007c40cf4b4cfeb80fe8c7a3",
+    "tests/test_model_source_pin.py": "5ccfd844ab4543deefded1ead3eef234a2dc2dd455c772e24f742e7dd8191332",
+    "model-source-pin.patch": "0dfc6acb816180d43848ecc62d538fbf15d0347cfe8335005572c003c2d0bb57"
+  }
+}
