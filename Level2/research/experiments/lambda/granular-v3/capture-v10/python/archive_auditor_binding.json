@@ -48915,8 +48915,8 @@
       "vendor/tempfile-3.27.0/tests/tempfile.rs": "f3c3db1e577c3100d49c09d1f49567c04cb5992743441b4172cd15847444d5f1",
       "vendor/upstream-source-manifest.json": "db95fca02b22d87cf95db95d55df63baf22eda770f470aa329148678bf0dedbc"
     },
-    "receipt_path": "evidence/qualification/in-region-archive-auditor-v1/controller-stage/current-backend-binding-v1/candidate-v6/compatibility-receipt.json",
-    "receipt_sha256": "08fe68ee40bd684b5bc8c63f3633c566b7e7961d707c79f128e30b323a73a0ef"
+    "receipt_path": "evidence/qualification/in-region-archive-auditor-v1/controller-stage/current-backend-binding-v1/candidate-v9/compatibility-receipt.json",
+    "receipt_sha256": "74ce80e8b10fb54d48b9af624f6e27b0acfdcc727f234d18225fa7d2e94daa92"
   },
   "job_ledger_path": "evidence/qualification/in-region-archive-auditor/job-budget.jsonl",
   "job_registry_path": "evidence/qualification/in-region-archive-auditor/job-registry.jsonl",

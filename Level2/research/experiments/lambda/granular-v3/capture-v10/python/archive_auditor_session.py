@@ -243,13 +243,29 @@ def build_schema2_manifest(request, observation, receipt_observation, *, helper_
         expected_helper_keys = {
             "receipt": prefix.rstrip("/") + "/trace/helper-capture-receipt.json",
             "journal": prefix.rstrip("/") + "/trace/retained-chunks.jsonl"}
+        normalized_small_refs = {}
         for field, expected_key in expected_helper_keys.items():
             row = receipt_ref if field == "receipt" else journal_ref
-            if (not isinstance(row, dict) or row.get("bucket", bucket) != bucket
-                    or row.get("key", row.get("s3_key")) != expected_key
+            if not isinstance(row, dict):
+                raise SessionAuditError("HELPER_RETENTION_SMALL_OBJECT_BINDING_INVALID")
+            explicit_bucket = row.get("bucket")
+            explicit_key = row.get("key")
+            alias_key = row.get("s3_key")
+            if ((explicit_bucket is not None and explicit_bucket != bucket)
+                    or (explicit_key is not None and alias_key is not None and explicit_key != alias_key)):
+                raise SessionAuditError("HELPER_RETENTION_SMALL_OBJECT_BINDING_INVALID")
+            object_key = explicit_key if explicit_key is not None else alias_key
+            if (row.get("bucket", bucket) != bucket
+                    or object_key != expected_key
                     or type(row.get("bytes")) is not int or row["bytes"] <= 0
                     or not _sha(row.get("sha256"))):
                 raise SessionAuditError("HELPER_RETENTION_SMALL_OBJECT_BINDING_INVALID")
+            normalized = {"bucket": bucket, "key": expected_key,
+                          "bytes": row["bytes"], "sha256": row["sha256"]}
+            for key_name in ("etag", "version_id", "version_state"):
+                if key_name in row:
+                    normalized[key_name] = row[key_name]
+            normalized_small_refs[field] = normalized
         raw_refs = helper_retention.get("supplemental_objects")
         if type(helper_retention.get("retained_chunk_count")) is not int or helper_retention["retained_chunk_count"] < 0:
             raise SessionAuditError("HELPER_RETENTION_COUNT_INVALID")
@@ -260,10 +276,18 @@ def build_schema2_manifest(request, observation, receipt_observation, *, helper_
         supplemental = []
         trace_by_ordinal = {row.get("ordinal"): row for row in chunks if isinstance(row, dict)}
         for row in raw_refs:
-            key = row.get("key", row.get("s3_key")) if isinstance(row, dict) else None
+            if not isinstance(row, dict):
+                raise SessionAuditError("HELPER_RETENTION_SUPPLEMENTAL_IDENTITY_INVALID")
+            explicit_bucket = row.get("bucket")
+            explicit_key = row.get("key")
+            alias_key = row.get("s3_key")
+            if ((explicit_bucket is not None and explicit_bucket != bucket)
+                    or (explicit_key is not None and alias_key is not None and explicit_key != alias_key)):
+                raise SessionAuditError("HELPER_RETENTION_SUPPLEMENTAL_IDENTITY_INVALID")
+            key = explicit_key if explicit_key is not None else alias_key
             ordinal = row.get("ordinal") if isinstance(row, dict) else None
             original = trace_by_ordinal.get(ordinal)
-            if (not isinstance(row, dict) or not key.startswith(prefix.rstrip("/") + "/trace/retained-chunks/")
+            if (not isinstance(key, str) or not key.startswith(prefix.rstrip("/") + "/trace/retained-chunks/")
                     or not key.endswith(".gtrace") or type(row.get("bytes")) is not int
                     or row["bytes"] <= 0 or not _sha(row.get("sha256"))
                     or row.get("bucket", bucket) != bucket or original is None
@@ -273,13 +297,16 @@ def build_schema2_manifest(request, observation, receipt_observation, *, helper_
                     or key != (prefix.rstrip("/") + "/trace/retained-chunks/"
                                + f"{ordinal:08d}-{row.get('sha256')}.gtrace")):
                 raise SessionAuditError("HELPER_RETENTION_SUPPLEMENTAL_IDENTITY_INVALID")
-            supplemental.append({k: row[k] for k in
-                ("ordinal", "filename", "bucket", "key", "bytes", "sha256", "version_id", "version_state", "etag") if k in row})
+            normalized = {"ordinal": ordinal, "filename": row["filename"],
+                          "bucket": bucket, "key": key,
+                          "bytes": row["bytes"], "sha256": row["sha256"]}
+            for key_name in ("version_id", "version_state", "etag"):
+                if key_name in row:
+                    normalized[key_name] = row[key_name]
+            supplemental.append(normalized)
         manifest["helper_retention"] = {
-            "receipt": {k: receipt_ref[k] for k in
-                ("bucket", "key", "bytes", "sha256", "etag", "version_id", "version_state") if k in receipt_ref},
-            "journal": {k: journal_ref[k] for k in
-                ("bucket", "key", "bytes", "sha256", "etag", "version_id", "version_state") if k in journal_ref},
+            "receipt": normalized_small_refs["receipt"],
+            "journal": normalized_small_refs["journal"],
             "retained_chunk_count": helper_retention["retained_chunk_count"]}
         manifest["supplemental_objects"] = supplemental
     return manifest
@@ -699,9 +726,16 @@ class SessionClient:
         while self.clock() < deadline:
             result = self._get_json(key, allow_missing=True)
             if result is not None:
-                proof = validate_audit_result(result, assignment["session_id"],
-                    assignment["job_number"], manifest, self.binding)
+                raw_result = result.pop("_raw_bytes", None)
                 full_get = result.pop("_full_get", {})
+                try:
+                    proof = validate_audit_result(result, assignment["session_id"],
+                        assignment["job_number"], manifest, self.binding)
+                except SessionAuditError as error:
+                    if raw_result is not None:
+                        self._preserve_failed_result(assignment, manifest, raw_result,
+                                                     full_get, error)
+                    raise
                 proof["result_full_get"] = full_get
                 return proof
             end = self._get_json(end_key, allow_missing=True, max_bytes=64 * 1024)
@@ -713,6 +747,42 @@ class SessionClient:
                 return None
             self.sleep(POLL_SECONDS)
         raise SessionAuditError("AUDITOR_JOB_PENDING_WITHOUT_TERMINAL_SESSION_EVIDENCE")
+
+    def _preserve_failed_result(self, assignment, manifest, raw_result, full_get, error):
+        """Keep the exact invalid response and a typed hash-only error receipt."""
+        try:
+            uuid.UUID(assignment["session_id"])
+            job_number = assignment["job_number"]
+            if type(job_number) is not int or job_number < 0:
+                raise ValueError
+        except (KeyError, TypeError, ValueError, AttributeError):
+            raise SessionAuditError("AUDITOR_FAILED_RESULT_ASSIGNMENT_INVALID") from None
+        area = ("evidence/sealed-reserve/archive-auditor-failed-results" if self.sealed_mode else
+                "evidence/qualification/in-region-archive-auditor/failed-results")
+        target = self.root / area / assignment["session_id"] / f"job-{job_number:08d}"
+        target.mkdir(parents=True, exist_ok=True)
+        if target.is_symlink():
+            raise SessionAuditError("AUDITOR_FAILED_RESULT_PATH_UNSAFE")
+        result_path = target / "result.json"
+        if result_path.exists():
+            if result_path.is_symlink() or not result_path.is_file() or result_path.read_bytes() != raw_result:
+                raise SessionAuditError("AUDITOR_FAILED_RESULT_REPLAY_CONFLICT")
+        else:
+            try:
+                with result_path.open("xb") as stream:
+                    stream.write(raw_result); stream.flush(); os.fsync(stream.fileno())
+            except FileExistsError:
+                if result_path.is_symlink() or result_path.read_bytes() != raw_result:
+                    raise SessionAuditError("AUDITOR_FAILED_RESULT_REPLAY_CONFLICT") from None
+        receipt = {"schema_version": 1, "record_type": "FAILED_AUDITOR_RESULT",
+            "mode": "INTEGRITY_ONLY" if self.sealed_mode else manifest.get("audit_mode"),
+            "session_id": assignment["session_id"], "job_number": job_number,
+            "manifest_sha256": assignment.get("manifest_sha256"),
+            "result_sha256": sha256_bytes(raw_result), "result_bytes": len(raw_result),
+            "result_full_get": full_get,
+            "validation_error_code": str(error),
+            "result_path": str(result_path.relative_to(self.root))}
+        persist_exact_json(target / "failure-receipt.json", receipt)
 
     def _keys(self, session_id):
         base = self.binding["session_prefix"].rstrip("/") + "/" + session_id
@@ -758,6 +828,7 @@ class SessionClient:
         except (ValueError, UnicodeDecodeError):
             raise SessionAuditError("SESSION_OBJECT_JSON_INVALID") from None
         if not isinstance(value, dict): raise SessionAuditError("SESSION_OBJECT_JSON_SHAPE")
+        value["_raw_bytes"] = bytes(data)
         value["_full_get"] = {"sha256": sha256_bytes(data), "bytes": len(data),
                               "etag": response.get("ETag"), "version_id": response.get("VersionId")}
         return value
@@ -770,11 +841,13 @@ class SessionClient:
         except BaseException:
             # Reconcile a lost PUT acknowledgment by complete exact GET only.
             stored = self._get_json(key, allow_missing=True)
-            if stored is None or {k: v for k, v in stored.items() if k != "_full_get"} != value:
+            if stored is None or {k: v for k, v in stored.items()
+                                  if k not in ("_full_get", "_raw_bytes")} != value:
                 raise SessionAuditError("SESSION_IMMUTABLE_PUT_NOT_RECONCILED") from None
             return stored["_full_get"]
         stored = self._get_json(key, allow_missing=False)
-        if {k: v for k, v in stored.items() if k != "_full_get"} != value:
+        if {k: v for k, v in stored.items()
+                if k not in ("_full_get", "_raw_bytes")} != value:
             raise SessionAuditError("SESSION_IMMUTABLE_PUT_CONTENT_MISMATCH")
         return stored["_full_get"]
 

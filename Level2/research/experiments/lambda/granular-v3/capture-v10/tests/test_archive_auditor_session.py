@@ -11,6 +11,11 @@ import base64
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+for _parent in Path(__file__).resolve().parents:
+    if ((_parent / "python/controller.py").is_file()
+            and (_parent / "evidence/attempts").is_dir()):
+        sys.path.insert(0, str(_parent / "python"))
+        break
 import archive_auditor_session as client
 
 
@@ -173,6 +178,70 @@ class SessionClientTests(unittest.TestCase):
         receipt["artifact"]["key"] = "foreign/observation.json"
         with self.assertRaisesRegex(client.SessionAuditError, "OUTSIDE_ATTEMPT"):
             client.build_schema2_manifest(request, observation, receipt)
+
+    def test_saved_worker_manifest_normalizes_helper_locators_and_server_accepts_them(self):
+        repo = next(parent for parent in Path(__file__).resolve().parents
+                    if (parent / "python/controller.py").is_file()
+                    and (parent / "evidence/attempts").is_dir())
+        sys.path.insert(0, str(repo / "python"))
+        attempt_id = "275a9491-d994-44be-8c48-31396c608fbe"
+        attempt_dir = repo / "evidence/attempts/readiness/Q6-sf10-m10240-n1" / attempt_id
+        saved_job = repo / ("evidence/qualification/in-region-archive-auditor-v1/"
+            "controller-stage/root-promotion-v6/live-pilot-reconciliation-v1/"
+            "jobs--job-00000000.json")
+        job = json.loads(saved_job.read_bytes())
+        prior_manifest = job["manifest"]
+        request = json.loads((attempt_dir / "request.json").read_bytes())
+        response = json.loads((attempt_dir / "invoke-response.bin").read_bytes())
+        observation = json.loads((attempt_dir / "objects" /
+            prior_manifest["observation"]["sha256"]).read_bytes())
+        retention = json.loads(json.dumps(prior_manifest["helper_retention"]))
+        retention["supplemental_objects"] = prior_manifest.get("supplemental_objects", [])
+        self.assertNotIn("bucket", retention["journal"])
+        manifest = client.build_schema2_manifest(request, observation, response,
+            helper_retention=retention)
+        bucket = request["artifact_bucket"]
+        self.assertEqual(manifest["helper_retention"]["journal"]["bucket"], bucket)
+        self.assertEqual(manifest["helper_retention"]["journal"]["key"],
+            request["artifact_prefix"] + "/trace/retained-chunks.jsonl")
+
+        # Validate the exact normalized references with the staged server's
+        # manifest validator. No S3 reads or query execution are involved.
+        import importlib.util
+        sys.path.insert(0, str(repo / "evidence/qualification/in-region-archive-auditor-v1/session-stage"))
+        server_path = repo / ("evidence/qualification/in-region-archive-auditor-v1/"
+                              "session-stage/handler.py")
+        spec = importlib.util.spec_from_file_location("staged_auditor_handler", server_path)
+        server = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(server)
+        trace_index = observation["trace_index"]
+        safe_chunks = sorted(trace_index["chunks"], key=lambda row: row["filename"])
+        helper_refs, plan = server._validate_helper_retention(manifest, trace_index,
+            safe_chunks, request["artifact_prefix"], bucket, server.ABSOLUTE_MAX_CHUNK_BYTES)
+        self.assertEqual([ref["bucket"] for ref in helper_refs], [bucket, bucket])
+        self.assertEqual(plan["expected_retained_chunk_count"], 110)
+
+    def test_helper_locator_alias_conflicts_are_rejected_before_normalization(self):
+        request, observation, receipt, _ = fixture()
+        prefix = request["artifact_prefix"]
+        chunk = observation["trace_index"]["chunks"][0]
+        retention = {"receipt": {"key": prefix + "/trace/helper-capture-receipt.json",
+                "bytes": 10, "sha256": "a" * 64},
+            "journal": {"s3_key": prefix + "/trace/retained-chunks.jsonl",
+                "bytes": 10, "sha256": "b" * 64},
+            "retained_chunk_count": 1, "supplemental_objects": []}
+        manifest = client.build_schema2_manifest(request, observation, receipt,
+            helper_retention=retention)
+        self.assertEqual(manifest["helper_retention"]["receipt"]["bucket"], request["artifact_bucket"])
+        self.assertEqual(manifest["helper_retention"]["journal"]["key"],
+                         prefix + "/trace/retained-chunks.jsonl")
+        retention["journal"].update({"bucket": "foreign-bucket"})
+        with self.assertRaisesRegex(client.SessionAuditError, "SMALL_OBJECT_BINDING_INVALID"):
+            client.build_schema2_manifest(request, observation, receipt, helper_retention=retention)
+        retention["journal"].update({"bucket": request["artifact_bucket"],
+                                     "key": prefix + "/trace/other.json"})
+        with self.assertRaisesRegex(client.SessionAuditError, "SMALL_OBJECT_BINDING_INVALID"):
+            client.build_schema2_manifest(request, observation, receipt, helper_retention=retention)
 
     def test_one_lambda_invocation_full_get_proof_and_close(self):
         request, observation, receipt, manifest = fixture()
@@ -349,6 +418,64 @@ class SessionClientTests(unittest.TestCase):
             self.assertEqual(row['attempt_id_sha256'], hashlib.sha256(attempt.encode()).hexdigest())
             self.assertNotIn(attempt, job_status.read_text())
             self.assertFalse(session_ledger.exists())
+
+    def test_invalid_raw_auditor_result_is_preserved_with_typed_full_get_evidence(self):
+        bind = binding()
+        with tempfile.TemporaryDirectory() as tmp:
+            s3 = MemoryS3()
+            session = client.SessionClient(tmp, s3, object(), bind,
+                session_budget_path=Path(tmp) / "analysis-ledger.jsonl",
+                dispatch_admission=lambda row, append: append())
+            request, observation, receipt, manifest = fixture()
+            sid = str(uuid.uuid4()); job_number = 0
+            raw = client.canonical_bytes({"schema_version": 1, "session_id": sid,
+                "job_number": job_number, "mode": "ANALYSIS", "status": "FAILED",
+                "error_code": "REMOTE_REFERENCE_SCOPE_OR_SHA"})
+            key = session._keys(sid) + "/results/job-00000000.json"
+            s3.put_object(Bucket=bind["bucket"], Key=key, Body=raw)
+            assignment = {"attempt_id": request["attempt_id"], "manifest_sha256":
+                client.sha256_bytes(client.canonical_bytes(manifest)),
+                "session_id": sid, "job_number": job_number}
+            with self.assertRaisesRegex(client.SessionAuditError, "RESULT_NOT_VERIFIED"):
+                session._proof_for_assignment(assignment, manifest, time.monotonic() + 1)
+            result_path = (Path(tmp) / "evidence/qualification/in-region-archive-auditor/"
+                           "failed-results" / sid / "job-00000000/result.json")
+            receipt_path = result_path.parent / "failure-receipt.json"
+            self.assertEqual(result_path.read_bytes(), raw)
+            failure = json.loads(receipt_path.read_bytes())
+            self.assertEqual(failure["result_sha256"], client.sha256_bytes(raw))
+            self.assertEqual(failure["result_full_get"]["bytes"], len(raw))
+            self.assertEqual(failure["validation_error_code"], "AUDITOR_JOB_RESULT_NOT_VERIFIED")
+            import archive
+            self.assertTrue(archive.assert_readable(result_path, Path(tmp)).is_file())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            s3 = MemoryS3()
+            session = client.SessionClient(tmp, s3, object(), bind,
+                session_budget_path=Path(tmp) / "sealed-ledger.jsonl",
+                dispatch_admission=lambda row, append: append(), sealed_mode=True)
+            request, observation, receipt, manifest = fixture()
+            sid = str(uuid.uuid4()); job_number = 0
+            raw = client.canonical_bytes({"schema_version": 1, "session_id": sid,
+                "job_number": job_number, "mode": "INTEGRITY_ONLY", "status": "FAILED",
+                "error_code": "SEALED_FIXTURE_FAILURE"})
+            key = session._keys(sid) + "/results/job-00000000.json"
+            s3.put_object(Bucket=bind["bucket"], Key=key, Body=raw)
+            assignment = {"attempt_id": request["attempt_id"], "manifest_sha256":
+                client.sha256_bytes(client.canonical_bytes(manifest)),
+                "session_id": sid, "job_number": job_number}
+            with self.assertRaisesRegex(client.SessionAuditError, "RESULT_NOT_VERIFIED"):
+                session._proof_for_assignment(assignment, manifest, time.monotonic() + 1)
+            sealed_result = (Path(tmp) / "evidence/sealed-reserve/archive-auditor-failed-results"
+                / sid / "job-00000000/result.json")
+            sealed_receipt = sealed_result.parent / "failure-receipt.json"
+            self.assertTrue(sealed_result.is_file())
+            self.assertTrue(sealed_receipt.is_file())
+            import archive
+            with self.assertRaisesRegex(PermissionError, "RESERVE_IS_SEALED"):
+                archive.assert_readable(sealed_result, Path(tmp))
+            with self.assertRaisesRegex(PermissionError, "RESERVE_IS_SEALED"):
+                archive.assert_readable(sealed_receipt, Path(tmp))
 
     def test_tampered_or_partial_auditor_proof_is_rejected(self):
         _, _, _, manifest = fixture(); bind = binding()
