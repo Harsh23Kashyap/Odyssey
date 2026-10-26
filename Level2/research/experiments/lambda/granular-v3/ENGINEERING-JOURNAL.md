@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Latest measurement checkpoint — 27 October, integrated archive verification passed:** readiness has **11/40 accepted current-generation cells**, with **20 DISPATCH / 20 OUTCOME** at the start of the newly reviewed sweep. Q6/SF5/10,240 MB/N1 attempt `ba6546d4-5308-4db1-85a9-a6c60537c342` passed all eight qualification flags with zero errors. Its 927,416 trace events were verified in-region by auditor session `99b77f77-926b-4af3-b18f-961724f14ec2`; all four preceding auditor sessions have terminal records. This successful integrated pilot follows the separately recovered original SF10 Q6 result, without repeating that query. Current source/build remain `5c6d759f...` / `67397681...`, canonical qualification `f17b21e7...`, and deployed native worker bytes are unchanged. The reviewed next sweep permits up to 58 attempts for the remaining 29 readiness cells, subject to unchanged per-cell, shared readiness 181, R10 readiness 80 and global 15,584 limits. Its review is `capture-v10/evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/root-reviewed-resume-v1.json`. The controller was launched through the bounded DNS adapter; a running process is not a completed observation. Main capture remains unadmitted, and the reserve remains unopened.
+**Latest measurement checkpoint — 27 October, readiness sweep paused after seven new successes:** readiness has **18/40 accepted current-generation cells**, with **28 DISPATCH / 28 OUTCOME**. The eight-attempt sweep accepted seven cells; Q3/SF10/10,240 MB/N2 attempt `5d194823-9474-4143-89a7-26ce06b2f57a` returned a correct query but remains excluded because its separate verifier session ran out of audit headroom before all trace bytes were checked. The final job verified 115/151 objects (288,438,560/437,599,200 bytes); trace parsing did not run. This is incomplete verification, not evidence of a malformed worker trace. The secondary cache guard correctly rejected treating that partial proof as complete. The controller is terminal, its resume ACK has been preserved and removed, and no new dispatch is running. Session `f0e89cfc-79c2-471a-90af-89be00548fb3` is reconciled PARTIAL from exact full-GET START/END/job/result evidence in action `dfc0775533604901876fd10c8d8d2295`. Source/build remain frozen at `5c6d759f...` / `67397681...`. The next step is a reviewed archive/session recovery or controller repair; native worker, campaign limits and scientific targets remain unchanged. Main capture remains unadmitted and the reserve unopened.
 
 
 **Current checkpoint — 27 October, enabled-factory repair:** source `f6554901a90baee46174db938fa8af945216c1ff864e0352c595af36583ac728` and build `879f44b4b48c607eb697f501fe0f35f356fe242b962851ec39cb8b5acfabdcec` passed all 548 Python tests and the Rust workspace, fixed-heap, shared-ring and recorder suites. Gates: verification `34e64feea0e24c7583a0bc92df48a014`, freeze `1fb42bcb26f742edb06f1ae665b2ee2f`, build `ab38495c0771475f989abb1a5fb29a34`. The enabled client constructor, ledger growth and immutable proof paths are now exercised. A separate audit resolved all 327 project-local imported symbols with no missing names. Reviewed canonical qualification `9453012f8be7132fc0b2bd82e1e7eaf9d716309fc38e074df843876a7180e639` now binds these final hashes; actual postwrite validators passed. Live deployment verification is pending. The operational stop is active, readiness is 18 dispatches/18 outcomes with nine accepted current-generation cells, and the next cell remains Q6/SF10/10,240 MB/N1. No main capture has started.
@@ -124769,6 +124769,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 15fa08cfb068447da276643d583b0d20 | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/15fa08cfb068447da276643d583b0d20/terminal.json) |
 | 240f5c7a9e514b38a76cc28421a3a1a3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/240f5c7a9e514b38a76cc28421a3a1a3/terminal.json) |
 | efb8b7bef2dd41c1a4cf6eebfe1d414b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/efb8b7bef2dd41c1a4cf6eebfe1d414b/terminal.json) |
+| 33bff02c25fe4159b98e99f03136a085 | run-local-entrypoint-with-bounded-dns-retries | FAILED | [receipt](capture-v10/evidence/actions/33bff02c25fe4159b98e99f03136a085/terminal.json) |
+| 8f6fc6597ede4b6ab6c1283103b9da71 | readiness | FAILED | [receipt](capture-v10/evidence/actions/8f6fc6597ede4b6ab6c1283103b9da71/terminal.json) |
+| b1c34ce0c18043e0bfe74c778932beb7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b1c34ce0c18043e0bfe74c778932beb7/terminal.json) |
+| dfc0775533604901876fd10c8d8d2295 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dfc0775533604901876fd10c8d8d2295/terminal.json) |
+| 6a35c8efb42b4556ad27b9c78af998b0 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6a35c8efb42b4556ad27b9c78af998b0/terminal.json) |
+| 934374a34c434bbb861814829b21af56 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/934374a34c434bbb861814829b21af56/terminal.json) |
+| b01888f7abfc47aeb220fc25b1c1aa80 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b01888f7abfc47aeb220fc25b1c1aa80/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -180813,6 +180820,203 @@ python evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/
 [Machine receipt](capture-v10/evidence/actions/efb8b7bef2dd41c1a4cf6eebfe1d414b/terminal.json)
 
 </details>
+
+<details><summary>run-local-entrypoint-with-bounded-dns-retries · FAILED · 33bff02c25fe4159b98e99f03136a085</summary>
+
+**Why:** Run the named local Python entrypoint unchanged except for bounded getaddrinfo retries on amazonaws.com DNS gaierror; no HTTP/AWS request retries or IP overrides.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/dns_retry_adapter.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/readiness-auditor-v9-sweep-v1.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' readiness --limit 58
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-26T22:40:32.254828+00:00 · **UTC completion:** 2026-10-26T22:58:28.920019+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "SESSION_END_WITHOUT_LAMBDA_RESPONSE", "type": "SessionAuditError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/33bff02c25fe4159b98e99f03136a085/terminal.json)
+
+</details>
+
+<details><summary>readiness · FAILED · 8f6fc6597ede4b6ab6c1283103b9da71</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpnuYxk7/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' readiness --limit 58
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-26T22:40:32.306115+00:00 · **UTC completion:** 2026-10-26T22:58:28.917146+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "SESSION_END_WITHOUT_LAMBDA_RESPONSE", "type": "SessionAuditError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/8f6fc6597ede4b6ab6c1283103b9da71/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b1c34ce0c18043e0bfe74c778932beb7</summary>
+
+**Why:** Read bounded raw START END and failed final job metadata for terminated readiness auditor; no Lambda invocation or SQL rerun
+
+**Command:**
+
+~~~sh
+python evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/fetch_failed_session_metadata.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-26T22:59:43.994414+00:00 · **UTC completion:** 2026-10-26T22:59:50.778230+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b1c34ce0c18043e0bfe74c778932beb7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dfc0775533604901876fd10c8d8d2295</summary>
+
+**Why:** Reconcile ended verifier session PARTIAL from hash-checked exact START END failed-job evidence; retain seven successes and one incomplete job without refunds or reinvocation
+
+**Command:**
+
+~~~sh
+python evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_partial_session.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-26T23:00:27.876384+00:00 · **UTC completion:** 2026-10-26T23:00:27.948332+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dfc0775533604901876fd10c8d8d2295/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6a35c8efb42b4556ad27b9c78af998b0</summary>
+
+**Why:** Complete original Q3 SF10 trace verification locally using byte-identical deployed auditor core and exact immutable manifest; no SQL or Lambda reinvocation, no active ledger/cache mutation
+
+**Command:**
+
+~~~sh
+python evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/audit_original_locally.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-26T23:03:13.885494+00:00 · **UTC completion:** 2026-10-26T23:03:18.197401+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', 'evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/audit_original_locally.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6a35c8efb42b4556ad27b9c78af998b0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 934374a34c434bbb861814829b21af56</summary>
+
+**Why:** Use actual archived runtime deployment configuration for local exact-manifest audit; prior template-config rejection preserved; no SQL or Lambda invocation
+
+**Command:**
+
+~~~sh
+python evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/audit_original_locally_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-26T23:03:40.830059+00:00 · **UTC completion:** 2026-10-26T23:03:40.859907+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', 'evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/audit_original_locally_v2.py']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/934374a34c434bbb861814829b21af56/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b01888f7abfc47aeb220fc25b1c1aa80</summary>
+
+**Why:** Audit original settled Q3 trace with exact pinned deployed core and actual archived runtime configuration; prior template-config failure preserved; S3 reads only
+
+**Command:**
+
+~~~sh
+python evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/audit_original_locally_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-26T23:04:15.031259+00:00 · **UTC completion:** 2026-10-26T23:12:36.602371+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b01888f7abfc47aeb220fc25b1c1aa80/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -182906,3 +183110,27 @@ The first evidence-only resume helper rejected its own incorrectly transcribed e
 The one-attempt integrated pilot action `15fa08cfb068447da276643d583b0d20` completed successfully. Attempt `ba6546d4-5308-4db1-85a9-a6c60537c342` has correctness, trace, archive, collector-S3, platform join, identity, cleanup and eligibility all true, zero errors, and 927,416 events across 56 remote-only trace objects. Auditor session `99b77f77-926b-4af3-b18f-961724f14ec2` was independently reconciled as COMPLETED in action `240f5c7a9e514b38a76cc28421a3a1a3` from its exact START, job, result and END evidence. Its invocation remains charged. The pilot resume acknowledgement was preserved in history and removed before the next review.
 
 The next root review checked all 20 paired query attempts, 11 completed cells, four terminal auditor sessions, 742 combined invocation charges and 121 shared readiness charges. It retained every cap and bounded the remaining 29 cells to at most 58 further attempts. The reviewed resume acknowledgement is tied to the preserved stop request. The normal command is `python/campaign.py readiness --limit 58` through the existing DNS-only adapter. The first next cell is Q9/SF10/10,240 MB/N2. This batch must settle evidence before retry or broader qualification. No discovery, confirmation or reserve invocation is admitted by this readiness review.
+
+
+### 2026-10-27 — First two cells of the remaining sweep accepted
+
+Readiness sweep action `8f6fc6597ede4b6ab6c1283103b9da71` passed preflight and dispatched Q9/SF10/10,240 MB/N2 (`ca3e2071-96fa-4d68-9bf5-aaad24b52b2e`) followed by Q9/SF1/10,240 MB/N1 (`a5df6a72-76a9-4d68-bf01-a22aa2d9c9c4`). Both have all eight qualification flags true and empty error lists. This raises accepted current-generation readiness to 13/40. The controller then dispatched Q18/SF5/10,240 MB/N2 (`cccb1bdf-3c26-499a-ab6b-f8f8d73e2142`); that attempt was still pending at this entry. This is readiness evidence, not a model result or permission to begin main capture. The same single controller remains live and no retries have been started externally.
+
+
+### 2026-10-27 — Readiness sweep checkpoint and bookkeeping validation
+
+The first seven new outcomes in the remaining sweep all passed the eight qualification flags with empty error lists. Current accepted readiness is 18/40; 27 outcomes and 28 dispatches are present, with Q3/SF10/10,240 MB/N2 pending. These are qualification observations, not model training. The evidence-only bulk auditor-session reconciliation helper passed seven offline checks in an independent root run, including saved successful-session replay through the actual frozen validator and a real temporary-file flock regression. It has not been applied to the live batch. It records already completed verifier sessions and performs no Lambda invocation; active benchmark source/configuration are unchanged.
+
+
+### 2026-10-27 — Verifier headroom exhausted; partial audit preserved
+
+Sweep `8f6fc6597ede4b6ab6c1283103b9da71` settled eight additional query attempts. Seven passed every check, raising accepted readiness from 11 to 18 cells. The eighth, Q3/SF10/N2 `5d194823-9474-4143-89a7-26ce06b2f57a`, is query-correct but excluded: verifier session `f0e89cfc-79c2-471a-90af-89be00548fb3` returned PARTIAL / AUDIT_TIMEOUT_HEADROOM_EXHAUSTED on job 7. Its END is EXPIRED_INSUFFICIENT_JOB_HEADROOM, eight consumed jobs, seven successes and one failure. Full-GET metadata action `b1c34ce0c18043e0bfe74c778932beb7` preserved START, END, submitted job and result. They prove 115 of 151 objects / 288,438,560 of 437,599,200 bytes checked, with trace integrity NOT_RUN; 36 chunks remain unverified. The generic TRACE_IDENTITY_COVERAGE_INVALID qualification error is downstream of no completed audit, not an observed identity mismatch.
+
+Cache maintenance then raised CACHE_REMOTE_ONLY_BYTE_PROOF_INCOMPLETE for that attempt's immutable partial manifest. Closing the expired session also raised SESSION_END_WITHOUT_LAMBDA_RESPONSE, so the top-level action failed. Root removed the live resume acknowledgement after preserving its exact bytes in control history (SHA f7290c64b7c797ef6e32c0acd272010a1c33fa63556eea246eff5bb5d487862a). The 28 worker dispatches all have outcomes, no worker is pending, and the session was recorded PARTIAL from exact hash-checked metadata in `dfc0775533604901876fd10c8d8d2295`. No charge was refunded and no SQL was rerun. The partial proof, original outcome and cache manifest are preserved while recovery alternatives are reviewed.
+
+
+### 2026-10-27 — All original Q3 bytes verified locally; failed campaign outcome preserved
+
+Local audit `b01888f7abfc47aeb220fc25b1c1aa80` completed successfully using the exact `handler.py` and `trace_reader.py` bytes from the deployed auditor ZIP (SHA d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639) and its archived actual runtime core configuration. It read the same immutable job manifest without a Lambda-session deadline. Every expected object was checked: 151 objects, including 148 trace chunks and three metadata objects, totaling 437,599,200 bytes. The production trace parser found 2,480,425 events, zero unfinished spans, zero errors and complete identity coverage. The result is `capture-v10/evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/original-local-audit-v2/audit-result.json`, SHA 68f952461d1ee9d3a6da563db72a1411f9212a29951dde8a1d92129a2d36370c.
+
+This recovers trustworthy diagnostic evidence without a SQL or Lambda reinvocation. It does not overwrite the original OUTCOME, partial remote-session receipt, cache manifest or campaign eligibility. Accepted readiness remains 18/40. The local audit duration is evidence-processing time, not a worker performance sample. The earlier local recipe rejected a template deployment configuration before trace reads; its failed action is preserved. The corrected recipe uses the actual archived session core configuration. The staged continuation fix keeps incomplete historical observations ineligible/pinned and distinguishes audit-not-run from an actual trace identity mismatch.
