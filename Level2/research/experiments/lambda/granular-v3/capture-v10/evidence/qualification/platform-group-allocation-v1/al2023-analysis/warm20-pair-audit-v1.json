@@ -1,0 +1,346 @@
+{
+  "status": "PASS_PAIRED_LOCAL_WARM20_DIAGNOSTICS",
+  "runs": {
+    "10": {
+      "report_sha256": "a3fa1e3e26ee71def8567889441d087f24588dc4c4622ee66ade90cb44fefc70",
+      "helper_sha256": "f03b554ddc5dc4885ec7ebebab0c360d340cfcb302ef2adec22707d58800ec12",
+      "rounds": [
+        {
+          "round": 1,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-948cd338-700b-4dd6-90bd-799824cedf55",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 2,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-08f23dc9-fee8-4060-8a9c-f2aeb1d9ea68",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 3,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-7fcbe63b-e7fb-47e7-a131-a09f82a7fb43",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 4,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-e79545d6-84df-467e-b9d4-662201ff0f00",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 5,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-f1459822-1b13-49bc-bb75-765e374188b4",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 6,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-dd5e9b0b-7b56-42fe-a611-9730648bcc12",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 7,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-a77cb152-7a7d-460d-b7aa-0654e71587e8",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 8,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-b1f209bb-e9fe-4dfe-884c-5299fdeb26d1",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 9,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-e8127027-fb71-434c-adb3-2460838bf962",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 10,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-afde3631-a586-4a93-af6e-98fcb84a6833",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 11,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-5b0f3e13-668e-48fe-8889-a205b1a45326",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 12,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-e38723f0-e8d2-430f-a7f7-d9a03bb16bbf",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 13,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-e98594a9-9426-458f-905d-a0e781f0f11e",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 14,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-d2eb002d-19a1-478a-82bc-9b15fc7323e5",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 15,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-e92df9e3-e6a1-4876-850d-68fc7bd02aa6",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 16,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-d2db4eca-c485-42ba-9201-a85a612e6946",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 17,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-77a132da-202b-4523-958c-7bd55ffa03d3",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 18,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-dfa74d16-2504-49dd-b19b-d98afafd7ba3",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 19,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-3be19b80-8e05-40a9-8204-4b0d0c63ec2c",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        },
+        {
+          "round": 20,
+          "events": 50000,
+          "chunks": 2,
+          "sampler_clock_domain": "target-sampler-7828e071-5127-4fda-9930-df19c494fd9b",
+          "worker_pid": 19,
+          "worker_start_ticks": 8417
+        }
+      ],
+      "verified_puts": 302,
+      "sampled_helper_vmsize_kib_min": 39472,
+      "sampled_helper_vmsize_kib_max": 39644,
+      "scope": "local synthetic warm-repeat diagnostic; not AWS reproduction or main campaign admission"
+    },
+    "11": {
+      "report_sha256": "a4565559a274079cf1844ce64209edc8c448aa059808e8078f09c61b8b965ff5",
+      "helper_sha256": "197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219",
+      "rounds": [
+        {
+          "round": 1,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-9093f9cb-4915-4181-ad0f-8aeb7ac1caa1",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 2,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-c822f970-333c-4388-9349-3477988aad42",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 3,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-00d5d32d-7f13-493c-9059-ba511915fbe4",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 4,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-f6bb29ec-67f0-4467-8b82-a58c073dda20",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 5,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-69b4eefb-1381-47c6-8c3d-e128e4525ed1",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 6,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-c08d6bc8-0804-47e9-be32-8d299b30fc0d",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 7,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-ae4fde75-9c55-428e-91e9-5d30e1c9f927",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 8,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-7cde957a-a0b8-4a21-ab4f-4f4aa43bb0fa",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 9,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-18133e3c-bb21-4edf-9692-24eda8df8eb9",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 10,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-806b5260-fc79-4dfe-b91a-3a6fb36ed173",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 11,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-5b295994-93ea-415a-b867-2dad1656a32f",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 12,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-80802904-abec-4b30-8055-daee9c97f96f",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 13,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-06723868-d9fc-4bb2-9a0e-197fb82c0259",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 14,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-394ae964-539b-44e4-a443-57b40c88c1cc",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 15,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-cd1613f9-fcae-423b-b576-32bf5e3d2662",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 16,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-f39edbe2-7b9b-4e23-bcc4-f768d2e9f9e5",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 17,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-a67c6004-f8c2-4547-bc2c-122e247f7c63",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 18,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-aa43dc68-7bf8-41a1-b320-d76645804c62",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 19,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-a7adc8d8-7ce9-466e-a149-929d5557b1f1",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        },
+        {
+          "round": 20,
+          "events": 50000,
+          "chunks": 3,
+          "sampler_clock_domain": "target-sampler-1138a33d-cb9c-401f-bff6-8bf91af8ceaa",
+          "worker_pid": 20,
+          "worker_start_ticks": 9675
+        }
+      ],
+      "verified_puts": 322,
+      "sampled_helper_vmsize_kib_min": 35368,
+      "sampled_helper_vmsize_kib_max": 35544,
+      "scope": "local synthetic warm-repeat diagnostic; not AWS reproduction or main campaign admission"
+    }
+  },
+  "admission_eligible": false
+}

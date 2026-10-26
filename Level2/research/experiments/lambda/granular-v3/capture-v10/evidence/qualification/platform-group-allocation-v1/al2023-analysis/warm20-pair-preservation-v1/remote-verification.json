@@ -1,0 +1,32 @@
+{
+  "status": "COMPLETE_EXPORTED_WARM20_RUNTIME_EVIDENCE_FULL_GET_VERIFIED",
+  "objects": [
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm20-pair-v1/4298a439a2bc692e59f051963a8029e04bbc2c0e4162b0281bf1d1cca894ab31/paired-runtime-evidence.tar.gz",
+      "sha256": "4298a439a2bc692e59f051963a8029e04bbc2c0e4162b0281bf1d1cca894ab31",
+      "bytes": 22062100,
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "version_id": null,
+      "full_get_sha256_verified": true
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm20-pair-v1/4298a439a2bc692e59f051963a8029e04bbc2c0e4162b0281bf1d1cca894ab31/selection-manifest.json",
+      "sha256": "b14d3c24f808741e90dfc036a68d725b3bef9a27afb019e6d63133258469a1e5",
+      "bytes": 258124,
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "version_id": null,
+      "full_get_sha256_verified": true
+    },
+    {
+      "key": "campaigns/lambda-granular-v3-capture-r10/qualification/warm20-pair-v1/4298a439a2bc692e59f051963a8029e04bbc2c0e4162b0281bf1d1cca894ab31/root-review.json",
+      "sha256": "0d1542e88a72eeac18fb3ba5b4cb926c8c75deb253d7c9dcfe928027a6eaf4a8",
+      "bytes": 353,
+      "put_state": "CREATED_IF_NONE_MATCH",
+      "version_id": null,
+      "full_get_sha256_verified": true
+    }
+  ],
+  "full_campaign_closure": false,
+  "admission_eligible": false,
+  "lambda_invoked": false
+}

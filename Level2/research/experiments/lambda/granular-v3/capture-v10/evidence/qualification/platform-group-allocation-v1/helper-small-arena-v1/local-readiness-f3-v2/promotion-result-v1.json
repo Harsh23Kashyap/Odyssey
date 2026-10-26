@@ -1,0 +1,10 @@
+{
+  "status": "CURRENT_F3_LOCAL_READINESS_ACCEPTED_NOT_MAIN_ADMISSION",
+  "candidate_sha256": "0c9c96a4b5cfd3f17bc110151236aa9a85f49b37a3a03b1b500e0703ebb0c15d",
+  "canonical_sha256": "c8c3a4c3044fe8c630f1af180c25f64dd600fed9db988547df4593bd86143e91",
+  "prior_canonical_sha256": "1b1ae89234f32af3618c1cad3becb67bc2bb49ce912abe4eb252b6de39a5d501",
+  "evidence_refs_checked": 1945,
+  "main_campaign_admitted": false,
+  "physical_rss_hard_cap": false,
+  "created_utc": "2026-10-26T14:51:44.075097+00:00"
+}
