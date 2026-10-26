@@ -775,6 +775,40 @@ def require_telemetry_allocation_qualification(root, allocation):
         raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_SCOPE_NOT_PROVEN')
 
 
+def identity_coverage_rows(root, records, records_by_block, generation_cohorts,
+                           archive_only_predicate=None):
+    """Separate verified audit-not-run failures from trace-identity samples.
+
+    The attempt remains in ``records`` and ineligible counts. It is excluded
+    only from the identity-validation population when the controller verifies
+    its original dispatch, request, partial auditor receipt, and chunk proofs.
+    """
+    if archive_only_predicate is None:
+        from controller import is_partial_audit_incomplete_outcome as archive_only_predicate
+    dispatch_by_attempt = {}
+    for block, rows in records_by_block.items():
+        cohort = generation_cohorts.get(block)
+        current_ids = cohort.get('current_attempt_ids') if cohort else None
+        for row in rows:
+            if row.get('record_type') != 'DISPATCH':
+                continue
+            if current_ids is not None and row.get('attempt_id') not in current_ids:
+                continue
+            dispatch_by_attempt[row.get('attempt_id')] = row
+    identity_rows = []
+    archive_incomplete_attempt_ids = []
+    for row in records:
+        if (not row['observation'].get('query_success') or row['block'] == 'calibration'
+                or row['cell_id'].endswith('-off')):
+            continue
+        dispatch = dispatch_by_attempt.get(row.get('attempt_id'))
+        if dispatch is not None and archive_only_predicate(root, row, dispatch):
+            archive_incomplete_attempt_ids.append(row['attempt_id'])
+        else:
+            identity_rows.append(row)
+    return identity_rows, sorted(archive_incomplete_attempt_ids)
+
+
 def qualify_capture(root, config):
     """Never turn a cap-exhausted readiness grid into instrumentation qualification."""
     for name in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
@@ -803,8 +837,8 @@ def qualify_capture(root, config):
     eligible = [r for r in records if r['qualification'].get('benchmark_eligible')]
     resource_contract = telemetry_resource_contract(config)
     from trace_reader import IDENTITY_CONTRACT
-    identity_rows = [r for r in records if r['observation'].get('query_success')
-                     and r['block'] != 'calibration' and not r['cell_id'].endswith('-off')]
+    identity_rows, archive_incomplete_attempt_ids = identity_coverage_rows(
+        root, records, records_by_block, generation_cohorts)
     if not identity_rows or any(r['observation'].get('trace_identity_coverage', {}).get('contract') != IDENTITY_CONTRACT
             or r['observation'].get('trace_identity_coverage', {}).get('complete') is not True for r in identity_rows):
         raise ValueError('PARQUET_IDENTITY_COVERAGE_NOT_QUALIFIED')
@@ -866,6 +900,8 @@ def qualify_capture(root, config):
         raise ValueError('OVERHEAD_160_CELL_ACCOUNTING_INCOMPLETE; unknown failures cannot be labelled infeasible')
     atomic_create_json(evidence, dict(report, source_boundaries=sorted(measured),
                                     identity_contract=IDENTITY_CONTRACT, identity_verified_attempts=len(identity_rows),
+                                    archive_incomplete_attempt_ids=archive_incomplete_attempt_ids,
+                                    archive_incomplete_attempt_count=len(archive_incomplete_attempt_ids),
                                     deployment_generation_cohorts={block: ({
                                         'identity': cohort['identity'],
                                         'restart_review_sha256': cohort['restart_review_sha256'],

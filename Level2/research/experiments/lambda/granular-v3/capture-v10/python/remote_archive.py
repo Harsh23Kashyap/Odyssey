@@ -35,7 +35,7 @@ def _stamp(path):
 
 
 def _remember_absent(root, pointer, record):
-    if record['pinned_files'] or any(contained(root, row['path']).exists() for row in record['local_files']):
+    if record.get('_derived_partial_not_run') or record['pinned_files'] or any(contained(root, row['path']).exists() for row in record['local_files']):
         return
     manifest = contained(root, pointer['path'])
     parents = {contained(root, row['path']).parent for row in record['local_files']}
@@ -498,6 +498,121 @@ def _register_pointer(root, registry, target):
     append_jsonl(registry, pointer)
 
 
+def _typed_partial_not_run(root, record, artifact_index, audit, original):
+    """Recognize only a query-correct, explicitly NOT_RUN partial byte audit.
+
+    This does not make the attempt complete or eligible. It lets independently
+    verified chunk references remain visible and pinned while the settled query
+    remains failed for qualification.
+    """
+    try:
+        outcome = json.loads(original)
+        qualification = outcome.get('qualification') or {}
+        observation = outcome.get('observation') or {}
+        trace = observation.get('trace_index') or {}
+        request = json.loads(contained(root, record['request']['path']).read_text())
+        receipt_ref = artifact_index.get('trace_auditor_receipt')
+        receipt_path = contained(root, receipt_ref['path'])
+        receipt = json.loads(receipt_path.read_text())
+    except (KeyError, TypeError, ValueError, OSError, json.JSONDecodeError):
+        return False
+
+    # Exact typed failure state. Other incomplete or corrupt audits keep the
+    # existing fail-closed CACHE_REMOTE_ONLY_BYTE_PROOF_INCOMPLETE behavior.
+    if not (audit.get('complete') is False
+            and audit.get('full_get_proof_complete') is False
+            and audit.get('trace_integrity_status') == 'NOT_RUN'
+            and audit.get('errors') == ['TRACE_AUDIT_NOT_RUN']
+            and audit.get('identity_coverage') == {
+                'complete': False, 'errors': ['TRACE_AUDIT_NOT_RUN']}
+            and qualification.get('query_correct') is True
+            and qualification.get('benchmark_eligible') is False
+            and observation.get('query_correct') is True
+            and outcome.get('record_type') == 'OUTCOME'
+            and outcome.get('attempt_id') == record.get('attempt_id')
+            and request.get('attempt_id') == record.get('attempt_id')
+            and receipt.get('byte_verification_complete') is False
+            and receipt.get('trace_integrity_status') == 'NOT_RUN'
+            and receipt.get('trace_audit') is None
+            and isinstance(receipt.get('session_id'), str)
+            and isinstance(receipt.get('job_number'), int)
+            and isinstance(receipt.get('manifest_sha256'), str)):
+        return False
+
+    chunks = trace.get('chunks')
+    if not isinstance(chunks, list) or not chunks:
+        return False
+    prefix = request.get('artifact_prefix', '').rstrip('/') + '/trace/'
+    expected = {}
+    for chunk in chunks:
+        if not isinstance(chunk, dict):
+            return False
+        name, sha, size = chunk.get('filename'), chunk.get('sha256'), chunk.get('bytes')
+        if (not isinstance(name, str) or '/' in name or name in ('', '.', '..')
+                or not isinstance(sha, str) or len(sha) != 64
+                or isinstance(size, bool) or not isinstance(size, int) or size < 0):
+            return False
+        key = prefix + name
+        if key in expected:
+            return False
+        expected[key] = (sha, size)
+
+    # A partial proof must be a strict subset of the settled index, each item
+    # full-GET proven by the exact session job receipt. Never infer proof from
+    # a HEAD response, a count, or an unrelated key with matching bytes.
+    indexed = {row.get('source', {}).get('key'): row
+               for row in artifact_index.get('remote_only_trace_objects', [])
+               if isinstance(row, dict) and row.get('storage') == 'REMOTE_ONLY'}
+    if len(indexed) != len(record.get('remote_only_objects', [])):
+        return False
+    receipt_objects = {row.get('key'): row for row in receipt.get('objects', [])
+                       if isinstance(row, dict)}
+    if len(receipt_objects) != len(receipt.get('objects', [])):
+        return False
+    seen = set()
+    for proof in record.get('remote_only_objects', []):
+        try:
+            _identity(proof)
+            key = proof['key']
+            expected_sha, expected_bytes = expected[key]
+            artifact = indexed[key]
+            source = artifact['source']
+            indexed_proof = artifact['remote_verification']
+            receipt_proof = receipt_objects[key]
+        except (KeyError, TypeError, ValueError):
+            return False
+        if key in seen:
+            return False
+        seen.add(key)
+        if (proof.get('verification') != 'DOWNLOADED_FULL_OBJECT_SHA256'
+                or proof.get('sha256') != expected_sha or proof.get('bytes') != expected_bytes
+                or proof.get('bucket') != request.get('artifact_bucket')
+                or source.get('bucket') != proof.get('bucket') or source.get('key') != key
+                or source.get('version_id') != proof.get('version_id')
+                or source.get('etag') != proof.get('etag')
+                or source.get('version_state') != proof.get('version_state')
+                or indexed_proof != proof
+                or artifact.get('storage') != 'REMOTE_ONLY'
+                or artifact.get('local_path') is not None
+                or receipt_proof.get('verification') != 'DOWNLOADED_FULL_OBJECT_SHA256'
+                or receipt_proof.get('sha256') != expected_sha
+                or receipt_proof.get('bytes') != expected_bytes
+                or receipt_proof.get('expected_sha256') != expected_sha
+                or receipt_proof.get('expected_bytes') != expected_bytes
+                or receipt_proof.get('bucket') != proof.get('bucket')
+                or receipt_proof.get('version_id') != proof.get('version_id')
+                or receipt_proof.get('etag') != proof.get('etag')
+                or receipt_proof.get('version_state') != proof.get('version_state')
+                or proof.get('verification_service') != receipt.get('auditor')):
+            return False
+        session = artifact.get('auditor_session') or {}
+        if (session.get('session_id') != receipt.get('session_id')
+                or session.get('job_number') != receipt.get('job_number')
+                or session.get('manifest_sha256') != receipt.get('manifest_sha256')):
+            return False
+    return bool(seen) and len(seen) < len(expected)
+
+
 def _manifests(root, integrity_only=True, active_only=False):
     root = Path(root).resolve(); path = contained(root, 'evidence/remote-cache/registry.jsonl')
     if not path.exists():
@@ -540,14 +655,24 @@ def _manifests(root, integrity_only=True, active_only=False):
                 raise ValueError('CACHE_REMOTE_AUDITOR_EVIDENCE_CHANGED')
         artifact_index = json.loads(contained(root, record['artifact_index']['path']).read_text())
         indexed_remote = artifact_index.get('remote_only_trace_objects', [])
+        partial_not_run = False
+        audit_value = (json.loads(contained(root, record['trace_audit']['path']).read_text())
+                       if record.get('trace_audit') else None)
         if record.get('remote_only_objects'):
             indexed_proofs = [row.get('remote_verification') for row in indexed_remote
                               if isinstance(row, dict) and row.get('storage') == 'REMOTE_ONLY']
             if indexed_proofs != record['remote_only_objects']:
                 raise ValueError('CACHE_REMOTE_ONLY_PROOF_INDEX_MISMATCH')
-            if not record.get('trace_audit') or json.loads(
-                    contained(root, record['trace_audit']['path']).read_text()).get('full_get_proof_complete') is not True:
-                raise ValueError('CACHE_REMOTE_ONLY_BYTE_PROOF_INCOMPLETE')
+            if not audit_value or audit_value.get('full_get_proof_complete') is not True:
+                partial_not_run = bool(audit_value and _typed_partial_not_run(
+                    root, record, artifact_index, audit_value, original))
+                if not partial_not_run:
+                    raise ValueError('CACHE_REMOTE_ONLY_BYTE_PROOF_INCOMPLETE')
+        if partial_not_run:
+            # Private derived state only; the immutable historical manifest and
+            # outcome are not rewritten. Cache accounting treats any associated
+            # local bytes as pinned, never as evictable complete-trace copies.
+            record['_derived_partial_not_run'] = True
         for raw in record.get('remote_only_objects', []):
             _identity(raw)
             if raw.get('verification') != 'DOWNLOADED_FULL_OBJECT_SHA256':
@@ -556,7 +681,7 @@ def _manifests(root, integrity_only=True, active_only=False):
             expected_prefix = request.get('artifact_prefix', '').rstrip('/') + '/trace/'
             if raw.get('key') is None or not raw['key'].startswith(expected_prefix):
                 raise ValueError('CACHE_REMOTE_ONLY_OBJECT_SCOPE_INVALID')
-        if record['local_files'] and (not record['trace_audit'] or json.loads(contained(root, record['trace_audit']['path']).read_text()).get('complete') is not True):
+        if record['local_files'] and not partial_not_run and (not record['trace_audit'] or audit_value.get('complete') is not True):
             raise ValueError('CACHE_TRACE_AUDIT_NOT_COMPLETE')
         for row in record['local_files']:
             _validate_local_row(root, base, row)
@@ -631,7 +756,8 @@ def validate_reference(root, item, integrity_only=True):
 def _local_usage(root, manifests):
     seen = set(); total = 0; pinned = 0
     for _, record in manifests:
-        for is_pinned, rows in ((False, record['local_files']), (True, record['pinned_files'])):
+        partial = record.get('_derived_partial_not_run', False)
+        for is_pinned, rows in ((partial, record['local_files']), (True, record['pinned_files'])):
             for row in rows:
                 path = contained(root, row['path'])
                 if not path.exists():
@@ -658,6 +784,8 @@ def _local_usage(root, manifests):
 
 def _evict(root, pointer, record):
     """Intent is durable before any unlink; interrupted transactions are replayable."""
+    if record.get('_derived_partial_not_run'):
+        raise CacheHoldError('CACHE_PARTIAL_TRACE_REPRESENTATIONS_PINNED')
     manifest = contained(root, pointer['path']); folder = manifest.parent/'transactions'
     folder.mkdir(parents=True, exist_ok=True)
     pending = [p for p in sorted(folder.glob('*/intent.json')) if not (p.parent/'terminal.json').exists()]
@@ -707,7 +835,8 @@ def enforce_cache(root, config, s3=None):
             free = shutil.disk_usage(root).free
             if total <= value['max_bytes'] and free >= value['min_free_bytes']:
                 break
-            if not record['local_files'] or not any(contained(root, row['path']).exists() for row in record['local_files']):
+            if (record.get('_derived_partial_not_run') or not record['local_files']
+                    or not any(contained(root, row['path']).exists() for row in record['local_files'])):
                 continue
             terminal, _ = _evict(root, pointer, record); receipts.append(terminal)
             total, pinned = _local_usage(root, manifests)
@@ -750,7 +879,8 @@ def rehydrate(root, config, s3, paths=None, attempt_id=None, integrity_only=Fals
         for pointer, record in manifests:
             if total + needed <= value['max_bytes']:
                 break
-            if not record['local_files'] or selected_paths.intersection(row['path'] for row in record['local_files']):
+            if (record.get('_derived_partial_not_run') or not record['local_files']
+                    or selected_paths.intersection(row['path'] for row in record['local_files'])):
                 continue
             _evict(root, pointer, record)
             total, _ = _local_usage(root, manifests)

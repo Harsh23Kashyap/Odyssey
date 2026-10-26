@@ -1688,6 +1688,7 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
     observation['collector_s3_audit'] = dict(collector_audit,
         evidence={'path':str(audit_path.relative_to(root)),'sha256':digest(audit_path)})
     independent_trace_complete = False
+    partial_audit_not_run = False
     if isinstance(trace, dict):
         if auditor_proof is not None:
             if block == 'reserve':
@@ -1729,6 +1730,7 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
             'complete': False, 'errors': ['TRACE_NOT_INDEPENDENTLY_AUDITED']})
         independent_trace_complete = (audited['complete'] is True
             and (auditor_proof is None or auditor_proof['byte_verification_complete'] is True))
+        partial_audit_not_run = trace_audit_is_not_run(audited, auditor_proof)
         if independent_trace_complete and auditor_proof is None:
             for chunk in trace.get('chunks', []):
                 original = by_sha[chunk['sha256']]
@@ -1763,8 +1765,12 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
         valid['qualification_errors'].append('HELPER_RAW_RETENTION_INVALID')
         valid['benchmark_eligible'] = False
     if request['trace_enabled'] and observation.get('query_success') and observation.get('trace_identity_coverage', {}).get('complete') is not True:
-        valid['qualification_errors'].append('TRACE_IDENTITY_COVERAGE_INVALID')
-        valid['benchmark_eligible'] = False
+        if partial_audit_not_run:
+            valid['qualification_errors'].append('TRACE_ARCHIVE_AUDIT_INCOMPLETE')
+            valid['benchmark_eligible'] = False
+        else:
+            valid['qualification_errors'].append('TRACE_IDENTITY_COVERAGE_INVALID')
+            valid['benchmark_eligible'] = False
     if request['trace_enabled'] and not valid['trace_complete']:
         valid['benchmark_eligible'] = False
     cleanup_complete = (helper_capture['final_workspace_cleanup'] if helper_capture is not None
@@ -1792,11 +1798,249 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
                'controller_round_trip_ns': round_trip, 'invoke_function_error': response.get('FunctionError'),
                'cohort': state.cohort(observation, valid['benchmark_eligible']),
                'artifact_index_path': str((base / 'artifact-index.json').relative_to(root)), 'fault_validation': fault_result}
+    if partial_audit_not_run and 'TRACE_ARCHIVE_AUDIT_INCOMPLETE' in valid['qualification_errors']:
+        outcome['observation']['trace_archive_incomplete'] = {
+            'code': 'TRACE_ARCHIVE_AUDIT_INCOMPLETE',
+            'trace_audit': {'path': str((base / 'trace-audit.json').relative_to(root)),
+                            'sha256': digest(base / 'trace-audit.json')},
+            'artifact_index': {'path': str((base / 'artifact-index.json').relative_to(root)),
+                               'sha256': digest(base / 'artifact-index.json')},
+            'trace_auditor_receipt': ({'path': str((base / 'trace-auditor-receipt.json').relative_to(root)),
+                                       'sha256': digest(base / 'trace-auditor-receipt.json')}
+                                      if auditor_proof is not None else None),
+            'trace_integrity_status': 'NOT_RUN', 'full_get_proof_complete': False,
+            'scope': 'Query/correctness evidence is settled; archival byte/identity audit did not run or remained partial. This outcome is ineligible and does not classify trace contents as invalid.'}
     timed_call('outcome_ledger_fsync', append_jsonl, path, outcome); state.consume(outcome)
     maintain_settled_cache(root, config, s3, base, request, outcome)
-    if block != 'faults' and (valid['qualification_errors'] or (observation.get('query_success') and not valid['query_correct'])):
+    archive_only_partial = (valid['qualification_errors'] == ['TRACE_ARCHIVE_AUDIT_INCOMPLETE']
+                            and partial_audit_not_run and observation.get('query_success') is True
+                            and valid.get('query_correct') is True)
+    if block != 'faults' and ((valid['qualification_errors'] and not archive_only_partial)
+                              or (observation.get('query_success') and not valid['query_correct'])):
         raise ValueError('STOP_CAMPAIGN_IDENTITY_OR_CORRECTNESS_FAILURE')
     return outcome
+
+
+def trace_audit_is_not_run(audited, auditor_proof=None):
+    """Recognize only a trace audit that did not run; parser findings stay fatal."""
+    if not isinstance(audited, dict) or audited.get('complete') is not False:
+        return False
+    if audited.get('trace_integrity_status') != 'NOT_RUN':
+        return False
+    if audited.get('errors') != ['TRACE_AUDIT_NOT_RUN']:
+        return False
+    coverage = audited.get('identity_coverage')
+    if not isinstance(coverage, dict) or coverage.get('complete') is not False:
+        return False
+    if coverage.get('errors') != ['TRACE_AUDIT_NOT_RUN']:
+        return False
+    if audited.get('full_get_proof_complete') is not False:
+        return False
+    if auditor_proof is None:
+        return True
+    return (auditor_proof.get('trace_integrity_status') == 'NOT_RUN'
+            and auditor_proof.get('byte_verification_complete') is False
+            and auditor_proof.get('trace_audit') in (None, audited))
+
+
+def _partial_audit_outcome_shape(outcome):
+    observation = outcome.get('observation', {})
+    qualification = outcome.get('qualification', {})
+    return (outcome.get('record_type') == 'OUTCOME'
+        and observation.get('query_success') is True
+        and qualification.get('query_correct') is True
+        and observation.get('correctness_success') is True
+        and observation.get('trace_complete') is False
+        and qualification.get('trace_complete') is False
+        and observation.get('archive_complete') is False
+        and qualification.get('archive_complete') is False
+        and qualification.get('identity_complete') is True
+        and qualification.get('platform_join_complete') is True
+        and qualification.get('cleanup_success') is True
+        and qualification.get('collector_s3_capture_complete') is True
+        and qualification.get('benchmark_eligible') is False
+        and observation.get('trace_index', {}).get('complete') is True
+        and observation.get('trace_index', {}).get('enabled') is True)
+
+
+def is_partial_audit_incomplete_outcome(root, outcome, dispatch=None):
+    """Validate the narrowly typed, attempt-bound archive-only failure alias.
+
+    This lets later bounded attempts continue after an audit service failed to
+    run, while the original outcome remains ineligible and any real trace
+    parser or worker identity error remains a hard stop.
+    """
+    root = Path(root).resolve()
+    try:
+        if not _partial_audit_outcome_shape(outcome):
+            return False
+        errors = outcome['qualification'].get('qualification_errors')
+        if not isinstance(errors, list):
+            return False
+        attempt_id = outcome['attempt_id']
+        request = None
+        base = None
+        if dispatch is not None:
+            request_path = contained(root, dispatch['request_path'])
+            if digest(request_path) != dispatch.get('request_sha256'):
+                return False
+            request = json.loads(request_path.read_text())
+            base = request_path.parent
+            if (dispatch.get('attempt_id') != attempt_id or request.get('attempt_id') != attempt_id
+                    or request.get('block') != outcome.get('block')
+                    or request.get('cell_id') != outcome.get('cell_id')):
+                return False
+        artifact_index_path = contained(root, outcome['artifact_index_path'])
+        if base is None:
+            base = artifact_index_path.parent
+            request_path = base / 'request.json'
+            if not request_path.is_file():
+                return False
+            request = json.loads(request_path.read_text())
+        if artifact_index_path != base / 'artifact-index.json':
+            return False
+        if request.get('attempt_id') != attempt_id or request.get('artifact_prefix') is None:
+            return False
+        index = json.loads(artifact_index_path.read_text())
+        trace_audit_path = base / 'trace-audit.json'
+        if not trace_audit_path.is_file():
+            return False
+        trace_audit = json.loads(trace_audit_path.read_text())
+        if not trace_audit_is_not_run(trace_audit):
+            return False
+        if errors == ['TRACE_ARCHIVE_AUDIT_INCOMPLETE']:
+            diagnostic = outcome['observation'].get('trace_archive_incomplete')
+            if not isinstance(diagnostic, dict) or diagnostic.get('code') != 'TRACE_ARCHIVE_AUDIT_INCOMPLETE':
+                return False
+            if diagnostic.get('trace_audit') != {
+                    'path': str(trace_audit_path.relative_to(Path(root))), 'sha256': digest(trace_audit_path)}:
+                return False
+            if diagnostic.get('artifact_index') != {
+                    'path': str(artifact_index_path.relative_to(Path(root))), 'sha256': digest(artifact_index_path)}:
+                return False
+            if diagnostic.get('trace_integrity_status') != 'NOT_RUN' or diagnostic.get('full_get_proof_complete') is not False:
+                return False
+        elif errors == ['TRACE_IDENTITY_COVERAGE_INVALID']:
+            # Historical outcomes predate the typed archive-only diagnosis.
+            coverage = outcome['observation'].get('trace_identity_coverage', {})
+            if coverage.get('complete') is not False or coverage.get('errors') != ['TRACE_AUDIT_NOT_RUN']:
+                return False
+        else:
+            return False
+        receipt_ref = index.get('trace_auditor_receipt')
+        if not isinstance(receipt_ref, dict):
+            return False
+        receipt_path = contained(root, receipt_ref.get('path', ''))
+        if receipt_path != base / 'trace-auditor-receipt.json' or digest(receipt_path) != receipt_ref.get('sha256'):
+            return False
+        receipt = json.loads(receipt_path.read_text())
+        if (receipt.get('byte_verification_complete') is not False
+                or receipt.get('trace_integrity_status') != 'NOT_RUN'
+                or receipt.get('trace_audit') not in (None, trace_audit)):
+            return False
+        if errors == ['TRACE_ARCHIVE_AUDIT_INCOMPLETE']:
+            if outcome['observation']['trace_archive_incomplete'].get('trace_auditor_receipt') != {
+                    'path': str(receipt_path.relative_to(Path(root))), 'sha256': digest(receipt_path)}:
+                return False
+        session = receipt.get('session_id')
+        job_number = receipt.get('job_number')
+        manifest_sha = receipt.get('manifest_sha256')
+        if (not isinstance(session, str) or not session or type(job_number) is not int
+                or not isinstance(manifest_sha, str) or len(manifest_sha) != 64
+                or any(char not in '0123456789abcdef' for char in manifest_sha)):
+            return False
+        rows = index.get('remote_only_trace_objects')
+        proof_objects = receipt.get('objects')
+        if not isinstance(rows, list) or not isinstance(proof_objects, list):
+            return False
+        prefix = request['artifact_prefix'].rstrip('/') + '/trace/'
+        chunks = outcome['observation'].get('trace_index', {}).get('chunks')
+        if not isinstance(chunks, list) or not chunks:
+            return False
+        expected_chunks = {}
+        for chunk in chunks:
+            if (not isinstance(chunk, dict) or not isinstance(chunk.get('filename'), str)
+                    or Path(chunk['filename']).name != chunk['filename']
+                    or not isinstance(chunk.get('sha256'), str) or type(chunk.get('bytes')) is not int):
+                return False
+            key = prefix + chunk['filename']
+            if key in expected_chunks:
+                return False
+            expected_chunks[key] = chunk
+        proof_trace_keys = set()
+        for proof_object in proof_objects:
+            if not isinstance(proof_object, dict):
+                return False
+            key = proof_object.get('key')
+            if (not isinstance(key, str) or not key.startswith(request['artifact_prefix'].rstrip('/') + '/')
+                    or proof_object.get('bucket') != request.get('artifact_bucket')
+                    or proof_object.get('verification') != 'DOWNLOADED_FULL_OBJECT_SHA256'
+                    or not isinstance(proof_object.get('sha256'), str)
+                    or type(proof_object.get('bytes')) is not int):
+                return False
+            if key.endswith('.gtrace'):
+                expected_chunk = expected_chunks.get(key)
+                if (expected_chunk is None or key in proof_trace_keys
+                        or proof_object.get('sha256') != expected_chunk.get('sha256')
+                        or proof_object.get('bytes') != expected_chunk.get('bytes')):
+                    return False
+                proof_trace_keys.add(key)
+        if len(proof_trace_keys) >= len(expected_chunks):
+            return False
+        observed_keys = set()
+        for row in rows:
+            source = row.get('source', {})
+            verification = row.get('remote_verification', {})
+            session_ref = row.get('auditor_session', {})
+            key = source.get('key')
+            expected_chunk = expected_chunks.get(key)
+            if (row.get('storage') != 'REMOTE_ONLY' or row.get('local_path') is not None
+                    or row.get('local_sha256') is not None or row.get('local_bytes') is not None
+                    or source.get('key') != verification.get('key')
+                    or not isinstance(source.get('key'), str) or not source['key'].startswith(prefix)
+                    or verification.get('verification') != 'DOWNLOADED_FULL_OBJECT_SHA256'
+                    or verification.get('bucket') != request.get('artifact_bucket')
+                    or not isinstance(verification.get('sha256'), str)
+                    or type(verification.get('bytes')) is not int
+                    or expected_chunk is None or key in observed_keys
+                    or verification.get('sha256') != expected_chunk.get('sha256')
+                    or verification.get('bytes') != expected_chunk.get('bytes')
+                    or session_ref.get('session_id') != session
+                    or session_ref.get('job_number') != job_number
+                    or session_ref.get('manifest_sha256') != manifest_sha
+                    or session_ref.get('audit_request_id') != receipt.get('audit_request_id')):
+                return False
+            observed_keys.add(key)
+        if observed_keys != proof_trace_keys:
+            return False
+        return True
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError):
+        return False
+
+
+def close_auditor_after_partial_outcome(auditor, outcome):
+    """Do not let session teardown hide a durable, explicitly partial outcome."""
+    if auditor is None:
+        return None
+    try:
+        end = auditor.close()
+        if outcome is None:
+            return {'state': 'CLOSED'}
+        return {'state': 'CLOSED_AFTER_INCOMPLETE_AUDIT_OUTCOME',
+                'session_end_state': end.get('status') if isinstance(end, dict) else None}
+    except Exception as error:
+        if outcome is None:
+            raise
+        return {'state': 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME',
+                'error_type': type(error).__name__}
+
+
+def partial_audit_close_pause(root, block, attempted, close_status):
+    return {'block': block, 'state': 'PAUSED_PARTIAL_ARCHIVE_AUDITOR_CLOSE',
+            'reason': 'DURABLE_OUTCOME_RECORDED_BUT_AUDITOR_SESSION_CLOSE_NOT_CONFIRMED',
+            'retry_allowed': False, 'new_attempts': attempted,
+            'archive_audit_closure': close_status,
+            'artifact_paths': [ledger_path(root, block)] if ledger_path(root, block).exists() else []}
 
 
 @controller_step('terminal_failure_settlement')
@@ -2054,12 +2298,15 @@ def run_block(root, config, block, limit=None):
         failure = unexpected_recorder_failure(block, record)
         if failure is not None:
             return recorder_pause_result(root, block, failure, 0, existing=True)
+    dispatch_by_attempt = {r.get('attempt_id'): r for r in records if r.get('record_type') == 'DISPATCH'}
     if block != 'faults' and any(
             (current_attempt_ids is None or r.get('attempt_id') in current_attempt_ids)
             and (r.get('qualification', {}).get('qualification_errors') or
                  (r.get('observation', {}).get('query_success')
                   and r.get('qualification', {}).get('query_correct') is False) or
                  terminal_failure_requires_review(r.get('observation', {})))
+            and not is_partial_audit_incomplete_outcome(
+                root, r, dispatch_by_attempt.get(r.get('attempt_id')))
             for r in records if r['record_type'] == 'OUTCOME'):
         raise RuntimeError('BLOCK_CONTAINS_IDENTITY_OR_CORRECTNESS_FAILURE; source/campaign must be reviewed before continuing')
     session, client, s3, _ = session_clients(config)
@@ -2089,6 +2336,7 @@ def run_block(root, config, block, limit=None):
     guard_sha = digest(guard_path)
     # Reserve counts can be used for integrity/cap checks without exposing its outcomes.
     total_dispatch = shared_dispatch_count(root, config)
+    last_partial_audit_outcome = None
     for cell in order:
         key = f"{cell['query']}-sf{cell['scale_factor']}-n{cell['target_partitions']}"
         cell['spill_allowance_bytes'] = guards['allowance_bytes'].get(key, guards['default_bytes'])
@@ -2100,10 +2348,12 @@ def run_block(root, config, block, limit=None):
                 break
             stop = stop_requested(root, config)
             if stop:
-                if auditor is not None:
-                    auditor.close()
+                close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)
+                if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
+                    return partial_audit_close_pause(root, block, attempted, close_status)
                 return {'block': block, 'state': 'STOP_REQUESTED', 'stop_request': stop,
-                    'new_attempts': attempted, 'artifact_paths': [ledger_path(root, block)] if ledger_path(root, block).exists() else []}
+                    'new_attempts': attempted, 'archive_audit_closure': close_status,
+                    'artifact_paths': [ledger_path(root, block)] if ledger_path(root, block).exists() else []}
             budget = assert_dispatch_budget(root, config, block)
             total_dispatch = budget['total_dispatches']
             previous_outcomes = set(state.outcomes)
@@ -2115,8 +2365,13 @@ def run_block(root, config, block, limit=None):
                 settled = [row for identity, row in state.outcomes.items() if identity not in previous_outcomes]
                 if len(settled) > 1:
                     raise
-                if auditor is not None:
-                    auditor.close()
+                settled_dispatch = (state.dispatches.get(settled[0].get('attempt_id'))
+                                    if len(settled) == 1 else None)
+                partial = settled[0] if len(settled) == 1 and is_partial_audit_incomplete_outcome(
+                    root, settled[0], settled_dispatch or dispatch_by_attempt.get(settled[0].get('attempt_id'))) else last_partial_audit_outcome
+                close_status = close_auditor_after_partial_outcome(auditor, partial)
+                if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
+                    return partial_audit_close_pause(root, block, attempted + len(settled), close_status)
                 return cache_pause_result(root, block, attempted + len(settled))
             except ValueError as error:
                 # Settlement can flag trace identity coverage after its OUTCOME is
@@ -2136,15 +2391,21 @@ def run_block(root, config, block, limit=None):
                     auditor.close()
                 raise
             attempted += 1; total_dispatch += 1
+            if is_partial_audit_incomplete_outcome(
+                    root, outcome, state.dispatches.get(outcome.get('attempt_id'))
+                    or dispatch_by_attempt.get(outcome.get('attempt_id'))):
+                last_partial_audit_outcome = outcome
             failure = unexpected_recorder_failure(block, outcome)
             if failure is not None:
-                if auditor is not None:
-                    auditor.close()
+                close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)
+                if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
+                    return partial_audit_close_pause(root, block, attempted, close_status)
                 return recorder_pause_result(root, block, failure, attempted, settlement_error=settlement_error)
         if limit is not None and attempted >= limit:
             break
-    if auditor is not None:
-        auditor.close()
+    close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)
+    if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
+        return partial_audit_close_pause(root, block, attempted, close_status)
     complete = all(s.complete or len(s.dispatches) >= s.definition['cap'] for s in states.values())
     if block == 'reserve':
         return {'block': block, 'state': 'CAPTURE_COMPLETE' if complete else 'PARTIAL', 'integrity_only': True,
@@ -2157,6 +2418,7 @@ def run_block(root, config, block, limit=None):
                 'artifact_paths': [ledger_path(root, block)],
                 'scope': 'Controlled faults only; does not prove actual OOM or AWS timeout behavior.'}
     return {'block': block, 'state': 'CAPTURE_COMPLETE' if complete else 'PARTIAL', 'new_attempts': attempted,
+            'archive_audit_closure': close_status,
             'artifact_paths': [ledger_path(root, block)],
             'completed_cells': sum(s.complete for s in states.values()),
             'exhausted_cells': sum(not s.complete and len(s.dispatches) >= s.definition['cap'] for s in states.values())}

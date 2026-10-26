@@ -1050,7 +1050,7 @@ def validate_worker_compatibility(receipt, *, previous, current,
     if receipt.get("readiness_attempts_rerun") is not False or receipt.get("feature_generation_changed") is not False:
         raise SessionAuditError("COMPATIBILITY_RECEIPT_ASSERTS_FORBIDDEN_CHANGE")
     allowed_controller_paths = {
-        "python/controller.py", "python/remote_archive.py",
+        "python/campaign.py", "python/controller.py", "python/remote_archive.py",
         "python/helper_capture.py", "python/archive_auditor_session.py",
         "tests/test_archive_auditor_session.py",
         "tests/test_controller_auditor_dispatch_gate.py",
@@ -1058,6 +1058,8 @@ def validate_worker_compatibility(receipt, *, previous, current,
         "tests/test_controller_auditor_recovery.py",
         "tests/test_operations.py",
         "tests/test_recorder_fail_stop.py",
+        "tests/test_controller_partial_audit.py",
+        "tests/test_remote_archive_partial_not_run.py",
         "python/archive_auditor_binding.json"}
     delta = receipt.get("controller_only_changed_paths")
     if (not isinstance(delta, list) or not delta or len(delta) != len(set(delta))
