@@ -1,0 +1,19 @@
+{
+  "aws_calls": 0,
+  "candidate_sha256": "2eddb52dabcd32530de8d434db6215e6ce5bed4008d33f9f42388d8b5317e779",
+  "canonical_bytes": 829208,
+  "canonical_path": "evidence/qualification/telemetry-allocation-x86.json",
+  "canonical_sha256": "9453012f8be7132fc0b2bd82e1e7eaf9d716309fc38e074df843876a7180e639",
+  "fresh_runtime_qualification_claimed": false,
+  "history_path": "evidence/qualification/history/telemetry-allocation-x86.json.52e34ac2330be90b081a16e147fb8c8ebb0461b29390509e44c6d24f50eaac7e.json",
+  "history_sha256": "52e34ac2330be90b081a16e147fb8c8ebb0461b29390509e44c6d24f50eaac7e",
+  "main_campaign_admitted": false,
+  "precondition_sha256": "52e34ac2330be90b081a16e147fb8c8ebb0461b29390509e44c6d24f50eaac7e",
+  "review_sha256": "81ca8a8874f15f42c221f42c68d6055230ed305d9aa87469a0bbb23747bdb2f0",
+  "status": "CANONICAL_LOCAL_QUALIFICATION_ISSUED",
+  "validation": {
+    "contract_validator": "campaign.telemetry_resource_contract",
+    "status": "PASS",
+    "validator": "campaign.require_telemetry_allocation_qualification"
+  }
+}
