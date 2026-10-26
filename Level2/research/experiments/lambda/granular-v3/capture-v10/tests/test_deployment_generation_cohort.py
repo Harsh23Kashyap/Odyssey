@@ -180,10 +180,23 @@ class DeploymentGenerationCohortTests(unittest.TestCase):
             config, cell, generation, current = self.fixture(root, cap=4)
             self.append_attempt(root, cell, {key: current[key] for key in
                 ('function_name', 'version', 'package_sha256')}, terminal_failure='RUNTIME_FAILURE_UNCLASSIFIED')
-            with patch('controller.verify_sources'), patch('controller.session_clients') as clients:
-                with self.assertRaisesRegex(RuntimeError, 'BLOCK_CONTAINS_IDENTITY_OR_CORRECTNESS_FAILURE'):
-                    run_block(root, config, 'readiness', limit=0)
+            ledger = ledger_path(root, 'readiness')
+            before = ledger.read_bytes()
+            state_before = CellState(config['blocks']['readiness'], read_records(ledger), cell_id=cell['cell_id'])
+            with patch('controller.verify_sources'), patch('controller.session_clients') as clients, \
+                    patch('controller.assert_dispatch_budget') as budget:
+                result = run_block(root, config, 'readiness', limit=0)
             clients.assert_not_called()
+            budget.assert_not_called()
+            self.assertEqual(result['state'], 'PAUSED_RECORDER_FAILURE')
+            self.assertEqual(result['source'], 'EXISTING_LEDGER')
+            self.assertEqual(result['new_attempts'], 0)
+            self.assertFalse(result['retry_allowed'])
+            self.assertEqual(result['recorder_failure']['signals'], ['TERMINAL_FAILURE_REQUIRES_REVIEW'])
+            self.assertEqual(ledger.read_bytes(), before)
+            state_after = CellState(config['blocks']['readiness'], read_records(ledger), cell_id=cell['cell_id'])
+            self.assertEqual((len(state_after.dispatches), state_after.definition['cap']),
+                             (len(state_before.dispatches), state_before.definition['cap']))
 
     def test_extension_error_type_stops_even_if_old_record_says_oom(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -192,10 +205,23 @@ class DeploymentGenerationCohortTests(unittest.TestCase):
             self.append_attempt(root, cell, {key: current[key] for key in
                 ('function_name', 'version', 'package_sha256')}, terminal_failure='OOM',
                 lambda_error_type='Extension.Crash')
-            with patch('controller.verify_sources'), patch('controller.session_clients') as clients:
-                with self.assertRaisesRegex(RuntimeError, 'BLOCK_CONTAINS_IDENTITY_OR_CORRECTNESS_FAILURE'):
-                    run_block(root, config, 'readiness', limit=0)
+            ledger = ledger_path(root, 'readiness')
+            before = ledger.read_bytes()
+            state_before = CellState(config['blocks']['readiness'], read_records(ledger), cell_id=cell['cell_id'])
+            with patch('controller.verify_sources'), patch('controller.session_clients') as clients, \
+                    patch('controller.assert_dispatch_budget') as budget:
+                result = run_block(root, config, 'readiness', limit=0)
             clients.assert_not_called()
+            budget.assert_not_called()
+            self.assertEqual(result['state'], 'PAUSED_RECORDER_FAILURE')
+            self.assertEqual(result['source'], 'EXISTING_LEDGER')
+            self.assertEqual(result['new_attempts'], 0)
+            self.assertFalse(result['retry_allowed'])
+            self.assertEqual(result['recorder_failure']['signals'], ['TERMINAL_FAILURE_REQUIRES_REVIEW'])
+            self.assertEqual(ledger.read_bytes(), before)
+            state_after = CellState(config['blocks']['readiness'], read_records(ledger), cell_id=cell['cell_id'])
+            self.assertEqual((len(state_after.dispatches), state_after.definition['cap']),
+                             (len(state_before.dispatches), state_before.definition['cap']))
 
     def test_reviewed_historical_recorder_failure_is_ignored_but_current_one_pauses(self):
         with tempfile.TemporaryDirectory() as tmp:
