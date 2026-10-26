@@ -1,0 +1,15 @@
+{
+  "status": "ROOT_REVIEWED_LOCAL_READINESS_PROMOTION_AUTHORIZED",
+  "candidate_sha256": "85b57466c14e80beb116f90c424342a8d3ea2b43c0af403fe4ca6c594c697d52",
+  "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+  "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+  "canonical_precondition_sha256": "c8c3a4c3044fe8c630f1af180c25f64dd600fed9db988547df4593bd86143e91",
+  "promotion_authorized": true,
+  "main_campaign_admitted": false,
+  "checked_unique_evidence_references": 1972,
+  "worker_input_count": 24413,
+  "reviewer": "root",
+  "new_runtime_runs_claimed": 0,
+  "review_script_sha256": "95c2086692b88c22e3b6dd615f17d9f1dd0b6e8447d7e6e15750650868724f5d",
+  "scope": "Exact worker binary reuse; prior f3 runtime evidence remains historical execution provenance."
+}

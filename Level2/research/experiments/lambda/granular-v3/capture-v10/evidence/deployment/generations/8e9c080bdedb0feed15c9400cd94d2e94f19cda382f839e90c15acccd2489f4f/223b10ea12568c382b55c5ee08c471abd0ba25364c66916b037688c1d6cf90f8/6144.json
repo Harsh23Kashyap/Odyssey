@@ -1,0 +1,82 @@
+{
+  "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+  "configuration": {
+    "Architectures": [
+      "x86_64"
+    ],
+    "CodeSha256": "jF9CGS+lfLMxW58CfKKiOb1q4+rwHAnA+a07Ki9qIOo=",
+    "CodeSize": 29785729,
+    "Description": "",
+    "Environment": {
+      "Variables": {
+        "BUILD_ID": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+        "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+        "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+        "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "TELEMETRY_BUILD_ID": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+        "TOKIO_WORKER_THREADS": "2"
+      }
+    },
+    "EphemeralStorage": {
+      "Size": 10240
+    },
+    "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m6144:1",
+    "FunctionName": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m6144",
+    "Handler": "bootstrap",
+    "LastModified": "2026-10-26T16:44:25.358+0000",
+    "LastUpdateStatus": "Successful",
+    "Layers": [
+      {
+        "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+        "CodeSize": 5840594
+      }
+    ],
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m6144"
+    },
+    "MemorySize": 6144,
+    "PackageType": "Zip",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "connection": "keep-alive",
+        "content-length": "2195",
+        "content-type": "application/json",
+        "date": "Mon, 26 Oct 2026 16:44:40 GMT",
+        "x-amzn-requestid": "8c1bc07e-baa7-4a05-abe8-57feeb19fe3b"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "8c1bc07e-baa7-4a05-abe8-57feeb19fe3b",
+      "RetryAttempts": 0
+    },
+    "RevisionId": "878d8c3c-cdc2-49e0-bf42-8db717b9493e",
+    "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+    "Runtime": "provided.al2023",
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-west-1::runtime:0357f9ae662308d906a4bb6d3b9036ad1c7c35a6d8a974c63ff67ed5b2f2b741"
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "State": "Active",
+    "Timeout": 900,
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "Version": "1"
+  },
+  "create_request_sha256": "5bcc740070d10f57035ef53950a6b39a6a44a7a1e94e5d1d0b530e0fc6947b25",
+  "create_response_sha256": "13c3aa7a0413c825d9cb85f9839f972e44d651504fd3772c0a9adec0e4e2f4e0",
+  "function_name": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m6144",
+  "memory_mb": 6144,
+  "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "platform_capture_mode": "telemetry_api",
+  "recovered_from_accepted_create": false,
+  "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+  "telemetry_extension_status": "DEPLOYED",
+  "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "version": "1"
+}

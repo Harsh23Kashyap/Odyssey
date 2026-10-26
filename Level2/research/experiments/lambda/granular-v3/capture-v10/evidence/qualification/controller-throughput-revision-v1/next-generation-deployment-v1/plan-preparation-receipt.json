@@ -1,0 +1,12 @@
+{
+  "aws_calls_made": false,
+  "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+  "created_utc": "2026-10-26T16:15:33.495102+00:00",
+  "plan_path": "evidence/qualification/controller-throughput-revision-v1/next-generation-deployment-v1/next-generation-plan.json",
+  "plan_sha256": "d1e32b5eaa2261f532afd62722d54836af1fbc653b752d0e85b41279bb1d119e",
+  "qualification_sha256": "85b57466c14e80beb116f90c424342a8d3ea2b43c0af403fe4ca6c594c697d52",
+  "readiness_prefix_sha256": "7b21b6b6300c05386953c255555738ad575d7725fd09d4c59f9f34d59a271a1f",
+  "schema_version": 1,
+  "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+  "status": "PREPARATION_COMPLETE_NO_AWS"
+}

@@ -1,0 +1,12 @@
+{
+  "bytes": 5840594,
+  "etag": "\"24ddc244944d3286d16336b2a2fd3514\"",
+  "full_get_sha256_verified": true,
+  "head_checksum_sha256": "YT2C6ZUHXlcSNjJp0/VqV3kIo0+g7m7beo275/qinbc=",
+  "head_content_length": 5840594,
+  "head_version_id": null,
+  "key": "campaigns/lambda-granular-v3-capture-r10/deployment/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea/telemetry-layer.zip",
+  "put_state": "CREATED_IF_NONE_MATCH",
+  "sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "version_id": null
+}

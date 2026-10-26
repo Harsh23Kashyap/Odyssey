@@ -1,0 +1,13 @@
+{
+  "operation": "RESUME_AFTER_REVIEW",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "stop_request_sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33",
+  "reason": "New f3 helper has independently reviewed exact-build local correctness, protocol, allocation and twenty-round native pressure evidence; all four deployments and historical attempt accounting revalidated. Resume bounded readiness only, with automatic failure stops and every lifetime cap unchanged. AWS failure cause is not claimed proven.",
+  "source_freeze_sha256": "f3ed100778e539375e2363cea72c846b230b4018f3effacc1e2ac0edb7f02705",
+  "deployment_index_sha256": "0e1cd705fdc2d6b28f4eb79d4eb48a20ef3c21bee941b6e3f153a405e1443dc5",
+  "history_review_sha256": "c4982047d131b4c4f09f26f103ee6db24ac262e5b021aecf7e2b54be0deb554e",
+  "local_readiness_receipt_sha256": "c8c3a4c3044fe8c630f1af180c25f64dd600fed9db988547df4593bd86143e91",
+  "cell_caps_changed": false,
+  "main_campaign_admitted": false,
+  "created_utc": "2026-10-26T15:11:06.125339+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "aws_calls_made": false,
+  "build_action_id": "12e7d50324f943bba70ec004123bdee2",
+  "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "e760_attempt_prefix": "e760",
+  "e760_cell": "Q6-sf5-m10240-n2",
+  "e760_remaining_at_default_cap": 1,
+  "freeze_action_id": "3de57bd4ab104949be9d359f16ee32ed",
+  "local_qualification": "PENDING_PROMOTION; preparation requires exact new generation identity",
+  "observed_readiness_counts": {
+    "Q1-sf5-m10240-n1": 2,
+    "Q3-sf2-m10240-n1": 4,
+    "Q6-sf2-m10240-n1": 2,
+    "Q6-sf5-m10240-n2": 1
+  },
+  "preserved_prior_f3_stop_resume_sha256": "54a1cccf4a7111340e5842490bb95cbd0c6bf4c2a8e08ff6609f830bf9b4acaa",
+  "preserved_stop_request_sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33",
+  "readiness_caps": {
+    "all_other_cells_default": 2,
+    "named_cell_overrides": {
+      "Q1-sf5-m10240-n1": 4,
+      "Q3-sf2-m10240-n1": 6,
+      "Q6-sf2-m10240-n1": 4
+    }
+  },
+  "recipe_files": [
+    {
+      "path": "evidence/qualification/controller-throughput-revision-v1/next-generation-deployment-v1/prepare_next_generation_v1.py",
+      "sha256": "8f0efe14775b4ade00c740424b9fdef1dcf19606e27847af6ffd8ed993f9a755",
+      "syntax": "AST_PARSE_OK"
+    },
+    {
+      "path": "evidence/qualification/controller-throughput-revision-v1/next-generation-deployment-v1/deploy_next_generation_from_s3_v1.py",
+      "sha256": "585b10f8da985e03d49159ca045b9301706877d899f3a057760c43cea05c142e",
+      "syntax": "AST_PARSE_OK"
+    },
+    {
+      "path": "evidence/qualification/controller-throughput-revision-v1/next-generation-deployment-v1/refresh_next_generation_deploy_gate.py",
+      "sha256": "58f0840bf05c231b0ab6487e616b39ca2056e7b681e8e05308a654802bf0aca4",
+      "syntax": "AST_PARSE_OK"
+    },
+    {
+      "path": "evidence/qualification/controller-throughput-revision-v1/next-generation-deployment-v1/review_next_generation_readiness_history.py",
+      "sha256": "d211948718301644d1555e41eadea2b5f2d55ff933cc16ce4239abb89584f91a",
+      "syntax": "AST_PARSE_OK"
+    },
+    {
+      "path": "evidence/qualification/controller-throughput-revision-v1/next-generation-deployment-v1/README.md",
+      "sha256": "d731dfea18844b79763f7709d11706951f34454aaf003f770af2a5f48714e6e7",
+      "syntax": "MARKDOWN_REVIEWED"
+    }
+  ],
+  "reviewed_s3_utility_sha256": "8efa3d88f4e608eeb7e8b147ffc9e7ffda11778e5eece713baf6b0f7ff4ba578",
+  "schema_version": 1,
+  "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+  "status": "PREPARED_RECIPE_ONLY_NOT_EXECUTED",
+  "strict_identical_worker_reuse": "SUCCEEDED; exact input path set and byte comparison enforced again by plan preparer",
+  "successful_full_verification_action_id": "b3264c16947f49a09174c98fa5a527b6",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+}

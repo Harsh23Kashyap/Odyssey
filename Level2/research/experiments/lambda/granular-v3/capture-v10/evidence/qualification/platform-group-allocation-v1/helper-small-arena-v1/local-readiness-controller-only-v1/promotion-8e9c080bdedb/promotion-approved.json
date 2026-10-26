@@ -1,0 +1,15 @@
+{
+  "action_id": "1964a1bc69d04aeb801bb08ca7d65e72",
+  "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+  "candidate_sha256": "85b57466c14e80beb116f90c424342a8d3ea2b43c0af403fe4ca6c594c697d52",
+  "canonical_sha256": "85b57466c14e80beb116f90c424342a8d3ea2b43c0af403fe4ca6c594c697d52",
+  "created_utc": "2026-10-26T16:12:59.875979+00:00",
+  "deployment_status": "NOT_DEPLOYED",
+  "historical_canonical_path": "evidence/qualification/history/telemetry-allocation-x86.json.c8c3a4c3044fe8c630f1af180c25f64dd600fed9db988547df4593bd86143e91.json",
+  "historical_canonical_sha256": "c8c3a4c3044fe8c630f1af180c25f64dd600fed9db988547df4593bd86143e91",
+  "main_campaign_admitted": false,
+  "review_receipt_path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/local-readiness-controller-only-v1/root-review-8e9-v1.json",
+  "review_receipt_sha256": "82b57c07ab24309c13e18ce349371c8080a332d0898ca2b6b3dc99cf0ff02c68",
+  "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+  "status": "LOCAL_PINNED_X86_READINESS_ACCEPTED_NOT_MAIN_ADMISSION"
+}

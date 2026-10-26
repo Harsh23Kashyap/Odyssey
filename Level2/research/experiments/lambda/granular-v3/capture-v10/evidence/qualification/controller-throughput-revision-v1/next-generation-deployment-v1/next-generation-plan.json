@@ -1,0 +1,97 @@
+{
+  "aws": {
+    "account": "356764711652",
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "function_prefix": "harsh-lambda-granular-v3-r10",
+    "profile": "edinburgh-shyam",
+    "region": "us-west-1"
+  },
+  "aws_calls_made": false,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "generation": {
+    "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "function_names": [
+      "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m1769",
+      "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m3072",
+      "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m6144",
+      "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m10240"
+    ],
+    "function_prefix": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea",
+    "generation_directory": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "generation_index": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/index.json",
+    "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "telemetry_layer_bytes": 5840594,
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_bytes": 29785729,
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "invoked": false,
+  "qualification": {
+    "path": "evidence/qualification/telemetry-allocation-x86.json",
+    "sha256": "85b57466c14e80beb116f90c424342a8d3ea2b43c0af403fe4ca6c594c697d52"
+  },
+  "readiness_history": {
+    "approved_cell_cap_overrides": {
+      "Q1-sf5-m10240-n1": 4,
+      "Q3-sf2-m10240-n1": 6,
+      "Q6-sf2-m10240-n1": 4
+    },
+    "cap_approval_sources": {
+      "amendment_path": "python/readiness_cell_cap_amendment.json",
+      "amendment_sha256": "6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf",
+      "base_path": "python/readiness_cell_approval.json",
+      "base_sha256": "af648fe9bdc5b2efc5c3bc44e4e1ce072ada26c8521232168788d5f67ba56342",
+      "policy_path": "python/budget_policy.py",
+      "policy_sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54"
+    },
+    "default_cell_cap": 2,
+    "dispatch_count": 9,
+    "e760_cell_id": "Q6-sf5-m10240-n2",
+    "e760_cell_remaining": 1,
+    "e760_consumed": true,
+    "effective_observed_cell_caps": {
+      "Q1-sf5-m10240-n1": 4,
+      "Q3-sf2-m10240-n1": 6,
+      "Q6-sf2-m10240-n1": 4,
+      "Q6-sf5-m10240-n2": 2
+    },
+    "ledger_must_remain_unchanged_before_review": true,
+    "ledger_path": "evidence/raw/readiness.jsonl",
+    "lifetime_counts": {
+      "Q1-sf5-m10240-n1": 2,
+      "Q3-sf2-m10240-n1": 4,
+      "Q6-sf2-m10240-n1": 2,
+      "Q6-sf5-m10240-n2": 1
+    },
+    "prefix_bytes": 1263909,
+    "prefix_sha256": "7b21b6b6300c05386953c255555738ad575d7725fd09d4c59f9f34d59a271a1f",
+    "terminal_count": 9
+  },
+  "s3": {
+    "helper": "evidence/qualification/memory-probe/full-bootstrap-sf1-q9-v2b/archive-v1/archive-q9-v2b-success.py",
+    "helper_sha256": "8efa3d88f4e608eeb7e8b147ffc9e7ffda11778e5eece713baf6b0f7ff4ba578",
+    "must_full_get_verify_worker_and_layer": true,
+    "must_record_key_version_etag_bytes_sha256": true,
+    "object_key_prefix": "campaigns/lambda-granular-v3-capture-r10/deployment/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "schema_version": 1,
+  "status": "PREPARED_LOCAL_ONLY_NOT_DEPLOYED",
+  "stop_control": {
+    "main_campaign_admitted": false,
+    "new_history_review_pending_until_deployment": true,
+    "new_resume_must_bind_generation_index_and_history_review": true,
+    "new_root_reviewed_resume_ack_required": true,
+    "original_stop_request_sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33",
+    "prior_resume_ack_must_be_preserved": true,
+    "prior_resume_ack_sha256": "54a1cccf4a7111340e5842490bb95cbd0c6bf4c2a8e08ff6609f830bf9b4acaa"
+  },
+  "strict_worker_reuse": {
+    "current_worker_input_count": 24413,
+    "previous_build_manifest_sha256": "eaa172c70e78112f4bf7a881b34a17450e871924eafc2a3a38d6af17dae7f3a9",
+    "prior_worker_input_count": 24413,
+    "reuse_reason": "EXPLICIT_IDENTICAL_WORKER_OPT_IN",
+    "reuse_requested": true,
+    "worker_input_bytes_equal": true,
+    "worker_input_set_equal": true
+  }
+}

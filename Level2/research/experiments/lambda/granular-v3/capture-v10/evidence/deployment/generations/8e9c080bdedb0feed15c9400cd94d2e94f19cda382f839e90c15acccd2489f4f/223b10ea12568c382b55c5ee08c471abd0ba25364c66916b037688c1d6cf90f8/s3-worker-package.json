@@ -1,0 +1,12 @@
+{
+  "bytes": 29785729,
+  "etag": "\"7bf59dd88a9d5326d3ca26508ebe3c85\"",
+  "full_get_sha256_verified": true,
+  "head_checksum_sha256": "jF9CGS+lfLMxW58CfKKiOb1q4+rwHAnA+a07Ki9qIOo=",
+  "head_content_length": 29785729,
+  "head_version_id": null,
+  "key": "campaigns/lambda-granular-v3-capture-r10/deployment/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea/worker.zip",
+  "put_state": "CREATED_IF_NONE_MATCH",
+  "sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "version_id": null
+}

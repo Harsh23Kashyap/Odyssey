@@ -1,0 +1,93 @@
+{
+  "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+  "configuration": {
+    "Architectures": [
+      "x86_64"
+    ],
+    "CodeSha256": "jF9CGS+lfLMxW58CfKKiOb1q4+rwHAnA+a07Ki9qIOo=",
+    "CodeSize": 29785729,
+    "Description": "",
+    "Environment": {
+      "Variables": {
+        "BUILD_ID": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+        "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+        "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+        "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "TELEMETRY_BUILD_ID": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+        "TOKIO_WORKER_THREADS": "2"
+      }
+    },
+    "EphemeralStorage": {
+      "Size": 10240
+    },
+    "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m3072:1",
+    "FunctionName": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m3072",
+    "Handler": "bootstrap",
+    "LastModified": "2026-10-26T16:17:38.402+0000",
+    "LastUpdateStatus": "Successful",
+    "Layers": [
+      {
+        "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+        "CodeSize": 5840594
+      }
+    ],
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m3072"
+    },
+    "MemorySize": 3072,
+    "PackageType": "Zip",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "connection": "keep-alive",
+        "content-length": "2195",
+        "content-type": "application/json",
+        "date": "Mon, 26 Oct 2026 16:44:14 GMT",
+        "x-amzn-requestid": "af512e57-ce66-492b-a082-a0b5438bf6d0"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "af512e57-ce66-492b-a082-a0b5438bf6d0",
+      "RetryAttempts": 0
+    },
+    "RevisionId": "b9ee1447-69e5-47e2-9ff4-0c5b695b2c6d",
+    "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+    "Runtime": "provided.al2023",
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-west-1::runtime:0357f9ae662308d906a4bb6d3b9036ad1c7c35a6d8a974c63ff67ed5b2f2b741"
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "State": "Active",
+    "Timeout": 900,
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "Version": "1"
+  },
+  "create_request_sha256": "14640216f995d104d6a3d8513b70401aa643418d335e4d6dab2abe3bc9da53d3",
+  "create_response_sha256": "5c292b3a482c9a2c327b4b8ebf58186f6004f5ddec3dc93e49d7fde828530d8f",
+  "function_name": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m3072",
+  "memory_mb": 3072,
+  "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "platform_capture_mode": "telemetry_api",
+  "post_create_verification_transport_failure": true,
+  "reconciliation_evidence": {
+    "basis": "FRESH_UNQUALIFIED_LATEST_GET_AND_PUBLISHED_VERSION_1_GET_WITH_CODE_CONFIG_LAYER_AND_TAG_MATCHES",
+    "failed_create_request_sha256": "14640216f995d104d6a3d8513b70401aa643418d335e4d6dab2abe3bc9da53d3",
+    "live_code_sha256": "jF9CGS+lfLMxW58CfKKiOb1q4+rwHAnA+a07Ki9qIOo=",
+    "live_latest_state": "Active",
+    "live_published_version": "1",
+    "ownership_tags_verified": true,
+    "preserved_successful_create_response_sha256": "5c292b3a482c9a2c327b4b8ebf58186f6004f5ddec3dc93e49d7fde828530d8f",
+    "telemetry_layer_get_verified": true
+  },
+  "recovered_from_accepted_create": true,
+  "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+  "telemetry_extension_status": "DEPLOYED",
+  "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "version": "1"
+}

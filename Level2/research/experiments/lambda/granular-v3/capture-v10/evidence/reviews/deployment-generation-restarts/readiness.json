@@ -1,77 +1,142 @@
 {
-  "schema_version": 1,
-  "status": "ENGINEERING_REVIEWED_RESTART_APPROVED",
-  "decision": "CONTINUE_WITH_CURRENT_DEPLOYMENT_GENERATION",
-  "block": "readiness",
-  "reviewed_by": "Codex root independent engineering review",
-  "reviewed_utc": "2026-10-25T18:43:12.051892+00:00",
-  "rationale": "Current controller alias repair has passed exact-build local qualification and deployed revalidation. Preserve four historical failed dispatches and the excluded Q6 audit-mismatch dispatch and immutable ledger bytes; The four Q3 dispatches remain charged to the first-cell limit4; the Q6 dispatch remains charged to its limit2. All five remain charged to shared181 and global15584. Continue only other eligible cells; this review changes no attempt cap and grants no main-campaign admission.",
-  "current_generation": {
-    "source_freeze_sha256": "c613a56d42e300419908371dbc0974990b50015c302cf0b2911344c7179292ef",
-    "build_manifest_sha256": "7df2125675925d9bce4d7d22dae411a15c72ec0dd0e9bf8c41522d6d203aadc0",
-    "worker_package_sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402",
-    "telemetry_layer_sha256": "802aea94f4431189fd75e2fdbad714cd724ee03b1012431877a399d7f3c47320",
-    "function_prefix": "harsh-lambda-granular-v3-r10-gc613a56d42e3-7df21256"
+  "any_cell_exhausted": false,
+  "approved_cell_cap_overrides": {
+    "Q1-sf5-m10240-n1": 4,
+    "Q3-sf2-m10240-n1": 6,
+    "Q6-sf2-m10240-n1": 4
   },
-  "baseline_ledger_prefix_bytes": 395715,
-  "baseline_ledger_prefix_sha256": "356530facfa7107904a561784b916c52dd9be2d8c2f2885ae28d811504ca30ce",
+  "attempt_caps_changed": false,
+  "baseline_ledger_prefix_bytes": 1263909,
+  "baseline_ledger_prefix_sha256": "7b21b6b6300c05386953c255555738ad575d7725fd09d4c59f9f34d59a271a1f",
+  "block": "readiness",
+  "current_generation": {
+    "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea",
+    "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "decision": "CONTINUE_WITH_CURRENT_DEPLOYMENT_GENERATION",
+  "default_cell_cap": 2,
+  "deployment_index_sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d",
+  "e760_cell_id": "Q6-sf5-m10240-n2",
+  "e760_cell_remaining": 1,
+  "effective_observed_cell_caps": {
+    "Q1-sf5-m10240-n1": 4,
+    "Q3-sf2-m10240-n1": 6,
+    "Q6-sf2-m10240-n1": 4,
+    "Q6-sf5-m10240-n2": 2
+  },
+  "lifetime_counts": {
+    "Q1-sf5-m10240-n1": 2,
+    "Q3-sf2-m10240-n1": 4,
+    "Q6-sf2-m10240-n1": 2,
+    "Q6-sf5-m10240-n2": 1
+  },
+  "rationale": "Bind each charged readiness dispatch to exactly one immutable terminal record and preserve the entire current ledger prefix. This review does not refund charges, change approved caps, admit the main campaign, or assert physical RSS qualification.",
+  "reviewed_by": "Root engineering review; verify and authorize before running this recipe",
   "reviewed_historical_attempts": [
     {
       "attempt_id": "9f80c58e-9b83-4dd6-8a16-6368ea23e671",
       "dispatch_line_sha256": "9ea350ee690a00f9a170e59c816cdde88d0298a1fc3155748935d07c85404cb0",
       "outcome_line_sha256": "3b5ef4199f0f26d52f1b9072a63e9258b9e26f828cc7d700fedcecb7dfc2df92",
-      "record_type": "OUTCOME",
       "prior_deployment_identity": {
         "function_name": "harsh-lambda-granular-v3-r10-m10240",
-        "version": "1",
-        "package_sha256": "445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078"
-      }
+        "package_sha256": "445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
     },
     {
       "attempt_id": "c2209c6f-0a47-4469-9598-ca8463414e0d",
       "dispatch_line_sha256": "4600fdcd0c418e35fcc4850ea1fb8ae3e4048e4352d197a76707d38dd9c55d33",
       "outcome_line_sha256": "6d3ccc716c4086f57e86bbdd9454f244ead40e580f753a226dac85fe0883a910",
-      "record_type": "OUTCOME",
       "prior_deployment_identity": {
         "function_name": "harsh-lambda-granular-v3-r10-g67d0adcac029-90e74337-m10240",
-        "version": "1",
-        "package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687"
-      }
+        "package_sha256": "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
     },
     {
       "attempt_id": "ce54c5eb-0333-4a2b-8f80-e58992de4b52",
       "dispatch_line_sha256": "eb7f0e422b8e8fe523e2f990a063a56a2a03a1c6d151a4363deceba57a75bbcd",
       "outcome_line_sha256": "5378d6e4d3b4af39f63a8939dc8f7bb5f171b7f786213e3291214c17df11177d",
-      "record_type": "OUTCOME",
       "prior_deployment_identity": {
         "function_name": "harsh-lambda-granular-v3-r10-g04fd8471cdc1-8de7bc96-m10240",
-        "version": "1",
-        "package_sha256": "e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595"
-      }
+        "package_sha256": "e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
     },
     {
       "attempt_id": "c961ce7f-29ad-4ea5-99bd-b308b49c4be3",
       "dispatch_line_sha256": "496a53fb5660d60d9b0c7abb8f2e31f26307f05f23dd17dc43adece8a1d5f63e",
       "outcome_line_sha256": "779260cce9526aa29b172164f70afc1b3d2b7f18fb66d3ed3f01d8a34b17219e",
-      "record_type": "OUTCOME",
       "prior_deployment_identity": {
         "function_name": "harsh-lambda-granular-v3-r10-g8b178c97e102-058aa84b-m10240",
-        "version": "1",
-        "package_sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304"
-      }
+        "package_sha256": "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
     },
     {
       "attempt_id": "284fd32e-193b-4f8a-a508-42f71e85308d",
       "dispatch_line_sha256": "89446043ddf872b5fd25cd2eeeb90997c8b7a3875120788a4929b508b358bb0c",
       "outcome_line_sha256": "b658ae36254029ce9358da5d40ec0db8cfa89584d8813f8b5fdb98eec6880f29",
-      "record_type": "OUTCOME",
       "prior_deployment_identity": {
         "function_name": "harsh-lambda-granular-v3-r10-g10416f686b56-3dc2c2ee-m10240",
-        "version": "1",
-        "package_sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402"
-      }
+        "package_sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
+    },
+    {
+      "attempt_id": "2f68ff14-c8d0-4216-b0d2-6963e4058967",
+      "dispatch_line_sha256": "79a96d094b2c1828085d95e06dfa601d9a0980a778b8736f454286bafe6df973",
+      "outcome_line_sha256": "d81b78ed0ade7ced47715b6f77382a820cde892c99043d4f8f66730a701c0efe",
+      "prior_deployment_identity": {
+        "function_name": "harsh-lambda-granular-v3-r10-gc613a56d42e3-7df21256-m10240",
+        "package_sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
+    },
+    {
+      "attempt_id": "ab4fcceb-662b-4a6c-a17b-98377e9271e0",
+      "dispatch_line_sha256": "56658ac8bf88e4c72034d0325d7160ac2bcf57725c00b73c9235c84d0c18038a",
+      "outcome_line_sha256": "ff02980840d67d4240136eedf977689b0d8a14f2fcbdb327cee2521ca9cfe381",
+      "prior_deployment_identity": {
+        "function_name": "harsh-lambda-granular-v3-r10-gc613a56d42e3-7df21256-m10240",
+        "package_sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
+    },
+    {
+      "attempt_id": "4ffb593b-fac6-4408-a4c6-d9eb9cc04d21",
+      "dispatch_line_sha256": "18a231d467d20420043bc745a08520e3ea80640babcbb48457bf55a85418e81e",
+      "outcome_line_sha256": "03f221a0d711bcf92030b98048bb71a6722b53ca0a6bf1738fec28aeca03d850",
+      "prior_deployment_identity": {
+        "function_name": "harsh-lambda-granular-v3-r10-gc613a56d42e3-7df21256-m10240",
+        "package_sha256": "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
+    },
+    {
+      "attempt_id": "e760a375-3e48-40f7-9dc1-39721a7613e4",
+      "dispatch_line_sha256": "bf82874b91347504e2ca8fb6235a35f0cbe423b71f20f385a7b9bd0edff9ce0f",
+      "outcome_line_sha256": "5a4186d3e682709068e1d663783e298e6c559ee3ae25d2d33120ad0083fbc594",
+      "prior_deployment_identity": {
+        "function_name": "harsh-lambda-granular-v3-r10-gf3ed100778e5-eaa172c7-m10240",
+        "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+        "version": "1"
+      },
+      "record_type": "OUTCOME"
     }
   ],
-  "attempt_caps_changed": false,
-  "first_cell_exhausted": true
+  "reviewed_utc": "2026-10-26T16:55:05.845062+00:00",
+  "schema_version": 1,
+  "status": "ENGINEERING_REVIEWED_RESTART_APPROVED"
 }

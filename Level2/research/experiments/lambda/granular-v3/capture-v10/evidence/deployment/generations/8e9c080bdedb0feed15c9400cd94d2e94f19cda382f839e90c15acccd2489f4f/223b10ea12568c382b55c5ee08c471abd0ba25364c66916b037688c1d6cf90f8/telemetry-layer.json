@@ -1,0 +1,15 @@
+{
+  "arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+  "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+  "content": {
+    "CodeSha256": "YT2C6ZUHXlcSNjJp0/VqV3kIo0+g7m7beo275/qinbc=",
+    "CodeSize": 5840594
+  },
+  "description": "campaign=lambda-granular-v3-capture-r10;source=8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f;sha256=613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "fresh_get_verified": true,
+  "layer_name": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry",
+  "package_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "publish_response_sha256": "0988429cb6e20fcbcc81a988f7cf132eaeedd351b7cbe49a85f80201cd8570cf",
+  "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+  "version": 1
+}

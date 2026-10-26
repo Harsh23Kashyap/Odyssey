@@ -1,0 +1,42 @@
+{
+  "actions": {
+    "create_6144_10240_only_after_latest_absence_and_empty_version_list": true,
+    "delete": false,
+    "invoke": false,
+    "never_recreate_3072": true,
+    "overwrite": false,
+    "preserve_1769_row": true,
+    "reconcile_3072_from_fresh_latest_and_version1_gets": true,
+    "republish_layer": false
+  },
+  "ambiguous_3072_response_artifact_sha256": "5c292b3a482c9a2c327b4b8ebf58186f6004f5ddec3dc93e49d7fde828530d8f",
+  "aws_calls_made_by_author": false,
+  "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+  "failed_3072_request_sha256": "14640216f995d104d6a3d8513b70401aa643418d335e4d6dab2abe3bc9da53d3",
+  "failed_deploy_action_id": "806d1d3366d643bf9423a679d0ae8baf",
+  "failed_deploy_terminal_sha256": "886442f8ac893a08de8f3cef5fe63673f555efc3b4b005a7a90dfe381e3dfc68",
+  "files": [
+    {
+      "path": "evidence/qualification/controller-throughput-revision-v1/next-generation-deployment-v1/recover_partial_next_generation_v1.py",
+      "sha256": "b0fa37194d264501ec5960906bfd2be7470f201732a6db6ab86520ad75c8d4e9",
+      "syntax": "AST_PARSE_OK"
+    },
+    {
+      "path": "evidence/qualification/controller-throughput-revision-v1/next-generation-deployment-v1/partial-generation-recovery-v1.md",
+      "review": "MARKDOWN",
+      "sha256": "33d291c1e02efabf879fcd1dc1b218aff2b689b9a6fa44813f9f5d1db7c58c38"
+    }
+  ],
+  "local_qualification_sha256": "85b57466c14e80beb116f90c424342a8d3ea2b43c0af403fe4ca6c594c697d52",
+  "mode": "--inspect first; --apply only after root review",
+  "plan_preparation_receipt_sha256": "6c72f955d574d9314e1613791b9255be1e8ffd3435f3ef27223e36714d9c1f02",
+  "plan_sha256": "d1e32b5eaa2261f532afd62722d54836af1fbc653b752d0e85b41279bb1d119e",
+  "read_only_probe_action_id": "221ff77512f445df8d1cb8f32a460d51",
+  "read_only_probe_output_sha256": "b1f0f3d6bea198d87242d170c0810c7b349a8c729468431f7b4e915cb9528205",
+  "read_only_probe_terminal_sha256": "f77c3fd6365f64dd4d8f3e469c2079402a6fec74ab0fe7d336f5fe982dff58c5",
+  "schema_version": 1,
+  "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+  "status": "RECOVERY_RECIPE_PREPARED_NOT_EXECUTED",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+}
