@@ -1,0 +1,23 @@
+{
+  "action": "ISSUE_CANONICAL_LOCAL_QUALIFICATION",
+  "allow_atomic_canonical_write": false,
+  "allow_rollback_on_validator_rejection": false,
+  "bridge_proof_sha256": "601095406e2129672b02b9e501b00d45979b52e14caff8a739da69a0774d1b1a",
+  "build_manifest_sha256": "3b15162938d4d67a83b5133eaf3d3d5044332648bbbab715be15bbd3776ae5a1",
+  "candidate_path": "evidence/qualification/in-region-archive-auditor-v1/controller-stage/qualification-issuer-v4/canonical-qualification-candidate-v1.json",
+  "candidate_sha256": "ea40580fd0fbcbc96abaa4bbb9eb0f9a138e34749845e5a5b9ff9c48bb923ca4",
+  "canonical_path": "evidence/qualification/telemetry-allocation-x86.json",
+  "canonical_precondition_sha256": "f5f915e35bfddcf82cdcf3945858a228fbb38759df416effed317e7e58092087",
+  "evidence_row_count": 1553,
+  "evidence_rows_added": 6,
+  "evidence_rows_preserved": 1547,
+  "fresh_runtime_qualification_claimed": false,
+  "issuer_source_sha256": "8e9de9eae0f0a19622e8bcded2068da1a218a5097813adcf894ef23ec6e74ebf",
+  "main_campaign_admitted": false,
+  "normal_campaign_qualification_guard": "PENDING_ROOT_CONFIRMATION_IN_DISPOSABLE_VIEW",
+  "schema_version": 1,
+  "scope": "One local x86 qualification receipt update with inherited runtime evidence; preserve exact prior canonical in content-addressed history; validate with campaign telemetry allocation validator and roll back if rejected.",
+  "sidecar_sha256": "b1e9698bb99e94da07972b7beffaa27646f3739ec97eb04369d61578ae130a1c",
+  "source_freeze_sha256": "ad7b9561ecc9d6bcf799a7e6c3ee1a0936c12b2cbf1618cd0c468abb3fb8f788",
+  "status": "PENDING_ROOT_REVIEW"
+}
