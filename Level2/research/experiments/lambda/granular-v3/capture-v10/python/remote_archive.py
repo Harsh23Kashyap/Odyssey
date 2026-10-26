@@ -333,14 +333,35 @@ def register_attempt(root, config, s3, base, request, outcome):
         audit = json.loads(audit_path.read_text()) if audit_path.exists() else None
         trace = outcome.get('observation', {}).get('trace_index', {})
         complete = audit is not None and audit.get('complete') is True and trace.get('complete') is True
-        rows = []; raw_objects = []; pinned = []; seen_paths = set()
+        rows = []; raw_objects = []; remote_only_objects = []; pinned = []; seen_paths = set()
         artifacts = {item['sha256']: item for item in index.get('artifacts', [])}
+        remote_by_key = {item.get('source', {}).get('key'): item
+                         for item in index.get('remote_only_trace_objects', [])
+                         if isinstance(item, dict) and isinstance(item.get('remote_verification'), dict)}
         for chunk in trace.get('chunks', []):
             name = chunk.get('filename')
             if not isinstance(name, str) or Path(name).name != name or not name.endswith('.gtrace'):
                 raise ValueError('CACHE_CHUNK_FILENAME_INVALID')
             artifact = artifacts.get(chunk['sha256'])
             if artifact is None:
+                expected_key = request.get('artifact_prefix', '').rstrip('/') + '/trace/' + chunk['filename']
+                remote_artifact = remote_by_key.get(expected_key)
+                if remote_artifact is not None:
+                    source = remote_artifact.get('source', {})
+                    raw = remote_artifact.get('remote_verification', {})
+                    if (source.get('bucket') != config['aws']['bucket'] or source.get('key') != expected_key
+                            or raw.get('bucket') != config['aws']['bucket'] or raw.get('key') != expected_key
+                            or raw.get('sha256') != chunk['sha256'] or raw.get('bytes') != chunk['bytes']
+                            or raw.get('verification') != 'DOWNLOADED_FULL_OBJECT_SHA256'
+                            or remote_artifact.get('storage') != 'REMOTE_ONLY'
+                            or remote_artifact.get('local_path') is not None
+                            or remote_artifact.get('local_sha256') is not None
+                            or remote_artifact.get('local_bytes') is not None):
+                        raise ValueError('CACHE_REMOTE_ONLY_TRACE_PROOF_MISMATCH')
+                    _identity(raw)
+                    remote_only_objects.append(raw)
+                    raw_objects.append(raw)
+                    continue
                 if complete:
                     raise ValueError('CACHE_COMPLETE_TRACE_ARTIFACT_MAPPING_MISSING')
                 continue  # Incomplete traces remain incomplete; never infer their missing bytes.
@@ -407,6 +428,29 @@ def register_attempt(root, config, s3, base, request, outcome):
                                      rebuild_method='GZIP_FROM_ORIGINAL_V1', compression=metadata))
                     continue
                 rows.append(dict(row, remote=remote, original_remote=raw))
+        # Retained helper uploads are distinct S3 objects. They are covered by
+        # the helper journal and in-region supplemental full-GET proof, but are
+        # not local cache representations and are never evicted here.
+        chunk_identity = {(row.get('sha256'), row.get('bytes')) for row in trace.get('chunks', [])}
+        seen_remote_keys = {(row.get('bucket'), row.get('key'), row.get('version_id')) for row in raw_objects}
+        for remote_artifact in index.get('remote_only_trace_objects', []):
+            if not isinstance(remote_artifact, dict):
+                raise ValueError('CACHE_REMOTE_ONLY_ARTIFACT_SHAPE')
+            source = remote_artifact.get('source', {}); raw = remote_artifact.get('remote_verification', {})
+            key = source.get('key')
+            if not isinstance(key, str) or '/trace/retained-chunks/' not in key:
+                continue
+            if (not key.startswith(request.get('artifact_prefix', '').rstrip('/') + '/trace/retained-chunks/')
+                    or remote_artifact.get('storage') != 'REMOTE_ONLY'
+                    or remote_artifact.get('local_path') is not None
+                    or raw.get('verification') != 'DOWNLOADED_FULL_OBJECT_SHA256'
+                    or raw.get('bucket') != config['aws']['bucket'] or raw.get('key') != key
+                    or (raw.get('sha256'), raw.get('bytes')) not in chunk_identity):
+                raise ValueError('CACHE_REMOTE_ONLY_SUPPLEMENTAL_PROOF_MISMATCH')
+            _identity(raw)
+            identity = (raw['bucket'], raw['key'], raw.get('version_id'))
+            if identity not in seen_remote_keys:
+                raw_objects.append(raw); remote_only_objects.append(raw); seen_remote_keys.add(identity)
         # Salvaged orphan chunks have no complete trace audit and are explicitly pinned.
         if not trace.get('chunks'):
             for artifact in index.get('artifacts', []):
@@ -417,14 +461,25 @@ def register_attempt(root, config, s3, base, request, outcome):
                         pinned.append(dict(_entry(path, root), encoding='raw', reason='INCOMPLETE_OR_UNAUDITED_TRACE'))
         if digest(artifact_index_path) != artifact_index_sha256:
             raise ValueError('CACHE_ARTIFACT_INDEX_CHANGED_DURING_REGISTRATION')
-        value = {'schema_version': 1, 'contract': CONTRACT, 'campaign_id': config['campaign_id'],
+        remote_audit = index.get('trace_auditor_receipt')
+        if remote_only_objects and (not isinstance(remote_audit, dict)
+                or not remote_audit.get('path') or not remote_audit.get('sha256')):
+            raise ValueError('CACHE_REMOTE_AUDITOR_RECEIPT_MISSING')
+        cache_status = ('VERIFIED_MANAGED_AND_REMOTE_TRACE' if rows and remote_only_objects
+                        else 'VERIFIED_MANAGED_TRACE' if rows
+                        else 'REMOTE_ONLY_TRACE_BYTES_VERIFIED' if remote_only_objects
+                        else 'PINNED_OR_NO_TRACE_PAYLOAD')
+        value = {'schema_version': 2 if remote_only_objects else 1, 'contract': CONTRACT, 'campaign_id': config['campaign_id'],
             'attempt_id': request['attempt_id'], 'block': request['block'], 'attempt_path': str(base.relative_to(root)),
-            'status': 'VERIFIED_MANAGED_TRACE' if rows else 'PINNED_OR_NO_TRACE_PAYLOAD',
+            'status': cache_status,
             'outcome_sha256': wanted, 'outcome_record': outcome_record, 'ledger_path': str(ledger.relative_to(root)),
             'request': _entry(base/'request.json', root), 'artifact_index': _entry(base/'artifact-index.json', root),
             'trace_audit': _entry(audit_path, root) if audit_path.exists() else None,
             'approval': {'path': config['local_archive_cache']['approval_path'], 'sha256': config['local_archive_cache']['approval_sha256']},
-            'local_files': rows, 'raw_remote_objects': raw_objects, 'pinned_files': pinned,
+            'local_files': rows, 'raw_remote_objects': raw_objects,
+            'remote_only_objects': remote_only_objects,
+            'remote_auditor_receipt': remote_audit,
+            'pinned_files': pinned,
             'scope': 'Trace payload cache only; all compact analysis records and incomplete traces remain local.'}
         atomic_create_json(target, value)
         _register_pointer(root, registry, target)
@@ -477,6 +532,30 @@ def _manifests(root, integrity_only=True, active_only=False):
                 assert_readable(bound, root, integrity_only=integrity_only)
                 if digest(bound) != binding['sha256']:
                     raise ValueError('CACHE_MANIFEST_EVIDENCE_CHANGED')
+        remote_audit = record.get('remote_auditor_receipt')
+        if remote_audit:
+            bound = contained(root, remote_audit['path'])
+            assert_readable(bound, root, integrity_only=integrity_only)
+            if digest(bound) != remote_audit['sha256']:
+                raise ValueError('CACHE_REMOTE_AUDITOR_EVIDENCE_CHANGED')
+        artifact_index = json.loads(contained(root, record['artifact_index']['path']).read_text())
+        indexed_remote = artifact_index.get('remote_only_trace_objects', [])
+        if record.get('remote_only_objects'):
+            indexed_proofs = [row.get('remote_verification') for row in indexed_remote
+                              if isinstance(row, dict) and row.get('storage') == 'REMOTE_ONLY']
+            if indexed_proofs != record['remote_only_objects']:
+                raise ValueError('CACHE_REMOTE_ONLY_PROOF_INDEX_MISMATCH')
+            if not record.get('trace_audit') or json.loads(
+                    contained(root, record['trace_audit']['path']).read_text()).get('full_get_proof_complete') is not True:
+                raise ValueError('CACHE_REMOTE_ONLY_BYTE_PROOF_INCOMPLETE')
+        for raw in record.get('remote_only_objects', []):
+            _identity(raw)
+            if raw.get('verification') != 'DOWNLOADED_FULL_OBJECT_SHA256':
+                raise ValueError('CACHE_REMOTE_ONLY_FULL_GET_NOT_VERIFIED')
+            request = json.loads(contained(root, record['request']['path']).read_text())
+            expected_prefix = request.get('artifact_prefix', '').rstrip('/') + '/trace/'
+            if raw.get('key') is None or not raw['key'].startswith(expected_prefix):
+                raise ValueError('CACHE_REMOTE_ONLY_OBJECT_SCOPE_INVALID')
         if record['local_files'] and (not record['trace_audit'] or json.loads(contained(root, record['trace_audit']['path']).read_text()).get('complete') is not True):
             raise ValueError('CACHE_TRACE_AUDIT_NOT_COMPLETE')
         for row in record['local_files']:

@@ -226,7 +226,8 @@ class CellState:
         return 'conditioning' if self.conditioned < self.definition['conditioning'] else 'retained'
 
 
-def deployment_generation_cohort(root, config, block, order, records, require_restart_review=False):
+def deployment_generation_cohort(root, config, block, order, records, require_restart_review=False,
+                                generation_override=None, generation_bridge=None):
     """Return current-generation outcomes only after an explicit immutable-prefix review.
 
     Dispatches remain in the state object and continue to count against every cap.
@@ -241,11 +242,14 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
     if not manifest_path.is_file():
         # Small isolated unit fixtures without a build retain legacy behavior.
         return None
-    from deployment_generation import resolve_generation, load_generation_index
+    from deployment_generation import load_generation_index
     worker = build_artifact_path(root, 'worker_package_path', 'worker.zip')
     layer = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(
         root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    generation = resolve_generation(root, config, worker, layer)
+    if generation_override is None:
+        generation, generation_bridge = resolve_controller_generation(root, config, worker, layer)
+    else:
+        generation = generation_override
     index = load_generation_index(generation, config)
     by_memory = {row['memory_mb']: row for row in index['functions']}
     cell_memory = {row['cell_id']: row['memory_mb'] for row in order}
@@ -276,6 +280,7 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
         'telemetry_layer_sha256': generation.telemetry_layer_sha256,
         'function_prefix': generation.function_prefix,
     }
+    bridge_provenance = generation_bridge
     receipt_path = root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json')
     receipt_sha = None
     if historical_ids or receipt_path.exists():
@@ -283,6 +288,7 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
             if historical_ids and require_restart_review:
                 raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_REVIEW_REQUIRED:' + block)
             return {'identity': identity, 'current_attempt_ids': current_ids,
+                    'controller_generation_bridge': bridge_provenance,
                     'restart_review_sha256': None, 'historical_attempt_ids': historical_ids}
         receipt_sha = digest(receipt_path)
         review = json.loads(receipt_path.read_text())
@@ -352,6 +358,7 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
     elif historical_ids and require_restart_review:
         raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_REVIEW_REQUIRED:' + block)
     return {'identity': identity, 'current_attempt_ids': current_ids,
+            'controller_generation_bridge': bridge_provenance,
             'restart_review_sha256': receipt_sha, 'historical_attempt_ids': historical_ids}
 
 
@@ -423,6 +430,352 @@ def session_clients(config):
     return session, invoke, s3, identity
 
 
+ARCHIVE_AUDITOR_POLICY_PATH = 'python/archive_auditor_binding.json'
+ARCHIVE_AUDITOR_SESSION_LEDGER = 'evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl'
+ARCHIVE_AUDITOR_JOB_LEDGER = 'evidence/qualification/in-region-archive-auditor/job-budget.jsonl'
+ARCHIVE_AUDITOR_JOB_REGISTRY = 'evidence/qualification/in-region-archive-auditor/job-registry.jsonl'
+ARCHIVE_AUDITOR_JOB_STATUS = 'evidence/qualification/in-region-archive-auditor/job-status.jsonl'
+GLOBAL_DISPATCH_CEILING = 15584
+ARCHIVE_AUDITOR_SESSION_CEILING = 1536
+ARCHIVE_AUDITOR_JOB_CEILING = 46752
+
+
+def load_archive_auditor_policy(root):
+    """Load the frozen Python sidecar; raw campaign/Rust configuration is not extended."""
+    root = Path(root).resolve()
+    path = root / ARCHIVE_AUDITOR_POLICY_PATH
+    if not path.exists():
+        return None
+    if path.is_symlink() or not path.is_file():
+        raise ValueError('ARCHIVE_AUDITOR_POLICY_MISSING_OR_SYMLINK')
+    from archive import verify_sources
+    verify_sources(root)
+    policy = json.loads(path.read_text())
+    if not isinstance(policy, dict) or policy.get('schema_version') != 1:
+        raise ValueError('ARCHIVE_AUDITOR_POLICY_SCHEMA_INVALID')
+    if policy.get('status') == 'STAGE_ONLY':
+        return None
+    if policy.get('status') != 'REVIEWED_ENABLED':
+        raise ValueError('ARCHIVE_AUDITOR_POLICY_STATUS_INVALID')
+    if policy.get('limits') != {
+            'combined_dispatch_ceiling': GLOBAL_DISPATCH_CEILING,
+            'session_invocation_ceiling': ARCHIVE_AUDITOR_SESSION_CEILING,
+            'job_assignment_ceiling': ARCHIVE_AUDITOR_JOB_CEILING,
+            'jobs_per_session': 64}:
+        raise ValueError('ARCHIVE_AUDITOR_POLICY_LIMITS_MISMATCH')
+    if (policy.get('session_ledger_path') != ARCHIVE_AUDITOR_SESSION_LEDGER
+            or policy.get('job_ledger_path') != ARCHIVE_AUDITOR_JOB_LEDGER
+            or policy.get('job_registry_path') != ARCHIVE_AUDITOR_JOB_REGISTRY
+            or policy.get('job_status_path') != ARCHIVE_AUDITOR_JOB_STATUS):
+        raise ValueError('ARCHIVE_AUDITOR_POLICY_LEDGER_PATH_MISMATCH')
+    if not isinstance(policy.get('binding'), dict) or not isinstance(policy.get('compatibility'), dict):
+        raise ValueError('ARCHIVE_AUDITOR_POLICY_BINDING_OR_COMPATIBILITY_MISSING')
+    if type(policy.get('reserve_integrity_only_enabled')) is not bool:
+        raise ValueError('ARCHIVE_AUDITOR_RESERVE_POLICY_FLAG_MISSING')
+    return policy
+
+
+def _verify_source_map_refs(root, source_map, refs, label):
+    root = Path(root).resolve()
+    if not isinstance(source_map, dict) or not isinstance(refs, dict) or set(refs) != set(source_map):
+        raise ValueError('ARCHIVE_AUDITOR_' + label + '_SOURCE_REFS_INVALID')
+    for source_name, expected_sha in source_map.items():
+        ref = refs.get(source_name)
+        if not isinstance(ref, dict) or ref.get('sha256') != expected_sha:
+            raise ValueError('ARCHIVE_AUDITOR_' + label + '_SOURCE_REF_PIN_MISMATCH')
+        path = Path(ref.get('path', ''))
+        if not path.is_absolute():
+            path = root / path
+        try:
+            relative = path.relative_to(root)
+        except ValueError:
+            raise ValueError('ARCHIVE_AUDITOR_' + label + '_SOURCE_REF_ESCAPES_ROOT') from None
+        if '..' in relative.parts:
+            raise ValueError('ARCHIVE_AUDITOR_' + label + '_SOURCE_REF_ESCAPES_ROOT')
+        current = root
+        for part in relative.parts:
+            current = current / part
+            if current.is_symlink():
+                raise ValueError('ARCHIVE_AUDITOR_' + label + '_SOURCE_REF_SYMLINK')
+        if not path.is_file() or digest(path) != expected_sha:
+            raise ValueError('ARCHIVE_AUDITOR_' + label + '_SOURCE_REF_BYTES_MISMATCH')
+
+
+def _source_map_from_freeze(root, freeze_path, *, previous):
+    """Derive and rehash the complete frozen source map, not a caller-selected subset."""
+    from archive import contained
+    root = Path(root).resolve()
+    freeze_path = contained(root, freeze_path)
+    try:
+        document = json.loads(freeze_path.read_text())
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        raise ValueError('ARCHIVE_AUDITOR_SOURCE_FREEZE_INVALID') from None
+    artifacts = document.get('artifacts') if isinstance(document, dict) else None
+    if not isinstance(artifacts, list):
+        raise ValueError('ARCHIVE_AUDITOR_SOURCE_FREEZE_ARTIFACTS_INVALID')
+    source_map = {}; refs = {}; policy_seen = False
+    for item in artifacts:
+        if not isinstance(item, dict) or not isinstance(item.get('path'), str):
+            raise ValueError('ARCHIVE_AUDITOR_SOURCE_FREEZE_ARTIFACT_INVALID')
+        name = item['path']; expected = item.get('sha256')
+        if not isinstance(expected, str) or len(expected) != 64:
+            raise ValueError('ARCHIVE_AUDITOR_SOURCE_FREEZE_HASH_INVALID')
+        if name == ARCHIVE_AUDITOR_POLICY_PATH:
+            if previous:
+                policy_seen = True
+            else:
+                policy_seen = item
+            continue
+        if name in source_map:
+            raise ValueError('ARCHIVE_AUDITOR_SOURCE_FREEZE_DUPLICATE_PATH')
+        if previous:
+            archived = item.get('archived_path')
+            if not isinstance(archived, str):
+                raise ValueError('ARCHIVE_AUDITOR_PREVIOUS_SOURCE_ARCHIVE_REFERENCE_MISSING')
+            source_path = contained(root, archived)
+        else:
+            source_path = contained(root, name)
+        if digest(source_path) != expected:
+            raise ValueError('ARCHIVE_AUDITOR_FROZEN_PYTHON_SOURCE_BYTES_MISMATCH')
+        source_map[name] = expected
+        refs[name] = {'path': str(source_path.relative_to(root)), 'sha256': expected}
+    if previous and policy_seen:
+        raise ValueError('ARCHIVE_AUDITOR_POLICY_SIDECAR_NOT_NEW')
+    if not previous:
+        policy_path = root / ARCHIVE_AUDITOR_POLICY_PATH
+        if not isinstance(policy_seen, dict) or policy_seen.get('sha256') != digest(policy_path):
+            raise ValueError('ARCHIVE_AUDITOR_POLICY_SIDECAR_NOT_FROZEN')
+    if not source_map:
+        raise ValueError('ARCHIVE_AUDITOR_PYTHON_SOURCE_MAP_EMPTY')
+    return source_map, refs
+
+
+def _worker_input_map_from_source_map(root, source_map):
+    """Derive build inputs from the complete frozen source map, never the sidecar."""
+    from campaign import requires_worker_rebuild
+    root = Path(root).resolve()
+    return {path: sha for path, sha in source_map.items()
+            if requires_worker_rebuild(root, root / path)}
+
+
+def _assert_generation_identity_matches(label, supplied, generation, build, source_map):
+    """Bind sidecar identity claims to actual generation artifacts and frozen config."""
+    required_build = ('bootstrap_sha256', 'extension_sha256', 'launcher_sha256',
+                      'package_sha256', 'telemetry_layer_sha256')
+    if any(not isinstance(build.get(key), str) or len(build[key]) != 64 for key in required_build):
+        raise ValueError('ARCHIVE_AUDITOR_' + label + '_BUILD_IDENTITY_FIELDS_MISSING')
+    if (build.get('package_sha256') != generation.worker_package_sha256
+            or build.get('telemetry_layer_sha256') != generation.telemetry_layer_sha256):
+        raise ValueError('ARCHIVE_AUDITOR_' + label + '_BUILD_GENERATION_IDENTITY_MISMATCH')
+    if (build.get('source_freeze_sha256') != generation.source_freeze_sha256
+            or build.get('architecture') != 'x86_64'):
+        raise ValueError('ARCHIVE_AUDITOR_' + label + '_BUILD_SOURCE_OR_ARCH_IDENTITY_MISMATCH')
+    if not all(name in source_map for name in ('config/campaign.json', 'config/dataset-manifest.json')):
+        raise ValueError('ARCHIVE_AUDITOR_' + label + '_FROZEN_CONFIG_OR_DATA_IDENTITY_MISSING')
+    actual = {
+        'worker_zip_sha256': generation.worker_package_sha256,
+        'bootstrap_sha256': build['bootstrap_sha256'],
+        'helper_sha256': build['extension_sha256'],
+        'telemetry_layer_sha256': generation.telemetry_layer_sha256,
+        'launcher_sha256': build['launcher_sha256'],
+        'config_sha256': source_map['config/campaign.json'],
+        'data_sha256': source_map['config/dataset-manifest.json'],
+    }
+    for key, value in actual.items():
+        if supplied.get(key) != value:
+            raise ValueError('ARCHIVE_AUDITOR_' + label + '_ACTUAL_IDENTITY_MISMATCH:' + key)
+
+
+def resolve_controller_generation(root, config, worker_package, layer_package=None):
+    """Use an old deployed generation only through a byte-checked Python-only bridge.
+
+    The returned DeploymentGeneration is the generation that the Lambda functions
+    actually run. The bridge record separately retains the current controller
+    freeze/build identity; it never relabels the old deployed code as current.
+    """
+    from deployment_generation import (resolve_generation, DeploymentGeneration,
+        generation_index_path, load_generation_index)
+    root = Path(root).resolve()
+    current = resolve_generation(root, config, worker_package, layer_package)
+    policy = load_archive_auditor_policy(root)
+    if policy is None:
+        return current, None
+    from archive import contained
+    compat = policy['compatibility']
+    receipt_path = contained(root, compat.get('receipt_path', ''))
+    if digest(receipt_path) != compat.get('receipt_sha256'):
+        raise ValueError('ARCHIVE_AUDITOR_COMPATIBILITY_RECEIPT_HASH_MISMATCH')
+    receipt = json.loads(receipt_path.read_text())
+    previous = compat.get('previous_worker_identity')
+    current_identity = dict(compat.get('current_worker_identity') or {})
+    current_identity.update({'source_freeze_sha256': current.source_freeze_sha256,
+                             'build_manifest_sha256': current.build_manifest_sha256})
+    prior = receipt.get('previous_deployment_generation')
+    if not isinstance(prior, dict):
+        raise ValueError('ARCHIVE_AUDITOR_PREVIOUS_GENERATION_MISSING')
+    required = ('source_freeze_sha256', 'build_manifest_sha256', 'worker_package_sha256',
+                'telemetry_layer_sha256', 'source_freeze_path', 'build_manifest_path',
+                'index_sha256')
+    if any(not isinstance(prior.get(key), str) for key in required):
+        raise ValueError('ARCHIVE_AUDITOR_PREVIOUS_GENERATION_PINS_MISSING')
+    if (prior['source_freeze_sha256'] != receipt.get('previous_source_freeze_sha256')
+            or prior['build_manifest_sha256'] != receipt.get('previous_build_manifest_sha256')
+            or prior['worker_package_sha256'] != previous.get('worker_zip_sha256')
+            or prior['telemetry_layer_sha256'] != previous.get('telemetry_layer_sha256')):
+        raise ValueError('ARCHIVE_AUDITOR_PREVIOUS_GENERATION_IDENTITY_MISMATCH')
+    old_freeze = contained(root, prior['source_freeze_path'])
+    old_build = contained(root, prior['build_manifest_path'])
+    if digest(old_freeze) != prior['source_freeze_sha256'] or digest(old_build) != prior['build_manifest_sha256']:
+        raise ValueError('ARCHIVE_AUDITOR_PREVIOUS_FREEZE_OR_BUILD_BYTES_MISMATCH')
+    current_freeze = root / 'evidence/source/freeze.json'
+    if digest(current_freeze) != current.source_freeze_sha256:
+        raise ValueError('ARCHIVE_AUDITOR_CURRENT_FREEZE_BYTES_MISMATCH')
+    previous_source_paths, previous_source_refs = _source_map_from_freeze(root, old_freeze, previous=True)
+    current_source_paths, current_source_refs = _source_map_from_freeze(root, current_freeze, previous=False)
+    try:
+        prior_build_document = json.loads(old_build.read_text())
+        current_build_document = json.loads((root / 'evidence/build/manifest.json').read_text())
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        raise ValueError('ARCHIVE_AUDITOR_GENERATION_BUILD_MANIFEST_INVALID') from None
+    if (current_build_document.get('source_freeze_sha256') != current.source_freeze_sha256
+            or current_build_document.get('package_sha256') != current.worker_package_sha256
+            or current_build_document.get('telemetry_layer_sha256') != current.telemetry_layer_sha256):
+        raise ValueError('ARCHIVE_AUDITOR_CURRENT_BUILD_CONTENT_IDENTITY_MISMATCH')
+    from types import SimpleNamespace
+    previous_generation_identity = SimpleNamespace(
+        source_freeze_sha256=prior['source_freeze_sha256'],
+        build_manifest_sha256=prior['build_manifest_sha256'],
+        worker_package_sha256=prior['worker_package_sha256'],
+        telemetry_layer_sha256=prior['telemetry_layer_sha256'])
+    _assert_generation_identity_matches('PREVIOUS', previous, previous_generation_identity,
+                                        prior_build_document, previous_source_paths)
+    _assert_generation_identity_matches('CURRENT', current_identity, current,
+                                        current_build_document, current_source_paths)
+    actual_previous_inputs = _worker_input_map_from_source_map(root, previous_source_paths)
+    actual_current_inputs = _worker_input_map_from_source_map(root, current_source_paths)
+    if (compat.get('previous_worker_inputs') != actual_previous_inputs
+            or compat.get('current_worker_inputs') != actual_current_inputs):
+        raise ValueError('ARCHIVE_AUDITOR_WORKER_INPUT_MAP_NOT_DERIVED_FROM_FREEZES')
+    from archive_auditor_session import validate_worker_compatibility
+    validated = validate_worker_compatibility(receipt, previous=previous,
+        current=current_identity,
+        worker_inputs_previous=actual_previous_inputs,
+        worker_inputs_current=actual_current_inputs,
+        source_paths_previous=previous_source_paths,
+        source_paths_current=current_source_paths,
+        policy_sidecar_path=ARCHIVE_AUDITOR_POLICY_PATH)
+    _verify_source_map_refs(root, previous_source_paths, previous_source_refs, 'PREVIOUS')
+    _verify_source_map_refs(root, current_source_paths, current_source_refs, 'CURRENT')
+    base = config['aws']['function_prefix']
+    old_prefix = f"{base}-g{prior['source_freeze_sha256'][:12]}-{prior['build_manifest_sha256'][:8]}"
+    if prior.get('function_prefix') != old_prefix:
+        raise ValueError('ARCHIVE_AUDITOR_PREVIOUS_FUNCTION_PREFIX_MISMATCH')
+    previous_generation_sha = hashlib.sha256(json_bytes({key: prior[key] for key in (
+        'source_freeze_sha256', 'build_manifest_sha256', 'worker_package_sha256',
+        'telemetry_layer_sha256', 'function_prefix', 'index_sha256')})).hexdigest()
+    if receipt.get('previous_generation_sha256') != previous_generation_sha:
+        raise ValueError('ARCHIVE_AUDITOR_PREVIOUS_GENERATION_DIGEST_MISMATCH')
+    old = DeploymentGeneration(prior['source_freeze_sha256'], prior['build_manifest_sha256'],
+        prior['worker_package_sha256'], prior['telemetry_layer_sha256'], old_prefix,
+        root / 'evidence/deployment/generations' / prior['source_freeze_sha256'] / prior['build_manifest_sha256'])
+    index_path = generation_index_path(old)
+    if index_path.is_symlink() or not index_path.is_file() or digest(index_path) != prior['index_sha256']:
+        raise ValueError('ARCHIVE_AUDITOR_PREVIOUS_GENERATION_INDEX_MISMATCH')
+    load_generation_index(old, config)
+    return old, {'status': 'IDENTICAL_NATIVE_RUNTIME_CONTROLLER_ONLY_BRIDGE',
+        'controller_source_freeze_sha256': current.source_freeze_sha256,
+        'controller_build_manifest_sha256': current.build_manifest_sha256,
+        'deployed_source_freeze_sha256': old.source_freeze_sha256,
+        'deployed_build_manifest_sha256': old.build_manifest_sha256,
+        'deployed_worker_package_sha256': old.worker_package_sha256,
+        'deployed_telemetry_layer_sha256': old.telemetry_layer_sha256,
+        'compatibility_receipt_path': str(receipt_path.relative_to(root)),
+        'compatibility_receipt_sha256': digest(receipt_path),
+        'compatibility_validation': validated}
+
+
+def archive_auditor_block_enabled(policy, block):
+    """Treat the reserve flag as capability; each client still gets one block mode."""
+    if block == 'reserve':
+        return policy.get('reserve_integrity_only_enabled') is True
+    return True
+
+
+def create_archive_auditor_client(root, config, session, block):
+    """Create the frozen-sidecar, version-pinned auditor client, never `$LATEST`."""
+    policy = load_archive_auditor_policy(root)
+    if policy is None or not archive_auditor_block_enabled(policy, block):
+        return None
+    from archive_auditor_session import (SessionClient, validate_auditor_binding,
+        verify_published_lambda_config)
+    from actions import contained
+    from botocore.config import Config
+    root = Path(root).resolve()
+    binding = validate_auditor_binding(policy.get('binding'))
+    aws = config['aws']
+    if (binding['region'] != aws['region'] or binding['bucket'] != aws['bucket']
+            or aws['account'] not in binding['function_arn']):
+        raise ValueError('AUDITOR_AWS_SCOPE_MISMATCH')
+    lambda_client = session.client('lambda', region_name=binding['region'], config=Config(
+        connect_timeout=5, read_timeout=900, retries={'total_max_attempts': 1, 'mode': 'standard'}))
+    actual = lambda_client.get_function_configuration(FunctionName=binding['function_arn'])
+    live = verify_published_lambda_config(actual, binding)
+    compat = policy['compatibility']
+    receipt_path = contained(root, compat['receipt_path'])
+    if digest(receipt_path) != compat['receipt_sha256']:
+        raise ValueError('AUDITOR_COMPATIBILITY_RECEIPT_HASH_MISMATCH')
+    worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+    layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(
+        root, 'telemetry_layer_path', 'telemetry-layer.zip')
+    _, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package)
+    if generation_bridge is None:
+        raise ValueError('ARCHIVE_AUDITOR_COMPATIBILITY_BRIDGE_MISSING')
+    compatibility = generation_bridge['compatibility_validation']
+    receipt = json.loads(receipt_path.read_text())
+    readiness_order = json.loads((root / 'evidence/orders/readiness.json').read_text())
+    readiness_rows = read_records(ledger_path(root, 'readiness'))
+    readiness_cohort = deployment_generation_cohort(root, config, 'readiness',
+        readiness_order, readiness_rows, require_restart_review=True)
+    if readiness_cohort is None:
+        raise ValueError('AUDITOR_READINESS_COHORT_NOT_REPRODUCIBLE')
+    current_ids = set(readiness_cohort['current_attempt_ids'] or [])
+    current_accepted = sorted(row['attempt_id'] for row in readiness_rows
+        if row.get('record_type') == 'OUTCOME'
+        and row.get('attempt_id') in current_ids
+        and row.get('qualification', {}).get('benchmark_eligible') is True)
+    if receipt.get('accepted_readiness_attempt_ids') != current_accepted:
+        raise ValueError('AUDITOR_READINESS_ATTEMPT_SET_MISMATCH')
+    proof_path = contained(root, compat.get('compatibility_proof_path',
+        'evidence/qualification/in-region-archive-auditor/'
+        + compatibility['current_generation_sha256'] + '-compatibility-proof.json'))
+    from archive_auditor_session import persist_exact_json
+    persist_exact_json(proof_path, {'schema_version': 1, 'compatibility': compatibility,
+        'live_auditor': live, 'compatibility_receipt': {
+            'path': str(receipt_path.relative_to(root)), 'sha256': digest(receipt_path)},
+        'readiness_ledger': {'path': str(ledger_path(root, 'readiness').relative_to(root)),
+            'sha256': digest(ledger_path(root, 'readiness')),
+            'accepted_attempt_ids': current_accepted,
+            'deployment_generation_identity': readiness_cohort['identity']},
+        'scope': 'Post-response archival auditor source/configuration change only; no worker query, data, plan, SQL, feature-generation, runtime, or native behavior change.'})
+    auditor_session = session.client('s3', region_name=binding['region'], config=Config(
+        connect_timeout=5, read_timeout=30, retries={'total_max_attempts': 1, 'mode': 'standard'},
+        s3={'addressing_style': 'path'}))
+    shared_root = shared_governance_root(root, config)
+    budget_path = shared_root / policy['session_ledger_path']
+    job_budget_path = shared_root / policy['job_ledger_path']
+    job_registry_path = shared_root / policy['job_registry_path']
+    job_status_path = shared_root / policy['job_status_path']
+    def dispatch_admission(row, append_record):
+        return admit_archive_auditor_session_dispatch(root, config, row, append_record)
+    return SessionClient(root, auditor_session, lambda_client, binding,
+                         session_budget_path=budget_path,
+                         analysis_budget_path=job_budget_path,
+                         job_registry_path=job_registry_path,
+                         job_status_path=job_status_path,
+                         dispatch_admission=dispatch_admission,
+                         sealed_mode=(block == 'reserve'))
+
+
 def platform_capture_mode(config):
     mode = config.get('platform_capture', {}).get('mode', 'telemetry_api')
     if mode not in ('telemetry_api', 'telemetry_api_internal', 'cloudwatch_only'):
@@ -433,6 +786,18 @@ def platform_capture_mode(config):
 
 
 _DISPATCH_COUNT_CACHE = {}
+
+
+def campaign_roots(root, config):
+    root = Path(root).resolve()
+    return {root, *((root / item).resolve() for item in config.get('related_campaign_roots', []))}
+
+
+def shared_governance_root(root, config):
+    # Canonical analysis ledger is the same project-root file consumed by
+    # deploy-stage/admission.py and pilot-runner-v1; query campaign roots remain
+    # aggregated separately by shared_budget_summary.
+    return Path(root).resolve()
 
 
 def _dispatch_count(path):
@@ -458,11 +823,97 @@ def _dispatch_count(path):
     return count
 
 
+def _auditor_session_dispatch_count(path):
+    """Count the shared admission.py analysis ledger; jobs are not Lambda dispatches."""
+    path = Path(path)
+    if path.is_symlink():
+        raise ValueError('AUDITOR_SESSION_LEDGER_SYMLINK')
+    if not path.exists():
+        return 0
+    seen = set(); count = 0
+    with path.open('rb') as stream:
+        for ordinal, line in enumerate(stream, 1):
+            if not line.endswith(b'\n'):
+                raise ValueError('AUDITOR_SESSION_LEDGER_TORN')
+            try:
+                row = json.loads(line)
+            except (ValueError, UnicodeDecodeError):
+                raise ValueError('AUDITOR_SESSION_LEDGER_INVALID_JSON') from None
+            if (not isinstance(row, dict) or row.get('schema_version') != 1
+                    or row.get('record_type') not in ('DISPATCH', 'OUTCOME', 'RESOLUTION')):
+                raise ValueError('ANALYSIS_LEDGER_ROW_INVALID')
+            if row.get('record_type') == 'DISPATCH':
+                package_sha = row.get('package_sha256')
+                if (row.get('block') != 'analysis' or not isinstance(row.get('attempt_id'), str)
+                        or not isinstance(row.get('function_arn'), str) or not row['function_arn']
+                        or not isinstance(package_sha, str) or len(package_sha) != 64
+                        or any(ch not in '0123456789abcdef' for ch in package_sha)):
+                    raise ValueError('ANALYSIS_LEDGER_DISPATCH_INVALID')
+                try:
+                    if str(uuid.UUID(row['attempt_id'])) != row['attempt_id']:
+                        raise ValueError
+                except (ValueError, TypeError, AttributeError):
+                    raise ValueError('ANALYSIS_LEDGER_SESSION_ID_INVALID') from None
+                if row['attempt_id'] in seen:
+                    raise ValueError('ANALYSIS_LEDGER_DUPLICATE_DISPATCH_ID')
+                seen.add(row['attempt_id']); count += 1
+    if count > ARCHIVE_AUDITOR_SESSION_CEILING:
+        raise ValueError('AUDITOR_SESSION_LEDGER_CAP_EXCEEDED')
+    return count
+
+
+def _auditor_job_assignment_rows(budget_path, registry_path):
+    rows_by_path = []
+    for path, label in ((Path(budget_path), 'BUDGET'), (Path(registry_path), 'REGISTRY')):
+        if path.is_symlink():
+            raise ValueError('AUDITOR_JOB_' + label + '_LEDGER_SYMLINK')
+        rows = []
+        if path.exists():
+            with path.open('rb') as stream:
+                for ordinal, line in enumerate(stream, 1):
+                    if not line.endswith(b'\n'):
+                        raise ValueError('AUDITOR_JOB_' + label + '_LEDGER_TORN')
+                    try:
+                        row = json.loads(line)
+                    except (ValueError, UnicodeDecodeError):
+                        raise ValueError('AUDITOR_JOB_' + label + '_LEDGER_JSON_INVALID') from None
+                    if (not isinstance(row, dict) or row.get('schema_version') != 1
+                            or row.get('record_type') != 'AUDIT_JOB_ASSIGNMENT'
+                            or row.get('ordinal') != ordinal - 1
+                            or row.get('charge') != 'CONSUMED_NO_REFUND'
+                            or not isinstance(row.get('attempt_id'), str)
+                            or not isinstance(row.get('session_id'), str)
+                            or type(row.get('job_number')) is not int
+                            or not 0 <= row['job_number'] < 64
+                            or not isinstance(row.get('manifest_sha256'), str)
+                            or len(row['manifest_sha256']) != 64):
+                        raise ValueError('AUDITOR_JOB_' + label + '_LEDGER_ROW_INVALID')
+                    try:
+                        if (str(uuid.UUID(row['attempt_id'])) != row['attempt_id']
+                                or str(uuid.UUID(row['session_id'])) != row['session_id']):
+                            raise ValueError
+                    except (ValueError, TypeError, AttributeError):
+                        raise ValueError('AUDITOR_JOB_' + label + '_LEDGER_ID_INVALID') from None
+                    rows.append(row)
+        rows_by_path.append(rows)
+    if rows_by_path[0] != rows_by_path[1]:
+        raise ValueError('AUDITOR_JOB_BUDGET_REGISTRY_DISAGREEMENT')
+    rows = rows_by_path[0]
+    grouped = {}
+    for row in rows:
+        grouped.setdefault(row['session_id'], []).append(row['job_number'])
+    if any(sorted(numbers) != list(range(len(numbers))) for numbers in grouped.values()):
+        raise ValueError('AUDITOR_JOB_SESSION_SEQUENCE_INVALID')
+    if len(rows) > ARCHIVE_AUDITOR_JOB_CEILING:
+        raise ValueError('AUDITOR_JOB_ASSIGNMENT_CAP_EXCEEDED')
+    return rows
+
+
 def shared_budget_summary(root, config):
-    """Charge every dispatch, including failed/pending attempts, to shared allocations."""
+    """Count query and auditor-session Lambda dispatches under the shared hard ceiling."""
     root = Path(root).resolve()
-    roots = {root, *((root / item).resolve() for item in config.get('related_campaign_roots', []))}
-    counts = {block: 0 for block in config['blocks']}; campaigns=[]
+    roots = campaign_roots(root, config)
+    counts = {block: 0 for block in config['blocks']}; campaigns=[]; session_dispatches = 0
     for directory in sorted(roots):
         related = config if directory == root else json.loads((directory / 'config/campaign.json').read_text())
         if related.get('attempt_ceiling') != config['attempt_ceiling'] or set(related['blocks']) != set(config['blocks']):
@@ -480,16 +931,30 @@ def shared_budget_summary(root, config):
                     'consumes_independence':False,'status':'ALLOWED_NO_OUTCOME_EXPORT'})
             count=_dispatch_count(path)
             by_block[block]=count;counts[block]+=count
-        campaigns.append({'root':str(directory),'campaign_id':related.get('campaign_id'),'dispatches_by_block':by_block})
+        campaigns.append({'root':str(directory),'campaign_id':related.get('campaign_id'),
+                          'dispatches_by_block':by_block})
+    governance_root = shared_governance_root(root, config)
+    session_dispatches = _auditor_session_dispatch_count(governance_root / ARCHIVE_AUDITOR_SESSION_LEDGER)
+    job_rows = _auditor_job_assignment_rows(governance_root / ARCHIVE_AUDITOR_JOB_LEDGER,
+                                             governance_root / ARCHIVE_AUDITOR_JOB_REGISTRY)
     allocations={block:(values['cells']*values['cap'] if 'cells' in values and 'cap' in values else None)
                  for block,values in config['blocks'].items()}
     allocations, allocation_policy = shared_allocations(root, config, allocations, campaigns)
-    return {'schema_version':3,'allocation_policy':allocation_policy,'total_dispatches':sum(counts.values()),'attempt_ceiling':config['attempt_ceiling'],
-        'remaining_global':max(0,config['attempt_ceiling']-sum(counts.values())),
+    query_dispatches = sum(counts.values())
+    total_dispatches = query_dispatches + session_dispatches
+    ceiling = config['attempt_ceiling']
+    if ceiling != GLOBAL_DISPATCH_CEILING:
+        raise ValueError('GLOBAL_DISPATCH_CEILING_MISMATCH')
+    return {'schema_version':4,'allocation_policy':allocation_policy,
+        'query_dispatches':query_dispatches,'auditor_session_dispatches':session_dispatches,
+        'auditor_job_assignments':len(job_rows),
+        'auditor_budget_root':str(governance_root),
+        'total_dispatches':total_dispatches,'attempt_ceiling':ceiling,
+        'remaining_global':max(0,ceiling-total_dispatches),
         'blocks':{block:{'dispatches':count,'allocation':allocations[block],
             'remaining':max(0,allocations[block]-count) if allocations[block] is not None else None}
                   for block,count in counts.items()},'campaigns':campaigns,
-        'semantics':'Counts DISPATCH records once per distinct campaign root; no refunds for rejection, failure, pending transport or source revision. Reserve is count-only integrity access.'}
+        'semantics':'Combined dispatches count query DISPATCH rows plus auditor SESSION_DISPATCH rows across configured campaign roots. Job assignments are separately bounded and do not count as Lambda invocations. No dispatch charge is refunded. Reserve is count-only integrity access.'}
 
 
 def shared_dispatch_count(root, config):
@@ -509,6 +974,27 @@ def assert_dispatch_budget(root, config, block):
     if result['blocks'][block]['dispatches']>=allocation:
         raise RuntimeError('SHARED_BLOCK_ATTEMPT_CAP_REACHED:'+block)
     return result
+
+
+def assert_combined_dispatch_budget(root, config):
+    """Admission gate for an auditor session invoke; it has no query block allocation."""
+    result = shared_budget_summary(root, config)
+    if result['total_dispatches'] >= result['attempt_ceiling']:
+        raise RuntimeError('GLOBAL_ATTEMPT_CAP_REACHED')
+    if result['auditor_session_dispatches'] >= ARCHIVE_AUDITOR_SESSION_CEILING:
+        raise RuntimeError('AUDITOR_SESSION_CAP_EXHAUSTED')
+    return result
+
+
+def admit_archive_auditor_session_dispatch(root, config, row, append_record):
+    """Serialize a session invocation charge with the existing shared query gate."""
+    with shared_budget_lock(root, config):
+        budget = assert_combined_dispatch_budget(root, config)
+        row['pre_dispatch_combined_count'] = budget['total_dispatches']
+        row['pre_dispatch_query_count'] = budget['query_dispatches']
+        row['pre_dispatch_analysis_count'] = budget['auditor_session_dispatches']
+        append_record()
+        return budget
 
 
 
@@ -634,11 +1120,41 @@ def deploy(root, config):
     root = Path(root); source_sha = verify_sources(root)
     package = build_artifact_path(root, 'worker_package_path', 'worker.zip'); package_sha = digest(package)
     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    from deployment_generation import resolve_generation, generation_index_path, validate_generation_index
-    generation = resolve_generation(root, config, package, layer_package)
-    if generation.source_freeze_sha256 != source_sha or generation.worker_package_sha256 != package_sha:
-        raise ValueError('DEPLOYMENT_GENERATION_ACTIVE_IDENTITY_MISMATCH')
-    generation.directory.mkdir(parents=True, exist_ok=True)
+    from deployment_generation import (resolve_generation, generation_index_path,
+        validate_generation_index, load_generation_index)
+    generation, generation_bridge = resolve_controller_generation(root, config, package, layer_package)
+    if generation_bridge is None:
+        if generation.source_freeze_sha256 != source_sha or generation.worker_package_sha256 != package_sha:
+            raise ValueError('DEPLOYMENT_GENERATION_ACTIVE_IDENTITY_MISMATCH')
+        generation.directory.mkdir(parents=True, exist_ok=True)
+    else:
+        # A controller-only bridge reuses the already-qualified native generation.
+        # Never create a new function/layer or write a new generation index here.
+        deployment = load_generation_index(generation, config)
+        _, client, _, _ = session_clients(config)
+        layer = deployment.get('telemetry_layer')
+        if layer is not None:
+            actual_layer = client.get_layer_version(LayerName=layer['layer_name'], VersionNumber=layer['version'])
+            if (actual_layer.get('LayerVersionArn') != layer['arn']
+                    or actual_layer.get('Version') != layer['version']
+                    or actual_layer.get('Description') != layer.get('description')
+                    or actual_layer.get('Content', {}).get('CodeSha256') != base64.b64encode(bytes.fromhex(layer['package_sha256'])).decode()
+                    or actual_layer.get('CompatibleArchitectures') != ['x86_64']
+                    or actual_layer.get('CompatibleRuntimes') != ['provided.al2023']):
+                raise ValueError('DEPLOYMENT_GENERATION_LIVE_LAYER_MISMATCH')
+        for row in deployment['functions']:
+            expected = function_config(config, row['memory_mb'], row['package_sha256'],
+                row.get('telemetry_layer_arn'), row.get('telemetry_layer_sha256'), generation.function_prefix)
+            actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
+            validate_function(actual, expected, row['package_sha256'])
+            tags = client.list_tags(Resource=actual['FunctionArn']).get('Tags', {})
+            if (tags.get('campaign') != config['campaign_id']
+                    or tags.get('source_freeze') != generation.source_freeze_sha256):
+                raise ValueError('DEPLOYMENT_GENERATION_LIVE_OWNERSHIP_MISMATCH')
+        return {'functions': len(deployment['functions']),
+                'telemetry_extension_status': deployment['telemetry_extension_status'],
+                'artifact_paths': [generation_index_path(generation)],
+                'controller_generation_bridge': generation_bridge}
     _, client, s3, identity = session_clients(config)
     layer = deploy_layer(root, config, client, source_sha, generation)
     layer_arn = layer['arn'] if layer else None
@@ -706,7 +1222,7 @@ def cleanup(root, config):
     from deployment_generation import resolve_generation, load_generation_index
     package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    generation = resolve_generation(root, config, package, layer_package)
+    generation, generation_bridge = resolve_controller_generation(root, config, package, layer_package)
     deployment = load_generation_index(generation, config)
     _, client, _, _ = session_clients(config)
     outputs = []
@@ -742,7 +1258,8 @@ def cleanup(root, config):
         if platform_capture_mode(config) not in ('cloudwatch_only', 'telemetry_api_internal'):
             raise ValueError('EXPECTED_TELEMETRY_LAYER_RECORD_MISSING')
         return {'status': 'DEDICATED_FUNCTIONS_REMOVED_ARCHIVE_RETAINED',
-                'telemetry_extension_status': 'NOT_DEPLOYED_NO_LAYER_API_CALLED', 'artifact_paths': outputs}
+                'telemetry_extension_status': 'NOT_DEPLOYED_NO_LAYER_API_CALLED', 'artifact_paths': outputs,
+                'controller_generation_bridge': generation_bridge}
     if layer['layer_name'] != generation.function_prefix + '-telemetry':
         raise ValueError('CLEANUP_LAYER_NAME_NOT_OWNED')
     before = cleanup_root / 'telemetry-layer-before.json'; after = cleanup_root / 'telemetry-layer-after.json'
@@ -763,7 +1280,8 @@ def cleanup(root, config):
         else:
             raise RuntimeError('LAYER_DELETION_NOT_YET_OBSERVED')
     atomic_create_json(after, {'layer_arn': layer['arn'], 'status': 'ABSENT_VERIFIED', 's3_data_deleted': False})
-    return {'status': 'DEDICATED_FUNCTIONS_AND_LAYER_REMOVED_ARCHIVE_RETAINED', 'artifact_paths': [*outputs, before, after]}
+    return {'status': 'DEDICATED_FUNCTIONS_AND_LAYER_REMOVED_ARCHIVE_RETAINED',
+            'artifact_paths': [*outputs, before, after], 'controller_generation_bridge': generation_bridge}
 
 
 def output_capture_contract(config, cell):
@@ -1068,7 +1586,8 @@ def reconcile_platform_report(root, config, base, dispatch, memory, request_id, 
 
 
 @controller_step('response_settlement')
-def settle_response(root, config, block, cell, state, s3, base, request, dispatch, response, payload, round_trip):
+def settle_response(root, config, block, cell, state, s3, base, request, dispatch, response, payload, round_trip,
+                    auditor=None):
     """The same verifier handles live completion and crash recovery; no second invocation."""
     root = Path(root); path = ledger_path(root, block); attempt_id = dispatch['attempt_id']
     log = base64.b64decode(response.get('LogResult', '')).decode(errors='replace')
@@ -1097,6 +1616,19 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
         artifacts.append(observation['output_artifact'])
     for item in observation.get('trace_index', {}).get('sink_acknowledgements', []):
         artifacts.append(json.loads(item) if isinstance(item, str) else item)
+    trace = observation.get('trace_index')
+    remote_audit_mode = 'INTEGRITY_ONLY' if block == 'reserve' else 'ANALYSIS'
+    remote_trace_mode = (auditor is not None and request.get('trace_enabled') is True
+                         and isinstance(trace, dict) and type(trace.get('complete')) is bool
+                         and isinstance(trace.get('chunks'), list))
+    trace_chunk_keys = ({request['artifact_prefix'].rstrip('/') + '/trace/' + row['filename']
+                         for row in trace.get('chunks', []) if isinstance(row, dict)
+                         and isinstance(row.get('filename'), str)} if remote_trace_mode else set())
+    if remote_trace_mode:
+        # Schema-2 auditing full-GETs these exact S3 chunks in-region. They are
+        # intentionally not downloaded into this controller's local archive.
+        artifacts = [item for item in artifacts
+                     if item.get('key', item.get('s3_key')) not in trace_chunk_keys]
     mirrored.extend(_mirror_artifacts_parallel(root, base, s3, config['aws']['bucket'],
                                               artifacts, mirror_session, workers=4))
     # Runtime completion can publish raw fallback chunks absent from the
@@ -1104,10 +1636,35 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
     # preserving the original incomplete trace status throughout.
     platform = reconcile_platform_report(root, config, base, dispatch, request['spec']['memory_mb'], observation.get('request_id'), log)
     from helper_capture import ingest as ingest_helper_capture
+    pending_supplemental = {}
+    def capture_remote_retained_chunk(item):
+        key = item.get('key', item.get('s3_key'))
+        if not isinstance(key, str) or '/trace/retained-chunks/' not in key:
+            raise ValueError('REMOTE_SUPPLEMENTAL_NOT_RETAINED_CHUNK')
+        pending_supplemental[key] = item
+        return {'storage': 'PENDING_REMOTE_AUDIT', 'source': item}
     helper_capture = timed_call('post_runtime_helper_join_and_archive', ingest_helper_capture,
-        root, request, observation, base, s3, mirror)
+        root, request, observation, base, s3, mirror,
+        remote_raw_handler=capture_remote_retained_chunk if remote_trace_mode else None)
     if helper_capture is not None:
         mirrored.extend(helper_capture['artifacts'])
+    auditor_proof = None
+    remote_only_trace_objects = []
+    if remote_trace_mode:
+        from archive_auditor_session import remote_only_trace_entries
+        retention = helper_capture.get('helper_retention') if helper_capture is not None else None
+        if retention is not None:
+            if {row.get('key', row.get('s3_key')) for row in retention.get('supplemental_objects', [])} != set(pending_supplemental):
+                raise ValueError('REMOTE_HELPER_RETENTION_SUPPLEMENTAL_SET_CHANGED')
+        auditor_proof = timed_call('in_region_full_trace_audit_session', auditor.audit_trace,
+            request, observation, receipt_observation, mode=remote_audit_mode,
+            helper_retention=retention)
+        proof_path = base / 'trace-auditor-receipt.json'
+        from archive_auditor_session import persist_exact_json
+        persist_exact_json(proof_path, auditor_proof)
+        remote_only_trace_objects = [row for row in
+            remote_only_trace_entries(auditor_proof, request['artifact_prefix'])
+            if str(row.get('source', {}).get('key', '')).endswith('.gtrace')]
     from qualification import audit_collector_s3_journal
     collector_audit = timed_call('collector_s3_journal_audit', audit_collector_s3_journal,
                                 root, config, request, observation, mirrored)
@@ -1115,29 +1672,49 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
     atomic_create_json(audit_path, collector_audit)
     observation['collector_s3_audit'] = dict(collector_audit,
         evidence={'path':str(audit_path.relative_to(root)),'sha256':digest(audit_path)})
-    trace = observation.get('trace_index')
     independent_trace_complete = False
     if isinstance(trace, dict):
-        trace_dir = base / 'trace'
-        atomic_create_json(trace_dir / 'trace-index.json', trace)
-        by_sha = {item['sha256']: root / item['path'] for item in mirrored}
-        missing_chunks = []
-        for chunk in trace.get('chunks', []):
-            name = chunk['filename']
-            if Path(name).name != name:
-                raise ValueError('TRACE_CHUNK_UNSAFE_PATH')
-            if chunk['sha256'] not in by_sha:
-                missing_chunks.append(chunk['sha256']); continue
-            target = trace_dir / name
-            if not target.exists():
-                os.link(by_sha[chunk['sha256']], target)
-        from trace_reader import inspect
-        audited = {'complete': False, 'errors': ['UNMIRRORED_CHUNKS'], 'missing_chunks': missing_chunks} if missing_chunks else timed_call('trace_integrity_audit', inspect, trace_dir, integrity_only=(block == 'reserve'))
+        if auditor_proof is not None:
+            if block == 'reserve':
+                audited = {'schema_version': 1, 'complete': auditor_proof['trace_complete'],
+                    'errors': [], 'events': None, 'unfinished_spans': None,
+                    'identity_coverage': {'complete': auditor_proof['identity_coverage_complete'],
+                        'errors': []}, 'integrity_only': True,
+                    'full_get_proof_complete': auditor_proof['byte_verification_complete'],
+                    'object_count': auditor_proof['object_count'],
+                    'full_get_bytes': auditor_proof['full_get_bytes'],
+                    'object_sha256s': auditor_proof['object_sha256s']}
+            else:
+                audited = auditor_proof['trace_audit'] or {'schema_version': 1, 'complete': False,
+                    'errors': ['TRACE_AUDIT_NOT_RUN'], 'events': None,
+                    'unfinished_spans': None,
+                    'identity_coverage': {'complete': False, 'errors': ['TRACE_AUDIT_NOT_RUN']}}
+                audited = dict(audited,
+                    full_get_proof_complete=auditor_proof['byte_verification_complete'],
+                    trace_integrity_status=auditor_proof['trace_integrity_status'])
+        else:
+            trace_dir = base / 'trace'
+            atomic_create_json(trace_dir / 'trace-index.json', trace)
+            by_sha = {item['sha256']: root / item['path'] for item in mirrored
+                      if item.get('path') and item.get('sha256')}
+            missing_chunks = []
+            for chunk in trace.get('chunks', []):
+                name = chunk['filename']
+                if Path(name).name != name:
+                    raise ValueError('TRACE_CHUNK_UNSAFE_PATH')
+                if chunk['sha256'] not in by_sha:
+                    missing_chunks.append(chunk['sha256']); continue
+                target = trace_dir / name
+                if not target.exists():
+                    os.link(by_sha[chunk['sha256']], target)
+            from trace_reader import inspect
+            audited = {'complete': False, 'errors': ['UNMIRRORED_CHUNKS'], 'missing_chunks': missing_chunks} if missing_chunks else timed_call('trace_integrity_audit', inspect, trace_dir, integrity_only=(block == 'reserve'))
         atomic_create_json(base / 'trace-audit.json', audited)
         observation['trace_identity_coverage'] = audited.get('identity_coverage', {
             'complete': False, 'errors': ['TRACE_NOT_INDEPENDENTLY_AUDITED']})
-        independent_trace_complete = audited['complete'] is True
-        if independent_trace_complete:
+        independent_trace_complete = (audited['complete'] is True
+            and (auditor_proof is None or auditor_proof['byte_verification_complete'] is True))
+        if independent_trace_complete and auditor_proof is None:
             for chunk in trace.get('chunks', []):
                 original = by_sha[chunk['sha256']]
                 compressed, metadata = timed_call('trace_lossless_compression', compress_lossless, original, chunk['sha256'], chunk['bytes'])
@@ -1150,8 +1727,14 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
                     if item['sha256'] == chunk['sha256']:
                         item.update(path=str(compressed.relative_to(root)), compression=metadata,
                                     decoded_sha256=item['sha256'], decoded_bytes=item['bytes'])
-    atomic_create_json(base / 'artifact-index.json', {'artifacts': mirrored})
-    archive_complete = observation.get('archive_complete') is True and bool(mirrored)
+    local_mirrored = [item for item in mirrored if item.get('storage') != 'PENDING_REMOTE_AUDIT']
+    atomic_create_json(base / 'artifact-index.json', {'artifacts': local_mirrored,
+        'remote_only_trace_objects': remote_only_trace_objects,
+        'trace_auditor_receipt': ({'path': str((base / 'trace-auditor-receipt.json').relative_to(root)),
+            'sha256': digest(base / 'trace-auditor-receipt.json')} if auditor_proof is not None else None)})
+    archive_complete = (observation.get('archive_complete') is True
+        and bool(local_mirrored or remote_only_trace_objects)
+        and (auditor_proof is None or auditor_proof.get('byte_verification_complete') is True))
     if helper_capture is not None:
         archive_complete = archive_complete and helper_capture['archive_complete'] and helper_capture['resources_complete']
     valid = timed_call('observation_qualification', qualify, request, observation, platform, archive_complete=archive_complete)
@@ -1267,7 +1850,7 @@ def settle_function_failure(root, block, cell, state, base, request, dispatch, r
     return outcome
 
 
-def execute_attempt(root, config, block, cell, state, client, s3, deployment):
+def execute_attempt(root, config, block, cell, state, client, s3, deployment, auditor=None):
     root = Path(root); attempt_id = str(uuid.uuid4())
     from remote_archive import enforce_cache
     timed_call('remote_cache_predispatch', enforce_cache, root, config)
@@ -1317,7 +1900,8 @@ def execute_attempt(root, config, block, cell, state, client, s3, deployment):
                     'controller_round_trip_ns': round_trip, 'boundary_version': 'controller-invoke-payload-v2',
                     'clock': 'time.monotonic_ns', 'unit': 'ns',
                     'boundary': 'Immediately before SDK invoke through response body drain; includes nested controller timing receipt overhead, excludes request JSON encode and post-response archive work.'})
-            return settle_response(root, config, block, cell, state, s3, base, request, dispatch, metadata, payload, round_trip)
+            return settle_response(root, config, block, cell, state, s3, base, request, dispatch, metadata, payload, round_trip,
+                                  auditor=auditor)
         except BaseException as error:
             if isinstance(getattr(error, 'response', None), dict):
                 atomic_create_json(base / 'aws-error-response.json', error.response)
@@ -1440,9 +2024,11 @@ def run_block(root, config, block, limit=None):
     from deployment_generation import resolve_generation, load_generation_index
     worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    generation = resolve_generation(root, config, worker_package, layer_package)
+    generation, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package)
     deployment = load_generation_index(generation, config)
-    cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
+    cohort = deployment_generation_cohort(root, config, block, order, records,
+        require_restart_review=True, generation_override=generation,
+        generation_bridge=generation_bridge)
     current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
     if current_attempt_ids is not None:
         states = {c['cell_id']: CellState(config['blocks'][block],
@@ -1461,7 +2047,7 @@ def run_block(root, config, block, limit=None):
                  terminal_failure_requires_review(r.get('observation', {})))
             for r in records if r['record_type'] == 'OUTCOME'):
         raise RuntimeError('BLOCK_CONTAINS_IDENTITY_OR_CORRECTNESS_FAILURE; source/campaign must be reviewed before continuing')
-    _, client, s3, _ = session_clients(config)
+    session, client, s3, _ = session_clients(config)
     from remote_archive import CacheHoldError, enabled
     if enabled(config):
         try:
@@ -1483,6 +2069,7 @@ def run_block(root, config, block, limit=None):
         actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
         validate_function(actual, function_config(config, memory, row['package_sha256'], row['telemetry_layer_arn'], row['telemetry_layer_sha256'], generation.function_prefix), row['package_sha256'])
     guards = storage_guard_catalog(root, block)
+    auditor = create_archive_auditor_client(root, config, session, block)
     guard_path = root / 'evidence/orders' / (block + '-storage-guard.json')
     guard_sha = digest(guard_path)
     # Reserve counts can be used for integrity/cap checks without exposing its outcomes.
@@ -1498,6 +2085,8 @@ def run_block(root, config, block, limit=None):
                 break
             stop = stop_requested(root, config)
             if stop:
+                if auditor is not None:
+                    auditor.close()
                 return {'block': block, 'state': 'STOP_REQUESTED', 'stop_request': stop,
                     'new_attempts': attempted, 'artifact_paths': [ledger_path(root, block)] if ledger_path(root, block).exists() else []}
             budget = assert_dispatch_budget(root, config, block)
@@ -1505,27 +2094,42 @@ def run_block(root, config, block, limit=None):
             previous_outcomes = set(state.outcomes)
             settlement_error = None
             try:
-                outcome = execute_attempt(root, config, block, cell, state, client, s3, by_memory[cell['memory_mb']])
+                outcome = execute_attempt(root, config, block, cell, state, client, s3,
+                                          by_memory[cell['memory_mb']], auditor=auditor)
             except CacheHoldError:
                 settled = [row for identity, row in state.outcomes.items() if identity not in previous_outcomes]
                 if len(settled) > 1:
                     raise
+                if auditor is not None:
+                    auditor.close()
                 return cache_pause_result(root, block, attempted + len(settled))
             except ValueError as error:
                 # Settlement can flag trace identity coverage after its OUTCOME is
                 # durable. Preserve that error while returning the same stop state.
                 if str(error) != 'STOP_CAMPAIGN_IDENTITY_OR_CORRECTNESS_FAILURE':
+                    if auditor is not None:
+                        auditor.close()
                     raise
                 settled = [row for identity, row in state.outcomes.items() if identity not in previous_outcomes]
                 if len(settled) != 1 or unexpected_recorder_failure(block, settled[0]) is None:
+                    if auditor is not None:
+                        auditor.close()
                     raise
                 outcome = settled[0]; settlement_error = error
+            except BaseException:
+                if auditor is not None:
+                    auditor.close()
+                raise
             attempted += 1; total_dispatch += 1
             failure = unexpected_recorder_failure(block, outcome)
             if failure is not None:
+                if auditor is not None:
+                    auditor.close()
                 return recorder_pause_result(root, block, failure, attempted, settlement_error=settlement_error)
         if limit is not None and attempted >= limit:
             break
+    if auditor is not None:
+        auditor.close()
     complete = all(s.complete or len(s.dispatches) >= s.definition['cap'] for s in states.values())
     if block == 'reserve':
         return {'block': block, 'state': 'CAPTURE_COMPLETE' if complete else 'PARTIAL', 'integrity_only': True,
@@ -1579,7 +2183,8 @@ def resolve_attempt(root, block, attempt_id, proof_path, config=None):
     if proof.get('kind') in ('FINAL_INVOKE_RESPONSE', 'FINAL_WORKER_ARTIFACT'):
         if config is None:
             raise ValueError('RECOVERY_CONFIG_REQUIRED')
-        _, _, s3, _ = session_clients(config)
+        session, _, s3, _ = session_clients(config)
+        auditor = create_archive_auditor_client(root, config, session, block)
         if proof['kind'] == 'FINAL_INVOKE_RESPONSE':
             payload_path = base / 'invoke-response.bin'; metadata_path = base / 'invoke-metadata.json'
             if digest(payload_path) != proof.get('response_sha256') or digest(metadata_path) != proof.get('metadata_sha256'):
@@ -1610,7 +2215,10 @@ def resolve_attempt(root, block, attempt_id, proof_path, config=None):
         timing_path = base / 'invoke-controller-timing.json'
         timing = json.loads(timing_path.read_text())['controller_round_trip_ns'] if timing_path.exists() else None
         with ControllerTimings(base, attempt_id, operation='reconcile_without_reinvoke').activate():
-            outcome = settle_response(root, config, block, cell, state, s3, base, request, dispatch, metadata, payload, timing)
+            outcome = settle_response(root, config, block, cell, state, s3, base, request, dispatch, metadata, payload, timing,
+                                      auditor=auditor)
+        if auditor is not None:
+            auditor.close()
         return {'resolved': attempt_id, 'recovery': proof['kind'], 'cohort': outcome['cohort'], 'attempt_cap_refunded': False}
     response_path = contained(root, proof['response_path'])
     if response_path != (base / 'aws-error-response.json').resolve():

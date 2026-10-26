@@ -12,6 +12,7 @@ from actions import append_jsonl,atomic_create_json,digest,json_bytes
 from archive import assert_readable,reserve_access_state,create_manifest,verify_manifest
 from operations import ControllerTimings,timed_call,salvage_attempt_artifacts,resolve_command_alias,composite_archive,postclosure_receipt_snapshot
 from qualification import full_overhead_diagnostics,scenario_coverage,overhead_report
+from controller import GLOBAL_DISPATCH_CEILING
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -95,7 +96,7 @@ class OperationsTests(unittest.TestCase):
         from controller import shared_budget_summary,shared_block_dispatch_count,assert_dispatch_budget,ledger_path
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);current=root/'new';current.mkdir()
-            config={'campaign_id':'old','attempt_ceiling':10,'blocks':{'readiness':{'cells':1,'cap':2},'reserve':{'cells':1,'cap':8}}}
+            config={'campaign_id':'old','attempt_ceiling':GLOBAL_DISPATCH_CEILING,'blocks':{'readiness':{'cells':1,'cap':2},'reserve':{'cells':1,'cap':8}}}
             atomic_create_json(root/'config/campaign.json',config)
             active=dict(config,campaign_id='new',related_campaign_roots=['..','..','.'])
             for directory,attempt in ((root,'old'),(current,'new')):
@@ -105,7 +106,7 @@ class OperationsTests(unittest.TestCase):
             self.assertEqual(summary['total_dispatches'],2);self.assertEqual(shared_block_dispatch_count(current,active,'readiness'),2)
             self.assertEqual(summary['blocks']['readiness']['remaining'],0)
             with self.assertRaisesRegex(RuntimeError,'SHARED_BLOCK'):assert_dispatch_budget(current,active,'readiness')
-            self.assertEqual(assert_dispatch_budget(current,active,'reserve')['remaining_global'],8)
+            self.assertEqual(assert_dispatch_budget(current,active,'reserve')['remaining_global'],GLOBAL_DISPATCH_CEILING-2)
 
     def test_stop_request_checked_between_attempts_and_bound_resume(self):
         from controller import stop_requested
@@ -140,7 +141,7 @@ class OperationsTests(unittest.TestCase):
         from controller import execute_attempt,CellState,ledger_path,read_records
         from types import SimpleNamespace
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);config={'campaign_id':'c','attempt_ceiling':2,'blocks':{'readiness':{'cells':1,'cap':2,'conditioning':0,'retained':1}}}
+            root=Path(tmp);config={'campaign_id':'c','attempt_ceiling':GLOBAL_DISPATCH_CEILING,'blocks':{'readiness':{'cells':1,'cap':2,'conditioning':0,'retained':1}}}
             cell={'cell_id':'c','memory_mb':1769};state=CellState(config['blocks']['readiness']);deployment={'function_name':'owned','version':'1','package_sha256':'a'*64}
             class Client:
                 calls=0
@@ -206,7 +207,7 @@ class OperationsTests(unittest.TestCase):
         from operations import usage_summary
         from controller import ledger_path
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);config={'campaign_id':'c','attempt_ceiling':3,'aws':{'bucket':'b'},
+            root=Path(tmp);config={'campaign_id':'c','attempt_ceiling':GLOBAL_DISPATCH_CEILING,'aws':{'bucket':'b'},
                 'blocks':{'discovery':{'cells':1,'cap':2},'reserve':{'cells':1,'cap':1}}}
             append_jsonl(ledger_path(root,'discovery'),{'record_type':'DISPATCH','attempt_id':'a'})
             append_jsonl(ledger_path(root,'discovery'),{'record_type':'OUTCOME','attempt_id':'a','observation':{'request_id':'aws-a'},

@@ -5,6 +5,7 @@ identity/integrity fields; it does not summarize reserve timing observations.
 """
 import hashlib
 import json
+import re
 import time
 
 from actions import atomic_create_json, digest
@@ -253,7 +254,8 @@ def validate_receipt(request, observation, receipt):
     return artifacts
 
 
-def ingest(root, request, observation, base, s3, mirror, *, polls=12, pause=time.sleep):
+def ingest(root, request, observation, base, s3, mirror, *, polls=12, pause=time.sleep,
+           remote_raw_handler=None):
     if observation.get('resources', {}).get('availability') != 'HELPER_PENDING_RUNTIME_DONE':
         return None
     if not isinstance(polls, int) or isinstance(polls, bool) or not 1 <= polls <= 24:
@@ -316,9 +318,35 @@ def ingest(root, request, observation, base, s3, mirror, *, polls=12, pause=time
         if retention_audit['chunk_count'] != receipt['retained_chunk_count']:
             retention_audit['errors'].append('RETENTION_DECLARED_COUNT_MISMATCH')
             retention_audit['complete'] = False
+        retained_refs = []
         for item in raw_refs:
-            mirrored.append(mirror(root, base, s3, request['artifact_bucket'], item))
+            key = item.get('key', item.get('s3_key', ''))
+            if '/trace/retained-chunks/' in key:
+                retained_refs.append(item)
+                if remote_raw_handler is not None:
+                    mirrored.append(remote_raw_handler(item))
+                else:
+                    mirrored.append(mirror(root, base, s3, request['artifact_bucket'], item))
+            # ORIGINAL_ACKNOWLEDGED refs are already included in the worker's
+            # schema-2 trace manifest and must not trigger a second local GET.
+        journal_ref = next((item for item in artifacts
+            if item.get('key', item.get('s3_key')) == request['artifact_prefix'] + '/trace/retained-chunks.jsonl'), None)
+        if journal_ref is None:
+            raise ValueError('HELPER_RETENTION_JOURNAL_REFERENCE_MISSING')
+        supplemental = []
+        for item in retained_refs:
+            key = item.get('key', item.get('s3_key', ''))
+            match = re.search(r'/retained-chunks/([0-9]{8})-([0-9a-f]{64})\.gtrace$', key)
+            if not match or item.get('sha256') != match.group(2):
+                raise ValueError('HELPER_RETENTION_SUPPLEMENTAL_KEY_INVALID')
+            supplemental.append(dict(item, ordinal=int(match.group(1)),
+                                     filename=f'chunk-{int(match.group(1)):08d}.gtrace'))
+        helper_retention = {'receipt': reference, 'journal': journal_ref,
+                            'retained_chunk_count': receipt['retained_chunk_count'],
+                            'supplemental_objects': supplemental}
         archive_complete = archive_complete and retention_audit['complete']
+    else:
+        helper_retention = None
     resources_complete = receipt['resources_complete'] and resource_audit is not None and resource_audit['complete']
     audit = {'schema_version': 1, 'attempt_id': request['attempt_id'],
         'aws_request_id': observation['request_id'], 'status': receipt['status'],
@@ -332,4 +360,5 @@ def ingest(root, request, observation, base, s3, mirror, *, polls=12, pause=time
     atomic_create_json(path, audit)
     observation['helper_capture'] = dict(audit, evidence={'path': str(path.relative_to(root)), 'sha256': digest(path)})
     return {'artifacts': mirrored, 'final_workspace_cleanup': receipt['final_workspace_cleanup'],
-            'archive_complete': archive_complete, 'resources_complete': resources_complete}
+            'archive_complete': archive_complete, 'resources_complete': resources_complete,
+            'helper_retention': helper_retention}

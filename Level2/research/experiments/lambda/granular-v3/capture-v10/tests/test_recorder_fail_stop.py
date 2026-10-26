@@ -88,6 +88,14 @@ class RecorderFailStopTests(unittest.TestCase):
         return outcome
 
     def run_mocked(self, root, config, block, guards, effect, limit=None):
+        def fixture_execute(*args, auditor=None, **kwargs):
+            # These fixtures have no frozen auditor sidecar. Verify that the
+            # controller explicitly takes the disabled-backend path instead of
+            # silently accepting a real or unexpected auditor client.
+            self.assertIsNone(auditor)
+            self.assertEqual(kwargs, {})
+            return effect(*args)
+
         with ExitStack() as stack:
             stack.enter_context(patch('controller.verify_sources'))
             stack.enter_context(patch('controller.session_clients', return_value=(None, Mock(), None, None)))
@@ -97,7 +105,7 @@ class RecorderFailStopTests(unittest.TestCase):
             stack.enter_context(patch('controller.shared_dispatch_count', return_value=0))
             stack.enter_context(patch('controller.assert_dispatch_budget', return_value={'total_dispatches': 0}))
             stack.enter_context(patch('controller.stop_requested', return_value=None))
-            invoke = stack.enter_context(patch('controller.execute_attempt', side_effect=effect))
+            invoke = stack.enter_context(patch('controller.execute_attempt', side_effect=fixture_execute))
             result = run_block(root, config, block, limit=limit)
             return result, invoke.call_count
 
