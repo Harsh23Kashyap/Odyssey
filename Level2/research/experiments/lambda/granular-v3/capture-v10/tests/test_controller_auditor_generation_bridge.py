@@ -199,7 +199,7 @@ class GenerationBridgeTests(unittest.TestCase):
                 actual.update({'CodeSha256': base64.b64encode(bytes.fromhex(worker_sha)).decode(),
                     'Layers': [{'Arn': layer_arn}], 'State': 'Active',
                     'LastUpdateStatus': 'Successful', 'FunctionArn':
-                    f"arn:aws:lambda:us-east-1:123456789012:function:{expected['FunctionName']}"})
+                    f"arn:aws:lambda:us-east-1:123456789012:function:{expected['FunctionName']}:3"})
                 rows.append({'function_name': expected['FunctionName'], 'version': '3',
                     'memory_mb': memory, 'telemetry_layer_arn': layer_arn,
                     'telemetry_layer_sha256': layer_sha, 'package_sha256': worker_sha,
@@ -219,9 +219,15 @@ class GenerationBridgeTests(unittest.TestCase):
                         'CompatibleRuntimes': ['provided.al2023'],
                         'Content': {'CodeSha256': base64.b64encode(bytes.fromhex(layer_sha)).decode()}}
                 def get_function_configuration(self, **kwargs):
+                    self_outer.assertEqual(kwargs.get('Qualifier'), '3')
                     return next(row['configuration'] for row in rows
                         if row['function_name'] == kwargs['FunctionName'])
                 def list_tags(self, **kwargs):
+                    resource = kwargs['Resource']
+                    self_outer.assertEqual(resource,
+                        f"arn:aws:lambda:us-east-1:123456789012:function:{kwargs['Resource'].split(':function:', 1)[1]}")
+                    if resource.rsplit(':', 1)[-1] == '3':
+                        raise AssertionError('AWS ListTags rejects qualified function ARNs')
                     return {'Tags': {'campaign': config['campaign_id'],
                         'source_freeze': generation.source_freeze_sha256}}
                 def create_function(self, **kwargs): raise AssertionError('bridge must not create functions')

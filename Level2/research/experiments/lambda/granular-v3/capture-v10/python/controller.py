@@ -1147,7 +1147,9 @@ def deploy(root, config):
                 row.get('telemetry_layer_arn'), row.get('telemetry_layer_sha256'), generation.function_prefix)
             actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
             validate_function(actual, expected, row['package_sha256'])
-            tags = client.list_tags(Resource=actual['FunctionArn']).get('Tags', {})
+            unqualified_function_arn = (f"arn:aws:lambda:{config['aws']['region']}:{config['aws']['account']}"
+                                        f":function:{row['function_name']}")
+            tags = client.list_tags(Resource=unqualified_function_arn).get('Tags', {})
             if (tags.get('campaign') != config['campaign_id']
                     or tags.get('source_freeze') != generation.source_freeze_sha256):
                 raise ValueError('DEPLOYMENT_GENERATION_LIVE_OWNERSHIP_MISMATCH')

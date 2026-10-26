@@ -1,0 +1,100 @@
+{
+  "accepted_readiness_attempt_ids": [
+    "4ca2cdb3-ead0-40ab-991f-bb2a4a5486c0",
+    "501ff113-5fce-48ca-9463-1c9b9b2bd95d",
+    "7227da0f-7591-419d-8e39-98000bee26e6",
+    "7da83367-2f28-4047-8051-2b8116d2ec8c",
+    "7e4cdb57-5d45-4eb1-bda8-14aa6ae49cd3",
+    "7f34e0bb-1efd-4d4a-abc1-94ee850bc267",
+    "82f1808d-bf43-4079-976c-85bd76103ecf",
+    "86975fe7-8faf-4c67-9f03-6734efc1e6f6",
+    "bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7"
+  ],
+  "bootstrap_sha256": "b896ea8a8b5aa13edafb8b93de9e26ce07d8bad3373201e6ecd58b1f8fbb8159",
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "controller_only_changed_paths": [
+    "python/archive_auditor_binding.json",
+    "python/archive_auditor_session.py",
+    "python/controller.py",
+    "python/helper_capture.py",
+    "python/remote_archive.py",
+    "tests/test_archive_auditor_session.py",
+    "tests/test_controller_auditor_dispatch_gate.py",
+    "tests/test_controller_auditor_generation_bridge.py",
+    "tests/test_controller_auditor_recovery.py",
+    "tests/test_operations.py",
+    "tests/test_recorder_fail_stop.py"
+  ],
+  "controller_only_scope": "Post-response auditor/session/archive control code and tests plus Python sidecar; no worker, Rust/native, config, SQL, data, plan, trace-schema, runtime, or feature-generation change.",
+  "data_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+  "feature_generation_changed": false,
+  "helper_sha256": "197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219",
+  "identity_derivation": {
+    "approved_test_fixture_paths": [
+      "tests/test_controller_auditor_generation_bridge.py",
+      "tests/test_operations.py",
+      "tests/test_recorder_fail_stop.py"
+    ],
+    "approved_test_fixture_sha256": {
+      "tests/test_controller_auditor_generation_bridge.py": "a22190473c30ba25b3bb7c5a0b4420fdcc2c84adb444fd7b9d709c289cd672e2",
+      "tests/test_operations.py": "67a192d23f99fdbc5b29dfe6e0a55da9a83c92113182213db4b66fae2b1b9ca1",
+      "tests/test_recorder_fail_stop.py": "ef89c424590fb0d8580065f747db0502f42615a494828f3a17999a45ddf87043"
+    },
+    "current_source_map_count": 24528,
+    "current_source_map_sha256": "162f849ad9377d160d8a18708b8da71a34b1599fb4db1c247b9c5f2fd888dc02",
+    "current_worker_input_count": 24413,
+    "current_worker_input_map_sha256": "e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08",
+    "method": "SHA256 of pretty sorted JSON path-to-frozen-byte-SHA maps; current source-map identity is not a freeze/build pin; runtime is normalized actual previous generation index configuration.",
+    "plan_paths": [
+      "config/auxiliary-preinvoke-catalog.json",
+      "config/model-protocol.json",
+      "config/preinvoke-catalog.json",
+      "config/worker-measurement-catalog.json",
+      "config/workloads.json"
+    ],
+    "runtime_function_count": 4,
+    "runtime_index_sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d",
+    "source_map_count": 24523,
+    "source_map_sha256": "c7cd27a95b850c84f046c6a7068a76775923a48f0c2c57cffba3e6ae6cc4406a",
+    "sql_paths": [
+      "config/sql/Q1.sql",
+      "config/sql/Q18.sql",
+      "config/sql/Q3.sql",
+      "config/sql/Q6.sql",
+      "config/sql/Q9.sql"
+    ],
+    "trace_schema_paths": [
+      "crates/granular-trace/src/wire.rs",
+      "python/trace_reader.py",
+      "src/bin/remote_trace_probe.rs",
+      "src/bin/remote_trace_session.rs",
+      "src/bin/worker_remote_trace.rs"
+    ],
+    "worker_input_count": 24413,
+    "worker_input_map_sha256": "e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08"
+  },
+  "kind": "ARCHIVE_AUDITOR_CONTROLLER_ONLY_COMPATIBILITY",
+  "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+  "plan_sha256": "988c346440429aaecc4a9b021d65862d689646005fbc80e18028cd80084df3c0",
+  "previous_build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+  "previous_deployment_generation": {
+    "build_manifest_path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/local-readiness-controller-only-v1/inputs-8e9c080bdedb/immutable-inputs/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/evidence/build/manifest.json",
+    "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea",
+    "index_path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/index.json",
+    "index_sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d",
+    "source_freeze_path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/local-readiness-controller-only-v1/inputs-8e9c080bdedb/immutable-inputs/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/evidence/source/freeze.json",
+    "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "previous_generation_sha256": "e14c635b93259801a315fb07c56dd454bfee0882255e9191fd65369108b06622",
+  "previous_source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+  "readiness_attempts_rerun": false,
+  "runtime_identity": "60acfd0f5ebbc25539798230b33b26155ac142e0a2eac28dc819fa43b137b2f4",
+  "schema_version": 1,
+  "sql_sha256": "f076317741c08b62523ae6a89a3ca1b77df4c2294aed334f7b12ad1aa9806447",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "trace_schema_sha256": "909947afa4c1487ea2a157d51eb99ecc9efac712c88b016767545374b62bc42d",
+  "worker_zip_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+}
