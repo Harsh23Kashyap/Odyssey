@@ -708,7 +708,6 @@ def create_archive_auditor_client(root, config, session, block):
         return None
     from archive_auditor_session import (SessionClient, validate_auditor_binding,
         verify_published_lambda_config)
-    from actions import contained
     from botocore.config import Config
     root = Path(root).resolve()
     binding = validate_auditor_binding(policy.get('binding'))
@@ -743,11 +742,25 @@ def create_archive_auditor_client(root, config, session, block):
         if row.get('record_type') == 'OUTCOME'
         and row.get('attempt_id') in current_ids
         and row.get('qualification', {}).get('benchmark_eligible') is True)
-    if receipt.get('accepted_readiness_attempt_ids') != current_accepted:
-        raise ValueError('AUDITOR_READINESS_ATTEMPT_SET_MISMATCH')
-    proof_path = contained(root, compat.get('compatibility_proof_path',
-        'evidence/qualification/in-region-archive-auditor/'
-        + compatibility['current_generation_sha256'] + '-compatibility-proof.json'))
+    seed_ids = receipt.get('accepted_readiness_attempt_ids')
+    if (not isinstance(seed_ids, list) or not seed_ids
+            or seed_ids != sorted(set(seed_ids))
+            or not set(seed_ids) <= set(current_accepted)):
+        raise ValueError('AUDITOR_READINESS_SEED_ATTEMPT_INVALID')
+    readiness_ledger = ledger_path(root, 'readiness')
+    readiness_ledger_sha = digest(readiness_ledger)
+    configured_proof_path = compat.get('compatibility_proof_path')
+    if configured_proof_path is not None:
+        if not isinstance(configured_proof_path, str) or '{readiness_ledger_sha256}' not in configured_proof_path:
+            raise ValueError('AUDITOR_COMPATIBILITY_PROOF_PATH_MUST_BIND_LEDGER')
+        configured_proof_path = configured_proof_path.replace(
+            '{readiness_ledger_sha256}', readiness_ledger_sha)
+    else:
+        configured_proof_path = (
+            'evidence/qualification/in-region-archive-auditor/'
+            + compatibility['current_generation_sha256'] + '-'
+            + readiness_ledger_sha + '-compatibility-proof.json')
+    proof_path = contained(root, configured_proof_path)
     from archive_auditor_session import persist_exact_json
     persist_exact_json(proof_path, {'schema_version': 1, 'compatibility': compatibility,
         'live_auditor': live, 'compatibility_receipt': {

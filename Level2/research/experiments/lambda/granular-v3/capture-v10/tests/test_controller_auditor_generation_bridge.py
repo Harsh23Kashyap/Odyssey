@@ -7,10 +7,11 @@ import unittest
 from unittest.mock import patch
 
 STAGE = Path(__file__).resolve().parent
-ROOT = STAGE.parents[3]
+ROOT = STAGE.parent
 sys.path[:0] = [str(STAGE), str(ROOT / 'python')]
 import controller
 import deployment_generation
+import archive
 from actions import json_bytes
 
 
@@ -279,6 +280,131 @@ class GenerationBridgeTests(unittest.TestCase):
             self.assertEqual(result['controller_generation_bridge'], bridge)
             self.assertEqual(result['status'], 'DEDICATED_FUNCTIONS_REMOVED_ARCHIVE_RETAINED')
 
+    def test_enabled_factory_tracks_new_same_generation_accepts_without_proof_collision(self):
+        import base64
+        from archive_auditor_session import SessionClient
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            seed_ids = [f'attempt-{i:02d}' for i in range(1, 10)]
+            receipt_path = root / 'compatibility-receipt.json'
+            receipt_path.write_text(json.dumps({'accepted_readiness_attempt_ids': seed_ids}))
+            ledger = root / 'evidence/raw/readiness.jsonl'
+            ledger.parent.mkdir(parents=True)
+            orders = root / 'evidence/orders/readiness.json'
+            orders.parent.mkdir(parents=True)
+            orders.write_text('[]\n')
+            proof_root = 'evidence/qualification/in-region-archive-auditor'
+            code_sha = 'a' * 64
+            runtime_sha = 'b' * 64
+            source_sha = 'c' * 64
+            trace_sha = 'd' * 64
+            session_config = json.dumps({
+                'session_source_sha256': runtime_sha,
+                'auditor_code_sha256': code_sha,
+                'campaign_id': 'campaign-test', 'bucket': 'input-bucket',
+                'session_prefix': 'campaigns/test/auditor-sessions/v1',
+                'region': 'us-west-1'}, sort_keys=True, separators=(',', ':'))
+            session_config_sha = hashlib.sha256(session_config.encode()).hexdigest()
+            binding = {
+                'function_arn': 'arn:aws:lambda:us-west-1:123456789012:function:auditor:7',
+                'version': '7', 'code_sha256': code_sha, 'source_sha256': source_sha,
+                'session_runtime_source_sha256': runtime_sha, 'trace_reader_sha256': trace_sha,
+                'region': 'us-west-1', 'bucket': 'input-bucket',
+                'session_prefix': 'campaigns/test/auditor-sessions/v1',
+                'campaign_id': 'campaign-test', 'session_config_sha256': session_config_sha,
+                'runtime': 'python3.13', 'handler': 'session_handler.lambda_handler',
+                'role_arn': 'arn:aws:iam::123456789012:role/auditor',
+                'memory_mb': 3072, 'timeout_seconds': 900, 'max_sessions': 1536}
+            live = {
+                'FunctionArn': binding['function_arn'], 'Version': '7',
+                'CodeSha256': base64.b64encode(bytes.fromhex(code_sha)).decode(),
+                'Runtime': binding['runtime'], 'Handler': binding['handler'],
+                'Role': binding['role_arn'], 'MemorySize': binding['memory_mb'],
+                'Timeout': binding['timeout_seconds'],
+                'Environment': {'Variables': {'AUDITOR_CODE_SHA256': code_sha,
+                    'AUDITOR_SESSION_CONFIG': session_config}}}
+            policy = {
+                'schema_version': 1, 'status': 'REVIEWED_ENABLED', 'binding': binding,
+                'compatibility': {'receipt_path': str(receipt_path.relative_to(root)),
+                    'receipt_sha256': sha(receipt_path)},
+                'limits': {'combined_dispatch_ceiling': controller.GLOBAL_DISPATCH_CEILING,
+                    'session_invocation_ceiling': controller.ARCHIVE_AUDITOR_SESSION_CEILING,
+                    'job_assignment_ceiling': controller.ARCHIVE_AUDITOR_JOB_CEILING,
+                    'jobs_per_session': 64},
+                'session_ledger_path': controller.ARCHIVE_AUDITOR_SESSION_LEDGER,
+                'job_ledger_path': controller.ARCHIVE_AUDITOR_JOB_LEDGER,
+                'job_registry_path': controller.ARCHIVE_AUDITOR_JOB_REGISTRY,
+                'job_status_path': controller.ARCHIVE_AUDITOR_JOB_STATUS,
+                'reserve_integrity_only_enabled': True}
+            sidecar = root / controller.ARCHIVE_AUDITOR_POLICY_PATH
+            sidecar.parent.mkdir(parents=True)
+            sidecar.write_text(json.dumps(policy, sort_keys=True))
+            class FakeLambda:
+                def get_function_configuration(self, **kwargs):
+                    self_outer.assertEqual(kwargs, {'FunctionName': binding['function_arn']})
+                    return live
+            class FakeSession:
+                def __init__(self): self.services = []
+                def client(self, service, **kwargs):
+                    self.services.append((service, kwargs))
+                    if service == 'lambda': return FakeLambda()
+                    if service == 's3': return object()
+                    raise AssertionError('unexpected AWS client service: ' + service)
+            session = FakeSession()
+            config = {'campaign_id': 'campaign-test', 'aws': {
+                'account': '123456789012', 'region': 'us-west-1', 'bucket': 'input-bucket',
+                'function_prefix': 'capture'}}
+            bridge = {'compatibility_validation': {'status': 'TEST_VERIFIED',
+                'current_generation_sha256': 'e' * 64}}
+            generation = object()
+            outcomes = [{'record_type': 'OUTCOME', 'attempt_id': attempt,
+                'qualification': {'benchmark_eligible': True}} for attempt in seed_ids]
+            cohort = {'current_attempt_ids': set(seed_ids), 'identity': {'generation': 'old'}}
+            self_outer = self
+            def write_ledger():
+                ledger.write_text(''.join(json.dumps({'record_type': 'OUTCOME', 'attempt_id': row['attempt_id']}) + '\n'
+                    for row in outcomes))
+            write_ledger()
+            with patch.object(archive, 'verify_sources', return_value='f' * 64), \
+                 patch.object(controller, 'platform_capture_mode', return_value='cloudwatch_only'), \
+                 patch.object(controller, 'build_artifact_path', return_value=root / 'worker.zip'), \
+                 patch.object(controller, 'resolve_controller_generation', return_value=(generation, bridge)), \
+                 patch.object(controller, 'deployment_generation_cohort', side_effect=lambda *args, **kwargs: cohort), \
+                 patch.object(controller, 'read_records', side_effect=lambda *args, **kwargs: list(outcomes)), \
+                 patch.object(controller, 'ledger_path', return_value=ledger):
+                first = controller.create_archive_auditor_client(root, config, session, 'readiness')
+                first_ledger_sha = sha(ledger)
+                first_proof = root / proof_root / ('e' * 64 + '-' + first_ledger_sha + '-compatibility-proof.json')
+                self.assertIsInstance(first, SessionClient)
+                self.assertEqual(json.loads(first_proof.read_text())['readiness_ledger']['accepted_attempt_ids'], seed_ids)
+                first_proof_sha = sha(first_proof)
+                repeated = controller.create_archive_auditor_client(root, config, session, 'readiness')
+                self.assertIsInstance(repeated, SessionClient)
+                self.assertEqual(sha(first_proof), first_proof_sha)
+                # A later same-generation accepted result extends the proof; the pinned seed set remains valid.
+                extra_id = 'attempt-10'
+                outcomes.append({'record_type': 'OUTCOME', 'attempt_id': extra_id,
+                    'qualification': {'benchmark_eligible': True}})
+                cohort['current_attempt_ids'].add(extra_id)
+                write_ledger()
+                second = controller.create_archive_auditor_client(root, config, session, 'readiness')
+                second_ledger_sha = sha(ledger)
+                second_proof = root / proof_root / ('e' * 64 + '-' + second_ledger_sha + '-compatibility-proof.json')
+                self.assertIsInstance(second, SessionClient)
+                self.assertNotEqual(first_proof, second_proof)
+                self.assertTrue(first_proof.is_file())
+                self.assertEqual(json.loads(second_proof.read_text())['readiness_ledger']['accepted_attempt_ids'],
+                    sorted(seed_ids + [extra_id]))
+                # Removing any original accepted seed must stop the factory.
+                outcomes[:] = [row for row in outcomes if row['attempt_id'] != seed_ids[0]]
+                cohort['current_attempt_ids'].remove(seed_ids[0])
+                write_ledger()
+                with self.assertRaisesRegex(ValueError, 'AUDITOR_READINESS_SEED_ATTEMPT_INVALID'):
+                    controller.create_archive_auditor_client(root, config, session, 'readiness')
+            self.assertFalse(first.sealed_mode)
+            self.assertFalse(second.sealed_mode)
+            self.assertEqual([service for service, _ in session.services],
+                ['lambda', 's3', 'lambda', 's3', 'lambda', 's3', 'lambda'])
 
 if __name__ == '__main__':
     unittest.main()
