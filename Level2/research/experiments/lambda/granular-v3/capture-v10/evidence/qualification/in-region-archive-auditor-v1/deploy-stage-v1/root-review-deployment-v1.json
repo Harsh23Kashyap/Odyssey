@@ -1,0 +1,83 @@
+{
+  "action": "CREATE_ARCHIVE_AUDITOR",
+  "auditor_invocations_authorized": 0,
+  "build_receipt_sha256": "79805ac3e37287e6273a4b67b17bdc7ab22ce43124ed98b9d0b9c93c91c51bff",
+  "completed_utc_ns": 1793040811735688000,
+  "dependency_lock_sha256": "b669ad2a0976e7e141c966598b349dc8463eafed1b62f4fb0ebd94c3f33338d4",
+  "deployment_config_sha256": "a1459a1d1023b75efa0392e6214c609dfb6381a7e6d68a8fac9fed893c60742c",
+  "function_name": "harsh-lambda-granular-v3-r10-analysis-7ba9da8fb81f",
+  "main_campaign_admitted": false,
+  "package_sha256": "7ba9da8fb81f444c162ae6827406b3a29c7a4637822afc3bf874fe25e92879ff",
+  "qualification_limit": "Empirical traces reach 1,297,000 events; upper byte/event capacities are bounds, not demonstrated throughput.",
+  "query_invocations_authorized": 0,
+  "reserve_access_authorized": false,
+  "resource_upper_bound_per_future_session": {
+    "ephemeral_storage_mb": 10240,
+    "lambda_timeout_seconds": 900,
+    "memory_mb": 3072,
+    "session_seconds": 840
+  },
+  "reviewer": "root",
+  "s3_object_key": "campaigns/lambda-granular-v3-capture-r10/auditor-packages/5ba1a44cfc642553/7ba9da8fb81f444c162ae6827406b3a29c7a4637822afc3bf874fe25e92879ff.zip",
+  "schema_version": 1,
+  "scope": "Create one versioned posthoc analysis function and its immutable package only. A separately reviewed and durably charged pilot must precede use for accepting evidence.",
+  "source_manifest_sha256": "5ba1a44cfc6425537cd61fdfe52674aa0ad64e975ebf9152abfad6fb3afeb08f",
+  "started_utc_ns": 1793040809963229000,
+  "status": "APPROVED",
+  "tests": [
+    {
+      "elapsed_ns": 87986334,
+      "exit_code": 0,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/session-stage/test_session_handler.py",
+      "source_sha256": "b13cd8e941cb1809e32154a8d03b90340812d342678d4222870708c55aa339fb",
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.027s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "elapsed_ns": 95506625,
+      "exit_code": 0,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/test_deploy_recipe.py",
+      "source_sha256": "dfc91d4da2f8ca44d6ad2cbcbfea0f9c84c1041da1b49fe5c2c17494a80b93ef",
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "elapsed_ns": 863187750,
+      "exit_code": 0,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/test_pilot_runner.py",
+      "source_sha256": "b1f1bd814e0903811cb3aa1f6b6308b78af7f7b5a4c40cb9f73d73b32442eacb",
+      "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.805s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "elapsed_ns": 472416792,
+      "exit_code": 0,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/controller-stage/test_archive_auditor_session.py",
+      "source_sha256": "20916dea9a419cc9bd4be426d2fc6e34bf1032ca8fc088bc967cd50c0ab32be5",
+      "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.421s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "elapsed_ns": 174850583,
+      "exit_code": 0,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/controller-stage/test_controller_auditor_dispatch_gate.py",
+      "source_sha256": "c35d879f12d334aa660e8c17bc991b0c4907c6bc362c95e6de22d1c0363224d7",
+      "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.111s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "elapsed_ns": 63857292,
+      "exit_code": 0,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/controller-stage/test_controller_auditor_generation_bridge.py",
+      "source_sha256": "87b312c2d9799a70e295cfc6d320b40d3e25e9599441900f3cec8601e63b5481",
+      "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK\n",
+      "stdout": ""
+    }
+  ],
+  "workflow_scripts": {
+    "admission.py": "225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f",
+    "deploy_auditor.py": "eed6a81bbd4fd1fe14ee18562bc7aeae443cfe2366e51cdf67b8a7cb44aac6cd",
+    "package_builder.py": "c023e8266791a58a3f4f7a7f8e9bd97445459816903ba30199ce37bb1cffb594",
+    "test_deploy_recipe.py": "dfc91d4da2f8ca44d6ad2cbcbfea0f9c84c1041da1b49fe5c2c17494a80b93ef"
+  }
+}

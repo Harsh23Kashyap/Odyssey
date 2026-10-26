@@ -1,0 +1,44 @@
+{
+  "account": "356764711652",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "caller_arn": "arn:aws:iam::356764711652:user/harsh",
+  "deployment_config_sha256": "f9c092616c98f6b23014705e7e936595a0bb7d1eafd03f8d42c3e826a1509416",
+  "function": {
+    "code_sha256_base64": "1FZfAOmPlegMq1x8vmJwMM3q7Tv2DrvFeb+ioJWMBjk=",
+    "config_matches": true,
+    "function_name": "harsh-lambda-granular-v3-r10-analysis-d4565f00e98f",
+    "published_version_1": {
+      "architecture": [
+        "x86_64"
+      ],
+      "code_sha256_base64": "1FZfAOmPlegMq1x8vmJwMM3q7Tv2DrvFeb+ioJWMBjk=",
+      "ephemeral_storage_mb": 10240,
+      "function_name": "harsh-lambda-granular-v3-r10-analysis-d4565f00e98f",
+      "memory_mb": 3072,
+      "role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+      "runtime": "python3.13",
+      "state": "Active",
+      "timeout_seconds": 900,
+      "version": "1"
+    },
+    "role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+    "runtime": "python3.13",
+    "state": "EXISTS",
+    "version": "$LATEST"
+  },
+  "lambda_invocations": 0,
+  "mode": "inspect",
+  "mutations": 0,
+  "observed_utc_ns": 1793042965378630000,
+  "package_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+  "region": "us-west-1",
+  "review_receipt_sha256": "f209cb93ab78f2bb415f483260f110f41c98594a507ad737cf7c2cf58e2a7ead",
+  "s3_package": {
+    "bytes": 16488333,
+    "etag": "\"1b868755a69a906cbaa18dc56ee1b5aa\"",
+    "sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+    "state": "VERIFIED",
+    "version_id": null
+  },
+  "source_manifest_sha256": "f93ffec75dcac50e21e5270aea247e027579cc24ed9823c67266e1e30ee419b6"
+}

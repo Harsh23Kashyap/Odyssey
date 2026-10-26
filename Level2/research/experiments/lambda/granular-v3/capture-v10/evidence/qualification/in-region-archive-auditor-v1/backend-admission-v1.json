@@ -1,0 +1,69 @@
+{
+  "benchmark_worker_invocations_for_pilot": 0,
+  "boundaries": "Post-response evidence verification only; native capture worker/source/configuration unchanged. This receipt does not qualify a new controller generation or claim demonstrated maximum-size throughput.",
+  "controller_generation_qualified": false,
+  "function_name": "harsh-lambda-granular-v3-r10-analysis-d4565f00e98f",
+  "kind": "POST_RESPONSE_ARCHIVE_AUDITOR_ADMISSION",
+  "main_capture_admitted": false,
+  "mode_evidence": {
+    "ANALYSIS": "REAL_AWS_PARITY_CHECK_PASSED",
+    "INTEGRITY_ONLY": "LOCAL_PROTOCOL_AND_REDACTION_TESTS; NO_RESERVE_READ"
+  },
+  "observed_utc_ns": 1793043691663568000,
+  "package_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+  "pilot_session_id": "981d95a3-dfc8-4845-a8b1-70f08218da2a",
+  "published_version": "1",
+  "references": [
+    {
+      "bytes": 956,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/e760-aws-pilot-v2/terminal-evidence.json",
+      "sha256": "099e360efa85653069bbdbe20cc486b40ded14d2e4a979c8ef0acc906998072e"
+    },
+    {
+      "bytes": 845,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/e760-aws-pilot-v2/terminal-ledger-receipt.json",
+      "sha256": "32e385bdccd8e39b1468d3bb8b0742936b649e355d2f175cb982d39554bc5833"
+    },
+    {
+      "bytes": 5049,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/root-review-deployment-v2.json",
+      "sha256": "f209cb93ab78f2bb415f483260f110f41c98594a507ad737cf7c2cf58e2a7ead"
+    },
+    {
+      "bytes": 1714,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/aws-deployment-v2/verified-inspection.json",
+      "sha256": "8c136a9540ad7e0285b0e683f760d60d13b15c70d698daaac6e2980ae6e4cf37"
+    },
+    {
+      "bytes": 1630,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/package/build-receipt.json",
+      "sha256": "db0e9808e3358630bd025d9b0d085c6855f430662a6485f6652395c8c03780e5"
+    },
+    {
+      "bytes": 338093,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/package/source-manifest.json",
+      "sha256": "f93ffec75dcac50e21e5270aea247e027579cc24ed9823c67266e1e30ee419b6"
+    },
+    {
+      "bytes": 1647,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/package/deployment-config.json",
+      "sha256": "f9c092616c98f6b23014705e7e936595a0bb7d1eafd03f8d42c3e826a1509416"
+    }
+  ],
+  "reserve_access_performed": false,
+  "schema_version": 1,
+  "server_source_closure_sha256": "dd4127d611fdcbea4e9e8f45a99d0f279fd80c49580958b09a1b29f083a01e06",
+  "status": "QUALIFIED_FOR_CONTROLLER_INTEGRATION",
+  "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+  "verified_summary": {
+    "full_get_bytes": 162080535,
+    "manifest_sha256": "17468bc8eb8fe5b0368497a2d360be8c53bb70b1aea3878c2b78e42aa31d1b9b",
+    "object_count": 61,
+    "original_attempt_id": "e760a375-3e48-40f7-9dc1-39721a7613e4",
+    "session_id": "981d95a3-dfc8-4845-a8b1-70f08218da2a",
+    "trace_complete": true,
+    "trace_events": 918939,
+    "verified": true,
+    "worker_invocations": 0
+  }
+}

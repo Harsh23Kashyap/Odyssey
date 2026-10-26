@@ -1,0 +1,20 @@
+{
+  "invoke_performed": false,
+  "record": {
+    "attempt_id": "376dd0e4-712c-487b-aa75-0dbc9fa940b6",
+    "block": "analysis",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "dispatch_sha256": "ae75c56ee4943e92e89d405b34e2995dbf618e2964906062b50a6690b5db54c5",
+    "evidence_path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/e760-aws-pilot-v1/reconciliation-v1/terminal-evidence.json",
+    "evidence_sha256": "f9009a215959c12221bf3110b4decf73a9d70b2c3c97f3fc7c7ba60f7f906634",
+    "package_sha256": "7ba9da8fb81f444c162ae6827406b3a29c7a4637822afc3bf874fe25e92879ff",
+    "published_function_version": "1",
+    "record_type": "OUTCOME",
+    "schema_version": 1,
+    "session_id": "376dd0e4-712c-487b-aa75-0dbc9fa940b6",
+    "terminal_status": "PARTIAL",
+    "terminal_utc_ns": 1793042373057629000
+  },
+  "record_sha256": "9b00e1b05a7e176b937df00e31c0b86dcfaedefc9bf52940a5b4be1670f860f9",
+  "status": "TERMINAL_RECORDED"
+}

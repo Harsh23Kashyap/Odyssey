@@ -1,0 +1,51 @@
+{
+  "attempt_charge_refunded": false,
+  "audit_error_code": "HELPER_RECEIPT_JOURNAL_IDENTITY_MISMATCH",
+  "audit_request_id": "65c8ba66-af45-4f2c-b3cd-40df5f879539",
+  "byte_verification_complete": false,
+  "evidence": [
+    {
+      "bytes": 441,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/e760-aws-pilot-v1/reconciliation-v1/START.json",
+      "sha256": "1fe34097c90659b41856fe324ffe678062c7eb534e425341a3d0285747eeb6a2"
+    },
+    {
+      "bytes": 3322,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/e760-aws-pilot-v1/reconciliation-v1/job-00000000.json",
+      "sha256": "ffcbf5fad2114736000e31bd8473659dfc47c99aa13f02a240365c904979ca46"
+    },
+    {
+      "bytes": 383,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/e760-aws-pilot-v1/reconciliation-v1/END.json",
+      "sha256": "28635ec98358c0b1ce0d27ec309a217c2e210366f16d2d848eeff9b2cd66d93e"
+    },
+    {
+      "bytes": 1099,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/e760-aws-pilot-v1/invoke-response.json",
+      "sha256": "b7096e1255b82272d5adfa6243b6daea4ba1f1ac39da7997b25fce18c2128be0"
+    },
+    {
+      "bytes": 1254,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/e760-aws-pilot-v1/session-object-full-get-proofs.json",
+      "sha256": "4b9633416032fda6e11eb515ae0e0257964cd1baafd7c936433bc4160dfdb22e"
+    },
+    {
+      "bytes": 2571,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/pilot-runner-v1/e760-aws-pilot-v1/dispatch-receipt.json",
+      "sha256": "342413b8e107409b6a4b30fe96f4ace6cc83e7f01393f9c5225998d33f782ccb"
+    }
+  ],
+  "expected_objects": 61,
+  "interpretation": "The auditor invocation completed and closed; its helper receipt/journal compatibility check rejected the capture after three full-GET proofs. No benchmark result was invalidated and no successful auditor qualification is claimed.",
+  "job_number": 0,
+  "objects_full_get_verified": 3,
+  "observed_utc_ns": 1793042373056204000,
+  "original_query_evidence_unchanged": true,
+  "reserve_human_readable": false,
+  "schema_version": 1,
+  "sealed_integrity_only": false,
+  "session_id": "376dd0e4-712c-487b-aa75-0dbc9fa940b6",
+  "terminal_status": "PARTIAL",
+  "trace_integrity_status": "NOT_RUN",
+  "worker_invocations": 0
+}
