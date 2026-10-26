@@ -10,6 +10,7 @@ from pathlib import Path
 import shutil
 import time
 import uuid
+import threading
 from actions import append_jsonl, atomic_create, atomic_create_json, digest, json_bytes
 
 _CURRENT_TIMING = ContextVar('controller_timing', default=None)
@@ -22,21 +23,26 @@ class ControllerTimings:
         self.path = self.directory / 'events.jsonl'
         self.origin = time.monotonic_ns()
         self.clock_domain = 'controller-' + uuid.uuid4().hex
+        self._scope_stack = ContextVar('controller_timing_stack_' + uuid.uuid4().hex, default=())
+        self._active_lock = threading.Lock()
+        self._active_scopes = 0
         atomic_create_json(self.directory / 'started.json', {
             'schema_version': 3, 'attempt_id': attempt_id, 'operation': operation,
             'clock_domain': self.clock_domain, 'clock': 'time.monotonic_ns', 'unit': 'ns',
             'utc_anchor_ns': time.time_ns(), 'pid': os.getpid(),
             'semantics': 'Controller process intervals only. Nested scopes overlap. Neither worker wall time nor AWS billing.'})
-        self.stack = []
 
     @contextmanager
     def measure(self, name):
         ident = uuid.uuid4().hex
-        parent = self.stack[-1] if self.stack else None
+        stack = self._scope_stack.get()
+        parent = stack[-1] if stack else None
         start = time.monotonic_ns()
         append_jsonl(self.path, {'event': 'STARTED', 'id': ident, 'parent_id': parent,
             'name': name, 'offset_ns': start - self.origin, 'clock_domain': self.clock_domain})
-        self.stack.append(ident)
+        token = self._scope_stack.set(stack + (ident,))
+        with self._active_lock:
+            self._active_scopes += 1
         status = 'SUCCEEDED'
         try:
             yield
@@ -45,7 +51,9 @@ class ControllerTimings:
             raise
         finally:
             end = time.monotonic_ns()
-            self.stack.pop()
+            self._scope_stack.reset(token)
+            with self._active_lock:
+                self._active_scopes -= 1
             append_jsonl(self.path, {'event': 'TERMINAL', 'id': ident, 'name': name,
                 'offset_ns': end-self.origin, 'duration_ns': end-start, 'status': status,
                 'clock_domain': self.clock_domain})
@@ -58,9 +66,11 @@ class ControllerTimings:
                 yield self
         finally:
             _CURRENT_TIMING.reset(token)
+            with self._active_lock:
+                unfinished = self._active_scopes
             atomic_create_json(self.directory / 'sealed.json', {'clock_domain': self.clock_domain,
                 'events_sha256': digest(self.path), 'events_bytes': self.path.stat().st_size,
-                'status': 'TIMING_EVENTS_SEALED', 'unfinished_scopes': len(self.stack)})
+                'status': 'TIMING_EVENTS_SEALED', 'unfinished_scopes': unfinished})
 
 
 def timed_call(name, function, *args, **kwargs):

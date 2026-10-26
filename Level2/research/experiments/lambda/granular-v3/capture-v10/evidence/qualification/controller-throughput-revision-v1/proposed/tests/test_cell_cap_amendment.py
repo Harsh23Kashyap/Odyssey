@@ -10,14 +10,15 @@ from unittest.mock import patch
 from actions import digest
 from budget_policy import (CELL_CAP_APPROVAL_PATH, READINESS_CELL_AMENDMENT_PATH,
                            READINESS_CELL_AMENDMENT_SHA256, approved_cell_caps)
-from campaign import configuration
+from campaign import configuration, requires_worker_rebuild
 from controller import CellState, block_ledger_binding, cell_terminal_states
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = next(parent for parent in Path(__file__).resolve().parents
+            if (parent / 'Cargo.toml').is_file() and (parent / 'evidence/receipts/approvals').is_dir())
 TARGET = 'Q3-sf2-m10240-n1'
 CAMPAIGN = 'lambda-granular-v3-capture-r10'
 APPROVAL = ROOT / CELL_CAP_APPROVAL_PATH
-AMENDMENT = ROOT / READINESS_CELL_AMENDMENT_PATH
+AMENDMENT = ROOT / 'evidence/receipts/approvals/readiness-cell-cap-amendment-2026-10-26.json'
 
 
 class ReadinessCellCapAmendmentTests(unittest.TestCase):
@@ -226,9 +227,14 @@ class ReadinessCellCapAmendmentTests(unittest.TestCase):
             root = Path(tmp)
             proof = root / 'evidence/receipts/approvals/r10-test.json'
             amendment = root / READINESS_CELL_AMENDMENT_PATH
+            canonical = root / 'evidence/receipts/approvals/readiness-cell-cap-amendment-2026-10-26.json'
             atomic_create_json(proof, {'pinned': 'r10'})
             amendment.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(AMENDMENT, amendment)
+            canonical.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(AMENDMENT, canonical)
+            self.assertEqual(amendment.read_bytes(), canonical.read_bytes())
+            self.assertEqual(digest(amendment), READINESS_CELL_AMENDMENT_SHA256)
             atomic_create_json(root / 'config/campaign.json', {
                 'campaign_id': CAMPAIGN,
                 'r10_readiness_amendment': {'approval_path': str(proof.relative_to(root)),
@@ -236,6 +242,9 @@ class ReadinessCellCapAmendmentTests(unittest.TestCase):
             })
             listed = source_paths(root)
             self.assertIn(amendment.resolve(), listed)
+            self.assertNotIn(canonical.resolve(), listed)
+            self.assertFalse(requires_worker_rebuild(root, amendment))
+            self.assertTrue(requires_worker_rebuild(root, canonical))
             frozen = json.loads(freeze_sources(root).read_text())
             item = next(row for row in frozen['artifacts']
                         if row['path'] == str(amendment.relative_to(root)))

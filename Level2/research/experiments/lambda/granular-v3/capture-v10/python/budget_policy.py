@@ -586,11 +586,20 @@ def validate_phase_continuation_r10(root, config, campaigns=None):
 
 CELL_CAP_APPROVAL_SHA256 = "af648fe9bdc5b2efc5c3bc44e4e1ce072ada26c8521232168788d5f67ba56342"
 CELL_CAP_APPROVAL_PATH = 'python/readiness_cell_approval.json'
+READINESS_CELL_AMENDMENT_PATH = 'python/readiness_cell_cap_amendment.json'
+READINESS_CELL_AMENDMENT_SHA256 = '6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf'
+READINESS_CELL_AMENDMENT_QUOTE = 'Approve up to 2 extra attempts for each of these 3 cells'
+READINESS_CELL_AMENDMENT_CALL = 'call_6cef5bff896c4a8f89feb1b2b313510d'
+
 
 def approved_cell_caps(root, config):
-    """The owner permits two additional lifetime dispatches for one readiness cell."""
-    path = Path(root) / CELL_CAP_APPROVAL_PATH
+    """Resolve exact, hash-pinned lifetime cap approvals for named readiness cells."""
+    root = Path(root).resolve()
+    path = root / CELL_CAP_APPROVAL_PATH
+    amendment_path = root / READINESS_CELL_AMENDMENT_PATH
     if not path.exists():
+        if amendment_path.exists():
+            raise ValueError('READINESS_CELL_BASE_APPROVAL_MISSING')
         return {}
     if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != CELL_CAP_APPROVAL_SHA256:
         raise ValueError('READINESS_CELL_APPROVAL_BYTES_CHANGED')
@@ -601,9 +610,49 @@ def approved_cell_caps(root, config):
         'additional_attempts':2, 'shared_readiness_ceiling':181,
         'global_attempt_ceiling':15584, 'dispatch_refunds':False,
         'other_cell_caps_unchanged':True, 'approval_answer':'Approve two additional attempts'}
-    if any(approval.get(k) != v for k,v in expected.items()):
+    if any(approval.get(k) != v or type(approval.get(k)) is not type(v) for k,v in expected.items()):
         raise ValueError('READINESS_CELL_APPROVAL_SCOPE_CHANGED')
     control = config.get('blocks', {}).get('readiness', {})
-    if config.get('campaign_id') != approval['campaign_id'] or config.get('attempt_ceiling') != 15584 or control.get('cells') != 40 or control.get('cap') != 2:
+    if (config.get('campaign_id') != approval['campaign_id'] or type(config.get('attempt_ceiling')) is not int
+            or config.get('attempt_ceiling') != 15584 or control.get('cells') != 40 or control.get('cap') != 2):
         raise ValueError('READINESS_CELL_APPROVAL_CONFIGURATION_CHANGED')
-    return {approval['cell_id']: approval['new_cell_cap']}
+    caps = {approval['cell_id']: approval['new_cell_cap']}
+    if not amendment_path.exists():
+        return caps
+    if (amendment_path.is_symlink() or not amendment_path.is_file()
+            or hashlib.sha256(amendment_path.read_bytes()).hexdigest() != READINESS_CELL_AMENDMENT_SHA256
+            or any(parent.is_symlink() for parent in amendment_path.parents if parent != root and parent.is_relative_to(root))):
+        raise ValueError('READINESS_CELL_CAP_AMENDMENT_BYTES_CHANGED')
+    amended = json.loads(amendment_path.read_text())
+    amended_expected = {
+        'schema_version': 1,
+        'status': 'OWNER_APPROVED',
+        'approval_type': 'READINESS_CELL_CAP_AMENDMENT_ONLY',
+        'campaign_id': 'lambda-granular-v3-capture-r10',
+        'block': 'readiness',
+        'approval_quote': READINESS_CELL_AMENDMENT_QUOTE,
+        'approval_source': {'call_id': READINESS_CELL_AMENDMENT_CALL, 'response_index': 0,
+                            'approved_date': '2026-10-26'},
+        'cells': [
+            {'cell_id': 'Q3-sf2-m10240-n1', 'old_cell_cap': 4, 'additional_attempts': 2,
+             'new_cell_cap': 6, 'dispatches_at_approval': 4},
+            {'cell_id': 'Q6-sf2-m10240-n1', 'old_cell_cap': 2, 'additional_attempts': 2,
+             'new_cell_cap': 4, 'dispatches_at_approval': 2},
+            {'cell_id': 'Q1-sf5-m10240-n1', 'old_cell_cap': 2, 'additional_attempts': 2,
+             'new_cell_cap': 4, 'dispatches_at_approval': 2},
+        ],
+        'global_attempt_ceiling': 15584,
+        'shared_readiness_ceiling': 181,
+        'dispatch_refunds': False,
+        'all_previous_dispatches_remain_charged': True,
+        'other_cells_unchanged': True,
+    }
+    if json.dumps(amended, sort_keys=True, separators=(',', ':')) != json.dumps(amended_expected, sort_keys=True, separators=(',', ':')):
+        raise ValueError('READINESS_CELL_CAP_AMENDMENT_SCOPE_CHANGED')
+    if (config.get('campaign_id') != amended_expected['campaign_id']
+            or type(config.get('attempt_ceiling')) is not int or config.get('attempt_ceiling') != amended_expected['global_attempt_ceiling']
+            or control.get('cells') != 40 or control.get('cap') != 2
+            or R10_READINESS_AMENDMENT_FIXED.get('new_shared_readiness_ceiling') != amended_expected['shared_readiness_ceiling']):
+        raise ValueError('READINESS_CELL_CAP_AMENDMENT_CONFIGURATION_CHANGED')
+    caps.update({item['cell_id']: item['new_cell_cap'] for item in amended_expected['cells']})
+    return caps

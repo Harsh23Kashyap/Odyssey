@@ -1,6 +1,8 @@
 """Sequential, bounded Lambda controller with append-before-dispatch recovery."""
 from __future__ import annotations
 import base64
+import contextvars
+from concurrent.futures import Future, ThreadPoolExecutor
 from collections import Counter
 import hashlib
 import itertools
@@ -11,6 +13,7 @@ import random
 import re
 from pathlib import Path
 import time
+import threading
 import uuid
 from actions import append_jsonl, atomic_create, atomic_create_json, digest, json_bytes
 from archive import assert_readable, contained, verify_sources, compress_lossless
@@ -870,7 +873,7 @@ def build_request(root, config, block, cell, attempt_id):
 
 
 @controller_step('artifact_get_hash_persist')
-def mirror_artifact(root, directory, s3, default_bucket, item):
+def mirror_artifact(root, directory, s3, default_bucket, item, session=None):
     """Stream original S3 bytes into the archive, retaining actual version identity."""
     from remote_archive import verify_remote_reference
     key = item.get('key', item.get('s3_key')); expected = item.get('sha256')
@@ -892,10 +895,105 @@ def mirror_artifact(root, directory, s3, default_bucket, item):
         head = timed_call('artifact_head_identity', s3.head_object, **args)
         reference['bytes'] = head['ContentLength']; reference['version_id'] = head.get('VersionId')
     target = directory / 'objects' / expected
+    if session is not None:
+        return session.mirror(root, directory, s3, default_bucket, item, reference, target)
     verified = timed_call('artifact_stream_hash_verify_persist', verify_remote_reference, s3, reference, target)
     source = dict(item, bucket=verified['bucket'], key=key, version_id=verified['version_id'], etag=verified['etag'], version_state=verified['version_state'])
     return {'path': str(target.relative_to(root)), 'sha256': expected, 'bytes': verified['bytes'],
             'source': source, 'remote_verification': verified}
+
+
+class ArtifactMirrorSession:
+    """Attempt-local exact-object deduplication, retaining the first full GET proof."""
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._futures = {}
+
+    @staticmethod
+    def _identity(reference):
+        return tuple(reference.get(name) for name in
+                     ('bucket', 'key', 'version_id', 'etag', 'sha256', 'bytes', 'version_state'))
+
+    @staticmethod
+    def _verify_reuse(s3, reference, target, result, verified_at_ns):
+        import base64
+        from actions import digest
+        proof = result.get('remote_verification')
+        bound_fields = ('bucket', 'key', 'sha256', 'bytes')
+        bound_fields += tuple(k for k in ('version_id', 'etag') if reference.get(k) is not None)
+        if reference.get('version_state') is not None:
+            bound_fields += ('version_state',)
+        if (not isinstance(proof, dict) or proof.get('verification') != 'DOWNLOADED_FULL_OBJECT_SHA256'
+                or any(proof.get(k) != reference.get(k) for k in bound_fields)):
+            raise ValueError('ARTIFACT_REUSE_PROOF_IDENTITY')
+        if (target.is_symlink() or not target.is_file() or target.stat().st_size != reference['bytes']
+                or digest(target) != reference['sha256']):
+            raise ValueError('ARTIFACT_REUSE_LOCAL_BYTES_MISMATCH')
+        # Pin to the identity resolved by the original complete GET even when
+        # the producer omitted VersionId or ETag from its receipt.
+        args = {'Bucket': reference['bucket'], 'Key': reference['key']}
+        if proof.get('version_id') is not None:
+            args['VersionId'] = proof['version_id']
+        if proof.get('etag') is not None:
+            args['IfMatch'] = proof['etag']
+        head = timed_call('artifact_reuse_head_revalidate', s3.head_object, **args)
+        if (head.get('ETag') != proof.get('etag')
+                or head.get('VersionId') != proof.get('version_id')
+                or head.get('ContentLength') != reference.get('bytes')):
+            raise ValueError('ARTIFACT_REUSE_HEAD_IDENTITY_MISMATCH')
+        checksum = head.get('ChecksumSHA256')
+        if (checksum is not None and head.get('ChecksumType') == 'FULL_OBJECT'
+                and checksum != base64.b64encode(bytes.fromhex(reference['sha256'])).decode()):
+            raise ValueError('ARTIFACT_REUSE_HEAD_CHECKSUM_MISMATCH')
+        return dict(result, reuse={'status': 'REUSED_PRIOR_FULL_GET',
+                                   'revalidated_at_ns': time.time_ns(),
+                                   'original_full_get_verified_at_ns': verified_at_ns,
+                                   'head_checksum_sha256': checksum,
+                                   'head_checksum_type': head.get('ChecksumType')})
+
+    def mirror(self, root, directory, s3, default_bucket, item, reference, target):
+        from remote_archive import verify_remote_reference
+        identity = self._identity(reference)
+        with self._lock:
+            future = self._futures.get(identity)
+            owner = future is None
+            if owner:
+                future = Future()
+                self._futures[identity] = future
+        if owner:
+            try:
+                verified = timed_call('artifact_stream_hash_verify_persist', verify_remote_reference,
+                                      s3, reference, target)
+                source = dict(item, bucket=verified['bucket'], key=reference['key'],
+                              version_id=verified['version_id'], etag=verified['etag'],
+                              version_state=verified['version_state'])
+                result = {'path': str(target.relative_to(root)), 'sha256': reference['sha256'],
+                          'bytes': verified['bytes'], 'source': source, 'remote_verification': verified}
+                # Keep the verifier receipt byte/schema-identical to the
+                # pre-optimization result. Acquisition time is session-private.
+                future.set_result((result, time.time_ns()))
+            except BaseException as error:
+                future.set_exception(error)
+                with self._lock:
+                    self._futures.pop(identity, None)
+                raise
+        result, verified_at_ns = future.result()
+        if not owner:
+            result = self._verify_reuse(s3, reference, target, result, verified_at_ns)
+        return result
+
+
+def _mirror_artifacts_parallel(root, base, s3, default_bucket, items, session, workers=4):
+    """Mirror independent references concurrently while preserving input order."""
+    items = list(items)
+    results = [None] * len(items)
+    with ThreadPoolExecutor(max_workers=workers, thread_name_prefix='artifact-mirror') as pool:
+        futures = [pool.submit(contextvars.copy_context().run, mirror_artifact,
+                               root, base, s3, default_bucket, item, session)
+                   for item in items]
+        for index, future in enumerate(futures):
+            results[index] = future.result()
+    return results
 
 
 def maintain_settled_cache(root, config, s3, base, request, outcome, enforce=True):
@@ -979,15 +1077,17 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
     if response.get('FunctionError') and not any(key in observation for key in ('artifact', 'observation_artifact', 'observation', 'schema_version')):
         return settle_function_failure(root, block, cell, state, base, request, dispatch, response, observation, log, round_trip, config=config, s3=s3)
     mirrored = []
+    mirror_session = ArtifactMirrorSession()
+    mirror = lambda r, d, client, bucket, item: mirror_artifact(r, d, client, bucket, item, mirror_session)
     receipt_observation = observation
     if 'observation_artifact' in observation or 'artifact' in observation:
-        reference = mirror_artifact(root, base, s3, config['aws']['bucket'], observation.get('observation_artifact', observation.get('artifact')))
+        reference = mirror(root, base, s3, config['aws']['bucket'], observation.get('observation_artifact', observation.get('artifact')))
         mirrored.append(reference); observation = timed_call('observation_json_decode', lambda: json.loads((root / reference['path']).read_text()))
     elif 'observation' in observation:
         observation = observation['observation']
     from application_timing import ingest as ingest_application_completion
     completion_artifact = timed_call('application_completion_join_and_archive', ingest_application_completion,
-        root, config, request, receipt_observation, observation, base, s3, mirror_artifact)
+        root, config, request, receipt_observation, observation, base, s3, mirror)
     if completion_artifact is not None:
         mirrored.append(completion_artifact)
     artifacts = list(observation.get('artifacts', []))
@@ -997,15 +1097,15 @@ def settle_response(root, config, block, cell, state, s3, base, request, dispatc
         artifacts.append(observation['output_artifact'])
     for item in observation.get('trace_index', {}).get('sink_acknowledgements', []):
         artifacts.append(json.loads(item) if isinstance(item, str) else item)
-    for item in artifacts:
-        mirrored.append(mirror_artifact(root, base, s3, config['aws']['bucket'], item))
+    mirrored.extend(_mirror_artifacts_parallel(root, base, s3, config['aws']['bucket'],
+                                              artifacts, mirror_session, workers=4))
     # Runtime completion can publish raw fallback chunks absent from the
     # original sink ACKs. Join those before constructing the replay directory,
     # preserving the original incomplete trace status throughout.
     platform = reconcile_platform_report(root, config, base, dispatch, request['spec']['memory_mb'], observation.get('request_id'), log)
     from helper_capture import ingest as ingest_helper_capture
     helper_capture = timed_call('post_runtime_helper_join_and_archive', ingest_helper_capture,
-        root, request, observation, base, s3, mirror_artifact)
+        root, request, observation, base, s3, mirror)
     if helper_capture is not None:
         mirrored.extend(helper_capture['artifacts'])
     from qualification import audit_collector_s3_journal

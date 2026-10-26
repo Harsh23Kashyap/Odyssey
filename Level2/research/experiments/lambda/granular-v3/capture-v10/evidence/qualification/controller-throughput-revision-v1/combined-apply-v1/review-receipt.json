@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "status": "COMBINED_APPLY_RECIPE_PREPARED_NOT_APPLIED",
+  "apply_manifest_path": "evidence/qualification/controller-throughput-revision-v1/combined-apply-v1/apply-manifest.json",
+  "apply_manifest_sha256": "980a2733b1ec966a933ce8225f8add14d0916ddf2ac9da745bfa4bd4a0d0871c",
+  "apply_script_path": "evidence/qualification/controller-throughput-revision-v1/combined-apply-v1/apply_recipe.py",
+  "apply_script_sha256": "77b8369b7fa2fbe414c166706b2086e5fe76b8d731fd2b8e89173ed72142843e",
+  "readme_sha256": "6467586bd7a02700bd2a61a22d1c2ad7aba3884084be55173aeb22b1ff45a1fe",
+  "component_review_artifacts": {
+    "controller_amendment_patch_sha256": "3c446dd9163aefad6007e7967230c8f18018fd1a639d5e182f92549915990b0c",
+    "archive_implementation_notes_sha256": "0761f2171cfc31be5f76fb7e7baaf4c51ad6312117ed4ab6157fa88ac6be0e65",
+    "model_source_pin_stage_receipt_sha256": "bbbd8fec182f5d9dec9fc61180cefb8f7db78098d40f25bdf17fe26ee8b31721"
+  },
+  "prepare_only_preflight": {
+    "status": "PREPARE_ONLY_VALIDATED_NO_MUTATION",
+    "exit_code": 0,
+    "target_count": 11,
+    "source_closure_path_count": 24520,
+    "source_path_set_matches_freeze": true,
+    "source_bytes_match_freeze": true,
+    "old_worker_input_count": 24413,
+    "next_worker_input_count": 24413,
+    "old_worker_input_set_sha256": "6b3e707d3994102d1bf410364f236d2259fc462aa68a93a1c56930a18194ec6b",
+    "next_worker_input_set_sha256": "6b3e707d3994102d1bf410364f236d2259fc462aa68a93a1c56930a18194ec6b",
+    "active_staged_worker_predicate_ast_equal": true,
+    "source_tree_reverified": true
+  },
+  "cap_consent_path": "evidence/receipts/approvals/readiness-cell-cap-amendment-2026-10-26.json",
+  "cap_consent_sha256": "6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf",
+  "canonical_receipt_preserved": true,
+  "python_cap_source_mirror_path": "python/readiness_cell_cap_amendment.json",
+  "python_cap_source_mirror_sha256": "6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf",
+  "source_freeze_sha256": "f3ed100778e539375e2363cea72c846b230b4018f3effacc1e2ac0edb7f02705",
+  "source_closure_additions": [
+    "python/readiness_cell_cap_amendment.json",
+    "tests/test_archive_throughput_revision.py",
+    "tests/test_model_source_pin.py"
+  ],
+  "e760_attempt_id": "e760a375-3e48-40f7-9dc1-39721a7613e4",
+  "e760_terminal_currently_present": false,
+  "e760_current_terminal_types": [],
+  "apply_currently_permitted": false,
+  "apply_block_reason": "e760 dispatch has no OUTCOME or RESOLUTION in readiness ledger",
+  "controller_process_scan_at_preparation": "NO_MATCHING_CAPTURE_CAMPAIGN_PROCESS_OBSERVED",
+  "applied": false,
+  "targets": [
+    {
+      "destination": "python/controller.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/archive/stage/python/controller.py",
+      "prior_sha256": "37ff033560d7f8be0d2fc13388a9b82a378ca9102a95a7d0ce0a9863a53d4320",
+      "staged_sha256": "6b348c015052676c4919921ca21329f3659915c22aef6877816e4d275b90d875",
+      "prior_must_be_absent": false
+    },
+    {
+      "destination": "python/operations.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/archive/stage/python/operations.py",
+      "prior_sha256": "ac426680212b4a45385e6d68397d30d2d4d58a655ee2659f03fab5f4adf6a0c8",
+      "staged_sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d",
+      "prior_must_be_absent": false
+    },
+    {
+      "destination": "python/budget_policy.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/proposed/python/budget_policy.py",
+      "prior_sha256": "8e5486175bd81dbf34a31d95643c1f35220c90ec7f922dd291865f3ed3eaa1d7",
+      "staged_sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54",
+      "prior_must_be_absent": false
+    },
+    {
+      "destination": "python/archive.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/proposed/python/archive.py",
+      "prior_sha256": "a8eaae963a83fefb9eb0bc043673af7e3af5649c69a445a49273a076d218c370",
+      "staged_sha256": "9aba9ab42299ff3bcdf19af7ee779e461caba8fc9666fc9a6bbe43234394a02f",
+      "prior_must_be_absent": false
+    },
+    {
+      "destination": "python/campaign.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/model-source-pin/python/campaign.py",
+      "prior_sha256": "b527c43060b92e884bad0d2e47accaea762a8631bf81d931aad0075c3bd0d842",
+      "staged_sha256": "04592130aaf6ce59864d5955710e3704ce66d9999af29e8f9512249b6a5fab8f",
+      "prior_must_be_absent": false
+    },
+    {
+      "destination": "python/models.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/model-source-pin/python/models.py",
+      "prior_sha256": "5098ad55993a14ff2e917dc6890530feae47317cee88f1329574d205d4f4cbb8",
+      "staged_sha256": "d45d3316e49512686e73259291a577300cbc727c5680eb40b88217b0df9bdd83",
+      "prior_must_be_absent": false
+    },
+    {
+      "destination": "python/readiness_cell_cap_amendment.json",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/proposed/python/readiness_cell_cap_amendment.json",
+      "prior_sha256": null,
+      "staged_sha256": "6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf",
+      "prior_must_be_absent": true
+    },
+    {
+      "destination": "tests/test_archive_throughput_revision.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/archive/stage/tests/test_archive_throughput_revision.py",
+      "prior_sha256": null,
+      "staged_sha256": "f6634d6678c0deb2103189fd80f3c313dc1ec93dfb3ff963c787f6e1d79078a6",
+      "prior_must_be_absent": true
+    },
+    {
+      "destination": "tests/test_cell_cap_amendment.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/proposed/tests/test_cell_cap_amendment.py",
+      "prior_sha256": "d683ada3229cdd5f5e47d289834854a3de8bebcb0bfa27063efb611080bc6cb4",
+      "staged_sha256": "ddcb67410912d5785f9bc260eb881b2cd612173283fc55624a7a0b0d4209f26b",
+      "prior_must_be_absent": false
+    },
+    {
+      "destination": "tests/test_models.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/model-source-pin/tests/test_models.py",
+      "prior_sha256": "baaac24bd64c6cea330275bd072ae28ab14685d084190737a130a8ca58294ab9",
+      "staged_sha256": "51f12a10cbb21202328a53e81b52bdc22968a296007c40cf4b4cfeb80fe8c7a3",
+      "prior_must_be_absent": false
+    },
+    {
+      "destination": "tests/test_model_source_pin.py",
+      "staged_path": "evidence/qualification/controller-throughput-revision-v1/model-source-pin/tests/test_model_source_pin.py",
+      "prior_sha256": null,
+      "staged_sha256": "5ccfd844ab4543deefded1ead3eef234a2dc2dd455c772e24f742e7dd8191332",
+      "prior_must_be_absent": true
+    }
+  ],
+  "forbidden_changes": [
+    "src",
+    "crates",
+    "Cargo.toml",
+    "Cargo.lock",
+    "config",
+    "vendor",
+    "SQL"
+  ]
+}

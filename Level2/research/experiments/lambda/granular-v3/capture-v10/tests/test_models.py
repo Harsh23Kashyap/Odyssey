@@ -139,7 +139,7 @@ class ModelsTests(unittest.TestCase):
                           'availability':'MEASURED','value':'2','partition_id':1,'labels':[]}]}
         rec['nodes']=[node]
         rec['feature_snapshots']['preinvoke']['nodes']=[{k:v for k,v in node.items() if k!='metrics'}]
-        validation=models.validate_operator_mapping([rec],[{'path':'fixture','sha256':'source'}])
+        validation=models.validate_operator_mapping([rec],[{'path':'fixture','sha256':'a'*64}])
         measured=models.enrich_operator_records([rec],validation)[0]
         self.assertEqual(measured['nodes'][0]['targets_ns']['operator_work_ns'],3)
 
@@ -332,7 +332,7 @@ class ModelsTests(unittest.TestCase):
                             'value':'123','partition_id':0,'labels':[]}]}
         rec['nodes'] = [node]
         rec['feature_snapshots']['preinvoke']['nodes'] = [{k:v for k,v in node.items() if k != 'metrics'}]
-        validation=models.validate_operator_mapping([rec],[{'path':'fixture','sha256':'test-source'}])
+        validation=models.validate_operator_mapping([rec],[{'path':'fixture','sha256':'b'*64}])
         enriched=models.enrich_operator_records([rec],validation)[0]
         self.assertEqual(enriched['nodes'][0]['targets_ns']['operator_work_ns'],123)
         self.assertEqual(enriched['nodes'][0]['static_features']['input_rows'],rec['feature_snapshots']['preinvoke']['values']['input_rows'])

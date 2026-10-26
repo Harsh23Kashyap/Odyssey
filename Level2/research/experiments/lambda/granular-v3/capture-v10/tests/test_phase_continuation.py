@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from actions import append_jsonl,atomic_create_json,artifact,digest
 from budget_policy import (CONTINUATION_FIXED,CONTINUATION_CAMPAIGN,CONTINUATION_R10_CAMPAIGN,HISTORICAL_ROOTS,
-    ORIGINAL,validate_phase_continuation,validate_phase_continuation_r10)
+    ORIGINAL,READINESS_CELL_AMENDMENT_PATH,validate_phase_continuation,validate_phase_continuation_r10)
 from controller import shared_budget_summary,assert_dispatch_budget,ledger_path
 from remote_archive import policy,CacheHoldError
 from archive import source_paths
@@ -163,6 +163,9 @@ class R10ContinuationTests(unittest.TestCase):
   approval_ref=self.config['r10_readiness_amendment']
   approval_target=self.root/approval_ref['approval_path'];approval_target.parent.mkdir(parents=True,exist_ok=True)
   approval_target.write_bytes((PACKAGE/approval_ref['approval_path']).read_bytes())
+  cell_approval=self.root/READINESS_CELL_AMENDMENT_PATH
+  cell_approval.parent.mkdir(parents=True,exist_ok=True)
+  cell_approval.write_bytes((PACKAGE/READINESS_CELL_AMENDMENT_PATH).read_bytes())
   self.folder=self.root/'evidence/receipts/approvals/phase-continuation-r9';self.folder.mkdir(parents=True)
   # Carry only byte-identical, already-approved artifacts and the existing
   # R9 derivation. This fixture records no new human consent.

@@ -586,7 +586,7 @@ def validate_phase_continuation_r10(root, config, campaigns=None):
 
 CELL_CAP_APPROVAL_SHA256 = "af648fe9bdc5b2efc5c3bc44e4e1ce072ada26c8521232168788d5f67ba56342"
 CELL_CAP_APPROVAL_PATH = 'python/readiness_cell_approval.json'
-READINESS_CELL_AMENDMENT_PATH = 'evidence/receipts/approvals/readiness-cell-cap-amendment-2026-10-26.json'
+READINESS_CELL_AMENDMENT_PATH = 'python/readiness_cell_cap_amendment.json'
 READINESS_CELL_AMENDMENT_SHA256 = '6c79d5c811f3c0e4350b773f67e23cdb3a2b42e14f66ee81e923f91a8f7a88bf'
 READINESS_CELL_AMENDMENT_QUOTE = 'Approve up to 2 extra attempts for each of these 3 cells'
 READINESS_CELL_AMENDMENT_CALL = 'call_6cef5bff896c4a8f89feb1b2b313510d'

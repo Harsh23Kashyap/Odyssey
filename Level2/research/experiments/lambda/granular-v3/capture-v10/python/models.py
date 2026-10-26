@@ -98,8 +98,18 @@ def validate_operator_mapping(records, source_identities):
     builds = {r.get('identities',{}).get('build') for r in records}
     if None in builds or len(builds) != 1:
         raise ValueError('mapping observations require one exact recorded build identity')
-    if not source_identities:
+    if not isinstance(source_identities, list) or not source_identities:
         raise ValueError('mapping requires pinned native source identities')
+    source_paths = set()
+    for identity in source_identities:
+        if (not isinstance(identity, dict) or not isinstance(identity.get('path'), str)
+                or not isinstance(identity.get('sha256'), str)
+                or len(identity['sha256']) != 64
+                or any(char not in '0123456789abcdef' for char in identity['sha256'])):
+            raise ValueError('mapping source identity must include a path and lowercase SHA256')
+        if identity['path'] in source_paths:
+            raise ValueError('mapping source identity paths must be unique')
+        source_paths.add(identity['path'])
     supported, absent, examples = {}, set(), []
     for record in records:
         refuse_reserve(record.get('block'))

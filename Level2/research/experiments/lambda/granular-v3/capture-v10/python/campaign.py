@@ -16,6 +16,10 @@ from controller import (block_ledger_binding, build_artifact_path, cells, deploy
                         ledger_path, platform_capture_mode, read_records, resolve_attempt, run_block)
 
 ROOT = Path(__file__).resolve().parents[1]
+NATIVE_MAPPING_SOURCES = (
+    'vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs',
+    'vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs',
+)
 EXTENSION_BUILD_PROFILE = {
     'package': 'edinburgh-granular-v3', 'profile': 'release', 'opt_level': 'z',
     'lto': 'thin', 'codegen_units': 1,
@@ -332,6 +336,43 @@ def source_identity(root, allow_pending_approvals=False):
         if pending:
             identity['pending_approval_references'] = pending
     return identity
+
+
+def require_pinned_operator_mapping_sources(root, mapping=None):
+    """Bind C mapping IDs and current bytes to the exact frozen native sources."""
+    root = Path(root).resolve()
+    require_gate(root, 'freeze-source')
+    verify_sources(root)
+    freeze_path = root / 'evidence/source/freeze.json'
+    frozen = json.loads(freeze_path.read_text())
+    frozen_rows = {row['path']: row for row in frozen.get('artifacts', [])}
+    supplied = None
+    if mapping is not None:
+        identities = mapping.get('source_identities')
+        if not isinstance(identities, list):
+            raise ValueError('OPERATOR_MAPPING_SOURCE_IDENTITIES_REQUIRED')
+        supplied = {}
+        for item in identities:
+            if not isinstance(item, dict) or not isinstance(item.get('path'), str):
+                raise ValueError('OPERATOR_MAPPING_SOURCE_IDENTITY_INVALID')
+            path = Path(item['path'])
+            path = path if path.is_absolute() else root / path
+            try:
+                relative = path.resolve().relative_to(root).as_posix()
+            except ValueError as error:
+                raise ValueError('OPERATOR_MAPPING_SOURCE_OUTSIDE_ROOT') from error
+            if relative in supplied:
+                raise ValueError('OPERATOR_MAPPING_SOURCE_DUPLICATE')
+            supplied[relative] = item.get('sha256')
+        if set(supplied) != set(NATIVE_MAPPING_SOURCES):
+            raise ValueError('OPERATOR_MAPPING_SOURCE_SET_MISMATCH')
+    for relative in NATIVE_MAPPING_SOURCES:
+        row = frozen_rows.get(relative)
+        source = root / relative
+        if (row is None or (supplied is not None and supplied[relative] != row.get('sha256'))
+                or not source.is_file() or digest(source) != row.get('sha256')):
+            raise ValueError('OPERATOR_MAPPING_SOURCE_NOT_FROZEN:' + relative)
+    return True
 
 
 def require_verified_sources(root):
@@ -1004,9 +1045,12 @@ def dispatch(args, root, config, directory):
         atomic_create(source, b''.join(json.dumps(row, separators=(',', ':')).encode() + b'\n' for row in records))
         native_sources = [root / 'vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs',
                           root / 'vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs']
+        require_pinned_operator_mapping_sources(root)
         subprocess_checked([sys.executable, 'python/models.py', 'validate-operator-mapping', '--input', str(source),
             '--output', 'evidence/validation/operator-mapping.json', '--source-file', *map(str, native_sources)], root, directory, 'validate-native-mapping')
-        return {'artifact_paths': [source, root / 'evidence/validation/operator-mapping.json']}
+        mapping_path = root / 'evidence/validation/operator-mapping.json'
+        require_pinned_operator_mapping_sources(root, json.loads(mapping_path.read_text()))
+        return {'artifact_paths': [source, mapping_path]}
     if command == 'freeze':
         require_gate(root, 'discovery')
         require_gate(root, 'platform-discovery')
@@ -1018,6 +1062,7 @@ def dispatch(args, root, config, directory):
         freeze_command = [sys.executable, 'python/models.py', 'freeze', '--input', str(output), '--output', 'evidence/models/frozen.json']
         mapping = root / 'evidence/validation/operator-mapping.json'
         if mapping.exists():
+            require_pinned_operator_mapping_sources(root, json.loads(mapping.read_text()))
             freeze_command += ['--mapping', str(mapping)]
         auxiliary = root / 'evidence/derived/auxiliary.jsonl'
         export_block(root, 'auxiliary', auxiliary)
