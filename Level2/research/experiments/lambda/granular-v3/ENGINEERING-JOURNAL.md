@@ -4,7 +4,7 @@
 
 **Authoritative checkpoint — V17 first stress success:** all 40 current readiness configurations remain accepted and all twelve prerequisite gates have successful ordinary receipts. The first low-memory stress cell, `Q6-sf10-m1769-n2`, is `FEASIBLE_COMPLETE`: query correctness, all eight qualification flags, trace/archive completeness and plan parity passed. Attempt `f154109b-9234-4574-bfc1-faf79cd20d3b` used one worker invocation and one closed archive-auditor session. The terminal audit full-GET verified five objects totaling 127,959 bytes. Before the next slice, actual counters were 791 global dispatches, 20 shared stress dispatches, 1 local stress dispatch/outcome and 22 auditor dispatches/outcomes. Three historical runtimeDone omissions remain explicit; current-cohort platform evidence is complete. No reserve results have been inspected.
 
-**Next dependency:** the second reviewed one-attempt stress slice targets `Q6-sf10-m1769-n1`. Its 56 file pins and actual counters passed root review; no-network preflight `16546165f29f4afa880bceeb4aade6d1` succeeded. Apply is in progress, with no result claimed here. The qualified source/build remain `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`, and canonical local qualification remains `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The documented full-phase estimate remains approximately 46% complete / 54% remaining; 4–7 days is provisional and assumes healthy connectivity/access and no major redesign. Stress qualification, calibration, on/off overhead, faults, auxiliary capture, discovery, confirmation, sealed reserve capture, modeling and final archive/report work remain unfinished. Historical entries below are not current process claims.
+**Next dependency:** the second reviewed one-attempt stress slice targets `Q6-sf10-m1769-n1`. Its 56 file pins and actual counters passed root review; no-network preflight `16546165f29f4afa880bceeb4aade6d1` succeeded. Apply completed successfully under action `5e92d66181104953b115e24e70f9ede0`: attempt `e4f146bc-7177-4383-99ee-9a33c12c1a05` is `FEASIBLE_COMPLETE`, with all eight flags true and a closed archive audit (five full objects, 124,973 bytes). Two stress cells now have complete accepted evidence. The third baseline is being prepared; its counters and next cell are not assumed before validation. The qualified source/build remain `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`, and canonical local qualification remains `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The documented full-phase estimate remains approximately 46% complete / 54% remaining; 4–7 days is provisional and assumes healthy connectivity/access and no major redesign. Stress qualification, calibration, on/off overhead, faults, auxiliary capture, discovery, confirmation, sealed reserve capture, modeling and final archive/report work remain unfinished. Historical entries below are not current process claims.
 
 ### Earlier checkpoints and recovered example
 
@@ -125284,6 +125284,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 5efa063d88b148e2a363b0adfd17b2d9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5efa063d88b148e2a363b0adfd17b2d9/terminal.json) |
 | 91112aa93f4d4736affca9b756fb0b64 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/91112aa93f4d4736affca9b756fb0b64/terminal.json) |
 | 16546165f29f4afa880bceeb4aade6d1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/16546165f29f4afa880bceeb4aade6d1/terminal.json) |
+| 5e92d66181104953b115e24e70f9ede0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e92d66181104953b115e24e70f9ede0/terminal.json) |
+| 8d4875f867424bdc8f3dbc512954fc49 | run-local-entrypoint-with-postresponse-fullget-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d4875f867424bdc8f3dbc512954fc49/terminal.json) |
+| 85a7c8f9dddf4fbe98a4ebc7c8efa84c | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/85a7c8f9dddf4fbe98a4ebc7c8efa84c/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -194876,6 +194879,110 @@ python -c 'import hashlib,subprocess,sys;from pathlib import Path;r=Path.cwd();p
 [Machine receipt](capture-v10/evidence/actions/16546165f29f4afa880bceeb4aade6d1/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 5e92d66181104953b115e24e70f9ede0</summary>
+
+**Why:** Execute second reviewed bounded stress slice after successful preflight, preserving all attempt and archive limits
+
+**Command:**
+
+~~~sh
+python -c 'import hashlib,subprocess,sys;from pathlib import Path;r=Path.cwd();p=r/"evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r2.reviewed.json";subprocess.run([sys.executable,str(r/"evidence/qualification/postresponse-transport-v17/stress_supervisor.py"),"--root",str(r),"--baseline",str(p),"--baseline-sha",hashlib.sha256(p.read_bytes()).hexdigest(),"--apply"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:31:50.967647+00:00 · **UTC completion:** 2026-10-27T18:41:48.620338+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5e92d66181104953b115e24e70f9ede0/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · SUCCEEDED · 8d4875f867424bdc8f3dbc512954fc49</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/ec89c7b3-0173-4d55-ae0e-e9bbd1243c48/batch-01/stress-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:35:14.854489+00:00 · **UTC completion:** 2026-10-27T18:41:19.533128+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "auditor_control_s3_retries_added": true,
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/ec89c7b3-0173-4d55-ae0e-e9bbd1243c48/batch-01/stress-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "hard_wall_deadline": false,
+  "http_or_aws_retries_added": true,
+  "ip_overrides": false,
+  "read_only_lambda_metadata_route": true,
+  "retry_scope": "post-response-full-object-and-owned-session-control-json",
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+  "worker_invoke_retries_added": false
+}
+```
+
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/ec89c7b3-0173-4d55-ae0e-e9bbd1243c48/batch-01/stress-cli/dns-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/ec89c7b3-0173-4d55-ae0e-e9bbd1243c48/batch-01/stress-cli/dns-events.jsonl) · SHA-256 `6b296b6697ff868d16cec915df35c82ad8021ce13a69296ea8d64cb506949054`
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/ec89c7b3-0173-4d55-ae0e-e9bbd1243c48/batch-01/stress-cli/full-get-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/ec89c7b3-0173-4d55-ae0e-e9bbd1243c48/batch-01/stress-cli/full-get-events.jsonl) · SHA-256 `c0c9d38ddcebe23130e6e8e5ab1761fa9f6ed3de8ae1055e078ba967895b6e16`
+
+[Machine receipt](capture-v10/evidence/actions/8d4875f867424bdc8f3dbc512954fc49/terminal.json)
+
+</details>
+
+<details><summary>stress · SUCCEEDED · 85a7c8f9dddf4fbe98a4ebc7c8efa84c</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpxl5hAq/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:35:14.901810+00:00 · **UTC completion:** 2026-10-27T18:41:19.527909+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "stress",
+  "completed_cells": 2,
+  "exhausted_cells": 0,
+  "new_attempts": 1,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/stress.jsonl](capture-v10/evidence/raw/stress.jsonl) · SHA-256 `5cbb347a8187f766fc45b5b83e4e6206446ac2d77557877db66646c79976cf99`
+
+[Machine receipt](capture-v10/evidence/actions/85a7c8f9dddf4fbe98a4ebc7c8efa84c/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -197541,3 +197648,8 @@ The current V17 apply remains live with its owned acknowledgement. Actual transp
 The first stress cell, `Q6-sf10-m1769-n2`, completed successfully under attempt `f154109b-9234-4574-bfc1-faf79cd20d3b`. The bounded supervisor classified it `FEASIBLE_COMPLETE`; it used one worker attempt and one archive-auditor session. The independent terminal audit downloaded five audit objects (127,959 bytes) and verified their full-object identities. No worker was reinvoked and no attempt was refunded. This establishes one completed stress cell, not admission of the main campaign or completion of the phase.
 
 Exact parent command and output: [action 1e06579d0957422ea690aba3d9ae05d9](capture-v10/evidence/actions/1e06579d0957422ea690aba3d9ae05d9/). Bounded result: [slice-result.json](capture-v10/evidence/qualification/postresponse-transport-v17/runs/b2c655fe-57d4-4d51-b902-744d3233f95d/batch-01/slice-result.json). A fresh second baseline has passed review and preflight; its apply is in progress for the one-partition cell. No second outcome is claimed; the completed two-partition query is not repeated.
+
+
+### V17 second low-memory stress result — verified complete
+
+Q6/SF10/1,769 MB/one partition completed as `FEASIBLE_COMPLETE`, attempt `e4f146bc-7177-4383-99ee-9a33c12c1a05`. Correctness and all eight qualification flags passed with no qualification errors. One worker attempt and one auditor session were used; no worker reinvocation, refund or next-phase dispatch occurred. The closed terminal audit full-GET verified five objects totaling 124,973 bytes. The exact parent action is `capture-v10/evidence/actions/5e92d66181104953b115e24e70f9ede0/`. This completes the two Q6/SF10 low-memory partition variants, not the sixteen-cell stress suite or overall campaign. The third baseline preparation is live and will determine the next actual dispatchable cell from the recorded state.
