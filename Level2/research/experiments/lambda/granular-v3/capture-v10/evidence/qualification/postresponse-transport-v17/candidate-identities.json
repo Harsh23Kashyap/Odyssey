@@ -1,0 +1,124 @@
+{
+  "status": "PENDING_ROOT_REVIEW_AND_FRESH_BASELINES",
+  "test_action_id": "c7b579e5878a4a05bda0a1e028fd914c",
+  "test_count": 51,
+  "actual_helper_code_pins_verified": true,
+  "actual_helper_code_pin_action_id": "9c1a8b65fe504c47aef231650266103b",
+  "canonical_sha256": "6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d",
+  "files": {
+    "README.md": {
+      "sha256": "b16d4f80955f6a800c429c26e17dfd613f6cfb33941bc4e4a2175b665e531dbb",
+      "bytes": 1224
+    },
+    "actual-context-receipt.json": {
+      "sha256": "7dd1bc76a4c1e79b606c172bb4bf447439c309e648ba04d5d014bd054be3be8e",
+      "bytes": 714
+    },
+    "audit_measurement_sessions.py": {
+      "sha256": "b1619befa0ddf05d39814bf27a4aa5de9d82e50cc78409ef72b077d4a43a23ce",
+      "bytes": 32223
+    },
+    "audit_stress_sessions.py": {
+      "sha256": "e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387",
+      "bytes": 32007
+    },
+    "baseline.pending.json": {
+      "sha256": "16cefd86407ef7678fadd7a54b87435511db4b61b8eae3f39e1c98d77e51595c",
+      "bytes": 834
+    },
+    "calibration.pending.json": {
+      "sha256": "44c3bdc82d1516db26bb8367f80013183e37ec2302395d8c412a93c90fd16756",
+      "bytes": 804
+    },
+    "lambda_metadata.py": {
+      "sha256": "5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f",
+      "bytes": 4540
+    },
+    "measurement_adapter.py": {
+      "sha256": "73d96cd99640f870b98dae6616bf960464ebc66dab8beb299edb09c24d3af2d0",
+      "bytes": 94968
+    },
+    "measurement_supervisor.py": {
+      "sha256": "aa7f9e4cfe816670a3ae28af1470bb7cce9e4299a65ffade8ec8c07457b3912e",
+      "bytes": 20772
+    },
+    "overhead.pending.json": {
+      "sha256": "9609f2440f7a1fbc33581c56110173fdb07a5fb1bc0d0b3ac36c052c71ec5f84",
+      "bytes": 799
+    },
+    "postresponse_scope.py": {
+      "sha256": "f62317f6f56c8d9325596c6183112180f18c12bba050bb26e729124ea90b9d0e",
+      "bytes": 10578
+    },
+    "retry_verifier.py": {
+      "sha256": "0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8",
+      "bytes": 3385
+    },
+    "session_s3_proxy.py": {
+      "sha256": "8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9",
+      "bytes": 8477
+    },
+    "source-reuse-pins.json": {
+      "sha256": "4079a013a24ee480b321429b3ec184430b00265e9b66e45298a9195339b3d0ad",
+      "bytes": 1224
+    },
+    "stress_adapter.py": {
+      "sha256": "a26e4f1388af7eb365abeccdc9691866ebad81226b6674d40a56df7352186a57",
+      "bytes": 92993
+    },
+    "stress_supervisor.py": {
+      "sha256": "9772c2a0f4e33126572c1f9c28eefab71da26839c045245bbce138df0f310678",
+      "bytes": 17644
+    },
+    "successor-pins.pending.json": {
+      "sha256": "48076e737cb6c2cf80f837d8343e21f93786bd3cb6fed66efecb872d62e0e45b",
+      "bytes": 1933
+    },
+    "test-receipt.json": {
+      "sha256": "1f6574474b6b58a608be31b361519f36d61af6c092f53b85809dc37be047e908",
+      "bytes": 748
+    },
+    "test_attribution_measurement.py": {
+      "sha256": "66251e461ca0111c6056c31025471c39fe596614d9b8e82c7a13c6ff52187347",
+      "bytes": 4184
+    },
+    "test_attribution_stress.py": {
+      "sha256": "9da770ade41deaba95908b88b9150f87eb8f81f3709422705beb57d6dac740e5",
+      "bytes": 4174
+    },
+    "test_fresh_process.py": {
+      "sha256": "3c24f6aa1feb4838eded1cd1a15427997d7210747e2e236237179bf0797cbd79",
+      "bytes": 3554
+    },
+    "test_lambda_metadata.py": {
+      "sha256": "3b4a7a76b5827727a9c0d6497bf58c72809fc96b7ae94226e85ff7f9534d664b",
+      "bytes": 5761
+    },
+    "test_pending.py": {
+      "sha256": "bcac5223aa85a4e85e03af2bd0ff229938a505e78edb8de606ba568aef4f4ec6",
+      "bytes": 1101
+    },
+    "test_retry_verifier.py": {
+      "sha256": "b57d99bde645651d9c1d8e0a935cbee1448837d85624b01e5050d5d5efbd2505",
+      "bytes": 4516
+    },
+    "test_session_proxy.py": {
+      "sha256": "78ecedab52f8578952e9a094825c90a75ed24ef61eedbd418cdff6a9051500c2",
+      "bytes": 9793
+    },
+    "test_transport.py": {
+      "sha256": "f631eeedbee43cf9f4f7ee390b327bcbcdd9652e95921647700352923aae066d",
+      "bytes": 10271
+    },
+    "transport_entrypoint.py": {
+      "sha256": "8ab32e5886b693632c8099ae6c459e1cd2bae5386aea5e15cad3da90f9abdcd8",
+      "bytes": 12439
+    },
+    "verify_actual_context.py": {
+      "sha256": "4a9fa666e8e423b03c939899b3949524f6b5f21167b3e2acdeea649795b0af2d",
+      "bytes": 837
+    }
+  },
+  "baseline_activated": false,
+  "aws_calls": 0
+}

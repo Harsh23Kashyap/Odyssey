@@ -1,0 +1,19 @@
+{
+  "action_id": "9c1a8b65fe504c47aef231650266103b",
+  "argv": [
+    "python",
+    "evidence/qualification/postresponse-transport-v17/verify_actual_context.py"
+  ],
+  "completed_utc_ns": 1793124180578223000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 694839208,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793124179881675000,
+  "status": "SUCCEEDED",
+  "why": "Read-only verify actual V17 code and context pins against unchanged V15r2 qualification without constructing driver or activating baseline"
+}
