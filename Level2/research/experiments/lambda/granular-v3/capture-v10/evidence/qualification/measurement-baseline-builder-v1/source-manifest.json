@@ -1,0 +1,29 @@
+{
+  "status": "STAGED_REQUIRES_ROOT_REVIEW",
+  "test_action_id": "62245d70168247568870c3f36a21e3bd",
+  "tests": 9,
+  "files": {
+    "README.md": {
+      "sha256": "77422b9558bf2ae52149837880d89e9541fe70569e961b471c583ca5fdb89277",
+      "bytes": 6459
+    },
+    "prepare_measurement_baseline.py": {
+      "sha256": "b5dd8813da25ce8238afe0869ba8fa079efe16020be0806cb63f57701edeee4c",
+      "bytes": 10218
+    },
+    "test-receipt.json": {
+      "sha256": "c01497f87695a22720827b91d0ef0d7973a376c24d506249f23df58d043909c3",
+      "bytes": 2097
+    },
+    "test_builder.py": {
+      "sha256": "19f0f5db498cc172b750955c3b9885fda4ef1a2955339789673bda09a794ee1d",
+      "bytes": 12915
+    }
+  },
+  "target_package": "evidence/qualification/postresponse-transport-v17",
+  "target_package_index_sha256": "f34aacbed2ea2a1f8b622c08cd5ca7cb9dc8104944f8fc8770af7f6fea4cdffd",
+  "actual_measurement_owner_codepins_verified": true,
+  "actual_baseline_generated": false,
+  "active_package_changed": false,
+  "aws_calls": 0
+}
