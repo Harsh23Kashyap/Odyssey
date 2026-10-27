@@ -2,6 +2,33 @@
 
 ## Current status and next action
 
+**Current query checkpoint: 26/40 accepted, all 36 worker dispatches settled.** The existing verifier session is closed with one successful job; its terminal ledger reconciliation is in progress. Free-space recovery and a fresh controller-fix qualification remain before another query dispatch.
+
+### Recovered AWS example — Q3 / SF10 / 10,240 MB / N1
+
+Attempt `b0fe236c-7545-4a24-b069-89aca8d5e700` is an accepted real Lambda run, recovered from its original response without rerunning SQL. All eight qualification flags are true with zero qualification errors. Its modeling boundary is `application-future-wall-v1`; the earlier worker checkpoint is a different boundary. The complete application target is **75.479360043 seconds**, including finalization. The disjoint stages below sum exactly in integer nanoseconds.
+
+| Stage | Nanoseconds | Seconds |
+|---|---:|---:|
+| `cleanup_ns` | 436526958 | 0.436526958 |
+| `feature_snapshot_ns` | 759576 | 0.000759576 |
+| `fetch_ns` | 42841275348 | 42.841275348 |
+| `input_verify_ns` | 14319410813 | 14.319410813 |
+| `metric_harvest_ns` | 1664698 | 0.001664698 |
+| `other_sequential_ns` | 44381598 | 0.044381598 |
+| `planning_ns` | 175824440 | 0.175824440 |
+| `pre_execution_persist_ns` | 65497219 | 0.065497219 |
+| `pre_execution_serialize_ns` | 6732438 | 0.006732438 |
+| `query_collect_ns` | 8695797082 | 8.695797082 |
+| `reference_load_ns` | 83901 | 0.000083901 |
+| `result_materialize_ns` | 3131478 | 0.003131478 |
+| `result_validate_ns` | 53239 | 0.000053239 |
+| `runtime_setup_ns` | 109115109 | 0.109115109 |
+| `table_register_ns` | 115179881 | 0.115179881 |
+| `finalization_suffix_ns` | 8663926265 | 8.663926265 |
+
+The trace identity audit covers 18,648 distinct Parquet pages and 10,249 batch calls. It records 37,296 codec-decompression boundary events; event count must not be mislabeled as a summed duration or assumed to be call count. Coverage is complete with no errors. Nested operator and codec spans may overlap and are not extra disjoint stages. The saved raw archive supports later component analysis; no new model accuracy is claimed. Verifier session `4af49eea-ccc5-43ac-a7f8-c50992a1155d` was closed with one successful job after a post-settlement cache hold; terminal ledger reconciliation is a separate pending action.
+
 **Q3 response retained; reconciliation in progress:** attempt `b0fe236c-7545-4a24-b069-89aca8d5e700` returned Lambda HTTP 200. Its helper capture join reports complete trace/archive, 134 durable chunks, resource identity checks and final cleanup. The subsequent auditor START GET timed out; the client error handler then raised AttributeError because botocore ReadTimeoutError.response is None. The analysis session closed with zero jobs and terminal accounting; the worker attempt stays pending, with no fabricated zero or retry. V4 stopped and retired its ACK. A hash-bound FINAL_INVOKE_RESPONSE proof now drives ordinary campaign reconciliation (session 95812), with no worker reinvocation. The minimal null-response fix remains evidence-only staged; it passed three focused multi-case tests independently in `f4494885172541da9edbc306cf5a89f3` and all 15 existing client tests in agent action `c6c2097b8e8646b6a3481ff118e44ba7`. Active source/build remain frozen and unchanged.
 
 **Approved disk floor recovered; readiness restarting:** the optional 54 GiB archive target was stopped after the original approved 48 GiB guard became recoverable. The first object is fully archived and verified; the second source disk was independently SHA-256 checked and retained. Only its compressed staging and partial verification files were removed. `disk-headroom-recovery-v1/summary.json` records the intentional interruptions, verified receipt, intact second source, temporary deletions and 51,980,353,536 free bytes versus the unchanged 51,539,607,552 minimum. Prior processes are not relabeled successful. Fresh recorded continuation session 51087 now runs the unchanged V4 preflight/apply after checking these conditions. Query baseline remains 25/40 until new verified outcomes appear.
@@ -124926,9 +124953,18 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | d4b76b89cbaa44eebc7e1dbd5b745540 | readiness | FAILED | [receipt](capture-v10/evidence/actions/d4b76b89cbaa44eebc7e1dbd5b745540/terminal.json) |
 | 712e82666d2341f7a2a95416e26f49cf | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/712e82666d2341f7a2a95416e26f49cf/terminal.json) |
 | 6ef647a15396489480437c5edeecda60 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6ef647a15396489480437c5edeecda60/terminal.json) |
-| c073a001e0bd41e9bcbbd9d6e2ebbf04 | reconcile | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/c073a001e0bd41e9bcbbd9d6e2ebbf04/started.json) |
+| c073a001e0bd41e9bcbbd9d6e2ebbf04 | reconcile | FAILED | [receipt](capture-v10/evidence/actions/c073a001e0bd41e9bcbbd9d6e2ebbf04/terminal.json) |
 | c6c2097b8e8646b6a3481ff118e44ba7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c6c2097b8e8646b6a3481ff118e44ba7/terminal.json) |
 | f4494885172541da9edbc306cf5a89f3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f4494885172541da9edbc306cf5a89f3/terminal.json) |
+| 7095a0dd9cda43d585498a6f0e9a0e8f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7095a0dd9cda43d585498a6f0e9a0e8f/terminal.json) |
+| 833b6664b3854baca20b015f4cc1c4d3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/833b6664b3854baca20b015f4cc1c4d3/terminal.json) |
+| 2b8d80b52c07415da074bc3f618e65ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2b8d80b52c07415da074bc3f618e65ec/terminal.json) |
+| 8e588a20fb6246f0aa9f5df968b5cf5f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8e588a20fb6246f0aa9f5df968b5cf5f/terminal.json) |
+| 5b2fc96769ee45a0b2675ecfbf0e06f4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5b2fc96769ee45a0b2675ecfbf0e06f4/terminal.json) |
+| 07523a8a0a1642e78332dd3ad712b90d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/07523a8a0a1642e78332dd3ad712b90d/terminal.json) |
+| 4af631fc543a4b3ebb4b9816404b77c1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4af631fc543a4b3ebb4b9816404b77c1/terminal.json) |
+| 49f04353011248de822825196bc0dc7a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/49f04353011248de822825196bc0dc7a/terminal.json) |
+| 8ce16d67ce704be1b341caab26afafa1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8ce16d67ce704be1b341caab26afafa1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -185006,7 +185042,7 @@ python -m unittest discover -s evidence/qualification/auditor-null-response-v1/s
 
 </details>
 
-<details><summary>reconcile · STARTED / NO TERMINAL RECEIPT · c073a001e0bd41e9bcbbd9d6e2ebbf04</summary>
+<details><summary>reconcile · FAILED · c073a001e0bd41e9bcbbd9d6e2ebbf04</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -185018,9 +185054,9 @@ python -m unittest discover -s evidence/qualification/auditor-null-response-v1/s
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-27T10:25:51.686715+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-27T10:25:51.686715+00:00 · **UTC completion:** 2026-10-27T10:40:47.757482+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** None
 
 **Outcome:**
 
@@ -185028,8 +185064,10 @@ python -m unittest discover -s evidence/qualification/auditor-null-response-v1/s
 {}
 ```
 
+**Recorded failure:** {"message": "LOCAL_ARCHIVE_CACHE_MAINTENANCE_HOLD; query remains settled; CacheHoldError", "type": "CacheHoldError"}
 
-[Machine receipt](capture-v10/evidence/actions/c073a001e0bd41e9bcbbd9d6e2ebbf04/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/c073a001e0bd41e9bcbbd9d6e2ebbf04/terminal.json)
 
 </details>
 
@@ -185084,6 +185122,249 @@ python -m unittest discover -s evidence/qualification/auditor-null-response-v1/s
 
 
 [Machine receipt](capture-v10/evidence/actions/f4494885172541da9edbc306cf5a89f3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7095a0dd9cda43d585498a6f0e9a0e8f</summary>
+
+**Why:** Validate V13 evidence-only candidate merges null-response regressions into existing allowed test_archive_auditor_session.py path without active source/gate changes.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/auditor-null-response-v1/v13-promotion/run_staged_merged_tests.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:32:27.344700+00:00 · **UTC completion:** 2026-10-27T10:32:27.846306+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7095a0dd9cda43d585498a6f0e9a0e8f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 833b6664b3854baca20b015f4cc1c4d3</summary>
+
+**Why:** Independently check V13 candidate bytes, compatibility allowlist and protected current context without promotion or admission while pending response recovery continues.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/auditor-null-response-v1/v13-promotion/inspect_recipe.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:34:08.221406+00:00 · **UTC completion:** 2026-10-27T10:34:08.260074+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/833b6664b3854baca20b015f4cc1c4d3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2b8d80b52c07415da074bc3f618e65ec</summary>
+
+**Why:** Diagnose slow archive transport using a bounded conditional64KiB range read of the known pending object; no worker invocation, ledger mutation or full-object verification claim.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/archive-range-read-probe-v1/probe.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:41:31.760662+00:00 · **UTC completion:** 2026-10-27T10:41:35.417484+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2b8d80b52c07415da074bc3f618e65ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8e588a20fb6246f0aa9f5df968b5cf5f</summary>
+
+**Why:** Validate evidence-only finally closure for recovered settlement, cache holds and secondary auditor close failure; preserve durable outcome/no-reinvoke semantics.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/auditor-null-response-v1/v13-promotion-v2/run_staged_tests.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:43:54.811637+00:00 · **UTC completion:** 2026-10-27T10:43:55.457166+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8e588a20fb6246f0aa9f5df968b5cf5f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5b2fc96769ee45a0b2675ecfbf0e06f4</summary>
+
+**Why:** Close only the already charged verifier session after the worker outcome settled but cache maintenance prevented normal finally-close; exact existing job identity and immutable CLOSE protocol, no Lambda invocation.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/auditor-null-response-v1/close_existing_session.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:44:11.586876+00:00 · **UTC completion:** 2026-10-27T10:44:19.577991+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5b2fc96769ee45a0b2675ecfbf0e06f4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 07523a8a0a1642e78332dd3ad712b90d</summary>
+
+**Why:** Inspect the already closed pending verifier session for terminal reconciliation; preflight only, no Lambda invocation or ledger writes.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:44:55.549488+00:00 · **UTC completion:** 2026-10-27T10:45:16.102582+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/07523a8a0a1642e78332dd3ad712b90d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4af631fc543a4b3ebb4b9816404b77c1</summary>
+
+**Why:** Independently verify staged recovery finally-close and null-response fixes against existing and new tests, without active source changes or AWS.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/auditor-null-response-v1/v13-promotion-v2/run_staged_tests.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:45:20.970712+00:00 · **UTC completion:** 2026-10-27T10:45:21.568110+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4af631fc543a4b3ebb4b9816404b77c1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 49f04353011248de822825196bc0dc7a</summary>
+
+**Why:** Full-GET reconcile the reviewed closed verifier session for accepted Q3, preserving all invocation charges and without dispatching Lambda.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py --apply --review evidence/qualification/auditor-null-response-v1/session-close-recovery/root-reviewed-terminal-reconciliation.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:45:43.349451+00:00 · **UTC completion:** 2026-10-27T10:46:09.691031+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/49f04353011248de822825196bc0dc7a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8ce16d67ce704be1b341caab26afafa1</summary>
+
+**Why:** Apply four reviewed allowlisted Python/test candidate files after all worker and verifier attempts settled; preserve protected metadata and exact backups, no cloud dispatch or admission.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/auditor-null-response-v1/v13-promotion-v2/apply_reviewed_candidate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:48:17.999365+00:00 · **UTC completion:** 2026-10-27T10:48:18.225749+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8ce16d67ce704be1b341caab26afafa1/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->

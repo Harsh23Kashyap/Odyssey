@@ -2511,11 +2511,31 @@ def resolve_attempt(root, block, attempt_id, proof_path, config=None):
         state = CellState(config['blocks'][block], [r for r in records if r['cell_id'] == cell['cell_id']], cell_id=cell['cell_id'])
         timing_path = base / 'invoke-controller-timing.json'
         timing = json.loads(timing_path.read_text())['controller_round_trip_ns'] if timing_path.exists() else None
-        with ControllerTimings(base, attempt_id, operation='reconcile_without_reinvoke').activate():
-            outcome = settle_response(root, config, block, cell, state, s3, base, request, dispatch, metadata, payload, timing,
-                                      auditor=auditor)
-        if auditor is not None:
-            auditor.close()
+        settlement_error = None
+        try:
+            with ControllerTimings(base, attempt_id, operation='reconcile_without_reinvoke').activate():
+                outcome = settle_response(root, config, block, cell, state, s3, base, request, dispatch, metadata, payload, timing,
+                                          auditor=auditor)
+        except BaseException as error:
+            settlement_error = error
+            raise
+        finally:
+            if auditor is not None:
+                try:
+                    auditor.close()
+                except BaseException as close_error:
+                    # A close failure cannot replace a settlement/cache error or undo a durable OUTCOME.
+                    close_receipt = base / ('recovery-auditor-close-error-' + uuid.uuid4().hex + '.json')
+                    try:
+                        atomic_create_json(close_receipt, {'attempt_id': attempt_id,
+                            'operation': 'reconcile_without_reinvoke', 'error_type': type(close_error).__name__,
+                            'settlement_error_type': type(settlement_error).__name__ if settlement_error is not None else None,
+                            'worker_reinvoked': False, 'attempt_cap_refunded': False})
+                    except BaseException as receipt_error:
+                        close_error.add_note('AUDITOR_CLOSE_RECEIPT_FAILED:' + type(receipt_error).__name__)
+                    if settlement_error is None:
+                        raise
+                    settlement_error.add_note('AUDITOR_CLOSE_FAILED:' + type(close_error).__name__)
         return {'resolved': attempt_id, 'recovery': proof['kind'], 'cohort': outcome['cohort'], 'attempt_cap_refunded': False}
     response_path = contained(root, proof['response_path'])
     if response_path != (base / 'aws-error-response.json').resolve():

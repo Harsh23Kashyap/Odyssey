@@ -871,11 +871,16 @@ class SessionClient:
         try:
             response = self.s3.get_object(Bucket=self.binding["bucket"], Key=key)
         except BaseException as error:
-            code = getattr(error, "response", {}).get("Error", {}).get("Code")
-            status = getattr(error, "response", {}).get("ResponseMetadata", {}).get("HTTPStatusCode")
+            error_response = getattr(error, "response", None)
+            if not isinstance(error_response, dict):
+                error_response = {}
+            error_details = error_response.get("Error")
+            metadata = error_response.get("ResponseMetadata")
+            code = error_details.get("Code") if isinstance(error_details, dict) else None
+            status = metadata.get("HTTPStatusCode") if isinstance(metadata, dict) else None
             if allow_missing and (code in ("NoSuchKey", "NotFound", "404") or status == 404):
                 return None
-            raise SessionAuditError("SESSION_OBJECT_GET_FAILED") from None
+            raise SessionAuditError("SESSION_OBJECT_GET_FAILED") from error
         body = response.get("Body")
         if body is None:
             raise SessionAuditError("SESSION_OBJECT_BODY_MISSING")
