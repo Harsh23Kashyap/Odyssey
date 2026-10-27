@@ -1,0 +1,11 @@
+{
+  "status": "ROOT_REVIEWED_BOUNDED_FULLGET_RECOVERY",
+  "manifest_sha256": "6cdb46b539a9b0ce532478410e6ed07f24394d6da3e7f1ae155518a083a780ef",
+  "attempt_id": "777b21a0-ee55-475d-8f53-07f8cb675e5f",
+  "max_full_verifications": 3,
+  "worker_reinvocation_allowed": false,
+  "reviewer": "root",
+  "offline_preflight_action": "c497d145c1b54d6295009b606ded5d1c",
+  "local_test_action": "712214dd588f4524bcb5bc92918a982f",
+  "scope": "Process-scoped complete-S3-verifier transport retries only; normal campaign reconcile accounting, identities and eligibility checks remain in effect."
+}
