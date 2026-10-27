@@ -1,0 +1,20 @@
+{
+  "status": "PENDING_ROOT_REVIEW",
+  "reviewer": null,
+  "block": "calibration",
+  "scope": "CALIBRATION_ONLY",
+  "expected_counters": null,
+  "required_file_pins": null,
+  "source_freeze_sha256": "bf7c78815a37e115bbedc0e4fcdcd6f24dbbe5765788024dce50cfa57202d1c3",
+  "build_manifest_sha256": "8477bc91b3273d51cb53e59d1f54ce8ea4ea0fda4eddc2064b85773f846db283",
+  "canonical_qualification_sha256": "b182e10d3c58dca4109062d92820a5a7df91d9e2f7ff6061a6b67dbd242c0b79",
+  "stop_request_sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33",
+  "global_ceiling": 15584,
+  "auditor_session_ceiling": 1536,
+  "max_query_attempts": 8,
+  "max_new_sessions": 8,
+  "shared_block_allocation": 634,
+  "required_readiness_cells": 40,
+  "main_campaign_admitted": false,
+  "reserve_access": false
+}

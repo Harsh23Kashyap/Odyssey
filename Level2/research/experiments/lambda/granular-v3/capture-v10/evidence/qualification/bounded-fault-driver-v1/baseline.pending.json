@@ -1,0 +1,1 @@
+{"status":"PENDING_ROOT_REVIEW","reviewer":null,"scope":"FAULTS_ONE_ATTEMPT_ONLY","max_worker_attempts":1,"cell_cap":1,"fault_cells":16,"fault_allocation":16,"global_ceiling":15584,"max_new_sessions":2,"analysis_ceiling":1536,"main_campaign_admitted":false,"reserve_access":false,"pins":null,"counters":null,"allowed_qualification_errors":null,"required_gates":null}

@@ -1,0 +1,17 @@
+--- evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v8/run_bounded_readiness.py
++++ measurement_adapter.py
+@@ -678,7 +678,7 @@
+             "DNS_WRAPPER_TARGET_OR_LOG_BINDING_MISMATCH")
+     children = [doc for doc in named if doc["action_id"] != wrapper["action_id"]]
+     if target_rel == "python/campaign.py":
+-        operations = [value for value in target_args if value in ("readiness", "stress", "render-journal")]
++        operations = [value for value in target_args if value in ("readiness", "stress", "calibration", "overhead", "render-journal")]
+         require(len(operations) == 1, "CAMPAIGN_OPERATION_NOT_EXACTLY_IDENTIFIED")
+         operation = operations[0]
+         if operation == "render-journal":
+@@ -1614,4 +1614,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
++    raise RuntimeError("IMPORT_ONLY_MEASUREMENT_ADAPTER_NO_STANDALONE_DISPATCH")

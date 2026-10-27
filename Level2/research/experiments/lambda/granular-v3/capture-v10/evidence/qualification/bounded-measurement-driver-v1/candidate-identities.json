@@ -1,0 +1,17 @@
+{
+  "status": "INDEPENDENTLY_REVIEWED_PENDING_BASELINES_NOT_OPERATIONALLY_ADMITTED",
+  "files": {
+    "measurement_supervisor.py": "aa7f9e4cfe816670a3ae28af1470bb7cce9e4299a65ffade8ec8c07457b3912e",
+    "measurement_adapter.py": "e6671d7bc5bba21dad1ed28fc31ce0139eb57b123bcb18dbaa2311419b941b15",
+    "audit_measurement_sessions.py": "b1619befa0ddf05d39814bf27a4aa5de9d82e50cc78409ef72b077d4a43a23ce",
+    "source-reuse-pins.json": "53345804ea0fa576723aa9f6d191a5dc48ea13ad988d2a8a1c12073d7bd347c0",
+    "calibration.pending.json": "d739f18127c871e4e569d85291ddac2fc3a99a683a14e0232a3a7d73329bf605",
+    "overhead.pending.json": "e50ba5618493f844ba1e198f45fb8b034c8b5c6cfab686f0ca96231a763eda09",
+    "README.md": "628189d293feb2142f32e921f620e8f1434f5eb6c07502a4ff86f4591c0fd409"
+  },
+  "tests": 13,
+  "test_action_id": "f6391723b10a4a99aaba993d52284914",
+  "aws_calls": 0,
+  "operational_ack_writes": 0,
+  "partial_empty_session_policy": "FAIL_CLOSED_DEDICATED_RECOVERY_REQUIRED"
+}
