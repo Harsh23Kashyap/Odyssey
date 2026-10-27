@@ -1,0 +1,8 @@
+{
+  "actual_reserve_data_accessed": false,
+  "candidate_manifest_sha256": "07094831cb7f0197ce8272cf6dd65af64275f899c5522acba978c357e4271cfa",
+  "note": "Original source and prior review/test evidence are preserved. Do not use this version for capture.",
+  "operational_admission": false,
+  "status": "NO_GO_SUPERSEDED_CANDIDATE",
+  "successor": "sealed-reserve-capture-v3"
+}

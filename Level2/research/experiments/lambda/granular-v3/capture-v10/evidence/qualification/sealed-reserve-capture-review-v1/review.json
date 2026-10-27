@@ -1,0 +1,40 @@
+{
+  "findings": [
+    {
+      "code": "NONRESERVE_PENDING_AND_COVERAGE_NOT_ENFORCED",
+      "detail": "Admission/run accept an arbitrary nonreserve_ledgers mapping, including empty; source never requires all configured nonreserve ledgers with existence-aware hashes or refuses their unresolved worker dispatches. Core run_block checks only selected reserve pending state. Require complete current nonreserve snapshot, identities and terminal accounting before ACK.",
+      "priority": 1
+    },
+    {
+      "code": "PRODUCTION_MODULE_ORIGIN_NOT_ASSERTED",
+      "detail": "main inserts source path then imports campaign/controller without checking cached module origins; on-disk pinned bytes do not prove executed module identity. Assert exact production origins and restore sys.path. Retain model origin validation.",
+      "priority": 1
+    },
+    {
+      "code": "ACK_POSTWRITE_DURABILITY_ERROR_CAN_LEAVE_OWNED_ACK",
+      "detail": "Ownership is assigned only after create flush/fsync and sha return. An exception after exclusive creation/write leaves ownership None; matching complete ACK can remain. Track exclusive creation and expected canonical bytes safely before durability step; preserve changed/unowned/ambiguous partial files.",
+      "priority": 2
+    }
+  ],
+  "independent_tests": {
+    "count": 8,
+    "scope": "isolated synthetic roots only",
+    "status": "PASS"
+  },
+  "limitations": [
+    "No actual reserve tree/data read",
+    "No AWS or active source/gate changes",
+    "Synthetic tests mock campaign/SDK and gate receipts; core fullGET protocol integration not established",
+    "Author is preparing separate v2 successor; v1 remains immutable and is not admitted"
+  ],
+  "positive_checks": [
+    "All29 required named gates and exact160cells conditioning2 retained10 cap24 policy are checked",
+    "stdout/stderr Python and file descriptors are sealed during capture; main sanitizes propagated errors",
+    "Dedicated auditor wrapper enforces sealed_mode, exact reserve namespace and INTEGRITY_ONLY",
+    "No invocation retry loop, unseal operation or consumption marker",
+    "Public capture/access summaries filter measurements to hashes counts flags status"
+  ],
+  "reviewed_manifest_sha256": "07094831cb7f0197ce8272cf6dd65af64275f899c5522acba978c357e4271cfa",
+  "reviewed_source_sha256": "ba4bbde5f4e75c7200214d2a73521b1f225b9301ec7b1eb54543c92f73ceca7f",
+  "status": "BLOCKED_PENDING_SUCCESSOR_FIXES"
+}

@@ -1,0 +1,13 @@
+{
+  "active_source_changed": false,
+  "actual_reserve_data_accessed": false,
+  "aws_calls": 0,
+  "candidate_identities_sha256": "bb5d04f64a14b25c813d2068b3992c1eeb4b3292406b3f2518aa8984caad8d21",
+  "independent_root_test_action": "34a47f7c1ff4442dad28f3e8f6ae3436",
+  "operational_admission": false,
+  "peer_review_path": "evidence/qualification/sealed-reserve-capture-review-v3/review.json",
+  "status": "ROOT_ACCEPTED_STAGED_SYNTHETIC_TOOLING_ONLY",
+  "synthetic_tests_passed": 22,
+  "v1_status": "NO_GO",
+  "v2_status": "NO_GO"
+}

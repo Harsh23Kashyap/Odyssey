@@ -1,0 +1,40 @@
+{
+  "candidate_manifest_sha256": "bb5d04f64a14b25c813d2068b3992c1eeb4b3292406b3f2518aa8984caad8d21",
+  "candidate_source_hashes": {
+    "reserve_privacy.py": "f6ae484129747934697c61ddf000df8c1bb4a4096e404bb059678ef758d238de",
+    "sealed_capture.py": "edd0e771f9727d9d68172a547472095fa69f6c34acbfde4c9b3771a7e7b216ac",
+    "sealed_recovery.py": "9888f220c3ee913f10b875350ae9da0a2abeb88c01a10b51b6b330a709cdcd2e"
+  },
+  "independent_test_action_id": "bacf523321fe40f8928a11508ade8142",
+  "independent_test_count": 22,
+  "limits": [
+    "No actual reserve tree or data, AWS, ACK, active source or gate was accessed/changed by review",
+    "Gates and orchestration SDK objects are synthetic; native CellState, source modules, privacy writers and protocol validators are real where documented by tests",
+    "Final concrete reviewed admission, complete actual scientific gates and current ledger/source baselines remain required before any operational use",
+    "No main/reserve capture or cloud platform completeness is established by this staging review"
+  ],
+  "prior_v1_no_go_unchanged": true,
+  "prior_v1_review": "../sealed-reserve-capture-review-v1/review.json",
+  "prior_v2_no_go_unchanged": true,
+  "resolved_findings": [
+    "Exact configured nonreserve ledger coverage, existence/hash and unresolved-worker refusal",
+    "Exact production/support module origins and restored import path",
+    "Exclusive ACK ownership before fsync; matching owned ACK retired after durability error",
+    "Proof-linked joint pending session recovery preserves original worker bytes and charges",
+    "Original native access/action/terminal clocks preserved privately with hash-linked public clock-free new records; existing history untouched",
+    "Final manifest/source/gate recheck before successful public result",
+    "Feasible and confirmed-resource-infeasible terminal cells counted separately; UNKNOWN/pending excluded from terminal/platform acceptance",
+    "Terminal reserve capture NOOP with160known cells creates noACK and calls noCLI/SDK; exhausted unknown cells fail before ACK when no dispatchable work remains"
+  ],
+  "reviewed_controls": [
+    "29 named scientific prerequisite gates and strict pending/final admission",
+    "160-cell conditioning2 retained10 cap24 plus bounded worker/session slices and original shared accounting",
+    "Python and OS stdout/stderr sealing and safe outer failure envelope",
+    "Exact INTEGRITY_ONLY request namespace and real private session DISPATCH guard instead of invented historical fields",
+    "S3-only session protocol fullGET with actual200/noContentRange/body length/close and original validator/callback; no fabricated Invoke response",
+    "Original worker reconciliation through normal CLI with zero worker execution guard; zero-dispatch platform path",
+    "No query retry loop, no unseal operation, no consumption marker",
+    "Actual158feasible+2confirmedOOMcap fixture accepted for terminal/platform; same checksum-failure cap remains UNKNOWN and is rejected"
+  ],
+  "status": "NO_BLOCKING_SOURCE_FINDINGS_STAGING_ONLY"
+}

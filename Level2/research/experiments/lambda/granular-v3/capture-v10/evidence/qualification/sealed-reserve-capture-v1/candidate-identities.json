@@ -1,0 +1,15 @@
+{
+  "status": "EVIDENCE_ONLY_PENDING_INDEPENDENT_REVIEW_NO_FINAL_ADMISSION",
+  "test_action_id": "a91e4194966a4152969ccb3a0c95c3c6",
+  "test_count": 8,
+  "files": {
+    "sealed_capture.py": "ba4bbde5f4e75c7200214d2a73521b1f225b9301ec7b1eb54543c92f73ceca7f",
+    "test_sealed_capture.py": "7338e318a2aae0a7ef6f1cc3a3ef5786d7fbf1f999edd0ebcb8f243db005cccd",
+    "admission.pending.json": "816ce07709e2826933f4ec34b4065a5239780ab0632b3d9cb54f3db113766aa8",
+    "README.md": "dc266efed4713e8a13baef2f376bb376ebb3967fb1247fecb4ab3e23f919e8c5"
+  },
+  "actual_reserve_data_access": false,
+  "aws_calls": 0,
+  "active_source_changes": false,
+  "baseline_generated": false
+}
