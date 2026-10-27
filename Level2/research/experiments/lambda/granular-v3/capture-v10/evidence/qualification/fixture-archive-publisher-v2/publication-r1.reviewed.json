@@ -1,0 +1,11 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "configuration_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "fixtures": 3,
+  "lambda_invocations_authorized": 0,
+  "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+  "output_path": "evidence/inputs/output-fixtures/publication-r1",
+  "publisher_sha256": "d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069",
+  "reviewer": "root: exact three r3 bytes and source/reference closure verified; independent publisher review passed",
+  "status": "ROOT_REVIEWED_FIXTURE_PUBLICATION"
+}

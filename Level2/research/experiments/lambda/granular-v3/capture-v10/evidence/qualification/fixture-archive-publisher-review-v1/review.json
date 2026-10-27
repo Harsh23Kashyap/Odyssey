@@ -1,0 +1,40 @@
+{
+  "active_source_changes": false,
+  "actual_publication": false,
+  "aws_calls": 0,
+  "findings": [
+    {
+      "code": "IMPLICIT_SDK_PUT_RETRY",
+      "detail": "explicit_s3 uses total_max_attempts3 for S3, contradicting no-second-PUT promise despite application single call. Configure S3 write total1 and prove actual Config passed through fake Session.client; STS retries can remain separate.",
+      "priority": 1
+    },
+    {
+      "code": "PUBLISHER_SOURCE_NOT_RECHECKED",
+      "detail": "Final catalog rechecks r3 closure/config but not publisher __file__ SHA captured before PUT. Require stable source through publication and no catalog on mutation.",
+      "priority": 1
+    },
+    {
+      "code": "DEFINITE_FAILURES_MISCLASSIFIED_AMBIGUOUS",
+      "detail": "Catch-all Exception labels AccessDenied/TLS/logic errors as unknown acknowledgment. Distinguish conditional412, concrete transport ambiguity and definite failures; preserve safe error classification and never issue a second PUT. Add committed-lost-ACK and precommit-absent tests.",
+      "priority": 2
+    }
+  ],
+  "independent_tests": {
+    "count": 5,
+    "scope": "actual local nonreserve r3 provenance plus isolated FakeS3; no AWS",
+    "status": "PASS"
+  },
+  "positive_checks": [
+    "Exact pinned r3 manifest+validator and all three artifact byte strings",
+    "Content-addressed campaign keys and IfNoneMatch conditional writes",
+    "HEAD not treated as proof: conditional complete200 nonrange GET checks ETag raw VersionId bytes SHA and closes body",
+    "Raw null and absent VersionId represented explicitly as mutable unversioned identity, genuine version only called VERSION_PINNED",
+    "Exclusive fresh local outputs and no catalog until all three objects verified"
+  ],
+  "reserve_data_access": false,
+  "schema_coordination": "Future runtime and role-loader successor must accept storage_identity_mode/version_state/etag and exact raw version representation, verify http_status200+complete_get+IfNoneMatch receipt and final revised publisher SHA; current version-pinned-only role/runtime cannot be admitted with new catalog. Runtime author notified.",
+  "source_files_verified": 4,
+  "source_identities_sha256": "d98f6644a0930724c49a3323758be87890355cd8a6d3ced873a0edbe1de29db7",
+  "source_sha256": "2165326406ef7f21e6e76c64387af5c4c43b720d1230b37f90be1c037986c11a",
+  "status": "BLOCKED_PENDING_PUBLISHER_FIXES"
+}

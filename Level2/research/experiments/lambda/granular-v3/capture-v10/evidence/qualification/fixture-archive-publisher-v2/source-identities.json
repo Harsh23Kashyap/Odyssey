@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "tests": {
+    "action_id": "0af7715aa168491cafc1dd625b69e203",
+    "count": 9,
+    "result": "PASS"
+  },
+  "files": {
+    "publish_fixtures.py": "d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069",
+    "test_publish_fixtures.py": "61443ed1b8acd69f81d0e405e58d66087f32ce970afb3300f4f55a311e523658",
+    "README.md": "23de0655dc100b13d638b8780a524de6b54364d327c09971cb7cc9ff853b73b0",
+    "publication.pending.json": "6e5bb09e20efce12c458827c98be9e1ec47bbb2c8a14f426434816288d787483"
+  }
+}

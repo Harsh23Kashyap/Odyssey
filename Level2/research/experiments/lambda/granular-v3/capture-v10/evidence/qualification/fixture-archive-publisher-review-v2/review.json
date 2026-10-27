@@ -1,0 +1,49 @@
+{
+  "independent_test_action_id": "3ef778d7b1864834868673afc0fc3780",
+  "independent_test_count": 9,
+  "limits": [
+    "No actual publishing/AWS/active source/gate/reserve access",
+    "Fresh explicit root-reviewed publication manifest remains required for CLI apply",
+    "Runtime-v2 and roleloader successor must pin this final publisher SHA and storage schema before consuming a resulting catalog",
+    "Staging review does not qualify an output worker or admit the campaign"
+  ],
+  "publisher_sha256": "d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069",
+  "resolved_findings": [
+    "S3 SDK total_max_attempts1 proven through fakeSession actual Config; STS configuration separate",
+    "Publisher SHA captured before PUT, bound consistently in receipts and rechecked before final catalog",
+    "Only concrete transport exception types and conditional412 reconcile by wholeGET; AccessDenied/TLS/logic failures stop truthfully without GET/catalog",
+    "Committed lost-ACK and uncommitted timeout tests each issue one PUT; missing/wrong stored bytes cannot produce catalog"
+  ],
+  "runtime_coordination": {
+    "fields": [
+      "storage_identity_mode",
+      "version_state",
+      "etag",
+      "version_id"
+    ],
+    "new_receipt_field": "put_error is None for acknowledged success, otherwise safe class/code/http status; definite failures issue no successful receipt",
+    "outcomes_unchanged": [
+      "ACKNOWLEDGED",
+      "PREEXISTING_CONDITIONAL_CONFLICT",
+      "PUT_ACK_UNKNOWN_RECONCILED_BY_FULL_GET"
+    ],
+    "receipt_checks": [
+      "http_status200",
+      "complete_gettrue",
+      "publication_precondition IfNoneMatch:*",
+      "manifest/publisher/config SHA",
+      "matching mode-specific mutation_limit"
+    ],
+    "required_publisher_sha256": "d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069"
+  },
+  "source_identities_sha256": "e0c783cca4fe91155affe67efd20f5f4d4b7b8e163cfe2a72b7ec0b7a294692f",
+  "status": "NO_BLOCKING_SOURCE_FINDINGS_STAGING_ONLY",
+  "v1_no_go_unchanged": true,
+  "verified_contract": [
+    "Exact3r3 fixture bytes and full source/reference/SQL/schema/logical-digest preflight",
+    "Conditional SHA-addressed keys, no overwrite or second PUT",
+    "Complete200 nonrange IfMatch GET proves full length/SHA/rawVersion/ETag and closes body",
+    "VERSION_PINNED/VERSIONED only for genuine nonnull version; absent and literalnull retain explicit mutable modes",
+    "Catalog exclusive creation only after all3receipts and final provenance/config/publisher source checks"
+  ]
+}

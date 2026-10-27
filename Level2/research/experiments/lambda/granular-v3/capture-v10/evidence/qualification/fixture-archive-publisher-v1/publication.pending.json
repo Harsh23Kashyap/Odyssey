@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_ROOT_REVIEW",
+  "reviewer": null,
+  "campaign_id": null,
+  "publisher_sha256": "2165326406ef7f21e6e76c64387af5c4c43b720d1230b37f90be1c037986c11a",
+  "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+  "configuration_sha256": null,
+  "output_path": null
+}

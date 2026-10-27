@@ -1,0 +1,6 @@
+{
+  "actual_publication": false,
+  "note": "Preserved SDK retry, source stability and failure-classification findings; do not use for publication.",
+  "status": "NO_GO_SUPERSEDED_CANDIDATE",
+  "successor": "fixture-archive-publisher-v2"
+}
