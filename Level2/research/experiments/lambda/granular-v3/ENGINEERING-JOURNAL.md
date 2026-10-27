@@ -2,6 +2,8 @@
 
 ## Current status and next action
 
+**Approved disk floor recovered; readiness restarting:** the optional 54 GiB archive target was stopped after the original approved 48 GiB guard became recoverable. The first object is fully archived and verified; the second source disk was independently SHA-256 checked and retained. Only its compressed staging and partial verification files were removed. `disk-headroom-recovery-v1/summary.json` records the intentional interruptions, verified receipt, intact second source, temporary deletions and 51,980,353,536 free bytes versus the unchanged 51,539,607,552 minimum. Prior processes are not relabeled successful. Fresh recorded continuation session 51087 now runs the unchanged V4 preflight/apply after checking these conditions. Query baseline remains 25/40 until new verified outcomes appear.
+
 **Continuation guard validation:** action `c68de28c29fe4a51ba79e66c70274e8c` passed six mocked tests covering missing archive summary, insufficient free space, an existing ACK, invalid verification receipt, failed preflight, and exact preflight-before-apply ordering. Tests launched no AWS subprocesses. The live archive and readiness waiter remain unchanged.
 
 **First storage recovery completed:** inactive Q9 fixture leaf `helper-small-arena-v1/query-fixtures-002/vm/q9/run001-work/fresh-overlay.qcow2` was uploaded, full-GET checked, decompressed to its original SHA-256/size, then locally pruned. The per-path receipt is retained under `disk-headroom-recovery-v1/`. Free space reached 51,816,357,888 bytes immediately afterward; continuing archive staging can temporarily reduce that value, so no query launch is inferred until terminal checks pass.

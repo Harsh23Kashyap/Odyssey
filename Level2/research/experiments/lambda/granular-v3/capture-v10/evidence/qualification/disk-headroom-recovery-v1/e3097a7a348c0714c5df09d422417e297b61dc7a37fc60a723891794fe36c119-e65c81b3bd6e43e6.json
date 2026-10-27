@@ -1,0 +1,167 @@
+{
+  "path": "evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/vm/q9/run001-work/fresh-overlay.qcow2",
+  "sha256": "e3097a7a348c0714c5df09d422417e297b61dc7a37fc60a723891794fe36c119",
+  "bytes": 1193934848,
+  "backing_chain": [
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 1193934848,
+            "filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/vm/q9/run001-work/fresh-overlay.qcow2",
+            "format": "file",
+            "actual-size": 1193934848,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "backing-filename-format": "qcow2",
+      "virtual-size": 17179869184,
+      "filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/platform-group-allocation-v1/helper-small-arena-v1/query-fixtures-002/vm/q9/run001-work/fresh-overlay.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 1193934848,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "full-backing-filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+      "backing-filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+      "dirty-flag": false
+    },
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 473563136,
+            "filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+            "format": "file",
+            "actual-size": 473563136,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "backing-filename-format": "qcow2",
+      "virtual-size": 17179869184,
+      "filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 473563136,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "full-backing-filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+      "backing-filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+      "dirty-flag": false
+    },
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 1086193664,
+            "filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+            "format": "file",
+            "actual-size": 1086193664,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "backing-filename-format": "qcow2",
+      "virtual-size": 17179869184,
+      "filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 1086193664,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "full-backing-filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+      "backing-filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+      "dirty-flag": false
+    },
+    {
+      "children": [
+        {
+          "name": "file",
+          "info": {
+            "children": [],
+            "virtual-size": 621284352,
+            "filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+            "format": "file",
+            "actual-size": 621285376,
+            "format-specific": {
+              "type": "file",
+              "data": {}
+            },
+            "dirty-flag": false
+          }
+        }
+      ],
+      "virtual-size": 3758096384,
+      "filename": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 621285376,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "dirty-flag": false
+    }
+  ],
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/disk-headroom-recovery-v1/e3097a7a348c0714c5df09d422417e297b61dc7a37fc60a723891794fe36c119.qcow2.gz",
+  "compressed_sha256": "048f2cdebccef864f99130428e1622b6d7ab95571febf25c77f0fbb54d6a6609",
+  "version_id": null,
+  "full_get_and_reconstruction_verified": true,
+  "local_prune_started_ns": 1793095356390901000,
+  "local_prune_completed_ns": 1793095357009728000
+}

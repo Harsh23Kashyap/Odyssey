@@ -1,0 +1,21 @@
+{
+  "status": "OPTIONAL_EXTRA_HEADROOM_CAPTURE_STOPPED_AFTER_APPROVED_FLOOR_RECOVERED",
+  "completed_ns": 1793095916797719000,
+  "receipts": [
+    "evidence/qualification/disk-headroom-recovery-v1/e3097a7a348c0714c5df09d422417e297b61dc7a37fc60a723891794fe36c119-e65c81b3bd6e43e6.json"
+  ],
+  "unpruned_second_original": "evidence/qualification/platform-group-allocation-v1/checksum-requalification-v1/query-fixtures-001/vm/q9/run001-work/fresh-overlay.qcow2",
+  "removed_temporary_copies": [
+    {
+      "path": "evidence/qualification/disk-headroom-recovery-v1/179c34772090e0845bb1b53697da07b544e19a0ca282ee212286b7f76a467970.gz",
+      "bytes": 715436603
+    },
+    {
+      "path": "evidence/qualification/disk-headroom-recovery-v1/179c34772090e0845bb1b53697da07b544e19a0ca282ee212286b7f76a467970.verify.gz",
+      "bytes": 109051904
+    }
+  ],
+  "free_bytes": 51980353536,
+  "approved_min_free_bytes": 51539607552,
+  "previous_processes_interrupted_not_successful": true
+}
