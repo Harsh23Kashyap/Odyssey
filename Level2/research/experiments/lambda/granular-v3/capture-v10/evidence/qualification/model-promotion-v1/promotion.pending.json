@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_ROOT_REVIEW",
+  "reviewer": null,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "record_blocks": [
+    "discovery",
+    "auxiliary"
+  ],
+  "gates": [
+    "freeze-source",
+    "build",
+    "operator-mapping",
+    "discovery",
+    "platform-discovery",
+    "auxiliary",
+    "platform-auxiliary"
+  ],
+  "capture_files": null,
+  "analysis_driver_sha256": "681fbfb336ccd05d48bd712f78c1a3599202db6de53021a8d5aec3421b17b94d",
+  "analysis_admission": {
+    "path": null,
+    "sha256": null
+  },
+  "generation_path": null,
+  "generation_manifest_sha256": null,
+  "model_file_sha256": null,
+  "model_sha256": null,
+  "confirmation_access": false,
+  "reserve_access": false,
+  "source_closure_sha256": "ed18b24755164748121522410616dd84f14427bc6cf212398f580507eca5fe9f",
+  "weight_policy_sha256": "52d701ca330e6f94d65041442de50fa81d9340d1906ac7546191238c3045bef5"
+}

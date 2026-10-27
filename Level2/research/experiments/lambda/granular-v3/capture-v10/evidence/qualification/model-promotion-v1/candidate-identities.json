@@ -1,0 +1,18 @@
+{
+  "status": "EVIDENCE_ONLY_PENDING_REVIEW_NOT_INSTALLED",
+  "test_action_id": "3d6784bc7a7743fabf110c8a0ddbc06a",
+  "test_count": 6,
+  "files": {
+    "model_promotion.py": "a65a6480b8e5c2f3a3eca94ee7dbc43c75feaa4b4a92957c916ec9589dc00ce9",
+    "campaign.original.py": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+    "campaign.candidate.py": "afd52fc76ef60fd197cdd0d61f372908eedecf62ac6b20bb315e99f596dea208",
+    "campaign.diff": "0860ab79e94fba61db73950f87f0f44a02a27f0a995347ee96d1a3dd7ca2b41c",
+    "promotion.pending.json": "7093a485af08fb23ebd00502452f3b64d362db017e634898dec91e3fc2ae206b",
+    "test_model_promotion.py": "74ddf63b840d9d5dbfb26356e97571b0107f3c8b2daf5445192836c67c085b45",
+    "README.md": "d02252498fec089a949e528cd87148231e68a7aa7c93cc8fb64eb00afc79d9c7"
+  },
+  "actual_campaign_model_fitted_or_promoted": false,
+  "synthetic_weighted_model_test": true,
+  "aws_calls": 0,
+  "active_source_edits": false
+}
