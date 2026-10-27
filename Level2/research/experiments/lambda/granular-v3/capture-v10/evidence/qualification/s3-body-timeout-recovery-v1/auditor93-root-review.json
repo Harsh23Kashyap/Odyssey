@@ -1,0 +1,16 @@
+{
+  "analysis_ledger_sha256": "61c952a55f887f7ce5bccfa44d059372ba71134b5a38226a44d3aaa02b919421",
+  "job_registry_sha256": "570eb42a674225d6bbe77e35f310e6f25f0facab87c7571796dda2790d6cea37",
+  "job_budget_sha256": "570eb42a674225d6bbe77e35f310e6f25f0facab87c7571796dda2790d6cea37",
+  "binding_sha256": "7a77b389f8dce2522ba6285fe997ba22d0cb12cfc272e7404fd0da2f6c2147ff",
+  "session_ids": [
+    "93a699ab-5cb5-4624-8cac-eb4aac7f0d73"
+  ],
+  "schema_version": 1,
+  "status": "ROOT_REVIEWED_AUDITOR_SESSION_RECONCILIATION",
+  "main_campaign_admitted": false,
+  "reviewer": "root",
+  "preflight_action": "bfbf0d9c4c104b0ca78f18a47e4dafe3",
+  "worker_reinvocation_allowed": false,
+  "reason": "Durable original worker outcome is eligible; reconcile only the already dispatched one-job verifier from complete saved objects."
+}

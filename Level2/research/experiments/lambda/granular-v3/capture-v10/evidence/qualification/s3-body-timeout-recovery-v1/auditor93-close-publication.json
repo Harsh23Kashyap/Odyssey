@@ -1,0 +1,11 @@
+{
+  "status": "EXISTING_SESSION_CLOSE_FULLGET_VERIFIED",
+  "session_id": "93a699ab-5cb5-4624-8cac-eb4aac7f0d73",
+  "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/93a699ab-5cb5-4624-8cac-eb4aac7f0d73/CLOSE.json",
+  "bytes": 92,
+  "sha256": "c503c34c8dcb07b0bf6bd800bebb52ee8291a98411ef2fd12ca1720598d7d544",
+  "put": "CREATED",
+  "worker_invocations": 0,
+  "lambda_invocations": 0,
+  "ledger_writes": 0
+}

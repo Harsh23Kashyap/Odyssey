@@ -1,0 +1,22 @@
+--- evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v10/run_bounded_readiness.py@pending
++++ evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v10/run_bounded_readiness.py@final
+@@ -47,7 +47,7 @@
+ AUDITOR_SOURCE_MANIFEST_SHA256 = "f93ffec75dcac50e21e5270aea247e027579cc24ed9823c67266e1e30ee419b6"
+ ANALYSIS_LEDGER_RELATIVE = "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl"
+ DRIVER_EVIDENCE_ROOT = "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v10"
+-START = {'global_dispatches': None, 'shared_readiness_dispatches': None, 'local_readiness_dispatches': None, 'local_readiness_outcomes': None, 'auditor_session_dispatches': None, 'auditor_session_outcomes': None, 'accepted_attempts': None}
++START = {'accepted_attempts': 38, 'auditor_session_dispatches': 19, 'auditor_session_outcomes': 19, 'global_dispatches': 785, 'local_readiness_dispatches': 48, 'local_readiness_outcomes': 48, 'shared_readiness_dispatches': 149}
+ GATE_RECORD_SHA256 = {
+     "inputs": "6357ecbab21c1ad9b7b2d6507d1c9bbe684a98c6beffb33d439d92da0f1aa6f4",
+     "input-heads": "fdce114802e5867263fe036236bcf0fd5b3790539177a594897eea38b3e6eb43",
+@@ -68,8 +68,8 @@
+ V7_ACCEPTED_BATCH_PROOF_SHA256 = "f94cb6492ab78a875b3645f72256d86c7f6741dfcd63efef8d108c84da971594"
+ V8_ACCEPTED_BATCH_PROOF = "evidence/qualification/auditor-profile-routing-v1/accepted-batch-audit/audit-terminal.json"
+ V8_ACCEPTED_BATCH_PROOF_SHA256 = "60e7380aea09afe0b31bc3b51525c8a918c1508de921f3573d841c13f6b34709"
+-V10_CONTINUATION_REVIEW = "PENDING_ROOT_REVIEW"
+-V10_CONTINUATION_REVIEW_SHA256 = "PENDING_ROOT_REVIEW"
++V10_CONTINUATION_REVIEW = 'evidence/qualification/v10-finalization-v1/prepared-final/continuation-review.json'
++V10_CONTINUATION_REVIEW_SHA256 = 'c35d53a8a3e521c67679600dbfcc5809cf183dde99c33c7248a83890f5752975'
+ RECOVERY_WORKER_ID = "777b21a0-ee55-475d-8f53-07f8cb675e5f"
+ EMPTY_SESSION_ID = "9e642acd-690d-4fa0-87b8-e2546e200e53"
+ GLOBAL_CEILING = 15584

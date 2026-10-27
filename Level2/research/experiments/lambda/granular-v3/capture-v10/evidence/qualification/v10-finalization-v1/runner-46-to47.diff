@@ -1,0 +1,35 @@
+--- evidence/qualification/session-response-recovery-v1/zero-job-9e642acd-v1/validator-source.py
++++ evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v10/run_bounded_readiness.py
+@@ -269,6 +269,32 @@
+ 
+ 
+ def validate_worker_recovery_audit(root, controller, analysis_rows, report):
++    if report.get("status") == "ROOT_RECONCILED_CLOSED_SUCCESS":
++        sid = report.get("session_id")
++        ds = [r for r in analysis_rows if r.get("record_type") == "DISPATCH" and r.get("attempt_id") == sid]
++        ts = [r for r in analysis_rows if r.get("record_type") == "OUTCOME" and (r.get("session_id") or r.get("attempt_id")) == sid]
++        require(len(ds) == len(ts) == 1, "V10_RECONCILED_SESSION_NOT_UNIQUELY_SETTLED")
++        original = validate_terminal_proofs(root, ts[0])
++        require(original == report, "V10_RECONCILED_EVIDENCE_NOT_ORIGINAL_TERMINAL")
++        query_ids = [ref.get("attempt_id") for ref in original["job_refs"]]
++        require(1 <= len(query_ids) <= 2 and len(set(query_ids)) == len(query_ids) and RECOVERY_WORKER_ID in query_ids, "V10_RECONCILED_QUERY_SCOPE_INVALID")
++        rows = controller.read_records(controller.ledger_path(root, "readiness"))
++        by_dispatch = {r["attempt_id"]: r for r in rows if r.get("record_type") == "DISPATCH"}
++        by_outcome = {r["attempt_id"]: r for r in rows if r.get("record_type") == "OUTCOME"}
++        for aid in query_ids:
++            require(aid in by_dispatch and aid in by_outcome, "V10_RECONCILED_QUERY_RECORD_MISSING")
++            validate_success_outcomes([by_dispatch[aid]], [by_outcome[aid]], [by_dispatch[aid]["cell_id"]])
++        referenced = validate_nonreserve_session(root, ds[0], ts[0], original, sid, set(query_ids))
++        require(referenced == set(query_ids), "V10_RECONCILED_QUERY_COVERAGE_INVALID")
++        require(not (Path(root) / "evidence/raw/reserve.jsonl").exists(), "V10_RESERVE_PHASE_ALREADY_EXISTS_STOP_BEFORE_REGISTRY_READ")
++        registry = _rooted_regular_file(root, "evidence/qualification/in-region-archive-auditor/job-registry.jsonl", "V10_REGISTRY_MISSING")
++        assigned = sorted([r for r in controller.read_records(registry) if r.get("session_id") == sid], key=lambda row: row.get("job_number", -1))
++        require(len(assigned) == len(original["job_refs"]) and [r.get("job_number") for r in assigned] == list(range(len(assigned))), "V10_RECONCILED_JOB_REGISTRY_COVERAGE_CHANGED")
++        for assignment, ref in zip(assigned, original["job_refs"]):
++            job = _json_from_fullget_proof(root, next(proof for proof in ref["objects"] if "/jobs/" in proof["key"]))
++            raw_manifest = json.dumps(job["manifest"], sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
++            require(assignment.get("charge") == "CONSUMED_NO_REFUND" and assignment.get("attempt_id") == ref["attempt_id"] and assignment.get("manifest_sha256") == hashlib.sha256(raw_manifest).hexdigest(), "V10_RECONCILED_JOB_REGISTRY_BINDING_CHANGED")
++        return
+     require(report.get("status") == "AUTO_TERMINAL_SESSIONS_AUDITED" and report.get("audit_client_sha256") == ARCHIVE_CLIENT_SHA256 and all(report.get(k) == 0 and type(report.get(k)) is int for k in ("worker_invocations", "lambda_invocations", "ledger_writes_performed")), "V10_WORKER_RECOVERY_NOT_MACHINE_AUDITED")
+     query_ids = report.get("query_ids"); session_ids = report.get("session_ids"); items = report.get("sessions")
+     require(isinstance(query_ids, list) and 1 <= len(query_ids) <= 2 and len(set(query_ids)) == len(query_ids) and RECOVERY_WORKER_ID in query_ids and isinstance(session_ids, list) and 1 <= len(session_ids) <= 2 and len(set(session_ids)) == len(session_ids) and isinstance(items, list) and len(items) == len(session_ids) and {item.get("session_id") for item in items} == set(session_ids), "V10_WORKER_RECOVERY_AUDIT_SCOPE_INVALID")

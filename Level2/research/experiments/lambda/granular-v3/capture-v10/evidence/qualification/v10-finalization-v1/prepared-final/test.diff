@@ -1,0 +1,16 @@
+--- evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v10/test_pending_final_recovery.py@pending
++++ evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v10/test_pending_final_recovery.py@final
+@@ -4,9 +4,10 @@
+ S=importlib.util.spec_from_file_location('v10_pending_recovery_tested',Path(__file__).with_name('run_bounded_readiness.py'));d=importlib.util.module_from_spec(S);S.loader.exec_module(d)
+ class PendingFinalRecovery(unittest.TestCase):
+  def test_operational_counters_and_proof_are_pending(self):
+-  self.assertTrue(all(x is None for x in d.START.values()));self.assertEqual(d.REMAINING_CELLS,2);self.assertEqual(d.MAX_BATCHES,1)
+-  with self.assertRaisesRegex(d.DriverError,'FINAL_CONTEXT_PINS_PENDING'):d.SupervisedReadinessDriver(Path('/no-capture'),d.QUALIFICATION_SHA256)
+-  with self.assertRaisesRegex(d.DriverError,'BASELINE_COUNTERS_PENDING'):d.require_final_baseline_pins()
++  self.assertEqual(d.REMAINING_CELLS,2);self.assertEqual(d.MAX_BATCHES,1)
++  with patch.object(d,'START',{key:None for key in d.START}),patch.object(d,'V10_CONTINUATION_REVIEW_SHA256','PENDING_ROOT_REVIEW'):
++   with self.assertRaisesRegex(d.DriverError,'FINAL_CONTEXT_PINS_PENDING'):d.SupervisedReadinessDriver(Path('/no-capture'),d.QUALIFICATION_SHA256)
++   with self.assertRaisesRegex(d.DriverError,'BASELINE_COUNTERS_PENDING'):d.require_final_baseline_pins()
+  def fixture(self,root):
+   def put(rel,value):
+    p=root/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(d.json_bytes(value));return d.sha256(p)

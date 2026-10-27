@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_ROOT_REVIEW",
+  "baseline": {
+    "global_dispatches": null,
+    "shared_readiness_dispatches": null,
+    "local_readiness_dispatches": null,
+    "local_readiness_outcomes": null,
+    "auditor_session_dispatches": null,
+    "auditor_session_outcomes": null,
+    "accepted_attempts": null
+  },
+  "source_freeze_sha256": "bf7c78815a37e115bbedc0e4fcdcd6f24dbbe5765788024dce50cfa57202d1c3",
+  "build_manifest_sha256": "8477bc91b3273d51cb53e59d1f54ce8ea4ea0fda4eddc2064b85773f846db283",
+  "qualification_sha256": "b182e10d3c58dca4109062d92820a5a7df91d9e2f7ff6061a6b67dbd242c0b79",
+  "recovered_worker_attempt_id": "777b21a0-ee55-475d-8f53-07f8cb675e5f",
+  "recovered_worker_outcome_sha256": "PENDING_ROOT_REVIEW",
+  "empty_auditor_session_id": "9e642acd-690d-4fa0-87b8-e2546e200e53",
+  "empty_session_terminal_sha256": "PENDING_ROOT_REVIEW",
+  "fullget_proofs": [
+    {
+      "purpose": "worker_recovery",
+      "path": "PENDING_ROOT_REVIEW",
+      "sha256": "PENDING_ROOT_REVIEW"
+    },
+    {
+      "purpose": "empty_session_closure",
+      "path": "PENDING_ROOT_REVIEW",
+      "sha256": "PENDING_ROOT_REVIEW"
+    }
+  ]
+}

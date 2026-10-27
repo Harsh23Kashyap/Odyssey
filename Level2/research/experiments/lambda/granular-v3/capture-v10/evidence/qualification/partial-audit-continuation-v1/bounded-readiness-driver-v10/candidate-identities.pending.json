@@ -1,0 +1,14 @@
+{
+  "status": "INDEPENDENTLY_REVIEWED_PENDING_COUNTERS_AND_PROOFS_NOT_ADMITTED",
+  "files": {
+    "run_bounded_readiness.py": "d4d1d97eb048709e91fb4dbb73999bdb8ab080c2542f2b00d618dd86fdc30d0c",
+    "bounded_readiness_v10_integration.py": "a787bc045abf5024c5c4742ae539642394982aef5c932cc6e0d8f42dd538cfbb",
+    "collect_empty_session.py": "8b6e8721ac77f16f81b10d1608bcbe59f6dc4fad4cf6c520be5fb971b3f16113",
+    "continuation-review.pending.json": "ffa73fac1a64d94b6b14d4764e4cf4674efefa6b3fe17ca1ef67096fe7f497bf"
+  },
+  "tests": 47,
+  "test_action_id": "4c8271c877f94fa79e9e7a616d756416",
+  "actual_final_counters": null,
+  "worker_invocations_by_child": 0,
+  "aws_calls_by_child": 0
+}

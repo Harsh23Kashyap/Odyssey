@@ -1,0 +1,8 @@
+{
+  "status": "NARROW_READ_ONLY_REVIEW_DELTA",
+  "original46_source_sha256": "b82ad5c0410d446e2ffdd16a1f7e427914e8029fee2abade93e6f7d49c101204",
+  "pending47_source_sha256": "d4d1d97eb048709e91fb4dbb73999bdb8ab080c2542f2b00d618dd86fdc30d0c",
+  "test_sha256": "bdad6a52cad23e31c9c3cdbae7d60f72f306a90080059b636174a8b0f35a15c3",
+  "test_action_id": "4c8271c877f94fa79e9e7a616d756416",
+  "actual_final_counters": null
+}

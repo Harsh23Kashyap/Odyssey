@@ -1,0 +1,25 @@
+{
+  "status": "ROOT_REVIEWED_FINAL_TWO_CELL_LAUNCH",
+  "driver_sha256": "81e72a73ae90b0d339dc654756295c73f816e1a8dcea0dbd2827cc8d58cd0c30",
+  "continuation_review_sha256": "c35d53a8a3e521c67679600dbfcc5809cf183dde99c33c7248a83890f5752975",
+  "tests": 47,
+  "verified_actions": {
+    "e0cfbf1e37264c259546994d8b4b0fd3": {
+      "path": "evidence/actions/e0cfbf1e37264c259546994d8b4b0fd3/terminal.json",
+      "sha256": "723e9d21e66fff59b2850580c9268266e1512f9517731e94498e405d34cb42b8"
+    },
+    "01e85ff1f4bd4eca81d6c3c60299cd5f": {
+      "path": "evidence/actions/01e85ff1f4bd4eca81d6c3c60299cd5f/terminal.json",
+      "sha256": "e21b72947d384b9cf0eb2e0721fdc266b96770d1e6f61b72871aa5fcf3f53350"
+    }
+  },
+  "additional_q6_audit_sha256": "cae07cbcdcfd7a5e433ee3c27e4f4d2515316bda1b8dc0e6d972e84bb0bb91cd",
+  "maximum_query_cells": 2,
+  "maximum_batches": 1,
+  "global_cap": 15584,
+  "shared_readiness_cap": 181,
+  "main_campaign_admitted": false,
+  "reserve_access": false,
+  "reviewer": "root",
+  "independent_review": "Actual final source/proofs/candidate delta reviewed by measurement_supervisor_review; preflight terminal inspected by root."
+}
