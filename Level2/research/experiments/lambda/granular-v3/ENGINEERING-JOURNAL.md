@@ -125369,6 +125369,11 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | d60da0212dc04d58bad4abc08e7ddd3c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d60da0212dc04d58bad4abc08e7ddd3c/terminal.json) |
 | e5c64c3e13a74a0aa16d2e40ab23cd7a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5c64c3e13a74a0aa16d2e40ab23cd7a/terminal.json) |
 | 43c656befaa9482aa982397aa77eaf52 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/43c656befaa9482aa982397aa77eaf52/terminal.json) |
+| b4f0a463b048472fb486dc6238db0b17 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b4f0a463b048472fb486dc6238db0b17/terminal.json) |
+| a4bca1c1bbb6401a8eaf782fa85eb853 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a4bca1c1bbb6401a8eaf782fa85eb853/terminal.json) |
+| fc1ffaaae8c7481c802e61e267571743 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/fc1ffaaae8c7481c802e61e267571743/terminal.json) |
+| 0c822269fc9243938e4cd68f491bbebe | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0c822269fc9243938e4cd68f491bbebe/terminal.json) |
+| 750da1331a734f6fac7fa2627902bcd4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/750da1331a734f6fac7fa2627902bcd4/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -197317,6 +197322,148 @@ p=q/"output-runtime-combined-review-v2/review.json"; assert hashlib.sha256(p.rea
 [Machine receipt](capture-v10/evidence/actions/43c656befaa9482aa982397aa77eaf52/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · b4f0a463b048472fb486dc6238db0b17</summary>
+
+**Why:** Verify active campaign/controller/archive sources remain at qualified identities after staged output-role work; no AWS or reserve access.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib; pins={"python/campaign.py":"30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252","python/controller.py":"848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912","config/campaign.json":"68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"}
+for n,h in pins.items():
+ actual=hashlib.sha256(Path(n).read_bytes()).hexdigest(); assert actual==h,(n,actual,h);print(n,actual)
+print("ACTIVE_MAIN_SOURCE_PINS_UNCHANGED")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T21:08:40.381553+00:00 · **UTC completion:** 2026-10-27T21:08:40.418161+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b4f0a463b048472fb486dc6238db0b17/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a4bca1c1bbb6401a8eaf782fa85eb853</summary>
+
+**Why:** Run read-only output-role source preflight against actual complete local vendor tree; retain full inventory and unchanged preparer identity without archive/admission claims.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib,importlib.util,json; r=Path.cwd(); q=r/"evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1"; p=q/"prepare_output_role.py"; h=hashlib.sha256(p.read_bytes()).hexdigest(); spec=importlib.util.spec_from_file_location("root_output_preparer",p); m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m); d=m.preflight(); assert hashlib.sha256(p.read_bytes()).hexdigest()==h,"PREPARER_CHANGED_DURING_PREFLIGHT"; d["observed_preparer_sha256"]=h; f=(q/"root-preflight-r1.json").open("x"); json.dump(d,f,indent=2);f.close(); print(json.dumps({k:v for k,v in d.items() if k!="source_files"},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T21:10:36.731239+00:00 · **UTC completion:** 2026-10-27T21:10:41.616079+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a4bca1c1bbb6401a8eaf782fa85eb853/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · fc1ffaaae8c7481c802e61e267571743</summary>
+
+**Why:** Independently validate frozen output source-preparer finalization, mutation and scope contracts before source-only commit.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib,subprocess,sys; q=Path("evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1"); p=q/"prepare_output_role.py"; h="1bec4edf5f436197176609411b169fa8134bdf13aff8e0a0cbf857777cf353da"; assert hashlib.sha256(p.read_bytes()).hexdigest()==h; s=subprocess.run([sys.executable,"-m","unittest","discover","-s",str(q),"-p","test_prepare_output_role.py","-v"]); assert hashlib.sha256(p.read_bytes()).hexdigest()==h;raise SystemExit(s.returncode)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T21:11:51.612651+00:00 · **UTC completion:** 2026-10-27T21:12:01.405580+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'from pathlib import Path; import hashlib,subprocess,sys; q=Path(\"evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1\"); p=q/\"prepare_output_role.py\"; h=\"1bec4edf5f436197176609411b169fa8134bdf13aff8e0a0cbf857777cf353da\"; assert hashlib.sha256(p.read_bytes()).hexdigest()==h; s=subprocess.run([sys.executable,\"-m\",\"unittest\",\"discover\",\"-s\",str(q),\"-p\",\"test_prepare_output_role.py\",\"-v\"]); assert hashlib.sha256(p.read_bytes()).hexdigest()==h;raise SystemExit(s.returncode)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/fc1ffaaae8c7481c802e61e267571743/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0c822269fc9243938e4cd68f491bbebe</summary>
+
+**Why:** Verify final path-confined output source preparer with full test suite, stable source/test identities and actual read-only dependency preflight.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib,subprocess,sys,importlib.util,json; q=Path("evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1"); p=q/"prepare_output_role.py"; t=q/"test_prepare_output_role.py"; h="457e2b159c24ba585a1742e71f4bec74649b775db3eb860334d32df0f76a364c"; th="da926752d3928477b84fd3fce776d18be589a806aa66c29a9003c0c8faa2f806"; check=lambda: (hashlib.sha256(p.read_bytes()).hexdigest()==h and hashlib.sha256(t.read_bytes()).hexdigest()==th); assert check(); s=subprocess.run([sys.executable,"-m","unittest","discover","-s",str(q),"-p","test_prepare_output_role.py","-v"]); assert s.returncode==0 and check(); spec=importlib.util.spec_from_file_location("root_final_preparer",p); m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m); d=m.preflight(); assert check(); f=(q/"root-preflight-r2.json").open("x");json.dump(d,f,indent=2);f.close();print(json.dumps({k:v for k,v in d.items() if k!="source_files"},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T21:13:16.741436+00:00 · **UTC completion:** 2026-10-27T21:13:26.453571+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-c', 'from pathlib import Path; import hashlib,subprocess,sys,importlib.util,json; q=Path(\"evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1\"); p=q/\"prepare_output_role.py\"; t=q/\"test_prepare_output_role.py\"; h=\"457e2b159c24ba585a1742e71f4bec74649b775db3eb860334d32df0f76a364c\"; th=\"da926752d3928477b84fd3fce776d18be589a806aa66c29a9003c0c8faa2f806\"; check=lambda: (hashlib.sha256(p.read_bytes()).hexdigest()==h and hashlib.sha256(t.read_bytes()).hexdigest()==th); assert check(); s=subprocess.run([sys.executable,\"-m\",\"unittest\",\"discover\",\"-s\",str(q),\"-p\",\"test_prepare_output_role.py\",\"-v\"]); assert s.returncode==0 and check(); spec=importlib.util.spec_from_file_location(\"root_final_preparer\",p); m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m); d=m.preflight(); assert check(); f=(q/\"root-preflight-r2.json\").open(\"x\");json.dump(d,f,indent=2);f.close();print(json.dumps({k:v for k,v in d.items() if k!=\"source_files\"},sort_keys=True))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0c822269fc9243938e4cd68f491bbebe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 750da1331a734f6fac7fa2627902bcd4</summary>
+
+**Why:** Validate author-and-peer-frozen final output preparer: stable source/test identities, isolated finalization regressions and full actual dependency preflight.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib,subprocess,sys,importlib.util,json; q=Path("evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1"); p=q/"prepare_output_role.py"; t=q/"test_prepare_output_role.py"; h="0e1e22aebc9ed3871bfd96421c55cb47c9025f161fd4af2db76116875ca00471"; th="37b2b496d37e22a589ba5df68247f68aac96b2598d1841d30aedb044d6a4c110"; check=lambda: (hashlib.sha256(p.read_bytes()).hexdigest()==h and hashlib.sha256(t.read_bytes()).hexdigest()==th); assert check(); s=subprocess.run([sys.executable,"-m","unittest","discover","-s",str(q),"-p","test_prepare_output_role.py","-v"]); assert s.returncode==0 and check(); spec=importlib.util.spec_from_file_location("root_final_preparer",p); m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m); d=m.preflight(); assert check(); f=(q/"root-preflight-r3.json").open("x");json.dump(d,f,indent=2);f.close();print(json.dumps({k:v for k,v in d.items() if k!="source_files"},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T21:14:24.233693+00:00 · **UTC completion:** 2026-10-27T21:14:39.021284+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/750da1331a734f6fac7fa2627902bcd4/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -200105,3 +200252,19 @@ Current runtime closure was written separately as `output-fixture-runtime-v2/run
 Before staging, root inspected the independent review file itself and found that combined role v2 still contained older native copies (auxiliary `4e6d4acd...`, bootstrap `182b241d...`), although the separately tested runtime used `95e1ecf5...` and `123b3c3a...`. The Python role tests and runtime helper proof did not establish equality of those copied native subtrees. The reviewer acknowledged that the whole-package wording was too broad. The exact old review/inventory is being preserved; only staged role native copies will be synchronized to tested runtime bytes and a corrected review issued. No active source, runtime, gate or cloud state changed. Commit of the combined package waits for that identity correction.
 
 Final merged native identity verification `43c656befaa9482aa982397aa77eaf52` passed after the reviewer synchronized the two stale staged files. Corrected review SHA `8ec0d883a5004328d6f2380ccc70c0a7bcd94fd66508f407a1994d400b1d024c` binds the actual tested native files and unchanged combined controller. Source-only commit `3d080b7b8` was pushed successfully. Chapter 8 of the study guide now explains the literal fixture-only path and explicitly distinguishes skipped stages from measured zeros. No cloud qualification or deployment is claimed.
+
+### Separate output source preparation review
+
+Root inspected the draft source preparer before execution. The draft finalize path did not yet invoke its source-review preflight, reject symlinked destination parents, or compare copied files with a pre-copy identity snapshot. Receipt paths also needed containment checks. These concrete findings were sent to the author and independent reviewer; no final source package was created from the draft. Actual `.cargo/config.toml` replaces crates.io with `vendor/registry-vendored`, so the dependency closure should validate those materialized registry bytes and lock/checksum identities instead of relying on a machine-local Cargo cache. AWS login was polled on its existing live process and remains pending; no second login or cloud dispatch was started.
+
+The existing AWS login process ended with exit 255: pending authorization expired without completion. Root did not restart another unattended login. Local source-preparer review continues. Further draft review found that patched Cargo dependency directories were being compared with file-map keys, and that finalization discarded its preflight source snapshot; both were sent for correction before execution. No draft-finalization success or cloud run is claimed.
+
+Active-main identity check `b4f0a463b048472fb486dc6238db0b17` passed: campaign.py, controller.py and campaign.json remain byte-identical to their qualified pins after all staged output-role work. This is a local identity check, not renewed cloud qualification. Independent preparer review continues with the original preflight-to-copy identity binding and honest partial-write error accounting still under correction.
+
+Actual read-only preparer action `a4bca1c1bbb6401a8eaf782fa85eb853` succeeded against source SHA `022973d9c884addbe5ac4b912c6088d5501a9e9144755d312d50dec017003068`, unchanged before/after. It inventoried 24,464 source files, all 438 locked registry packages, and recorded source inventory SHA `64dc781360f1d0bc016839738a9afa3a1c0764ac2534a21652846a3f506c31d2`. The preparer itself performed no writes/AWS calls; root saved the complete result in `root-preflight-r1.json`. Status was correctly `PREFLIGHT_BLOCKED_ARCHIVE_NOT_VERIFIED`, not build admission. A later finite-source-set removal guard changes the preparer identity; this receipt remains proof only of the exact earlier bytes. The final revised script is being separately tested and audited.
+
+Root action `fc1ffaaae8c7481c802e61e267571743` observed nine preparer tests passing, but its final identity check failed because the staged preparer changed during the run while additional review fixes were being applied. The overall action is FAILED and is not accepted as clean proof for the final script. Root requested a stable source/test handoff before the replacement verification; the original failure receipt is retained. No source package or cloud action resulted.
+
+Root replacement verification `0c822269fc9243938e4cd68f491bbebe` also failed its identity check: a further peer-discovered lexical `..` input-path bypass was being repaired during the purportedly frozen handoff. This action is retained as FAILED and no final r2 preflight was accepted. The handoff process is corrected: root will wait for both completed author tests and completed independent review before another final verification. Cloud authentication remains expired; no invocation or source package was produced.
+
+Final preparer verification `750da1331a734f6fac7fa2627902bcd4` SUCCEEDED on stable source `0e1e22aebc9ed3871bfd96421c55cb47c9025f161fd4af2db76116875ca00471` and test `37b2b496d37e22a589ba5df68247f68aac96b2598d1841d30aedb044d6a4c110`. All 10 tests passed in 9.663 seconds; the same command completed the actual 24,464-file / 438-registry-package preflight and saved `root-preflight-r3.json`. Independent review `3181758aeba878e6638c9d896c7fa5faa666b31561cc346c4288ccdd544580a0` found no remaining staging blockers. Commit `2c5bb87e7` preserves the preparer, history, exact source inventories and review. Real finalization remains correctly blocked by NOT_ARCHIVED; authentication is required for the next authorized S3 fixture publication. No output build, Linux qualification or Lambda capture is claimed.
