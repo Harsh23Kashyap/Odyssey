@@ -1,0 +1,12 @@
+{
+  "ack_created": false,
+  "aws_calls": 0,
+  "independent_test_action": "59396c581ee1427ebe4ea4e82fd6c2c7",
+  "limits": "Only future separately root-reviewed fresh manifest and current ordinary scientific gates may admit a bounded batch; current qualified runtime unchanged.",
+  "phase_admitted": false,
+  "reserve_access": false,
+  "reviewer": "root independent source/contract/diff review",
+  "source_manifest_sha256": "0f2598301b92639d387ef36555c2e5bbc460845067c5593ff22c0863298ed02b",
+  "status": "ROOT_REVIEWED_STAGED_TOOLING_ONLY",
+  "tests_passed": 31
+}

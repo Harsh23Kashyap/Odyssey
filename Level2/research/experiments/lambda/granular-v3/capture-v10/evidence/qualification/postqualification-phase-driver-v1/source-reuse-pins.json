@@ -1,0 +1,14 @@
+{
+  "v5_path": "evidence/qualification/postresponse-transport-v17/stress_adapter.py",
+  "v5_sha256": "a26e4f1388af7eb365abeccdc9691866ebad81226b6674d40a56df7352186a57",
+  "original_readiness_auditor_sha256": "ac4bcc12fe8ebae76efebcf6bc4ed3e2882ef624dfbc379e9e5409f9ea1ce98f",
+  "stress_auditor_sha256": "e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387",
+  "reviewed_helper_generation": "Pending postqualification phase candidate; no admission",
+  "legacy_key_note": "Legacy v5 keys identify the narrow V6 successor; no native source change or baseline admission.",
+  "v8_path": "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v8/run_bounded_readiness.py",
+  "v8_sha256": "99bb82e4b27ed66e476536cf2f9792d7cf19d799eec33eb09c7e970fa11d62ae",
+  "adapter_sha256": "7edc6a8e792273b717a4236ec8e5c7ff56093128ac76039e92b890d84a158dad",
+  "stress_auditor_original_path": "evidence/qualification/bounded-stress-driver-v1/audit_stress_sessions.py",
+  "stress_auditor_original_sha256": "e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387",
+  "phase_auditor_sha256": "0aa23bfb6e4acbc600d6f9b10512e7d4f86223e683902645d28af2db1ed56be6"
+}
