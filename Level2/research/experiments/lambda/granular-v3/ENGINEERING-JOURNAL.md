@@ -2,15 +2,17 @@
 
 ## Current status and next action
 
+**Offline model validation while storage recovers:** the separately staged cell-balanced operator candidate passed all 10 synthetic tests in independent root action `a3f0b4357cf44eb88e9d825175b4b18b`. Tests execute real nested component/wall fitting, held-main and tuple-matched auxiliary exclusions, family threshold and original-model numerical equivalence. Root first used the package parent as unittest discovery root and got exit 5/no tests; the corrected `stage/tests` invocation passed. This does not establish campaign accuracy or integrate the candidate into the active source freeze. The live archive transfer remains session 46511; no replacement query is launched during storage recovery.
+
 **Storage-recovery checkpoint:** V4 run `90c94e25-d212-47cd-8140-98698c5ba0d7` terminated after its first CLI returned `PAUSED_LOCAL_ARCHIVE_CACHE` with **zero new attempts**. Its count guard then rejected zero progress; no query was repeated or charged. The owned ACK was retired. Local free space was below the fixed 48 GiB floor. Rebuildable compiler intermediates were reclaimed with a file inventory; inactive VM leaf disks are now being archived with full GET and reconstructed SHA-256 checks before local-cache pruning. Source, release binaries, parents, query evidence and reserve are excluded. The readiness baseline remains 25/40 until verified new outcomes exist.
 
 **27 October access-restored checkpoint:** STS verified the expected account/user. Live deployment verification action `b253d9b3689d4e47a52f8e75d76ae889` passed for all four existing workers through the identical-native-runtime bridge. Read-only readiness preflight `7b10b7bf3ac14371b67c6123d76a6fdf` passed every required gate, with 25 accepted cells and 15 dispatchable incomplete cells. The reviewed V4 bounded readiness driver has now started under the command recorder. Its launch is not a completed-query claim; the preceding stopped checkpoint remains historical. No main-campaign admission or reserve access is implied.
 
-**Latest verified checkpoint — 27 October: 25/40 readiness configurations accepted; cloud execution stopped for AWS sign-in.** All 35 current-campaign worker dispatches have outcomes, and all nine charged archive-verifier sessions have terminal accounting. No query or build process is being resumed implicitly. The stop-resume acknowledgement is absent. Main discovery, current confirmation and sealed reserve remain unstarted; reserve data has not been opened.
+**Historical sign-in checkpoint — superseded by restored access and the storage-recovery checkpoint above: 25/40 readiness configurations accepted.** All 35 current-campaign worker dispatches have outcomes, and all nine charged archive-verifier sessions have terminal accounting. No query or build process is being resumed implicitly. The stop-resume acknowledgement is absent. Main discovery, current confirmation and sealed reserve remain unstarted; reserve data has not been opened.
 
 The reviewed session-rotation controller passed **578 Python tests and all declared Rust suites**. Current source freeze is `84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d`; build is `ed5a9284320e5822aa29f255439d72bf548b30a8d907e4da42df51fa594f09a3`. All five native artifact hashes match the prior deployed build. Local canonical qualification `47bdd9fda9adc15eef1ad3aa88e24603edc1f37d99cea976b21016016801041d` preserves 1,577 evidence rows and 25 accepted readiness IDs. Post-write production validators passed. This is a controller-context renewal, with no fresh runtime qualification or main-campaign admission claim.
 
-**Next action:** the auto-terminal-aware bounded readiness runner has passed 22 tests and independent review; renew AWS sign-in with `aws login --profile edinburgh-shyam`, verify the existing deployment against the new controller bridge, then run the remaining 15 readiness cells under unchanged limits. Offline input gates and forecast are current; archived input validation made no fresh S3 observation. The shared budget remains 762/15,584 combined dispatches and 136/181 readiness charges; these are usage counts, not completion percentages.
+**Next action:** finish the live verified VM-leaf archival and pass the unchanged 48 GiB free-space guard, then rerun the reviewed V4 preflight and remaining 15 readiness cells under unchanged limits. AWS identity and live deployment verification have passed. The auto-terminal-aware bounded readiness runner passed 22 tests and independent review. Offline input gates and forecast are current; archived input validation made no fresh S3 observation. The shared budget remains 762/15,584 combined dispatches and 136/181 readiness charges; these are usage counts, not completion percentages.
 
 **Reading this journal:** the older checkpoint paragraphs below are retained history. Their use of “current” describes that earlier entry. The latest verified checkpoint above is the current state.
 
@@ -124900,6 +124902,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 7990cd77dd8647da9c074fdc1b10b6fd | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/7990cd77dd8647da9c074fdc1b10b6fd/terminal.json) |
 | c135118a6c7f485dbe393fee1f7c01d0 | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/c135118a6c7f485dbe393fee1f7c01d0/terminal.json) |
 | 638f19e9ffaa49e3a42eb8ee6829d001 | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/638f19e9ffaa49e3a42eb8ee6829d001/terminal.json) |
+| 24291de647e2480089fd358f2c130c4e | engineering-command | INTERRUPTED | [receipt](capture-v10/evidence/actions/24291de647e2480089fd358f2c130c4e/terminal.json) |
+| b5b1dd5bf19c46ffbd9f4f20fdb0112a | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/b5b1dd5bf19c46ffbd9f4f20fdb0112a/started.json) |
+| df5e2f8d71a94be4a4482f20e57ac05e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/df5e2f8d71a94be4a4482f20e57ac05e/terminal.json) |
+| 0daef84a556a45a3b9e6b2a2372f3444 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0daef84a556a45a3b9e6b2a2372f3444/terminal.json) |
+| cb3e44828b224a0e80bc300755814ca5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cb3e44828b224a0e80bc300755814ca5/terminal.json) |
+| 8fd22257f5d045a194e845134d74f097 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8fd22257f5d045a194e845134d74f097/terminal.json) |
+| a3f0b4357cf44eb88e9d825175b4b18b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3f0b4357cf44eb88e9d825175b4b18b/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -184578,6 +184587,201 @@ python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-dr
 - [Artifact: evidence/raw/readiness.jsonl](capture-v10/evidence/raw/readiness.jsonl) · SHA-256 `7f3d05f2b7a04b42a8ac413f2a9030a883fe31532d586fc90ee382201ffb9ef4`
 
 [Machine receipt](capture-v10/evidence/actions/638f19e9ffaa49e3a42eb8ee6829d001/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · INTERRUPTED · 24291de647e2480089fd358f2c130c4e</summary>
+
+**Why:** Recover required disk headroom by full-GET verifying compressed inactive qualification VM leaf disks on S3 before pruning their local cache copies; retain parents and per-file reconstruction receipts.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/disk-headroom-recovery-v1/archive_inactive_leaves.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T09:48:42.809839+00:00 · **UTC completion:** 2026-10-27T09:50:31.939907+00:00
+
+**Actual status:** INTERRUPTED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "", "type": "KeyboardInterrupt"}
+
+
+[Machine receipt](capture-v10/evidence/actions/24291de647e2480089fd358f2c130c4e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · b5b1dd5bf19c46ffbd9f4f20fdb0112a</summary>
+
+**Why:** Apply reviewed per-path receipts and qualification-wide child-reference checks before S3 verified inactive VM leaf cache pruning; prior interrupted run deleted no leaves.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/disk-headroom-recovery-v1/archive_inactive_leaves.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T09:50:49.760158+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b5b1dd5bf19c46ffbd9f4f20fdb0112a/started.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · df5e2f8d71a94be4a4482f20e57ac05e</summary>
+
+**Why:** Validate evidence-only cell-balanced operator ridge against untouched current ridge and actual synthetic nested crossfit/auxiliary exclusions, without changing active source or loading campaign datasets.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/cell-balanced-component-model-v1/stage/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T09:54:07.682635+00:00 · **UTC completion:** 2026-10-27T09:54:07.916719+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/cell-balanced-component-model-v1/stage/tests', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/df5e2f8d71a94be4a4482f20e57ac05e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0daef84a556a45a3b9e6b2a2372f3444</summary>
+
+**Why:** Re-run staged synthetic component pipeline checks after correcting the test-only main-cell cardinality assertion to exclude auxiliary rows; retain first failed action and original test.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/cell-balanced-component-model-v1/stage/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T09:54:58.085254+00:00 · **UTC completion:** 2026-10-27T09:54:58.234696+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0daef84a556a45a3b9e6b2a2372f3444/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cb3e44828b224a0e80bc300755814ca5</summary>
+
+**Why:** Confirm actual nested component predictions exclude both held main cells and their tuple-matched auxiliary cells.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/cell-balanced-component-model-v1/stage/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T09:55:12.684007+00:00 · **UTC completion:** 2026-10-27T09:55:12.826298+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cb3e44828b224a0e80bc300755814ca5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 8fd22257f5d045a194e845134d74f097</summary>
+
+**Why:** Independently verify staged offline operator-model weighting and actual fold isolation before later discovery model selection; capture runtime remains unchanged.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/cell-balanced-component-model-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T09:55:55.118022+00:00 · **UTC completion:** 2026-10-27T09:55:55.158473+00:00
+
+**Actual status:** FAILED; **exit code:** 5
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/cell-balanced-component-model-v1', '-p', 'test_*.py', '-v']' returned non-zero exit status 5.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/8fd22257f5d045a194e845134d74f097/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a3f0b4357cf44eb88e9d825175b4b18b</summary>
+
+**Why:** Run independent staged operator-model suite from its actual tests directory; previous root discovery path contained no discoverable tests and is retained as failed.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/cell-balanced-component-model-v1/stage/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T09:56:06.683846+00:00 · **UTC completion:** 2026-10-27T09:56:06.833043+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a3f0b4357cf44eb88e9d825175b4b18b/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
