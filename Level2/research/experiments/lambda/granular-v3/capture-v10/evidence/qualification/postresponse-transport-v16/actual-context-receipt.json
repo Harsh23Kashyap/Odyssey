@@ -1,0 +1,19 @@
+{
+  "action_id": "9cf322e9a31e4e59ad9ab1887846cdd7",
+  "argv": [
+    "python",
+    "evidence/qualification/postresponse-transport-v16/verify_actual_context.py"
+  ],
+  "completed_utc_ns": 1793123001905303000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 702552417,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793123001201304000,
+  "status": "SUCCEEDED",
+  "why": "Verify actual V16 context and pinned wrapper/helper origins against unchanged V15r2 controller source without AWS or baseline activation"
+}

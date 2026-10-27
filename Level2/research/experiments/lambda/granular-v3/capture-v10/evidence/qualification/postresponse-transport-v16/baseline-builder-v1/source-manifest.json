@@ -1,0 +1,20 @@
+{
+  "status": "STAGED_NOT_OPERATIONALLY_RUN",
+  "test_action_id": "01d8ff8b0e844deb84292b1a12f7cd01",
+  "files": {
+    "prepare_stress_baseline.py": {
+      "sha256": "e93efcb9f24ac683e663a806ea91a1ca64b777a4b13c5fb8eca4284f921a78db",
+      "bytes": 8549
+    },
+    "test_builder.py": {
+      "sha256": "6215589a5d44eff325506e02d2f6c2d1f7439b92299d634778b18d8071d47e28",
+      "bytes": 3194
+    },
+    "README.md": {
+      "sha256": "d798f80243778880247fd30f3b6542a7499a618fdf29008c29fd0f72ce28f790",
+      "bytes": 2751
+    }
+  },
+  "actual_baseline_generated": false,
+  "aws_calls": 0
+}

@@ -1,0 +1,7 @@
+# V16 transport import correction
+
+This separate successor preserves the V15r2 worker, binary, source/build/canonical/sidecar identity and all attempt/resource policies. The narrow wrapper fix preloads session_s3_proxy and lambda_metadata only for scoped campaign targets, before removing the helper directory from sys.path. Existing dependency SHA checks run first; each preloaded sibling must resolve to its exact pinned file. Generic targets retain their prior import behavior. Target argv and direct-Python search path are unchanged; no permanent helper search path is added.
+
+V15 remains intact. history/wrapper-v15-v16.diff contains the operational code delta. Eight other runtime modules are byte-identical. Adapter paths and wrapper hashes advance to V16. The baseline builder binds the new package index. All template statuses remain PENDING_ROOT_REVIEW; no baseline is generated or admitted here.
+
+Fifty tests passed d72aba4f0e64438bb9ae14c089f90580. The new test runs the actual wrapper in a fresh subprocess with actual installed context, no sys.modules masking and an AWS-import trap. It verifies helper paths are absent from the executing target search path while both actual delayed imports and metadata/session contexts are active. The embedded runpy test now supplies exact temporary sibling module origins; its earlier failure under the new origin guard is retained in action history. Fresh-process regression also passed independently67e0e490e7ef4012abd1040ac9d4c257.
