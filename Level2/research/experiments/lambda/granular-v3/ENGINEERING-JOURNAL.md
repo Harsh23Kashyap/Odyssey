@@ -2,6 +2,10 @@
 
 ## Current status and next action
 
+**Continuation guard validation:** action `c68de28c29fe4a51ba79e66c70274e8c` passed six mocked tests covering missing archive summary, insufficient free space, an existing ACK, invalid verification receipt, failed preflight, and exact preflight-before-apply ordering. Tests launched no AWS subprocesses. The live archive and readiness waiter remain unchanged.
+
+**First storage recovery completed:** inactive Q9 fixture leaf `helper-small-arena-v1/query-fixtures-002/vm/q9/run001-work/fresh-overlay.qcow2` was uploaded, full-GET checked, decompressed to its original SHA-256/size, then locally pruned. The per-path receipt is retained under `disk-headroom-recovery-v1/`. Free space reached 51,816,357,888 bytes immediately afterward; continuing archive staging can temporarily reduce that value, so no query launch is inferred until terminal checks pass.
+
 **Automatic continuation after verified archival:** `evidence/qualification/disk-headroom-recovery-v1/resume_after_verified_archive.py` is running under the action recorder. It waits for the exact archival PID 18007, requires its terminal summary and fully verified per-path receipts, rechecks the fixed 48 GiB free-space floor and absence of an active ACK, then runs unchanged V4 preflight and apply sequentially. Any missing archive result or failed gate stops it. This continuation is readiness-only and cannot open main or reserve phases. Active archive session is 46511; continuation session is 71091.
 
 **Offline model validation while storage recovers:** the separately staged cell-balanced operator candidate passed all 10 synthetic tests in independent root action `a3f0b4357cf44eb88e9d825175b4b18b`. Tests execute real nested component/wall fitting, held-main and tuple-matched auxiliary exclusions, family threshold and original-model numerical equivalence. Root first used the package parent as unittest discovery root and got exit 5/no tests; the corrected `stage/tests` invocation passed. This does not establish campaign accuracy or integrate the candidate into the active source freeze. The live archive transfer remains session 46511; no replacement query is launched during storage recovery.
@@ -124911,6 +124915,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | cb3e44828b224a0e80bc300755814ca5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cb3e44828b224a0e80bc300755814ca5/terminal.json) |
 | 8fd22257f5d045a194e845134d74f097 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8fd22257f5d045a194e845134d74f097/terminal.json) |
 | a3f0b4357cf44eb88e9d825175b4b18b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3f0b4357cf44eb88e9d825175b4b18b/terminal.json) |
+| 4aab0f23950547ce9109f34baf83d7db | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/4aab0f23950547ce9109f34baf83d7db/started.json) |
+| c68de28c29fe4a51ba79e66c70274e8c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c68de28c29fe4a51ba79e66c70274e8c/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -184784,6 +184790,60 @@ python -m unittest discover -s evidence/qualification/cell-balanced-component-mo
 
 
 [Machine receipt](capture-v10/evidence/actions/a3f0b4357cf44eb88e9d825175b4b18b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 4aab0f23950547ce9109f34baf83d7db</summary>
+
+**Why:** Continue readiness automatically only after the exact live archival process completes with verified receipts, sufficient disk headroom, no active ACK, and a passing unchanged V4 preflight.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/disk-headroom-recovery-v1/resume_after_verified_archive.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:00:14.030666+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4aab0f23950547ce9109f34baf83d7db/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c68de28c29fe4a51ba79e66c70274e8c</summary>
+
+**Why:** Validate automatic readiness continuation fails closed on missing archive, low disk, existing ACK, invalid receipt and failed preflight; mocked subprocesses dispatch nothing.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/disk-headroom-recovery-v1 -p test_resume_guards.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:10:15.574713+00:00 · **UTC completion:** 2026-10-27T10:10:15.661767+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c68de28c29fe4a51ba79e66c70274e8c/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
