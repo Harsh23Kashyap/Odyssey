@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_ONLY_NO_CAMPAIGN_FIT",
+  "original_staged_trainer_path": "evidence/qualification/cell-balanced-component-model-v1/stage/python/models.py",
+  "original_staged_trainer_sha256": "3cb17b81de96fa2697c605d8c01e8d0d1113a28c27326c1396eabf14461f5546",
+  "files": {
+    "config/model-protocol.json": "6c450bbdbfe7b71713254f62d32d48a416f43a9159a63a7f6e23a09c9dc95fb9",
+    "python/actions.py": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+    "python/application_timing.py": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+    "python/historical_transfer.py": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c",
+    "python/historical_v2_inference.py": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+    "python/models.py": "99ef72315e64490a87728cdf402e4a55a12fe0e7c05f322d3dab12fb5223fe75",
+    "python/plan_diff.py": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+    "python/reporting.py": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9",
+    "python/rust_debug.py": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+    "python/workloads.py": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7"
+  },
+  "weight_policy_sha256": "52d701ca330e6f94d65041442de50fa81d9340d1906ac7546191238c3045bef5"
+}

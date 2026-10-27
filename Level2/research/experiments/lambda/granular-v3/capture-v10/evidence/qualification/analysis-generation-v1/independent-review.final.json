@@ -1,0 +1,38 @@
+{
+  "status": "NO_BLOCKING_FINDINGS_FOR_PENDING_DISCOVERY_ONLY_ANALYSIS_GENERATION",
+  "reviewed_utc": "2026-10-27T13:43:36.817925+00:00",
+  "operational_admission": false,
+  "real_benchmark_fit_performed": false,
+  "independent_command": "python3 -m unittest discover -s evidence/qualification/analysis-generation-v1/tests -p 'test*.py' -v",
+  "independent_result": "17 tests passed; exit0; synthetic fixtures only",
+  "recorded_suite_action": "e04fbfa419cb4b6684348133f2be7f9b",
+  "recorded_suite_status": "SUCCEEDED; 17testsPASS",
+  "files": {
+    "analysis_driver.py": "681fbfb336ccd05d48bd712f78c1a3599202db6de53021a8d5aec3421b17b94d",
+    "source-closure.json": "ed18b24755164748121522410616dd84f14427bc6cf212398f580507eca5fe9f",
+    "weight-policy.json": "52d701ca330e6f94d65041442de50fa81d9340d1906ac7546191238c3045bef5",
+    "source/python/models.py": "99ef72315e64490a87728cdf402e4a55a12fe0e7c05f322d3dab12fb5223fe75",
+    "admission.pending.json": "ec876a521b259ccb133ce46b97b712544943e3719afb092d34b65c69759ba3e4"
+  },
+  "confirmed": [
+    "PENDING admission refuses before benchmarkdata/source loading",
+    "Explicit analysis source root distinct from frozen capture root; lexical symlink rejection",
+    "Named gate/config/receipt checks before dataset bytes",
+    "Actual weighted trainer modelsSHA99ef723 versus separately named unchanged capturepredictionruntime SHA",
+    "Weightedridge training-only scaling/intercept and equalcellmass pooled/family fits",
+    "Actual nested grouped C component crossfit and conservative auxiliary fold/dimension exclusions",
+    "Active schema3 bundle/inference/controllerreceipt compatibility using syntheticweightedC; realizedtargets ignored",
+    "Analysis-only preinvoke catalog explicitly not controllerreceipt",
+    "Closure includes actual source bytes; originaladmission binds wrapper/weightpolicy/trainer/capture/input copies",
+    "Copy-time and rewritten-self-index tamper rejected beforefit",
+    "Network/process blocked finite discovery+auxiliary replay; no generic offline_replay",
+    "Archivedclosure/input/runtime/contracts reproduced after livecapture inputs/runtime changed",
+    "Protectedconfirmation/reserve paths refused; archive metadata/source symlinks rejected beforetargetreads"
+  ],
+  "limitations": [
+    "All model fitting in review tests used synthetic fixtures",
+    "No actual discovery/auxiliary fit, confirmation or reserve access authorized by this review",
+    "Original campaign/runtime qualification and active model source unchanged",
+    "Root must supply immutable admitted discovery/auxiliary gates and exact allowlist before real analysis"
+  ]
+}

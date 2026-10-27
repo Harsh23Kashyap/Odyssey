@@ -1,0 +1,17 @@
+{
+  "status": "PENDING_INDEPENDENT_REVIEW_NO_CAMPAIGN_DATA_OR_FIT",
+  "files": {
+    "analysis_driver.py": "681fbfb336ccd05d48bd712f78c1a3599202db6de53021a8d5aec3421b17b94d",
+    "source-closure.json": "ed18b24755164748121522410616dd84f14427bc6cf212398f580507eca5fe9f",
+    "weight-policy.json": "52d701ca330e6f94d65041442de50fa81d9340d1906ac7546191238c3045bef5",
+    "admission.pending.json": "ec876a521b259ccb133ce46b97b712544943e3719afb092d34b65c69759ba3e4",
+    "source/python/models.py": "99ef72315e64490a87728cdf402e4a55a12fe0e7c05f322d3dab12fb5223fe75",
+    "README.md": "491e03f849c91272070129613b547effbafb21c59c52043c64f4cae3bcef4b34"
+  },
+  "tests": 17,
+  "test_action_id": "e04fbfa419cb4b6684348133f2be7f9b",
+  "data_used": "Synthetic fixtures only; no discovery/auxiliary/confirmation/reserve campaign records loaded",
+  "active_source_changes": false,
+  "aws_calls": 0,
+  "actual_campaign_fits": 0
+}

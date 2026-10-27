@@ -1,0 +1,29 @@
+--- evidence/qualification/cell-balanced-component-model-v1/stage/python/models.py
++++ source/python/models.py
+@@ -689,7 +689,7 @@
+         'observed_cell_mean_targets_ns':row.get('targets',{}),'note':'Actual fitted coefficients and a real input cell; operator work is not summed as observed wall time.'}
+ 
+ 
+-def freeze(rows, auxiliary=(), historical_contract=None, billing_contract=None):
++def freeze(rows, auxiliary=(), historical_contract=None, billing_contract=None, *, analysis_source_root, created_utc):
+     candidates, results, unavailable = {}, {}, {}
+     secondary_candidates,secondary_results,secondary_unavailable = {},{},{}
+     for candidate in ('A', 'B', 'C'):
+@@ -740,7 +740,7 @@
+     if len(target_boundaries) != 1:
+         raise ValueError('mixed discovery target boundary contracts')
+     primary_target_boundary = next(iter(target_boundaries))
+-    bundle = dict(schema_version=3, status='FROZEN_FROM_DISCOVERY', created_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
++    bundle = dict(schema_version=3, status='FROZEN_FROM_DISCOVERY', created_utc=created_utc,
+         selected_candidate=selected, secondary_query_candidate=secondary, candidates=candidates,
+         secondary_candidates=secondary_candidates,secondary_discovery_validation=secondary_results,
+         secondary_unavailable_candidates=secondary_unavailable,
+@@ -759,7 +759,7 @@
+     bundle['historical_v2_reference']=historical_contract
+     bundle['billing_contract']=billing_contract
+     bundle['worked_discovery_prediction']=explain_prediction(candidates[selected],min(rows,key=lambda r:r['cell_id']))
+-    module_root=Path(__file__).resolve().parents[1]
++    module_root=Path(analysis_source_root).resolve()
+     bundle['implementation']={'python':sys.version,'numpy':np.__version__,
+         'source_sha256':{str(p.relative_to(module_root)):digest(p.read_bytes()) for p in
+             (module_root/'python/application_timing.py',module_root/'python/models.py',module_root/'python/reporting.py',module_root/'python/workloads.py',module_root/'python/historical_transfer.py',module_root/'python/historical_v2_inference.py',module_root/'config/model-protocol.json')}}
