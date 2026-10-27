@@ -125076,7 +125076,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | b69b9974bee04ba0b65130c772ccc9cd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b69b9974bee04ba0b65130c772ccc9cd/terminal.json) |
 | 0a9982bc3feb44eeb03208dee51bfdfd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0a9982bc3feb44eeb03208dee51bfdfd/terminal.json) |
 | c679b6166c62442d8c3583ffba0c2eda | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c679b6166c62442d8c3583ffba0c2eda/terminal.json) |
-| e6d440bb757946fbbeba1eaef19e90f4 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/e6d440bb757946fbbeba1eaef19e90f4/started.json) |
+| e6d440bb757946fbbeba1eaef19e90f4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e6d440bb757946fbbeba1eaef19e90f4/terminal.json) |
 | 4ab46b637e574dd788900fe29ab85ebc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4ab46b637e574dd788900fe29ab85ebc/terminal.json) |
 | d35a9c5cd8bf4456b82462f55ce8afe3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d35a9c5cd8bf4456b82462f55ce8afe3/terminal.json) |
 | 21b72495c3684c828dd173a3af32b16b | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/21b72495c3684c828dd173a3af32b16b/terminal.json) |
@@ -125084,12 +125084,25 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 3d45e7acc6b64c05a2da0602793f7f74 | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/3d45e7acc6b64c05a2da0602793f7f74/terminal.json) |
 | 3843bd6b67f64b2d8152fa0c53620e6d | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/3843bd6b67f64b2d8152fa0c53620e6d/terminal.json) |
 | d83e4d43656945a583b20d0beb4674b2 | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/d83e4d43656945a583b20d0beb4674b2/terminal.json) |
-| 3a1f87a921f14915b7b56f927c06fdb9 | run-local-entrypoint-with-bounded-dns-retries | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/3a1f87a921f14915b7b56f927c06fdb9/started.json) |
-| 51eb441b09bf469d8ecd7e08e3dae568 | readiness | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/51eb441b09bf469d8ecd7e08e3dae568/started.json) |
+| 3a1f87a921f14915b7b56f927c06fdb9 | run-local-entrypoint-with-bounded-dns-retries | FAILED | [receipt](capture-v10/evidence/actions/3a1f87a921f14915b7b56f927c06fdb9/terminal.json) |
+| 51eb441b09bf469d8ecd7e08e3dae568 | readiness | FAILED | [receipt](capture-v10/evidence/actions/51eb441b09bf469d8ecd7e08e3dae568/terminal.json) |
 | fdb52fc5958743ca94b49f5eb4a00852 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/fdb52fc5958743ca94b49f5eb4a00852/terminal.json) |
 | 5a3295f596514e30a0e27885a791ab15 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/5a3295f596514e30a0e27885a791ab15/terminal.json) |
 | 5c9443cb5e094018bcc867d9eeba73f6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5c9443cb5e094018bcc867d9eeba73f6/terminal.json) |
 | 50dbbf1590334a1eb7e4e1619aed8a24 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/50dbbf1590334a1eb7e4e1619aed8a24/terminal.json) |
+| cf9f891a1dcc41e38ad35869292bf1bc | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/cf9f891a1dcc41e38ad35869292bf1bc/terminal.json) |
+| af8cd51aa9bb4c3c9684e47b7c01b83d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/af8cd51aa9bb4c3c9684e47b7c01b83d/terminal.json) |
+| a8f95f5e5ca745f3b315f6e7d8a52ac4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a8f95f5e5ca745f3b315f6e7d8a52ac4/terminal.json) |
+| 10a0e04781184514a93ae9a67dd38cfd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/10a0e04781184514a93ae9a67dd38cfd/terminal.json) |
+| 67bfd0d908ef4efc8247c5a5f80ac71d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/67bfd0d908ef4efc8247c5a5f80ac71d/terminal.json) |
+| 1f156c4c4a0b4879aaea0968cd94a558 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1f156c4c4a0b4879aaea0968cd94a558/terminal.json) |
+| 2af63f68177e4a599446764a9de21fcc | reconcile | FAILED | [receipt](capture-v10/evidence/actions/2af63f68177e4a599446764a9de21fcc/terminal.json) |
+| 944609d3327b4da9bbdad0419320718a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/944609d3327b4da9bbdad0419320718a/terminal.json) |
+| f6b078e083eb4b168eec8c336bf4d065 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f6b078e083eb4b168eec8c336bf4d065/terminal.json) |
+| e04fbfa419cb4b6684348133f2be7f9b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e04fbfa419cb4b6684348133f2be7f9b/terminal.json) |
+| e4a68052ff034d87a13d66133053bd7b | reconcile | FAILED | [receipt](capture-v10/evidence/actions/e4a68052ff034d87a13d66133053bd7b/terminal.json) |
+| f4a8c83681b546f5ba86ad677e7110aa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f4a8c83681b546f5ba86ad677e7110aa/terminal.json) |
+| dcd7b45773c84829a84eea3f5bb359ac | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dcd7b45773c84829a84eea3f5bb359ac/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -188467,7 +188480,7 @@ python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-dr
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · e6d440bb757946fbbeba1eaef19e90f4</summary>
+<details><summary>engineering-command · FAILED · e6d440bb757946fbbeba1eaef19e90f4</summary>
 
 **Why:** Resume final six readiness cells through V9 explicit configured-profile auditor after live S3 smoke,41tests independentGO and operationalpreflightc679b6166c62442d8c3583ffba0c2eda
 
@@ -188479,9 +188492,9 @@ python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-dr
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-27T13:15:58.212631+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-27T13:15:58.212631+00:00 · **UTC completion:** 2026-10-27T13:34:52.740830+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 2
 
 **Outcome:**
 
@@ -188489,8 +188502,10 @@ python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-dr
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['python', 'evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v9/run_bounded_readiness.py', '--root', '.', '--qualification-sha', 'b182e10d3c58dca4109062d92820a5a7df91d9e2f7ff6061a6b67dbd242c0b79', '--apply']' returned non-zero exit status 2.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/e6d440bb757946fbbeba1eaef19e90f4/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/e6d440bb757946fbbeba1eaef19e90f4/terminal.json)
 
 </details>
 
@@ -188727,7 +188742,7 @@ python3 -m unittest discover -s evidence/qualification/bounded-fault-driver-v1 -
 
 </details>
 
-<details><summary>run-local-entrypoint-with-bounded-dns-retries · STARTED / NO TERMINAL RECEIPT · 3a1f87a921f14915b7b56f927c06fdb9</summary>
+<details><summary>run-local-entrypoint-with-bounded-dns-retries · FAILED · 3a1f87a921f14915b7b56f927c06fdb9</summary>
 
 **Why:** Run the named local Python entrypoint unchanged except for bounded getaddrinfo retries on amazonaws.com DNS gaierror; no HTTP/AWS request retries or IP overrides.
 
@@ -188739,9 +188754,9 @@ python3 -m unittest discover -s evidence/qualification/bounded-fault-driver-v1 -
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-27T13:27:11.252090+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-27T13:27:11.252090+00:00 · **UTC completion:** 2026-10-27T13:34:52.479073+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** None
 
 **Outcome:**
 
@@ -188749,12 +188764,14 @@ python3 -m unittest discover -s evidence/qualification/bounded-fault-driver-v1 -
 {}
 ```
 
+**Recorded failure:** {"message": "Read timeout on endpoint URL: \"None\"", "type": "ReadTimeoutError"}
 
-[Machine receipt](capture-v10/evidence/actions/3a1f87a921f14915b7b56f927c06fdb9/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/3a1f87a921f14915b7b56f927c06fdb9/terminal.json)
 
 </details>
 
-<details><summary>readiness · STARTED / NO TERMINAL RECEIPT · 51eb441b09bf469d8ecd7e08e3dae568</summary>
+<details><summary>readiness · FAILED · 51eb441b09bf469d8ecd7e08e3dae568</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -188766,9 +188783,9 @@ python3 -m unittest discover -s evidence/qualification/bounded-fault-driver-v1 -
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-27T13:27:11.291455+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-27T13:27:11.291455+00:00 · **UTC completion:** 2026-10-27T13:34:52.477333+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** None
 
 **Outcome:**
 
@@ -188776,8 +188793,10 @@ python3 -m unittest discover -s evidence/qualification/bounded-fault-driver-v1 -
 {}
 ```
 
+**Recorded failure:** {"message": "Read timeout on endpoint URL: \"None\"", "type": "ReadTimeoutError"}
 
-[Machine receipt](capture-v10/evidence/actions/51eb441b09bf469d8ecd7e08e3dae568/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/51eb441b09bf469d8ecd7e08e3dae568/terminal.json)
 
 </details>
 
@@ -188890,6 +188909,363 @@ python -m unittest discover -s evidence/qualification/analysis-generation-v1/tes
 
 
 [Machine receipt](capture-v10/evidence/actions/50dbbf1590334a1eb7e4e1619aed8a24/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · cf9f891a1dcc41e38ad35869292bf1bc</summary>
+
+**Why:** Verify synthetic generation wrapper archives exact source/capture allowlist and reproduces model/predictions offline after live inputs change, without campaign data
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/analysis-generation-v1/tests -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:32:41.252872+00:00 · **UTC completion:** 2026-10-27T13:32:42.914301+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/analysis-generation-v1/tests', '-p', 'test*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/cf9f891a1dcc41e38ad35869292bf1bc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · af8cd51aa9bb4c3c9684e47b7c01b83d</summary>
+
+**Why:** Verify deterministic synthetic analysis-generation model/catalog replay from archived source/capture inputs with offline source-byte imports and pending admission
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/analysis-generation-v1/tests -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:33:34.019921+00:00 · **UTC completion:** 2026-10-27T13:33:36.383965+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/af8cd51aa9bb4c3c9684e47b7c01b83d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a8f95f5e5ca745f3b315f6e7d8a52ac4</summary>
+
+**Why:** Verify named gate identity rejection precedes dataset access and explicit analysis/capture source-root separation with synthetic offline generation regressions
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/analysis-generation-v1/tests -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:35:02.250905+00:00 · **UTC completion:** 2026-10-27T13:35:04.648118+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a8f95f5e5ca745f3b315f6e7d8a52ac4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 10a0e04781184514a93ae9a67dd38cfd</summary>
+
+**Why:** Verify offline analysis replay binds archived closure/policy/admission/driver to original hashes and refuses source plus self-index tampering
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/analysis-generation-v1/tests -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:36:01.639720+00:00 · **UTC completion:** 2026-10-27T13:36:04.085906+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/10a0e04781184514a93ae9a67dd38cfd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 67bfd0d908ef4efc8247c5a5f80ac71d</summary>
+
+**Why:** Verify original-admission archived closure bindings both before fit and replay, rejecting copy-time and rewritten self-index source tampering on synthetic generation
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/analysis-generation-v1/tests -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:37:26.918662+00:00 · **UTC completion:** 2026-10-27T13:37:29.280316+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/67bfd0d908ef4efc8247c5a5f80ac71d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1f156c4c4a0b4879aaea0968cd94a558</summary>
+
+**Why:** Bind original complete200 Lambda response/request/metadata for pending Q18SF1 after S3 observation body timeout; forbid replacement query
+
+**Command:**
+
+~~~sh
+python evidence/qualification/s3-body-timeout-recovery-v1/prepare_response_proof.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:38:49.172089+00:00 · **UTC completion:** 2026-10-27T13:38:49.390155+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1f156c4c4a0b4879aaea0968cd94a558/terminal.json)
+
+</details>
+
+<details><summary>reconcile · FAILED · 2af63f68177e4a599446764a9de21fcc</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpnKyAE5/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' reconcile --block readiness --attempt-id 777b21a0-ee55-475d-8f53-07f8cb675e5f --proof evidence/qualification/s3-body-timeout-recovery-v1/original-response-proof.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:38:59.304905+00:00 · **UTC completion:** 2026-10-27T13:42:35.281506+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "SESSION_OBJECT_GET_FAILED", "type": "SessionAuditError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2af63f68177e4a599446764a9de21fcc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 944609d3327b4da9bbdad0419320718a</summary>
+
+**Why:** Final verify pending versioned discovery analysis source closure, weighted C compatibility, strict named gate-before-data and archive-bound offline replay using synthetic data only
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/analysis-generation-v1/tests -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:39:14.939522+00:00 · **UTC completion:** 2026-10-27T13:39:17.427513+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/944609d3327b4da9bbdad0419320718a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f6b078e083eb4b168eec8c336bf4d065</summary>
+
+**Why:** Verify analysis replay fixed metadata and generation output paths refuse symlinks before protected target reads, with all synthetic weighted/replay tests
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/analysis-generation-v1/tests -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:39:55.866566+00:00 · **UTC completion:** 2026-10-27T13:39:58.335969+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f6b078e083eb4b168eec8c336bf4d065/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e04fbfa419cb4b6684348133f2be7f9b</summary>
+
+**Why:** Verify archived analysis source-root and metadata symlinks fail before protected target reads, retaining original-admission bound offline replay and weighted C compatibility tests
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/analysis-generation-v1/tests -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:42:05.182553+00:00 · **UTC completion:** 2026-10-27T13:42:07.620011+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e04fbfa419cb4b6684348133f2be7f9b/terminal.json)
+
+</details>
+
+<details><summary>reconcile · FAILED · e4a68052ff034d87a13d66133053bd7b</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp71DJEO/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' reconcile --block readiness --attempt-id 777b21a0-ee55-475d-8f53-07f8cb675e5f --proof evidence/qualification/s3-body-timeout-recovery-v1/original-response-proof.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:48:54.059853+00:00 · **UTC completion:** 2026-10-27T13:53:13.518384+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Read timeout on endpoint URL: \"None\"", "type": "ReadTimeoutError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e4a68052ff034d87a13d66133053bd7b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f4a8c83681b546f5ba86ad677e7110aa</summary>
+
+**Why:** Verify pending V10 final-two-cell continuation, pending counters before imports and strict synthetic worker/empty-session/proof dependencies without AWS
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v10 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:52:42.420457+00:00 · **UTC completion:** 2026-10-27T13:52:44.064293+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f4a8c83681b546f5ba86ad677e7110aa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dcd7b45773c84829a84eea3f5bb359ac</summary>
+
+**Why:** Verify V10 continuation dependency validator independently refuses pending baseline and synthetic changed recovery proofs, preserving all43 inherited strict guards
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v10 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T13:53:37.185867+00:00 · **UTC completion:** 2026-10-27T13:53:38.730751+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dcd7b45773c84829a84eea3f5bb359ac/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -191301,3 +191677,14 @@ V9 driver 3dad8f2f1d93d25526eaa1b5d917ca567987dc81ffec2be1ace564a7b7fe64c4 and i
 V9 batch1 accepted Q6/SF1/N2 54436bd3-5db9-498e-b1aa-4d7ed703dcc1 and Q3/SF1/N2 72045573-820b-41a4-a950-91896da58d7a. Its normal CLI, audit preflight, explicit-profile full-GET audit and journal-render commands all exited zero and passed exact child-receipt attribution. The supervisor wrote BATCH_VERIFIED_SUCCESS with completed_cells=36. Batch-terminal SHA is 0e0cf4977049cb6f901032f9d527131bd2c96ff49e0a4121908b79abb8d17c01 at bounded-readiness-driver-v9/runs/dda236b0-bf8d-4fc1-a4c7-7f6527700f87/batch-01/batch-terminal.json.
 
 The verified after-state is 46 worker D/O, 16 verifier D/O, 780 combined charges and 147 shared readiness charges, with no refund. The owned ACK was retired by the batch. The same live driver continues after its rechecks; no manual worker retry or new runtime generation was needed. Main qualification and measurement blocks remain separate unfinished dependencies.
+
+
+### 2026-10-27 — Original-response recovery after transient archive reads
+
+Readiness currently has 37 accepted current-generation cells and one unresolved original dispatch, Q18/SF1/N1 attempt 777b21a0-ee55-475d-8f53-07f8cb675e5f. Its complete HTTP200/version1 response and request identity are preserved. The initial settlement failed during a streamed S3 observation read. Recovery action 2af63f68177e4a599446764a9de21fcc subsequently mirrored the saved observation artifacts but failed with SESSION_OBJECT_GET_FAILED during archive-auditor startup. Auditor session 9e642acd-690d-4fa0-87b8-e2546e200e53 closed with zero jobs and a durable OUTCOME; it remains charged. Neither failure establishes a SQL failure or permits a replacement query.
+
+Root inspected the terminal action, sealed timing events, original dispatch and closed auditor receipt before starting normal campaign reconcile again, action e4a68052ff034d87a13d66133053bd7b. It uses the same immutable FINAL_INVOKE_RESPONSE proof. This is recovery of the original response, not a new worker/query invocation. The process is currently live; no successful settlement is claimed yet. Main admission remains false.
+
+The pending offline analysis-generation package also received independent GO: wrapper 681fbfb336ccd05d48bd712f78c1a3599202db6de53021a8d5aec3421b17b94d, trainer 99ef72315e64490a87728cdf402e4a55a12fe0e7c05f322d3dab12fb5223fe75, source closure ed18b24755164748121522410616dd84f14427bc6cf212398f580507eca5fe9f. Seventeen synthetic tests passed independently. This qualifies the pending implementation only; no actual discovery fitting, confirmation evaluation or reserve access occurred.
+
+A separate reviewer is preparing a pending final-two-cell continuation while root recovers evidence. Its operational baseline must use actual settled counts and full-object audit proofs. The overall documented milestone estimate remains approximately46 percent complete/54 percent remaining; completion time remains pending qualification.
