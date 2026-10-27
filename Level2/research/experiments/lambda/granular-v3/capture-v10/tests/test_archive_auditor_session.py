@@ -122,6 +122,7 @@ class SessionLambda:
                     close = json.loads(self.s3.get_object(Bucket=self.binding["bucket"], Key=close_key)["Body"].read())
                     end = {"schema_version": 1, "session_id": sid, "status": "CLOSED",
                         "next_job_number": close["next_job_number"],
+                        "jobs_succeeded": close["next_job_number"], "jobs_failed": 0,
                         "session_source_sha256": self.binding["session_runtime_source_sha256"],
                         "auditor_code_sha256": self.binding["code_sha256"]}
                     self.s3.put_object(Bucket=self.binding["bucket"], Key=base + "/END.json",
@@ -247,9 +248,15 @@ class SessionClientTests(unittest.TestCase):
         request, observation, receipt, manifest = fixture()
         s3 = MemoryS3(); bind = binding(); lam = SessionLambda(s3, bind, manifest)
         with tempfile.TemporaryDirectory() as tmp:
+            terminal_rows = []
+            def terminal_admission(session_id, status, evidence):
+                self.assertEqual(evidence["session_id"], session_id)
+                self.assertEqual(evidence["terminal_status"], status)
+                terminal_rows.append((session_id, status))
             session = client.SessionClient(tmp, s3, lam, bind,
                 session_budget_path=Path(tmp) / "session-budget.jsonl", timeout=2,
-                dispatch_admission=lambda row, append: append())
+                dispatch_admission=lambda row, append: append(),
+                terminal_admission=terminal_admission)
             proof = session.audit_trace(request, observation, receipt)
             self.assertEqual(proof["trace_audit"]["complete"], True)
             self.assertEqual(len(proof["objects"]), 2)
@@ -269,6 +276,8 @@ class SessionClientTests(unittest.TestCase):
             self.assertFalse({'duration_ns', 'raw_result', 'operator_values', 'error_message'} & set(status_rows[0]))
             end = session.close()
             self.assertEqual(end["status"], "CLOSED")
+            self.assertEqual(len(terminal_rows), 1)
+            self.assertEqual(terminal_rows[0][1], "COMPLETED")
             self.assertEqual(len(lam.calls), 1)
             self.assertEqual(lam.calls[0]["InvocationType"], "RequestResponse")
             self.assertTrue(lam.calls[0]["FunctionName"].endswith(":7"))

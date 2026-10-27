@@ -365,6 +365,14 @@ class GenerationBridgeTests(unittest.TestCase):
                 ledger.write_text(''.join(json.dumps({'record_type': 'OUTCOME', 'attempt_id': row['attempt_id']}) + '\n'
                     for row in outcomes))
             write_ledger()
+            admission_dir = root / 'evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1'
+            admission_dir.mkdir(parents=True, exist_ok=True)
+            (admission_dir / 'admission.py').write_text(
+                'from pathlib import Path\n'
+                + 'ROOT = Path(' + repr(str(root)) + ')\n'
+                + 'LEDGER = ROOT / ' + repr(controller.ARCHIVE_AUDITOR_SESSION_LEDGER) + '\n'
+                + 'def _record_terminal(session_id, record_type, status, evidence_path):\n'
+                + '    return {"status": "TERMINAL_RECORDED", "session_id": session_id}\n')
             with patch.object(archive, 'verify_sources', return_value='f' * 64), \
                  patch.object(controller, 'platform_capture_mode', return_value='cloudwatch_only'), \
                  patch.object(controller, 'build_artifact_path', return_value=root / 'worker.zip'), \
