@@ -1,0 +1,62 @@
+{
+  "dataset_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+  "historical_proof": {
+    "candidate_index_path": "evidence/qualification/final-input-gate-rebind-v6/preserved-input-proof-index-v6.json",
+    "candidate_index_sha256": "42ffe31d232cc6c5d9ae5505fa152880027383739ddf3342c92fa827b4ee9f77",
+    "claim": "Prior full-GET receipt bytes retained verbatim; no fresh GET/HEAD/download.",
+    "full_get_bytes": 6932308562,
+    "object_count": 32,
+    "prior_v5_index_path": "evidence/qualification/final-input-gate-rebind-v5/preserved-input-proof-index-v5.json",
+    "prior_v5_index_sha256": "5b505454fde2bb52f3baea79f546617cb940c75ed0b407036991bec0348e0873"
+  },
+  "input_and_gate_files": {
+    "config/campaign.json": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "config/dataset-manifest.json": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "config/telemetry-allocation-contract-v2.json": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d",
+    "evidence/actions/8023db4b342340ca8b66bfc6714e29b3/terminal.json": "3ee3906ccc92ff9b836bd127d5d201407aa6e2f5e195bd77b49cbd023f707501",
+    "evidence/actions/91909a54cae9442195d52504403e7d84/terminal.json": "1eff6f23efa9ea0954ada2012efe22319f56c256ca8d8aa7d8ce65897aa7285b",
+    "evidence/build/manifest.json": "ed5a9284320e5822aa29f255439d72bf548b30a8d907e4da42df51fa594f09a3",
+    "evidence/gates/input-heads.json": "25021c9582a7048fa446c0e57890d82af9e1965e5de941810bcc92587b346ff8",
+    "evidence/gates/inputs.json": "95094c3366f2b0d0bfb13d51a8a42f690d488f21e3a4dd579dd89f6391b992a6",
+    "evidence/inputs/remote-full.json": "abf4695f9da82f4b4f03ebb63de89c2bf28d85ca829a4e24d7bfabec66af4bc6",
+    "evidence/inputs/remote-heads.json": "8e8f7fb7f5e64a814c5cbed706de54883d0d1f8cbccf21dd5b564a5a7d31b044",
+    "evidence/qualification/final-input-gate-rebind-v5/preserved-input-proof-index-v5.json": "5b505454fde2bb52f3baea79f546617cb940c75ed0b407036991bec0348e0873",
+    "evidence/qualification/final-input-gate-rebind-v6/preserved-input-proof-index-v6.json": "42ffe31d232cc6c5d9ae5505fa152880027383739ddf3342c92fa827b4ee9f77",
+    "evidence/qualification/telemetry-allocation-x86.json": "47bdd9fda9adc15eef1ad3aa88e24603edc1f37d99cea976b21016016801041d",
+    "evidence/source/freeze.json": "84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d"
+  },
+  "new_identity": {
+    "build": "ed5a9284320e5822aa29f255439d72bf548b30a8d907e4da42df51fa594f09a3",
+    "canonical": "47bdd9fda9adc15eef1ad3aa88e24603edc1f37d99cea976b21016016801041d",
+    "freeze": "84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d"
+  },
+  "preservation": {
+    "main_campaign_admitted": false,
+    "network_or_aws": false,
+    "prior_gate_pointers_or_receipts_modified": false,
+    "source_build_canonical_modified": false,
+    "v5_index_modified": false
+  },
+  "prior_gates": [
+    {
+      "action_id": "8023db4b342340ca8b66bfc6714e29b3",
+      "gate_path": "evidence/gates/inputs.json",
+      "gate_sha256": "95094c3366f2b0d0bfb13d51a8a42f690d488f21e3a4dd579dd89f6391b992a6",
+      "name": "inputs",
+      "status": "SUCCEEDED",
+      "terminal_path": "evidence/actions/8023db4b342340ca8b66bfc6714e29b3/terminal.json",
+      "terminal_sha256": "3ee3906ccc92ff9b836bd127d5d201407aa6e2f5e195bd77b49cbd023f707501"
+    },
+    {
+      "action_id": "91909a54cae9442195d52504403e7d84",
+      "gate_path": "evidence/gates/input-heads.json",
+      "gate_sha256": "25021c9582a7048fa446c0e57890d82af9e1965e5de941810bcc92587b346ff8",
+      "name": "input-heads",
+      "status": "SUCCEEDED",
+      "terminal_path": "evidence/actions/91909a54cae9442195d52504403e7d84/terminal.json",
+      "terminal_sha256": "1eff6f23efa9ea0954ada2012efe22319f56c256ca8d8aa7d8ce65897aa7285b"
+    }
+  ],
+  "schema_version": 1,
+  "status": "PREPARED_READ_ONLY_PINS_NOT_GATE_REBIND"
+}
