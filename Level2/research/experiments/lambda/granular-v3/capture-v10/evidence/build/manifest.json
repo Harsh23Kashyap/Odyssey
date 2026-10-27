@@ -103,7 +103,7 @@
     "--bin",
     "bootstrap",
     "--lambda-dir",
-    "evidence/build/artifacts/fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6/lambda",
+    "evidence/build/artifacts/84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d/lambda",
     "--output-format",
     "binary",
     "-j",
@@ -129,7 +129,7 @@
     "--bin",
     "telemetry-extension",
     "--lambda-dir",
-    "evidence/build/artifacts/fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6/lambda",
+    "evidence/build/artifacts/84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d/lambda",
     "--output-format",
     "binary",
     "-j",
@@ -142,7 +142,7 @@
   "extension_payload_install_path": "/opt/granular-telemetry/telemetry-extension",
   "extension_profile_override": "profile.release.package.\"edinburgh-granular-v3\".opt-level=\"z\"",
   "extension_sha256": "197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219",
-  "lambda_dir": "evidence/build/artifacts/fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6/lambda",
+  "lambda_dir": "evidence/build/artifacts/84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d/lambda",
   "launcher_command": [
     "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang/zig",
     "cc",
@@ -154,7 +154,7 @@
     "-Wl,--build-id=none",
     "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/telemetry_limit_launcher.c",
     "-o",
-    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6/telemetry-limit-launcher"
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d/telemetry-limit-launcher"
   ],
   "launcher_license_sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
   "launcher_rlimit_as_bytes": 41943040,
@@ -163,7 +163,7 @@
   "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
   "pending_approval_references": [],
   "platform_capture_mode": "telemetry_api",
-  "previous_build_manifest_sha256": "032f27248e297143b9e43dc2e0d058d8de20c8d3ec2b24415c0915e54865723b",
+  "previous_build_manifest_sha256": "e9cf84b736747f7dca160e3d7111cb6d449709f8b6ac645d2a74ebf824e9e089",
   "profile_environment_policy": {
     "policy": "CARGO_PROFILE_* and rustflags overrides are removed before pinned release builds",
     "removed_ambient_override_names": []
@@ -183,9 +183,9 @@
   "reuse_identical_worker_requested": true,
   "reuse_reason": "EXPLICIT_IDENTICAL_WORKER_OPT_IN",
   "schema_version": 5,
-  "source_freeze_sha256": "fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6",
-  "telemetry_layer_path": "evidence/build/artifacts/fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6/telemetry-layer.zip",
+  "source_freeze_sha256": "84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d",
+  "telemetry_layer_path": "evidence/build/artifacts/84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d/telemetry-layer.zip",
   "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
-  "verified_source_identity_sha256": "cae7e50c38e7b05c7c631b7631ead6a4907c861058b9ca56b15fedb188f09c29",
-  "worker_package_path": "evidence/build/artifacts/fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6/worker.zip"
+  "verified_source_identity_sha256": "c3249e2150db684a08293d90d7739fa636d37b50159adfdfd8ffbbaa71d32c42",
+  "worker_package_path": "evidence/build/artifacts/84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d/worker.zip"
 }

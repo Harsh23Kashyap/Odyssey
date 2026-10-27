@@ -295,16 +295,16 @@
       "sha256": "9aba9ab42299ff3bcdf19af7ee779e461caba8fc9666fc9a6bbe43234394a02f"
     },
     {
-      "archived_path": "evidence/source/objects/c9c10409fe7785b3c0fdf0fcca12ec2091065439d564330809a62e46824a31ab",
-      "bytes": 7298717,
+      "archived_path": "evidence/source/objects/a1d39c4182afa05316fa997b8c0feab20b5672ba1d46a3567cd2e1d332f5d637",
+      "bytes": 7298706,
       "path": "python/archive_auditor_binding.json",
-      "sha256": "c9c10409fe7785b3c0fdf0fcca12ec2091065439d564330809a62e46824a31ab"
+      "sha256": "a1d39c4182afa05316fa997b8c0feab20b5672ba1d46a3567cd2e1d332f5d637"
     },
     {
-      "archived_path": "evidence/source/objects/cef7e10e100e5981fa84f70233bc6aaea3058fff8c36339d83afd463e6bc6e33",
-      "bytes": 65646,
+      "archived_path": "evidence/source/objects/8b7140df0cd8814075893f496e96ff5ee747558c1d6b1c16f5f40998f28eca15",
+      "bytes": 83864,
       "path": "python/archive_auditor_session.py",
-      "sha256": "cef7e10e100e5981fa84f70233bc6aaea3058fff8c36339d83afd463e6bc6e33"
+      "sha256": "8b7140df0cd8814075893f496e96ff5ee747558c1d6b1c16f5f40998f28eca15"
     },
     {
       "archived_path": "evidence/source/objects/972f4143ffd162e0cb8000e3ec3db5fda505bc658b26b8e026161fc30970df80",
@@ -337,10 +337,10 @@
       "sha256": "4c079b41567c239d14dfeee5f6ea6cfebd042d463622e20758d3664452321fe1"
     },
     {
-      "archived_path": "evidence/source/objects/ddf6692215ca1a4b2aa1f921def031fac489c32f42b2bbddc57b31c2640acce0",
-      "bytes": 164383,
+      "archived_path": "evidence/source/objects/f5b27e15d4382dc4d352a3f08fb56697f4bc0a7356e69879475b61dc4e061534",
+      "bytes": 165777,
       "path": "python/controller.py",
-      "sha256": "ddf6692215ca1a4b2aa1f921def031fac489c32f42b2bbddc57b31c2640acce0"
+      "sha256": "f5b27e15d4382dc4d352a3f08fb56697f4bc0a7356e69879475b61dc4e061534"
     },
     {
       "archived_path": "evidence/source/objects/62f671ecdcb5259ee39975fa5a3c74c1b7299c283efb140318422be66998052e",
@@ -895,10 +895,10 @@
       "sha256": "143123dd814230502ce86e6756312bc6c5f30be99e345dc45cf6cf1dc7ddd698"
     },
     {
-      "archived_path": "evidence/source/objects/5880d591e77e03d67a3fcbfacf291ec9349713eeaff314d082625a0edb73b723",
-      "bytes": 36540,
+      "archived_path": "evidence/source/objects/6511811742bb03f78a0e9fe1153de9fd1f6d86232d6bfe33053385d408484c18",
+      "bytes": 37091,
       "path": "tests/test_archive_auditor_session.py",
-      "sha256": "5880d591e77e03d67a3fcbfacf291ec9349713eeaff314d082625a0edb73b723"
+      "sha256": "6511811742bb03f78a0e9fe1153de9fd1f6d86232d6bfe33053385d408484c18"
     },
     {
       "archived_path": "evidence/source/objects/f6634d6678c0deb2103189fd80f3c313dc1ec93dfb3ff963c787f6e1d79078a6",
@@ -949,10 +949,10 @@
       "sha256": "c35d879f12d334aa660e8c17bc991b0c4907c6bc362c95e6de22d1c0363224d7"
     },
     {
-      "archived_path": "evidence/source/objects/2b1bc20cf3922b28ded6b9f58381658cdbd5629798ddcbe0d635bf7784ae607b",
-      "bytes": 27735,
+      "archived_path": "evidence/source/objects/e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28",
+      "bytes": 28340,
       "path": "tests/test_controller_auditor_generation_bridge.py",
-      "sha256": "2b1bc20cf3922b28ded6b9f58381658cdbd5629798ddcbe0d635bf7784ae607b"
+      "sha256": "e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28"
     },
     {
       "archived_path": "evidence/source/objects/555e5fcb1e97a464dae9dc900be371e307e93a5dbd24b1cf72a894a40bc92ad7",
@@ -1121,6 +1121,12 @@
       "bytes": 12210,
       "path": "tests/test_scenario_evidence.py",
       "sha256": "a4acd409eb90b6927b2449137dbaac3ce945ccd6323e10be2af88c22d3fe6947"
+    },
+    {
+      "archived_path": "evidence/source/objects/3147d95053a82cfc546fecae4f49f62e39e3f4a8d97c298aac0e1a67adbb2da5",
+      "bytes": 26731,
+      "path": "tests/test_session_rotation.py",
+      "sha256": "3147d95053a82cfc546fecae4f49f62e39e3f4a8d97c298aac0e1a67adbb2da5"
     },
     {
       "archived_path": "evidence/source/objects/28c39b5e1e6b367542f417e111233fe30828b0e39559faedd9e6812bfe311822",
