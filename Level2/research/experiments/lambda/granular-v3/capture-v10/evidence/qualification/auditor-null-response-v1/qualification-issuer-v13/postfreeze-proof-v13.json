@@ -1,0 +1,177 @@
+{
+  "aws_calls": 0,
+  "claim_scope": "No fresh runtime qualification; prior native/runtime observations retain original generation identity.",
+  "compatibility_receipt": {
+    "bytes": 7737,
+    "path": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/postfreeze-proof-v13-immutable-inputs/compatibility-receipt.bin",
+    "sha256": "004b45644a3f1e23749161d4f5edae0026daccc962388b88b5093d4e24a10203"
+  },
+  "current_build_manifest": {
+    "bytes": 7610,
+    "path": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/postfreeze-proof-v13-immutable-inputs/current-build-manifest.bin",
+    "sha256": "8477bc91b3273d51cb53e59d1f54ce8ea4ea0fda4eddc2064b85773f846db283"
+  },
+  "current_source_freeze": {
+    "bytes": 7879680,
+    "path": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/postfreeze-proof-v13-immutable-inputs/current-source-freeze.bin",
+    "sha256": "bf7c78815a37e115bbedc0e4fcdcd6f24dbbe5765788024dce50cfa57202d1c3"
+  },
+  "deployment_changed": false,
+  "fresh_runtime_qualification_claimed": false,
+  "gates": {
+    "build": {
+      "action_id": "5b2be571ac8d41ddaea1729ac3e6ee84",
+      "gate_sha256": "4f6da75cd55ce447de4dde4fda7d918aab28cf9ce55b586f65b8e981e08e01de",
+      "terminal_path": "evidence/actions/5b2be571ac8d41ddaea1729ac3e6ee84/terminal.json",
+      "terminal_sha256": "ae9c6b8be4fc63280769ec713146e6d928c264fc7a7d07975f4bdb9468fba70e"
+    },
+    "freeze-source": {
+      "action_id": "2a84f7f0a5084cb2a13bc65c66247274",
+      "gate_sha256": "c2567e1b9f48412dc7206c5da4139b71b9ee7da71c6216c284e22114d42220bf",
+      "terminal_path": "evidence/actions/2a84f7f0a5084cb2a13bc65c66247274/terminal.json",
+      "terminal_sha256": "2b6f5ce7c9a982fe0949e913d164dfc58c3ee2ebd203300331d8081bde0c1b71"
+    },
+    "verify-local": {
+      "action_id": "e7f5333afb76487f9e5c65656b3af7dc",
+      "gate_sha256": "bfa30c379b19ae1a6a8c9a1f159e01630cb84d6fd0d52a021078561233ac5fac",
+      "terminal_path": "evidence/actions/e7f5333afb76487f9e5c65656b3af7dc/terminal.json",
+      "terminal_sha256": "63f0572315419bbbc04d36c7c2a703b378aa84281e417b84292d9479a718fd39"
+    }
+  },
+  "generation_bridge": {
+    "compatibility_receipt_path": "evidence/qualification/auditor-null-response-v1/v13-metadata/compatibility-v13-r1/compatibility-receipt.json",
+    "compatibility_receipt_sha256": "004b45644a3f1e23749161d4f5edae0026daccc962388b88b5093d4e24a10203",
+    "compatibility_validation": {
+      "accepted_readiness_attempt_ids": [
+        "03dce9b3-624c-4217-bd66-3e4ba7357774",
+        "275a9491-d994-44be-8c48-31396c608fbe",
+        "4ca2cdb3-ead0-40ab-991f-bb2a4a5486c0",
+        "501ff113-5fce-48ca-9463-1c9b9b2bd95d",
+        "511b8215-dc5a-469c-80b4-04b55de8ebfb",
+        "5796a8b2-cbec-45bc-92e3-6863f657c520",
+        "6c7e71b6-6fe9-4ebf-a17c-4e7da132aa05",
+        "7227da0f-7591-419d-8e39-98000bee26e6",
+        "724b9bd7-e094-49e1-ad2f-a855e5186920",
+        "7c997cc5-b8cd-435a-9fda-ce308628b0cf",
+        "7da83367-2f28-4047-8051-2b8116d2ec8c",
+        "7e4cdb57-5d45-4eb1-bda8-14aa6ae49cd3",
+        "7f34e0bb-1efd-4d4a-abc1-94ee850bc267",
+        "82f1808d-bf43-4079-976c-85bd76103ecf",
+        "86975fe7-8faf-4c67-9f03-6734efc1e6f6",
+        "95f194f2-7609-488d-84d5-4bd2681d81ff",
+        "98f315f3-4799-42ef-93fa-ce6b1e31509c",
+        "a5df6a72-76a9-4d68-bf01-a22aa2d9c9c4",
+        "b0fe236c-7545-4a24-b069-89aca8d5e700",
+        "ba6546d4-5308-4db1-85a9-a6c60537c342",
+        "bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7",
+        "c28e22df-ae09-4cf7-852f-6eed9c171d77",
+        "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+        "cccb1bdf-3c26-499a-ab6b-f8f8d73e2142",
+        "d8a32e38-de7b-47b9-bc6a-7d41e410bd10",
+        "de9136a5-cc21-48d9-8b6d-99c6bd1a0a19"
+      ],
+      "build_manifests": {
+        "current": "8477bc91b3273d51cb53e59d1f54ce8ea4ea0fda4eddc2064b85773f846db283",
+        "previous": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8"
+      },
+      "controller_only_changed_paths": [
+        "python/archive_auditor_binding.json",
+        "python/archive_auditor_session.py",
+        "python/campaign.py",
+        "python/controller.py",
+        "python/helper_capture.py",
+        "python/remote_archive.py",
+        "tests/test_archive_auditor_session.py",
+        "tests/test_controller_auditor_dispatch_gate.py",
+        "tests/test_controller_auditor_generation_bridge.py",
+        "tests/test_controller_auditor_recovery.py",
+        "tests/test_controller_partial_audit.py",
+        "tests/test_operations.py",
+        "tests/test_recorder_fail_stop.py",
+        "tests/test_remote_archive_partial_not_run.py",
+        "tests/test_session_rotation.py"
+      ],
+      "current_generation_sha256": "a38a13a25fe8e79a5f740bba9daaff5d2c9d82794b99c91a988224ea9c28a4ef",
+      "policy_sidecar_path": "python/archive_auditor_binding.json",
+      "previous_generation_sha256": "e14c635b93259801a315fb07c56dd454bfee0882255e9191fd65369108b06622",
+      "receipt_sha256": "d69b18f25e0899b3ce8621ce0b54fde92819bdc702f86ca6a7e3c354f91283f3",
+      "source_freezes": {
+        "current": "bf7c78815a37e115bbedc0e4fcdcd6f24dbbe5765788024dce50cfa57202d1c3",
+        "previous": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f"
+      },
+      "status": "IDENTICAL_WORKER_AND_QUERY_CLOSURE",
+      "worker_input_set_sha256": "ec6cd7a83f8f9650e6f8662c4c255b901522617be81ee19089a4cb71058331b3"
+    },
+    "controller_build_manifest_sha256": "8477bc91b3273d51cb53e59d1f54ce8ea4ea0fda4eddc2064b85773f846db283",
+    "controller_source_freeze_sha256": "bf7c78815a37e115bbedc0e4fcdcd6f24dbbe5765788024dce50cfa57202d1c3",
+    "deployed_build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "deployed_source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "deployed_telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "deployed_worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+    "status": "IDENTICAL_NATIVE_RUNTIME_CONTROLLER_ONLY_BRIDGE"
+  },
+  "immutable_input_snapshots": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/postfreeze-proof-v13-immutable-inputs",
+  "original_qualification": {
+    "bytes": 852598,
+    "path": "evidence/qualification/telemetry-allocation-x86.json",
+    "sha256": "47bdd9fda9adc15eef1ad3aa88e24603edc1f37d99cea976b21016016801041d"
+  },
+  "prior_generation_index": {
+    "bytes": 17441,
+    "path": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/postfreeze-proof-v13-immutable-inputs/previous-generation-index.bin",
+    "sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d"
+  },
+  "readiness_ledger": {
+    "accepted_attempt_ids": [
+      "03dce9b3-624c-4217-bd66-3e4ba7357774",
+      "275a9491-d994-44be-8c48-31396c608fbe",
+      "4ca2cdb3-ead0-40ab-991f-bb2a4a5486c0",
+      "501ff113-5fce-48ca-9463-1c9b9b2bd95d",
+      "511b8215-dc5a-469c-80b4-04b55de8ebfb",
+      "5796a8b2-cbec-45bc-92e3-6863f657c520",
+      "6c7e71b6-6fe9-4ebf-a17c-4e7da132aa05",
+      "7227da0f-7591-419d-8e39-98000bee26e6",
+      "724b9bd7-e094-49e1-ad2f-a855e5186920",
+      "7c997cc5-b8cd-435a-9fda-ce308628b0cf",
+      "7da83367-2f28-4047-8051-2b8116d2ec8c",
+      "7e4cdb57-5d45-4eb1-bda8-14aa6ae49cd3",
+      "7f34e0bb-1efd-4d4a-abc1-94ee850bc267",
+      "82f1808d-bf43-4079-976c-85bd76103ecf",
+      "86975fe7-8faf-4c67-9f03-6734efc1e6f6",
+      "95f194f2-7609-488d-84d5-4bd2681d81ff",
+      "98f315f3-4799-42ef-93fa-ce6b1e31509c",
+      "a5df6a72-76a9-4d68-bf01-a22aa2d9c9c4",
+      "b0fe236c-7545-4a24-b069-89aca8d5e700",
+      "ba6546d4-5308-4db1-85a9-a6c60537c342",
+      "bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7",
+      "c28e22df-ae09-4cf7-852f-6eed9c171d77",
+      "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+      "cccb1bdf-3c26-499a-ab6b-f8f8d73e2142",
+      "d8a32e38-de7b-47b9-bc6a-7d41e410bd10",
+      "de9136a5-cc21-48d9-8b6d-99c6bd1a0a19"
+    ],
+    "cohort_identity": {
+      "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+      "function_prefix": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea",
+      "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+      "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+      "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+    },
+    "path": "evidence/raw/readiness.jsonl",
+    "sha256": "ca8395f124ceebdf37a04ad5112c923d536f7e60f4e01f34505af32585b96ede"
+  },
+  "schema_version": 1,
+  "sidecar": {
+    "bytes": 7298689,
+    "path": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/postfreeze-proof-v13-immutable-inputs/current-sidecar.bin",
+    "sha256": "7a77b389f8dce2522ba6285fe997ba22d0cb12cfc272e7404fd0da2f6c2147ff"
+  },
+  "stage_pins": {
+    "integration_diff_sha256": "8ef53209d233dd053f95db2d37a444ac704fe31d405eaae8e492f1c9382c796e",
+    "server_source_closure_sha256": "dd4127d611fdcbea4e9e8f45a99d0f279fd80c49580958b09a1b29f083a01e06",
+    "source_pins_sha256": "b95f97029c7aa9c0cbd2aefa5f312b628b9eca12b55d0ed3b4a6bbe8758cfcd2",
+    "status": "STAGE_PINS_VERIFIED"
+  },
+  "status": "LOCAL_IDENTICAL_RUNTIME_CONTROLLER_CONTEXT_REBIND_PROOF",
+  "worker_runtime_reused": true
+}

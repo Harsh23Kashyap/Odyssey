@@ -1,0 +1,35 @@
+{
+  "accepted_readiness_count": 26,
+  "action": "ISSUE_CANONICAL_LOCAL_QUALIFICATION",
+  "added_evidence_rows": 6,
+  "allow_atomic_canonical_write": true,
+  "allow_rollback_on_validator_rejection": true,
+  "bridge_proof_sha256": "3f92909462599eba795a967fb400cac82fdba5e761958bbacef02fdabce2eab6",
+  "build_manifest_sha256": "8477bc91b3273d51cb53e59d1f54ce8ea4ea0fda4eddc2064b85773f846db283",
+  "candidate_path": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/qualification-candidate-v13-r1.json",
+  "candidate_sha256": "9f115352f12adda515ccc48203791802d7ddb723f651890ca1caba1d32265713",
+  "canonical_precondition_sha256": "47bdd9fda9adc15eef1ad3aa88e24603edc1f37d99cea976b21016016801041d",
+  "compatibility_sha256": "004b45644a3f1e23749161d4f5edae0026daccc962388b88b5093d4e24a10203",
+  "disposable_validation": {
+    "aws_calls": 0,
+    "candidate_sha256": "9f115352f12adda515ccc48203791802d7ddb723f651890ca1caba1d32265713",
+    "canonical_modified": false,
+    "reserve_access": false,
+    "scope": "DISPOSABLE_TEMP_ROOT_ONLY",
+    "status": "PASS",
+    "validators": [
+      "campaign.telemetry_resource_contract",
+      "campaign.require_telemetry_allocation_qualification"
+    ]
+  },
+  "fresh_runtime_qualification_claimed": false,
+  "issuer_source_sha256": "199373429080ee9311f8645d608e392a5648b835c7112f7355c01bb0c181a33e",
+  "main_campaign_admitted": false,
+  "normal_campaign_qualification_guard": "PASSED_IN_DISPOSABLE_VIEW",
+  "preserved_evidence_rows": 1577,
+  "reviewer": "Codex root independent review",
+  "sidecar_sha256": "7a77b389f8dce2522ba6285fe997ba22d0cb12cfc272e7404fd0da2f6c2147ff",
+  "source_freeze_sha256": "bf7c78815a37e115bbedc0e4fcdcd6f24dbbe5765788024dce50cfa57202d1c3",
+  "status": "APPROVED",
+  "total_evidence_rows": 1583
+}

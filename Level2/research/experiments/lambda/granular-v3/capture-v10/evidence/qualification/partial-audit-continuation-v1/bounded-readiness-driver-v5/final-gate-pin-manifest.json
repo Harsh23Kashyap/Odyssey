@@ -1,0 +1,30 @@
+{
+  "status": "ACTUAL_GATE_PINS_INSTALLED_NO_OPERATIONAL_PREFLIGHT_OR_DISPATCH",
+  "gate_pins": [
+    {
+      "name": "inputs",
+      "gate_path": "evidence/gates/inputs.json",
+      "gate_sha256": "6357ecbab21c1ad9b7b2d6507d1c9bbe684a98c6beffb33d439d92da0f1aa6f4",
+      "receipt_path": "evidence/actions/ffb14610db68471898ba1a70ecfb9961/terminal.json",
+      "receipt_sha256": "ffb4945ddc0d639a4119fe3025ffc6b54c95c5c667cd0c69a61388bec4084a52"
+    },
+    {
+      "name": "input-heads",
+      "gate_path": "evidence/gates/input-heads.json",
+      "gate_sha256": "fdce114802e5867263fe036236bcf0fd5b3790539177a594897eea38b3e6eb43",
+      "receipt_path": "evidence/actions/b98189f592074448bd7ca795c800374f/terminal.json",
+      "receipt_sha256": "0447331c122ff6cc1ec7738c691e1fef78e8045391ab4f8cb551d3b682dc6bee"
+    },
+    {
+      "name": "forecast",
+      "gate_path": "evidence/gates/forecast.json",
+      "gate_sha256": "540ca79559bc33aaae5b3660aa395acdfb953033a63a026bcc41b0374206dc1d",
+      "receipt_path": "evidence/actions/9cf78ec8c55547adb2fca8118c6d9168/terminal.json",
+      "receipt_sha256": "527da0e42616c06a97f21a2e903f238eb2fc7104904660b07476c75aebe404c3"
+    }
+  ],
+  "driver_sha256": "512b14e08ad97793e53c95da48bfbc0b813a1db4ca347c4b29cf0cd51cb2b499",
+  "canonical_sha256": "b182e10d3c58dca4109062d92820a5a7df91d9e2f7ff6061a6b67dbd242c0b79",
+  "active_gate_writes": false,
+  "aws_calls": 0
+}

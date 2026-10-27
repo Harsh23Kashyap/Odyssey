@@ -1,0 +1,24 @@
+{
+  "status": "EVIDENCE_ONLY_TOOLS_TESTED_NOT_EXECUTED_FOR_CANDIDATE_OR_ISSUANCE",
+  "files": [
+    {
+      "path": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/prepare_renewal_v13.py",
+      "sha256": "30cd14848b57b13dc8b7483eef312e476a25d7be3b00e5f70142fb04a4219321",
+      "bytes": 21969
+    },
+    {
+      "path": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/issue_local_qualification_v13.py",
+      "sha256": "199373429080ee9311f8645d608e392a5648b835c7112f7355c01bb0c181a33e",
+      "bytes": 19150
+    },
+    {
+      "path": "evidence/qualification/auditor-null-response-v1/qualification-issuer-v13/test_v13_recipe.py",
+      "sha256": "8dbc8c00347fd44147890f0e1a33d6c4b2f57b1d6868e5acbf324bcd7f4cc7d3",
+      "bytes": 4438
+    }
+  ],
+  "test_action": "909ebeb699c64d119ad755804559fbcc",
+  "actual_candidate_prepared": false,
+  "actual_disposable_validation_performed": false,
+  "actual_canonical_issued": false
+}

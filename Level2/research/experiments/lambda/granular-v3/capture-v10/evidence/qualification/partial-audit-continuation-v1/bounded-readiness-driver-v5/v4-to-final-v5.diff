@@ -1,0 +1,150 @@
+--- V4/run_bounded_readiness.py
++++ V5/run_bounded_readiness.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Supervise at most eight reviewed readiness batches; never advance other blocks.
++"""Supervise at most seven reviewed readiness batches; never advance other blocks.
+ 
+ This is an explicit ``--apply`` driver. Each readiness CLI call is individually
+ recorded, DNS-wrapped, bounded to two queries, settled and audited before the
+@@ -20,9 +20,9 @@
+ import time
+ import uuid
+ 
+-SOURCE_FREEZE_SHA256 = "84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d"
+-BUILD_MANIFEST_SHA256 = "ed5a9284320e5822aa29f255439d72bf548b30a8d907e4da42df51fa594f09a3"
+-QUALIFICATION_SHA256 = "47bdd9fda9adc15eef1ad3aa88e24603edc1f37d99cea976b21016016801041d"
++SOURCE_FREEZE_SHA256 = "bf7c78815a37e115bbedc0e4fcdcd6f24dbbe5765788024dce50cfa57202d1c3"
++BUILD_MANIFEST_SHA256 = "8477bc91b3273d51cb53e59d1f54ce8ea4ea0fda4eddc2064b85773f846db283"
++QUALIFICATION_SHA256 = "b182e10d3c58dca4109062d92820a5a7df91d9e2f7ff6061a6b67dbd242c0b79"
+ STOP_REQUEST_SHA256 = "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+ BASE_RESUME = "evidence/qualification/partial-audit-continuation-v1/readiness-resume-v2/prepare_bounded_resume.py"
+ BASE_RESUME_SHA256 = "b3e13df860ba3e69d673d28bad88653afb7443bb55e4542250c114fd2e7ef79e"
+@@ -32,46 +32,46 @@
+ RECONCILER_SHA256 = "75fc2b975fe3cc0c48c4ce8cbf65070ff0e02b4e599d2fae995c88ae257ce928"
+ AUTO_TERMINAL_AUDITOR = "evidence/qualification/partial-audit-continuation-v1/auto-terminal-readiness-v1/audit_auto_terminal_sessions.py"
+ AUTO_TERMINAL_AUDITOR_SHA256 = "ac4bcc12fe8ebae76efebcf6bc4ed3e2882ef624dfbc379e9e5409f9ea1ce98f"
+-AUTO_TERMINAL_INTEGRATION = "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v4/bounded_readiness_v4_integration.py"
+-AUTO_TERMINAL_INTEGRATION_SHA256 = "0c9876fc51756052e2347157fad2d09b61083507365e8065004da339a2282746"
++AUTO_TERMINAL_INTEGRATION = "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v5/bounded_readiness_v5_integration.py"
++AUTO_TERMINAL_INTEGRATION_SHA256 = "6e9990c4ef7d8dce94022f99b6cee9cb1c847c53e6a1876d158d8aaecb5a22c8"
+ ADMISSION = "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/admission.py"
+ ADMISSION_SHA256 = "225d5578a6702f71eda5d2a532db1f81bd20fcdfd3e57a108741d1362b7d5e1f"
+ CAMPAIGN_SHA256 = "4c079b41567c239d14dfeee5f6ea6cfebd042d463622e20758d3664452321fe1"
+-CONTROLLER_SHA256 = "f5b27e15d4382dc4d352a3f08fb56697f4bc0a7356e69879475b61dc4e061534"
+-ARCHIVE_CLIENT_SHA256 = "8b7140df0cd8814075893f496e96ff5ee747558c1d6b1c16f5f40998f28eca15"
+-AUDITOR_BINDING_SHA256 = "a1d39c4182afa05316fa997b8c0feab20b5672ba1d46a3567cd2e1d332f5d637"
++CONTROLLER_SHA256 = "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912"
++ARCHIVE_CLIENT_SHA256 = "ab38188d57cefe120e9b5a9b47fd3f8af6d33b8fe0bdb04d75d9f6aa9ea453ee"
++AUDITOR_BINDING_SHA256 = "7a77b389f8dce2522ba6285fe997ba22d0cb12cfc272e7404fd0da2f6c2147ff"
+ AUDITOR_PACKAGE_SHA256 = "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639"
+ AUDITOR_SOURCE_SHA256 = "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228"
+ AUDITOR_SESSION_SOURCE_SHA256 = "dd4127d611fdcbea4e9e8f45a99d0f279fd80c49580958b09a1b29f083a01e06"
+ AUDITOR_DEPLOYMENT_CONFIG_SHA256 = "f9c092616c98f6b23014705e7e936595a0bb7d1eafd03f8d42c3e826a1509416"
+ AUDITOR_SOURCE_MANIFEST_SHA256 = "f93ffec75dcac50e21e5270aea247e027579cc24ed9823c67266e1e30ee419b6"
+ ANALYSIS_LEDGER_RELATIVE = "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl"
+-DRIVER_EVIDENCE_ROOT = "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v4"
++DRIVER_EVIDENCE_ROOT = "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v5"
+ START = {
+-    "global_dispatches": 762,
+-    "shared_readiness_dispatches": 136,
+-    "local_readiness_dispatches": 35,
+-    "local_readiness_outcomes": 35,
+-    "auditor_session_dispatches": 9,
+-    "auditor_session_outcomes": 9,
+-    "accepted_attempts": 25,
++    "global_dispatches": 765,
++    "shared_readiness_dispatches": 137,
++    "local_readiness_dispatches": 36,
++    "local_readiness_outcomes": 36,
++    "auditor_session_dispatches": 11,
++    "auditor_session_outcomes": 11,
++    "accepted_attempts": 26,
+ }
+ GATE_RECORD_SHA256 = {
+-    "inputs": "9677d4a751fb12c294183a8ecee148206adbcee9b8ceec15bddf61f38d35626d",
+-    "input-heads": "7f9b2af64c0980a1eb86386fd89d663f320d085031711f4cf8a9bfd1803db3d5",
+-    "forecast": "5f9b73d17aeb3d90994a83dcd51d932c00173f99033df43a0c9c03bdbbd4c2d2",
++    "inputs": "6357ecbab21c1ad9b7b2d6507d1c9bbe684a98c6beffb33d439d92da0f1aa6f4",
++    "input-heads": "fdce114802e5867263fe036236bcf0fd5b3790539177a594897eea38b3e6eb43",
++    "forecast": "540ca79559bc33aaae5b3660aa395acdfb953033a63a026bcc41b0374206dc1d"
+ }
+ GATE_RECEIPT_SHA256 = {
+-    "inputs": "cdbe8f698c2920807517133e872d4c4cc4070498bd43c167c9c6c778b126a01d",
+-    "input-heads": "196183a0052b0339c2c88c3b4e471711c72ffb26c745c68ec615d905cd376456",
+-    "forecast": "e1c3683def00d973af819f14192e96be75b969c877fffa368680981818b2690f",
++    "inputs": "ffb4945ddc0d639a4119fe3025ffc6b54c95c5c667cd0c69a61388bec4084a52",
++    "input-heads": "0447331c122ff6cc1ec7738c691e1fef78e8045391ab4f8cb551d3b682dc6bee",
++    "forecast": "527da0e42616c06a97f21a2e903f238eb2fc7104904660b07476c75aebe404c3"
+ }
+ GLOBAL_CEILING = 15584
+ READINESS_ALLOCATION = 181
+ READINESS_CELLS = 40
+-REMAINING_CELLS = 15
++REMAINING_CELLS = 14
+ MAX_ATTEMPTS_PER_BATCH = 2
+-MAX_BATCHES = 8
++MAX_BATCHES = 7
+ RETAINED_PER_CELL = 1
+ EXPECTED_CELL_CAPS = {
+     "Q3-sf2-m10240-n1": 6,
+@@ -118,6 +118,15 @@
+     module = importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(module)
+     return module
++
++
++def require_final_context_pins() -> None:
++    values = (SOURCE_FREEZE_SHA256, BUILD_MANIFEST_SHA256, QUALIFICATION_SHA256,
++              CONTROLLER_SHA256, ARCHIVE_CLIENT_SHA256, AUDITOR_BINDING_SHA256,
++              *GATE_RECORD_SHA256.values(), *GATE_RECEIPT_SHA256.values())
++    require(all(isinstance(value, str) and len(value) == 64
++                and all(c in "0123456789abcdef" for c in value) for value in values),
++            "FINAL_CONTEXT_PINS_PENDING_ROOT_REVIEW")
+ 
+ 
+ def validate_baseline(actual: dict) -> None:
+@@ -507,7 +516,7 @@
+ def dns_log_relative(run_id: str, batch_name: str, command_id: str) -> str:
+     require(batch_name.startswith("batch-") and command_id,
+             "DNS_LOG_NAMESPACE_INVALID")
+-    return str(Path(DNS_ADAPTER).parent / "readiness-bounded-driver-v4"
++    return str(Path(DNS_ADAPTER).parent / "readiness-bounded-driver-v5"
+                / run_id / batch_name / command_id / "dns-events.jsonl")
+ 
+ 
+@@ -560,8 +569,23 @@
+     return documents
+ 
+ 
++def explicit_zero_progress_cache_hold(stdout: bytes, new_dispatch_count: int,
++                                      new_outcome_count: int) -> bool:
++    if new_dispatch_count != 0 or new_outcome_count != 0:
++        return False
++    for document in _json_documents(stdout):
++        result = document.get("result", document)
++        if (isinstance(result, dict) and result.get("state") == "PAUSED_LOCAL_ARCHIVE_CACHE"
++                and type(result.get("new_attempts")) is int and result["new_attempts"] == 0
++                and result.get("reason") == "VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY"
++                and result.get("retry_allowed") is False):
++            return True
++    return False
++
++
+ class SupervisedReadinessDriver:
+     def __init__(self, root: Path, qualification_sha: str, *, max_batches: int = MAX_BATCHES):
++        require_final_context_pins()
+         self.root = Path(root).resolve()
+         self.qualification_sha = qualification_sha
+         self.max_batches = max_batches
+@@ -1167,6 +1191,10 @@
+         new_ids = after_ids - before_ids
+         new_dispatches = [r for r in after_dispatches if r.get("attempt_id") in new_ids]
+         new_outcomes = [r for r in after_outcomes if r.get("attempt_id") in new_ids]
++        if explicit_zero_progress_cache_hold(command_result["stdout"], len(new_dispatches), len(new_outcomes)):
++            require(_ledger_lines(analysis_path) == before_analysis_lines,
++                    "CACHE_HOLD_ANALYSIS_LEDGER_CHANGED_REQUIRES_RECONCILIATION")
++            raise DriverError("READINESS_CACHE_HOLD_NO_DISPATCH_REQUIRES_RECOVERY")
+         require(len(new_ids) == len(new_dispatches) == len(new_outcomes) == limit,
+                 "READINESS_BATCH_PROGRESS_OR_TERMINAL_COUNT_INVALID")
+         # Pair and scope records before auditor reconciliation. Eligibility is

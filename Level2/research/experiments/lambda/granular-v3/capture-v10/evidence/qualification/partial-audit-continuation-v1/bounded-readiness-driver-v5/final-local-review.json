@@ -1,0 +1,25 @@
+{
+  "status": "LOCAL_PIN_AND_SOURCE_COMPARISON_REVIEW_COMPLETED_ROOT_LAUNCH_REVIEW_REQUIRED",
+  "driver_sha256": "512b14e08ad97793e53c95da48bfbc0b813a1db4ca347c4b29cf0cd51cb2b499",
+  "integration_sha256": "6e9990c4ef7d8dce94022f99b6cee9cb1c847c53e6a1876d158d8aaecb5a22c8",
+  "test_action": "bafa2d3c9fbe47baa295dd08c3308229",
+  "tests_passed": 26,
+  "baseline": {
+    "global_dispatches": 765,
+    "shared_readiness_dispatches": 137,
+    "local_readiness_dispatches": 36,
+    "local_readiness_outcomes": 36,
+    "auditor_session_dispatches": 11,
+    "auditor_session_outcomes": 11,
+    "accepted_attempts": 26
+  },
+  "remaining_cells": 14,
+  "max_batches": 7,
+  "old_v4_bytes_preserved": true,
+  "pending_context_values": false,
+  "active_gate_writes": false,
+  "aws_calls": 0,
+  "worker_invocations": 0,
+  "operational_apply_performed": false,
+  "review_scope": "Current pin identity checks and comparison to reviewed V4; no production admission or independent cloud validation claimed."
+}
