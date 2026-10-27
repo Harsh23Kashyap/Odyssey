@@ -82,9 +82,10 @@ class PlatformTests(unittest.TestCase):
             binding=block_ledger_binding(root,config,'readiness')
             self.assertTrue(binding['terminal_full_block'])
             receipt=run_action(root,'platform',['python','platform'],lambda _:{'platform_gate_eligible':True,'ledger_binding':binding})
-            mark_gate(root,'platform-readiness',receipt);require_gate(root,'platform-readiness')
+            with patch('campaign.configuration',return_value=config):
+                mark_gate(root,'platform-readiness',receipt);require_gate(root,'platform-readiness')
             append_jsonl(ledger_path(root,'readiness'),{'record_type':'DISPATCH','cell_id':'c0','attempt_id':'later'})
-            with self.assertRaisesRegex(ValueError,'PLATFORM_GATE_LEDGER_CHANGED_OR_NOT_TERMINAL'):
+            with patch('campaign.configuration',return_value=config), self.assertRaisesRegex(ValueError,'PLATFORM_GATE_LEDGER_CHANGED_OR_NOT_TERMINAL'):
                 require_gate(root,'platform-readiness')
 
     def test_platform_gate_cannot_be_issued_for_partial_even_if_caller_claims_eligible(self):
@@ -92,7 +93,7 @@ class PlatformTests(unittest.TestCase):
             root=Path(tmp);config=fixture(root);completed(root,'readiness','c0','a')
             binding=block_ledger_binding(root,config,'readiness')
             receipt=run_action(root,'platform',['python','platform'],lambda _:{'platform_gate_eligible':True,'ledger_binding':binding})
-            with self.assertRaisesRegex(ValueError,'PLATFORM_GATE_REQUIRES_MATCHING_TERMINAL_FULL_LEDGER'):
+            with patch('campaign.configuration',return_value=config), self.assertRaisesRegex(ValueError,'PLATFORM_GATE_REQUIRES_MATCHING_TERMINAL_FULL_LEDGER'):
                 mark_gate(root,'platform-readiness',receipt)
             self.assertFalse((root/'evidence/gates/platform-readiness.json').exists())
 
@@ -140,7 +141,8 @@ class PlatformTests(unittest.TestCase):
                 lambda _:{'platform_gate_eligible':True,'ledger_binding':binding})
             self.assertTrue(receipt['result']['platform_gate_eligible'])
             self.assertNotIn('ledger_binding',receipt['result'])
-            mark_gate(root,'platform-reserve',receipt);require_gate(root,'platform-reserve')
+            with patch('campaign.configuration',return_value=config):
+                mark_gate(root,'platform-reserve',receipt);require_gate(root,'platform-reserve')
 
     def test_cap_exhaustion_can_be_terminal_but_pending_cannot(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -186,9 +188,10 @@ class PlatformTests(unittest.TestCase):
             page=json.loads((root/index['raw_pages'][0]['path']).read_text())
             self.assertEqual(page['response']['events'],[event])
             receipt=run_action(root,'platform',['python','platform'],lambda _:result)
-            mark_gate(root,'platform-readiness',receipt);require_gate(root,'platform-readiness')
+            with patch('campaign.configuration',return_value=config):
+                mark_gate(root,'platform-readiness',receipt);require_gate(root,'platform-readiness')
             append_jsonl(ledger_path(root,'readiness'),{'record_type':'DISPATCH','cell_id':'c0','attempt_id':'later'})
-            with self.assertRaisesRegex(ValueError,'PLATFORM_GATE_LEDGER_CHANGED_OR_NOT_TERMINAL'):
+            with patch('campaign.configuration',return_value=config), self.assertRaisesRegex(ValueError,'PLATFORM_GATE_LEDGER_CHANGED_OR_NOT_TERMINAL'):
                 require_gate(root,'platform-readiness')
 
     def test_cloudwatch_only_missing_report_fails_without_any_telemetry_s3_calls(self):

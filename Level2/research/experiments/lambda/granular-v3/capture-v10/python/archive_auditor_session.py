@@ -1389,7 +1389,7 @@ def validate_worker_compatibility(receipt, *, previous, current,
     allowed_controller_paths = {
         "python/campaign.py", "python/controller.py", "python/remote_archive.py",
         "python/helper_capture.py", "python/archive_auditor_session.py",
-        "python/platform_logs.py", "tests/test_platform_scope.py",
+        "python/platform_logs.py", "tests/test_platform_scope.py", "tests/test_platform_logs.py",
         "tests/test_archive_auditor_session.py",
         "tests/test_session_rotation.py",
         "tests/test_controller_auditor_dispatch_gate.py",

@@ -229,7 +229,7 @@ def require_gate(root, name):
         recorded = gate.get('ledger_binding')
         if not recorded or recorded != receipt.get('result', {}).get('ledger_binding'):
             raise ValueError('PLATFORM_GATE_LEDGER_BINDING_REQUIRED')
-        current = block_ledger_binding(root, json.loads((Path(root) / 'config/campaign.json').read_text()), name.removeprefix('platform-'))
+        current = block_ledger_binding(root, configuration(root), name.removeprefix('platform-'))
         if recorded != current or current['terminal_full_block'] is not True:
             raise ValueError('PLATFORM_GATE_LEDGER_CHANGED_OR_NOT_TERMINAL')
     return gate
@@ -247,7 +247,7 @@ def mark_gate(root, name, receipt):
                 raise ValueError('SEALED_GATE_RECEIPT_CHANGED')
             original = json.loads((Path(root) / sealed['path']).read_text())
         result = original.get('result', {})
-        current = block_ledger_binding(root, json.loads((Path(root) / 'config/campaign.json').read_text()), name.removeprefix('platform-'))
+        current = block_ledger_binding(root, configuration(root), name.removeprefix('platform-'))
         if (result.get('platform_gate_eligible') is not True or not current['terminal_full_block']
                 or result.get('ledger_binding') != current):
             raise ValueError('PLATFORM_GATE_REQUIRES_MATCHING_TERMINAL_FULL_LEDGER')
@@ -1073,11 +1073,11 @@ def dispatch(args, root, config, directory):
         return qualify_capture(root, config)
     if command == 'operator-mapping':
         require_gate(root, 'readiness')
-        exported = root / 'evidence/derived/readiness.jsonl'
-        export_block(root, 'readiness', exported)
+        exported = Path(directory) / 'readiness.jsonl'
+        export_result = export_block(root, 'readiness', exported)
         records = [row for row in read_records(exported) if row.get('query_success') and row.get('correctness_success')
                    and row.get('benchmark_eligible') and row.get('plan_parity_status') == 'MATCH']
-        source = root / 'evidence/validation/operator-mapping-input.jsonl'
+        source = Path(directory) / 'operator-mapping-input.jsonl'
         atomic_create(source, b''.join(json.dumps(row, separators=(',', ':')).encode() + b'\n' for row in records))
         native_sources = [root / 'vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs',
                           root / 'vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs']
@@ -1086,7 +1086,7 @@ def dispatch(args, root, config, directory):
             '--output', 'evidence/validation/operator-mapping.json', '--source-file', *map(str, native_sources)], root, directory, 'validate-native-mapping')
         mapping_path = root / 'evidence/validation/operator-mapping.json'
         require_pinned_operator_mapping_sources(root, json.loads(mapping_path.read_text()))
-        return {'artifact_paths': [source, mapping_path]}
+        return {'artifact_paths': [*export_result['artifact_paths'], source, mapping_path]}
     if command == 'freeze':
         require_gate(root, 'discovery')
         require_gate(root, 'platform-discovery')

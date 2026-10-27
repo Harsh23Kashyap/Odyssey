@@ -17,6 +17,68 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class OperationsTests(unittest.TestCase):
+    def test_platform_gate_publication_and_validation_preserve_approved_cell_caps(self):
+        import campaign
+        raw = {'blocks': {'readiness': {'cap': 2}}}
+        normalized = copy.deepcopy(raw)
+        normalized['blocks']['readiness']['approved_cell_caps'] = {'Q3-sf2-m10240-n1': 6}
+        binding = {'block': 'readiness', 'terminal_full_block': True, 'ledger_sha256': 'a' * 64}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            atomic_create_json(root/'config/campaign.json', raw)
+            receipt = {'action_id': 'a' * 32, 'status': 'SUCCEEDED', 'inputs': [], 'outputs': [],
+                       'result': {'platform_gate_eligible': True, 'ledger_binding': binding}}
+            atomic_create_json(root/'evidence/actions'/receipt['action_id']/'terminal.json', receipt)
+            def check(actual_root, config, block):
+                self.assertEqual(actual_root, root)
+                self.assertEqual(block, 'readiness')
+                self.assertIs(config, normalized)
+                self.assertEqual(config['blocks']['readiness']['approved_cell_caps']['Q3-sf2-m10240-n1'], 6)
+                return binding
+            with patch.object(campaign, 'configuration', return_value=normalized), patch.object(campaign, 'block_ledger_binding', side_effect=check) as joined:
+                campaign.mark_gate(root, 'platform-readiness', receipt)
+                gate = campaign.require_gate(root, 'platform-readiness')
+            self.assertEqual(joined.call_count, 2)
+            self.assertEqual(gate['ledger_binding'], binding)
+            self.assertEqual(json.loads((root/'config/campaign.json').read_text()), raw)
+
+    def test_operator_mapping_exports_are_action_scoped_and_preserve_prior_artifacts(self):
+        import campaign
+        from types import SimpleNamespace
+        row = {'query_success': True, 'correctness_success': True, 'benchmark_eligible': True,
+               'plan_parity_status': 'MATCH'}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            prior = {root/'evidence/derived/readiness.jsonl': b'old rows',
+                     root/'evidence/derived/readiness.provenance.json': b'old controller provenance',
+                     root/'evidence/derived/readiness.cells.json': b'old cell summary',
+                     root/'evidence/validation/operator-mapping-input.jsonl': b'old immutable input',
+                     root/'evidence/validation/operator-mapping.json': b'{"mapping":"same native targets"}'}
+            for path, data in prior.items():
+                path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(data)
+            export_paths = []
+            def exported(actual_root, block, output):
+                self.assertEqual(block, 'readiness')
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_text(json.dumps(row)+'\n')
+                provenance = output.with_suffix('.provenance.json')
+                provenance.write_text(json.dumps({'controller_source': output.parent.name}))
+                export_paths.append((output, provenance))
+                return {'artifact_paths': [output, provenance]}
+            def validated(argv, actual_root, directory, label):
+                self.assertEqual(Path(argv[argv.index('--input')+1]), Path(directory)/'operator-mapping-input.jsonl')
+                self.assertEqual(argv[argv.index('--output')+1], 'evidence/validation/operator-mapping.json')
+                self.assertEqual((root/'evidence/validation/operator-mapping.json').read_bytes(), prior[root/'evidence/validation/operator-mapping.json'])
+            with patch.object(campaign, 'require_gate'), patch.object(campaign, 'export_block', side_effect=exported), patch.object(campaign, 'require_pinned_operator_mapping_sources'), patch.object(campaign, 'subprocess_checked', side_effect=validated):
+                for name in ('first-current-controller', 'second-current-controller'):
+                    directory = root/'evidence/actions'/name
+                    result = campaign.dispatch(SimpleNamespace(command='operator-mapping'), root, {}, directory)
+                    self.assertIn(directory/'readiness.provenance.json', result['artifact_paths'])
+                    self.assertIn(directory/'operator-mapping-input.jsonl', result['artifact_paths'])
+            for path, data in prior.items(): self.assertEqual(path.read_bytes(), data)
+            self.assertNotEqual(export_paths[0][0].parent, export_paths[1][0].parent)
+            self.assertNotEqual(export_paths[0][1].read_bytes(), export_paths[1][1].read_bytes())
+
     def test_controller_timings_have_durable_nested_integer_intervals_and_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
             timer=ControllerTimings(Path(tmp),'attempt')

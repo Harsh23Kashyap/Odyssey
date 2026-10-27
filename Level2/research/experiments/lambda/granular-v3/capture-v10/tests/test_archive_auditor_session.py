@@ -335,9 +335,9 @@ class SessionClientTests(unittest.TestCase):
                 worker_inputs_previous={"src/main.rs": "same"},
                 worker_inputs_current={"src/main.rs": "different" if worker_changed else "same"},
                 source_paths_previous=before, source_paths_current=after)
-        exact = ["python/platform_logs.py", "tests/test_platform_scope.py"]
+        exact = ["python/platform_logs.py", "tests/test_platform_scope.py", "tests/test_platform_logs.py"]
         self.assertEqual(validate(exact)["status"], "IDENTICAL_WORKER_AND_QUERY_CLOSURE")
-        for paths in (["python/platform_logs_extra.py"], ["tests/test_platform_scope_other.py"], ["vendor/changed.rs"]):
+        for paths in (["python/platform_logs_extra.py"], ["tests/test_platform_scope_other.py"], ["tests/test_platform_logs_other.py"], ["vendor/changed.rs"]):
             with self.assertRaisesRegex(client.SessionAuditError, "CONTROLLER_DELTA_SCOPE_INVALID"):
                 validate(paths)
         for changed, code in (({"worker_changed": True}, "WORKER_INPUT_SET_CHANGED"),
