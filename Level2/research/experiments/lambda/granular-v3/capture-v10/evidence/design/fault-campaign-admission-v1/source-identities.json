@@ -1,0 +1,52 @@
+[
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "bytes": 11084
+  },
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+    "sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+    "bytes": 167027
+  },
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py",
+    "sha256": "4c079b41567c239d14dfeee5f6ea6cfebd042d463622e20758d3664452321fe1",
+    "bytes": 81904
+  },
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/qualification.py",
+    "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+    "bytes": 43141
+  },
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/scenario_evidence.py",
+    "sha256": "8a78e0cd22560b0b10cdfc8398ea6200931177d0601a841d787f9f19f54aebbc",
+    "bytes": 18872
+  },
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/budget_policy.py",
+    "sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54",
+    "bytes": 40117
+  },
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/bootstrap.rs",
+    "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+    "bytes": 76366
+  },
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/bin/remote_trace_session.rs",
+    "sha256": "a6ca232b7ae1d8f694f57fa7951fb0f777239059e8cf215f6673396d3effa32b",
+    "bytes": 80100
+  },
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/src/worker_chunk_ipc.rs",
+    "sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a",
+    "bytes": 61261
+  },
+  {
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tests/test_scenario_evidence.py",
+    "sha256": "a4acd409eb90b6927b2449137dbaac3ce945ccd6323e10be2af88c22d3fe6947",
+    "bytes": 12210
+  }
+]

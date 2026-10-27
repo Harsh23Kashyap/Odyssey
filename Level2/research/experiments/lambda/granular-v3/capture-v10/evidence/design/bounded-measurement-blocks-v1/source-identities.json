@@ -1,0 +1,13 @@
+{
+  "status": "READ_ONLY_DESIGN_NOT_IMPLEMENTED_OR_ADMITTED",
+  "sources": {
+    "python/controller.py": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+    "python/campaign.py": "4c079b41567c239d14dfeee5f6ea6cfebd042d463622e20758d3664452321fe1",
+    "python/qualification.py": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+    "python/archive_auditor_session.py": "ab38188d57cefe120e9b5a9b47fd3f8af6d33b8fe0bdb04d75d9f6aa9ea453ee",
+    "config/campaign.json": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  "design_sha256": "f19e2ef4f23a5adcac2b6908929a09b18f3f82b205973624b2ba25ad6264d04f",
+  "aws_calls": 0,
+  "reserve_access": false
+}

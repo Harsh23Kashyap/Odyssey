@@ -1,0 +1,17 @@
+{
+  "status": "NO_BLOCKING_FINDINGS_FOR_REVIEWED_ZERO_LAMBDA_S3_SMOKE",
+  "tool_sha256": "b51ba97f74feae8fdc7d680417a000d5a70b7addfe35f9a44c2228ed01a47442",
+  "scope": "Full V1/V2 diff limited namedprofile/region/account factory and CLIcall; existingplan/review/S3proof validators unchanged",
+  "independent_test_result": "4 configuredprofile tests passed",
+  "recorded_test_action": "9b121e6eea884a1e8d40bbaf0e8c4a51",
+  "recorded_test_status": "SUCCEEDED exit0",
+  "checks": [
+    "Frozen config namedprofile explicitly passed to boto3.Session",
+    "Bindingregion equals configregion",
+    "STS account matches configuredaccount before S3client creation",
+    "Missingprofile/wrongregion/wrongaccount failclosed",
+    "No Lambdainvoke added"
+  ],
+  "reviewer_aws_calls": 0,
+  "operational_apply_by_reviewer": false
+}

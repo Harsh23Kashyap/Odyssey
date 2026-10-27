@@ -1,0 +1,36 @@
+--- evidence/qualification/partial-audit-continuation-v1/auto-terminal-readiness-v1/audit_auto_terminal_sessions.py
++++ evidence/qualification/partial-audit-continuation-v1/auto-terminal-readiness-v2/audit_auto_terminal_sessions.py
+@@ -438,6 +438,23 @@
+     need(review == expected, "AUTO_TERMINAL_REVIEW_SCOPE_OR_HASH_MISMATCH")
+ 
+ 
++def configured_s3_client(root: Path, binding: dict, boto3_module=None):
++    """Use the frozen named profile; validate account before any S3 operation."""
++    config = json.loads((Path(root) / "config/campaign.json").read_bytes())
++    aws = config.get("aws") or {}
++    profile, account, region = aws.get("profile"), aws.get("account"), binding.get("region")
++    need(isinstance(profile, str) and bool(profile.strip())
++         and isinstance(account, str) and len(account) == 12 and account.isdigit()
++         and isinstance(region, str) and region == aws.get("region"),
++         "CONFIGURED_AWS_PROFILE_ACCOUNT_OR_REGION_INVALID")
++    if boto3_module is None:
++        import boto3 as boto3_module
++    session = boto3_module.Session(profile_name=profile, region_name=region)
++    identity = session.client("sts", region_name=region).get_caller_identity()
++    need(identity.get("Account") == account, "CONFIGURED_AWS_ACCOUNT_MISMATCH")
++    return session.client("s3", region_name=region)
++
++
+ def cli(argv: list[str] | None = None) -> int:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--root", type=Path, default=Path.cwd())
+@@ -489,8 +506,7 @@
+         current = build_plan(root, args.session_id, args.query_id, binding,
+                              binding_sha256=binding_sha)
+         need(current == plan, "AUTO_TERMINAL_PLAN_CHANGED_BEFORE_GET")
+-        import boto3
+-        s3 = boto3.client("s3", region_name=binding.get("region"))
++        s3 = configured_s3_client(root, binding)
+         result = audit_plan(root, plan, audit, binding, s3, output_dir,
+                             binding_sha256=binding_sha)
+         proof_path = output_dir / "audit-terminal.json"

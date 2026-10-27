@@ -1,0 +1,25 @@
+{
+  "status": "NO_BLOCKING_FINDINGS_SUBJECT_ROOT_PREFLIGHT",
+  "driver_sha256": "3dad8f2f1d93d25526eaa1b5d917ca567987dc81ffec2be1ace564a7b7fe64c4",
+  "seam_sha256": "a787bc045abf5024c5c4742ae539642394982aef5c932cc6e0d8f42dd538cfbb",
+  "tool_sha256": "b51ba97f74feae8fdc7d680417a000d5a70b7addfe35f9a44c2228ed01a47442",
+  "proof_sha256": "60e7380aea09afe0b31bc3b51525c8a918c1508de921f3573d841c13f6b34709",
+  "independent_actual_proof_query_ids": [
+    "197700fe-0ba0-4c07-9ed7-3af047aac2c3",
+    "7d52dd81-62e0-48a5-9f44-39d69f17db7a"
+  ],
+  "recorded_suite": "41testsPASSED0a9982bc3feb44eeb03208dee51bfdfd",
+  "baseline": {
+    "global_dispatches": 777,
+    "shared_readiness_dispatches": 145,
+    "local_readiness_dispatches": 44,
+    "local_readiness_outcomes": 44,
+    "auditor_session_dispatches": 15,
+    "auditor_session_outcomes": 15,
+    "accepted_attempts": 34
+  },
+  "remaining_cells": 6,
+  "max_batches": 3,
+  "aws_calls": 0,
+  "operational_apply": false
+}

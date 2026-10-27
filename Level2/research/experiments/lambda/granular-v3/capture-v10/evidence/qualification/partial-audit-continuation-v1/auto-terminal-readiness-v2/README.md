@@ -1,0 +1,9 @@
+# Explicit configured-profile S3-only auditor V2
+
+V1 remains unchanged at SHAac4bcc12fe8ebae76efebcf6bc4ed3e2882ef624dfbc379e9e5409f9ea1ce98f. V2 is a versioned evidence-only tool copy. Its sole behavior change replaces the ambient `boto3.client('s3')` with a configured named Session and an account guard before S3 client creation.
+
+`configured_s3_client` reads frozen config.aws.profile/account/region, requires binding.region equal configured region, creates `boto3.Session(profile_name=..., region_name=...)`, checks the STS caller account exactly, then creates the S3 client from that same session. A different AWS_PROFILE environment variable or ambient default account does not select this client. Account/region/profile errors stop before any S3 GET. No credential bytes are logged or copied. This fixes client selection; it does not presume a new IAM permission is necessary.
+
+The plan, review schema, artifact paths, fullGET validators and zero-Invoke behavior are unchanged. Default preflight remains offline. Apply adds a read-only STS identity request before existing bounded S3 GETs and no Lambda invocation. Root subsequently executed cloud S3-only smoke b69b9974bee04ba0b65130c772ccc9cd without AWS_PROFILE override:179,493 fullGET bytes,0Lambda/0ledger writes, original proof SHA60e7380aea09afe0b31bc3b51525c8a918c1508de921f3573d841c13f6b34709. This validates this tested configured-profile routing and protocol case.
+
+Four mocked profile/account tests passed9b121e6eea884a1e8d40bbaf0e8c4a51. All41 pendingV9 regression tests passed e9aa1696017a4beb8afd5f9b0f2bd6e5, including the existing complete protocol/stream fixtures using V2's unchanged audit_plan plus the new profile factory checks. Tests prove configured Session selection, wrong-account rejection beforeS3, missing-profile/region refusal, and the actual CLI callsite's use of the configured factory.

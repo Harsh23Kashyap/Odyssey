@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "SHA-256",
+  "workspace": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "sources": [
+    {"path": "python/campaign.py", "sha256": "4c079b41567c239d14dfeee5f6ea6cfebd042d463622e20758d3664452321fe1", "role": "gate and freeze/report/replay dispatch contracts"},
+    {"path": "python/controller.py", "sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912", "role": "preinvoke prediction receipt and derivation contract"},
+    {"path": "python/models.py", "sha256": "d45d3316e49512686e73259291a577300cbc727c5680eb40b88217b0df9bdd83", "role": "active schema-3 fit, validation, prediction, and evaluation contract"},
+    {"path": "python/offline_replay.py", "sha256": "8a157f750217ffe728a872b9646d58d22388ee7956c7e14c55074c38b487adb4", "role": "current final confirmation replay contract"},
+    {"path": "python/archive.py", "sha256": "9aba9ab42299ff3bcdf19af7ee779e461caba8fc9666fc9a6bbe43234394a02f", "role": "active source closure and freeze behavior"},
+    {"path": "python/reporting.py", "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9", "role": "billing contract and report dependencies"},
+    {"path": "python/historical_transfer.py", "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c", "role": "historical contract loader used by freeze CLI"},
+    {"path": "python/historical_v2_inference.py", "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343", "role": "frozen historical inference dependency"},
+    {"path": "python/application_timing.py", "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825", "role": "model implementation source-hash contract"},
+    {"path": "python/workloads.py", "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7", "role": "features and deterministic digest dependency"},
+    {"path": "python/plan_diff.py", "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b", "role": "model plan-parity dependency"},
+    {"path": "config/campaign.json", "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da", "role": "current campaign configuration identity"},
+    {"path": "config/model-protocol.json", "sha256": "6c450bbdbfe7b71713254f62d32d48a416f43a9159a63a7f6e23a09c9dc95fb9", "role": "model protocol source hash"},
+    {"path": "evidence/qualification/cell-balanced-component-model-v1/stage/python/models.py", "sha256": "3cb17b81de96fa2697c605d8c01e8d0d1113a28c27326c1396eabf14461f5546", "role": "staged cell-balanced trainer under review"},
+    {"path": "evidence/qualification/cell-balanced-component-model-v1/README.md", "sha256": "19748d1f28061753af8f5e15469ec70e5927212897ebba9f5d5bad9776288f7c", "role": "staged validation record and integration boundary"},
+    {"path": "evidence/qualification/cell-balanced-component-model-v1/review-originals/active-to-staged-model.diff", "sha256": "524ed0428c68bafa99f8c258d3f930075727da0957f9c8b3dd701d521c5d136a", "role": "trainer change surface"},
+    {"path": "evidence/qualification/cell-balanced-component-model-v1/stage/tests/test_cell_balanced_component_model.py", "sha256": "215e7435e3e26cbbf50bf4bce98b038c244e4d8f847092e7c421067b3937c497", "role": "synthetic weighted-fit tests"},
+    {"path": "evidence/qualification/cell-balanced-component-model-v1/stage/tests/test_component_pipeline_isolation.py", "sha256": "20c35c78059597fe4932e905c5297d8d093f44aadfa0f398cf293513c58babcc", "role": "synthetic nested pipeline/leakage tests"}
+  ]
+}

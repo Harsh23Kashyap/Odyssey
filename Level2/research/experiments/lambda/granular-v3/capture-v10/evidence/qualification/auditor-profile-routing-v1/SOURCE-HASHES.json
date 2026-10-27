@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "SHA-256",
+  "workspace": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "sources": [
+    {"path": "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v8/run_bounded_readiness.py", "sha256": "99bb82e4b27ed66e476536cf2f9792d7cf19d799eec33eb09c7e970fa11d62ae", "role": "original V8 supervisor source"},
+    {"path": "evidence/qualification/partial-audit-continuation-v1/auto-terminal-readiness-v1/audit_auto_terminal_sessions.py", "sha256": "ac4bcc12fe8ebae76efebcf6bc4ed3e2882ef624dfbc379e9e5409f9ea1ce98f", "role": "original full-GET CLI with boto3 default-client call"},
+    {"path": "evidence/qualification/bounded-measurement-driver-v1/audit_measurement_sessions.py", "sha256": "b1619befa0ddf05d39814bf27a4aa5de9d82e50cc78409ef72b077d4a43a23ce", "role": "phase-limited auditor with explicit profile and STS check"},
+    {"path": "evidence/qualification/bounded-measurement-driver-v1/measurement_supervisor.py", "sha256": "aa7f9e4cfe816670a3ae28af1470bb7cce9e4299a65ffade8ec8c07457b3912e", "role": "integrated phase auditor session routing and count limits"},
+    {"path": "evidence/qualification/bounded-measurement-driver-v1/measurement_adapter.py", "sha256": "e6671d7bc5bba21dad1ed28fc31ce0139eb57b123bcb18dbaa2311419b941b15", "role": "supervisor helper boundary"},
+    {"path": "evidence/qualification/bounded-measurement-driver-v1/source-reuse-pins.json", "sha256": "53345804ea0fa576723aa9f6d191a5dc48ea13ad988d2a8a1c12073d7bd347c0", "role": "phase auditor/V8/reconciler source pins"},
+    {"path": "evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py", "sha256": "75fc2b975fe3cc0c48c4ce8cbf65070ff0e02b4e599d2fae995c88ae257ce928", "role": "V9 full-GET verifier dependency"},
+    {"path": "python/controller.py", "sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912", "role": "configured-profile session and STS account guard used by integrated supervisor"},
+    {"path": "evidence/qualification/bounded-measurement-driver-v1/test_protocol_fullget.py", "sha256": "c2190426de814723150999fa4e8b6276f4120040d8f8ead5981326b3042e48c1", "role": "offline fake-S3 full-GET protocol tests"},
+    {"path": "evidence/qualification/bounded-measurement-driver-v1/test_measurement.py", "sha256": "a9249ef3e9a7b0db49ed4756828d644b30d0209bab908c0dbe970fea80ff1f7f", "role": "offline measurement supervisor tests"},
+    {"path": "evidence/qualification/bounded-measurement-driver-v1/test_measurement_scope.py", "sha256": "3988d318e437f553bbfd2f2ba1b47ff5793f79365748c5ebc905bbaa135f98a0", "role": "offline source/request/phase binding tests"},
+    {"path": "evidence/qualification/bounded-measurement-driver-v1/README.md", "sha256": "e437fd49c7b82a9fd6c7462886a4b891c98d7d73195b4e42941b0535edff64b9", "role": "bounded driver scope and offline test record"}
+  ]
+}
