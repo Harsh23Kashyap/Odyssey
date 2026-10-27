@@ -125368,6 +125368,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | f41c4d8712584efb9c7e7fb65c50273c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f41c4d8712584efb9c7e7fb65c50273c/terminal.json) |
 | d60da0212dc04d58bad4abc08e7ddd3c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d60da0212dc04d58bad4abc08e7ddd3c/terminal.json) |
 | e5c64c3e13a74a0aa16d2e40ab23cd7a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5c64c3e13a74a0aa16d2e40ab23cd7a/terminal.json) |
+| 43c656befaa9482aa982397aa77eaf52 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/43c656befaa9482aa982397aa77eaf52/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -197287,6 +197288,35 @@ python3 -c 'from pathlib import Path; import hashlib,json; r=Path.cwd(); q=r/"ev
 [Machine receipt](capture-v10/evidence/actions/e5c64c3e13a74a0aa16d2e40ab23cd7a/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 43c656befaa9482aa982397aa77eaf52</summary>
+
+**Why:** Verify corrected merged output-role native bytes and final independent review before precise source-only branch commit.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib,json; r=Path.cwd(); q=r/"evidence/qualification"; a=q/"output-fixture-runtime-v2/sources/candidate/src"; b=q/"output-only-deployment-v2/sources/candidate/src"; names=["auxiliary.rs","bin/bootstrap.rs","lib.rs","s3.rs"]
+for n in names:assert (a/n).read_bytes()==(b/n).read_bytes(),n
+p=q/"output-runtime-combined-review-v2/review.json"; assert hashlib.sha256(p.read_bytes()).hexdigest()=="8ec0d883a5004328d6f2380ccc70c0a7bcd94fd66508f407a1994d400b1d024c"; print("FINAL_MERGED_NATIVE_AND_REVIEW_MATCH")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T21:04:02.207873+00:00 · **UTC completion:** 2026-10-27T21:04:02.248456+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/43c656befaa9482aa982397aa77eaf52/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -200073,3 +200103,5 @@ Current runtime closure was written separately as `output-fixture-runtime-v2/run
 ### Final combined-package identity correction
 
 Before staging, root inspected the independent review file itself and found that combined role v2 still contained older native copies (auxiliary `4e6d4acd...`, bootstrap `182b241d...`), although the separately tested runtime used `95e1ecf5...` and `123b3c3a...`. The Python role tests and runtime helper proof did not establish equality of those copied native subtrees. The reviewer acknowledged that the whole-package wording was too broad. The exact old review/inventory is being preserved; only staged role native copies will be synchronized to tested runtime bytes and a corrected review issued. No active source, runtime, gate or cloud state changed. Commit of the combined package waits for that identity correction.
+
+Final merged native identity verification `43c656befaa9482aa982397aa77eaf52` passed after the reviewer synchronized the two stale staged files. Corrected review SHA `8ec0d883a5004328d6f2380ccc70c0a7bcd94fd66508f407a1994d400b1d024c` binds the actual tested native files and unchanged combined controller. Source-only commit `3d080b7b8` was pushed successfully. Chapter 8 of the study guide now explains the literal fixture-only path and explicitly distinguishes skipped stages from measured zeros. No cloud qualification or deployment is claimed.
