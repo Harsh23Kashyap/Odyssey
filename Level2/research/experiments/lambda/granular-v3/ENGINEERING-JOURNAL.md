@@ -2,6 +2,8 @@
 
 ## Current status and next action
 
+**Q3 response retained; reconciliation in progress:** attempt `b0fe236c-7545-4a24-b069-89aca8d5e700` returned Lambda HTTP 200. Its helper capture join reports complete trace/archive, 134 durable chunks, resource identity checks and final cleanup. The subsequent auditor START GET timed out; the client error handler then raised AttributeError because botocore ReadTimeoutError.response is None. The analysis session closed with zero jobs and terminal accounting; the worker attempt stays pending, with no fabricated zero or retry. V4 stopped and retired its ACK. A hash-bound FINAL_INVOKE_RESPONSE proof now drives ordinary campaign reconciliation (session 95812), with no worker reinvocation. The minimal null-response fix remains evidence-only staged; it passed three focused multi-case tests independently in `f4494885172541da9edbc306cf5a89f3` and all 15 existing client tests in agent action `c6c2097b8e8646b6a3481ff118e44ba7`. Active source/build remain frozen and unchanged.
+
 **Approved disk floor recovered; readiness restarting:** the optional 54 GiB archive target was stopped after the original approved 48 GiB guard became recoverable. The first object is fully archived and verified; the second source disk was independently SHA-256 checked and retained. Only its compressed staging and partial verification files were removed. `disk-headroom-recovery-v1/summary.json` records the intentional interruptions, verified receipt, intact second source, temporary deletions and 51,980,353,536 free bytes versus the unchanged 51,539,607,552 minimum. Prior processes are not relabeled successful. Fresh recorded continuation session 51087 now runs the unchanged V4 preflight/apply after checking these conditions. Query baseline remains 25/40 until new verified outcomes appear.
 
 **Continuation guard validation:** action `c68de28c29fe4a51ba79e66c70274e8c` passed six mocked tests covering missing archive summary, insufficient free space, an existing ACK, invalid verification receipt, failed preflight, and exact preflight-before-apply ordering. Tests launched no AWS subprocesses. The live archive and readiness waiter remain unchanged.
@@ -124911,14 +124913,22 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | c135118a6c7f485dbe393fee1f7c01d0 | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/c135118a6c7f485dbe393fee1f7c01d0/terminal.json) |
 | 638f19e9ffaa49e3a42eb8ee6829d001 | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/638f19e9ffaa49e3a42eb8ee6829d001/terminal.json) |
 | 24291de647e2480089fd358f2c130c4e | engineering-command | INTERRUPTED | [receipt](capture-v10/evidence/actions/24291de647e2480089fd358f2c130c4e/terminal.json) |
-| b5b1dd5bf19c46ffbd9f4f20fdb0112a | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/b5b1dd5bf19c46ffbd9f4f20fdb0112a/started.json) |
+| b5b1dd5bf19c46ffbd9f4f20fdb0112a | engineering-command | INTERRUPTED | [receipt](capture-v10/evidence/actions/b5b1dd5bf19c46ffbd9f4f20fdb0112a/terminal.json) |
 | df5e2f8d71a94be4a4482f20e57ac05e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/df5e2f8d71a94be4a4482f20e57ac05e/terminal.json) |
 | 0daef84a556a45a3b9e6b2a2372f3444 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0daef84a556a45a3b9e6b2a2372f3444/terminal.json) |
 | cb3e44828b224a0e80bc300755814ca5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cb3e44828b224a0e80bc300755814ca5/terminal.json) |
 | 8fd22257f5d045a194e845134d74f097 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/8fd22257f5d045a194e845134d74f097/terminal.json) |
 | a3f0b4357cf44eb88e9d825175b4b18b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3f0b4357cf44eb88e9d825175b4b18b/terminal.json) |
-| 4aab0f23950547ce9109f34baf83d7db | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/4aab0f23950547ce9109f34baf83d7db/started.json) |
+| 4aab0f23950547ce9109f34baf83d7db | engineering-command | INTERRUPTED | [receipt](capture-v10/evidence/actions/4aab0f23950547ce9109f34baf83d7db/terminal.json) |
 | c68de28c29fe4a51ba79e66c70274e8c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c68de28c29fe4a51ba79e66c70274e8c/terminal.json) |
+| 658f284d74994a61b3ba6d38f1a8d01b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/658f284d74994a61b3ba6d38f1a8d01b/terminal.json) |
+| 84ba8d47ce7647e8a3d8c98a9c4f9270 | run-local-entrypoint-with-bounded-dns-retries | FAILED | [receipt](capture-v10/evidence/actions/84ba8d47ce7647e8a3d8c98a9c4f9270/terminal.json) |
+| d4b76b89cbaa44eebc7e1dbd5b745540 | readiness | FAILED | [receipt](capture-v10/evidence/actions/d4b76b89cbaa44eebc7e1dbd5b745540/terminal.json) |
+| 712e82666d2341f7a2a95416e26f49cf | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/712e82666d2341f7a2a95416e26f49cf/terminal.json) |
+| 6ef647a15396489480437c5edeecda60 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6ef647a15396489480437c5edeecda60/terminal.json) |
+| c073a001e0bd41e9bcbbd9d6e2ebbf04 | reconcile | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/c073a001e0bd41e9bcbbd9d6e2ebbf04/started.json) |
+| c6c2097b8e8646b6a3481ff118e44ba7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c6c2097b8e8646b6a3481ff118e44ba7/terminal.json) |
+| f4494885172541da9edbc306cf5a89f3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f4494885172541da9edbc306cf5a89f3/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -184629,7 +184639,7 @@ python evidence/qualification/disk-headroom-recovery-v1/archive_inactive_leaves.
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · b5b1dd5bf19c46ffbd9f4f20fdb0112a</summary>
+<details><summary>engineering-command · INTERRUPTED · b5b1dd5bf19c46ffbd9f4f20fdb0112a</summary>
 
 **Why:** Apply reviewed per-path receipts and qualification-wide child-reference checks before S3 verified inactive VM leaf cache pruning; prior interrupted run deleted no leaves.
 
@@ -184641,9 +184651,9 @@ python evidence/qualification/disk-headroom-recovery-v1/archive_inactive_leaves.
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-27T09:50:49.760158+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-27T09:50:49.760158+00:00 · **UTC completion:** 2026-10-27T10:11:41.730042+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** INTERRUPTED; **exit code:** None
 
 **Outcome:**
 
@@ -184651,8 +184661,10 @@ python evidence/qualification/disk-headroom-recovery-v1/archive_inactive_leaves.
 {}
 ```
 
+**Recorded failure:** {"message": "", "type": "KeyboardInterrupt"}
 
-[Machine receipt](capture-v10/evidence/actions/b5b1dd5bf19c46ffbd9f4f20fdb0112a/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/b5b1dd5bf19c46ffbd9f4f20fdb0112a/terminal.json)
 
 </details>
 
@@ -184795,7 +184807,7 @@ python -m unittest discover -s evidence/qualification/cell-balanced-component-mo
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 4aab0f23950547ce9109f34baf83d7db</summary>
+<details><summary>engineering-command · INTERRUPTED · 4aab0f23950547ce9109f34baf83d7db</summary>
 
 **Why:** Continue readiness automatically only after the exact live archival process completes with verified receipts, sufficient disk headroom, no active ACK, and a passing unchanged V4 preflight.
 
@@ -184807,9 +184819,9 @@ python evidence/qualification/disk-headroom-recovery-v1/resume_after_verified_ar
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-27T10:00:14.030666+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-27T10:00:14.030666+00:00 · **UTC completion:** 2026-10-27T10:11:41.485223+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** INTERRUPTED; **exit code:** None
 
 **Outcome:**
 
@@ -184817,8 +184829,10 @@ python evidence/qualification/disk-headroom-recovery-v1/resume_after_verified_ar
 {}
 ```
 
+**Recorded failure:** {"message": "", "type": "KeyboardInterrupt"}
 
-[Machine receipt](capture-v10/evidence/actions/4aab0f23950547ce9109f34baf83d7db/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/4aab0f23950547ce9109f34baf83d7db/terminal.json)
 
 </details>
 
@@ -184846,6 +184860,230 @@ python -m unittest discover -s evidence/qualification/disk-headroom-recovery-v1 
 
 
 [Machine receipt](capture-v10/evidence/actions/c68de28c29fe4a51ba79e66c70274e8c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 658f284d74994a61b3ba6d38f1a8d01b</summary>
+
+**Why:** Resume readiness after approved 48GiB floor recovered; first archival verified and optional extra archival intentionally stopped with second source intact, no query count changes.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/disk-headroom-recovery-v1/resume_after_verified_archive.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:12:06.195947+00:00 · **UTC completion:** 2026-10-27T10:24:01.356717+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', 'evidence/qualification/disk-headroom-recovery-v1/resume_after_verified_archive.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/658f284d74994a61b3ba6d38f1a8d01b/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-bounded-dns-retries · FAILED · 84ba8d47ce7647e8a3d8c98a9c4f9270</summary>
+
+**Why:** Run the named local Python entrypoint unchanged except for bounded getaddrinfo retries on amazonaws.com DNS gaierror; no HTTP/AWS request retries or IP overrides.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/dns_retry_adapter.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v4/83ece75e-2532-48d8-993a-3e0e25cd4a68/batch-01/readiness-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' readiness --limit 2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:13:55.200745+00:00 · **UTC completion:** 2026-10-27T10:24:01.161668+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "'NoneType' object has no attribute 'get'", "type": "AttributeError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/84ba8d47ce7647e8a3d8c98a9c4f9270/terminal.json)
+
+</details>
+
+<details><summary>readiness · FAILED · d4b76b89cbaa44eebc7e1dbd5b745540</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpsxYr46/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' readiness --limit 2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:13:55.230619+00:00 · **UTC completion:** 2026-10-27T10:24:01.160924+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "'NoneType' object has no attribute 'get'", "type": "AttributeError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d4b76b89cbaa44eebc7e1dbd5b745540/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 712e82666d2341f7a2a95416e26f49cf</summary>
+
+**Why:** Test evidence-only auditor malformed/None error-response fix using actual botocore ReadTimeoutError and explicit 404 controls; no AWS or active source changes.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/auditor-null-response-v1/stage/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:25:22.112032+00:00 · **UTC completion:** 2026-10-27T10:25:22.184283+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/auditor-null-response-v1/stage/tests', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/712e82666d2341f7a2a95416e26f49cf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6ef647a15396489480437c5edeecda60</summary>
+
+**Why:** Validate staged auditor None/malformed response fix after constructing malformed envelopes with custom exceptions rather than botocore ClientError constructor, which itself rejects None metadata.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/auditor-null-response-v1/stage/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:25:40.868982+00:00 · **UTC completion:** 2026-10-27T10:25:40.930234+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6ef647a15396489480437c5edeecda60/terminal.json)
+
+</details>
+
+<details><summary>reconcile · STARTED / NO TERMINAL RECEIPT · c073a001e0bd41e9bcbbd9d6e2ebbf04</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp5SuAl5/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' reconcile --block readiness --attempt-id b0fe236c-7545-4a24-b069-89aca8d5e700 --proof evidence/qualification/auditor-null-response-v1/final-invoke-response-proof.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:25:51.686715+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c073a001e0bd41e9bcbbd9d6e2ebbf04/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c6c2097b8e8646b6a3481ff118e44ba7</summary>
+
+**Why:** Run existing archive auditor session regression suite against explicitly loaded staged client without modifying active Python.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/auditor-null-response-v1/run_existing_client_tests.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:25:57.441851+00:00 · **UTC completion:** 2026-10-27T10:25:57.938942+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c6c2097b8e8646b6a3481ff118e44ba7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f4494885172541da9edbc306cf5a89f3</summary>
+
+**Why:** Independently verify the staged null-response handler against actual botocore timeout and malformed error shapes; no active client changes or AWS calls.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/auditor-null-response-v1/stage/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T10:26:37.747543+00:00 · **UTC completion:** 2026-10-27T10:26:37.807440+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f4494885172541da9edbc306cf5a89f3/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
