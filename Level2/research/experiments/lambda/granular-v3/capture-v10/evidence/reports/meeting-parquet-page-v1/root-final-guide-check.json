@@ -1,0 +1,9 @@
+{
+  "status": "HTML_STRUCTURE_AND_REAL_EXAMPLE_LINKS_PASSED",
+  "guide_sha256": "7e4b1a6886ad91d14dd348770620f713c4ceb4d1b7102f10c2b02c07dcac4ace",
+  "ids": 44,
+  "duplicate_ids": 0,
+  "new_example_anchors_present": true,
+  "evidence_links_resolve": true,
+  "scope": "Root checkpoint wording updated after agent insertion; this is current structure/hash verification, not browser visual verification."
+}
