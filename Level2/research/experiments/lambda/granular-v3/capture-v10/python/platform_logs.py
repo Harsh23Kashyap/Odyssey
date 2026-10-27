@@ -83,6 +83,40 @@ def join_reports(attempts, events):
             'unjoined_request_ids': sorted(set(by_request) - {r['request_id'] for r in joined if r['request_id']})}
 
 
+def platform_completeness_scope(joins, telemetry_integrity, status_checks, attempt_ids, binding, cohort=None):
+    """Keep every REPORT/environment requirement while scoping runtimeDone by reviewed generation."""
+    identities = set(attempt_ids)
+    joined_ids = [row['attempt_id'] for row in joins]
+    telemetry_ids = [row['attempt_id'] for row in telemetry_integrity]
+    if (len(joined_ids) != len(set(joined_ids)) or len(telemetry_ids) != len(set(telemetry_ids))
+            or set(joined_ids) != identities or set(telemetry_ids) != identities):
+        raise ValueError('PLATFORM_SCOPE_ATTEMPT_COVERAGE_MISMATCH')
+    if cohort is None:
+        current, historical = identities, set()
+        scope = 'ALL_RECORDED_TERMINAL_ATTEMPTS'
+    else:
+        current, historical = set(cohort['current_attempt_ids']), set(cohort['historical_attempt_ids'])
+        if (not current or current & historical or current | historical != identities
+                or cohort['identity'] != binding.get('deployment_cohort')
+                or cohort.get('restart_review_sha256') != binding.get('restart_review_sha256')):
+            raise ValueError('PLATFORM_SCOPE_COHORT_OR_FROZEN_IDENTITY_CHANGED')
+        scope = 'CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS'
+    reports_complete = all(row['status'] in ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION') for row in joins)
+    environments_complete = (all(row['integrity_complete'] for row in status_checks)
+        and (bool(status_checks) or all(row['status'] == 'NOT_APPLICABLE_DEFINITE_REJECTION' for row in joins)))
+    telemetry = {row['attempt_id']: row for row in telemetry_integrity}
+    current_runtime_complete = all(telemetry[identity]['complete'] for identity in current)
+    all_runtime_complete = all(row['complete'] for row in telemetry_integrity)
+    return {'platform_completeness_scope': scope,
+        'current_cohort_attempt_ids': sorted(current), 'historical_reviewed_attempt_ids': sorted(historical),
+        'current_cohort_runtime_done_complete': current_runtime_complete,
+        'all_recorded_runtime_done_complete': all_runtime_complete,
+        'all_recorded_platform_complete': reports_complete and all_runtime_complete and environments_complete,
+        'current_cohort_platform_complete': reports_complete and current_runtime_complete and environments_complete,
+        'historical_missing_runtime_done_attempts': sorted(identity for identity in historical if not telemetry[identity]['complete']),
+        'current_missing_runtime_done_attempts': sorted(identity for identity in current if not telemetry[identity]['complete'])}
+
+
 def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_client=None):
     root = Path(root)
     cloudwatch_only = config.get('platform_capture', {}).get('mode') == 'cloudwatch_only'
@@ -327,12 +361,18 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
                   telemetry_missing_attempts=sorted({r['attempt_id'] for r in dispatches} - {r['attempt_id'] for r in telemetry}),
                   collection_complete=all(g['pagination_complete'] for g in groups),
                   distinction='REPORT duration/billed/init/max-memory are platform observations, not application stage timers.')
+    cohort = None
+    if block != 'reserve':
+        from controller import deployment_generation_cohort
+        order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())
+        cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
+    scope = platform_completeness_scope(result['joins'], telemetry_integrity, status_checks,
+        [row['attempt_id'] for row in attempts], binding, cohort)
+    result.update(scope)
     path = directory / 'index.json'; atomic_create_json(path, result)
     if not result['collection_complete']:
         raise ValueError('CLOUDWATCH_PAGE_CAP_REACHED; index preserves continuation token, no complete claim')
-    platform_complete = (all(j['status'] in ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION') for j in result['joins'])
-        and all(t['complete'] for t in telemetry_integrity) and all(s['integrity_complete'] for s in status_checks)
-        and (bool(status_checks) or all(j['status'] == 'NOT_APPLICABLE_DEFINITE_REJECTION' for j in result['joins'])))
+    platform_complete = scope['current_cohort_platform_complete']
     gate_eligible = platform_complete and ledger_stable and binding['terminal_full_block']
     if block == 'reserve':
         return {'block': block, 'collection_complete': True, 'platform_complete': platform_complete,
@@ -341,5 +381,5 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
     return {'block': block, 'joins': len(result['joins']), 'joined': sum(j['status'] == 'JOINED' for j in result['joins']),
             'missing': sum(j['status'] != 'JOINED' for j in result['joins']), 'platform_complete': platform_complete,
             'platform_gate_eligible': gate_eligible, 'ledger_binding': binding,
-            'qualification_scope': 'FINAL_FULL_BLOCK' if gate_eligible else 'PARTIAL_OR_INCOMPLETE_COLLECTION_NO_BLOCK_GATE',
-            'artifact_paths': [path]}
+            'qualification_scope': scope['platform_completeness_scope'] if gate_eligible else 'PARTIAL_OR_INCOMPLETE_COLLECTION_NO_BLOCK_GATE',
+            **scope, 'artifact_paths': [path]}

@@ -313,6 +313,39 @@ class SessionClientTests(unittest.TestCase):
                 source_paths_current={"python/controller.py": "2" * 64,
                                       "python/remote_archive.py": "3" * 64})
 
+    def test_platform_controller_delta_allows_only_exact_reviewed_paths(self):
+        hard = ("worker_zip_sha256", "bootstrap_sha256", "helper_sha256", "telemetry_layer_sha256",
+                "launcher_sha256", "config_sha256", "data_sha256", "sql_sha256", "plan_sha256", "trace_schema_sha256")
+        common = {key: "a" * 64 for key in hard}
+        common.update(runtime_identity="x86_64", source_freeze_sha256="b" * 64, build_manifest_sha256="c" * 64)
+        def validate(paths, *, worker_changed=False, plan_changed=False, hide_delta=False):
+            receipt = {"kind": "ARCHIVE_AUDITOR_CONTROLLER_ONLY_COMPATIBILITY", **common,
+                "previous_generation_sha256": "d" * 64, "current_generation_sha256": "e" * 64,
+                "previous_source_freeze_sha256": "b" * 64, "current_source_freeze_sha256": "b" * 64,
+                "previous_build_manifest_sha256": "c" * 64, "current_build_manifest_sha256": "c" * 64,
+                "controller_only_changed_paths": paths,
+                "accepted_readiness_attempt_ids": [str(uuid.uuid4())],
+                "readiness_attempts_rerun": False, "feature_generation_changed": False}
+            before = {path: "0" * 64 for path in paths}
+            after = {path: "1" * 64 for path in paths}
+            if hide_delta:
+                after["python/unreviewed.py"] = "2" * 64
+            current = dict(common, plan_sha256="f" * 64) if plan_changed else common
+            return client.validate_worker_compatibility(receipt, previous=common, current=current,
+                worker_inputs_previous={"src/main.rs": "same"},
+                worker_inputs_current={"src/main.rs": "different" if worker_changed else "same"},
+                source_paths_previous=before, source_paths_current=after)
+        exact = ["python/platform_logs.py", "tests/test_platform_scope.py"]
+        self.assertEqual(validate(exact)["status"], "IDENTICAL_WORKER_AND_QUERY_CLOSURE")
+        for paths in (["python/platform_logs_extra.py"], ["tests/test_platform_scope_other.py"], ["vendor/changed.rs"]):
+            with self.assertRaisesRegex(client.SessionAuditError, "CONTROLLER_DELTA_SCOPE_INVALID"):
+                validate(paths)
+        for changed, code in (({"worker_changed": True}, "WORKER_INPUT_SET_CHANGED"),
+                              ({"plan_changed": True}, "WORKER_OR_QUERY_IDENTITY_CHANGED"),
+                              ({"hide_delta": True}, "SOURCE_PATH_DELTA_MISMATCH")):
+            with self.assertRaisesRegex(client.SessionAuditError, code):
+                validate(exact, **changed)
+
     def test_frozen_policy_sidecar_is_an_explicit_source_delta(self):
         common = {key: str(i) * 64 for i, key in enumerate(("worker_zip_sha256", "bootstrap_sha256",
             "helper_sha256", "telemetry_layer_sha256", "launcher_sha256", "config_sha256",
