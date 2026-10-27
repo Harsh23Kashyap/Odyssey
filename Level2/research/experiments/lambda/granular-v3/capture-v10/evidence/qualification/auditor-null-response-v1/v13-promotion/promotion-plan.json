@@ -1,0 +1,30 @@
+{
+  "status": "PREPARED_NOT_APPLIED",
+  "source_files": [
+    {
+      "active_path": "python/archive_auditor_session.py",
+      "baseline_sha256": "8b7140df0cd8814075893f496e96ff5ee747558c1d6b1c16f5f40998f28eca15",
+      "candidate_path": "evidence/qualification/auditor-null-response-v1/v13-promotion/stage/python/archive_auditor_session.py",
+      "candidate_sha256": "ab38188d57cefe120e9b5a9b47fd3f8af6d33b8fe0bdb04d75d9f6aa9ea453ee",
+      "candidate_bytes": 84135
+    },
+    {
+      "active_path": "tests/test_archive_auditor_session.py",
+      "baseline_sha256": "6511811742bb03f78a0e9fe1153de9fd1f6d86232d6bfe33053385d408484c18",
+      "candidate_path": "evidence/qualification/auditor-null-response-v1/v13-promotion/stage/tests/test_archive_auditor_session.py",
+      "candidate_sha256": "281471a9afd1def759ddd819c8648ff3020732f120999ccfe51b62fa74f71321",
+      "candidate_bytes": 40033
+    }
+  ],
+  "protected_preconditions": {
+    "python/archive_auditor_binding.json": "a1d39c4182afa05316fa997b8c0feab20b5672ba1d46a3567cd2e1d332f5d637",
+    "evidence/source/freeze.json": "84787cca4056e4dccb2a25575f8791582cb96430a7452d2d87bcb47e137bb64d",
+    "evidence/build/manifest.json": "ed5a9284320e5822aa29f255439d72bf548b30a8d907e4da42df51fa594f09a3",
+    "evidence/qualification/telemetry-allocation-x86.json": "47bdd9fda9adc15eef1ad3aa88e24603edc1f37d99cea976b21016016801041d"
+  },
+  "native_inputs_changed": false,
+  "aws_calls": 0,
+  "reserve_access": false,
+  "query_recovery_required_before_promotion": true,
+  "existing_verify_local_carryforward_supported": false
+}
