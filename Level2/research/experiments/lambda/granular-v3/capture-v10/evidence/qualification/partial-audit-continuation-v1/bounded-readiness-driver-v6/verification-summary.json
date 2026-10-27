@@ -1,0 +1,10 @@
+{
+  "status": "EVIDENCE_ONLY_REVIEWED_CANDIDATE_NOT_DISPATCHED",
+  "driver_sha256": "d45d33d7c7289eb24544daa9f7082450dc266f5fb6a7b94ba43e8fa832f72d7a",
+  "independent_pass_action_id": "1fb629cb0b6945308b8ac078f2084c27",
+  "independent_tests": 32,
+  "parallel_test_action_id": "09b7a9d8a59e48c7b27eaff0aa551c42",
+  "parallel_test_result": "31 passed; inherited global-action-inventory assertion observed the independent concurrent test action; no active source or cloud mutation",
+  "historical_v5_batch": "ea09523e-4515-4d83-8f09-76bb4e90c684",
+  "recovered_audit_sha256": "bc1bc52bc8d82eb4441cd1dac974797320e97373eae116fd3133753c28368e5d"
+}
