@@ -2,9 +2,9 @@
 
 ## Current status and next action
 
-**Authoritative checkpoint — 27 October, revised V15 qualification:** all **40/40 current readiness configurations have accepted outcomes**. The ledger retains **50 worker dispatches/outcomes** and **21 terminal verifier sessions**. Normal corrected readiness passed with zero new attempts (`76d0b1a5b24145ad911f594796179a35`), and normal operator mapping passed (`6b5a7268ba4043a3813a115f015219c2`) with unchanged mapping bytes. The prior complete platform collection joined all 50 REPORT records and established complete current-cohort telemetry; three historical missing runtimeDone records remain explicit. Its gate publication exposed raw-configuration and immutable-export bookkeeping defects. Those are corrected in the ordinary controller, all 593 Python tests and declared Rust suites passed, and revised V15 local qualification is issued. Fresh ordinary platform collection and gate publication passed (`d4c1510e3e8e4edb937b8290067ee6da`): all 50 REPORT joins match, every current-cohort attempt has complete telemetry, and the three historical omissions remain explicit. All twelve prerequisite gates have ordinary successful receipts. Actual stress-baseline preparation, independent review, root approval and no-network preflight passed; the one-attempt supervisor is live. No worker dispatch or outcome is claimed before its durable ledger record appears. Stress, calibration, on/off overhead, faults, auxiliary capture, discovery, confirmation and reserve remain unfinished. No reserve results have been inspected.
+**Authoritative checkpoint — V17 first stress success:** all 40 current readiness configurations remain accepted and all twelve prerequisite gates have successful ordinary receipts. The first low-memory stress cell, `Q6-sf10-m1769-n2`, is `FEASIBLE_COMPLETE`: query correctness, all eight qualification flags, trace/archive completeness and plan parity passed. Attempt `f154109b-9234-4574-bfc1-faf79cd20d3b` used one worker invocation and one closed archive-auditor session. The terminal audit full-GET verified five objects totaling 127,959 bytes. Before the next slice, actual counters were 791 global dispatches, 20 shared stress dispatches, 1 local stress dispatch/outcome and 22 auditor dispatches/outcomes. Three historical runtimeDone omissions remain explicit; current-cohort platform evidence is complete. No reserve results have been inspected.
 
-**Next dependency:** monitor the existing one-attempt supervisor through dispatch, worker outcome, archive verification and acknowledgement retirement; inspect that evidence before the next stress slice. Current controller source/build are `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`; canonical local qualification is `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. Native worker and layer bytes remain identical to the prior deployed runtime. The documented overall milestone estimate remains approximately **46% complete / 54% remaining**; the provisional **4–7 day** remaining range assumes healthy connectivity, valid access and no further major redesign, based on the recorded 8,252 nominal future invocations rather than test counts. Subsequent paragraphs retain earlier checkpoints and are not current live-process or unresolved-attempt claims.
+**Next dependency:** the second reviewed one-attempt stress slice targets `Q6-sf10-m1769-n1`. Its 56 file pins and actual counters passed root review; no-network preflight `16546165f29f4afa880bceeb4aade6d1` succeeded. Apply is in progress, with no result claimed here. The qualified source/build remain `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`, and canonical local qualification remains `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The documented full-phase estimate remains approximately 46% complete / 54% remaining; 4–7 days is provisional and assumes healthy connectivity/access and no major redesign. Stress qualification, calibration, on/off overhead, faults, auxiliary capture, discovery, confirmation, sealed reserve capture, modeling and final archive/report work remain unfinished. Historical entries below are not current process claims.
 
 ### Earlier checkpoints and recovered example
 
@@ -125255,6 +125255,35 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | aa7d6db710f04ffba358811119f93caf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aa7d6db710f04ffba358811119f93caf/terminal.json) |
 | 4944dafd32c24768bfd4d9aa1ad3a213 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4944dafd32c24768bfd4d9aa1ad3a213/terminal.json) |
 | c1b08a11be8c42b9b4b36f8c85db5060 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c1b08a11be8c42b9b4b36f8c85db5060/terminal.json) |
+| 16e57cfc8f7f4a20be1bb8399e73ed22 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/16e57cfc8f7f4a20be1bb8399e73ed22/terminal.json) |
+| 86218d3e9c3047a7bd8b51e785e99dfd | run-local-entrypoint-with-postresponse-fullget-retries | FAILED | [receipt](capture-v10/evidence/actions/86218d3e9c3047a7bd8b51e785e99dfd/terminal.json) |
+| 67e0e490e7ef4012abd1040ac9d4c257 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/67e0e490e7ef4012abd1040ac9d4c257/terminal.json) |
+| d1cf38b385de4a828971de1ee1139f2a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d1cf38b385de4a828971de1ee1139f2a/terminal.json) |
+| d72aba4f0e64438bb9ae14c089f90580 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d72aba4f0e64438bb9ae14c089f90580/terminal.json) |
+| 9cf322e9a31e4e59ad9ab1887846cdd7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9cf322e9a31e4e59ad9ab1887846cdd7/terminal.json) |
+| 0fc6eb452eaa4268a4778e814d94b3f9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0fc6eb452eaa4268a4778e814d94b3f9/terminal.json) |
+| 01d8ff8b0e844deb84292b1a12f7cd01 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/01d8ff8b0e844deb84292b1a12f7cd01/terminal.json) |
+| 930ba7c58ab1421aa6bbb207d1484a31 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/930ba7c58ab1421aa6bbb207d1484a31/terminal.json) |
+| 90a9d0f08e56405db4d56b011b5363ec | run-local-entrypoint-with-postresponse-fullget-retries | FAILED | [receipt](capture-v10/evidence/actions/90a9d0f08e56405db4d56b011b5363ec/terminal.json) |
+| 3c66852acf70429ab93188747fb76ea3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3c66852acf70429ab93188747fb76ea3/terminal.json) |
+| 51c01570431f49179bc4283dc0d744dc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/51c01570431f49179bc4283dc0d744dc/terminal.json) |
+| 5d3d8387d2574d0b99a27a6dbd9d4b36 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5d3d8387d2574d0b99a27a6dbd9d4b36/terminal.json) |
+| f64d01ca047945b1ba281e6051165002 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f64d01ca047945b1ba281e6051165002/terminal.json) |
+| 3d612542aa744464a4a34f2a722e4a86 | run-local-entrypoint-with-postresponse-fullget-retries | FAILED | [receipt](capture-v10/evidence/actions/3d612542aa744464a4a34f2a722e4a86/terminal.json) |
+| 530cf66202834bacae2c95c6886821ec | stress | FAILED | [receipt](capture-v10/evidence/actions/530cf66202834bacae2c95c6886821ec/terminal.json) |
+| 228f8a5fcd03411ca3300bbb6553d679 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/228f8a5fcd03411ca3300bbb6553d679/terminal.json) |
+| c7b579e5878a4a05bda0a1e028fd914c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c7b579e5878a4a05bda0a1e028fd914c/terminal.json) |
+| 9c1a8b65fe504c47aef231650266103b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c1a8b65fe504c47aef231650266103b/terminal.json) |
+| 842044e252fc46c29d11494afbec624b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/842044e252fc46c29d11494afbec624b/terminal.json) |
+| e8f1841c56ed4a8cba3b74413894d9ef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e8f1841c56ed4a8cba3b74413894d9ef/terminal.json) |
+| ca9b55ab63a64ce18633db2d3af0d2d5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ca9b55ab63a64ce18633db2d3af0d2d5/terminal.json) |
+| 25a25010680f4c27ace8a9ccf39d2b92 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/25a25010680f4c27ace8a9ccf39d2b92/terminal.json) |
+| 1e06579d0957422ea690aba3d9ae05d9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1e06579d0957422ea690aba3d9ae05d9/terminal.json) |
+| da328222056b4f4f9e03d23d0ae366d9 | run-local-entrypoint-with-postresponse-fullget-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/da328222056b4f4f9e03d23d0ae366d9/terminal.json) |
+| 7cd571302fe44099bf381fec7450cf37 | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/7cd571302fe44099bf381fec7450cf37/terminal.json) |
+| 5efa063d88b148e2a363b0adfd17b2d9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5efa063d88b148e2a363b0adfd17b2d9/terminal.json) |
+| 91112aa93f4d4736affca9b756fb0b64 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/91112aa93f4d4736affca9b756fb0b64/terminal.json) |
+| 16546165f29f4afa880bceeb4aade6d1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/16546165f29f4afa880bceeb4aade6d1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -194023,6 +194052,830 @@ python -c 'from pathlib import Path;import hashlib,subprocess,sys;p=Path("eviden
 [Machine receipt](capture-v10/evidence/actions/c1b08a11be8c42b9b4b36f8c85db5060/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · 16e57cfc8f7f4a20be1bb8399e73ed22</summary>
+
+**Why:** Execute one root-reviewed stress attempt after actual no-network preflight passed; preserve exact caps, full evidence, independent outcomes and owned ACK cleanup
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path;import hashlib,json,subprocess,sys;r=Path.cwd();p=r/"evidence/qualification/postresponse-transport-v15/stress-baseline-v15-r1.reviewed.json";a=json.loads((r/"evidence/actions/c1b08a11be8c42b9b4b36f8c85db5060/terminal.json").read_text());assert a["status"]=="SUCCEEDED";c=json.loads((r/"config/campaign.json").read_text());roots={r,*[(r/x).resolve() for x in c.get("related_campaign_roots",[])]};assert all(not (x/"evidence/sealed-reserve/reserve.jsonl").exists() and not (x/"evidence/sealed-reserve/reserve.jsonl").is_symlink() for x in roots);assert not (r/"evidence/control/stop-resumed.json").exists();subprocess.run([sys.executable,"evidence/qualification/postresponse-transport-v15/stress_supervisor.py","--root",str(r),"--baseline",str(p),"--baseline-sha",hashlib.sha256(p.read_bytes()).hexdigest(),"--apply"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:35:54.628607+00:00 · **UTC completion:** 2026-10-27T17:39:18.410220+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-c', 'from pathlib import Path;import hashlib,json,subprocess,sys;r=Path.cwd();p=r/\"evidence/qualification/postresponse-transport-v15/stress-baseline-v15-r1.reviewed.json\";a=json.loads((r/\"evidence/actions/c1b08a11be8c42b9b4b36f8c85db5060/terminal.json\").read_text());assert a[\"status\"]==\"SUCCEEDED\";c=json.loads((r/\"config/campaign.json\").read_text());roots={r,*[(r/x).resolve() for x in c.get(\"related_campaign_roots\",[])]};assert all(not (x/\"evidence/sealed-reserve/reserve.jsonl\").exists() and not (x/\"evidence/sealed-reserve/reserve.jsonl\").is_symlink() for x in roots);assert not (r/\"evidence/control/stop-resumed.json\").exists();subprocess.run([sys.executable,\"evidence/qualification/postresponse-transport-v15/stress_supervisor.py\",\"--root\",str(r),\"--baseline\",str(p),\"--baseline-sha\",hashlib.sha256(p.read_bytes()).hexdigest(),\"--apply\"],check=True)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/16e57cfc8f7f4a20be1bb8399e73ed22/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · FAILED · 86218d3e9c3047a7bd8b51e785e99dfd</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v15/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v15/readiness-bounded-driver-v6/dd265635-b3d1-4be9-be8f-58baebe0b7a2/batch-01/stress-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:39:18.315776+00:00 · **UTC completion:** 2026-10-27T17:39:18.341009+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "No module named 'session_s3_proxy'", "type": "ModuleNotFoundError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/86218d3e9c3047a7bd8b51e785e99dfd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 67e0e490e7ef4012abd1040ac9d4c257</summary>
+
+**Why:** Regress actual fresh interpreter wrapper installed context after removal of helper search path without sys.modules masking or AWS
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postresponse-transport-v16 -p test_fresh_process.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:41:59.576337+00:00 · **UTC completion:** 2026-10-27T17:41:59.740301+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/67e0e490e7ef4012abd1040ac9d4c257/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · d1cf38b385de4a828971de1ee1139f2a</summary>
+
+**Why:** Verify V16 unchanged transport policies plus scoped sibling preload fix and fresh-process regression
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postresponse-transport-v16 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:42:25.851777+00:00 · **UTC completion:** 2026-10-27T17:42:26.547171+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/postresponse-transport-v16', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/d1cf38b385de4a828971de1ee1139f2a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d72aba4f0e64438bb9ae14c089f90580</summary>
+
+**Why:** Verify V16 fifty tests with embedded runpy fixture using exact temporary pinned sibling origins and independent unmasked fresh subprocess regression
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postresponse-transport-v16 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:42:53.817589+00:00 · **UTC completion:** 2026-10-27T17:42:54.324581+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d72aba4f0e64438bb9ae14c089f90580/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9cf322e9a31e4e59ad9ab1887846cdd7</summary>
+
+**Why:** Verify actual V16 context and pinned wrapper/helper origins against unchanged V15r2 controller source without AWS or baseline activation
+
+**Command:**
+
+~~~sh
+python evidence/qualification/postresponse-transport-v16/verify_actual_context.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:43:21.201304+00:00 · **UTC completion:** 2026-10-27T17:43:21.905303+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9cf322e9a31e4e59ad9ab1887846cdd7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0fc6eb452eaa4268a4778e814d94b3f9</summary>
+
+**Why:** Verify V16 fresh pending baseline builder bound to new wrapper package without activating or generating baseline
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postresponse-transport-v16/baseline-builder-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:43:43.558735+00:00 · **UTC completion:** 2026-10-27T17:43:43.680901+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0fc6eb452eaa4268a4778e814d94b3f9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 01d8ff8b0e844deb84292b1a12f7cd01</summary>
+
+**Why:** Verify final V16 builder index after retaining copied V15 baselines only in history; no new baseline generated
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postresponse-transport-v16/baseline-builder-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:44:09.542006+00:00 · **UTC completion:** 2026-10-27T17:44:09.653020+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/01d8ff8b0e844deb84292b1a12f7cd01/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 930ba7c58ab1421aa6bbb207d1484a31</summary>
+
+**Why:** Exercise corrected transport imports against actual qualified campaign parser with --help; parser exit prevents AWS operations or dispatch
+
+**Command:**
+
+~~~sh
+python evidence/qualification/postresponse-transport-v16/transport_entrypoint.py --root . --log evidence/qualification/postresponse-transport-v16/runs/actual-help-v1/dns.jsonl -- python/campaign.py --root . stress --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:45:12.185188+00:00 · **UTC completion:** 2026-10-27T17:45:12.297402+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', 'evidence/qualification/postresponse-transport-v16/transport_entrypoint.py', '--root', '.', '--log', 'evidence/qualification/postresponse-transport-v16/runs/actual-help-v1/dns.jsonl', '--', 'python/campaign.py', '--root', '.', 'stress', '--help']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/930ba7c58ab1421aa6bbb207d1484a31/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · FAILED · 90a9d0f08e56405db4d56b011b5363ec</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v16/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v16/runs/actual-help-v1/dns.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . stress --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:45:12.257845+00:00 · **UTC completion:** 2026-10-27T17:45:12.284301+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "TRANSPORT_CLI_ROOT", "type": "RecoveryGuardError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/90a9d0f08e56405db4d56b011b5363ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3c66852acf70429ab93188747fb76ea3</summary>
+
+**Why:** Prepare fresh V16 pending stress baseline after corrected-wrapper tests and independent review; preserve failed V15 launch with zero query charges
+
+**Command:**
+
+~~~sh
+python evidence/qualification/postresponse-transport-v16/baseline-builder-v1/prepare_stress_baseline.py --root . --output evidence/qualification/postresponse-transport-v16/stress-baseline-v16-r1.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:48:10.703675+00:00 · **UTC completion:** 2026-10-27T17:52:02.500640+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3c66852acf70429ab93188747fb76ea3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 51c01570431f49179bc4283dc0d744dc</summary>
+
+**Why:** Approve independently reviewed fresh V16 actual baseline for exactly one stress attempt after wrapper repair, with unchanged charged counters and caps
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;import hashlib,json;p=Path("evidence/qualification/postresponse-transport-v16/stress-baseline-v16-r1.pending.json");assert hashlib.sha256(p.read_bytes()).hexdigest()=="447566dc7cd96b1be54294d092c3e7a9d6d9260aa662ebd4d5679a3094dc69e7";d=json.loads(p.read_bytes());assert d["status"]=="PENDING_ROOT_REVIEW" and d["reviewer"] is None;d.update(status="ROOT_REVIEWED_STRESS_BASELINE",reviewer="root after actual54pin and independent baseline review");b=(json.dumps(d,sort_keys=True,indent=2,allow_nan=False)+"\n").encode();q=p.with_name("stress-baseline-v16-r1.reviewed.json");q.open("xb").write(b);print(hashlib.sha256(b).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:53:11.448625+00:00 · **UTC completion:** 2026-10-27T17:53:11.487055+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/51c01570431f49179bc4283dc0d744dc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5d3d8387d2574d0b99a27a6dbd9d4b36</summary>
+
+**Why:** Run corrected-wrapper successor supervisor no-network preflight using exact fresh root-reviewed V16 one-attempt baseline
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path;import hashlib,subprocess,sys;p=Path("evidence/qualification/postresponse-transport-v16/stress-baseline-v16-r1.reviewed.json");subprocess.run([sys.executable,"evidence/qualification/postresponse-transport-v16/stress_supervisor.py","--root",str(Path.cwd()),"--baseline",str(p.resolve()),"--baseline-sha",hashlib.sha256(p.read_bytes()).hexdigest()],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:53:22.213582+00:00 · **UTC completion:** 2026-10-27T17:55:06.158343+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5d3d8387d2574d0b99a27a6dbd9d4b36/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · f64d01ca047945b1ba281e6051165002</summary>
+
+**Why:** Run one reviewed V16 stress attempt after actual preflight passed, preserving original caps and query evidence; corrected wrapper imports only
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path;import json,hashlib,subprocess,sys;r=Path.cwd();a=json.loads((r/"evidence/actions/5d3d8387d2574d0b99a27a6dbd9d4b36/terminal.json").read_text());assert a["status"]=="SUCCEEDED";p=r/"evidence/qualification/postresponse-transport-v16/stress-baseline-v16-r1.reviewed.json";c=json.loads((r/"config/campaign.json").read_text());roots={r,*[(r/x).resolve() for x in c.get("related_campaign_roots",[])]};assert all(not (x/"evidence/sealed-reserve/reserve.jsonl").exists() and not (x/"evidence/sealed-reserve/reserve.jsonl").is_symlink() for x in roots);assert not (r/"evidence/control/stop-resumed.json").exists();subprocess.run([sys.executable,"evidence/qualification/postresponse-transport-v16/stress_supervisor.py","--root",str(r),"--baseline",str(p),"--baseline-sha",hashlib.sha256(p.read_bytes()).hexdigest(),"--apply"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:55:43.184521+00:00 · **UTC completion:** 2026-10-27T18:00:44.049035+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-c', 'from pathlib import Path;import json,hashlib,subprocess,sys;r=Path.cwd();a=json.loads((r/\"evidence/actions/5d3d8387d2574d0b99a27a6dbd9d4b36/terminal.json\").read_text());assert a[\"status\"]==\"SUCCEEDED\";p=r/\"evidence/qualification/postresponse-transport-v16/stress-baseline-v16-r1.reviewed.json\";c=json.loads((r/\"config/campaign.json\").read_text());roots={r,*[(r/x).resolve() for x in c.get(\"related_campaign_roots\",[])]};assert all(not (x/\"evidence/sealed-reserve/reserve.jsonl\").exists() and not (x/\"evidence/sealed-reserve/reserve.jsonl\").is_symlink() for x in roots);assert not (r/\"evidence/control/stop-resumed.json\").exists();subprocess.run([sys.executable,\"evidence/qualification/postresponse-transport-v16/stress_supervisor.py\",\"--root\",str(r),\"--baseline\",str(p),\"--baseline-sha\",hashlib.sha256(p.read_bytes()).hexdigest(),\"--apply\"],check=True)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f64d01ca047945b1ba281e6051165002/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · FAILED · 3d612542aa744464a4a34f2a722e4a86</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v16/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v16/readiness-bounded-driver-v6/6d33ecef-98d4-4f0b-8349-ddd6d712ce6d/batch-01/stress-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:59:08.949179+00:00 · **UTC completion:** 2026-10-27T18:00:43.922460+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "[Errno 2] No such file or directory: '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v16/readiness-bounded-driver-v6/6d33ecef-98d4-4f0b-8349-ddd6d712ce6d/batch-01/stress-cli/full-get-events.jsonl'", "type": "FileNotFoundError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3d612542aa744464a4a34f2a722e4a86/terminal.json)
+
+</details>
+
+<details><summary>stress · FAILED · 530cf66202834bacae2c95c6886821ec</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpHjxnlV/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T17:59:08.991815+00:00 · **UTC completion:** 2026-10-27T18:00:43.921120+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "[Errno 2] No such file or directory: '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v16/readiness-bounded-driver-v6/6d33ecef-98d4-4f0b-8349-ddd6d712ce6d/batch-01/stress-cli/full-get-events.jsonl'", "type": "FileNotFoundError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/530cf66202834bacae2c95c6886821ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 228f8a5fcd03411ca3300bbb6553d679</summary>
+
+**Why:** Verify V17 actual fresh subprocess installed context first journal event persists under previously absent nested validated log directory
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postresponse-transport-v17 -p test_fresh_process.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:02:07.778642+00:00 · **UTC completion:** 2026-10-27T18:02:07.943624+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/228f8a5fcd03411ca3300bbb6553d679/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c7b579e5878a4a05bda0a1e028fd914c</summary>
+
+**Why:** Verify V17 full transport suite and demonstrate unmodified V16 fails identical first-event fresh-subprocess regression
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postresponse-transport-v17 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:02:31.899722+00:00 · **UTC completion:** 2026-10-27T18:02:32.587285+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c7b579e5878a4a05bda0a1e028fd914c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9c1a8b65fe504c47aef231650266103b</summary>
+
+**Why:** Read-only verify actual V17 code and context pins against unchanged V15r2 qualification without constructing driver or activating baseline
+
+**Command:**
+
+~~~sh
+python evidence/qualification/postresponse-transport-v17/verify_actual_context.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:02:59.881675+00:00 · **UTC completion:** 2026-10-27T18:03:00.578223+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9c1a8b65fe504c47aef231650266103b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 842044e252fc46c29d11494afbec624b</summary>
+
+**Why:** Verify final V17 pending baseline builder bound to validated-log-directory wrapper package without baseline generation
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postresponse-transport-v17/baseline-builder-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:03:12.356600+00:00 · **UTC completion:** 2026-10-27T18:03:12.473752+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/842044e252fc46c29d11494afbec624b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e8f1841c56ed4a8cba3b74413894d9ef</summary>
+
+**Why:** Prepare fresh V17 one-attempt pending stress baseline after actual journal-directory regression and independent package review; no query charged by prior launches
+
+**Command:**
+
+~~~sh
+python evidence/qualification/postresponse-transport-v17/baseline-builder-v1/prepare_stress_baseline.py --root . --output evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r1.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:04:29.890786+00:00 · **UTC completion:** 2026-10-27T18:08:22.895791+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e8f1841c56ed4a8cba3b74413894d9ef/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ca9b55ab63a64ce18633db2d3af0d2d5</summary>
+
+**Why:** Approve actual independently reviewed V17 one-attempt baseline after root rehash of all pinned files, retaining unchanged budgets and no prior ACK
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;import json,hashlib;p=Path("evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r1.pending.json");h=lambda b:hashlib.sha256(b).hexdigest();assert h(p.read_bytes())=="cd79885869408619e4beefb6966009fbd4d97cff471b62dc2ddde377067af0cf";d=json.loads(p.read_bytes());assert d["status"]=="PENDING_ROOT_REVIEW" and d["reviewer"] is None;assert d["max_query_attempts"]==1 and d["max_new_sessions"]==2 and d["global_ceiling"]==15584 and d["shared_stress_allocation"]==51
+for rel,sha in d["required_file_pins"].items():q=Path(rel);assert q.is_file() and not q.is_symlink() and h(q.read_bytes())==sha,rel
+assert not Path("evidence/control/stop-resumed.json").exists();assert not Path("evidence/raw/stress.jsonl").exists();d.update(status="ROOT_REVIEWED_STRESS_BASELINE",reviewer="root after actual54pin inspection and independent V17 baseline review");b=(json.dumps(d,sort_keys=True,indent=2,allow_nan=False)+"\n").encode();p.with_name("stress-baseline-v17-r1.reviewed.json").open("xb").write(b);print(h(b))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:09:27.969176+00:00 · **UTC completion:** 2026-10-27T18:09:28.027173+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ca9b55ab63a64ce18633db2d3af0d2d5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 25a25010680f4c27ace8a9ccf39d2b92</summary>
+
+**Why:** Run ordinary no-network V17 stress preflight against exact reviewed baseline before the bounded apply
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path;import hashlib,subprocess,sys;p=Path("evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r1.reviewed.json");subprocess.run([sys.executable,"evidence/qualification/postresponse-transport-v17/stress_supervisor.py","--root",str(Path.cwd()),"--baseline",str(p.resolve()),"--baseline-sha",hashlib.sha256(p.read_bytes()).hexdigest()],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:09:40.633781+00:00 · **UTC completion:** 2026-10-27T18:11:24.033147+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/25a25010680f4c27ace8a9ccf39d2b92/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1e06579d0957422ea690aba3d9ae05d9</summary>
+
+**Why:** Execute reviewed single V17 stress attempt after actual ordinary preflight passed; corrected first-log directory only, no budget refund or changed worker
+
+**Command:**
+
+~~~sh
+python -c 'from pathlib import Path;import json,hashlib,subprocess,sys;r=Path.cwd();a=json.loads((r/"evidence/actions/25a25010680f4c27ace8a9ccf39d2b92/terminal.json").read_text());assert a["status"]=="SUCCEEDED";p=r/"evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r1.reviewed.json";c=json.loads((r/"config/campaign.json").read_text());roots={r,*[(r/x).resolve() for x in c.get("related_campaign_roots",[])]};assert all(not (x/"evidence/sealed-reserve/reserve.jsonl").exists() and not (x/"evidence/sealed-reserve/reserve.jsonl").is_symlink() for x in roots);assert not (r/"evidence/control/stop-resumed.json").exists();subprocess.run([sys.executable,"evidence/qualification/postresponse-transport-v17/stress_supervisor.py","--root",str(r),"--baseline",str(p),"--baseline-sha",hashlib.sha256(p.read_bytes()).hexdigest(),"--apply"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:12:11.360125+00:00 · **UTC completion:** 2026-10-27T18:22:16.601506+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1e06579d0957422ea690aba3d9ae05d9/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · SUCCEEDED · da328222056b4f4f9e03d23d0ae366d9</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b2c655fe-57d4-4d51-b902-744d3233f95d/batch-01/stress-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:15:38.335140+00:00 · **UTC completion:** 2026-10-27T18:21:51.028629+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "auditor_control_s3_retries_added": true,
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b2c655fe-57d4-4d51-b902-744d3233f95d/batch-01/stress-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "hard_wall_deadline": false,
+  "http_or_aws_retries_added": true,
+  "ip_overrides": false,
+  "read_only_lambda_metadata_route": true,
+  "retry_scope": "post-response-full-object-and-owned-session-control-json",
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+  "worker_invoke_retries_added": false
+}
+```
+
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b2c655fe-57d4-4d51-b902-744d3233f95d/batch-01/stress-cli/dns-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b2c655fe-57d4-4d51-b902-744d3233f95d/batch-01/stress-cli/dns-events.jsonl) · SHA-256 `6a54eb8eb064e8684718246647174c2e1cfeb5ee6d6378f658ace4716451fea6`
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b2c655fe-57d4-4d51-b902-744d3233f95d/batch-01/stress-cli/full-get-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b2c655fe-57d4-4d51-b902-744d3233f95d/batch-01/stress-cli/full-get-events.jsonl) · SHA-256 `80e0c6b1671a0092bd5be580d79e587b8b16915f6bbc10f0e881a60528bf3c33`
+
+[Machine receipt](capture-v10/evidence/actions/da328222056b4f4f9e03d23d0ae366d9/terminal.json)
+
+</details>
+
+<details><summary>stress · SUCCEEDED · 7cd571302fe44099bf381fec7450cf37</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp23Pwor/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:15:38.380208+00:00 · **UTC completion:** 2026-10-27T18:21:51.022541+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "stress",
+  "completed_cells": 1,
+  "exhausted_cells": 0,
+  "new_attempts": 1,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/stress.jsonl](capture-v10/evidence/raw/stress.jsonl) · SHA-256 `c711515592ee4e13040cab73b7b60f9b8893f9849728a1b6e4b91532bc6d3592`
+
+[Machine receipt](capture-v10/evidence/actions/7cd571302fe44099bf381fec7450cf37/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5efa063d88b148e2a363b0adfd17b2d9</summary>
+
+**Why:** Prepare next bounded stress slice after first complete stress success and archive audit
+
+**Command:**
+
+~~~sh
+python evidence/qualification/postresponse-transport-v17/baseline-builder-v1/prepare_stress_baseline.py --root . --output evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r2.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:25:42.850436+00:00 · **UTC completion:** 2026-10-27T18:29:31.972472+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5efa063d88b148e2a363b0adfd17b2d9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 91112aa93f4d4736affca9b756fb0b64</summary>
+
+**Why:** Root review approves current pinned one-attempt stress baseline after complete prior attempt and balanced ledgers
+
+**Command:**
+
+~~~sh
+python -c 'import json,hashlib;from pathlib import Path;p=Path("evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r2.pending.json");d=json.loads(p.read_text());assert d["status"]=="PENDING_ROOT_REVIEW";assert d["expected_counters"]=={"auditor_dispatches":22,"auditor_outcomes":22,"global_dispatches":791,"shared_stress_dispatches":20,"stress_dispatches":1,"stress_outcomes":1};assert all(hashlib.sha256(Path(k).read_bytes()).hexdigest()==v for k,v in d["required_file_pins"].items());d["status"]="ROOT_REVIEWED_STRESS_BASELINE";d["reviewer"]="root: actual 56 file pins and balanced counters verified; prior slice independently reviewed complete";q=p.with_name("stress-baseline-v17-r2.reviewed.json");f=q.open("x");f.write(json.dumps(d,sort_keys=True,indent=2)+"\n");f.close();print(hashlib.sha256(q.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:29:50.856760+00:00 · **UTC completion:** 2026-10-27T18:29:50.917416+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/91112aa93f4d4736affca9b756fb0b64/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 16546165f29f4afa880bceeb4aade6d1</summary>
+
+**Why:** Preflight second bounded stress slice with reviewed current identities and limits
+
+**Command:**
+
+~~~sh
+python -c 'import hashlib,subprocess,sys;from pathlib import Path;r=Path.cwd();p=r/"evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r2.reviewed.json";subprocess.run([sys.executable,str(r/"evidence/qualification/postresponse-transport-v17/stress_supervisor.py"),"--root",str(r),"--baseline",str(p),"--baseline-sha",hashlib.sha256(p.read_bytes()).hexdigest()],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T18:29:58.456228+00:00 · **UTC completion:** 2026-10-27T18:31:42.528958+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/16546165f29f4afa880bceeb4aade6d1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -196626,3 +197479,65 @@ The pending baseline retains the global15,584 ceiling, shared stress51 allocatio
 Independent actual-baseline review recomputed matching counters through the reviewed no-reserve adapter and checked all fifty-three pins. Root approval action `4944dafd32c24768bfd4d9aa1ad3a213` wrote a separate `stress-baseline-v15-r1.reviewed.json`, preserving the pending file. Ordinary no-network supervisor preflight `c1b08a11be8c42b9b4b36f8c85db5060` passed.
 
 The recorded one-attempt apply supervisor is now live. Its launcher required that exact successful preflight, absence of reserve ledgers across related roots (existence checks only) and absence of a prior ACK. The existing supervisor rechecks its baseline and all guards, owns/cleans up its acknowledgement and can dispatch at most one worker attempt, with at most two verifier sessions. Planned cell remains Q6/SF10/1,769 MB/N2. Supervisor launch is not proof that a worker DISPATCH or successful result exists; those are subsequent ledger observations. No main discovery/confirmation/reserve admission is implied.
+
+
+### 2026-10-27 — First stress supervisor stopped before dispatch; wrapper import defect isolated
+
+Recorded apply `16e57cfc8f7f4a20be1bb8399e73ed22` failed in run `dd265635-b3d1-4be9-be8f-58baebe0b7a2`. The owned acknowledgement was retired; no local stress ledger exists. Child stderr shows `ModuleNotFoundError: session_s3_proxy` inside `postresponse_scope.installed`, before the target campaign command starts. The wrapper first removes its own package directory to preserve direct target import semantics; a delayed sibling import then cannot resolve. This is a local transport-launch failure, not a worker failure or consumed query attempt. The source/build/native qualification and all twelve gates remain intact.
+
+A separate transport successor will preload only the exact pinned helper siblings for scoped campaign targets before removing the wrapper path, verify their source origins, and preserve generic target import behavior. A fresh-subprocess regression must exercise the real wrapper/context path rather than relying on test modules already loaded in sys.modules. No active campaign source or runtime package change is needed for this wrapper correction. The failed run, command receipts and acknowledgement retirement remain preserved.
+
+
+### 2026-10-27 — Transport V16 fix qualified offline; optional help probe rejected its own arguments
+
+The separate transport V16 wrapper preloads the two exact dependency-pinned siblings only for scoped campaign targets, checks their resolved module origins, then preserves direct target path isolation. Wrapper SHA is `47f1fcdf61a94a9e98d7e13607d5f7220d1ec41fc93f445c9517049aad7ff24e`. Fifty tests passed (`d72aba4f0e64438bb9ae14c089f90580`); fresh-subprocess actual-wrapper/context test `67e0e490e7ef4012abd1040ac9d4c257` passed without cached test modules and with an AWS-import tripwire. Actual helper code pins passed (`9cf322e9a31e4e59ad9ab1887846cdd7`) and four builder tests passed (`01d8ff8b0e844deb84292b1a12f7cd01`). All native/controller qualification identities and limits remain unchanged. Copied older operational baselines are retained under history, not activated in the new package.
+
+Root attempted an additional actual-root help probe in `930ba7c58ab1421aa6bbb207d1484a31`. It passed sibling imports and then correctly rejected the relative-root argument with TRANSPORT_CLI_ROOT. The finite transport scope accepts the exact absolute-root stress/limit shape, not arbitrary help arguments. We will not relax that guard to make an optional probe pass. The failed probe is retained, is not a successful campaign smoke, and made no worker dispatch. The meaningful fresh-process integration test remains the import-boundary proof. Independent review is assessing fresh-baseline preparation from these actual results.
+
+
+### 2026-10-27 — Fresh V16 baseline approved; direct output-compression coverage clarified
+
+V16 builder `3c66852acf70429ab93188747fb76ea3` produced pending SHA `447566dc7cd96b1be54294d092c3e7a9d6d9260aa662ebd4d5679a3094dc69e7`. Actual counters remain global789/shared stress19/local stress0/0/auditor21/21, confirming the earlier wrapper failure consumed no query. Root and independent review checked all fifty-four pinned files, exact single-attempt/two-session scope and ACK absence. Separate root approval `51c01570431f49179bc4283dc0d744dc` preserved the pending baseline. The ordinary V16 no-network preflight is live; apply has not started.
+
+A focused read-only plan-coverage check found direct output codec hooks in the pinned Parquet column writer: `parquet.codec.compress.data_v1`, `.data_v2` and `.dictionary`, plus input/output byte counters. These are distinct nested codec spans inside broader batch encoding; they must not be added again to wall stages. The vendor measurement dictionary reports ten local-fixture records for the V1 and dictionary boundaries, and zero for V2. The shared byte-counter name occurs at all three source sites, so its observed name/count alone is not evidence that every source site ran. Earlier catalog-only reasoning that output codec work lacked a distinct boundary was incomplete; the vendored hook dictionary is the relevant full inventory. No new native instrumentation or qualification change is required by this check.
+
+
+### 2026-10-27 — V16 ordinary preflight passed; bounded retry supervisor started
+
+Ordinary V16 no-network preflight `5d3d8387d2574d0b99a27a6dbd9d4b36` passed against the exact reviewed baseline. The recorded apply is now live, requiring that successful preflight, reserve absence checks only and no prior acknowledgement. It uses the same original supervisor logic, corrected sibling imports, unchanged source/native qualification and unchanged per-cell/shared/global limits. A new worker dispatch is not claimed until it appears in the ledger; the previous local launch failure stays visible and uncharged.
+
+
+### 2026-10-27 — V16 reached real campaign metadata setup; first log write stopped before dispatch
+
+The V16 apply reached the real campaign and metadata-client route, confirming the sibling-import correction. Run `6d33ecef-98d4-4f0b-8349-ddd6d712ce6d` then stopped when `lambda_metadata` emitted its first journal event: the expected log directory did not exist. DNS logging creates its parent only when a DNS retry event occurs; a clean initial lookup therefore never prepared the metadata log directory. The durable worker stress ledger is still absent, and the owned acknowledgement was retired. No worker attempt was charged. Earlier statement that the command was starting was a live-process observation, not a successful query claim.
+
+A separate transport V17 adds only creation of the already validated log parent before entering the installed context. Its fresh-process test must emit the first actual Journal event into an initially absent nested directory, and the same regression must fail on the old V16 source. Native/controller source, build, canonical qualification and caps remain unchanged. Transport V16/V17 labels identify local launcher revisions; they are not newly fitted models or new Lambda query-engine builds.
+
+
+### 2026-10-27 — Transport V17 first-log regression passed; fresh baseline preparation started
+
+Transport V17 wrapper SHA `8ab32e5886b693632c8099ae6c459e1cd2bae5386aea5e15cad3da90f9abdcd8` adds only log-parent creation before context/journal use. The existing path/symlink containment checks and prior sibling-preload correction remain intact. Fifty-one tests passed in `c7b579e5878a4a05bda0a1e028fd914c`; fresh-process testing confirms first journal bytes persist in an initially absent nested directory and reproduces FileNotFoundError on the old V16 wrapper. Actual helper code pins passed `9c1a8b65fe504c47aef231650266103b`, and four builder tests passed `842044e252fc46c29d11494afbec624b`.
+
+Independent review verified all twenty-eight indexed package files and the unchanged V15r2 native/controller context. V17 package index is `f34aacbed2ea2a1f8b622c08cd5ca7cb9dc8104944f8fc8770af7f6fea4cdffd`; builder SHA is `f005afb673f96541dfc991decf88dd02ebe886ca8e5071c2d0e051767bbe390f`. The fresh V17 pending-baseline builder is now live. It cannot create an ACK or invoke AWS. No unsupported help probe or guard relaxation is required. Earlier local launch failures remain retained without consuming query attempts.
+
+
+### 2026-10-27 — Fresh V17 actual baseline approved for one attempt
+
+Builder `e8f1841c56ed4a8cba3b74413894d9ef` passed and created pending SHA `cd79885869408619e4beefb6966009fbd4d97cff471b62dc2ddde377067af0cf`. Counters remain global789/shared stress19/local stress0/0/auditor21/21; first cell is Q6/SF10/1,769 MB/N2. Root and independent review verified all fifty-four required file pins and exact one-query/two-session scope. Separate root approval `ca9b55ab63a64ce18633db2d3af0d2d5` preserved the pending file and wrote the reviewed baseline. The normal V17 no-network preflight is live; no worker dispatch or apply is claimed yet. V17 source/tests/manifests were pushed in `6f62db088`.
+
+
+### 2026-10-27 — V17 preflight passed and bounded apply started
+
+Ordinary V17 no-network preflight `25a25010680f4c27ace8a9ccf39d2b92` passed against the exact reviewed baseline. The recorded V17 apply is live with maximum one query/two verifier sessions. Its launcher requires the successful preflight, reserve absence (existence checks only) and no pre-existing ACK. The old V15/V16 local launch failures remain preserved; all prior query counters remain charged without refund. A fresh worker DISPATCH or outcome is not claimed at launch.
+
+
+### 2026-10-27 — V17 reached live metadata checks with durable logs
+
+The current V17 apply remains live with its owned acknowledgement. Actual transport evidence now contains ten metadata events: five LAMBDA_METADATA_STARTED/LAMBDA_METADATA_SUCCEEDED pairs. This confirms that the corrected directory/import paths executed in the real campaign and read-only AWS configuration checks succeeded. At this checkpoint, the local stress ledger is still absent, so no worker dispatch, query result or successful stress sample is claimed. The same process continues through its remaining checks; no timeout-based restart occurred.
+
+
+### V17 first low-memory stress result — verified complete
+
+The first stress cell, `Q6-sf10-m1769-n2`, completed successfully under attempt `f154109b-9234-4574-bfc1-faf79cd20d3b`. The bounded supervisor classified it `FEASIBLE_COMPLETE`; it used one worker attempt and one archive-auditor session. The independent terminal audit downloaded five audit objects (127,959 bytes) and verified their full-object identities. No worker was reinvoked and no attempt was refunded. This establishes one completed stress cell, not admission of the main campaign or completion of the phase.
+
+Exact parent command and output: [action 1e06579d0957422ea690aba3d9ae05d9](capture-v10/evidence/actions/1e06579d0957422ea690aba3d9ae05d9/). Bounded result: [slice-result.json](capture-v10/evidence/qualification/postresponse-transport-v17/runs/b2c655fe-57d4-4d51-b902-744d3233f95d/batch-01/slice-result.json). A fresh second baseline has passed review and preflight; its apply is in progress for the one-partition cell. No second outcome is claimed; the completed two-partition query is not repeated.
