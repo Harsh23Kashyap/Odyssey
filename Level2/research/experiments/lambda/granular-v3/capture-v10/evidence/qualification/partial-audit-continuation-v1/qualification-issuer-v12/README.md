@@ -1,5 +1,7 @@
 # Controller-context qualification renewal V12
 
+**Issued checkpoint:** local canonical `47bdd9fda9adc15eef1ad3aa88e24603edc1f37d99cea976b21016016801041d` was issued after root review and both production validators, preserving prior canonical `05d510...` in history. Source freeze `84787cca...`, build `ed5a9284...` and corrected sidecar `a1d39c41...` are verified. The instructions below describe the preserved preparation sequence; they are not a request to repeat issuance. No fresh runtime qualification, main-campaign admission or AWS invocation was claimed.
+
 This is an evidence-only renewal recipe for the completed local rotation source copy. It does not modify the canonical qualification, active sidecar, source freeze, build manifest, campaign ledgers, deployment, or AWS state. It does not read reserve data.
 
 ## Bound baseline

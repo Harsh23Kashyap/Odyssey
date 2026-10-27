@@ -1,0 +1,10 @@
+{
+  "aws_calls": 0,
+  "candidate_sha256": "db9502c140b82a6a0d00bcad8e9c02dda0ed0a5e77c00e837b09539725139ce4",
+  "canonical_sha256": "47bdd9fda9adc15eef1ad3aa88e24603edc1f37d99cea976b21016016801041d",
+  "fresh_runtime_qualification_claimed": false,
+  "history_sha256": "05d51069f0fc79113a3f14bdc41b7115af14ea1cbb4ad2dfbb50728c1ffbfe51",
+  "main_campaign_admitted": false,
+  "review_sha256": "a0f9003c29095059e738278aca4f8e87d8cd8a6c8433407bad76675b9dfa37a6",
+  "status": "CANONICAL_LOCAL_QUALIFICATION_ISSUED"
+}

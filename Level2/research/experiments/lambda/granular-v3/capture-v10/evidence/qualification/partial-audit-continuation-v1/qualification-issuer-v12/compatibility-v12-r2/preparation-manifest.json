@@ -1,0 +1,52 @@
+{
+  "accepted_attempt_ids": [
+    "03dce9b3-624c-4217-bd66-3e4ba7357774",
+    "275a9491-d994-44be-8c48-31396c608fbe",
+    "4ca2cdb3-ead0-40ab-991f-bb2a4a5486c0",
+    "501ff113-5fce-48ca-9463-1c9b9b2bd95d",
+    "511b8215-dc5a-469c-80b4-04b55de8ebfb",
+    "5796a8b2-cbec-45bc-92e3-6863f657c520",
+    "6c7e71b6-6fe9-4ebf-a17c-4e7da132aa05",
+    "7227da0f-7591-419d-8e39-98000bee26e6",
+    "724b9bd7-e094-49e1-ad2f-a855e5186920",
+    "7c997cc5-b8cd-435a-9fda-ce308628b0cf",
+    "7da83367-2f28-4047-8051-2b8116d2ec8c",
+    "7e4cdb57-5d45-4eb1-bda8-14aa6ae49cd3",
+    "7f34e0bb-1efd-4d4a-abc1-94ee850bc267",
+    "82f1808d-bf43-4079-976c-85bd76103ecf",
+    "86975fe7-8faf-4c67-9f03-6734efc1e6f6",
+    "95f194f2-7609-488d-84d5-4bd2681d81ff",
+    "98f315f3-4799-42ef-93fa-ce6b1e31509c",
+    "a5df6a72-76a9-4d68-bf01-a22aa2d9c9c4",
+    "ba6546d4-5308-4db1-85a9-a6c60537c342",
+    "bb5a4a74-b8a8-408a-a68b-9fa3a38fd1e7",
+    "c28e22df-ae09-4cf7-852f-6eed9c171d77",
+    "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+    "cccb1bdf-3c26-499a-ab6b-f8f8d73e2142",
+    "d8a32e38-de7b-47b9-bc6a-7d41e410bd10",
+    "de9136a5-cc21-48d9-8b6d-99c6bd1a0a19"
+  ],
+  "accepted_readiness_count": 25,
+  "active_sidecar_changed": false,
+  "aws_calls": 0,
+  "compatibility_delta_addition": [
+    "tests/test_session_rotation.py"
+  ],
+  "compatibility_receipt": {
+    "bytes": 7361,
+    "path": "evidence/qualification/partial-audit-continuation-v1/qualification-issuer-v12/compatibility-v12-r2/compatibility-receipt.json",
+    "sha256": "5789cf96281a7db1afb99f1cb23088350d0b92b8fb464ffb4d1575ff5b504fdf"
+  },
+  "freeze_or_build_claimed": false,
+  "prior_canonical_sha256": "05d51069f0fc79113a3f14bdc41b7115af14ea1cbb4ad2dfbb50728c1ffbfe51",
+  "prior_v11_proof_sha256": "00d2ff7370e3d737b3d6d695cb58bf217e622ff862922dac6c12f9d3ff5eafe2",
+  "prior_v11_receipt_sha256": "eef2a087cac68c7f39a42c78c668653655b87ada333eae6403562e40742791b8",
+  "reserve_access": false,
+  "schema_version": 1,
+  "sidecar_candidate": {
+    "bytes": 7298706,
+    "path": "evidence/qualification/partial-audit-continuation-v1/qualification-issuer-v12/compatibility-v12-r2/archive_auditor_binding.json.candidate",
+    "sha256": "a1d39c4182afa05316fa997b8c0feab20b5672ba1d46a3567cd2e1d332f5d637"
+  },
+  "status": "V12_COMPATIBILITY_AND_SIDECAR_CANDIDATE_PREPARED_NOT_INSTALLED"
+}
