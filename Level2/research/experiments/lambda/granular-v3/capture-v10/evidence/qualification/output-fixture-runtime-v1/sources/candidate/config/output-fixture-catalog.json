@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "NOT_ARCHIVED",
+  "manifest_path": "evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json",
+  "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+  "source_pins": {
+    "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+  },
+  "fixtures": []
+}

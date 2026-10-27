@@ -1,0 +1,57 @@
+{
+  "candidate_auxiliary_rs_sha256": "fa8801df79a97d4a1c146399b0d7bbcdc115ebcab7c1ace74936891d23a5415b",
+  "candidate_bootstrap_rs_sha256": "3e2b86aa3889c3bcf4436b0c58b2eb0480d7be089cab87c082a1843d985193e1",
+  "candidate_diff_sha256": "dc9de9bd6d19fa70d2390d6fade853f03d7cbd2b9e258a800a6f6dae2817c2b9",
+  "candidate_status": "OFFLINE_CANDIDATE_NOT_QUALIFIED",
+  "cargo_check_argv": [
+    "cargo",
+    "check",
+    "--manifest-path",
+    "<overlay>/Cargo.toml",
+    "--offline",
+    "--features",
+    "lambda",
+    "--bin",
+    "bootstrap"
+  ],
+  "cargo_check_exit": 0,
+  "cargo_test_argv": [
+    "cargo",
+    "test",
+    "--manifest-path",
+    "<overlay>/Cargo.toml",
+    "--offline",
+    "--features",
+    "lambda",
+    "--lib",
+    "prepared_ipc_fixtures_match_references_and_both_output_roundtrips",
+    "--",
+    "--nocapture"
+  ],
+  "cargo_test_exit": 0,
+  "disk_guard": {
+    "ack_created": false,
+    "active_source_edits": false,
+    "aws_calls": 0,
+    "deployment": false,
+    "floor_gib": 48,
+    "lambda_invocations": false,
+    "minimum_free_gib_observed": 49,
+    "reserve_access": false
+  },
+  "first_attempt": "CARGO_INCREMENTAL=0 rebuild was stopped before compiling the candidate; regenerable target/debug outputs were inventoried and removed; see aborted-cargo-target-cleanup.json",
+  "fixture_preparation_manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+  "overlay_path": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v",
+  "rust_test": "auxiliary::tests::prepared_ipc_fixtures_match_references_and_both_output_roundtrips",
+  "rust_test_result": {
+    "coverage": "W1000/W10000/W100000 IPC decode, independent digest match, each fixture encoded and round-tripped through Arrow IPC and Parquet",
+    "elapsed_seconds": 14.63,
+    "failed": 0,
+    "filtered": 77,
+    "passed": 1
+  },
+  "schema_version": 1,
+  "source_identities_sha256": "0ecbcb90a1f84df062ff45a5fd2e9119649e78e7dd55a665d9ee7bf822bf399e",
+  "status": "LOCAL_OVERLAY_RUST_TEST_AND_BOOTSTRAP_CHECK_PASSED",
+  "target_directory": "<workspace>/target"
+}

@@ -1,0 +1,857 @@
+--- a/config/output-fixture-catalog.json
++++ b/config/output-fixture-catalog.json
+@@ -0,0 +1,11 @@
++{
++  "schema_version": 1,
++  "status": "NOT_ARCHIVED",
++  "manifest_path": "evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json",
++  "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
++  "source_pins": {
++    "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
++    "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
++  },
++  "fixtures": []
++}
+--- a/python/auxiliary_schema.py
++++ b/python/auxiliary_schema.py
+@@ -126,6 +126,22 @@
+                 result['errors'].append('PLANNER_BINARY_IDENTITY_MISMATCH')
+             if ref.get('identity') != ref_name or ref.get('scale_factor') != definition['scale_factor'] or ref.get('ordered') != ordered:
+                 result['errors'].append('REFERENCE_SCOPE_MISMATCH')
++            if template is None:
++                try:
++                    from output_fixture_contract import descriptor_for
++                    campaign = json.loads((root / 'config/campaign.json').read_bytes())
++                    descriptor = descriptor_for(root, campaign['aws']['bucket'], definition,
++                        sql_sha, data_sha, workload_sha, digest(ref_path))
++                    result['output_fixture_archive'] = {
++                        'fixture_id': descriptor['fixture_id'],
++                        'manifest_sha256': descriptor['manifest_sha256'],
++                        'catalog_sha256': descriptor['catalog_sha256'],
++                        'bytes': descriptor['bytes'], 'sha256': descriptor['sha256'],
++                        'version_id': descriptor['version_id'],
++                        'archive_receipt_sha256': descriptor['archive_receipt_sha256'],
++                    }
++                except (ValueError, KeyError, TypeError, OSError) as error:
++                    result['errors'].append('OUTPUT_FIXTURE_ARCHIVE_NOT_ADMISSIBLE:' + str(error))
+             tables = template['tables'] if template else ['lineitem']
+             expected_inputs = sorted((f['table'], f['sha256'], f['size_bytes']) for f in manifest['files']
+                                      if f['scale_factor'] == definition['scale_factor'] and f['table'] in tables)
+--- a/python/controller.py
++++ b/python/controller.py
+@@ -1376,6 +1376,14 @@
+         config.get('telemetry_resource_contract', {}).get('request_reference_cap_bytes', MAX_REFERENCE_JSON_BYTES))
+     if reference.get('sql_sha256') != sql_sha:
+         raise ValueError('REFERENCE_SQL_MISMATCH')
++    output_fixture = None
++    output_fixture_catalog_sha256 = None
++    if workload is not None and cell.get('auxiliary_kind') == 'output':
++        from output_fixture_contract import descriptor_for
++        output_fixture = descriptor_for(
++            root, config['aws']['bucket'], workload, sql_sha,
++            digest(manifest_path), digest(root / 'config/workloads.json'), reference_sha256)
++        output_fixture_catalog_sha256 = output_fixture['catalog_sha256']
+     features = {'input_bytes': sum(x['size_bytes'] for x in inputs), 'input_rows': sum(x['rows'] for x in inputs),
+                 'object_count': len(inputs), 'memory_mb': cell['memory_mb'], 'target_partitions': cell['target_partitions']}
+     catalog_path = root / ('config/auxiliary-preinvoke-catalog.json' if workload else 'config/preinvoke-catalog.json')
+@@ -1407,11 +1415,17 @@
+         'spill_allowance_bytes': cell.get('spill_allowance_bytes', 64 * 1024 ** 2),
+         'trace_enabled': cell.get('treatment') != 'off', 'spec': spec, 'input_bucket': config['aws']['bucket'],
+         'inputs': inputs, 'artifact_bucket': config['aws']['bucket'],
++        **({'output_fixture': output_fixture} if output_fixture is not None else {}),
+         'artifact_prefix': config['aws']['artifact_prefix'] + '/' + ('sealed-reserve' if block == 'reserve' else block) + '/' + cell['cell_id'] + '/' + attempt_id,
+         'reference_json': reference_json,
+         'expected_identities': {'build': digest(build_artifact_path(root, 'worker_package_path', 'worker.zip')), 'config': config['_config_sha256'],
+                                 'telemetry': None if platform_capture_mode(config) == 'cloudwatch_only' else digest(build_artifact_path(root, 'worker_package_path', 'worker.zip') if platform_capture_mode(config) == 'telemetry_api_internal' else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')),
+-                                'sql': sql_sha, 'data': digest(manifest_path), 'reference': reference_sha256},
++                                'sql': sql_sha, 'data': digest(manifest_path), 'reference': reference_sha256,
++                                **({'workloads': output_fixture['workload_catalog_sha256'],
++                                    'output_fixture_manifest': output_fixture['manifest_sha256'],
++                                    'output_fixture_catalog': output_fixture_catalog_sha256,
++                                    'output_fixture_archive_receipt': output_fixture['archive_receipt_sha256']}
++                                   if output_fixture is not None else {})},
+         'preinvoke_snapshot': {'available_at': 'PREINVOKE', 'availability': 'CONTROLLER_PREINVOKE', 'values': features, **snapshot_extra,
+             'resource_guard': cell.get('resource_guard', {'spill_allowance_bytes': 64 * 1024 ** 2, 'source': 'DEFAULT_NO_PRIOR_SPILL_MEASUREMENT'}),
+             'snapshot_sha256': hashlib.sha256(json_bytes(features)).hexdigest(), 'prediction': None,
+--- a/python/output_fixture_contract.py
++++ b/python/output_fixture_contract.py
+@@ -0,0 +1,123 @@
++"""Strict request binding for archived immutable Arrow output fixtures."""
++from __future__ import annotations
++import hashlib
++import json
++from pathlib import Path
++
++CATALOG_RELATIVE = 'config/output-fixture-catalog.json'
++MANIFEST_RELATIVE = 'evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json'
++ARCHIVE_STATUS = 'ARCHIVED_FULL_OBJECT_GET_VERIFIED'
++FIXTURE_STATUS = 'FULL_OBJECT_GET_SHA256_MATCH'
++
++
++def sha256(path):
++    h = hashlib.sha256()
++    with Path(path).open('rb') as f:
++        for block in iter(lambda: f.read(1024 * 1024), b''):
++            h.update(block)
++    return h.hexdigest()
++
++
++def _plain_file(root: Path, relative: str) -> Path:
++    p = Path(relative)
++    if p.is_absolute() or '..' in p.parts:
++        raise ValueError('OUTPUT_FIXTURE_PATH_SCOPE')
++    result = root
++    for part in p.parts:
++        result = result / part
++        if result.is_symlink():
++            raise ValueError('OUTPUT_FIXTURE_SYMLINK')
++    if not result.is_file():
++        raise ValueError('OUTPUT_FIXTURE_FILE_MISSING')
++    if not result.resolve().is_relative_to(root.resolve()):
++        raise ValueError('OUTPUT_FIXTURE_PATH_ESCAPE')
++    return result
++
++
++def descriptor_for(root, bucket, cell, sql_sha, data_sha, workload_sha, reference_sha):
++    root = Path(root).resolve()
++    catalog_path = _plain_file(root, CATALOG_RELATIVE)
++    catalog_sha = sha256(catalog_path)
++    catalog = json.loads(catalog_path.read_bytes())
++    if (set(catalog) != {'schema_version', 'status', 'manifest_path', 'manifest_sha256', 'source_pins', 'fixtures'}
++            or catalog.get('schema_version') != 1 or catalog.get('status') != ARCHIVE_STATUS):
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_NOT_READY')
++    if catalog['manifest_path'] != MANIFEST_RELATIVE:
++        raise ValueError('OUTPUT_FIXTURE_MANIFEST_PATH_MISMATCH')
++    manifest_path = _plain_file(root, catalog['manifest_path'])
++    if sha256(manifest_path) != catalog.get('manifest_sha256'):
++        raise ValueError('OUTPUT_FIXTURE_MANIFEST_HASH_MISMATCH')
++    manifest = json.loads(manifest_path.read_bytes())
++    if manifest.get('schema_version') != 1 or manifest.get('status') != 'OFFLINE_FIXTURES_CREATED_AND_VERIFIED':
++        raise ValueError('OUTPUT_FIXTURE_SOURCE_MANIFEST_STATUS')
++    pins = catalog.get('source_pins', {})
++    expected_pins = manifest.get('source_pins', {})
++    if set(pins) != {'dataset_manifest_sha256', 'workload_catalog_sha256'}:
++        raise ValueError('OUTPUT_FIXTURE_SOURCE_PINS_INVALID')
++    if (pins.get('dataset_manifest_sha256') != expected_pins.get('dataset_manifest_sha256')
++            or pins.get('workload_catalog_sha256') != expected_pins.get('workload_catalog_sha256')
++            or pins['dataset_manifest_sha256'] != data_sha or pins['workload_catalog_sha256'] != workload_sha):
++        raise ValueError('OUTPUT_FIXTURE_SOURCE_IDENTITY_MISMATCH')
++    row_count = cell.get('row_count')
++    fixture_id = f'W{row_count}'
++    local = [f for f in manifest.get('fixtures', []) if f.get('identity') == fixture_id]
++    archived = [f for f in catalog.get('fixtures', []) if f.get('identity') == fixture_id]
++    if len(local) != 1 or len(archived) != 1:
++        raise ValueError('OUTPUT_FIXTURE_IDENTITY_COVERAGE')
++    fixture, archive = local[0], archived[0]
++    if set(archive) != {'identity', 'row_count', 'format', 'artifact_bytes', 'artifact_sha256',
++                        'schema', 'native_types', 'logical_digest', 'logical_digest_sha256', 'sql_sha256', 'reference_sha256',
++                        'dataset_manifest_sha256', 'workload_catalog_sha256', 'bucket', 'key',
++                        'version_id', 'archive_receipt_path', 'archive_receipt_sha256'}:
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_ENTRY_FIELDS')
++    if (archive['bucket'] != bucket or not isinstance(archive['key'], str) or not archive['key']
++            or '\x00' in archive['key'] or not isinstance(archive['version_id'], str)
++            or not archive['version_id'] or archive['version_id'] == 'null'):
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_OBJECT_IDENTITY')
++    if (archive['artifact_bytes'] != fixture.get('artifact_bytes') or archive['artifact_sha256'] != fixture.get('artifact_sha256')
++            or archive['artifact_bytes'] <= 0 or archive['artifact_bytes'] > 64 * 1024 * 1024):
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_BYTES_OR_HASH')
++    for key in ('row_count', 'format', 'artifact_bytes', 'artifact_sha256', 'schema', 'native_types', 'logical_digest',
++                'logical_digest_sha256', 'sql_sha256', 'reference_sha256'):
++        if archive[key] != fixture.get(key):
++            raise ValueError('OUTPUT_FIXTURE_MANIFEST_ENTRY_MISMATCH:' + key)
++    if (archive['dataset_manifest_sha256'] != data_sha
++            or archive['workload_catalog_sha256'] != workload_sha):
++        raise ValueError('OUTPUT_FIXTURE_SOURCE_IDENTITY_MISMATCH')
++    receipt_path = _plain_file(root, archive['archive_receipt_path'])
++    if sha256(receipt_path) != archive['archive_receipt_sha256']:
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_RECEIPT_HASH')
++    receipt = json.loads(receipt_path.read_bytes())
++    if (receipt.get('status') != FIXTURE_STATUS or receipt.get('bucket') != archive['bucket']
++            or receipt.get('key') != archive['key'] or receipt.get('version_id') != archive['version_id']
++            or receipt.get('bytes') != archive['artifact_bytes'] or receipt.get('sha256') != archive['artifact_sha256']):
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_RECEIPT_MISMATCH')
++    if (fixture.get('sql_sha256') != sql_sha or fixture.get('reference_sha256') != reference_sha
++            or fixture.get('row_count') != row_count or fixture.get('format') != 'arrow_ipc_file'):
++        raise ValueError('OUTPUT_FIXTURE_SQL_REFERENCE_OR_CELL_MISMATCH')
++    logical = fixture.get('logical_digest')
++    if not isinstance(logical, dict) or logical.get('rows') != row_count or fixture.get('schema') != logical.get('schema'):
++        raise ValueError('OUTPUT_FIXTURE_LOGICAL_SCHEMA_MISMATCH')
++    encoded_digest = (json.dumps(logical, sort_keys=True, separators=(',', ':'), ensure_ascii=False) + '\n').encode()
++    if hashlib.sha256(encoded_digest).hexdigest() != fixture.get('logical_digest_sha256'):
++        raise ValueError('OUTPUT_FIXTURE_LOGICAL_DIGEST_HASH_MISMATCH')
++    expected_schema = [
++        {'name': 'l_orderkey', 'family': 'integer'},
++        {'name': 'l_linenumber', 'family': 'integer'},
++        {'name': 'l_quantity', 'family': 'decimal'},
++        {'name': 'l_extendedprice', 'family': 'decimal'},
++        {'name': 'l_shipdate', 'family': 'date'},
++    ]
++    if (fixture.get('schema') != expected_schema
++            or fixture.get('native_types') != ['BIGINT', 'INTEGER', 'DECIMAL(15,2)', 'DECIMAL(15,2)', 'DATE']):
++        raise ValueError('OUTPUT_FIXTURE_SCHEMA_ARITY')
++    return {
++        'schema_version': 1, 'fixture_id': fixture_id,
++        'manifest_sha256': catalog['manifest_sha256'], 'catalog_sha256': catalog_sha,
++        'bucket': archive['bucket'], 'key': archive['key'], 'version_id': archive['version_id'],
++        'bytes': archive['artifact_bytes'], 'sha256': archive['artifact_sha256'], 'row_count': row_count,
++        'schema': fixture['schema'], 'logical_digest': logical,
++        'dataset_manifest_sha256': data_sha, 'workload_catalog_sha256': workload_sha,
++        'reference_sha256': reference_sha, 'sql_sha256': sql_sha,
++        'archive_receipt_sha256': archive['archive_receipt_sha256'],
++    }
+--- a/python/qualification.py
++++ b/python/qualification.py
+@@ -25,6 +25,61 @@
+ OUTPUT_PUBLICATION_CONTRACT = 'aux-output-publication-v1'
+ OUTPUT_PUBLICATION_TIMERS = ('output_path_validate_ns', 'output_local_read_ns',
+     'output_source_verify_ns', 'output_upload_ns', 'output_receipt_validate_ns')
++OUTPUT_FIXTURE_TIMERS = ('output_fixture_fetch_ns', 'output_fixture_load_ns')
++
++
++def output_fixture_errors(request, observation):
++    output = (request.get('mode') == 'auxiliary' and
++              str(request.get('auxiliary_cell_id', request.get('cell_id', ''))).startswith('W'))
++    fixture = request.get('output_fixture')
++    if not output:
++        return ['UNEXPECTED_OUTPUT_FIXTURE_DESCRIPTOR'] if fixture is not None else []
++    errors = []
++    identities = request.get('expected_identities') or {}
++    if not isinstance(fixture, dict):
++        return ['OUTPUT_FIXTURE_DESCRIPTOR_MISSING']
++    for key in ('schema_version', 'fixture_id', 'manifest_sha256', 'catalog_sha256', 'bucket', 'key', 'version_id',
++                'bytes', 'sha256', 'row_count', 'schema', 'logical_digest', 'dataset_manifest_sha256',
++                'workload_catalog_sha256', 'reference_sha256', 'sql_sha256', 'archive_receipt_sha256'):
++        if key not in fixture:
++            errors.append('OUTPUT_FIXTURE_FIELD_MISSING_' + key.upper())
++    if fixture.get('manifest_sha256') != identities.get('output_fixture_manifest'):
++        errors.append('OUTPUT_FIXTURE_MANIFEST_IDENTITY')
++    if fixture.get('catalog_sha256') != identities.get('output_fixture_catalog'):
++        errors.append('OUTPUT_FIXTURE_CATALOG_IDENTITY')
++    if fixture.get('archive_receipt_sha256') != identities.get('output_fixture_archive_receipt'):
++        errors.append('OUTPUT_FIXTURE_ARCHIVE_RECEIPT_IDENTITY')
++    if fixture.get('dataset_manifest_sha256') != identities.get('data'):
++        errors.append('OUTPUT_FIXTURE_DATA_IDENTITY')
++    if fixture.get('workload_catalog_sha256') != identities.get('workloads'):
++        errors.append('OUTPUT_FIXTURE_WORKLOAD_IDENTITY')
++    if fixture.get('reference_sha256') != identities.get('reference') or fixture.get('sql_sha256') != identities.get('sql'):
++        errors.append('OUTPUT_FIXTURE_REFERENCE_OR_SQL_IDENTITY')
++    cell_id = str(request.get('auxiliary_cell_id', ''))
++    if fixture.get('fixture_id') != cell_id.split('-m', 1)[0].replace('Wipc-', 'W').replace('Wparquet-', 'W'):
++        errors.append('OUTPUT_FIXTURE_CELL_BINDING')
++    source = observation.get('output_fixture_source') or {}
++    expected_source = {'mode': 'PREBUILT_ARCHIVED_ARROW_IPC', 'fixture_id': fixture.get('fixture_id'),
++        'manifest_sha256': fixture.get('manifest_sha256'), 'catalog_sha256': fixture.get('catalog_sha256'),
++        'source_sha256': fixture.get('sha256'), 'source_bytes': fixture.get('bytes'),
++        'source_version_id': fixture.get('version_id'),
++        'archive_receipt_sha256': fixture.get('archive_receipt_sha256'),
++        'validation': 'FULL_OBJECT_SHA_LENGTH_VERSION_AND_LOGICAL_DIGEST_VERIFIED'}
++    if source != expected_source:
++        errors.append('OUTPUT_FIXTURE_WORKER_SOURCE_PROOF_MISMATCH')
++    stages = observation.get('stages_ns') or {}
++    if observation.get('query_success') is True:
++        if any(type(stages.get(k)) is not int or stages[k] < 0 for k in OUTPUT_FIXTURE_TIMERS):
++            errors.append('OUTPUT_FIXTURE_TIMERS_MISSING')
++        if 'fixture_prepare_collect_ns' in stages:
++            errors.append('PER_ATTEMPT_FIXTURE_SQL_TIMER_PRESENT')
++    digest = observation.get('fixture_digest') or {}
++    if digest.get('rows') != fixture.get('row_count') or digest.get('schema') != fixture.get('schema'):
++        errors.append('OUTPUT_FIXTURE_LOGICAL_IDENTITY_MISMATCH')
++    correctness = observation.get('correctness') or {}
++    if correctness.get('fixture_reference_validation', {}).get('success') is not True:
++        errors.append('OUTPUT_FIXTURE_REFERENCE_VALIDATION_MISSING')
++    return errors
+ 
+ 
+ def output_publication_errors(request, observation):
+@@ -69,6 +124,7 @@
+ 
+ def qualify(request, observation, platform, archive_complete):
+     errors = output_publication_errors(request, observation)
++    errors.extend(output_fixture_errors(request, observation))
+     ids = observation.get('ids', observation)
+     for key in ('campaign_id', 'block', 'cell_id', 'attempt_id'):
+         actual = ids.get(key, ids.get('block_id') if key == 'block' else None)
+@@ -98,7 +154,8 @@
+     elif request.get('mode') == 'auxiliary':
+         required = ('handler_ns', 'fetch_ns', 'input_verify_ns', 'registration_ns', 'planning_ns', 'cleanup_ns')
+         if observation.get('cell', {}).get('kind') == 'output':
+-            required += ('fixture_prepare_collect_ns', 'encode_in_memory_ns', 'local_create_write_ns',
++            required += ('output_fixture_fetch_ns', 'output_fixture_load_ns', 'fixture_digest_ns',
++                         'encode_in_memory_ns', 'local_create_write_ns',
+                          'local_fsync_close_ns', 'output_hash_ns', 'roundtrip_decode_validate_ns', 'output_upload_ns')
+         else:
+             required += ('query_stream_with_sink_ns', 'sink_sort_finalize_ns')
+--- a/src/auxiliary.rs
++++ b/src/auxiliary.rs
+@@ -232,6 +232,105 @@
+     bail!("unknown frozen auxiliary cell {cell_id}")
+ }
+ 
++/// Bind an output-fixture request to the worker-embedded archived catalog.
++/// The catalog remains pending until immutable object identities and
++/// full-object verification receipts exist; a request cannot invent them.
++pub fn validate_output_fixture_request(
++    cell_id: &str,
++    bucket: &str,
++    descriptor: &Value,
++    expected_identities: &Value,
++) -> Result<()> {
++    const ARCHIVE_CATALOG: &str = include_str!("../config/output-fixture-catalog.json");
++    let cell = frozen_cell(cell_id)?;
++    if cell["kind"] != "output" {
++        bail!("OUTPUT_FIXTURE_FOR_NON_OUTPUT_CELL")
++    }
++    let catalog: Value = serde_json::from_str(ARCHIVE_CATALOG)?;
++    if catalog["schema_version"] != 1 || catalog["status"] != "ARCHIVED_FULL_OBJECT_GET_VERIFIED" {
++        bail!("OUTPUT_FIXTURE_ARCHIVE_NOT_READY")
++    }
++    let manifest_sha = catalog["manifest_sha256"].as_str().context("fixture manifest SHA absent")?;
++    let catalog_sha = sha256(ARCHIVE_CATALOG.as_bytes());
++    if descriptor["schema_version"] != 1
++        || descriptor["manifest_sha256"].as_str() != Some(manifest_sha)
++        || descriptor["catalog_sha256"].as_str() != Some(catalog_sha.as_str())
++        || expected_identities["output_fixture_manifest"].as_str() != Some(manifest_sha)
++        || expected_identities["output_fixture_catalog"].as_str() != Some(catalog_sha.as_str())
++    {
++        bail!("OUTPUT_FIXTURE_CATALOG_IDENTITY_MISMATCH")
++    }
++    let row_count = cell["row_count"].as_u64().context("output row count absent")?;
++    let fixture_id = format!("W{row_count}");
++    let fixtures = catalog["fixtures"].as_array().context("fixture catalog entries absent")?;
++    let matches = fixtures.iter().filter(|x| x["identity"] == fixture_id).collect::<Vec<_>>();
++    if matches.len() != 1 {
++        bail!("OUTPUT_FIXTURE_CATALOG_COVERAGE")
++    }
++    let entry = matches[0];
++    let fields = [
++        ("bucket", "bucket"),
++        ("key", "key"),
++        ("version_id", "version_id"),
++        ("bytes", "artifact_bytes"),
++        ("sha256", "artifact_sha256"),
++        ("row_count", "row_count"),
++        ("schema", "schema"),
++        ("logical_digest", "logical_digest"),
++        ("dataset_manifest_sha256", "dataset_manifest_sha256"),
++        ("workload_catalog_sha256", "workload_catalog_sha256"),
++        ("reference_sha256", "reference_sha256"),
++        ("sql_sha256", "sql_sha256"),
++        ("archive_receipt_sha256", "archive_receipt_sha256"),
++    ];
++    if descriptor["fixture_id"].as_str() != Some(fixture_id.as_str())
++        || entry["bucket"].as_str() != Some(bucket)
++        || descriptor["bucket"] != entry["bucket"]
++        || descriptor["fixture_id"] != entry["identity"]
++        || descriptor["row_count"].as_u64() != Some(row_count)
++        || entry["row_count"].as_u64() != Some(row_count)
++    {
++        bail!("OUTPUT_FIXTURE_CELL_OR_BUCKET_MISMATCH")
++    }
++    for (descriptor_field, catalog_field) in fields {
++        if descriptor[descriptor_field] != entry[catalog_field] {
++            bail!("OUTPUT_FIXTURE_DESCRIPTOR_MISMATCH:{descriptor_field}")
++        }
++    }
++    for (descriptor_key, identity_key) in [
++        ("dataset_manifest_sha256", "data"),
++        ("workload_catalog_sha256", "workloads"),
++        ("reference_sha256", "reference"),
++        ("sql_sha256", "sql"),
++    ] {
++        if descriptor[descriptor_key].as_str() != expected_identities[identity_key].as_str() {
++            bail!("OUTPUT_FIXTURE_SOURCE_IDENTITY_MISMATCH:{descriptor_key}")
++        }
++    }
++    let key = descriptor["key"].as_str().context("fixture key absent")?;
++    let version = descriptor["version_id"].as_str().context("fixture object version absent")?;
++    let bytes = descriptor["bytes"].as_u64().context("fixture byte length absent")?;
++    let sha = descriptor["sha256"].as_str().context("fixture SHA absent")?;
++    if key.is_empty() || key.len() > 1024 || key.chars().any(char::is_control)
++        || version.is_empty() || version == "null" || version.len() > 1024 || version.chars().any(char::is_control)
++        || bytes == 0 || bytes > MAX_OUTPUT_BYTES as u64 || !is_sha256(sha)
++    {
++        bail!("OUTPUT_FIXTURE_OBJECT_IDENTITY_INVALID")
++    }
++    if descriptor["logical_digest"]["rows"].as_u64() != Some(row_count)
++        || descriptor["schema"] != descriptor["logical_digest"]["schema"]
++        || descriptor["schema"].as_array().map_or(true, |v| v.len() != 5)
++        || !is_sha256(descriptor["archive_receipt_sha256"].as_str().unwrap_or(""))
++    {
++        bail!("OUTPUT_FIXTURE_LOGICAL_DIGEST_OR_SCHEMA_INVALID")
++    }
++    Ok(())
++}
++
++fn is_sha256(value: &str) -> bool {
++    value.len() == 64 && value.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
++}
++
+ /// Classify actual probe mechanisms, including explicit optimizer removal.
+ pub fn operator_presence(template_id: &str, nodes: &[Value]) -> Result<Value> {
+     let expected: &[&str] = match template_id {
+@@ -605,8 +704,30 @@
+         reference,
+         snapshot_sink,
+         false,
++        None,
+     )
+     .await
++}
++
++/// Execute an output cell from an already downloaded, version-pinned Arrow IPC
++/// fixture. SQL planning remains available for precollection provenance, but
++/// the fixture SQL plan is never executed or collected on this path.
++pub async fn run_with_output_fixture(
++    cell_id: &str,
++    input_root: &Path,
++    spill_root: &Path,
++    artifact_root: &Path,
++    inputs: &[InputFile],
++    trace: &TraceContext,
++    reference: Option<&Value>,
++    snapshot_sink: Option<&SnapshotSink>,
++    fixture_path: &Path,
++    fixture_descriptor: &Value,
++) -> Result<Value> {
++    run_mode(
++        cell_id, input_root, spill_root, artifact_root, inputs, trace,
++        reference, snapshot_sink, false, Some((fixture_path, fixture_descriptor)),
++    ).await
+ }
+ 
+ /// Prepare the identical frozen physical plan and persist it locally, without
+@@ -629,6 +750,7 @@
+         None,
+         None,
+         true,
++        None,
+     )
+     .await
+ }
+@@ -662,6 +784,7 @@
+     reference: Option<&Value>,
+     snapshot_sink: Option<&SnapshotSink>,
+     planning_only: bool,
++    output_fixture: Option<(&Path, &Value)>,
+ ) -> Result<Value> {
+     let (cell, tables) = with_scope(|| -> Result<_> {
+         Ok((frozen_cell(cell_id)?, required_tables(cell_id)?))
+@@ -709,6 +832,9 @@
+     }
+     with_scope(|| stages.insert("registration_ns".into(), elapsed(start)));
+     let output = cell["kind"] == "output";
++    if output_fixture.is_some() && !output {
++        bail!("OUTPUT_FIXTURE_FOR_NON_OUTPUT_CELL")
++    }
+     let sql = if output {
+         cell["fixture_sql"].as_str()
+     } else {
+@@ -782,7 +908,7 @@
+     }
+     if output {
+         let mut result =
+-            run_output(cell, plan, ctx, artifact_root, snapshot, stages, reference).await?;
++            run_output(cell, plan, ctx, artifact_root, snapshot, stages, reference, output_fixture).await?;
+         with_scope(|| result["pre_collection_artifact"] = receipt);
+         return Ok(result);
+     }
+@@ -883,9 +1009,10 @@
+     snapshot: Value,
+     mut stages: BTreeMap<String, u64>,
+     reference: Option<&Value>,
++    output_fixture: Option<(&Path, &Value)>,
+ ) -> Result<Value> {
+     let mut query_success = false;
+-    let mut phase = "fixture_collect";
++    let mut phase = if output_fixture.is_some() { "output_fixture_load" } else { "fixture_collect" };
+     let outcome = run_output_inner(
+         &cell,
+         &plan,
+@@ -896,6 +1023,7 @@
+         reference,
+         &mut query_success,
+         &mut phase,
++        output_fixture,
+     )
+     .await;
+     match outcome {
+@@ -935,25 +1063,56 @@
+     reference: Option<&Value>,
+     query_success: &mut bool,
+     phase: &mut &'static str,
++    output_fixture: Option<(&Path, &Value)>,
+ ) -> Result<Value> {
+-    let start = Instant::now();
+-    let mut stream = execute_stream(plan.clone(), ctx.task_ctx())?;
+-    let mut batches = vec![];
+-    let mut bytes = 0usize;
+-    let mut count = 0usize;
+-    while let Some(batch) = traced("output.fixture.next", stream.next()).await {
+-        let batch = batch?;
+-        bytes += batch.get_array_memory_size();
+-        count += batch.num_rows();
+-        if bytes > MAX_OUTPUT_BYTES {
+-            bail!("OUTPUT_FIXTURE_MEMORY_CAP")
+-        };
+-        batches.push(batch)
+-    }
+-    drop(stream);
+-    *query_success = true;
++    let (batches, count) = if let Some((path, descriptor)) = output_fixture {
++        let start = Instant::now();
++        *phase = "output_fixture_load";
++        let expected_bytes = descriptor["bytes"].as_u64().context("fixture bytes absent")?;
++        anyhow::ensure!(expected_bytes > 0 && expected_bytes <= MAX_OUTPUT_BYTES as u64,
++                "OUTPUT_FIXTURE_SIZE_OUTSIDE_CAP");
++        let metadata = std::fs::metadata(path)?;
++        anyhow::ensure!(metadata.is_file() && metadata.len() == expected_bytes,
++                "OUTPUT_FIXTURE_LOCAL_FILE_LENGTH_MISMATCH");
++        let mut reader = FileReader::try_new(BufReader::new(File::open(path)?), None)?;
++        let mut batches = Vec::new();
++        let mut bytes = 0usize;
++        let mut count = 0usize;
++        loop {
++            let next = granular_trace::measure("output.fixture.load_ipc_batch", || {
++                Ok::<_, anyhow::Error>(reader.next())
++            })?;
++            let Some(batch) = next else {
++                break;
++            };
++            let batch = batch?;
++            bytes = bytes.saturating_add(batch.get_array_memory_size());
++            count = count.saturating_add(batch.num_rows());
++            anyhow::ensure!(bytes <= MAX_OUTPUT_BYTES, "OUTPUT_FIXTURE_MEMORY_CAP");
++            batches.push(batch);
++        }
++        anyhow::ensure!(count as u64 == descriptor["row_count"].as_u64().unwrap_or(0),
++                "OUTPUT_FIXTURE_ROW_COUNT_MISMATCH");
++        with_scope(|| stages.insert("output_fixture_load_ns".into(), elapsed(start)));
++        (batches, count)
++    } else {
++        let start = Instant::now();
++        let mut stream = execute_stream(plan.clone(), ctx.task_ctx())?;
++        let mut batches = vec![];
++        let mut bytes = 0usize;
++        let mut count = 0usize;
++        while let Some(batch) = traced("output.fixture.next", stream.next()).await {
++            let batch = batch?;
++            bytes += batch.get_array_memory_size();
++            count += batch.num_rows();
++            if bytes > MAX_OUTPUT_BYTES { bail!("OUTPUT_FIXTURE_MEMORY_CAP") };
++            batches.push(batch)
++        }
++        drop(stream);
++        with_scope(|| stages.insert("fixture_prepare_collect_ns".into(), elapsed(start)));
++        (batches, count)
++    };
+     *phase = "fixture_digest";
+-    with_scope(|| stages.insert("fixture_prepare_collect_ns".into(), elapsed(start)));
+     if count as u64
+         != cell["row_count"]
+             .as_u64()
+@@ -971,6 +1130,15 @@
+     }
+     let fixture_digest = with_scope(|| expected.finish())?;
+     with_scope(|| stages.insert("fixture_digest_ns".into(), elapsed(t)));
++    if let Some((_, descriptor)) = output_fixture {
++        let logical = &descriptor["logical_digest"];
++        let fields = ["rows", "schema", "sum_sha256_mod_2_256", "second_sum_sha256_mod_2_256",
++                      "sorted_row_hashes_sha256", "ordered_sha256"];
++        anyhow::ensure!(descriptor["schema"] == fixture_digest["schema"]
++            && fields.iter().all(|field| fixture_digest[*field] == logical[*field]),
++            "OUTPUT_FIXTURE_LOGICAL_DIGEST_MISMATCH");
++    }
++    *query_success = true;
+     *phase = "encode";
+     let format = cell["format"].as_str().context("format absent")?;
+     let mut encoded = vec![];
+@@ -1078,8 +1246,26 @@
+     })?;
+     with_scope(|| stages.insert("roundtrip_decode_validate_ns".into(), elapsed(start)));
+     let fixture_validation = with_scope(|| reference_status(&fixture_digest, reference, true));
++    let (fixture_source, assurance, timing_semantics) = if let Some((_, descriptor)) = output_fixture {
++        (json!({"mode":"PREBUILT_ARCHIVED_ARROW_IPC","fixture_id":descriptor["fixture_id"],
++            "manifest_sha256":descriptor["manifest_sha256"],"catalog_sha256":descriptor["catalog_sha256"],
++            "source_sha256":descriptor["sha256"],"source_bytes":descriptor["bytes"],
++            "source_version_id":descriptor["version_id"],"archive_receipt_sha256":descriptor["archive_receipt_sha256"],
++            "validation":"FULL_OBJECT_SHA_LENGTH_VERSION_AND_LOGICAL_DIGEST_VERIFIED"}),
++         "decoded output values match the independently prepared and archived Arrow fixture; no fixture SQL was executed",
++         json!({"output_fixture_load_ns":"bounded version-pinned IPC download decode and row materialization; excludes fetch timer",
++             "fixture_digest_ns":"full logical digest over loaded Arrow batches",
++             "encode_in_memory_ns":"encoding includes nested codec compression, not disk write",
++             "roundtrip_decode_validate_ns":"post-encode validation overhead"}))
++    } else {
++        (json!({"mode":"PER_ATTEMPT_SQL_PREPARATION_LOCAL_ONLY"}),
++         "decoded output values compared with a per-attempt prepared fixture; SQL preparation is reported separately",
++         json!({"encode_in_memory_ns":"encoding includes nested codec compression, not disk write",
++             "fixture_prepare_collect_ns":"per-attempt workload fixture SQL collection, excluded from encoding time",
++             "roundtrip_decode_validate_ns":"post-encode validation overhead"}))
++    };
+     Ok(with_scope(|| {
+-        json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":true,"correctness_success":fixture_validation["success"],"correctness":{"status":"ENCODING_ROUNDTRIP_VALIDATED","fixture_sql_validation":fixture_validation,"assurance":"decoded output values compared with prepared fixture; independent fixture SQL assurance is reported separately"},"feature_snapshots":{"postplan":snapshot},"fixture_digest":fixture_digest,"stages_ns":stages,"nodes":snapshot_plan(&plan),"artifact":{"path":path,"bytes":encoded.len(),"sha256":hash,"format":format,"upload_status":"NOT_PERFORMED_BY_AUXILIARY_MODULE","size_ratio":{"encoded_bytes":encoded.len(),"fixture_arrow_array_bytes":fixture_digest["batch_array_bytes_sum"],"encoded_to_arrow_array_ratio":fixture_digest["batch_array_bytes_sum"].as_u64().filter(|n|*n>0).map(|n|encoded.len() as f64/n as f64),"semantics":"Output representation ratio against Arrow array memory; codec compression ratio must use direct codec input/output byte counters, not this denominator."}},"timing_semantics":{"encode_in_memory_ns":"encoding includes nested codec compression, not disk write","fixture_prepare_collect_ns":"separate workload fixture query, excluded from encoding time","roundtrip_decode_validate_ns":"post-encode validation overhead"}})
++        json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":true,"correctness_success":fixture_validation["success"],"correctness":{"status":"ENCODING_ROUNDTRIP_VALIDATED","fixture_reference_validation":fixture_validation,"assurance":assurance},"output_fixture_source":fixture_source,"feature_snapshots":{"postplan":snapshot},"fixture_digest":fixture_digest,"stages_ns":stages,"nodes":snapshot_plan(&plan),"artifact":{"path":path,"bytes":encoded.len(),"sha256":hash,"format":format,"upload_status":"NOT_PERFORMED_BY_AUXILIARY_MODULE","size_ratio":{"encoded_bytes":encoded.len(),"fixture_arrow_array_bytes":fixture_digest["batch_array_bytes_sum"],"encoded_to_arrow_array_ratio":fixture_digest["batch_array_bytes_sum"].as_u64().filter(|n|*n>0).map(|n|encoded.len() as f64/n as f64),"semantics":"Output representation ratio against Arrow array memory; codec compression ratio must use direct codec input/output byte counters, not this denominator."}},"timing_semantics":timing_semantics})
+     }))
+ }
+ 
+@@ -1305,4 +1491,99 @@
+             hex(&expected.finalize())
+         );
+     }
+-}
++
++    #[test]
++    fn prepared_ipc_fixtures_match_references_and_both_output_roundtrips() {
++        let fixtures: [(&str, &[u8], &[u8], u64); 3] = [
++            (
++                "W1000",
++                include_bytes!("../testdata/output-fixture/W1000.arrow"),
++                include_bytes!("../testdata/output-fixture/W1000.json"),
++                1000,
++            ),
++            (
++                "W10000",
++                include_bytes!("../testdata/output-fixture/W10000.arrow"),
++                include_bytes!("../testdata/output-fixture/W10000.json"),
++                10000,
++            ),
++            (
++                "W100000",
++                include_bytes!("../testdata/output-fixture/W100000.arrow"),
++                include_bytes!("../testdata/output-fixture/W100000.json"),
++                100000,
++            ),
++        ];
++        for (identity, ipc, reference_bytes, rows_expected) in fixtures {
++            let mut reader = FileReader::try_new(Cursor::new(ipc), None).unwrap();
++            let batches = reader.by_ref().map(|batch| batch.unwrap()).collect::<Vec<_>>();
++            assert!(!batches.is_empty(), "{identity}: empty fixture");
++            let schema = batches[0].schema();
++            let rows = batches.iter().map(RecordBatch::num_rows).sum::<usize>();
++            assert_eq!(rows as u64, rows_expected, "{identity}: row count");
++            assert!(batches.iter().all(|batch| batch.schema() == schema));
++
++            let digest_root = std::env::temp_dir().join(format!(
++                "output-fixture-digest-{}-{}-{}",
++                std::process::id(),
++                identity,
++                std::time::SystemTime::now()
++                    .duration_since(std::time::UNIX_EPOCH)
++                    .unwrap()
++                    .as_nanos()
++            ));
++            let mut digest = StreamingDigest::new(schema.as_ref(), digest_root).unwrap();
++            for batch in &batches {
++                digest.batch(batch).unwrap();
++            }
++            let digest = digest.finish().unwrap();
++            let reference: Value = serde_json::from_slice(reference_bytes).unwrap();
++            assert_eq!(reference_status(&digest, Some(&reference), true)["success"], true,
++                "{identity}: prepared reference digest");
++
++            let mut ipc_output = Vec::new();
++            {
++                let mut writer = FileWriter::try_new(&mut ipc_output, schema.as_ref()).unwrap();
++                for batch in &batches {
++                    writer.write(batch).unwrap();
++                }
++                writer.finish().unwrap();
++            }
++            let ipc_reader = FileReader::try_new(Cursor::new(ipc_output), None).unwrap();
++            validate_roundtrip(&batches, ipc_reader).unwrap();
++
++            let mut parquet_output = Vec::new();
++            {
++                let properties = WriterProperties::builder()
++                    .set_compression(Compression::SNAPPY)
++                    .build();
++                let mut writer = ArrowWriter::try_new(
++                    &mut parquet_output,
++                    schema,
++                    Some(properties),
++                )
++                .unwrap();
++                for batch in &batches {
++                    writer.write(batch).unwrap();
++                }
++                writer.close().unwrap();
++            }
++            let parquet_path = std::env::temp_dir().join(format!(
++                "output-fixture-roundtrip-{}-{}-{}.parquet",
++                std::process::id(),
++                identity,
++                std::time::SystemTime::now()
++                    .duration_since(std::time::UNIX_EPOCH)
++                    .unwrap()
++                    .as_nanos()
++            ));
++            std::fs::write(&parquet_path, parquet_output).unwrap();
++            let builder = ParquetRecordBatchReaderBuilder::try_new(File::open(&parquet_path).unwrap())
++                .unwrap();
++            assert_eq!(builder.metadata().num_row_groups(), 1, "{identity}: row groups");
++            let parquet_reader = builder.with_batch_size(ROUNDTRIP_ROW_WINDOW).build().unwrap();
++            validate_roundtrip(&batches, parquet_reader).unwrap();
++            std::fs::remove_file(parquet_path).unwrap();
++        }
++    }
++}
+--- a/src/bin/bootstrap.rs
++++ b/src/bin/bootstrap.rs
+@@ -217,6 +217,27 @@
+         Ok(())
+     }
+ }
++#[derive(Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++struct OutputFixtureDescriptor {
++    schema_version: u32,
++    fixture_id: String,
++    manifest_sha256: String,
++    catalog_sha256: String,
++    bucket: String,
++    key: String,
++    version_id: String,
++    bytes: u64,
++    sha256: String,
++    row_count: u64,
++    schema: Value,
++    logical_digest: Value,
++    dataset_manifest_sha256: String,
++    workload_catalog_sha256: String,
++    reference_sha256: String,
++    sql_sha256: String,
++    archive_receipt_sha256: String,
++}
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+ struct Request {
+@@ -244,6 +265,8 @@
+     #[serde(default)]
+     output_capture_contract: Option<String>,
+     #[serde(default)]
++    output_fixture: Option<OutputFixtureDescriptor>,
++    #[serde(default)]
+     reference_key: Option<String>,
+     #[serde(default = "minimum_spill_allowance")]
+     spill_allowance_bytes: u64,
+@@ -622,6 +645,23 @@
+             r.output_capture_contract.as_deref(),
+             frozen_config["instrumentation_revision"]["output_failure_retention_contract"].as_str(),
+         )?;
++        if is_output {
++            let fixture = r.output_fixture.as_ref().context("OUTPUT_FIXTURE_DESCRIPTOR_REQUIRED")?;
++            let fixture_value = serde_json::to_value(fixture)?;
++            edinburgh_granular_v3::auxiliary::validate_output_fixture_request(
++                r.auxiliary_cell_id.as_deref().context("output auxiliary cell missing")?,
++                &r.input_bucket,
++                &fixture_value,
++                &r.expected_identities,
++            )?;
++            if r.expected_identities["output_fixture_archive_receipt"].as_str()
++                != Some(fixture.archive_receipt_sha256.as_str())
++            {
++                bail!("OUTPUT_FIXTURE_ARCHIVE_RECEIPT_IDENTITY_MISMATCH")
++            }
++        } else if r.output_fixture.is_some() {
++            bail!("OUTPUT_FIXTURE_FOR_NON_OUTPUT_REQUEST")
++        }
+         let telemetry_build = match edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+             std::env::var("TELEMETRY_BUILD_ID")
+         }) {
+@@ -826,7 +866,20 @@
+    failure_stage="auxiliary_execution";
+    let sink_attempt=edinburgh_granular_v3::telemetry_allocations::with_scope(||r.attempt_id.clone());let sink_key=edinburgh_granular_v3::telemetry_allocations::with_scope(||format!("{}/pre-collection.json",r.artifact_prefix));let sink_path=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("pre-collection.json"));let spill_dir=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("spill"));let auxiliary_dir=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("auxiliary"));
+    let snapshot_sink=auxiliary_snapshot_sink(sink_attempt,sink_key,sink_path);
+-   let mut result=edinburgh_granular_v3::auxiliary::run(cell,&work,&spill_dir,&auxiliary_dir,&r.inputs,&context,Some(&reference),Some(&snapshot_sink)).await?;
++   let mut result=if is_output {
++    let fixture=r.output_fixture.as_ref().context("OUTPUT_FIXTURE_DESCRIPTOR_REQUIRED")?;
++    let fixture_path=edinburgh_granular_v3::telemetry_allocations::with_scope(||work.join("output-fixture.arrow"));
++    let started=Instant::now();
++    let fetch=edinburgh_granular_v3::s3::download_output_fixture(&self.client,&fixture.bucket,&fixture.key,
++        &fixture.version_id,&fixture_path,fixture.bytes,&fixture.sha256,&context).await?;
++    edinburgh_granular_v3::telemetry_allocations::with_scope(||stages.insert("output_fixture_fetch_ns".into(),elapsed(started).into()));
++    edinburgh_granular_v3::telemetry_allocations::with_scope(||context.metadata("output_fixture_fetch",fetch));
++    let descriptor=serde_json::to_value(fixture)?;
++    edinburgh_granular_v3::auxiliary::run_with_output_fixture(cell,&work,&spill_dir,&auxiliary_dir,&r.inputs,
++        &context,Some(&reference),Some(&snapshot_sink),&fixture_path,&descriptor).await?
++   } else {
++    edinburgh_granular_v3::auxiliary::run(cell,&work,&spill_dir,&auxiliary_dir,&r.inputs,&context,Some(&reference),Some(&snapshot_sink)).await?
++   };
+    if is_output {
+     let client=self.client.clone();let bucket=r.artifact_bucket.clone();let upload_context=context.clone();
+     result=edinburgh_granular_v3::auxiliary_output::publish(result,&auxiliary_dir,&r.artifact_bucket,&r.artifact_prefix,
+--- a/src/s3.rs
++++ b/src/s3.rs
+@@ -574,6 +574,73 @@
+     Ok(telemetry_scope(
+         || json!({"objects":records,"success":records.iter().all(|r|r["success"]==true),"makespan_ns":elapsed(total),"configured_concurrency":2,"maximum_observed_concurrency":peak.load(Ordering::SeqCst),"total_transferred_bytes":records.iter().filter_map(|r|r["bytes"].as_u64()).sum::<u64>()}),
+     ))
++}
++
++/// Stream one version-pinned Arrow fixture to an exclusive local file, with a
++/// hard length bound and an independent full-object SHA-256 check.
++pub async fn download_output_fixture(
++    client: &Client,
++    bucket: &str,
++    key: &str,
++    version_id: &str,
++    path: &Path,
++    expected_bytes: u64,
++    expected_sha256: &str,
++    trace: &TraceContext,
++) -> Result<Value> {
++    anyhow::ensure!(expected_bytes > 0 && expected_bytes <= 64 * 1024 * 1024,
++        "OUTPUT_FIXTURE_SIZE_OUTSIDE_CAP");
++    anyhow::ensure!(!version_id.is_empty() && version_id.len() <= 1024,
++        "OUTPUT_FIXTURE_VERSION_ID_INVALID");
++    anyhow::ensure!(expected_sha256.len() == 64
++        && expected_sha256.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()),
++        "OUTPUT_FIXTURE_SHA256_INVALID");
++    let started = Instant::now();
++    let state = telemetry_scope(|| Arc::new(Mutex::new((0, None))));
++    use sha2::Digest;
++    let request = client.get_object().bucket(bucket).key(key).set_version_id(Some(version_id.to_owned()));
++    let request = telemetry_scope(|| request.customize().interceptor(AttemptTrace {
++        ctx: trace.clone(), state,
++    }));
++    let response = request.send().await?;
++    anyhow::ensure!(response.version_id() == Some(version_id), "OUTPUT_FIXTURE_VERSION_RESPONSE_MISMATCH");
++    anyhow::ensure!(response.content_length() == Some(expected_bytes as i64),
++        "OUTPUT_FIXTURE_CONTENT_LENGTH_MISMATCH");
++    let mut file = tokio::fs::OpenOptions::new().write(true).create_new(true).open(path).await?;
++    let mut reader = response.body.into_async_read();
++    let mut buffer = [0u8; 64 * 1024];
++    let mut hasher = sha2::Sha256::new();
++    let mut bytes = 0u64;
++    let mut read_ns = 0u64;
++    let mut write_ns = 0u64;
++    loop {
++        let t = Instant::now();
++        let n = tokio::time::timeout(std::time::Duration::from_secs(30), reader.read(&mut buffer)).await??;
++        let elapsed_read = elapsed(t);
++        read_ns = read_ns.saturating_add(elapsed_read);
++        trace.event("s3.output_fixture.read", Outcome::Returned, n as u64, elapsed_read);
++        if n == 0 { break; }
++        bytes = bytes.checked_add(n as u64).context("fixture byte count overflow")?;
++        anyhow::ensure!(bytes <= expected_bytes, "OUTPUT_FIXTURE_BODY_EXCEEDS_DECLARED_LENGTH");
++        hasher.update(&buffer[..n]);
++        let t = Instant::now();
++        file.write_all(&buffer[..n]).await?;
++        let elapsed_write = elapsed(t);
++        write_ns = write_ns.saturating_add(elapsed_write);
++        trace.event("s3.output_fixture.write", Outcome::Ok, n as u64, elapsed_write);
++    }
++    anyhow::ensure!(bytes == expected_bytes, "OUTPUT_FIXTURE_BODY_LENGTH_MISMATCH");
++    let actual_sha = format!("{:x}", hasher.finalize());
++    anyhow::ensure!(actual_sha == expected_sha256, "OUTPUT_FIXTURE_BODY_SHA256_MISMATCH");
++    file.flush().await?;
++    file.sync_all().await?;
++    drop(file);
++    Ok(telemetry_scope(|| json!({
++        "status":"FULL_OBJECT_GET_SHA256_MATCH", "bucket":bucket, "key":key,
++        "version_id":version_id, "bytes":bytes, "sha256":actual_sha,
++        "fetch_ns":elapsed(started), "body_read_ns":read_ns, "local_write_ns":write_ns,
++        "durability":"LOCAL_FILE_FLUSHED_AND_SYNCED",
++    })))
+ }
+ /// Collector traffic is intentionally outside workload hooks, avoiding recursive trace export.
+ /// Hash one response body with fixed scratch space. A stale or dishonest length

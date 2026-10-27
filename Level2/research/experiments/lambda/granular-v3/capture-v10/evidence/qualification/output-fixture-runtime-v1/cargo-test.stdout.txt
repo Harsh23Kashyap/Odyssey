@@ -1,0 +1,6 @@
+
+running 1 test
+test auxiliary::tests::prepared_ipc_fixtures_match_references_and_both_output_roundtrips ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 77 filtered out; finished in 14.66s
+

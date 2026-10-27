@@ -1,0 +1,53 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v/Cargo.toml",
+        "--offline",
+        "--features",
+        "lambda",
+        "--lib",
+        "prepared_ipc_fixtures_match_references_and_both_output_roundtrips",
+        "--",
+        "--nocapture"
+      ],
+      "completed_epoch_ns": 1793130475862490000,
+      "exit_code": 0,
+      "name": "cargo-test",
+      "started_epoch_ns": 1793130460740224000,
+      "stderr_file": "cargo-test.stderr.txt",
+      "stderr_sha256": "686443d7283d40ed72a29b224c040ee8f3c5a3dd47f26957ba7f66b569070954",
+      "stdout_file": "cargo-test.stdout.txt",
+      "stdout_sha256": "1e3e5ce31718f0d1df1726dfd16509a4da95d86a3dcaed9d17d5c104a649845a"
+    },
+    {
+      "argv": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v/Cargo.toml",
+        "--offline",
+        "--features",
+        "lambda",
+        "--bin",
+        "bootstrap"
+      ],
+      "completed_epoch_ns": 1793130476162526000,
+      "exit_code": 0,
+      "name": "cargo-check-bootstrap",
+      "started_epoch_ns": 1793130475862539000,
+      "stderr_file": "cargo-check-bootstrap.stderr.txt",
+      "stderr_sha256": "7d9a5b069bb17a678e906f6475b1f71d3273c5a8fbf388b2ff7e361d22142d6c",
+      "stdout_file": "cargo-check-bootstrap.stdout.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "overlay": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v",
+  "schema_version": 1,
+  "status": "CAPTURED_EXIT_ZERO_COMMANDS",
+  "target_directory": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target"
+}

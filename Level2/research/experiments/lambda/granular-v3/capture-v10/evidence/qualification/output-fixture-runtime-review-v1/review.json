@@ -1,0 +1,52 @@
+{
+  "active_source_changes": false,
+  "aws_calls": 0,
+  "boundaries_reviewed": [
+    "Literal IPC load branch does not call execute_stream; SQL planning retained for provenance",
+    "Controller workloads identity and native descriptor/catalog parity",
+    "Version-pinned streamed full length/SHA check before IPC load",
+    "Exact row/schema/logical digest/reference validation",
+    "Separate outer fetch/load/digest/encode/write/validation/upload timers; nested codec/event timers not added twice",
+    "Auxiliary-only mode and frozen resources; non-output descriptors rejected",
+    "64KiB streaming buffer and 64MiB fixture/materialized batch caps; no existing telemetry cap changes"
+  ],
+  "candidate_auxiliary_sha256": "fa8801df79a97d4a1c146399b0d7bbcdc115ebcab7c1ace74936891d23a5415b",
+  "candidate_diff_sha256": "dc9de9bd6d19fa70d2390d6fade853f03d7cbd2b9e258a800a6f6dae2817c2b9",
+  "gate_changes": false,
+  "independent_python_tests": {
+    "count": 15,
+    "returncode": 0,
+    "stderr": "----------------------------------------------------------------------\nRan 15 tests in 0.025s\n\nOK\n",
+    "stdout": ""
+  },
+  "native_build_observation_scope": "Initial aborted attempt retained; subsequent captured native logs show successful targeted test and bootstrap check.",
+  "native_validation": {
+    "bootstrap_check_exit": 0,
+    "commands_sha256": "1dd7062d864a3d8eab53d4ea828d8355e8d2fad47bd0b9d5386adfed6a62d10a",
+    "formats": [
+      "Arrow IPC",
+      "Parquet Snappy"
+    ],
+    "receipt_sha256": "bf12c8c5ac204295e21a702627791eb6fd82cb6cb3f360e3ed2c46ac758f26f8",
+    "roundtrip_sizes": [
+      1000,
+      10000,
+      100000
+    ],
+    "scope": "Reviewer inspected source-pinned author command logs and hashes; did not rerun Cargo",
+    "targeted_test_exit": 0
+  },
+  "remaining_requirements": [
+    "Actual immutable S3 object versions and fullGET archive receipts; catalog currently NOT_ARCHIVED",
+    "Full changed-source qualification/build/deployment and fault tests remain required; local overlay targeted test/check does not establish Lambda runtime or admission."
+  ],
+  "reserve_bytes_read": false,
+  "resolved_findings": [
+    "Explicit descriptor bytes/sha256 to catalog artifact_bytes/artifact_sha256 mapping",
+    "IPC batch trace encloses mutable reader.next rather than moving an already-decoded batch"
+  ],
+  "scope": "Independent read-only candidate review; no runtime qualification or admission",
+  "source_identities_sha256": "0ecbcb90a1f84df062ff45a5fd2e9119649e78e7dd55a665d9ee7bf822bf399e",
+  "status": "NO_SOURCE_BLOCKERS_FOR_STAGING_ONLY",
+  "verified_source_entries": 30
+}

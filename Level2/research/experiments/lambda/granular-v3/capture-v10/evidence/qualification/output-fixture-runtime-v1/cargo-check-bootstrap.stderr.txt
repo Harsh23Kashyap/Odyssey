@@ -1,0 +1,513 @@
+warning: method `append` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:298:8
+    |
+269 | impl Event {
+    | ---------- method in this implementation
+...
+298 |     fn append(self, out: &mut [u8], offset: &mut usize) {
+    |        ^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `contains_key` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:462:8
+    |
+386 | impl ArenaMetadataRegistry {
+    | -------------------------- method in this implementation
+...
+462 |     fn contains_key(&self, key: &MetadataKey) -> bool {
+    |        ^^^^^^^^^^^^
+
+warning: method `append` is never used
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:872:8
+    |
+831 | impl TraceChunkBuffer {
+    | --------------------- method in this implementation
+...
+872 |     fn append(&mut self, event: Event) -> io::Result<()> {
+    |        ^^^^^^
+
+warning: variant `Abandoned` is never constructed
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:920:5
+    |
+915 | enum WriterPoll {
+    |      ---------- variant in this enum
+...
+920 |     Abandoned,
+    |     ^^^^^^^^^
+
+warning: method `control_storage_bytes` is never used
+    --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace/src/lib.rs:1735:8
+     |
+1689 | impl MetadataKey {
+     | ---------------- method in this implementation
+...
+1735 |     fn control_storage_bytes(&self) -> usize {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: `granular-trace` (lib) generated 5 warnings
+warning: unused import: `CacheOptions`
+  --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/parquet-56.2.1/src/arrow/array_reader/mod.rs:51:39
+   |
+51 | pub use builder::{ArrayReaderBuilder, CacheOptions, CacheOptionsBuilder};
+   |                                       ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `parquet` (lib) generated 1 warning (run `cargo fix --lib -p parquet` to apply 1 suggestion)
+warning: unnecessary parentheses around type
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-physical-expr-50.3.0/src/expressions/binary.rs:163:17
+    |
+163 | ) -> Result<Arc<(dyn Array + 'static)>, ArrowError> {
+    |                 ^                   ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+163 - ) -> Result<Arc<(dyn Array + 'static)>, ArrowError> {
+163 + ) -> Result<Arc<dyn Array + 'static>, ArrowError> {
+    |
+
+warning: `datafusion-physical-expr` (lib) generated 1 warning (run `cargo fix --lib -p datafusion-physical-expr` to apply 1 suggestion)
+warning: use of deprecated method `parquet::file::metadata::ParquetMetaDataReader::with_page_indexes`: Use `with_page_index_policy` instead
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-datasource-parquet-50.3.0/src/metadata.rs:151:29
+    |
+151 |             reader = reader.with_page_indexes(true);
+    |                             ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `parquet::file::metadata::ParquetMetaDataReader::with_page_indexes`: Use `with_page_index_policy` instead
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs:675:57
+    |
+675 |             ParquetMetaDataReader::new_with_metadata(m).with_page_indexes(true);
+    |                                                         ^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `file_decryption_properties`
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs:162:17
+    |
+162 |             let file_decryption_properties = encryption_context
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_file_decryption_properties`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `file_decryption_properties` is never read
+   --> /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs:101:9
+    |
+ 60 | pub(super) struct ParquetOpener {
+    |                   ------------- field in this struct
+...
+101 |     pub file_decryption_properties: Option<Arc<FileDecryptionProperties>>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `datafusion-datasource-parquet` (lib) generated 4 warnings (run `cargo fix --lib -p datafusion-datasource-parquet` to apply 1 suggestion)
+warning: unused import: `bail`
+ --> src/input_verification.rs:3:14
+  |
+3 | use anyhow::{bail, Context, Result};
+  |              ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `AsRawFd`
+ --> src/resources.rs:8:10
+  |
+8 |     fd::{AsRawFd, FromRawFd},
+  |          ^^^^^^^
+
+warning: unused import: `Context`
+ --> src/input_verification.rs:3:20
+  |
+3 | use anyhow::{bail, Context, Result};
+  |                    ^^^^^^^
+
+warning: struct `ParsedStat` is never constructed
+  --> src/resources/target_process.rs:16:8
+   |
+16 | struct ParsedStat {
+   |        ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `sample_at_with_units` is never used
+   --> src/resources/target_process.rs:184:4
+    |
+184 | fn sample_at_with_units(
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `finish_sample` is never used
+   --> src/resources/target_process.rs:222:4
+    |
+222 | fn finish_sample(
+    |    ^^^^^^^^^^^^^
+
+warning: function `read_optional` is never used
+   --> src/resources/target_process.rs:369:4
+    |
+369 | fn read_optional(path: &Path) -> (Option<ProcText>, bool) {
+    |    ^^^^^^^^^^^^^
+
+warning: struct `FdCount` is never constructed
+   --> src/resources/target_process.rs:376:8
+    |
+376 | struct FdCount {
+    |        ^^^^^^^
+
+warning: function `count_target_fds` is never used
+   --> src/resources/target_process.rs:381:4
+    |
+381 | fn count_target_fds(path: &Path) -> (FdCount, &'static str) {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `count_target_fds_capped` is never used
+   --> src/resources/target_process.rs:385:4
+    |
+385 | fn count_target_fds_capped(path: &Path, cap: usize) -> (FdCount, &'static str) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `read_stat` is never used
+   --> src/resources/target_process.rs:436:4
+    |
+436 | fn read_stat(proc_root: &Path, pid: u32) -> io::Result<ParsedStat> {
+    |    ^^^^^^^^^
+
+warning: function `text_bytes` is never used
+   --> src/resources/target_process.rs:453:4
+    |
+453 | fn text_bytes(text: &ProcText) -> &[u8] {
+    |    ^^^^^^^^^^
+
+warning: function `parse_proc_stat` is never used
+   --> src/resources/target_process.rs:461:4
+    |
+461 | fn parse_proc_stat(bytes: &[u8]) -> io::Result<ParsedStat> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `required_stat_field` is never used
+   --> src/resources/target_process.rs:522:4
+    |
+522 | fn required_stat_field(value: Option<&[u8]>) -> io::Result<&[u8]> {
+    |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `invalid_stat` is never used
+   --> src/resources/target_process.rs:526:4
+    |
+526 | fn invalid_stat(message: &'static str) -> io::Error {
+    |    ^^^^^^^^^^^^
+
+warning: `edinburgh-granular-v3` (lib) generated 15 warnings (run `cargo fix --lib -p edinburgh-granular-v3` to apply 2 suggestions)
+warning: variable does not need to be mutable
+   --> src/bin/worker_remote_trace.rs:881:9
+    |
+881 |     let mut file = OpenOptions::new()
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src/bin/bootstrap.rs:426:9
+    |
+426 |     let mut file = std::fs::OpenOptions::new()
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: unused variable: `sampler_start_ns`
+   --> src/bin/bootstrap.rs:802:13
+    |
+802 |         let sampler_start_ns = 0;
+    |             ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_sampler_start_ns`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `complete` is never read
+    --> src/bin/remote_trace_session.rs:1229:13
+     |
+1229 |             complete = false;
+     |             ^^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `frozen`
+    --> src/bin/bootstrap.rs:1213:26
+     |
+1213 |                     let (frozen,destination,identity)=edinburgh_granular_v3::telemetry_allocations::with_scope(|| {
+     |                          ^^^^^^ help: if this is intentional, prefix it with an underscore: `_frozen`
+
+warning: function `upload_journal_status` is never used
+   --> src/bin/bootstrap.rs:280:4
+    |
+280 | fn upload_journal_status(archived: bool, observed_upload_records: Option<usize>) -> &'static str {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `telemetry_pool` is never read
+   --> src/bin/bootstrap.rs:452:5
+    |
+446 | struct Worker {
+    |        ------ field in this struct
+...
+452 |     telemetry_pool: Arc<TelemetryMemoryPool>,
+    |     ^^^^^^^^^^^^^^
+
+warning: struct `ExtensionUploadCommand` is never constructed
+   --> src/bin/../worker_chunk_ipc.rs:189:12
+    |
+189 | pub struct ExtensionUploadCommand {
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `TraceControlCommand` is never constructed
+   --> src/bin/../worker_chunk_ipc.rs:194:12
+    |
+194 | pub struct TraceControlCommand {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: function `read_frame_until_stopped` is never used
+   --> src/bin/../worker_chunk_ipc.rs:297:4
+    |
+297 | fn read_frame_until_stopped(stream: &mut UnixStream, stop: &AtomicBool) -> io::Result<Vec<u8>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `upload` is never used
+   --> src/bin/../worker_chunk_ipc.rs:334:8
+    |
+334 | pub fn upload(request: &WorkerChunkUpload) -> io::Result<String> {
+    |        ^^^^^^
+
+warning: struct `WorkerChunkServer` is never constructed
+   --> src/bin/../worker_chunk_ipc.rs:583:12
+    |
+583 | pub struct WorkerChunkServer {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: associated items `start`, `start_with_trace_control`, `start_inner`, and `shutdown` are never used
+   --> src/bin/../worker_chunk_ipc.rs:589:12
+    |
+588 | impl WorkerChunkServer {
+    | ---------------------- associated items in this implementation
+589 |     pub fn start(
+    |            ^^^^^
+...
+597 |     pub fn start_with_trace_control(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+606 |     fn start_inner(
+    |        ^^^^^^^^^^^
+...
+766 |     pub fn shutdown(mut self) -> io::Result<()> {
+    |            ^^^^^^^^
+
+warning: function `send_upload_until_available` is never used
+   --> src/bin/../worker_chunk_ipc.rs:896:4
+    |
+896 | fn send_upload_until_available(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `wait_for_reply` is never used
+   --> src/bin/../worker_chunk_ipc.rs:930:4
+    |
+930 | fn wait_for_reply<T>(
+    |    ^^^^^^^^^^^^^^
+
+warning: field `complete` is never read
+  --> src/bin/worker_remote_trace.rs:51:9
+   |
+44 | pub struct RemoteTraceResult {
+   |            ----------------- field in this struct
+...
+51 |     pub complete: bool,
+   |         ^^^^^^^^
+
+warning: associated function `begin` is never used
+   --> src/bin/worker_remote_trace.rs:111:12
+    |
+110 | impl RemoteTrace {
+    | ---------------- associated function in this implementation
+111 |     pub fn begin(
+    |            ^^^^^
+
+warning: function `run_standalone` is never used
+    --> src/bin/telemetry_extension.rs:1555:8
+     |
+1555 | pub fn run_standalone(
+     |        ^^^^^^^^^^^^^^
+
+warning: function `configure_rust_allocator_cap` is never used
+    --> src/bin/telemetry_extension.rs:1565:4
+     |
+1565 | fn configure_rust_allocator_cap(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `report_rust_allocator` is never used
+    --> src/bin/telemetry_extension.rs:1583:4
+     |
+1583 | fn report_rust_allocator(
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `complete` is never used
+   --> src/bin/../collector_s3.rs:200:8
+    |
+107 | impl Capture {
+    | ------------ method in this implementation
+...
+200 |     fn complete(&self) -> bool {
+    |        ^^^^^^^^
+
+warning: function `read_frame` is never used
+   --> src/bin/../worker_chunk_ipc.rs:237:4
+    |
+237 | fn read_frame(stream: &mut UnixStream) -> io::Result<Vec<u8>> {
+    |    ^^^^^^^^^^
+
+warning: function `upload_artifact` is never used
+   --> src/bin/../worker_chunk_ipc.rs:338:8
+    |
+338 | pub fn upload_artifact(request: &WorkerArtifactUpload) -> io::Result<String> {
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `upload_request` is never used
+   --> src/bin/../worker_chunk_ipc.rs:342:4
+    |
+342 | fn upload_request(request: &WorkerUploadRequest) -> io::Result<String> {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `trace_control` is never used
+   --> src/bin/../worker_chunk_ipc.rs:381:8
+    |
+381 | pub fn trace_control(request: &TraceControlRequest) -> io::Result<TraceControlReply> {
+    |        ^^^^^^^^^^^^^
+
+warning: function `trace_control_with_timeout` is never used
+   --> src/bin/../worker_chunk_ipc.rs:387:8
+    |
+387 | pub fn trace_control_with_timeout(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `campaign_from_key` is never used
+   --> src/bin/../worker_chunk_ipc.rs:498:4
+    |
+498 | fn campaign_from_key(key: &str) -> io::Result<&str> {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: associated function `start` is never used
+   --> src/bin/../worker_chunk_ipc.rs:589:12
+    |
+588 | impl WorkerChunkServer {
+    | ---------------------- associated function in this implementation
+589 |     pub fn start(
+    |            ^^^^^
+
+warning: constant `DEFAULT_CAP_BYTES` is never used
+  --> src/bin/telemetry_extension_allocator.rs:11:11
+   |
+11 | pub const DEFAULT_CAP_BYTES: usize = 31 * 1024 * 1024;
+   |           ^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_CAP_BYTES` is never used
+  --> src/bin/telemetry_extension_allocator.rs:12:7
+   |
+12 | const MAX_CAP_BYTES: usize = DEFAULT_CAP_BYTES;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `CAP_ENV` is never used
+  --> src/bin/telemetry_extension_allocator.rs:13:11
+   |
+13 | pub const CAP_ENV: &str = "GRANULAR_TELEMETRY_RUST_ALLOC_CAP_BYTES";
+   |           ^^^^^^^
+
+warning: struct `CappedSystemAllocator` is never constructed
+  --> src/bin/telemetry_extension_allocator.rs:15:12
+   |
+15 | pub struct CappedSystemAllocator {
+   |            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/bin/telemetry_extension_allocator.rs:23:18
+    |
+ 22 | impl CappedSystemAllocator {
+    | -------------------------- associated items in this implementation
+ 23 |     pub const fn new(limit: usize) -> Self {
+    |                  ^^^
+...
+ 35 |     pub fn set_limit_before_threads(&self, limit: usize) -> Result<(), &'static str> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+ 46 |     pub fn snapshot(&self) -> AllocatorSnapshot {
+    |            ^^^^^^^^
+...
+ 57 |     pub fn write_report(&self, boundary: &str) {
+    |            ^^^^^^^^^^^^
+...
+ 86 |     fn reserve(&self, amount: usize) -> bool {
+    |        ^^^^^^^
+...
+113 |     fn release(&self, amount: usize) {
+    |        ^^^^^^^
+...
+123 |     fn write_failure_report(&self, kind: AllocationFailureKind, requested_bytes: usize) {
+    |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `format_failure_report` is never used
+   --> src/bin/telemetry_extension_allocator.rs:140:4
+    |
+140 | fn format_failure_report(
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `AllocationFailureKind` is never used
+   --> src/bin/telemetry_extension_allocator.rs:174:6
+    |
+174 | enum AllocationFailureKind {
+    |      ^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `as_bytes` is never used
+   --> src/bin/telemetry_extension_allocator.rs:180:8
+    |
+179 | impl AllocationFailureKind {
+    | -------------------------- method in this implementation
+180 |     fn as_bytes(self) -> &'static [u8] {
+    |        ^^^^^^^^
+
+warning: function `current_vm_size` is never used
+   --> src/bin/telemetry_extension_allocator.rs:205:4
+    |
+205 | fn current_vm_size() -> (bool, usize) {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `parse_vm_size` is never used
+   --> src/bin/telemetry_extension_allocator.rs:209:4
+    |
+209 | fn parse_vm_size(status: &[u8]) -> Option<usize> {
+    |    ^^^^^^^^^^^^^
+
+warning: function `trim_ascii` is never used
+   --> src/bin/telemetry_extension_allocator.rs:234:4
+    |
+234 | fn trim_ascii(mut value: &[u8]) -> &[u8] {
+    |    ^^^^^^^^^^
+
+warning: function `append` is never used
+   --> src/bin/telemetry_extension_allocator.rs:244:4
+    |
+244 | fn append(buffer: &mut [u8], length: &mut usize, bytes: &[u8]) {
+    |    ^^^^^^
+
+warning: function `append_number` is never used
+   --> src/bin/telemetry_extension_allocator.rs:250:4
+    |
+250 | fn append_number(buffer: &mut [u8], length: &mut usize, mut value: usize) {
+    |    ^^^^^^^^^^^^^
+
+warning: struct `AllocatorSnapshot` is never constructed
+   --> src/bin/telemetry_extension_allocator.rs:268:12
+    |
+268 | pub struct AllocatorSnapshot {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: `edinburgh-granular-v3` (bin "bootstrap") generated 43 warnings (1 duplicate) (run `cargo fix --bin "bootstrap" -p edinburgh-granular-v3` to apply 4 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s

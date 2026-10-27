@@ -1,0 +1,16 @@
+{
+  "active_source_changed": false,
+  "aws_calls": 0,
+  "coverage": "All three fixture sizes; reference digests; IPC and Parquet roundtrips; bootstrap lambda-feature type check",
+  "diff_sha256": "dc9de9bd6d19fa70d2390d6fade853f03d7cbd2b9e258a800a6f6dae2817c2b9",
+  "host_machine": "arm64",
+  "host_system": "Darwin",
+  "independent_bootstrap_check_action": "ec36b2b2065b4211a707b05bece6cb64",
+  "independent_native_test_action": "29cd8a2bd5414d5d9610e21d75052f80",
+  "reserve_access": false,
+  "runtime_admitted": false,
+  "source_identities_sha256": "0ecbcb90a1f84df062ff45a5fd2e9119649e78e7dd55a665d9ee7bf822bf399e",
+  "status": "ROOT_REVIEWED_HOST_NATIVE_CANDIDATE_ONLY",
+  "target_scope": "HOST_NATIVE_NOT_DEPLOYED_X86_LAMBDA",
+  "worker_package_built": false
+}
