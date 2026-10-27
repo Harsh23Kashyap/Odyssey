@@ -1,0 +1,31 @@
+{
+  "blocking_findings": [],
+  "checked": [
+    "finalization repeats actual reviewed source/native/test/build recipe pins",
+    "exact preflight source set and bytes retained through copy and post-copy checks",
+    "catalog/review/fullGET receipts raw hashes and publisher/config/fixture manifest preserved",
+    "438 locked registry packages have materialized vendored source markers; actual Cargo replacement plus path crates and patched vendor trees included",
+    "lexical traversal/reserve and symlink rejection before evidence reads; destination confined to new source-candidates child",
+    "source copies plus exact source provenance; no overwrite; failed partial staging reported honestly",
+    "native runtime95e/bootstrap123 subject retained; reference recipe explicitly not output-role build receipt"
+  ],
+  "independent_tests": {
+    "command": "python3 -m unittest discover -s evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1 -p 'test_prepare_output_role.py' -q",
+    "elapsed_seconds_reported": 9.491,
+    "exit_code": 0,
+    "tests": 10,
+    "tool_session_id": 86114
+  },
+  "limitations": [
+    "successful finalize tests use isolated mocked archive validator and reduced source maps; real archived catalog and explicit root review remain prerequisites",
+    "no AWS, actual publishing, output build, Linux qualification, deployment, gate or reserve data access performed",
+    "earlier independent test run overlapped author path edit and is not a frozen regression result; final exact source suite passed"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "status": "NO_BLOCKING_SOURCE_FINDINGS_STAGED_ONLY_NOT_FINALIZATION_BUILD_OR_CLOUD_ADMISSION",
+  "subject_files": {
+    "README.md": "1e21880dec1fc1334d8e1dc89dc16c428ddd91c75c9810a3f8e48c13104febac",
+    "prepare_output_role.py": "0e1e22aebc9ed3871bfd96421c55cb47c9025f161fd4af2db76116875ca00471",
+    "test_prepare_output_role.py": "37b2b496d37e22a589ba5df68247f68aac96b2598d1841d30aedb044d6a4c110"
+  }
+}
