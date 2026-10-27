@@ -28,6 +28,46 @@ class SessionAuditError(RuntimeError):
     pass
 
 
+def existing_admission_terminal_callback(root, admission_module, *, expected_ledger_path=None):
+    """Adapt settled session evidence to the campaign's fsynced admission API.
+
+    The caller must pass the admission module whose ledger is the same file used
+    for session DISPATCH. A terminal is written only after END and Lambda response
+    validation; callback errors leave the client stopped and the charge unresolved.
+    """
+    root = Path(root).resolve()
+    if expected_ledger_path is not None:
+        expected_ledger_path = Path(expected_ledger_path).resolve()
+
+    def record(session_id, status, evidence):
+        if (Path(admission_module.ROOT).resolve() != root
+                or (expected_ledger_path is not None
+                    and Path(admission_module.LEDGER).resolve() != expected_ledger_path)):
+            raise SessionAuditError("AUDITOR_TERMINAL_ADMISSION_SCOPE_MISMATCH")
+        evidence = dict(evidence)
+        sealed_details = evidence.pop("_sealed_details", None)
+        if evidence.get("sealed_integrity_only") is True:
+            if not isinstance(sealed_details, dict):
+                raise SessionAuditError("SEALED_SESSION_TERMINAL_DETAILS_MISSING")
+            sealed_target = (root / "evidence/sealed-reserve/archive-auditor-session-terminals/"
+                             / (session_id + ".json"))
+            sealed_sha = persist_exact_json(sealed_target, sealed_details)
+            evidence["sealed_evidence"] = {
+                "path": str(sealed_target.relative_to(root)),
+                "sha256": sealed_sha,
+                "bytes": sealed_target.stat().st_size,
+            }
+        elif sealed_details is not None:
+            raise SessionAuditError("UNSEALED_SESSION_TERMINAL_HAS_SEALED_DETAILS")
+        target = (root / "evidence/qualification/in-region-archive-auditor-v1/"
+                  "session-terminals" / (session_id + ".json"))
+        persist_exact_json(target, evidence)
+        return admission_module._record_terminal(
+            session_id, "OUTCOME", status, target)
+
+    return record
+
+
 def canonical_bytes(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"),
                       ensure_ascii=True, allow_nan=False).encode("utf-8")
@@ -491,7 +531,11 @@ class SessionClient:
                  analysis_budget_path=None, job_registry_path=None,
                  job_status_path=None,
                  clock=time.monotonic, sleep=time.sleep, timeout=MAX_SESSION_SECONDS,
-                 dispatch_admission=None, sealed_mode=False):
+                 dispatch_admission=None, terminal_admission=None, sealed_mode=False,
+                 cold_job_estimate_seconds=600, rotation_safety_seconds=60,
+                 min_job_start_seconds=45, end_write_guard_seconds=30,
+                 observed_cost_multiplier=2.0,
+                 min_observed_job_estimate_seconds=60):
         self.root = Path(root).resolve()
         self.s3 = s3
         self.lambda_client = lambda_client
@@ -505,11 +549,34 @@ class SessionClient:
             "evidence/qualification/in-region-archive-auditor/job-status.jsonl")
         self.clock, self.sleep, self.timeout = clock, sleep, min(timeout, MAX_SESSION_SECONDS)
         self.dispatch_admission = dispatch_admission
+        self.terminal_admission = terminal_admission
         self.sealed_mode = bool(sealed_mode)
+        self.cold_job_estimate_seconds = int(cold_job_estimate_seconds)
+        self.rotation_safety_seconds = int(rotation_safety_seconds)
+        self.min_job_start_seconds = int(min_job_start_seconds)
+        self.end_write_guard_seconds = int(end_write_guard_seconds)
+        self.observed_cost_multiplier = float(observed_cost_multiplier)
+        self.min_observed_job_estimate_seconds = int(min_observed_job_estimate_seconds)
+        if (self.cold_job_estimate_seconds <= 0 or self.rotation_safety_seconds < 0
+                or self.min_job_start_seconds < 0 or self.end_write_guard_seconds < 0
+                or self.observed_cost_multiplier < 1.0
+                or self.min_observed_job_estimate_seconds <= 0):
+            raise ValueError("AUDITOR_ROTATION_POLICY_INVALID")
         self._mode = None
         self._session_id = None
         self._next_job = 0
         self._session_start_full_get = None
+        self._session_started_at = None
+        self._session_max_seconds = None
+        self._session_end_full_get = None
+        self._session_end_document_sha256 = None
+        self._session_verified_jobs = 0
+        self._session_partial_jobs = 0
+        self._session_job_states = {}
+        self._high_water_seconds_per_byte = 0.0
+        self._high_water_seconds_per_object = 0.0
+        self._has_successful_job_sample = False
+        self._terminalized_sessions = set()
         self._thread = None
         self._invoke_result = {}
         self._lock = threading.RLock()
@@ -856,6 +923,13 @@ class SessionClient:
         self._record_budget(sid)
         self._session_id, self._next_job = sid, 0
         self._invoke_result = {}
+        self._session_started_at = self.clock()
+        self._session_max_seconds = None
+        self._session_end_full_get = None
+        self._session_end_document_sha256 = None
+        self._session_verified_jobs = 0
+        self._session_partial_jobs = 0
+        self._session_job_states = {}
         self._thread = threading.Thread(target=self._invoke_once, args=(sid,),
                                         name="archive-auditor-session", daemon=True)
         self._thread.start()
@@ -874,6 +948,7 @@ class SessionClient:
                         or not 1 <= start["max_session_seconds"] <= MAX_SESSION_SECONDS):
                     raise SessionAuditError("SESSION_START_BINDING_MISMATCH")
                 self._session_start_full_get = start["_full_get"]
+                self._session_max_seconds = start["max_session_seconds"]
                 return
             if self._invoke_result.get("error"):
                 # Positive S3 session evidence is mandatory before any retry.
@@ -886,12 +961,24 @@ class SessionClient:
         while self.clock() < deadline:
             end = self._get_json(key, allow_missing=True, max_bytes=64 * 1024)
             if end is not None:
+                status = end.get("status")
+                succeeded = end.get("jobs_succeeded")
+                failed = end.get("jobs_failed")
+                next_job = end.get("next_job_number")
                 if (end.get("session_id") != self._session_id
-                        or type(end.get("next_job_number")) is not int
+                        or status not in ("CLOSED", "EXPIRED_INSUFFICIENT_JOB_HEADROOM",
+                                          "MAX_JOBS_REACHED", "FAILED")
+                        or type(next_job) is not int
+                        or not 0 <= next_job <= MAX_JOBS_PER_SESSION
+                        or type(succeeded) is not int or succeeded < 0
+                        or type(failed) is not int or failed < 0
+                        or succeeded + failed != next_job
                         or end.get("session_source_sha256") != self.binding["session_runtime_source_sha256"]
                         or end.get("auditor_code_sha256") != self.binding["code_sha256"]
                         or end.get("error_code") is not None):
-                    raise SessionAuditError("SESSION_END_BINDING_MISMATCH")
+                    raise SessionAuditError("SESSION_END_SCHEMA_OR_BINDING_INVALID")
+                self._session_end_full_get = end.get("_full_get")
+                self._session_end_document_sha256 = sha256_bytes(end.get("_raw_bytes", b""))
                 if self._thread is not None:
                     self._thread.join(timeout=max(0.0, deadline - self.clock()))
                     response = self._invoke_result.get("response")
@@ -904,6 +991,214 @@ class SessionClient:
             self.sleep(POLL_SECONDS)
         raise SessionAuditError("SESSION_END_TIMEOUT")
 
+    @staticmethod
+    def _manifest_cost(manifest):
+        refs = [manifest.get("observation", {}), *manifest.get("chunks", []),
+                *manifest.get("supplemental_objects", [])]
+        retention = manifest.get("helper_retention")
+        if retention:
+            refs.extend([retention.get("receipt", {}), retention.get("journal", {})])
+        return max(1, sum(int(ref.get("bytes", 0)) for ref in refs)), max(1, len(refs))
+
+    def _estimated_job_seconds(self, manifest):
+        """Use an explicit cold-start floor and scale only from completed jobs."""
+        byte_count, object_count = self._manifest_cost(manifest)
+        if not self._has_successful_job_sample:
+            return float(self.cold_job_estimate_seconds)
+        return max(float(self.min_observed_job_estimate_seconds),
+                   self.observed_cost_multiplier * self._high_water_seconds_per_byte * byte_count,
+                   self.observed_cost_multiplier * self._high_water_seconds_per_object * object_count)
+
+    @staticmethod
+    def _proof_fully_accepted(proof):
+        if proof.get("byte_verification_complete") is not True:
+            return False
+        if proof.get("integrity_only") is True:
+            return (proof.get("trace_complete") is True
+                    and proof.get("identity_coverage_complete") is True)
+        trace = proof.get("trace_audit")
+        coverage = trace.get("identity_coverage") if isinstance(trace, dict) else None
+        return (proof.get("trace_integrity_status") in ("COMPLETE", "VERIFIED")
+                and isinstance(trace, dict) and trace.get("complete") is True
+                and isinstance(coverage, dict) and coverage.get("complete") is True)
+
+    def _assignment_state_key(self, assignment):
+        return (assignment.get("session_id"), assignment.get("job_number"))
+
+    def _mark_assignment_state(self, assignment, state):
+        if assignment.get("session_id") != self._session_id:
+            return
+        self._session_job_states[self._assignment_state_key(assignment)] = state
+        self._session_verified_jobs = sum(
+            value == "VERIFIED_COMPLETE" for value in self._session_job_states.values())
+        self._session_partial_jobs = sum(
+            value != "VERIFIED_COMPLETE" for value in self._session_job_states.values())
+
+    def _job_fits_active_session(self, manifest):
+        if (self._session_id is None or self._session_started_at is None
+                or self._session_max_seconds is None
+                or self._next_job >= MAX_JOBS_PER_SESSION):
+            return False
+        # This is checked after the worker response. Any time spent waiting for
+        # that response while this session was open is already subtracted here.
+        remaining = self._session_started_at + self._session_max_seconds - self.clock()
+        required = (self._estimated_job_seconds(manifest) + self.min_job_start_seconds
+                    + self.end_write_guard_seconds + self.rotation_safety_seconds)
+        return remaining >= required
+
+    def _job_fits_fresh_session(self, manifest):
+        """Preflight that a job can fit the configured maximum session window."""
+        required = (self._estimated_job_seconds(manifest) + self.min_job_start_seconds
+                    + self.end_write_guard_seconds + self.rotation_safety_seconds)
+        return required <= MAX_SESSION_SECONDS
+
+    def _record_job_sample(self, elapsed, manifest):
+        byte_count, object_count = self._manifest_cost(manifest)
+        self._high_water_seconds_per_byte = max(
+            self._high_water_seconds_per_byte, max(0.0, elapsed) / byte_count)
+        self._high_water_seconds_per_object = max(
+            self._high_water_seconds_per_object, max(0.0, elapsed) / object_count)
+        self._has_successful_job_sample = True
+
+    def _terminalize_session(self, end, close_full_get):
+        sid = self._session_id
+        if sid in self._terminalized_sessions:
+            return
+        if self.terminal_admission is None:
+            raise SessionAuditError("AUDITOR_SESSION_TERMINAL_ADMISSION_REQUIRED")
+        response = self._invoke_result.get("response") or {}
+        payload = self._invoke_result.get("payload", b"")
+        end_counts_consistent = (
+            type(end.get("next_job_number")) is int
+            and end.get("next_job_number") == self._next_job
+            and type(end.get("jobs_succeeded")) is int
+            and end.get("jobs_succeeded") == self._session_verified_jobs
+            and type(end.get("jobs_failed")) is int
+            and end.get("jobs_failed") == self._session_partial_jobs
+            and end.get("jobs_succeeded", -1) + end.get("jobs_failed", -1)
+                == end.get("next_job_number", -2))
+        end_closed = end.get("status") == "CLOSED"
+        terminal_status = ("COMPLETED" if end_closed and end_counts_consistent
+                           and not self._session_partial_jobs else "PARTIAL")
+        details = {
+            "schema_version": 1, "session_id": sid,
+            "terminal_status": terminal_status,
+            "session_end_status": end.get("status"),
+            "session_end_counts_consistent": end_counts_consistent,
+            "session_end_closed": end_closed,
+            "session_end_next_job_number": end.get("next_job_number"),
+            "session_verified_job_count": self._session_verified_jobs,
+            "session_partial_job_count": self._session_partial_jobs,
+            "start_full_get": self._session_start_full_get,
+            "end_full_get": self._session_end_full_get,
+            "end_document_sha256": self._session_end_document_sha256,
+            "close_full_get": close_full_get,
+            "lambda_status_code": response.get("StatusCode"),
+            "lambda_executed_version": response.get("ExecutedVersion"),
+            "lambda_payload_sha256": sha256_bytes(payload),
+            "reserve_human_readable": False,
+            "sealed_integrity_only": self._mode == "INTEGRITY_ONLY",
+        }
+        if self.sealed_mode:
+            evidence = {
+                "schema_version": 1, "session_id": sid,
+                "terminal_status": terminal_status,
+                "session_verified_job_count": self._session_verified_jobs,
+                "session_partial_job_count": self._session_partial_jobs,
+                "session_end_counts_consistent": end_counts_consistent,
+                "session_end_closed": end_closed,
+                "reserve_human_readable": False,
+                "sealed_integrity_only": True,
+                "_sealed_details": details,
+            }
+        else:
+            evidence = details
+        self.terminal_admission(sid, terminal_status, evidence)
+        self._terminalized_sessions.add(sid)
+
+    def _close_and_terminalize(self):
+        if self._session_id is None:
+            return None
+        sid = self._session_id
+        base = self._keys(sid)
+        close_full_get = self._put_json_immutable(base + "/CLOSE.json", {
+            "schema_version": 1, "session_id": sid,
+            "next_job_number": self._next_job})
+        end = self._wait_end(self.clock() + self.timeout)
+        end["close_full_get"] = close_full_get
+        self._terminalize_session(end, close_full_get)
+        self._session_id = None
+        self._session_started_at = None
+        self._session_max_seconds = None
+        if self.sealed_mode:
+            return {key: end.get(key) for key in (
+                "schema_version", "session_id", "status", "next_job_number",
+                "jobs_succeeded", "jobs_failed")} | {"integrity_only": True}
+        return end
+
+    def preflight_query_capacity(self, *, global_remaining, trace_expected=True):
+        """Read-only check before query DISPATCH; charges remain in admission callbacks."""
+        if not trace_expected:
+            return {"required_global_slots": 1, "session_needed": False}
+        if self.analysis_budget_path.is_symlink() or self.job_registry_path.is_symlink():
+            raise SessionAuditError("AUDITOR_JOB_BUDGET_SYMLINK")
+        assignment_rows = []
+        for path, label in ((self.analysis_budget_path, "BUDGET"),
+                            (self.job_registry_path, "REGISTRY")):
+            rows = []
+            if path.exists():
+                for ordinal, line in enumerate(path.read_bytes().splitlines()):
+                    if not line:
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except (ValueError, UnicodeDecodeError):
+                        raise SessionAuditError("AUDITOR_JOB_" + label + "_ROW_INVALID") from None
+                    if (row.get("schema_version") != 1
+                            or row.get("record_type") != "AUDIT_JOB_ASSIGNMENT"
+                            or row.get("ordinal") != ordinal
+                            or row.get("charge") != "CONSUMED_NO_REFUND"
+                            or not _uuid(row.get("attempt_id"))
+                            or not _uuid(row.get("session_id"))
+                            or not _sha(row.get("manifest_sha256"))):
+                        raise SessionAuditError("AUDITOR_JOB_" + label + "_SEQUENCE_INVALID")
+                    rows.append(row)
+            assignment_rows.append(rows)
+        if assignment_rows[0] != assignment_rows[1]:
+            raise SessionAuditError("AUDITOR_JOB_BUDGET_REGISTRY_DISAGREEMENT")
+        assignments = len(assignment_rows[0])
+        if assignments >= MAX_AUDIT_JOB_ASSIGNMENTS:
+            raise SessionAuditError("AUDITOR_ANALYSIS_JOB_CAP_EXHAUSTED")
+        # The exact object count/size cannot be known before the worker returns.
+        # Therefore hold a fresh-session slot before every traced query, even if the
+        # active session may eventually fit; actual charge still occurs after response.
+        session_needed = True
+        session_count = self._count_session_dispatches()
+        if session_needed and session_count >= MAX_SESSIONS:
+            raise SessionAuditError("AUDITOR_SESSION_CAP_EXHAUSTED")
+        required = 1 + int(session_needed)
+        if type(global_remaining) is not int or global_remaining < required:
+            raise SessionAuditError("AUDITOR_GLOBAL_CAPACITY_INSUFFICIENT")
+        return {"required_global_slots": required, "session_needed": session_needed,
+                "session_dispatches": session_count, "job_assignments": assignments}
+
+    def _count_session_dispatches(self):
+        if self.budget_path.is_symlink():
+            raise SessionAuditError("AUDITOR_SESSION_BUDGET_SYMLINK")
+        if not self.budget_path.exists():
+            return 0
+        count = 0
+        for line in self.budget_path.read_bytes().splitlines():
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except (ValueError, UnicodeDecodeError):
+                raise SessionAuditError("AUDITOR_SESSION_BUDGET_ROW_INVALID") from None
+            if row.get("record_type") == "DISPATCH":
+                count += 1
+        return count
+
     def _ensure_session(self):
         if self._session_id is None:
             self._start_session()
@@ -915,12 +1210,12 @@ class SessionClient:
                 raise SessionAuditError("SESSION_END_BINDING_MISMATCH")
             if self._next_job < end.get("next_job_number", -1):
                 raise SessionAuditError("SESSION_END_HAS_UNCONSUMED_JOB")
+            end = self._wait_end(self.clock() + self.timeout)
+            self._terminalize_session(end, None)
             self._session_id = None
             return self._start_session()
         if self._next_job >= MAX_JOBS_PER_SESSION:
-            deadline = self.clock() + self.timeout
-            self._wait_end(deadline)
-            self._session_id = None
+            self._close_and_terminalize()
             self._start_session()
 
     def audit_trace(self, request, observation, receipt_observation, *, mode="ANALYSIS",
@@ -945,17 +1240,28 @@ class SessionClient:
                 try:
                     proof = self._proof_for_assignment(latest, manifest, deadline)
                 except Exception:
+                    self._mark_assignment_state(latest, "FAILED")
                     self._record_job_event(latest, manifest, "RECONCILIATION_REQUIRED")
                     raise
                 if proof is not None:
                     sid = latest["session_id"]
-                    start = self._get_json(self._keys(sid) + "/START.json", max_bytes=64 * 1024)
-                    job = self._get_json(f"{self._keys(sid)}/jobs/job-{latest['job_number']:08d}.json")
-                    if (start.get("session_source_sha256") != self.binding["session_runtime_source_sha256"]
-                            or start.get("auditor_code_sha256") != self.binding["code_sha256"]
-                            or job.get("session_id") != sid or job.get("job_number") != latest["job_number"]
-                            or job.get("manifest") != manifest):
-                        raise SessionAuditError("AUDITOR_REPLAY_SESSION_EVIDENCE_MISMATCH")
+                    try:
+                        start = self._get_json(self._keys(sid) + "/START.json", max_bytes=64 * 1024)
+                        job = self._get_json(
+                            f"{self._keys(sid)}/jobs/job-{latest['job_number']:08d}.json")
+                        if (start.get("session_source_sha256") != self.binding["session_runtime_source_sha256"]
+                                or start.get("auditor_code_sha256") != self.binding["code_sha256"]
+                                or job.get("session_id") != sid or job.get("job_number") != latest["job_number"]
+                                or job.get("manifest") != manifest):
+                            raise SessionAuditError("AUDITOR_REPLAY_SESSION_EVIDENCE_MISMATCH")
+                    except SessionAuditError:
+                        self._mark_assignment_state(latest, "FAILED")
+                        raise
+                    except Exception:
+                        self._mark_assignment_state(latest, "FAILED")
+                        raise SessionAuditError("AUDITOR_REPLAY_SESSION_EVIDENCE_MISMATCH") from None
+                    self._mark_assignment_state(
+                        latest, "VERIFIED_COMPLETE" if self._proof_fully_accepted(proof) else "PARTIAL")
                     proof["session_start_full_get"] = start["_full_get"]
                     proof["session_job_full_get"] = job["_full_get"]
                     self._record_job_event(latest, manifest, "VERIFIED_COMPLETE", proof)
@@ -964,7 +1270,24 @@ class SessionClient:
                 # END with next_job_number <= this job proves it was unfinished;
                 # the immutable query evidence is resubmitted under a fresh
                 # session UUID, never the query or its Lambda invocation.
+            # Reject a manifest that cannot fit even a brand-new session before
+            # dispatching a metered Lambda session invocation.
+            if not self._job_fits_fresh_session(manifest):
+                raise SessionAuditError("AUDITOR_JOB_ESTIMATE_EXCEEDS_FRESH_SESSION")
+            previous_sid = self._session_id
             self._ensure_session()
+            if not self._job_fits_active_session(manifest):
+                # If _ensure_session just dispatched a fresh session, this is
+                # an actual START window smaller than policy's maximum. Close
+                # it and fail; never consume a second fresh-session charge.
+                if previous_sid is None or self._session_id != previous_sid:
+                    self._close_and_terminalize()
+                    raise SessionAuditError("AUDITOR_JOB_ESTIMATE_EXCEEDS_FRESH_SESSION")
+                self._close_and_terminalize()
+                self._start_session()
+                if not self._job_fits_active_session(manifest):
+                    self._close_and_terminalize()
+                    raise SessionAuditError("AUDITOR_JOB_ESTIMATE_EXCEEDS_FRESH_SESSION")
             sid, number = self._session_id, self._next_job
             base = self._keys(sid)
             job = {"schema_version": 1, "session_id": sid,
@@ -974,18 +1297,34 @@ class SessionClient:
             job_key = f"{base}/jobs/job-{number:08d}.json"
             assignment = self._charge_analysis_job(request["attempt_id"], manifest_sha, sid, number)
             self._next_job = number + 1
-            job_full_get = self._put_json_immutable(job_key, job)
-            assignment = dict(assignment, job_full_get=job_full_get)
             try:
-                proof = self._proof_for_assignment(assignment, manifest, deadline)
+                job_full_get = self._put_json_immutable(job_key, job)
             except Exception:
+                self._mark_assignment_state(assignment, "FAILED")
+                self._record_job_event(assignment, manifest, "RECONCILIATION_REQUIRED")
+                raise
+            assignment = dict(assignment, job_full_get=job_full_get)
+            job_started = self.clock()
+            job_deadline = min(self.clock() + self.timeout,
+                               self._session_started_at + self._session_max_seconds)
+            try:
+                proof = self._proof_for_assignment(assignment, manifest, job_deadline)
+            except Exception:
+                self._mark_assignment_state(assignment, "FAILED")
                 self._record_job_event(assignment, manifest, "RECONCILIATION_REQUIRED")
                 raise
             if proof is None:
+                self._mark_assignment_state(assignment, "FAILED")
                 self._record_job_event(assignment, manifest, "NOT_CONSUMED_BY_SESSION")
                 raise SessionAuditError("SESSION_JOB_RESULT_TIMEOUT")
             proof["session_start_full_get"] = self._session_start_full_get
             proof["session_job_full_get"] = job_full_get
+            elapsed = max(0.0, self.clock() - job_started)
+            fully_accepted = self._proof_fully_accepted(proof)
+            self._mark_assignment_state(
+                assignment, "VERIFIED_COMPLETE" if fully_accepted else "PARTIAL")
+            if fully_accepted:
+                self._record_job_sample(elapsed, manifest)
             self._record_job_event(assignment, manifest, "VERIFIED_COMPLETE", proof)
             return proof
 
@@ -994,14 +1333,7 @@ class SessionClient:
         with self._lock:
             if self._session_id is None:
                 return None
-            base = self._keys(self._session_id)
-            close_full_get = self._put_json_immutable(base + "/CLOSE.json", {
-                "schema_version": 1, "session_id": self._session_id,
-                "next_job_number": self._next_job})
-            end = self._wait_end(self.clock() + self.timeout)
-            end["close_full_get"] = close_full_get
-            self._session_id = None
-            return end
+            return self._close_and_terminalize()
 
 
 def validate_worker_compatibility(receipt, *, previous, current,
@@ -1053,6 +1385,7 @@ def validate_worker_compatibility(receipt, *, previous, current,
         "python/campaign.py", "python/controller.py", "python/remote_archive.py",
         "python/helper_capture.py", "python/archive_auditor_session.py",
         "tests/test_archive_auditor_session.py",
+        "tests/test_session_rotation.py",
         "tests/test_controller_auditor_dispatch_gate.py",
         "tests/test_controller_auditor_generation_bridge.py",
         "tests/test_controller_auditor_recovery.py",

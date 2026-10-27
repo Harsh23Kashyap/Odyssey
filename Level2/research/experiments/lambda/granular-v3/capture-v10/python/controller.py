@@ -707,7 +707,7 @@ def create_archive_auditor_client(root, config, session, block):
     if policy is None or not archive_auditor_block_enabled(policy, block):
         return None
     from archive_auditor_session import (SessionClient, validate_auditor_binding,
-        verify_published_lambda_config)
+        verify_published_lambda_config, existing_admission_terminal_callback)
     from botocore.config import Config
     root = Path(root).resolve()
     binding = validate_auditor_binding(policy.get('binding'))
@@ -780,12 +780,25 @@ def create_archive_auditor_client(root, config, session, block):
     job_status_path = shared_root / policy['job_status_path']
     def dispatch_admission(row, append_record):
         return admit_archive_auditor_session_dispatch(root, config, row, append_record)
+    admission_path = (shared_root / policy['session_ledger_path']).parent / 'admission.py'
+    if admission_path.is_symlink() or not admission_path.is_file():
+        raise ValueError('AUDITOR_TERMINAL_ADMISSION_MODULE_MISSING')
+    import importlib.util
+    admission_spec = importlib.util.spec_from_file_location(
+        'campaign_archive_auditor_admission', admission_path)
+    if admission_spec is None or admission_spec.loader is None:
+        raise ValueError('AUDITOR_TERMINAL_ADMISSION_MODULE_INVALID')
+    admission_module = importlib.util.module_from_spec(admission_spec)
+    admission_spec.loader.exec_module(admission_module)
+    terminal_admission = existing_admission_terminal_callback(
+        root, admission_module, expected_ledger_path=budget_path)
     return SessionClient(root, auditor_session, lambda_client, binding,
                          session_budget_path=budget_path,
                          analysis_budget_path=job_budget_path,
                          job_registry_path=job_registry_path,
                          job_status_path=job_status_path,
                          dispatch_admission=dispatch_admission,
+                         terminal_admission=terminal_admission,
                          sealed_mode=(block == 'reserve'))
 
 
@@ -2121,6 +2134,13 @@ def execute_attempt(root, config, block, cell, state, client, s3, deployment, au
     with timer.activate():
         request = timed_call('request_prepare', build_request, root, config, block, cell, attempt_id)
         timed_call('request_persist', atomic_create_json, base / 'request.json', request)
+        if auditor is not None and request.get('trace_enabled') is True:
+            # The response-specific manifest is unavailable until query
+            # settlement. Hold one auditor invocation slot before worker DISPATCH.
+            capacity = timed_call('combined_budget_capacity_preflight',
+                shared_budget_summary, root, config)
+            timed_call('auditor_capacity_preflight', auditor.preflight_query_capacity,
+                global_remaining=capacity['remaining_global'], trace_expected=True)
         prediction = None
         if block == 'confirmation':
             from models import receipt
