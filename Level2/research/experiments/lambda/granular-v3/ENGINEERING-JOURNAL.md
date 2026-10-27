@@ -124818,6 +124818,20 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | b9d2ad6271dd4e2baa2aaf061de1651a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b9d2ad6271dd4e2baa2aaf061de1651a/terminal.json) |
 | c46b5054fc6145cea66acc97cce31f31 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c46b5054fc6145cea66acc97cce31f31/terminal.json) |
 | 2b2d6a84e48842cea7ec08e149f89c85 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2b2d6a84e48842cea7ec08e149f89c85/terminal.json) |
+| bf6c892c63c54f01957b80fb36ca9de2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bf6c892c63c54f01957b80fb36ca9de2/terminal.json) |
+| 1f13f7f6d4044fea9e8ec5d35a397505 | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/1f13f7f6d4044fea9e8ec5d35a397505/terminal.json) |
+| b2020bb28b3546a3867d9b3a76d0e9af | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/b2020bb28b3546a3867d9b3a76d0e9af/terminal.json) |
+| b78eb3b03bc24bbd8e1641a558059104 | inspect-next-qualification-command-dependencies | SUCCEEDED | [receipt](capture-v10/evidence/actions/b78eb3b03bc24bbd8e1641a558059104/terminal.json) |
+| 6bdacbb2c82843cd9f5286134c9fad29 | inspect-next-qualification-command-dependencies-v2 | SUCCEEDED | [receipt](capture-v10/evidence/actions/6bdacbb2c82843cd9f5286134c9fad29/terminal.json) |
+| 2a029ed0f9944fe088b7b678f4c29882 | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/2a029ed0f9944fe088b7b678f4c29882/terminal.json) |
+| 491a0b142b1e48788f7f9bb756ad3735 | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/491a0b142b1e48788f7f9bb756ad3735/terminal.json) |
+| 13e958911d1644f983c9cd3a52e6b6c4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/13e958911d1644f983c9cd3a52e6b6c4/terminal.json) |
+| c9eded3dc4094a739329840fb729a8ca | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c9eded3dc4094a739329840fb729a8ca/terminal.json) |
+| dab18f97f8ac457fb428e4d749ee4210 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dab18f97f8ac457fb428e4d749ee4210/terminal.json) |
+| 935bf05ef7444732bb9eba44447114b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/935bf05ef7444732bb9eba44447114b7/terminal.json) |
+| 1bcbcc7db7574f7d8a199a304284c38d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1bcbcc7db7574f7d8a199a304284c38d/terminal.json) |
+| b58b5a1d108d4675914674b5acd035d5 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/b58b5a1d108d4675914674b5acd035d5/started.json) |
+| f119d7804ffe424e9ab2e903d70befdb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f119d7804ffe424e9ab2e903d70befdb/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -182461,6 +182475,435 @@ python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-dr
 [Machine receipt](capture-v10/evidence/actions/2b2d6a84e48842cea7ec08e149f89c85/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · bf6c892c63c54f01957b80fb36ca9de2</summary>
+
+**Why:** Run independently reviewed readiness-only continuation after seven passing driver tests and exact current-state preflight; retain all caps and stop before main admission
+
+**Command:**
+
+~~~sh
+python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v1/run_bounded_readiness.py --qualification-sha 05d51069f0fc79113a3f14bdc41b7115af14ea1cbb4ad2dfbb50728c1ffbfe51 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:36:24.191257+00:00 · **UTC completion:** 2026-10-27T00:44:24.682508+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', 'evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v1/run_bounded_readiness.py', '--qualification-sha', '05d51069f0fc79113a3f14bdc41b7115af14ea1cbb4ad2dfbb50728c1ffbfe51', '--apply']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/bf6c892c63c54f01957b80fb36ca9de2/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-bounded-dns-retries · SUCCEEDED · 1f13f7f6d4044fea9e8ec5d35a397505</summary>
+
+**Why:** Run the named local Python entrypoint unchanged except for bounded getaddrinfo retries on amazonaws.com DNS gaierror; no HTTP/AWS request retries or IP overrides.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/dns_retry_adapter.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v1/3a8753c6-7457-4400-a3c6-de25a1f3bc5e/batch-01/readiness-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' readiness --limit 2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:38:44.528878+00:00 · **UTC completion:** 2026-10-27T00:43:19.679485+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v1/3a8753c6-7457-4400-a3c6-de25a1f3bc5e/batch-01/readiness-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "http_or_aws_retries_added": false,
+  "ip_overrides": false,
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "4c079b41567c239d14dfeee5f6ea6cfebd042d463622e20758d3664452321fe1"
+}
+```
+
+- [Artifact: evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v1/3a8753c6-7457-4400-a3c6-de25a1f3bc5e/batch-01/readiness-cli/dns-events.jsonl](capture-v10/evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v1/3a8753c6-7457-4400-a3c6-de25a1f3bc5e/batch-01/readiness-cli/dns-events.jsonl) · SHA-256 `5a7b1d85efd010c19c939193e57ceb6ef158f85f5f9a10e96ff739c8ea663384`
+
+[Machine receipt](capture-v10/evidence/actions/1f13f7f6d4044fea9e8ec5d35a397505/terminal.json)
+
+</details>
+
+<details><summary>readiness · SUCCEEDED · b2020bb28b3546a3867d9b3a76d0e9af</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpG0xLbr/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' readiness --limit 2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:38:44.567138+00:00 · **UTC completion:** 2026-10-27T00:43:19.667503+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "readiness",
+  "completed_cells": 23,
+  "exhausted_cells": 0,
+  "new_attempts": 2,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/readiness.jsonl](capture-v10/evidence/raw/readiness.jsonl) · SHA-256 `dc9bb085209f5c0465a1fe40763eeb849f49be07fb4e7cd3f09bfcadba275830`
+
+[Machine receipt](capture-v10/evidence/actions/b2020bb28b3546a3867d9b3a76d0e9af/terminal.json)
+
+</details>
+
+<details><summary>inspect-next-qualification-command-dependencies · SUCCEEDED · b78eb3b03bc24bbd8e1641a558059104</summary>
+
+**Why:** Read-only inspect exact campaign CLI, gates, caps, current deployment identity and in-progress readiness process; no Lambda dispatch, cloud read, reserve access, or active-source edit.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/design/next-qualification-runbook-v1/build_runbook.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:41:54.822237+00:00 · **UTC completion:** 2026-10-27T00:41:54.921012+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "active_readiness_processes": 1,
+  "execution_steps": 13,
+  "readiness_gate_present": false,
+  "source_freeze_sha256": "fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6"
+}
+```
+
+- [Artifact: evidence/design/next-qualification-runbook-v1/runbook.json](capture-v10/evidence/design/next-qualification-runbook-v1/runbook.json) · SHA-256 `4714685c22e645a4c9c34e3a63b82d02a68720ab0cf781bf57d12dacd9b9e87a`
+- [Artifact: evidence/design/next-qualification-runbook-v1/runbook.md](capture-v10/evidence/design/next-qualification-runbook-v1/runbook.md) · SHA-256 `b1e776f424f05e20c94b262bee40627b66c19b1958eb5c3d8b57360dad4b2ef3`
+
+[Machine receipt](capture-v10/evidence/actions/b78eb3b03bc24bbd8e1641a558059104/terminal.json)
+
+</details>
+
+<details><summary>inspect-next-qualification-command-dependencies-v2 · SUCCEEDED · 6bdacbb2c82843cd9f5286134c9fad29</summary>
+
+**Why:** Read-only inspect exact campaign CLI, gates, caps, current deployment identity and in-progress readiness process; no Lambda dispatch, cloud read, reserve access, or active-source edit.
+
+**Command:**
+
+~~~sh
+python3 '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/design/next-qualification-runbook-v2/build_runbook.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:42:17.291891+00:00 · **UTC completion:** 2026-10-27T00:42:17.380088+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "active_readiness_processes": 1,
+  "execution_steps": 13,
+  "readiness_gate_present": false,
+  "source_freeze_sha256": "fffbfecdecf7cef76ab61eb00a92019cb1343838e2213f17bc68831b78858dc6"
+}
+```
+
+- [Artifact: evidence/design/next-qualification-runbook-v2/runbook.json](capture-v10/evidence/design/next-qualification-runbook-v2/runbook.json) · SHA-256 `6d33a0d3f9c77f7d6fab9a3c11b93d3b1e317535281f2c967343a0d61f6fc728`
+- [Artifact: evidence/design/next-qualification-runbook-v2/runbook.md](capture-v10/evidence/design/next-qualification-runbook-v2/runbook.md) · SHA-256 `b2ab80bbca0f06e1b992312f1e264d1f0941f24bb3b5f5911fbc415693c21df6`
+
+[Machine receipt](capture-v10/evidence/actions/6bdacbb2c82843cd9f5286134c9fad29/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-bounded-dns-retries · SUCCEEDED · 2a029ed0f9944fe088b7b678f4c29882</summary>
+
+**Why:** Run the named local Python entrypoint unchanged except for bounded getaddrinfo retries on amazonaws.com DNS gaierror; no HTTP/AWS request retries or IP overrides.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/dns_retry_adapter.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v1/3a8753c6-7457-4400-a3c6-de25a1f3bc5e/batch-01/auditor-preflight/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:43:20.023170+00:00 · **UTC completion:** 2026-10-27T00:43:39.169675+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v1/3a8753c6-7457-4400-a3c6-de25a1f3bc5e/batch-01/auditor-preflight/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "http_or_aws_retries_added": false,
+  "ip_overrides": false,
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py",
+  "target_sha256": "75fc2b975fe3cc0c48c4ce8cbf65070ff0e02b4e599d2fae995c88ae257ce928"
+}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2a029ed0f9944fe088b7b678f4c29882/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-bounded-dns-retries · SUCCEEDED · 491a0b142b1e48788f7f9bb756ad3735</summary>
+
+**Why:** Run the named local Python entrypoint unchanged except for bounded getaddrinfo retries on amazonaws.com DNS gaierror; no HTTP/AWS request retries or IP overrides.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/dns_retry_adapter.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v1/3a8753c6-7457-4400-a3c6-de25a1f3bc5e/batch-01/auditor-fullget-reconcile/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py' --apply --review evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v1/runs/3a8753c6-7457-4400-a3c6-de25a1f3bc5e/batch-01/auditor-reconciliation-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:43:59.227016+00:00 · **UTC completion:** 2026-10-27T00:44:24.471902+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v1/3a8753c6-7457-4400-a3c6-de25a1f3bc5e/batch-01/auditor-fullget-reconcile/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "http_or_aws_retries_added": false,
+  "ip_overrides": false,
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py",
+  "target_sha256": "75fc2b975fe3cc0c48c4ce8cbf65070ff0e02b4e599d2fae995c88ae257ce928"
+}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/491a0b142b1e48788f7f9bb756ad3735/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 13e958911d1644f983c9cd3a52e6b6c4</summary>
+
+**Why:** Independently exercise isolated session-rotation tests before reviewing capacity policy; no active source promotion or cloud calls
+
+**Command:**
+
+~~~sh
+python evidence/qualification/in-region-archive-auditor-v1/session-rotation-v1/stage/tests/test_session_rotation.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:49:10.545530+00:00 · **UTC completion:** 2026-10-27T00:49:11.113624+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/13e958911d1644f983c9cd3a52e6b6c4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c9eded3dc4094a739329840fb729a8ca</summary>
+
+**Why:** Independently test successor readiness driver against actual saved completed session and negative scope/integrity cases before resuming
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:52:03.611423+00:00 · **UTC completion:** 2026-10-27T00:52:04.229094+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c9eded3dc4094a739329840fb729a8ca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dab18f97f8ac457fb428e4d749ee4210</summary>
+
+**Why:** Verify exact settled23/40 readiness successor baseline and current frozen gates offline before any new acknowledgement or dispatch
+
+**Command:**
+
+~~~sh
+python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v2/root_preflight.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:52:13.675350+00:00 · **UTC completion:** 2026-10-27T00:52:59.731846+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dab18f97f8ac457fb428e4d749ee4210/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 935bf05ef7444732bb9eba44447114b7</summary>
+
+**Why:** Final independent12-test successor check including namespace and dispatch binding before restart
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:54:44.287291+00:00 · **UTC completion:** 2026-10-27T00:54:44.887451+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/935bf05ef7444732bb9eba44447114b7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1bcbcc7db7574f7d8a199a304284c38d</summary>
+
+**Why:** Final offline current-state preflight for reviewed driver b34e8799 with no acknowledgement or AWS execution
+
+**Command:**
+
+~~~sh
+python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v2/root_preflight_final.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:54:50.764346+00:00 · **UTC completion:** 2026-10-27T00:55:34.044097+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1bcbcc7db7574f7d8a199a304284c38d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · b58b5a1d108d4675914674b5acd035d5</summary>
+
+**Why:** Resume reviewed readiness-only successor after final12 tests and exact23/40 current-state preflight; preserve prior failed driver and all accepted work
+
+**Command:**
+
+~~~sh
+python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v2/run_bounded_readiness.py --qualification-sha 05d51069f0fc79113a3f14bdc41b7115af14ea1cbb4ad2dfbb50728c1ffbfe51 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:56:00.403231+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b58b5a1d108d4675914674b5acd035d5/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f119d7804ffe424e9ab2e903d70befdb</summary>
+
+**Why:** Independently verify revised isolated auditor rotation and capacity policy with five offline cases while readiness source stays frozen
+
+**Command:**
+
+~~~sh
+python evidence/qualification/in-region-archive-auditor-v1/session-rotation-v1/stage/tests/test_session_rotation.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T00:56:07.498761+00:00 · **UTC completion:** 2026-10-27T00:56:08.070407+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f119d7804ffe424e9ab2e903d70befdb/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -184612,3 +185055,22 @@ A normal forecast command correctly returned ALREADY_COMPLETED_AND_VERIFIED beca
 The previous two-attempt batch completed with all eight qualification flags true and no errors for Q18/SF1/N2 (`03dce9b3-624c-4217-bd66-3e4ba7357774`) and Q18/SF2/N1 (`de9136a5-cc21-48d9-8b6d-99c6bd1a0a19`), both at10,240MB. Session57b4a0fa-2912-4f9e-8323-c798c57cceef was independently reconciled COMPLETED in c46b5054fc6145cea66acc97cce31f31. The settled baseline is21/40 accepted cells,31 paired worker dispatches/outcomes,7 terminal auditor sessions,756 global charges and132/181 shared readiness charges.
 
 Root preflight `bounded-readiness-driver-v1/root-local-preflight-v1.json` verified the actual baseline without AWS calls or acknowledgement creation. Seven independent driver regression checks then passed. The readiness-only driver SHA f29a0afbbe85e3dfac7e1553395110e53c30a48b3f11551db655fe0ec905ebd0 was launched through record_command using the pinned Python3.14/numpy/boto3/botocore environment. It allows at most ten batches and two distinct remaining cells per batch, creates and retires fresh bounded acknowledgements, verifies append-only ledger prefixes, and reconciles exact session evidence between batches. It stops before platform/stress/main/reserve work. At this entry its process is live in initial state verification; no additional accepted observations are claimed. The previous failed partial remains excluded. Overall planning estimate remains approximately46%/54%; ETA depends on remaining qualification.
+
+
+### 2026-10-27 — First bounded-driver batch outcomes pass
+
+The live driver run3a8753c6-7457-4400-a3c6-de25a1f3bc5e recorded successful outcomes for Q1/SF1/10,240MB/N1 attempt724b9bd7-e094-49e1-ad2f-a855e5186920 and Q9/SF1/10,240MB/N2 attempt6c7e71b6-6fe9-4ebf-a17c-4e7da132aa05. Each has all eight qualification flags true and an empty error list. Accepted readiness reaches23/40. The driver process remains live; batch terminal evidence and session reconciliation must still finish before its next dispatch. This is readiness, not main capture or model validation.
+
+
+### 2026-10-27 — Bounded driver stops after successful batch on schema assumption
+
+Outer action bf6c892c63c54f01957b80fb36ca9de2 ended FAILED after480.53seconds. The readiness CLI and both auditor-reconciliation commands had succeeded. The failure is the evidence-only driver's `dispatch.get("reserve_integrity_only") is False` assertion: the actual published analysis DISPATCH schema omits that field, so it evaluated to None. The saved session59f13596-7ec5-44ec-84fa-01911384875d is already terminal COMPLETED with two successful jobs and no failures; full-GET evidence is SHA7420bb55bb3ab88d2e8728e30a84c6faf3ae3cda8a6cb86f46743b01ad65bcb8. The original run, error log and full evidence remain intact. No reserve artifacts were inspected and no reserve work was invoked.
+
+The root confirmed the process is terminal and the stop-resumed acknowledgement is absent. The two query outcomes remain eligible;33 dispatches and33 outcomes are settled, giving23/40 accepted readiness cells. A successor driver will prove nonreserve scope from actual hash-bound START/job provenance rather than inventing a missing dispatch field. It must start from the new settled counters and preserve all charges; it will not repeat these two queries. Frozen benchmark source remains unchanged.
+
+
+### 2026-10-27 — Successor readiness driver admitted from settled23/40
+
+The successor under bounded-readiness-driver-v2 preserves the original driver and failed run. It positively binds nonreserve scope through the actual analysis DISPATCH, pinned package/source, full-GET START/job/result/END, readiness query ledger hashes, exact byte totals and pre-terminal ledger prefix. It checks paired terminal-dispatch identities, rejects symlinked proof parents and writes a failure terminal on guard errors. Final review corrected its output namespace to v2. Driver SHA b34e87997cb55ca3c65c2a89f9ee64f0d304f0d9b7e53cc762533d8451240796.
+
+Independent final12-test action935bf05ef7444732bb9eba44447114b7 passed. Offline real-state preflight1bcbcc7db7574f7d8a199a304284c38d passed without AWS calls or ACK creation, verifying33 paired worker attempts,23 accepted configurations,8 terminal auditor sessions,759 combined charges and134/181 shared readiness charges. The successor is now launched through record_command with the pinned environment and canonical qualification05d51069.... It permits at most17 remaining attempts across9 batches, two distinct cells per batch. Its first planned cells are Q9/SF10/N1 and Q9/SF5/N2 at10,240MB. No additional accepted outcome is claimed at launch, no main block is admitted, and all frozen active source remains unchanged.
