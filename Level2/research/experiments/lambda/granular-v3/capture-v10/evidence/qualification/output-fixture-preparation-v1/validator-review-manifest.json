@@ -1,0 +1,16 @@
+{
+  "status": "R3_OFFLINE_PREPARED_AND_PROVENANCE_VERIFIED_NOT_ARCHIVED",
+  "generation_action_id": "ddb8a6291c9148a5ac981ae41b9106c2",
+  "verification_action_id": "1a58aa0be4544ea58d66ad937f879133",
+  "mutation_tests_action_id": "ada9a63aee144523bef82ce28a7c9f2c",
+  "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+  "files": {
+    "prepare_fixtures.py": "044db291ac3cf55debbbfdcde3469cc969b0604518e5422c74206144a28985dc",
+    "test_prepare_fixtures.py": "09ed8e7a0881be441ea91ef2e1015159c6c48f938c344ebfce3320851fd21f2b",
+    "verify_r3.py": "560d657e5336ad7b4af5a986b6c353b6ad067b15eda78d30d91becd95b77bbe4",
+    "INTEGRATION.md": "85376a57ddf415f5c56fbd62d2c81eaff53e62995a2428879c25bfb9b77b25dc"
+  },
+  "aws_calls": 0,
+  "active_source_changes": false,
+  "reserve_access": false
+}
