@@ -2,9 +2,13 @@
 
 ## Current status and next action
 
-**Authoritative checkpoint — V17 first stress success:** all 40 current readiness configurations remain accepted and all twelve prerequisite gates have successful ordinary receipts. The first low-memory stress cell, `Q6-sf10-m1769-n2`, is `FEASIBLE_COMPLETE`: query correctness, all eight qualification flags, trace/archive completeness and plan parity passed. Attempt `f154109b-9234-4574-bfc1-faf79cd20d3b` used one worker invocation and one closed archive-auditor session. The terminal audit full-GET verified five objects totaling 127,959 bytes. Before the next slice, actual counters were 791 global dispatches, 20 shared stress dispatches, 1 local stress dispatch/outcome and 22 auditor dispatches/outcomes. Three historical runtimeDone omissions remain explicit; current-cohort platform evidence is complete. No reserve results have been inspected.
+**Authoritative checkpoint:** all 40 current readiness configurations are accepted. Three low-memory stress cells are complete: Q6/SF10/1,769 MB at N1 and N2, and Q9/SF1/1,769 MB at N1. Each passed correctness, all eight qualification flags and its closed archive audit. The fourth Q18/SF10/1,769 MB/N2 slice passed preflight but stopped before dispatch when AWS authentication expired. The stress ledger has three DISPATCH/OUTCOME pairs; no fourth query or worker charge is claimed. Three historical runtimeDone gaps remain explicit; current-cohort platform evidence is complete. No actual reserve evidence has been opened.
 
-**Next dependency:** three stress cells have accepted complete outcomes: Q6/SF10/1,769 MB with N1 and N2, and Q9/SF1/1,769 MB with N1. The fourth Q18/SF10/1,769 MB/N2 baseline and preflight passed, but its apply stopped before dispatch because AWS credentials expired. A fresh sign-in is pending. No fourth query result or worker charge exists. Latest terminal action `7381ba4a72e7475b86187ae654b82cc2` classified Q9 as `FEASIBLE_COMPLETE`, with all eight flags true and a closed archive audit. The qualified source/build remain `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`; canonical qualification remains `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The full-phase estimate remains approximately 46% complete / 54% remaining, with provisional 4–7 days assuming healthy access/connectivity and no major redesign. This percentage covers the full plan, not the stress-cell fraction. Calibration, on/off overhead, faults, auxiliary capture, discovery, confirmation, sealed reserve capture, modeling and final archive/report work remain unfinished. Historical entries below are not current process claims.
+**Local engineering completed since that stop:** reviewed pending-baseline tooling, byte-preserving model-promotion tooling, the bounded auxiliary/discovery/confirmation runner, three actual reference-checked Arrow fixtures, and an archived-fixture runtime candidate with Python tests, native three-size digest/IPC/Parquet checks and a host-native bootstrap compile check. These packages are preserved on the branch as staged candidates. They have not replaced the qualified runtime, admitted later campaign blocks, created a real new model or measured Lambda output timings. Output-only deployment/cohort integration and the sealed reserve successor are still being implemented/reviewed.
+
+**Next dependencies:** the owner must complete AWS IAM sign-in; the existing browser session did not renew it. Then revalidate the unchanged qualified stress context and actual counters before continuing the fourth cell. Finish stress, transfer calibration, instrumentation on/off comparison and faults before ordinary full qualification. Actual fixture S3 archival, output-role qualification and source/context integration must precede output capture. Auxiliary capture, discovery fitting, frozen confirmation, sealed reserve capture, archive replay and final reporting remain unfinished. The earlier 46% / 54% milestone estimate and 4–7-day range were provisional; they are not a freshly recomputed completion percentage or a defensible ETA while authentication and qualification remain pending.
+
+**Identity reference:** current qualified controller source/build are `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`; canonical qualification is `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The actually deployed main worker retains its separately bridged original native generation. Historical entries below retain their original outcomes and are not current live-process or unresolved-attempt claims.
 
 ### Earlier checkpoints and recovered example
 
@@ -125310,6 +125314,28 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | ada9a63aee144523bef82ce28a7c9f2c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ada9a63aee144523bef82ce28a7c9f2c/terminal.json) |
 | ddb8a6291c9148a5ac981ae41b9106c2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ddb8a6291c9148a5ac981ae41b9106c2/terminal.json) |
 | 1a58aa0be4544ea58d66ad937f879133 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1a58aa0be4544ea58d66ad937f879133/terminal.json) |
+| 587533979cdd4f45b65330ec4ec3b42d | verify-pending-postqualification-phase-candidate | SUCCEEDED | [receipt](capture-v10/evidence/actions/587533979cdd4f45b65330ec4ec3b42d/terminal.json) |
+| 59396c581ee1427ebe4ea4e82fd6c2c7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/59396c581ee1427ebe4ea4e82fd6c2c7/terminal.json) |
+| deb09aa430214d45b08e62279be5cc25 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/deb09aa430214d45b08e62279be5cc25/terminal.json) |
+| 6a8b70e7ceb14ab99572b1e2cdc10a1a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6a8b70e7ceb14ab99572b1e2cdc10a1a/terminal.json) |
+| 919ce0099ebb4cd9941407032d708396 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/919ce0099ebb4cd9941407032d708396/terminal.json) |
+| e42da050c652489195925d215725b321 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e42da050c652489195925d215725b321/terminal.json) |
+| 5e810ed4db0a4dcba0dbb7b9457764fa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e810ed4db0a4dcba0dbb7b9457764fa/terminal.json) |
+| a91e4194966a4152969ccb3a0c95c3c6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a91e4194966a4152969ccb3a0c95c3c6/terminal.json) |
+| 29cd8a2bd5414d5d9610e21d75052f80 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/29cd8a2bd5414d5d9610e21d75052f80/terminal.json) |
+| ec36b2b2065b4211a707b05bece6cb64 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ec36b2b2065b4211a707b05bece6cb64/terminal.json) |
+| 55d4089cb0504341a289692000c7bfba | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/55d4089cb0504341a289692000c7bfba/terminal.json) |
+| a538952a64b648d0aca2e4d1a651a9ad | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a538952a64b648d0aca2e4d1a651a9ad/terminal.json) |
+| 9ffed9191ce54ad0a4d0dbd13c10a4f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9ffed9191ce54ad0a4d0dbd13c10a4f2/terminal.json) |
+| 0975d19f4680405488eb6829611c20bf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0975d19f4680405488eb6829611c20bf/terminal.json) |
+| 3a4054715a104a5196e4a1b2a2a2e3f4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/3a4054715a104a5196e4a1b2a2a2e3f4/terminal.json) |
+| 304cf4b6839c461cbb2ad1e0e6728141 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/304cf4b6839c461cbb2ad1e0e6728141/terminal.json) |
+| 0ac14dbaf4fb43b3b9f1252a5d74a353 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0ac14dbaf4fb43b3b9f1252a5d74a353/terminal.json) |
+| 6b46d47d677341d59fd9cd39bec05431 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6b46d47d677341d59fd9cd39bec05431/terminal.json) |
+| 5fab5231dbf34e5987b8e3ec7f3ac310 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/5fab5231dbf34e5987b8e3ec7f3ac310/terminal.json) |
+| 6642db3e05484787a9e06a1ac7d01618 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6642db3e05484787a9e06a1ac7d01618/terminal.json) |
+| 2d6758b33ace4bc9b23cbcb8516b8e0b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2d6758b33ace4bc9b23cbcb8516b8e0b/terminal.json) |
+| 9ad418b5da4c461d9608c94d90e7adaf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9ad418b5da4c461d9608c94d90e7adaf/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -195677,6 +195703,619 @@ python evidence/qualification/output-fixture-preparation-v1/verify_r3.py
 [Machine receipt](capture-v10/evidence/actions/1a58aa0be4544ea58d66ad937f879133/terminal.json)
 
 </details>
+
+<details><summary>verify-pending-postqualification-phase-candidate · SUCCEEDED · 587533979cdd4f45b65330ec4ec3b42d</summary>
+
+**Why:** Validate the separate finite auxiliary/discovery/confirmation candidate without active changes, AWS or scientific admission.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -m unittest discover -s evidence/qualification/postqualification-phase-driver-v1 -p 'test*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:33:05.486764+00:00 · **UTC completion:** 2026-10-27T19:33:06.500727+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "admission": false,
+  "aws_calls": 0,
+  "baseline_generated": false,
+  "status": "OFFLINE_31_TESTS_PASSED_PENDING_REVIEW",
+  "tests": 31,
+  "worker_invocations": 0
+}
+```
+
+- [Artifact: evidence/actions/587533979cdd4f45b65330ec4ec3b42d/stdout.bin](capture-v10/evidence/actions/587533979cdd4f45b65330ec4ec3b42d/stdout.bin) · SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- [Artifact: evidence/actions/587533979cdd4f45b65330ec4ec3b42d/stderr.bin](capture-v10/evidence/actions/587533979cdd4f45b65330ec4ec3b42d/stderr.bin) · SHA-256 `ba5fcfb284132a4b840764c8e025ea9f25ef9380ef0936f55b256fc7730c9a97`
+
+[Machine receipt](capture-v10/evidence/actions/587533979cdd4f45b65330ec4ec3b42d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 59396c581ee1427ebe4ea4e82fd6c2c7</summary>
+
+**Why:** Independent root verification of frozen postqualification phase candidate tests before any operational admission
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postqualification-phase-driver-v1 -p 'test*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:33:32.078594+00:00 · **UTC completion:** 2026-10-27T19:33:33.064102+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/59396c581ee1427ebe4ea4e82fd6c2c7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · deb09aa430214d45b08e62279be5cc25</summary>
+
+**Why:** Record root review of frozen postqualification candidate after source diff contract review and independent 31-test run; no operational admission
+
+**Command:**
+
+~~~sh
+python -c 'import json,hashlib;from pathlib import Path;r=Path("evidence/qualification/postqualification-phase-driver-v1");p=r/"source-manifest.json";assert hashlib.sha256(p.read_bytes()).hexdigest()=="0f2598301b92639d387ef36555c2e5bbc460845067c5593ff22c0863298ed02b";d=json.loads(p.read_text());assert all(hashlib.sha256((r/k).read_bytes()).hexdigest()==v["sha256"] and (r/k).stat().st_size==v["bytes"] for k,v in d["files"].items());v={"status":"ROOT_REVIEWED_STAGED_TOOLING_ONLY","source_manifest_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"independent_test_action":"59396c581ee1427ebe4ea4e82fd6c2c7","tests_passed":31,"reviewer":"root independent source/contract/diff review","phase_admitted":False,"aws_calls":0,"ack_created":False,"reserve_access":False,"limits":"Only future separately root-reviewed fresh manifest and current ordinary scientific gates may admit a bounded batch; current qualified runtime unchanged."};f=(r/"root-review.json").open("x");f.write(json.dumps(v,sort_keys=True,indent=2)+"\n");f.close();print(v["status"])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:34:44.564194+00:00 · **UTC completion:** 2026-10-27T19:34:44.591610+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/deb09aa430214d45b08e62279be5cc25/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6a8b70e7ceb14ab99572b1e2cdc10a1a</summary>
+
+**Why:** Test dedicated sealed reserve candidate only in isolated synthetic roots: safe public envelopes, private raw timings, integrity auditor scope, pending refusal and no blind retry
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:35:23.621930+00:00 · **UTC completion:** 2026-10-27T19:35:23.740460+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6a8b70e7ceb14ab99572b1e2cdc10a1a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 919ce0099ebb4cd9941407032d708396</summary>
+
+**Why:** Verify sealed candidate real CellState 2plus10 cap24 and exception-safe owned acknowledgement retirement including KeyboardInterrupt and changed-owner refusal using synthetic roots only
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:36:43.901444+00:00 · **UTC completion:** 2026-10-27T19:36:44.084495+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/919ce0099ebb4cd9941407032d708396/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e42da050c652489195925d215725b321</summary>
+
+**Why:** Verify sealed supervisor captures raw OS descriptors and Python streams privately, retaining only count-hash-passfail public evidence in isolated synthetic roots
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:37:46.571705+00:00 · **UTC completion:** 2026-10-27T19:37:46.728907+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e42da050c652489195925d215725b321/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5e810ed4db0a4dcba0dbb7b9457764fa</summary>
+
+**Why:** Verify sealed reserve candidate rejects native recorder/cache stop states without retry or success mislabeling, keeping original normal dispatch result and raw logs sealed
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:39:05.965717+00:00 · **UTC completion:** 2026-10-27T19:39:06.228897+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5e810ed4db0a4dcba0dbb7b9457764fa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a91e4194966a4152969ccb3a0c95c3c6</summary>
+
+**Why:** Final synthetic sealed capture safety suite: destination components, final admission identity, machine integrity scopes, no timing leakage, bounded stop and owned controls
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:39:55.257892+00:00 · **UTC completion:** 2026-10-27T19:39:55.442551+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a91e4194966a4152969ccb3a0c95c3c6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 29cd8a2bd5414d5d9610e21d75052f80</summary>
+
+**Why:** Independent native fixture test with durable exact argv stdout stderr and exit receipt on reviewed isolated overlay
+
+**Command:**
+
+~~~sh
+env 'CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target' cargo test --manifest-path /var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v/Cargo.toml --offline --features lambda --lib prepared_ipc_fixtures_match_references_and_both_output_roundtrips -- --nocapture
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:47:56.846239+00:00 · **UTC completion:** 2026-10-27T19:48:11.782476+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/29cd8a2bd5414d5d9610e21d75052f80/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ec36b2b2065b4211a707b05bece6cb64</summary>
+
+**Why:** Independent bootstrap check with durable exact argv stdout stderr and exit receipt on reviewed isolated overlay
+
+**Command:**
+
+~~~sh
+env 'CARGO_TARGET_DIR=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target' cargo check --manifest-path /var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v/Cargo.toml --offline --features lambda --bin bootstrap
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:48:26.874250+00:00 · **UTC completion:** 2026-10-27T19:48:27.225403+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ec36b2b2065b4211a707b05bece6cb64/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 55d4089cb0504341a289692000c7bfba</summary>
+
+**Why:** Bind independent host-native fixture verification to final candidate sources without runtime admission
+
+**Command:**
+
+~~~sh
+python -c 'import json,hashlib,platform;from pathlib import Path;r=Path("evidence/qualification/output-fixture-runtime-v1");d=json.loads((r/"source-identities.json").read_text());assert all(hashlib.sha256((r/"sources"/x["tree"]/x["path"]).read_bytes()).hexdigest()==x["sha256"]for x in d["source_files"]);v={"status":"ROOT_REVIEWED_HOST_NATIVE_CANDIDATE_ONLY","source_identities_sha256":hashlib.sha256((r/"source-identities.json").read_bytes()).hexdigest(),"diff_sha256":hashlib.sha256((r/"candidate.diff").read_bytes()).hexdigest(),"independent_native_test_action":"29cd8a2bd5414d5d9610e21d75052f80","independent_bootstrap_check_action":"ec36b2b2065b4211a707b05bece6cb64","host_machine":platform.machine(),"host_system":platform.system(),"target_scope":"HOST_NATIVE_NOT_DEPLOYED_X86_LAMBDA","coverage":"All three fixture sizes; reference digests; IPC and Parquet roundtrips; bootstrap lambda-feature type check","aws_calls":0,"active_source_changed":False,"worker_package_built":False,"runtime_admitted":False,"reserve_access":False};f=(r/"root-native-verification.json").open("x");f.write(json.dumps(v,sort_keys=True,indent=2)+"\n");f.close();print(v["status"])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:49:09.358921+00:00 · **UTC completion:** 2026-10-27T19:49:09.411882+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/55d4089cb0504341a289692000c7bfba/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a538952a64b648d0aca2e4d1a651a9ad</summary>
+
+**Why:** Verify dedicated sealed reserve v2 preserves v1 synthetic safety while adding strict nonreserve pending and ownership tracking
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_sealed_capture.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:51:45.002703+00:00 · **UTC completion:** 2026-10-27T19:51:45.323292+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a538952a64b648d0aca2e4d1a651a9ad/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9ffed9191ce54ad0a4d0dbd13c10a4f2</summary>
+
+**Why:** Verify sealed v2 source-gate end checks and v1 safety preservation in isolated synthetic roots before adding control protocol fixtures
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_sealed_capture.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:53:44.072881+00:00 · **UTC completion:** 2026-10-27T19:53:44.369340+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9ffed9191ce54ad0a4d0dbd13c10a4f2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0975d19f4680405488eb6829611c20bf</summary>
+
+**Why:** Verify v2 sealed native access/action privacy context preserves synthetic capture safety without changing frozen v1 or actual reserve files
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_sealed_capture.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:01:22.082672+00:00 · **UTC completion:** 2026-10-27T20:01:22.385182+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0975d19f4680405488eb6829611c20bf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 3a4054715a104a5196e4a1b2a2a2e3f4</summary>
+
+**Why:** Verify sealed v2 review fixes with synthetic confirmation pending ledgers, cached module origins, postwrite ACK failure, raw reserve alias guard and end-state identity mutation
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_v2_contract.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:02:37.787059+00:00 · **UTC completion:** 2026-10-27T20:02:38.067356+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/sealed-reserve-capture-v2', '-p', 'test_v2_contract.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3a4054715a104a5196e4a1b2a2a2e3f4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 304cf4b6839c461cbb2ad1e0e6728141</summary>
+
+**Why:** Verify all admission pin paths are scope-checked before any hashing, including legacy raw reserve aliases, with existing v2 blocking review regressions
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_v2_contract.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:03:06.114233+00:00 · **UTC completion:** 2026-10-27T20:03:06.384607+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/304cf4b6839c461cbb2ad1e0e6728141/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0ac14dbaf4fb43b3b9f1252a5d74a353</summary>
+
+**Why:** Verify sealed v2 privacy against actual shared_budget_summary, archive integrity access, ordinary actions.run_action and actual terminal admission callback/writer using isolated synthetic roots
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_privacy_integration.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:04:32.202309+00:00 · **UTC completion:** 2026-10-27T20:04:32.340237+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0ac14dbaf4fb43b3b9f1252a5d74a353/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6b46d47d677341d59fd9cd39bec05431</summary>
+
+**Why:** Exercise sealed session fullGET recovery through actual native validator and terminal writer, complete partial zero-job and hostile protocol fixtures without AWS
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_recovery_protocol.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:07:46.090641+00:00 · **UTC completion:** 2026-10-27T20:07:46.236980+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/sealed-reserve-capture-v2', '-p', 'test_recovery_protocol.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6b46d47d677341d59fd9cd39bec05431/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 5fab5231dbf34e5987b8e3ec7f3ac310</summary>
+
+**Why:** Recheck strict sealed session protocol fixtures after resolving macOS temporary root alias in fixture only
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_recovery_protocol.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:07:58.411925+00:00 · **UTC completion:** 2026-10-27T20:07:58.612629+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/sealed-reserve-capture-v2', '-p', 'test_recovery_protocol.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/5fab5231dbf34e5987b8e3ec7f3ac310/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6642db3e05484787a9e06a1ac7d01618</summary>
+
+**Why:** Verify fullGET protocol recovery with real admission synthetic configuration prerequisite
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_recovery_protocol.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:08:14.965836+00:00 · **UTC completion:** 2026-10-27T20:08:15.175255+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/sealed-reserve-capture-v2', '-p', 'test_recovery_protocol.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6642db3e05484787a9e06a1ac7d01618/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2d6758b33ace4bc9b23cbcb8516b8e0b</summary>
+
+**Why:** Complete native sealed session recovery synthetic prerequisite fixture and verify protocol assertions
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_recovery_protocol.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:08:45.543643+00:00 · **UTC completion:** 2026-10-27T20:08:45.740373+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/sealed-reserve-capture-v2', '-p', 'test_recovery_protocol.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2d6758b33ace4bc9b23cbcb8516b8e0b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9ad418b5da4c461d9608c94d90e7adaf</summary>
+
+**Why:** Verify all sealed v2 synthetic capture, strict protocol and durable native privacy tests together
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:09:16.120292+00:00 · **UTC completion:** 2026-10-27T20:09:16.629201+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9ad418b5da4c461d9608c94d90e7adaf/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -198382,3 +199021,53 @@ Root review accepted the strengthened validator: actual source/reference byte pi
 ### Reserve execution code audit — no reserve evidence opened
 
 A source-only audit confirmed that the core places reserve observations/attempts under sealed paths and uses the auditor's INTEGRITY_ONLY mode. The generic outer wrapper is not sufficient: its generic action operation can expose elapsed time and command logs outside the sealed namespace. The dedicated future reserve path therefore needs sealed outer transport/logging, explicit final capture admission requiring freeze, confirmation, platform-confirmation, report and current qualification, and machine-only integrity access receipts. A separate candidate is being implemented with synthetic fixtures only; ordinary outputs must be limited to counts, hashes and pass/fail checks. No reserve ledger, result, timing, log or artifact was opened during this audit; no reserve was captured or unsealed.
+
+
+### Postqualification runner staged and independently checked
+
+The separate `postqualification-phase-driver-v1` package passed 31 offline tests from the author and an independent root run (`59396c581ee1427ebe4ea4e82fd6c2c7`). Root reviewed the finite scope/gate/prediction contracts and the narrow diffs against the reviewed transport, adapter and fullGET verifier. Source-manifest hash `0f2598301b92639d387ef36555c2e5bbc460845067c5593ff22c0863298ed02b` and all declared file lengths/hashes were verified before staged-tooling review receipt `deb09aa430214d45b08e62279be5cc25`. It supports only future separately admitted auxiliary/discovery/confirmation batches, preserving conditioning, per-cell/shared/global budgets, pending-attempt stops, ACK ownership and original frozen preinvoke prediction checks. Reserve remains excluded. Pending templates cannot self-approve; reviewed phase admission must explicitly identify main versus auxiliary scope. Commit `96b3a93bd` preserves the package. No scientific gate, operational baseline, ACK, live phase admission, query execution or active runtime change was produced by this work.
+
+
+### Output runtime candidate review findings before native admission
+
+Independent source review found two wire-identity mismatches in the staged output-fixture runtime: the controller omitted the workload catalog SHA expected by native validation, and archived manifest fields artifact_bytes/artifact_sha256 were not mapped to descriptor bytes/sha256. Both were corrected in candidate files only. A further review corrected a granular Arrow read timer to encompass reader.next() itself. Fifteen Python contract tests and Rust syntax checks are reported; these do not prove native compilation or successful native fixture loading. Root requested an isolated overlay build/test with original absolute dependency paths and shared existing build cache, preserving the 48 GiB free-space floor and all active/frozen source bytes. Native IPC/Parquet round-trips across all three real fixture sizes remain required before candidate admission.
+
+
+### Native cache retry and reserve review remain qualification work
+
+The isolated fixture overlay initially rebuilt dependencies under CARGO_INCREMENTAL=0; it was stopped above the disk floor. The author preserved an exact path/size/SHA inventory and removed only that attempt's regenerable target files, restoring prior cache headroom. The retry matched the original default incremental and lambda feature settings and compiled the candidate library. A test filter selected zero tests, explicitly not a fixture-test pass; the corrected filter is being run. Reserve v1 independently failed review despite eight synthetic test passes: incomplete nonreserve-ledger coverage, cached module origins and ACK durability-error cleanup require correction. Its source is preserved, and a separate v2 is being reviewed. No native runtime or reserve admission is established by these intermediate outcomes.
+
+
+### Native fixture test executed — bootstrap type check still pending
+
+The corrected isolated-overlay Rust test executed successfully: one test passed, covering all three real prepared fixture sizes, independent logical digest checks and both IPC/Parquet output round-trips. The test name is prepared_ipc_fixtures_match_references_and_both_output_roundtrips; the previous exact-filter run that selected zero tests remains excluded as test evidence. The subsequent lambda-feature bootstrap check found a candidate-only type error in the new output_fixture_fetch_ns JSON-map insertion (u64 required conversion to serde_json::Value). The author is applying the narrow conversion fix and rerunning the bootstrap check above the disk floor. This is local native evidence, not an x86 Lambda deployment or output-campaign result.
+
+
+### Output fixture runtime candidate preserved with independent native evidence
+
+Independent root action `29cd8a2bd5414d5d9610e21d75052f80` passed the targeted native fixture test, and `ec36b2b2065b4211a707b05bece6cb64` passed the bootstrap lambda-feature check. Both preserve exact absolute commands, raw stdout/stderr and actual exit receipts. All thirty candidate source-identity entries were rechecked before root proof `55d4089cb0504341a289692000c7bfba`. This is host-native verification on macOS, not an x86 Linux/Lambda package or deployed result. Commit `5cc7f85c0` preserves original/candidate bytes, the three test fixtures, strict catalog/request contract, native command logs, cache-cleanup inventory and review evidence. Active source, qualification, gates and deployed workers remain unchanged. The embedded remote catalog is NOT_ARCHIVED and intentionally refuses output requests until actual S3 objects/full-GET receipts, fresh frozen-source qualification and operational gates exist.
+
+
+### Output-only deployment integration is being investigated
+
+The archived-fixture loader changes native output code, so the next integration must not silently replace or relabel the already qualified main worker or reuse its readiness as proof for changed native bytes. A separate output-role build/deployment/routing candidate is being investigated for the explicitly separate output suite. Preferred invariants are exact preservation of main campaign configuration and worker versions, output-only selection with separate source/build/catalog/qualification identities, and refusal of role/version mixups. Any controller/source-context renewal still needs an explicit unchanged-main behavior/identity proof; no compatibility is assumed. No new role, resource, deployment or approval has been created, and no attempt budget/cap was changed.
+
+
+### Reserve v2 and output role integration review progress
+
+The reserve successor is addressing all three v1 blockers without changing v1. Peer review found an additional coupled-pending case: worker and auditor pending together could each block the other's recovery. The successor must permit only proof-linked S3-only auditor settlement while preserving the original pending worker, followed by typed worker reconciliation, with no SQL retry or unrelated-session allowance. Separately, the output-only role audit found that both dispatch selection and deployment-generation cohort classification currently assume the single main index. Both need strict per-cell role identities so existing main outcomes remain correctly classified and output outcomes are not incorrectly retried. These remain candidate implementation/review tasks, with no actual reserve access, AWS request or active runtime change.
+
+
+### Role identity and sealed accounting boundaries under review
+
+The output-role audit corrected an initial draft assumption: the actually deployed main worker remains the bridged source/build generation (`8e9c080b…` / `223b10ea…`), not the newest controller-source freeze. Output-role selection must bind that actual main index while recording current controller provenance separately. Production dispatch and auxiliary cohort classification both need role-aware integration; selector-only tests are not sufficient. Reserve review also identified inherited public action/session accounting timestamps. The intended boundary is finite process-scoped sealing for new owned reserve rows/receipts, retaining exact timestamps privately with hash links and safe public IDs/counts/status. No historical accounting is rewritten and no timestamp is fabricated; existing authorization and shared-budget semantics must remain verifiable through machine-only reads. These changes are still staged/reviewed, not live phase admission.
+
+
+### Authentication recovery attempt — owner handoff retained
+
+Root checked the installed AWS CLI login help and attempted the ordinary authorized renewal in the existing browser session. The matching Edinburgh session redirected to IAM sign-in rather than renewing, and the browser displayed a password-manager safety alert. Root left the alert/sign-in for the owner, entered no password, changed no security setting, and retained no authentication URL, token or credential in this journal. The fresh CLI login process remains pending; no AWS identity success or cloud continuation is claimed. Local candidate implementation and review continue.
+
+
+### Meeting walkthrough: why prepare an Arrow fixture?
+
+The main five-query benchmark still starts from S3 Parquet and measures DataFusion execution on Lambda. The separate writing suite starts from a fixed result so its encoding, file writing and upload costs can be studied without rerunning a fixture-generating SQL query every attempt. We executed the deterministic SF1 fixture SQL locally once per size and froze typed Arrow IPC files: 1,000 rows = 49,970 bytes; 10,000 rows = 488,074 bytes; 100,000 rows = 4,868,882 bytes. The future output path downloads/verifies one exact fixture, loads Arrow batches, then separately encodes IPC or Snappy Parquet, writes, uploads and verifies output. Fixture loading is separate from encoding, and nested codec work is not added again as wall time. Native local tests have checked all three digests and both output formats; no Lambda output duration has been measured yet. Output runs remain excluded from query/operator training by the existing OUTPUT_FIXTURE_NOT_OPERATOR_TRAINING filter. The study guide now includes this flow and the actual file sizes.
