@@ -1,0 +1,26 @@
+{
+  "status": "NO_BLOCKING_FINDINGS_FOR_EVIDENCE_ONLY_V7_CONTINUATION",
+  "reviewed_utc": "2026-10-27T12:10:02.684693+00:00",
+  "driver_sha256": "04941489d15bc64ecd0a066c9c52e160f14d57f11276c272b656e663a664cae6",
+  "root_full_suite_receipt": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/3f8574d408be4292b67f80237b0e5245/terminal.json",
+  "root_full_suite_receipt_sha256": "a549e266a532b943c703be98449dd054c3ca39638e8f29b29e0288a9b71ba5ab",
+  "root_full_suite_status": "SUCCEEDED",
+  "root_test_log_observation": "34 tests passed in 46.837s",
+  "independent_focused_result": "6 attribution tests passed",
+  "independent_recovered_original_validation": "strict-validation-result.json; exact original recovered material passed pinned V6 scope without HTTP assertions",
+  "narrow_diff": [
+    "V7 evidence/DNS/integration namespaces",
+    "Baseline30accepted40D40O13analysis/global771/shared141",
+    "10 remaining cells/max5 batches",
+    "Pin original recovered session evidence3a3a11de and exact query IDs",
+    "Revalidate original recovered terminal fullGET proofs and readiness ANALYSIS source/ledger scope before each action"
+  ],
+  "unchanged": [
+    "Native/runtime/build/controller/auditor package and qualification identities",
+    "Per-cell/shared/global budgets",
+    "Exact child attribution and ACK ownership retirement",
+    "Protected ledger/campaign admission/reserve guards"
+  ],
+  "operational_apply_performed": false,
+  "condition": "Root actual V7 preflight and existing gates must pass; this review does not dispatch"
+}

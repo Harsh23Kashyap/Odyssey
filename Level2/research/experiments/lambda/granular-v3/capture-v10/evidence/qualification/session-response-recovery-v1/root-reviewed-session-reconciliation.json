@@ -1,0 +1,32 @@
+{
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "session_ids": [
+    "ae812e30-e50a-489e-a9c7-8c71a257f80f"
+  ],
+  "job_counts": {
+    "ae812e30-e50a-489e-a9c7-8c71a257f80f": 2
+  },
+  "analysis_ledger_sha256": "9a05f045ade1d359d007058f5b2d32eb0598e5dae759c3fdd4d4379673791e63",
+  "job_registry_sha256": "a94c1d01580b81e27406be0b88b6ae27d3932b7ff10e7dec0d3e8da8598b365c",
+  "job_budget_sha256": "a94c1d01580b81e27406be0b88b6ae27d3932b7ff10e7dec0d3e8da8598b365c",
+  "worker_ledger_sha256": {
+    "auxiliary": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "calibration": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "confirmation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "discovery": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "faults": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "overhead": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "readiness": "541abcc5366f888e97647259a88af13c5d32d856f88fcd3cfe4bc0ff40ca3034",
+    "stress": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "binding_path": "python/archive_auditor_binding.json",
+  "binding_sha256": "7a77b389f8dce2522ba6285fe997ba22d0cb12cfc272e7404fd0da2f6c2147ff",
+  "reserve_ledger_opened": false,
+  "pending_worker_dispatch_count": 0,
+  "max_jobs_per_session": 64,
+  "schema_version": 1,
+  "status": "ROOT_REVIEWED_AUDITOR_SESSION_RECONCILIATION",
+  "main_campaign_admitted": false,
+  "reviewer": "Codex root engineering review",
+  "evidence_semantics": "Verify existing S3 protocol and record recovered terminal; HTTP invocation response unavailable, no fabricated HTTP status/version, no worker or auditor invocation."
+}

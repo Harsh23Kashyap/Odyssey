@@ -1,0 +1,25 @@
+{
+  "status": "FOUR_LOCAL_PARSER_TESTS_PASSED",
+  "files": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v7/bounded_readiness_v7_integration.py",
+      "bytes": 9633,
+      "sha256": "6e9990c4ef7d8dce94022f99b6cee9cb1c847c53e6a1876d158d8aaecb5a22c8"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v7/runs/5d8a3e9b-82cf-4945-9811-468b4c7e19ec/batch-01/commands/auditor-auto-terminal-preflight/stdout.bin",
+      "bytes": 5369,
+      "sha256": "80b750359edc9f220aa20516bc5a5520eeac391f86915bcb94cab102e0445e2e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/integration-json-stream-review-v1/parser_fixture.py",
+      "bytes": 900,
+      "sha256": "6389ecd57b941403a728b1c1c511d21bd73ebdbc2dcc599973678e8f52e27733"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/integration-json-stream-review-v1/test_parser_fixture.py",
+      "bytes": 1464,
+      "sha256": "dae5d94c22f9a2b5aa45f14e8efa9aa70a226c514423f3245935e11d57711c87"
+    }
+  ]
+}

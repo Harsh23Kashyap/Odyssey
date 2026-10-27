@@ -1,0 +1,542 @@
+{
+  "audit_client_sha256": "ab38188d57cefe120e9b5a9b47fd3f8af6d33b8fe0bdb04d75d9f6aa9ea453ee",
+  "lambda_invocations": 0,
+  "ledger_writes_performed": 0,
+  "plan_sha256": "f79cd423b85904127734fdfaad945ca48ccc23a4de85bd9fc1890b1c836f31f7",
+  "query_ids": [
+    "76cab83f-ccba-4f85-967c-f044df426f12",
+    "82604ff8-7b05-4d71-bcf2-179e764da54e"
+  ],
+  "reconciler_sha256": "75fc2b975fe3cc0c48c4ce8cbf65070ff0e02b4e599d2fae995c88ae257ce928",
+  "schema_version": 1,
+  "session_ids": [
+    "5652b280-aa39-4617-9c2c-4992bc217dd5"
+  ],
+  "sessions": [
+    {
+      "compatibility_validation_material": {
+        "analysis_ledger_sha256_before_terminal_append": "1da21f2b43f127601791564765090b0b387790b0faa67d217be71f57b347fd5a",
+        "audit_request_id": "20445ebd-d2ef-4474-abf0-e8601d672d6e",
+        "auditor_code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+        "close_full_get": {
+          "bucket": "harsh-lambda-full-v1-356764711652",
+          "bytes": 92,
+          "etag": "\"5d7767a72391a61e0535b49118a1fc83\"",
+          "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/CLOSE.json",
+          "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/CLOSE.json",
+          "response_metadata": {
+            "AcceptRanges": "bytes",
+            "ChecksumCRC32": "cgHHqw==",
+            "ChecksumType": "FULL_OBJECT",
+            "ContentLength": 92,
+            "ContentType": "application/json",
+            "ETag": "\"5d7767a72391a61e0535b49118a1fc83\"",
+            "LastModified": "2026-10-27T12:21:04+00:00",
+            "Metadata": {},
+            "ResponseMetadata": {
+              "ChecksumAlgorithm": "crc32",
+              "HTTPHeaders": {
+                "accept-ranges": "bytes",
+                "content-length": "92",
+                "content-type": "application/json",
+                "date": "Tue, 27 Oct 2026 12:47:07 GMT",
+                "etag": "\"5d7767a72391a61e0535b49118a1fc83\"",
+                "last-modified": "Tue, 27 Oct 2026 12:21:04 GMT",
+                "server": "AmazonS3",
+                "x-amz-checksum-crc32": "cgHHqw==",
+                "x-amz-checksum-type": "FULL_OBJECT",
+                "x-amz-id-2": "S/mNIrZzIYGy0QluAou0cv9ddbzeDUILE1P+I+5br3YYnUxUWwULmxtqzMGFOVtqjSvFupKR5kE=",
+                "x-amz-request-id": "DJD7ZFF33JE41XWE",
+                "x-amz-server-side-encryption": "AES256"
+              },
+              "HTTPStatusCode": 200,
+              "HostId": "S/mNIrZzIYGy0QluAou0cv9ddbzeDUILE1P+I+5br3YYnUxUWwULmxtqzMGFOVtqjSvFupKR5kE=",
+              "RequestId": "DJD7ZFF33JE41XWE",
+              "RetryAttempts": 0
+            },
+            "ServerSideEncryption": "AES256"
+          },
+          "sha256": "1b36074145691af393ceae69999e1709589042de77f30d680b3038a3538e07d2",
+          "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+          "version_id": null
+        },
+        "dispatch_row_sha256": "8d15931329fe4894d53563efceafcb5005e2fba7c54b8fb351711b9bca59280f",
+        "job_refs": [
+          {
+            "attempt_id": "82604ff8-7b05-4d71-bcf2-179e764da54e",
+            "job_number": 0,
+            "manifest_sha256": "686ea35d7163b84e30d8bb916718ebd889b9a1a559a2e219c6117020c625bfa6",
+            "objects": [
+              {
+                "bucket": "harsh-lambda-full-v1-356764711652",
+                "bytes": 11580,
+                "etag": "\"444e47259476ac5b8eaaf21183c19244\"",
+                "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/jobs/job-00000000.json",
+                "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/jobs/job-00000000.json",
+                "response_metadata": {
+                  "AcceptRanges": "bytes",
+                  "ChecksumCRC32": "3YOL2Q==",
+                  "ChecksumType": "FULL_OBJECT",
+                  "ContentLength": 11580,
+                  "ContentType": "application/json",
+                  "ETag": "\"444e47259476ac5b8eaaf21183c19244\"",
+                  "LastModified": "2026-10-27T12:19:35+00:00",
+                  "Metadata": {},
+                  "ResponseMetadata": {
+                    "ChecksumAlgorithm": "crc32",
+                    "HTTPHeaders": {
+                      "accept-ranges": "bytes",
+                      "content-length": "11580",
+                      "content-type": "application/json",
+                      "date": "Tue, 27 Oct 2026 12:47:04 GMT",
+                      "etag": "\"444e47259476ac5b8eaaf21183c19244\"",
+                      "last-modified": "Tue, 27 Oct 2026 12:19:35 GMT",
+                      "server": "AmazonS3",
+                      "x-amz-checksum-crc32": "3YOL2Q==",
+                      "x-amz-checksum-type": "FULL_OBJECT",
+                      "x-amz-id-2": "eNKpqaM/u+mbXbSzsiK9awbpPBixWG1KgQZo/tT+uFpXTprSYKGA7PaW0nOkRwcNhgb6CrbSMII=",
+                      "x-amz-request-id": "78DQ93QC65MT6ZX5",
+                      "x-amz-server-side-encryption": "AES256"
+                    },
+                    "HTTPStatusCode": 200,
+                    "HostId": "eNKpqaM/u+mbXbSzsiK9awbpPBixWG1KgQZo/tT+uFpXTprSYKGA7PaW0nOkRwcNhgb6CrbSMII=",
+                    "RequestId": "78DQ93QC65MT6ZX5",
+                    "RetryAttempts": 0
+                  },
+                  "ServerSideEncryption": "AES256"
+                },
+                "sha256": "d729469c5ed341287bcd1ccc6da0ec954874402b3f62a8c7fa8bf23ce1591c7a",
+                "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+                "version_id": null
+              },
+              {
+                "bucket": "harsh-lambda-full-v1-356764711652",
+                "bytes": 33105,
+                "etag": "\"9297bf6bc8bb5396604d5e8fd4913177\"",
+                "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/results/job-00000000.json",
+                "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/results/job-00000000.json",
+                "response_metadata": {
+                  "AcceptRanges": "bytes",
+                  "ChecksumCRC32": "mLV4ww==",
+                  "ChecksumType": "FULL_OBJECT",
+                  "ContentLength": 33105,
+                  "ContentType": "application/json",
+                  "ETag": "\"9297bf6bc8bb5396604d5e8fd4913177\"",
+                  "LastModified": "2026-10-27T12:19:44+00:00",
+                  "Metadata": {},
+                  "ResponseMetadata": {
+                    "ChecksumAlgorithm": "crc32",
+                    "HTTPHeaders": {
+                      "accept-ranges": "bytes",
+                      "content-length": "33105",
+                      "content-type": "application/json",
+                      "date": "Tue, 27 Oct 2026 12:47:04 GMT",
+                      "etag": "\"9297bf6bc8bb5396604d5e8fd4913177\"",
+                      "last-modified": "Tue, 27 Oct 2026 12:19:44 GMT",
+                      "server": "AmazonS3",
+                      "x-amz-checksum-crc32": "mLV4ww==",
+                      "x-amz-checksum-type": "FULL_OBJECT",
+                      "x-amz-id-2": "mgaYwlFh0jIIBadfcTWh1Q2N5frEih2hNVegLWqEWCV5Krprtr5vRI1fD8hUNrnZA6FKiOgoRC0=",
+                      "x-amz-request-id": "78DKQWZ41GREPWT3",
+                      "x-amz-server-side-encryption": "AES256"
+                    },
+                    "HTTPStatusCode": 200,
+                    "HostId": "mgaYwlFh0jIIBadfcTWh1Q2N5frEih2hNVegLWqEWCV5Krprtr5vRI1fD8hUNrnZA6FKiOgoRC0=",
+                    "RequestId": "78DKQWZ41GREPWT3",
+                    "RetryAttempts": 0
+                  },
+                  "ServerSideEncryption": "AES256"
+                },
+                "sha256": "1ff9bed4de728939600ec3c404a97e2ef7035cf1e1fde862bc05e563ab491974",
+                "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+                "version_id": null
+              }
+            ],
+            "query_dispatch_sha256": "70926dc4137a79488493e38ad9678f38e8c1095ddc33535ec6c9a7049be863a3",
+            "query_outcome_sha256": "59e8132e86026b3b406083b8989e230d2847a755b3328b5a4d9153672edaae8f",
+            "request_path": "evidence/attempts/readiness/Q3-sf2-m10240-n2/82604ff8-7b05-4d71-bcf2-179e764da54e/request.json",
+            "request_sha256": "f9b06d6d75cb40cc7eb961d22a79f265b580316235c98765258424a022b42603",
+            "trace_receipt_path": "evidence/attempts/readiness/Q3-sf2-m10240-n2/82604ff8-7b05-4d71-bcf2-179e764da54e/trace-auditor-receipt.json",
+            "trace_receipt_sha256": "3a38113476f921a1ec373b16e26381ddeab4aad74cfb798254e54425d9e82012"
+          },
+          {
+            "attempt_id": "76cab83f-ccba-4f85-967c-f044df426f12",
+            "job_number": 1,
+            "manifest_sha256": "958270a3ecb330e7500038514bc3e6548f5ebd2da8b0a0dd07e410b553f15bcd",
+            "objects": [
+              {
+                "bucket": "harsh-lambda-full-v1-356764711652",
+                "bytes": 24215,
+                "etag": "\"21d13e5965d311a47414ede714b284f6\"",
+                "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/jobs/job-00000001.json",
+                "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/jobs/job-00000001.json",
+                "response_metadata": {
+                  "AcceptRanges": "bytes",
+                  "ChecksumCRC32": "dG6klw==",
+                  "ChecksumType": "FULL_OBJECT",
+                  "ContentLength": 24215,
+                  "ContentType": "application/json",
+                  "ETag": "\"21d13e5965d311a47414ede714b284f6\"",
+                  "LastModified": "2026-10-27T12:20:42+00:00",
+                  "Metadata": {},
+                  "ResponseMetadata": {
+                    "ChecksumAlgorithm": "crc32",
+                    "HTTPHeaders": {
+                      "accept-ranges": "bytes",
+                      "content-length": "24215",
+                      "content-type": "application/json",
+                      "date": "Tue, 27 Oct 2026 12:47:05 GMT",
+                      "etag": "\"21d13e5965d311a47414ede714b284f6\"",
+                      "last-modified": "Tue, 27 Oct 2026 12:20:42 GMT",
+                      "server": "AmazonS3",
+                      "x-amz-checksum-crc32": "dG6klw==",
+                      "x-amz-checksum-type": "FULL_OBJECT",
+                      "x-amz-id-2": "B4nFT1LdjydlpdqbHjBq4V5IHlrpVbO8r3mJyt/Qd6yQZ4K2H1T3StqWIC64gETupoQGAeY6/2M=",
+                      "x-amz-request-id": "A3SJYV9GZCYKFAAQ",
+                      "x-amz-server-side-encryption": "AES256"
+                    },
+                    "HTTPStatusCode": 200,
+                    "HostId": "B4nFT1LdjydlpdqbHjBq4V5IHlrpVbO8r3mJyt/Qd6yQZ4K2H1T3StqWIC64gETupoQGAeY6/2M=",
+                    "RequestId": "A3SJYV9GZCYKFAAQ",
+                    "RetryAttempts": 0
+                  },
+                  "ServerSideEncryption": "AES256"
+                },
+                "sha256": "2d9892ee3275caa116ab461e9a37a0261073b7f661ec31b723722aee776afcc7",
+                "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+                "version_id": null
+              },
+              {
+                "bucket": "harsh-lambda-full-v1-356764711652",
+                "bytes": 56239,
+                "etag": "\"2443f3a99c06ff60d1b2be2664768c4a\"",
+                "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/results/job-00000001.json",
+                "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/results/job-00000001.json",
+                "response_metadata": {
+                  "AcceptRanges": "bytes",
+                  "ChecksumCRC32": "S3MfAA==",
+                  "ChecksumType": "FULL_OBJECT",
+                  "ContentLength": 56239,
+                  "ContentType": "application/json",
+                  "ETag": "\"2443f3a99c06ff60d1b2be2664768c4a\"",
+                  "LastModified": "2026-10-27T12:21:01+00:00",
+                  "Metadata": {},
+                  "ResponseMetadata": {
+                    "ChecksumAlgorithm": "crc32",
+                    "HTTPHeaders": {
+                      "accept-ranges": "bytes",
+                      "content-length": "56239",
+                      "content-type": "application/json",
+                      "date": "Tue, 27 Oct 2026 12:47:05 GMT",
+                      "etag": "\"2443f3a99c06ff60d1b2be2664768c4a\"",
+                      "last-modified": "Tue, 27 Oct 2026 12:21:01 GMT",
+                      "server": "AmazonS3",
+                      "x-amz-checksum-crc32": "S3MfAA==",
+                      "x-amz-checksum-type": "FULL_OBJECT",
+                      "x-amz-id-2": "OxSrQgmDhJ7m1qyMqH4OdwYwID3PJsQk0+tIOA/o0hguApbyDAqbSKnYaleNwiV3gajIKUYJF7Y=",
+                      "x-amz-request-id": "A3SR9FR995T84TBM",
+                      "x-amz-server-side-encryption": "AES256"
+                    },
+                    "HTTPStatusCode": 200,
+                    "HostId": "OxSrQgmDhJ7m1qyMqH4OdwYwID3PJsQk0+tIOA/o0hguApbyDAqbSKnYaleNwiV3gajIKUYJF7Y=",
+                    "RequestId": "A3SR9FR995T84TBM",
+                    "RetryAttempts": 0
+                  },
+                  "ServerSideEncryption": "AES256"
+                },
+                "sha256": "24e02196e456ce96a297c52e9e983caea6e1ddcda2d784864d23e134eaeb04ce",
+                "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+                "version_id": null
+              }
+            ],
+            "query_dispatch_sha256": "5966143aeda45625b73e1c742c8d5d90acbb9f7f7380537c2e02bb8eba0cce28",
+            "query_outcome_sha256": "dbd4d71c06760cecd54308e4f091e546f6e7ee0fadea5f3f04b8137a25b66529",
+            "request_path": "evidence/attempts/readiness/Q3-sf5-m10240-n1/76cab83f-ccba-4f85-967c-f044df426f12/request.json",
+            "request_sha256": "cef29e41760aa83b48d23442a4dd3324b40489a06d85817b6a992fd3517aba6b",
+            "trace_receipt_path": "evidence/attempts/readiness/Q3-sf5-m10240-n1/76cab83f-ccba-4f85-967c-f044df426f12/trace-auditor-receipt.json",
+            "trace_receipt_sha256": "3cea541119b749b1eb11f0865f5e633c71024dfe80e8922ef05e21209fe81319"
+          }
+        ],
+        "jobs_failed": 0,
+        "jobs_succeeded": 2,
+        "objects": [
+          {
+            "bucket": "harsh-lambda-full-v1-356764711652",
+            "bytes": 441,
+            "etag": "\"08d04ba8323f6c910b8d6a791f36ba5b\"",
+            "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/START.json",
+            "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/START.json",
+            "response_metadata": {
+              "AcceptRanges": "bytes",
+              "ChecksumCRC32": "loWYPA==",
+              "ChecksumType": "FULL_OBJECT",
+              "ContentLength": 441,
+              "ContentType": "application/json",
+              "ETag": "\"08d04ba8323f6c910b8d6a791f36ba5b\"",
+              "LastModified": "2026-10-27T12:19:34+00:00",
+              "Metadata": {},
+              "ResponseMetadata": {
+                "ChecksumAlgorithm": "crc32",
+                "HTTPHeaders": {
+                  "accept-ranges": "bytes",
+                  "content-length": "441",
+                  "content-type": "application/json",
+                  "date": "Tue, 27 Oct 2026 12:47:03 GMT",
+                  "etag": "\"08d04ba8323f6c910b8d6a791f36ba5b\"",
+                  "last-modified": "Tue, 27 Oct 2026 12:19:34 GMT",
+                  "server": "AmazonS3",
+                  "x-amz-checksum-crc32": "loWYPA==",
+                  "x-amz-checksum-type": "FULL_OBJECT",
+                  "x-amz-id-2": "rh63qla3mBCslChCtfLc0sgOqlizJCBKmiHKnZl4/iQwlzMvUOuKUuQkWny8j3RWUT+waK4iKZc=",
+                  "x-amz-request-id": "47ATBB3XTAG01DHG",
+                  "x-amz-server-side-encryption": "AES256"
+                },
+                "HTTPStatusCode": 200,
+                "HostId": "rh63qla3mBCslChCtfLc0sgOqlizJCBKmiHKnZl4/iQwlzMvUOuKUuQkWny8j3RWUT+waK4iKZc=",
+                "RequestId": "47ATBB3XTAG01DHG",
+                "RetryAttempts": 0
+              },
+              "ServerSideEncryption": "AES256"
+            },
+            "sha256": "5c95d8719c885576cb9194d1923efc065dbae52ea51e24d5fd7bfc343d11d929",
+            "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+            "version_id": null
+          },
+          {
+            "bucket": "harsh-lambda-full-v1-356764711652",
+            "bytes": 11580,
+            "etag": "\"444e47259476ac5b8eaaf21183c19244\"",
+            "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/jobs/job-00000000.json",
+            "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/jobs/job-00000000.json",
+            "response_metadata": {
+              "AcceptRanges": "bytes",
+              "ChecksumCRC32": "3YOL2Q==",
+              "ChecksumType": "FULL_OBJECT",
+              "ContentLength": 11580,
+              "ContentType": "application/json",
+              "ETag": "\"444e47259476ac5b8eaaf21183c19244\"",
+              "LastModified": "2026-10-27T12:19:35+00:00",
+              "Metadata": {},
+              "ResponseMetadata": {
+                "ChecksumAlgorithm": "crc32",
+                "HTTPHeaders": {
+                  "accept-ranges": "bytes",
+                  "content-length": "11580",
+                  "content-type": "application/json",
+                  "date": "Tue, 27 Oct 2026 12:47:04 GMT",
+                  "etag": "\"444e47259476ac5b8eaaf21183c19244\"",
+                  "last-modified": "Tue, 27 Oct 2026 12:19:35 GMT",
+                  "server": "AmazonS3",
+                  "x-amz-checksum-crc32": "3YOL2Q==",
+                  "x-amz-checksum-type": "FULL_OBJECT",
+                  "x-amz-id-2": "eNKpqaM/u+mbXbSzsiK9awbpPBixWG1KgQZo/tT+uFpXTprSYKGA7PaW0nOkRwcNhgb6CrbSMII=",
+                  "x-amz-request-id": "78DQ93QC65MT6ZX5",
+                  "x-amz-server-side-encryption": "AES256"
+                },
+                "HTTPStatusCode": 200,
+                "HostId": "eNKpqaM/u+mbXbSzsiK9awbpPBixWG1KgQZo/tT+uFpXTprSYKGA7PaW0nOkRwcNhgb6CrbSMII=",
+                "RequestId": "78DQ93QC65MT6ZX5",
+                "RetryAttempts": 0
+              },
+              "ServerSideEncryption": "AES256"
+            },
+            "sha256": "d729469c5ed341287bcd1ccc6da0ec954874402b3f62a8c7fa8bf23ce1591c7a",
+            "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+            "version_id": null
+          },
+          {
+            "bucket": "harsh-lambda-full-v1-356764711652",
+            "bytes": 33105,
+            "etag": "\"9297bf6bc8bb5396604d5e8fd4913177\"",
+            "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/results/job-00000000.json",
+            "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/results/job-00000000.json",
+            "response_metadata": {
+              "AcceptRanges": "bytes",
+              "ChecksumCRC32": "mLV4ww==",
+              "ChecksumType": "FULL_OBJECT",
+              "ContentLength": 33105,
+              "ContentType": "application/json",
+              "ETag": "\"9297bf6bc8bb5396604d5e8fd4913177\"",
+              "LastModified": "2026-10-27T12:19:44+00:00",
+              "Metadata": {},
+              "ResponseMetadata": {
+                "ChecksumAlgorithm": "crc32",
+                "HTTPHeaders": {
+                  "accept-ranges": "bytes",
+                  "content-length": "33105",
+                  "content-type": "application/json",
+                  "date": "Tue, 27 Oct 2026 12:47:04 GMT",
+                  "etag": "\"9297bf6bc8bb5396604d5e8fd4913177\"",
+                  "last-modified": "Tue, 27 Oct 2026 12:19:44 GMT",
+                  "server": "AmazonS3",
+                  "x-amz-checksum-crc32": "mLV4ww==",
+                  "x-amz-checksum-type": "FULL_OBJECT",
+                  "x-amz-id-2": "mgaYwlFh0jIIBadfcTWh1Q2N5frEih2hNVegLWqEWCV5Krprtr5vRI1fD8hUNrnZA6FKiOgoRC0=",
+                  "x-amz-request-id": "78DKQWZ41GREPWT3",
+                  "x-amz-server-side-encryption": "AES256"
+                },
+                "HTTPStatusCode": 200,
+                "HostId": "mgaYwlFh0jIIBadfcTWh1Q2N5frEih2hNVegLWqEWCV5Krprtr5vRI1fD8hUNrnZA6FKiOgoRC0=",
+                "RequestId": "78DKQWZ41GREPWT3",
+                "RetryAttempts": 0
+              },
+              "ServerSideEncryption": "AES256"
+            },
+            "sha256": "1ff9bed4de728939600ec3c404a97e2ef7035cf1e1fde862bc05e563ab491974",
+            "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+            "version_id": null
+          },
+          {
+            "bucket": "harsh-lambda-full-v1-356764711652",
+            "bytes": 24215,
+            "etag": "\"21d13e5965d311a47414ede714b284f6\"",
+            "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/jobs/job-00000001.json",
+            "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/jobs/job-00000001.json",
+            "response_metadata": {
+              "AcceptRanges": "bytes",
+              "ChecksumCRC32": "dG6klw==",
+              "ChecksumType": "FULL_OBJECT",
+              "ContentLength": 24215,
+              "ContentType": "application/json",
+              "ETag": "\"21d13e5965d311a47414ede714b284f6\"",
+              "LastModified": "2026-10-27T12:20:42+00:00",
+              "Metadata": {},
+              "ResponseMetadata": {
+                "ChecksumAlgorithm": "crc32",
+                "HTTPHeaders": {
+                  "accept-ranges": "bytes",
+                  "content-length": "24215",
+                  "content-type": "application/json",
+                  "date": "Tue, 27 Oct 2026 12:47:05 GMT",
+                  "etag": "\"21d13e5965d311a47414ede714b284f6\"",
+                  "last-modified": "Tue, 27 Oct 2026 12:20:42 GMT",
+                  "server": "AmazonS3",
+                  "x-amz-checksum-crc32": "dG6klw==",
+                  "x-amz-checksum-type": "FULL_OBJECT",
+                  "x-amz-id-2": "B4nFT1LdjydlpdqbHjBq4V5IHlrpVbO8r3mJyt/Qd6yQZ4K2H1T3StqWIC64gETupoQGAeY6/2M=",
+                  "x-amz-request-id": "A3SJYV9GZCYKFAAQ",
+                  "x-amz-server-side-encryption": "AES256"
+                },
+                "HTTPStatusCode": 200,
+                "HostId": "B4nFT1LdjydlpdqbHjBq4V5IHlrpVbO8r3mJyt/Qd6yQZ4K2H1T3StqWIC64gETupoQGAeY6/2M=",
+                "RequestId": "A3SJYV9GZCYKFAAQ",
+                "RetryAttempts": 0
+              },
+              "ServerSideEncryption": "AES256"
+            },
+            "sha256": "2d9892ee3275caa116ab461e9a37a0261073b7f661ec31b723722aee776afcc7",
+            "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+            "version_id": null
+          },
+          {
+            "bucket": "harsh-lambda-full-v1-356764711652",
+            "bytes": 56239,
+            "etag": "\"2443f3a99c06ff60d1b2be2664768c4a\"",
+            "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/results/job-00000001.json",
+            "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/results/job-00000001.json",
+            "response_metadata": {
+              "AcceptRanges": "bytes",
+              "ChecksumCRC32": "S3MfAA==",
+              "ChecksumType": "FULL_OBJECT",
+              "ContentLength": 56239,
+              "ContentType": "application/json",
+              "ETag": "\"2443f3a99c06ff60d1b2be2664768c4a\"",
+              "LastModified": "2026-10-27T12:21:01+00:00",
+              "Metadata": {},
+              "ResponseMetadata": {
+                "ChecksumAlgorithm": "crc32",
+                "HTTPHeaders": {
+                  "accept-ranges": "bytes",
+                  "content-length": "56239",
+                  "content-type": "application/json",
+                  "date": "Tue, 27 Oct 2026 12:47:05 GMT",
+                  "etag": "\"2443f3a99c06ff60d1b2be2664768c4a\"",
+                  "last-modified": "Tue, 27 Oct 2026 12:21:01 GMT",
+                  "server": "AmazonS3",
+                  "x-amz-checksum-crc32": "S3MfAA==",
+                  "x-amz-checksum-type": "FULL_OBJECT",
+                  "x-amz-id-2": "OxSrQgmDhJ7m1qyMqH4OdwYwID3PJsQk0+tIOA/o0hguApbyDAqbSKnYaleNwiV3gajIKUYJF7Y=",
+                  "x-amz-request-id": "A3SR9FR995T84TBM",
+                  "x-amz-server-side-encryption": "AES256"
+                },
+                "HTTPStatusCode": 200,
+                "HostId": "OxSrQgmDhJ7m1qyMqH4OdwYwID3PJsQk0+tIOA/o0hguApbyDAqbSKnYaleNwiV3gajIKUYJF7Y=",
+                "RequestId": "A3SR9FR995T84TBM",
+                "RetryAttempts": 0
+              },
+              "ServerSideEncryption": "AES256"
+            },
+            "sha256": "24e02196e456ce96a297c52e9e983caea6e1ddcda2d784864d23e134eaeb04ce",
+            "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+            "version_id": null
+          },
+          {
+            "bucket": "harsh-lambda-full-v1-356764711652",
+            "bytes": 383,
+            "etag": "\"1906dde03e74495a42fe13f7430189f7\"",
+            "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/5652b280-aa39-4617-9c2c-4992bc217dd5/END.json",
+            "path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/END.json",
+            "response_metadata": {
+              "AcceptRanges": "bytes",
+              "ChecksumCRC32": "ByZBtg==",
+              "ChecksumType": "FULL_OBJECT",
+              "ContentLength": 383,
+              "ContentType": "application/json",
+              "ETag": "\"1906dde03e74495a42fe13f7430189f7\"",
+              "LastModified": "2026-10-27T12:21:05+00:00",
+              "Metadata": {},
+              "ResponseMetadata": {
+                "ChecksumAlgorithm": "crc32",
+                "HTTPHeaders": {
+                  "accept-ranges": "bytes",
+                  "content-length": "383",
+                  "content-type": "application/json",
+                  "date": "Tue, 27 Oct 2026 12:47:06 GMT",
+                  "etag": "\"1906dde03e74495a42fe13f7430189f7\"",
+                  "last-modified": "Tue, 27 Oct 2026 12:21:05 GMT",
+                  "server": "AmazonS3",
+                  "x-amz-checksum-crc32": "ByZBtg==",
+                  "x-amz-checksum-type": "FULL_OBJECT",
+                  "x-amz-id-2": "42Q66U3PV5iY7hOoLbYeLuXY+hxRYIkanlwp8Pd047aUvV0RXMimtvOyKZDTkgKTe2kqoGbDqlQ=",
+                  "x-amz-request-id": "5SKJ7ZV5HAHDK89V",
+                  "x-amz-server-side-encryption": "AES256"
+                },
+                "HTTPStatusCode": 200,
+                "HostId": "42Q66U3PV5iY7hOoLbYeLuXY+hxRYIkanlwp8Pd047aUvV0RXMimtvOyKZDTkgKTe2kqoGbDqlQ=",
+                "RequestId": "5SKJ7ZV5HAHDK89V",
+                "RetryAttempts": 0
+              },
+              "ServerSideEncryption": "AES256"
+            },
+            "sha256": "c6becbf7a405013ca8660875b888ccd1ad69174148552148ec790ace513d9eb8",
+            "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+            "version_id": null
+          }
+        ],
+        "schema_version": 1,
+        "session_full_get_bytes": 125963,
+        "session_id": "5652b280-aa39-4617-9c2c-4992bc217dd5",
+        "session_source_sha256": "dd4127d611fdcbea4e9e8f45a99d0f279fd80c49580958b09a1b29f083a01e06",
+        "source_manifest_sha256": "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228",
+        "status": "AUTO_TERMINAL_FULLGET_AUDITED",
+        "terminal_evidence_path": "evidence/qualification/in-region-archive-auditor-v1/session-terminals/5652b280-aa39-4617-9c2c-4992bc217dd5.json",
+        "terminal_evidence_sha256": "d69f627aff9daf11abb2cf977a18edcb6f2c3f77c76129cd4150b41f998fe859",
+        "terminal_row_sha256": "edfc8d443e444b342152f7ba16303082b0b5499befae2627d36e2dd55f97dc36",
+        "terminal_status": "COMPLETED",
+        "total_full_get_bytes": 125963
+      },
+      "full_get_bytes": 126055,
+      "full_get_object_count": 7,
+      "proof_path": "evidence/qualification/json-stream-recovery-v1/accepted-batch-audit/5652b280-aa39-4617-9c2c-4992bc217dd5/auto-terminal-audit.json",
+      "proof_sha256": "b1d76fc2cd5a362837bec8cca9a3ce123db1b9e42d24c217ca27143dfdc4534a",
+      "query_ids": [
+        "82604ff8-7b05-4d71-bcf2-179e764da54e",
+        "76cab83f-ccba-4f85-967c-f044df426f12"
+      ],
+      "session_id": "5652b280-aa39-4617-9c2c-4992bc217dd5"
+    }
+  ],
+  "status": "AUTO_TERMINAL_SESSIONS_AUDITED",
+  "total_full_get_bytes": 126055,
+  "worker_invocations": 0
+}

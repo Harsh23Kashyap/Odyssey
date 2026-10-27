@@ -1,0 +1,22 @@
+{
+  "status": "FROZEN_EVIDENCE_ONLY_CANDIDATE_NOT_DISPATCHED",
+  "driver_sha256": "99bb82e4b27ed66e476536cf2f9792d7cf19d799eec33eb09c7e970fa11d62ae",
+  "integration_sha256": "5db9717563e84ce76f7f929d8cca1c87f22735a05dbe62f1ab3827ea98a891d1",
+  "test_action_id": "720e0c9662724cf9a048384f4af19c29",
+  "tests": 37,
+  "root_audit_action_id": "b1ff753eff0e493b9ce8d867ab7ec929",
+  "root_audit_sha256": "f94cb6492ab78a875b3645f72256d86c7f6741dfcd63efef8d108c84da971594",
+  "baseline": {
+    "accepted": 32,
+    "worker_dispatches": 42,
+    "worker_outcomes": 42,
+    "analysis_dispatches": 14,
+    "analysis_outcomes": 14,
+    "global_dispatches": 774,
+    "shared_readiness_dispatches": 143
+  },
+  "remaining_cells": 8,
+  "max_batches": 4,
+  "aws_calls": 0,
+  "native_changes": false
+}

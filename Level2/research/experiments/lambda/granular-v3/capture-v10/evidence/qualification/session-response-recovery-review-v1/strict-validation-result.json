@@ -1,0 +1,16 @@
+{
+  "status": "STRICT_V6_SCOPE_VERIFIED",
+  "command": "python3 evidence/qualification/session-response-recovery-review-v1/validate_recovered_session.py",
+  "exit_code": 0,
+  "validator_script_sha256": "2d6359cc63df09cedb6a40b96887157b40de466478b981548737bb7ea7c4bc43",
+  "original_terminal_evidence_sha256": "3a3a11de766ef150ad3a4a44af306a5082f7366f0b8563b46ad2caaae69c7de2",
+  "analysis_ledger_snapshot_sha256": "075449c72c0cbd3aee1420307bf3a0ef54b1f92dbeb045ad2a2123c86ab549a9",
+  "session_id": "ae812e30-e50a-489e-a9c7-8c71a257f80f",
+  "exact_query_ids": [
+    "adace5ad-5727-4ffc-81ef-85443f0fe1e9",
+    "b8731b38-cc9b-4662-9518-9b2c3f368d0c"
+  ],
+  "http_invoke_response": "NOT_RECOVERED_NOT_ASSERTED",
+  "aws_calls": 0,
+  "ledger_writes": 0
+}

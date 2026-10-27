@@ -1,0 +1,9 @@
+{
+  "python/archive_auditor_session.py": "ab38188d57cefe120e9b5a9b47fd3f8af6d33b8fe0bdb04d75d9f6aa9ea453ee",
+  "python/controller.py": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+  "evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py": "75fc2b975fe3cc0c48c4ce8cbf65070ff0e02b4e599d2fae995c88ae257ce928",
+  "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl": "9a05f045ade1d359d007058f5b2d32eb0598e5dae759c3fdd4d4379673791e63",
+  "evidence/qualification/in-region-archive-auditor/job-registry.jsonl": "a94c1d01580b81e27406be0b88b6ae27d3932b7ff10e7dec0d3e8da8598b365c",
+  "evidence/qualification/in-region-archive-auditor/job-budget.jsonl": "a94c1d01580b81e27406be0b88b6ae27d3932b7ff10e7dec0d3e8da8598b365c",
+  "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v6/runs/808153f9-0650-4cde-80f1-e3a6516e1321/batch-01/commands/readiness-cli/stderr.bin": "3f2dd02f7d509fb8f37f15fbf7b1dc093ebf64fd7e064eda5ca00c84f637d164"
+}

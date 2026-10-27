@@ -1,0 +1,28 @@
+{
+  "status": "NO_BLOCKING_FINDINGS_FOR_EVIDENCE_ONLY_V8_DRIVER",
+  "driver_sha256": "99bb82e4b27ed66e476536cf2f9792d7cf19d799eec33eb09c7e970fa11d62ae",
+  "seam_sha256": "5db9717563e84ce76f7f929d8cca1c87f22735a05dbe62f1ab3827ea98a891d1",
+  "accepted_batch_proof_sha256": "f94cb6492ab78a875b3645f72256d86c7f6741dfcd63efef8d108c84da971594",
+  "independently_validated_query_ids": [
+    "76cab83f-ccba-4f85-967c-f044df426f12",
+    "82604ff8-7b05-4d71-bcf2-179e764da54e"
+  ],
+  "strict_local_proof_validation": "PASSED_USING_ACTUAL_V8_VALIDATE_NONRESERVE_SESSION",
+  "full_get_bytes": 126055,
+  "recorded_full_suite_action": "720e0c9662724cf9a048384f4af19c29",
+  "recorded_full_suite_result": "37 tests passed; SUCCEEDED exit0",
+  "baseline": {
+    "global_dispatches": 774,
+    "shared_readiness_dispatches": 143,
+    "local_readiness_dispatches": 42,
+    "local_readiness_outcomes": 42,
+    "auditor_session_dispatches": 14,
+    "auditor_session_outcomes": 14,
+    "accepted_attempts": 32
+  },
+  "remaining_cells": 8,
+  "max_batches": 4,
+  "condition": "Actual root preflight and unchanged admission guards must pass",
+  "aws_calls": 0,
+  "operational_apply": false
+}
