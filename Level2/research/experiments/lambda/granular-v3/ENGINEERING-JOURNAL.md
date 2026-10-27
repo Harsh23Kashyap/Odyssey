@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Authoritative live checkpoint — V5 continuation, 27 October:** deployment verification `6bf9bf38c72448f680789f5c14321fa3` and final read-only preflight `e01fc9f0d7e142d69776ecd8430acfb4` passed. Runner `a481961a-875c-476d-adc1-2ca9165e08b6` stopped with a typed cache hold before dispatching its recorded first batch for `Q6-sf1-m10240-n1` and `Q18-sf2-m10240-n2`. The verified starting point is **26/40 accepted readiness cells**, all 36 earlier worker attempts and all 11 earlier audit sessions settled. The runner may advance at most seven audited two-cell batches; launch does not imply acceptance. The main campaign is not admitted, and discovery, confirmation and sealed reserve remain unstarted.
+**Authoritative checkpoint — 27 October:** readiness is **28/40 accepted**, with **38 worker dispatches / 38 outcomes** and **12 verifier-session dispatches / 12 outcomes**. Q6/SF1/N1 and Q18/SF2/N2 both passed all eight checks. The normal readiness action succeeded, but evidence-only supervisor V5 stopped because its global action-directory diff incorrectly included a failed parallel local test as a readiness child action. No query is pending, the ACK is retired, and neither accepted query will be rerun. A S3-only session audit and reviewed attribution fix are in progress before resuming the remaining twelve cells. Deployment, source/build and canonical local qualification remain current; the native runtime is unchanged. Main-campaign admission, discovery, confirmation and reserve remain unstarted.
 
 **Next dependency:** finish and audit the remaining readiness cells, then platform-readiness and operator mapping, followed by bounded stress, calibration, on/off overhead and fault qualification. The current controller source/build are `bf7c7881…` / `8477bc91…`; canonical local qualification is `b182e10d…`. No fresh native runtime is claimed. Subsequent paragraphs below are retained earlier checkpoints and must not be read as current live process or unresolved-attempt status.
 
@@ -125017,6 +125017,15 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 6b8f2cefdf9a49e6a421014dbe0f1aa9 | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/6b8f2cefdf9a49e6a421014dbe0f1aa9/terminal.json) |
 | 4e8f6436fea540929edcf705f7d88dd7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4e8f6436fea540929edcf705f7d88dd7/terminal.json) |
 | b3a063c780b945afa5fbd6c20e37fb2e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b3a063c780b945afa5fbd6c20e37fb2e/terminal.json) |
+| 47ce7fbe422f40cdaced5d876f864382 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/47ce7fbe422f40cdaced5d876f864382/terminal.json) |
+| 9aaaa0030d4a4b5bbce931211de3a535 | run-local-entrypoint-with-bounded-dns-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/9aaaa0030d4a4b5bbce931211de3a535/terminal.json) |
+| e298342dfa54451abd94fcb9be0fb6a9 | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/e298342dfa54451abd94fcb9be0fb6a9/terminal.json) |
+| 82879933c2af422781f552d4b7765fb7 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/82879933c2af422781f552d4b7765fb7/terminal.json) |
+| 690cf0faf2e349cab8e90077d12f8d9e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/690cf0faf2e349cab8e90077d12f8d9e/terminal.json) |
+| c13fdc6b6acf457f9936061adbdfbe6b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c13fdc6b6acf457f9936061adbdfbe6b/terminal.json) |
+| f32f810fff254cd39687905b48d5ce59 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f32f810fff254cd39687905b48d5ce59/terminal.json) |
+| ac14d9f1e93e478db64e34acf74c1b09 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ac14d9f1e93e478db64e34acf74c1b09/terminal.json) |
+| fd2fb199e7354a179f5b05ae36b42d35 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fd2fb199e7354a179f5b05ae36b42d35/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -186709,6 +186718,270 @@ python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-dr
 [Machine receipt](capture-v10/evidence/actions/b3a063c780b945afa5fbd6c20e37fb2e/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · 47ce7fbe422f40cdaced5d876f864382</summary>
+
+**Why:** Resume unchanged reviewed V5 after storage hold recovered above unchanged48GiB floor and fresh preflight b3a063c780b945afa5fbd6c20e37fb2e passed; no prior attempt charged
+
+**Command:**
+
+~~~sh
+python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v5/run_bounded_readiness.py --root . --qualification-sha b182e10d3c58dca4109062d92820a5a7df91d9e2f7ff6061a6b67dbd242c0b79 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:24:53.005329+00:00 · **UTC completion:** 2026-10-27T11:34:13.116165+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', 'evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v5/run_bounded_readiness.py', '--root', '.', '--qualification-sha', 'b182e10d3c58dca4109062d92820a5a7df91d9e2f7ff6061a6b67dbd242c0b79', '--apply']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/47ce7fbe422f40cdaced5d876f864382/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-bounded-dns-retries · SUCCEEDED · 9aaaa0030d4a4b5bbce931211de3a535</summary>
+
+**Why:** Run the named local Python entrypoint unchanged except for bounded getaddrinfo retries on amazonaws.com DNS gaierror; no HTTP/AWS request retries or IP overrides.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/dns_retry_adapter.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v5/ea09523e-4515-4d83-8f09-76bb4e90c684/batch-01/readiness-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' readiness --limit 2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:26:59.891255+00:00 · **UTC completion:** 2026-10-27T11:34:12.982751+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v5/ea09523e-4515-4d83-8f09-76bb4e90c684/batch-01/readiness-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "http_or_aws_retries_added": false,
+  "ip_overrides": false,
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "4c079b41567c239d14dfeee5f6ea6cfebd042d463622e20758d3664452321fe1"
+}
+```
+
+- [Artifact: evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v5/ea09523e-4515-4d83-8f09-76bb4e90c684/batch-01/readiness-cli/dns-events.jsonl](capture-v10/evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v5/ea09523e-4515-4d83-8f09-76bb4e90c684/batch-01/readiness-cli/dns-events.jsonl) · SHA-256 `367f606bdd3321bcbd20fd817832d3ab9c99db07c3ba9ed9eb3c276dc9ee376d`
+
+[Machine receipt](capture-v10/evidence/actions/9aaaa0030d4a4b5bbce931211de3a535/terminal.json)
+
+</details>
+
+<details><summary>readiness · SUCCEEDED · e298342dfa54451abd94fcb9be0fb6a9</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp6W7d8v/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' readiness --limit 2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:26:59.929580+00:00 · **UTC completion:** 2026-10-27T11:34:12.968276+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "readiness",
+  "completed_cells": 28,
+  "exhausted_cells": 0,
+  "new_attempts": 2,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/readiness.jsonl](capture-v10/evidence/raw/readiness.jsonl) · SHA-256 `01b789c08b3e902d6c4ecb8f071fc9fc90ad7608a30d739eafb8a99a3db7d2ba`
+
+[Machine receipt](capture-v10/evidence/actions/e298342dfa54451abd94fcb9be0fb6a9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 82879933c2af422781f552d4b7765fb7</summary>
+
+**Why:** Validate evidence-only pending stress supervisor caps, real production feasibility states, exact ACK cleanup, zero-dispatch cache holds and strict stress plan/wire scope; mocked IO only, no AWS.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:30:21.405869+00:00 · **UTC completion:** 2026-10-27T11:30:21.567281+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/bounded-stress-driver-v1', '-p', 'test_*.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/82879933c2af422781f552d4b7765fb7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 690cf0faf2e349cab8e90077d12f8d9e</summary>
+
+**Why:** Re-run stress offline guards after correcting test-only macOS /var to /private/var fixture alias; preserve first failure and original tests.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:30:53.746471+00:00 · **UTC completion:** 2026-10-27T11:30:53.900430+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/690cf0faf2e349cab8e90077d12f8d9e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c13fdc6b6acf457f9936061adbdfbe6b</summary>
+
+**Why:** Exercise complete synthetic stress slice through real reviewed ACK retirement, production cell state, mocked full-GET seam and immutable worker/auditor ledgers; no network or real dispatch.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:32:42.781181+00:00 · **UTC completion:** 2026-10-27T11:32:42.967524+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c13fdc6b6acf457f9936061adbdfbe6b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f32f810fff254cd39687905b48d5ce59</summary>
+
+**Why:** Verify stress supervisor retained success-observation checks, exact combined query/session budget deltas and qualification pin for reused command wrapper.
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:34:03.847668+00:00 · **UTC completion:** 2026-10-27T11:34:04.032324+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f32f810fff254cd39687905b48d5ce59/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ac14d9f1e93e478db64e34acf74c1b09</summary>
+
+**Why:** Prepare independent S3-only audit of completed two-query batch after supervisor receipt-attribution false stop; never reinvoke accepted SQL or duplicate outcomes
+
+**Command:**
+
+~~~sh
+python evidence/qualification/partial-audit-continuation-v1/auto-terminal-readiness-v1/audit_auto_terminal_sessions.py --root . --session-id 18b05a93-98f1-41eb-a408-22018637821b --query-id 53c56684-60e3-4d2c-886f-b3199fc75c7c --query-id 32c0128f-f53e-4b9d-bd64-e60c9a59333c --output-dir evidence/qualification/action-attribution-recovery-v1/accepted-batch-audit
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:36:27.022256+00:00 · **UTC completion:** 2026-10-27T11:36:47.603822+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ac14d9f1e93e478db64e34acf74c1b09/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fd2fb199e7354a179f5b05ae36b42d35</summary>
+
+**Why:** Perform root-reviewed S3-only full GET audit of already-terminal session with both accepted readiness queries; no Lambda invocation or ledger append
+
+**Command:**
+
+~~~sh
+python evidence/qualification/partial-audit-continuation-v1/auto-terminal-readiness-v1/audit_auto_terminal_sessions.py --root . --session-id 18b05a93-98f1-41eb-a408-22018637821b --query-id 53c56684-60e3-4d2c-886f-b3199fc75c7c --query-id 32c0128f-f53e-4b9d-bd64-e60c9a59333c --output-dir evidence/qualification/action-attribution-recovery-v1/accepted-batch-audit --apply --review evidence/qualification/action-attribution-recovery-v1/root-reviewed-auto-terminal.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:37:33.397219+00:00 · **UTC completion:** 2026-10-27T11:38:08.634415+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fd2fb199e7354a179f5b05ae36b42d35/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -189001,3 +189274,41 @@ A useful meeting explanation is: “The first join built from about 300 thousand
 The pinned source times build_time around shared-build future polling; it is not pure hash insertion. join_time measures probe processing and applicable final handling. These are accumulated native elapsed metrics, not OS CPU clocks. Parent/child work and asynchronous tasks can overlap. The query collection boundary is 8.695797082 seconds; full application-future time is 75.479360043 seconds. Adding all native operator timers to either wall boundary would double-count work. Native build memory is not total Lambda memory or peak process RSS.
 
 The individual Parquet-page example still requires matching verified raw chunks and decoding their page identities, compressed/uncompressed sizes, codec events and complete span boundaries. Saved page/event counts alone do not give per-page durations. This remains an explicit documentation dependency, which can use the existing archived invocation rather than rerunning SQL.
+
+
+### 2026-10-27 — Post-recovery readiness dispatch confirmed
+
+Fresh read-only preflight b3a063c780b945afa5fbd6c20e37fb2e passed. The unchanged V5 successor run ea09523e-4515-4d83-8f09-76bb4e90c684 is live. Its first dispatch is Q6-sf1-m10240-n1, attempt 53c56684-60e3-4d2c-886f-b3199fc75c7c. The ledger now has 37 dispatches and 36 outcomes; this is one pending query, not an accepted cell. Earlier V5 run a481... remains a zero-dispatch cache hold. No automatic replacement or budget refund occurred.
+
+The real Q3 join explanation is integrated in the study guide at engineering-real-join; HTML parsing, existing-ID preservation, duplicate-ID and fragment-target checks passed. Root refreshed stale checkpoint wording to V13, 586 local tests, 26 accepted readiness cells, 14 remaining and all 11 earlier verifier sessions settled. The example and exact storage-recovery inventory were pushed as d20105351.
+
+
+### 2026-10-27 — Q6/SF1 accepted; second cell dispatched
+
+Attempt 53c56684-60e3-4d2c-886f-b3199fc75c7c, Q6-sf1-m10240-n1, has a durable OUTCOME with all eight qualification flags true and no qualification errors. Its application-future handler target is 6,746,375,942 ns. Readiness now has 27 accepted cells. The live first batch advanced to Q18-sf2-m10240-n2; the ledger checkpoint is 38 dispatches / 37 outcomes. The pending second invocation is not counted as accepted. Native runtime, admission rules, attempt caps and reserve isolation remain unchanged.
+
+
+### Real Parquet page worked example — direct Snappy timing from saved trace
+
+The [Parquet-page evidence package](capture-v10/evidence/reports/meeting-parquet-page-v1/MEETING-PARQUET-PAGE.md) now documents actual page 4134 from the accepted Q3/SF10 invocation. It is the SNAPPY-compressed dictionary page of customer.parquet column c_custkey (INT64), row group 0, physical node 9, partition 0. A dictionary stores reusable values for later data-page decoding; its entry count is not the query-result row count.
+
+| Directly recorded quantity | Value |
+|---|---:|
+| Compressed bytes | 171,543 |
+| Uncompressed bytes | 342,856 |
+| Snappy decompressor span | 820,092 ns = 0.820092 ms |
+| Inclusive page setup | 842,183 ns = 0.842183 ms |
+| Dictionary installation | 452,608 ns = 0.452608 ms |
+| Dictionary entries | 42,857 |
+
+Snappy reduced this particular payload to about half its uncompressed size. The decompressor restored the bytes in its own directly measured boundary. Page setup includes that decompression, so adding both times double-counts the codec call. Dictionary installation was recorded afterward under its own span. These are elapsed local operations inside broader query work, not isolated OS CPU times or a representative average for all pages.
+
+The codec span 4136 has complete begin/end sequences 204689/204690, matching file/row-group/column/page/thread identity and Returned outcome. Use its explicit duration_ns=820092; emitted event offsets differ by 820923 ns because timestamp emission has its own boundaries. The worker clock is worker:b0fe236c-7545-4a24-b069-89aca8d5e700. We do not subtract clocks across machines.
+
+Exactly three archived full objects (chunks 0, 5 and 56; 5,146,616 bytes total) were rehydrated with archived If-Match ETags and exact full-object SHA-256/length verification. The actual pinned trace_reader decoded their records. Root independently checked all eight package file hashes and five source-snapshot hashes. Chunk 56 supplied the complete selected page spans. This proves the selected-page example and those chunks, not a fresh complete-invocation audit. No SQL query or Lambda invocation was needed. Complete original qualification remains in the accepted readiness observation.
+
+### 2026-10-27 — Successful batch preserved after supervisor attribution false stop
+
+Both new attempts passed all eight flags with zero errors: Q6/SF1/N1 53c56684-60e3-4d2c-886f-b3199fc75c7c and Q18/SF2/N2 32c0128f-f53e-4b9d-bd64-e60c9a59333c, at 10,240 MB. Normal readiness action e298342dfa54451abd94fcb9be0fb6a9 returned PARTIAL with completed_cells=28, exhausted_cells=0 and archive_audit_closure=CLOSED. There are 38 worker dispatches / 38 outcomes and 12 audit-session dispatches / 12 outcomes. Global charges are 768/15,584 and shared readiness 139/181.
+
+The evidence-only V5 supervisor nevertheless stopped with CLI_ACTION_RECEIPT_NOT_SUCCESSFUL. Root inspected the recorded command receipt: it selected every new global action directory created during its subprocess, including unrelated parallel engineering test failure 82879933c2af422781f552d4b7765fb7. Its real readiness and DNS-wrapper actions both succeeded. This is an attribution defect in the local supervisor, not a failed SQL run. All original receipts remain unchanged; a separate S3-only terminal-session audit and reviewed successor runner are being prepared. No successful query is rerun and no failure is erased.

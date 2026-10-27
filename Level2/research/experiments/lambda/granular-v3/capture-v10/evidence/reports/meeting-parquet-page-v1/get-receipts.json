@@ -1,0 +1,164 @@
+[
+  {
+    "ordinal": 0,
+    "bytes": 1646664,
+    "sha256": "190f6583724b144234e31d0f80452ccb1a7a3f58b2465fe29863c5b576466793",
+    "source": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 1646664,
+      "etag": "\"9be6026491875f79b8b5e6942de2f146\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf10-m10240-n1/b0fe236c-7545-4a24-b069-89aca8d5e700/trace/chunk-00000000.gtrace",
+      "sha256": "190f6583724b144234e31d0f80452ccb1a7a3f58b2465fe29863c5b576466793",
+      "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+      "verification_service": {
+        "code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+        "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
+        "source_sha256": "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228",
+        "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+        "version": "1"
+      },
+      "version_id": null,
+      "version_state": "UNVERSIONED"
+    },
+    "request_command": [
+      "aws",
+      "--profile",
+      "edinburgh-shyam",
+      "--region",
+      "us-west-1",
+      "s3api",
+      "get-object",
+      "--bucket",
+      "harsh-lambda-full-v1-356764711652",
+      "--key",
+      "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf10-m10240-n1/b0fe236c-7545-4a24-b069-89aca8d5e700/trace/chunk-00000000.gtrace",
+      "--if-match",
+      "\"9be6026491875f79b8b5e6942de2f146\"",
+      "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/reports/meeting-parquet-page-v1/chunk-00000000.gtrace"
+    ],
+    "response": {
+      "AcceptRanges": "bytes",
+      "LastModified": "2026-10-27T10:16:09+00:00",
+      "ContentLength": 1646664,
+      "ETag": "\"9be6026491875f79b8b5e6942de2f146\"",
+      "ChecksumSHA256": "GQ9lg3JLFEI04x0PgEUsyxp6P1iyRl/imGPFtXZGZ5M=",
+      "ChecksumType": "FULL_OBJECT",
+      "ContentType": "application/octet-stream",
+      "ServerSideEncryption": "AES256",
+      "Metadata": {
+        "sha256": "190f6583724b144234e31d0f80452ccb1a7a3f58b2465fe29863c5b576466793"
+      }
+    },
+    "started_utc": "2026-10-27T11:28:12.854068+00:00",
+    "finished_utc": "2026-10-27T11:28:16.087577+00:00",
+    "verification": "FULL_GET_LENGTH_SHA256_AND_ETAG_MATCH"
+  },
+  {
+    "ordinal": 5,
+    "bytes": 732344,
+    "sha256": "f5324de197d8975b79a28a5bee3d638fb7191b4206bf4b4a6ae34b624d7ee143",
+    "source": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 732344,
+      "etag": "\"84cdf25cdf689b180e7dd0c195319052\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf10-m10240-n1/b0fe236c-7545-4a24-b069-89aca8d5e700/trace/chunk-00000005.gtrace",
+      "sha256": "f5324de197d8975b79a28a5bee3d638fb7191b4206bf4b4a6ae34b624d7ee143",
+      "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+      "verification_service": {
+        "code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+        "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
+        "source_sha256": "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228",
+        "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+        "version": "1"
+      },
+      "version_id": null,
+      "version_state": "UNVERSIONED"
+    },
+    "request_command": [
+      "aws",
+      "--profile",
+      "edinburgh-shyam",
+      "--region",
+      "us-west-1",
+      "s3api",
+      "get-object",
+      "--bucket",
+      "harsh-lambda-full-v1-356764711652",
+      "--key",
+      "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf10-m10240-n1/b0fe236c-7545-4a24-b069-89aca8d5e700/trace/chunk-00000005.gtrace",
+      "--if-match",
+      "\"84cdf25cdf689b180e7dd0c195319052\"",
+      "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/reports/meeting-parquet-page-v1/chunk-00000005.gtrace"
+    ],
+    "response": {
+      "AcceptRanges": "bytes",
+      "LastModified": "2026-10-27T10:16:14+00:00",
+      "ContentLength": 732344,
+      "ETag": "\"84cdf25cdf689b180e7dd0c195319052\"",
+      "ChecksumSHA256": "9TJN4ZfYl1t5oopb7j1jj7cZG0IGv0tKauNLYk1+4UM=",
+      "ChecksumType": "FULL_OBJECT",
+      "ContentType": "application/octet-stream",
+      "ServerSideEncryption": "AES256",
+      "Metadata": {
+        "sha256": "f5324de197d8975b79a28a5bee3d638fb7191b4206bf4b4a6ae34b624d7ee143"
+      }
+    },
+    "started_utc": "2026-10-27T11:28:27.340726+00:00",
+    "finished_utc": "2026-10-27T11:28:30.570415+00:00",
+    "verification": "FULL_GET_LENGTH_SHA256_AND_ETAG_MATCH"
+  },
+  {
+    "ordinal": 56,
+    "bytes": 2767608,
+    "sha256": "368879bc3539fa9e24f1a6b705c3387d5c70b873bcaa141477203fefe3f10071",
+    "source": {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 2767608,
+      "etag": "\"4d271655bd33b6cc30add3c6dbef3b38\"",
+      "key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf10-m10240-n1/b0fe236c-7545-4a24-b069-89aca8d5e700/trace/chunk-00000056.gtrace",
+      "sha256": "368879bc3539fa9e24f1a6b705c3387d5c70b873bcaa141477203fefe3f10071",
+      "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+      "verification_service": {
+        "code_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+        "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
+        "source_sha256": "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228",
+        "trace_reader_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+        "version": "1"
+      },
+      "version_id": null,
+      "version_state": "UNVERSIONED"
+    },
+    "request_command": [
+      "aws",
+      "--profile",
+      "edinburgh-shyam",
+      "--region",
+      "us-west-1",
+      "s3api",
+      "get-object",
+      "--bucket",
+      "harsh-lambda-full-v1-356764711652",
+      "--key",
+      "campaigns/lambda-granular-v3-capture-r10/readiness/Q3-sf10-m10240-n1/b0fe236c-7545-4a24-b069-89aca8d5e700/trace/chunk-00000056.gtrace",
+      "--if-match",
+      "\"4d271655bd33b6cc30add3c6dbef3b38\"",
+      "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/reports/meeting-parquet-page-v1/chunk-00000056.gtrace"
+    ],
+    "response": {
+      "AcceptRanges": "bytes",
+      "LastModified": "2026-10-27T10:17:06+00:00",
+      "ContentLength": 2767608,
+      "ETag": "\"4d271655bd33b6cc30add3c6dbef3b38\"",
+      "ChecksumSHA256": "Noh5vDU5+p4k8aa3BcM4fVxwuHO8qhQUdyA/7+PxAHE=",
+      "ChecksumType": "FULL_OBJECT",
+      "ContentType": "application/octet-stream",
+      "ServerSideEncryption": "AES256",
+      "Metadata": {
+        "sha256": "368879bc3539fa9e24f1a6b705c3387d5c70b873bcaa141477203fefe3f10071"
+      }
+    },
+    "started_utc": "2026-10-27T11:28:51.321526+00:00",
+    "finished_utc": "2026-10-27T11:32:34.041428+00:00",
+    "verification": "FULL_GET_LENGTH_SHA256_AND_ETAG_MATCH"
+  }
+]

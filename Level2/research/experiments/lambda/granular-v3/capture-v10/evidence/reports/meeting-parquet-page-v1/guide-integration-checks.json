@@ -1,0 +1,11 @@
+{
+  "html_parsed": true,
+  "all_old_ids_preserved": true,
+  "duplicate_ids": [],
+  "new_missing_fragment_targets": [],
+  "evidence_links_exist": true,
+  "only_targeted_replacement_and_insertion": true,
+  "before_sha256": "1308ceaad85af1b9a7234954d344c264351ac93c522509a2ecbe6bc01d5f3b89",
+  "after_sha256": "afc62a46523fe37da4d8433057a363862a8b786ee58432f23d2a6590c6429002",
+  "added_anchor": "engineering-real-parquet-page"
+}
