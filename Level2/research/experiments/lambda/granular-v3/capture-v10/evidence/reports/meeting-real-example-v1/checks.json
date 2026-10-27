@@ -1,0 +1,8 @@
+{
+  "metric_extraction_matches_selected_row": true,
+  "disjoint_model_stages_sum_to_handler": true,
+  "qualification_errors": [],
+  "no_aws_calls": true,
+  "no_reserve_reads": true,
+  "draft_sha256": "3e10c019146f6a13e08aa43367a99315c19b02c5c1a7d2f3a620098a6c935950"
+}

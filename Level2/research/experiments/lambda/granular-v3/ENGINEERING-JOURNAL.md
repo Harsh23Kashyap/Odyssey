@@ -188979,3 +188979,25 @@ Root reviewed the full V4-to-V5 diff and actual context pins; all 26 bounded-run
 V5 run a481961a-875c-476d-adc1-2ca9165e08b6 terminally stopped with READINESS_CACHE_HOLD_NO_DISPATCH_REQUIRES_RECOVERY. Its first normal readiness command returned a typed cache hold with zero new dispatches, zero outcomes and unchanged analysis ledger. The owned ACK was retired. The failure is retained in action 2af933512d2a4cd7b40430ee05415b27; its successful underlying command does not mean readiness completed.
 
 Inspection found 17,951,152,886 logical bytes of regenerable .rlib/.rmeta/.o files in inactive cloudwatch-only-v1/target/debug. No compiler was active. Recorded recovery 4e8f6436fea540929edcf705f7d88dd7 inventories all 55,746 exact paths before pruning only those generated intermediates. No source, evidence, executable, release binary or dependency source was removed. The inventory is evidence/build/legacy-rebuildable-debug-intermediates-1793100210696622000.json. Free bytes afterward were 65,012,281,344, above the unchanged 51,539,607,552-byte dispatch floor. A fresh V5 preflight is running before another launch; the 26/40 readiness count and all attempt charges remain unchanged.
+
+
+### Real join worked example for the meeting — saved Q3/SF10 evidence
+
+This is an accepted readiness invocation, b0fe236c-7545-4a24-b069-89aca8d5e700, not a fitted-model result. The exact selected ledger row, plan, native metrics and interpretation sources are preserved in [the worked-example evidence package](capture-v10/evidence/reports/meeting-real-example-v1/MEETING-EXAMPLE-DRAFT.md). No query was rerun for this explanation.
+
+A hash join first prepares a lookup structure from its build input. It then visits rows from its probe input and looks for matching keys. The real plan filters customers to the BUILDING segment and orders to dates before 15 March 1995. Node 6 joins customer keys, producing qualifying orders. Node 4 uses those orders as its build input, then probes with line items shipped after that date. Later aggregation and sorting compute the top query results. Both actual joins are inner joins using CollectLeft and partition 0.
+
+| Saved quantity | Node 6: customers with orders | Node 4: orders with line items |
+|---|---:|---:|
+| Build rows | 300,276 | 1,461,923 |
+| Probe rows | 7,289,442 | 32,334,250 |
+| Output rows | 1,461,923 | 302,114 |
+| Native build_time | 0.120247936 s | 1.757717059 s |
+| Native join_time | 0.201705352 s | 0.774062546 s |
+| Native build memory gauge | 11,315,176 bytes | 59,042,408 bytes |
+
+A useful meeting explanation is: “The first join built from about 300 thousand qualifying customers and consumed about 7.3 million order rows. Its 1.46 million matching rows became the build input for the second join, which consumed about 32.3 million line-item rows. We saved the actual plan, row counts and each join’s native build and probe-processing timings so we can investigate the processing differences from the archive.”
+
+The pinned source times build_time around shared-build future polling; it is not pure hash insertion. join_time measures probe processing and applicable final handling. These are accumulated native elapsed metrics, not OS CPU clocks. Parent/child work and asynchronous tasks can overlap. The query collection boundary is 8.695797082 seconds; full application-future time is 75.479360043 seconds. Adding all native operator timers to either wall boundary would double-count work. Native build memory is not total Lambda memory or peak process RSS.
+
+The individual Parquet-page example still requires matching verified raw chunks and decoding their page identities, compressed/uncompressed sizes, codec events and complete span boundaries. Saved page/event counts alone do not give per-page durations. This remains an explicit documentation dependency, which can use the existing archived invocation rather than rerunning SQL.

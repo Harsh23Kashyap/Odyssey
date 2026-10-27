@@ -1,0 +1,10 @@
+{
+  "content_only_exact_insertion": true,
+  "all_previous_ids_preserved": true,
+  "duplicate_ids": [],
+  "new_missing_fragment_targets": [],
+  "new_anchor": "engineering-real-join",
+  "before_sha256": "ce8a1a7bb67eb53ef2ad9e0af6572fc8d7bb92c99c4b0841bd2e6fddde05d17c",
+  "after_sha256": "99177fdb2f3c11426262b72346ede6c498c497da174aaf245fe2a1fbc09b34fb",
+  "inserted_characters": 4195
+}
