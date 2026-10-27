@@ -1,0 +1,86 @@
+[package]
+name = "edinburgh-granular-v3"
+version = "0.3.0"
+edition = "2021"
+autobins = false
+
+[features]
+default = []
+lambda = ["dep:lambda_runtime", "dep:aws-config", "dep:aws-sdk-s3", "dep:ureq"]
+
+[dependencies]
+base64 = "=0.22.1"
+datafusion = "=50.3.0"
+arrow-json = "=56.2.1"
+parquet = "=56.2.1"
+tokio = { version = "=1.53.1", features = ["full"] }
+futures = "0.3"
+anyhow = "1"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "raw_value"] }
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+granular-trace = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/granular-trace" }
+telemetry-fixed-heap = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-fixed-heap" }
+telemetry-shared-ring = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/crates/telemetry-shared-ring" }
+lambda_runtime = { version = "0.14", optional = true }
+aws-config = { version = "1", optional = true }
+aws-sdk-s3 = { version = "1", optional = true }
+ureq = { version = "=3.1.4", default-features = false, optional = true }
+
+[[bin]]
+name = "bootstrap"
+path = "src/bin/bootstrap.rs"
+required-features = ["lambda"]
+
+[[bin]]
+name = "telemetry-extension"
+path = "src/bin/telemetry_extension_main.rs"
+required-features = ["lambda"]
+
+[[bin]]
+name = "telemetry-memory-probe"
+path = "src/bin/telemetry_memory_probe.rs"
+required-features = ["lambda"]
+
+[[bin]]
+name = "local-run"
+path = "src/bin/local_run.rs"
+
+[patch.crates-io]
+lambda_runtime = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/lambda_runtime-0.14.4" }
+tempfile = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/tempfile-3.27.0" }
+datafusion-physical-expr = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-physical-expr-50.3.0" }
+datafusion = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-50.3.0" }
+datafusion-optimizer = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-optimizer-50.3.0" }
+datafusion-physical-plan = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-physical-plan-50.3.0" }
+datafusion-datasource-parquet = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/datafusion-datasource-parquet-50.3.0" }
+parquet = { path = "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/vendor/parquet-56.2.1" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[[bin]]
+name = "workspace-sampler-probe"
+path = "src/bin/workspace_sampler_probe.rs"
+
+[[bin]]
+name = "target-process-probe"
+path = "src/bin/target_process_probe.rs"
+
+[[bin]]
+name = "remote-trace-probe"
+path = "src/bin/remote_trace_probe.rs"
+
+[[bin]]
+name = "remote-query-probe"
+path = "src/bin/remote_query_probe.rs"
+
+[[bin]]
+name = "runtime-response-probe"
+path = "src/bin/runtime_response_probe.rs"

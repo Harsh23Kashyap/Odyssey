@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "STAGED_RUNTIME_ONLY_NOT_ARCHIVED_NOT_QUALIFIED",
+  "base_runtime_v1_source_identities_path": "evidence/qualification/output-fixture-runtime-v1/source-identities.json",
+  "base_runtime_v1_source_identities_sha256": "0ecbcb90a1f84df062ff45a5fd2e9119649e78e7dd55a665d9ee7bf822bf399e",
+  "offline_fixture_manifest_path": "evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json",
+  "offline_fixture_manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+  "fixture_publisher_path": "evidence/qualification/fixture-archive-publisher-v1/publish_fixtures.py",
+  "fixture_publisher_sha256": "2165326406ef7f21e6e76c64387af5c4c43b720d1230b37f90be1c037986c11a",
+  "runtime_v2_source_identities_path": "evidence/qualification/output-fixture-runtime-v2/source-identities.json",
+  "runtime_v2_source_identities_sha256": "a82ded70202e2baa86d98965ea122181be42d5bef502641cb473198679dd7b48",
+  "runtime_v2_diff_path": "evidence/qualification/output-fixture-runtime-v2/candidate.diff",
+  "runtime_v2_diff_sha256": "d6fc8afc9ddd4f847430de07eff086a5621c92e9c7f82c72a1c760f433dcb1eb",
+  "candidate_python_source_sha256": {
+    "controller.py": "5252d2a1de2f8cda66811ec9668b34ac969d8145b287b5e90f01ddc471fd5d48",
+    "qualification.py": "3dadbbfb39b3641ee80ff790429794e62ce4f24161d1b53d0dd48c6847e08c69",
+    "output_fixture_contract.py": "147c2bfe760f4594e6c07249266e7f77210f93bc9e4f740cd3c22038d95fccf7"
+  },
+  "candidate_native_source_sha256": {
+    "auxiliary.rs": "457243a9c3632059eb2b2c58c5df917d44198976d839a6ecf84d3f47d1be016e",
+    "s3.rs": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435",
+    "bin/bootstrap.rs": "182b241deb469e3a5cf0cf30bcfdae2341171a0cf810a5fba4629bc794e25f85"
+  },
+  "test_files": {
+    "tests/test_fixture_only_request.py": "613d1f881024be7524857b7f572b30423b72954b131afb6f92ddb03b20e6cf1c",
+    "tests/test_output_fixture_contract.py": "c8dcd3bdf40774986cf376e2d4de29c28c3937e4b7d2baad9deb5e314518a7ab"
+  },
+  "readme_sha256": "4fe57c1d36ad7f1e932b83d2581f9c0039ed1ece474bcd500564e7b44d7066fd",
+  "archive_catalog_status": "NOT_ARCHIVED",
+  "native_build_status": "NOT_RUN",
+  "operational_qualification_status": "NOT_QUALIFIED"
+}

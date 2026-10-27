@@ -1,0 +1,755 @@
+diff -ruN --exclude=__pycache__ original/config/output-fixture-catalog.json candidate/config/output-fixture-catalog.json
+--- original/config/output-fixture-catalog.json	1970-01-01 05:30:00
++++ candidate/config/output-fixture-catalog.json	2026-10-28 01:32:33
+@@ -0,0 +1,11 @@
++{
++  "schema_version": 1,
++  "status": "NOT_ARCHIVED",
++  "manifest_path": "evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json",
++  "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
++  "source_pins": {
++    "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
++    "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
++  },
++  "fixtures": []
++}
+diff -ruN --exclude=__pycache__ original/python/controller.py candidate/python/controller.py
+--- original/python/controller.py	2026-10-28 01:24:13
++++ candidate/python/controller.py	2026-10-28 01:37:16
+@@ -226,8 +226,52 @@
+         return 'conditioning' if self.conditioned < self.definition['conditioning'] else 'retained'
+ 
+ 
++def _output_role_bindings_for_cohort(root, config, order, generation, main_index):
++    """Load separate output bindings for ledger/report callers after qualification."""
++    path = Path(root) / 'evidence/qualification/output-only-deployment-v1/output-role.json'
++    if path.is_symlink():
++        raise ValueError('OUTPUT_ROLE_MANIFEST_SYMLINK')
++    workloads_path = Path(root) / 'config/workloads.json'
++    if not workloads_path.is_file():
++        return None
++    workloads = json.loads(workloads_path.read_text())
++    output_ids = {row['cell_id'] for row in workloads.get('output_cells', [])}
++    if not output_ids:
++        return None
++    pending_bindings = {cell_id: {'role': 'pending',
++        'role_manifest_sha256': digest(path) if path.is_file() else None}
++        for cell_id in output_ids}
++    if not path.is_file():
++        return pending_bindings
++    try:
++        manifest = json.loads(path.read_text())
++    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
++        raise ValueError('OUTPUT_ROLE_MANIFEST_INVALID') from exc
++    main_identity = {'source_freeze_sha256': generation.source_freeze_sha256,
++                     'build_manifest_sha256': generation.build_manifest_sha256,
++                     'worker_package_sha256': generation.worker_package_sha256,
++                     'telemetry_layer_sha256': generation.telemetry_layer_sha256,
++                     'telemetry_layer_arn': (main_index.get('telemetry_layer') or {}).get('arn')}
++    if manifest.get('status') == 'PENDING_OUTPUT_ROLE_QUALIFICATION':
++        if manifest.get('role') != 'output' or manifest.get('main_identity') != main_identity:
++            raise ValueError('OUTPUT_ROLE_PENDING_TEMPLATE_MAIN_IDENTITY_MISMATCH')
++        return pending_bindings
++    from worker_roles import load_output_role, select_worker_role
++    output_role = load_output_role(root, config,
++        Path('evidence/qualification/output-only-deployment-v1/output-role.json'),
++        main_identity=main_identity)
++    main_by_memory = {row['memory_mb']: row for row in main_index['functions']}
++    result = {}
++    for cell in order:
++        selected = select_worker_role(cell, workloads, main_by_memory, output_role)
++        if selected.get('role') == 'output':
++            result[cell['cell_id']] = selected
++    return result
++
++
+ def deployment_generation_cohort(root, config, block, order, records, require_restart_review=False,
+-                                generation_override=None, generation_bridge=None):
++                                generation_override=None, generation_bridge=None,
++                                role_bindings=None):
+     """Return current-generation outcomes only after an explicit immutable-prefix review.
+ 
+     Dispatches remain in the state object and continue to count against every cap.
+@@ -251,25 +295,43 @@
+     else:
+         generation = generation_override
+     index = load_generation_index(generation, config)
++    if role_bindings is None and block == 'auxiliary':
++        role_bindings = _output_role_bindings_for_cohort(root, config, order, generation, index)
+     by_memory = {row['memory_mb']: row for row in index['functions']}
+     cell_memory = {row['cell_id']: row['memory_mb'] for row in order}
+     dispatches = {row['attempt_id']: row for row in records if row['record_type'] == 'DISPATCH'}
+     outcomes = {row['attempt_id']: row for row in records if row['record_type'] in ('OUTCOME', 'RESOLUTION')}
+ 
++    def expected_identity_for_cell(cell_id, memory):
++        role_binding = (role_bindings or {}).get(cell_id)
++        if role_binding is not None:
++            if isinstance(role_binding, dict) and role_binding.get('role') == 'pending':
++                return None
++            if not isinstance(role_binding, dict) or role_binding.get('role') != 'output':
++                raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_INVALID')
++            row = role_binding.get('deployment')
++            if not isinstance(row, dict) or row.get('memory_mb') != memory:
++                raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_INVALID')
++            return {'function_name': row.get('function_name'), 'version': row.get('version'),
++                    'package_sha256': row.get('package_sha256'), 'role': 'output',
++                    'role_manifest_sha256': role_binding.get('role_manifest_sha256')}
++        current = by_memory.get(memory)
++        if not isinstance(current, dict):
++            return None
++        return {'function_name': current.get('function_name'), 'version': current.get('version'),
++                'package_sha256': current.get('package_sha256')}
++
+     def is_current(attempt_id):
+         dispatch = dispatches.get(attempt_id)
+         if not dispatch:
+             return False
+-        memory = cell_memory.get(dispatch.get('cell_id'))
+-        current = by_memory.get(memory)
++        cell_id = dispatch.get('cell_id')
++        memory = cell_memory.get(cell_id)
+         observed = dispatch.get('deployment_identity')
+-        if not isinstance(current, dict) or not isinstance(observed, dict):
++        expected_dispatch = expected_identity_for_cell(cell_id, memory)
++        if expected_dispatch is None or not isinstance(observed, dict):
+             return False
+-        return observed == {
+-            'function_name': current.get('function_name'),
+-            'version': current.get('version'),
+-            'package_sha256': current.get('package_sha256'),
+-        }
++        return observed == expected_dispatch
+ 
+     current_ids = {attempt_id for attempt_id in outcomes if is_current(attempt_id)}
+     historical_ids = sorted(set(outcomes) - current_ids)
+@@ -280,6 +342,23 @@
+         'telemetry_layer_sha256': generation.telemetry_layer_sha256,
+         'function_prefix': generation.function_prefix,
+     }
++    if role_bindings:
++        if all(row.get('role') == 'pending' for row in role_bindings.values()):
++            role_manifests = {row.get('role_manifest_sha256') for row in role_bindings.values()}
++            if len(role_manifests) != 1:
++                raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_SET_INVALID')
++            identity['role_generations'] = {'output': {'status': 'PENDING',
++                'role_manifest_sha256': next(iter(role_manifests)),
++                'output_cells': sorted(role_bindings)}}
++        else:
++            output_roles = {row.get('role_manifest_sha256') for row in role_bindings.values()}
++            if len(output_roles) != 1 or not next(iter(output_roles)):
++                raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_SET_INVALID')
++            identity['role_generations'] = {'output': {
++                'status': 'QUALIFIED', 'role_manifest_sha256': next(iter(output_roles)),
++                'output_cells': sorted(role_bindings),
++                'package_sha256s': sorted({row['deployment']['package_sha256'] for row in role_bindings.values()}),
++            }}
+     bridge_provenance = generation_bridge
+     receipt_path = root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json')
+     receipt_sha = None
+@@ -326,9 +405,7 @@
+             if dispatch is None:
+                 raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_PREFIX_ORPHAN:' + block)
+             memory = cell_memory.get(dispatch.get('cell_id'))
+-            current = by_memory.get(memory)
+-            expected_dispatch = ({'function_name': current.get('function_name'), 'version': current.get('version'),
+-                                  'package_sha256': current.get('package_sha256')} if current else None)
++            expected_dispatch = expected_identity_for_cell(dispatch.get('cell_id'), memory)
+             if dispatch.get('deployment_identity') != expected_dispatch:
+                 reviewed.append({
+                     'attempt_id': attempt_id,
+@@ -1322,7 +1399,7 @@
+     return contract
+ 
+ 
+-def build_request(root, config, block, cell, attempt_id):
++def build_request(root, config, block, cell, attempt_id, worker_selection=None):
+     root = Path(root)
+     manifest_path = root / 'config/dataset-manifest.json'; manifest = json.loads(manifest_path.read_text())
+     workload = None
+@@ -1376,6 +1453,14 @@
+         config.get('telemetry_resource_contract', {}).get('request_reference_cap_bytes', MAX_REFERENCE_JSON_BYTES))
+     if reference.get('sql_sha256') != sql_sha:
+         raise ValueError('REFERENCE_SQL_MISMATCH')
++    output_fixture = None
++    output_fixture_catalog_sha256 = None
++    if workload is not None and cell.get('auxiliary_kind') == 'output':
++        from output_fixture_contract import descriptor_for
++        output_fixture = descriptor_for(
++            root, config['aws']['bucket'], workload, sql_sha,
++            digest(manifest_path), digest(root / 'config/workloads.json'), reference_sha256)
++        output_fixture_catalog_sha256 = output_fixture['catalog_sha256']
+     features = {'input_bytes': sum(x['size_bytes'] for x in inputs), 'input_rows': sum(x['rows'] for x in inputs),
+                 'object_count': len(inputs), 'memory_mb': cell['memory_mb'], 'target_partitions': cell['target_partitions']}
+     catalog_path = root / ('config/auxiliary-preinvoke-catalog.json' if workload else 'config/preinvoke-catalog.json')
+@@ -1399,6 +1484,9 @@
+             raise ValueError('AUXILIARY_PREINVOKE_CATALOG_CELL_MISSING')
+     elif workload:
+         raise ValueError('AUXILIARY_PREINVOKE_CATALOG_REQUIRED')
++    selected_build = (worker_selection['package_sha256'] if worker_selection
++                      and worker_selection.get('role') == 'output'
++                      else digest(build_artifact_path(root, 'worker_package_path', 'worker.zip')))
+     return {'schema_version': 3, 'campaign_id': config['campaign_id'], 'block': block,
+         'cell_id': cell['cell_id'], 'attempt_id': attempt_id, 'mode': 'auxiliary' if workload else 'fetch_only' if block == 'calibration' else 'capture_only',
+         'auxiliary_cell_id': cell['cell_id'] if workload else None, 'fault_case': cell.get('fault_case'),
+@@ -1407,11 +1495,17 @@
+         'spill_allowance_bytes': cell.get('spill_allowance_bytes', 64 * 1024 ** 2),
+         'trace_enabled': cell.get('treatment') != 'off', 'spec': spec, 'input_bucket': config['aws']['bucket'],
+         'inputs': inputs, 'artifact_bucket': config['aws']['bucket'],
++        **({'output_fixture': output_fixture} if output_fixture is not None else {}),
+         'artifact_prefix': config['aws']['artifact_prefix'] + '/' + ('sealed-reserve' if block == 'reserve' else block) + '/' + cell['cell_id'] + '/' + attempt_id,
+         'reference_json': reference_json,
+-        'expected_identities': {'build': digest(build_artifact_path(root, 'worker_package_path', 'worker.zip')), 'config': config['_config_sha256'],
++        'expected_identities': {'build': selected_build, 'config': config['_config_sha256'],
+                                 'telemetry': None if platform_capture_mode(config) == 'cloudwatch_only' else digest(build_artifact_path(root, 'worker_package_path', 'worker.zip') if platform_capture_mode(config) == 'telemetry_api_internal' else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')),
+-                                'sql': sql_sha, 'data': digest(manifest_path), 'reference': reference_sha256},
++                                'sql': sql_sha, 'data': digest(manifest_path), 'reference': reference_sha256,
++                                **({'workloads': output_fixture['workload_catalog_sha256'],
++                                    'output_fixture_manifest': output_fixture['manifest_sha256'],
++                                    'output_fixture_catalog': output_fixture_catalog_sha256,
++                                    'output_fixture_archive_receipt': output_fixture['archive_receipt_sha256']}
++                                   if output_fixture is not None else {})},
+         'preinvoke_snapshot': {'available_at': 'PREINVOKE', 'availability': 'CONTROLLER_PREINVOKE', 'values': features, **snapshot_extra,
+             'resource_guard': cell.get('resource_guard', {'spill_allowance_bytes': 64 * 1024 ** 2, 'source': 'DEFAULT_NO_PRIOR_SPILL_MEASUREMENT'}),
+             'snapshot_sha256': hashlib.sha256(json_bytes(features)).hexdigest(), 'prediction': None,
+@@ -2122,7 +2216,8 @@
+     return outcome
+ 
+ 
+-def execute_attempt(root, config, block, cell, state, client, s3, deployment, auditor=None):
++def execute_attempt(root, config, block, cell, state, client, s3, deployment, auditor=None,
++                    worker_selection=None):
+     root = Path(root); attempt_id = str(uuid.uuid4())
+     from remote_archive import enforce_cache
+     timed_call('remote_cache_predispatch', enforce_cache, root, config)
+@@ -2132,7 +2227,8 @@
+     base = root / ('evidence/sealed-reserve/attempts' if block == 'reserve' else 'evidence/attempts') / block / cell['cell_id'] / attempt_id
+     timer = ControllerTimings(base, attempt_id)
+     with timer.activate():
+-        request = timed_call('request_prepare', build_request, root, config, block, cell, attempt_id)
++        request = timed_call('request_prepare', build_request, root, config, block, cell, attempt_id,
++                             worker_selection)
+         timed_call('request_persist', atomic_create_json, base / 'request.json', request)
+         if auditor is not None and request.get('trace_enabled') is True:
+             # The response-specific manifest is unavailable until query
+@@ -2150,10 +2246,13 @@
+                 prediction = receipt(model, snapshot)
+                 atomic_create_json(base / 'prediction.json', prediction)
+                 append_jsonl(root / 'evidence/predictions/confirmation.jsonl', prediction)
++        dispatch_identity = {key: deployment[key] for key in ('function_name', 'version', 'package_sha256')}
++        if worker_selection and worker_selection.get('role') == 'output':
++            dispatch_identity.update(role='output', role_manifest_sha256=worker_selection['role_manifest_sha256'])
+         dispatch = {'record_type': 'DISPATCH', 'schema_version': 3, 'block': block, 'cell_id': cell['cell_id'],
+                     'attempt_id': attempt_id, 'request_sha256': digest(base / 'request.json'),
+                     'request_path': str((base / 'request.json').relative_to(root)), 'dispatch_started_utc_ns': time.time_ns(),
+-                    'deployment_identity': {key: deployment[key] for key in ('function_name', 'version', 'package_sha256')},
++                    'deployment_identity': dispatch_identity,
+                     'prediction_receipt_sha256': prediction.get('receipt_sha256') if prediction else None,
+                     'controller_timing_directory': str(timer.directory.relative_to(root))}
+         path = ledger_path(root, block)
+@@ -2305,9 +2404,40 @@
+     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+     generation, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package)
+     deployment = load_generation_index(generation, config)
++    role_selections = {}
++    role_bindings = None
++    output_role = None
++    if block == 'auxiliary':
++        from worker_roles import load_output_role, select_worker_role
++        workloads = json.loads((root / 'config/workloads.json').read_text())
++        main_identity = {'source_freeze_sha256': generation.source_freeze_sha256,
++                         'build_manifest_sha256': generation.build_manifest_sha256,
++                         'worker_package_sha256': generation.worker_package_sha256,
++                         'telemetry_layer_sha256': generation.telemetry_layer_sha256,
++                         'telemetry_layer_arn': (deployment.get('telemetry_layer') or {}).get('arn')}
++        try:
++            output_role = load_output_role(root, config,
++                Path('evidence/qualification/output-only-deployment-v1/output-role.json'),
++                main_identity=main_identity)
++        except ValueError as error:
++            if str(error) not in ('OUTPUT_ROLE_NOT_QUALIFIED', 'OUTPUT_ROLE_MANIFEST_MISSING'):
++                raise
++            output_role = None
++        main_by_memory = {row['memory_mb']: row for row in deployment['functions']}
++        output_ids = {row['cell_id'] for row in workloads.get('output_cells', [])}
++        role_selections = {}
++        for cell in order:
++            if cell['cell_id'] in output_ids:
++                role_selections[cell['cell_id']] = (select_worker_role(
++                    cell, workloads, main_by_memory, output_role) if output_role is not None else None)
++            else:
++                role_selections[cell['cell_id']] = select_worker_role(cell, workloads, main_by_memory, None)
++        selected_output = {cell_id: selection for cell_id, selection in role_selections.items()
++                           if selection and selection.get('role') == 'output'}
++        role_bindings = selected_output or None
+     cohort = deployment_generation_cohort(root, config, block, order, records,
+         require_restart_review=True, generation_override=generation,
+-        generation_bridge=generation_bridge)
++        generation_bridge=generation_bridge, role_bindings=role_bindings)
+     current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
+     if current_attempt_ids is not None:
+         states = {c['cell_id']: CellState(config['blocks'][block],
+@@ -2350,6 +2480,14 @@
+     for memory, row in by_memory.items():
+         actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
+         validate_function(actual, function_config(config, memory, row['package_sha256'], row['telemetry_layer_arn'], row['telemetry_layer_sha256'], generation.function_prefix), row['package_sha256'])
++    if output_role is not None:
++        output_package_sha = output_role['manifest']['package_sha256']
++        for memory, row in output_role['functions'].items():
++            actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
++            expected = function_config(config, memory, output_package_sha,
++                row.get('telemetry_layer_arn'), output_role['manifest']['telemetry_layer_sha256'],
++                output_role['manifest']['function_prefix'])
++            validate_function(actual, expected, output_package_sha)
+     guards = storage_guard_catalog(root, block)
+     auditor = create_archive_auditor_client(root, config, session, block)
+     guard_path = root / 'evidence/orders' / (block + '-storage-guard.json')
+@@ -2376,11 +2514,17 @@
+                     'artifact_paths': [ledger_path(root, block)] if ledger_path(root, block).exists() else []}
+             budget = assert_dispatch_budget(root, config, block)
+             total_dispatch = budget['total_dispatches']
++            worker_selection = role_selections.get(cell['cell_id'])
++            if cell.get('auxiliary_kind') == 'output' and worker_selection is None:
++                raise ValueError('OUTPUT_ROLE_NOT_QUALIFIED')
+             previous_outcomes = set(state.outcomes)
+             settlement_error = None
+             try:
+                 outcome = execute_attempt(root, config, block, cell, state, client, s3,
+-                                          by_memory[cell['memory_mb']], auditor=auditor)
++                                          (role_selections[cell['cell_id']]['deployment']
++                                           if role_selections.get(cell['cell_id'])
++                                           else by_memory[cell['memory_mb']]), auditor=auditor,
++                                          worker_selection=worker_selection)
+             except CacheHoldError:
+                 settled = [row for identity, row in state.outcomes.items() if identity not in previous_outcomes]
+                 if len(settled) > 1:
+diff -ruN --exclude=__pycache__ original/python/output_fixture_contract.py candidate/python/output_fixture_contract.py
+--- original/python/output_fixture_contract.py	1970-01-01 05:30:00
++++ candidate/python/output_fixture_contract.py	2026-10-28 01:31:30
+@@ -0,0 +1,123 @@
++"""Strict request binding for archived immutable Arrow output fixtures."""
++from __future__ import annotations
++import hashlib
++import json
++from pathlib import Path
++
++CATALOG_RELATIVE = 'config/output-fixture-catalog.json'
++MANIFEST_RELATIVE = 'evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json'
++ARCHIVE_STATUS = 'ARCHIVED_FULL_OBJECT_GET_VERIFIED'
++FIXTURE_STATUS = 'FULL_OBJECT_GET_SHA256_MATCH'
++
++
++def sha256(path):
++    h = hashlib.sha256()
++    with Path(path).open('rb') as f:
++        for block in iter(lambda: f.read(1024 * 1024), b''):
++            h.update(block)
++    return h.hexdigest()
++
++
++def _plain_file(root: Path, relative: str) -> Path:
++    p = Path(relative)
++    if p.is_absolute() or '..' in p.parts:
++        raise ValueError('OUTPUT_FIXTURE_PATH_SCOPE')
++    result = root
++    for part in p.parts:
++        result = result / part
++        if result.is_symlink():
++            raise ValueError('OUTPUT_FIXTURE_SYMLINK')
++    if not result.is_file():
++        raise ValueError('OUTPUT_FIXTURE_FILE_MISSING')
++    if not result.resolve().is_relative_to(root.resolve()):
++        raise ValueError('OUTPUT_FIXTURE_PATH_ESCAPE')
++    return result
++
++
++def descriptor_for(root, bucket, cell, sql_sha, data_sha, workload_sha, reference_sha):
++    root = Path(root).resolve()
++    catalog_path = _plain_file(root, CATALOG_RELATIVE)
++    catalog_sha = sha256(catalog_path)
++    catalog = json.loads(catalog_path.read_bytes())
++    if (set(catalog) != {'schema_version', 'status', 'manifest_path', 'manifest_sha256', 'source_pins', 'fixtures'}
++            or catalog.get('schema_version') != 1 or catalog.get('status') != ARCHIVE_STATUS):
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_NOT_READY')
++    if catalog['manifest_path'] != MANIFEST_RELATIVE:
++        raise ValueError('OUTPUT_FIXTURE_MANIFEST_PATH_MISMATCH')
++    manifest_path = _plain_file(root, catalog['manifest_path'])
++    if sha256(manifest_path) != catalog.get('manifest_sha256'):
++        raise ValueError('OUTPUT_FIXTURE_MANIFEST_HASH_MISMATCH')
++    manifest = json.loads(manifest_path.read_bytes())
++    if manifest.get('schema_version') != 1 or manifest.get('status') != 'OFFLINE_FIXTURES_CREATED_AND_VERIFIED':
++        raise ValueError('OUTPUT_FIXTURE_SOURCE_MANIFEST_STATUS')
++    pins = catalog.get('source_pins', {})
++    expected_pins = manifest.get('source_pins', {})
++    if set(pins) != {'dataset_manifest_sha256', 'workload_catalog_sha256'}:
++        raise ValueError('OUTPUT_FIXTURE_SOURCE_PINS_INVALID')
++    if (pins.get('dataset_manifest_sha256') != expected_pins.get('dataset_manifest_sha256')
++            or pins.get('workload_catalog_sha256') != expected_pins.get('workload_catalog_sha256')
++            or pins['dataset_manifest_sha256'] != data_sha or pins['workload_catalog_sha256'] != workload_sha):
++        raise ValueError('OUTPUT_FIXTURE_SOURCE_IDENTITY_MISMATCH')
++    row_count = cell.get('row_count')
++    fixture_id = f'W{row_count}'
++    local = [f for f in manifest.get('fixtures', []) if f.get('identity') == fixture_id]
++    archived = [f for f in catalog.get('fixtures', []) if f.get('identity') == fixture_id]
++    if len(local) != 1 or len(archived) != 1:
++        raise ValueError('OUTPUT_FIXTURE_IDENTITY_COVERAGE')
++    fixture, archive = local[0], archived[0]
++    if set(archive) != {'identity', 'row_count', 'format', 'artifact_bytes', 'artifact_sha256',
++                        'schema', 'native_types', 'logical_digest', 'logical_digest_sha256', 'sql_sha256', 'reference_sha256',
++                        'dataset_manifest_sha256', 'workload_catalog_sha256', 'bucket', 'key',
++                        'version_id', 'archive_receipt_path', 'archive_receipt_sha256'}:
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_ENTRY_FIELDS')
++    if (archive['bucket'] != bucket or not isinstance(archive['key'], str) or not archive['key']
++            or '\x00' in archive['key'] or not isinstance(archive['version_id'], str)
++            or not archive['version_id'] or archive['version_id'] == 'null'):
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_OBJECT_IDENTITY')
++    if (archive['artifact_bytes'] != fixture.get('artifact_bytes') or archive['artifact_sha256'] != fixture.get('artifact_sha256')
++            or archive['artifact_bytes'] <= 0 or archive['artifact_bytes'] > 64 * 1024 * 1024):
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_BYTES_OR_HASH')
++    for key in ('row_count', 'format', 'artifact_bytes', 'artifact_sha256', 'schema', 'native_types', 'logical_digest',
++                'logical_digest_sha256', 'sql_sha256', 'reference_sha256'):
++        if archive[key] != fixture.get(key):
++            raise ValueError('OUTPUT_FIXTURE_MANIFEST_ENTRY_MISMATCH:' + key)
++    if (archive['dataset_manifest_sha256'] != data_sha
++            or archive['workload_catalog_sha256'] != workload_sha):
++        raise ValueError('OUTPUT_FIXTURE_SOURCE_IDENTITY_MISMATCH')
++    receipt_path = _plain_file(root, archive['archive_receipt_path'])
++    if sha256(receipt_path) != archive['archive_receipt_sha256']:
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_RECEIPT_HASH')
++    receipt = json.loads(receipt_path.read_bytes())
++    if (receipt.get('status') != FIXTURE_STATUS or receipt.get('bucket') != archive['bucket']
++            or receipt.get('key') != archive['key'] or receipt.get('version_id') != archive['version_id']
++            or receipt.get('bytes') != archive['artifact_bytes'] or receipt.get('sha256') != archive['artifact_sha256']):
++        raise ValueError('OUTPUT_FIXTURE_ARCHIVE_RECEIPT_MISMATCH')
++    if (fixture.get('sql_sha256') != sql_sha or fixture.get('reference_sha256') != reference_sha
++            or fixture.get('row_count') != row_count or fixture.get('format') != 'arrow_ipc_file'):
++        raise ValueError('OUTPUT_FIXTURE_SQL_REFERENCE_OR_CELL_MISMATCH')
++    logical = fixture.get('logical_digest')
++    if not isinstance(logical, dict) or logical.get('rows') != row_count or fixture.get('schema') != logical.get('schema'):
++        raise ValueError('OUTPUT_FIXTURE_LOGICAL_SCHEMA_MISMATCH')
++    encoded_digest = (json.dumps(logical, sort_keys=True, separators=(',', ':'), ensure_ascii=False) + '\n').encode()
++    if hashlib.sha256(encoded_digest).hexdigest() != fixture.get('logical_digest_sha256'):
++        raise ValueError('OUTPUT_FIXTURE_LOGICAL_DIGEST_HASH_MISMATCH')
++    expected_schema = [
++        {'name': 'l_orderkey', 'family': 'integer'},
++        {'name': 'l_linenumber', 'family': 'integer'},
++        {'name': 'l_quantity', 'family': 'decimal'},
++        {'name': 'l_extendedprice', 'family': 'decimal'},
++        {'name': 'l_shipdate', 'family': 'date'},
++    ]
++    if (fixture.get('schema') != expected_schema
++            or fixture.get('native_types') != ['BIGINT', 'INTEGER', 'DECIMAL(15,2)', 'DECIMAL(15,2)', 'DATE']):
++        raise ValueError('OUTPUT_FIXTURE_SCHEMA_ARITY')
++    return {
++        'schema_version': 1, 'fixture_id': fixture_id,
++        'manifest_sha256': catalog['manifest_sha256'], 'catalog_sha256': catalog_sha,
++        'bucket': archive['bucket'], 'key': archive['key'], 'version_id': archive['version_id'],
++        'bytes': archive['artifact_bytes'], 'sha256': archive['artifact_sha256'], 'row_count': row_count,
++        'schema': fixture['schema'], 'logical_digest': logical,
++        'dataset_manifest_sha256': data_sha, 'workload_catalog_sha256': workload_sha,
++        'reference_sha256': reference_sha, 'sql_sha256': sql_sha,
++        'archive_receipt_sha256': archive['archive_receipt_sha256'],
++    }
+diff -ruN --exclude=__pycache__ original/python/worker_roles.py candidate/python/worker_roles.py
+--- original/python/worker_roles.py	1970-01-01 05:30:00
++++ candidate/python/worker_roles.py	2026-10-28 01:40:10
+@@ -0,0 +1,300 @@
++"""Fail-closed selector for a separately qualified output-only Lambda role.
++
++This is a staging candidate module. It is not imported by the active controller.
++"""
++from __future__ import annotations
++
++import base64
++import hashlib
++import json
++import re
++from pathlib import Path
++
++_SHA = re.compile(r"^[0-9a-f]{64}$")
++_REQUIRED = {
++    "schema_version", "status", "role", "scope", "main_identity",
++    "function_prefix",
++    "source_freeze_path", "source_freeze_sha256", "build_manifest_path",
++    "build_manifest_sha256", "build_recipe_path", "build_recipe_sha256", "package_path",
++    "package_sha256", "catalog_path", "catalog_sha256", "fixture_catalog_path",
++    "fixture_catalog_sha256", "telemetry_layer_sha256", "telemetry_layer_arn", "index_path",
++    "index_sha256", "qualification_receipt_path", "qualification_receipt_sha256",
++    "account", "region",
++}
++
++
++def _sha(path: Path) -> str:
++    h = hashlib.sha256()
++    with path.open("rb") as stream:
++        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def _file(root: Path, value: str, label: str) -> Path:
++    if not isinstance(value, str) or not value:
++        raise ValueError(f"OUTPUT_ROLE_{label}_PATH_INVALID")
++    path = Path(value)
++    if path.is_absolute():
++        raise ValueError(f"OUTPUT_ROLE_{label}_PATH_INVALID")
++    if ".." in path.parts:
++        raise ValueError(f"OUTPUT_ROLE_{label}_PATH_INVALID")
++    current = root
++    for part in path.parts:
++        current = current / part
++        if current.is_symlink():
++            raise ValueError(f"OUTPUT_ROLE_{label}_SYMLINK")
++    if not current.is_file():
++        raise ValueError(f"OUTPUT_ROLE_{label}_MISSING")
++    return current
++
++
++def load_output_role(root, config, manifest_path, *, main_identity):
++    """Load a complete, separately qualified output role or reject it.
++
++    The manifest is independent of config/campaign.json and the canonical main
++    deployment index. Its main_identity pins that frozen baseline exactly.
++    """
++    root = Path(root).resolve()
++    manifest_path = Path(manifest_path)
++    if manifest_path.is_absolute():
++        raise ValueError("OUTPUT_ROLE_MANIFEST_PATH_INVALID")
++    if ".." in manifest_path.parts:
++        raise ValueError("OUTPUT_ROLE_MANIFEST_PATH_INVALID")
++    p = root
++    for part in manifest_path.parts:
++        p = p / part
++        if p.is_symlink():
++            raise ValueError("OUTPUT_ROLE_MANIFEST_SYMLINK")
++    if not p.is_file():
++        raise ValueError("OUTPUT_ROLE_MANIFEST_MISSING")
++    try:
++        m = json.loads(p.read_text())
++    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
++        raise ValueError("OUTPUT_ROLE_MANIFEST_INVALID") from exc
++    if not isinstance(m, dict) or set(m) != _REQUIRED:
++        raise ValueError("OUTPUT_ROLE_MANIFEST_FIELDS_INVALID")
++    if m["schema_version"] != 1 or m["status"] != "QUALIFIED_OUTPUT_ONLY" or m["role"] != "output":
++        raise ValueError("OUTPUT_ROLE_NOT_QUALIFIED")
++    if m["main_identity"] != main_identity:
++        raise ValueError("OUTPUT_ROLE_MAIN_IDENTITY_MISMATCH")
++    if m["telemetry_layer_sha256"] != main_identity.get("telemetry_layer_sha256"):
++        raise ValueError("OUTPUT_ROLE_TELEMETRY_LAYER_MISMATCH")
++    if m["telemetry_layer_arn"] != main_identity.get("telemetry_layer_arn"):
++        raise ValueError("OUTPUT_ROLE_TELEMETRY_LAYER_ARN_MISMATCH")
++    if m["account"] != config["aws"]["account"] or m["region"] != config["aws"]["region"]:
++        raise ValueError("OUTPUT_ROLE_AWS_IDENTITY_MISMATCH")
++    prefix = m.get("function_prefix")
++    if (not isinstance(prefix, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", prefix)
++            or prefix == config["aws"]["function_prefix"]):
++        raise ValueError("OUTPUT_ROLE_FUNCTION_PREFIX_INVALID")
++    for field in ("source_freeze_sha256", "build_manifest_sha256", "build_recipe_sha256", "package_sha256",
++                  "catalog_sha256", "index_sha256", "qualification_receipt_sha256"):
++        if not isinstance(m[field], str) or not _SHA.fullmatch(m[field]):
++            raise ValueError("OUTPUT_ROLE_HASH_INVALID:" + field)
++    package = _file(root, m["package_path"], "PACKAGE")
++    catalog = _file(root, m["catalog_path"], "CATALOG")
++    fixture_catalog = _file(root, m["fixture_catalog_path"], "FIXTURE_CATALOG")
++    index_path = _file(root, m["index_path"], "INDEX")
++    qualification = _file(root, m["qualification_receipt_path"], "QUALIFICATION")
++    source_freeze = _file(root, m["source_freeze_path"], "SOURCE_FREEZE")
++    build_manifest = _file(root, m["build_manifest_path"], "BUILD_MANIFEST")
++    build_recipe = _file(root, m["build_recipe_path"], "BUILD_RECIPE")
++    for field, path in (("package_sha256", package), ("catalog_sha256", catalog),
++                        ("fixture_catalog_sha256", fixture_catalog),
++                        ("index_sha256", index_path), ("qualification_receipt_sha256", qualification),
++                        ("source_freeze_sha256", source_freeze), ("build_manifest_sha256", build_manifest),
++                        ("build_recipe_sha256", build_recipe)):
++        if _sha(path) != m[field]:
++            raise ValueError("OUTPUT_ROLE_BYTES_MISMATCH:" + field)
++    build = json.loads(build_manifest.read_text())
++    if (not isinstance(build, dict) or build.get("source_freeze_sha256") != m["source_freeze_sha256"]
++            or build.get("package_sha256") != m["package_sha256"]
++            or build.get("telemetry_layer_sha256") != m["telemetry_layer_sha256"]):
++        raise ValueError("OUTPUT_ROLE_BUILD_MANIFEST_MISMATCH")
++    if m["scope"] != {"kind": "output_fixture_cells_only", "cells": sorted(
++            row["cell_id"] for row in json.loads((root / "config/workloads.json").read_text())["output_cells"])}:
++        raise ValueError("OUTPUT_ROLE_SCOPE_MISMATCH")
++    if m["fixture_catalog_path"] != "config/output-fixture-catalog.json":
++        raise ValueError("OUTPUT_ROLE_FIXTURE_CATALOG_PATH_MISMATCH")
++    catalog_data = json.loads(catalog.read_text())
++    if (not isinstance(catalog_data, dict) or catalog_data.get("status") != "ARCHIVED_VERIFIED"
++            or catalog_data.get("role") != "output" or not isinstance(catalog_data.get("cells"), list)):
++        raise ValueError("OUTPUT_ROLE_CATALOG_NOT_ARCHIVED")
++    cells = catalog_data["cells"]
++    ids = [row.get("cell_id") for row in cells if isinstance(row, dict)]
++    if len(ids) != len(cells) or len(ids) != len(set(ids)) or not ids:
++        raise ValueError("OUTPUT_ROLE_CATALOG_CELL_SET_INVALID")
++    expected_cells = {row["cell_id"]: row for row in
++                      json.loads((root / "config/workloads.json").read_text())["output_cells"]}
++    expected_ids = set(expected_cells)
++    if set(ids) != expected_ids:
++        raise ValueError("OUTPUT_ROLE_CATALOG_CELL_SET_MISMATCH")
++    for row in cells:
++        expected = expected_cells[row["cell_id"]]
++        if any(row.get(field) != expected.get(field) for field in
++               ("format", "row_count", "scale_factor", "memory_mb", "target_partitions")):
++            raise ValueError("OUTPUT_ROLE_CATALOG_CELL_IDENTITY_MISMATCH")
++        if row.get("fixture_id") != f"W{expected['row_count']}":
++            raise ValueError("OUTPUT_ROLE_CELL_FIXTURE_BINDING_MISMATCH")
++    fixture_data = json.loads(fixture_catalog.read_text())
++    if (not isinstance(fixture_data, dict) or fixture_data.get("schema_version") != 1
++            or fixture_data.get("status") != "ARCHIVED_FULL_OBJECT_GET_VERIFIED"
++            or fixture_data.get("manifest_path") != 'evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json'
++            or not isinstance(fixture_data.get("fixtures"), list)):
++        raise ValueError("OUTPUT_ROLE_FIXTURE_CATALOG_NOT_ARCHIVED")
++    fixture_ids = [row.get("identity") for row in fixture_data["fixtures"] if isinstance(row, dict)]
++    if (len(fixture_ids) != len(fixture_data["fixtures"]) or len(fixture_ids) != 3
++            or len(set(fixture_ids)) != 3 or set(fixture_ids) != {
++                f"W{row_count}" for row_count in (1000, 10000, 100000)}):
++        raise ValueError("OUTPUT_ROLE_FIXTURE_CATALOG_COVERAGE")
++    fixture_manifest_path = _file(root, fixture_data["manifest_path"], "FIXTURE_SOURCE_MANIFEST")
++    if _sha(fixture_manifest_path) != fixture_data.get("manifest_sha256"):
++        raise ValueError("OUTPUT_ROLE_FIXTURE_SOURCE_MANIFEST_HASH_MISMATCH")
++    for row in fixture_data["fixtures"]:
++        if (not isinstance(row.get("version_id"), str) or not row["version_id"] or row["version_id"] == "null"
++                or not isinstance(row.get("artifact_sha256"), str) or not _SHA.fullmatch(row["artifact_sha256"])
++                or isinstance(row.get("artifact_bytes"), bool) or not isinstance(row.get("artifact_bytes"), int)
++                or row["artifact_bytes"] <= 0 or not isinstance(row.get("bucket"), str) or not row["bucket"]
++                or not isinstance(row.get("key"), str) or not row["key"]):
++            raise ValueError("OUTPUT_ROLE_FIXTURE_CATALOG_OBJECT_IDENTITY")
++        receipt_path = _file(root, row.get("archive_receipt_path"), "FIXTURE_RECEIPT")
++        if _sha(receipt_path) != row.get("archive_receipt_sha256"):
++            raise ValueError("OUTPUT_ROLE_FIXTURE_RECEIPT_HASH_MISMATCH")
++        receipt = json.loads(receipt_path.read_text())
++        if (receipt.get("status") != "FULL_OBJECT_GET_SHA256_MATCH"
++                or receipt.get("bucket") != row["bucket"] or receipt.get("key") != row["key"]
++                or receipt.get("version_id") != row["version_id"]
++                or receipt.get("bytes") != row["artifact_bytes"]
++                or receipt.get("sha256") != row["artifact_sha256"]):
++            raise ValueError("OUTPUT_ROLE_FIXTURE_RECEIPT_MISMATCH")
++    index = json.loads(index_path.read_text())
++    if (not isinstance(index, dict) or index.get("role") != "output"
++            or index.get("package_sha256") != m["package_sha256"]
++            or index.get("source_freeze_sha256") != m["source_freeze_sha256"]
++            or index.get("build_manifest_sha256") != m["build_manifest_sha256"]
++            or index.get("catalog_sha256") != m["catalog_sha256"]
++            or index.get("fixture_catalog_sha256") != m["fixture_catalog_sha256"]
++            or index.get("function_prefix") != prefix
++            or index.get("telemetry_layer_sha256") != m["telemetry_layer_sha256"]
++            or index.get("telemetry_layer_arn") != m["telemetry_layer_arn"]
++            or index.get("account") != m["account"] or index.get("region") != m["region"]):
++        raise ValueError("OUTPUT_ROLE_INDEX_IDENTITY_MISMATCH")
++    rows = index.get("functions")
++    expected_memories = sorted({row["memory_mb"] for row in cells})
++    if (not isinstance(rows, list) or [row.get("memory_mb") for row in rows] != expected_memories):
++        raise ValueError("OUTPUT_ROLE_FUNCTION_SET_MISMATCH")
++    by_memory = {}
++    for row in rows:
++        if (row.get("role") != "output" or row.get("package_sha256") != m["package_sha256"]
++                or row.get("source_freeze_sha256") != m["source_freeze_sha256"]
++                or row.get("build_manifest_sha256") != m["build_manifest_sha256"]
++                or row.get("telemetry_layer_sha256") != m["telemetry_layer_sha256"]
++                or row.get("telemetry_layer_arn") != m["telemetry_layer_arn"]
++                or row.get("function_name") != f"{prefix}-m{row.get('memory_mb')}"):
++            raise ValueError("OUTPUT_ROLE_FUNCTION_IDENTITY_MISMATCH")
++        version = row.get("version")
++        if not isinstance(version, str) or not version.isdigit() or int(version) < 1:
++            raise ValueError("OUTPUT_ROLE_VERSION_INVALID")
++        actual = row.get("configuration")
++        if (not isinstance(actual, dict) or actual.get("FunctionName") != row.get("function_name")
++                or actual.get("CodeSha256") != base64.b64encode(bytes.fromhex(m["package_sha256"])).decode()):
++            raise ValueError("OUTPUT_ROLE_CONFIGURATION_MISMATCH")
++        by_memory[row["memory_mb"]] = row
++    receipt = json.loads(qualification.read_text())
++    if (not isinstance(receipt, dict) or receipt.get("status") != "OUTPUT_ROLE_QUALIFICATION_PASSED"
++            or receipt.get("package_sha256") != m["package_sha256"]
++            or receipt.get("catalog_sha256") != m["catalog_sha256"]
++            or receipt.get("fixture_catalog_sha256") != m["fixture_catalog_sha256"]
++            or receipt.get("build_manifest_sha256") != m["build_manifest_sha256"]
++            or receipt.get("index_sha256") != m["index_sha256"]
++            or receipt.get("source_freeze_sha256") != m["source_freeze_sha256"]
++            or receipt.get("main_identity") != m["main_identity"]
++            or receipt.get("function_prefix") != prefix
++            or receipt.get("telemetry_layer_sha256") != m["telemetry_layer_sha256"]
++            or receipt.get("telemetry_layer_arn") != m["telemetry_layer_arn"]
++            or receipt.get("account") != m["account"] or receipt.get("region") != m["region"]):
++        raise ValueError("OUTPUT_ROLE_QUALIFICATION_RECEIPT_MISMATCH")
++    return {"role": "output", "manifest_sha256": _sha(p), "manifest": m,
++            "catalog": {row["cell_id"]: row for row in cells},
++            "fixture_catalog": {row["identity"]: row for row in fixture_data["fixtures"]},
++            "functions": by_memory}
++
++
++def select_worker_role(cell, workloads, main_by_memory, output_role=None):
++    """Choose role only from the frozen output-cell identity, never a role argument."""
++    catalog = workloads.get("output_cells")
++    if not isinstance(catalog, list):
++        raise ValueError("OUTPUT_ROLE_WORKLOAD_CATALOG_INVALID")
++    matches = [row for row in catalog if row.get("cell_id") == cell.get("cell_id")]
++    if len(matches) > 1:
++        raise ValueError("OUTPUT_ROLE_WORKLOAD_CELL_AMBIGUOUS")
++    if matches:
++        expected = matches[0]
++        for field in ("format", "row_count", "scale_factor", "memory_mb", "target_partitions"):
++            if cell.get(field) != expected.get(field):
++                raise ValueError("OUTPUT_ROLE_CELL_IDENTITY_MISMATCH:" + field)
++        if output_role is None or output_role.get("role") != "output":
++            raise ValueError("OUTPUT_ROLE_NOT_QUALIFIED")
++        cell_binding = output_role["catalog"].get(cell["cell_id"])
++        if cell_binding is None or cell_binding.get("cell_id") != cell["cell_id"]:
++            raise ValueError("OUTPUT_ROLE_FIXTURE_NOT_ARCHIVED")
++        fixture = output_role["fixture_catalog"].get(cell_binding["fixture_id"])
++        if fixture is None:
++            raise ValueError("OUTPUT_ROLE_FIXTURE_NOT_ARCHIVED")
++        binding = output_role["functions"].get(cell["memory_mb"])
++        if binding is None:
++            raise ValueError("OUTPUT_ROLE_MEMORY_NOT_DEPLOYED")
++        return {"role": "output", "deployment": binding,
++                "package_sha256": output_role["manifest"]["package_sha256"],
++                "role_manifest_sha256": output_role["manifest_sha256"],
++                "source_freeze_sha256": output_role["manifest"]["source_freeze_sha256"],
++                "build_manifest_sha256": output_role["manifest"]["build_manifest_sha256"],
++                "cell_binding": cell_binding, "fixture": fixture}
++    binding = main_by_memory.get(cell.get("memory_mb"))
++    if binding is None:
++        raise ValueError("MAIN_ROLE_MEMORY_NOT_DEPLOYED")
++    return {"role": "main", "deployment": binding,
++            "package_sha256": binding["package_sha256"], "role_manifest_sha256": None,
++            "fixture": None}
++
++
++def verify_output_runtime_configuration(actual, selected):
++    """Check the fresh SDK configuration against the output binding before invoke."""
++    if not isinstance(selected, dict) or selected.get("role") != "output":
++        raise ValueError("OUTPUT_ROLE_BINDING_REQUIRED")
++    row = selected.get("deployment")
++    expected = row.get("configuration") if isinstance(row, dict) else None
++    package_sha = selected.get("package_sha256")
++    if (not isinstance(actual, dict) or not isinstance(expected, dict)
++            or not isinstance(package_sha, str) or not _SHA.fullmatch(package_sha)):
++        raise ValueError("OUTPUT_ROLE_CONFIGURATION_INVALID")
++    code_sha = base64.b64encode(bytes.fromhex(package_sha)).decode()
++    required = ('FunctionName', 'Runtime', 'Role', 'Handler', 'Timeout', 'MemorySize',
++                'Architectures', 'EphemeralStorage', 'Environment', 'Layers', 'CodeSha256')
++    if (any(key not in expected or key not in actual for key in required)
++            or any(actual.get(key) != expected.get(key) for key in required)
++            or actual.get("CodeSha256") != code_sha
++            or actual.get("Version") != row.get("version")
++            or actual.get("MemorySize") != row.get("memory_mb")
++            or actual.get("State") not in (None, 'Active')
++            or actual.get("LastUpdateStatus") not in (None, 'Successful')):
++        raise ValueError("OUTPUT_ROLE_LIVE_CONFIGURATION_MISMATCH")
++    return True
++
++
++def invoke_selected(client, selected, *, payload=b"{}"):
++    """Candidate SDK boundary: role-specific live check immediately before invoke."""
++    if not isinstance(selected, dict) or selected.get("role") not in ("main", "output"):
++        raise ValueError("WORKER_ROLE_SELECTION_INVALID")
++    row = selected.get("deployment")
++    if not isinstance(row, dict):
++        raise ValueError("WORKER_ROLE_DEPLOYMENT_INVALID")
++    actual = client.get_function_configuration(FunctionName=row["function_name"], Qualifier=row["version"])
++    if selected["role"] == "output":
++        verify_output_runtime_configuration(actual, selected)
++    elif (actual.get("FunctionName") != row.get("function_name")
++          or actual.get("CodeSha256") != row.get("configuration", {}).get("CodeSha256")):
++        raise ValueError("MAIN_ROLE_LIVE_CONFIGURATION_MISMATCH")
++    return client.invoke(FunctionName=row["function_name"], Qualifier=row["version"],
++                         InvocationType="RequestResponse", Payload=payload)

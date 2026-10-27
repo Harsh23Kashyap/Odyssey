@@ -1,0 +1,74 @@
+{
+  "active_source_changed": false,
+  "aws_calls": 0,
+  "changed_files": [
+    "src/auxiliary.rs",
+    "src/bin/bootstrap.rs",
+    "src/s3.rs"
+  ],
+  "native_inputs": [
+    {
+      "path": "config/auxiliary-preinvoke-catalog.json",
+      "sha256": "9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3"
+    },
+    {
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "config/dataset-manifest.json",
+      "sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b"
+    },
+    {
+      "path": "config/output-fixture-catalog.json",
+      "sha256": "769e842c4a63b68af59f73f30651a3d7c751e03b4700638cb363ebe84139d6a6"
+    },
+    {
+      "path": "config/workloads.json",
+      "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+    },
+    {
+      "path": "src/auxiliary.rs",
+      "sha256": "457243a9c3632059eb2b2c58c5df917d44198976d839a6ecf84d3f47d1be016e"
+    },
+    {
+      "path": "src/bin/bootstrap.rs",
+      "sha256": "182b241deb469e3a5cf0cf30bcfdae2341171a0cf810a5fba4629bc794e25f85"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "path": "src/s3.rs",
+      "sha256": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435"
+    },
+    {
+      "path": "testdata/output-fixture/W1000.arrow",
+      "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d"
+    },
+    {
+      "path": "testdata/output-fixture/W1000.json",
+      "sha256": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e"
+    },
+    {
+      "path": "testdata/output-fixture/W10000.arrow",
+      "sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2"
+    },
+    {
+      "path": "testdata/output-fixture/W10000.json",
+      "sha256": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c"
+    },
+    {
+      "path": "testdata/output-fixture/W100000.arrow",
+      "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29"
+    },
+    {
+      "path": "testdata/output-fixture/W100000.json",
+      "sha256": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba"
+    }
+  ],
+  "overlay_path": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v",
+  "source_identities_sha256": "a82ded70202e2baa86d98965ea122181be42d5bef502641cb473198679dd7b48",
+  "status": "V2_NATIVE_OVERLAY_PREPARED_NOT_RUNTIME_ADMITTED"
+}

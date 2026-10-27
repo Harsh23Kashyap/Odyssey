@@ -1,0 +1,66 @@
+{
+  "digest": {
+    "algorithm": "v3-typed-row-v1",
+    "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+    "ordered_sha256": "016f07852b56db9bc3aa28dacda4265b493326d6cae9ed0ac35ab69ad45bdcfe",
+    "rows": 1000,
+    "schema": [
+      {
+        "family": "integer",
+        "name": "l_orderkey"
+      },
+      {
+        "family": "integer",
+        "name": "l_linenumber"
+      },
+      {
+        "family": "decimal",
+        "name": "l_quantity"
+      },
+      {
+        "family": "decimal",
+        "name": "l_extendedprice"
+      },
+      {
+        "family": "date",
+        "name": "l_shipdate"
+      }
+    ],
+    "second_sum_sha256_mod_2_256": "2f0ccd0da176fac55000ae6a201dfff4885e2f78814c1aa6a6821b0c7170dee6",
+    "sorted_hash_protocol": {
+      "algorithm": "external_merge_fixed32_bytes",
+      "chunk_rows": 262144,
+      "duplicates": "preserved",
+      "temporary_spools": "removed_after_successful_digest"
+    },
+    "sorted_row_hashes_sha256": "6427412f156d3bb4aac42969287676329bca7111a1c42029282240c3c5239a1a",
+    "sum_sha256_mod_2_256": "2bcceb2ab426d0b172cb068ebedca939c8f5eb1233795c620d691f037121c7b7",
+    "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+  },
+  "identity": "W1000",
+  "input_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+  "inputs": [
+    {
+      "bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "table": "lineitem"
+    }
+  ],
+  "native_types": [
+    "BIGINT",
+    "INTEGER",
+    "DECIMAL(15,2)",
+    "DECIMAL(15,2)",
+    "DATE"
+  ],
+  "oracle": {
+    "elapsed_ns": 14904750,
+    "engine": "DuckDB",
+    "source": "actual_streamed_local_execution",
+    "version": "1.5.5"
+  },
+  "ordered": true,
+  "scale_factor": 1,
+  "schema_version": 3,
+  "sql_sha256": "7cb28771066b9cef65c317de5ccb2cb32f2d61c5fef02075ad884c60eb3ce5c5"
+}

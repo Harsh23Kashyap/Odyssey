@@ -1,0 +1,38 @@
+{
+  "candidate_diff_sha256": "30b6aa57b46c3872b17386636c22b6ad5e915c1c4c283db355eb8ef8ca6d8af9",
+  "independent_tests": {
+    "command": "python3 -m unittest discover -s evidence/qualification/output-only-deployment-v1/tests -p 'test*.py' -q",
+    "count": 19,
+    "exec_session_id": 22193,
+    "observed_elapsed_seconds": 23.878,
+    "status": "PASS"
+  },
+  "limits": [
+    "Candidate only; no output source freeze/build/deployment/qualification or fixture archival claimed",
+    "Role sidecar and immutable fixture catalog remain pending; no actual output dispatch permitted",
+    "Actual source/gate renewal, separate output binary archive/version receipts, output-only qualification and fresh cohort/restart review required before operation",
+    "Controller role routing is reviewed; the native package capability is not narrowed beyond the separately reviewed fixture runtime source",
+    "No AWS, active edits or actual reserve data/tree access during review"
+  ],
+  "output_role_pending_sha256": "ca14bfb1e9a51d712b51561528efef8d826d05e7d20d7cfb25b9b471300a36ae",
+  "resolved_findings": [
+    "Removed worker_role wire field conflicting with strict native serde; role provenance retained in DISPATCH",
+    "Literal pending sidecar now has full strict schema and fails closed before output dispatch",
+    "Comprehensive original validate_function reused for output role live configuration; strict helper requires exact memory/version/env/storage/timeout",
+    "Complete160 main+112 operator request byte parity with candidate module-origin assertions",
+    "Actual run_block route handoff and dual-role cohort/cap behavior exercised with mocked SDK boundary",
+    "Duplicate fixture identities rejected before role admission"
+  ],
+  "role_source_closure_sha256": "9b20ba68c792bee61d0f9a4f92477f2d6aaca17cd321d2d4fdb3406915e86d3b",
+  "source_files_verified": 13,
+  "source_identities_sha256": "9552ef68c8ff839b9e17fe9ab31bebd0fff9ad61c55e7aaac95ff7acaac8d4e3",
+  "status": "NO_BLOCKING_SOURCE_FINDINGS_STAGING_ONLY",
+  "test_files_verified": 3,
+  "verified_main_identity": {
+    "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "verification": "Production read-only resolve_controller_generation returned compatibility bridge; no AWS",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  }
+}

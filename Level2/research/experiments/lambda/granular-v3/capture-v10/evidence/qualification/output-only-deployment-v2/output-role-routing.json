@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "STAGE_ONLY",
+  "request_selector": "output-only",
+  "main_campaign_config_path": "config/campaign.json",
+  "main_campaign_config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "output_role_manifest_path": "evidence/qualification/output-only-deployment-v1/output-role.json",
+  "output_cell_ids": [
+    "Wipc-1000-m10240",
+    "Wipc-1000-m1769",
+    "Wipc-10000-m10240",
+    "Wipc-10000-m1769",
+    "Wipc-100000-m10240",
+    "Wipc-100000-m1769",
+    "Wparquet-1000-m10240",
+    "Wparquet-1000-m1769",
+    "Wparquet-10000-m10240",
+    "Wparquet-10000-m1769",
+    "Wparquet-100000-m10240",
+    "Wparquet-100000-m1769"
+  ],
+  "operator_templates_remain_main_role": true,
+  "ordinary_query_and_capture_cells_remain_main_role": true,
+  "main_deployment_index_path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/index.json",
+  "main_deployment_index_sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d",
+  "output_role_not_admissible_until": "independent source freeze, build, full fixture archive/version receipts, output-only qualification, deployment index, controller cohort review"
+}

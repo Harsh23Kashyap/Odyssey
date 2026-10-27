@@ -1,0 +1,15 @@
+{
+  "status": "ACTUAL_COPY_VERIFIED",
+  "overlay": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v",
+  "files": [
+    {
+      "path": "src/auxiliary.rs",
+      "sha256": "95e1ecf5a3c50344f7ce639fe7f0b9705c43e364ec2761a496ea69c106860b46"
+    },
+    {
+      "path": "src/bin/bootstrap.rs",
+      "sha256": "386f0b40cf455ae35eb7eabaaceb432f7f756d67c26d4d3af0c487f3e6acad53"
+    }
+  ],
+  "prior_metadata_replaced": false
+}

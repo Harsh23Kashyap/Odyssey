@@ -1,0 +1,33 @@
+# Output fixture runtime candidate v1
+
+This package stages the literal archived-Arrow-IPC output path in a separate candidate tree. It does not alter active sources, gates, freeze artifacts, campaign state, or worker binaries. The candidate catalog is deliberately `NOT_ARCHIVED` with an empty fixture list, so the controller and worker fail closed until a separately reviewed archive catalog contains version-pinned objects and verified full-object GET receipts.
+
+## Provenance
+
+The candidate is based on byte-for-byte copies in `sources/original/`; `candidate.diff` shows the proposed delta. `source-identities.json` records each original/candidate file SHA-256 and the final preparation-manifest identity. The source fixture preparation evidence is `../output-fixture-preparation-v1/actual-fixtures-r3/manifest.json` (SHA-256 `f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7`). That r3 manifest proves offline fixture generation and local reference/IPC round-trip only. Its `object_version_id` values remain null; it is not proof of S3 archival or Lambda qualification.
+
+The three copied Arrow IPC byte strings are pinned to the r3 sizes and SHA-256 values in the tests. The r3 preparation observation records the local IPC round-trip checks. The candidate adds a Rust test that decodes all three fixtures, compares their computed digests to the independent references, and round-trips each through both IPC and Parquet output. That test has not been run. Runtime execution of the candidate Rust loader, source qualification, build, deployment, and campaign admission have not been performed.
+
+## Candidate behavior
+
+For an output cell, the proposed controller resolves a strict descriptor from the offline preparation manifest plus an archived-fixture catalog. The catalog must match the worker-embedded bytes and the expected dataset, workload, SQL, reference, and cell identities. The archive entry must bind a bucket/key/version, full-object length and SHA-256, exact logical digest and schema, and a hashed receipt describing a successful full-object GET. Missing, pending, malformed, duplicate, path-escaping, symlinked, or mismatched evidence is rejected.
+
+The proposed worker streams one version-pinned S3 object through a fixed 64 KiB buffer, bounds it at 64 MiB, verifies the returned version and declared length, checks exact streamed length and SHA-256, and syncs the local file. It separately times `output_fixture_fetch_ns` and `output_fixture_load_ns`; it decodes Arrow IPC, checks the row count and logical digest, and routes the batches through the existing encoding, file writing, output hashing, round-trip validation, and publication paths. On this path it does not execute or collect the output fixture SQL. The candidate retains the existing input fetch, table registration, and planning path for the output workload so plan provenance and current request contracts stay intact.
+
+The candidate output catalog is a pending template, not an archival instruction. Before it can be made admissible, an independent archive operation must produce versioned objects and full-object verification receipts; then the exact archived catalog must be pinned into the candidate config and the controller's archive-evidence validator rerun. No object key, version ID, or GET receipt is invented here.
+
+## Verification performed
+
+`python3 -m unittest discover -s evidence/qualification/output-fixture-runtime-v1/tests -p 'test*.py' -v` passed 15 offline tests. These cover strict descriptor binding, fail-closed pending status, source/SQL/reference/cell identities, receipt tampering, mismatched and mutable (`null`) versions, missing fields, row and native-type mismatch, duplicate identity, path traversal, symlink rejection, and the actual three fixture byte/manifest pins. Python modules passed `py_compile`.
+
+The first targeted Cargo attempt used `CARGO_INCREMENTAL=0`, missed the existing dependency cache, and was stopped before compiling the candidate crate. Its exact regenerable target files were inventoried, hash-checked, and removed; see `aborted-cargo-target-cleanup.json`. The retry used the existing `target` directory, `--features lambda`, and default incremental settings. In a temporary overlay with candidate files and existing dependencies/vendor paths, `cargo test --offline --features lambda --lib prepared_ipc_fixtures_match_references_and_both_output_roundtrips -- --nocapture` passed 1 test (77 filtered): all three fixtures decoded, matched their reference digests, and each round-tripped through IPC and Parquet. `cargo check --offline --features lambda --bin bootstrap` also passed. Free space remained at 49 GiB, above the 48 GiB floor. These are local overlay checks, not the frozen production-source build or full qualification. Rustfmt parsed the changed Rust modules; the bootstrap parse used `--config skip_children=true` because the isolated source snapshot omits existing sibling modules. `rustfmt --check` reports formatting differences. No AWS calls, reserve access, deployment, invocation, ACK, gate update, or active-source edits were performed.
+
+## Required qualification and integration sequence
+
+1. Independently archive the three exact r3 byte strings and obtain immutable version IDs plus actual full-object GET receipts. Preserve those raw receipts and hashes.
+2. Build a new archived catalog from those receipts. Validate the whole manifest/catalog/source/SQL/reference/schema/digest chain, with no changes to the frozen worker or capture source during this evidence step.
+3. Install the exact candidate diff and archived catalog only in a separate output-fixture source candidate. Refresh the ordinary source/build/config pins and freeze that candidate under a new source identity; do not rewrite the existing main-worker qualification evidence.
+4. Run the isolated Rust tests and full native source qualification/build under an explicit disk budget. Add runtime tests for all three fixture sizes, corruption/length/version failures, and both IPC and Parquet encode/round-trip paths. Require the output-only qualification checks and exact event/request/source bindings before any operational output cells.
+5. Re-run relevant offline controller and gate checks against the newly frozen candidate. Any later behavior change requires another source identity and qualification; do not alter the candidate after confirmation or use these fixtures to admit the main capture campaign.
+
+This package is an implementation candidate and design evidence only. It is not a qualified build, operational approval, or main campaign admission.

@@ -1,0 +1,38 @@
+{
+  "status": "STAGED_HOST_VALIDATED_NOT_CLOUD_QUALIFIED",
+  "references": [
+    {
+      "path": "evidence/qualification/output-fixture-runtime-v2/candidate-source-identities-r2.json",
+      "sha256": "fed1315030eac6d1f4ecdf0b122a4c66228ad0aac16769246060a232a0977031"
+    },
+    {
+      "path": "evidence/qualification/output-fixture-runtime-v2/candidate-r2.diff",
+      "sha256": "be2cc1e5575fa2ceaef8d25826a71d3db41ec19e8c31edb1efcb5393a8139c89"
+    },
+    {
+      "path": "evidence/qualification/output-fixture-runtime-v2/root-overlay-complete-binding-r3.json",
+      "sha256": "d22cb11e885dae9034d25e5dad5fb68a5987809d2fa20a345f81e95ee824a110"
+    },
+    {
+      "path": "evidence/qualification/output-fixture-runtime-v2/root-overlay-inputs-r2.json",
+      "sha256": "9bc5db830b0d75ce98aa3e49ca5cc9b5e4d0b6e9af2bac57efcaf3eaa37b8808"
+    },
+    {
+      "path": "evidence/qualification/output-fixture-runtime-v2/root-overlay-inputs-r3.json",
+      "sha256": "862fa57bd3f3b63486fb5d1ef2c37f917f2863c5b186a4a3f7ba547bae867c23"
+    }
+  ],
+  "publisher": {
+    "path": "evidence/qualification/fixture-archive-publisher-v2/publish_fixtures.py",
+    "sha256": "d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069"
+  },
+  "supersedes_for_current_candidate": "runtime-closure.json",
+  "historical_closure_preserved": true,
+  "host_native_helper_test_action": "627d6e2b71764f5a84f6ebb10703b761",
+  "host_bootstrap_check_action": "63a2de17092e43e6a3e7b85243433484",
+  "combined_role_python_test_action": "d60da0212dc04d58bad4abc08e7ddd3c",
+  "archive_catalog_status": "NOT_ARCHIVED",
+  "linux_qualification_status": "NOT_QUALIFIED",
+  "deployment_status": "NOT_DEPLOYED",
+  "campaign_admission": false
+}

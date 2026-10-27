@@ -1,0 +1,1308 @@
+//! Frozen auxiliary workloads. Their timings never enter the main confirmation cohort.
+//! Streaming hashes preserve multiplicity probabilistically; they are not a numeric
+//! tolerance check and never authorize floating-point correctness claims.
+use crate::{elapsed, sha256, snapshot_plan, telemetry_allocations::with_scope, traced, InputFile};
+use anyhow::{bail, Context, Result};
+use datafusion::{
+    arrow::{
+        datatypes::DataType,
+        ipc::{reader::FileReader, writer::FileWriter},
+        record_batch::RecordBatch,
+    },
+    execution::runtime_env::RuntimeEnvBuilder,
+    physical_plan::{
+        displayable, execute_stream, repartition::RepartitionExec, ExecutionPlan, Partitioning,
+    },
+    prelude::*,
+};
+use futures::StreamExt;
+use granular_trace::TraceContext;
+use parquet::{
+    arrow::{arrow_reader::ParquetRecordBatchReaderBuilder, ArrowWriter},
+    basic::Compression,
+    file::properties::WriterProperties,
+};
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::{
+    cmp::Reverse,
+    collections::{BTreeMap, BinaryHeap},
+    fs::{File, OpenOptions},
+    io::{BufReader, BufWriter, Cursor, Read, Write},
+    path::{Path, PathBuf},
+    sync::Arc,
+    time::Instant,
+};
+
+const CATALOG: &str = include_str!("../config/workloads.json");
+const MAX_OUTPUT_BYTES: usize = 64 * 1024 * 1024;
+const SORT_RUN_HASHES: usize = 8 * 1024 * 1024 / 32;
+const SORT_DISK_CAP: u64 = 8 * 1024 * 1024 * 1024;
+pub type SnapshotSink =
+    Box<dyn Fn(Value) -> futures::future::BoxFuture<'static, Result<Value>> + Send + Sync>;
+
+struct SortedHashes {
+    root: PathBuf,
+    buffer: Vec<[u8; 32]>,
+    runs: Vec<PathBuf>,
+    serial: u64,
+    disk: u64,
+    high: u64,
+}
+impl SortedHashes {
+    fn new(root: PathBuf) -> Result<Self> {
+        std::fs::create_dir(&root)?;
+        Ok(Self {
+            root,
+            buffer: Vec::with_capacity(SORT_RUN_HASHES),
+            runs: vec![],
+            serial: 0,
+            disk: 0,
+            high: 0,
+        })
+    }
+    fn path(&mut self) -> PathBuf {
+        let path = self.root.join(format!("run-{:08}.bin", self.serial));
+        self.serial += 1;
+        path
+    }
+    fn reserve(&mut self, bytes: u64) -> Result<()> {
+        if self.disk.saturating_add(bytes) > SORT_DISK_CAP {
+            bail!("AUXILIARY_VALIDATION_STORAGE_CAP")
+        };
+        self.disk += bytes;
+        self.high = self.high.max(self.disk);
+        Ok(())
+    }
+    fn push(&mut self, hash: [u8; 32]) -> Result<()> {
+        self.buffer.push(hash);
+        if self.buffer.len() == SORT_RUN_HASHES {
+            self.flush()?
+        };
+        Ok(())
+    }
+    fn flush(&mut self) -> Result<()> {
+        if self.buffer.is_empty() {
+            return Ok(());
+        }
+        let _span = granular_trace::span("aux.sink.external_sort.flush");
+        self.buffer.sort_unstable();
+        self.reserve(self.buffer.len() as u64 * 32)?;
+        let path = self.path();
+        let mut writer = BufWriter::with_capacity(
+            64 * 1024,
+            OpenOptions::new()
+                .create_new(true)
+                .write(true)
+                .open(&path)?,
+        );
+        for hash in &self.buffer {
+            writer.write_all(hash)?
+        }
+        writer.flush()?;
+        writer.get_ref().sync_all()?;
+        drop(writer);
+        self.buffer.clear();
+        self.runs.push(path);
+        Ok(())
+    }
+    fn next(reader: &mut BufReader<File>) -> Result<Option<[u8; 32]>> {
+        let mut value = [0; 32];
+        let mut used = 0;
+        loop {
+            let n = reader.read(&mut value[used..])?;
+            if n == 0 {
+                if used == 0 {
+                    return Ok(None);
+                }
+                bail!("truncated canonical hash run")
+            };
+            used += n;
+            if used == 32 {
+                return Ok(Some(value));
+            }
+        }
+    }
+    fn merge(&mut self, paths: &[PathBuf]) -> Result<PathBuf> {
+        let _span = granular_trace::span("aux.sink.external_sort.merge");
+        let size = paths
+            .iter()
+            .map(|p| std::fs::metadata(p).map(|m| m.len()))
+            .collect::<std::io::Result<Vec<_>>>()?
+            .into_iter()
+            .sum();
+        self.reserve(size)?;
+        let path = self.path();
+        let mut output = BufWriter::with_capacity(
+            64 * 1024,
+            OpenOptions::new()
+                .create_new(true)
+                .write(true)
+                .open(&path)?,
+        );
+        let mut readers = paths
+            .iter()
+            .map(|p| File::open(p).map(|f| BufReader::with_capacity(64 * 1024, f)))
+            .collect::<std::io::Result<Vec<_>>>()?;
+        let mut heap = BinaryHeap::new();
+        for (id, reader) in readers.iter_mut().enumerate() {
+            if let Some(hash) = Self::next(reader)? {
+                heap.push(Reverse((hash, id)))
+            }
+        }
+        while let Some(Reverse((hash, id))) = heap.pop() {
+            output.write_all(&hash)?;
+            if let Some(hash) = Self::next(&mut readers[id])? {
+                heap.push(Reverse((hash, id)))
+            }
+        }
+        output.flush()?;
+        output.get_ref().sync_all()?;
+        drop(output);
+        drop(readers);
+        for source in paths {
+            let n = std::fs::metadata(source)?.len();
+            std::fs::remove_file(source)?;
+            self.disk -= n;
+        }
+        Ok(path)
+    }
+    fn finish(mut self) -> Result<(String, u64)> {
+        self.flush()?;
+        while self.runs.len() > 1 {
+            let old = std::mem::take(&mut self.runs);
+            for group in old.chunks(32) {
+                if group.len() == 1 {
+                    self.runs.push(group[0].clone())
+                } else {
+                    let path = self.merge(group)?;
+                    self.runs.push(path)
+                }
+            }
+        }
+        let mut hash = Sha256::new();
+        let mut bytes = [0u8; 64 * 1024];
+        if let Some(path) = self.runs.first() {
+            let mut file = File::open(path)?;
+            loop {
+                let n = file.read(&mut bytes)?;
+                if n == 0 {
+                    break;
+                };
+                hash.update(&bytes[..n]);
+            }
+            drop(file);
+            std::fs::remove_file(path)?;
+        }
+        std::fs::remove_dir(&self.root)?;
+        Ok((hex(&hash.finalize()), self.high))
+    }
+}
+
+pub fn frozen_cell(cell_id: &str) -> Result<Value> {
+    let catalog: Value = serde_json::from_str(CATALOG)?;
+    for kind in ["operator_cells", "output_cells"] {
+        if let Some(cell) = catalog[kind]
+            .as_array()
+            .and_then(|v| v.iter().find(|c| c["cell_id"] == cell_id))
+        {
+            let mut cell = cell.clone();
+            cell["kind"] = json!(if kind == "operator_cells" {
+                "operator"
+            } else {
+                "output"
+            });
+            cell["catalog_file_sha256"] = json!(sha256(CATALOG.as_bytes()));
+            if kind == "operator_cells" {
+                cell["template"] = catalog["operator_templates"]
+                    .as_array()
+                    .and_then(|v| v.iter().find(|t| t["template_id"] == cell["template_id"]))
+                    .context("missing frozen template")?
+                    .clone();
+                let sql = cell["template"]["sql"]
+                    .as_str()
+                    .context("template SQL absent")?;
+                if cell["template"]["sql_sha256"] != sha256(sql.as_bytes()) {
+                    bail!("frozen SQL hash mismatch")
+                }
+            }
+            return Ok(cell);
+        }
+    }
+    bail!("unknown frozen auxiliary cell {cell_id}")
+}
+
+/// Classify actual probe mechanisms, including explicit optimizer removal.
+pub fn operator_presence(template_id: &str, nodes: &[Value]) -> Result<Value> {
+    let expected: &[&str] = match template_id {
+        "T01" | "T02" => &["DataSourceExec"],
+        "T03" | "T04" | "T05" => &["DataSourceExec", "FilterExec"],
+        "T06" | "T07" => &["DataSourceExec", "ProjectionExec"],
+        "T08" | "T09" => &["DataSourceExec", "AggregateExec"],
+        "T10" | "T11" => &["DataSourceExec", "HashJoinExec", "FilterExec"],
+        "T12" => &["DataSourceExec", "SortExec"],
+        "T13" => &["DataSourceExec", "SortExec(TopK)"],
+        "T14" => &["DataSourceExec", "RepartitionExec"],
+        _ => bail!("unknown operator probe"),
+    };
+    let entries: Vec<Value> = expected.iter().map(|name| {
+        let ids: Vec<Value> = nodes.iter().filter(|n| n["name"] == *name).map(|n| n["node_id"].clone()).collect();
+        json!({"operator":name,"status":if ids.is_empty(){"NOT_PRESENT_IN_PLAN"}else{"PRESENT_IN_PLAN"},"node_ids":ids})
+    }).collect();
+    Ok(
+        json!({"protocol":"aux-operator-presence-v1","template_id":template_id,
+        "all_expected_present":entries.iter().all(|r|r["status"]=="PRESENT_IN_PLAN"),"operators":entries,
+        "absence_semantics":"Optimizer removal/fusion is explicit absence, not zero operator duration; query correctness is checked separately."}),
+    )
+}
+
+pub fn required_tables(cell_id: &str) -> Result<Vec<String>> {
+    let cell = frozen_cell(cell_id)?;
+    if cell["kind"] == "output" {
+        return Ok(vec!["lineitem".into()]);
+    }
+    cell["template"]["tables"]
+        .as_array()
+        .context("tables absent")?
+        .iter()
+        .map(|v| Ok(v.as_str().context("table name invalid")?.to_owned()))
+        .collect()
+}
+
+fn family(t: &DataType) -> &'static str {
+    match t {
+        DataType::Int8
+        | DataType::Int16
+        | DataType::Int32
+        | DataType::Int64
+        | DataType::UInt8
+        | DataType::UInt16
+        | DataType::UInt32
+        | DataType::UInt64 => "integer",
+        DataType::Decimal128(..) | DataType::Decimal256(..) => "decimal",
+        DataType::Utf8 | DataType::LargeUtf8 | DataType::Utf8View => "string",
+        DataType::Date32 | DataType::Date64 => "date",
+        DataType::Float16 | DataType::Float32 | DataType::Float64 => "float",
+        DataType::Boolean => "boolean",
+        _ => "unsupported",
+    }
+}
+
+fn decimal(value: &Value) -> Result<String> {
+    let raw = match value {
+        Value::String(s) => s.clone(),
+        Value::Number(n) => n.to_string(),
+        _ => bail!("decimal value invalid"),
+    };
+    let negative = raw.starts_with('-');
+    let raw = raw.trim_start_matches(['-', '+']);
+    let (mantissa, exponent) = if let Some((m, e)) = raw.split_once(['e', 'E']) {
+        (m, e.parse::<i32>()?)
+    } else {
+        (raw, 0)
+    };
+    let (whole, fraction) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    if !whole
+        .bytes()
+        .chain(fraction.bytes())
+        .all(|c| c.is_ascii_digit())
+    {
+        bail!("invalid decimal digits")
+    }
+    let mut digits = format!("{whole}{fraction}")
+        .trim_start_matches('0')
+        .to_owned();
+    if digits.is_empty() {
+        return Ok("0".into());
+    }
+    let mut power = exponent - fraction.len() as i32;
+    while digits.ends_with('0') {
+        digits.pop();
+        power += 1;
+    }
+    Ok(format!(
+        "{}{digits}e{power}",
+        if negative { "-" } else { "" }
+    ))
+}
+
+fn rows(batch: &RecordBatch) -> Result<Vec<BTreeMap<String, Value>>> {
+    let mut writer = arrow_json::ArrayWriter::new(Vec::new());
+    writer.write_batches(&[batch])?;
+    writer.finish()?;
+    let mut rows: Vec<BTreeMap<String, Value>> = serde_json::from_slice(&writer.into_inner())?;
+    for row in &mut rows {
+        for field in batch.schema().fields() {
+            row.entry(field.name().clone()).or_insert(Value::Null);
+        }
+    }
+    Ok(rows)
+}
+
+const ROUNDTRIP_ROW_WINDOW: usize = 128;
+
+struct ExpectedBatchCursor<'a> {
+    batches: std::slice::Iter<'a, RecordBatch>,
+    current: Option<&'a RecordBatch>,
+    offset: usize,
+}
+
+impl<'a> ExpectedBatchCursor<'a> {
+    fn new(batches: &'a [RecordBatch]) -> Self {
+        Self { batches: batches.iter(), current: None, offset: 0 }
+    }
+
+    fn next_window(&mut self) -> Result<Option<Vec<BTreeMap<String, Value>>>> {
+        loop {
+            if let Some(batch) = self.current {
+                if self.offset < batch.num_rows() {
+                    let count = (batch.num_rows() - self.offset).min(ROUNDTRIP_ROW_WINDOW);
+                    let output = with_scope(|| rows(&batch.slice(self.offset, count)))?;
+                    self.offset += count;
+                    return Ok(Some(output));
+                }
+            }
+            self.current = self.batches.next();
+            self.offset = 0;
+            if self.current.is_none() {
+                return Ok(None);
+            }
+        }
+    }
+}
+
+struct ActualBatchCursor<I> {
+    batches: I,
+    current: Option<RecordBatch>,
+    offset: usize,
+}
+
+impl<I> ActualBatchCursor<I>
+where
+    I: Iterator<Item = std::result::Result<RecordBatch, datafusion::arrow::error::ArrowError>>,
+{
+    fn new(batches: I) -> Self {
+        Self { batches, current: None, offset: 0 }
+    }
+
+    fn next_window(&mut self) -> Result<Option<Vec<BTreeMap<String, Value>>>> {
+        loop {
+            if let Some(batch) = self.current.as_ref() {
+                if self.offset < batch.num_rows() {
+                    let count = (batch.num_rows() - self.offset).min(ROUNDTRIP_ROW_WINDOW);
+                    let output = with_scope(|| rows(&batch.slice(self.offset, count)))?;
+                    self.offset += count;
+                    return Ok(Some(output));
+                }
+            }
+            self.current = with_scope(|| self.batches.next()).transpose()?;
+            self.offset = 0;
+            if self.current.is_none() {
+                return Ok(None);
+            }
+        }
+    }
+}
+
+fn validate_roundtrip<I>(
+    expected: &[RecordBatch],
+    actual: I,
+) -> Result<()>
+where
+    I: Iterator<Item = std::result::Result<RecordBatch, datafusion::arrow::error::ArrowError>>,
+{
+    let mut expected = ExpectedBatchCursor::new(expected);
+    let mut actual = ActualBatchCursor::new(actual);
+    let mut expected_window = with_scope(Vec::new);
+    let mut actual_window = with_scope(Vec::new);
+    let mut expected_offset = 0;
+    let mut actual_offset = 0;
+    let ordered_reference = with_scope(|| json!({"order_policy":{"kind":"ordered"},"rows":[]}));
+
+    loop {
+        if expected_offset == expected_window.len() {
+            expected_window = expected.next_window()?.unwrap_or_default();
+            expected_offset = 0;
+        }
+        if actual_offset == actual_window.len() {
+            actual_window = actual.next_window()?.unwrap_or_default();
+            actual_offset = 0;
+        }
+        if expected_window.is_empty() || actual_window.is_empty() {
+            if expected_window.is_empty() && actual_window.is_empty() {
+                return Ok(());
+            }
+            bail!("reference row count mismatch");
+        }
+        let count = (expected_window.len() - expected_offset)
+            .min(actual_window.len() - actual_offset);
+        let reference = with_scope(|| json!({
+            "order_policy": ordered_reference["order_policy"],
+            "rows": expected_window[expected_offset..expected_offset + count].to_vec(),
+        }));
+        with_scope(|| {
+            crate::validate_rows(
+                &actual_window[actual_offset..actual_offset + count],
+                &reference,
+            )
+        })?;
+        expected_offset += count;
+        actual_offset += count;
+    }
+}
+
+fn add256(total: &mut [u8; 32], value: &[u8]) {
+    let mut carry = 0u16;
+    for i in (0..32).rev() {
+        let sum = total[i] as u16 + value[i] as u16 + carry;
+        total[i] = sum as u8;
+        carry = sum >> 8;
+    }
+}
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+struct StreamingDigest {
+    count: u64,
+    batches: u64,
+    bytes: u64,
+    first: [u8; 32],
+    second: [u8; 32],
+    ordered: Sha256,
+    schema: Value,
+    supported: bool,
+    sorted: SortedHashes,
+}
+impl StreamingDigest {
+    fn schema(schema: &datafusion::arrow::datatypes::Schema) -> Value {
+        json!(schema
+            .fields()
+            .iter()
+            .map(|f| json!({"name":f.name(),"family":family(f.data_type())}))
+            .collect::<Vec<_>>())
+    }
+    fn new(schema: &datafusion::arrow::datatypes::Schema, root: PathBuf) -> Result<Self> {
+        let supported = schema
+            .fields()
+            .iter()
+            .all(|f| !matches!(family(f.data_type()), "float" | "unsupported"));
+        Ok(Self {
+            count: 0,
+            batches: 0,
+            bytes: 0,
+            first: [0; 32],
+            second: [0; 32],
+            ordered: Sha256::new(),
+            schema: Self::schema(schema),
+            supported,
+            sorted: SortedHashes::new(root)?,
+        })
+    }
+    fn batch(&mut self, batch: &RecordBatch) -> Result<()> {
+        let actual = Self::schema(batch.schema().as_ref());
+        if self.schema != actual {
+            bail!("stream schema changed")
+        }
+        for row in rows(batch)? {
+            let mut typed = Vec::with_capacity(batch.num_columns());
+            for field in batch.schema().fields() {
+                let value = &row[field.name()];
+                let kind = family(field.data_type());
+                let cell = if value.is_null() {
+                    json!(["null"])
+                } else {
+                    match kind {
+                        "decimal" => json!([kind, decimal(value)?]),
+                        "integer" => {
+                            if !(value.is_i64() || value.is_u64()) {
+                                bail!("integer lost exact representation")
+                            };
+                            json!([kind, value.to_string()])
+                        }
+                        "string" | "date" => json!([
+                            kind,
+                            value
+                                .as_str()
+                                .context("string/date representation invalid")?
+                        ]),
+                        _ => json!([kind, value]),
+                    }
+                };
+                typed.push(cell);
+            }
+            let encoded = serde_json::to_vec(&typed)?;
+            let mut h = Sha256::new();
+            h.update(b"granular-v3-row-v1\0");
+            h.update(&encoded);
+            let first = h.finalize();
+            let mut h = Sha256::new();
+            h.update(b"granular-v3-row-v1-second\0");
+            h.update(&encoded);
+            let second = h.finalize();
+            add256(&mut self.first, &first);
+            add256(&mut self.second, &second);
+            self.ordered.update(first);
+            self.sorted.push(first.into())?;
+            self.count += 1;
+        }
+        self.batches += 1;
+        self.bytes += batch.get_array_memory_size() as u64;
+        Ok(())
+    }
+    fn finish(self) -> Result<Value> {
+        let (sorted, spool) = self.sorted.finish()?;
+        Ok(
+            json!({"algorithm":"v3-typed-row-v1","assurance":"PROBABILISTIC_DIGEST_SCREENING_ONLY","rows":self.count,"batches":self.batches,"batch_array_bytes_sum":self.bytes,"schema":self.schema,"exact_types_supported":self.supported,"sum_sha256_mod_2_256":hex(&self.first),"second_sum_sha256_mod_2_256":hex(&self.second),"sorted_row_hashes_sha256":sorted,"sort_spool_high_water_bytes":spool,"ordered_sha256":hex(&self.ordered.finalize())}),
+        )
+    }
+}
+
+fn reference_status(digest: &Value, reference: Option<&Value>, ordered: bool) -> Value {
+    if digest["exact_types_supported"] != true {
+        return json!({"status":"UNSUPPORTED_TOLERANT_VALIDATION","success":false,"reason":"floating or unsupported schema requires an independent value comparison"});
+    }
+    let Some(reference) = reference else {
+        return json!({"status":"MISSING_INDEPENDENT_REFERENCE","success":false});
+    };
+    let reference = reference.get("digest").unwrap_or(reference);
+    let mut fields = vec![
+        "algorithm",
+        "rows",
+        "schema",
+        "sorted_row_hashes_sha256",
+        "sum_sha256_mod_2_256",
+        "second_sum_sha256_mod_2_256",
+    ];
+    if ordered {
+        fields.push("ordered_sha256")
+    }
+    let matches = fields
+        .iter()
+        .all(|k| !reference[*k].is_null() && digest[*k] == reference[*k]);
+    json!({"status":if matches{"INDEPENDENT_DIGEST_SCREENING_PASSED"}else{"INDEPENDENT_DIGEST_MISMATCH"},"success":matches,"assurance":"probabilistic screening; not exhaustive exact comparison","ordered":ordered})
+}
+
+/// Uses only frozen catalog SQL and resource values. The caller verifies input hashes
+/// and runs this future inside the invocation context before accepting any measurement.
+pub async fn run(
+    cell_id: &str,
+    input_root: &Path,
+    spill_root: &Path,
+    artifact_root: &Path,
+    inputs: &[InputFile],
+    trace: &TraceContext,
+    reference: Option<&Value>,
+    snapshot_sink: Option<&SnapshotSink>,
+) -> Result<Value> {
+    run_mode(
+        cell_id,
+        input_root,
+        spill_root,
+        artifact_root,
+        inputs,
+        trace,
+        reference,
+        snapshot_sink,
+        false,
+    )
+    .await
+}
+
+/// Prepare the identical frozen physical plan and persist it locally, without
+/// creating an execution stream or collecting SQL result batches.
+pub async fn plan_only(
+    cell_id: &str,
+    input_root: &Path,
+    spill_root: &Path,
+    artifact_root: &Path,
+    inputs: &[InputFile],
+    trace: &TraceContext,
+) -> Result<Value> {
+    run_mode(
+        cell_id,
+        input_root,
+        spill_root,
+        artifact_root,
+        inputs,
+        trace,
+        None,
+        None,
+        true,
+    )
+    .await
+}
+
+fn precollection_values(
+    inputs: &[InputFile],
+    memory_mb: usize,
+    target_partitions: usize,
+) -> Result<Value> {
+    let input_bytes = inputs.iter().try_fold(0_u64, |sum, file| {
+        sum.checked_add(file.size_bytes)
+            .context("auxiliary input byte sum overflow")
+    })?;
+    let input_rows = inputs.iter().try_fold(0_u64, |sum, file| {
+        sum.checked_add(file.rows)
+            .context("auxiliary input row sum overflow")
+    })?;
+    Ok(
+        json!({"input_bytes":input_bytes,"input_rows":input_rows,"object_count":inputs.len(),
+        "memory_mb":memory_mb,"target_partitions":target_partitions}),
+    )
+}
+
+async fn run_mode(
+    cell_id: &str,
+    input_root: &Path,
+    spill_root: &Path,
+    artifact_root: &Path,
+    inputs: &[InputFile],
+    trace: &TraceContext,
+    reference: Option<&Value>,
+    snapshot_sink: Option<&SnapshotSink>,
+    planning_only: bool,
+) -> Result<Value> {
+    let (cell, tables) = with_scope(|| -> Result<_> {
+        Ok((frozen_cell(cell_id)?, required_tables(cell_id)?))
+    })?;
+    if inputs.len() != tables.len()
+        || tables
+            .iter()
+            .any(|t| inputs.iter().filter(|f| &f.table == t).count() != 1)
+    {
+        bail!("auxiliary input identities do not match required tables")
+    }
+    let memory = cell["memory_mb"].as_u64().context("memory absent")? as usize;
+    let partitions = cell["target_partitions"]
+        .as_u64()
+        .context("partitions absent")? as usize;
+    std::fs::create_dir_all(spill_root)?;
+    std::fs::create_dir_all(artifact_root)?;
+    let runtime = Arc::new(
+        RuntimeEnvBuilder::new()
+            .with_memory_pool(crate::memory::TracingMemoryPool::greedy_shared(
+                memory * 1024 * 1024 * 7 / 10,
+            ))
+            .with_temp_file_path(spill_root.to_path_buf())
+            .build()?,
+    );
+    let ctx = SessionContext::new_with_config_rt(
+        SessionConfig::new().with_target_partitions(partitions),
+        runtime,
+    );
+    let mut stages = with_scope(BTreeMap::<String, u64>::new);
+    let start = Instant::now();
+    for table in tables {
+        traced(
+            "aux.registration.table",
+            ctx.register_parquet(
+                &table,
+                input_root
+                    .join(format!("{table}.parquet"))
+                    .to_str()
+                    .context("nonUTF8 input")?,
+                ParquetReadOptions::default(),
+            ),
+        )
+        .await?;
+    }
+    with_scope(|| stages.insert("registration_ns".into(), elapsed(start)));
+    let output = cell["kind"] == "output";
+    let sql = if output {
+        cell["fixture_sql"].as_str()
+    } else {
+        cell["template"]["sql"].as_str()
+    }
+    .context("SQL absent")?;
+    let start = Instant::now();
+    let frame = traced("aux.planning.sql", ctx.sql(sql)).await?;
+    let logical = with_scope(|| frame.logical_plan().display_indent_schema().to_string());
+    let mut plan = traced("aux.planning.physical", frame.create_physical_plan()).await?;
+    if !output && !cell["template"]["physical_override"].is_null() {
+        if cell["template"]["physical_override"]["operator"] != "RepartitionExec" {
+            bail!("unknown frozen physical override")
+        }
+        plan = Arc::new(RepartitionExec::try_new(
+            plan,
+            Partitioning::RoundRobinBatch(partitions),
+        )?);
+    }
+    with_scope(|| stages.insert("planning_ns".into(), elapsed(start)));
+    let physical = with_scope(|| displayable(plan.as_ref()).indent(true).to_string());
+    let canonical = with_scope(|| crate::canonical_physical_plan(&physical, input_root, inputs))?;
+    let mut snapshot = with_scope(|| -> Result<Value> { Ok(json!({"schema_version":3,"availability":"WORKER_PRECOLLECTION","cell":cell,"sql":sql,"sql_sha256":sha256(sql.as_bytes()),"logical_plan":logical,"physical_plan":physical,"plan_sha256":sha256(canonical.as_bytes()),"plan_fingerprint":{"version":crate::PLAN_CANONICALIZATION_VERSION,"sha256":sha256(canonical.as_bytes())},"canonical_physical_plan":canonical,"canonicalization_version":crate::PLAN_CANONICALIZATION_VERSION,"nodes":snapshot_plan(&plan),"values":precollection_values(inputs, memory, partitions)?,"input_identity":crate::input_identity(inputs)?})) })?;
+    if !output {
+        with_scope(|| -> Result<()> {
+            snapshot["operator_probe_status"] = operator_presence(
+                cell["template_id"].as_str().context("template id")?,
+                snapshot["nodes"].as_array().context("plan nodes")?,
+            )?;
+            Ok(())
+        })?;
+    }
+    datafusion::physical_plan::granular_instrumentation::register_plan(trace, plan.as_ref());
+    let started = Instant::now();
+    let persisted = if let Some(sink) = snapshot_sink {
+        let future = with_scope(|| sink(snapshot.clone()));
+        traced("aux.pre_execution.persist", future).await
+    } else {
+        granular_trace::measure("aux.pre_execution.persist_local", || {
+            with_scope(|| -> Result<Value> {
+                let bytes = serde_json::to_vec(&snapshot)?;
+                let path = artifact_root.join("pre-collection.json");
+                let mut file = OpenOptions::new()
+                    .create_new(true)
+                    .write(true)
+                    .open(&path)?;
+                file.write_all(&bytes)?;
+                file.sync_all()?;
+                Ok(json!({
+                    "path": path,
+                    "sha256": sha256(&bytes),
+                    "bytes": bytes.len(),
+                    "durability": "LOCAL_ONLY"
+                }))
+            })
+        })
+    };
+    with_scope(|| stages.insert("pre_execution_persist_ns".into(), elapsed(started)));
+    let receipt = match persisted {
+        Ok(v) => v,
+        Err(error) => {
+            return Ok(with_scope(||
+                json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":false,"correctness_success":false,"execution_status":"NOT_STARTED","feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":{"category":"PRE_EXECUTION_PERSIST_FAILURE","message":format!("{error:#}")}}),
+            ))
+        }
+    };
+    if planning_only {
+        return Ok(with_scope(||
+            json!({"schema_version":3,"scope":"auxiliary_preinvoke_metadata_only","cell":cell,"query_executed":false,"execution_status":"NOT_STARTED","pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan)}),
+        ));
+    }
+    if output {
+        let mut result =
+            run_output(cell, plan, ctx, artifact_root, snapshot, stages, reference).await?;
+        with_scope(|| result["pre_collection_artifact"] = receipt);
+        return Ok(result);
+    }
+    let mut digest = match with_scope(|| StreamingDigest::new(
+        plan.schema().as_ref(),
+        artifact_root.join("canonical-hash-sort"),
+    )) {
+        Ok(v) => v,
+        Err(error) => {
+            return Ok(with_scope(||
+                json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":false,"correctness_success":false,"execution_status":"NOT_STARTED","pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":{"category":"AUXILIARY_SINK_SETUP_FAILURE","message":format!("{error:#}")}}),
+            ))
+        }
+    };
+    let start = Instant::now();
+    let mut sink_ns = 0u64;
+    let mut next_ns = 0u64;
+    let mut stream = match execute_stream(plan.clone(), ctx.task_ctx()) {
+        Ok(stream) => stream,
+        Err(error) => {
+            with_scope(|| stages.insert("query_stream_with_sink_ns".into(), elapsed(start)));
+            return Ok(with_scope(||
+                json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":false,"correctness_success":false,"pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":aux_execution_failure(&error,"stream_create"),"native_metrics_snapshot_status":"partial_after_stream_creation_failure"}),
+            ));
+        }
+    };
+    let mut execution_error: Option<Value> = None;
+    loop {
+        let t = Instant::now();
+        let next = traced("aux.stream.next", stream.next()).await;
+        next_ns += elapsed(t);
+        match next {
+            Some(Ok(batch)) => {
+                let t = Instant::now();
+                let result = granular_trace::measure("aux.sink.schema_and_digest", || {
+                    with_scope(|| digest.batch(&batch))
+                });
+                sink_ns += elapsed(t);
+                if let Err(e) = result {
+                    execution_error = Some(with_scope(||
+                        json!({"category":"AUXILIARY_VALIDATION_FAILURE","stage":"sink_schema_digest","message":format!("{e:#}")}),
+                    ));
+                    break;
+                }
+            }
+            Some(Err(e)) => {
+                execution_error = Some(with_scope(|| aux_execution_failure(&e, "stream_next")));
+                break;
+            }
+            None => break,
+        }
+    }
+    drop(stream);
+    with_scope(|| {
+        stages.insert("query_stream_with_sink_ns".into(), elapsed(start));
+        stages.insert("stream_next_elapsed_ns".into(), next_ns);
+        stages.insert("sink_schema_digest_ns".into(), sink_ns);
+    });
+    let partial_count = digest.count;
+    let t = Instant::now();
+    let digest = granular_trace::measure("aux.sink.external_sort.finalize", || {
+        with_scope(|| digest.finish())
+    });
+    with_scope(|| stages.insert("sink_sort_finalize_ns".into(), elapsed(t)));
+    let digest = match digest {
+        Ok(v) => v,
+        Err(e) => {
+            let query_success = execution_error.is_none();
+            let validation_failure = with_scope(|| json!({"category":"AUXILIARY_VALIDATION_FAILURE","stage":"sink_sort_finalize","message":format!("{e:#}")}));
+            let failure = with_scope(|| execution_error.unwrap_or_else(|| validation_failure.clone()));
+            return Ok(with_scope(||
+                json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":query_success,"correctness_success":false,"pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"partial_rows":partial_count,"failure":failure,"sink_finalization_failure":validation_failure}),
+            ));
+        }
+    };
+    let validation = with_scope(|| reference_status(
+        &digest,
+        reference,
+        cell["template"]["result_policy"] == "ordered",
+    ));
+    Ok(with_scope(||
+        json!({"schema_version":3,"scope":"auxiliary_only_not_main_confirmation","cell":cell,"query_success":execution_error.is_none(),"correctness_success":validation["success"],"correctness":validation,"pre_collection_artifact":receipt,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"digest":digest,"nodes":snapshot_plan(&plan),"failure":execution_error,"timing_semantics":{"query_stream_with_sink_ns":"wall elapsed including validation sink; not pure query processing","stream_next_elapsed_ns":"sum of sequential next awaits; includes waits and upstream work","sink_schema_digest_ns":"sequential sink wall elapsed; instrumentation CPU is not subtracted"}}),
+    ))
+}
+
+fn aux_execution_failure(error: &(dyn std::error::Error + 'static), stage: &str) -> Value {
+    with_scope(|| {
+        let category = crate::execution_failure_category(error);
+        json!({"category":if category=="EXECUTION_ERROR"{"AUXILIARY_EXECUTION"}else{category},"stage":stage,"message":error.to_string()})
+    })
+}
+
+async fn run_output(
+    cell: Value,
+    plan: Arc<dyn ExecutionPlan>,
+    ctx: SessionContext,
+    artifact_root: &Path,
+    snapshot: Value,
+    mut stages: BTreeMap<String, u64>,
+    reference: Option<&Value>,
+) -> Result<Value> {
+    let mut query_success = false;
+    let mut phase = "fixture_collect";
+    let outcome = run_output_inner(
+        &cell,
+        &plan,
+        ctx,
+        artifact_root,
+        &snapshot,
+        &mut stages,
+        reference,
+        &mut query_success,
+        &mut phase,
+    )
+    .await;
+    match outcome {
+        Ok(v) => Ok(v),
+        Err(e) => {
+            Ok(with_scope(|| {
+                let classified = if phase == "fixture_collect" {
+                    crate::execution_failure_category(e.as_ref())
+                } else {
+                    "AUXILIARY_OUTPUT_FAILURE"
+                };
+                let category = if classified == "EXECUTION_ERROR" {
+                    "AUXILIARY_OUTPUT_FAILURE"
+                } else {
+                    classified
+                };
+                json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":query_success,"correctness_success":false,"feature_snapshots":{"postplan":snapshot},"stages_ns":stages,"nodes":snapshot_plan(&plan),"failure":{"category":category,"stage":phase,"message":format!("{e:#}")},"native_metrics_snapshot_status":if query_success{"after_fixture_stream_completion"}else{"partial_after_stream_drop"}})
+            }))
+        }
+    }
+}
+
+#[derive(serde::Serialize)]
+struct ParquetOutputMetadata<'a> {
+    id: u64,
+    location: &'a str,
+    role: &'static str,
+}
+
+async fn run_output_inner(
+    cell: &Value,
+    plan: &Arc<dyn ExecutionPlan>,
+    ctx: SessionContext,
+    artifact_root: &Path,
+    snapshot: &Value,
+    stages: &mut BTreeMap<String, u64>,
+    reference: Option<&Value>,
+    query_success: &mut bool,
+    phase: &mut &'static str,
+) -> Result<Value> {
+    let start = Instant::now();
+    let mut stream = execute_stream(plan.clone(), ctx.task_ctx())?;
+    let mut batches = vec![];
+    let mut bytes = 0usize;
+    let mut count = 0usize;
+    while let Some(batch) = traced("output.fixture.next", stream.next()).await {
+        let batch = batch?;
+        bytes += batch.get_array_memory_size();
+        count += batch.num_rows();
+        if bytes > MAX_OUTPUT_BYTES {
+            bail!("OUTPUT_FIXTURE_MEMORY_CAP")
+        };
+        batches.push(batch)
+    }
+    drop(stream);
+    *query_success = true;
+    *phase = "fixture_digest";
+    with_scope(|| stages.insert("fixture_prepare_collect_ns".into(), elapsed(start)));
+    if count as u64
+        != cell["row_count"]
+            .as_u64()
+            .context("fixture rowcount absent")?
+    {
+        bail!("output fixture rowcount mismatch")
+    }
+    let t = Instant::now();
+    let mut expected = with_scope(|| StreamingDigest::new(
+        plan.schema().as_ref(),
+        artifact_root.join("fixture-hash-sort"),
+    ))?;
+    for batch in &batches {
+        with_scope(|| expected.batch(batch))?;
+    }
+    let fixture_digest = with_scope(|| expected.finish())?;
+    with_scope(|| stages.insert("fixture_digest_ns".into(), elapsed(t)));
+    *phase = "encode";
+    let format = cell["format"].as_str().context("format absent")?;
+    let mut encoded = vec![];
+    let start = Instant::now();
+    match format {
+        "ipc" => {
+            let mut writer = granular_trace::measure("output.ipc.writer_setup", || {
+                FileWriter::try_new(&mut encoded, plan.schema().as_ref())
+            })?;
+            for batch in &batches {
+                granular_trace::measure("output.ipc.batch_encode", || writer.write(batch))?;
+            }
+            granular_trace::measure("output.ipc.finish", || writer.finish())?;
+        }
+        "parquet" => {
+            let properties = WriterProperties::builder()
+                .set_compression(Compression::SNAPPY)
+                .build();
+            let mut writer = granular_trace::measure("output.parquet.writer_setup", || {
+                ArrowWriter::try_new(&mut encoded, plan.schema(), Some(properties))
+            })?;
+            for batch in &batches {
+                granular_trace::measure("output.parquet.batch_encode", || writer.write(batch))?;
+            }
+            granular_trace::measure("output.parquet.finish", || writer.close())?;
+        }
+        _ => bail!("unrecognized output format"),
+    }
+    with_scope(|| stages.insert("encode_in_memory_ns".into(), elapsed(start)));
+    if encoded.len() > MAX_OUTPUT_BYTES {
+        bail!("OUTPUT_ENCODED_MEMORY_CAP")
+    }
+    *phase = "local_write";
+    let name = if format == "ipc" {
+        "fixture.arrow"
+    } else {
+        "fixture.parquet"
+    };
+    let path = artifact_root.join(name);
+    let start = Instant::now();
+    let mut file = OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .open(&path)?;
+    granular_trace::measure("output.local.write", || file.write_all(&encoded))?;
+    with_scope(|| stages.insert("local_create_write_ns".into(), elapsed(start)));
+    *phase = "fsync";
+    let start = Instant::now();
+    granular_trace::measure("output.local.fsync", || file.sync_all())?;
+    drop(file);
+    with_scope(|| stages.insert("local_fsync_close_ns".into(), elapsed(start)));
+    *phase = "hash";
+    let start = Instant::now();
+    let hash = granular_trace::measure("output.hash", || {
+        with_scope(|| Ok::<_, anyhow::Error>(sha256(&encoded)))
+    })?;
+    with_scope(|| stages.insert("output_hash_ns".into(), elapsed(start)));
+    *phase = "roundtrip_validation";
+    let start = Instant::now();
+    granular_trace::measure("output.roundtrip.decode", || -> Result<()> {
+        if format == "ipc" {
+            let reader = with_scope(|| FileReader::try_new(Cursor::new(&encoded), None))?;
+            validate_roundtrip(&batches, reader)
+        } else {
+                let context = with_scope(|| granular_trace::current().map(|context| {
+                    let location = path.to_string_lossy();
+                    let id = granular_trace::boundary_id(&location);
+                    context.metadata_ref(
+                        format_args!("parquet/file/{id}"),
+                        &ParquetOutputMetadata {
+                            id,
+                            location: location.as_ref(),
+                            role: "output_roundtrip_validation",
+                        },
+                    );
+                    let mut ids = context.ids();
+                    ids.file = Some(id);
+                    ids.row_group = None;
+                    ids.column = None;
+                    ids.page = None;
+                    ids.batch = None;
+                    context.with_exact_ids(ids)
+                }));
+                let _entered = context.as_ref().map(|c| c.enter());
+                let builder = with_scope(|| {
+                    ParquetRecordBatchReaderBuilder::try_new(File::open(&path)?)
+                })?;
+                // The approved output fixtures are smaller than the writer's
+                // row-group limit. Verify this before giving a batch one group ID.
+                if builder.metadata().num_row_groups() != 1 {
+                    bail!("OUTPUT_ROUNDTRIP_EXPECTED_ONE_ROW_GROUP");
+                }
+                let group_context = with_scope(|| context.as_ref().map(|c| {
+                    c.with_ids(granular_trace::Ids {
+                        row_group: Some(0),
+                        ..Default::default()
+                    })
+                }));
+                let _group_entered = group_context.as_ref().map(|c| c.enter());
+                let reader = with_scope(|| {
+                    builder.with_batch_size(ROUNDTRIP_ROW_WINDOW).build()
+                })?;
+                validate_roundtrip(&batches, reader)
+        }
+    })?;
+    with_scope(|| stages.insert("roundtrip_decode_validate_ns".into(), elapsed(start)));
+    let fixture_validation = with_scope(|| reference_status(&fixture_digest, reference, true));
+    Ok(with_scope(|| {
+        json!({"schema_version":3,"scope":"auxiliary_output_only_not_main_confirmation","cell":cell,"query_success":true,"correctness_success":fixture_validation["success"],"correctness":{"status":"ENCODING_ROUNDTRIP_VALIDATED","fixture_sql_validation":fixture_validation,"assurance":"decoded output values compared with prepared fixture; independent fixture SQL assurance is reported separately"},"feature_snapshots":{"postplan":snapshot},"fixture_digest":fixture_digest,"stages_ns":stages,"nodes":snapshot_plan(&plan),"artifact":{"path":path,"bytes":encoded.len(),"sha256":hash,"format":format,"upload_status":"NOT_PERFORMED_BY_AUXILIARY_MODULE","size_ratio":{"encoded_bytes":encoded.len(),"fixture_arrow_array_bytes":fixture_digest["batch_array_bytes_sum"],"encoded_to_arrow_array_ratio":fixture_digest["batch_array_bytes_sum"].as_u64().filter(|n|*n>0).map(|n|encoded.len() as f64/n as f64),"semantics":"Output representation ratio against Arrow array memory; codec compression ratio must use direct codec input/output byte counters, not this denominator."}},"timing_semantics":{"encode_in_memory_ns":"encoding includes nested codec compression, not disk write","fixture_prepare_collect_ns":"separate workload fixture query, excluded from encoding time","roundtrip_decode_validate_ns":"post-encode validation overhead"}})
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn int_batch(values: Vec<i64>) -> RecordBatch {
+        use datafusion::arrow::{array::Int64Array, datatypes::{Field, Schema}};
+        let schema = Arc::new(Schema::new(vec![Field::new("value", DataType::Int64, false)]));
+        RecordBatch::try_new(schema, vec![Arc::new(Int64Array::from(values))]).unwrap()
+    }
+
+    #[test]
+    fn roundtrip_streaming_validation_handles_batch_boundaries_and_order() {
+        let expected = vec![int_batch((0..129).collect()), int_batch(vec![129, 130])];
+        let actual = vec![int_batch((0..64).collect()), int_batch((64..131).collect())];
+        assert!(validate_roundtrip(&expected, actual.into_iter().map(Ok)).is_ok());
+
+        let reordered = vec![int_batch((0..128).collect()), int_batch(vec![130, 129])];
+        assert!(validate_roundtrip(&expected, reordered.into_iter().map(Ok)).is_err());
+    }
+
+    #[test]
+    fn roundtrip_streaming_validation_rejects_missing_and_extra_rows() {
+        let expected = vec![int_batch(vec![1, 2, 3])];
+        assert!(validate_roundtrip(&expected, vec![int_batch(vec![1, 2])].into_iter().map(Ok)).is_err());
+        assert!(validate_roundtrip(&expected, vec![int_batch(vec![1, 2, 3, 4])].into_iter().map(Ok)).is_err());
+    }
+
+    #[test]
+    fn roundtrip_streaming_validation_keeps_null_string_and_float_tolerance() {
+        use datafusion::arrow::{array::{Float64Array, StringArray}, datatypes::{Field, Schema}};
+        let schema = Arc::new(Schema::new(vec![
+            Field::new("label", DataType::Utf8, true),
+            Field::new("score", DataType::Float64, false),
+        ]));
+        let expected = RecordBatch::try_new(schema.clone(), vec![
+            Arc::new(StringArray::from(vec![Some("café"), None])),
+            Arc::new(Float64Array::from(vec![10.0, 20.0])),
+        ]).unwrap();
+        let actual = RecordBatch::try_new(schema, vec![
+            Arc::new(StringArray::from(vec![Some("café"), None])),
+            Arc::new(Float64Array::from(vec![10.000001, 20.0])),
+        ]).unwrap();
+        assert!(validate_roundtrip(&[expected], std::iter::once(Ok(actual))).is_ok());
+    }
+
+    #[test]
+    fn auxiliary_precollection_values_come_from_inputs_and_resources() {
+        let input = InputFile {
+            table: "lineitem".into(),
+            size_bytes: 1234,
+            rows: 99,
+            sha256: "fixture".into(),
+            columns: 2,
+            key: "fixture-key".into(),
+            version_id: None,
+        };
+        let values = precollection_values(&[input.clone(), input.clone()], 1769, 2).unwrap();
+        assert_eq!(
+            values,
+            json!({"input_bytes":2468,"input_rows":198,"object_count":2,
+            "memory_mb":1769,"target_partitions":2})
+        );
+        let mut too_large = input;
+        too_large.size_bytes = u64::MAX;
+        assert!(precollection_values(&[too_large.clone(), too_large], 1769, 1).is_err());
+    }
+    #[test]
+    fn auxiliary_execution_preserves_typed_resource_failures() {
+        let memory =
+            datafusion::common::DataFusionError::ResourcesExhausted("fixture pool limit".into());
+        assert_eq!(
+            aux_execution_failure(&memory, "stream_next")["category"],
+            "ENGINE_MEMORY_EXHAUSTED"
+        );
+        let disk = std::io::Error::from_raw_os_error(libc::ENOSPC);
+        assert_eq!(
+            aux_execution_failure(&disk, "stream_next")["category"],
+            "LOCAL_STORAGE_EXHAUSTED"
+        );
+        let ordinary =
+            datafusion::common::DataFusionError::Execution("fixture execution error".into());
+        assert_eq!(
+            aux_execution_failure(&ordinary, "stream_next")["category"],
+            "AUXILIARY_EXECUTION"
+        );
+    }
+    #[test]
+    fn decimal_exact_canonicalization() {
+        assert_eq!(decimal(&json!("100.00")).unwrap(), "1e2");
+        assert_eq!(decimal(&json!("-1.20")).unwrap(), "-12e-1");
+        assert_eq!(decimal(&json!("0.000")).unwrap(), "0");
+    }
+    #[test]
+    fn actual_probe_presence_and_optimizer_absence_are_explicit() {
+        let scan = json!({"node_id":0,"name":"DataSourceExec"});
+        let absent = operator_presence("T03", &[scan.clone()]).unwrap();
+        assert_eq!(absent["all_expected_present"], false);
+        assert_eq!(absent["operators"][1]["status"], "NOT_PRESENT_IN_PLAN");
+        let topk = operator_presence(
+            "T13",
+            &[scan.clone(), json!({"node_id":1,"name":"SortExec(TopK)"})],
+        )
+        .unwrap();
+        assert_eq!(topk["all_expected_present"], true);
+        assert_eq!(
+            operator_presence("T12", &[scan, json!({"node_id":1,"name":"SortExec(TopK)"})])
+                .unwrap()["all_expected_present"],
+            false
+        );
+    }
+    #[test]
+    fn frozen_sql_and_cell_scope() {
+        assert_eq!(
+            required_tables("T10-sf1-m1769-n1").unwrap(),
+            vec!["lineitem", "orders"]
+        );
+        assert!(frozen_cell("Q1-sf1-m1769-n1").is_err());
+        assert!(frozen_cell("Wipc-1000-m1769").is_ok());
+    }
+    #[test]
+    fn external_merge_preserves_duplicates_and_order() {
+        let root = std::env::temp_dir().join(format!(
+            "v3-sort-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let mut sorter = SortedHashes::new(root).unwrap();
+        for v in [3, 1, 3] {
+            sorter.push([v; 32]).unwrap()
+        }
+        sorter.flush().unwrap();
+        for v in [0, 2, 3] {
+            sorter.push([v; 32]).unwrap()
+        }
+        sorter.flush().unwrap();
+        let (digest, high) = sorter.finish().unwrap();
+        let mut expected = Sha256::new();
+        for v in [0, 1, 2, 3, 3, 3] {
+            expected.update([v; 32]);
+        }
+        assert_eq!(digest, hex(&expected.finalize()));
+        assert_eq!(high, 384);
+    }
+    #[test]
+    fn arrow_decimal_utf8_date_null_matches_canonical_contract() {
+        use datafusion::arrow::{
+            array::{Date32Array, Decimal128Array, Int64Array, StringArray},
+            datatypes::{Field, Schema},
+        };
+        let schema = Arc::new(Schema::new(vec![
+            Field::new("i", DataType::Int64, false),
+            Field::new("d", DataType::Decimal128(20, 2), true),
+            Field::new("s", DataType::Utf8, true),
+            Field::new("date", DataType::Date32, false),
+        ]));
+        let batch = RecordBatch::try_new(
+            schema.clone(),
+            vec![
+                Arc::new(Int64Array::from(vec![1, 1, 1])),
+                Arc::new(
+                    Decimal128Array::from(vec![Some(-120), None, Some(-120)])
+                        .with_precision_and_scale(20, 2)
+                        .unwrap(),
+                ),
+                Arc::new(StringArray::from(vec![
+                    Some("café\n"),
+                    None,
+                    Some("café\n"),
+                ])),
+                Arc::new(Date32Array::from(vec![0, 0, 0])),
+            ],
+        )
+        .unwrap();
+        let root = std::env::temp_dir().join(format!(
+            "v3-digest-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let mut digest = StreamingDigest::new(&schema, root).unwrap();
+        digest.batch(&batch).unwrap();
+        let digest = digest.finish().unwrap();
+        let canonical = [
+            json!([
+                ["integer", "1"],
+                ["decimal", "-12e-1"],
+                ["string", "café\n"],
+                ["date", "1970-01-01"]
+            ]),
+            json!([["integer", "1"], ["null"], ["null"], ["date", "1970-01-01"]]),
+        ];
+        let hash = |v: &Value| {
+            let mut h = Sha256::new();
+            h.update(b"granular-v3-row-v1\0");
+            h.update(serde_json::to_vec(v).unwrap());
+            <[u8; 32]>::from(h.finalize())
+        };
+        let a = hash(&canonical[0]);
+        let b = hash(&canonical[1]);
+        let mut ordered = Sha256::new();
+        for v in [a, b, a] {
+            ordered.update(v)
+        }
+        let mut sorted = [a, b, a];
+        sorted.sort();
+        let mut expected = Sha256::new();
+        for v in sorted {
+            expected.update(v)
+        }
+        assert_eq!(digest["rows"], 3);
+        assert_eq!(digest["exact_types_supported"], true);
+        assert_eq!(digest["ordered_sha256"], hex(&ordered.finalize()));
+        assert_eq!(
+            digest["sorted_row_hashes_sha256"],
+            hex(&expected.finalize())
+        );
+    }
+}

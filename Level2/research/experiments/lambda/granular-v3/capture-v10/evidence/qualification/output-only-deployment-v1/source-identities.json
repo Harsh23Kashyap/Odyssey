@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "status": "STAGED_CANDIDATE_NO_ACTIVE_SOURCE_CHANGE",
+  "main_config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "campaign_config_original_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "campaign_config_candidate_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "workloads_original_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa",
+  "workloads_candidate_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa",
+  "source_files": [
+    {
+      "path": "config/campaign.json",
+      "original_exists": true,
+      "original_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "candidate_exists": true,
+      "candidate_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "candidate_bytes": 11084,
+      "same_bytes": true
+    },
+    {
+      "path": "config/output-fixture-catalog.json",
+      "original_exists": false,
+      "original_sha256": null,
+      "candidate_exists": true,
+      "candidate_sha256": "769e842c4a63b68af59f73f30651a3d7c751e03b4700638cb363ebe84139d6a6",
+      "candidate_bytes": 490,
+      "same_bytes": false
+    },
+    {
+      "path": "config/workloads.json",
+      "original_exists": true,
+      "original_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa",
+      "candidate_exists": true,
+      "candidate_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa",
+      "candidate_bytes": 29695,
+      "same_bytes": true
+    },
+    {
+      "path": "python/campaign.py",
+      "original_exists": true,
+      "original_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+      "candidate_exists": true,
+      "candidate_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+      "candidate_bytes": 81855,
+      "same_bytes": true
+    },
+    {
+      "path": "python/controller.py",
+      "original_exists": true,
+      "original_sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+      "candidate_exists": true,
+      "candidate_sha256": "6d0a94ffd7856529a96967d9e7be5bccf4a4fe772dcd7b9e9883c8c26ba4e809",
+      "candidate_bytes": 176054,
+      "same_bytes": false
+    },
+    {
+      "path": "python/deployment_generation.py",
+      "original_exists": true,
+      "original_sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871",
+      "candidate_exists": true,
+      "candidate_sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871",
+      "candidate_bytes": 9959,
+      "same_bytes": true
+    },
+    {
+      "path": "python/output_fixture_contract.py",
+      "original_exists": false,
+      "original_sha256": null,
+      "candidate_exists": true,
+      "candidate_sha256": "33f5e87a245db799c97677a27a434384b85d7b2408ad5c895adceb10df7d93e1",
+      "candidate_bytes": 7465,
+      "same_bytes": false
+    },
+    {
+      "path": "python/worker_roles.py",
+      "original_exists": false,
+      "original_sha256": null,
+      "candidate_exists": true,
+      "candidate_sha256": "76787d814b6841bb677447f5a1878aa0d25607e5925e7023bee12bfb328e31af",
+      "candidate_bytes": 17991,
+      "same_bytes": false
+    }
+  ],
+  "test_files": {
+    "tests/test_controller_role_cohort.py": "df5a5f817565a04da73e837cc8a3e9ecdaae3044ed3ebe755c4802ce24dc58b7",
+    "tests/test_request_parity.py": "bba2b2902751edda2732fb3a64fa27ef0f82d46ae6ddf2990b8e242516e0b98c",
+    "tests/test_worker_roles.py": "9b3813d8c28c958b8b82b50b22cf61923ceab3ac77c96d4b9fe11cb5af7b79e4"
+  },
+  "candidate_diff_sha256": "30b6aa57b46c3872b17386636c22b6ad5e915c1c4c283db355eb8ef8ca6d8af9"
+}

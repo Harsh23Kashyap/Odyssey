@@ -1,0 +1,209 @@
+{
+  "combined_role_source_files": {
+    "sources/candidate/config/auxiliary-preinvoke-catalog.json": {
+      "bytes": 1166061,
+      "sha256": "9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3"
+    },
+    "sources/candidate/config/campaign.json": {
+      "bytes": 11084,
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "sources/candidate/config/dataset-manifest.json": {
+      "bytes": 22282,
+      "sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b"
+    },
+    "sources/candidate/config/output-fixture-catalog.json": {
+      "bytes": 490,
+      "sha256": "769e842c4a63b68af59f73f30651a3d7c751e03b4700638cb363ebe84139d6a6"
+    },
+    "sources/candidate/config/workloads.json": {
+      "bytes": 29695,
+      "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+    },
+    "sources/candidate/python/auxiliary_schema.py": {
+      "bytes": 10946,
+      "sha256": "abbae8dba200386d977d9009c0302f0ae15cc0bca729e5218acfeef817accc5b"
+    },
+    "sources/candidate/python/campaign.py": {
+      "bytes": 81855,
+      "sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252"
+    },
+    "sources/candidate/python/controller.py": {
+      "bytes": 179383,
+      "sha256": "33267761de8fbd7adfcb5c0d72e8a6158f33627ac7a0815f80289cffe44f2687"
+    },
+    "sources/candidate/python/deployment_generation.py": {
+      "bytes": 9959,
+      "sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
+    },
+    "sources/candidate/python/output_fixture_contract.py": {
+      "bytes": 10637,
+      "sha256": "fd69670bec395a331ea82ade577aea1c9313699deeb2f1e67ffbfadf2883beb2"
+    },
+    "sources/candidate/python/qualification.py": {
+      "bytes": 49558,
+      "sha256": "3f796ebdcb77438de30b95156a313af476d93d33a8a6274ce8f226d7a1e9bbd8"
+    },
+    "sources/candidate/python/worker_roles.py": {
+      "bytes": 23161,
+      "sha256": "7634e2c34dc70b765d19c6fce1c2f055276e7bcf7c9b8017c2b9681a5ca64b09"
+    },
+    "sources/candidate/src/auxiliary.rs": {
+      "bytes": 82977,
+      "sha256": "95e1ecf5a3c50344f7ce639fe7f0b9705c43e364ec2761a496ea69c106860b46"
+    },
+    "sources/candidate/src/bin/bootstrap.rs": {
+      "bytes": 79506,
+      "sha256": "123b3c3a16b11c07fe9d4d4d8e925a32d0c95c1f9af5af79d1762c87532c625c"
+    },
+    "sources/candidate/src/lib.rs": {
+      "bytes": 55719,
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    "sources/candidate/src/s3.rs": {
+      "bytes": 78576,
+      "sha256": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435"
+    },
+    "sources/candidate/testdata/output-fixture/W1000.arrow": {
+      "bytes": 49970,
+      "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d"
+    },
+    "sources/candidate/testdata/output-fixture/W1000.json": {
+      "bytes": 1887,
+      "sha256": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e"
+    },
+    "sources/candidate/testdata/output-fixture/W10000.arrow": {
+      "bytes": 488074,
+      "sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2"
+    },
+    "sources/candidate/testdata/output-fixture/W10000.json": {
+      "bytes": 1889,
+      "sha256": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c"
+    },
+    "sources/candidate/testdata/output-fixture/W100000.arrow": {
+      "bytes": 4868882,
+      "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29"
+    },
+    "sources/candidate/testdata/output-fixture/W100000.json": {
+      "bytes": 1892,
+      "sha256": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba"
+    },
+    "sources/original/config/campaign.json": {
+      "bytes": 11084,
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    "sources/original/config/workloads.json": {
+      "bytes": 29695,
+      "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+    },
+    "sources/original/python/campaign.py": {
+      "bytes": 81855,
+      "sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252"
+    },
+    "sources/original/python/controller.py": {
+      "bytes": 167027,
+      "sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912"
+    },
+    "sources/original/python/deployment_generation.py": {
+      "bytes": 9959,
+      "sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
+    }
+  },
+  "combined_role_tests": {
+    "tests/test_controller_role_cohort.py": "5133bf0d9b40a9c7ac500e299da6c5b48815e59a5c35d6a45bafcb134d2a9bd3",
+    "tests/test_fixture_only_request.py": "57848787a95f66edacbd13f7e1510973b1fd930f48608044a869cd95226a1045",
+    "tests/test_request_parity.py": "e3261ad24e894997d6dbdf3f755c504eb03d4a0802cffc23010af38c2a849c17",
+    "tests/test_worker_roles.py": "ef6a71b7b5b7c90de734d6c12b6c167afaab23ef6b4548bd7618008f85fe03c3"
+  },
+  "complete_native_binding_sha256": "d22cb11e885dae9034d25e5dad5fb68a5987809d2fa20a345f81e95ee824a110",
+  "independent_python_tests": {
+    "combined_role": {
+      "command": "python3 -m unittest discover -s evidence/qualification/output-only-deployment-v2/tests -p 'test*.py' -q",
+      "count": 30,
+      "observed_seconds": 47.834,
+      "reuse_note": "No Python/test bytes changed in staged native sync; the recorded30-test pass applies to identical Python/test source.",
+      "session_id": 19515,
+      "status": "PASS"
+    },
+    "runtime": {
+      "command": "PYTHONPATH=python python3 -m unittest discover -s evidence/qualification/output-fixture-runtime-v2/tests -p 'test*.py' -q",
+      "count": 22,
+      "observed_seconds": 24.091,
+      "session_id": 54450,
+      "status": "PASS"
+    }
+  },
+  "initial_test_environment_failure": "Plain runtime unittest invocation lacked PYTHONPATH=python and failed importing actions; corrected documented dependency path then passed22. This was not a production source failure.",
+  "invalid_metadata_excluded": "root-overlay-inputs.json incorrectly rewritten earlier was not used as execution proof; only immutable r2/r3 copy actions and complete binding were used.",
+  "limits": [
+    "Native proof is local host helper tests/bootstrap cargo check, not Lambda performance or x86 cloud qualification",
+    "No actual publisher apply, S3 fixture archive, AWS SDK request, source install, gate or reserve access in this review",
+    "Combined role source subject is pinned explicitly here; future regenerated metadata must match these exact source/test bytes",
+    "Fresh immutable fixture archive/catalog, separate output source/build/qualification/deployment, controller context renewal and root-reviewed phase admissions remain required before capture",
+    "Role native source synchronized to95e/123 only after root identified old4e6/182 copies; actual role packaging/build remains future work."
+  ],
+  "no_new_build_claim": true,
+  "resolved_findings": [
+    "Actual helper six size/format executions and four corruption cases compiled/executed in root-bound overlay",
+    "Length failure test expects genuine early Err, not fabricated structured success",
+    "Explicit N/A map plus skipped timer absence validation; no SQL/Parquet fetch/registration/planning on literal W path",
+    "Actual pre_execution_persist_ns retained; failed fixture fetch elapsed saved before propagation",
+    "Original main/T failed input verification timer preserved before error propagation",
+    "Strict decoded success/no-plan contract; failed declared/partial/missing snapshots persist ineligible outcomes rather than raising before ledger",
+    "Actual original-response reconciliation test records one encode-failure OUTCOME, retains typed failure, rejects replay, invokes no worker",
+    "Existing auxiliary_output.publish skips absent artifact upstream failure including queryTrue/correctFalse and preserves prior failure",
+    "Full160main+112operator request byte parity, actualrun_block role handoff and cap/cohort checks",
+    "Final publisherV2 d1eb7... storage identity/receipt schema pinned in current descriptor source"
+  ],
+  "review_correction": "Previous review tied native proof to runtime tree but did not require role copied native subtree equality. That broad whole-package wording is superseded. Original review/inventory/native bytes retained in history. This corrected subject synchronizes only two staged native source files and verifies all four native files equal tested runtime.",
+  "role_native_subject_matches_runtime": {
+    "src/auxiliary.rs": {
+      "bytes": 82977,
+      "sha256": "95e1ecf5a3c50344f7ce639fe7f0b9705c43e364ec2761a496ea69c106860b46"
+    },
+    "src/bin/bootstrap.rs": {
+      "bytes": 79506,
+      "sha256": "123b3c3a16b11c07fe9d4d4d8e925a32d0c95c1f9af5af79d1762c87532c625c"
+    },
+    "src/lib.rs": {
+      "bytes": 55719,
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    "src/s3.rs": {
+      "bytes": 78576,
+      "sha256": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435"
+    }
+  },
+  "role_native_sync_manifest_sha256": "a48a879bb43bdb8c6e21fe37659911d0f6f77521f89a73669fca593544c32cd3",
+  "root_execution_proofs": {
+    "13c3fb4a436b4ffa8105e8bc44d21401": {
+      "status": "SUCCEEDED",
+      "terminal_sha256": "a62a3041fb19aaa2649ba305592ddb21dd6a85b4b6378fb6e6805deedec528ed"
+    },
+    "28d4ee8baae743b79491d52af588ddc5": {
+      "status": "SUCCEEDED",
+      "terminal_sha256": "23d5d37d5a63ddb73be19d4ef73d4aff3977ffdfa6b0f5177f949fe233dda94f"
+    },
+    "627d6e2b71764f5a84f6ebb10703b761": {
+      "status": "SUCCEEDED",
+      "terminal_sha256": "83e4d52613f3182f29fe6f73406245990c65b41ed40592b7adda1c61b72abd1a"
+    },
+    "63a2de17092e43e6a3e7b85243433484": {
+      "status": "SUCCEEDED",
+      "terminal_sha256": "8e1aa49c0196a835e9f40444c9b176aee0e0d0c1cd18d3b5870ae19242b1bc86"
+    },
+    "d60da0212dc04d58bad4abc08e7ddd3c": {
+      "status": "SUCCEEDED",
+      "terminal_sha256": "1afc2a13739a1e4f1ca91478d5b3a47d0db277acb82a69bcab3a77ef21eb7b0c"
+    },
+    "f41c4d8712584efb9c7e7fb65c50273c": {
+      "status": "SUCCEEDED",
+      "terminal_sha256": "05f5e6913431cb63f7ea07df45e42fb7cac8e0b9f8a4a6f3d8ab7af88b2393ac"
+    }
+  },
+  "runtime_aux_sha256": "95e1ecf5a3c50344f7ce639fe7f0b9705c43e364ec2761a496ea69c106860b46",
+  "runtime_bootstrap_sha256": "123b3c3a16b11c07fe9d4d4d8e925a32d0c95c1f9af5af79d1762c87532c625c",
+  "runtime_candidate_manifest_sha256": "fed1315030eac6d1f4ecdf0b122a4c66228ad0aac16769246060a232a0977031",
+  "status": "NO_BLOCKING_SOURCE_FINDINGS_STAGED_COMMIT_ONLY_NOT_CLOUD_ADMISSION",
+  "superseded_review_sha256": "4d126faf6b89b065e9bb1c8ab71612284a66a8f5e18b26d8a374ae58e45374d7"
+}

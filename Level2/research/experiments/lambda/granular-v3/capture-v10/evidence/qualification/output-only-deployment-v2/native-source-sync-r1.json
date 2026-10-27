@@ -1,0 +1,54 @@
+{
+  "all_four_native_files": {
+    "src/auxiliary.rs": {
+      "bytes": 82977,
+      "sha256": "95e1ecf5a3c50344f7ce639fe7f0b9705c43e364ec2761a496ea69c106860b46"
+    },
+    "src/bin/bootstrap.rs": {
+      "bytes": 79506,
+      "sha256": "123b3c3a16b11c07fe9d4d4d8e925a32d0c95c1f9af5af79d1762c87532c625c"
+    },
+    "src/lib.rs": {
+      "bytes": 55719,
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    "src/s3.rs": {
+      "bytes": 78576,
+      "sha256": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435"
+    }
+  },
+  "changes": [
+    {
+      "backup_path": "evidence/qualification/output-only-deployment-v2/history/native-sync-r1/sources/candidate/src/auxiliary.rs",
+      "final_sha256": "95e1ecf5a3c50344f7ce639fe7f0b9705c43e364ec2761a496ea69c106860b46",
+      "path": "src/auxiliary.rs",
+      "prior_sha256": "4e6d4acd1d9d64e5116a13ed20d8199a55c35b6e23525dfd7e197433ccabd267"
+    },
+    {
+      "backup_path": "evidence/qualification/output-only-deployment-v2/history/native-sync-r1/sources/candidate/src/bin/bootstrap.rs",
+      "final_sha256": "123b3c3a16b11c07fe9d4d4d8e925a32d0c95c1f9af5af79d1762c87532c625c",
+      "path": "src/bin/bootstrap.rs",
+      "prior_sha256": "182b241deb469e3a5cf0cf30bcfdae2341171a0cf810a5fba4629bc794e25f85"
+    }
+  ],
+  "limitations": [
+    "Exact staged native source equality transfers source subject binding only; it does not create a new output-role executable/build receipt",
+    "No role source freeze, packaged role build, cloud deployment or qualification is claimed",
+    "Active sources and root-owned receipts/metadata remain unchanged"
+  ],
+  "native_execution_proof_actions": [
+    "627d6e2b71764f5a84f6ebb10703b761",
+    "63a2de17092e43e6a3e7b85243433484",
+    "f41c4d8712584efb9c7e7fb65c50273c"
+  ],
+  "only_changed_source_paths": [
+    "sources/candidate/src/auxiliary.rs",
+    "sources/candidate/src/bin/bootstrap.rs"
+  ],
+  "previous_review_sha256": "4d126faf6b89b065e9bb1c8ab71612284a66a8f5e18b26d8a374ae58e45374d7",
+  "root_native_binding_sha256": "d22cb11e885dae9034d25e5dad5fb68a5987809d2fa20a345f81e95ee824a110",
+  "runtime_candidate_manifest_path": "evidence/qualification/output-fixture-runtime-v2/candidate-source-identities-r2.json",
+  "runtime_candidate_manifest_sha256": "fed1315030eac6d1f4ecdf0b122a4c66228ad0aac16769246060a232a0977031",
+  "status": "STAGED_ROLE_NATIVE_SYNCHRONIZED_EXACTLY_TO_TESTED_RUNTIME_NOT_NEW_BUILD",
+  "unchanged_python_and_tests": true
+}

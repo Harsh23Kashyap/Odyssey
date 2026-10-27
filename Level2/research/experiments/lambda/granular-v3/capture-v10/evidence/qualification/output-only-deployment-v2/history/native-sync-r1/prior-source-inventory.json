@@ -1,0 +1,38 @@
+{
+  "prior_review_sha256": "4d126faf6b89b065e9bb1c8ab71612284a66a8f5e18b26d8a374ae58e45374d7",
+  "source_files": {
+    "sources/candidate/config/auxiliary-preinvoke-catalog.json": "9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3",
+    "sources/candidate/config/campaign.json": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "sources/candidate/config/dataset-manifest.json": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+    "sources/candidate/config/output-fixture-catalog.json": "769e842c4a63b68af59f73f30651a3d7c751e03b4700638cb363ebe84139d6a6",
+    "sources/candidate/config/workloads.json": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa",
+    "sources/candidate/python/auxiliary_schema.py": "abbae8dba200386d977d9009c0302f0ae15cc0bca729e5218acfeef817accc5b",
+    "sources/candidate/python/campaign.py": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+    "sources/candidate/python/controller.py": "33267761de8fbd7adfcb5c0d72e8a6158f33627ac7a0815f80289cffe44f2687",
+    "sources/candidate/python/deployment_generation.py": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871",
+    "sources/candidate/python/output_fixture_contract.py": "fd69670bec395a331ea82ade577aea1c9313699deeb2f1e67ffbfadf2883beb2",
+    "sources/candidate/python/qualification.py": "3f796ebdcb77438de30b95156a313af476d93d33a8a6274ce8f226d7a1e9bbd8",
+    "sources/candidate/python/worker_roles.py": "7634e2c34dc70b765d19c6fce1c2f055276e7bcf7c9b8017c2b9681a5ca64b09",
+    "sources/candidate/src/auxiliary.rs": "4e6d4acd1d9d64e5116a13ed20d8199a55c35b6e23525dfd7e197433ccabd267",
+    "sources/candidate/src/bin/bootstrap.rs": "182b241deb469e3a5cf0cf30bcfdae2341171a0cf810a5fba4629bc794e25f85",
+    "sources/candidate/src/lib.rs": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050",
+    "sources/candidate/src/s3.rs": "8651013d7155c18829f7b1e372a5e7085df35a7d87d9b341900e1bc2d6c25435",
+    "sources/candidate/testdata/output-fixture/W1000.arrow": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+    "sources/candidate/testdata/output-fixture/W1000.json": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e",
+    "sources/candidate/testdata/output-fixture/W10000.arrow": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+    "sources/candidate/testdata/output-fixture/W10000.json": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c",
+    "sources/candidate/testdata/output-fixture/W100000.arrow": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+    "sources/candidate/testdata/output-fixture/W100000.json": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba",
+    "sources/original/config/campaign.json": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+    "sources/original/config/workloads.json": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa",
+    "sources/original/python/campaign.py": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+    "sources/original/python/controller.py": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+    "sources/original/python/deployment_generation.py": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
+  },
+  "test_files": {
+    "tests/test_controller_role_cohort.py": "5133bf0d9b40a9c7ac500e299da6c5b48815e59a5c35d6a45bafcb134d2a9bd3",
+    "tests/test_fixture_only_request.py": "57848787a95f66edacbd13f7e1510973b1fd930f48608044a869cd95226a1045",
+    "tests/test_request_parity.py": "e3261ad24e894997d6dbdf3f755c504eb03d4a0802cffc23010af38c2a849c17",
+    "tests/test_worker_roles.py": "ef6a71b7b5b7c90de734d6c12b6c167afaab23ef6b4548bd7618008f85fe03c3"
+  }
+}

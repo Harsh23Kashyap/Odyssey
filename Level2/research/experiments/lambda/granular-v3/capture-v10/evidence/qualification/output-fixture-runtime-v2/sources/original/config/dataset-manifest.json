@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "prepared_utc": "2026-09-13T08:49:12.805504+00:00",
+  "status": "LOCAL_VERIFIED_NOT_UPLOADED",
+  "bucket": null,
+  "region": null,
+  "total_files": 32,
+  "total_bytes": 6932308562,
+  "source_query_file": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/tpch-benchmark/src/tpch_queries.rs",
+  "source_query_file_sha256": "cb8ae0a84bd0f5abc9c2a76dbae0c7795a000f0cb2e42db93a08fd9d901f4a24",
+  "query_sql_sha256": {
+    "Q1": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+    "Q3": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd",
+    "Q6": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+    "Q9": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe",
+    "Q18": "15b6f49c73a4902fc22b84514d2c95b672dd6a36b0376bb12ab8f7c550eedb4e"
+  },
+  "query_tables": {
+    "Q1": [
+      "lineitem"
+    ],
+    "Q3": [
+      "customer",
+      "orders",
+      "lineitem"
+    ],
+    "Q6": [
+      "lineitem"
+    ],
+    "Q9": [
+      "part",
+      "supplier",
+      "lineitem",
+      "partsupp",
+      "orders",
+      "nation"
+    ],
+    "Q18": [
+      "customer",
+      "orders",
+      "lineitem"
+    ]
+  },
+  "files": [
+    {
+      "scale_factor": 1,
+      "table": "customer",
+      "local_path": "/Users/harshkashyap/data/tpch-sf1/customer.parquet",
+      "s3_key": "sf1/customer.parquet",
+      "size_bytes": 13922989,
+      "sha256": "65a93959e8cd5925b19538c74cb5d09535f9a45e14990e5fe802bdec9b3b71f2",
+      "rows": 150000,
+      "row_groups": 4,
+      "columns": 8,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "c_custkey: int64 not null\nc_name: string not null\nc_address: string not null\nc_nationkey: int64 not null\nc_phone: string not null\nc_acctbal: decimal128(15, 2) not null\nc_mktsegment: string not null\nc_comment: string not null"
+    },
+    {
+      "scale_factor": 1,
+      "table": "lineitem",
+      "local_path": "/Users/harshkashyap/data/tpch-sf1/lineitem.parquet",
+      "s3_key": "sf1/lineitem.parquet",
+      "size_bytes": 231669547,
+      "sha256": "fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151",
+      "rows": 6001215,
+      "row_groups": 53,
+      "columns": 16,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "l_orderkey: int64 not null\nl_partkey: int64 not null\nl_suppkey: int64 not null\nl_linenumber: int32 not null\nl_quantity: decimal128(15, 2) not null\nl_extendedprice: decimal128(15, 2) not null\nl_discount: decimal128(15, 2) not null\nl_tax: decimal128(15, 2) not null\nl_returnflag: string not null\nl_linestatus: string not null\nl_shipdate: date32[day] not null\nl_commitdate: date32[day] not null\nl_receiptdate: date32[day] not null\nl_shipinstruct: string not null\nl_shipmode: string not null\nl_comment: string not null"
+    },
+    {
+      "scale_factor": 1,
+      "table": "nation",
+      "local_path": "/Users/harshkashyap/data/tpch-sf1/nation.parquet",
+      "s3_key": "sf1/nation.parquet",
+      "size_bytes": 2670,
+      "sha256": "dcf43c9f03eb252213eaba2b1fa684ec1d1691447d3a525732b1fd1e58bf0c04",
+      "rows": 25,
+      "row_groups": 1,
+      "columns": 4,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "n_nationkey: int64 not null\nn_name: string not null\nn_regionkey: int64 not null\nn_comment: string not null"
+    },
+    {
+      "scale_factor": 1,
+      "table": "orders",
+      "local_path": "/Users/harshkashyap/data/tpch-sf1/orders.parquet",
+      "s3_key": "sf1/orders.parquet",
+      "size_bytes": 63488225,
+      "sha256": "135b0ca7e786dc256ba05fd9aa4f6728451bdbf02dff831af038fbbe9e5750dc",
+      "rows": 1500000,
+      "row_groups": 16,
+      "columns": 9,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "o_orderkey: int64 not null\no_custkey: int64 not null\no_orderstatus: string not null\no_totalprice: decimal128(15, 2) not null\no_orderdate: date32[day] not null\no_orderpriority: string not null\no_clerk: string not null\no_shippriority: int32 not null\no_comment: string not null"
+    },
+    {
+      "scale_factor": 1,
+      "table": "part",
+      "local_path": "/Users/harshkashyap/data/tpch-sf1/part.parquet",
+      "s3_key": "sf1/part.parquet",
+      "size_bytes": 6899081,
+      "sha256": "08e2fd72ea100d28c5922ed57df0d9a98752f28e5eec6a0c5d78b762702c7ea0",
+      "rows": 200000,
+      "row_groups": 2,
+      "columns": 9,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "p_partkey: int64 not null\np_name: string not null\np_mfgr: string not null\np_brand: string not null\np_type: string not null\np_size: int32 not null\np_container: string not null\np_retailprice: decimal128(15, 2) not null\np_comment: string not null"
+    },
+    {
+      "scale_factor": 1,
+      "table": "partsupp",
+      "local_path": "/Users/harshkashyap/data/tpch-sf1/partsupp.parquet",
+      "s3_key": "sf1/partsupp.parquet",
+      "size_bytes": 44826466,
+      "sha256": "cff5d1b7442f7906f4a4fc4a38a7d198872f7cbb9c0de786fbcc40b90f644e1a",
+      "rows": 800000,
+      "row_groups": 16,
+      "columns": 5,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "ps_partkey: int64 not null\nps_suppkey: int64 not null\nps_availqty: int32 not null\nps_supplycost: decimal128(15, 2) not null\nps_comment: string not null"
+    },
+    {
+      "scale_factor": 1,
+      "table": "region",
+      "local_path": "/Users/harshkashyap/data/tpch-sf1/region.parquet",
+      "s3_key": "sf1/region.parquet",
+      "size_bytes": 1227,
+      "sha256": "e22a48083c41b57ab7dd7d5a5f83c80444adcb02d214c4d06683368361df7552",
+      "rows": 5,
+      "row_groups": 1,
+      "columns": 3,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "r_regionkey: int64 not null\nr_name: string not null\nr_comment: string not null"
+    },
+    {
+      "scale_factor": 1,
+      "table": "supplier",
+      "local_path": "/Users/harshkashyap/data/tpch-sf1/supplier.parquet",
+      "s3_key": "sf1/supplier.parquet",
+      "size_bytes": 901201,
+      "sha256": "a4287bf9b063b236aef46bb96324db3d6c40ea2a83b395a330a0dd8d71833921",
+      "rows": 10000,
+      "row_groups": 1,
+      "columns": 7,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "s_suppkey: int64 not null\ns_name: string not null\ns_address: string not null\ns_nationkey: int64 not null\ns_phone: string not null\ns_acctbal: decimal128(15, 2) not null\ns_comment: string not null"
+    },
+    {
+      "scale_factor": 2,
+      "table": "customer",
+      "local_path": "/Users/harshkashyap/data/tpch-sf2/customer.parquet",
+      "s3_key": "sf2/customer.parquet",
+      "size_bytes": 27771496,
+      "sha256": "3c4704e338cbaeac941f825913c5a61e3e2835b667fb5bce1e3f6cb3bc3a5032",
+      "rows": 300000,
+      "row_groups": 7,
+      "columns": 8,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "c_custkey: int64 not null\nc_name: string not null\nc_address: string not null\nc_nationkey: int64 not null\nc_phone: string not null\nc_acctbal: decimal128(15, 2) not null\nc_mktsegment: string not null\nc_comment: string not null"
+    },
+    {
+      "scale_factor": 2,
+      "table": "lineitem",
+      "local_path": "/Users/harshkashyap/data/tpch-sf2/lineitem.parquet",
+      "s3_key": "sf2/lineitem.parquet",
+      "size_bytes": 475958737,
+      "sha256": "a08c5b972cf6b260c0b9bb45a0d458628ff4252dff8faa73bc864a0b5630943b",
+      "rows": 11997996,
+      "row_groups": 105,
+      "columns": 16,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "l_orderkey: int64 not null\nl_partkey: int64 not null\nl_suppkey: int64 not null\nl_linenumber: int32 not null\nl_quantity: decimal128(15, 2) not null\nl_extendedprice: decimal128(15, 2) not null\nl_discount: decimal128(15, 2) not null\nl_tax: decimal128(15, 2) not null\nl_returnflag: string not null\nl_linestatus: string not null\nl_shipdate: date32[day] not null\nl_commitdate: date32[day] not null\nl_receiptdate: date32[day] not null\nl_shipinstruct: string not null\nl_shipmode: string not null\nl_comment: string not null"
+    },
+    {
+      "scale_factor": 2,
+      "table": "nation",
+      "local_path": "/Users/harshkashyap/data/tpch-sf2/nation.parquet",
+      "s3_key": "sf2/nation.parquet",
+      "size_bytes": 2670,
+      "sha256": "dcf43c9f03eb252213eaba2b1fa684ec1d1691447d3a525732b1fd1e58bf0c04",
+      "rows": 25,
+      "row_groups": 1,
+      "columns": 4,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "n_nationkey: int64 not null\nn_name: string not null\nn_regionkey: int64 not null\nn_comment: string not null"
+    },
+    {
+      "scale_factor": 2,
+      "table": "orders",
+      "local_path": "/Users/harshkashyap/data/tpch-sf2/orders.parquet",
+      "s3_key": "sf2/orders.parquet",
+      "size_bytes": 130019275,
+      "sha256": "843534a860e095e44f2f2788978e18f75a41701ca3ff3cb0374ccef6e81ed003",
+      "rows": 3000000,
+      "row_groups": 31,
+      "columns": 9,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "o_orderkey: int64 not null\no_custkey: int64 not null\no_orderstatus: string not null\no_totalprice: decimal128(15, 2) not null\no_orderdate: date32[day] not null\no_orderpriority: string not null\no_clerk: string not null\no_shippriority: int32 not null\no_comment: string not null"
+    },
+    {
+      "scale_factor": 2,
+      "table": "part",
+      "local_path": "/Users/harshkashyap/data/tpch-sf2/part.parquet",
+      "s3_key": "sf2/part.parquet",
+      "size_bytes": 13793724,
+      "sha256": "036b85765ebf47b27f92a123a36208e433d9574b7e6a4bcab16430862b4c2c46",
+      "rows": 400000,
+      "row_groups": 4,
+      "columns": 9,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "p_partkey: int64 not null\np_name: string not null\np_mfgr: string not null\np_brand: string not null\np_type: string not null\np_size: int32 not null\np_container: string not null\np_retailprice: decimal128(15, 2) not null\np_comment: string not null"
+    },
+    {
+      "scale_factor": 2,
+      "table": "partsupp",
+      "local_path": "/Users/harshkashyap/data/tpch-sf2/partsupp.parquet",
+      "s3_key": "sf2/partsupp.parquet",
+      "size_bytes": 90940943,
+      "sha256": "3bbb7ba5ca3b3b3842f93d6047bb00df35deabe0f8190b5b1decd1d3a857a3f5",
+      "rows": 1600000,
+      "row_groups": 31,
+      "columns": 5,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "ps_partkey: int64 not null\nps_suppkey: int64 not null\nps_availqty: int32 not null\nps_supplycost: decimal128(15, 2) not null\nps_comment: string not null"
+    },
+    {
+      "scale_factor": 2,
+      "table": "region",
+      "local_path": "/Users/harshkashyap/data/tpch-sf2/region.parquet",
+      "s3_key": "sf2/region.parquet",
+      "size_bytes": 1227,
+      "sha256": "e22a48083c41b57ab7dd7d5a5f83c80444adcb02d214c4d06683368361df7552",
+      "rows": 5,
+      "row_groups": 1,
+      "columns": 3,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "r_regionkey: int64 not null\nr_name: string not null\nr_comment: string not null"
+    },
+    {
+      "scale_factor": 2,
+      "table": "supplier",
+      "local_path": "/Users/harshkashyap/data/tpch-sf2/supplier.parquet",
+      "s3_key": "sf2/supplier.parquet",
+      "size_bytes": 1800559,
+      "sha256": "6c10c121d58031b9df321e8c5957acabdca1ba156323bff52442c67aa0c4b0e7",
+      "rows": 20000,
+      "row_groups": 1,
+      "columns": 7,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "s_suppkey: int64 not null\ns_name: string not null\ns_address: string not null\ns_nationkey: int64 not null\ns_phone: string not null\ns_acctbal: decimal128(15, 2) not null\ns_comment: string not null"
+    },
+    {
+      "scale_factor": 5,
+      "table": "customer",
+      "local_path": "/Users/harshkashyap/data/tpch-sf5/customer.parquet",
+      "s3_key": "sf5/customer.parquet",
+      "size_bytes": 69407059,
+      "sha256": "ef744c9f0f576db3130f72527cf7de2dcd54621362035438ba09bad700b2c34f",
+      "rows": 750000,
+      "row_groups": 18,
+      "columns": 8,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "c_custkey: int64 not null\nc_name: string not null\nc_address: string not null\nc_nationkey: int64 not null\nc_phone: string not null\nc_acctbal: decimal128(15, 2) not null\nc_mktsegment: string not null\nc_comment: string not null"
+    },
+    {
+      "scale_factor": 5,
+      "table": "lineitem",
+      "local_path": "/Users/harshkashyap/data/tpch-sf5/lineitem.parquet",
+      "s3_key": "sf5/lineitem.parquet",
+      "size_bytes": 1236253866,
+      "sha256": "1854e9e0e625658f259ade1e4eaadd3f81230aa95be6bd74080524a4ac0eb0f4",
+      "rows": 29999795,
+      "row_groups": 262,
+      "columns": 16,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "l_orderkey: int64 not null\nl_partkey: int64 not null\nl_suppkey: int64 not null\nl_linenumber: int32 not null\nl_quantity: decimal128(15, 2) not null\nl_extendedprice: decimal128(15, 2) not null\nl_discount: decimal128(15, 2) not null\nl_tax: decimal128(15, 2) not null\nl_returnflag: string not null\nl_linestatus: string not null\nl_shipdate: date32[day] not null\nl_commitdate: date32[day] not null\nl_receiptdate: date32[day] not null\nl_shipinstruct: string not null\nl_shipmode: string not null\nl_comment: string not null"
+    },
+    {
+      "scale_factor": 5,
+      "table": "nation",
+      "local_path": "/Users/harshkashyap/data/tpch-sf5/nation.parquet",
+      "s3_key": "sf5/nation.parquet",
+      "size_bytes": 2670,
+      "sha256": "dcf43c9f03eb252213eaba2b1fa684ec1d1691447d3a525732b1fd1e58bf0c04",
+      "rows": 25,
+      "row_groups": 1,
+      "columns": 4,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "n_nationkey: int64 not null\nn_name: string not null\nn_regionkey: int64 not null\nn_comment: string not null"
+    },
+    {
+      "scale_factor": 5,
+      "table": "orders",
+      "local_path": "/Users/harshkashyap/data/tpch-sf5/orders.parquet",
+      "s3_key": "sf5/orders.parquet",
+      "size_bytes": 333421266,
+      "sha256": "06c5cdd234ab9266e2ef3422f85045be34e1b25498d4e42bcff440889d9973fc",
+      "rows": 7500000,
+      "row_groups": 77,
+      "columns": 9,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "o_orderkey: int64 not null\no_custkey: int64 not null\no_orderstatus: string not null\no_totalprice: decimal128(15, 2) not null\no_orderdate: date32[day] not null\no_orderpriority: string not null\no_clerk: string not null\no_shippriority: int32 not null\no_comment: string not null"
+    },
+    {
+      "scale_factor": 5,
+      "table": "part",
+      "local_path": "/Users/harshkashyap/data/tpch-sf5/part.parquet",
+      "s3_key": "sf5/part.parquet",
+      "size_bytes": 34487738,
+      "sha256": "7e490ead0d0131595139d0c7424222c0f50c33f8d994f6fbd374c79470f76194",
+      "rows": 1000000,
+      "row_groups": 10,
+      "columns": 9,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "p_partkey: int64 not null\np_name: string not null\np_mfgr: string not null\np_brand: string not null\np_type: string not null\np_size: int32 not null\np_container: string not null\np_retailprice: decimal128(15, 2) not null\np_comment: string not null"
+    },
+    {
+      "scale_factor": 5,
+      "table": "partsupp",
+      "local_path": "/Users/harshkashyap/data/tpch-sf5/partsupp.parquet",
+      "s3_key": "sf5/partsupp.parquet",
+      "size_bytes": 236816624,
+      "sha256": "20033177072b8ae1535a57a381a9accdb80f5987481aa9ad2364265e17d8a5a7",
+      "rows": 4000000,
+      "row_groups": 77,
+      "columns": 5,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "ps_partkey: int64 not null\nps_suppkey: int64 not null\nps_availqty: int32 not null\nps_supplycost: decimal128(15, 2) not null\nps_comment: string not null"
+    },
+    {
+      "scale_factor": 5,
+      "table": "region",
+      "local_path": "/Users/harshkashyap/data/tpch-sf5/region.parquet",
+      "s3_key": "sf5/region.parquet",
+      "size_bytes": 1227,
+      "sha256": "e22a48083c41b57ab7dd7d5a5f83c80444adcb02d214c4d06683368361df7552",
+      "rows": 5,
+      "row_groups": 1,
+      "columns": 3,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "r_regionkey: int64 not null\nr_name: string not null\nr_comment: string not null"
+    },
+    {
+      "scale_factor": 5,
+      "table": "supplier",
+      "local_path": "/Users/harshkashyap/data/tpch-sf5/supplier.parquet",
+      "s3_key": "sf5/supplier.parquet",
+      "size_bytes": 4490670,
+      "sha256": "3ec91a737f59637159d20f2573660fd16245e9c975da6b58aadac02fd149a3dd",
+      "rows": 50000,
+      "row_groups": 2,
+      "columns": 7,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "s_suppkey: int64 not null\ns_name: string not null\ns_address: string not null\ns_nationkey: int64 not null\ns_phone: string not null\ns_acctbal: decimal128(15, 2) not null\ns_comment: string not null"
+    },
+    {
+      "scale_factor": 10,
+      "table": "customer",
+      "local_path": "/Users/harshkashyap/data/tpch-sf10/customer.parquet",
+      "s3_key": "sf10/customer.parquet",
+      "size_bytes": 138735140,
+      "sha256": "3eba8428002173483524d666d83c15568aa30a22b24a298706320a07b0a015ea",
+      "rows": 1500000,
+      "row_groups": 35,
+      "columns": 8,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "c_custkey: int64 not null\nc_name: string not null\nc_address: string not null\nc_nationkey: int64 not null\nc_phone: string not null\nc_acctbal: decimal128(15, 2) not null\nc_mktsegment: string not null\nc_comment: string not null"
+    },
+    {
+      "scale_factor": 10,
+      "table": "lineitem",
+      "local_path": "/Users/harshkashyap/data/tpch-sf10/lineitem.parquet",
+      "s3_key": "sf10/lineitem.parquet",
+      "size_bytes": 2546770543,
+      "sha256": "43af616d61865da95600cce4c39db423e0e47f7d9eb9a282b2d9ad7cf383689d",
+      "rows": 59986052,
+      "row_groups": 524,
+      "columns": 16,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "l_orderkey: int64 not null\nl_partkey: int64 not null\nl_suppkey: int64 not null\nl_linenumber: int32 not null\nl_quantity: decimal128(15, 2) not null\nl_extendedprice: decimal128(15, 2) not null\nl_discount: decimal128(15, 2) not null\nl_tax: decimal128(15, 2) not null\nl_returnflag: string not null\nl_linestatus: string not null\nl_shipdate: date32[day] not null\nl_commitdate: date32[day] not null\nl_receiptdate: date32[day] not null\nl_shipinstruct: string not null\nl_shipmode: string not null\nl_comment: string not null"
+    },
+    {
+      "scale_factor": 10,
+      "table": "nation",
+      "local_path": "/Users/harshkashyap/data/tpch-sf10/nation.parquet",
+      "s3_key": "sf10/nation.parquet",
+      "size_bytes": 2670,
+      "sha256": "dcf43c9f03eb252213eaba2b1fa684ec1d1691447d3a525732b1fd1e58bf0c04",
+      "rows": 25,
+      "row_groups": 1,
+      "columns": 4,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "n_nationkey: int64 not null\nn_name: string not null\nn_regionkey: int64 not null\nn_comment: string not null"
+    },
+    {
+      "scale_factor": 10,
+      "table": "orders",
+      "local_path": "/Users/harshkashyap/data/tpch-sf10/orders.parquet",
+      "s3_key": "sf10/orders.parquet",
+      "size_bytes": 677142056,
+      "sha256": "c45081babacd6d8f7fa60ff90c8d91f4cf5b4d6ae5920cad1b70f80a24050ed6",
+      "rows": 15000000,
+      "row_groups": 154,
+      "columns": 9,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "o_orderkey: int64 not null\no_custkey: int64 not null\no_orderstatus: string not null\no_totalprice: decimal128(15, 2) not null\no_orderdate: date32[day] not null\no_orderpriority: string not null\no_clerk: string not null\no_shippriority: int32 not null\no_comment: string not null"
+    },
+    {
+      "scale_factor": 10,
+      "table": "part",
+      "local_path": "/Users/harshkashyap/data/tpch-sf10/part.parquet",
+      "s3_key": "sf10/part.parquet",
+      "size_bytes": 68986351,
+      "sha256": "959b853f84b53aef0d23fc5fbea09d0b92683ccb5d2c9eb4eb0d56e803b32630",
+      "rows": 2000000,
+      "row_groups": 20,
+      "columns": 9,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "p_partkey: int64 not null\np_name: string not null\np_mfgr: string not null\np_brand: string not null\np_type: string not null\np_size: int32 not null\np_container: string not null\np_retailprice: decimal128(15, 2) not null\np_comment: string not null"
+    },
+    {
+      "scale_factor": 10,
+      "table": "partsupp",
+      "local_path": "/Users/harshkashyap/data/tpch-sf10/partsupp.parquet",
+      "s3_key": "sf10/partsupp.parquet",
+      "size_bytes": 474819856,
+      "sha256": "51b57e8abccdac28dca30b7c215cf756f56e292b73a29c071b13632c0142951c",
+      "rows": 8000000,
+      "row_groups": 154,
+      "columns": 5,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "ps_partkey: int64 not null\nps_suppkey: int64 not null\nps_availqty: int32 not null\nps_supplycost: decimal128(15, 2) not null\nps_comment: string not null"
+    },
+    {
+      "scale_factor": 10,
+      "table": "region",
+      "local_path": "/Users/harshkashyap/data/tpch-sf10/region.parquet",
+      "s3_key": "sf10/region.parquet",
+      "size_bytes": 1227,
+      "sha256": "e22a48083c41b57ab7dd7d5a5f83c80444adcb02d214c4d06683368361df7552",
+      "rows": 5,
+      "row_groups": 1,
+      "columns": 3,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "r_regionkey: int64 not null\nr_name: string not null\nr_comment: string not null"
+    },
+    {
+      "scale_factor": 10,
+      "table": "supplier",
+      "local_path": "/Users/harshkashyap/data/tpch-sf10/supplier.parquet",
+      "s3_key": "sf10/supplier.parquet",
+      "size_bytes": 8969562,
+      "sha256": "a9b4f4d58a759c216acb67cff204483bc960a53e9e01afd1f238af9ce8225585",
+      "rows": 100000,
+      "row_groups": 3,
+      "columns": 7,
+      "compression": [
+        "SNAPPY"
+      ],
+      "arrow_schema": "s_suppkey: int64 not null\ns_name: string not null\ns_address: string not null\ns_nationkey: int64 not null\ns_phone: string not null\ns_acctbal: decimal128(15, 2) not null\ns_comment: string not null"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "actual_prior_overlay_recovery": "root-overlay-recovery-r1.json",
+  "note": "Do not use this index as evidence of a candidate copy or execution.",
+  "preserved_incorrect_bytes": "evidence/qualification/output-fixture-runtime-v2/history/provenance-correction/572d807dcd3239fbaa90a4e290773fae2abc97814805dadf96b78aaee001bada.NOT_EXECUTION_PROOF.json",
+  "status": "INVALIDATED_METADATA_NOT_EXECUTION_PROOF"
+}
