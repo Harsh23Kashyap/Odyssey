@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Authoritative checkpoint — 27 October:** readiness is **28/40 accepted**, with **38 worker dispatches / 38 outcomes** and **12 verifier-session dispatches / 12 outcomes**. Q6/SF1/N1 and Q18/SF2/N2 both passed all eight checks. The normal readiness action succeeded, but evidence-only supervisor V5 stopped because its global action-directory diff incorrectly included a failed parallel local test as a readiness child action. No query is pending, the ACK is retired, and neither accepted query will be rerun. A S3-only session audit and reviewed attribution fix are in progress before resuming the remaining twelve cells. Deployment, source/build and canonical local qualification remain current; the native runtime is unchanged. Main-campaign admission, discovery, confirmation and reserve remain unstarted.
+**Authoritative checkpoint — 27 October:** readiness is **28/40 accepted**, with **38 worker dispatches / 38 outcomes** and **12 verifier-session dispatches / 12 outcomes** at the V6 starting point. Both earlier new queries passed all eight checks. Their successful batch and verifier session were independently audited without reinvocation. V5’s false attribution stop is preserved. Corrected evidence-only V6 passed root’s 32 tests, independent final review and operational preflight; recorded apply session 44637 is now live for the twelve remaining cells, at most six two-cell batches. No new accepted cell is inferred from launch. Source/build/canonical qualification and native runtime remain unchanged. Main-campaign admission, discovery, confirmation and reserve remain unstarted.
 
 **Next dependency:** finish and audit the remaining readiness cells, then platform-readiness and operator mapping, followed by bounded stress, calibration, on/off overhead and fault qualification. The current controller source/build are `bf7c7881…` / `8477bc91…`; canonical local qualification is `b182e10d…`. No fresh native runtime is claimed. Subsequent paragraphs below are retained earlier checkpoints and must not be read as current live process or unresolved-attempt status.
 
@@ -125026,6 +125026,20 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | f32f810fff254cd39687905b48d5ce59 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f32f810fff254cd39687905b48d5ce59/terminal.json) |
 | ac14d9f1e93e478db64e34acf74c1b09 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ac14d9f1e93e478db64e34acf74c1b09/terminal.json) |
 | fd2fb199e7354a179f5b05ae36b42d35 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fd2fb199e7354a179f5b05ae36b42d35/terminal.json) |
+| 09b7a9d8a59e48c7b27eaff0aa551c42 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/09b7a9d8a59e48c7b27eaff0aa551c42/terminal.json) |
+| 1fb629cb0b6945308b8ac078f2084c27 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1fb629cb0b6945308b8ac078f2084c27/terminal.json) |
+| 2bd44dfe773244b7a4f9ea2a7fe2524c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2bd44dfe773244b7a4f9ea2a7fe2524c/terminal.json) |
+| ead0ddf56e9d45f183e27d3b3b295e07 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/ead0ddf56e9d45f183e27d3b3b295e07/started.json) |
+| 1f02f9b479904728be9d730187c03bac | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1f02f9b479904728be9d730187c03bac/terminal.json) |
+| e6d60eadf43544a1a4e91f9fbfaa5595 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e6d60eadf43544a1a4e91f9fbfaa5595/terminal.json) |
+| 35746c416d9d4d68a003e4df0b04914a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/35746c416d9d4d68a003e4df0b04914a/terminal.json) |
+| 60878e11dae9465885fdfbee54aac229 | run-local-entrypoint-with-bounded-dns-retries | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/60878e11dae9465885fdfbee54aac229/started.json) |
+| 6c6ea06a326d43b0b7a5519bccab7f2d | readiness | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/6c6ea06a326d43b0b7a5519bccab7f2d/started.json) |
+| 8afc6dd4052c4f16bda4b899a25c7ed8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8afc6dd4052c4f16bda4b899a25c7ed8/terminal.json) |
+| 78188af4434447c2a7a4fb00f21760ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/78188af4434447c2a7a4fb00f21760ec/terminal.json) |
+| 4c9e6af50fd14551b26c6e0808007232 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4c9e6af50fd14551b26c6e0808007232/terminal.json) |
+| 614c926fec774b88b50aad68e5c3f358 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/614c926fec774b88b50aad68e5c3f358/terminal.json) |
+| 436d2f659d2945cc80577577114b3630 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/436d2f659d2945cc80577577114b3630/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -186982,6 +186996,386 @@ python evidence/qualification/partial-audit-continuation-v1/auto-terminal-readin
 [Machine receipt](capture-v10/evidence/actions/fd2fb199e7354a179f5b05ae36b42d35/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · 09b7a9d8a59e48c7b27eaff0aa551c42</summary>
+
+**Why:** Verify evidence-only V6 exact stdout action attribution and inherited bounded readiness guards without AWS or dispatch
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v6 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:42:20.369706+00:00 · **UTC completion:** 2026-10-27T11:43:03.372709+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v6', '-p', 'test*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/09b7a9d8a59e48c7b27eaff0aa551c42/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1fb629cb0b6945308b8ac078f2084c27</summary>
+
+**Why:** Independently test evidence-only V6 action attribution and bounded readiness invariants before resuming remaining twelve cells
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v6 -p 'test*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:42:51.333534+00:00 · **UTC completion:** 2026-10-27T11:43:31.921828+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1fb629cb0b6945308b8ac078f2084c27/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2bd44dfe773244b7a4f9ea2a7fe2524c</summary>
+
+**Why:** Read-only preflight of root-reviewed V6 receipt attribution after independent32-test pass and preserved successful28-cell baseline
+
+**Command:**
+
+~~~sh
+python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v6/run_bounded_readiness.py --root . --qualification-sha b182e10d3c58dca4109062d92820a5a7df91d9e2f7ff6061a6b67dbd242c0b79 --preflight
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:43:53.638409+00:00 · **UTC completion:** 2026-10-27T11:44:31.658063+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2bd44dfe773244b7a4f9ea2a7fe2524c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · ead0ddf56e9d45f183e27d3b3b295e07</summary>
+
+**Why:** Resume remaining twelve readiness cells with V6 exact subprocess receipt attribution after root32 tests, independent final GO review, and passing current preflight2bd44dfe773244b7a4f9ea2a7fe2524c
+
+**Command:**
+
+~~~sh
+python evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v6/run_bounded_readiness.py --root . --qualification-sha b182e10d3c58dca4109062d92820a5a7df91d9e2f7ff6061a6b67dbd242c0b79 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:45:25.248813+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ead0ddf56e9d45f183e27d3b3b295e07/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1f02f9b479904728be9d730187c03bac</summary>
+
+**Why:** Test evidence-only V6 concurrency fixture correction and pending stress supervisor using exact reviewed V6 helper without AWS
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:46:00.096895+00:00 · **UTC completion:** 2026-10-27T11:46:00.264316+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1f02f9b479904728be9d730187c03bac/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e6d60eadf43544a1a4e91f9fbfaa5595</summary>
+
+**Why:** Verify targeted preflight concurrent-receipt fixture without changing operational V6 supervisor or invoking preflight/cloud
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v6 -p test_run_bounded_readiness.py -k inventory
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:46:06.915250+00:00 · **UTC completion:** 2026-10-27T11:46:07.025496+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e6d60eadf43544a1a4e91f9fbfaa5595/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 35746c416d9d4d68a003e4df0b04914a</summary>
+
+**Why:** Verify stress supervisor adopts frozen V6 exact action attribution with wrong-block rejection and pending baseline guards
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:46:44.275934+00:00 · **UTC completion:** 2026-10-27T11:46:44.448716+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/35746c416d9d4d68a003e4df0b04914a/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-bounded-dns-retries · STARTED / NO TERMINAL RECEIPT · 60878e11dae9465885fdfbee54aac229</summary>
+
+**Why:** Run the named local Python entrypoint unchanged except for bounded getaddrinfo retries on amazonaws.com DNS gaierror; no HTTP/AWS request retries or IP overrides.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/dns_retry_adapter.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/controller-network-dns-v1/readiness-bounded-driver-v6/808153f9-0650-4cde-80f1-e3a6516e1321/batch-01/readiness-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' readiness --limit 2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:47:26.831070+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/60878e11dae9465885fdfbee54aac229/started.json)
+
+</details>
+
+<details><summary>readiness · STARTED / NO TERMINAL RECEIPT · 6c6ea06a326d43b0b7a5519bccab7f2d</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpMQB6Q6/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' readiness --limit 2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:47:26.866556+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6c6ea06a326d43b0b7a5519bccab7f2d/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8afc6dd4052c4f16bda4b899a25c7ed8</summary>
+
+**Why:** Verify protected absent future ledgers keep existence semantics in evidence-only stress slice, using actual nonreserve ledger absence and synthetic appearance/deletion failures
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:47:49.700688+00:00 · **UTC completion:** 2026-10-27T11:47:49.888378+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8afc6dd4052c4f16bda4b899a25c7ed8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 78188af4434447c2a7a4fb00f21760ec</summary>
+
+**Why:** Recheck evidence-only stress candidate after independent readiness-order pin hardening; no baseline admission or cloud
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:48:16.947156+00:00 · **UTC completion:** 2026-10-27T11:48:17.124582+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/78188af4434447c2a7a4fb00f21760ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4c9e6af50fd14551b26c6e0808007232</summary>
+
+**Why:** Independently validate pending-baseline stress supervisor after existence-aware protection of future missing ledgers; no cloud execution
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:48:28.955041+00:00 · **UTC completion:** 2026-10-27T11:48:29.121915+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4c9e6af50fd14551b26c6e0808007232/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 614c926fec774b88b50aad68e5c3f358</summary>
+
+**Why:** Verify stress full-object supplemental source/request/ledger scope validation, adverse source IDs, wrong block, hashes/order and duplicate terminal
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:50:44.812524+00:00 · **UTC completion:** 2026-10-27T11:50:45.024054+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/614c926fec774b88b50aad68e5c3f358/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 436d2f659d2945cc80577577114b3630</summary>
+
+**Why:** Root verify final stress-specific full-object wire/source/request/ledger scope checks added after14-test review; pending baseline only no cloud calls
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/bounded-stress-driver-v1 -p 'test*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T11:51:59.473322+00:00 · **UTC completion:** 2026-10-27T11:51:59.661330+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/436d2f659d2945cc80577577114b3630/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -189319,3 +189713,25 @@ The evidence-only V5 supervisor nevertheless stopped with CLI_ACTION_RECEIPT_NOT
 Read-only preflight ac14d9f1e93e478db64e34acf74c1b09 produced exact plan SHA 7cac4b9198f7d35760ee5940ceeac167bf4da2a5725080ba70eaa4f4192a8dee for session 18b05a93-98f1-41eb-a408-22018637821b and the two accepted query IDs. Root reviewed those identities and wrote an exclusive audit-only review. Action fd2fb199e7354a179f5b05ae36b42d35 then completed the ordinary S3-only auto-terminal audit: seven complete objects, 81,941 bytes, zero Lambda invocations and zero ledger writes. Proof evidence/qualification/action-attribution-recovery-v1/accepted-batch-audit/audit-terminal.json has SHA bc1bc52bc8d82eb4441cd1dac974797320e97373eae116fd3133753c28368e5d. No OUTCOME was duplicated.
 
 This audit establishes the completed batch’s terminal session/query bindings independently of V5’s false supervision failure. All original failed and successful actions are retained. The pending V6 fix will attribute receipts through exact subprocess output, operation, arguments and source identities, while retaining unrelated actions as concurrent evidence. The worker/runtime and campaign gates require no rebuild for this evidence-only supervisor change. Readiness remains 28/40; twelve cells remain.
+
+
+### 2026-10-27 — Reviewed V6 continuation launched from 28 accepted cells
+
+Root reviewed the complete V5-to-V6 diff, exact stdout attribution and unchanged scientific/budget/ACK guards. Independent full suite 1fb629cb0b6945308b8ac078f2084c27 passed all 32 tests in 40.469 seconds. A parallel agent run passed 31 and hit an inherited test-only assertion that assumed no unrelated global action could appear; that failure is preserved in verification-summary.json rather than erased. The production driver remained frozen.
+
+A second agent independently inspected the final frozen driver d45d33d7c7289eb24544daa9f7082450dc266f5fb6a7b94ba43e8fa832f72d7a, reran all six focused attribution tests and verified root’s 32-test receipt. It reported no blocking findings in action-attribution-review-v1/final-v6-review.json. Operational read-only preflight 2bd44dfe773244b7a4f9ea2a7fe2524c passed. Root then launched the recorded V6 apply, session 44637, for twelve remaining cells in at most six two-cell batches. Launch is not a completion claim.
+
+The fix changes only an evidence-side supervisor: it verifies exact stdout-linked child and DNS-wrapper receipts and keeps unrelated new action IDs as concurrent evidence. Actual failed/missing/mismatched command evidence remains fatal. The accepted-batch S3 audit is a pinned prerequisite. No native build, active controller source, scientific gate, budget ceiling or reserve policy changed. The frozen V6 package is pushed as b9478fccc.
+
+
+### 2026-10-27 — Stress supervisor qualified locally; operational baseline pending
+
+The next evidence-only stress supervisor reuses the exact reviewed V6 subprocess attribution and ACK-cleanup methods. Root review caught a real missing-file defect: the candidate snapshotted absent future ledgers as empty bytes, then unconditionally opened them after a slice. It now preserves existence separately from content and rejects unexpected creation/deletion. The regression includes the actually absent discovery, confirmation and auxiliary ledgers. Original candidate bytes remain preserved.
+
+Independent review also required explicit stress session-proof binding beyond the generic full-GET verifier: START auditor source and request identity, START/END/result request equality, stress manifest scope, query ledger hashes, object ordering, actual analysis dispatch hash, unique terminal and a freshly derived ledger-prefix digest. No nonexistent historical prefix field was invented. Those checks were added before proof persistence.
+
+Final supervisor SHA is 9772c2a0f4e33126572c1f9c28eefab71da26839c045245bbce138df0f310678; stress auditor is e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387. Root independent final action 436d2f659d2945cc80577577114b3630 passed all 15 offline tests. The separate reviewer independently passed 15 and found no blockers for the pending package. Operational baseline remains PENDING_ROOT_REVIEW until forty readiness cells, platform-readiness, operator mapping and actual fresh counters/file hashes are available. No stress invocation or operational ACK was created by these tests.
+
+A scoped read-only EC2 inventory check for harsh-lambda-granular-v3 name tags was denied ec2:DescribeInstances for the approved IAM user. No EC2 resource was changed, and no absence or cleanup claim is inferred. This optional historical qualification-host inventory is separate from, and does not block, the authorized Lambda work.
+
+V6 first batch has accepted Q1/SF1/N2, making 29 accepted readiness cells. Q18/SF10/N2 is pending at this checkpoint; 40 worker dispatches / 39 outcomes are recorded. Neither a pending worker nor launch progress is counted as a passing cell.

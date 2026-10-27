@@ -1,0 +1,8 @@
+{
+  "v5_path": "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v6/run_bounded_readiness.py",
+  "v5_sha256": "d45d33d7c7289eb24544daa9f7082450dc266f5fb6a7b94ba43e8fa832f72d7a",
+  "original_readiness_auditor_sha256": "ac4bcc12fe8ebae76efebcf6bc4ed3e2882ef624dfbc379e9e5409f9ea1ce98f",
+  "stress_auditor_sha256": "e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387",
+  "reviewed_helper_generation": "V6",
+  "legacy_key_note": "v5_path/v5_sha256 retained only for compatibility; their values pin reviewed V6 bytes"
+}

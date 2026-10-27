@@ -1,0 +1,15 @@
+{
+  "status": "EVIDENCE_ONLY_PENDING_BASELINE_AND_FINAL_REVIEW",
+  "files": {
+    "stress_supervisor.py": "9772c2a0f4e33126572c1f9c28eefab71da26839c045245bbce138df0f310678",
+    "audit_stress_sessions.py": "e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387",
+    "source-reuse-pins.json": "fcd1cb6baead797ff28c500ed71014b867a6fcc42b0a0ecbe800c0f38faec333",
+    "baseline.pending.json": "3476a532f153a700edc1b4e9863b680329b7741c9bfb785fcf837e0b1f1b6e8a",
+    "README.md": "339661e854ec0151deb40a6e0c72a6f8613cc19cd7fb60e131d7cd5aa7a0090f"
+  },
+  "offline_test_action": "614c926fec774b88b50aad68e5c3f358",
+  "tests": 15,
+  "earlier_independent_root_test_action": "4c9e6af50fd14551b26c6e0808007232",
+  "cloud_invocations": 0,
+  "operational_ack_writes": 0
+}

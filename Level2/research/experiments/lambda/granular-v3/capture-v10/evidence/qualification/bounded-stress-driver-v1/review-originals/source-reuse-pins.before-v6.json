@@ -1,0 +1,6 @@
+{
+  "v5_path": "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v5/run_bounded_readiness.py",
+  "v5_sha256": "512b14e08ad97793e53c95da48bfbc0b813a1db4ca347c4b29cf0cd51cb2b499",
+  "original_readiness_auditor_sha256": "ac4bcc12fe8ebae76efebcf6bc4ed3e2882ef624dfbc379e9e5409f9ea1ce98f",
+  "stress_auditor_sha256": "02b037f314466fc4b5be38e56118258dc58914926b612c343b3d79b8ae88c4df"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "NO_BLOCKING_FINDINGS_FOR_EVIDENCE_ONLY_V6_DRIVER",
+  "reviewed_utc": "2026-10-27T11:45:09.752359+00:00",
+  "driver_sha256": "d45d33d7c7289eb24544daa9f7082450dc266f5fb6a7b94ba43e8fa832f72d7a",
+  "focused_tests_sha256": "ec8cc6220a9b5a07e646ac71809dd1a58107f030c589d0ad063050c6ffc256cc",
+  "root_full_suite_receipt": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/1fb629cb0b6945308b8ac078f2084c27/terminal.json",
+  "root_full_suite_receipt_sha256": "ba913ffbb02f301f14037d335bf7ead2882c545be1cfd1196b67730471cace1c",
+  "root_full_suite_status": "SUCCEEDED",
+  "root_full_suite_log_sha256": "1fbbc52466ad39c14155cb193a11453bcf1cd1ba3122985058d413d37b993dac",
+  "root_full_suite_log_observation": "Ran 32 tests in 40.469s; OK",
+  "independent_command": "python3 -m unittest discover -s evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v6 -p test_action_attribution.py -v",
+  "independent_result": "6 tests passed; exit 0",
+  "scope": "Read-only code/diff/receipt review and focused local fixture tests; no apply/AWS/gate changes",
+  "checks": [
+    "Fresh exact stdout-linked child IDs, started+terminal ID/op/argv/root binding",
+    "Child result/status and target source hashes checked",
+    "Exact full DNS wrapper envelope plus target/log/source hashes checked",
+    "Command interval and optional exit_code validation",
+    "Concurrent IDs preserved without gating actual-child success",
+    "Missing/forged/replayed/duplicate/operation/argv mismatch fail closed",
+    "Historical ea095 regression uses saved child interpreter argv[0] when validating historical bytes",
+    "Production argv requires actual sys.executable; no interpreter normalization weakening",
+    "Six-batch remainder bound and recovered audit proof pinned; native/runtime identities unchanged"
+  ]
+}
