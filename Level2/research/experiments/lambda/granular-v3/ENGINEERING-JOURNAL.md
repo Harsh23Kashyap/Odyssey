@@ -4,7 +4,7 @@
 
 **Authoritative checkpoint — V17 first stress success:** all 40 current readiness configurations remain accepted and all twelve prerequisite gates have successful ordinary receipts. The first low-memory stress cell, `Q6-sf10-m1769-n2`, is `FEASIBLE_COMPLETE`: query correctness, all eight qualification flags, trace/archive completeness and plan parity passed. Attempt `f154109b-9234-4574-bfc1-faf79cd20d3b` used one worker invocation and one closed archive-auditor session. The terminal audit full-GET verified five objects totaling 127,959 bytes. Before the next slice, actual counters were 791 global dispatches, 20 shared stress dispatches, 1 local stress dispatch/outcome and 22 auditor dispatches/outcomes. Three historical runtimeDone omissions remain explicit; current-cohort platform evidence is complete. No reserve results have been inspected.
 
-**Next dependency:** three stress cells have accepted complete outcomes: Q6/SF10/1,769 MB with N1 and N2, and Q9/SF1/1,769 MB with N1. The fourth pending baseline is being prepared; no fourth result is claimed. Latest terminal action `7381ba4a72e7475b86187ae654b82cc2` classified Q9 as `FEASIBLE_COMPLETE`, with all eight flags true and a closed archive audit. The qualified source/build remain `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`; canonical qualification remains `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The full-phase estimate remains approximately 46% complete / 54% remaining, with provisional 4–7 days assuming healthy access/connectivity and no major redesign. This percentage covers the full plan, not the stress-cell fraction. Calibration, on/off overhead, faults, auxiliary capture, discovery, confirmation, sealed reserve capture, modeling and final archive/report work remain unfinished. Historical entries below are not current process claims.
+**Next dependency:** three stress cells have accepted complete outcomes: Q6/SF10/1,769 MB with N1 and N2, and Q9/SF1/1,769 MB with N1. The fourth Q18/SF10/1,769 MB/N2 baseline and preflight passed, but its apply stopped before dispatch because AWS credentials expired. A fresh sign-in is pending. No fourth query result or worker charge exists. Latest terminal action `7381ba4a72e7475b86187ae654b82cc2` classified Q9 as `FEASIBLE_COMPLETE`, with all eight flags true and a closed archive audit. The qualified source/build remain `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`; canonical qualification remains `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The full-phase estimate remains approximately 46% complete / 54% remaining, with provisional 4–7 days assuming healthy access/connectivity and no major redesign. This percentage covers the full plan, not the stress-cell fraction. Calibration, on/off overhead, faults, auxiliary capture, discovery, confirmation, sealed reserve capture, modeling and final archive/report work remain unfinished. Historical entries below are not current process claims.
 
 ### Earlier checkpoints and recovered example
 
@@ -125297,6 +125297,19 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 62245d70168247568870c3f36a21e3bd | verify-measurement-pending-builder-owner-parity | SUCCEEDED | [receipt](capture-v10/evidence/actions/62245d70168247568870c3f36a21e3bd/terminal.json) |
 | 255cf78f216e47618bb19a68ef6561c4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/255cf78f216e47618bb19a68ef6561c4/terminal.json) |
 | a2c7f5cd0af0415cb5e84cde8b797453 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a2c7f5cd0af0415cb5e84cde8b797453/terminal.json) |
+| 9ed958fab8024edf8058c00792c16226 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9ed958fab8024edf8058c00792c16226/terminal.json) |
+| a9818120b53942ee963871d45e1177db | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a9818120b53942ee963871d45e1177db/terminal.json) |
+| 783bf8894aa9421d8bbed783ad833cd9 | run-local-entrypoint-with-postresponse-fullget-retries | FAILED | [receipt](capture-v10/evidence/actions/783bf8894aa9421d8bbed783ad833cd9/terminal.json) |
+| dd49bdf002dd4e07987aad4357d366f0 | stress | FAILED | [receipt](capture-v10/evidence/actions/dd49bdf002dd4e07987aad4357d366f0/terminal.json) |
+| a157b0efd7c942d69591f599cc1df223 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a157b0efd7c942d69591f599cc1df223/terminal.json) |
+| 1ebe6b6f323b48a79766e4050557c035 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ebe6b6f323b48a79766e4050557c035/terminal.json) |
+| 940e2a28d9384b18924ee9c2cba65154 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/940e2a28d9384b18924ee9c2cba65154/terminal.json) |
+| fbe72ae15e764a5a9f1c110f3e4adde2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fbe72ae15e764a5a9f1c110f3e4adde2/terminal.json) |
+| 65a1e994709e4b37b2db1cf48be542af | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/65a1e994709e4b37b2db1cf48be542af/terminal.json) |
+| 3d6784bc7a7743fabf110c8a0ddbc06a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3d6784bc7a7743fabf110c8a0ddbc06a/terminal.json) |
+| ada9a63aee144523bef82ce28a7c9f2c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ada9a63aee144523bef82ce28a7c9f2c/terminal.json) |
+| ddb8a6291c9148a5ac981ae41b9106c2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ddb8a6291c9148a5ac981ae41b9106c2/terminal.json) |
+| 1a58aa0be4544ea58d66ad937f879133 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1a58aa0be4544ea58d66ad937f879133/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -195305,6 +195318,365 @@ python -c 'import json,hashlib;from pathlib import Path;p=Path("evidence/qualifi
 [Machine receipt](capture-v10/evidence/actions/a2c7f5cd0af0415cb5e84cde8b797453/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 9ed958fab8024edf8058c00792c16226</summary>
+
+**Why:** Preflight fourth bounded stress slice before dispatch
+
+**Command:**
+
+~~~sh
+python -c 'import hashlib,subprocess,sys;from pathlib import Path;r=Path.cwd();p=r/"evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r4.reviewed.json";subprocess.run([sys.executable,str(r/"evidence/qualification/postresponse-transport-v17/stress_supervisor.py"),"--root",str(r),"--baseline",str(p),"--baseline-sha",hashlib.sha256(p.read_bytes()).hexdigest()],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:01:12.102923+00:00 · **UTC completion:** 2026-10-27T19:02:55.264489+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9ed958fab8024edf8058c00792c16226/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a9818120b53942ee963871d45e1177db</summary>
+
+**Why:** Execute fourth bounded stress slice Q18 SF10 low memory after successful preflight
+
+**Command:**
+
+~~~sh
+python -c 'import hashlib,subprocess,sys;from pathlib import Path;r=Path.cwd();p=r/"evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r4.reviewed.json";subprocess.run([sys.executable,str(r/"evidence/qualification/postresponse-transport-v17/stress_supervisor.py"),"--root",str(r),"--baseline",str(p),"--baseline-sha",hashlib.sha256(p.read_bytes()).hexdigest(),"--apply"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:03:03.733298+00:00 · **UTC completion:** 2026-10-27T19:07:38.032530+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-c', 'import hashlib,subprocess,sys;from pathlib import Path;r=Path.cwd();p=r/\"evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r4.reviewed.json\";subprocess.run([sys.executable,str(r/\"evidence/qualification/postresponse-transport-v17/stress_supervisor.py\"),\"--root\",str(r),\"--baseline\",str(p),\"--baseline-sha\",hashlib.sha256(p.read_bytes()).hexdigest(),\"--apply\"],check=True)']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a9818120b53942ee963871d45e1177db/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · FAILED · 783bf8894aa9421d8bbed783ad833cd9</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/c57fb79f-7e47-401f-a787-cbc5ef9534d9/batch-01/stress-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:06:33.373961+00:00 · **UTC completion:** 2026-10-27T19:07:37.932423+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Your session has expired or credentials have changed. Please reauthenticate using 'aws login'.", "type": "LoginRefreshRequired"}
+
+
+[Machine receipt](capture-v10/evidence/actions/783bf8894aa9421d8bbed783ad833cd9/terminal.json)
+
+</details>
+
+<details><summary>stress · FAILED · dd49bdf002dd4e07987aad4357d366f0</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpzmZD1M/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:06:33.426253+00:00 · **UTC completion:** 2026-10-27T19:07:37.926797+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Your session has expired or credentials have changed. Please reauthenticate using 'aws login'.", "type": "LoginRefreshRequired"}
+
+
+[Machine receipt](capture-v10/evidence/actions/dd49bdf002dd4e07987aad4357d366f0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a157b0efd7c942d69591f599cc1df223</summary>
+
+**Why:** Verify staged discovery-only model promotion preserves synthetic weighted model bytes, production prediction contract and ordinary disposable freeze gate
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/model-promotion-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:13:09.728920+00:00 · **UTC completion:** 2026-10-27T19:13:10.508561+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/model-promotion-v1', '-p', 'test*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a157b0efd7c942d69591f599cc1df223/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1ebe6b6f323b48a79766e4050557c035</summary>
+
+**Why:** Retest staged model promotion with canonical macOS fixture root paths; original failed fixture receipt preserved
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/model-promotion-v1 -p test_model_promotion.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:13:27.770562+00:00 · **UTC completion:** 2026-10-27T19:13:28.541918+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1ebe6b6f323b48a79766e4050557c035/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 940e2a28d9384b18924ee9c2cba65154</summary>
+
+**Why:** Verify promotion strict runtime rejects internally rehashed invalid candidate, stale discovery after replay, protected existence without reads and ordinary byte-bound freeze gate
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/model-promotion-v1 -p test_model_promotion.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:14:15.967022+00:00 · **UTC completion:** 2026-10-27T19:14:16.759206+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/940e2a28d9384b18924ee9c2cba65154/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fbe72ae15e764a5a9f1c110f3e4adde2</summary>
+
+**Why:** Verify promotion source/weight and frozen plan catalog identities plus immutable canonical gate without touching active source or real training data
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/model-promotion-v1 -p test_model_promotion.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:15:08.482633+00:00 · **UTC completion:** 2026-10-27T19:15:09.263822+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fbe72ae15e764a5a9f1c110f3e4adde2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 65a1e994709e4b37b2db1cf48be542af</summary>
+
+**Why:** Final staged promotion tests cover source-weight-plan drift and failed replay before immutable copy, real weighted runtime receipt and ordinary freeze gate
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/model-promotion-v1 -p test_model_promotion.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:15:34.289452+00:00 · **UTC completion:** 2026-10-27T19:15:35.154452+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/65a1e994709e4b37b2db1cf48be542af/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3d6784bc7a7743fabf110c8a0ddbc06a</summary>
+
+**Why:** Verify relative model-promotion manifest from outside capture cwd and legacy freeze Namespace compatibility through candidate ordinary dispatch and real freeze gate
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/model-promotion-v1 -p test_model_promotion.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:17:23.581066+00:00 · **UTC completion:** 2026-10-27T19:17:24.480910+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3d6784bc7a7743fabf110c8a0ddbc06a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ada9a63aee144523bef82ce28a7c9f2c</summary>
+
+**Why:** Verify full output fixture provenance validator binds real source/reference bytes, full digest SQL schema native types and create-only path safety with mutation tests
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/output-fixture-preparation-v1 -p test_prepare_fixtures.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:22:33.288620+00:00 · **UTC completion:** 2026-10-27T19:22:33.374203+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ada9a63aee144523bef82ce28a7c9f2c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ddb8a6291c9148a5ac981ae41b9106c2</summary>
+
+**Why:** Create new r3 offline immutable output fixtures with strengthened actual source-reference-SQL-schema-full-digest validator; preserve r1 and r2 unchanged
+
+**Command:**
+
+~~~sh
+python evidence/qualification/output-fixture-preparation-v1/prepare_fixtures.py --output evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:23:08.278914+00:00 · **UTC completion:** 2026-10-27T19:23:47.829463+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ddb8a6291c9148a5ac981ae41b9106c2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1a58aa0be4544ea58d66ad937f879133</summary>
+
+**Why:** Independently re-read and verify all actual r3 fixture source-reference-SQL-schema-digest-artifact provenance without rerunning queries or touching historical fixtures
+
+**Command:**
+
+~~~sh
+python evidence/qualification/output-fixture-preparation-v1/verify_r3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T19:24:33.519899+00:00 · **UTC completion:** 2026-10-27T19:24:33.731512+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1a58aa0be4544ea58d66ad937f879133/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -197980,3 +198352,33 @@ Q6/SF10/1,769 MB/one partition completed as `FEASIBLE_COMPLETE`, attempt `e4f146
 ### V17 third stress result — verified complete
 
 `Q9-sf1-m1769-n1` completed as `FEASIBLE_COMPLETE` under attempt `a1a458c2-6b60-4f23-8d52-3fe111e85a64`. All eight qualification flags were true with no errors or failure. Parent action `7381ba4a72e7475b86187ae654b82cc2` recorded exactly one worker attempt, one closed auditor session and no reinvocation/refund/next-phase dispatch. The terminal archive audit full-GET verified 31,545 bytes. Three stress cells are now complete; the fourth pending baseline is being prepared from actual state. The separate calibration/overhead pending-only builder passed nine tests and independent review after two adapter-wiring corrections; its current source/tests/receipt/manifest were pushed in `db5a3c2a6`. It has generated no operational baseline and launched no AWS work.
+
+
+### Fourth stress slice stopped before dispatch — authentication renewal
+
+The reviewed Q18/SF10/1,769 MB/N2 slice passed preflight `9ed958fab8024edf8058c00792c16226`, but apply action `a9818120b53942ee963871d45e1177db` failed during STS credential refresh with `LoginRefreshRequired`. The stress ledger remains six rows (three DISPATCH/OUTCOME pairs); no Q18 worker dispatch exists. The owned acknowledgement is absent/retired. This is an engineering-command failure, not a query failure, and consumes no nonexistent worker attempt. A fresh AWS login process was started; authentication URLs/tokens are deliberately not copied into this journal. Local implementation and model-interface auditing continue while sign-in is pending. The next cloud action must recheck actual identity and unchanged baseline/counters before any retry.
+
+
+### Full-phase executable-path audit while AWS authentication is pending
+
+A read-only audit confirmed that the ordinary controller already supports auxiliary and main blocks; the missing work is in the qualified operational seams. (1) The weighted analysis generation produces a compatible schema-3 model in a separate generation, but ordinary freeze still runs the original trainer. A reviewed byte-preserving promotion path, replay/provenance verification and ordinary freeze-gate integration are required before confirmation. (2) The current V17 bounded transport and audit supervisor only accept stress/calibration/overhead. Separate candidates are being prepared for auxiliary/discovery/confirmation, preserving qualification and model-freeze gates, budgets, ACK ownership, archive auditing and recovery. Reserve is excluded from that adapter. (3) The output suite currently regenerates its deterministic fixture through SQL on each attempt and times that work separately; it does not yet implement the approved archived prebuilt-fixture load protocol literally. That boundary is under source review before output capture. No new candidate has been installed, no gate relaxed and no reserve data opened. These are implementation gaps, not additional measured results.
+
+
+### Output fixture protocol source review and implementation direction
+
+The source audit found no existing archived-fixture request field: bootstrap rejects unknown fields, the controller sends only Parquet inputs and an auxiliary cell ID, and native output work prepares/collects the fixture SQL every attempt. The `separate_fixture_preparation` catalog flag is not a prebuilt-fixture loader. Existing timing remains honestly labeled separately from encoding, but this does not fulfill the literal approved fixture-load protocol. A separate candidate now prepares offline Arrow IPC fixtures (1,000/10,000/100,000 rows) with full byte, schema, SQL/data and reference-digest identities. Native/request/controller integration and output-specific qualification remain required before actual output capture. No candidate fixture contract is installed and no native-build compatibility is assumed. Direct codec instrumentation already exists and is not the missing part.
+
+
+### Reviewed staged model-promotion interface
+
+The separate `model-promotion-v1` helper and minimal ordinary-campaign integration candidate passed six focused tests and independent source review. The review traced the actual analysis driver: discovery/auxiliary-only fitting, offline replay of archived inputs/source, exact regenerated model/prediction equality, repeated provenance preflight and original-byte atomic promotion. Ordinary action receipts and freeze-gate issuance remain authoritative. The tests use synthetic generation/replay data while exercising real runtime bundle/receipt validators and the ordinary freeze gate in a disposable root; they are not a real campaign model fit or promotion. Root review also corrected relative-manifest artifact paths and retained the legacy freeze route. Candidate code is committed as `4f726233e`; active source, qualification and canonical model remain unchanged. Installation and real discovery-only generation/admission are still required.
+
+
+### Hardened offline fixture r3 accepted for preparation only
+
+Root review accepted the strengthened validator: actual source/reference byte pins, SQL/schema/native-type checks, full logical-digest consistency, lexical no-symlink/escape guards and O_EXCL artifact creation. Six mutation tests passed (`ada9a63aee144523bef82ce28a7c9f2c`); actual offline generation passed (`ddb8a6291c9148a5ac981ae41b9106c2`), followed by full provenance reread (`1a58aa0be4544ea58d66ad937f879133`). Manifest `f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7` describes three artifacts byte-identical to r2. Source and proof metadata are committed in `d7274a4c2`; raw Arrow files remain local, explicitly NOT_ARCHIVED with null S3 VersionIds. This does not admit a new runtime or establish any Lambda output timing. The strict worker-load/request path is being implemented separately and still requires review and qualification.
+
+
+### Reserve execution code audit — no reserve evidence opened
+
+A source-only audit confirmed that the core places reserve observations/attempts under sealed paths and uses the auditor's INTEGRITY_ONLY mode. The generic outer wrapper is not sufficient: its generic action operation can expose elapsed time and command logs outside the sealed namespace. The dedicated future reserve path therefore needs sealed outer transport/logging, explicit final capture admission requiring freeze, confirmation, platform-confirmation, report and current qualification, and machine-only integrity access receipts. A separate candidate is being implemented with synthetic fixtures only; ordinary outputs must be limited to counts, hashes and pass/fail checks. No reserve ledger, result, timing, log or artifact was opened during this audit; no reserve was captured or unsealed.
