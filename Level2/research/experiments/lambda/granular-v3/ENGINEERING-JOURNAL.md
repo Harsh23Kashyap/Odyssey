@@ -125336,6 +125336,38 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 6642db3e05484787a9e06a1ac7d01618 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6642db3e05484787a9e06a1ac7d01618/terminal.json) |
 | 2d6758b33ace4bc9b23cbcb8516b8e0b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2d6758b33ace4bc9b23cbcb8516b8e0b/terminal.json) |
 | 9ad418b5da4c461d9608c94d90e7adaf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9ad418b5da4c461d9608c94d90e7adaf/terminal.json) |
+| bd617a5d61d6402291dde37ae0959c85 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bd617a5d61d6402291dde37ae0959c85/terminal.json) |
+| 9618884de50f41dcb3f31eee2667c52b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/9618884de50f41dcb3f31eee2667c52b/terminal.json) |
+| 00ae97ef368a415fa8524557e0a865e6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/00ae97ef368a415fa8524557e0a865e6/terminal.json) |
+| c2be5c4b09054192ae6b440467129a8e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c2be5c4b09054192ae6b440467129a8e/terminal.json) |
+| 51d59ef0dc144fea9d66c12ae0a6a977 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/51d59ef0dc144fea9d66c12ae0a6a977/terminal.json) |
+| aa5573fce44e4f169b776b9e72ce200b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aa5573fce44e4f169b776b9e72ce200b/terminal.json) |
+| 4c789e81bdae40bcb254a4af9589f458 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4c789e81bdae40bcb254a4af9589f458/terminal.json) |
+| 8d88b34603524234b8c544ac6cb08351 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d88b34603524234b8c544ac6cb08351/terminal.json) |
+| b76f006775e743c6ac485e49c51b80d1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b76f006775e743c6ac485e49c51b80d1/terminal.json) |
+| 03b361fa92924d49bbf8974541a740b8 | independent-sealed-reserve-candidate-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/03b361fa92924d49bbf8974541a740b8/terminal.json) |
+| 969af2bbb81b4399904c081b9530c6ee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/969af2bbb81b4399904c081b9530c6ee/terminal.json) |
+| bacf523321fe40f8928a11508ade8142 | independent-sealed-reserve-v3-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/bacf523321fe40f8928a11508ade8142/terminal.json) |
+| a32f71052205452d8588d9fcc65b6203 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a32f71052205452d8588d9fcc65b6203/terminal.json) |
+| 34a47f7c1ff4442dad28f3e8f6ae3436 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/34a47f7c1ff4442dad28f3e8f6ae3436/terminal.json) |
+| 18bd2152c856490aa708ba43cd5e61fc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/18bd2152c856490aa708ba43cd5e61fc/terminal.json) |
+| 74333a018d824820aec80c038bdb0c63 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/74333a018d824820aec80c038bdb0c63/terminal.json) |
+| 78f9eb7dd4e64f4088dc9f6a4588906d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/78f9eb7dd4e64f4088dc9f6a4588906d/terminal.json) |
+| 3b37728c7d4749a78f4f8971b0597cc5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3b37728c7d4749a78f4f8971b0597cc5/terminal.json) |
+| 460c41bd529b4cf68a56afebd584a184 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/460c41bd529b4cf68a56afebd584a184/terminal.json) |
+| 8216c793ce6641f8abd23265d87650a4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8216c793ce6641f8abd23265d87650a4/terminal.json) |
+| 0af7715aa168491cafc1dd625b69e203 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0af7715aa168491cafc1dd625b69e203/terminal.json) |
+| 0d8817d2d33b4dd8be0fa7700b375381 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0d8817d2d33b4dd8be0fa7700b375381/terminal.json) |
+| 3ef778d7b1864834868673afc0fc3780 | independent-fixture-publisher-v2-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/3ef778d7b1864834868673afc0fc3780/terminal.json) |
+| 834cd5ccf00a45c0acec202a8338b4d2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/834cd5ccf00a45c0acec202a8338b4d2/terminal.json) |
+| 1f1bf9d52c0347bdb502b314dc9156b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1f1bf9d52c0347bdb502b314dc9156b5/terminal.json) |
+| 28d4ee8baae743b79491d52af588ddc5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/28d4ee8baae743b79491d52af588ddc5/terminal.json) |
+| 627d6e2b71764f5a84f6ebb10703b761 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/627d6e2b71764f5a84f6ebb10703b761/terminal.json) |
+| 13c3fb4a436b4ffa8105e8bc44d21401 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/13c3fb4a436b4ffa8105e8bc44d21401/terminal.json) |
+| 63a2de17092e43e6a3e7b85243433484 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/63a2de17092e43e6a3e7b85243433484/terminal.json) |
+| f41c4d8712584efb9c7e7fb65c50273c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f41c4d8712584efb9c7e7fb65c50273c/terminal.json) |
+| d60da0212dc04d58bad4abc08e7ddd3c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d60da0212dc04d58bad4abc08e7ddd3c/terminal.json) |
+| e5c64c3e13a74a0aa16d2e40ab23cd7a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5c64c3e13a74a0aa16d2e40ab23cd7a/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -196316,6 +196348,945 @@ python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 
 [Machine receipt](capture-v10/evidence/actions/9ad418b5da4c461d9608c94d90e7adaf/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · bd617a5d61d6402291dde37ae0959c85</summary>
+
+**Why:** Exercise dedicated sealed platform and original-worker proof control paths with actual160cell CellState and zero-dispatch guard using synthetic isolated roots
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_control_paths.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:10:22.122731+00:00 · **UTC completion:** 2026-10-27T20:10:23.080396+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/sealed-reserve-capture-v2', '-p', 'test_control_paths.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/bd617a5d61d6402291dde37ae0959c85/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 9618884de50f41dcb3f31eee2667c52b</summary>
+
+**Why:** Isolate two sealed control tests and retain synthetic private failure diagnostics for assertions
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_control_paths.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:10:45.089240+00:00 · **UTC completion:** 2026-10-27T20:10:45.859617+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/sealed-reserve-capture-v2', '-p', 'test_control_paths.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/9618884de50f41dcb3f31eee2667c52b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 00ae97ef368a415fa8524557e0a865e6</summary>
+
+**Why:** Verify zero-dispatch sealed platform and worker-recovery control with complete synthetic native constants
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_control_paths.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:11:01.501040+00:00 · **UTC completion:** 2026-10-27T20:11:02.285202+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/00ae97ef368a415fa8524557e0a865e6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c2be5c4b09054192ae6b440467129a8e</summary>
+
+**Why:** Verify complete staged sealed reserve v2 synthetic suite including joint-pending ordering and actual native privacy/protocol paths
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:11:19.114760+00:00 · **UTC completion:** 2026-10-27T20:11:20.308864+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/sealed-reserve-capture-v2', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c2be5c4b09054192ae6b440467129a8e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 51d59ef0dc144fea9d66c12ae0a6a977</summary>
+
+**Why:** Resolve synthetic joint-pending control fixture with preserved private assertion diagnostics
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p test_control_paths.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:11:33.831216+00:00 · **UTC completion:** 2026-10-27T20:11:34.645011+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/sealed-reserve-capture-v2', '-p', 'test_control_paths.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/51d59ef0dc144fea9d66c12ae0a6a977/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · aa5573fce44e4f169b776b9e72ce200b</summary>
+
+**Why:** Run final sealed v2 synthetic suite covering capture privacy, original native fullGET protocol and all dedicated control operations
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:11:50.153760+00:00 · **UTC completion:** 2026-10-27T20:11:51.366859+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/aa5573fce44e4f169b776b9e72ce200b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4c789e81bdae40bcb254a4af9589f458</summary>
+
+**Why:** Independent offline postqualification adapter review tests; no campaign data admission or cloud access
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/postqualification-phase-driver-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:13:50.242545+00:00 · **UTC completion:** 2026-10-27T20:13:51.788639+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4c789e81bdae40bcb254a4af9589f458/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8d88b34603524234b8c544ac6cb08351</summary>
+
+**Why:** Independent root synthetic verification of frozen sealed reserve successor without actual reserve access or admission
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p 'test*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:14:46.152183+00:00 · **UTC completion:** 2026-10-27T20:14:47.376711+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8d88b34603524234b8c544ac6cb08351/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b76f006775e743c6ac485e49c51b80d1</summary>
+
+**Why:** Validate sealed known-feasibility terminal coverage with actual158completed and2resource-cap cells while unknown failures cannot complete platform
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:15:15.991861+00:00 · **UTC completion:** 2026-10-27T20:15:18.442172+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b76f006775e743c6ac485e49c51b80d1/terminal.json)
+
+</details>
+
+<details><summary>independent-sealed-reserve-candidate-review · SUCCEEDED · 03b361fa92924d49bbf8974541a740b8</summary>
+
+**Why:** Review frozen dedicated sealing/control/recovery candidate using isolated synthetic trees only; no cloud or scientific admission.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -m unittest discover -s evidence/qualification/sealed-reserve-capture-v2 -p 'test*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:16:20.224529+00:00 · **UTC completion:** 2026-10-27T20:16:21.444947+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "actual_reserve_data_access": false,
+  "admission": false,
+  "aws_calls": 0,
+  "status": "INDEPENDENT_22_SYNTHETIC_TESTS_PASSED",
+  "tests": 22
+}
+```
+
+- [Artifact: evidence/actions/03b361fa92924d49bbf8974541a740b8/stdout.bin](capture-v10/evidence/actions/03b361fa92924d49bbf8974541a740b8/stdout.bin) · SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- [Artifact: evidence/actions/03b361fa92924d49bbf8974541a740b8/stderr.bin](capture-v10/evidence/actions/03b361fa92924d49bbf8974541a740b8/stderr.bin) · SHA-256 `1bd29f078c829f1dbf24f34d493183e21c9ecd4579eaa2658be40d593fb24084`
+
+[Machine receipt](capture-v10/evidence/actions/03b361fa92924d49bbf8974541a740b8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 969af2bbb81b4399904c081b9530c6ee</summary>
+
+**Why:** Qualify separate sealed v3 terminal feasibility and noACK noSDK terminal capture using isolated actual CellState fixtures
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:16:31.550027+00:00 · **UTC completion:** 2026-10-27T20:16:34.054762+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/969af2bbb81b4399904c081b9530c6ee/terminal.json)
+
+</details>
+
+<details><summary>independent-sealed-reserve-v3-review · SUCCEEDED · bacf523321fe40f8928a11508ade8142</summary>
+
+**Why:** Final separate versioned candidate review, isolated synthetic trees only; preserves v1/v2 no-go and never admits reserve capture.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -m unittest discover -s evidence/qualification/sealed-reserve-capture-v3 -p 'test*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:18:14.575376+00:00 · **UTC completion:** 2026-10-27T20:18:17.073661+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "actual_reserve_data_access": false,
+  "admission": false,
+  "aws_calls": 0,
+  "status": "INDEPENDENT_22_SYNTHETIC_TESTS_PASSED",
+  "tests": 22
+}
+```
+
+- [Artifact: evidence/actions/bacf523321fe40f8928a11508ade8142/stdout.bin](capture-v10/evidence/actions/bacf523321fe40f8928a11508ade8142/stdout.bin) · SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- [Artifact: evidence/actions/bacf523321fe40f8928a11508ade8142/stderr.bin](capture-v10/evidence/actions/bacf523321fe40f8928a11508ade8142/stderr.bin) · SHA-256 `435f6bc3c1f84e8c812a1395c7602f8172dbe777094bfdb4d434eef6d88fb125`
+
+[Machine receipt](capture-v10/evidence/actions/bacf523321fe40f8928a11508ade8142/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a32f71052205452d8588d9fcc65b6203</summary>
+
+**Why:** Verify fixture publisher against exact three actual r3 local byte strings and full provenance plus fakeS3 versioned/unversioned/null conditional publication, fullGET and mutation failures; no AWS
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/fixture-archive-publisher-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:21:26.388185+00:00 · **UTC completion:** 2026-10-27T20:21:27.037034+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a32f71052205452d8588d9fcc65b6203/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 34a47f7c1ff4442dad28f3e8f6ae3436</summary>
+
+**Why:** Independent verification of frozen sealed reserve v3 synthetic successor; no actual reserve data or cloud access
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/sealed-reserve-capture-v3 -p 'test*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:21:41.168990+00:00 · **UTC completion:** 2026-10-27T20:21:43.706607+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/34a47f7c1ff4442dad28f3e8f6ae3436/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 18bd2152c856490aa708ba43cd5e61fc</summary>
+
+**Why:** Verify fixture archive receipt source/manifest/config identities and final configuration recheck with all six fakeS3/provenance scenarios
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/fixture-archive-publisher-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:21:49.482279+00:00 · **UTC completion:** 2026-10-27T20:21:50.063394+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/18bd2152c856490aa708ba43cd5e61fc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 74333a018d824820aec80c038bdb0c63</summary>
+
+**Why:** Prepare reviewed fixture-only native v2 overlay while preserving active and v1 source bytes
+
+**Command:**
+
+~~~sh
+python -c 'import json,hashlib,shutil;from pathlib import Path;r=Path("evidence/qualification/output-fixture-runtime-v2");p=r/"source-identities.json";assert hashlib.sha256(p.read_bytes()).hexdigest()=="63392fc048c58420e877b99b5a2aed0d87ed08582691469d1e42b1ed75c1e0f5";d=json.loads(p.read_text());o=Path("/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v");assert(o/"Cargo.toml").is_file();assert shutil.disk_usage(Path.cwd()).free>=48*2**30;rows=[];changed=[]
+for x in d["source_files"]:
+ rel=x["path"]
+ if x.get("candidate_exists") and rel.startswith(("src/","config/","testdata/")):
+  s=r/"sources/candidate"/rel;assert s.is_file()and not s.is_symlink();h=hashlib.sha256(s.read_bytes()).hexdigest();assert h==x["candidate_sha256"];t=o/rel;t.parent.mkdir(parents=True,exist_ok=True)
+  if not t.is_file()or hashlib.sha256(t.read_bytes()).hexdigest()!=h:shutil.copyfile(s,t);changed.append(rel)
+  assert hashlib.sha256(t.read_bytes()).hexdigest()==h;rows.append({"path":rel,"sha256":h})
+v={"status":"V2_NATIVE_OVERLAY_PREPARED_NOT_RUNTIME_ADMITTED","source_identities_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"overlay_path":str(o),"changed_files":changed,"native_inputs":rows,"active_source_changed":False,"aws_calls":0};f=(r/"root-overlay-inputs.json").open("x");f.write(json.dumps(v,sort_keys=True,indent=2)+"\n");f.close();print(v["status"],changed)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:29:49.451438+00:00 · **UTC completion:** 2026-10-27T20:29:49.517991+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/74333a018d824820aec80c038bdb0c63/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 78f9eb7dd4e64f4088dc9f6a4588906d</summary>
+
+**Why:** Compile and execute fixture-only native v2 tests with owned-process disk guard and durable command logs
+
+**Command:**
+
+~~~sh
+python -c 'import os,subprocess,sys,time,shutil,signal;from pathlib import Path;r=Path.cwd();e=os.environ.copy();e["CARGO_TARGET_DIR"]=str(r/"target");a=["cargo","test","--manifest-path","/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v/Cargo.toml","--offline","--features","lambda","--lib","prepared_ipc_fixtures_match_references_and_both_output_roundtrips","--","--nocapture"];p=subprocess.Popen(a,env=e,start_new_session=True);minimum=shutil.disk_usage(r).free
+try:
+ while p.poll() is None:
+  minimum=min(minimum,shutil.disk_usage(r).free)
+  if minimum<48*2**30+256*2**20:
+   os.killpg(p.pid,signal.SIGTERM)
+   try:p.wait(timeout=10)
+   except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
+   print("BUILD_STOPPED_BEFORE_DISK_FLOOR",minimum,flush=True);sys.exit(90)
+  time.sleep(.2)
+ print("MINIMUM_FREE_BYTES",minimum,flush=True);sys.exit(p.returncode)
+except KeyboardInterrupt:
+ if p.poll() is None:os.killpg(p.pid,signal.SIGTERM);p.wait(timeout=10)
+ raise'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:30:38.007438+00:00 · **UTC completion:** 2026-10-27T20:31:03.756469+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/78f9eb7dd4e64f4088dc9f6a4588906d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3b37728c7d4749a78f4f8971b0597cc5</summary>
+
+**Why:** Record staged-only reserve v3 root acceptance after final peer review and independent synthetic tests, preserving rejected versions
+
+**Command:**
+
+~~~sh
+python -c 'import json,hashlib;from pathlib import Path;r=Path("evidence/qualification/sealed-reserve-capture-v3");p=r/"candidate-identities.json";assert hashlib.sha256(p.read_bytes()).hexdigest()=="bb5d04f64a14b25c813d2068b3992c1eeb4b3292406b3f2518aa8984caad8d21";d=json.loads(p.read_text());assert all(hashlib.sha256((r/k).read_bytes()).hexdigest()==v for k,v in d["files"].items());v={"status":"ROOT_ACCEPTED_STAGED_SYNTHETIC_TOOLING_ONLY","candidate_identities_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"independent_root_test_action":"34a47f7c1ff4442dad28f3e8f6ae3436","synthetic_tests_passed":22,"peer_review_path":"evidence/qualification/sealed-reserve-capture-review-v3/review.json","v1_status":"NO_GO","v2_status":"NO_GO","operational_admission":False,"actual_reserve_data_accessed":False,"aws_calls":0,"active_source_changed":False};f=(r/"root-review.json").open("x");f.write(json.dumps(v,sort_keys=True,indent=2)+"\n");f.close();print(v["status"])'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:32:46.947429+00:00 · **UTC completion:** 2026-10-27T20:32:46.987142+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3b37728c7d4749a78f4f8971b0597cc5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 460c41bd529b4cf68a56afebd584a184</summary>
+
+**Why:** Qualify separate fixture publisher v2 single SDK write attempt, true lostACK reconciliation, definite failure refusal and own-source mutation guard with original r3 provenance
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/fixture-archive-publisher-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:38:47.893468+00:00 · **UTC completion:** 2026-10-27T20:38:48.994766+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/460c41bd529b4cf68a56afebd584a184/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8216c793ce6641f8abd23265d87650a4</summary>
+
+**Why:** Verify typed safe publisher v2 error evidence retains class/code/HTTP status without raw exception disclosure, preserving all nine publication tests
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/fixture-archive-publisher-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:39:04.856628+00:00 · **UTC completion:** 2026-10-27T20:39:05.781759+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8216c793ce6641f8abd23265d87650a4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0af7715aa168491cafc1dd625b69e203</summary>
+
+**Why:** Final publisher v2 nine tests explicitly assert safe AccessDenied403 evidence and one-attempt SDK config alongside lostACK/source stability cases
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/fixture-archive-publisher-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:39:17.516492+00:00 · **UTC completion:** 2026-10-27T20:39:18.301101+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0af7715aa168491cafc1dd625b69e203/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0d8817d2d33b4dd8be0fa7700b375381</summary>
+
+**Why:** Preserve incorrect regenerated metadata and recover actual prior overlay bytes transparently before new native compilation
+
+**Command:**
+
+~~~sh
+python -c 'import json,hashlib,ast;from pathlib import Path;r=Path("evidence/qualification/output-fixture-runtime-v2");p=r/"root-overlay-inputs.json";bad=p.read_bytes();h=hashlib.sha256(bad).hexdigest();v=json.loads(bad);o=Path(v["overlay_path"]);assert hashlib.sha256((o/"src/auxiliary.rs").read_bytes()).hexdigest()=="4e6d4acd1d9d64e5116a13ed20d8199a55c35b6e23525dfd7e197433ccabd267";q=r/"history/provenance-correction";q.mkdir(parents=True,exist_ok=True);dest=q/(h+".NOT_EXECUTION_PROOF.json");f=dest.open("xb");f.write(bad);f.close();rows=[]
+for x in v["native_inputs"]:
+ rel=Path(x["path"]);assert not rel.is_absolute()and".."not in rel.parts and str(rel).startswith(("src/","config/","testdata/"));s=o/rel;raw=s.read_bytes();t=q/"actual-prior-overlay"/rel;t.parent.mkdir(parents=True,exist_ok=True);f=t.open("xb");f.write(raw);f.close();rows.append({"path":str(rel),"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"archived_path":str(t)})
+for rel in ("Cargo.toml","Cargo.lock"):
+ s=o/rel;raw=s.read_bytes();t=q/"actual-prior-overlay"/rel;f=t.open("xb");f.write(raw);f.close();rows.append({"path":rel,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"archived_path":str(t)})
+record={"status":"RECOVERED_ACTUAL_PRIOR_OVERLAY_NOT_ORIGINAL_JSON_BYTES","original_copy_action":"74333a018d824820aec80c038bdb0c63","original_copy_source_identity_sha256":"63392fc048c58420e877b99b5a2aed0d87ed08582691469d1e42b1ed75c1e0f5","compiled_action":"78f9eb7dd4e64f4088dc9f6a4588906d","incorrect_regenerated_index_sha256":h,"original_index_bytes_recovered":False,"actual_overlay_inputs":rows,"new_candidate_tests_executed":False,"aws_calls":0,"active_source_changed":False};f=(r/"root-overlay-recovery-r1.json").open("x");f.write(json.dumps(record,sort_keys=True,indent=2)+"\n");f.close();p.unlink();f=p.open("x");f.write(json.dumps({"status":"INVALIDATED_METADATA_NOT_EXECUTION_PROOF","preserved_incorrect_bytes":str(dest),"actual_prior_overlay_recovery":"root-overlay-recovery-r1.json","note":"Do not use this index as evidence of a candidate copy or execution."},sort_keys=True,indent=2)+"\n");f.close();print(record["status"],len(rows))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:41:29.197690+00:00 · **UTC completion:** 2026-10-27T20:41:29.252959+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0d8817d2d33b4dd8be0fa7700b375381/terminal.json)
+
+</details>
+
+<details><summary>independent-fixture-publisher-v2-review · SUCCEEDED · 3ef778d7b1864834868673afc0fc3780</summary>
+
+**Why:** Verify corrected publisher with actual local r3 provenance and isolated fake S3, without publication or active changes.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -m unittest discover -s evidence/qualification/fixture-archive-publisher-v2 -p 'test*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:41:48.973115+00:00 · **UTC completion:** 2026-10-27T20:41:49.777815+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "aws_calls": 0,
+  "publication": false,
+  "status": "INDEPENDENT_9_OFFLINE_TESTS_PASSED",
+  "tests": 9
+}
+```
+
+- [Artifact: evidence/actions/3ef778d7b1864834868673afc0fc3780/stdout.bin](capture-v10/evidence/actions/3ef778d7b1864834868673afc0fc3780/stdout.bin) · SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- [Artifact: evidence/actions/3ef778d7b1864834868673afc0fc3780/stderr.bin](capture-v10/evidence/actions/3ef778d7b1864834868673afc0fc3780/stderr.bin) · SHA-256 `133a211f73c24baa0fb82d25a4562974a03f43d8985006576ff7f7772cf11a1f`
+
+[Machine receipt](capture-v10/evidence/actions/3ef778d7b1864834868673afc0fc3780/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 834cd5ccf00a45c0acec202a8338b4d2</summary>
+
+**Why:** Prepare concrete root-reviewed three-fixture publication after complete local provenance validation; no network or publication
+
+**Command:**
+
+~~~sh
+python -c 'import json,hashlib,importlib.util;from pathlib import Path;r=Path.cwd();p=r/"evidence/qualification/fixture-archive-publisher-v2/publish_fixtures.py";h=hashlib.sha256(p.read_bytes()).hexdigest();assert h=="d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069";s=importlib.util.spec_from_file_location("root_reviewed_fixture_publisher",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);manifest=m.prepare(r);c=r/"config/campaign.json";cfg=json.loads(c.read_text());assert cfg["aws"]["profile"]=="edinburgh-shyam"and str(cfg["aws"]["account"])=="356764711652";out="evidence/inputs/output-fixtures/publication-r1";assert not(r/out).exists();v={"status":"ROOT_REVIEWED_FIXTURE_PUBLICATION","reviewer":"root: exact three r3 bytes and source/reference closure verified; independent publisher review passed","campaign_id":cfg["campaign_id"],"publisher_sha256":h,"manifest_sha256":m.MANIFEST_SHA,"configuration_sha256":hashlib.sha256(c.read_bytes()).hexdigest(),"output_path":out,"fixtures":3,"lambda_invocations_authorized":0};q=p.parent/"publication-r1.reviewed.json";f=q.open("x");f.write(json.dumps(v,sort_keys=True,indent=2)+"\n");f.close();print("PUBLICATION_REVIEW_PREPARED_NO_NETWORK",hashlib.sha256(q.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:45:01.355348+00:00 · **UTC completion:** 2026-10-27T20:45:01.691916+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/834cd5ccf00a45c0acec202a8338b4d2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1f1bf9d52c0347bdb502b314dc9156b5</summary>
+
+**Why:** Execute concrete no-network fixture publication preflight against separately reviewed immutable manifest
+
+**Command:**
+
+~~~sh
+python evidence/qualification/fixture-archive-publisher-v2/publish_fixtures.py --root . --review evidence/qualification/fixture-archive-publisher-v2/publication-r1.reviewed.json --review-sha a7b6c32267625319a0de65ed3339d51bc3913df1fa1e48000e5bf7cc129b49db
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:46:32.405832+00:00 · **UTC completion:** 2026-10-27T20:46:32.756450+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1f1bf9d52c0347bdb502b314dc9156b5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 28d4ee8baae743b79491d52af588ddc5</summary>
+
+**Why:** Copy final staged fixture-only native sources into isolated overlay with fresh immutable input receipt; prior invalidated metadata remains unchanged.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib,json,shutil; r=Path.cwd(); c=r/"evidence/qualification/output-fixture-runtime-v2"; o=Path("/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v"); expected={"src/auxiliary.rs":"95e1ecf5a3c50344f7ce639fe7f0b9705c43e364ec2761a496ea69c106860b46","src/bin/bootstrap.rs":"386f0b40cf455ae35eb7eabaaceb432f7f756d67c26d4d3af0c487f3e6acad53"}; rows=[]
+for n,h in expected.items():
+ p=c/"sources/candidate"/n; assert hashlib.sha256(p.read_bytes()).hexdigest()==h; d=o/n; shutil.copy2(p,d); assert hashlib.sha256(d.read_bytes()).hexdigest()==h; rows.append({"path":n,"sha256":h})
+p=c/"root-overlay-inputs-r2.json"; f=p.open("x"); json.dump({"status":"ACTUAL_COPY_VERIFIED","overlay":str(o),"files":rows,"prior_metadata_replaced":False},f,indent=2); f.close(); print(p)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:56:08.093548+00:00 · **UTC completion:** 2026-10-27T20:56:08.137487+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/28d4ee8baae743b79491d52af588ddc5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 627d6e2b71764f5a84f6ebb10703b761</summary>
+
+**Why:** Run actual fixture-only helper success and negative Rust tests on isolated candidate overlay; guard local disk floor and preserve raw compile output.
+
+**Command:**
+
+~~~sh
+python3 -c 'import os,subprocess,shutil,time,signal; from pathlib import Path; r=Path.cwd(); e=os.environ.copy(); e["CARGO_TARGET_DIR"]=str(r/"target"); cmd=["cargo","test","--offline","--manifest-path","/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v/Cargo.toml","--features","lambda","--lib","archived_fixture_only_path","--","--nocapture"]; p=subprocess.Popen(cmd,env=e,start_new_session=True); minimum=shutil.disk_usage(r).free
+while p.poll() is None:
+ minimum=min(minimum,shutil.disk_usage(r).free)
+ if minimum < 48*2**30+256*2**20:
+  os.killpg(p.pid,signal.SIGTERM)
+  try:p.wait(timeout=10)
+  except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
+  print("BUILD_STOPPED_BEFORE_DISK_FLOOR",minimum);raise SystemExit(90)
+ time.sleep(.2)
+print("MINIMUM_FREE_BYTES",minimum);raise SystemExit(p.returncode)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:56:18.045536+00:00 · **UTC completion:** 2026-10-27T20:56:47.272483+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/627d6e2b71764f5a84f6ebb10703b761/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 13c3fb4a436b4ffa8105e8bc44d21401</summary>
+
+**Why:** Copy repaired bootstrap only with immutable r3 receipt; preserve r2 helper test identity and prior recovery records.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib,shutil,json; r=Path.cwd(); q=r/"evidence/qualification/output-fixture-runtime-v2"; s=q/"sources/candidate/src/bin/bootstrap.rs"; h="123b3c3a16b11c07fe9d4d4d8e925a32d0c95c1f9af5af79d1762c87532c625c"; assert hashlib.sha256(s.read_bytes()).hexdigest()==h; d=Path("/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v/src/bin/bootstrap.rs"); shutil.copy2(s,d); assert hashlib.sha256(d.read_bytes()).hexdigest()==h; f=(q/"root-overlay-inputs-r3.json").open("x"); json.dump({"status":"ACTUAL_COPY_VERIFIED","bootstrap_sha256":h,"auxiliary_sha256":"95e1ecf5a3c50344f7ce639fe7f0b9705c43e364ec2761a496ea69c106860b46"},f,indent=2); f.close()'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:57:39.213704+00:00 · **UTC completion:** 2026-10-27T20:57:39.256451+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/13c3fb4a436b4ffa8105e8bc44d21401/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 63a2de17092e43e6a3e7b85243433484</summary>
+
+**Why:** Compile repaired staged bootstrap with Lambda feature in isolated overlay; no active runtime or AWS mutation.
+
+**Command:**
+
+~~~sh
+cargo check --offline --manifest-path /var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v/Cargo.toml --target-dir '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target' --features lambda --bin bootstrap
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:57:39.849400+00:00 · **UTC completion:** 2026-10-27T20:57:42.798876+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/63a2de17092e43e6a3e7b85243433484/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f41c4d8712584efb9c7e7fb65c50273c</summary>
+
+**Why:** Verify every native/config/testdata candidate identity against actual r3 overlay and bind passing helper and bootstrap commands without claiming AWS qualification.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib,json; r=Path.cwd(); q=r/"evidence/qualification/output-fixture-runtime-v2"; p=q/"candidate-source-identities-r2.json"; m=json.loads(p.read_text()); o=Path("/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/output-fixture-runtime-v1-brzj_g_v"); rows=[]
+for v in m["source_files"]:
+ n=v["path"]
+ if not n.startswith(("src/","config/","testdata/")):continue
+ b=(o/n).read_bytes(); h=hashlib.sha256(b).hexdigest(); assert h==v["candidate_sha256"],(n,h,v["candidate_sha256"]); rows.append({"path":n,"sha256":h,"bytes":len(b)})
+for n in ("Cargo.toml","Cargo.lock"):
+ b=(o/n).read_bytes(); rows.append({"path":n,"sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b)})
+f=(q/"root-overlay-complete-binding-r3.json").open("x"); json.dump({"status":"HOST_NATIVE_PROOF_ONLY_NOT_CLOUD_QUALIFICATION","candidate_manifest_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"files":rows,"helper_test_action":"627d6e2b71764f5a84f6ebb10703b761","bootstrap_check_action":"63a2de17092e43e6a3e7b85243433484","bootstrap_copy_action":"13c3fb4a436b4ffa8105e8bc44d21401","sdk_live_validation":False},f,indent=2); f.close(); print("ALL_OVERLAY_NATIVE_CONFIG_TESTDATA_IDENTITIES_MATCH",len(rows))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:58:35.481994+00:00 · **UTC completion:** 2026-10-27T20:58:35.529886+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f41c4d8712584efb9c7e7fb65c50273c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d60da0212dc04d58bad4abc08e7ddd3c</summary>
+
+**Why:** Independently rerun staged output-role suite against candidate Python files and original read-only baseline modules.
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=evidence/qualification/output-only-deployment-v2/sources/candidate/python:python uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -m unittest discover -s evidence/qualification/output-only-deployment-v2/tests -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T20:59:03.035454+00:00 · **UTC completion:** 2026-10-27T20:59:51.447604+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d60da0212dc04d58bad4abc08e7ddd3c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e5c64c3e13a74a0aa16d2e40ab23cd7a</summary>
+
+**Why:** Create current staged-runtime closure linking actual source and execution proofs; retain stale historical closure explicitly as superseded.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import hashlib,json; r=Path.cwd(); q=r/"evidence/qualification/output-fixture-runtime-v2"; names=["candidate-source-identities-r2.json","candidate-r2.diff","root-overlay-complete-binding-r3.json","root-overlay-inputs-r2.json","root-overlay-inputs-r3.json"] ; refs=[{"path":str((q/n).relative_to(r)),"sha256":hashlib.sha256((q/n).read_bytes()).hexdigest()} for n in names]; p=r/"evidence/qualification/fixture-archive-publisher-v2/publish_fixtures.py"; h=hashlib.sha256(p.read_bytes()).hexdigest(); assert h=="d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069"; d={"status":"STAGED_HOST_VALIDATED_NOT_CLOUD_QUALIFIED","references":refs,"publisher":{"path":str(p.relative_to(r)),"sha256":h},"supersedes_for_current_candidate":"runtime-closure.json","historical_closure_preserved":True,"host_native_helper_test_action":"627d6e2b71764f5a84f6ebb10703b761","host_bootstrap_check_action":"63a2de17092e43e6a3e7b85243433484","combined_role_python_test_action":"d60da0212dc04d58bad4abc08e7ddd3c","archive_catalog_status":"NOT_ARCHIVED","linux_qualification_status":"NOT_QUALIFIED","deployment_status":"NOT_DEPLOYED","campaign_admission":False}; f=(q/"runtime-closure-r2.json").open("x"); json.dump(d,f,indent=2); f.close(); print("CURRENT_CLOSURE_BOUND")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-27T21:01:18.470904+00:00 · **UTC completion:** 2026-10-27T21:01:18.512927+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e5c64c3e13a74a0aa16d2e40ab23cd7a/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -199071,3 +200042,34 @@ Root checked the installed AWS CLI login help and attempted the ordinary authori
 ### Meeting walkthrough: why prepare an Arrow fixture?
 
 The main five-query benchmark still starts from S3 Parquet and measures DataFusion execution on Lambda. The separate writing suite starts from a fixed result so its encoding, file writing and upload costs can be studied without rerunning a fixture-generating SQL query every attempt. We executed the deterministic SF1 fixture SQL locally once per size and froze typed Arrow IPC files: 1,000 rows = 49,970 bytes; 10,000 rows = 488,074 bytes; 100,000 rows = 4,868,882 bytes. The future output path downloads/verifies one exact fixture, loads Arrow batches, then separately encodes IPC or Snappy Parquet, writes, uploads and verifies output. Fixture loading is separate from encoding, and nested codec work is not added again as wall time. Native local tests have checked all three digests and both output formats; no Lambda output duration has been measured yet. Output runs remain excluded from query/operator training by the existing OUTPUT_FIXTURE_NOT_OPERATOR_TRAINING filter. The study guide now includes this flow and the actual file sizes.
+
+
+### Full wrapper review found unused source work in runtime v1
+
+The inner prepared-fixture loader/writer tests passed, but root reviewed the complete bootstrap path afterward and found that runtime v1 still downloaded/verified the original Parquet inputs and registered/planned fixture SQL before loading the IPC fixture. It did not execute that SQL plan, but the extra work and query-plan snapshot do not implement the intended fixture-only output path. V1 remains a preserved, unadmitted staging candidate; a separate v2 successor is being implemented. For W output cells it must consume only the pinned IPC artifact, use fixture bytes for input/storage features, avoid Parquet registration and SQL planning, and declare a fixture-load/encoding recipe with explicit not-applicable SQL-plan metadata rather than inventing a physical operator. T probes and all main requests remain unchanged. Output-role routing is separately staged and cannot be admitted until this full runtime contract and qualification are complete. This finding illustrates why an inner unit-test pass was not used as proof of whole-handler correctness.
+
+
+### Execution-provenance correction under investigation
+
+Root detected that the v2 root-overlay-inputs.json had been regenerated with a newer candidate source identity before that candidate was actually copied to the native overlay. The actual overlay still contains auxiliary.rs SHA 4e6d4acd1d9d64e5116a13ed20d8199a55c35b6e23525dfd7e197433ccabd267, while the unexecuted new test revision is 457243a9c3632059eb2b2c58c5df917d44198976d839a6ecf84d3f47d1be016e. Original copy command action 74333a018d824820aec80c038bdb0c63 and native action 78f9eb7dd4e64f4088dc9f6a4588906d remain immutable. The regenerated index is not accepted as execution evidence; root paused the next copy, requested preservation of the incorrect bytes and recovery of the original index, and is snapshotting the actual old overlay before a separately recorded new build. No new runtime/campaign admission or measured research result was issued from this incorrect metadata file.
+
+
+### Fixture-only native helper validation and network recovery
+
+The AWS STS endpoint responded after the VPN was disconnected; authenticated STS still reported an expired session. A browser authentication process remains pending; no Lambda dispatch was made. The fixture publisher staging commit `9c55507152dde8699ba938eafe45d34202a5e9aa` was verified equal to the remote branch.
+
+Root copied the final candidate native files into the isolated overlay and wrote a new immutable `root-overlay-inputs-r2.json` (action `28d4ee8baae743b79491d52af588ddc5`). The prior invalidated metadata and recovery snapshots remain preserved. Actual Rust execution `627d6e2b71764f5a84f6ebb10703b761` passed both `archived_fixture_only_path` tests: all three fixture sizes in IPC and Parquet modes, plus length, row-count, schema and digest rejection. Tests took 21.49 seconds; the disk guard recorded minimum free space 52,314,152,960 bytes. This proves the isolated native helper path, not an AWS deployment.
+
+Independent source review then found that the proposed bootstrap main/T verification branch propagated a verification error before saving its elapsed timer. The candidate is being repaired to restore historical insert-before-propagation behavior. The bootstrap needs its own fresh copy identity and compile check after that repair; the active worker is unchanged.
+
+The bootstrap repair was copied under fresh r3 identity (action `13c3fb4a436b4ffa8105e8bc44d21401`, bootstrap SHA `123b3c3a16b11c07fe9d4d4d8e925a32d0c95c1f9af5af79d1762c87532c625c`). Actual host `cargo check --offline --features lambda --bin bootstrap` passed in the isolated overlay, action `63a2de17092e43e6a3e7b85243433484`. This is host compilation only; Linux qualification, output-role packaging and deployment remain pending.
+
+Full overlay identity audit `f41c4d8712584efb9c7e7fb65c50273c` matched every candidate native/config/testdata entry and recorded Cargo manifest/lock identities in `output-fixture-runtime-v2/root-overlay-complete-binding-r3.json`. The binding links helper tests and repaired bootstrap compilation, explicitly excludes live SDK validation, and does not replace invalidated historical proof.
+
+Independent combined output-role verification `d60da0212dc04d58bad4abc08e7ddd3c` passed 30 tests in 48.137 seconds. This covers role validation, output request construction, main/operator request parity and failure settlement; SDK responses remain simulated. Runtime README now links the actual host helper/compile proofs and full overlay binding and explicitly lists pending Linux/deployed qualification and S3 publication.
+
+Current runtime closure was written separately as `output-fixture-runtime-v2/runtime-closure-r2.json`, action `e5c64c3e13a74a0aa16d2e40ab23cd7a`. It binds the current candidate source manifest, diff, complete actual overlay identity, test/compile actions and publisher v2. The older closure is retained as superseded historical evidence because it references the rejected publisher and earlier native candidates. No admission or cloud state changed.
+
+### Final combined-package identity correction
+
+Before staging, root inspected the independent review file itself and found that combined role v2 still contained older native copies (auxiliary `4e6d4acd...`, bootstrap `182b241d...`), although the separately tested runtime used `95e1ecf5...` and `123b3c3a...`. The Python role tests and runtime helper proof did not establish equality of those copied native subtrees. The reviewer acknowledged that the whole-package wording was too broad. The exact old review/inventory is being preserved; only staged role native copies will be synchronized to tested runtime bytes and a corrected review issued. No active source, runtime, gate or cloud state changed. Commit of the combined package waits for that identity correction.
