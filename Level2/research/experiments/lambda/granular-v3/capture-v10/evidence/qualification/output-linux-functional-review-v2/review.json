@@ -1,0 +1,24 @@
+{
+  "blocking_findings": [],
+  "checks": {
+    "actual_default_preflight": "PASS_NO_VM",
+    "actual_generated_files_sha_and_bash_syntax": "PASS",
+    "actual_pinned_guard_qmp_socket_validation": "PASS",
+    "observed_free_bytes": 53527441408,
+    "stop_threshold_bytes": 52613349376,
+    "tool_chunk": "727c02",
+    "watcher_ast_equal_except_three_context_constants": "PASS"
+  },
+  "limits": [
+    "Reviewer did not launch VM/AWS/Lambda",
+    "Polling+bounded shutdown can overshoot and cannot control unrelated writers",
+    "Guest/container exitcodes, six positive cases, typed negatives, trace receipts and isolation remain mandatory before qualificationreceipt",
+    "ExactELF corrupt IPCdecoder path NOT_EXERCISED; no deployedLambda/memory/performanceclaim"
+  ],
+  "preparation_manifest_sha256": "dadeb12269268587b3d55cf32e77d76bd7508d319c45216ff05ed53051d7b636",
+  "prior_r1_correction": "Previous generated QMP socket prefix violated original guard validation and failed before QEMU. Fresh r2 prefix was independently checked using actual pinned guard function; r1 preserved.",
+  "reviewer": "v13_qualification_recipe",
+  "root_generated_review_sha256": "8763a8dc424b0e3c025507475f35ef0359a42397fc11c569a917847551d31c7a",
+  "status": "NO_BLOCKING_FINDINGS_BOUNDED_GUARDED_LOCAL_VM_LAUNCH_ONLY_NOT_FUNCTIONAL_PASS",
+  "watcher_sha256": "1331626f569207ea5cc2907e10636c3da2258bc75837eed755a769b06e84d72f"
+}

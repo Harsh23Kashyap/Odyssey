@@ -1,0 +1,21 @@
+--- evidence/qualification/postresponse-transport-v17/transport_entrypoint.py
++++ evidence/qualification/measurement-fault-context-v1/transport_entrypoint.py
+@@ -25,7 +25,7 @@
+ RETRY_DELAYS = (0.25, 0.5, 1.0, 2.0)  # initial lookup plus at most four retries
+ DEFAULT_TTL_SECONDS = 30.0
+ OUTPUT_ROOT = Path(__file__).resolve().parent
+-TRANSPORT_DEPENDENCIES = {'postresponse_scope.py': 'f62317f6f56c8d9325596c6183112180f18c12bba050bb26e729124ea90b9d0e', 'retry_verifier.py': '0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8', 'session_s3_proxy.py': '8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9', 'lambda_metadata.py': '5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f'}
++TRANSPORT_DEPENDENCIES = {'postresponse_scope.py': 'fc07d3262028dbd54257b51bf3d581c62a59ae7ccb6012b374273a2d60845592', 'retry_verifier.py': '0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8', 'session_s3_proxy.py': '8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9', 'lambda_metadata.py': '5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f', 'context_contract.py': 'df48abc1c3520803508448fd7a583650038a278ebcdb28ccffa4869900ebd3b1'}
+ 
+ 
+ def _aws_host(host: object) -> bool:
+@@ -161,7 +161,8 @@
+     if scoped:
+         import session_s3_proxy
+         import lambda_metadata
+-        for module, name in ((session_s3_proxy, 'session_s3_proxy.py'), (lambda_metadata, 'lambda_metadata.py')):
++        import context_contract
++        for module, name in ((session_s3_proxy, 'session_s3_proxy.py'), (lambda_metadata, 'lambda_metadata.py'), (context_contract, 'context_contract.py')):
+             if Path(module.__file__).resolve() != OUTPUT_ROOT / name:
+                 raise ValueError('TRANSPORT_PRELOADED_MODULE_ORIGIN_MISMATCH:' + name)
+     caller_path = sys.path[:]

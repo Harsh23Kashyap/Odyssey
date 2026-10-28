@@ -1,0 +1,180 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4077,
+      "sha256": "8a12fd53bd627381370925b8d58f3057e2a9d24a23527ca4fc052c0d8c00a128"
+    },
+    "audit_measurement_sessions.py": {
+      "bytes": 32223,
+      "sha256": "b1619befa0ddf05d39814bf27a4aa5de9d82e50cc78409ef72b077d4a43a23ce"
+    },
+    "baseline.pending.json": {
+      "bytes": 367,
+      "sha256": "2e3dab1cb09d50c4c8cd039695167713fc1a1dbbfd15050fc1271f759d42c2d5"
+    },
+    "budget_adapter.py": {
+      "bytes": 1484,
+      "sha256": "5b46860d7b3eae542f2c5d93b35cdc4a4cea38f81771de2d6588c704d1c2b4e1"
+    },
+    "calibration.pending.json": {
+      "bytes": 804,
+      "sha256": "44c3bdc82d1516db26bb8367f80013183e37ec2302395d8c412a93c90fd16756"
+    },
+    "context-index.json": {
+      "bytes": 3196,
+      "sha256": "cece7f2024357b2858fe994482fea19619becbc980d042a7200dedab81e72315"
+    },
+    "context_contract.py": {
+      "bytes": 1242,
+      "sha256": "df48abc1c3520803508448fd7a583650038a278ebcdb28ccffa4869900ebd3b1"
+    },
+    "fault-source-protocol.json": {
+      "bytes": 1534,
+      "sha256": "dee603f0547af5cc9a856c628b89601eb3a1c1e2ead66583dd0d912475d01e2b"
+    },
+    "fault_adapter.py": {
+      "bytes": 92973,
+      "sha256": "90a0c789dbf6c8813dc2d594fbc7848cd09a8d7a4eaa505e016daa4b18fb7854"
+    },
+    "fault_archive.py": {
+      "bytes": 3715,
+      "sha256": "37507cce85f99db174be1ad180602fec9b97dd9af96d9cec1f8b5a1cc08076c7"
+    },
+    "fault_case_protocol.py": {
+      "bytes": 5354,
+      "sha256": "6823a082d42526878798af450c083b47ca9150b96847661a1e3b511e098ecd1f"
+    },
+    "fault_contract.py": {
+      "bytes": 7231,
+      "sha256": "df1748ed512445a432ebb27399e9f991b4d61a93047706f9a5911901d4c15706"
+    },
+    "fault_supervisor.py": {
+      "bytes": 13172,
+      "sha256": "a017ee76ebff37fa9c80cd38eac9057888c0d29069005ad61f5928f451ba7140"
+    },
+    "helper_adapter.py": {
+      "bytes": 916,
+      "sha256": "74d00bb9861e3a661c60e1b2e5f1b2035cbb8b2d6f0c69cf0acc402101ee2cd2"
+    },
+    "integration-provenance.json": {
+      "bytes": 1371,
+      "sha256": "8c5fa4275a7bdf1e9912f0c25a3108b73d672bc7328fdb1635980a7192ddab80"
+    },
+    "lambda_metadata.py": {
+      "bytes": 4540,
+      "sha256": "5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f"
+    },
+    "measurement_adapter.py": {
+      "bytes": 94978,
+      "sha256": "efecb1f4f5b055e30a6a7d93e04049cf5bd7afb5ce7c4d585a1205400142daab"
+    },
+    "measurement_supervisor.py": {
+      "bytes": 21192,
+      "sha256": "24d7c5baa2fa2f875f200fddd9240a92cfce16c400ddcf6ead494c92c471bf74"
+    },
+    "overhead.pending.json": {
+      "bytes": 799,
+      "sha256": "9609f2440f7a1fbc33581c56110173fdb07a5fb1bc0d0b3ac36c052c71ec5f84"
+    },
+    "postresponse_scope.py": {
+      "bytes": 10860,
+      "sha256": "fc07d3262028dbd54257b51bf3d581c62a59ae7ccb6012b374273a2d60845592"
+    },
+    "prepare_fault_baseline.py": {
+      "bytes": 4177,
+      "sha256": "b8c446e765d193bc2f1592be889ebf208ab7adf48f53f4abc0eac66fbffe965e"
+    },
+    "prepare_measurement_baseline.py": {
+      "bytes": 10364,
+      "sha256": "cfe6c3c0f0a439228ea1daa2ce58571bcf30c8060efcfd60e23572dad0a9b5b8"
+    },
+    "retry_verifier.py": {
+      "bytes": 3385,
+      "sha256": "0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8"
+    },
+    "reuse-provenance.json": {
+      "bytes": 6356,
+      "sha256": "115b95204d6d8638d28cead718563f43cb959a97df35769d6c0e3302e8762ff5"
+    },
+    "session_s3_proxy.py": {
+      "bytes": 8477,
+      "sha256": "8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9"
+    },
+    "source-reuse-pins.json": {
+      "bytes": 1204,
+      "sha256": "1dbf5ece8b20c8563860a96f4169a882a9d39d2d24469f0925c637cb5b7b8f70"
+    },
+    "test_baseline_builder.py": {
+      "bytes": 12889,
+      "sha256": "aba8b0f8d2e45246b0aa1a30868b305f5c9e84d7acd64b8ea01270532275eba8"
+    },
+    "test_context.py": {
+      "bytes": 4396,
+      "sha256": "5f38c5b7895717663e1f3c0dfff907a8d6de38d0092543638545e9e7ca054f3c"
+    },
+    "test_fault_budget.py": {
+      "bytes": 1758,
+      "sha256": "80c48db3c3646bc24d7081df7ac7701a397276d9a0e6548278eb948ebc3c4ec5"
+    },
+    "test_fault_fullget.py": {
+      "bytes": 2433,
+      "sha256": "2a6d52200b64633548bbcc61c1d466504fbca713effe39b12b8ae61863581163"
+    },
+    "test_fault_protocol.py": {
+      "bytes": 8743,
+      "sha256": "0daa6326b53b0fc66e7ceadedf8a87d7a637d3f7c0c95fd0094354760c7ba218"
+    },
+    "test_fault_supervisor.py": {
+      "bytes": 10961,
+      "sha256": "9f85eb10f7b25690f17a1757143d70eb13ddd2113a49154d6edf070cc0955009"
+    },
+    "test_fault_wire.py": {
+      "bytes": 3839,
+      "sha256": "0be7ce20c290860eb8bfd14d0b664f24a7f67c854063e68d53cc123ebcc338ac"
+    },
+    "test_fresh_context.py": {
+      "bytes": 3064,
+      "sha256": "4635046c1abfec79fc64bc779c5afb249b575cff48f4fdcb81aa25ba51175359"
+    },
+    "test_measurement.py": {
+      "bytes": 12631,
+      "sha256": "86fb98ff267bb58c1c8acfcd92c1daecf04d81542220276f6f24d3eeb9dabb83"
+    },
+    "test_measurement_scope.py": {
+      "bytes": 3459,
+      "sha256": "3988d318e437f553bbfd2f2ba1b47ff5793f79365748c5ebc905bbaa135f98a0"
+    },
+    "test_protocol_fullget.py": {
+      "bytes": 8292,
+      "sha256": "c2190426de814723150999fa4e8b6276f4120040d8f8ead5981326b3042e48c1"
+    },
+    "test_v2_integration.py": {
+      "bytes": 1765,
+      "sha256": "8538db3327c1034e7c3a99f80592fc81058b0da523cb9c6a5c9cf55691b3a3df"
+    },
+    "transport_entrypoint.py": {
+      "bytes": 12605,
+      "sha256": "00ae3fb6e9efab976c5f650c060c941a5931494451c8f18326f25b462d0e4626"
+    }
+  },
+  "schema_version": 1,
+  "source_lineage": {
+    "fault_protocol_candidate_module_sha256": "6823a082d42526878798af450c083b47ca9150b96847661a1e3b511e098ecd1f",
+    "fault_protocol_v1_identity_sha256": "2babae0423c384fcb283781513605ab4f83b41527ffc770f24354c2e3a5f7668",
+    "fault_source_protocol_sha256": "0feca60d8b571e16e5f617094daa7dc843629d4b5cef76294d3a8425a9fe905f",
+    "measurement_context_v1_identity_sha256": "32c0d37eb5b8b72a83be004fbe36aa782c4ad24ad3c296713d6365d6c8e702e6"
+  },
+  "status": "PENDING_INDEPENDENT_REVIEW_NO_OPERATIONAL_BASELINE",
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/measurement-fault-context-v2 -p 'test*.py' -v",
+    "count": 53,
+    "coverage_split": {
+      "combined_package_integration": 2,
+      "fault_case_protocol_replayed": 6,
+      "measurement_context_replayed": 45
+    },
+    "execution_receipt_id": null,
+    "receipt_note": "Local test run output was observed directly; no external action receipt ID was generated.",
+    "result": "PASS"
+  }
+}

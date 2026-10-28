@@ -1,0 +1,14 @@
+{
+  "floor_bytes": 51539607552,
+  "guest_pass_inferred": false,
+  "lambda_invocations": 0,
+  "minimum_observed_free_bytes": 53726277632,
+  "poll_seconds": 0.1,
+  "returncode": 2,
+  "samples": 1,
+  "scope": "Observed shared-filesystem free space; polling and bounded shutdown cannot guarantee zero threshold overshoot or control unrelated writers.",
+  "status": "OWNED_GUARD_EXITED_NOT_GUEST_RESULT",
+  "stop_threshold_bytes": 52613349376,
+  "termination": null,
+  "vm_guard_pid": 50999
+}

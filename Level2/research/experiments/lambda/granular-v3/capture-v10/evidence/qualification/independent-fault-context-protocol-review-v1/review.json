@@ -1,0 +1,95 @@
+{
+  "disposition_limits": {
+    "fault_dispatch_or_apply": false,
+    "notes": "Both packages remain pending independent/root review. GO applies only to root preflight and offline evidence; it is not operational approval or campaign admission.",
+    "operational_baseline_admission": false,
+    "pending_status_preserved": true,
+    "root_preflight_allowed": true
+  },
+  "identity_verification": {
+    "measurement_context_declared_files_checked": 34,
+    "measurement_context_hash_and_byte_mismatches": [],
+    "protocol_declared_files_checked": 10,
+    "protocol_hash_mismatches": [],
+    "protocol_source_pin_checks": {
+      "evidence/qualification/measurement-fault-context-v1/fault_contract.py": {
+        "actual_sha256": "df1748ed512445a432ebb27399e9f991b4d61a93047706f9a5911901d4c15706",
+        "expected_sha256": "df1748ed512445a432ebb27399e9f991b4d61a93047706f9a5911901d4c15706",
+        "match": true
+      },
+      "python/archive_auditor_session.py": {
+        "actual_sha256": "3612adbccdf01bc63dbd1555c477968d3414fc56d2973479c30b4a4083968a5f",
+        "expected_sha256": "3612adbccdf01bc63dbd1555c477968d3414fc56d2973479c30b4a4083968a5f",
+        "match": true
+      },
+      "python/controller.py": {
+        "actual_sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+        "expected_sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+        "match": true
+      },
+      "python/qualification.py": {
+        "actual_sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+        "expected_sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+        "match": true
+      },
+      "python/trace_reader.py": {
+        "actual_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+        "expected_sha256": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+        "match": true
+      },
+      "src/bin/bootstrap.rs": {
+        "actual_sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+        "expected_sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39",
+        "match": true
+      }
+    },
+    "protocol_source_pin_count": 6
+  },
+  "review_findings": [
+    "Fault error policy is fixed from pinned qualification/controller/native source definitions across all eight cases; errors are recomputed and compared exactly.",
+    "trace_cap and collector_sink_failure select errors from native query_success and independently validated auditor identity coverage; full-byte partial-trace evidence is required and partial cases remain explicitly incomplete.",
+    "Candidate integration obtains and validates full-GET auditor proof before classification; missing, NOT_RUN, changed, malformed, or unexpected proof/error states fail closed.",
+    "Measurement/fault scope, predecessor gates, one-attempt and session limits, benchmark exclusion, and existing ACK cleanup are preserved by the staged context code and tests.",
+    "The no-reserve budget adapter is pinned to the source controller and refuses an existing reserve path or symlink before opening/counting it; only synthetic sentinel fixtures were used for that assertion.",
+    "Fresh-process context test removes PYTHONPATH and verifies production module paths, helper path removal, and persistence of the first journal event."
+  ],
+  "review_status": "GO_FOR_ROOT_PREFLIGHT_ONLY",
+  "schema_version": 1,
+  "scope": "Independent read-only review of pending measurement fault context and fault case protocol packages.",
+  "subjects": {
+    "fault_case_protocol": {
+      "identity_entries": 10,
+      "identity_manifest": "evidence/qualification/fault-case-protocol-v1/source-identities.json",
+      "identity_manifest_sha256": "2babae0423c384fcb283781513605ab4f83b41527ffc770f24354c2e3a5f7668",
+      "observed_result": "PASS",
+      "observed_suite": "python3 -m unittest discover -s evidence/qualification/fault-case-protocol-v1 -p test*.py -v",
+      "observed_tests": 6,
+      "path": "evidence/qualification/fault-case-protocol-v1",
+      "protocol_manifest": "evidence/qualification/fault-case-protocol-v1/source-protocol.json",
+      "protocol_manifest_sha256": "0feca60d8b571e16e5f617094daa7dc843629d4b5cef76294d3a8425a9fe905f",
+      "protocol_module_sha256": "df1748ed512445a432ebb27399e9f991b4d61a93047706f9a5911901d4c15706",
+      "test_action_id": "77a0211276234c46963bf7c099c123e7",
+      "test_count": 6
+    },
+    "measurement_fault_context": {
+      "identity_entries": 34,
+      "identity_manifest": "evidence/qualification/measurement-fault-context-v1/source-identities.json",
+      "identity_manifest_sha256": "32c0d37eb5b8b72a83be004fbe36aa782c4ad24ad3c296713d6365d6c8e702e6",
+      "observed_result": "PASS",
+      "observed_suite": "python3 -m unittest discover -s evidence/qualification/measurement-fault-context-v1 -p test*.py -v",
+      "observed_tests": 45,
+      "path": "evidence/qualification/measurement-fault-context-v1",
+      "test_action_id": "f322580d124d47e48dcd3fcafceba2e7",
+      "test_count": 45
+    }
+  },
+  "test_execution": {
+    "acks_created": 0,
+    "active_files_modified": false,
+    "aws_calls": 0,
+    "environment": "local Python 3; offline unittest only",
+    "lambda_invocations": 0,
+    "live_ledgers_read": false,
+    "reserve_artifacts_read": false
+  }
+}

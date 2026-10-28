@@ -1,0 +1,15 @@
+--- evidence/qualification/bounded-fault-driver-v1/fault_supervisor.py
++++ evidence/qualification/measurement-fault-context-v1/fault_supervisor.py
+@@ -36,7 +36,11 @@
+  def __init__(self,root,baseline_path,baseline_sha):
+   self.root=pathlib.Path(root).resolve();self.path=pathlib.Path(baseline_path).resolve();self.baseline_sha=baseline_sha;need(self.path.is_relative_to(HERE)and not self.path.is_symlink()and sha(self.path)==baseline_sha,'FAULT_BASELINE_PATH_OR_HASH');self.base=baseline(json.loads(self.path.read_bytes()))
+   # No production imports or operational objects before reviewed baseline validation.
+-  sys.path.insert(0,str(self.root/'python'));import campaign,controller,archive_auditor_session
++  old_path=sys.path[:]
++  try:
++   sys.path.insert(0,str(self.root/'python'));import campaign,controller,archive_auditor_session
++   need(all(pathlib.Path(m.__file__).resolve()==self.root/'python'/n for m,n in ((campaign,'campaign.py'),(controller,'controller.py'),(archive_auditor_session,'archive_auditor_session.py'))),'PRODUCTION_MODULE_ORIGIN_CHANGED')
++  finally:sys.path[:]=old_path
+   import helper_adapter,budget_adapter
+   self.budget=budget_adapter.load(controller)
+   self.campaign,self.controller,self.client=campaign,controller,archive_auditor_session;self.helper=helper_adapter.load(self.root)

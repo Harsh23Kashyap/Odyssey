@@ -1,0 +1,33 @@
+{
+  "all39_indexed_files_sha_lengths": "PASS",
+  "blocking_findings": [],
+  "budget_provenance": "634calibration and2291overhead are existing delegated zero-sum engineering allocations adopted in075ee4fa; not newnumericownerconsent and notfreshbudgets. Historicalattemptsremaincharged. Global15584 andpercellcapsremainauthoritative.",
+  "context_index_sha256": "cece7f2024357b2858fe994482fea19619becbc980d042a7200dedab81e72315",
+  "independent_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/measurement-fault-context-v2 -p 'test*.py' -q",
+    "count": 53,
+    "elapsed_seconds": 0.894,
+    "exit_code": 0,
+    "tool_chunk": "fc4b05"
+  },
+  "limitations": [
+    "Syntheticoffline tests only; noactualledgers/reserve/AWS read orbaselinecreated",
+    "No operationaladmission until actualcurrentpredecessorgates androotreviewedfreshbaseline",
+    "Reviewfocusedcombineddeltas/contracts; everyinheritedauditorline wasnotnewlyreread",
+    "Faultprotocol source-derivedexpectederrors mustremainfixed; observedunexpectederrorsstopratherthanlearnedallowlist"
+  ],
+  "review_scope": [
+    "combinedcontextsource/index/reuseprovenance",
+    "pendingbaselinebeforeoperationalimports",
+    "calibration/overheadexactfinitecatalogconditioningcaps",
+    "faultoneattempt16cells8fixedsourcepolicies",
+    "protocolclassifyafterstrictfullGETproof; nativequalificationrecomputed exacterrors",
+    "recorderpartialbytesverificationdistincttracecompleteness and identityselector independentofobservederrorlist",
+    "privatebudgetrefusesexistingreservebeforecontentsread",
+    "actualhelperorigin/pins/childfaultsargvonly and ownershipACKcleanup",
+    "requiredpredecessorgates and unchangedglobal15584/analysis1536caps"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "source_identities_sha256": "6ea6a27674868de88e576aff0c451d5271d6dfa22fb89325d11908ba922ce7a7",
+  "status": "NO_BLOCKING_FINDINGS_ROOT_PREFLIGHT_ONLY_AFTER_ACTUAL_PREDECESSOR_GATES"
+}

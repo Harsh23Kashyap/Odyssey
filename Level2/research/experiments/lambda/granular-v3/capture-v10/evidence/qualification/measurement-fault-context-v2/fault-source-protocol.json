@@ -1,0 +1,37 @@
+{
+  "case_error_policy": {
+    "checksum_mismatch": [],
+    "collector_sink_failure": {
+      "query_false_or_identity_complete": [],
+      "query_true_identity_incomplete": [
+        "TRACE_IDENTITY_COVERAGE_INVALID"
+      ],
+      "selector": "INDEPENDENT_PARTIAL_IDENTITY_AND_NATIVE_QUERY_V1"
+    },
+    "incorrect_reference": [],
+    "input_corruption": [],
+    "missing_object": [],
+    "reference_hash_mismatch": [
+      "PROVENANCE_REFERENCE"
+    ],
+    "storage_guard": [],
+    "trace_cap": {
+      "query_false_or_identity_complete": [],
+      "query_true_identity_incomplete": [
+        "TRACE_IDENTITY_COVERAGE_INVALID"
+      ],
+      "selector": "INDEPENDENT_PARTIAL_IDENTITY_AND_NATIVE_QUERY_V1"
+    }
+  },
+  "schema_version": 1,
+  "selector": "INDEPENDENT_PARTIAL_IDENTITY_AND_NATIVE_QUERY_V1",
+  "source_pins": {
+    "evidence/qualification/measurement-fault-context-v2/fault_contract.py": "df1748ed512445a432ebb27399e9f991b4d61a93047706f9a5911901d4c15706",
+    "python/archive_auditor_session.py": "3612adbccdf01bc63dbd1555c477968d3414fc56d2973479c30b4a4083968a5f",
+    "python/controller.py": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+    "python/qualification.py": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+    "python/trace_reader.py": "8f2bef1fd2d20572a6d5d3e1ece985d55d09e364bad3fc0df4ecf9488e2d3501",
+    "src/bin/bootstrap.rs": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39"
+  },
+  "status": "PENDING_INDEPENDENT_SOURCE_PROTOCOL_REVIEW"
+}

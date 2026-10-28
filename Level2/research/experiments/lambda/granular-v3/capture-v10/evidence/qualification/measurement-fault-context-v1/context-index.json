@@ -1,0 +1,81 @@
+{
+  "status": "PENDING_INDEPENDENT_REVIEW_NO_ADMISSION",
+  "files": {
+    "audit_measurement_sessions.py": {
+      "sha256": "b1619befa0ddf05d39814bf27a4aa5de9d82e50cc78409ef72b077d4a43a23ce",
+      "bytes": 32223
+    },
+    "baseline.pending.json": {
+      "sha256": "2e3dab1cb09d50c4c8cd039695167713fc1a1dbbfd15050fc1271f759d42c2d5",
+      "bytes": 367
+    },
+    "budget_adapter.py": {
+      "sha256": "5b46860d7b3eae542f2c5d93b35cdc4a4cea38f81771de2d6588c704d1c2b4e1",
+      "bytes": 1484
+    },
+    "calibration.pending.json": {
+      "sha256": "44c3bdc82d1516db26bb8367f80013183e37ec2302395d8c412a93c90fd16756",
+      "bytes": 804
+    },
+    "context_contract.py": {
+      "sha256": "df48abc1c3520803508448fd7a583650038a278ebcdb28ccffa4869900ebd3b1",
+      "bytes": 1242
+    },
+    "fault_adapter.py": {
+      "sha256": "4f37dc540fab469b6640f4cb55bc11c868126a368b3e21dfe8caa295de8bbe93",
+      "bytes": 92973
+    },
+    "fault_archive.py": {
+      "sha256": "37507cce85f99db174be1ad180602fec9b97dd9af96d9cec1f8b5a1cc08076c7",
+      "bytes": 3715
+    },
+    "fault_contract.py": {
+      "sha256": "df1748ed512445a432ebb27399e9f991b4d61a93047706f9a5911901d4c15706",
+      "bytes": 7231
+    },
+    "fault_supervisor.py": {
+      "sha256": "4921dd3b00ea993ed586d84b8eeef24f1bd93dd8aa9da70d6498bca305631cd0",
+      "bytes": 13096
+    },
+    "helper_adapter.py": {
+      "sha256": "08493ebe6f435b78dff29b6bceff17dd0f9ab9f70a6e0f03e13c1f5e77b7b7dd",
+      "bytes": 916
+    },
+    "lambda_metadata.py": {
+      "sha256": "5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f",
+      "bytes": 4540
+    },
+    "measurement_adapter.py": {
+      "sha256": "f6d494aded34bc8715fceb3c4480c4d314f1497ecfe73db59a4cfcd8f64c6b70",
+      "bytes": 94978
+    },
+    "measurement_supervisor.py": {
+      "sha256": "24d7c5baa2fa2f875f200fddd9240a92cfce16c400ddcf6ead494c92c471bf74",
+      "bytes": 21192
+    },
+    "overhead.pending.json": {
+      "sha256": "9609f2440f7a1fbc33581c56110173fdb07a5fb1bc0d0b3ac36c052c71ec5f84",
+      "bytes": 799
+    },
+    "postresponse_scope.py": {
+      "sha256": "fc07d3262028dbd54257b51bf3d581c62a59ae7ccb6012b374273a2d60845592",
+      "bytes": 10860
+    },
+    "retry_verifier.py": {
+      "sha256": "0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8",
+      "bytes": 3385
+    },
+    "session_s3_proxy.py": {
+      "sha256": "8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9",
+      "bytes": 8477
+    },
+    "source-reuse-pins.json": {
+      "sha256": "8072f50a9896c86def8aff3f96fea9cedfad3758f1876cec0922bf289167cb31",
+      "bytes": 1204
+    },
+    "transport_entrypoint.py": {
+      "sha256": "00ae3fb6e9efab976c5f650c060c941a5931494451c8f18326f25b462d0e4626",
+      "bytes": 12605
+    }
+  }
+}

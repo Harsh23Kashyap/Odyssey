@@ -1,0 +1,1476 @@
+{
+  "al2023_image_archive_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "al2023_image_config_digest": "sha256:612c98f126c2a95e77a016d56fed50a83055e11d636132ee6ebdd461f01b9617",
+  "al2023_loaded_image_id": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+  "canonical_helper_binary_sha256": "197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219",
+  "canonical_helper_source_freeze_sha256": "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+  "canonical_telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "cases": [
+    {
+      "cell": {
+        "auxiliary_kind": "output",
+        "cell_id": "Wipc-1000-m1769",
+        "compression": "none",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+        "format": "ipc",
+        "memory_mb": 1769,
+        "query": "Wipc-1000-m1769",
+        "row_count": 1000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "fixture_descriptor": {
+        "archive_receipt_sha256": "70fbc1aa08de03d7517e5e41cfd5a44561474a7b1f4a4f75aa0127c0c388f012",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 49970,
+        "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+        "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "etag": "\"f6096ec2beed80685bd3da902a32ccae\"",
+        "fixture_id": "W1000",
+        "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+        "logical_digest": {
+          "algorithm": "v3-typed-row-v1",
+          "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+          "ordered_sha256": "016f07852b56db9bc3aa28dacda4265b493326d6cae9ed0ac35ab69ad45bdcfe",
+          "rows": 1000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "second_sum_sha256_mod_2_256": "2f0ccd0da176fac55000ae6a201dfff4885e2f78814c1aa6a6821b0c7170dee6",
+          "sorted_hash_protocol": {
+            "algorithm": "external_merge_fixed32_bytes",
+            "chunk_rows": 262144,
+            "duplicates": "preserved",
+            "temporary_spools": "removed_after_successful_digest"
+          },
+          "sorted_row_hashes_sha256": "6427412f156d3bb4aac42969287676329bca7111a1c42029282240c3c5239a1a",
+          "sum_sha256_mod_2_256": "2bcceb2ab426d0b172cb068ebedca939c8f5eb1233795c620d691f037121c7b7",
+          "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+        },
+        "logical_digest_sha256": "b47612bbc2fba1467d7b247edf720ce9ef09f16e1f386d2ea64d0113e21a5a44",
+        "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+        "reference_sha256": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e",
+        "row_count": 1000,
+        "schema": [
+          {
+            "family": "integer",
+            "name": "l_orderkey"
+          },
+          {
+            "family": "integer",
+            "name": "l_linenumber"
+          },
+          {
+            "family": "decimal",
+            "name": "l_quantity"
+          },
+          {
+            "family": "decimal",
+            "name": "l_extendedprice"
+          },
+          {
+            "family": "date",
+            "name": "l_shipdate"
+          }
+        ],
+        "schema_version": 1,
+        "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+        "sql_sha256": "7cb28771066b9cef65c317de5ccb2cb32f2d61c5fef02075ad884c60eb3ce5c5",
+        "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+        "version_id": null,
+        "version_state": "UNVERSIONED",
+        "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+      },
+      "fixture_local_path": "testdata/output-fixture/W1000.arrow",
+      "request": {
+        "application_timing_contract": "application-future-wall-v1",
+        "artifact_bucket": "harsh-lambda-full-v1-356764711652",
+        "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-1000-m1769/linux-fixture-Wipc-1000-m1769",
+        "attempt_id": "linux-fixture-Wipc-1000-m1769",
+        "auxiliary_cell_id": "Wipc-1000-m1769",
+        "block": "auxiliary",
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "cell_id": "Wipc-1000-m1769",
+        "expected_identities": {
+          "build": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268",
+          "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+          "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "output_fixture_archive_receipt": "70fbc1aa08de03d7517e5e41cfd5a44561474a7b1f4a4f75aa0127c0c388f012",
+          "output_fixture_catalog": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "output_fixture_manifest": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e",
+          "sql": "7cb28771066b9cef65c317de5ccb2cb32f2d61c5fef02075ad884c60eb3ce5c5",
+          "telemetry": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+          "workloads": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "fault_case": null,
+        "input_bucket": "harsh-lambda-full-v1-356764711652",
+        "inputs": [],
+        "mode": "auxiliary",
+        "output_capture_contract": "aux-output-publication-v1",
+        "output_fixture": {
+          "archive_receipt_sha256": "70fbc1aa08de03d7517e5e41cfd5a44561474a7b1f4a4f75aa0127c0c388f012",
+          "bucket": "harsh-lambda-full-v1-356764711652",
+          "bytes": 49970,
+          "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "etag": "\"f6096ec2beed80685bd3da902a32ccae\"",
+          "fixture_id": "W1000",
+          "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+          "logical_digest": {
+            "algorithm": "v3-typed-row-v1",
+            "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+            "ordered_sha256": "016f07852b56db9bc3aa28dacda4265b493326d6cae9ed0ac35ab69ad45bdcfe",
+            "rows": 1000,
+            "schema": [
+              {
+                "family": "integer",
+                "name": "l_orderkey"
+              },
+              {
+                "family": "integer",
+                "name": "l_linenumber"
+              },
+              {
+                "family": "decimal",
+                "name": "l_quantity"
+              },
+              {
+                "family": "decimal",
+                "name": "l_extendedprice"
+              },
+              {
+                "family": "date",
+                "name": "l_shipdate"
+              }
+            ],
+            "second_sum_sha256_mod_2_256": "2f0ccd0da176fac55000ae6a201dfff4885e2f78814c1aa6a6821b0c7170dee6",
+            "sorted_hash_protocol": {
+              "algorithm": "external_merge_fixed32_bytes",
+              "chunk_rows": 262144,
+              "duplicates": "preserved",
+              "temporary_spools": "removed_after_successful_digest"
+            },
+            "sorted_row_hashes_sha256": "6427412f156d3bb4aac42969287676329bca7111a1c42029282240c3c5239a1a",
+            "sum_sha256_mod_2_256": "2bcceb2ab426d0b172cb068ebedca939c8f5eb1233795c620d691f037121c7b7",
+            "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+          },
+          "logical_digest_sha256": "b47612bbc2fba1467d7b247edf720ce9ef09f16e1f386d2ea64d0113e21a5a44",
+          "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference_sha256": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e",
+          "row_count": 1000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "schema_version": 1,
+          "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+          "sql_sha256": "7cb28771066b9cef65c317de5ccb2cb32f2d61c5fef02075ad884c60eb3ce5c5",
+          "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+          "version_id": null,
+          "version_state": "UNVERSIONED",
+          "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "preinvoke_snapshot": {
+          "availability": "OUTPUT_FIXTURE_ONLY_PREINVOKE",
+          "available_at": "PREINVOKE",
+          "feature_availability": "FIXTURE_AND_RESOURCE_FIELDS_ONLY",
+          "plan_fingerprint": null,
+          "plan_status": "NOT_APPLICABLE_PREBUILT_OUTPUT_FIXTURE",
+          "prediction": null,
+          "prediction_status": "CAPTURE_ONLY",
+          "resource_guard": {
+            "source": "DEFAULT_NO_PRIOR_SPILL_MEASUREMENT",
+            "spill_allowance_bytes": 67108864
+          },
+          "snapshot_sha256": "8f8db739087e02fb49d42c33db9f65b1f4f9df16b715d08e32af270026c15d50",
+          "values": {
+            "fixture_arrow_bytes": 49970,
+            "fixture_rows": 1000,
+            "input_bytes": 0,
+            "input_rows": 0,
+            "memory_mb": 1769,
+            "object_count": 0,
+            "target_partitions": 1
+          }
+        },
+        "reference_json": "{\n  \"digest\": {\n    \"algorithm\": \"v3-typed-row-v1\",\n    \"float_policy\": \"UNSUPPORTED_TOLERANT_VALIDATION\",\n    \"ordered_sha256\": \"016f07852b56db9bc3aa28dacda4265b493326d6cae9ed0ac35ab69ad45bdcfe\",\n    \"rows\": 1000,\n    \"schema\": [\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_orderkey\"\n      },\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_linenumber\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_quantity\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_extendedprice\"\n      },\n      {\n        \"family\": \"date\",\n        \"name\": \"l_shipdate\"\n      }\n    ],\n    \"second_sum_sha256_mod_2_256\": \"2f0ccd0da176fac55000ae6a201dfff4885e2f78814c1aa6a6821b0c7170dee6\",\n    \"sorted_hash_protocol\": {\n      \"algorithm\": \"external_merge_fixed32_bytes\",\n      \"chunk_rows\": 262144,\n      \"duplicates\": \"preserved\",\n      \"temporary_spools\": \"removed_after_successful_digest\"\n    },\n    \"sorted_row_hashes_sha256\": \"6427412f156d3bb4aac42969287676329bca7111a1c42029282240c3c5239a1a\",\n    \"sum_sha256_mod_2_256\": \"2bcceb2ab426d0b172cb068ebedca939c8f5eb1233795c620d691f037121c7b7\",\n    \"validation_strength\": \"PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING\"\n  },\n  \"identity\": \"W1000\",\n  \"input_manifest_sha256\": \"378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b\",\n  \"inputs\": [\n    {\n      \"bytes\": 231669547,\n      \"sha256\": \"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151\",\n      \"table\": \"lineitem\"\n    }\n  ],\n  \"native_types\": [\n    \"BIGINT\",\n    \"INTEGER\",\n    \"DECIMAL(15,2)\",\n    \"DECIMAL(15,2)\",\n    \"DATE\"\n  ],\n  \"oracle\": {\n    \"elapsed_ns\": 14904750,\n    \"engine\": \"DuckDB\",\n    \"source\": \"actual_streamed_local_execution\",\n    \"version\": \"1.5.5\"\n  },\n  \"ordered\": true,\n  \"scale_factor\": 1,\n  \"schema_version\": 3,\n  \"sql_sha256\": \"7cb28771066b9cef65c317de5ccb2cb32f2d61c5fef02075ad884c60eb3ce5c5\"\n}\n",
+        "schema_version": 3,
+        "spec": {
+          "memory_mb": 1769,
+          "query": "Wipc-1000-m1769",
+          "scale_factor": 1,
+          "target_partitions": 1
+        },
+        "spill_allowance_bytes": 67108864,
+        "trace_enabled": true
+      },
+      "request_id": "linux-fixture-request-Wipc-1000-m1769"
+    },
+    {
+      "cell": {
+        "auxiliary_kind": "output",
+        "cell_id": "Wparquet-1000-m1769",
+        "compression": "snappy",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 1000",
+        "format": "parquet",
+        "memory_mb": 1769,
+        "query": "Wparquet-1000-m1769",
+        "row_count": 1000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "fixture_descriptor": {
+        "archive_receipt_sha256": "70fbc1aa08de03d7517e5e41cfd5a44561474a7b1f4a4f75aa0127c0c388f012",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 49970,
+        "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+        "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "etag": "\"f6096ec2beed80685bd3da902a32ccae\"",
+        "fixture_id": "W1000",
+        "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+        "logical_digest": {
+          "algorithm": "v3-typed-row-v1",
+          "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+          "ordered_sha256": "016f07852b56db9bc3aa28dacda4265b493326d6cae9ed0ac35ab69ad45bdcfe",
+          "rows": 1000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "second_sum_sha256_mod_2_256": "2f0ccd0da176fac55000ae6a201dfff4885e2f78814c1aa6a6821b0c7170dee6",
+          "sorted_hash_protocol": {
+            "algorithm": "external_merge_fixed32_bytes",
+            "chunk_rows": 262144,
+            "duplicates": "preserved",
+            "temporary_spools": "removed_after_successful_digest"
+          },
+          "sorted_row_hashes_sha256": "6427412f156d3bb4aac42969287676329bca7111a1c42029282240c3c5239a1a",
+          "sum_sha256_mod_2_256": "2bcceb2ab426d0b172cb068ebedca939c8f5eb1233795c620d691f037121c7b7",
+          "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+        },
+        "logical_digest_sha256": "b47612bbc2fba1467d7b247edf720ce9ef09f16e1f386d2ea64d0113e21a5a44",
+        "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+        "reference_sha256": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e",
+        "row_count": 1000,
+        "schema": [
+          {
+            "family": "integer",
+            "name": "l_orderkey"
+          },
+          {
+            "family": "integer",
+            "name": "l_linenumber"
+          },
+          {
+            "family": "decimal",
+            "name": "l_quantity"
+          },
+          {
+            "family": "decimal",
+            "name": "l_extendedprice"
+          },
+          {
+            "family": "date",
+            "name": "l_shipdate"
+          }
+        ],
+        "schema_version": 1,
+        "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+        "sql_sha256": "7cb28771066b9cef65c317de5ccb2cb32f2d61c5fef02075ad884c60eb3ce5c5",
+        "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+        "version_id": null,
+        "version_state": "UNVERSIONED",
+        "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+      },
+      "fixture_local_path": "testdata/output-fixture/W1000.arrow",
+      "request": {
+        "application_timing_contract": "application-future-wall-v1",
+        "artifact_bucket": "harsh-lambda-full-v1-356764711652",
+        "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wparquet-1000-m1769/linux-fixture-Wparquet-1000-m1769",
+        "attempt_id": "linux-fixture-Wparquet-1000-m1769",
+        "auxiliary_cell_id": "Wparquet-1000-m1769",
+        "block": "auxiliary",
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "cell_id": "Wparquet-1000-m1769",
+        "expected_identities": {
+          "build": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268",
+          "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+          "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "output_fixture_archive_receipt": "70fbc1aa08de03d7517e5e41cfd5a44561474a7b1f4a4f75aa0127c0c388f012",
+          "output_fixture_catalog": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "output_fixture_manifest": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e",
+          "sql": "7cb28771066b9cef65c317de5ccb2cb32f2d61c5fef02075ad884c60eb3ce5c5",
+          "telemetry": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+          "workloads": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "fault_case": null,
+        "input_bucket": "harsh-lambda-full-v1-356764711652",
+        "inputs": [],
+        "mode": "auxiliary",
+        "output_capture_contract": "aux-output-publication-v1",
+        "output_fixture": {
+          "archive_receipt_sha256": "70fbc1aa08de03d7517e5e41cfd5a44561474a7b1f4a4f75aa0127c0c388f012",
+          "bucket": "harsh-lambda-full-v1-356764711652",
+          "bytes": 49970,
+          "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "etag": "\"f6096ec2beed80685bd3da902a32ccae\"",
+          "fixture_id": "W1000",
+          "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+          "logical_digest": {
+            "algorithm": "v3-typed-row-v1",
+            "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+            "ordered_sha256": "016f07852b56db9bc3aa28dacda4265b493326d6cae9ed0ac35ab69ad45bdcfe",
+            "rows": 1000,
+            "schema": [
+              {
+                "family": "integer",
+                "name": "l_orderkey"
+              },
+              {
+                "family": "integer",
+                "name": "l_linenumber"
+              },
+              {
+                "family": "decimal",
+                "name": "l_quantity"
+              },
+              {
+                "family": "decimal",
+                "name": "l_extendedprice"
+              },
+              {
+                "family": "date",
+                "name": "l_shipdate"
+              }
+            ],
+            "second_sum_sha256_mod_2_256": "2f0ccd0da176fac55000ae6a201dfff4885e2f78814c1aa6a6821b0c7170dee6",
+            "sorted_hash_protocol": {
+              "algorithm": "external_merge_fixed32_bytes",
+              "chunk_rows": 262144,
+              "duplicates": "preserved",
+              "temporary_spools": "removed_after_successful_digest"
+            },
+            "sorted_row_hashes_sha256": "6427412f156d3bb4aac42969287676329bca7111a1c42029282240c3c5239a1a",
+            "sum_sha256_mod_2_256": "2bcceb2ab426d0b172cb068ebedca939c8f5eb1233795c620d691f037121c7b7",
+            "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+          },
+          "logical_digest_sha256": "b47612bbc2fba1467d7b247edf720ce9ef09f16e1f386d2ea64d0113e21a5a44",
+          "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference_sha256": "6a8e365ae137995d4382731b84486b291b8475596070f7ed377978c3b2cd2c5e",
+          "row_count": 1000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "schema_version": 1,
+          "sha256": "2278caf30d8d84a392aac46d52e40319c2a6a6a37e6c9c05c642ba30723d222d",
+          "sql_sha256": "7cb28771066b9cef65c317de5ccb2cb32f2d61c5fef02075ad884c60eb3ce5c5",
+          "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+          "version_id": null,
+          "version_state": "UNVERSIONED",
+          "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "preinvoke_snapshot": {
+          "availability": "OUTPUT_FIXTURE_ONLY_PREINVOKE",
+          "available_at": "PREINVOKE",
+          "feature_availability": "FIXTURE_AND_RESOURCE_FIELDS_ONLY",
+          "plan_fingerprint": null,
+          "plan_status": "NOT_APPLICABLE_PREBUILT_OUTPUT_FIXTURE",
+          "prediction": null,
+          "prediction_status": "CAPTURE_ONLY",
+          "resource_guard": {
+            "source": "DEFAULT_NO_PRIOR_SPILL_MEASUREMENT",
+            "spill_allowance_bytes": 67108864
+          },
+          "snapshot_sha256": "8f8db739087e02fb49d42c33db9f65b1f4f9df16b715d08e32af270026c15d50",
+          "values": {
+            "fixture_arrow_bytes": 49970,
+            "fixture_rows": 1000,
+            "input_bytes": 0,
+            "input_rows": 0,
+            "memory_mb": 1769,
+            "object_count": 0,
+            "target_partitions": 1
+          }
+        },
+        "reference_json": "{\n  \"digest\": {\n    \"algorithm\": \"v3-typed-row-v1\",\n    \"float_policy\": \"UNSUPPORTED_TOLERANT_VALIDATION\",\n    \"ordered_sha256\": \"016f07852b56db9bc3aa28dacda4265b493326d6cae9ed0ac35ab69ad45bdcfe\",\n    \"rows\": 1000,\n    \"schema\": [\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_orderkey\"\n      },\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_linenumber\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_quantity\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_extendedprice\"\n      },\n      {\n        \"family\": \"date\",\n        \"name\": \"l_shipdate\"\n      }\n    ],\n    \"second_sum_sha256_mod_2_256\": \"2f0ccd0da176fac55000ae6a201dfff4885e2f78814c1aa6a6821b0c7170dee6\",\n    \"sorted_hash_protocol\": {\n      \"algorithm\": \"external_merge_fixed32_bytes\",\n      \"chunk_rows\": 262144,\n      \"duplicates\": \"preserved\",\n      \"temporary_spools\": \"removed_after_successful_digest\"\n    },\n    \"sorted_row_hashes_sha256\": \"6427412f156d3bb4aac42969287676329bca7111a1c42029282240c3c5239a1a\",\n    \"sum_sha256_mod_2_256\": \"2bcceb2ab426d0b172cb068ebedca939c8f5eb1233795c620d691f037121c7b7\",\n    \"validation_strength\": \"PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING\"\n  },\n  \"identity\": \"W1000\",\n  \"input_manifest_sha256\": \"378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b\",\n  \"inputs\": [\n    {\n      \"bytes\": 231669547,\n      \"sha256\": \"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151\",\n      \"table\": \"lineitem\"\n    }\n  ],\n  \"native_types\": [\n    \"BIGINT\",\n    \"INTEGER\",\n    \"DECIMAL(15,2)\",\n    \"DECIMAL(15,2)\",\n    \"DATE\"\n  ],\n  \"oracle\": {\n    \"elapsed_ns\": 14904750,\n    \"engine\": \"DuckDB\",\n    \"source\": \"actual_streamed_local_execution\",\n    \"version\": \"1.5.5\"\n  },\n  \"ordered\": true,\n  \"scale_factor\": 1,\n  \"schema_version\": 3,\n  \"sql_sha256\": \"7cb28771066b9cef65c317de5ccb2cb32f2d61c5fef02075ad884c60eb3ce5c5\"\n}\n",
+        "schema_version": 3,
+        "spec": {
+          "memory_mb": 1769,
+          "query": "Wparquet-1000-m1769",
+          "scale_factor": 1,
+          "target_partitions": 1
+        },
+        "spill_allowance_bytes": 67108864,
+        "trace_enabled": true
+      },
+      "request_id": "linux-fixture-request-Wparquet-1000-m1769"
+    },
+    {
+      "cell": {
+        "auxiliary_kind": "output",
+        "cell_id": "Wipc-10000-m1769",
+        "compression": "none",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+        "format": "ipc",
+        "memory_mb": 1769,
+        "query": "Wipc-10000-m1769",
+        "row_count": 10000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "fixture_descriptor": {
+        "archive_receipt_sha256": "bf75d2460c1de7c560866bcdcf81a22e027c73d68c3212cf8e67e1a63ae87f45",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 488074,
+        "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+        "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "etag": "\"363d4c12677524fe397357a918c390ab\"",
+        "fixture_id": "W10000",
+        "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+        "logical_digest": {
+          "algorithm": "v3-typed-row-v1",
+          "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+          "ordered_sha256": "270d5eb128c6c153db45f9bcc71b8f4646b0e6a0ee6d995834f4c99a27e4a415",
+          "rows": 10000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "second_sum_sha256_mod_2_256": "a5f44964f1876dc7bf358dd590f5171186cac6dd37df7f1fa0418aecd1437fc0",
+          "sorted_hash_protocol": {
+            "algorithm": "external_merge_fixed32_bytes",
+            "chunk_rows": 262144,
+            "duplicates": "preserved",
+            "temporary_spools": "removed_after_successful_digest"
+          },
+          "sorted_row_hashes_sha256": "7f1a9d0590cab3a2a34fd9569954938b8d00efaf5128f934a5658b35fab31858",
+          "sum_sha256_mod_2_256": "e7ae8a8b914d0ea6b2dc051f499cbf1449f4e85461dfc96d1fc4634ab7f3f9e9",
+          "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+        },
+        "logical_digest_sha256": "5b74181ad3a3d4c02ad11f0863293b65f1d112d0222ffdde0fd992fc9aa3a576",
+        "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+        "reference_sha256": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c",
+        "row_count": 10000,
+        "schema": [
+          {
+            "family": "integer",
+            "name": "l_orderkey"
+          },
+          {
+            "family": "integer",
+            "name": "l_linenumber"
+          },
+          {
+            "family": "decimal",
+            "name": "l_quantity"
+          },
+          {
+            "family": "decimal",
+            "name": "l_extendedprice"
+          },
+          {
+            "family": "date",
+            "name": "l_shipdate"
+          }
+        ],
+        "schema_version": 1,
+        "sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+        "sql_sha256": "5962469e51c1b4916f6ee84c14a8324597280f5d96c9940b44bdd547c4563d38",
+        "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+        "version_id": null,
+        "version_state": "UNVERSIONED",
+        "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+      },
+      "fixture_local_path": "testdata/output-fixture/W10000.arrow",
+      "request": {
+        "application_timing_contract": "application-future-wall-v1",
+        "artifact_bucket": "harsh-lambda-full-v1-356764711652",
+        "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-10000-m1769/linux-fixture-Wipc-10000-m1769",
+        "attempt_id": "linux-fixture-Wipc-10000-m1769",
+        "auxiliary_cell_id": "Wipc-10000-m1769",
+        "block": "auxiliary",
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "cell_id": "Wipc-10000-m1769",
+        "expected_identities": {
+          "build": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268",
+          "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+          "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "output_fixture_archive_receipt": "bf75d2460c1de7c560866bcdcf81a22e027c73d68c3212cf8e67e1a63ae87f45",
+          "output_fixture_catalog": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "output_fixture_manifest": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c",
+          "sql": "5962469e51c1b4916f6ee84c14a8324597280f5d96c9940b44bdd547c4563d38",
+          "telemetry": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+          "workloads": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "fault_case": null,
+        "input_bucket": "harsh-lambda-full-v1-356764711652",
+        "inputs": [],
+        "mode": "auxiliary",
+        "output_capture_contract": "aux-output-publication-v1",
+        "output_fixture": {
+          "archive_receipt_sha256": "bf75d2460c1de7c560866bcdcf81a22e027c73d68c3212cf8e67e1a63ae87f45",
+          "bucket": "harsh-lambda-full-v1-356764711652",
+          "bytes": 488074,
+          "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "etag": "\"363d4c12677524fe397357a918c390ab\"",
+          "fixture_id": "W10000",
+          "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+          "logical_digest": {
+            "algorithm": "v3-typed-row-v1",
+            "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+            "ordered_sha256": "270d5eb128c6c153db45f9bcc71b8f4646b0e6a0ee6d995834f4c99a27e4a415",
+            "rows": 10000,
+            "schema": [
+              {
+                "family": "integer",
+                "name": "l_orderkey"
+              },
+              {
+                "family": "integer",
+                "name": "l_linenumber"
+              },
+              {
+                "family": "decimal",
+                "name": "l_quantity"
+              },
+              {
+                "family": "decimal",
+                "name": "l_extendedprice"
+              },
+              {
+                "family": "date",
+                "name": "l_shipdate"
+              }
+            ],
+            "second_sum_sha256_mod_2_256": "a5f44964f1876dc7bf358dd590f5171186cac6dd37df7f1fa0418aecd1437fc0",
+            "sorted_hash_protocol": {
+              "algorithm": "external_merge_fixed32_bytes",
+              "chunk_rows": 262144,
+              "duplicates": "preserved",
+              "temporary_spools": "removed_after_successful_digest"
+            },
+            "sorted_row_hashes_sha256": "7f1a9d0590cab3a2a34fd9569954938b8d00efaf5128f934a5658b35fab31858",
+            "sum_sha256_mod_2_256": "e7ae8a8b914d0ea6b2dc051f499cbf1449f4e85461dfc96d1fc4634ab7f3f9e9",
+            "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+          },
+          "logical_digest_sha256": "5b74181ad3a3d4c02ad11f0863293b65f1d112d0222ffdde0fd992fc9aa3a576",
+          "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference_sha256": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c",
+          "row_count": 10000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "schema_version": 1,
+          "sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+          "sql_sha256": "5962469e51c1b4916f6ee84c14a8324597280f5d96c9940b44bdd547c4563d38",
+          "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+          "version_id": null,
+          "version_state": "UNVERSIONED",
+          "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "preinvoke_snapshot": {
+          "availability": "OUTPUT_FIXTURE_ONLY_PREINVOKE",
+          "available_at": "PREINVOKE",
+          "feature_availability": "FIXTURE_AND_RESOURCE_FIELDS_ONLY",
+          "plan_fingerprint": null,
+          "plan_status": "NOT_APPLICABLE_PREBUILT_OUTPUT_FIXTURE",
+          "prediction": null,
+          "prediction_status": "CAPTURE_ONLY",
+          "resource_guard": {
+            "source": "DEFAULT_NO_PRIOR_SPILL_MEASUREMENT",
+            "spill_allowance_bytes": 67108864
+          },
+          "snapshot_sha256": "63cd0bf9a4aad17181ea3d70db3b833b8296b130fb639b9e9b1f1e9d35c3efdb",
+          "values": {
+            "fixture_arrow_bytes": 488074,
+            "fixture_rows": 10000,
+            "input_bytes": 0,
+            "input_rows": 0,
+            "memory_mb": 1769,
+            "object_count": 0,
+            "target_partitions": 1
+          }
+        },
+        "reference_json": "{\n  \"digest\": {\n    \"algorithm\": \"v3-typed-row-v1\",\n    \"float_policy\": \"UNSUPPORTED_TOLERANT_VALIDATION\",\n    \"ordered_sha256\": \"270d5eb128c6c153db45f9bcc71b8f4646b0e6a0ee6d995834f4c99a27e4a415\",\n    \"rows\": 10000,\n    \"schema\": [\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_orderkey\"\n      },\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_linenumber\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_quantity\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_extendedprice\"\n      },\n      {\n        \"family\": \"date\",\n        \"name\": \"l_shipdate\"\n      }\n    ],\n    \"second_sum_sha256_mod_2_256\": \"a5f44964f1876dc7bf358dd590f5171186cac6dd37df7f1fa0418aecd1437fc0\",\n    \"sorted_hash_protocol\": {\n      \"algorithm\": \"external_merge_fixed32_bytes\",\n      \"chunk_rows\": 262144,\n      \"duplicates\": \"preserved\",\n      \"temporary_spools\": \"removed_after_successful_digest\"\n    },\n    \"sorted_row_hashes_sha256\": \"7f1a9d0590cab3a2a34fd9569954938b8d00efaf5128f934a5658b35fab31858\",\n    \"sum_sha256_mod_2_256\": \"e7ae8a8b914d0ea6b2dc051f499cbf1449f4e85461dfc96d1fc4634ab7f3f9e9\",\n    \"validation_strength\": \"PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING\"\n  },\n  \"identity\": \"W10000\",\n  \"input_manifest_sha256\": \"378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b\",\n  \"inputs\": [\n    {\n      \"bytes\": 231669547,\n      \"sha256\": \"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151\",\n      \"table\": \"lineitem\"\n    }\n  ],\n  \"native_types\": [\n    \"BIGINT\",\n    \"INTEGER\",\n    \"DECIMAL(15,2)\",\n    \"DECIMAL(15,2)\",\n    \"DATE\"\n  ],\n  \"oracle\": {\n    \"elapsed_ns\": 63815667,\n    \"engine\": \"DuckDB\",\n    \"source\": \"actual_streamed_local_execution\",\n    \"version\": \"1.5.5\"\n  },\n  \"ordered\": true,\n  \"scale_factor\": 1,\n  \"schema_version\": 3,\n  \"sql_sha256\": \"5962469e51c1b4916f6ee84c14a8324597280f5d96c9940b44bdd547c4563d38\"\n}\n",
+        "schema_version": 3,
+        "spec": {
+          "memory_mb": 1769,
+          "query": "Wipc-10000-m1769",
+          "scale_factor": 1,
+          "target_partitions": 1
+        },
+        "spill_allowance_bytes": 67108864,
+        "trace_enabled": true
+      },
+      "request_id": "linux-fixture-request-Wipc-10000-m1769"
+    },
+    {
+      "cell": {
+        "auxiliary_kind": "output",
+        "cell_id": "Wparquet-10000-m1769",
+        "compression": "snappy",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 10000",
+        "format": "parquet",
+        "memory_mb": 1769,
+        "query": "Wparquet-10000-m1769",
+        "row_count": 10000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "fixture_descriptor": {
+        "archive_receipt_sha256": "bf75d2460c1de7c560866bcdcf81a22e027c73d68c3212cf8e67e1a63ae87f45",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 488074,
+        "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+        "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "etag": "\"363d4c12677524fe397357a918c390ab\"",
+        "fixture_id": "W10000",
+        "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+        "logical_digest": {
+          "algorithm": "v3-typed-row-v1",
+          "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+          "ordered_sha256": "270d5eb128c6c153db45f9bcc71b8f4646b0e6a0ee6d995834f4c99a27e4a415",
+          "rows": 10000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "second_sum_sha256_mod_2_256": "a5f44964f1876dc7bf358dd590f5171186cac6dd37df7f1fa0418aecd1437fc0",
+          "sorted_hash_protocol": {
+            "algorithm": "external_merge_fixed32_bytes",
+            "chunk_rows": 262144,
+            "duplicates": "preserved",
+            "temporary_spools": "removed_after_successful_digest"
+          },
+          "sorted_row_hashes_sha256": "7f1a9d0590cab3a2a34fd9569954938b8d00efaf5128f934a5658b35fab31858",
+          "sum_sha256_mod_2_256": "e7ae8a8b914d0ea6b2dc051f499cbf1449f4e85461dfc96d1fc4634ab7f3f9e9",
+          "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+        },
+        "logical_digest_sha256": "5b74181ad3a3d4c02ad11f0863293b65f1d112d0222ffdde0fd992fc9aa3a576",
+        "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+        "reference_sha256": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c",
+        "row_count": 10000,
+        "schema": [
+          {
+            "family": "integer",
+            "name": "l_orderkey"
+          },
+          {
+            "family": "integer",
+            "name": "l_linenumber"
+          },
+          {
+            "family": "decimal",
+            "name": "l_quantity"
+          },
+          {
+            "family": "decimal",
+            "name": "l_extendedprice"
+          },
+          {
+            "family": "date",
+            "name": "l_shipdate"
+          }
+        ],
+        "schema_version": 1,
+        "sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+        "sql_sha256": "5962469e51c1b4916f6ee84c14a8324597280f5d96c9940b44bdd547c4563d38",
+        "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+        "version_id": null,
+        "version_state": "UNVERSIONED",
+        "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+      },
+      "fixture_local_path": "testdata/output-fixture/W10000.arrow",
+      "request": {
+        "application_timing_contract": "application-future-wall-v1",
+        "artifact_bucket": "harsh-lambda-full-v1-356764711652",
+        "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wparquet-10000-m1769/linux-fixture-Wparquet-10000-m1769",
+        "attempt_id": "linux-fixture-Wparquet-10000-m1769",
+        "auxiliary_cell_id": "Wparquet-10000-m1769",
+        "block": "auxiliary",
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "cell_id": "Wparquet-10000-m1769",
+        "expected_identities": {
+          "build": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268",
+          "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+          "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "output_fixture_archive_receipt": "bf75d2460c1de7c560866bcdcf81a22e027c73d68c3212cf8e67e1a63ae87f45",
+          "output_fixture_catalog": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "output_fixture_manifest": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c",
+          "sql": "5962469e51c1b4916f6ee84c14a8324597280f5d96c9940b44bdd547c4563d38",
+          "telemetry": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+          "workloads": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "fault_case": null,
+        "input_bucket": "harsh-lambda-full-v1-356764711652",
+        "inputs": [],
+        "mode": "auxiliary",
+        "output_capture_contract": "aux-output-publication-v1",
+        "output_fixture": {
+          "archive_receipt_sha256": "bf75d2460c1de7c560866bcdcf81a22e027c73d68c3212cf8e67e1a63ae87f45",
+          "bucket": "harsh-lambda-full-v1-356764711652",
+          "bytes": 488074,
+          "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "etag": "\"363d4c12677524fe397357a918c390ab\"",
+          "fixture_id": "W10000",
+          "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+          "logical_digest": {
+            "algorithm": "v3-typed-row-v1",
+            "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+            "ordered_sha256": "270d5eb128c6c153db45f9bcc71b8f4646b0e6a0ee6d995834f4c99a27e4a415",
+            "rows": 10000,
+            "schema": [
+              {
+                "family": "integer",
+                "name": "l_orderkey"
+              },
+              {
+                "family": "integer",
+                "name": "l_linenumber"
+              },
+              {
+                "family": "decimal",
+                "name": "l_quantity"
+              },
+              {
+                "family": "decimal",
+                "name": "l_extendedprice"
+              },
+              {
+                "family": "date",
+                "name": "l_shipdate"
+              }
+            ],
+            "second_sum_sha256_mod_2_256": "a5f44964f1876dc7bf358dd590f5171186cac6dd37df7f1fa0418aecd1437fc0",
+            "sorted_hash_protocol": {
+              "algorithm": "external_merge_fixed32_bytes",
+              "chunk_rows": 262144,
+              "duplicates": "preserved",
+              "temporary_spools": "removed_after_successful_digest"
+            },
+            "sorted_row_hashes_sha256": "7f1a9d0590cab3a2a34fd9569954938b8d00efaf5128f934a5658b35fab31858",
+            "sum_sha256_mod_2_256": "e7ae8a8b914d0ea6b2dc051f499cbf1449f4e85461dfc96d1fc4634ab7f3f9e9",
+            "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+          },
+          "logical_digest_sha256": "5b74181ad3a3d4c02ad11f0863293b65f1d112d0222ffdde0fd992fc9aa3a576",
+          "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference_sha256": "516fb9f466ebc0ebbf670134a3028da6ef2ffc9c3c7fd33971b200ebaa273d0c",
+          "row_count": 10000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "schema_version": 1,
+          "sha256": "ae02f288d11bee2304c6c54632a3f381e0de49256401ef2bdf4923f1f1f984f2",
+          "sql_sha256": "5962469e51c1b4916f6ee84c14a8324597280f5d96c9940b44bdd547c4563d38",
+          "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+          "version_id": null,
+          "version_state": "UNVERSIONED",
+          "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "preinvoke_snapshot": {
+          "availability": "OUTPUT_FIXTURE_ONLY_PREINVOKE",
+          "available_at": "PREINVOKE",
+          "feature_availability": "FIXTURE_AND_RESOURCE_FIELDS_ONLY",
+          "plan_fingerprint": null,
+          "plan_status": "NOT_APPLICABLE_PREBUILT_OUTPUT_FIXTURE",
+          "prediction": null,
+          "prediction_status": "CAPTURE_ONLY",
+          "resource_guard": {
+            "source": "DEFAULT_NO_PRIOR_SPILL_MEASUREMENT",
+            "spill_allowance_bytes": 67108864
+          },
+          "snapshot_sha256": "63cd0bf9a4aad17181ea3d70db3b833b8296b130fb639b9e9b1f1e9d35c3efdb",
+          "values": {
+            "fixture_arrow_bytes": 488074,
+            "fixture_rows": 10000,
+            "input_bytes": 0,
+            "input_rows": 0,
+            "memory_mb": 1769,
+            "object_count": 0,
+            "target_partitions": 1
+          }
+        },
+        "reference_json": "{\n  \"digest\": {\n    \"algorithm\": \"v3-typed-row-v1\",\n    \"float_policy\": \"UNSUPPORTED_TOLERANT_VALIDATION\",\n    \"ordered_sha256\": \"270d5eb128c6c153db45f9bcc71b8f4646b0e6a0ee6d995834f4c99a27e4a415\",\n    \"rows\": 10000,\n    \"schema\": [\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_orderkey\"\n      },\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_linenumber\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_quantity\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_extendedprice\"\n      },\n      {\n        \"family\": \"date\",\n        \"name\": \"l_shipdate\"\n      }\n    ],\n    \"second_sum_sha256_mod_2_256\": \"a5f44964f1876dc7bf358dd590f5171186cac6dd37df7f1fa0418aecd1437fc0\",\n    \"sorted_hash_protocol\": {\n      \"algorithm\": \"external_merge_fixed32_bytes\",\n      \"chunk_rows\": 262144,\n      \"duplicates\": \"preserved\",\n      \"temporary_spools\": \"removed_after_successful_digest\"\n    },\n    \"sorted_row_hashes_sha256\": \"7f1a9d0590cab3a2a34fd9569954938b8d00efaf5128f934a5658b35fab31858\",\n    \"sum_sha256_mod_2_256\": \"e7ae8a8b914d0ea6b2dc051f499cbf1449f4e85461dfc96d1fc4634ab7f3f9e9\",\n    \"validation_strength\": \"PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING\"\n  },\n  \"identity\": \"W10000\",\n  \"input_manifest_sha256\": \"378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b\",\n  \"inputs\": [\n    {\n      \"bytes\": 231669547,\n      \"sha256\": \"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151\",\n      \"table\": \"lineitem\"\n    }\n  ],\n  \"native_types\": [\n    \"BIGINT\",\n    \"INTEGER\",\n    \"DECIMAL(15,2)\",\n    \"DECIMAL(15,2)\",\n    \"DATE\"\n  ],\n  \"oracle\": {\n    \"elapsed_ns\": 63815667,\n    \"engine\": \"DuckDB\",\n    \"source\": \"actual_streamed_local_execution\",\n    \"version\": \"1.5.5\"\n  },\n  \"ordered\": true,\n  \"scale_factor\": 1,\n  \"schema_version\": 3,\n  \"sql_sha256\": \"5962469e51c1b4916f6ee84c14a8324597280f5d96c9940b44bdd547c4563d38\"\n}\n",
+        "schema_version": 3,
+        "spec": {
+          "memory_mb": 1769,
+          "query": "Wparquet-10000-m1769",
+          "scale_factor": 1,
+          "target_partitions": 1
+        },
+        "spill_allowance_bytes": 67108864,
+        "trace_enabled": true
+      },
+      "request_id": "linux-fixture-request-Wparquet-10000-m1769"
+    },
+    {
+      "cell": {
+        "auxiliary_kind": "output",
+        "cell_id": "Wipc-100000-m1769",
+        "compression": "none",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+        "format": "ipc",
+        "memory_mb": 1769,
+        "query": "Wipc-100000-m1769",
+        "row_count": 100000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "fixture_descriptor": {
+        "archive_receipt_sha256": "d90e3cce14169d60b9cb35ff37423679258f4b551dd1ae18e69fc27ac74d8624",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 4868882,
+        "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+        "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "etag": "\"7589f6c7b13ee9983138543cc581d553\"",
+        "fixture_id": "W100000",
+        "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+        "logical_digest": {
+          "algorithm": "v3-typed-row-v1",
+          "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+          "ordered_sha256": "1457c39e04c3acc9d6894a0589864ea3a99f133f26d1d7c643a75e2bbf2fccb7",
+          "rows": 100000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "second_sum_sha256_mod_2_256": "6eb33c24672848d077ab6fa27bb6064cc60437b6f6087fb0c412a6cf0044f798",
+          "sorted_hash_protocol": {
+            "algorithm": "external_merge_fixed32_bytes",
+            "chunk_rows": 262144,
+            "duplicates": "preserved",
+            "temporary_spools": "removed_after_successful_digest"
+          },
+          "sorted_row_hashes_sha256": "9c37dcdce345aa2373805c06b8856062d24a928b8f5fe62e7c4fb0b0f43a3161",
+          "sum_sha256_mod_2_256": "5672d7dd648df4984920ed5647ef31850d94030a6354a370f2a6f12772f414f7",
+          "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+        },
+        "logical_digest_sha256": "42175e444521b6ce4a3d14ad4e3ef42737a7708e2967c99ca8415856f5101bc8",
+        "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+        "reference_sha256": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba",
+        "row_count": 100000,
+        "schema": [
+          {
+            "family": "integer",
+            "name": "l_orderkey"
+          },
+          {
+            "family": "integer",
+            "name": "l_linenumber"
+          },
+          {
+            "family": "decimal",
+            "name": "l_quantity"
+          },
+          {
+            "family": "decimal",
+            "name": "l_extendedprice"
+          },
+          {
+            "family": "date",
+            "name": "l_shipdate"
+          }
+        ],
+        "schema_version": 1,
+        "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+        "sql_sha256": "71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2",
+        "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+        "version_id": null,
+        "version_state": "UNVERSIONED",
+        "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+      },
+      "fixture_local_path": "testdata/output-fixture/W100000.arrow",
+      "request": {
+        "application_timing_contract": "application-future-wall-v1",
+        "artifact_bucket": "harsh-lambda-full-v1-356764711652",
+        "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wipc-100000-m1769/linux-fixture-Wipc-100000-m1769",
+        "attempt_id": "linux-fixture-Wipc-100000-m1769",
+        "auxiliary_cell_id": "Wipc-100000-m1769",
+        "block": "auxiliary",
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "cell_id": "Wipc-100000-m1769",
+        "expected_identities": {
+          "build": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268",
+          "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+          "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "output_fixture_archive_receipt": "d90e3cce14169d60b9cb35ff37423679258f4b551dd1ae18e69fc27ac74d8624",
+          "output_fixture_catalog": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "output_fixture_manifest": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba",
+          "sql": "71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2",
+          "telemetry": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+          "workloads": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "fault_case": null,
+        "input_bucket": "harsh-lambda-full-v1-356764711652",
+        "inputs": [],
+        "mode": "auxiliary",
+        "output_capture_contract": "aux-output-publication-v1",
+        "output_fixture": {
+          "archive_receipt_sha256": "d90e3cce14169d60b9cb35ff37423679258f4b551dd1ae18e69fc27ac74d8624",
+          "bucket": "harsh-lambda-full-v1-356764711652",
+          "bytes": 4868882,
+          "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "etag": "\"7589f6c7b13ee9983138543cc581d553\"",
+          "fixture_id": "W100000",
+          "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+          "logical_digest": {
+            "algorithm": "v3-typed-row-v1",
+            "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+            "ordered_sha256": "1457c39e04c3acc9d6894a0589864ea3a99f133f26d1d7c643a75e2bbf2fccb7",
+            "rows": 100000,
+            "schema": [
+              {
+                "family": "integer",
+                "name": "l_orderkey"
+              },
+              {
+                "family": "integer",
+                "name": "l_linenumber"
+              },
+              {
+                "family": "decimal",
+                "name": "l_quantity"
+              },
+              {
+                "family": "decimal",
+                "name": "l_extendedprice"
+              },
+              {
+                "family": "date",
+                "name": "l_shipdate"
+              }
+            ],
+            "second_sum_sha256_mod_2_256": "6eb33c24672848d077ab6fa27bb6064cc60437b6f6087fb0c412a6cf0044f798",
+            "sorted_hash_protocol": {
+              "algorithm": "external_merge_fixed32_bytes",
+              "chunk_rows": 262144,
+              "duplicates": "preserved",
+              "temporary_spools": "removed_after_successful_digest"
+            },
+            "sorted_row_hashes_sha256": "9c37dcdce345aa2373805c06b8856062d24a928b8f5fe62e7c4fb0b0f43a3161",
+            "sum_sha256_mod_2_256": "5672d7dd648df4984920ed5647ef31850d94030a6354a370f2a6f12772f414f7",
+            "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+          },
+          "logical_digest_sha256": "42175e444521b6ce4a3d14ad4e3ef42737a7708e2967c99ca8415856f5101bc8",
+          "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference_sha256": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba",
+          "row_count": 100000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "schema_version": 1,
+          "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+          "sql_sha256": "71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2",
+          "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+          "version_id": null,
+          "version_state": "UNVERSIONED",
+          "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "preinvoke_snapshot": {
+          "availability": "OUTPUT_FIXTURE_ONLY_PREINVOKE",
+          "available_at": "PREINVOKE",
+          "feature_availability": "FIXTURE_AND_RESOURCE_FIELDS_ONLY",
+          "plan_fingerprint": null,
+          "plan_status": "NOT_APPLICABLE_PREBUILT_OUTPUT_FIXTURE",
+          "prediction": null,
+          "prediction_status": "CAPTURE_ONLY",
+          "resource_guard": {
+            "source": "DEFAULT_NO_PRIOR_SPILL_MEASUREMENT",
+            "spill_allowance_bytes": 67108864
+          },
+          "snapshot_sha256": "9c8097fda90beb159a9d4dbe203768da83754223842ebad2bbc4451f055c9be7",
+          "values": {
+            "fixture_arrow_bytes": 4868882,
+            "fixture_rows": 100000,
+            "input_bytes": 0,
+            "input_rows": 0,
+            "memory_mb": 1769,
+            "object_count": 0,
+            "target_partitions": 1
+          }
+        },
+        "reference_json": "{\n  \"digest\": {\n    \"algorithm\": \"v3-typed-row-v1\",\n    \"float_policy\": \"UNSUPPORTED_TOLERANT_VALIDATION\",\n    \"ordered_sha256\": \"1457c39e04c3acc9d6894a0589864ea3a99f133f26d1d7c643a75e2bbf2fccb7\",\n    \"rows\": 100000,\n    \"schema\": [\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_orderkey\"\n      },\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_linenumber\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_quantity\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_extendedprice\"\n      },\n      {\n        \"family\": \"date\",\n        \"name\": \"l_shipdate\"\n      }\n    ],\n    \"second_sum_sha256_mod_2_256\": \"6eb33c24672848d077ab6fa27bb6064cc60437b6f6087fb0c412a6cf0044f798\",\n    \"sorted_hash_protocol\": {\n      \"algorithm\": \"external_merge_fixed32_bytes\",\n      \"chunk_rows\": 262144,\n      \"duplicates\": \"preserved\",\n      \"temporary_spools\": \"removed_after_successful_digest\"\n    },\n    \"sorted_row_hashes_sha256\": \"9c37dcdce345aa2373805c06b8856062d24a928b8f5fe62e7c4fb0b0f43a3161\",\n    \"sum_sha256_mod_2_256\": \"5672d7dd648df4984920ed5647ef31850d94030a6354a370f2a6f12772f414f7\",\n    \"validation_strength\": \"PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING\"\n  },\n  \"identity\": \"W100000\",\n  \"input_manifest_sha256\": \"378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b\",\n  \"inputs\": [\n    {\n      \"bytes\": 231669547,\n      \"sha256\": \"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151\",\n      \"table\": \"lineitem\"\n    }\n  ],\n  \"native_types\": [\n    \"BIGINT\",\n    \"INTEGER\",\n    \"DECIMAL(15,2)\",\n    \"DECIMAL(15,2)\",\n    \"DATE\"\n  ],\n  \"oracle\": {\n    \"elapsed_ns\": 707089584,\n    \"engine\": \"DuckDB\",\n    \"source\": \"actual_streamed_local_execution\",\n    \"version\": \"1.5.5\"\n  },\n  \"ordered\": true,\n  \"scale_factor\": 1,\n  \"schema_version\": 3,\n  \"sql_sha256\": \"71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2\"\n}\n",
+        "schema_version": 3,
+        "spec": {
+          "memory_mb": 1769,
+          "query": "Wipc-100000-m1769",
+          "scale_factor": 1,
+          "target_partitions": 1
+        },
+        "spill_allowance_bytes": 67108864,
+        "trace_enabled": true
+      },
+      "request_id": "linux-fixture-request-Wipc-100000-m1769"
+    },
+    {
+      "cell": {
+        "auxiliary_kind": "output",
+        "cell_id": "Wparquet-100000-m1769",
+        "compression": "snappy",
+        "fixture_sql": "SELECT l_orderkey, l_linenumber, l_quantity, l_extendedprice, l_shipdate FROM lineitem ORDER BY l_orderkey, l_linenumber LIMIT 100000",
+        "format": "parquet",
+        "memory_mb": 1769,
+        "query": "Wparquet-100000-m1769",
+        "row_count": 100000,
+        "scale_factor": 1,
+        "separate_fixture_preparation": true,
+        "target_partitions": 1
+      },
+      "fixture_descriptor": {
+        "archive_receipt_sha256": "d90e3cce14169d60b9cb35ff37423679258f4b551dd1ae18e69fc27ac74d8624",
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 4868882,
+        "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+        "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "etag": "\"7589f6c7b13ee9983138543cc581d553\"",
+        "fixture_id": "W100000",
+        "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+        "logical_digest": {
+          "algorithm": "v3-typed-row-v1",
+          "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+          "ordered_sha256": "1457c39e04c3acc9d6894a0589864ea3a99f133f26d1d7c643a75e2bbf2fccb7",
+          "rows": 100000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "second_sum_sha256_mod_2_256": "6eb33c24672848d077ab6fa27bb6064cc60437b6f6087fb0c412a6cf0044f798",
+          "sorted_hash_protocol": {
+            "algorithm": "external_merge_fixed32_bytes",
+            "chunk_rows": 262144,
+            "duplicates": "preserved",
+            "temporary_spools": "removed_after_successful_digest"
+          },
+          "sorted_row_hashes_sha256": "9c37dcdce345aa2373805c06b8856062d24a928b8f5fe62e7c4fb0b0f43a3161",
+          "sum_sha256_mod_2_256": "5672d7dd648df4984920ed5647ef31850d94030a6354a370f2a6f12772f414f7",
+          "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+        },
+        "logical_digest_sha256": "42175e444521b6ce4a3d14ad4e3ef42737a7708e2967c99ca8415856f5101bc8",
+        "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+        "reference_sha256": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba",
+        "row_count": 100000,
+        "schema": [
+          {
+            "family": "integer",
+            "name": "l_orderkey"
+          },
+          {
+            "family": "integer",
+            "name": "l_linenumber"
+          },
+          {
+            "family": "decimal",
+            "name": "l_quantity"
+          },
+          {
+            "family": "decimal",
+            "name": "l_extendedprice"
+          },
+          {
+            "family": "date",
+            "name": "l_shipdate"
+          }
+        ],
+        "schema_version": 1,
+        "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+        "sql_sha256": "71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2",
+        "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+        "version_id": null,
+        "version_state": "UNVERSIONED",
+        "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+      },
+      "fixture_local_path": "testdata/output-fixture/W100000.arrow",
+      "request": {
+        "application_timing_contract": "application-future-wall-v1",
+        "artifact_bucket": "harsh-lambda-full-v1-356764711652",
+        "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10/auxiliary/Wparquet-100000-m1769/linux-fixture-Wparquet-100000-m1769",
+        "attempt_id": "linux-fixture-Wparquet-100000-m1769",
+        "auxiliary_cell_id": "Wparquet-100000-m1769",
+        "block": "auxiliary",
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "cell_id": "Wparquet-100000-m1769",
+        "expected_identities": {
+          "build": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268",
+          "config": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+          "data": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "output_fixture_archive_receipt": "d90e3cce14169d60b9cb35ff37423679258f4b551dd1ae18e69fc27ac74d8624",
+          "output_fixture_catalog": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "output_fixture_manifest": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba",
+          "sql": "71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2",
+          "telemetry": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+          "workloads": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "fault_case": null,
+        "input_bucket": "harsh-lambda-full-v1-356764711652",
+        "inputs": [],
+        "mode": "auxiliary",
+        "output_capture_contract": "aux-output-publication-v1",
+        "output_fixture": {
+          "archive_receipt_sha256": "d90e3cce14169d60b9cb35ff37423679258f4b551dd1ae18e69fc27ac74d8624",
+          "bucket": "harsh-lambda-full-v1-356764711652",
+          "bytes": 4868882,
+          "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+          "dataset_manifest_sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+          "etag": "\"7589f6c7b13ee9983138543cc581d553\"",
+          "fixture_id": "W100000",
+          "key": "campaigns/lambda-granular-v3-capture-r10/output-fixtures/sha256/654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+          "logical_digest": {
+            "algorithm": "v3-typed-row-v1",
+            "float_policy": "UNSUPPORTED_TOLERANT_VALIDATION",
+            "ordered_sha256": "1457c39e04c3acc9d6894a0589864ea3a99f133f26d1d7c643a75e2bbf2fccb7",
+            "rows": 100000,
+            "schema": [
+              {
+                "family": "integer",
+                "name": "l_orderkey"
+              },
+              {
+                "family": "integer",
+                "name": "l_linenumber"
+              },
+              {
+                "family": "decimal",
+                "name": "l_quantity"
+              },
+              {
+                "family": "decimal",
+                "name": "l_extendedprice"
+              },
+              {
+                "family": "date",
+                "name": "l_shipdate"
+              }
+            ],
+            "second_sum_sha256_mod_2_256": "6eb33c24672848d077ab6fa27bb6064cc60437b6f6087fb0c412a6cf0044f798",
+            "sorted_hash_protocol": {
+              "algorithm": "external_merge_fixed32_bytes",
+              "chunk_rows": 262144,
+              "duplicates": "preserved",
+              "temporary_spools": "removed_after_successful_digest"
+            },
+            "sorted_row_hashes_sha256": "9c37dcdce345aa2373805c06b8856062d24a928b8f5fe62e7c4fb0b0f43a3161",
+            "sum_sha256_mod_2_256": "5672d7dd648df4984920ed5647ef31850d94030a6354a370f2a6f12772f414f7",
+            "validation_strength": "PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING"
+          },
+          "logical_digest_sha256": "42175e444521b6ce4a3d14ad4e3ef42737a7708e2967c99ca8415856f5101bc8",
+          "manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+          "reference_sha256": "4ac29747d41112072228f0411eadbdee53d0eec1e9983d1392fae937ea9431ba",
+          "row_count": 100000,
+          "schema": [
+            {
+              "family": "integer",
+              "name": "l_orderkey"
+            },
+            {
+              "family": "integer",
+              "name": "l_linenumber"
+            },
+            {
+              "family": "decimal",
+              "name": "l_quantity"
+            },
+            {
+              "family": "decimal",
+              "name": "l_extendedprice"
+            },
+            {
+              "family": "date",
+              "name": "l_shipdate"
+            }
+          ],
+          "schema_version": 1,
+          "sha256": "654e93c5986d8c5f306a8d4a1192cdcd9bb59a9348c5319221f578bb3fd11e29",
+          "sql_sha256": "71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2",
+          "storage_identity_mode": "UNVERSIONED_CONTENT_ADDRESSED",
+          "version_id": null,
+          "version_state": "UNVERSIONED",
+          "workload_catalog_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+        },
+        "preinvoke_snapshot": {
+          "availability": "OUTPUT_FIXTURE_ONLY_PREINVOKE",
+          "available_at": "PREINVOKE",
+          "feature_availability": "FIXTURE_AND_RESOURCE_FIELDS_ONLY",
+          "plan_fingerprint": null,
+          "plan_status": "NOT_APPLICABLE_PREBUILT_OUTPUT_FIXTURE",
+          "prediction": null,
+          "prediction_status": "CAPTURE_ONLY",
+          "resource_guard": {
+            "source": "DEFAULT_NO_PRIOR_SPILL_MEASUREMENT",
+            "spill_allowance_bytes": 67108864
+          },
+          "snapshot_sha256": "9c8097fda90beb159a9d4dbe203768da83754223842ebad2bbc4451f055c9be7",
+          "values": {
+            "fixture_arrow_bytes": 4868882,
+            "fixture_rows": 100000,
+            "input_bytes": 0,
+            "input_rows": 0,
+            "memory_mb": 1769,
+            "object_count": 0,
+            "target_partitions": 1
+          }
+        },
+        "reference_json": "{\n  \"digest\": {\n    \"algorithm\": \"v3-typed-row-v1\",\n    \"float_policy\": \"UNSUPPORTED_TOLERANT_VALIDATION\",\n    \"ordered_sha256\": \"1457c39e04c3acc9d6894a0589864ea3a99f133f26d1d7c643a75e2bbf2fccb7\",\n    \"rows\": 100000,\n    \"schema\": [\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_orderkey\"\n      },\n      {\n        \"family\": \"integer\",\n        \"name\": \"l_linenumber\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_quantity\"\n      },\n      {\n        \"family\": \"decimal\",\n        \"name\": \"l_extendedprice\"\n      },\n      {\n        \"family\": \"date\",\n        \"name\": \"l_shipdate\"\n      }\n    ],\n    \"second_sum_sha256_mod_2_256\": \"6eb33c24672848d077ab6fa27bb6064cc60437b6f6087fb0c412a6cf0044f798\",\n    \"sorted_hash_protocol\": {\n      \"algorithm\": \"external_merge_fixed32_bytes\",\n      \"chunk_rows\": 262144,\n      \"duplicates\": \"preserved\",\n      \"temporary_spools\": \"removed_after_successful_digest\"\n    },\n    \"sorted_row_hashes_sha256\": \"9c37dcdce345aa2373805c06b8856062d24a928b8f5fe62e7c4fb0b0f43a3161\",\n    \"sum_sha256_mod_2_256\": \"5672d7dd648df4984920ed5647ef31850d94030a6354a370f2a6f12772f414f7\",\n    \"validation_strength\": \"PROBABILISTIC_FULL_ROW_MULTIPLICITY_SCREENING\"\n  },\n  \"identity\": \"W100000\",\n  \"input_manifest_sha256\": \"378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b\",\n  \"inputs\": [\n    {\n      \"bytes\": 231669547,\n      \"sha256\": \"fb17456ab8b1da1c2c6563f72b7253fac9aa9a5de226bd79b41a2c5fe782c151\",\n      \"table\": \"lineitem\"\n    }\n  ],\n  \"native_types\": [\n    \"BIGINT\",\n    \"INTEGER\",\n    \"DECIMAL(15,2)\",\n    \"DECIMAL(15,2)\",\n    \"DATE\"\n  ],\n  \"oracle\": {\n    \"elapsed_ns\": 707089584,\n    \"engine\": \"DuckDB\",\n    \"source\": \"actual_streamed_local_execution\",\n    \"version\": \"1.5.5\"\n  },\n  \"ordered\": true,\n  \"scale_factor\": 1,\n  \"schema_version\": 3,\n  \"sql_sha256\": \"71ca09a64fb38e0e20d33f8f1df3f587bcb7eb8a40b9cbae6176011f325568c2\"\n}\n",
+        "schema_version": 3,
+        "spec": {
+          "memory_mb": 1769,
+          "query": "Wparquet-100000-m1769",
+          "scale_factor": 1,
+          "target_partitions": 1
+        },
+        "spill_allowance_bytes": 67108864,
+        "trace_enabled": true
+      },
+      "request_id": "linux-fixture-request-Wparquet-100000-m1769"
+    }
+  ],
+  "main_worker_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "negative_cases": [
+    "wrong_bytes",
+    "corrupt_ipc_payload",
+    "wrong_row_count",
+    "schema_mismatch",
+    "logical_digest_mismatch"
+  ],
+  "output_bootstrap_sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f",
+  "output_build_manifest_sha256": "2136c0e1a2f83e2850027456039e833c3b48b34a48576b60ec8e19bc78b2f8fb",
+  "output_package_sha256": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268",
+  "runtime_scope": {
+    "admission_eligible": false,
+    "container_cgroup": "2GiB test ceiling if Docker executor is used; not a Lambda memory qualification",
+    "lambda_deployed_execution": "NOT_EXERCISED",
+    "network": "QEMU guest no NIC; in-guest loopback only",
+    "performance_claim": false,
+    "process_scope": "capture per-process /proc status and cgroup memory/pid readings; do not attribute QEMU host RSS to Lambda process"
+  },
+  "same_worker_helper_trace_isolation": {
+    "case_ids": [
+      "Wipc-1000-m1769",
+      "Wparquet-1000-m1769"
+    ],
+    "planned_invocations": 2
+  },
+  "schema_version": 1,
+  "scope": "LOCAL_AL2023_ACTUAL_BOOTSTRAP_FUNCTIONAL_FIXTURE_ONLY",
+  "source_candidate_manifest_sha256": "4e7b92ec8dc816613008daf1974e3e6b4888e90fc1b78fc3e18af58a789da35c",
+  "source_freeze_sha256": "cc19b6fe4de1382a9128f1cbf022606fc3c707b6a5697b2c187f4e134b6b312f",
+  "status": "PREPARED_NOT_EXECUTED",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7"
+}

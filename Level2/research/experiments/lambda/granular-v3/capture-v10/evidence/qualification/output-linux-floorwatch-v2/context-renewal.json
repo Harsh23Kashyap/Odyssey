@@ -1,0 +1,12 @@
+{
+  "changed_constants": [
+    "WORK",
+    "MANIFEST_SHA",
+    "REVIEW_SHA"
+  ],
+  "logic_ast_equal_after_removing_constants": true,
+  "new_script_sha256": "1331626f569207ea5cc2907e10636c3da2258bc75837eed755a769b06e84d72f",
+  "old_script_sha256": "0464ac8f82a198b1aa079364be3b737856ce1ec0f7a26064026141012b4d5a00",
+  "qemu_started": false,
+  "status": "CONTEXT_CONSTANTS_ONLY_PENDING_PEER_REVIEW"
+}

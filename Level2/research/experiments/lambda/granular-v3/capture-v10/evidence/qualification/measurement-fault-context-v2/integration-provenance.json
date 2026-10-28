@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "fault_protocol_candidate_module_sha256": "6823a082d42526878798af450c083b47ca9150b96847661a1e3b511e098ecd1f",
+    "fault_protocol_source_manifest_sha256": "0feca60d8b571e16e5f617094daa7dc843629d4b5cef76294d3a8425a9fe905f",
+    "fault_protocol_v1_source_identities_sha256": "2babae0423c384fcb283781513605ab4f83b41527ffc770f24354c2e3a5f7668",
+    "measurement_context_v1_source_identities_sha256": "32c0d37eb5b8b72a83be004fbe36aa782c4ad24ad3c296713d6365d6c8e702e6"
+  },
+  "integration": "measurement-fault-context-v2 combines the immutable reviewed measurement-fault-context-v1 implementation with the separately reviewed fault-case-protocol-v1 candidate files. No v1 or protocol source files are modified.",
+  "integration_changes": [
+    "candidate fault_case_protocol.py, fault_supervisor.py, prepare_fault_baseline.py are integrated as package-root modules",
+    "measurement adapter and context builder package-relative pins/paths point to measurement-fault-context-v2",
+    "protocol tests run from this combined package and bind to the v2 package root"
+  ],
+  "limits": {
+    "ack_created": false,
+    "active_source_changes": false,
+    "aws_calls": 0,
+    "baseline_approved": false,
+    "main_campaign_admitted": false,
+    "reserve_access": false
+  },
+  "schema_version": 1,
+  "status": "PENDING_INDEPENDENT_REVIEW_NO_OPERATIONAL_BASELINE"
+}

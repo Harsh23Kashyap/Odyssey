@@ -1,0 +1,10 @@
+{
+  "actual_guard_socket_validation": "PASS",
+  "binary_count": 3,
+  "disk_free_bytes": 53520564224,
+  "generated_file_count": 7,
+  "minimum_free_bytes": 51539607552,
+  "preparation_manifest_sha256": "dadeb12269268587b3d55cf32e77d76bd7508d319c45216ff05ed53051d7b636",
+  "qemu_started": false,
+  "status": "ACTUAL_PREPARED_ARTIFACT_HASHES_SYNTAX_AND_GUARD_PATH_VERIFIED_NOT_LAUNCHED"
+}

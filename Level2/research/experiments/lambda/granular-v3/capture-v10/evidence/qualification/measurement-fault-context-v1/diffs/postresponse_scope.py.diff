@@ -1,0 +1,42 @@
+--- evidence/qualification/postresponse-transport-v17/postresponse_scope.py
++++ evidence/qualification/measurement-fault-context-v1/postresponse_scope.py
+@@ -6,7 +6,7 @@
+ import time
+ from retry_verifier import Journal, explicit_backend, need, wrap
+ 
+-BLOCKS = ('stress', 'calibration', 'overhead')
++BLOCKS = ('calibration', 'overhead', 'faults')
+ 
+ def digest(path):
+     return hashlib.sha256(path.read_bytes()).hexdigest()
+@@ -145,6 +145,7 @@
+ @contextlib.contextmanager
+ def installed(root, args, log_path):
+     import remote_archive
++    from context_contract import budget
+     import controller
+     import campaign
+     import archive_auditor_session
+@@ -160,6 +161,9 @@
+         rows = documents(verifier.ledger)
+         need(sum(r.get('record_type') == 'DISPATCH' and r.get('attempt_id') == selected for r in rows) == 1
+              and not any(r.get('record_type') in ('OUTCOME', 'RESOLUTION') and r.get('attempt_id') == selected for r in rows), 'TRANSPORT_RECONCILE_NOT_PENDING')
++    original_budget = controller.shared_budget_summary
++    safe_budget = budget(controller)
++    safe_budget(root,normalized_config)
+     original_factory = controller.create_archive_auditor_client
+     auditors = []
+     def factory(factory_root, config, session, factory_block):
+@@ -174,10 +178,12 @@
+         return auditor
+     remote_archive.verify_remote_reference = verifier
+     controller.create_archive_auditor_client = factory
++    controller.shared_budget_summary = safe_budget
+     try:
+         with installed_metadata_clients(controller, normalized_config, journal):
+             yield
+     finally:
++        controller.shared_budget_summary = original_budget
+         remote_archive.verify_remote_reference = original
+         controller.create_archive_auditor_client = original_factory
+         for auditor, client in auditors:

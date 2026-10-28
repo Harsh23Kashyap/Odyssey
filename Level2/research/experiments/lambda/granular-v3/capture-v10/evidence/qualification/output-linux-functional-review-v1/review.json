@@ -1,0 +1,51 @@
+{
+  "actual_local_checks": {
+    "actual_compat_apis": {
+      "actual_import_runtime_state_s3handler_server_start_stop": "PASS",
+      "pinned_sha256": "9489cef74201da19497a12c26b05b0a648e890bbeead7219291a8ce2117108ef",
+      "tool_chunk": "e93ba6"
+    },
+    "generated_guest_shell_and_oschecker_ast_syntax": {
+      "status": "PASS_NO_EXECUTION",
+      "tool_chunk": "a19449"
+    },
+    "runtime_gate_test": {
+      "count": 1,
+      "elapsed_seconds": 0.581,
+      "exit_code": 0,
+      "tool_chunk": "e137e0"
+    }
+  },
+  "blocking_findings": [],
+  "checked": [
+    "exact newELF and actually executed opt helper path hashes",
+    "source manifest rows and imported controller/outputcontract/exporter/trace_reader origins/hashes",
+    "Runtime next perrequest release gating and correct negative response handling",
+    "realhelper owns4243; no conflicting mock listener",
+    "positivehelper receipt/trace prefix and production trace_reader validation",
+    "typednegative stagecoverage4catalog1predecodechecksum; exactELF IPCcorruption explicitlyunexercised",
+    "actualAL2023 Dockerimage loaded/identity/osrelease checked inside noNICUbuntuVMhost",
+    "noNETWORK/pullnever/read-only source/binarymounts/2GiB fixtureonly limits",
+    "48GiB preparationfloor/fresh overlay/sealedparent/knownhostguard hashes",
+    "BaseException childcleanup and successonlyaftershutdown"
+  ],
+  "limits": [
+    "No VM, Dockercontainer, worker, helper or QEMU execution performed by reviewer",
+    "Current source review is not Linux functional success or qualification",
+    "No Lambda memory/performance/deployedexecution claim; mainhelper proof reuse restricted to identicalhelper bytes",
+    "ExactELF IPCdecoder corruption path notexercised; separateRust helper tests remainseparate"
+  ],
+  "required_root_followup": [
+    "Run only no-launch preparation first, preserving fresh overlay/source/log artifacts",
+    "Verify actual generated files hashes and bash -n rendered launch/guest/QEMU scripts before guardedVM launch",
+    "Capture actual guest/container exitcodes, positive6 results/typednegatives/trace/isolation before qualificationreceipt"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "status": "NO_BLOCKING_SOURCE_FINDINGS_PREPARE_GUEST_ONLY_PENDING_GENERATED_ARTIFACT_REVIEW_BEFORE_LAUNCH",
+  "subject_files": {
+    "al2023_output_fixture_runner.py": "5fed60db4b72a565b7a0fb4d537b607a808edc721c7461ca34326b27a4a6855d",
+    "fixture-plan-r4.json": "06beed1540d212f067ca3b0f8faec8b7ce6b92ffc799fe18e6971a983a3b4ad2",
+    "prepare_guest_run.py": "0e175102c92e72648384d5ac95717ed0f009d10abdf9e16c4342fe169f7d79bc",
+    "test_runtime_gate.py": "4c554397b42855ddf79eb75e06afb180c9af7be08a918d525f0f2b27bf9932f5"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PENDING_ROOT_REVIEW",
+  "reviewer": null,
+  "block": "overhead",
+  "scope": "OVERHEAD_ONLY",
+  "expected_counters": null,
+  "required_file_pins": null,
+  "source_freeze_sha256": "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+  "build_manifest_sha256": "f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463",
+  "canonical_qualification_sha256": "6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d",
+  "stop_request_sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33",
+  "global_ceiling": 15584,
+  "auditor_session_ceiling": 1536,
+  "max_query_attempts": 8,
+  "max_new_sessions": 8,
+  "shared_block_allocation": 2291,
+  "required_readiness_cells": 40,
+  "main_campaign_admitted": false,
+  "reserve_access": false
+}

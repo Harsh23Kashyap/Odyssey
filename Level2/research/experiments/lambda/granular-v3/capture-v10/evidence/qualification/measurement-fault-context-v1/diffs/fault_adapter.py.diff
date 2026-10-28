@@ -1,0 +1,37 @@
+--- evidence/qualification/postresponse-transport-v17/stress_adapter.py
++++ evidence/qualification/measurement-fault-context-v1/fault_adapter.py
+@@ -26,8 +26,8 @@
+ STOP_REQUEST_SHA256 = "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+ BASE_RESUME = "evidence/qualification/partial-audit-continuation-v1/readiness-resume-v2/prepare_bounded_resume.py"
+ BASE_RESUME_SHA256 = "b3e13df860ba3e69d673d28bad88653afb7443bb55e4542250c114fd2e7ef79e"
+-DNS_ADAPTER = "evidence/qualification/postresponse-transport-v17/transport_entrypoint.py"
+-DNS_ADAPTER_SHA256 = '8ab32e5886b693632c8099ae6c459e1cd2bae5386aea5e15cad3da90f9abdcd8'
++DNS_ADAPTER = "evidence/qualification/measurement-fault-context-v1/transport_entrypoint.py"
++DNS_ADAPTER_SHA256 = '00ae3fb6e9efab976c5f650c060c941a5931494451c8f18326f25b462d0e4626'
+ RECONCILER = "evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py"
+ RECONCILER_SHA256 = "75fc2b975fe3cc0c48c4ce8cbf65070ff0e02b4e599d2fae995c88ae257ce928"
+ AUTO_TERMINAL_AUDITOR = "evidence/qualification/partial-audit-continuation-v1/auto-terminal-readiness-v1/audit_auto_terminal_sessions.py"
+@@ -672,7 +672,7 @@
+             "DNS_WRAPPER_TARGET_OR_LOG_BINDING_MISMATCH")
+     children = [doc for doc in named if doc["action_id"] != wrapper["action_id"]]
+     if target_rel == "python/campaign.py":
+-        operations = [value for value in target_args if value in ("readiness", "stress", "render-journal")]
++        operations = [value for value in target_args if value in ("faults",)]
+         require(len(operations) == 1, "CAMPAIGN_OPERATION_NOT_EXACTLY_IDENTIFIED")
+         operation = operations[0]
+         if operation == "render-journal":
+@@ -718,10 +718,10 @@
+             "python/archive_auditor_session.py": ARCHIVE_CLIENT_SHA256,
+             "python/archive_auditor_binding.json": AUDITOR_BINDING_SHA256,
+             DNS_ADAPTER: DNS_ADAPTER_SHA256,
+-            'evidence/qualification/postresponse-transport-v17/lambda_metadata.py': '5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f',
+-            'evidence/qualification/postresponse-transport-v17/session_s3_proxy.py': '8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9',
+-            'evidence/qualification/postresponse-transport-v17/postresponse_scope.py': 'f62317f6f56c8d9325596c6183112180f18c12bba050bb26e729124ea90b9d0e',
+-            'evidence/qualification/postresponse-transport-v17/retry_verifier.py': '0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8',
++            'evidence/qualification/measurement-fault-context-v1/lambda_metadata.py': '5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f',
++            'evidence/qualification/measurement-fault-context-v1/session_s3_proxy.py': '8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9',
++            'evidence/qualification/measurement-fault-context-v1/postresponse_scope.py': 'fc07d3262028dbd54257b51bf3d581c62a59ae7ccb6012b374273a2d60845592',
++            'evidence/qualification/measurement-fault-context-v1/retry_verifier.py': '0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8',
+ 
+             RECONCILER: RECONCILER_SHA256,
+             AUTO_TERMINAL_AUDITOR: AUTO_TERMINAL_AUDITOR_SHA256,

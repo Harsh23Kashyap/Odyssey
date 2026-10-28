@@ -1,0 +1,116 @@
+{
+  "transport_entrypoint.py": {
+    "source_path": "evidence/qualification/postresponse-transport-v17/transport_entrypoint.py",
+    "source_sha256": "8ab32e5886b693632c8099ae6c459e1cd2bae5386aea5e15cad3da90f9abdcd8",
+    "candidate_sha256": "00ae3fb6e9efab976c5f650c060c941a5931494451c8f18326f25b462d0e4626",
+    "byte_identical": false
+  },
+  "fault_supervisor.py": {
+    "source_path": "evidence/qualification/bounded-fault-driver-v1/fault_supervisor.py",
+    "source_sha256": "b9d87db705f435f2d9fc896518f0fcffa5f908f3608024f055063173fcc8a1f4",
+    "candidate_sha256": "4921dd3b00ea993ed586d84b8eeef24f1bd93dd8aa9da70d6498bca305631cd0",
+    "byte_identical": false
+  },
+  "lambda_metadata.py": {
+    "source_path": "evidence/qualification/postresponse-transport-v17/lambda_metadata.py",
+    "source_sha256": "5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f",
+    "candidate_sha256": "5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f",
+    "byte_identical": true
+  },
+  "budget_adapter.py": {
+    "source_path": "evidence/qualification/bounded-fault-driver-v1/budget_adapter.py",
+    "source_sha256": "5b46860d7b3eae542f2c5d93b35cdc4a4cea38f81771de2d6588c704d1c2b4e1",
+    "candidate_sha256": "5b46860d7b3eae542f2c5d93b35cdc4a4cea38f81771de2d6588c704d1c2b4e1",
+    "byte_identical": true
+  },
+  "test_fault_fullget.py": {
+    "source_path": "evidence/qualification/bounded-fault-driver-v1/test_fault_fullget.py",
+    "source_sha256": "2a6d52200b64633548bbcc61c1d466504fbca713effe39b12b8ae61863581163",
+    "candidate_sha256": "2a6d52200b64633548bbcc61c1d466504fbca713effe39b12b8ae61863581163",
+    "byte_identical": true
+  },
+  "fault_archive.py": {
+    "source_path": "evidence/qualification/bounded-fault-driver-v1/fault_archive.py",
+    "source_sha256": "37507cce85f99db174be1ad180602fec9b97dd9af96d9cec1f8b5a1cc08076c7",
+    "candidate_sha256": "37507cce85f99db174be1ad180602fec9b97dd9af96d9cec1f8b5a1cc08076c7",
+    "byte_identical": true
+  },
+  "audit_measurement_sessions.py": {
+    "source_path": "evidence/qualification/postresponse-transport-v17/audit_measurement_sessions.py",
+    "source_sha256": "b1619befa0ddf05d39814bf27a4aa5de9d82e50cc78409ef72b077d4a43a23ce",
+    "candidate_sha256": "b1619befa0ddf05d39814bf27a4aa5de9d82e50cc78409ef72b077d4a43a23ce",
+    "byte_identical": true
+  },
+  "fault_adapter.py": {
+    "source_path": "evidence/qualification/postresponse-transport-v17/stress_adapter.py",
+    "source_sha256": "a26e4f1388af7eb365abeccdc9691866ebad81226b6674d40a56df7352186a57",
+    "candidate_sha256": "4f37dc540fab469b6640f4cb55bc11c868126a368b3e21dfe8caa295de8bbe93",
+    "byte_identical": false
+  },
+  "fault_contract.py": {
+    "source_path": "evidence/qualification/bounded-fault-driver-v1/fault_contract.py",
+    "source_sha256": "df1748ed512445a432ebb27399e9f991b4d61a93047706f9a5911901d4c15706",
+    "candidate_sha256": "df1748ed512445a432ebb27399e9f991b4d61a93047706f9a5911901d4c15706",
+    "byte_identical": true
+  },
+  "prepare_measurement_baseline.py": {
+    "source_path": "evidence/qualification/measurement-baseline-builder-v1/prepare_measurement_baseline.py",
+    "source_sha256": "b5dd8813da25ce8238afe0869ba8fa079efe16020be0806cb63f57701edeee4c",
+    "candidate_sha256": "f68836350a102071667ad83fcc74fbe592423e7013a1b7f3059ca333de88da24",
+    "byte_identical": false
+  },
+  "measurement_adapter.py": {
+    "source_path": "evidence/qualification/postresponse-transport-v17/measurement_adapter.py",
+    "source_sha256": "73d96cd99640f870b98dae6616bf960464ebc66dab8beb299edb09c24d3af2d0",
+    "candidate_sha256": "f6d494aded34bc8715fceb3c4480c4d314f1497ecfe73db59a4cfcd8f64c6b70",
+    "byte_identical": false
+  },
+  "test_fault_wire.py": {
+    "source_path": "evidence/qualification/bounded-fault-driver-v1/test_fault_wire.py",
+    "source_sha256": "0be7ce20c290860eb8bfd14d0b664f24a7f67c854063e68d53cc123ebcc338ac",
+    "candidate_sha256": "0be7ce20c290860eb8bfd14d0b664f24a7f67c854063e68d53cc123ebcc338ac",
+    "byte_identical": true
+  },
+  "measurement_supervisor.py": {
+    "source_path": "evidence/qualification/postresponse-transport-v17/measurement_supervisor.py",
+    "source_sha256": "aa7f9e4cfe816670a3ae28af1470bb7cce9e4299a65ffade8ec8c07457b3912e",
+    "candidate_sha256": "24d7c5baa2fa2f875f200fddd9240a92cfce16c400ddcf6ead494c92c471bf74",
+    "byte_identical": false
+  },
+  "retry_verifier.py": {
+    "source_path": "evidence/qualification/postresponse-transport-v17/retry_verifier.py",
+    "source_sha256": "0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8",
+    "candidate_sha256": "0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8",
+    "byte_identical": true
+  },
+  "test_fault_budget.py": {
+    "source_path": "evidence/qualification/bounded-fault-driver-v1/test_fault_budget.py",
+    "source_sha256": "80c48db3c3646bc24d7081df7ac7701a397276d9a0e6548278eb948ebc3c4ec5",
+    "candidate_sha256": "80c48db3c3646bc24d7081df7ac7701a397276d9a0e6548278eb948ebc3c4ec5",
+    "byte_identical": true
+  },
+  "helper_adapter.py": {
+    "source_path": "evidence/qualification/bounded-fault-driver-v1/helper_adapter.py",
+    "source_sha256": "196ae413bc51e8c80d2c192a64dc34309313cd17beb59df1355410abb70f3478",
+    "candidate_sha256": "08493ebe6f435b78dff29b6bceff17dd0f9ab9f70a6e0f03e13c1f5e77b7b7dd",
+    "byte_identical": false
+  },
+  "session_s3_proxy.py": {
+    "source_path": "evidence/qualification/postresponse-transport-v17/session_s3_proxy.py",
+    "source_sha256": "8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9",
+    "candidate_sha256": "8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9",
+    "byte_identical": true
+  },
+  "postresponse_scope.py": {
+    "source_path": "evidence/qualification/postresponse-transport-v17/postresponse_scope.py",
+    "source_sha256": "f62317f6f56c8d9325596c6183112180f18c12bba050bb26e729124ea90b9d0e",
+    "candidate_sha256": "fc07d3262028dbd54257b51bf3d581c62a59ae7ccb6012b374273a2d60845592",
+    "byte_identical": false
+  },
+  "test_fault_supervisor.py": {
+    "source_path": "evidence/qualification/bounded-fault-driver-v1/test_fault_supervisor.py",
+    "source_sha256": "f2925fe797e900a11945c22c4d11f377b84a3ce8f7c6f8dfb38ba1c1f566d669",
+    "candidate_sha256": "f2925fe797e900a11945c22c4d11f377b84a3ce8f7c6f8dfb38ba1c1f566d669",
+    "byte_identical": true
+  }
+}

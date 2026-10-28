@@ -1,0 +1,82 @@
+{
+  "al2023_image_archive_sha256": "36074d65f9fc0e374385509d21ec732c3f56fe08aa38de5943e313ba32faf091",
+  "aws_or_lambda_invocation": false,
+  "compat_harness_sha256": "9489cef74201da19497a12c26b05b0a648e890bbeead7219291a8ce2117108ef",
+  "disk_free_after_prepare_bytes": 53495570432,
+  "generated_files": {
+    "launch-through-guard.sh": {
+      "bytes": 905,
+      "sha256": "3459a9434f297574ca4ee63d6a05b478408c921085169b9467d1019495a0371b"
+    },
+    "qmp-path.txt": {
+      "bytes": 71,
+      "sha256": "e748a5738321c2fc4c4205a77f364e53215f914e7f1199c8eebc44806a366d2f"
+    },
+    "run-output-linux-no-nic.sh": {
+      "bytes": 2300,
+      "sha256": "21c3b994ff595cdbdb472f42fbbc9ecbf36b43688df3e1dd4d97358921504093"
+    },
+    "seed/meta-data": {
+      "bytes": 96,
+      "sha256": "192869f67ebb58e5966803e7c2fdee7ef92d2b59e7c77afd25b57fc731dd92d5"
+    },
+    "seed/user-data": {
+      "bytes": 771,
+      "sha256": "4b26ffc4ed829be61a5f3837bad8e317b213537d4c2ea7fb3d4f7d7f15035f6f"
+    },
+    "tools/guest_output_fixture_run.sh": {
+      "bytes": 2511,
+      "sha256": "8a941a1bb37709f310be6273be6503a21fc93f023b576d1fdb7a85aad0e2e7b8"
+    },
+    "tools/verify_os_release.py": {
+      "bytes": 306,
+      "sha256": "46fa9207425b25dd13fc0bf7b6260aaf71f42d968089a67c1c7af4dc5e0b3299"
+    }
+  },
+  "guarded_host_argv_script": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/output-linux-functional-v1/guest-run-r2/launch-through-guard.sh",
+  "guest_argv": [
+    "bash",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/output-linux-functional-v1/guest-run-r2/tools/guest_output_fixture_run.sh"
+  ],
+  "guest_limits": {
+    "emulator": "QEMU TCG",
+    "nic": "none",
+    "ram_bytes": 2147483648,
+    "scope": "host fixture only; not Lambda memory/performance qualification",
+    "vcpus": 2
+  },
+  "helper_sha256": "197369b9434606ae21c5221d56aa7a613d9122f45bd9ef048c6773e6e2702219",
+  "host_disk_floor_bytes": 51539607552,
+  "host_guard_sha256": "f9e90f4c8cdfc035c4a10227dbd26f2a943fd71fe0757a6c403ef351c687d2f7",
+  "image_id_expected": "sha256:cf372407df7d815064757de1f75ed003d020d5255f77b963f2da7583d00fdaaa",
+  "launcher_sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+  "network": "no guest NIC; worker APIs and TLS mock bind guest loopback only",
+  "output_build_manifest_sha256": "2136c0e1a2f83e2850027456039e833c3b48b34a48576b60ec8e19bc78b2f8fb",
+  "output_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "output_package_sha256": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268",
+  "output_share": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/output-linux-functional-v1/guest-output-r2",
+  "overlay": {
+    "bytes": 196864,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/output-linux-functional-v1/guest-run-r2/fresh-overlay.qcow2",
+    "sha256": "5e5424236ed6938afcf597620d5931a87786ddc4b64b8ac3b01632c6cc461bcc"
+  },
+  "parent_disk_sha256": "5a0a0321726472b76b64b16ec20838cf5d7410a1fbcf863e8719bbfbb831c5d7",
+  "parent_seal_sha256": "1f76529994d8947ee269886c51c0345ba1fea486a948553b1550f31fed7e8021",
+  "plan_sha256": "06beed1540d212f067ca3b0f8faec8b7ce6b92ffc799fe18e6971a983a3b4ad2",
+  "qemu_argv_script": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/output-linux-functional-v1/guest-run-r2/run-output-linux-no-nic.sh",
+  "qemu_started": false,
+  "qmp_socket": "/tmp/edinburgh-qual-output-linux-6ed2c527e4f84e4a97b5ce9a61ecff3e.sock",
+  "runner_sha256": "5fed60db4b72a565b7a0fb4d537b607a808edc721c7461ca34326b27a4a6855d",
+  "schema_version": 1,
+  "scope": "LOCAL_ACTUAL_X86_64_AL2023_OUTPUT_WORKER_ONLY",
+  "seed_iso": {
+    "bytes": 921600,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/output-linux-functional-v1/guest-run-r2/seed.iso",
+    "sha256": "767ab5cbe87c177805db2d8444e2ce3d59d6abb253ce36ddce011f7ad44a44d7"
+  },
+  "source_closure_file_count": 24479,
+  "source_manifest_sha256": "4e7b92ec8dc816613008daf1974e3e6b4888e90fc1b78fc3e18af58a789da35c",
+  "status": "PREPARED_NOT_LAUNCHED",
+  "work_dir": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/output-linux-functional-v1/guest-run-r2",
+  "worker_executable_sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+}

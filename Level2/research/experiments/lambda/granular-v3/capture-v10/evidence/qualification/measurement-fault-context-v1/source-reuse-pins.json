@@ -1,0 +1,14 @@
+{
+  "v5_path": "evidence/qualification/measurement-fault-context-v1/fault_adapter.py",
+  "v5_sha256": "4f37dc540fab469b6640f4cb55bc11c868126a368b3e21dfe8caa295de8bbe93",
+  "original_readiness_auditor_sha256": "ac4bcc12fe8ebae76efebcf6bc4ed3e2882ef624dfbc379e9e5409f9ea1ce98f",
+  "stress_auditor_sha256": "e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387",
+  "reviewed_helper_generation": "Pending current context calibration/overhead/fault successor; no admission",
+  "legacy_key_note": "Legacy v5 keys identify the narrow V6 successor; no native source change or baseline admission.",
+  "v8_path": "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v8/run_bounded_readiness.py",
+  "v8_sha256": "99bb82e4b27ed66e476536cf2f9792d7cf19d799eec33eb09c7e970fa11d62ae",
+  "adapter_sha256": "f6d494aded34bc8715fceb3c4480c4d314f1497ecfe73db59a4cfcd8f64c6b70",
+  "stress_auditor_original_path": "evidence/qualification/bounded-stress-driver-v1/audit_stress_sessions.py",
+  "stress_auditor_original_sha256": "e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387",
+  "phase_auditor_sha256": "b1619befa0ddf05d39814bf27a4aa5de9d82e50cc78409ef72b077d4a43a23ce"
+}

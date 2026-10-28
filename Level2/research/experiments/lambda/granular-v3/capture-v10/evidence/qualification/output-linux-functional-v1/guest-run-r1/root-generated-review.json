@@ -1,0 +1,9 @@
+{
+  "binary_count": 3,
+  "disk_free_bytes": 53793865728,
+  "generated_file_count": 7,
+  "minimum_free_bytes": 51539607552,
+  "preparation_manifest_sha256": "1eb5a4750228c3f38863b7d2f4a12312a574d51be20249af288e5df2cb342ba1",
+  "qemu_started": false,
+  "status": "ACTUAL_PREPARED_ARTIFACT_HASHES_AND_SYNTAX_VERIFIED_NOT_LAUNCHED"
+}

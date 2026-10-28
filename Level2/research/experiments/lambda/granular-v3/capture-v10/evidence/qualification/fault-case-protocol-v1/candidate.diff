@@ -1,0 +1,31 @@
+--- evidence/qualification/measurement-fault-context-v1/fault_supervisor.py
++++ candidate/fault_supervisor.py
+@@ -13,7 +13,8 @@
+  expected={'scope':'FAULTS_ONE_ATTEMPT_ONLY','max_worker_attempts':1,'cell_cap':1,'fault_cells':16,'fault_allocation':16,'global_ceiling':15584,'max_new_sessions':2,'analysis_ceiling':1536,'main_campaign_admitted':False,'reserve_access':False}
+  need(all(type(value.get(k))is type(v)and value[k]==v for k,v in expected.items()),'FAULT_BASELINE_LIMIT_CHANGED')
+  need(isinstance(value.get('pins'),dict)and value['pins']and isinstance(value.get('counters'),dict),'FAULT_BASELINE_IDENTITIES_PENDING')
+- need(set(value.get('allowed_qualification_errors',{}))==set(CASES)and all(isinstance(x,list)for x in value['allowed_qualification_errors'].values()),'FAULT_EXPECTED_ERRORS_PENDING')
++ from fault_case_protocol import POLICY
++ need(value.get('allowed_qualification_errors')==POLICY,'FAULT_EXPECTED_SOURCE_PROTOCOL_PENDING')
+  need(set(value.get('required_gates')or[])>=REQUIRED_GATES,'FAULT_PREDECESSOR_GATES_PENDING')
+  for key in('global_dispatches','shared_fault_dispatches','fault_dispatches','fault_outcomes','analysis_dispatches','analysis_outcomes'):need(type(value['counters'].get(key))is int and value['counters'][key]>=0,'FAULT_BASELINE_COUNTER_INVALID')
+  need(value['counters']['fault_dispatches']==value['counters']['fault_outcomes']and value['counters']['analysis_dispatches']==value['counters']['analysis_outcomes'],'FAULT_BASELINE_UNSETTLED')
+@@ -81,7 +82,7 @@
+   rows=self.controller.read_records(fp);ds=unique(rows,'DISPATCH');outs=unique(rows,'OUTCOME');new=set(ds)-set(unique(state['rows'],'DISPATCH'));newout=set(outs)-set(unique(state['rows'],'OUTCOME'))
+   if not new and not newout:
+    need(ap.read_bytes()==state['analysis_raw'],'ZERO_PROGRESS_ANALYSIS_CHANGED');raise FaultGuardError('FAULT_ZERO_PROGRESS_NO_RETRY_REVIEW')
+-  need(len(new)==1 and new==newout,'FAULT_DISPATCH_OUTCOME_DELTA');aid=next(iter(new));dispatch=ds[aid];request_path=self.root/dispatch['request_path'];need(request_path.resolve().is_relative_to(self.root)and not request_path.is_symlink()and sha(request_path)==dispatch['request_sha256'],'FAULT_REQUEST_CHANGED');request=json.loads(request_path.read_bytes());verdict=classify(state['planned'],request,outs[aid],self.controller.validate_fault_outcome,self.base['allowed_qualification_errors'][state['planned']['fault_case']])
++  need(len(new)==1 and new==newout,'FAULT_DISPATCH_OUTCOME_DELTA');aid=next(iter(new));dispatch=ds[aid];request_path=self.root/dispatch['request_path'];need(request_path.resolve().is_relative_to(self.root)and not request_path.is_symlink()and sha(request_path)==dispatch['request_sha256'],'FAULT_REQUEST_CHANGED');request=json.loads(request_path.read_bytes())
+   analysis=self.controller.read_records(ap);newids=set(unique(analysis,'DISPATCH'))-set(unique(state['analysis'],'DISPATCH'));need(1<=len(newids)<=2 and newids<=set(unique(analysis,'OUTCOME')),'FAULT_SESSION_PENDING_OR_DELTA')
+   live=self.budget(self.root,cfg);need(live['total_dispatches']==state['counts']['global_dispatches']+1+len(newids)and live['blocks']['faults']['dispatches']==state['counts']['shared_fault_dispatches']+1,'FAULT_CHARGE_DELTA')
+   registry=self.controller.read_records(self.root/'evidence/qualification/in-region-archive-auditor/job-registry.jsonl');jobbudget=self.controller.read_records(self.root/'evidence/qualification/in-region-archive-auditor/job-budget.jsonl');jobs=[r for r in registry if r.get('session_id')in newids];need(jobs==[r for r in jobbudget if r.get('session_id')in newids]and {r.get('attempt_id')for r in jobs}=={aid},'FAULT_JOB_SCOPE')
+@@ -90,6 +91,9 @@
+   before_audit_fault=fp.read_bytes();before_audit_analysis=ap.read_bytes()
+   proof=audit(self.root,batch/'archive-proof',s3,binding,[r for r in analysis if(r.get('session_id')or r.get('attempt_id'))in newids],jobs,{aid:request},{aid:outs[aid]},self.client)
+   need(fp.read_bytes()==before_audit_fault and ap.read_bytes()==before_audit_analysis,'FAULT_AUDIT_MUTATED_LEDGER')
++  from fault_case_protocol import classify as protocol_classify
++  from qualification import qualify
++  verdict=protocol_classify(state['planned']['fault_case'],state['planned'],request,outs[aid],self.controller.validate_fault_outcome,qualify,classify,proof,self.root,binding,self.client)
+   # Recheck original source/gates and exact new settled baseline through immutable pins.
+   need(sha(self.path)==self.baseline_sha,'FAULT_BASELINE_CHANGED_AFTER_SLICE')
+   for rel,h in self.base['pins'].items():need(sha(self.root/rel)==h,'FAULT_PIN_CHANGED_AFTER_SLICE')

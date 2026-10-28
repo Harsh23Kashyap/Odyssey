@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_INDEPENDENT_REVIEW_NO_INSTALL_OR_FAULT_ADMISSION",
+  "tests": {
+    "action_id": "77a0211276234c46963bf7c099c123e7",
+    "count": 6,
+    "result": "PASS"
+  },
+  "files": {
+    "README.md": "81e2f2fcadc6fac564bc0fbddea09716d5f7124d1e53bd72d8da0695e2034f16",
+    "builder.diff": "218fb22d2e05192bc17e963333478bb46af40bae090d9b5a060ef9995d014b03",
+    "candidate/fault_case_protocol.py": "6823a082d42526878798af450c083b47ca9150b96847661a1e3b511e098ecd1f",
+    "candidate/fault_supervisor.py": "a017ee76ebff37fa9c80cd38eac9057888c0d29069005ad61f5928f451ba7140",
+    "candidate/prepare_fault_baseline.py": "b8c446e765d193bc2f1592be889ebf208ab7adf48f53f4abc0eac66fbffe965e",
+    "candidate.diff": "2623f7b7dbb9b827f5a6baff4c06e1a1d6ff0b0552dea537ca78791fb10d0a9e",
+    "fault_case_protocol.py": "6823a082d42526878798af450c083b47ca9150b96847661a1e3b511e098ecd1f",
+    "original-fault-supervisor.py": "4921dd3b00ea993ed586d84b8eeef24f1bd93dd8aa9da70d6498bca305631cd0",
+    "source-protocol.json": "0feca60d8b571e16e5f617094daa7dc843629d4b5cef76294d3a8425a9fe905f",
+    "test_protocol.py": "a70cc2b9fee9ce0600de6bffee9ed060fac03084bd8cc0dc412de5635caa0514"
+  }
+}

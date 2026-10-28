@@ -1,0 +1,64 @@
+--- evidence/qualification/measurement-baseline-builder-v1/prepare_measurement_baseline.py
++++ evidence/qualification/measurement-fault-context-v1/prepare_measurement_baseline.py
+@@ -8,13 +8,13 @@
+ import types
+ 
+ HERE = Path(__file__).resolve().parent
+-PACKAGE_REL = 'evidence/qualification/postresponse-transport-v17'
++PACKAGE_REL = 'evidence/qualification/measurement-fault-context-v1'
+ BLOCKS = ('calibration', 'overhead')
+-PACKAGE = Path(__file__).resolve().parents[3] / PACKAGE_REL
++PACKAGE = HERE
+ GATES = ('prepare','references','verify-local','freeze-source','build','forecast','inputs','input-heads',
+          'deploy','readiness','platform-readiness','operator-mapping','stress','platform-stress')
+ CONTEXT_SHA = '6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d'
+-INDEX_SHA = 'f34aacbed2ea2a1f8b622c08cd5ca7cb9dc8104944f8fc8770af7f6fea4cdffd'
++INDEX_SHA = '48cec83e036cdf606364015841339b7807e97cc2284e78dd5947f9f9cbba4906'
+ BUDGET_REL = 'evidence/qualification/bounded-fault-driver-v1/budget_adapter.py'
+ CONTRACT_REL = 'evidence/qualification/bounded-fault-driver-v1/fault_contract.py'
+ BUDGET_SHA = '5b46860d7b3eae542f2c5d93b35cdc4a4cea38f81771de2d6588c704d1c2b4e1'
+@@ -50,8 +50,9 @@
+ def reserve_absent(root,config):
+     roots={root.resolve(),*((root/rel).resolve() for rel in config.get('related_campaign_roots',[]))}
+     for directory in roots:
+-        path=directory/'evidence/sealed-reserve/reserve.jsonl'
+-        need(not path.exists() and not path.is_symlink(), 'RESERVE_LEDGER_EXISTS_NO_READ')
++        for rel in ('evidence/sealed-reserve/reserve.jsonl','evidence/raw/reserve.jsonl'):
++            path=directory/rel
++            need(not path.exists() and not path.is_symlink(), 'RESERVE_LEDGER_EXISTS_NO_READ')
+ 
+ class ControllerView:
+     """Use the reviewed private no-reserve counter without changing controller."""
+@@ -59,15 +60,19 @@
+     def __getattr__(self,name): return getattr(self.original,name)
+     def shared_budget_summary(self,root,config): return self.budget(root,config)
+ 
+-def prepare(root, block):
+-    need(block in BLOCKS, 'MEASUREMENT_BLOCK_NOT_ALLOWED')
++def verify_context(root):
+     root=Path(root).resolve()
+-    need(sha(PACKAGE/'candidate-identities.json')==INDEX_SHA, 'REVIEWED_PACKAGE_INDEX_CHANGED')
+-    index=json.loads((PACKAGE/'candidate-identities.json').read_bytes())
++    need(sha(PACKAGE/'context-index.json')==INDEX_SHA, 'REVIEWED_PACKAGE_INDEX_CHANGED')
++    index=json.loads((PACKAGE/'context-index.json').read_bytes())
+     for rel,ref in index['files'].items():
+         need(sha(source(root,str((PACKAGE/rel).relative_to(root))))==ref['sha256'], 'REVIEWED_PACKAGE_FILE_CHANGED:'+rel)
+     need(sha(source(root,BUDGET_REL))==BUDGET_SHA and sha(source(root,CONTRACT_REL))==CONTRACT_SHA, 'REVIEWED_NO_RESERVE_COUNTER_CHANGED')
+     need(sha(source(root,'evidence/qualification/telemetry-allocation-x86.json'))==CONTEXT_SHA, 'V17_CANONICAL_CHANGED')
++    return root
++
++def prepare(root, block):
++    need(block in BLOCKS, 'MEASUREMENT_BLOCK_NOT_ALLOWED')
++    root=verify_context(root)
+     raw=json.loads(source(root,'config/campaign.json').read_bytes());reserve_absent(root,raw)
+     need(not (root/'evidence/control/stop-resumed.json').exists() and not (root/'evidence/control/stop-resumed.json').is_symlink(), 'UNOWNED_ACK_PRESENT')
+     sys.path.insert(0,str(root/'python'))
+@@ -129,7 +134,7 @@
+     # Constructor refuses pending approval; directly exercise only the unchanged
+     # readonly snapshot, without manufacturing ROOT_REVIEWED status or an ACK.
+     view=object.__new__(supervisor.MeasurementSupervisor)
+-    view.root=root;view.baseline=value;view.block=block;view.campaign=campaign;view.controller=controller;view.owner=owner
++    view.root=root;view.manifest=Path(__file__);view.manifest_sha=sha(Path(__file__));view.baseline=value;view.block=block;view.campaign=campaign;view.controller=controller;view.owner=owner
+     checked=view.snapshot()
+     value['preparation']={'status':'PENDING_MEASUREMENT_BASELINE_PREPARED_NO_ADMISSION',
+                           'builder_sha256':sha(Path(__file__)), 'package_index_sha256':INDEX_SHA,

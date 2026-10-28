@@ -1,0 +1,24 @@
+--- evidence/qualification/postresponse-transport-v17/measurement_supervisor.py
++++ evidence/qualification/measurement-fault-context-v1/measurement_supervisor.py
+@@ -82,12 +82,18 @@
+   need(sha(self.root/pins['v8_path'])==pins['v8_sha256'] and sha(HERE/'measurement_adapter.py')==pins['adapter_sha256'] and sha(HERE/'audit_measurement_sessions.py')==pins['phase_auditor_sha256'],'REVIEWED_HELPERS_CHANGED')
+   self.helper=load('measurement_v8_adapter',HERE/'measurement_adapter.py')
+   self.audit=load('measurement_phase_audit',HERE/'audit_measurement_sessions.py');self.audit.configure_phase(self.block)
+-  sys.path.insert(0,str(self.root/'python'));import campaign,controller,qualification
+-  self.campaign,self.controller,self.qualify=campaign,controller,qualification.qualify
++  old_path=sys.path[:]
++  try:
++   sys.path.insert(0,str(self.root/'python'));import campaign,controller,qualification
++   need(all(Path(m.__file__).resolve()==self.root/'python'/n for m,n in ((campaign,'campaign.py'),(controller,'controller.py'),(qualification,'qualification.py'))),'PRODUCTION_MODULE_ORIGIN_CHANGED')
++  finally:sys.path[:]=old_path
++  from context_contract import budget,ControllerView
++  self.campaign,self.controller,self.qualify=campaign,ControllerView(controller,budget(controller)),qualification.qualify
+   self.run_id=str(uuid.uuid4());self.run_dir=HERE/'runs'/self.run_id;self.progress_path=self.run_dir/'progress.jsonl'
+   self.owner=object.__new__(self.helper.SupervisedReadinessDriver)
+-  for k,v in {'root':self.root,'campaign':campaign,'controller':controller,'run_id':self.run_id,'run_dir':self.run_dir,'progress_path':self.progress_path,'qualification_sha':self.baseline['canonical_qualification_sha256']}.items():setattr(self.owner,k,v)
++  for k,v in {'root':self.root,'campaign':campaign,'controller':self.controller,'run_id':self.run_id,'run_dir':self.run_dir,'progress_path':self.progress_path,'qualification_sha':self.baseline['canonical_qualification_sha256']}.items():setattr(self.owner,k,v)
+  def snapshot(self):
++  need(sha(self.manifest)==self.manifest_sha,'BASELINE_CHANGED')
+   b=self.baseline;cfg=self.campaign.configuration(self.root);need(cfg['blocks'][self.block]==BLOCKS[self.block],'FROZEN_BLOCK_CHANGED')
+   required=['config/campaign.json','python/controller.py','python/archive_auditor_session.py','python/archive_auditor_binding.json','evidence/source/freeze.json','evidence/build/manifest.json','evidence/qualification/telemetry-allocation-x86.json','evidence/orders/readiness.json',f'evidence/orders/{self.block}.json',f'evidence/orders/{self.block}-storage-guard.json',str((HERE/'measurement_supervisor.py').relative_to(self.root)),str((HERE/'measurement_adapter.py').relative_to(self.root)),str((HERE/'audit_measurement_sessions.py').relative_to(self.root)),str((HERE/'source-reuse-pins.json').relative_to(self.root))]
+   gates=['prepare','references','verify-local','freeze-source','build','forecast','inputs','input-heads','deploy','readiness','platform-readiness','operator-mapping','stress','platform-stress']

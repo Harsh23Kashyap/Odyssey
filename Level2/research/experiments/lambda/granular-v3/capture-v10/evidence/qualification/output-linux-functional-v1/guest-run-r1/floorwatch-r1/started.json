@@ -1,0 +1,11 @@
+{
+  "command": [
+    "bash",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/output-linux-functional-v1/guest-run-r1/launch-through-guard.sh"
+  ],
+  "free_bytes_before": 53726314496,
+  "manifest_sha256": "1eb5a4750228c3f38863b7d2f4a12312a574d51be20249af288e5df2cb342ba1",
+  "qmp_socket": "/tmp/output-linux-2de22b884d8e4663834adf1656164b8b.sock",
+  "root_review_sha256": "28bcd03f7e91449ca5538243c217a44241af05f88dd2784f46027aff380ae8c1",
+  "script_sha256": "0464ac8f82a198b1aa079364be3b737856ce1ec0f7a26064026141012b4d5a00"
+}
