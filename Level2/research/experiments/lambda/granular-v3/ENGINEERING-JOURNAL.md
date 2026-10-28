@@ -125431,10 +125431,20 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 4a6a9a7f95d64531be18be4b27ead964 | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/4a6a9a7f95d64531be18be4b27ead964/terminal.json) |
 | 4b5f5275c00b4713820f53b3c7511e87 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4b5f5275c00b4713820f53b3c7511e87/terminal.json) |
 | 6989a77f423f453287ed96f996344a11 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6989a77f423f453287ed96f996344a11/terminal.json) |
-| 4dbb53bb17f149b2a8327a884e27e8cf | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/4dbb53bb17f149b2a8327a884e27e8cf/started.json) |
+| 4dbb53bb17f149b2a8327a884e27e8cf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4dbb53bb17f149b2a8327a884e27e8cf/terminal.json) |
 | 089eeecd01d648fda8a37f15bf7d6bcf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/089eeecd01d648fda8a37f15bf7d6bcf/terminal.json) |
 | 74178e2876e7490e9c16312372124fe4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/74178e2876e7490e9c16312372124fe4/terminal.json) |
 | 7379d1b676d74a49870f406f1b6bcdcd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7379d1b676d74a49870f406f1b6bcdcd/terminal.json) |
+| 83ab71c254564abaaf14d0bdb9928dd8 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/83ab71c254564abaaf14d0bdb9928dd8/terminal.json) |
+| 8216047c75024d2db302f3f7027151c7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8216047c75024d2db302f3f7027151c7/terminal.json) |
+| 2288dbfb0a904f0d9ec8c0a322af4d12 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2288dbfb0a904f0d9ec8c0a322af4d12/terminal.json) |
+| d7fc967c32584574a96bc7a491745ee3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d7fc967c32584574a96bc7a491745ee3/terminal.json) |
+| 4b8e4a2df21e4521a00ea444873c98fe | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4b8e4a2df21e4521a00ea444873c98fe/terminal.json) |
+| caac9e5ab44a4507a02ae4751ead63e4 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/caac9e5ab44a4507a02ae4751ead63e4/started.json) |
+| 409ab6bd2f8d44f89205798a7b197067 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/409ab6bd2f8d44f89205798a7b197067/terminal.json) |
+| f322580d124d47e48dcd3fcafceba2e7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f322580d124d47e48dcd3fcafceba2e7/terminal.json) |
+| b134781b2db6402d9c6b3e5a4ea735c0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b134781b2db6402d9c6b3e5a4ea735c0/terminal.json) |
+| 00bc295fa4dd47f99943d7e472a5e168 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/00bc295fa4dd47f99943d7e472a5e168/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -199261,7 +199271,7 @@ python3 evidence/qualification/output-package-archive-resume-v2/resume_archive.p
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 4dbb53bb17f149b2a8327a884e27e8cf</summary>
+<details><summary>engineering-command · SUCCEEDED · 4dbb53bb17f149b2a8327a884e27e8cf</summary>
 
 **Why:** Prepare fresh one-attempt stress baseline after completed Q18 SF1 N1 slice; preparation alone grants no admission.
 
@@ -199273,9 +199283,9 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-28T16:07:34.366970+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-28T16:07:34.366970+00:00 · **UTC completion:** 2026-10-28T16:11:10.288244+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -199284,7 +199294,7 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/4dbb53bb17f149b2a8327a884e27e8cf/started.json)
+[Machine receipt](capture-v10/evidence/actions/4dbb53bb17f149b2a8327a884e27e8cf/terminal.json)
 
 </details>
 
@@ -199366,6 +199376,280 @@ python -m unittest discover -s evidence/qualification/measurement-fault-context-
 
 
 [Machine receipt](capture-v10/evidence/actions/7379d1b676d74a49870f406f1b6bcdcd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 83ab71c254564abaaf14d0bdb9928dd8</summary>
+
+**Why:** Replay existing measurement/fault CellState, wire/fullGET, off-treatment and ACK regression suites against separate current-context successor with new scope tests; synthetic ledgers only
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/measurement-fault-context-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:09:07.420183+00:00 · **UTC completion:** 2026-10-28T16:09:07.933724+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/measurement-fault-context-v1', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/83ab71c254564abaaf14d0bdb9928dd8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8216047c75024d2db302f3f7027151c7</summary>
+
+**Why:** Validate current-context exactfault argv guard and current postresponse wrapper receipt fixtures alongside all existing35synthetic phase regressions
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/measurement-fault-context-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:09:50.603667+00:00 · **UTC completion:** 2026-10-28T16:09:51.139547+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8216047c75024d2db302f3f7027151c7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2288dbfb0a904f0d9ec8c0a322af4d12</summary>
+
+**Why:** Exercise current phase wrapper in fresh unmasked subprocess with copied actual controller budget source and firstjournal event, AWS import trap and no real ledgers
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/measurement-fault-context-v1 -p test_fresh_context.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:11:19.579098+00:00 · **UTC completion:** 2026-10-28T16:11:19.847669+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2288dbfb0a904f0d9ec8c0a322af4d12/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d7fc967c32584574a96bc7a491745ee3</summary>
+
+**Why:** Review fresh r10 pins, balanced counters and Q18 success before approving one Q9 SF10 N2 stress attempt under unchanged limits.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:11:25.698608+00:00 · **UTC completion:** 2026-10-28T16:11:25.765120+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d7fc967c32584574a96bc7a491745ee3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4b8e4a2df21e4521a00ea444873c98fe</summary>
+
+**Why:** Run current measurement/fault context complete synthetic suite including fresh subprocess transport and reused pending baseline builder contracts; no live ledger reads
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/measurement-fault-context-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:11:30.567025+00:00 · **UTC completion:** 2026-10-28T16:11:31.950526+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/measurement-fault-context-v1', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4b8e4a2df21e4521a00ea444873c98fe/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · caac9e5ab44a4507a02ae4751ead63e4</summary>
+
+**Why:** Run one reviewed Q9 SF10 N2 stress attempt and complete its original evidence audit; preserve all caps and cohort separation.
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python evidence/qualification/postresponse-transport-v17/stress_supervisor.py --root . --baseline evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r10.reviewed.json --baseline-sha 6dcba0537bdcd08891a5fab2ad670a9c3b72266962295abaf62aa36f439f7014 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:11:33.546107+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/caac9e5ab44a4507a02ae4751ead63e4/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 409ab6bd2f8d44f89205798a7b197067</summary>
+
+**Why:** Recheck45current phase context regressions after adapting only historical fixture index filename to new immutable context index
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/measurement-fault-context-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:11:46.957339+00:00 · **UTC completion:** 2026-10-28T16:11:48.371190+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/409ab6bd2f8d44f89205798a7b197067/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f322580d124d47e48dcd3fcafceba2e7</summary>
+
+**Why:** Final45tests for immutable currentphase context and sharedpreimport context verification; no actualbaseline preparation, live ledger reads or cloud
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/measurement-fault-context-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:12:33.172366+00:00 · **UTC completion:** 2026-10-28T16:12:34.500094+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f322580d124d47e48dcd3fcafceba2e7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b134781b2db6402d9c6b3e5a4ea735c0</summary>
+
+**Why:** Add a verified real successful Q18 invocation walkthrough with exact additive outer stages, preserving distinction from nested work and failed runs.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:12:54.578468+00:00 · **UTC completion:** 2026-10-28T16:12:54.654309+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b134781b2db6402d9c6b3e5a4ea735c0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 00bc295fa4dd47f99943d7e472a5e168</summary>
+
+**Why:** Add the actual successful Q18 end-to-end timing example to the study sheet, using verified disjoint durations and clear single-run limitations.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:13:35.750561+00:00 · **UTC completion:** 2026-10-28T16:13:35.787577+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/00bc295fa4dd47f99943d7e472a5e168/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -202241,3 +202525,32 @@ Branch push ed7793a27 succeeded, preserving corrected source/build/package recip
 ### Four output-package archives verified — 28 October
 
 Continuation action 089eeecd01d648fda8a37f15bf7d6bcf verified the two remaining build-manifest and package-proof metadata objects. The aggregate proof links the original worker ZIP/layer full-GET receipts without claiming they were reread by this continuation. All four artifacts now have full-byte SHA-256 verification across the original and resumed actions. Original ConnectionClosedError/AttributeError failure evidence is retained. Proof: capture-v10/evidence/qualification/output-package-archive-resume-v2/actual-r3/archive-proof.json. This establishes archive closure for these four package artifacts, not output-worker Linux qualification, deployment or campaign completion.
+
+
+### Real successful Q18 walkthrough — SF1, 1,769 MB, one partition
+
+Attempt 6f90a6c9-4a12-4631-92b4-20199a0ad19c ran on Lambda and passed all eight qualification flags and the original archive audit. Its complete application-future boundary took 9.959515135 seconds. First the worker fetched S3 inputs (3.372448116 s), then verified their contents locally (1.444934249 s). It registered tables (0.054867602 s), planned SQL (0.174629886 s), saved the pre-execution evidence, and collected the query result (3.279229645 s). Result validation and cleanup are separately recorded, and the final measured suffix adds 1.305634277 s. The complete exact accounting is below.
+
+| Disjoint stage | Integer nanoseconds | Seconds |
+|---|---:|---:|
+| `cleanup_ns` | 80587276 | 0.080587276 |
+| `feature_snapshot_ns` | 743457 | 0.000743457 |
+| `fetch_ns` | 3372448116 | 3.372448116 |
+| `finalization_suffix_ns` | 1305634277 | 1.305634277 |
+| `input_verify_ns` | 1444934249 | 1.444934249 |
+| `metric_harvest_ns` | 2068902 | 0.002068902 |
+| `other_sequential_ns` | 44484216 | 0.044484216 |
+| `planning_ns` | 174629886 | 0.174629886 |
+| `pre_execution_persist_ns` | 80320908 | 0.080320908 |
+| `pre_execution_serialize_ns` | 6668299 | 0.006668299 |
+| `query_collect_ns` | 3279229645 | 3.279229645 |
+| `reference_load_ns` | 103203 | 0.000103203 |
+| `result_materialize_ns` | 4734022 | 0.004734022 |
+| `result_validate_ns` | 75072 | 0.000075072 |
+| `runtime_setup_ns` | 107986005 | 0.107986005 |
+| `table_register_ns` | 54867602 | 0.054867602 |
+| **Total handler** | **9959515135** | **9.959515135** |
+
+The disjoint rows sum exactly in integer nanoseconds. Nested codec/operator/partition spans are retained separately and cannot be added to this table as extra wall time. These are observed outcomes of one fully instrumented stress invocation, not fitted coefficients, a mean, or a cold/warm performance claim. The SF10/two-partition Q18 failures use a different scale and partition count; this example alone cannot isolate the effect of either dimension.
+
+Evidence: `capture-v10/evidence/attempts/stress/Q18-sf1-m1769-n1/6f90a6c9-4a12-4631-92b4-20199a0ad19c/application-timing-join.json`; SHA-256 `39e38f81d70f5dd8a7a775127ae83f32813c05d5038538d12dd5124d80cf3a57`.
