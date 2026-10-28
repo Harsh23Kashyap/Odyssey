@@ -125602,6 +125602,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 5fcd258b9f8c4acbad84457c07217eb0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5fcd258b9f8c4acbad84457c07217eb0/terminal.json) |
 | 07af423765814fe7bd8ccc6c7ba38a2c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/07af423765814fe7bd8ccc6c7ba38a2c/terminal.json) |
 | c392f68180b34834914e3a2cdf62b7df | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c392f68180b34834914e3a2cdf62b7df/terminal.json) |
+| 6d4f77cb0c5045f4a8b6b2152af9c4f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d4f77cb0c5045f4a8b6b2152af9c4f2/terminal.json) |
+| 3b988fe7799c4a74978222589304a825 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3b988fe7799c4a74978222589304a825/terminal.json) |
+| 183e242b26ad436991195d0add8c5ef1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/183e242b26ad436991195d0add8c5ef1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -204193,6 +204196,87 @@ python3 -B evidence/qualification/local-t-stream-wrapper-v3/test_wrapper.py
 [Machine receipt](capture-v10/evidence/actions/c392f68180b34834914e3a2cdf62b7df/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 6d4f77cb0c5045f4a8b6b2152af9c4f2</summary>
+
+**Why:** Create independent Python expected digest for explicit synthetic 257-integer T streaming witness; not a TPC-H or benchmark reference
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/local-t-stream-witness-v1/prepare_reference.py --output evidence/qualification/local-t-stream-wrapper-v3/prepared-r1/synthetic-reference.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T20:38:35.802359+00:00 · **UTC completion:** 2026-10-28T20:38:35.842401+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6d4f77cb0c5045f4a8b6b2152af9c4f2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3b988fe7799c4a74978222589304a825</summary>
+
+**Why:** Root rehash and full receipt/inventory binding preflight for exact old source/build cache copies; no removal or network
+
+**Command:**
+
+~~~sh
+python3 -B evidence/build/source-closure-cache-eviction-r1/evict_source_closure_cache.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T20:47:08.193445+00:00 · **UTC completion:** 2026-10-28T20:47:09.599862+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3b988fe7799c4a74978222589304a825/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 183e242b26ad436991195d0add8c5ef1</summary>
+
+**Why:** Evict only 23 exact old source/build cache copies after successful full SHA/receipt/inventory preflight; persist remote restore pointers before unlink and retain every remote evidence byte
+
+**Command:**
+
+~~~sh
+python3 -B evidence/build/source-closure-cache-eviction-r1/evict_source_closure_cache.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T20:47:32.945703+00:00 · **UTC completion:** 2026-10-28T20:47:36.834486+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/183e242b26ad436991195d0add8c5ef1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -207145,3 +207229,12 @@ Five previously losslessly archived historical VM outputs occupy 3,099,954,685 c
 Uploader contract tests passed in 271575214bf1451ca36997b14f222688. Root reran the separate eviction contract tests in 148cd1a3c0924a9483c458197578160c; all three passed. These tests are separate from actual upload or eviction outcomes.
 
 In parallel, the standalone synthetic T witness v2 preparation (507457ed42114fe6ab8d94ef830b35b5) succeeded, but cargo generate-lockfile (a74b59cac6214d51bb3c1f25dcdb2eb6) changed syn and the identity verifier correctly rejected that dependency drift. The v2 files remain as failed preparation evidence and were not compiled. Version 3 preserves the original lock bytes and adds only its local wrapper package, installs the public DataFusion instrumentation hooks, and verifies declared synthetic input bytes. Actual v3 preparation 1097e3d11860475b817be3f3049a8bc5, cargo metadata --locked --offline 5fcd258b9f8c4acbad84457c07217eb0, and full dependency-record comparison 07af423765814fe7bd8ccc6c7ba38a2c all succeeded. No Rust witness execution, VM execution, TPC-H benchmark observation or Lambda invocation is claimed from this preparation.
+
+
+### Additional remotely verified source/build cache reclaimed
+
+Root read-only preflight 3b988fe7799c4a74978222589304a825 and actual eviction 183e242b26ad436991195d0add8c5ef1 succeeded. The fixed plan ebf76b4a6b67fe5ef3ae04b71541bdd6249a7478195bfda26f6b701ed4e50b22 selected eight old source/build or source-delta archive cache copies plus fifteen superseded build-artifact members. Total unique-inode logical bytes were 2,163,851,641. Each selected archive matched its local SHA/size and existing independently full-GET-verified S3 receipt. Each artifact member matched the retained inventory of its fully archived source/build bundle. No new remote download is claimed from this local verification.
+
+The executed runner SHA was 35a232d72cccf683bb55c8ac036b0b3f0de4b42945ff41adbd21418fc0aae62b. Root review added explicit binding of local bundle SHA/bytes to the remote reference, and corrected post-removal byte accounting to sum present files only. A transaction-path containment check was also present in the executed version. Durable restore pointers and intent preceded removal; all 23 removal records and the terminal postcheck remain under capture-v10/evidence/build/source-closure-cache-eviction-r1/transactions/. No remote object, dataset, active compiler target, current source freeze, reserve, inventory, receipt or build metadata was removed.
+
+The standalone synthetic T reference was created independently in action 6d4f77cb0c5045f4a8b6b2152af9c4f2. It is a 257-integer digest reference, not a benchmark reference. Source-only peer review 33c9393050b7642a87c2bc9165eb5cafa402636ab6c007b2b1b7a43ea4bac604 found no visible Rust API compile blocker; actual compilation/execution remains pending.

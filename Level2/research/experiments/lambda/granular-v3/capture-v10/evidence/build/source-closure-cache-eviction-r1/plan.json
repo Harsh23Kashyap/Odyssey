@@ -1,0 +1,537 @@
+{
+  "archive_bundle_count": 8,
+  "artifact_member_count": 15,
+  "artifacts": [
+    {
+      "bytes": 86271704,
+      "inventory_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/inventory.json",
+      "inventory_sha256": "99e230d23f73089332ce39d1a79784e9d5ec48fe60be757ea3fbd908a25a872f",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/lambda/bootstrap/bootstrap",
+      "sha256": "f715201151082f3744f6c6a8155905e9cbd9f366a393507c074cbce32103525b",
+      "source_archive_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301935117,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9/source-and-build-closure.tar.gz",
+        "sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+        "version_id": null
+      },
+      "source_archive_sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+      "source_closure_id": "49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66"
+    },
+    {
+      "bytes": 14477096,
+      "inventory_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/inventory.json",
+      "inventory_sha256": "99e230d23f73089332ce39d1a79784e9d5ec48fe60be757ea3fbd908a25a872f",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/lambda/telemetry-extension/bootstrap",
+      "sha256": "09d5c286f7fddb13562171bb9d8b6817c88bf828219757751a24097d059e1a5d",
+      "source_archive_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301935117,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9/source-and-build-closure.tar.gz",
+        "sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+        "version_id": null
+      },
+      "source_archive_sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+      "source_closure_id": "49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66"
+    },
+    {
+      "bytes": 5835029,
+      "inventory_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/inventory.json",
+      "inventory_sha256": "99e230d23f73089332ce39d1a79784e9d5ec48fe60be757ea3fbd908a25a872f",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "source_archive_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301935117,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9/source-and-build-closure.tar.gz",
+        "sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+        "version_id": null
+      },
+      "source_archive_sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+      "source_closure_id": "49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66"
+    },
+    {
+      "bytes": 23456,
+      "inventory_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/inventory.json",
+      "inventory_sha256": "99e230d23f73089332ce39d1a79784e9d5ec48fe60be757ea3fbd908a25a872f",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+      "source_archive_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301935117,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9/source-and-build-closure.tar.gz",
+        "sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+        "version_id": null
+      },
+      "source_archive_sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+      "source_closure_id": "49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66"
+    },
+    {
+      "bytes": 29777996,
+      "inventory_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/inventory.json",
+      "inventory_sha256": "99e230d23f73089332ce39d1a79784e9d5ec48fe60be757ea3fbd908a25a872f",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/worker.zip",
+      "sha256": "8e467781c6dc1222c9c696cd83171deaba8b6529a2aef22f0a59593738b26a78",
+      "source_archive_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301935117,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9/source-and-build-closure.tar.gz",
+        "sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+        "version_id": null
+      },
+      "source_archive_sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+      "source_closure_id": "49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66"
+    },
+    {
+      "bytes": 86268696,
+      "inventory_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/inventory.json",
+      "inventory_sha256": "1c4f06ffdd913f927c49acc4e964a7aecee1213e35eed527cfd75273cfb7c0b9",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/lambda/bootstrap/bootstrap",
+      "sha256": "629b8f2bd9dbdffbae47bee08cff3ecf58c4e8f1f3f180575e6820aa579eda21",
+      "source_archive_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301960938,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943/source-and-build-closure.tar.gz",
+        "sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+        "version_id": null
+      },
+      "source_archive_sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+      "source_closure_id": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415"
+    },
+    {
+      "bytes": 14477096,
+      "inventory_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/inventory.json",
+      "inventory_sha256": "1c4f06ffdd913f927c49acc4e964a7aecee1213e35eed527cfd75273cfb7c0b9",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/lambda/telemetry-extension/bootstrap",
+      "sha256": "09d5c286f7fddb13562171bb9d8b6817c88bf828219757751a24097d059e1a5d",
+      "source_archive_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301960938,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943/source-and-build-closure.tar.gz",
+        "sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+        "version_id": null
+      },
+      "source_archive_sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+      "source_closure_id": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415"
+    },
+    {
+      "bytes": 5835029,
+      "inventory_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/inventory.json",
+      "inventory_sha256": "1c4f06ffdd913f927c49acc4e964a7aecee1213e35eed527cfd75273cfb7c0b9",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/telemetry-layer.zip",
+      "sha256": "59e4584c650fc0c8a36ce1c2db38b8519665e693262acfbd1a43902b38563d44",
+      "source_archive_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301960938,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943/source-and-build-closure.tar.gz",
+        "sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+        "version_id": null
+      },
+      "source_archive_sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+      "source_closure_id": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415"
+    },
+    {
+      "bytes": 23456,
+      "inventory_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/inventory.json",
+      "inventory_sha256": "1c4f06ffdd913f927c49acc4e964a7aecee1213e35eed527cfd75273cfb7c0b9",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+      "source_archive_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301960938,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943/source-and-build-closure.tar.gz",
+        "sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+        "version_id": null
+      },
+      "source_archive_sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+      "source_closure_id": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415"
+    },
+    {
+      "bytes": 29776334,
+      "inventory_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/inventory.json",
+      "inventory_sha256": "1c4f06ffdd913f927c49acc4e964a7aecee1213e35eed527cfd75273cfb7c0b9",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/worker.zip",
+      "sha256": "cb9316bc68704216cd2901c9033dc98d8f1392ecfda07655a89d3cad4bb0436c",
+      "source_archive_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301960938,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943/source-and-build-closure.tar.gz",
+        "sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+        "version_id": null
+      },
+      "source_archive_sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+      "source_closure_id": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415"
+    },
+    {
+      "bytes": 86264088,
+      "inventory_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/inventory.json",
+      "inventory_sha256": "2c0484a68cfdda767b3d7b68178bd59e4a5d0b1adc3adb2c7dc70d87cd4bf502",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/lambda/bootstrap/bootstrap",
+      "sha256": "9048f165e3efb9191947c70810b7edb8e80db722c45fab2956cbed1f51a57def",
+      "source_archive_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301947829,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66/source-and-build-closure.tar.gz",
+        "sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+        "version_id": null
+      },
+      "source_archive_sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+      "source_closure_id": "efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0"
+    },
+    {
+      "bytes": 14477096,
+      "inventory_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/inventory.json",
+      "inventory_sha256": "2c0484a68cfdda767b3d7b68178bd59e4a5d0b1adc3adb2c7dc70d87cd4bf502",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/lambda/telemetry-extension/bootstrap",
+      "sha256": "7197c6d4d8ff857c3981b989feb0356ecb9060c8560ecd7dcf2937045028227f",
+      "source_archive_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301947829,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66/source-and-build-closure.tar.gz",
+        "sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+        "version_id": null
+      },
+      "source_archive_sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+      "source_closure_id": "efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0"
+    },
+    {
+      "bytes": 5835034,
+      "inventory_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/inventory.json",
+      "inventory_sha256": "2c0484a68cfdda767b3d7b68178bd59e4a5d0b1adc3adb2c7dc70d87cd4bf502",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/telemetry-layer.zip",
+      "sha256": "ddaaf21f0353cfeaf4b0e320f5b2efb7c906c5b96eb204933f0a7d5f59e100c6",
+      "source_archive_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301947829,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66/source-and-build-closure.tar.gz",
+        "sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+        "version_id": null
+      },
+      "source_archive_sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+      "source_closure_id": "efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0"
+    },
+    {
+      "bytes": 23456,
+      "inventory_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/inventory.json",
+      "inventory_sha256": "2c0484a68cfdda767b3d7b68178bd59e4a5d0b1adc3adb2c7dc70d87cd4bf502",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/telemetry-limit-launcher",
+      "sha256": "13b78ffc7cca4c437eca8d863d86effc230761a7c8f14d1d5296ddccbb9875bb",
+      "source_archive_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301947829,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66/source-and-build-closure.tar.gz",
+        "sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+        "version_id": null
+      },
+      "source_archive_sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+      "source_closure_id": "efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0"
+    },
+    {
+      "bytes": 29774714,
+      "inventory_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/inventory.json",
+      "inventory_sha256": "2c0484a68cfdda767b3d7b68178bd59e4a5d0b1adc3adb2c7dc70d87cd4bf502",
+      "link_count": 1,
+      "path": "evidence/build/artifacts/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/worker.zip",
+      "sha256": "96d86997f3f48e21f2cd6ece7c71956148ff61c3e49e1b7fae5f63f811f2fb09",
+      "source_archive_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/source-and-build-closure.tar.gz",
+      "source_archive_remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301947829,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66/source-and-build-closure.tar.gz",
+        "sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+        "version_id": null
+      },
+      "source_archive_sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+      "source_closure_id": "efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0"
+    }
+  ],
+  "excluded_active_artifact_ids": [
+    "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+    "a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482"
+  ],
+  "items": [
+    {
+      "bytes": 230877860,
+      "full_get_receipt": {
+        "bytes": 230877860,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/3a629465108318bd99e6c1ebbd4e405cbd54cccf6b6791a05809270384942aae/64d71ecc0e01f87679332012eca14968c1507a963ebf6772d4f220c85eb6cf28/source-closure.tar.gz",
+        "put_status": "CREATED_IF_NONE_MATCH",
+        "sha256": "64d71ecc0e01f87679332012eca14968c1507a963ebf6772d4f220c85eb6cf28",
+        "version_id": null
+      },
+      "id": "3a629465108318bd99e6c1ebbd4e405cbd54cccf6b6791a05809270384942aae",
+      "inventory_path": "evidence/build/source-closure-v1/3a629465108318bd99e6c1ebbd4e405cbd54cccf6b6791a05809270384942aae/inventory.json",
+      "inventory_sha256": "096cd66ccabb74a04729a4ec82caac286de7e6d098b652f574444f79ee8a64bd",
+      "kind": "SOURCE_CLOSURE",
+      "link_count": 1,
+      "path": "evidence/build/source-closure-v1/3a629465108318bd99e6c1ebbd4e405cbd54cccf6b6791a05809270384942aae/source-closure.tar.gz",
+      "receipt_path": "evidence/build/source-closure-v1/3a629465108318bd99e6c1ebbd4e405cbd54cccf6b6791a05809270384942aae/receipt.json",
+      "receipt_sha256": "e6dca0a8edf1a7526713752414c67f160fb4b3d4a75ccb0d748574bcd3bb958b",
+      "receipt_status": "S3_FULL_GET_VERIFIED",
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 230877860,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/3a629465108318bd99e6c1ebbd4e405cbd54cccf6b6791a05809270384942aae/64d71ecc0e01f87679332012eca14968c1507a963ebf6772d4f220c85eb6cf28/source-closure.tar.gz",
+        "sha256": "64d71ecc0e01f87679332012eca14968c1507a963ebf6772d4f220c85eb6cf28",
+        "version_id": null
+      },
+      "sha256": "64d71ecc0e01f87679332012eca14968c1507a963ebf6772d4f220c85eb6cf28",
+      "verification_path": "evidence/build/source-closure-v1/3a629465108318bd99e6c1ebbd4e405cbd54cccf6b6791a05809270384942aae/upload-verification.json",
+      "verification_sha256": "c2eb8db6e48a51116f2e1a4e5e67ed85a8870d32b993abfe056019f3fe222939",
+      "verification_status": "ALL_S3_OBJECTS_FULL_GET_VERIFIED"
+    },
+    {
+      "bytes": 301935117,
+      "full_get_receipt": {
+        "bytes": 301935117,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9/source-and-build-closure.tar.gz",
+        "put_status": "CREATED_IF_NONE_MATCH",
+        "sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+        "version_id": null
+      },
+      "id": "49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66",
+      "inventory_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/inventory.json",
+      "inventory_sha256": "99e230d23f73089332ce39d1a79784e9d5ec48fe60be757ea3fbd908a25a872f",
+      "kind": "SOURCE_BUILD_CLOSURE",
+      "link_count": 1,
+      "path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/source-and-build-closure.tar.gz",
+      "receipt_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/upload-receipt.json",
+      "receipt_sha256": "f9a229ae2695901bbc15413bf15d1c289c2cd0b6110bf28512cc8c7531893205",
+      "receipt_status": "S3_FULL_GET_VERIFIED",
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301935117,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9/source-and-build-closure.tar.gz",
+        "sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+        "version_id": null
+      },
+      "sha256": "4b48f55e9323f7259e84f166e9c0da5a43fc1cd578af7c4e497b7d0b0d2dcfd9",
+      "verification_path": "evidence/build/source-closure-v1/49362546e1bb97f5022e94e43e12fdf4d2a8696941bf1d5517682f482d45cd66/upload-verification.json",
+      "verification_sha256": "6eabb8d49a572c51690e742e19408a2a0f9559a183db6e43334638e859a9d5f7",
+      "verification_status": "ALL_S3_OBJECTS_FULL_GET_VERIFIED"
+    },
+    {
+      "bytes": 230864958,
+      "full_get_receipt": {
+        "bytes": 230864958,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/80d5223d3d55655f0591402e5ba46fc4be57b58f7fdfe260054561bb54a713c0/7a1df207665d6703911c0809a6bc01926a497c14784a25257c1b91c16937ea0f/source-closure.tar.gz",
+        "put_status": "CREATED_IF_NONE_MATCH",
+        "sha256": "7a1df207665d6703911c0809a6bc01926a497c14784a25257c1b91c16937ea0f",
+        "version_id": null
+      },
+      "id": "80d5223d3d55655f0591402e5ba46fc4be57b58f7fdfe260054561bb54a713c0",
+      "inventory_path": "evidence/build/source-closure-v1/80d5223d3d55655f0591402e5ba46fc4be57b58f7fdfe260054561bb54a713c0/inventory.json",
+      "inventory_sha256": "809f58546fa939a489295b1a6a86b068e59967d93b2a0e2b6e70a3cf49de1869",
+      "kind": "SOURCE_CLOSURE",
+      "link_count": 1,
+      "path": "evidence/build/source-closure-v1/80d5223d3d55655f0591402e5ba46fc4be57b58f7fdfe260054561bb54a713c0/source-closure.tar.gz",
+      "receipt_path": "evidence/build/source-closure-v1/80d5223d3d55655f0591402e5ba46fc4be57b58f7fdfe260054561bb54a713c0/receipt.json",
+      "receipt_sha256": "e19ab5366a190c93b95d524f4a8384d0ab327d0428e6ce389655b3f28938289e",
+      "receipt_status": "S3_FULL_GET_VERIFIED",
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 230864958,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/80d5223d3d55655f0591402e5ba46fc4be57b58f7fdfe260054561bb54a713c0/7a1df207665d6703911c0809a6bc01926a497c14784a25257c1b91c16937ea0f/source-closure.tar.gz",
+        "sha256": "7a1df207665d6703911c0809a6bc01926a497c14784a25257c1b91c16937ea0f",
+        "version_id": null
+      },
+      "sha256": "7a1df207665d6703911c0809a6bc01926a497c14784a25257c1b91c16937ea0f",
+      "verification_path": "evidence/build/source-closure-v1/80d5223d3d55655f0591402e5ba46fc4be57b58f7fdfe260054561bb54a713c0/upload-verification.json",
+      "verification_sha256": "df32ce7efb43f44d9d247a379bb1dd52cae040ac473cd06234965ecc8a1e85f9",
+      "verification_status": "ALL_S3_OBJECTS_FULL_GET_VERIFIED"
+    },
+    {
+      "bytes": 301960938,
+      "full_get_receipt": {
+        "bytes": 301960938,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943/source-and-build-closure.tar.gz",
+        "put_status": "CREATED_IF_NONE_MATCH",
+        "sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+        "version_id": null
+      },
+      "id": "a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415",
+      "inventory_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/inventory.json",
+      "inventory_sha256": "1c4f06ffdd913f927c49acc4e964a7aecee1213e35eed527cfd75273cfb7c0b9",
+      "kind": "SOURCE_BUILD_CLOSURE",
+      "link_count": 1,
+      "path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/source-and-build-closure.tar.gz",
+      "receipt_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/upload-receipt.json",
+      "receipt_sha256": "5bccc3031ac2af012a910f4da80e4c95ae69ffc9cc10d36a7557a74501b14797",
+      "receipt_status": "S3_FULL_GET_VERIFIED",
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301960938,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943/source-and-build-closure.tar.gz",
+        "sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+        "version_id": null
+      },
+      "sha256": "56853f9a29ca2b79bcdbf396357b45be99357d061600718166432b9061c76943",
+      "verification_path": "evidence/build/source-closure-v1/a1af4df572783506fd95a7d48b71e75a13323ceb65e6367da03a231ee145b415/upload-verification.json",
+      "verification_sha256": "98d7fbbeaac459351f8adf49efac5b3f9fb99190bcf19150193cebdfcfde194f",
+      "verification_status": "ALL_S3_OBJECTS_FULL_GET_VERIFIED"
+    },
+    {
+      "bytes": 230869509,
+      "full_get_receipt": {
+        "bytes": 230869509,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/dc82bb46bf4eac6b93518be091c4504b720eed94cd041c5c64a9f62807336413/a451183f6f4f606aed070d812095bb0bb72dc36b5acb702d90c1d42b95c4d87a/source-closure.tar.gz",
+        "put_status": "CREATED_IF_NONE_MATCH",
+        "sha256": "a451183f6f4f606aed070d812095bb0bb72dc36b5acb702d90c1d42b95c4d87a",
+        "version_id": null
+      },
+      "id": "dc82bb46bf4eac6b93518be091c4504b720eed94cd041c5c64a9f62807336413",
+      "inventory_path": "evidence/build/source-closure-v1/dc82bb46bf4eac6b93518be091c4504b720eed94cd041c5c64a9f62807336413/inventory.json",
+      "inventory_sha256": "df56e9e99f8b2d45d1b0ba49c23e283d80f87cb2c99323009e768d3370e8fa74",
+      "kind": "SOURCE_CLOSURE",
+      "link_count": 1,
+      "path": "evidence/build/source-closure-v1/dc82bb46bf4eac6b93518be091c4504b720eed94cd041c5c64a9f62807336413/source-closure.tar.gz",
+      "receipt_path": "evidence/build/source-closure-v1/dc82bb46bf4eac6b93518be091c4504b720eed94cd041c5c64a9f62807336413/receipt.json",
+      "receipt_sha256": "a9059e1fe1563ff4ab6e6eacf5dbdc650917aec7d8b48a929b1b120af76d2a51",
+      "receipt_status": "S3_FULL_GET_VERIFIED",
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 230869509,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/dc82bb46bf4eac6b93518be091c4504b720eed94cd041c5c64a9f62807336413/a451183f6f4f606aed070d812095bb0bb72dc36b5acb702d90c1d42b95c4d87a/source-closure.tar.gz",
+        "sha256": "a451183f6f4f606aed070d812095bb0bb72dc36b5acb702d90c1d42b95c4d87a",
+        "version_id": null
+      },
+      "sha256": "a451183f6f4f606aed070d812095bb0bb72dc36b5acb702d90c1d42b95c4d87a",
+      "verification_path": "evidence/build/source-closure-v1/dc82bb46bf4eac6b93518be091c4504b720eed94cd041c5c64a9f62807336413/upload-verification.json",
+      "verification_sha256": "ef9aee50e824b6080232b3d6cf707a8739644cea45358a604a8713f5834ccf4c",
+      "verification_status": "ALL_S3_OBJECTS_FULL_GET_VERIFIED"
+    },
+    {
+      "bytes": 301947829,
+      "full_get_receipt": {
+        "bytes": 301947829,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66/source-and-build-closure.tar.gz",
+        "put_status": "CREATED_IF_NONE_MATCH",
+        "sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+        "version_id": null
+      },
+      "id": "efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0",
+      "inventory_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/inventory.json",
+      "inventory_sha256": "2c0484a68cfdda767b3d7b68178bd59e4a5d0b1adc3adb2c7dc70d87cd4bf502",
+      "kind": "SOURCE_BUILD_CLOSURE",
+      "link_count": 1,
+      "path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/source-and-build-closure.tar.gz",
+      "receipt_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/upload-receipt.json",
+      "receipt_sha256": "d47a76da3a3874eb23a5293458ade6ebf6f3dd9bf9f839d07a46ca94046d9ce3",
+      "receipt_status": "S3_FULL_GET_VERIFIED",
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 301947829,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66/source-and-build-closure.tar.gz",
+        "sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+        "version_id": null
+      },
+      "sha256": "a475825469ac3374b60691770ba803b782934ab5aba729f43ea8c11f45eb0a66",
+      "verification_path": "evidence/build/source-closure-v1/efa618e0cc05b7b12e5792d7c3348485960f41e76dcf23176955bc08cc9d5be0/upload-verification.json",
+      "verification_sha256": "f86c9c2d761e8a88c05675736216e284608eab70784671a989ba4e9b1f9d1f93",
+      "verification_status": "ALL_S3_OBJECTS_FULL_GET_VERIFIED"
+    },
+    {
+      "bytes": 77432472,
+      "full_get_receipt": {
+        "bytes": 77432472,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/base-delta/c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366/source-build-delta.tar.gz",
+        "put_state": "CREATED_IF_NONE_MATCH",
+        "sha256": "c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366",
+        "version_id": null
+      },
+      "id": "1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/delta",
+      "inventory_path": "evidence/build/source-closure-v1/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/delta-inventory.json",
+      "inventory_sha256": "d75e13899b2c25a2d665e69504562120521d92823558ca4bb018c24442c83ea6",
+      "kind": "SOURCE_DELTA",
+      "link_count": 1,
+      "path": "evidence/build/source-closure-v1/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/source-build-delta.tar.gz",
+      "receipt_path": "evidence/build/source-closure-v1/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/delta-upload-receipt.json",
+      "receipt_sha256": "35d5cfae76bdd748d32e4e644c0275e6cf615f4bbd123f2b5cd1c89b4d47de34",
+      "receipt_status": "DELTA_AND_INVENTORY_FULL_GET_VERIFIED",
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 77432472,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/base-delta/c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366/source-build-delta.tar.gz",
+        "sha256": "c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366",
+        "version_id": null
+      },
+      "sha256": "c81e3f978e97c2b2bbf51f5a43d7c1220106dea7db034460e7736e9350ece366",
+      "verification_path": "evidence/build/source-closure-v1/1948cce6997e81de10d84414749fb3f83d011bbf0300d945245b213125e1e565/delta-upload-verification.json",
+      "verification_sha256": "3fc89c857e86a3d6c7eb8d2ce961e5fc5d977d944f23f0f09a95b37c6ffe9c18",
+      "verification_status": "ALL_DELTA_S3_OBJECTS_FULL_GET_VERIFIED"
+    },
+    {
+      "bytes": 78822678,
+      "full_get_receipt": {
+        "bytes": 78822678,
+        "full_get_sha256_verified": true,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/base-delta/03a12cae5ff50326625cec0024f10f2aa4114ee025ae7497934ba4f593c6a20c/source-build-delta.tar.gz",
+        "put_state": "CREATED_IF_NONE_MATCH",
+        "sha256": "03a12cae5ff50326625cec0024f10f2aa4114ee025ae7497934ba4f593c6a20c",
+        "version_id": null
+      },
+      "id": "1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/delta-v2",
+      "inventory_path": "evidence/build/source-closure-v1/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/delta-v2/delta-inventory.json",
+      "inventory_sha256": "99e08a603797d93e02593d799a2c41d9f21e2abd8a0b974383f225e930eec78f",
+      "kind": "SOURCE_DELTA",
+      "link_count": 1,
+      "path": "evidence/build/source-closure-v1/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/delta-v2/source-build-delta.tar.gz",
+      "receipt_path": "evidence/build/source-closure-v1/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/delta-v2/delta-upload-receipt.json",
+      "receipt_sha256": "50be08d93f9fcc07e4b5acff6f93ac299c04e82e26875aad606cd54842bebbeb",
+      "receipt_status": "DELTA_AND_INVENTORY_FULL_GET_VERIFIED",
+      "remote_reference": {
+        "bucket": "harsh-lambda-full-v1-356764711652",
+        "bytes": 78822678,
+        "key": "campaigns/lambda-granular-v3-capture-r10/qualification-host/source-closure/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/base-delta/03a12cae5ff50326625cec0024f10f2aa4114ee025ae7497934ba4f593c6a20c/source-build-delta.tar.gz",
+        "sha256": "03a12cae5ff50326625cec0024f10f2aa4114ee025ae7497934ba4f593c6a20c",
+        "version_id": null
+      },
+      "sha256": "03a12cae5ff50326625cec0024f10f2aa4114ee025ae7497934ba4f593c6a20c",
+      "verification_path": "evidence/build/source-closure-v1/1f9c308dd76e21cac6206e57ce91d3a978158faa35f459c6c9ea84c127a7948f/delta-v2/delta-upload-verification.json",
+      "verification_sha256": "4156f6fef8d29c23e751b8de0a6fb7a29e6070536ce42e899e344b78895bf810",
+      "verification_status": "ALL_DELTA_S3_OBJECTS_FULL_GET_VERIFIED"
+    }
+  ],
+  "preservation_scope": "All receipts, inventories, manifests, build/deployment history, campaign source, active a796 target, and source-freezes/current outputs remain. Only exact listed archived bundle cache copies and three superseded five-file build artifact directories may be removed after durable restore pointers are created. No S3 deletion.",
+  "root_active_build_manifest_sha256": "f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463",
+  "root_marker": "capture-v10",
+  "schema_version": 1,
+  "selected_path_count": 23,
+  "status": "FIXED_REMOTE_VERIFIED_OLD_SOURCE_BUILD_CACHE_EVICTION_PLAN_NOT_APPLIED",
+  "unique_inode_bytes": 2163851641
+}
