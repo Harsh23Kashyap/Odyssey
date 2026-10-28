@@ -1,0 +1,24 @@
+{
+  "status": "GO_ROOT_SCOPED_CLI_READONLY_S3_VERIFICATION",
+  "source_sha256": "6eb5788b14e4fee3ddfe977f5e458f1dfcb3091e07eeef49d7969f95c7547ba5",
+  "verification_chunk": "086570",
+  "tests": "3 synthetic testmethods PASS0.008s; adversarial range/version/truncation/wholeSHA and scopedpath subcases",
+  "checks": [
+    "Full module reviewed",
+    "Max8 concurrent workers/8MiB ranges/1MiB streaming reads",
+    "HEAD current identity or pinned version then everyGET IfMatch+version",
+    "Exact206 ContentRange length ETag version and bounded body bytes",
+    "Complete unique ordered range coverage and combined full-objectSHA/length",
+    "Response bodies closed; partial evidence retained; failure never writes proof; HEAD failure recorded",
+    "CLI denies protectedkeys/localpaths, traversal and lexicalsymlinkancestors before localhash/network; fresh exact output scope",
+    "Named profile/region STSaccount SDKattempt1"
+  ],
+  "limits": [
+    "No network or actual source hashing by reviewer",
+    "Proof explicitly range-assembled, not single fullGET or stableversion whereabsent",
+    "Root must bind localexpected file SHA/length to original upload/source receipt before using proof for recovery",
+    "Library direct callers must supply already-scoped localoutput path; reviewed operational entrypoint is CLI",
+    "Partial range files retained intentionally for failure evidence; no cleanup/deletion claimed",
+    "No Lambda/ledger/active changes"
+  ]
+}

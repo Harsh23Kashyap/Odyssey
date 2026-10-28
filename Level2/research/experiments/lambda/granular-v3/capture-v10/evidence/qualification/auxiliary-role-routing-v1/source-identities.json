@@ -1,0 +1,8 @@
+{
+  "status": "OFFLINE_CANDIDATE_NOT_ADMITTED",
+  "files": {
+    "DESIGN.md": "fcfa729fcac3c6f2f5b868cdd7f31fc450654ef2adeb9e357be5803c7531b0e9",
+    "auxiliary_roles.py": "4375de82a8535cd00e519e719ad889cb49373f8f8e3587d3a154b9075fe696bc",
+    "test_auxiliary_roles.py": "24b615b5c2f1a98923c0cbab608d22efaf9dbcee61e57bab692e77cbd8396ffd"
+  }
+}

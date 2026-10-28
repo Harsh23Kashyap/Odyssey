@@ -1,0 +1,161 @@
+--- src/auxiliary.rs
++++ src/auxiliary.rs
+@@ -625,47 +625,58 @@
+         if self.schema != actual {
+             bail!("stream schema changed")
+         }
+-        for row in rows(batch)? {
+-            let mut typed = Vec::with_capacity(batch.num_columns());
+-            for field in batch.schema().fields() {
+-                let value = &row[field.name()];
+-                let kind = family(field.data_type());
+-                let cell = if value.is_null() {
+-                    json!(["null"])
+-                } else {
+-                    match kind {
+-                        "decimal" => json!([kind, decimal(value)?]),
+-                        "integer" => {
+-                            if !(value.is_i64() || value.is_u64()) {
+-                                bail!("integer lost exact representation")
+-                            };
+-                            json!([kind, value.to_string()])
++        // Keep JSON row materialization bounded independently of the Arrow
++        // RecordBatch size. `rows(batch)` serializes and parses the whole
++        // batch into owned maps, which exceeded the frozen worker telemetry
++        // heap for larger archived output fixtures. Slicing preserves row
++        // order and the exact per-row canonical bytes used by the digest.
++        let mut offset = 0;
++        while offset < batch.num_rows() {
++            let count = (batch.num_rows() - offset).min(ROUNDTRIP_ROW_WINDOW);
++            let window = batch.slice(offset, count);
++            for row in rows(&window)? {
++                let mut typed = Vec::with_capacity(batch.num_columns());
++                for field in batch.schema().fields() {
++                    let value = &row[field.name()];
++                    let kind = family(field.data_type());
++                    let cell = if value.is_null() {
++                        json!(["null"])
++                    } else {
++                        match kind {
++                            "decimal" => json!([kind, decimal(value)?]),
++                            "integer" => {
++                                if !(value.is_i64() || value.is_u64()) {
++                                    bail!("integer lost exact representation")
++                                };
++                                json!([kind, value.to_string()])
++                            }
++                            "string" | "date" => json!([
++                                kind,
++                                value
++                                    .as_str()
++                                    .context("string/date representation invalid")?
++                            ]),
++                            _ => json!([kind, value]),
+                         }
+-                        "string" | "date" => json!([
+-                            kind,
+-                            value
+-                                .as_str()
+-                                .context("string/date representation invalid")?
+-                        ]),
+-                        _ => json!([kind, value]),
+-                    }
+-                };
+-                typed.push(cell);
++                    };
++                    typed.push(cell);
++                }
++                let encoded = serde_json::to_vec(&typed)?;
++                let mut h = Sha256::new();
++                h.update(b"granular-v3-row-v1\0");
++                h.update(&encoded);
++                let first = h.finalize();
++                let mut h = Sha256::new();
++                h.update(b"granular-v3-row-v1-second\0");
++                h.update(&encoded);
++                let second = h.finalize();
++                add256(&mut self.first, &first);
++                add256(&mut self.second, &second);
++                self.ordered.update(first);
++                self.sorted.push(first.into())?;
++                self.count += 1;
+             }
+-            let encoded = serde_json::to_vec(&typed)?;
+-            let mut h = Sha256::new();
+-            h.update(b"granular-v3-row-v1\0");
+-            h.update(&encoded);
+-            let first = h.finalize();
+-            let mut h = Sha256::new();
+-            h.update(b"granular-v3-row-v1-second\0");
+-            h.update(&encoded);
+-            let second = h.finalize();
+-            add256(&mut self.first, &first);
+-            add256(&mut self.second, &second);
+-            self.ordered.update(first);
+-            self.sorted.push(first.into())?;
+-            self.count += 1;
++            offset += count;
+         }
+         self.batches += 1;
+         self.bytes += batch.get_array_memory_size() as u64;
+@@ -1943,7 +1954,60 @@
+         let digest_failure = run("digest", ipc, wrong_digest).unwrap();
+         assert_eq!(digest_failure["correctness_success"], false);
+         assert!(digest_failure["failure"]["message"].as_str().unwrap().contains("LOGICAL_DIGEST_MISMATCH"));
++
++        std::fs::remove_dir_all(root).unwrap();
++    }
++
++    #[test]
++    fn digest_window_boundaries_preserve_logical_hash_fields() {
++        let values = (0..300).map(|value| value as i64).collect::<Vec<_>>();
++        let root = std::env::temp_dir().join(format!(
++            "digest-window-parity-{}-{}",
++            std::process::id(),
++            std::time::SystemTime::now()
++                .duration_since(std::time::UNIX_EPOCH)
++                .unwrap()
++                .as_nanos()
++        ));
++        std::fs::create_dir_all(&root).unwrap();
++        let whole_batch = int_batch(values.clone());
++        let mut one_batch = StreamingDigest::new(
++            whole_batch.schema().as_ref(),
++            root.join("one"),
++        )
++        .unwrap();
++        one_batch.batch(&whole_batch).unwrap();
++        let whole = one_batch.finish().unwrap();
++        assert_eq!(whole["batch_array_bytes_sum"], whole_batch.get_array_memory_size());
+ 
++        let schema_batch = int_batch(values.clone());
++        let mut three_batches = StreamingDigest::new(
++            schema_batch.schema().as_ref(),
++            root.join("three"),
++        )
++        .unwrap();
++        let mut split_array_bytes = 0usize;
++        for chunk in values.chunks(100) {
++            let batch = int_batch(chunk.to_vec());
++            split_array_bytes += batch.get_array_memory_size();
++            three_batches.batch(&batch).unwrap();
++        }
++        let split = three_batches.finish().unwrap();
++        assert_eq!(split["batch_array_bytes_sum"], split_array_bytes);
++        for field in [
++            "algorithm",
++            "rows",
++            "schema",
++            "exact_types_supported",
++            "sum_sha256_mod_2_256",
++            "second_sum_sha256_mod_2_256",
++            "sorted_row_hashes_sha256",
++            "ordered_sha256",
++        ] {
++            assert_eq!(whole[field], split[field], "digest field {field}");
++        }
++        assert_eq!(whole["batches"], 1);
++        assert_eq!(split["batches"], 3);
+         std::fs::remove_dir_all(root).unwrap();
+     }
+ }

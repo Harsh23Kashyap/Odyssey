@@ -1,0 +1,146 @@
+--- original/controller.py
++++ candidate/controller.py
+@@ -235,38 +235,16 @@
+     if not workloads_path.is_file():
+         return None
+     workloads = json.loads(workloads_path.read_text())
+-    output_ids = {row['cell_id'] for row in workloads.get('output_cells', [])}
+-    if not output_ids:
+-        return None
+-    pending_bindings = {cell_id: {'role': 'pending',
+-        'role_manifest_sha256': digest(path) if path.is_file() else None}
+-        for cell_id in output_ids}
+-    if not path.is_file():
+-        return pending_bindings
+-    try:
+-        manifest = json.loads(path.read_text())
+-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+-        raise ValueError('OUTPUT_ROLE_MANIFEST_INVALID') from exc
++    from worker_roles import load_output_role, select_worker_role
++    from auxiliary_roles import load_auxiliary_roles, role_bindings_for_order
+     main_identity = {'source_freeze_sha256': generation.source_freeze_sha256,
+                      'build_manifest_sha256': generation.build_manifest_sha256,
+                      'worker_package_sha256': generation.worker_package_sha256,
+                      'telemetry_layer_sha256': generation.telemetry_layer_sha256,
+                      'telemetry_layer_arn': (main_index.get('telemetry_layer') or {}).get('arn')}
+-    if manifest.get('status') == 'PENDING_OUTPUT_ROLE_QUALIFICATION':
+-        if manifest.get('role') != 'output' or manifest.get('main_identity') != main_identity:
+-            raise ValueError('OUTPUT_ROLE_PENDING_TEMPLATE_MAIN_IDENTITY_MISMATCH')
+-        return pending_bindings
+-    from worker_roles import load_output_role, select_worker_role
+-    output_role = load_output_role(root, config,
+-        Path('evidence/qualification/output-only-deployment-v2/output-role.json'),
+-        main_identity=main_identity)
+     main_by_memory = {row['memory_mb']: row for row in main_index['functions']}
+-    result = {}
+-    for cell in order:
+-        selected = select_worker_role(cell, workloads, main_by_memory, output_role)
+-        if selected.get('role') == 'output':
+-            result[cell['cell_id']] = selected
+-    return result
++    output, t_role = load_auxiliary_roles(root, config, workloads, main_identity, main_by_memory, load_output_role, select_worker_role)
++    return role_bindings_for_order(order, workloads, main_by_memory, output, t_role, select_worker_role)
+ 
+ 
+ def deployment_generation_cohort(root, config, block, order, records, require_restart_review=False,
+@@ -307,13 +285,13 @@
+         if role_binding is not None:
+             if isinstance(role_binding, dict) and role_binding.get('role') == 'pending':
+                 return None
+-            if not isinstance(role_binding, dict) or role_binding.get('role') != 'output':
++            if not isinstance(role_binding, dict) or role_binding.get('role') not in ('output', 'auxiliary_t'):
+                 raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_INVALID')
+             row = role_binding.get('deployment')
+             if not isinstance(row, dict) or row.get('memory_mb') != memory:
+                 raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_INVALID')
+             return {'function_name': row.get('function_name'), 'version': row.get('version'),
+-                    'package_sha256': row.get('package_sha256'), 'role': 'output',
++                    'package_sha256': row.get('package_sha256'), 'role': role_binding['role'],
+                     'role_manifest_sha256': role_binding.get('role_manifest_sha256')}
+         current = by_memory.get(memory)
+         if not isinstance(current, dict):
+@@ -343,22 +321,15 @@
+         'function_prefix': generation.function_prefix,
+     }
+     if role_bindings:
+-        if all(row.get('role') == 'pending' for row in role_bindings.values()):
+-            role_manifests = {row.get('role_manifest_sha256') for row in role_bindings.values()}
+-            if len(role_manifests) != 1:
++        identity['role_generations'] = {}
++        for role in sorted({row['role'] for row in role_bindings.values()}):
++            members = {key: row for key, row in role_bindings.items() if row['role'] == role}
++            manifests = {row.get('role_manifest_sha256') for row in members.values()}
++            if role not in ('output', 'auxiliary_t') or len(manifests) != 1 or not next(iter(manifests)):
+                 raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_SET_INVALID')
+-            identity['role_generations'] = {'output': {'status': 'PENDING',
+-                'role_manifest_sha256': next(iter(role_manifests)),
+-                'output_cells': sorted(role_bindings)}}
+-        else:
+-            output_roles = {row.get('role_manifest_sha256') for row in role_bindings.values()}
+-            if len(output_roles) != 1 or not next(iter(output_roles)):
+-                raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_SET_INVALID')
+-            identity['role_generations'] = {'output': {
+-                'status': 'QUALIFIED', 'role_manifest_sha256': next(iter(output_roles)),
+-                'output_cells': sorted(role_bindings),
+-                'package_sha256s': sorted({row['deployment']['package_sha256'] for row in role_bindings.values()}),
+-            }}
++            identity['role_generations'][role] = {'status': 'QUALIFIED',
++                'role_manifest_sha256': next(iter(manifests)), ('output_cells' if role == 'output' else 'operator_cells'): sorted(members),
++                'package_sha256s': sorted({row['deployment']['package_sha256'] for row in members.values()})}
+     bridge_provenance = generation_bridge
+     receipt_path = root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json')
+     receipt_sha = None
+@@ -1498,7 +1469,7 @@
+     elif workload:
+         raise ValueError('AUXILIARY_PREINVOKE_CATALOG_REQUIRED')
+     selected_build = (worker_selection['package_sha256'] if worker_selection
+-                      and worker_selection.get('role') == 'output'
++                      and worker_selection.get('role') in ('output', 'auxiliary_t')
+                       else digest(build_artifact_path(root, 'worker_package_path', 'worker.zip')))
+     return {'schema_version': 3, 'campaign_id': config['campaign_id'], 'block': block,
+         'cell_id': cell['cell_id'], 'attempt_id': attempt_id, 'mode': 'auxiliary' if workload else 'fetch_only' if block == 'calibration' else 'capture_only',
+@@ -2300,8 +2271,8 @@
+                 atomic_create_json(base / 'prediction.json', prediction)
+                 append_jsonl(root / 'evidence/predictions/confirmation.jsonl', prediction)
+         dispatch_identity = {key: deployment[key] for key in ('function_name', 'version', 'package_sha256')}
+-        if worker_selection and worker_selection.get('role') == 'output':
+-            dispatch_identity.update(role='output', role_manifest_sha256=worker_selection['role_manifest_sha256'])
++        if worker_selection and worker_selection.get('role') in ('output', 'auxiliary_t'):
++            dispatch_identity.update(role=worker_selection['role'], role_manifest_sha256=worker_selection['role_manifest_sha256'])
+         dispatch = {'record_type': 'DISPATCH', 'schema_version': 3, 'block': block, 'cell_id': cell['cell_id'],
+                     'attempt_id': attempt_id, 'request_sha256': digest(base / 'request.json'),
+                     'request_path': str((base / 'request.json').relative_to(root)), 'dispatch_started_utc_ns': time.time_ns(),
+@@ -2468,26 +2439,14 @@
+                          'worker_package_sha256': generation.worker_package_sha256,
+                          'telemetry_layer_sha256': generation.telemetry_layer_sha256,
+                          'telemetry_layer_arn': (deployment.get('telemetry_layer') or {}).get('arn')}
+-        try:
+-            output_role = load_output_role(root, config,
+-                Path('evidence/qualification/output-only-deployment-v2/output-role.json'),
+-                main_identity=main_identity)
+-        except ValueError as error:
+-            if str(error) not in ('OUTPUT_ROLE_NOT_QUALIFIED', 'OUTPUT_ROLE_MANIFEST_MISSING'):
+-                raise
+-            output_role = None
++        from auxiliary_roles import load_auxiliary_roles, role_bindings_for_order
+         main_by_memory = {row['memory_mb']: row for row in deployment['functions']}
+-        output_ids = {row['cell_id'] for row in workloads.get('output_cells', [])}
+-        role_selections = {}
+-        for cell in order:
+-            if cell['cell_id'] in output_ids:
+-                role_selections[cell['cell_id']] = (select_worker_role(
+-                    cell, workloads, main_by_memory, output_role) if output_role is not None else None)
+-            else:
+-                role_selections[cell['cell_id']] = select_worker_role(cell, workloads, main_by_memory, None)
+-        selected_output = {cell_id: selection for cell_id, selection in role_selections.items()
+-                           if selection and selection.get('role') == 'output'}
+-        role_bindings = selected_output or None
++        output_role, t_role = load_auxiliary_roles(root, config, workloads, main_identity,
++            main_by_memory, load_output_role, select_worker_role)
++        role_selections = role_bindings_for_order(order, workloads, main_by_memory,
++            output_role, t_role, select_worker_role)
++        role_bindings = role_selections
++
+     cohort = deployment_generation_cohort(root, config, block, order, records,
+         require_restart_review=True, generation_override=generation,
+         generation_bridge=generation_bridge, role_bindings=role_bindings)

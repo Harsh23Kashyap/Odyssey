@@ -1,0 +1,12 @@
+{
+  "status": "SOURCE_TEST_DESIGN_GO_ONLY_NOT_COMPILED_OR_QUALIFIED",
+  "candidate_auxiliary_sha256": "66c88393e4bc4e4ec7d3e667544fd7a49da559a907ef7cf701178d5907892af6",
+  "base_auxiliary_sha256": "95e1ecf5a3c50344f7ce639fe7f0b9705c43e364ec2761a496ea69c106860b46",
+  "reviewed_change": "Bounded128-row JSON conversion, exact original typed hash/order/sums/sort, original per-input-batch physical accounting",
+  "test_design": "300-row one-vs-three logical digest invariance; independently measured physical array-byte sums and batch counts. Existing three-size two-format independent fixture oracle and typed null/decimal/duplicate tests retained.",
+  "limits": [
+    "No native tests compiled/run by reviewer",
+    "Requires full new immutable source/build/package closure and actual six warm positive Linux requests under unchanged heap/full trace",
+    "No cap changes, telemetry scope relabeling or runtime qualification by source review"
+  ]
+}

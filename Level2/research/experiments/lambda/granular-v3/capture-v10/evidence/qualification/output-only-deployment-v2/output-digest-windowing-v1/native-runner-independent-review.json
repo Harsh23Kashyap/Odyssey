@@ -1,0 +1,23 @@
+{
+  "status": "GO_ROOT_PLAN_THEN_GUARDED_NATIVE_TEST_EXECUTION",
+  "runner_sha256": "6f7e5ddb23c028d7a8b2b5967fb54b54d0cb2464d04bc59a67fa096272f524db",
+  "tests_sha256": "668ff699f6686dd30b8bd4ce4f447d5f03bdf500eeacf10bc0ca90d5e7e6a2ba",
+  "candidate_manifest_sha256": "a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482",
+  "verification_chunk": "e8876e",
+  "tests": "3 local runner tests PASS; actual candidate auxiliary #[test] count14 independently verified",
+  "checks": [
+    "Full runner source and final identity-validation delta read",
+    "Exact aux source SHA/bytes checked against runtime identity and immutable manifest; earlier filter metadata not misused as proof",
+    "Runner actual library filter auxiliary::tests expects14 passes and exit0",
+    "Sanitized environment/profile debug0 incremental0/toolchain version and Zig pin checks",
+    "External candidate-specific target and create-only logs",
+    "One-second48GiB floor process group interrupt/kill/reap",
+    "Candidate files revalidated after tests"
+  ],
+  "limits": [
+    "No native compilation or actual plan executed by reviewer",
+    "Polling cleanup can overshoot disk floor; no guarantee against unrelated writers",
+    "Actual14 native tests and exact new ELF six warm Linux requests remain required",
+    "Earlier07e/ef hashes are not this final reviewed subject"
+  ]
+}

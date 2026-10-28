@@ -1,0 +1,23 @@
+{
+  "status": "GO_ROOT_PREFLIGHT_THEN_FRESH_PREPARE_ONLY",
+  "preparer_sha256": "890586cbfe33ecd81145d5852f7ae976316e3f9eb6947d31e054726265cb945c",
+  "tests_sha256": "2d2e7983d4aa71850ce00fd1e4e023c95f7659a8e362128274b3e0b262a334c9",
+  "plan_sha256": "2c4fc5539c7806a1fcebb5d5f2cd9b7ad8e57febdd168e49363e3d6a4dbcd86b",
+  "source_review_sha256": "e3502c935335cfdb7dcc1b243d1bbafdbb4da261ae4c51ed8ffda669ad2fd7e9",
+  "verification_chunk": "72151b",
+  "tests": "2 PASS 0.001s",
+  "checks": [
+    "Exact source/test/plan hashes",
+    "Cloned base manifest exact original pin and new rows hash equal preflight",
+    "Regenerated identity nonnull and separately pinned to preflight; exactly two intended changed files excluded from base comparison",
+    "Original untouched files checked against immutable original rows",
+    "Dangling destination symlink refusal",
+    "Native filters use library target rather than bootstrap binary"
+  ],
+  "limits": [
+    "No source copy/build/VM/AWS by reviewer",
+    "Native test execution counts must be checked: boundary1, archived_fixture_only_path2; retain typed digest oracle test",
+    "Actual new ELF warm six requests under unchanged heap/full trace still required",
+    "Final copied file-set excludes manifest basename broadly, but base exact pinned set contains no nested such names and equality rejects additions; no current correctness blocker"
+  ]
+}

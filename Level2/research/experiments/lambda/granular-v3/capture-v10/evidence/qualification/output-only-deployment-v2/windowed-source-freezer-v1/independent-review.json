@@ -1,0 +1,22 @@
+{
+  "status": "GO_ROOT_READONLY_PREFLIGHT_THEN_FRESH_SOURCE_ARCHIVE",
+  "source_sha256": "d28519ad1fd678c283e89e2d5a164c3d13ed3cc1b444cbea3bad854c7d8133a0",
+  "source_candidate_manifest_sha256": "a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482",
+  "verification_chunk": "08ecce",
+  "tests": "2 synthetic tests PASS0.005s",
+  "checks": [
+    "Full source read",
+    "Exact manifest/files-manifest/count24479 and actual file set",
+    "Add-time source full hash and length",
+    "Deterministic sorted PAX tar and gzip mtime0 emptyfilename level1 metadata",
+    "Full archive member bytes/hash/readback and complete member set",
+    "Final live source file rehash before success",
+    "Create-only outputs and explicit not built/not qualified/not deployed statuses"
+  ],
+  "limits": [
+    "No actual large archive or source hash sweep by reviewer",
+    "No AWS/build/VM/active changes",
+    "Archive modes preserve current source stat like historical recipe; manifest identities pin source bytes, not modes",
+    "Actual freeze remains root operation"
+  ]
+}

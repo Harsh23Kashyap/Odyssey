@@ -1,0 +1,13 @@
+{
+  "status": "UNQUALIFIED_CANDIDATE",
+  "files": {
+    "README.md": "9538ab2f660156ff2f6a78cb64e1fbbf242617df0133a1d882653d99e9995e4c",
+    "candidate/auxiliary_roles.py": "1e84652c112eba3e70311dce4907b3cdb27084a0344bbe4b5c07636ece244a65",
+    "candidate/controller.py": "7d5c1f285fe3041d98a8ba7028f164c26c0a27cd363902f4681ce62c59f64cea",
+    "candidate/worker_roles.py": "7634e2c34dc70b765d19c6fce1c2f055276e7bcf7c9b8017c2b9681a5ca64b09",
+    "controller.diff": "d7af8e2998cba214c22526371954f6bbc405a6864f8bd57a5a85753b650628c2",
+    "original/controller.py": "33267761de8fbd7adfcb5c0d72e8a6158f33627ac7a0815f80289cffe44f2687",
+    "original/worker_roles.py": "7634e2c34dc70b765d19c6fce1c2f055276e7bcf7c9b8017c2b9681a5ca64b09",
+    "test_integration.py": "01700e1622ca2a9b0a821a81540adeb2d9b85d5078ebe230af2944b3d01106e8"
+  }
+}

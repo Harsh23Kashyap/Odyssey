@@ -1,0 +1,33 @@
+--- original/campaign.py
++++ candidate/campaign.py
+@@ -1070,7 +1070,12 @@
+             require_gate(root, prerequisites[block])
+         return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
+     if command == 'qualification':
+-        return qualify_capture(root, config)
++        result = qualify_capture(root, config)
++        if getattr(args, 'auxiliary_role_manifest', None):
++            from auxiliary_roles import qualification_artifacts
++            result['artifact_paths'] = [*result.get('artifact_paths', []),
++                *qualification_artifacts(root, config, args.auxiliary_role_manifest)]
++        return result
+     if command == 'operator-mapping':
+         require_gate(root, 'readiness')
+         exported = Path(directory) / 'readiness.jsonl'
+@@ -1213,6 +1218,7 @@
+         'readiness', 'stress', 'calibration', 'overhead', 'qualification', 'operator-mapping', 'auxiliary', 'discovery', 'freeze', 'confirmation',
+         'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal'])
+     parser.add_argument('--root', type=Path, default=ROOT)
++    parser.add_argument('--auxiliary-role-manifest', type=Path)
+     parser.add_argument('--source', type=Path); parser.add_argument('--output', type=Path)
+     parser.add_argument('--manifest', type=Path); parser.add_argument('--block')
+     parser.add_argument('--archive-scope', choices=['full-local', 'local-analysis', 'remote-complete'], default='full-local')
+@@ -1228,6 +1234,8 @@
+         parser.error('limit must be positive')
+     if args.output and not args.output.is_absolute():
+         args.output = root / args.output
++    if args.auxiliary_role_manifest is not None and args.command != 'qualification':
++        parser.error('--auxiliary-role-manifest is valid only for qualification')
+     with campaign_lock(root):
+         if args.command in ('status', 'render-journal'):
+             result = dispatch(args, root, config, None)

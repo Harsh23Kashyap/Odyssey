@@ -1,0 +1,21 @@
+{
+  "status": "GO_ROOT_PREFLIGHT_THEN_GUARDED_RESUME_ONLY_AFTER_DISK_FLOOR",
+  "runner_sha256": "b0dabb5a183a81a6e854b18afc67364a7922f66344a28ceb550d61dee6705b89",
+  "tests_sha256": "928cb010ec1d6edb37a407655a4a7b4daa3ed0b66aca17d636de567c45057224",
+  "verification_chunk": "6d9841",
+  "tests": "3 PASS0.001s",
+  "checks": [
+    "Full source read",
+    "Pinned6f native runner checked before import",
+    "Exact original disk-stop receipt b8cd419a with no executed test summary",
+    "Same existing Cargo target and command14; fresh r2 logs, no targetreset or r1 mutation",
+    "Postchild immutable candidate/r1/ownsource validation before terminal result",
+    "Original48GiB1second processgroup interrupt/kill/reap monitoring retained"
+  ],
+  "limits": [
+    "No native run/preflight source hashing/VM/AWS by reviewer",
+    "Current disk-floor refusal must remain binding until actual headroom restored",
+    "Polling cleanup may overshoot; unrelated writers uncontrolled",
+    "Native pass still separate from actual warm Linux qualification"
+  ]
+}

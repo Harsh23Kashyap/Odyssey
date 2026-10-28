@@ -1,0 +1,22 @@
+{
+  "status": "GO_STAGED_RUNNER_ONLY_REAL_R2_SUCCESS_REQUIRED_BEFORE_BUILD",
+  "runner_sha256": "c6a27821630023eddec83a28e01865eee9ce2f945b31d1e9506f3a135056cc37",
+  "tests_sha256": "0cf6b39ae0258a9cda68e03484f7d915ef74d7f397a36ab78e38671b7b88fb5b",
+  "verification_chunk": "1c8ff1",
+  "tests": "4 in-memory regression tests PASS0.003s",
+  "checks": [
+    "Full module reviewed",
+    "Mandatory real native-tests-r2 result with exact resume runner/command14/status/target and original pinned r1 disk-stop receipt; no r1-only branch",
+    "Exact candidate/freeze/archive/memberproof/toolchain and standalone cargo-lambda lambda build argv",
+    "Same existing target, fresh Lambda/release outputs",
+    "One-second48GiB processgroup stop/reap",
+    "Postbuild candidate/r1/r2/freeze/ownsource revalidation",
+    "CLI success requires exit0 actualELF64little-endian x86_64"
+  ],
+  "limits": [
+    "No actual native result manufactured or build executed by reviewer",
+    "Real r2 success currently absent; operational build remains blocked until it exists and root reviews its hash",
+    "No VM/AWS/deployment/qualification by this review",
+    "Optional S3receipt arriving midbuild can conservatively fail final freeze equality; not a false success"
+  ]
+}
