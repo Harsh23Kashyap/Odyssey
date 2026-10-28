@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Authoritative checkpoint:** AWS authentication is restored and cloud work is active. All 40 readiness configurations remain accepted. Six low-memory stress configurations passed correctness and complete trace/archive/platform/identity/cleanup checks. Q18/SF10/1,769 MB/N2 exhausted its exact two-attempt cap with two typed ENGINE_MEMORY_EXHAUSTED outcomes; production state marks it CONFIRMED_INFEASIBLE_IN_CAPTURE. Both original auditor sessions received complete S3-only proof audits. The last accepted checkpoint is eight settled worker attempts across seven terminal configurations, with six feasible and one infeasible. Q1/SF10/1,769 MB/N2 passed in action 74d9e9f56ae9405db72107b4d314be0a. The next bounded Q18/SF1/1,769 MB/N1 slice is running and is not yet counted as accepted. No actual reserve evidence has been opened.
+**Authoritative checkpoint:** AWS authentication is restored and cloud work is active. All 40 readiness configurations remain accepted. Seven low-memory stress configurations passed correctness and all eight trace/archive/platform/identity/cleanup checks. Q18/SF10/1,769 MB/N2 exhausted its exact two-attempt cap with two typed ENGINE_MEMORY_EXHAUSTED outcomes and is CONFIRMED_INFEASIBLE_IN_CAPTURE; both original failure audits are complete. The accepted checkpoint is nine settled worker attempts across eight terminal configurations: seven feasible and one infeasible. The latest Q18/SF1/1,769 MB/N1 slice passed in action 5dffda8d265546809ad83ec2b3e677b7. The next baseline is being prepared and grants no admission by itself. No actual reserve evidence has been opened.
 
 **Output engineering:** the corrected archived-r3 source closure now includes all declared dependency files and excludes only three generated crate-cache roots. Its deterministic source archive is fully verified locally and on S3. Actual x86-64 Linux compilation passed with the source unchanged; the verified ELF is packaged in a new Lambda ZIP while the telemetry layer/launcher/helper remain byte-identical. Linux execution qualification and output-role deployment remain pending. Earlier incomplete/overcaptured source candidates and failed builds are preserved and explicitly scoped as historical failures. The main qualified worker remains unchanged. No new model has been fitted.
 
@@ -125423,10 +125423,18 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 7192fa5bf15e435f956aefa22576c40f | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/7192fa5bf15e435f956aefa22576c40f/terminal.json) |
 | 7356c265e6f1422080643956cf6cc820 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7356c265e6f1422080643956cf6cc820/terminal.json) |
 | 0658c0fc19d24fd7a905af25731ee182 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0658c0fc19d24fd7a905af25731ee182/terminal.json) |
-| 5dffda8d265546809ad83ec2b3e677b7 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/5dffda8d265546809ad83ec2b3e677b7/started.json) |
-| a303a2e11d8b4db99d6c3d9ba32f1712 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/a303a2e11d8b4db99d6c3d9ba32f1712/started.json) |
+| 5dffda8d265546809ad83ec2b3e677b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5dffda8d265546809ad83ec2b3e677b7/terminal.json) |
+| a303a2e11d8b4db99d6c3d9ba32f1712 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a303a2e11d8b4db99d6c3d9ba32f1712/terminal.json) |
 | 547335d5d8394dd19ca54c467687d994 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/547335d5d8394dd19ca54c467687d994/terminal.json) |
 | a88a816e445a4f699f6a269e63dd18bd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a88a816e445a4f699f6a269e63dd18bd/terminal.json) |
+| 1cd7d0e6a2fe4731af22f6516a45fbf2 | run-local-entrypoint-with-postresponse-fullget-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/1cd7d0e6a2fe4731af22f6516a45fbf2/terminal.json) |
+| 4a6a9a7f95d64531be18be4b27ead964 | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/4a6a9a7f95d64531be18be4b27ead964/terminal.json) |
+| 4b5f5275c00b4713820f53b3c7511e87 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4b5f5275c00b4713820f53b3c7511e87/terminal.json) |
+| 6989a77f423f453287ed96f996344a11 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6989a77f423f453287ed96f996344a11/terminal.json) |
+| 4dbb53bb17f149b2a8327a884e27e8cf | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/4dbb53bb17f149b2a8327a884e27e8cf/started.json) |
+| 089eeecd01d648fda8a37f15bf7d6bcf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/089eeecd01d648fda8a37f15bf7d6bcf/terminal.json) |
+| 74178e2876e7490e9c16312372124fe4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/74178e2876e7490e9c16312372124fe4/terminal.json) |
+| 7379d1b676d74a49870f406f1b6bcdcd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7379d1b676d74a49870f406f1b6bcdcd/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -199012,7 +199020,7 @@ python3 -
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 5dffda8d265546809ad83ec2b3e677b7</summary>
+<details><summary>engineering-command · SUCCEEDED · 5dffda8d265546809ad83ec2b3e677b7</summary>
 
 **Why:** Capture one admitted Q18 SF1 N1 stress attempt and audit its evidence; unchanged global/shared/per-cell limits.
 
@@ -199024,9 +199032,9 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-28T15:59:23.135547+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-28T15:59:23.135547+00:00 · **UTC completion:** 2026-10-28T16:07:27.670178+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -199035,11 +199043,11 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/5dffda8d265546809ad83ec2b3e677b7/started.json)
+[Machine receipt](capture-v10/evidence/actions/5dffda8d265546809ad83ec2b3e677b7/terminal.json)
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · a303a2e11d8b4db99d6c3d9ba32f1712</summary>
+<details><summary>engineering-command · FAILED · a303a2e11d8b4db99d6c3d9ba32f1712</summary>
 
 **Why:** Archive the four independently reviewed output-package artifacts with conditional content-addressed writes and complete GET checks; no Lambda invocation.
 
@@ -199051,9 +199059,9 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-28T15:59:56.523595+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-28T15:59:56.523595+00:00 · **UTC completion:** 2026-10-28T16:03:01.374630+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -199061,8 +199069,10 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', 'evidence/qualification/output-package-archive-v1/archive_package.py', '--root', '.', '--plan', 'evidence/qualification/output-package-archive-v1/archive-plan.json', '--plan-sha', 'dc8350b03fc0b5f6cd0b828d8a55b16bde7d9b9d2aba7176cc874f395907b81b', '--apply']' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/a303a2e11d8b4db99d6c3d9ba32f1712/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/a303a2e11d8b4db99d6c3d9ba32f1712/terminal.json)
 
 </details>
 
@@ -199117,6 +199127,245 @@ python3 -
 
 
 [Machine receipt](capture-v10/evidence/actions/a88a816e445a4f699f6a269e63dd18bd/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · SUCCEEDED · 1cd7d0e6a2fe4731af22f6516a45fbf2</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/e6180cf6-5da8-4064-adee-e9114e71d66c/batch-01/stress-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:02:46.018574+00:00 · **UTC completion:** 2026-10-28T16:07:03.956994+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "auditor_control_s3_retries_added": true,
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/e6180cf6-5da8-4064-adee-e9114e71d66c/batch-01/stress-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "hard_wall_deadline": false,
+  "http_or_aws_retries_added": true,
+  "ip_overrides": false,
+  "read_only_lambda_metadata_route": true,
+  "retry_scope": "post-response-full-object-and-owned-session-control-json",
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+  "worker_invoke_retries_added": false
+}
+```
+
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/e6180cf6-5da8-4064-adee-e9114e71d66c/batch-01/stress-cli/dns-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/e6180cf6-5da8-4064-adee-e9114e71d66c/batch-01/stress-cli/dns-events.jsonl) · SHA-256 `b41c0aafac7d9a06cb1eac9ad0d64b252811a9ae45349b80c94be88a171e28a5`
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/e6180cf6-5da8-4064-adee-e9114e71d66c/batch-01/stress-cli/full-get-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/e6180cf6-5da8-4064-adee-e9114e71d66c/batch-01/stress-cli/full-get-events.jsonl) · SHA-256 `08971186e95cd92873a4e875d6473d3d97d294373d008ff72602dd687391b36a`
+
+[Machine receipt](capture-v10/evidence/actions/1cd7d0e6a2fe4731af22f6516a45fbf2/terminal.json)
+
+</details>
+
+<details><summary>stress · SUCCEEDED · 4a6a9a7f95d64531be18be4b27ead964</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpCwwdaL/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:02:46.088780+00:00 · **UTC completion:** 2026-10-28T16:07:03.949644+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "stress",
+  "completed_cells": 7,
+  "exhausted_cells": 1,
+  "new_attempts": 1,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/stress.jsonl](capture-v10/evidence/raw/stress.jsonl) · SHA-256 `4db32a7c81a6af65773443de4577490bad7ff28dcdd4d5875fb14694fff05878`
+
+[Machine receipt](capture-v10/evidence/actions/4a6a9a7f95d64531be18be4b27ead964/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4b5f5275c00b4713820f53b3c7511e87</summary>
+
+**Why:** Explain partial output archive failure and preserve two independently complete receipts without claiming closure.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:04:21.961550+00:00 · **UTC completion:** 2026-10-28T16:04:22.034229+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4b5f5275c00b4713820f53b3c7511e87/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6989a77f423f453287ed96f996344a11</summary>
+
+**Why:** Independently preflight exact two-artifact archive continuation against retained receipts; zero network and no publication.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/output-package-archive-resume-v2/resume_archive.py --root . --script-sha e019b95593681f5cce90b39f0a5a393e8a0f72977e261a0c2108ef35d289b75f
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:06:47.528472+00:00 · **UTC completion:** 2026-10-28T16:06:47.620086+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6989a77f423f453287ed96f996344a11/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 4dbb53bb17f149b2a8327a884e27e8cf</summary>
+
+**Why:** Prepare fresh one-attempt stress baseline after completed Q18 SF1 N1 slice; preparation alone grants no admission.
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python evidence/qualification/postresponse-transport-v17/baseline-builder-v1/prepare_stress_baseline.py --root . --output evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r10.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:07:34.366970+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4dbb53bb17f149b2a8327a884e27e8cf/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 089eeecd01d648fda8a37f15bf7d6bcf</summary>
+
+**Why:** Complete the two remaining output-package metadata archives using the independently preflighted continuation, retaining both original full-GET receipts and original failure.
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python evidence/qualification/output-package-archive-resume-v2/resume_archive.py --root . --script-sha e019b95593681f5cce90b39f0a5a393e8a0f72977e261a0c2108ef35d289b75f --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:07:42.810199+00:00 · **UTC completion:** 2026-10-28T16:07:47.258913+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/089eeecd01d648fda8a37f15bf7d6bcf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 74178e2876e7490e9c16312372124fe4</summary>
+
+**Why:** Verify four output-package archive receipts across the original and continuation and update the current journal from settled Q18 evidence.
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:08:08.751086+00:00 · **UTC completion:** 2026-10-28T16:08:08.821316+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/74178e2876e7490e9c16312372124fe4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7379d1b676d74a49870f406f1b6bcdcd</summary>
+
+**Why:** Verify staged currentV17 measurement/fault context bindings, exact phase scopes, pending-before-import, same-package baseline publication and actual no-reserve counter guard using synthetic roots only
+
+**Command:**
+
+~~~sh
+python -m unittest discover -s evidence/qualification/measurement-fault-context-v1 -p test_context.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T16:08:34.208923+00:00 · **UTC completion:** 2026-10-28T16:08:34.385558+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7379d1b676d74a49870f406f1b6bcdcd/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -201980,3 +202229,15 @@ Actual package action `109a3dfdd7d24439b1f20e2195c3605d` passed: worker.zip SHA 
 ### Reference coverage audit — 28 October 2026
 
 Recorded action 547335d5d8394dd19ca54c467687d994 verified all twenty Q1/Q3/Q6/Q9/Q18 × SF1/2/5/10 stored DuckDB reference records against the coverage manifest hashes, query/scale identities, row counts, oracle provenance and numerical policies. All twenty carry DUCKDB_REFERENCE_GENERATED status. This action audited the stored evidence; it did not rerun SQL. The machine receipt is capture-v10/evidence/qualification/main-reference-coverage-audit-v1/audit.json. This is broader than the historical five-SF1-only check and does not change the frozen reference gate.
+
+
+### Output-package archive — partial durable success, 28 October
+
+Action a303a2e11d8b4db99d6c3d9ba32f1712 fully uploaded/read back the 29,851,112-byte worker ZIP and 5,840,594-byte unchanged telemetry layer. Their individual SHA-256 receipts are durable under capture-v10/evidence/qualification/output-package-archive-v1/actual-r3/. The next build-manifest HEAD encountered ConnectionClosedError; the old archiver error handler then attempted .get on a null response and raised AttributeError. The traceback preserves both causes. Two verified artifacts do not establish four-artifact archive closure. A separate bounded continuation will retain these original receipts and verify only the two remaining metadata objects. No Lambda was invoked by the archive action.
+
+Branch push ed7793a27 succeeded, preserving corrected source/build/package recipes and manifests, independent reviews, the twenty-reference audit and updated study guide. Large binary/source bytes remain in the content-addressed S3 archive.
+
+
+### Four output-package archives verified — 28 October
+
+Continuation action 089eeecd01d648fda8a37f15bf7d6bcf verified the two remaining build-manifest and package-proof metadata objects. The aggregate proof links the original worker ZIP/layer full-GET receipts without claiming they were reread by this continuation. All four artifacts now have full-byte SHA-256 verification across the original and resumed actions. Original ConnectionClosedError/AttributeError failure evidence is retained. Proof: capture-v10/evidence/qualification/output-package-archive-resume-v2/actual-r3/archive-proof.json. This establishes archive closure for these four package artifacts, not output-worker Linux qualification, deployment or campaign completion.

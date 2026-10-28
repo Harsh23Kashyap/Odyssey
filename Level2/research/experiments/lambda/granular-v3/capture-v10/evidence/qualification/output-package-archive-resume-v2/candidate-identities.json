@@ -1,0 +1,16 @@
+{
+  "aws_calls": 0,
+  "files": {
+    "README.md": "e5691e7a8a421238fd5667933e9253a2a0ff18112679a2d8083a1fc7c7ead005",
+    "resume_archive.py": "e019b95593681f5cce90b39f0a5a393e8a0f72977e261a0c2108ef35d289b75f",
+    "test_resume_archive.py": "7fbc056e70e23f3cc6d64ce74aca133e8b77c52fb13c2a0914f945c2823db3f3"
+  },
+  "lambda_invocations": 0,
+  "status": "FROZEN_FOR_ROOT_REVIEW_NO_AWS",
+  "tests": {
+    "count": 6,
+    "elapsed_seconds": 0.118,
+    "exit_code": 0,
+    "tool_chunk": "65e616"
+  }
+}
