@@ -2,7 +2,7 @@
 
 ## Current status and next action
 
-**Authoritative checkpoint:** AWS authentication is restored and cloud work is active. All 40 readiness configurations remain accepted. Three low-memory stress configurations passed correctness and complete trace/archive/platform/identity/cleanup checks. Q18/SF10/1,769 MB/N2 exhausted its exact two-attempt cap with two typed ENGINE_MEMORY_EXHAUSTED outcomes; production state marks it CONFIRMED_INFEASIBLE_IN_CAPTURE. Both original auditor sessions received complete S3-only proof audits. Thus the last audited stress checkpoint is five settled worker attempts across four terminal configurations, with three feasible and one infeasible. A fresh bounded Q6/SF1/1,769 MB/N1 slice is in progress; it is not yet counted as accepted. No actual reserve evidence has been opened.
+**Authoritative checkpoint:** AWS authentication is restored and cloud work is active. All 40 readiness configurations remain accepted. Four low-memory stress configurations passed correctness and complete trace/archive/platform/identity/cleanup checks. Q18/SF10/1,769 MB/N2 exhausted its exact two-attempt cap with two typed ENGINE_MEMORY_EXHAUSTED outcomes; production state marks it CONFIRMED_INFEASIBLE_IN_CAPTURE. Both original auditor sessions received complete S3-only proof audits. Thus the last audited stress checkpoint is six settled worker attempts across five terminal configurations, with four feasible and one infeasible. The newly accepted Q6/SF1/1,769 MB/N1 slice passed all eight flags and its full-GET audit. The next bounded Q9/SF10/1,769 MB/N1 slice is in progress and is not yet counted as accepted. No actual reserve evidence has been opened.
 
 **Output engineering:** all three reference-checked Arrow fixtures were actually uploaded to S3 and read back completely. A separate source candidate and deterministic archive were created and fully hash-verified locally and on S3. Actual compilation then exposed an incomplete dependency selection: four legitimate cc source files under src/target had been excluded by a generic target-folder rule. The archived first candidate is preserved and explicitly superseded; a corrected selector and full per-file Cargo checksum validation are being implemented. No output binary, Lambda deployment or output timing success is claimed. The main qualified worker and its identities remain unchanged. Reviewed model-promotion, bounded later-phase runners and the sealed-reserve capture candidate remain staged code rather than completed measurements or a fitted new model.
 
@@ -125401,6 +125401,11 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 1af4facc26d342609fe9804cb1b91d14 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1af4facc26d342609fe9804cb1b91d14/terminal.json) |
 | a29f429c197a4bbdab7880c4e0d2f910 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a29f429c197a4bbdab7880c4e0d2f910/terminal.json) |
 | f47b2caff45e4333a0bdd46d38c6b7b8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f47b2caff45e4333a0bdd46d38c6b7b8/terminal.json) |
+| 1d42178b5b654fa1aeb976ac43de8da6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1d42178b5b654fa1aeb976ac43de8da6/terminal.json) |
+| 5e7d40110d9146bba12779ec592dbbdc | run-local-entrypoint-with-postresponse-fullget-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e7d40110d9146bba12779ec592dbbdc/terminal.json) |
+| 1020a427109046edb611bb100dec66b0 | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/1020a427109046edb611bb100dec66b0/terminal.json) |
+| f2ce172a2d1240febf047cc2f60cc5be | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f2ce172a2d1240febf047cc2f60cc5be/terminal.json) |
+| b90edaacfa0e4f95841ba4164a86bce2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b90edaacfa0e4f95841ba4164a86bce2/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -198299,6 +198304,167 @@ p=q/"q18-failed-session-audit-r2/audit-terminal.json";assert hashlib.sha256(p.re
 [Machine receipt](capture-v10/evidence/actions/f47b2caff45e4333a0bdd46d38c6b7b8/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 1d42178b5b654fa1aeb976ac43de8da6</summary>
+
+**Why:** Continue bounded stress capture on next Q6 SF1 N1 cell with fresh r6 root-reviewed baseline; Q18 cap remains exhausted and its two audited failures stay charged.
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python evidence/qualification/postresponse-transport-v17/stress_supervisor.py --root . --baseline evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r6.reviewed.json --baseline-sha d8704f2d1636de51b40b1032f35ad805cf4dd638a46819641e08441afe9f1ec1 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:47:44.705584+00:00 · **UTC completion:** 2026-10-28T14:51:55.617866+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1d42178b5b654fa1aeb976ac43de8da6/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · SUCCEEDED · 5e7d40110d9146bba12779ec592dbbdc</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/452f0747-f333-4916-b294-fd4c8e15c180/batch-01/stress-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:49:17.136796+00:00 · **UTC completion:** 2026-10-28T14:51:39.840832+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "auditor_control_s3_retries_added": true,
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/452f0747-f333-4916-b294-fd4c8e15c180/batch-01/stress-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "hard_wall_deadline": false,
+  "http_or_aws_retries_added": true,
+  "ip_overrides": false,
+  "read_only_lambda_metadata_route": true,
+  "retry_scope": "post-response-full-object-and-owned-session-control-json",
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+  "worker_invoke_retries_added": false
+}
+```
+
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/452f0747-f333-4916-b294-fd4c8e15c180/batch-01/stress-cli/dns-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/452f0747-f333-4916-b294-fd4c8e15c180/batch-01/stress-cli/dns-events.jsonl) · SHA-256 `068ed3fb2643df3bf3ab87a1332056fd9d642b7e5e53a0e3ce3ba3e950075dfc`
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/452f0747-f333-4916-b294-fd4c8e15c180/batch-01/stress-cli/full-get-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/452f0747-f333-4916-b294-fd4c8e15c180/batch-01/stress-cli/full-get-events.jsonl) · SHA-256 `72a13f031b6939f55a78ae301ce090fd23134b6a501b85cf82287b1915065aea`
+
+[Machine receipt](capture-v10/evidence/actions/5e7d40110d9146bba12779ec592dbbdc/terminal.json)
+
+</details>
+
+<details><summary>stress · SUCCEEDED · 1020a427109046edb611bb100dec66b0</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpA3XldD/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:49:17.177786+00:00 · **UTC completion:** 2026-10-28T14:51:39.832207+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "stress",
+  "completed_cells": 4,
+  "exhausted_cells": 1,
+  "new_attempts": 1,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/stress.jsonl](capture-v10/evidence/raw/stress.jsonl) · SHA-256 `20804fb3cf18e2d2dba770e5b6c63c2c52916885b223f540e5b8796401369411`
+
+[Machine receipt](capture-v10/evidence/actions/1020a427109046edb611bb100dec66b0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f2ce172a2d1240febf047cc2f60cc5be</summary>
+
+**Why:** Prepare next one-cell stress baseline after Q6 SF1 N1 passed correctness, all qualification flags and independent closed-session full-GET audit; keep original caps/failures.
+
+**Command:**
+
+~~~sh
+python3 evidence/qualification/postresponse-transport-v17/baseline-builder-v1/prepare_stress_baseline.py --root . --output evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r7.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:52:20.949624+00:00 · **UTC completion:** 2026-10-28T14:54:14.325113+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f2ce172a2d1240febf047cc2f60cc5be/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b90edaacfa0e4f95841ba4164a86bce2</summary>
+
+**Why:** Review fresh Q9 SF10 N1 stress baseline after the complete accepted Q6 SF1 slice, keeping all failure history, caps, audit requirements and reserve exclusion.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;import json,hashlib;r=Path.cwd();q=r/"evidence/qualification/postresponse-transport-v17";p=q/"stress-baseline-v17-r7.pending.json";d=json.loads(p.read_text());assert hashlib.sha256(p.read_bytes()).hexdigest()=="eae65f899fabe557d14c9ec45cfc0e403d72556a8faf34e0ea9efb0bc3899d13";assert d["status"]=="PENDING_ROOT_REVIEW" and d["main_campaign_admitted"] is False and d["local_cell_cap"]==2 and d["max_query_attempts"]==1 and d["global_ceiling"]==15584 and d["shared_stress_allocation"]==51 and d["reserve_access"] is False;assert d["expected_counters"]=={"auditor_dispatches":27,"auditor_outcomes":27,"global_dispatches":801,"shared_stress_dispatches":25,"stress_dispatches":6,"stress_outcomes":6};assert d["preparation"]["planned_cell"]=="Q9-sf10-m1769-n1"
+for n,h in d["required_file_pins"].items():
+ a=Path(n);assert not a.is_absolute() and ".." not in a.parts and not any("reserve" in x.lower() for x in a.parts);assert hashlib.sha256((r/a).read_bytes()).hexdigest()==h,n
+v=json.loads((r/"evidence/actions/1d42178b5b654fa1aeb976ac43de8da6/command.stdout.log").read_text());assert v["status"]=="STRESS_SLICE_SETTLED_REVIEW_BEFORE_NEXT_SLICE" and v["classification"]=="FEASIBLE_COMPLETE" and v["attempt_id"]=="7c43dcfb-cd33-4c8a-8693-b6feb410d1dc" and v["audit"]["status"]=="AUTO_TERMINAL_SESSIONS_AUDITED";d["status"]="ROOT_REVIEWED_STRESS_BASELINE";d["reviewer"]="root: 68 exact pins, balanced801/25/6/27 counters; accepted Q6 SF1 passed fullGET audit; next single Q9 SF10 N1 attempt only, prior Q18 cap remains exhausted";p=q/"stress-baseline-v17-r7.reviewed.json";f=p.open("x");json.dump(d,f,sort_keys=True,indent=2);f.close();print(hashlib.sha256(p.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:56:07.703300+00:00 · **UTC completion:** 2026-10-28T14:56:07.747494+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b90edaacfa0e4f95841ba4164a86bce2/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -201145,3 +201311,5 @@ Second Q18 attempt `5be5f8ef-3aaa-45cd-b977-51dbdb4e8c29` also returned ENGINE_M
 Fresh r6 preparation `1af4facc26d342609fe9804cb1b91d14` and review `f47b2caff45e4333a0bdd46d38c6b7b8` bind66pins and balancedglobal799/sharedstress24/local5D5O/auditor26D26O. Next plannedcell is Q6-sf1-m1769-n1; reviewedbaselineSHA `d8704f2d1636de51b40b1032f35ad805cf4dd638a46819641e08441afe9f1ec1` is executing. Q18 receives no third attempt.
 
 A real granular example from the second Q18 failure: the retained physical plan has31nodes. HashJoinExec node17 records build_input_rows7,497,255 and7,502,745 in partitions0/1, with native build_time1,167,473,722ns and1,025,060,240ns. These are native overlapping operator measurements; they must not be added as query wall time or used as pre-execution inputs. They illustrate the component evidence available even when the query fails. The error message alone does not identify which of the three HashJoinExec nodes caused allocation failure, so that attribution remains unclaimed.
+
+Q6/SF1/1,769 MB/N1 attempt `7c43dcfb-cd33-4c8a-8693-b6feb410d1dc` completed as FEASIBLE_COMPLETE. Root action `1d42178b5b654fa1aeb976ac43de8da6` succeeded, all eight flags passed with zero qualification errors, and its assigned auditor full-GET proof completed. New r7 preparation `f2ce172a2d1240febf047cc2f60cc5be` and review `b90edaacfa0e4f95841ba4164a86bce2` bind68pins and global801/sharedstress25/local6D6O/auditor27D27O. One Q9/SF10/N1 slice is running under that exact reviewed baseline.
