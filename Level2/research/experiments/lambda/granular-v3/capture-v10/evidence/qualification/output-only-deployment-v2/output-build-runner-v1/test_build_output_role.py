@@ -96,11 +96,11 @@ class BuildRunnerTests(unittest.TestCase):
             "local_verification_sha256": "verification-pin",
             "local_verified_members": 3,
             "local_uncompressed_bytes": 88,
-            "remote_archive_status": "PENDING_NOT_REQUIRED_FOR_OFFLINE_BUILD",
+            "remote_archive": {"status": "PENDING_NOT_REQUIRED_FOR_OFFLINE_BUILD"},
         }
         self.freeze_patch = mock.patch.object(build, "validate_source_freeze", return_value=self.freeze_identity)
         self.freeze_patch.start()
-        build.output_paths = lambda candidate_sha: (self.capture / "build" / candidate_sha / "attempt-2", self.capture / "build" / candidate_sha / "attempt-2" / "cargo-target", self.capture / "build" / candidate_sha / "attempt-2" / "lambda")
+        build.output_paths = lambda candidate_sha: (self.capture / "build" / candidate_sha / "attempt-1", self.capture / "build" / candidate_sha / "attempt-1" / "cargo-target", self.capture / "build" / candidate_sha / "attempt-1" / "lambda")
         build.free_bytes = lambda path: 1000
 
     def tearDown(self):
@@ -117,9 +117,11 @@ class BuildRunnerTests(unittest.TestCase):
         self.assertEqual(result["candidate_manifest_sha256"], sha((self.candidate / "SOURCE-CANDIDATE-MANIFEST.json").read_bytes()))
         self.assertEqual(result["build"]["binary_scope"], "OUTPUT_ROLE_BOOTSTRAP_ONLY")
         self.assertEqual(result["build"]["command"][1:3], ["lambda", "build"])
-        self.assertEqual(Path(result["build"]["target_dir"]).parts[-2:], ("attempt-2", "cargo-target"))
+        self.assertEqual(Path(result["build"]["target_dir"]).parts[-2:], ("attempt-1", "cargo-target"))
         self.assertEqual(result["preservation"]["aws_calls"], 0)
         self.assertEqual(result["source_bundle"]["archive_sha256"], build.SOURCE_ARCHIVE_SHA)
+        self.assertEqual(result["source_bundle"]["status"], "PENDING_NOT_REQUIRED_FOR_OFFLINE_BUILD")
+        self.assertEqual(result["source_bundle"]["remote_archive"]["status"], "PENDING_NOT_REQUIRED_FOR_OFFLINE_BUILD")
         self.assertIn("--offline", result["build"]["command"])
 
     def test_pinned_cargo_lambda_accepts_lambda_build_help_without_building(self):

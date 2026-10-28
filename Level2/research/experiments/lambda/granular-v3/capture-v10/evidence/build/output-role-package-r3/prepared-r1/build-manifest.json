@@ -1,0 +1,99 @@
+{
+  "artifacts": {
+    "bootstrap": {
+      "bytes": 86636472,
+      "path": "evidence/build/output-role-candidate/4e7b92ec8dc816613008daf1974e3e6b4888e90fc1b78fc3e18af58a789da35c/attempt-1/lambda/bootstrap/bootstrap",
+      "sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f"
+    },
+    "build_plan": {
+      "bytes": 5167,
+      "path": "evidence/qualification/output-only-deployment-v2/output-build-runner-v1/plans/root-execute-r3.json",
+      "sha256": "68e49b5ac8b060d16096770c022b030a579a7fd297dce59fc8fda116b3aace02"
+    },
+    "build_run": {
+      "bytes": 2049,
+      "path": "evidence/qualification/output-only-deployment-v2/output-build-runner-v1/plans/root-execute-r3.run.json",
+      "sha256": "9d113250481679844d06b9473a1e72a5dfc58b7d35615e87c64bff1b67125635"
+    },
+    "package_proof": {
+      "bytes": 3141,
+      "path": "evidence/build/output-role-package-r3/prepared-r1/package-proof.json",
+      "sha256": "d81a3d5d47c66c65eebdb30afaa05d720ca90ebb5a7d7117c1da7bc1f86c40e9"
+    },
+    "source_archive_receipt": {
+      "bytes": 875,
+      "path": "evidence/qualification/output-only-deployment-v2/source-freezes/archived-r3/source-bundle-s3-receipt.json",
+      "sha256": "6a8af0777a7343c9d8a19ee37d779f4658ec91e150a2c34f5f5fcee0e7599946"
+    },
+    "source_freeze": {
+      "bytes": 1380,
+      "path": "evidence/qualification/output-only-deployment-v2/source-freezes/archived-r3/freeze.json",
+      "sha256": "cc19b6fe4de1382a9128f1cbf022606fc3c707b6a5697b2c187f4e134b6b312f"
+    },
+    "telemetry_layer_zip": {
+      "bytes": 5840594,
+      "path": "evidence/build/output-role-package-r3/prepared-r1/telemetry-layer.zip",
+      "sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7"
+    },
+    "worker_zip": {
+      "bytes": 29851112,
+      "path": "evidence/build/output-role-package-r3/prepared-r1/worker.zip",
+      "sha256": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268"
+    }
+  },
+  "bootstrap_sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f",
+  "build_command": [
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/cargo-lambda-v1.9.2/cargo-lambda",
+    "lambda",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--x86-64",
+    "--features",
+    "lambda",
+    "--bin",
+    "bootstrap",
+    "--lambda-dir",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/output-role-candidate/4e7b92ec8dc816613008daf1974e3e6b4888e90fc1b78fc3e18af58a789da35c/attempt-1/lambda",
+    "--output-format",
+    "binary",
+    "-j",
+    "4"
+  ],
+  "deployed_execution": "NOT_EXERCISED",
+  "deployment": "NOT_ATTEMPTED",
+  "local_qualification": "NOT_ESTABLISHED_FOR_NEW_ELF",
+  "main_campaign_admitted": false,
+  "main_worker_changed": false,
+  "package_sha256": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268",
+  "role": "output",
+  "schema_version": 1,
+  "source_candidate_manifest_sha256": "4e7b92ec8dc816613008daf1974e3e6b4888e90fc1b78fc3e18af58a789da35c",
+  "source_freeze_sha256": "cc19b6fe4de1382a9128f1cbf022606fc3c707b6a5697b2c187f4e134b6b312f",
+  "source_unchanged": true,
+  "status": "OUTPUT_BUILD_AND_PACKAGE_COMPLETE_LOCAL_QUALIFICATION_PENDING",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "toolchain": {
+    "cargo_lambda_version": "1.9.2",
+    "cargo_version": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "manifest_sha256": "f220ef2cc2482f98621dc9f1fe2987ffef5cd075a1b8340ea38db6e424d4f258",
+    "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "toolchain_sha256s": {
+      "cargo_lambda_archive": "6c3eac6957c2acdc0bcded6451ccecf6083f116e71d0f7f2b525866e3bcc1083",
+      "cargo_lambda_executable": "2c1b6a98db50670612e6ad3757fd68264817bae145553ce5c7c39f06c72f5f56",
+      "zig_executable": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593",
+      "zig_wheel": "eae7d46746b8e80a4d1a8369b09f7a6aace973ee39207b1b63cfb6bb086e84dc"
+    },
+    "tools": {
+      "cargo": "/Users/harshkashyap/.cargo/bin/rustup",
+      "cargo-lambda": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/cargo-lambda-v1.9.2/cargo-lambda",
+      "cargo_sha256": "aeb4105778ca1bd3c6b0e75768f581c656633cd51368fa61289b6a71696ac7e1",
+      "rustc": "/Users/harshkashyap/.cargo/bin/rustup",
+      "rustc_sha256": "aeb4105778ca1bd3c6b0e75768f581c656633cd51368fa61289b6a71696ac7e1",
+      "zig": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/tools/zig/0.14.1/ziglang/zig"
+    },
+    "zig_version": "0.14.1"
+  },
+  "worker_package_sha256": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268"
+}

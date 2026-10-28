@@ -1,0 +1,17 @@
+{
+  "status": "SUCCESSFUL_BUILD_LOG_BYTES_INDEXED",
+  "build_action_id": "7fbec49f426e4febaf9c5234f3869f12",
+  "build_manifest_sha256": "2136c0e1a2f83e2850027456039e833c3b48b34a48576b60ec8e19bc78b2f8fb",
+  "logs": [
+    {
+      "path": "evidence/build/output-role-candidate/4e7b92ec8dc816613008daf1974e3e6b4888e90fc1b78fc3e18af58a789da35c/attempt-1/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/build/output-role-candidate/4e7b92ec8dc816613008daf1974e3e6b4888e90fc1b78fc3e18af58a789da35c/attempt-1/stderr.log",
+      "bytes": 31541,
+      "sha256": "891a120e8a1ea982827dc828f0133c192059629cc17a861696d6a4c9fcdee537"
+    }
+  ]
+}

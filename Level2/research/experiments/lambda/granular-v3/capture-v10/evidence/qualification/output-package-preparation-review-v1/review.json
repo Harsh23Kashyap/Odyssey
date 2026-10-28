@@ -1,0 +1,36 @@
+{
+  "actual_readonly_inputs_preflight": {
+    "elf_bytes": 86636472,
+    "elf_sha256": "bb479bb7f7371d1d66f43f899026e89e4c2cfded760811515bc19c7e43fd822f",
+    "exit_code": 0,
+    "layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "main_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+    "source_freeze_sha256": "cc19b6fe4de1382a9128f1cbf022606fc3c707b6a5697b2c187f4e134b6b312f",
+    "tool_chunk": "bdead1"
+  },
+  "blocking_findings": [],
+  "checked": [
+    "only new direct child of evidence/build/output-role-package-r3 allowed before input read/mkdir",
+    "create-once package/proof files",
+    "only bootstrap replaced; preserved original ZipInfo/executablemode/archivecomment",
+    "exact layer fullbytes/members unchanged",
+    "actualnewELF/sourcebundle identities and input rechecks",
+    "isolated tests exercise deterministic actualZipFilecreation and scope/existing refusal"
+  ],
+  "limitations": [
+    "reviewer did not create actual new package or invoke AWS",
+    "package preparation is not Linux functional qualification or deployment/admission"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "source_sha256": "4a12e47dc2a6453cfb5bb03c0d934b5f3b658ac9d0795f12967db363c3cab5df",
+  "status": "NO_BLOCKING_FINDINGS_OFFLINE_PACKAGE_PREPARATION_ONLY",
+  "test_files": {
+    "test_prepare_package.py": "31df0d84645fb1339deb92e73484994449b1d5ffb6743e608d9857b5f224122e"
+  },
+  "tests": {
+    "count": 2,
+    "elapsed_seconds": 0.004,
+    "exit_code": 0,
+    "tool_chunk": "f56b33"
+  }
+}

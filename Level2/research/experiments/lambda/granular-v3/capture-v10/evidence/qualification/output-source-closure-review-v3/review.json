@@ -1,0 +1,41 @@
+{
+  "actual_checks": {
+    "exact_file_set_and_all_manifest_sha256_lengths": "PASS",
+    "known_three_crate_generated_target_roots_absent": "PASS",
+    "locked_registry_packages": 438,
+    "metadata": {
+      "command": "cargo metadata --offline --locked --format-version 1",
+      "cwd": "evidence/qualification/output-only-deployment-v2/source-candidates/archived-r3",
+      "exit_code": 0,
+      "foreign_manifest_paths": 0,
+      "packages": 315,
+      "tool_chunk": "37e2a3"
+    },
+    "old_archived_r1_rejected_by_new_validator": "VENDOR_FILE_MEMBERSHIP_MISMATCH:cc:1.4.5",
+    "registry_declared_files": 21180,
+    "registry_package_checksum_and_every_declared_file_membership_sha": "PASS",
+    "unit_tests": {
+      "elapsed_seconds": 8.558,
+      "exit_code": 0,
+      "session_id": 26736,
+      "tests": 12
+    }
+  },
+  "blocking_findings": [],
+  "candidate_bytes": 445213040,
+  "candidate_files": 24479,
+  "candidate_manifest_sha256": "4e7b92ec8dc816613008daf1974e3e6b4888e90fc1b78fc3e18af58a789da35c",
+  "candidate_path": "evidence/qualification/output-only-deployment-v2/source-candidates/archived-r3",
+  "correction_receipt": "evidence/qualification/output-source-closure-review-correction-v1/review.json",
+  "limitations": [
+    "Metadata proves offline dependency resolution, not Rust compilation; actual previous incomplete candidate also passed metadata",
+    "No compilation, AWS, deployment, source-freeze or gate mutation performed by reviewer",
+    "Frozen r1/r2 histories remain unchanged; current sourceclosure is r3 only"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "status": "NO_BLOCKING_FINDINGS_SOURCE_CLOSURE_AND_OFFLINE_METADATA_ONLY_NOT_BUILD_PROOF",
+  "subject_files": {
+    "prepare_output_role.py": "8ae1ab7d27e4c0800835f5e09752b173778a5b9aa2ede4ee6319b4c0bfb798c8",
+    "test_prepare_output_role.py": "0a9e09c1ea86b1c6f7471634dce119216a7163365338d3c747681263cc80adbd"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_INDEPENDENT_REVIEW_NOT_EXECUTED_ON_ACTUAL_INPUTS",
+  "tests": {
+    "action_id": "3988ca5ddbe242829f47256cc14fd3e9",
+    "count": 2,
+    "result": "PASS"
+  },
+  "files": {
+    "prepare_package.py": "4a12e47dc2a6453cfb5bb03c0d934b5f3b658ac9d0795f12967db363c3cab5df",
+    "test_prepare_package.py": "31df0d84645fb1339deb92e73484994449b1d5ffb6743e608d9857b5f224122e",
+    "README.md": "455abd41aeb91c7e17bbd5a9f1d4f170a53bc66a4444c35fe6f353c588a1d5fe"
+  }
+}

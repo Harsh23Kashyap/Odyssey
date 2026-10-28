@@ -1,0 +1,366 @@
+{
+  "status": "ALL_20_STORED_DUCKDB_REFERENCES_HASH_VERIFIED",
+  "query_execution_this_action": false,
+  "records": [
+    {
+      "query": "Q1",
+      "scale_factor": 1,
+      "sha256": "464ca379b837526dcf4adabd78031a04a7ae03854a7c595b66b2ef7dba0a5739",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+        "elapsed_ns": 129566833,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 4
+    },
+    {
+      "query": "Q1",
+      "scale_factor": 2,
+      "sha256": "c38deafd4535113c9aebb3808961090d1ef83e9599de900252b5d55753aa95c7",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+        "elapsed_ns": 226324125,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 4
+    },
+    {
+      "query": "Q1",
+      "scale_factor": 5,
+      "sha256": "7e56282ff7578634839739f77e7b11a0991a947901b0b5697adff621ff81d06d",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+        "elapsed_ns": 572144334,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 4
+    },
+    {
+      "query": "Q1",
+      "scale_factor": 10,
+      "sha256": "6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494",
+        "elapsed_ns": 1121658167,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 4
+    },
+    {
+      "query": "Q3",
+      "scale_factor": 1,
+      "sha256": "288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "e19a04621bb06aaab7cddab0880db8fb8bdf43999125c9a070aa85284fce82c4",
+        "elapsed_ns": 87611417,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 10
+    },
+    {
+      "query": "Q3",
+      "scale_factor": 2,
+      "sha256": "e60a42c48a12589c81746bf35721a6071cd1c380590ff169b54f8b6a39251527",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "e19a04621bb06aaab7cddab0880db8fb8bdf43999125c9a070aa85284fce82c4",
+        "elapsed_ns": 159514916,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 10
+    },
+    {
+      "query": "Q3",
+      "scale_factor": 5,
+      "sha256": "cccf968100c8276aff171dab06a83e4c6da191a5b03d8405c73009110580c443",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "e19a04621bb06aaab7cddab0880db8fb8bdf43999125c9a070aa85284fce82c4",
+        "elapsed_ns": 418697416,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 10
+    },
+    {
+      "query": "Q3",
+      "scale_factor": 10,
+      "sha256": "a8a3b10728a3b6527a1b9caa11d612e7a8b767ff7b6666341cca23ff3115d35c",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "e19a04621bb06aaab7cddab0880db8fb8bdf43999125c9a070aa85284fce82c4",
+        "elapsed_ns": 867578000,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 10
+    },
+    {
+      "query": "Q6",
+      "scale_factor": 1,
+      "sha256": "763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+        "elapsed_ns": 40235292,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 1
+    },
+    {
+      "query": "Q6",
+      "scale_factor": 2,
+      "sha256": "6aa0ed1aa685f91ea3a51613fa79db2ba3a80cd3637059cbc2e89282e92ee8c1",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+        "elapsed_ns": 75982875,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 1
+    },
+    {
+      "query": "Q6",
+      "scale_factor": 5,
+      "sha256": "4a2e3f5d20e0856278b67b94325c484d5ddd5897a3335d1927df4d8c8c110787",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+        "elapsed_ns": 210100500,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 1
+    },
+    {
+      "query": "Q6",
+      "scale_factor": 10,
+      "sha256": "da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc",
+        "elapsed_ns": 395463458,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 1
+    },
+    {
+      "query": "Q9",
+      "scale_factor": 1,
+      "sha256": "6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe",
+        "elapsed_ns": 129591417,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 175
+    },
+    {
+      "query": "Q9",
+      "scale_factor": 2,
+      "sha256": "f7efe1e10a6b43bd8a14aef4b161268399fbcb1ce8d8999a75ca29478e54df3a",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe",
+        "elapsed_ns": 278284917,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 175
+    },
+    {
+      "query": "Q9",
+      "scale_factor": 5,
+      "sha256": "deb72eb2b928ec23dc9243a428e44063ad41295c050af861b7ebe8aab066e4aa",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe",
+        "elapsed_ns": 765750291,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 175
+    },
+    {
+      "query": "Q9",
+      "scale_factor": 10,
+      "sha256": "720dd18635501118bb0a6f44eb6a45aba78f66f9ebf88e17948e3cee6667e646",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe",
+        "elapsed_ns": 2075667292,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 175
+    },
+    {
+      "query": "Q18",
+      "scale_factor": 1,
+      "sha256": "b3f7ec187ed324506d1b02183408814a9a071e1f15d808d046910659225652e4",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "75d8ca9e25d7ee1df8bfeb43274c1e792c369591c71990f4f161f1534d751254",
+        "elapsed_ns": 86312625,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 10
+    },
+    {
+      "query": "Q18",
+      "scale_factor": 2,
+      "sha256": "845ac5d4148fed91cd50679c11487ef88662df430f19931e2a0d614981880c41",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "75d8ca9e25d7ee1df8bfeb43274c1e792c369591c71990f4f161f1534d751254",
+        "elapsed_ns": 211302750,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 21
+    },
+    {
+      "query": "Q18",
+      "scale_factor": 5,
+      "sha256": "b1548ac5daeb5b921bae65b632001e7a835ed795bb93a891914864936d3c23dd",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "75d8ca9e25d7ee1df8bfeb43274c1e792c369591c71990f4f161f1534d751254",
+        "elapsed_ns": 619385458,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 55
+    },
+    {
+      "query": "Q18",
+      "scale_factor": 10,
+      "sha256": "155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92",
+      "oracle": {
+        "engine": "DuckDB",
+        "version": "1.5.5",
+        "oracle_sql_sha256": "75d8ca9e25d7ee1df8bfeb43274c1e792c369591c71990f4f161f1534d751254",
+        "elapsed_ns": 1390758791,
+        "source": "actual_local_execution"
+      },
+      "numeric_policy": {
+        "atol": 1e-06,
+        "rtol": 1e-08,
+        "formula": "abs(actual-expected)<=atol+rtol*abs(expected)"
+      },
+      "row_count": 100
+    }
+  ]
+}

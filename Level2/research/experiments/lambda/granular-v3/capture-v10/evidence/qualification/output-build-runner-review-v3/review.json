@@ -1,0 +1,38 @@
+{
+  "actual_local_freeze_validation": {
+    "archive_sha256": "b08bb08a430819f323216d2738041b7116736fc7a9615f134ae0c42913a3064f",
+    "exit_code": 0,
+    "freeze_sha256": "cc19b6fe4de1382a9128f1cbf022606fc3c707b6a5697b2c187f4e134b6b312f",
+    "local_proof_sha256": "9b68911c78f6ef88ebba408071e721a97e925da23e5f8fd2ba111c5716259f2b",
+    "remote_status": "PENDING_NOT_REQUIRED_FOR_OFFLINE_BUILD",
+    "tool_chunk": "f53c68"
+  },
+  "actual_source_closure_review": "evidence/qualification/output-source-closure-review-v3/review.json",
+  "blocking_findings": [],
+  "checked_delta": [
+    "exact complete archived-r3 source candidate pins",
+    "new candidate keyed attempt-1 outputs preserve all priorattempts",
+    "exact local freeze/archive/full-member proof pins",
+    "optional remote receipt absent remains explicitPENDING and cannot be mistaken for publication",
+    "present remote receipt validates archive/source identities and pins actual raw receiptSHA into plan",
+    "unchanged corrected lambda build command/process/disk/source guards"
+  ],
+  "independent_tests": {
+    "elapsed_seconds": 0.898,
+    "exit_code": 0,
+    "tests": 14,
+    "tool_chunk": "3d989b"
+  },
+  "limitations": [
+    "No compile or AWS call by reviewer",
+    "Metadata resolution plus checksum-complete source closure is not actual build proof",
+    "Later successful build still needs packaging/Linux qualification/deploy/admission"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "status": "NO_BLOCKING_FINDINGS_ARCHIVED_R3_LOCAL_BUILD_RUNNER_ONLY",
+  "subject_files": {
+    "README.md": "3abd3d91fe1b07cfd298bbe20698ad42abbcce0c9d4473b09cda736d40e4c375",
+    "build_output_role.py": "b70e6b500e16bc37dbf6ea5b9e90e66979c307b0afe90c3afe73c8d7f633a85b",
+    "test_build_output_role.py": "c3efedecd744b5d6d6fc335bc2d293ca5cc4d1a848e2aea85d3d75c0cbd701b9"
+  }
+}

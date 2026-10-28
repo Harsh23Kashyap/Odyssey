@@ -26,6 +26,11 @@ class SourceClosurePreparerTests(unittest.TestCase):
         self.assertEqual(result["vendored_registry_package_count"], 438)
         self.assertIn(".cargo/config.toml", {row["path"] for row in result["source_files"]})
         self.assertTrue(any(row["path"].startswith("vendor/registry-vendored/") for row in result["source_files"]))
+        source_paths = {row["path"] for row in result["source_files"]}
+        for name in ("apple.rs", "generated.rs", "llvm.rs", "parser.rs"):
+            self.assertIn(f"vendor/registry-vendored/cc-1.4.5/src/target/{name}", source_paths)
+        for rel in source_paths:
+            self.assertFalse(any(rel == root or rel.startswith(root + "/") for root in prep.GENERATED_CACHE_ROOTS), rel)
 
     def test_finalization_requires_reviewed_full_get_catalog_before_destination_creation(self):
         destination = Path(tempfile.mkdtemp()) / "role-freeze"
@@ -80,6 +85,72 @@ class SourceClosurePreparerTests(unittest.TestCase):
             os.symlink(real, link)
             with self.assertRaisesRegex(prep.Refusal, "SYMLINK_NOT_ALLOWED"):
                 prep.safe_file(link)
+
+    def _tiny_registry_fixture(self, base: Path):
+        repo = base / "repo"
+        package_root = repo / "vendor/registry-vendored/demo-1.0.0"
+        (package_root / "src/target").mkdir(parents=True)
+        (repo / ".cargo").mkdir()
+        (repo / "Cargo.toml").write_text("[package]\nname='fixture'\nversion='0.1.0'\nedition='2021'\n")
+        (repo / ".cargo/config.toml").write_text(
+            '[source.crates-io]\nreplace-with="vendored-sources"\n'
+            '[source.vendored-sources]\ndirectory="vendor/registry-vendored"\n'
+        )
+        package_toml = package_root / "Cargo.toml"
+        package_toml.write_text("[package]\nname='demo'\nversion='1.0.0'\nedition='2021'\n")
+        nested = package_root / "src/target/llvm.rs"
+        nested.write_text("pub const FIXTURE: bool = true;\n")
+        package_checksum = "a" * 64
+        (repo / "Cargo.lock").write_text(
+            "version = 4\n\n[[package]]\nname = \"demo\"\nversion = \"1.0.0\"\n"
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n"
+            f"checksum = \"{package_checksum}\"\n"
+        )
+        marker = {
+            "package": package_checksum,
+            "files": {
+                "Cargo.toml": prep.sha_file(package_toml),
+                "src/target/llvm.rs": prep.sha_file(nested),
+            },
+        }
+        marker_path = package_root / ".cargo-checksum.json"
+        marker_path.write_text(json.dumps(marker, sort_keys=True))
+        files = {
+            ".cargo/config.toml": repo / ".cargo/config.toml",
+            "Cargo.toml": repo / "Cargo.toml",
+            "Cargo.lock": repo / "Cargo.lock",
+            "vendor/registry-vendored/demo-1.0.0/Cargo.toml": package_toml,
+            "vendor/registry-vendored/demo-1.0.0/src/target/llvm.rs": nested,
+            "vendor/registry-vendored/demo-1.0.0/.cargo-checksum.json": marker_path,
+        }
+        return repo, package_checksum, marker_path, nested, files
+
+    def test_cargo_validator_checks_package_checksum_full_membership_and_file_hashes(self):
+        with tempfile.TemporaryDirectory(dir=prep.HERE) as temporary:
+            base = Path(temporary)
+            repo, package_checksum, marker_path, nested, files = self._tiny_registry_fixture(base)
+            with patch.object(prep, "REPO", repo):
+                self.assertEqual(prep.validate_cargo_closure(files), 1)
+                without_nested_source = dict(files)
+                without_nested_source.pop("vendor/registry-vendored/demo-1.0.0/src/target/llvm.rs")
+                with self.assertRaisesRegex(prep.Refusal, "VENDOR_FILE_MEMBERSHIP_MISMATCH"):
+                    prep.validate_cargo_closure(without_nested_source)
+                nested.write_text("mutated nested source\n")
+                with self.assertRaisesRegex(prep.Refusal, "VENDOR_FILE_SHA_MISMATCH:demo:1.0.0:src/target/llvm.rs"):
+                    prep.validate_cargo_closure(files)
+                nested.write_text("pub const FIXTURE: bool = true;\n")
+                lock_path = repo / "Cargo.lock"
+                lock_path.write_text(lock_path.read_text().replace(package_checksum, "b" * 64))
+                with self.assertRaisesRegex(prep.Refusal, "LOCKED_CRATE_PACKAGE_CHECKSUM_MISMATCH:demo:1.0.0"):
+                    prep.validate_cargo_closure(files)
+
+    def test_generated_cache_filter_excludes_only_known_crate_root_caches(self):
+        for root in prep.GENERATED_CACHE_ROOTS:
+            self.assertTrue(prep.is_generated_cache_path(root))
+            self.assertTrue(prep.is_generated_cache_path(root + "/debug/deps/example.rmeta"))
+        self.assertFalse(prep.is_generated_cache_path("vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs"))
+        self.assertFalse(prep.is_generated_cache_path("vendor/parquet-56.2.1/src/target/writer.rs"))
+        self.assertFalse(prep.is_generated_cache_path("src/target/production.rs"))
 
     def _mocked_finalize_inputs(self, base: Path, campaign_source: Path | None = None):
         destination = base / "candidate"

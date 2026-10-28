@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pinned, disk-guarded output-role build runner.
 
-Default mode validates the immutable archived-r1 source candidate, toolchain,
+Default mode validates the immutable archived-r3 source candidate, toolchain,
 and disk budget, then writes a build plan. It does not compile or contact AWS.
 Compilation requires the explicit --execute flag and writes only to new,
 external artifact/cache directories keyed by the candidate manifest hash.
@@ -26,15 +26,14 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 CAPTURE = HERE.parents[3]
-CANDIDATE = CAPTURE / "evidence/qualification/output-only-deployment-v2/source-candidates/archived-r1"
-EXPECTED_CANDIDATE_SHA = "29bfea6b262a8e03856c1d6c791c11dc4d3e0dba1abd4d4fcdc845d3c745eb27"
-EXPECTED_FILES_SHA = "7f442ad7ddc59b6daa3adcac6be5a301fe64063e8a08584605227f7e2827dcb0"
-SOURCE_FREEZE_DIR = CAPTURE / "evidence/qualification/output-only-deployment-v2/source-freezes/archived-r1"
-SOURCE_FREEZE_MANIFEST_SHA = "2c9a52a98e4fcf13e10e50df977ced5564d686c01891d65286a7cde7fee1ddd4"
-SOURCE_ARCHIVE_SHA = "217fc3e82ca3c3d9b10be1d9975e1bbe66818ef672421b30e83744375c783ab2"
-SOURCE_ARCHIVE_BYTES = 89968511
-SOURCE_ARCHIVE_LOCAL_VERIFY_SHA = "6cdf933d4f20ca35d079df0c9dcc3f2c6c8c66eb0793fcd8ff1576228988ed24"
-SOURCE_ARCHIVE_S3_RECEIPT_SHA = "631ff56b250360213b157c00ef9fdb7ae95757c6c8480d2b30c23a6303535d74"
+CANDIDATE = CAPTURE / "evidence/qualification/output-only-deployment-v2/source-candidates/archived-r3"
+EXPECTED_CANDIDATE_SHA = "4e7b92ec8dc816613008daf1974e3e6b4888e90fc1b78fc3e18af58a789da35c"
+EXPECTED_FILES_SHA = "32980407a9c7bf027892a153ed4b92d931c6e020cac1454354f6015eb06d4f93"
+SOURCE_FREEZE_DIR = CAPTURE / "evidence/qualification/output-only-deployment-v2/source-freezes/archived-r3"
+SOURCE_FREEZE_MANIFEST_SHA = "cc19b6fe4de1382a9128f1cbf022606fc3c707b6a5697b2c187f4e134b6b312f"
+SOURCE_ARCHIVE_SHA = "b08bb08a430819f323216d2738041b7116736fc7a9615f134ae0c42913a3064f"
+SOURCE_ARCHIVE_BYTES = 90004243
+SOURCE_ARCHIVE_LOCAL_VERIFY_SHA = "9b68911c78f6ef88ebba408071e721a97e925da23e5f8fd2ba111c5716259f2b"
 MIN_FREE_BYTES = 48 * 1024**3
 PLAN_PARENT = HERE / "plans"
 
@@ -157,27 +156,30 @@ def validate_source_freeze() -> dict[str, Any]:
     freeze = json.loads(freeze_path.read_bytes())
     require(freeze.get("status") == "OUTPUT_SOURCE_BYTES_FROZEN_NOT_BUILD_OR_DEPLOYMENT", "SOURCE_FREEZE_STATUS_MISMATCH")
     require(freeze.get("source_candidate_manifest_sha256") == EXPECTED_CANDIDATE_SHA and freeze.get("files_manifest_sha256") == EXPECTED_FILES_SHA, "SOURCE_FREEZE_CANDIDATE_IDENTITY_MISMATCH")
-    require(freeze.get("source_files") == 24475 and freeze.get("source_bytes") == 445155754, "SOURCE_FREEZE_SIZE_MISMATCH")
+    require(freeze.get("source_files") == 24479 and freeze.get("source_bytes") == 445213040, "SOURCE_FREEZE_SIZE_MISMATCH")
     require(freeze.get("build_status") == "NOT_BUILT" and freeze.get("linux_qualification_status") == "NOT_QUALIFIED" and freeze.get("deployment_status") == "NOT_DEPLOYED" and freeze.get("campaign_admission") is False, "SOURCE_FREEZE_STATUS_CLAIMS")
     bundle = freeze.get("source_bundle", {})
     require(bundle.get("path") == str(archive_path.relative_to(CAPTURE)) and bundle.get("bytes") == SOURCE_ARCHIVE_BYTES and bundle.get("sha256") == SOURCE_ARCHIVE_SHA and bundle.get("encoding") == "deterministic_tar_gzip_mtime0", "SOURCE_FREEZE_BUNDLE_IDENTITY")
     require(archive_path.stat().st_size == SOURCE_ARCHIVE_BYTES and file_sha(archive_path) == SOURCE_ARCHIVE_SHA, "SOURCE_ARCHIVE_BYTES_MISMATCH")
     require(file_sha(local_verify_path) == SOURCE_ARCHIVE_LOCAL_VERIFY_SHA, "SOURCE_ARCHIVE_LOCAL_PROOF_SHA_MISMATCH")
     local = json.loads(local_verify_path.read_bytes())
-    require(local.get("status") == "ALL_SOURCE_ARCHIVE_MEMBERS_FULL_SHA256_VERIFIED" and local.get("source_bundle_sha256") == SOURCE_ARCHIVE_SHA and local.get("source_manifest_sha256") == EXPECTED_CANDIDATE_SHA and local.get("members") == 24476 and local.get("uncompressed_bytes") == 449373815, "SOURCE_ARCHIVE_LOCAL_PROOF_MISMATCH")
-    require(file_sha(s3_receipt_path) == SOURCE_ARCHIVE_S3_RECEIPT_SHA, "SOURCE_ARCHIVE_S3_RECEIPT_SHA_MISMATCH")
-    s3 = json.loads(s3_receipt_path.read_bytes())
-    ref = s3.get("reference", {})
-    require(s3.get("status") == "SOURCE_BUNDLE_S3_FULL_BYTES_VERIFIED" and s3.get("freeze_sha256") == SOURCE_FREEZE_MANIFEST_SHA and s3.get("source_candidate_manifest_sha256") == EXPECTED_CANDIDATE_SHA and s3.get("lambda_invocations") == 0, "SOURCE_ARCHIVE_S3_RECEIPT_STATUS")
-    require(ref.get("sha256") == SOURCE_ARCHIVE_SHA and ref.get("bytes") == SOURCE_ARCHIVE_BYTES and ref.get("verification") == "DOWNLOADED_FULL_OBJECT_SHA256" and ref.get("version_state") == "UNVERSIONED" and ref.get("version_id") is None and bool(ref.get("etag")), "SOURCE_ARCHIVE_S3_RECEIPT_OBJECT_IDENTITY")
-    require(isinstance(ref.get("bucket"), str) and isinstance(ref.get("key"), str) and ref.get("key", "").endswith("/" + SOURCE_ARCHIVE_SHA), "SOURCE_ARCHIVE_S3_RECEIPT_KEY")
-    return {"freeze_manifest_path": str(freeze_path), "freeze_manifest_sha256": SOURCE_FREEZE_MANIFEST_SHA, "archive_path": str(archive_path), "archive_sha256": SOURCE_ARCHIVE_SHA, "archive_bytes": SOURCE_ARCHIVE_BYTES, "local_verification_path": str(local_verify_path), "local_verification_sha256": SOURCE_ARCHIVE_LOCAL_VERIFY_SHA, "local_verified_members": local["members"], "local_uncompressed_bytes": local["uncompressed_bytes"], "remote_receipt_path": str(s3_receipt_path), "remote_receipt_sha256": SOURCE_ARCHIVE_S3_RECEIPT_SHA, "remote_storage_identity": "UNVERSIONED_CONTENT_SHA256_WITH_FULL_GET_VERIFICATION", "remote_bucket": ref["bucket"], "remote_key": ref["key"], "remote_etag": ref["etag"], "remote_mutation_limit": ref.get("mutation_limit")}
+    require(local.get("status") == "ALL_SOURCE_ARCHIVE_MEMBERS_FULL_SHA256_VERIFIED" and local.get("source_bundle_sha256") == SOURCE_ARCHIVE_SHA and local.get("source_manifest_sha256") == EXPECTED_CANDIDATE_SHA and local.get("members") == 24480 and local.get("uncompressed_bytes") == 449431724, "SOURCE_ARCHIVE_LOCAL_PROOF_MISMATCH")
+    remote = {"status": "PENDING_NOT_REQUIRED_FOR_OFFLINE_BUILD"}
+    if s3_receipt_path.exists():
+        receipt_sha = file_sha(s3_receipt_path)
+        s3 = json.loads(s3_receipt_path.read_bytes())
+        ref = s3.get("reference", {})
+        require(s3.get("status") == "SOURCE_BUNDLE_S3_FULL_BYTES_VERIFIED" and s3.get("freeze_sha256") == SOURCE_FREEZE_MANIFEST_SHA and s3.get("source_candidate_manifest_sha256") == EXPECTED_CANDIDATE_SHA and s3.get("lambda_invocations") == 0, "SOURCE_ARCHIVE_S3_RECEIPT_STATUS")
+        require(ref.get("sha256") == SOURCE_ARCHIVE_SHA and ref.get("bytes") == SOURCE_ARCHIVE_BYTES and ref.get("verification") == "DOWNLOADED_FULL_OBJECT_SHA256" and ref.get("version_state") == "UNVERSIONED" and ref.get("version_id") is None and bool(ref.get("etag")), "SOURCE_ARCHIVE_S3_RECEIPT_OBJECT_IDENTITY")
+        require(isinstance(ref.get("bucket"), str) and isinstance(ref.get("key"), str) and ref.get("key", "").endswith("/" + SOURCE_ARCHIVE_SHA), "SOURCE_ARCHIVE_S3_RECEIPT_KEY")
+        remote = {"status": "FULL_OBJECT_GET_VERIFIED", "receipt_path": str(s3_receipt_path), "receipt_sha256": receipt_sha, "storage_identity": "UNVERSIONED_CONTENT_SHA256_WITH_FULL_GET_VERIFICATION", "bucket": ref["bucket"], "key": ref["key"], "etag": ref["etag"], "mutation_limit": ref.get("mutation_limit")}
+    return {"freeze_manifest_path": str(freeze_path), "freeze_manifest_sha256": SOURCE_FREEZE_MANIFEST_SHA, "archive_path": str(archive_path), "archive_sha256": SOURCE_ARCHIVE_SHA, "archive_bytes": SOURCE_ARCHIVE_BYTES, "local_verification_path": str(local_verify_path), "local_verification_sha256": SOURCE_ARCHIVE_LOCAL_VERIFY_SHA, "local_verified_members": local["members"], "local_uncompressed_bytes": local["uncompressed_bytes"], "remote_archive": remote}
 
 
 def output_paths(candidate_sha: str) -> tuple[Path, Path, Path]:
-    # r1's output directory is immutable history: its first CLI attempt exited
-    # before compilation. The corrected command gets a distinct r2 path.
-    root = CAPTURE / "evidence/build/output-role-candidate" / candidate_sha / "attempt-2"
+    # Earlier candidates and their failed attempts are immutable history.
+    # This candidate gets a fresh attempt-1 path keyed by its own source SHA.
+    root = CAPTURE / "evidence/build/output-role-candidate" / candidate_sha / "attempt-1"
     return root, root / "cargo-target", root / "lambda"
 
 
@@ -231,7 +233,7 @@ def plan(root: Path | None = None, minimum_free: int | None = None) -> dict[str,
         "toolchain": toolchain,
         "source_freeze": source_freeze,
         "build": {"command": args, "cwd": str(root), "target_dir": str(target_dir), "lambda_dir": str(lambda_dir), "expected_bootstrap": str(lambda_dir / "bootstrap/bootstrap"), "binary_scope": "OUTPUT_ROLE_BOOTSTRAP_ONLY", "minimum_free_bytes": minimum_free, "observed_free_bytes": current_free, "disk_guard_poll_seconds": 1.0},
-        "source_bundle": {"status": "LOCAL_AND_S3_FULL_OBJECT_HASH_VERIFIED_UNVERSIONED", "freeze_manifest_sha256": SOURCE_FREEZE_MANIFEST_SHA, "archive_sha256": SOURCE_ARCHIVE_SHA, "archive_bytes": SOURCE_ARCHIVE_BYTES, "archive_local_verification_sha256": SOURCE_ARCHIVE_LOCAL_VERIFY_SHA, "s3_receipt_sha256": SOURCE_ARCHIVE_S3_RECEIPT_SHA, "version_state": "UNVERSIONED"},
+        "source_bundle": {"status": source_freeze["remote_archive"]["status"], "freeze_manifest_sha256": SOURCE_FREEZE_MANIFEST_SHA, "archive_sha256": SOURCE_ARCHIVE_SHA, "archive_bytes": SOURCE_ARCHIVE_BYTES, "archive_local_verification_sha256": SOURCE_ARCHIVE_LOCAL_VERIFY_SHA, "remote_archive": source_freeze["remote_archive"]},
         "preservation": {"main_role_build_or_package": "UNCHANGED", "active_source_or_config": "UNCHANGED", "aws_calls": 0, "deployment": "NOT_ATTEMPTED", "qualification": "NOT_ESTABLISHED"},
     }
 

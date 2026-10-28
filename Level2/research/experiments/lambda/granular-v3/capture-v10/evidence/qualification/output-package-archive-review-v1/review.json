@@ -1,0 +1,30 @@
+{
+  "actual_readonly_preflight": {
+    "artifacts": 4,
+    "aws_calls": 0,
+    "exit_code": 0,
+    "status": "PREFLIGHT_VALIDATED_NO_NETWORK",
+    "tool_chunk": "ce7974"
+  },
+  "blocking_findings": [],
+  "checked": [
+    "exactfourartifact source paths/bytes/hashes and configuredprofile/account/region/bucket/prefix",
+    "existing pinned remote_archive uploader uses conditional content keys and completeGET nosecondPUT",
+    "source module origins and dependencyhashes",
+    "S3SDK1 and STSaccount validation",
+    "exclusiveperartifact receipts/finalsource recheck/noLambda/deploy/gates",
+    "fixedreceipt directory refusal/no overwrite"
+  ],
+  "limitations": [
+    "No AWS or apply performed by reviewer",
+    "Actual remote publication requires root-owned apply and positive receipts",
+    "Existing uploader broadly reconciles PUT exceptions through fullGET; this review preserves that existing policy and does not claim error-specific publication classification"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "status": "NO_BLOCKING_FINDINGS_FOUR_ARTIFACT_ARCHIVE_ONLY",
+  "subject_files": {
+    "archive-plan.json": "dc8350b03fc0b5f6cd0b828d8a55b16bde7d9b9d2aba7176cc874f395907b81b",
+    "archive_package.py": "f7341323384c3d5d30d1465cea0ebbba6b61c332070fb7328f60bcc570ad40d0"
+  },
+  "tests": "No dedicated test files supplied; no unit test pass claim. Actual local preflight and complete bounded source review performed."
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "ROOT_REVIEWABLE_FOUR_ARTIFACT_ARCHIVE",
+  "script_sha256": "f7341323384c3d5d30d1465cea0ebbba6b61c332070fb7328f60bcc570ad40d0",
+  "aws": {
+    "profile": "edinburgh-shyam",
+    "account": "356764711652",
+    "region": "us-west-1",
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "artifact_prefix": "campaigns/lambda-granular-v3-capture-r10"
+  },
+  "code": {
+    "python/remote_archive.py": "b16659fa8def2faccf58c8a4fc039b7cca24f96de4921e66a7aed92494c3a66a",
+    "python/actions.py": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+    "python/archive.py": "9aba9ab42299ff3bcdf19af7ee779e461caba8fc9666fc9a6bbe43234394a02f"
+  },
+  "artifacts": {
+    "worker.zip": {
+      "path": "evidence/build/output-role-package-r3/prepared-r1/worker.zip",
+      "bytes": 29851112,
+      "sha256": "7a5b1e96463151f47b032975232bf8503f33c65dbebd2bf63c6c4da621a32268"
+    },
+    "telemetry-layer.zip": {
+      "path": "evidence/build/output-role-package-r3/prepared-r1/telemetry-layer.zip",
+      "bytes": 5840594,
+      "sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7"
+    },
+    "build-manifest.json": {
+      "path": "evidence/build/output-role-package-r3/prepared-r1/build-manifest.json",
+      "bytes": 4934,
+      "sha256": "2136c0e1a2f83e2850027456039e833c3b48b34a48576b60ec8e19bc78b2f8fb"
+    },
+    "package-proof.json": {
+      "path": "evidence/build/output-role-package-r3/prepared-r1/package-proof.json",
+      "bytes": 3141,
+      "sha256": "d81a3d5d47c66c65eebdb30afaa05d720ca90ebb5a7d7117c1da7bc1f86c40e9"
+    }
+  },
+  "receipt_path": "evidence/qualification/output-package-archive-v1/actual-r3",
+  "lambda_invocations": 0
+}

@@ -50,7 +50,11 @@ ROLE_CONFIG = (
     "config/campaign.json", "config/workloads.json", "config/dataset-manifest.json",
     "config/auxiliary-preinvoke-catalog.json", "config/output-fixture-catalog.json",
 )
-EXCLUDED_PARTS = {"target", ".git", "__pycache__", ".pytest_cache"}
+GENERATED_CACHE_ROOTS = frozenset({
+    "crates/granular-trace/target",
+    "crates/telemetry-fixed-heap/target",
+    "crates/telemetry-shared-ring/target",
+})
 OUTPUT_STATE = {"destination": None, "created": False, "files_written": 0}
 
 
@@ -107,21 +111,28 @@ def source_overrides() -> dict[str, Path]:
     return result
 
 
+def is_generated_cache_path(repo_relative: str) -> bool:
+    """Exclude only known crate-root Cargo caches, never nested source targets."""
+    return any(repo_relative == root or repo_relative.startswith(root + "/") for root in GENERATED_CACHE_ROOTS)
+
+
 def walk_sources() -> dict[str, Path]:
     """Select actual build inputs; vendor patch trees are recursively pinned."""
     files: dict[str, Path] = {}
     for rel in ("Cargo.toml", "Cargo.lock", ".cargo/config.toml"):
         files[rel] = safe_file(REPO / rel)
+    # These are explicit source roots. Do not exclude directories by basename:
+    # vendored packages can contain real source below paths such as src/target.
     for top in (REPO / "src", REPO / "crates", REPO / "vendor", REPO / "config"):
         for path in sorted(top.rglob("*")):
-            if path.is_file() and not (set(path.parts) & EXCLUDED_PARTS):
+            if path.is_file():
                 rel = path.relative_to(REPO).as_posix()
-                files[rel] = safe_file(path)
+                if not is_generated_cache_path(rel):
+                    files[rel] = safe_file(path)
     for path in sorted((REPO / "python").rglob("*.py")):
-        if not (set(path.parts) & EXCLUDED_PARTS):
-            files[path.relative_to(REPO).as_posix()] = safe_file(path)
+        files[path.relative_to(REPO).as_posix()] = safe_file(path)
     for path in sorted((REPO / ".cargo").rglob("*")):
-        if path.is_file() and not (set(path.parts) & EXCLUDED_PARTS):
+        if path.is_file():
             files[path.relative_to(REPO).as_posix()] = safe_file(path)
     for rel, path in source_overrides().items():
         files[rel] = path
@@ -148,8 +159,28 @@ def validate_cargo_closure(files: dict[str, Path]) -> int:
     lock = tomllib.loads(safe_file(REPO / "Cargo.lock").read_text())
     registry = [pkg for pkg in lock.get("package", []) if pkg.get("source", "").startswith("registry+")]
     for package in registry:
-        rel = f"{directory}/{package['name']}-{package['version']}/.cargo-checksum.json"
-        need(rel in files, f"LOCKED_CRATE_NOT_VENDOR_PINNED:{package['name']}:{package['version']}")
+        package_root = f"{directory}/{package['name']}-{package['version']}"
+        marker_rel = f"{package_root}/.cargo-checksum.json"
+        need(marker_rel in files, f"LOCKED_CRATE_NOT_VENDOR_PINNED:{package['name']}:{package['version']}")
+        try:
+            marker = json.loads(files[marker_rel].read_bytes())
+        except (OSError, json.JSONDecodeError) as exc:
+            raise Refusal(f"VENDOR_CHECKSUM_MARKER_INVALID:{package['name']}:{package['version']}") from exc
+        lock_checksum = package.get("checksum")
+        need(isinstance(lock_checksum, str) and len(lock_checksum) == 64, f"LOCKED_CRATE_CHECKSUM_MISSING:{package['name']}:{package['version']}")
+        need(marker.get("package") == lock_checksum, f"LOCKED_CRATE_PACKAGE_CHECKSUM_MISMATCH:{package['name']}:{package['version']}")
+        declared = marker.get("files")
+        need(isinstance(declared, dict), f"VENDOR_FILE_CHECKSUM_MAP_INVALID:{package['name']}:{package['version']}")
+        prefix = package_root + "/"
+        actual_paths = {rel[len(prefix):] for rel in files if rel.startswith(prefix) and rel != marker_rel}
+        need(actual_paths == set(declared), f"VENDOR_FILE_MEMBERSHIP_MISMATCH:{package['name']}:{package['version']}")
+        for rel, expected_sha in declared.items():
+            rel_path = Path(rel)
+            need(not rel_path.is_absolute() and ".." not in rel_path.parts and rel != ".cargo-checksum.json", f"VENDOR_CHECKSUM_PATH_INVALID:{package['name']}:{package['version']}:{rel}")
+            need(isinstance(expected_sha, str) and len(expected_sha) == 64, f"VENDOR_FILE_CHECKSUM_INVALID:{package['name']}:{package['version']}:{rel}")
+            source_rel = prefix + rel_path.as_posix()
+            need(source_rel in files, f"VENDOR_FILE_MISSING_FROM_SOURCE_CLOSURE:{package['name']}:{package['version']}:{rel}")
+            need(sha_file(files[source_rel]) == expected_sha, f"VENDOR_FILE_SHA_MISMATCH:{package['name']}:{package['version']}:{rel}")
     return len(registry)
 
 
