@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_BUNDLE_S3_FULL_BYTES_VERIFIED",
+  "reference": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/local-cache/objects/217fc3e82ca3c3d9b10be1d9975e1bbe66818ef672421b30e83744375c783ab2",
+    "sha256": "217fc3e82ca3c3d9b10be1d9975e1bbe66818ef672421b30e83744375c783ab2",
+    "bytes": 89968511,
+    "version_id": null,
+    "etag": "\"610b94bd164689e48218f4f34d8d51af\"",
+    "version_state": "UNVERSIONED",
+    "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+    "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes."
+  },
+  "freeze_sha256": "2c9a52a98e4fcf13e10e50df977ced5564d686c01891d65286a7cde7fee1ddd4",
+  "source_candidate_manifest_sha256": "29bfea6b262a8e03856c1d6c791c11dc4d3e0dba1abd4d4fcdc845d3c745eb27",
+  "lambda_invocations": 0
+}

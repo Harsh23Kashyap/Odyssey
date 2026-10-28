@@ -1,0 +1,30 @@
+{
+  "actual_metadata_check": {
+    "command": "cargo metadata --offline --locked --format-version 1",
+    "cwd": "evidence/qualification/output-only-deployment-v2/source-candidates/archived-r1",
+    "exit_code": 0,
+    "limitation": "Metadata resolution succeeds despite missing Rust module source; not compilation or dependency-file completeness proof",
+    "tool_chunk": "a0bd11"
+  },
+  "aws_calls": 0,
+  "builds_performed": 0,
+  "cargo_lock_cc_checksum": "005ec2760ca554fae18df7a11195552ec576cd665632a881bc011d5bb2fd4d80",
+  "corrects_review": "evidence/qualification/output-source-closure-preparer-review-v1/review.json",
+  "membership_audit_scope": "All declared files from438locked registry packages versus archived-r1 exact source manifest",
+  "missing_declared_files": [
+    "vendor/registry-vendored/cc-1.4.5/src/target/apple.rs",
+    "vendor/registry-vendored/cc-1.4.5/src/target/generated.rs",
+    "vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs",
+    "vendor/registry-vendored/cc-1.4.5/src/target/parser.rs"
+  ],
+  "mutations_to_archived_r1": false,
+  "reason": "Recursive exclusion of any path component target omitted legitimate vendored crate source; captured source hashes were accurate but selected closure incomplete. Prior offline closure wording was insufficient.",
+  "reviewer": "v13_qualification_recipe",
+  "status": "ARCHIVED_R1_SOURCE_SELECTION_INCOMPLETE_NOT_OFFLINE_BUILD_READY",
+  "successor_requirements": [
+    "exact scoped generated-output exclusion rather than all target path components",
+    "all locked registry checksum declared files present and hash verified in resulting candidate",
+    "Cargo.lock package checksum equals vendor .cargo-checksum package checksum",
+    "new candidate actual offline locked metadata and subsequent root-owned build"
+  ]
+}

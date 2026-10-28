@@ -1,0 +1,36 @@
+{
+  "blocking_findings": [],
+  "checked": [
+    "source candidate exact file-set/content hashes and root-only manifest exclusion",
+    "pinned local source freeze/archive/all-member readback proof",
+    "same sanitized environment and candidate cwd for toolchain versions/build; executable/tool archives hashes",
+    "48GiB minimum cannot be lowered; immutable output paths and ancestor symlink checks",
+    "execute recomputes exact command/cwd/output/binary/poll interval and source issuer pins",
+    "disk-midbuild and KeyboardInterrupt terminate/reap process group; explicit outcome/retained logs",
+    "source revalidated after build; no active main-role edits or AWS/deploy/qualification claims"
+  ],
+  "independent_tests": {
+    "command": "python3 -m unittest discover -s evidence/qualification/output-only-deployment-v2/output-build-runner-v1 -p 'test_build_output_role.py' -q",
+    "elapsed_seconds": 1.02,
+    "exit_code": 0,
+    "tests": 13,
+    "tool_chunk_id": "3be18d"
+  },
+  "limitations": [
+    "tests use fake compiler processes and isolated fixtures; reviewer did not compile or execute runner",
+    "remote source publication remains pending and is not asserted by local proof",
+    "successful local build will still require actual output package, Linux qualification, explicit deployment/admission",
+    "disk guard is a one-second polling floor, not a guarantee against concurrent filesystem consumption"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "source_archive_local_proof_sha256": "6cdf933d4f20ca35d079df0c9dcc3f2c6c8c66eb0793fcd8ff1576228988ed24",
+  "source_archive_sha256": "217fc3e82ca3c3d9b10be1d9975e1bbe66818ef672421b30e83744375c783ab2",
+  "source_candidate_manifest_sha256": "29bfea6b262a8e03856c1d6c791c11dc4d3e0dba1abd4d4fcdc845d3c745eb27",
+  "source_freeze_sha256": "2c9a52a98e4fcf13e10e50df977ced5564d686c01891d65286a7cde7fee1ddd4",
+  "status": "NO_BLOCKING_FINDINGS_LOCAL_OUTPUT_BUILD_RUNNER_ONLY",
+  "subject_files": {
+    "README.md": "22a65b794ef9a7db434d0eccc9386a8959fc8155cd172b2de711f74c96aa1e14",
+    "build_output_role.py": "ee0f679a18ce534cbfca3e8131d02581bb7ec382d09e266c674043ef34ed29b7",
+    "test_build_output_role.py": "afb3da8521f840958fa984fd4af6d782cc1649306ab4c7cc9b0f8d3862b742d2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SUPERSEDED_INCOMPLETE_DEPENDENCY_SELECTION",
+  "reason": "Source preparer excluded legitimate cc-1.4.5/src/target files; all captured file/tar/S3 hashes remain valid but captured set is insufficient for offline compilation.",
+  "missing_checksum_declared_files": [
+    "vendor/registry-vendored/cc-1.4.5/src/target/apple.rs",
+    "vendor/registry-vendored/cc-1.4.5/src/target/generated.rs",
+    "vendor/registry-vendored/cc-1.4.5/src/target/llvm.rs",
+    "vendor/registry-vendored/cc-1.4.5/src/target/parser.rs"
+  ],
+  "original_bytes_and_receipts_preserved": true,
+  "build_and_deployment_admission": false
+}

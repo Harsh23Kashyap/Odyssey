@@ -1,0 +1,17 @@
+{
+  "binding_sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+  "lambda_invocations": 0,
+  "ledger_writes_performed": 0,
+  "main_campaign_admitted": false,
+  "plan_sha256": "cd9fb8ce09d9a2f5cc8d16659606677ce417c97103070fce373f8353f96b827a",
+  "query_ids": [
+    "5be5f8ef-3aaa-45cd-b977-51dbdb4e8c29"
+  ],
+  "reserve_ledger_opened": false,
+  "schema_version": 1,
+  "session_ids": [
+    "f693bd3e-f9a4-4379-8ef2-f0605ea9bfb5"
+  ],
+  "status": "ROOT_REVIEWED_AUTO_TERMINAL_AUDIT_ONLY",
+  "worker_invocations": 0
+}

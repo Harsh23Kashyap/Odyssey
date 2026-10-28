@@ -1,0 +1,37 @@
+{
+  "actual_pinned_binary_integration": {
+    "command": "tools/cargo-lambda-v1.9.2/cargo-lambda lambda build --release --locked --offline --x86-64 --features lambda --bin bootstrap --lambda-dir /tmp/output-review-help-only --output-format binary -j 4 --help",
+    "compilation": false,
+    "exit_code": 0,
+    "tool_chunk": "d7ef54"
+  },
+  "blocking_findings": [],
+  "correction": "Prior source review failed to establish standalone cargo-lambda plugin argv. Root actual first attempt failed argument parsing before compilation; that run remains preserved. New exact command includes lambda build and uses distinct attempt-2 paths.",
+  "independent_tests": {
+    "command": "python3 -m unittest discover -s evidence/qualification/output-only-deployment-v2/output-build-runner-v1 -p 'test_build_output_role.py' -q",
+    "elapsed_seconds": 1.063,
+    "exit_code": 0,
+    "session_id": 7687,
+    "tests": 14
+  },
+  "limitations": [
+    "No compilation/AWS/deployment performed by reviewer",
+    "No new output binary/Linux qualification/admission established",
+    "Prior unchanged disk/source/toolchain/proc-cleanup guards retained"
+  ],
+  "reviewed_delta": [
+    "exact plugin lambda build argv",
+    "separate attempt-2 output paths preserve failed first run",
+    "actual pinnedbinary help test and command/path assertions",
+    "hash-bound successful S3 full-object sourcebundle receipt, explicit mutable unversioned identity"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "status": "NO_BLOCKING_FINDINGS_CORRECTED_LOCAL_OUTPUT_BUILD_RUNNER_ONLY",
+  "subject_files": {
+    "README.md": "a9e1f38d980088ddabc5bcf4dde9fec6e43d54e58ca248206a16941a0343a3d7",
+    "build_output_role.py": "1964c833cbd2afb046afdabf19760b6dc80ee963a86d064330599a670e72944f",
+    "plans/archived-r1-build-plan-v5.json": "c5534514641affc5fb00b5b26ef3d8e6d82f2a6a697a75bb0cd8fbb894c884ae",
+    "test_build_output_role.py": "d0f24fd74cbfc980df04823e7e13f5e1fbbf4034ad20696f94521e443941ab86"
+  },
+  "supersedes_review": "evidence/qualification/output-build-runner-review-v1/review.json"
+}
