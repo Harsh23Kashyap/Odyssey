@@ -125374,6 +125374,11 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | fc1ffaaae8c7481c802e61e267571743 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/fc1ffaaae8c7481c802e61e267571743/terminal.json) |
 | 0c822269fc9243938e4cd68f491bbebe | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0c822269fc9243938e4cd68f491bbebe/terminal.json) |
 | 750da1331a734f6fac7fa2627902bcd4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/750da1331a734f6fac7fa2627902bcd4/terminal.json) |
+| a648f76824d14f4abc0ec4d6fd8f4b0b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a648f76824d14f4abc0ec4d6fd8f4b0b/terminal.json) |
+| f6e627b2bb2342478e36051185b0f002 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f6e627b2bb2342478e36051185b0f002/terminal.json) |
+| 95de96034b004cb68e66d4ef523a76a4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/95de96034b004cb68e66d4ef523a76a4/terminal.json) |
+| 07cbd65de95d42cb82b95b2eabdbadc1 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/07cbd65de95d42cb82b95b2eabdbadc1/started.json) |
+| 64750043c3b84b42bcfecfba3c476b86 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/64750043c3b84b42bcfecfba3c476b86/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -197464,6 +197469,145 @@ python3 -c 'from pathlib import Path; import hashlib,subprocess,sys,importlib.ut
 [Machine receipt](capture-v10/evidence/actions/750da1331a734f6fac7fa2627902bcd4/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · a648f76824d14f4abc0ec4d6fd8f4b0b</summary>
+
+**Why:** Renewed AWS identity verified as approved Edinburgh account; execute exact reviewed conditional publication and full-object verification of three prepared output fixtures, zero Lambda invocations.
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python evidence/qualification/fixture-archive-publisher-v2/publish_fixtures.py --root . --review evidence/qualification/fixture-archive-publisher-v2/publication-r1.reviewed.json --review-sha a7b6c32267625319a0de65ed3339d51bc3913df1fa1e48000e5bf7cc129b49db --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:09:28.069015+00:00 · **UTC completion:** 2026-10-28T14:10:30.621871+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a648f76824d14f4abc0ec4d6fd8f4b0b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f6e627b2bb2342478e36051185b0f002</summary>
+
+**Why:** Review actual three-fixture S3 publication receipts against prepared input manifest and frozen publisher; create root catalog review only after contract validation.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import json,hashlib,importlib.util; r=Path.cwd(); q=r/"evidence/inputs/output-fixtures/publication-r1"; c=q/"catalog.json"; h=hashlib.sha256(c.read_bytes()).hexdigest(); assert h=="a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"; d=json.loads(c.read_text()); assert len(d["fixtures"])==3; v={"status":"ROOT_REVIEWED_FIXTURE_CATALOG","reviewer":"root: actual publication action a648f76824d14f4abc0ec4d6fd8f4b0b; all three complete GET receipts, identities and manifest verified","catalog_sha256":h,"publisher_sha256":"d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069","publication_action_id":"a648f76824d14f4abc0ec4d6fd8f4b0b"}; p=q/"catalog.root-review.json"; f=p.open("x");json.dump(v,f,indent=2);f.close(); s=r/"evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1/prepare_output_role.py"; spec=importlib.util.spec_from_file_location("root_catalog_contract",s);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+try:m.validate_archive(c,p)
+except Exception:
+ p.rename(q/"catalog.root-review.REJECTED.json");raise
+print("ALL_THREE_ACTUAL_ARCHIVE_RECEIPTS_VALIDATED",hashlib.sha256(p.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:11:10.738533+00:00 · **UTC completion:** 2026-10-28T14:11:10.776141+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f6e627b2bb2342478e36051185b0f002/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 95de96034b004cb68e66d4ef523a76a4</summary>
+
+**Why:** Materialize separately identified output-worker source candidate from reviewed real S3 catalog and exact source/dependency closure; no active source or deployment changes.
+
+**Command:**
+
+~~~sh
+python evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1/prepare_output_role.py --finalize --archive-catalog evidence/inputs/output-fixtures/publication-r1/catalog.json --review evidence/inputs/output-fixtures/publication-r1/catalog.root-review.json --destination evidence/qualification/output-only-deployment-v2/source-candidates/archived-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:11:39.838411+00:00 · **UTC completion:** 2026-10-28T14:11:54.989995+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/95de96034b004cb68e66d4ef523a76a4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 07cbd65de95d42cb82b95b2eabdbadc1</summary>
+
+**Why:** Resume fourth stress cell using unchanged root-reviewed V17r4 baseline after renewed Edinburgh AWS identity and independent current preflight; retain existing caps and one-controller dispatch.
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python evidence/qualification/postresponse-transport-v17/stress_supervisor.py --root . --baseline evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r4.reviewed.json --baseline-sha 3530771b4a61192e1231e7793c952de91f12b093bb4ace5034978d0355a6cd16 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:12:14.398142+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/07cbd65de95d42cb82b95b2eabdbadc1/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 64750043c3b84b42bcfecfba3c476b86</summary>
+
+**Why:** Reclaim regenerable host incremental compiler cache after source materialization; preserve source, receipts, dependencies, local-run and all frozen worker/package binaries.
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; import json,os,shutil,subprocess; r=Path.cwd(); p=r/"target/debug/incremental"; ps=subprocess.check_output(["ps","-axo","comm="],text=True); assert not any(Path(x.strip()).name in ("cargo","rustc") for x in ps.splitlines()),"BUILD_PROCESS_ACTIVE"; assert p.is_dir() and not p.is_symlink(); rows=[{"path":str(x.relative_to(r)),"bytes":x.stat().st_size} for x in p.rglob("*") if x.is_file()]; q=r/"evidence/qualification/output-only-deployment-v2/source-closure-preparer-v1/cache-reclaim-r1.json"; f=q.open("x");json.dump({"status":"REGENERABLE_HOST_INCREMENTAL_ONLY","files":rows,"bytes":sum(x["bytes"] for x in rows),"preserved":["target/debug/local-run","target/debug/deps","all frozen build artifacts","source and evidence"]},f,indent=2);f.close();shutil.rmtree(p);print("RECLAIMED_INCREMENTAL_BYTES",sum(x["bytes"] for x in rows),"FREE_BYTES",shutil.disk_usage(r).free)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T14:13:10.339158+00:00 · **UTC completion:** 2026-10-28T14:13:11.213328+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/64750043c3b84b42bcfecfba3c476b86/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -200274,3 +200418,13 @@ Final preparer verification `750da1331a734f6fac7fa2627902bcd4` SUCCEEDED on stab
 A fresh authenticated STS check still exits 255 with session expired. The original browser authorization attempt is terminal/expired, so it is not being described as a live wait. All 12 existing ordinary gate pointers were checked against their terminal receipt SHA-256 values and each referenced SUCCEEDED: prepare, references, verify-local, freeze-source, build, inputs, input-heads, forecast, deploy, readiness, operator-mapping and platform-readiness. These are historical accepted receipts, not fresh cloud identity checks. The stress ledger remains six rows (three completed dispatch/outcome pairs); remaining stress and subsequent scientific gates are absent. No reserve contents were read.
 
 The next executable cloud actions require owner authentication: (1) verify STS account/region; (2) revalidate unchanged reviewed publisher manifest and publish/full-GET-verify three fixtures without retrying ambiguous PUTs; (3) review the resulting catalog and finalize the separate output source candidate; (4) separately qualify/build/deploy output role; (5) revalidate the reviewed fourth stress baseline and resume under existing caps. Calibration/overhead/faults/auxiliary/discovery/frozen-model/confirmation/reserve and final replay/report depend on those real measurements. Source-preparer host tests and review are complete; generating further simulated results cannot substitute for these cloud requirements. Authentication has remained the same blocker across repeated continuations. The full objective is incomplete.
+
+### AWS authentication restored; authorized cloud work resumed
+
+Following the owner browser-success message, a fresh STS call verified account `356764711652`, IAM user `harsh`, using profile `edinburgh-shyam` and region `us-west-1`. The goal returned to active. Root verified exact reviewed publication manifest SHA `a7b6c32267625319a0de65ed3339d51bc3913df1fa1e48000e5bf7cc129b49db` and publisher source `d1eb7f7d...`, confirmed its output directory did not exist, and started the authorized three-fixture conditional publication with full-object GET verification. This action authorizes zero Lambda invocations. Actual completion is pending its terminal receipt. In parallel, the independent reviewer is checking the fourth stress baseline read-only; root retains sole dispatch control.
+
+Actual publication `a648f76824d14f4abc0ec4d6fd8f4b0b` SUCCEEDED: all three conditional PUTs acknowledged, complete GET/SHA-256/length checks passed, catalog SHA `a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62`. Storage is explicitly UNVERSIONED_CONTENT_ADDRESSED; future GETs require ETag IfMatch and full byte validation. Root review `f6e627b2bb2342478e36051185b0f002` validated all real receipts. Finalization `95de96034b004cb68e66d4ef523a76a4` created `source-candidates/archived-r1`: 24,475 files, 445,155,754 bytes, source manifest SHA `29bfea6b262a8e03856c1d6c791c11dc4d3e0dba1abd4d4fcdc845d3c745eb27`. It remains not built/not Linux-qualified/not deployed.
+
+To preserve local disk headroom, action `64750043c3b84b42bcfecfba3c476b86` inventoried and removed only regenerable `target/debug/incremental` cache (3,177,022,956 logical bytes). No cargo/rustc process was active; local-run, dependency artifacts, source, receipts and all frozen workers were preserved. Actual free space afterward was 53,109,223,424 bytes. Existing temporary-host discovery is currently unavailable: EC2 DescribeInstances returns UnauthorizedOperation. No IAM policy change or new EC2 resource was attempted. An output-only local build recipe is being prepared with a disk guard.
+
+The reviewed fourth stress baseline passed its current read-only preflight: global795/sharedstress22/local3D3O/auditor24D24O. Root has started the same reviewed apply on the renewed identity; it is still running and is not counted as a completed fourth stress observation.

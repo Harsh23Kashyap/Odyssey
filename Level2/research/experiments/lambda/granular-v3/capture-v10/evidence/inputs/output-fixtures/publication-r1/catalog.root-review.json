@@ -1,0 +1,7 @@
+{
+  "status": "ROOT_REVIEWED_FIXTURE_CATALOG",
+  "reviewer": "root: actual publication action a648f76824d14f4abc0ec4d6fd8f4b0b; all three complete GET receipts, identities and manifest verified",
+  "catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+  "publisher_sha256": "d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069",
+  "publication_action_id": "a648f76824d14f4abc0ec4d6fd8f4b0b"
+}
