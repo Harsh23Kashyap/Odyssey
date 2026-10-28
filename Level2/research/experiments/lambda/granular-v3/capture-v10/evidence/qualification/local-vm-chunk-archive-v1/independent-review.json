@@ -1,0 +1,18 @@
+{
+  "status": "GO_ROOT_PREFLIGHT_THEN_FIXED_TWO_ARCHIVE_PUBLISH",
+  "source_sha256": "3b5914c5be4573ea684182ac5457ac253fa12439576363699639e72c4b1c368b",
+  "checks": [
+    "Full source and final stable-index delta reviewed",
+    "Independent2synthetic tests PASS0.008s7d1d9e before requestID-onlydelta",
+    "Exact twoarchive localSHA before/after, bounded8MiBparts max4threads",
+    "SDK1;max2conditionalPUTonlyafter exactHEADabsence;definitefailurestops",
+    "ServiceHEAD200/full-objectSHA/length/ETag/requestID eachpart/index",
+    "Canonical local index exact uploadedbytes; stablepartrows omit onlyvolatileheadrequestid; perpartreceiptsretainIDs",
+    "No claim remote wholearchiveHEAD or independentGET verification"
+  ],
+  "limits": [
+    "No network/sourcearchivehash sweep by reviewer",
+    "Root must reviewactualservice receipts and localreconstruction beforeeviction",
+    "Original singleobject failure preserved; differentrepresentation chunkindex truthfullyreported"
+  ]
+}

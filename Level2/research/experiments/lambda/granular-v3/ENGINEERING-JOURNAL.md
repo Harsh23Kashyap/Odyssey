@@ -125592,7 +125592,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 8777b3b5d10343d7bdf576acc6247a53 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8777b3b5d10343d7bdf576acc6247a53/terminal.json) |
 | 44439f77f70c495c9714a9af209d0f6f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/44439f77f70c495c9714a9af209d0f6f/terminal.json) |
 | e3b4db9e3c434a5dbe8ac75049f97311 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e3b4db9e3c434a5dbe8ac75049f97311/terminal.json) |
-| d62af9e3225c432183ba4cf2d2b6217a | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/d62af9e3225c432183ba4cf2d2b6217a/started.json) |
+| d62af9e3225c432183ba4cf2d2b6217a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d62af9e3225c432183ba4cf2d2b6217a/terminal.json) |
 | 507457ed42114fe6ab8d94ef830b35b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/507457ed42114fe6ab8d94ef830b35b5/terminal.json) |
 | a74b59cac6214d51bb3c1f25dcdb2eb6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a74b59cac6214d51bb3c1f25dcdb2eb6/terminal.json) |
 | f7cee0284b8e4d778ca394e0164e977f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f7cee0284b8e4d778ca394e0164e977f/terminal.json) |
@@ -125605,6 +125605,19 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 6d4f77cb0c5045f4a8b6b2152af9c4f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d4f77cb0c5045f4a8b6b2152af9c4f2/terminal.json) |
 | 3b988fe7799c4a74978222589304a825 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3b988fe7799c4a74978222589304a825/terminal.json) |
 | 183e242b26ad436991195d0add8c5ef1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/183e242b26ad436991195d0add8c5ef1/terminal.json) |
+| 00049bb68fe34f29905e30fb720ad70f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/00049bb68fe34f29905e30fb720ad70f/terminal.json) |
+| 4c678cfbd23249e9be9c01f42ae07d6a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4c678cfbd23249e9be9c01f42ae07d6a/terminal.json) |
+| c5934934973444468d740f013907e785 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c5934934973444468d740f013907e785/terminal.json) |
+| 9a492f3a2e1c40148a1a167de64a68ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9a492f3a2e1c40148a1a167de64a68ec/terminal.json) |
+| 539349e58b5a47f482c24ff6c6a360a2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/539349e58b5a47f482c24ff6c6a360a2/terminal.json) |
+| b4842d250ac6427cad413280c90a3d39 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b4842d250ac6427cad413280c90a3d39/terminal.json) |
+| d83b37aa6c7b4140ab66b60a6f635ac9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d83b37aa6c7b4140ab66b60a6f635ac9/terminal.json) |
+| fbb6ca764c8b4dcc9407cd75b7642743 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fbb6ca764c8b4dcc9407cd75b7642743/terminal.json) |
+| 0c87b652d42748d1af0703e0c93672c4 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/0c87b652d42748d1af0703e0c93672c4/started.json) |
+| a7d33c8177954090bd0d3f3f6bb220b2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a7d33c8177954090bd0d3f3f6bb220b2/terminal.json) |
+| e9d3323fd10c4af69adc3f7830165578 | run-local-entrypoint-with-postresponse-fullget-retries | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/e9d3323fd10c4af69adc3f7830165578/started.json) |
+| 37d758a6a84e465a97ac0508857de4e9 | stress | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/37d758a6a84e465a97ac0508857de4e9/started.json) |
+| c5327e4a398b44309f911be39dd0dc1b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c5327e4a398b44309f911be39dd0dc1b/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -203925,7 +203938,7 @@ python3 -B evidence/qualification/local-vm-archive-v1/upload_archives.py
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · d62af9e3225c432183ba4cf2d2b6217a</summary>
+<details><summary>engineering-command · FAILED · d62af9e3225c432183ba4cf2d2b6217a</summary>
 
 **Why:** Preserve five lossless historical VM archives on S3 with server-validated single-PUT full-object SHA256; retain all local bytes pending separate eviction review
 
@@ -203937,9 +203950,9 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with bo
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-28T20:31:08.627475+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-28T20:31:08.627475+00:00 · **UTC completion:** 2026-10-28T20:52:13.337920+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -203947,8 +203960,10 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with bo
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/local-vm-archive-v1/upload_archives.py', '--execute']' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/d62af9e3225c432183ba4cf2d2b6217a/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/d62af9e3225c432183ba4cf2d2b6217a/terminal.json)
 
 </details>
 
@@ -204275,6 +204290,359 @@ python3 -B evidence/build/source-closure-cache-eviction-r1/evict_source_closure_
 
 
 [Machine receipt](capture-v10/evidence/actions/183e242b26ad436991195d0add8c5ef1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 00049bb68fe34f29905e30fb720ad70f</summary>
+
+**Why:** Revalidate final stress baseline and unchanged prerequisite gates after storage recovery; read-only preflight with no dispatch
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/postresponse-transport-v17/stress_supervisor.py --root . --baseline evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r18.reviewed.json --baseline-sha 0e24d9d52b1c7e5eccb29b43f0b647c586741ca01411e103975aeddf3e10c0f6
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T20:51:49.494206+00:00 · **UTC completion:** 2026-10-28T20:52:55.200625+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/00049bb68fe34f29905e30fb720ad70f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4c678cfbd23249e9be9c01f42ae07d6a</summary>
+
+**Why:** Root preflight of exact remaining two archive hashes for bounded content-addressed chunk recovery; no network or deletion
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/local-vm-chunk-archive-v1/archive_chunks.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T20:56:34.810298+00:00 · **UTC completion:** 2026-10-28T20:56:35.378671+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4c678cfbd23249e9be9c01f42ae07d6a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c5934934973444468d740f013907e785</summary>
+
+**Why:** Verify chunk recovery after lost PUT acknowledgement and stable index across changing HEAD request IDs, reject wrong service SHA/local bytes
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/local-vm-chunk-archive-v1/test_chunks.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T20:57:11.268491+00:00 · **UTC completion:** 2026-10-28T20:57:11.491235+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c5934934973444468d740f013907e785/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9a492f3a2e1c40148a1a167de64a68ec</summary>
+
+**Why:** Recover two remaining fixed VM archives using bounded 8MiB service-SHA256 chunks and canonical ordered remote index; preserve every local byte and failed single-PUT history
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/local-vm-chunk-archive-v1/archive_chunks.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T20:57:18.623532+00:00 · **UTC completion:** 2026-10-28T21:06:41.991543+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9a492f3a2e1c40148a1a167de64a68ec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 539349e58b5a47f482c24ff6c6a360a2</summary>
+
+**Why:** Root verification of mixed whole-object and chunk/index archive eviction guards, including exact local part binding and explicit verification semantics; synthetic only
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/local-vm-archive-eviction-v2/test_evict_archives.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T20:58:59.226492+00:00 · **UTC completion:** 2026-10-28T20:58:59.244170+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/local-vm-archive-eviction-v2/test_evict_archives.py']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/539349e58b5a47f482c24ff6c6a360a2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b4842d250ac6427cad413280c90a3d39</summary>
+
+**Why:** Run actual mixed-proof eviction synthetic test entrypoint; preceding command referenced a nonexistent test filename and executed no tests
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/local-vm-archive-eviction-v2/test_chunk_proofs.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T20:59:05.679852+00:00 · **UTC completion:** 2026-10-28T20:59:05.757738+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b4842d250ac6427cad413280c90a3d39/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d83b37aa6c7b4140ab66b60a6f635ac9</summary>
+
+**Why:** Verify all five complete VM archive representations, local whole hashes, exact chunk ranges and durable remote restore subjects before any cache eviction
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/local-vm-archive-eviction-v2/evict_archives.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:07:31.916153+00:00 · **UTC completion:** 2026-10-28T21:07:33.766561+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d83b37aa6c7b4140ab66b60a6f635ac9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fbb6ca764c8b4dcc9407cd75b7642743</summary>
+
+**Why:** Remove five redundant local VM archive caches only after complete mixed-proof preflight, persist full remote restoration references before unlink, retain all remote evidence
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/local-vm-archive-eviction-v2/evict_archives.py --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:07:46.401603+00:00 · **UTC completion:** 2026-10-28T21:07:51.831435+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fbb6ca764c8b4dcc9407cd75b7642743/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 0c87b652d42748d1af0703e0c93672c4</summary>
+
+**Why:** Resume one remaining approved Q18 SF10 N1 stress attempt after verified cache recovery; prior zero-dispatch hold terminal, baseline pins/counts revalidated, fixed caps unchanged
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/postresponse-transport-v17/stress_supervisor.py --root . --baseline evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r18.reviewed.json --baseline-sha 0e24d9d52b1c7e5eccb29b43f0b647c586741ca01411e103975aeddf3e10c0f6 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:08:01.284370+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0c87b652d42748d1af0703e0c93672c4/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a7d33c8177954090bd0d3f3f6bb220b2</summary>
+
+**Why:** Read-only R3 Linux release prerequisite/source/native-result verification after storage recovery; do not compile concurrently with final stress query
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-only-deployment-v2/output-digest-windowing-v1/release-resume-r3/run_release_resume_r3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:08:22.247199+00:00 · **UTC completion:** 2026-10-28T21:08:28.486904+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a7d33c8177954090bd0d3f3f6bb220b2/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · STARTED / NO TERMINAL RECEIPT · e9d3323fd10c4af69adc3f7830165578</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b95d8d9e-396b-4ee4-894d-f6e7eaa9af6b/batch-01/stress-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:10:11.869723+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e9d3323fd10c4af69adc3f7830165578/started.json)
+
+</details>
+
+<details><summary>stress · STARTED / NO TERMINAL RECEIPT · 37d758a6a84e465a97ac0508857de4e9</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpTNUlec/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:10:11.956941+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/37d758a6a84e465a97ac0508857de4e9/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c5327e4a398b44309f911be39dd0dc1b</summary>
+
+**Why:** Read-only fresh local package SHA and full-GET receipt verification for exact 44 historical ZIP caches; no unlink, network or active build change
+
+**Command:**
+
+~~~sh
+python3 -B evidence/build/historical-package-cache-eviction-r1/evict_historical_package_copies.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:13:10.185841+00:00 · **UTC completion:** 2026-10-28T21:13:10.607303+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c5327e4a398b44309f911be39dd0dc1b/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -207238,3 +207606,21 @@ Root read-only preflight 3b988fe7799c4a74978222589304a825 and actual eviction 18
 The executed runner SHA was 35a232d72cccf683bb55c8ac036b0b3f0de4b42945ff41adbd21418fc0aae62b. Root review added explicit binding of local bundle SHA/bytes to the remote reference, and corrected post-removal byte accounting to sum present files only. A transaction-path containment check was also present in the executed version. Durable restore pointers and intent preceded removal; all 23 removal records and the terminal postcheck remain under capture-v10/evidence/build/source-closure-cache-eviction-r1/transactions/. No remote object, dataset, active compiler target, current source freeze, reserve, inventory, receipt or build metadata was removed.
 
 The standalone synthetic T reference was created independently in action 6d4f77cb0c5045f4a8b6b2152af9c4f2. It is a 257-integer digest reference, not a benchmark reference. Source-only peer review 33c9393050b7642a87c2bc9165eb5cafa402636ab6c007b2b1b7a43ea4bac604 found no visible Rust API compile blocker; actual compilation/execution remains pending.
+
+
+### Large archive transfer failure retained; bounded recovery
+
+S3 archive action d62af9e3225c432183ba4cf2d2b6217a is terminal FAILED with ConnectionClosedError while transferring the fourth compressed VM archive (output-03). Its first three archives have successful service FULL_OBJECT SHA256 receipts. A subsequent HeadObject for fourth key 8b204228102543f7d43756508240230eb00f47d0c624ee3884a416e7a133f4ed returned 404. Every original local compressed archive remains intact. No Lambda, benchmark attempt, model fit or reserve access occurred in this archival operation.
+
+The remaining two archives will use bounded single-PUT chunks with individual server-validated SHA256 and an ordered, content-identified restoration index. Such a representation must not be labelled a remote whole-archive HEAD checksum or independent full GET verification. The local whole-archive hash, byte count and exact chunk order remain required before accepting restoration evidence. Existing failed upload scripts and action logs remain unchanged.
+
+Read-only final-stress revalidation 00049bb68fe34f29905e30fb720ad70f succeeded against r18 baseline 0e24d9d52b1c7e5eccb29b43f0b647c586741ca01411e103975aeddf3e10c0f6. This proves baseline counters, file pins and prerequisite gates remain consistent after old-cache eviction; it does not dispatch or classify the remaining stress attempt.
+
+
+### Chunked VM archive recovery completed and cache headroom restored
+
+Actual bounded archive action 9a492f3a2e1c40148a1a167de64a68ec SUCCEEDED. The two remaining compressed archives are represented by 71 and 69 immutable ordered parts respectively, with complete service SHA256 receipts and a separately checksummed canonical reconstruction index. The executed archiver source SHA is 3b5914c5be4573ea684182ac5457ac253fa12439576363699639e72c4b1c368b. Root corrected the canonical index to omit volatile HEAD request IDs while retaining them in per-part receipts. Actual regression action c5934934973444468d740f013907e785 exercised lost acknowledgement recovery and a resumed run with changing request IDs without duplicate PUTs. Earlier proposal identities remain retained separately.
+
+Mixed-proof eviction preflight d83b37aa6c7b4140ab66b60a6f635ac9 SUCCEEDED. Actual eviction fbb6ca764c8b4dcc9407cd75b7642743 SUCCEEDED for the five redundant compressed cache files, totaling 3,099,954,685 logical bytes. In addition to whole-archive SHA checks, the preflight independently reread each local chunk range and matched its SHA to the reconstruction index. Original image pointers, all service/part/index receipts, full indexes and durable remote restoration pointers remain retained. Remote bytes are preserved; chunked representations are not called independent GET or remote whole-archive HEAD verification. Source/build-cache and VM-cache removals together removed 5,263,806,326 logical bytes of redundant local payloads; actual filesystem headroom differs because of background allocation and filesystem sharing.
+
+After recovery, the final stress r18 attempt was resumed through the unchanged supervisor in action 0c87b652d42748d1af0703e0c93672c4. Its outcome remains pending until authoritative completion. No attempt limit changed. Separately, read-only R3 release preflight a7d33c8177954090bd0d3f3f6bb220b2 SUCCEEDED; no Linux release compilation is claimed from that preflight.

@@ -1,0 +1,11 @@
+{
+  "actual_action_id": "9a492f3a2e1c40148a1a167de64a68ec",
+  "files": {
+    "README.md": "0953e80628cafc94694a748c42754d88f50f4adf8f78590473d8b44b5ca2bb34",
+    "archive_chunks.py": "3b5914c5be4573ea684182ac5457ac253fa12439576363699639e72c4b1c368b",
+    "test_chunks.py": "0254ea1d70a4580100976f79d2154e7dfd743d209e0b228b088efcd5a0c39453"
+  },
+  "prior_proposal_identities": "source-identities-before-stable-index.json",
+  "root_test_action_id": "c5934934973444468d740f013907e785",
+  "status": "EXECUTED_ARCHIVER_SOURCE_AND_ROOT_RESUME_TEST_IDENTITIES"
+}
