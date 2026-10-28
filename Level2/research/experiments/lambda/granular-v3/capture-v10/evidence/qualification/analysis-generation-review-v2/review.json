@@ -1,0 +1,20 @@
+{
+  "status": "GO_ROOT_PREFLIGHT_ONLY_AFTER_REAL_CAPTURE_GATES",
+  "subject": "analysis-generation-v2",
+  "source_identities_sha256": "4d598f66e1075199d0297927ba57bc6a2fcb0d06abc7a038aef16742b064d5f0",
+  "driver_sha256": "fe51b04faf7e6fd3b78e0299d08c731315a299821c6f6ff8175d9bf14afe457a",
+  "source_closure_sha256": "6aa213c9a7d8289a71cb1ef0858b5ecaed93e4bca570ecbf418edb06d39ac1ad",
+  "checks": [
+    "All 25 declared package files and 11 source closure files hash verified (96232e)",
+    "Independent 19 synthetic tests PASS in 3.482s (a5201a)",
+    "Reviewed full wrapper, V1/V2 diff, actual fresh CLI synthetic fit/replay tests and exact lineage helper",
+    "Separate archived trainer/runtime isolation, gate checks before population bytes, immutable closure revalidation, lineage/model/prediction byte reproduction, pending refusal and protected path guards retained",
+    "Fresh CLI tests use real enrichment/cell means/five-alpha A/B/C/secondary/diagnostics and replay after mutable live inputs change"
+  ],
+  "nonblocking_provenance_caveat": "candidate-identities.json is a copied V1 document (681fb wrapper,17 tests). It is not an authoritative V2 admission subject. Use exact source-identities.json above; preserve or clearly relocate/relabel copied metadata before using candidate identities operationally.",
+  "limits": [
+    "Synthetic fixtures only; no actual discovery/auxiliary/confirmation/reserve records read or fitted",
+    "No AWS, active source/gate edits, deployment, model promotion or operational admission",
+    "Real root-reviewed admission and actual capture gates remain required; no model accuracy claim"
+  ]
+}

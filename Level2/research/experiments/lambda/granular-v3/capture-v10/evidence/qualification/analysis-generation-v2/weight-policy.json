@@ -1,0 +1,21 @@
+{
+  "id": "cell-balanced-component-v1",
+  "pooled_weight": "1 / supported_node_count_in_cell",
+  "family_weight": "1 / supported_node_count_in_cell_family",
+  "alpha_grid": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "alpha_selection": "reselect inside each nested training fold separately for handler and query objectives",
+  "folds": 5,
+  "source_policy": "separate analysis source root; unchanged capture prediction runtime",
+  "record_blocks": [
+    "discovery",
+    "auxiliary"
+  ],
+  "confirmation": "NEVER_LOAD",
+  "reserve": "NEVER_LOAD"
+}

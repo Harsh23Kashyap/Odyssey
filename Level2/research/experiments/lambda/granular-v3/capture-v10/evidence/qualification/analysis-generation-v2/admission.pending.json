@@ -1,0 +1,34 @@
+{
+  "status": "PENDING_ROOT_REVIEW",
+  "reviewer": null,
+  "generation_id": "offline-component-v2",
+  "created_utc": null,
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "capture_root": null,
+  "capture_files": null,
+  "gates": [
+    "freeze-source",
+    "build",
+    "operator-mapping",
+    "discovery",
+    "platform-discovery",
+    "auxiliary",
+    "platform-auxiliary"
+  ],
+  "inputs": {
+    "discovery": "evidence/derived/discovery.jsonl",
+    "discovery_cells": "evidence/derived/discovery.cells.json",
+    "discovery_provenance": "evidence/derived/discovery.provenance.json",
+    "auxiliary": "evidence/derived/auxiliary.jsonl",
+    "auxiliary_cells": "evidence/derived/auxiliary.cells.json",
+    "auxiliary_provenance": "evidence/derived/auxiliary.provenance.json",
+    "mapping": "evidence/validation/operator-mapping.json"
+  },
+  "repetitions": 10,
+  "source_closure_sha256": "6aa213c9a7d8289a71cb1ef0858b5ecaed93e4bca570ecbf418edb06d39ac1ad",
+  "weight_policy_sha256": "52d701ca330e6f94d65041442de50fa81d9340d1906ac7546191238c3045bef5",
+  "main_campaign_admitted": false,
+  "confirmation_access": false,
+  "reserve_access": false,
+  "analysis_driver_sha256": "fe51b04faf7e6fd3b78e0299d08c731315a299821c6f6ff8175d9bf14afe457a"
+}

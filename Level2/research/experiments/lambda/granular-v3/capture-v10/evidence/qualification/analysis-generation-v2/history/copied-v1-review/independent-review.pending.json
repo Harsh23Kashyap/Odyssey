@@ -1,0 +1,26 @@
+{
+  "status": "PENDING_ARCHIVE_ORIGINAL_ADMISSION_BINDING_FIX",
+  "operational_admission": false,
+  "scope": "Read-only synthetic-only review; no benchmarkfit/AWS/confirmation/reserve",
+  "observations": [
+    "Analysis trainer explicitly names separate source root and implementation models.py SHA",
+    "Weighted pooled/family fits preserve equal cell mass and training-only scaling",
+    "Nested C component crossfit and auxiliary exclusions present; independent initial15tests passed",
+    "Active schema3 inference and receipt compatibility exercised without realized-target leakage",
+    "Offline path uses finite discovery+auxiliary allowlist, not generic controller offline_replay"
+  ],
+  "findings_resolved_by_author": [
+    "Gate metadata validated before dataset hashing",
+    "Explicit source root versus capture root comparison",
+    "Wrapper SHA pinned in admission and provenance"
+  ],
+  "remaining_findings": [
+    "Archived trainer closure/weightpolicy/wrapper/admission must bind originaladmission beyond mutable self-index",
+    "Copied source/capture/input bytes must be verified against originalpins before fit toclose copytime drift"
+  ],
+  "files_at_review": {
+    "analysis_driver.py": "dcca1efcf9fda5ee4f6c84a6260998434d903d78c9cd3384b623f4f1d4964a11",
+    "source-closure.json": "ed18b24755164748121522410616dd84f14427bc6cf212398f580507eca5fe9f",
+    "weight-policy.json": "52d701ca330e6f94d65041442de50fa81d9340d1906ac7546191238c3045bef5"
+  }
+}

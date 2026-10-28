@@ -1,0 +1,28 @@
+{
+  "actual_data_fit": false,
+  "aws_calls": 0,
+  "confirmation_or_reserve_access": false,
+  "finding": {
+    "details": "stress_diagnostics uses manual query/scale/memory outer holdout loops outside wrapped folds. Their outer dimension/held cell IDs are not recorded as lineage scopes; held-stack related auxiliary exclusion guard does not cover those outer diagnostic holds. Four synthetic tests deliberately mock stress_diagnostics, so full diagnostics-equivalence is not established.",
+    "resolution": "Declare explicit narrower audit scope or prepare a separate reviewed helper successor recording diagnostic outer scopes and test actual unmocked diagnostic numerical equivalence without changing original trainer math.",
+    "severity": "auditability_scope"
+  },
+  "helper_sha256": "2a9d9ef46a16663bb7135f8be8af32c0ae62bca2bc13cfdd9831a8c79d729b29",
+  "identities_sha256": "441547efbdd32955ddea789927884509016bc78ae4b07c28384da30e1458b242",
+  "independent_tests": {
+    "count": 4,
+    "elapsed_seconds": 2.007,
+    "exit_code": 0,
+    "session_id": 18857
+  },
+  "reviewer": "v13_qualification_recipe",
+  "status": "PRIMARY_SECONDARY_LINEAGE_EQUIVALENCE_PASSES_DIAGNOSTIC_OUTER_HOLDOUT_LINEAGE_GAP_PENDING",
+  "verified": [
+    "all6listedartifacthashes",
+    "exactpinnedweightedtrainerunchanged",
+    "primary/secondaryA/B/C fivealpha nestedfits/scalers/equaloperatorcellmass/staticpredictionguard",
+    "bundleequivalence anddeterministicreceipt under declaredsyntheticfixture",
+    "methodrestorationonexceptions",
+    "analysis-onlydriverarchive/replayreceiptpatch withdiscoveryauxonlyboundary"
+  ]
+}

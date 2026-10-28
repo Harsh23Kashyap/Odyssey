@@ -1,0 +1,31 @@
+--- evidence/qualification/analysis-generation-v1/analysis_driver.py
++++ analysis_driver.candidate.py
+@@ -147,9 +147,11 @@
+    cfg=json.loads((contract_root/'config/campaign.json').read_bytes());need(all(r.get('target_boundary')==cfg.get('application_timing_contract') for r in rows),'MODEL_TARGET_BOUNDARY_CHANGED')
+    from historical_transfer import load_contract
+    from reporting import load_billing_contract
+-   bundle=trainer.freeze(rows,aux,load_contract(contract_root),load_billing_contract(contract_root),analysis_source_root=source_root,created_utc=self.value['created_utc'])
++   target=rooted(source_root,'python/fit_lineage.py');spec=importlib.util.spec_from_file_location('archived_fit_lineage',target);lineage_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(lineage_module)
++   bundle,lineage=lineage_module.audited_freeze(trainer,rows,aux,historical_contract=load_contract(contract_root),billing_contract=load_billing_contract(contract_root),analysis_source_root=source_root,created_utc=self.value['created_utc'])
+    metadata={'generation_id':self.value['generation_id'],'admission_sha256':self.manifest_sha,'weight_policy_sha256':self.value['weight_policy_sha256'],'analysis_fit_source_sha256':self.value['source_closure_sha256'],'analysis_driver_sha256':self.value['analysis_driver_sha256'],'capture_prediction_runtime_sha256':self.value['capture_files']['python/models.py'],'capture_controller_sha256':self.value['capture_files']['python/controller.py'],'capture_source_freeze_sha256':self.value['capture_files']['evidence/source/freeze.json'],'capture_build_sha256':self.value['capture_files']['evidence/build/manifest.json'],'input_sha256':{k:self.value['capture_files'][v] for k,v in INPUTS.items()}}
+    bundle=finish_bundle(trainer,bundle,rows,aux,metadata);bundle['excluded_input_records']=excluded;bundle['excluded_auxiliary_records']=excluded_aux;bundle['model_sha256']=trainer.digest({k:v for k,v in bundle.items() if k!='model_sha256'})
++   lineage['model_sha256']=bundle['model_sha256'];lineage['receipt_sha256']=trainer.digest({k:v for k,v in lineage.items()if k!='receipt_sha256'});self._latest_fit_lineage=lineage
+    return bundle,rows
+  def validate_archived_closure(self):
+   need(sha(rooted(self.output,'analysis-admission.json'))==self.manifest_sha,'ARCHIVED_ADMISSION_CHANGED')
+@@ -176,6 +178,7 @@
+   allowed=[captured/rel for rel in self.value['capture_files']]+[p for p in source.rglob('*') if p.is_file()]+[p for p in inputs.iterdir() if p.is_file()]
+   with offline_boundary(allowed,self.output):
+    bundle,rows=self._fit(source,inputs,captured)
++   (self.output/'fit-lineage.json').write_bytes(canonical(self._latest_fit_lineage))
+    # Runtime copy stays unmodified; read it only from the hash-bound capture source.
+    with source_modules(captured) as runtime:predictions=catalog_predictions(runtime,bundle,rows)
+    model=self.output/'model/frozen.json';model.parent.mkdir();model.write_bytes(canonical(bundle));(self.output/'discovery-validation.json').write_bytes(canonical({'status':'DISCOVERY_ONLY_NOT_CONFIRMATION','validation':bundle['discovery_validation'],'secondary':bundle['secondary_discovery_validation'],'folds':bundle['analysis_generation']['fold_membership']}));(self.output/'preinvoke-catalog.json').write_bytes(canonical(predictions))
+@@ -193,6 +196,7 @@
+   with offline_boundary(allowed,scratch):
+    bundle,rows=self._fit(self.output/'source',self.output/'inputs',captured)
+    need(canonical(bundle)==rooted(self.output,'model/frozen.json').read_bytes(),'REPLAY_MODEL_CHANGED')
++   need(canonical(self._latest_fit_lineage)==rooted(self.output,'fit-lineage.json').read_bytes(),'REPLAY_FIT_LINEAGE_CHANGED')
+    with source_modules(captured) as runtime:predictions=catalog_predictions(runtime,bundle,rows)
+    need(canonical(predictions)==rooted(self.output,'preinvoke-catalog.json').read_bytes(),'REPLAY_PREDICTIONS_CHANGED')
+    report={'status':'OFFLINE_DISCOVERY_MODEL_REPRODUCED','model_sha256':bundle['model_sha256'],'confirmation_access':False,'reserve_access':False};(scratch/'reproduction.json').write_bytes(canonical(report));return report

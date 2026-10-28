@@ -1,0 +1,28 @@
+{
+  "blocking_findings": [],
+  "helper_sha256": "650ffe6b61dbd0869b1a18a90c4a361a9b64bf5e372309a3b0dfc73795ba0722",
+  "identities_sha256": "e7cd47743d8c280ca914064899d93ba945f9c9c2d6949209de661de894984a1b",
+  "independent_tests": {
+    "count": 5,
+    "elapsed_seconds": 2.248,
+    "exit_code": 0,
+    "session_id": 33174
+  },
+  "limits": [
+    "Synthetic data only; no actualdiscovery/confirmation/reserve loaded",
+    "Root must create distinct analysis-generation successor with full frozen closure/wrapper/admission hashes and currentgates before fit",
+    "Noactive math/runtime/source/schema/gate or coefficients changed",
+    "No accuracy improvement or confirmationevaluation claimed"
+  ],
+  "reviewed_delta": [
+    "exactpinnedtrainerstressdiagnostics source contextinsertion leaves equations/selection/ridge computations unchanged",
+    "query/scale/memorydiagnosticouterheldIDs/dimension/value/trainingaux recorded",
+    "dimension-specificrelatedauxguards plus existingnestedresourceexclusions",
+    "allpatchedmethods/temporaryscope restored",
+    "actualunmockeddiagnostic fullbundle equivalence and actualCdiagnosticreport equivalence tested",
+    "candidateanalysisdriver archives/replays separate lineage, sourceclosure adds helperonly"
+  ],
+  "reviewer": "v13_qualification_recipe",
+  "status": "NO_BLOCKING_FINDINGS_ANALYSIS_SUCCESSOR_PREPARATION_ONLY_NOT_DATA_FIT_ADMISSION",
+  "v1_finding": "Diagnosticouterholdoutgap resolved in separatev2; v1history unchanged."
+}
