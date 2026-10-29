@@ -125613,11 +125613,37 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | b4842d250ac6427cad413280c90a3d39 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b4842d250ac6427cad413280c90a3d39/terminal.json) |
 | d83b37aa6c7b4140ab66b60a6f635ac9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d83b37aa6c7b4140ab66b60a6f635ac9/terminal.json) |
 | fbb6ca764c8b4dcc9407cd75b7642743 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fbb6ca764c8b4dcc9407cd75b7642743/terminal.json) |
-| 0c87b652d42748d1af0703e0c93672c4 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/0c87b652d42748d1af0703e0c93672c4/started.json) |
+| 0c87b652d42748d1af0703e0c93672c4 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0c87b652d42748d1af0703e0c93672c4/terminal.json) |
 | a7d33c8177954090bd0d3f3f6bb220b2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a7d33c8177954090bd0d3f3f6bb220b2/terminal.json) |
-| e9d3323fd10c4af69adc3f7830165578 | run-local-entrypoint-with-postresponse-fullget-retries | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/e9d3323fd10c4af69adc3f7830165578/started.json) |
-| 37d758a6a84e465a97ac0508857de4e9 | stress | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/37d758a6a84e465a97ac0508857de4e9/started.json) |
+| e9d3323fd10c4af69adc3f7830165578 | run-local-entrypoint-with-postresponse-fullget-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/e9d3323fd10c4af69adc3f7830165578/terminal.json) |
+| 37d758a6a84e465a97ac0508857de4e9 | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/37d758a6a84e465a97ac0508857de4e9/terminal.json) |
 | c5327e4a398b44309f911be39dd0dc1b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c5327e4a398b44309f911be39dd0dc1b/terminal.json) |
+| 9830b136e1264817b27b555260b15414 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9830b136e1264817b27b555260b15414/terminal.json) |
+| 9e5bf89783ff4779bae7946b0bfe1a17 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9e5bf89783ff4779bae7946b0bfe1a17/terminal.json) |
+| fad5f9b7f1f54f8da0d435d7d38ce1f5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/fad5f9b7f1f54f8da0d435d7d38ce1f5/terminal.json) |
+| cf66d4a0e3c2465ca15bed8758ba3be8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cf66d4a0e3c2465ca15bed8758ba3be8/terminal.json) |
+| 5f27553e54c54ce9ba286150c2151d61 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f27553e54c54ce9ba286150c2151d61/terminal.json) |
+| 45572219f7af4656b86ad66b35c5e5b8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/45572219f7af4656b86ad66b35c5e5b8/terminal.json) |
+| f31a5d35264f4e9b8999fdfea1844587 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f31a5d35264f4e9b8999fdfea1844587/terminal.json) |
+| 20f057527c5740e1810d51bb65e27515 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/20f057527c5740e1810d51bb65e27515/terminal.json) |
+| 5ac9c88ff6c04d8db6541b1ca1592841 | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/5ac9c88ff6c04d8db6541b1ca1592841/terminal.json) |
+| e4e5a3c998cd418ba23a3a2140650864 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e4e5a3c998cd418ba23a3a2140650864/terminal.json) |
+| 86d3683004a448d9bd653d089ab27dc3 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/86d3683004a448d9bd653d089ab27dc3/terminal.json) |
+| 2af186bfb1e840b89cafb9134840dd1e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2af186bfb1e840b89cafb9134840dd1e/terminal.json) |
+| ad8d846b46924464b882cb087b041aa9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ad8d846b46924464b882cb087b041aa9/terminal.json) |
+| 45b23a870e934ed096f55e3096bd8499 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/45b23a870e934ed096f55e3096bd8499/terminal.json) |
+| 9d03f9f6bb84487a9a7d6924c93fea5d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d03f9f6bb84487a9a7d6924c93fea5d/terminal.json) |
+| 9892a0a746854cc592bd6f7084b9b34d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9892a0a746854cc592bd6f7084b9b34d/terminal.json) |
+| 0fefee4f75ad4231b214e4bf2be805c2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0fefee4f75ad4231b214e4bf2be805c2/terminal.json) |
+| 47483f7527044a13ab8de619efddb805 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/47483f7527044a13ab8de619efddb805/terminal.json) |
+| d0c6333787854a06b8251e2f4c7a6e29 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d0c6333787854a06b8251e2f4c7a6e29/terminal.json) |
+| 0971d901260c47eba26eaa89de21b20b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0971d901260c47eba26eaa89de21b20b/terminal.json) |
+| 618869e3fe164feebe96decef5e6e1f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/618869e3fe164feebe96decef5e6e1f2/terminal.json) |
+| 5e1816113c5f4b88bfe6b1c4258f27bb | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/5e1816113c5f4b88bfe6b1c4258f27bb/terminal.json) |
+| 7fababebcabe4006bea5a73e92344bc1 | stress | FAILED | [receipt](capture-v10/evidence/actions/7fababebcabe4006bea5a73e92344bc1/terminal.json) |
+| 7fd4964a15cf45079a0ce6912839843b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/7fd4964a15cf45079a0ce6912839843b/terminal.json) |
+| 936486a0348241609994117f158a4ace | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/936486a0348241609994117f158a4ace/terminal.json) |
+| 68e0f95458ca4c4a9da2eab213b78ecb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/68e0f95458ca4c4a9da2eab213b78ecb/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -204511,7 +204537,7 @@ python3 -B evidence/qualification/local-vm-archive-eviction-v2/evict_archives.py
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 0c87b652d42748d1af0703e0c93672c4</summary>
+<details><summary>engineering-command · FAILED · 0c87b652d42748d1af0703e0c93672c4</summary>
 
 **Why:** Resume one remaining approved Q18 SF10 N1 stress attempt after verified cache recovery; prior zero-dispatch hold terminal, baseline pins/counts revalidated, fixed caps unchanged
 
@@ -204523,9 +204549,9 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-28T21:08:01.284370+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-28T21:08:01.284370+00:00 · **UTC completion:** 2026-10-28T21:22:46.780819+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -204533,8 +204559,10 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/postresponse-transport-v17/stress_supervisor.py', '--root', '.', '--baseline', 'evidence/qualification/postresponse-transport-v17/stress-baseline-v17-r18.reviewed.json', '--baseline-sha', '0e24d9d52b1c7e5eccb29b43f0b647c586741ca01411e103975aeddf3e10c0f6', '--apply']' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/0c87b652d42748d1af0703e0c93672c4/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/0c87b652d42748d1af0703e0c93672c4/terminal.json)
 
 </details>
 
@@ -204565,7 +204593,7 @@ python3 -B evidence/qualification/output-only-deployment-v2/output-digest-window
 
 </details>
 
-<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · STARTED / NO TERMINAL RECEIPT · e9d3323fd10c4af69adc3f7830165578</summary>
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · SUCCEEDED · e9d3323fd10c4af69adc3f7830165578</summary>
 
 **Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
 
@@ -204577,22 +204605,38 @@ python3 -B evidence/qualification/output-only-deployment-v2/output-digest-window
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-28T21:10:11.869723+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-28T21:10:11.869723+00:00 · **UTC completion:** 2026-10-28T21:22:46.412403+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "auditor_control_s3_retries_added": true,
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b95d8d9e-396b-4ee4-894d-f6e7eaa9af6b/batch-01/stress-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "hard_wall_deadline": false,
+  "http_or_aws_retries_added": true,
+  "ip_overrides": false,
+  "read_only_lambda_metadata_route": true,
+  "retry_scope": "post-response-full-object-and-owned-session-control-json",
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+  "worker_invoke_retries_added": false
+}
 ```
 
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b95d8d9e-396b-4ee4-894d-f6e7eaa9af6b/batch-01/stress-cli/dns-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b95d8d9e-396b-4ee4-894d-f6e7eaa9af6b/batch-01/stress-cli/dns-events.jsonl) · SHA-256 `146fb483999d143d639c1e4dc44d955e2620722b84bd71acf7625307fe933bb7`
+- [Artifact: evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b95d8d9e-396b-4ee4-894d-f6e7eaa9af6b/batch-01/stress-cli/full-get-events.jsonl](capture-v10/evidence/qualification/postresponse-transport-v17/readiness-bounded-driver-v6/b95d8d9e-396b-4ee4-894d-f6e7eaa9af6b/batch-01/stress-cli/full-get-events.jsonl) · SHA-256 `d67406214d02530b792b2f9625b8fa1cdece7ac5df5a7229b72be68be390b250`
 
-[Machine receipt](capture-v10/evidence/actions/e9d3323fd10c4af69adc3f7830165578/started.json)
+[Machine receipt](capture-v10/evidence/actions/e9d3323fd10c4af69adc3f7830165578/terminal.json)
 
 </details>
 
-<details><summary>stress · STARTED / NO TERMINAL RECEIPT · 37d758a6a84e465a97ac0508857de4e9</summary>
+<details><summary>stress · SUCCEEDED · 37d758a6a84e465a97ac0508857de4e9</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -204604,18 +204648,25 @@ python3 -B evidence/qualification/output-only-deployment-v2/output-digest-window
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-28T21:10:11.956941+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-28T21:10:11.956941+00:00 · **UTC completion:** 2026-10-28T21:22:46.403082+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "block": "stress",
+  "new_attempts": 1,
+  "reason": "VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY",
+  "retry_allowed": false,
+  "state": "PAUSED_LOCAL_ARCHIVE_CACHE"
+}
 ```
 
+- [Artifact: evidence/raw/stress.jsonl](capture-v10/evidence/raw/stress.jsonl) · SHA-256 `e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b`
 
-[Machine receipt](capture-v10/evidence/actions/37d758a6a84e465a97ac0508857de4e9/started.json)
+[Machine receipt](capture-v10/evidence/actions/37d758a6a84e465a97ac0508857de4e9/terminal.json)
 
 </details>
 
@@ -204643,6 +204694,732 @@ python3 -B evidence/build/historical-package-cache-eviction-r1/evict_historical_
 
 
 [Machine receipt](capture-v10/evidence/actions/c5327e4a398b44309f911be39dd0dc1b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9830b136e1264817b27b555260b15414</summary>
+
+**Why:** After stress controller terminalized, evict fixed 44 remotely full-GET-verified historical ZIP caches following c532 preflight; preserve active packages and durable bucket/key/version restore records
+
+**Command:**
+
+~~~sh
+python3 -B evidence/build/historical-package-cache-eviction-r1/evict_historical_package_copies.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:24:17.509142+00:00 · **UTC completion:** 2026-10-28T21:24:18.472956+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9830b136e1264817b27b555260b15414/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9e5bf89783ff4779bae7946b0bfe1a17</summary>
+
+**Why:** Prepare S3-only audit of the original terminal final-stress analysis session and query outcome; no new Lambda or ledger mutation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/postresponse-transport-v17/audit_stress_sessions.py --root . --session-id 2f0dca85-68ba-446c-bfb1-1758e1988011 --query-id d38fc52c-4232-45bc-96a4-3d424f627780 --output-dir evidence/qualification/postresponse-transport-v17/q18-sf10-n1-final-session-audit-r2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:24:44.940333+00:00 · **UTC completion:** 2026-10-28T21:25:00.275932+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9e5bf89783ff4779bae7946b0bfe1a17/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · fad5f9b7f1f54f8da0d435d7d38ce1f5</summary>
+
+**Why:** Execute reviewed R3 x86 Linux release build after successful source/native-test preflight and verified remote cache recovery; preserve original 48GiB build guard and prior failed build evidence
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-only-deployment-v2/output-digest-windowing-v1/release-resume-r3/run_release_resume_r3.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:25:02.773838+00:00 · **UTC completion:** 2026-10-28T21:25:08.515699+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/output-only-deployment-v2/output-digest-windowing-v1/release-resume-r3/run_release_resume_r3.py', '--execute']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/fad5f9b7f1f54f8da0d435d7d38ce1f5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cf66d4a0e3c2465ca15bed8758ba3be8</summary>
+
+**Why:** Read-only validation of separate local-compile32GiB policy with unchanged pinned48GiB Lambda dispatch config; source/native/ELF/build arguments retained
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-only-deployment-v2/output-digest-windowing-v1/release-local-build-floor-v1/run_local_release.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:27:37.187253+00:00 · **UTC completion:** 2026-10-28T21:27:42.809113+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cf66d4a0e3c2465ca15bed8758ba3be8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5f27553e54c54ce9ba286150c2151d61</summary>
+
+**Why:** Independently audit only original terminal session2f0dca85 and finalstress attemptd38 from S3 after reviewed zero-invocation preflight; no ledger writes or query rerun
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/postresponse-transport-v17/audit_stress_sessions.py --root . --session-id 2f0dca85-68ba-446c-bfb1-1758e1988011 --query-id d38fc52c-4232-45bc-96a4-3d424f627780 --output-dir evidence/qualification/postresponse-transport-v17/q18-sf10-n1-final-session-audit-r2 --review evidence/qualification/postresponse-transport-v17/q18-sf10-n1-final-session-audit-r2.reviewed.json --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:27:54.675741+00:00 · **UTC completion:** 2026-10-28T21:28:23.245733+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5f27553e54c54ce9ba286150c2151d61/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 45572219f7af4656b86ad66b35c5e5b8</summary>
+
+**Why:** Build exact bounded-digest x86 Linux worker offline under independently reviewed local-only32GiB compiler floor; unchanged48GiB AWS dispatch config, no concurrent benchmark, all source/native14/toolchain/ELF checks retained
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-only-deployment-v2/output-digest-windowing-v1/release-local-build-floor-v1/run_local_release.py --execute
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:28:35.960464+00:00 · **UTC completion:** 2026-10-28T21:32:03.452923+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/45572219f7af4656b86ad66b35c5e5b8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f31a5d35264f4e9b8999fdfea1844587</summary>
+
+**Why:** Inspect native deployment-cohort stress terminal states after original-session audit; require all16 feasible or confirmedinfeasible, no gate change or AWS call
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/postresponse-transport-v17/inspect_stress_terminal.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:29:05.326901+00:00 · **UTC completion:** 2026-10-28T21:29:34.788072+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f31a5d35264f4e9b8999fdfea1844587/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 20f057527c5740e1810d51bb65e27515</summary>
+
+**Why:** Collect and join native platform evidence for the fully terminal stress block while local compile runs; read-only AWS APIs only, no benchmark or reserve access
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B python/campaign.py platform --root . --block stress
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:31:59.099593+00:00 · **UTC completion:** 2026-10-28T21:40:30.111636+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/20f057527c5740e1810d51bb65e27515/terminal.json)
+
+</details>
+
+<details><summary>platform · SUCCEEDED · 5ac9c88ff6c04d8db6541b1ca1592841</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpFBcPi0/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' platform --root . --block stress
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:31:59.368417+00:00 · **UTC completion:** 2026-10-28T21:40:04.122225+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "all_recorded_platform_complete": true,
+  "all_recorded_runtime_done_complete": true,
+  "block": "stress",
+  "current_cohort_platform_complete": true,
+  "current_cohort_runtime_done_complete": true,
+  "joined": 18,
+  "joins": 18,
+  "missing": 0,
+  "platform_complete": true,
+  "platform_completeness_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS",
+  "platform_gate_eligible": true,
+  "qualification_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS"
+}
+```
+
+- [Artifact: evidence/platform/stress/b88029f451fb4b88aa3d51e782147e3c/index.json](capture-v10/evidence/platform/stress/b88029f451fb4b88aa3d51e782147e3c/index.json) · SHA-256 `221f2982accac1520139a5a58b88f95ed33fbc72baaeca16c4b912e686cb2f9c`
+
+[Machine receipt](capture-v10/evidence/actions/5ac9c88ff6c04d8db6541b1ca1592841/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e4e5a3c998cd418ba23a3a2140650864</summary>
+
+**Why:** Verify exact new77c x86ELF, actual successful build/action/log identities, a796 source closure and byte-identical main/layer ZIP metadata before offline packaging
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-package-preparation-v2/prepare_package.py --root . --output evidence/build/output-role-package-windowed-r1/prepared-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:37:41.591941+00:00 · **UTC completion:** 2026-10-28T21:37:42.024128+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e4e5a3c998cd418ba23a3a2140650864/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 86d3683004a448d9bd653d089ab27dc3</summary>
+
+**Why:** Create fresh windowed77c bootstrap ZIP preserving canonical metadata/layer and finalize buildmanifest solely from actual successful compilation receipts; not deployment or runtime qualification
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-package-preparation-v2/prepare_package.py --root . --output evidence/build/output-role-package-windowed-r1/prepared-r1 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:38:04.511134+00:00 · **UTC completion:** 2026-10-28T21:38:07.497538+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/output-package-preparation-v2/prepare_package.py', '--root', '.', '--output', 'evidence/build/output-role-package-windowed-r1/prepared-r1', '--apply']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/86d3683004a448d9bd653d089ab27dc3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2af186bfb1e840b89cafb9134840dd1e</summary>
+
+**Why:** Revalidate actual5ac ZIP and ebe8 saved proof, normalize JSONmetadata comparison, finalize buildmanifest without recreating package or changing compiled bytes; retain original86d failure
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-package-preparation-v2/finalize_existing_package.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:40:25.121177+00:00 · **UTC completion:** 2026-10-28T21:40:25.867679+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2af186bfb1e840b89cafb9134840dd1e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ad8d846b46924464b882cb087b041aa9</summary>
+
+**Why:** Generate fresh local-only32GiB Linux qualification recipe for actual77c ELF and finalized5ac package; unchanged AWS48 guard, immutable f9 VM guard and six warmW/five negative cases
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-renewal-local32-v1/prepare_renewal.py --root . --elf evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/lambda-local32/bootstrap/bootstrap --package-root evidence/build/output-role-package-windowed-r1/prepared-r1 --source-freeze evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/freeze.json --destination evidence/qualification/output-linux-renewal-local32-v1/prepared-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:45:19.165454+00:00 · **UTC completion:** 2026-10-28T21:45:19.394956+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ad8d846b46924464b882cb087b041aa9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 45b23a870e934ed096f55e3096bd8499</summary>
+
+**Why:** Prepare fresh no-NIC Linux VM for exact77c windowed worker, sixW cases and five scoped negatives; local32GiB prep only with unchanged AWS48 memory/source/guard contracts
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-renewal-local32-v1/prepared-r1/prepare_guest_run_r6.py --source-root evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1 --package-root evidence/build/output-role-package-windowed-r1/prepared-r1 --plan evidence/qualification/output-linux-renewal-local32-v1/prepared-r1/fixture-plan-r6.json --runner evidence/qualification/output-linux-renewal-local32-v1/prepared-r1/al2023_output_fixture_runner_r6.py --compat-harness evidence/qualification/memory-probe/full-bootstrap-x86-v9/full_bootstrap_container.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --image-archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar --work-dir evidence/qualification/output-linux-renewal-local32-v1/guest-run-r1 --output-share evidence/qualification/output-linux-renewal-local32-v1/guest-output-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:46:41.483809+00:00 · **UTC completion:** 2026-10-28T21:46:47.378257+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/45b23a870e934ed096f55e3096bd8499/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9d03f9f6bb84487a9a7d6924c93fea5d</summary>
+
+**Why:** Review actual preparedVM e60 bytes, shell/Python syntax,77c/helper identities, noNIC2CPU2GiB resources, originalguard QMP scope and unchanged AWS48 before local VM launch
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-renewal-local32-v1/review_prepared_vm.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:50:33.720541+00:00 · **UTC completion:** 2026-10-28T21:50:33.818634+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9d03f9f6bb84487a9a7d6924c93fea5d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9892a0a746854cc592bd6f7084b9b34d</summary>
+
+**Why:** Validate fixed dataset copy deduplication transactions on synthetic files, including wrong-content, symlink and plan tamper rejection before real input-file content preflight
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/dataset-cache-hardlink-dedup-v1/test_dedupe_dataset_cache.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:54:06.807118+00:00 · **UTC completion:** 2026-10-28T21:54:06.991494+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9892a0a746854cc592bd6f7084b9b34d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0fefee4f75ad4231b214e4bf2be805c2</summary>
+
+**Why:** Fresh full-SHA preflight of exact32 manifest input copies and existing same-content sources before storage deduplication; all paths/bytes retained, no real file replacement or network
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/dataset-cache-hardlink-dedup-v1/dedupe_dataset_cache.py --preflight --plan-sha256 747cbbf715d3307d188848fb69381519d633185df04810c611114efcc8cd7dce
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:54:39.224323+00:00 · **UTC completion:** 2026-10-28T21:54:45.260641+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0fefee4f75ad4231b214e4bf2be805c2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 47483f7527044a13ab8de619efddb805</summary>
+
+**Why:** Deduplicate exact32 already fully hash-verified dataset copies through same-device atomic hardlinks; preserve every logical input path and all bytes, record inode/mtime changes, leave manifests/references/gates/S3 unchanged
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/dataset-cache-hardlink-dedup-v1/dedupe_dataset_cache.py --apply --plan-sha256 747cbbf715d3307d188848fb69381519d633185df04810c611114efcc8cd7dce
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:55:59.373886+00:00 · **UTC completion:** 2026-10-28T21:56:21.813078+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/47483f7527044a13ab8de619efddb805/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d0c6333787854a06b8251e2f4c7a6e29</summary>
+
+**Why:** Preflight exact local32 VM floorwatch and prepared source/binary/QMP state after storage dedup is terminal; no QEMU launch yet
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-floorwatch-local32-v1/watch_floor.py --script-sha d8bbf3009b21f9a9e0d51e104496159a42ff2321cc3436b1831c0b2662aa0307
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T21:57:08.169396+00:00 · **UTC completion:** 2026-10-28T21:57:08.208466+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d0c6333787854a06b8251e2f4c7a6e29/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0971d901260c47eba26eaa89de21b20b</summary>
+
+**Why:** Launch exact77c x86 AL2023 six-case output qualification in owned noNIC2CPU2GiB VM through unchanged deadline/QMP guard and reviewed local32+1GiB floorwatch; no AWS invocation
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-floorwatch-local32-v1/watch_floor.py --script-sha d8bbf3009b21f9a9e0d51e104496159a42ff2321cc3436b1831c0b2662aa0307 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T22:00:46.148308+00:00 · **UTC completion:** 2026-10-28T22:05:15.364453+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0971d901260c47eba26eaa89de21b20b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 618869e3fe164feebe96decef5e6e1f2</summary>
+
+**Why:** Read-only native stress completion preflight with exact18 settled attempts, terminal16 cells, ledger/source pins and explicit no-new-worker/no-new-auditor/reserve-access guards
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/stress-completion-only-v1/complete.py --root . --preflight
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-28T22:03:43.719158+00:00 · **UTC completion:** 2026-10-28T22:04:50.983577+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/618869e3fe164feebe96decef5e6e1f2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 5e1816113c5f4b88bfe6b1c4258f27bb</summary>
+
+**Why:** Finalize the fully settled stress block through the ordinary controller with dispatch and auditor startup forbidden
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/stress-completion-only-v1/complete.py --root . --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:05:23.977329+00:00 · **UTC completion:** 2026-10-29T04:06:59.211356+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/stress-completion-only-v1/complete.py', '--root', '.', '--apply']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/5e1816113c5f4b88bfe6b1c4258f27bb/terminal.json)
+
+</details>
+
+<details><summary>stress · FAILED · 7fababebcabe4006bea5a73e92344bc1</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp8IJcOG/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' stress --limit 1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:06:03.522015+00:00 · **UTC completion:** 2026-10-29T04:06:59.121374+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Your session has expired or credentials have changed. Please reauthenticate using 'aws login'.", "type": "LoginRefreshRequired"}
+
+
+[Machine receipt](capture-v10/evidence/actions/7fababebcabe4006bea5a73e92344bc1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 7fd4964a15cf45079a0ce6912839843b</summary>
+
+**Why:** Generate a fresh exact-worker Linux qualification fixture with helper-safe negative request IDs
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-renewal-safeids-v1/prepare_renewal.py --root . --elf evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/lambda-local32/bootstrap/bootstrap --package-root evidence/build/output-role-package-windowed-r1/prepared-r1 --source-freeze evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1 --destination evidence/qualification/output-linux-renewal-safeids-v1/prepared-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:07:32.860347+00:00 · **UTC completion:** 2026-10-29T04:07:32.906568+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/output-linux-renewal-safeids-v1/prepare_renewal.py', '--root', '.', '--elf', 'evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/lambda-local32/bootstrap/bootstrap', '--package-root', 'evidence/build/output-role-package-windowed-r1/prepared-r1', '--source-freeze', 'evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1', '--destination', 'evidence/qualification/output-linux-renewal-safeids-v1/prepared-r1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/7fd4964a15cf45079a0ce6912839843b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 936486a0348241609994117f158a4ace</summary>
+
+**Why:** Generate fresh safe-ID fixture using the exact frozen source manifest file
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-renewal-safeids-v1/prepare_renewal.py --root . --elf evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/lambda-local32/bootstrap/bootstrap --package-root evidence/build/output-role-package-windowed-r1/prepared-r1 --source-freeze evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/freeze.json --destination evidence/qualification/output-linux-renewal-safeids-v1/prepared-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:07:43.324134+00:00 · **UTC completion:** 2026-10-29T04:07:43.551791+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/936486a0348241609994117f158a4ace/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 68e0f95458ca4c4a9da2eab213b78ecb</summary>
+
+**Why:** Prepare fresh no-network Linux fixture with safe request IDs, unchanged exact worker/helper and limits
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-renewal-safeids-v1/prepared-r1/prepare_guest_run_r6.py --source-root evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1 --package-root evidence/build/output-role-package-windowed-r1/prepared-r1 --plan evidence/qualification/output-linux-renewal-safeids-v1/prepared-r1/fixture-plan-r6.json --runner evidence/qualification/output-linux-renewal-safeids-v1/prepared-r1/al2023_output_fixture_runner_r6.py --compat-harness evidence/qualification/memory-probe/full-bootstrap-x86-v9/full_bootstrap_container.py --parent-disk evidence/qualification/memory-probe/full-system-x86-v1/run-003/offline-run.qcow2 --parent-seal evidence/qualification/memory-probe/full-bootstrap-x86-v3/supplemental-derived-parent-seal-v1.json --host-guard evidence/qualification/memory-probe/full-system-x86-v1/vm_guard.py --image-archive evidence/qualification/platform-group-allocation-v1/al2023-analysis/images/provided-al2023-linux-amd64-v1.tar --work-dir evidence/qualification/output-linux-renewal-safeids-v1/guest-run-r1 --output-share evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:08:06.992525+00:00 · **UTC completion:** 2026-10-29T04:08:13.150591+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/68e0f95458ca4c4a9da2eab213b78ecb/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -207624,3 +208401,30 @@ Actual bounded archive action 9a492f3a2e1c40148a1a167de64a68ec SUCCEEDED. The tw
 Mixed-proof eviction preflight d83b37aa6c7b4140ab66b60a6f635ac9 SUCCEEDED. Actual eviction fbb6ca764c8b4dcc9407cd75b7642743 SUCCEEDED for the five redundant compressed cache files, totaling 3,099,954,685 logical bytes. In addition to whole-archive SHA checks, the preflight independently reread each local chunk range and matched its SHA to the reconstruction index. Original image pointers, all service/part/index receipts, full indexes and durable remote restoration pointers remain retained. Remote bytes are preserved; chunked representations are not called independent GET or remote whole-archive HEAD verification. Source/build-cache and VM-cache removals together removed 5,263,806,326 logical bytes of redundant local payloads; actual filesystem headroom differs because of background allocation and filesystem sharing.
 
 After recovery, the final stress r18 attempt was resumed through the unchanged supervisor in action 0c87b652d42748d1af0703e0c93672c4. Its outcome remains pending until authoritative completion. No attempt limit changed. Separately, read-only R3 release preflight a7d33c8177954090bd0d3f3f6bb220b2 SUCCEEDED; no Linux release compilation is claimed from that preflight.
+
+
+### Verified Linux build, package and output-case checkpoint — 29 October
+
+The final stress attempt d38fc52c-4232-45bc-96a4-3d424f627780 settled as a second ENGINE_MEMORY_EXHAUSTED outcome for Q18/SF10/1,769 MB/N1. Trace, archive, collector, platform, identity and cleanup evidence are complete; correctness/benchmark eligibility are false as expected for this resource failure. Native terminal inspection f31a5d35264f4e9b8999fdfea1844587 proves 16 classified stress configurations: 14 feasible and two confirmed infeasible. The stress ledger SHA is e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b. Original session audit 5f27553e54c54ce9ba286150c2151d61 passed with zero new Lambda invocations or ledger writes. Native platform collection 20f057527c5740e1810d51bb65e27515 joined all 18 stress attempts and passed platform-stress. The stress completion gate itself remains pending ordinary cache finalization.
+
+The R3 build attempt fad5f9b7f1f54f8da0d435d7d38ce1f5 refused before compilation when shared filesystem free space dropped to 46,197,030,912 bytes. Root separated local compilation safety from the unchanged owner-approved 48 GiB Lambda pre-dispatch guard: a separately reviewed local-only runner uses a 32 GiB compiler floor, checks configuration SHA68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da and its original 48 GiB dispatch value, and permits no concurrent benchmark. Its actual build 45572219f7af4656b86ad66b35c5e5b8 succeeded. The exact x86-64 ELF is 86,671,160 bytes, SHA77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564; Cargo reported 3m09s and 43 warnings, not compilation errors. No source, Rust flags, telemetry-memory limits, AWS guard or prior failed-build receipt was rewritten.
+
+Package action 86d3683004a448d9bd653d089ab27dc3 created the valid new ZIP but failed manifest finalization because tuple date metadata and JSON list metadata compared unequal. The exact ZIP SHA5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b and proof SHAebe8c7aea6bb65093ec1d2435b69e61e1199a5cb6a3e4fef0ea0a02e540793d5 were retained. Recovery 2af186bfb1e840b89cafb9134840dd1e revalidated those same bytes and finalized build manifest SHA10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df from actual build receipts; it did not recreate or replace the ZIP.
+
+Dataset cache preflight 0fefee4f75ad4231b214e4bf2be805c2 and actual deduplication 47483f7527044a13ab8de619efddb805 succeeded. The 32 independent copies under /Users/harshkashyap/data/tpch-sf1,2,5,10 now share the 26 already-present content-addressed source objects. All 32 logical paths and dataset bytes remain accessible and were fully rehashed after atomic replacement. The 6,932,308,562 logical bytes were duplicate copies, not removed inputs. Source metadata, modes, uid/gid, devices and bytes were checked; changed destination inode/mtime and original metadata are recorded in the durable plan-bound transaction. Config, manifests, references, gates and S3 objects were not changed. A forced kill between temporary-link creation and replacement can leave a safely refused orphan-link count and requires separate verified cleanup; universal automatic recovery is not claimed.
+
+Fresh local32 VM preparation 45b23a870e934ed096f55e3096bd8499 and generated-file review 9d03f9f6bb84487a9a7d6924c93fea5d passed. The immutable no-NIC/deadline/QMP guard, 2 vCPU/2 GiB guest and worker/helper memory limits were retained. Owned VM run 0971d901260c47eba26eaa89de21b20b has exited; host guard success is not guest success. The guest returned exit1 after all six positive responses were saved: IPC and Parquet at 1,000, 10,000 and 100,000 rows each report query_success=true, correctness_success=true and trace_complete=true; six trace-validation files exist. The harness then failed on its seventh invocation during the negative cases with URLError/connection refused. Full Linux qualification remains incomplete. No deployment, new benchmark measurements, fitted coefficients or new model-accuracy result is claimed.
+
+
+### Continuation — negative fixture request identity diagnosis
+
+The Linux fixture completed all six positive output cases with correctness and trace completeness. It then preserved the expected worker error `OUTPUT_FIXTURE_DESCRIPTOR_MISMATCH:bytes` for the deliberately invalid descriptor. The fixture failed while posting its platform completion batch: the helper had terminated with `unsafe INVOKE requestId`. The negative request ID `linux-negative-bad_bytes` contains an underscore; the helper accepts only ASCII alphanumerics and hyphens. This is a fixture identity incompatibility, not evidence of full runtime qualification. Existing failed-run bytes remain unchanged. A fresh versioned fixture repair is being prepared; the worker binary and helper must remain unchanged. Main discovery, confirmation, and reserve remain unstarted.
+
+The ordinary stress completion-only wrapper was started through the recorded action mechanism, with worker and auditor dispatch forbidden. Its terminal outcome must be checked before claiming the ordinary stress gate is complete.
+
+
+### Safe-ID fixture renewal and cloud authentication checkpoint
+
+Recorded generator action `936486a0348241609994117f158a4ace` succeeded; fresh no-network VM preparation `68e0f95458ca4c4a9da2eab213b78ecb` succeeded. These prepare a new run and do not establish runtime qualification. The first generator invocation `7fd4964a15cf45079a0ce6912839843b` passed the source-freeze directory instead of its freeze.json file and failed without claiming success; the corrected invocation uses the exact manifest. Existing failed VM outputs remain retained.
+
+Ordinary stress completion action `7fababebcabe4006bea5a73e92344bc1` failed with `LoginRefreshRequired`: AWS credentials expired. The completion wrapper forbids new worker and auditor dispatch; no additional query was executed. Stress classification and platform evidence remain valid, but the ordinary stress gate is still pending. Local qualification continues independently.
