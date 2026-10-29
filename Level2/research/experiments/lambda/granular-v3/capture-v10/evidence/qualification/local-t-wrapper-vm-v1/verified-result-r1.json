@@ -1,0 +1,21 @@
+{
+  "aws_calls": 0,
+  "benchmark_cell_executed": false,
+  "bootstrap_helper_memory_qualified": false,
+  "expected_rows": 257,
+  "reference_sha256": "b46181ad39192ce08b04a1d1e816f02d2d3aa26889d5119ec767e87ea8c1770d",
+  "status": "SYNTHETIC_LOCAL_OPERATOR_CODEPATH_WITNESS_PASSED",
+  "tpch_scale_factor": null,
+  "trace_audit": {
+    "complete": true,
+    "errors": [],
+    "events": 445,
+    "identity_coverage": {
+      "complete": true,
+      "contract": "parquet-reader-page-batch-v1",
+      "errors": []
+    },
+    "schema_version": 3,
+    "unfinished_spans": 0
+  }
+}

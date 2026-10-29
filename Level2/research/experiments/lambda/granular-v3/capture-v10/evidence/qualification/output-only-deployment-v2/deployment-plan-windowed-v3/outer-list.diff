@@ -1,0 +1,125 @@
+--- windowed-v2
++++ windowed-v3
+@@ -52,6 +52,7 @@
+ LINUX_REL = 'evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/result'
+ LINUX_SUMMARY_SHA = 'bc94009f4c7062b6540b236b53092032ac210f3f63c3f0a91b5c4334897afe8c'
+ LINUX_BINDING_SHA = 'f90a0b89275b6fb86fdd56685b7cbba1a24f4a5b6724c0f3c18b8a3e684debde'
++LINUX_HASH_LIST_SHA = '9bf4e5281afc3c66932a3dd43749a53e7b0285a688c28f9204f840f7b73ef400'
+ MEMORIES = (1769, 10240)
+ SHA_RE = re.compile(r"^[0-9a-f]{64}$")
+ 
+@@ -269,21 +270,26 @@
+     if evidence_dir != (root / LINUX_REL).resolve() or sha(summary_path) != LINUX_SUMMARY_SHA or sha(binding_path) != LINUX_BINDING_SHA:
+         raise ValueError("OUTPUT_EXACT_SAFEIDS_LINUX_EVIDENCE_REQUIRED")
+     summary = read_json(summary_path); binding = read_json(binding_path)
+-    review_path = Path(review_path).resolve(strict=True)
+-    try:
+-        review_rel = review_path.relative_to(root.resolve())
+-    except ValueError as exc:
+-        raise ValueError("OUTPUT_LINUX_REVIEW_OUTSIDE_CAMPAIGN_ROOT") from exc
+-    review_path = _root_file(root, review_rel.as_posix())
+-    review = read_json(review_path)
+-    if (review.get("status") != "OUTPUT_ROLE_LOCAL_LINUX_REVIEW_PASSED"
+-            or review.get("summary_sha256") != sha(summary_path)
+-            or review.get("run_plan_binding_sha256") != sha(binding_path)
+-            or review.get("source_freeze_sha256") != PIN["source_freeze"]
+-            or review.get("package_sha256") != PIN["package"]
+-            or review.get("worker_elf_sha256") != PIN["worker_elf"]
+-            or review.get("deployed_execution") != "NOT_EXERCISED"):
+-        raise ValueError("OUTPUT_ROOT_REVIEWED_LINUX_ATTESTATION_REQUIRED")
++    review_sha = None
++    review_relative = None
++    if review_path is not None:
++        review_path = Path(review_path).resolve(strict=True)
++        try:
++            review_rel = review_path.relative_to(root.resolve())
++        except ValueError as exc:
++            raise ValueError("OUTPUT_LINUX_REVIEW_OUTSIDE_CAMPAIGN_ROOT") from exc
++        review_path = _root_file(root, review_rel.as_posix())
++        review = read_json(review_path)
++        if (review.get("status") != "OUTPUT_ROLE_LOCAL_LINUX_REVIEW_PASSED"
++                or review.get("summary_sha256") != sha(summary_path)
++                or review.get("run_plan_binding_sha256") != sha(binding_path)
++                or review.get("source_freeze_sha256") != PIN["source_freeze"]
++                or review.get("package_sha256") != PIN["package"]
++                or review.get("worker_elf_sha256") != PIN["worker_elf"]
++                or review.get("deployed_execution") != "NOT_EXERCISED"):
++            raise ValueError("OUTPUT_ROOT_REVIEWED_LINUX_ATTESTATION_REQUIRED")
++        review_sha = sha(review_path)
++        review_relative = str(review_path.relative_to(root))
+     expected_cells = {r["cell"]["cell_id"]: r for r in read_json(data["fixture_plan_path"]).get("cases", [])}
+     if (summary.get("status") != "SUCCESS"
+             or summary.get("scope") != "ACTUAL_X86_64_AL2023_BOOTSTRAP_LOCAL_FUNCTIONAL_ONLY"
+@@ -322,7 +328,10 @@
+         expected = expected_cells[row["cell_id"]]["cell"]
+         if any(row.get(k) != expected.get(k) for k in ("format", "row_count")):
+             raise ValueError("OUTPUT_LINUX_CASE_IDENTITY_MISMATCH")
+-    hashes_path = _root_file(evidence_dir, "artifact-hashes.tsv")
++    outer = evidence_dir.parent
++    hashes_path = _root_file(outer, "artifact-hashes.tsv")
++    if sha(hashes_path) != LINUX_HASH_LIST_SHA:
++        raise ValueError("OUTPUT_EXACT_OUTER_ARTIFACT_LIST_REQUIRED")
+     seen = set()
+     for line in hashes_path.read_text().splitlines():
+         parts = line.split("  ", 1)
+@@ -332,19 +341,33 @@
+         if rel in seen or Path(rel).is_absolute() or ".." in Path(rel).parts:
+             raise ValueError("OUTPUT_LINUX_ARTIFACT_PATH_INVALID")
+         seen.add(rel)
+-        member = _root_file(evidence_dir, rel)
++        member = _root_file(outer, rel)
+         if sha(member) != parts[0]:
+             raise ValueError("OUTPUT_LINUX_ARTIFACT_HASH_MISMATCH")
+-    for needed in ("summary.json", "run-plan-binding.json"):
++    for needed in ("result/summary.json", "result/run-plan-binding.json"):
+         if needed not in seen:
+             raise ValueError("OUTPUT_LINUX_PROOF_FILE_NOT_HASHED")
+     return {"summary_path": str(summary_path.relative_to(root)), "summary_sha256": sha(summary_path),
+             "run_plan_binding_path": str(binding_path.relative_to(root)),
+             "run_plan_binding_sha256": sha(binding_path),
+-            "artifact_hash_list_sha256": sha(hashes_path), "review_path": str(review_path.relative_to(root)),
+-            "review_sha256": sha(review_path), "scope": summary["scope"],
++            "artifact_hash_list_sha256": sha(hashes_path), "review_path": review_relative,
++            "review_sha256": review_sha, "scope": summary["scope"],
+             "deployed_execution": "NOT_EXERCISED"}
+ 
++
++def prepare_linux_review(root, evidence_dir, destination):
++    root = Path(root).resolve(strict=True)
++    data = load_output_inputs(root)
++    proof = _linux_proof(root, evidence_dir, None, data)
++    destination = Path(destination)
++    destination = destination if destination.is_absolute() else root / destination
++    destination = _root_path(root, destination.relative_to(root), label="ROOT_REVIEW_DESTINATION")
++    if not destination.is_relative_to(root / "evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v3") or destination.exists() or destination.is_symlink():
++        raise ValueError("FRESH_ROOT_REVIEW_DESTINATION_REQUIRED")
++    review = {"status":"OUTPUT_ROLE_LOCAL_LINUX_REVIEW_PASSED", "summary_sha256":proof["summary_sha256"], "run_plan_binding_sha256":proof["run_plan_binding_sha256"], "source_freeze_sha256":PIN["source_freeze"], "package_sha256":PIN["package"], "worker_elf_sha256":PIN["worker_elf"], "deployed_execution":"NOT_EXERCISED", "artifact_hash_list_sha256":proof["artifact_hash_list_sha256"], "scope":"LOCAL_FUNCTIONAL_ONLY_NO_LAMBDA_MEMORY_OR_PERFORMANCE_CLAIM", "producer_sha256":sha(Path(__file__))}
++    with destination.open('x') as f:
++        json.dump(review,f,sort_keys=True,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
++    return review
+ 
+ def validate_metadata(root: Path, data: dict, metadata: dict) -> dict:
+     config = data["config"]
+@@ -419,6 +442,8 @@
+ def issue_qualification(root: Path, linux_evidence_dir: Path, linux_review_path: Path, metadata_path: Path,
+                         destination: Path) -> dict:
+     """Create reviewable role artifacts only after real Linux and AWS metadata proofs exist."""
++    if linux_review_path is None:
++        raise ValueError("OUTPUT_ROOT_REVIEW_REQUIRED_FOR_ISSUANCE")
+     root = Path(root).resolve(strict=True); data = load_output_inputs(root)
+     linux = _linux_proof(root, linux_evidence_dir, linux_review_path, data)
+     metadata_path = Path(metadata_path).resolve(strict=True)
+@@ -504,8 +529,13 @@
+     ap.add_argument("--linux-evidence-dir", type=Path)
+     ap.add_argument("--linux-review", type=Path)
+     ap.add_argument("--lambda-metadata", type=Path)
++    ap.add_argument("--prepare-linux-review", action="store_true")
+     ap.add_argument("--destination", type=Path)
+     a = ap.parse_args()
++    if a.prepare_linux_review:
++        if not a.linux_evidence_dir or not a.destination:
++            ap.error("Linux review preparation requires --linux-evidence-dir and --destination")
++        print(json.dumps(prepare_linux_review(a.root,a.linux_evidence_dir,a.destination),sort_keys=True,indent=2)); return
+     if a.plan_only:
+         print(json.dumps(make_plan(a.root), sort_keys=True, indent=2)); return
+     if not all((a.linux_evidence_dir, a.linux_review, a.lambda_metadata, a.destination)):
