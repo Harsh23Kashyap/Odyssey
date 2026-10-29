@@ -4,7 +4,7 @@
 
 **Verified checkpoint — 29 October:** all40 readiness configurations are accepted. All16 low-memory stress configurations are classified:14 feasible and two confirmed infeasible, from18 settled worker attempts. The ordinary stress gate and platform-stress gate passed. Both Q18/SF10/1,769MB partition settings exhausted their permitted attempts with typed engine-memory failures; they remain visible and are not zero-time samples. No reserve evidence has been opened.
 
-**Capture has advanced to transfer calibration:** three supervised slices completed 24 worker attempts, all eligible instrumented captures, with 24 complete archives and three successfully full-GET-audited original sessions. Native cohort rules report four complete cells out of 48 and 12 retained warm observations; successful captures also include cold and conditioning observations. These are fetch-only measurements, not SQL-model results. A fresh fourth baseline passed root review and its ordinary preflight is running; no fourth query batch has started. Transfer calibration is not yet complete. Global/source/resource limits remain unchanged, and every earlier attempt remains charged.
+**Capture has advanced to transfer calibration:** three original supervised slices settled24 eligible instrumented attempts. The fourth produced three more successful captures and one transport-ambiguous attempt. All28 dispatches now have27 outcomes and one explicitly owner-approved excluded ambiguity resolution; no timing or execution claim was invented and its budget charge remains. The original three-job auditor session was full-GET reconciled as PARTIAL with its actual expiry reason preserved. A reviewed cap9 exception is being prepared for only Q3-sf1-m3072-n1; the other cell caps, shared/global limits and scientific gates remain unchanged. Both output-role functions are created and metadata-validated without Invoke; their controller/source admission remains staged. Main discovery, confirmation and reserve have not begun. No fitted v3 accuracy claim exists.
 
 **Auxiliary engineering:** the128-row validation repair passed14 native Rust tests and built as exact x86 Linux worker77c88b97… . Its local functional run passed6 positive output cases plus5 negative cases using the same worker/helper processes, with all246 listed artifact hashes independently checked. A separate x86 synthetic operator-stream executable4afe5b44… also ran successfully:257 referenced integer rows and445 complete trace events, zero audit errors and zero unfinished spans. These local results do not establish deployed auxiliary execution, full T-suite coverage, bootstrap/helper memory qualification, or performance. Fresh deployment-proof and T-witness binding revisions passed independent review; active controller renewal and deployment metadata remain required.
 
@@ -125714,6 +125714,31 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e3c9a0862bce4d20a9d0a32f5a4e4fa2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e3c9a0862bce4d20a9d0a32f5a4e4fa2/terminal.json) |
 | 54aee078b4004647910229b331deb884 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/54aee078b4004647910229b331deb884/terminal.json) |
 | 9776f3d3ae834ad388d136bd5d9261b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9776f3d3ae834ad388d136bd5d9261b5/terminal.json) |
+| 61e7cd1cf2eb469faa29733e3cd6e1af | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/61e7cd1cf2eb469faa29733e3cd6e1af/terminal.json) |
+| 6ee503223b90441998bc0b24629f5068 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6ee503223b90441998bc0b24629f5068/terminal.json) |
+| 9f0b6464ceef4444b263a7b425aa5fa3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9f0b6464ceef4444b263a7b425aa5fa3/terminal.json) |
+| 82dc423fa23341bdaa4eb759a07d6c57 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/82dc423fa23341bdaa4eb759a07d6c57/terminal.json) |
+| e029e509a0de4246b1dc10a98592520b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e029e509a0de4246b1dc10a98592520b/terminal.json) |
+| a97a7bb081b640f4bea3493570071c95 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a97a7bb081b640f4bea3493570071c95/terminal.json) |
+| cf75d6ea6caf4eb4b28c2e4a8f2f2152 | run-local-entrypoint-with-postresponse-fullget-retries | FAILED | [receipt](capture-v10/evidence/actions/cf75d6ea6caf4eb4b28c2e4a8f2f2152/terminal.json) |
+| f82cff7596604c12b27bcc0dfa95d54e | calibration | FAILED | [receipt](capture-v10/evidence/actions/f82cff7596604c12b27bcc0dfa95d54e/terminal.json) |
+| ee3d3b9bf2cf4dd3b74d8a6a2a407608 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ee3d3b9bf2cf4dd3b74d8a6a2a407608/terminal.json) |
+| bf87f87cb00c441ea7a15b02c9e32d87 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bf87f87cb00c441ea7a15b02c9e32d87/terminal.json) |
+| fc35aa4274074a52889886065ab23c17 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fc35aa4274074a52889886065ab23c17/terminal.json) |
+| 7f0d187c790b4290afeeed9bd3bb4f94 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7f0d187c790b4290afeeed9bd3bb4f94/terminal.json) |
+| 6dfa7398ff024a4f8a670b10a21acf69 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6dfa7398ff024a4f8a670b10a21acf69/terminal.json) |
+| 2287448dd01b49cc9aa3c982660bea3d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2287448dd01b49cc9aa3c982660bea3d/terminal.json) |
+| cfae83c810874bd18d5fde9bc1b4120f | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/cfae83c810874bd18d5fde9bc1b4120f/terminal.json) |
+| 045ed891952a47f9bc3f080a59f17298 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/045ed891952a47f9bc3f080a59f17298/terminal.json) |
+| 0681d4e830c34a18a458b74cb209c2da | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0681d4e830c34a18a458b74cb209c2da/terminal.json) |
+| f9410cce04cf4272bd2f47e67919eb7f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f9410cce04cf4272bd2f47e67919eb7f/terminal.json) |
+| 26175cf45e484488a64a3cefb4e44d29 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/26175cf45e484488a64a3cefb4e44d29/terminal.json) |
+| 6cbe88e7f12848adb3be7cc2f8dac3fb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6cbe88e7f12848adb3be7cc2f8dac3fb/terminal.json) |
+| 7b80d2bfce0944b7900b590d9519a49c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7b80d2bfce0944b7900b590d9519a49c/terminal.json) |
+| 6958301bc1a943ddb89896bfe95291f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6958301bc1a943ddb89896bfe95291f2/terminal.json) |
+| c5c1a6b8c01f4d6c92f94ce0cbfd07d8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c5c1a6b8c01f4d6c92f94ce0cbfd07d8/terminal.json) |
+| 58fd28f0711e4b99bd32917fe21e6194 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/58fd28f0711e4b99bd32917fe21e6194/terminal.json) |
+| 0d9c5c86e01543d5851498e7e0697f79 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0d9c5c86e01543d5851498e7e0697f79/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -207063,6 +207088,693 @@ env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Le
 [Machine receipt](capture-v10/evidence/actions/9776f3d3ae834ad388d136bd5d9261b5/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 61e7cd1cf2eb469faa29733e3cd6e1af</summary>
+
+**Why:** Recheck actual pinned output deployment plan and Linux evidence offline after AWS transport restoration; no invocation
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/output-role-deploy-executor-v2/deploy.py --approval evidence/qualification/output-role-deploy-executor-v2/root-approval-r1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T16:45:37.292687+00:00 · **UTC completion:** 2026-10-29T16:45:37.840734+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/61e7cd1cf2eb469faa29733e3cd6e1af/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6ee503223b90441998bc0b24629f5068</summary>
+
+**Why:** Revalidate fourth calibration supervisor preflight after connection restoration while renewed AWS authentication is pending; no invocation
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-fault-context-v2/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-fault-context-v2/calibration-r4.reviewed.json --baseline-sha 28689bf672ceb91bfebe11b8161d373aa1943e7d7302333c7862c4f14ae38892
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T16:46:16.763329+00:00 · **UTC completion:** 2026-10-29T16:49:15.762985+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6ee503223b90441998bc0b24629f5068/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9f0b6464ceef4444b263a7b425aa5fa3</summary>
+
+**Why:** Revalidate fourth bounded calibration preflight following actual authorized DNS repair; no AWS calls or query dispatch
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-fault-context-v2/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-fault-context-v2/calibration-r4.reviewed.json --baseline-sha 28689bf672ceb91bfebe11b8161d373aa1943e7d7302333c7862c4f14ae38892
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:22:32.311661+00:00 · **UTC completion:** 2026-10-29T20:24:26.493618+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9f0b6464ceef4444b263a7b425aa5fa3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 82dc423fa23341bdaa4eb759a07d6c57</summary>
+
+**Why:** Resume root-reviewed two-function output deployment after verified DNS repair and successful Edinburgh identity; prior apply stopped before any create intent; no Invoke
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/output-role-deploy-executor-v2/deploy.py --approval evidence/qualification/output-role-deploy-executor-v2/root-approval-r1.json --apply --output evidence/qualification/output-role-deploy-executor-v2/apply-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:23:17.624080+00:00 · **UTC completion:** 2026-10-29T20:23:42.941079+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/output-role-deploy-executor-v2/deploy.py', '--approval', 'evidence/qualification/output-role-deploy-executor-v2/root-approval-r1.json', '--apply', '--output', 'evidence/qualification/output-role-deploy-executor-v2/apply-r1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/82dc423fa23341bdaa4eb759a07d6c57/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e029e509a0de4246b1dc10a98592520b</summary>
+
+**Why:** Run fourth reviewed eight-attempt calibration slice after successful fresh Edinburgh identity and current ordinary preflight; output deployment stopped terminal and main workers unchanged
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-fault-context-v2/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-fault-context-v2/calibration-r4.reviewed.json --baseline-sha 28689bf672ceb91bfebe11b8161d373aa1943e7d7302333c7862c4f14ae38892 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:24:55.714142+00:00 · **UTC completion:** 2026-10-29T20:33:36.858511+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/measurement-fault-context-v2/measurement_supervisor.py', '--root', '.', '--baseline', 'evidence/qualification/measurement-fault-context-v2/calibration-r4.reviewed.json', '--baseline-sha', '28689bf672ceb91bfebe11b8161d373aa1943e7d7302333c7862c4f14ae38892', '--apply']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e029e509a0de4246b1dc10a98592520b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a97a7bb081b640f4bea3493570071c95</summary>
+
+**Why:** Root independently test exact durable-response recovery executor without ListVersions or any AWS calls
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/output-role-deploy-executor-v3 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:27:51.802729+00:00 · **UTC completion:** 2026-10-29T20:27:51.960557+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a97a7bb081b640f4bea3493570071c95/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · FAILED · cf75d6ea6caf4eb4b28c2e4a8f2f2152</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-fault-context-v2/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-fault-context-v2/readiness-bounded-driver-v8/82fa36ef-145e-49f4-994f-0d0d9a0c25bc/batch-01/calibration-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 8
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:28:13.244766+00:00 · **UTC completion:** 2026-10-29T20:33:36.675036+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "SESSION_OBJECT_GET_FAILED", "type": "SessionAuditError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/cf75d6ea6caf4eb4b28c2e4a8f2f2152/terminal.json)
+
+</details>
+
+<details><summary>calibration · FAILED · f82cff7596604c12b27bcc0dfa95d54e</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpDfhf2l/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 8
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:28:14.301049+00:00 · **UTC completion:** 2026-10-29T20:33:36.669349+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "SESSION_OBJECT_GET_FAILED", "type": "SessionAuditError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f82cff7596604c12b27bcc0dfa95d54e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ee3d3b9bf2cf4dd3b74d8a6a2a407608</summary>
+
+**Why:** Root independently test v4 exact actual AWS create-response and qualified live-version boundaries before recovery; no AWS
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/output-role-deploy-executor-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:29:08.822035+00:00 · **UTC completion:** 2026-10-29T20:29:08.948651+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ee3d3b9bf2cf4dd3b74d8a6a2a407608/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bf87f87cb00c441ea7a15b02c9e32d87</summary>
+
+**Why:** Actual offline v4 recovery preflight against original approval source package and Linux proofs; no AWS
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/output-role-deploy-executor-v4/deploy.py --approval evidence/qualification/output-role-deploy-executor-v2/root-approval-r1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:29:16.978803+00:00 · **UTC completion:** 2026-10-29T20:29:17.240808+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bf87f87cb00c441ea7a15b02c9e32d87/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fc35aa4274074a52889886065ab23c17</summary>
+
+**Why:** Root independent full staged auxiliary provenance closure regressions; no active installation or AWS
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/auxiliary-controller-renewal-v3 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:36:10.209453+00:00 · **UTC completion:** 2026-10-29T20:36:10.441380+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fc35aa4274074a52889886065ab23c17/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7f0d187c790b4290afeeed9bd3bb4f94</summary>
+
+**Why:** Read original calibration auditor END object without new auditor or worker invocation; preserve actual completion reason
+
+**Command:**
+
+~~~sh
+aws s3api get-object --profile edinburgh-shyam --region us-west-1 --bucket harsh-lambda-full-v1-356764711652 --key campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/2f2e9de9-9d58-4b16-97eb-7a575bc85241/END.json evidence/qualification/calibration-r4-recovery-v1/original-session-END.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:44:17.443359+00:00 · **UTC completion:** 2026-10-29T20:44:19.049549+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7f0d187c790b4290afeeed9bd3bb4f94/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6dfa7398ff024a4f8a670b10a21acf69</summary>
+
+**Why:** Recover exact returned output version from durable create response and complete second create only; no query controller live; ambiguous main attempt preserved and no Invoke permitted
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/output-role-deploy-executor-v4/deploy.py --approval evidence/qualification/output-role-deploy-executor-v2/root-approval-r1.json --apply --output evidence/qualification/output-role-deploy-executor-v2/apply-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:45:02.511788+00:00 · **UTC completion:** 2026-10-29T20:46:18.605217+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6dfa7398ff024a4f8a670b10a21acf69/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2287448dd01b49cc9aa3c982660bea3d</summary>
+
+**Why:** Issue fresh offline output-role qualification packet from actual validated two-function metadata and pinned original Linux evidence; no promotion or invocation
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v5/output_role_deployment.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --linux-evidence-dir evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/result --linux-review evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v4/root-linux-review-r1.json --lambda-metadata evidence/qualification/output-role-deploy-executor-v2/apply-r1/validated-lambda-metadata.json --destination evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:47:55.544849+00:00 · **UTC completion:** 2026-10-29T20:47:55.701156+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2287448dd01b49cc9aa3c982660bea3d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · cfae83c810874bd18d5fde9bc1b4120f</summary>
+
+**Why:** Verify actual output qualification packet through strict staged W loader with exact main identities before any fixed-path promotion
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/output-role-promotion-windowed-v1/verify.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:48:50.028115+00:00 · **UTC completion:** 2026-10-29T20:48:50.075224+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'python3', '-B', 'evidence/qualification/output-role-promotion-windowed-v1/verify.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/cfae83c810874bd18d5fde9bc1b4120f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 045ed891952a47f9bc3f080a59f17298</summary>
+
+**Why:** Root independently verify exact original expired auditor session recovery tests; worker remains pending and no cloud mutation
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/calibration-pending-session-reconcile-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:50:46.864545+00:00 · **UTC completion:** 2026-10-29T20:50:47.114701+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/045ed891952a47f9bc3f080a59f17298/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0681d4e830c34a18a458b74cb209c2da</summary>
+
+**Why:** Prepare full-source preflight for exact original three-job expired auditor session reconciliation; no new auditor or worker invocation
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-pending-session-reconcile-v2/reconcile_terminal_sessions.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:50:47.498652+00:00 · **UTC completion:** 2026-10-29T20:51:02.323312+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0681d4e830c34a18a458b74cb209c2da/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f9410cce04cf4272bd2f47e67919eb7f</summary>
+
+**Why:** Full-GET reconcile only original three-job expired auditor session and append truthful analysis PARTIAL; profile controller-only source validation cost; no worker invocation or resolution
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -m cProfile -o evidence/qualification/calibration-r4-recovery-v1/session-reconcile-controller.prof evidence/qualification/calibration-pending-session-reconcile-v2/reconcile_terminal_sessions.py --apply --review evidence/qualification/calibration-pending-session-reconcile-v2/root-review-r1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:53:02.843663+00:00 · **UTC completion:** 2026-10-29T20:53:31.295168+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f9410cce04cf4272bd2f47e67919eb7f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 26175cf45e484488a64a3cefb4e44d29</summary>
+
+**Why:** Stage only canonical fixture path and validate actual output packet through unchanged strict loader in bounded regular-hardlink rootview; preserve active config and prior packet
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/output-role-promotion-windowed-v2/stage.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T20:53:54.638774+00:00 · **UTC completion:** 2026-10-29T20:53:54.728278+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'python3', '-B', 'evidence/qualification/output-role-promotion-windowed-v2/stage.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/26175cf45e484488a64a3cefb4e44d29/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6cbe88e7f12848adb3be7cc2f8dac3fb</summary>
+
+**Why:** Test narrow fixture source-pin boundary against exact two-hash catalog and richer hash-bound preparation manifest; no active source changes
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/output-role-sourcepin-boundary-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:00:57.749471+00:00 · **UTC completion:** 2026-10-29T21:00:57.829446+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6cbe88e7f12848adb3be7cc2f8dac3fb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7b80d2bfce0944b7900b590d9519a49c</summary>
+
+**Why:** Verify actual output metadata packet and archived fixtures with explicit source-pin projection in isolated regular-file rootview; no promotion or invocation
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/output-role-sourcepin-boundary-v1/verify_actual.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:01:14.491724+00:00 · **UTC completion:** 2026-10-29T21:01:14.562738+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7b80d2bfce0944b7900b590d9519a49c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6958301bc1a943ddb89896bfe95291f2</summary>
+
+**Why:** Root independently test scoped human-approved excluded ambiguity resolution with native conditioning and no cap refund; no ledger writes to actual campaign
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/calibration-owner-ambiguity-resolution-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:02:30.492249+00:00 · **UTC completion:** 2026-10-29T21:02:31.440870+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6958301bc1a943ddb89896bfe95291f2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c5c1a6b8c01f4d6c92f94ce0cbfd07d8</summary>
+
+**Why:** Root actual offline preflight for exact one owner-approved ambiguity resolution after original PARTIAL audit terminal
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/calibration-owner-ambiguity-resolution-v1/resolve.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:02:32.043861+00:00 · **UTC completion:** 2026-10-29T21:02:32.429536+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c5c1a6b8c01f4d6c92f94ce0cbfd07d8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 58fd28f0711e4b99bd32917fe21e6194</summary>
+
+**Why:** Apply exact human-approved one-attempt TRANSPORT_AMBIGUITY exclusion under campaign/shared locks after original PARTIAL audit proof; no timing, refund, retry, or cap mutation
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/calibration-owner-ambiguity-resolution-v1/resolve.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --apply --review evidence/qualification/calibration-owner-ambiguity-resolution-v1/root-review-r1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:03:25.183267+00:00 · **UTC completion:** 2026-10-29T21:03:25.912534+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/58fd28f0711e4b99bd32917fe21e6194/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0d9c5c86e01543d5851498e7e0697f79</summary>
+
+**Why:** Root independent 32-attempt cadence and exact owner cap9 policy regressions before fresh baseline; no AWS or source installation
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/measurement-context32-cap9-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:07:01.815872+00:00 · **UTC completion:** 2026-10-29T21:07:02.432275+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0d9c5c86e01543d5851498e7e0697f79/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -210183,3 +210895,60 @@ The next controller generation can reuse these intact evidence bytes subject to 
 ### Fresh auxiliary controller integration reviewed locally
 
 Root action `9776f3d3ae834ad388d136bd5d9261b5` independently passed all nine tests of the fresh staged six-file integration package. It joins the reviewed T routing, exact five-document Linux witness, and AWS layer normalization while preserving raw metadata. Root also inspected the complete controller/campaign delta against the active source; the delta inventory lists two added controller helpers, five changed controller functions and two changed campaign functions, with no removed definitions. [Root review](capture-v10/evidence/qualification/auxiliary-controller-renewal-v2/root-review-r1.json) records conditional local acceptance. This is not an installation, source freeze, role issuance or campaign admission. Actual W metadata and the new role/source/ordinary qualification bindings remain pending.
+
+
+### External blocker audit — AWS transport, 29 October
+
+The same AWS TLS failure has now recurred across three consecutive goal turns. The latest regional STS HTTPS probe again returned curl28 (SSL connection timeout). The earlier actual deployment failed at the AWS token endpoint before any create intent; no controller, deployment, compiler or VM process is currently live. Existing local prerequisites have advanced through the124-plan/31-reference recheck and independently tested staged controller integration. The remaining admitted capture and live role issuance need working AWS transport; repeating tests or generating synthetic outputs cannot replace those measurements. [Blocker receipt](capture-v10/evidence/qualification/aws-transport-blocked-20261029.json) preserves the next ready actions. The full goal is incomplete and is being marked blocked pending external network restoration. No reserve content was inspected.
+
+
+### Resumed connection check 20261029T161342Z
+
+After the owner said Done, fresh unsigned regional STS HTTPS still failed with SSL timeout; actual `aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 5 --cli-read-timeout 10` terminated255 with read timeout at the AWS sign-in token endpoint. Ordinary example.com HTTPS returned200. No Lambda deployment or query was attempted. This is the first blocker check after the resumed goal, not an automatic reuse of the earlier three-turn blocked count. Evidence: `evidence/qualification/network-resume-check-20261029T161342Z.json`.
+
+
+### AWS transport restored; renewed authentication pending — 2026-10-29T16:46:26.484679+00:00
+
+Unsigned regional STS and AWS sign-in HTTPS now return302 with normal TLS verification. A fresh signed identity call reached credential refresh and returned the explicit AWS session-expired error, replacing the earlier transport-timeout diagnosis. A normal `aws login --profile edinburgh-shyam --region us-west-1` callback process is waiting for owner sign-in; the temporary authorization URL is deliberately not archived here. An attempted `--no-browser` flag was rejected by this installed CLI before authentication; local CLI help confirmed normal login or `--remote` instead. No deployment or query has been dispatched. Actual output executor offline preflight passed again in action61e7cd1cf2eb469faa29733e3cd6e1af. Fourth calibration ordinary preflight is revalidating the same reviewed counters and exact source pins while authentication is pending.
+
+
+### Renewed calibration preflight passed; browser authentication still pending
+
+Recorded action `6ee503223b90441998bc0b24629f5068` completed the ordinary fourth calibration preflight after transport restoration. It reports zero AWS calls and unchanged counters:24 dispatches/24 terminals in current calibration, shared274, global852 and42 auditor dispatch/terminal pairs. Eight query attempts remain authorized for the reviewed bounded slice. The original login process is still live awaiting owner browser completion; no duplicate login, cloud create or query was launched. Transport is restored, but the signed identity check established expired credentials. Authentication has remained pending across consecutive continuation turns while local source validation completed; the goal is blocked on that owner-controlled prerequisite rather than on network connectivity.
+
+
+### Current hotspot DNS failure isolated — 2026-10-29T20:19:14.548459+00:00
+
+After the owner confirmed mobile hotspot with no VPN, scutil showed a hotspot-provided IPv6 link-local DNS resolver and no enabled system HTTP proxy. Independent Google/Cloudflare DNS-over-HTTPS lookups returned AWS addresses. Per-request curl --resolve tests using those fresh answers returned302 from both regional STS and AWS sign-in, preserving hostname/SNI and normal TLS certificate verification. Direct DNS queries to1.1.1.1 and8.8.8.8 also resolved the STS hostname successfully. This isolates the current failure to the normal DNS resolution path, rather than establishing a permanent AWS service/network block. No system DNS setting, hosts file, AWS configuration or credential was modified. Manual public-DNS settings are being provided to the owner; successful normal resolution and signed identity still need verification before any cloud dispatch.
+
+
+### Owner-authorized DNS repair applied — 2026-10-29T20:22:32.269567+00:00
+
+Owner instructed the agent to run the repair directly. `networksetup -getdnsservers Wi-Fi` reported no manually configured DNS servers; `networksetup -setdnsservers Wi-Fi 1.1.1.1 8.8.8.8` succeeded, and readback confirmed both addresses. The previous state can be restored with `networksetup -setdnsservers Wi-Fi Empty`. Normal unmodified HTTPS checks (no --resolve and normal TLS verification) now return302 for both regional STS and AWS sign-in. The signed Edinburgh identity command now returns the explicit session-expired error instead of a transport timeout. A fresh login is being opened. No research invocation was consumed by DNS or identity checks.
+
+
+### Fresh Edinburgh authentication verified after DNS repair — 2026-10-29T20:23:18.744535+00:00
+
+The exact waiting login process exited0 and reported the Edinburgh profile updated. A separate signed STS command exited0 and confirmed account356764711652 and userharsh. DNS repair therefore restored normal signed AWS access; this is stronger evidence than the browser success page. The root-reviewed create-only output deployment is resuming in its original fresh apply directory, which contained no create intent or artifact receipt from the earlier transport failure. Both output names still must pass the executor's actual absent-name checks before creation. No query is authorized by that deployment step. Fourth calibration preflight is revalidating the same reviewed baseline concurrently; query dispatch waits for the auxiliary deployment to settle.
+
+
+### Output creation reached AWS; version-list permission denied
+
+Actual deployment action `82dc423fa23341bdaa4eb759a07d6c57` archived source/package with full GET verification and created the1769MB output function, saving its durable create response and intent. It then stopped on `lambda:ListVersionsByFunction` AccessDenied. A separate actual GetFunctionConfiguration for the returned qualifier1 succeeded (Active/Successful, matching code and intent description), and actual ListTags succeeded with matching campaign/source/build/intent. The10240MB function has no create intent yet. The created function is retained; no blind create retry or permission expansion is being performed. A fresh recovery executor is being prepared to use ONLY exact versions in durable create responses, with fail-closed behavior if that response is missing. Original executor/receipts remain unchanged.
+
+Fourth bounded calibration apply is now running through the ordinary reviewed supervisor after preflight `9f0b6464ceef4444b263a7b425aa5fa3`. It uses the original main workers and unchanged counters/resource caps. Output recovery cloud execution will wait until this query slice settles. Independently, a staged provenance fix is being prepared to include the strict W role's explicit referenced evidence in ordinary auxiliary qualification action artifacts; no active source or gate is changed by that development.
+
+
+### Original session reconciled; owner-approved ambiguity policy preserved
+
+Owner explicitly chose Record unknown and continue under reviewed recovery for the single9a538fe3 attempt, accepting residual execution uncertainty, excluding all its timing values, retaining its cap charge, and allowing only Q3-sf1-m3072-n1 cap9 instead of8 within unchanged global15584/sharedcal634. The immutable decision is calibration-r4-recovery-v1/owner-decision.approved.json SHA830baab832aa70abf0b31aeef5ec09666b59f23b8e52d5b2d8782ffa271c4ab6. This is not a blanket waiver for future ambiguous requests. A separate scoped protocol is still required before worker resolution.
+
+Root session reconciliation action `f9410cce04cf4272bd2f47e67919eb7f` succeeded, full-GET checking37913bytes for the original session and three jobs. It appended only that original analysis terminal with statusPARTIAL, preserving EXPIRED_INSUFFICIENT_JOB_HEADROOM and three succeeded/zero failed jobs. No new Lambda invocation and no worker outcome were created.
+
+Actual controller-only cProfile measured28.323s total for that reconciliation, including20.209s in one archive.verify_sources call and6.95s AWS requests. This is a measured diagnostic, not a worker performance result. It motivates reviewed32-attempt orchestration cadence without removing any byte checks or scientific attempt caps.
+
+### Actual output packet verification exposed staging schema mismatches
+
+The reviewed exact-response recovery succeeded as action `6dfa7398ff024a4f8a670b10a21acf69`, validating both actual output functions with zero Invoke. Fresh v5 packet creation `2287448dd01b49cc9aa3c982660bea3d` succeeded. Initial direct strict-loader verification `cfae83c810874bd18d5fde9bc1b4120f` rejected the packet's frozen-source fixture-catalog path because the controller contract requires config/output-fixture-catalog.json (not yet active). A regular-hardlink rootview staged only that canonical manifest path; its original attempt `26175cf45e484488a64a3cefb4e44d29` then exposed an actual schema difference: catalog source_pins contains exactly two manifest hashes, while the hash-bound preparation manifest also retains generator/path provenance. Full dictionary equality was incorrect.
+
+A fresh staged verifier compares the exact two declared catalog identities against the corresponding values in the full, separately hash-verified manifest; all additional raw manifest provenance remains preserved and hash-bound. Focused tests `6cbe88e7f12848adb3be7cc2f8dac3fb` passed. Actual rootview verification `7b80d2bfce0944b7900b590d9519a49c` then passed all12 output-cell bindings, both actual function metadata rows and original archived fixture receipts. This does not install the changed verifier, promote config/catalog/role files or establish ordinary auxiliary admission; those remain part of the next reviewed controller source closure.
