@@ -1,0 +1,37 @@
+--- v2/auxiliary_roles.py
++++ v3/auxiliary_roles.py
+@@ -128,4 +128,33 @@
+     qualification = json.loads(bound(root, role['manifest']['qualification']).read_bytes())
+     refs += qualification['evidence']
+     refs += list(qualification['local_t_witness_chain'].values())
+-    return sorted({bound(root, ref) for ref in refs})
++    # The ordinary qualification action must retain the W authority which T aliases.
++    # Validation by the loader does not itself add these bytes to action outputs.
++    manifest = output['manifest']
++    refs.append({'path': 'evidence/qualification/output-only-deployment-v2/output-role.json',
++                 'sha256': output['manifest_sha256']})
++    for stem in ('package', 'catalog', 'fixture_catalog', 'index',
++                 'qualification_receipt', 'source_freeze', 'build_manifest', 'build_recipe'):
++        refs.append({'path': manifest[stem + '_path'], 'sha256': manifest[stem + '_sha256']})
++    fixture_catalog = json.loads(bound(root, {'path': manifest['fixture_catalog_path'],
++        'sha256': manifest['fixture_catalog_sha256']}).read_bytes())
++    refs.append({'path': fixture_catalog['manifest_path'], 'sha256': fixture_catalog['manifest_sha256']})
++    for fixture in fixture_catalog['fixtures']:
++        refs.append({'path': fixture['archive_receipt_path'], 'sha256': fixture['archive_receipt_sha256']})
++    w_qualification = json.loads(bound(root, {'path': manifest['qualification_receipt_path'],
++        'sha256': manifest['qualification_receipt_sha256']}).read_bytes())
++    # The current receipt has no evidence list. A declared list is explicit refs,
++    # never a request to follow arbitrary nested strings or hash-only metadata.
++    evidence = w_qualification.get('evidence', [])
++    need(isinstance(evidence, list), 'W_QUALIFICATION_EVIDENCE_INVALID')
++    refs += evidence
++    by_path = {}
++    for reference in refs:
++        need(isinstance(reference, dict) and set(reference) == {'path', 'sha256'}, 'T_REFERENCE_FIELDS')
++        key = Path(reference['path']).as_posix()
++        previous = by_path.get(key)
++        need(previous is None or previous['sha256'] == reference['sha256'],
++             'QUALIFICATION_REFERENCE_HASH_CONFLICT')
++        path = bound(root, reference)
++        by_path[key] = {'path': path, 'sha256': reference['sha256']}
++    return sorted(item['path'] for item in by_path.values())

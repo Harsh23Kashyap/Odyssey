@@ -1,0 +1,18 @@
+{
+  "active_files_changed": false,
+  "auxiliary_roles_sha256": "717b37b38f0541822cd5f50e0a36d1dddb4905fd3367d203e96bad04dd1eaafe",
+  "aws_calls": 0,
+  "closure_sha256": "488f8123dc9bf32a6e428c04547fd6c480511efb56623d3ae629420140ee0eea",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/auxiliary-controller-renewal-v3 -p 'test_*.py' -v",
+  "exit_code": 0,
+  "limits": [
+    "Collector tests stub T role loading and generation; actual strict W loader is exercised in one synthetic-tree test.",
+    "Prior actual five-document synthetic local T witness validation remains covered, not actual112-cell AWS T execution.",
+    "Qualification paths are collected but no ordinary action archive has been produced by this package."
+  ],
+  "source_identities_sha256": "23da27915c040001d66f68d3740ee3bf25477bbfc4df909ba1b2be8efcaef27a",
+  "source_or_gate_issued": false,
+  "status": "STAGED_OFFLINE_TESTS_PASSED_NOT_ADMITTED",
+  "test_output_tool_chunk": "892a6c",
+  "tests": 18
+}

@@ -1,0 +1,16 @@
+{
+  "active_config_changed": false,
+  "active_worker_roles_changed": false,
+  "aws_calls": 0,
+  "canonical_manifest_sha256": "6004d9229e5bb80ad5d7668835d61a8bf49b9ab2ae0477a71f4c4236584abf95",
+  "fixture_catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+  "function_memories": [
+    1769,
+    10240
+  ],
+  "output_cells": 12,
+  "scope": "Offline real saved AWS metadata and real archived fixture receipts; new staged verifier boundary, not active promotion or ordinary campaign admission.",
+  "status": "ACTUAL_W_PACKET_ROOTVIEW_VERIFIED_WITH_EXPLICIT_SOURCEPIN_BOUNDARY",
+  "worker_invocations": 0,
+  "worker_roles_sha256": "437e11131c8fdf3b32cc4a53912e7137e5a49744e7fe91581f3811396c614a32"
+}

@@ -1,0 +1,31 @@
+{
+  "active_changes": false,
+  "aws_calls": 0,
+  "base_sha256": "daaf96a424ff1c98a1eaf1bf0ed32b58a86a1f240e31d70100a1398c2201f7ef",
+  "checks": [
+    "Source delta only adds explicit two-hash projection helper and replaces impossible full-dictionary equality.",
+    "Catalog pin dictionary must equal exactly the actual dataset/workload hash pair; missing/wrong/extra catalog pins reject.",
+    "Prepared manifest may retain its eight provenance fields; required dataset/workload projection must match actual config, and entire prepared manifest bytes remain SHA-bound through catalog.",
+    "Canonical role manifest key set unchanged and only fixture_catalog_path differs; catalog SHA remains a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62.",
+    "Rootview canonical catalog is a regular hardlink to the frozen source catalog, preserving exact bytes; active config catalog remains absent.",
+    "Actual saved strict W loader accepts12 cells and1769/10240 memory metadata with real archived fixture receipts; all other verifier checks remain unchanged."
+  ],
+  "findings": [],
+  "limits": [
+    "No active code/config/manifest promotion or campaign admission is established; fresh source identities/compatibility/ordinary qualification still required.",
+    "Reviewer made no AWS call and validates saved metadata bytes, not refreshed live state.",
+    "Rootview hardlinks must remain read-only; no test mutated them.",
+    "Initial independent diagnostic assumed active config catalog existed and ended FileNotFoundError after successful focused tests; corrected verification confirms it is absent and frozen source/view bytes match."
+  ],
+  "reserve_access": false,
+  "status": "GO_STAGED_EXPLICIT_FIXTURE_SOURCE_PIN_BOUNDARY",
+  "subject_sha256": "437e11131c8fdf3b32cc4a53912e7137e5a49744e7fe91581f3811396c614a32",
+  "tests": {
+    "actual_rootview_receipt_sha256": "e46f0c5c82e8c11beb69cf859cfb3b0af79e0ea30fcc296f2ba0596f596a47d4",
+    "actual_rootview_tool_chunk": "65b855",
+    "actual_strict_rootview_passed": true,
+    "independently_passed": 2,
+    "negative_subcases": 6,
+    "tool_output_chunk": "3729da"
+  }
+}

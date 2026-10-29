@@ -1,0 +1,80 @@
+{
+  "admission": false,
+  "base_closure": {
+    "path": "evidence/qualification/auxiliary-controller-renewal-v2/closure.json",
+    "sha256": "bd267fd4821331532fe39b0e6143a43ee7297808556bbfd40a5f5055278573b7"
+  },
+  "change": "Explicit W provenance collection in qualification_artifacts only",
+  "existing_static_prerequisites": {
+    "cells_checked": 124,
+    "meaning": "112 T snapshots and 28 template/SF T references already present within124/31; missing future role binding, not absent plan/reference bytes",
+    "path": "evidence/qualification/auxiliary-static-recheck-20261029.json",
+    "query_execution_performed": false,
+    "references_checked": 31,
+    "root_action_id": "54aee078b4004647910229b331deb884",
+    "sha256": "206f8abe83224bc8fb59ece5d082d4c0758c5bb641470deb32e1f88e4fe9b8dc",
+    "status": "STATIC_SCHEMA_COMPATIBLE"
+  },
+  "files": [
+    {
+      "bytes": 177596,
+      "candidate_path": "evidence/qualification/auxiliary-controller-renewal-v3/candidate/controller.py",
+      "reviewed_source": "evidence/qualification/auxiliary-controller-integration-v1/candidate/controller.py",
+      "sha256": "7d5c1f285fe3041d98a8ba7028f164c26c0a27cd363902f4681ce62c59f64cea",
+      "target": "python/controller.py"
+    },
+    {
+      "bytes": 82394,
+      "candidate_path": "evidence/qualification/auxiliary-controller-renewal-v3/candidate/campaign.py",
+      "reviewed_source": "evidence/qualification/auxiliary-controller-integration-v1/candidate/campaign.py",
+      "sha256": "ead205d6082cb432b282ed44c33f8cb46b48e31e2f7af4973e10155e3e4ed754",
+      "target": "python/campaign.py"
+    },
+    {
+      "base_source_sha256": "a81e7d0f974c49e2b3ce3a2410f8b2b39e5dbbf9b32b52c721ff7221b78b1221",
+      "bytes": 11036,
+      "candidate_path": "evidence/qualification/auxiliary-controller-renewal-v3/candidate/auxiliary_roles.py",
+      "reviewed_source": "evidence/qualification/auxiliary-controller-renewal-v2/candidate/auxiliary_roles.py",
+      "sha256": "717b37b38f0541822cd5f50e0a36d1dddb4905fd3367d203e96bad04dd1eaafe",
+      "source_changed": true,
+      "target": "python/auxiliary_roles.py"
+    },
+    {
+      "bytes": 3646,
+      "candidate_path": "evidence/qualification/auxiliary-controller-renewal-v3/candidate/t_witness.py",
+      "reviewed_source": "evidence/qualification/auxiliary-role-witness-renewal-v2/t_witness.py",
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+      "target": "python/t_witness.py"
+    },
+    {
+      "bytes": 23614,
+      "candidate_path": "evidence/qualification/auxiliary-controller-renewal-v3/candidate/worker_roles.py",
+      "reviewed_source": "evidence/qualification/aws-layer-normalization-v1/candidate_worker_roles.py",
+      "sha256": "daaf96a424ff1c98a1eaf1bf0ed32b58a86a1f240e31d70100a1398c2201f7ef",
+      "target": "python/worker_roles.py"
+    },
+    {
+      "bytes": 1267,
+      "candidate_path": "evidence/qualification/auxiliary-controller-renewal-v3/candidate/layer_boundary.py",
+      "reviewed_source": "evidence/qualification/aws-layer-normalization-v1/layers.py",
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+      "target": "python/layer_boundary.py"
+    }
+  ],
+  "main_compatibility": {
+    "active_campaign_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+    "active_controller_sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+    "main_generation_build": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "main_generation_source": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "main_native_changed": false,
+    "main_worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+    "requires_new_controller_compatibility_review": true
+  },
+  "missing_external_prerequisites": [
+    "Actual published output function metadata for 1769 and 10240 MB from guarded executor; TLS failure before creates provides none.",
+    "Qualified output role manifest/receipt and live metadata index issued by reviewed v5 against actual metadata.",
+    "New T-role manifest must bind existing exact112 preinvoke plans and independent references to actual qualified W manifest and fixed witness chain; bytes already exist, do not regenerate.",
+    "Ordinary qualification receipt including optional T role and witness chain, after controlled source verification/freeze/build-native-reuse/compatibility renewal and required gates."
+  ],
+  "status": "STAGED_V3_PROVENANCE_FIX_NOT_INSTALLED_NOT_QUALIFIED"
+}

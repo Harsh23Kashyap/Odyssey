@@ -1,0 +1,23 @@
+{
+  "active_catalog_absent_before_and_after": true,
+  "active_source_or_config_changed": false,
+  "aws_calls": 0,
+  "canonical_manifest_changes": [
+    "fixture_catalog_path"
+  ],
+  "canonical_manifest_sha256": "6004d9229e5bb80ad5d7668835d61a8bf49b9ab2ae0477a71f4c4236584abf95",
+  "catalog_pin_count": 2,
+  "catalog_source_equals_regular_rootview_bytes": true,
+  "fixture_catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+  "full_fixture_manifest_sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7",
+  "full_manifest_pin_count": 8,
+  "function_memories": [
+    1769,
+    10240
+  ],
+  "output_cells": 12,
+  "reserve_access": false,
+  "scope": "Actual saved metadata/fixture receipts and full byte hashes; offline strict verifier only; no promotion, runtime qualification or ordinary campaign admission.",
+  "status": "INDEPENDENT_REAL_W_ROOTVIEW_STRICT_LOAD_PASSED",
+  "worker_roles_sha256": "437e11131c8fdf3b32cc4a53912e7137e5a49744e7fe91581f3811396c614a32"
+}

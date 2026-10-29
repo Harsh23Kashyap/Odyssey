@@ -1,0 +1,50 @@
+{
+  "account": "356764711652",
+  "build_manifest_path": "evidence/build/output-role-package-windowed-r1/prepared-r1/build-manifest.json",
+  "build_manifest_sha256": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df",
+  "build_recipe_path": "evidence/qualification/output-only-deployment-v2/output-digest-windowing-v1/release-local-build-floor-v1/run_local_release.py",
+  "build_recipe_sha256": "84e0e0b86ab8464b2f7cfdfb57dc6698a19e001e96d8bae36df7acfb54d31ead",
+  "catalog_path": "evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1/output-cell-catalog.json",
+  "catalog_sha256": "06b707fa1ff6fb1d17ac362b3e8af43da419966828ada6012fb5ed28430c16e1",
+  "fixture_catalog_path": "config/output-fixture-catalog.json",
+  "fixture_catalog_sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+  "function_prefix": "harsh-lambda-v3-output-bc925309-10f7ff0e",
+  "index_path": "evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1/output-deployment-index.json",
+  "index_sha256": "eafda36f386e4d96b250ce7015646a2536b774d454e6a097a947ea9ef76b1631",
+  "main_identity": {
+    "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "package_path": "evidence/build/output-role-package-windowed-r1/prepared-r1/worker.zip",
+  "package_sha256": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+  "qualification_receipt_path": "evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1/output-role-qualification.json",
+  "qualification_receipt_sha256": "ca4d5eada18ffcd8197cd00d462636e4a0ee89edbbc20e5e4f4bf17f447c546b",
+  "region": "us-west-1",
+  "role": "output",
+  "schema_version": 1,
+  "scope": {
+    "cells": [
+      "Wipc-1000-m10240",
+      "Wipc-1000-m1769",
+      "Wipc-10000-m10240",
+      "Wipc-10000-m1769",
+      "Wipc-100000-m10240",
+      "Wipc-100000-m1769",
+      "Wparquet-1000-m10240",
+      "Wparquet-1000-m1769",
+      "Wparquet-10000-m10240",
+      "Wparquet-10000-m1769",
+      "Wparquet-100000-m10240",
+      "Wparquet-100000-m1769"
+    ],
+    "kind": "output_fixture_cells_only"
+  },
+  "source_freeze_path": "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/freeze.json",
+  "source_freeze_sha256": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2",
+  "status": "QUALIFIED_OUTPUT_ONLY",
+  "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7"
+}
