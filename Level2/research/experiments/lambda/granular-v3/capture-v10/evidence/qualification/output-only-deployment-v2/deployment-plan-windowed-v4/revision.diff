@@ -1,0 +1,45 @@
+--- evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v3/output_role_deployment.py
++++ evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v4/output_role_deployment.py
+@@ -362,12 +362,32 @@
+     destination = Path(destination)
+     destination = destination if destination.is_absolute() else root / destination
+     destination = _root_path(root, destination.relative_to(root), label="ROOT_REVIEW_DESTINATION")
+-    if not destination.is_relative_to(root / "evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v3") or destination.exists() or destination.is_symlink():
++    if not destination.is_relative_to(root / "evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v4") or destination.exists() or destination.is_symlink():
+         raise ValueError("FRESH_ROOT_REVIEW_DESTINATION_REQUIRED")
+     review = {"status":"OUTPUT_ROLE_LOCAL_LINUX_REVIEW_PASSED", "summary_sha256":proof["summary_sha256"], "run_plan_binding_sha256":proof["run_plan_binding_sha256"], "source_freeze_sha256":PIN["source_freeze"], "package_sha256":PIN["package"], "worker_elf_sha256":PIN["worker_elf"], "deployed_execution":"NOT_EXERCISED", "artifact_hash_list_sha256":proof["artifact_hash_list_sha256"], "scope":"LOCAL_FUNCTIONAL_ONLY_NO_LAMBDA_MEMORY_OR_PERFORMANCE_CLAIM", "producer_sha256":sha(Path(__file__))}
+     with destination.open('x') as f:
+         json.dump(review,f,sort_keys=True,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+     return review
++
++def _strict_worker_roles(root):
++    import importlib.util
++    manifest_path = _root_file(root, SOURCE_REL + "/SOURCE-CANDIDATE-MANIFEST.json")
++    if sha(manifest_path) != PIN["source_manifest"]:
++        raise ValueError("OUTPUT_ROLE_SOURCE_MANIFEST_CHANGED")
++    manifest = read_json(manifest_path)
++    matches = [r for r in manifest["files"] if r["path"] == "python/worker_roles.py"]
++    if len(matches) != 1:
++        raise ValueError("OUTPUT_ROLE_VALIDATOR_SOURCE_ABSENT")
++    path = _root_file(root, SOURCE_REL + "/python/worker_roles.py")
++    if path.stat().st_size != matches[0]["bytes"] or sha(path) != matches[0]["sha256"]:
++        raise ValueError("OUTPUT_ROLE_VALIDATOR_SOURCE_CHANGED")
++    spec = importlib.util.spec_from_file_location("isolated_pinned_output_role_validator", path)
++    module = importlib.util.module_from_spec(spec)
++    # Execute exact pinned bytes, independently of sys.modules['worker_roles'].
++    exec(compile(path.read_bytes(), str(path), "exec"), module.__dict__)
++    if Path(module.__file__).resolve() != path.resolve() or sha(path) != matches[0]["sha256"]:
++        raise ValueError("OUTPUT_ROLE_VALIDATOR_ORIGIN_CHANGED")
++    return module
+ 
+ def validate_metadata(root: Path, data: dict, metadata: dict) -> dict:
+     config = data["config"]
+@@ -389,7 +409,7 @@
+         raise ValueError("OUTPUT_FUNCTION_SET_MISMATCH")
+     expected = {s["memory_mb"]: s for s in data["function_specs"]}
+     index_rows = []
+-    from worker_roles import verify_output_runtime_configuration
++    verify_output_runtime_configuration = _strict_worker_roles(root).verify_output_runtime_configuration
+     for row in rows:
+         memory = row["memory_mb"]; spec = expected[memory]
+         if (row.get("function_name") != spec["function_name"]

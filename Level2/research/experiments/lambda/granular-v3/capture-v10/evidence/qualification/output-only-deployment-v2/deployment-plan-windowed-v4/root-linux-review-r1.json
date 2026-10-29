@@ -1,0 +1,12 @@
+{
+  "artifact_hash_list_sha256": "9bf4e5281afc3c66932a3dd43749a53e7b0285a688c28f9204f840f7b73ef400",
+  "deployed_execution": "NOT_EXERCISED",
+  "package_sha256": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+  "producer_sha256": "1907bd2f98f4ff0e358414a8360d371ba963c41ef856779e0093e4f0fa9a128d",
+  "run_plan_binding_sha256": "f90a0b89275b6fb86fdd56685b7cbba1a24f4a5b6724c0f3c18b8a3e684debde",
+  "scope": "LOCAL_FUNCTIONAL_ONLY_NO_LAMBDA_MEMORY_OR_PERFORMANCE_CLAIM",
+  "source_freeze_sha256": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2",
+  "status": "OUTPUT_ROLE_LOCAL_LINUX_REVIEW_PASSED",
+  "summary_sha256": "bc94009f4c7062b6540b236b53092032ac210f3f63c3f0a91b5c4334897afe8c",
+  "worker_elf_sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564"
+}

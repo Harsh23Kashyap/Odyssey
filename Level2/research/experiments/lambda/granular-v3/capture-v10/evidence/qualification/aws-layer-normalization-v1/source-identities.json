@@ -1,0 +1,8 @@
+{
+  "original_worker_roles.py": "7634e2c34dc70b765d19c6fce1c2f055276e7bcf7c9b8017c2b9681a5ca64b09",
+  "candidate_worker_roles.py": "daaf96a424ff1c98a1eaf1bf0ed32b58a86a1f240e31d70100a1398c2201f7ef",
+  "test_layers.py": "064b89d7fc92ef1adf0c2f4adecbce3cd9d1e4aedde60c974602ab0673b23e2d",
+  "README.md": "ee52829e66fbf6c9c243e81b5ecfb106c8e3b068aed92c06c70926094789e477",
+  "layers.py": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+  "layer_boundary.py": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472"
+}
