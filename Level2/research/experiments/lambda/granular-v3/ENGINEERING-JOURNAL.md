@@ -125644,6 +125644,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 7fd4964a15cf45079a0ce6912839843b | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/7fd4964a15cf45079a0ce6912839843b/terminal.json) |
 | 936486a0348241609994117f158a4ace | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/936486a0348241609994117f158a4ace/terminal.json) |
 | 68e0f95458ca4c4a9da2eab213b78ecb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/68e0f95458ca4c4a9da2eab213b78ecb/terminal.json) |
+| 50f31b0194d44a4f9b0ee744c922bb25 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/50f31b0194d44a4f9b0ee744c922bb25/terminal.json) |
+| ad4a7cacb8b74fb2b7cfc9f44de4475c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ad4a7cacb8b74fb2b7cfc9f44de4475c/terminal.json) |
+| b09f801200a94c9dbeab1e90d64178e4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b09f801200a94c9dbeab1e90d64178e4/terminal.json) |
+| 968c79121eb54231991ab5f5b7c9394b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/968c79121eb54231991ab5f5b7c9394b/terminal.json) |
+| 982a0e16469a4894b297dbc70bbc306c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/982a0e16469a4894b297dbc70bbc306c/terminal.json) |
+| 246443c07f954e69bf694cbf6c7675c7 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/246443c07f954e69bf694cbf6c7675c7/terminal.json) |
+| 745d85368e964d668f65d2e689a3ab19 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/745d85368e964d668f65d2e689a3ab19/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -205422,6 +205429,197 @@ python3 -B evidence/qualification/output-linux-renewal-safeids-v1/prepared-r1/pr
 [Machine receipt](capture-v10/evidence/actions/68e0f95458ca4c4a9da2eab213b78ecb/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 50f31b0194d44a4f9b0ee744c922bb25</summary>
+
+**Why:** Verify safe negative request IDs and unchanged fixture construction before the new VM run
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/output-linux-renewal-safeids-v1 -p test_renewal.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:09:19.747466+00:00 · **UTC completion:** 2026-10-29T04:09:19.816610+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/50f31b0194d44a4f9b0ee744c922bb25/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ad4a7cacb8b74fb2b7cfc9f44de4475c</summary>
+
+**Why:** Validate exact prepared safe-ID VM scripts, binaries, no-network configuration and original guard
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-safeids-adapters-v1/review_prepared_vm.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:09:30.623497+00:00 · **UTC completion:** 2026-10-29T04:09:30.716820+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ad4a7cacb8b74fb2b7cfc9f44de4475c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b09f801200a94c9dbeab1e90d64178e4</summary>
+
+**Why:** Test unchanged disk monitor and owned VM stop safeguards for the fresh safe-ID fixture
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/output-linux-safeids-adapters-v1 -p test_adapters.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:09:40.877983+00:00 · **UTC completion:** 2026-10-29T04:09:40.950459+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b09f801200a94c9dbeab1e90d64178e4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 968c79121eb54231991ab5f5b7c9394b</summary>
+
+**Why:** Preflight the fresh safe-ID no-network VM and unchanged worker binary before launch
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-safeids-adapters-v1/watch_floor.py --script-sha 2e94f14b8065f5c4fe05bc48a862fed0b88cfba344530a84543a1d88074cb7f7 --review-sha 2a9fc0123b64e87716a812e6b71735fdccae35ac53b86d6e02877ef29c92fe3a
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:09:46.548219+00:00 · **UTC completion:** 2026-10-29T04:09:46.585709+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/968c79121eb54231991ab5f5b7c9394b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 982a0e16469a4894b297dbc70bbc306c</summary>
+
+**Why:** Execute six positive and five negative local Linux output cases with helper-safe IDs and exact frozen worker/helper
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-linux-safeids-adapters-v1/watch_floor.py --script-sha 2e94f14b8065f5c4fe05bc48a862fed0b88cfba344530a84543a1d88074cb7f7 --review-sha 2a9fc0123b64e87716a812e6b71735fdccae35ac53b86d6e02877ef29c92fe3a --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:09:51.886733+00:00 · **UTC completion:** 2026-10-29T04:12:53.868087+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/982a0e16469a4894b297dbc70bbc306c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 246443c07f954e69bf694cbf6c7675c7</summary>
+
+**Why:** Verify standalone T wrapper build guards before compiling its exact frozen dependency graph
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/local-t-wrapper-build-v1 -p test_build_wrapper.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:13:12.720014+00:00 · **UTC completion:** 2026-10-29T04:13:12.758899+00:00
+
+**Actual status:** FAILED; **exit code:** 5
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/local-t-wrapper-build-v1', '-p', 'test_build_wrapper.py']' returned non-zero exit status 5.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/246443c07f954e69bf694cbf6c7675c7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 745d85368e964d668f65d2e689a3ab19</summary>
+
+**Why:** Run the standalone wrapper build guard tests with the actual test module name
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/local-t-wrapper-build-v1 -p 'test*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:13:19.054532+00:00 · **UTC completion:** 2026-10-29T04:13:19.127572+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/745d85368e964d668f65d2e689a3ab19/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -208428,3 +208626,15 @@ The ordinary stress completion-only wrapper was started through the recorded act
 Recorded generator action `936486a0348241609994117f158a4ace` succeeded; fresh no-network VM preparation `68e0f95458ca4c4a9da2eab213b78ecb` succeeded. These prepare a new run and do not establish runtime qualification. The first generator invocation `7fd4964a15cf45079a0ce6912839843b` passed the source-freeze directory instead of its freeze.json file and failed without claiming success; the corrected invocation uses the exact manifest. Existing failed VM outputs remain retained.
 
 Ordinary stress completion action `7fababebcabe4006bea5a73e92344bc1` failed with `LoginRefreshRequired`: AWS credentials expired. The completion wrapper forbids new worker and auditor dispatch; no additional query was executed. Stress classification and platform evidence remain valid, but the ordinary stress gate is still pending. Local qualification continues independently.
+
+
+### Safe-ID Linux fixture launched
+
+Root request-ID construction test action `50f31b0194d44a4f9b0ee744c922bb25` passed. Root generated-file/binary/guard review `ad4a7cacb8b74fb2b7cfc9f44de4475c` passed; review SHA is `2a9fc0123b64e87716a812e6b71735fdccae35ac53b86d6e02877ef29c92fe3a`. Three disk/owned-stop adapter tests `b09f801200a94c9dbeab1e90d64178e4` passed and no-VM preflight `968c79121eb54231991ab5f5b7c9394b` passed. Recorded actual launch `982a0e16469a4894b297dbc70bbc306c` is STARTED, not a qualification success. It runs six positive and five negative cases with exact worker `77c88b97…`, unchanged helper, no network interface, two CPUs and 2 GiB guest RAM. Local floor remains 32 GiB plus 1 GiB observed shutdown margin; the AWS pre-dispatch guard remains 48 GiB. No Lambda was dispatched.
+
+
+### Local Linux functional result — safe-ID revision passed
+
+Actual action `982a0e16469a4894b297dbc70bbc306c` SUCCEEDED and guest exit code is zero. The saved summary reports six positive and five negative cases, all in the same worker/helper processes, with 22 platform events and distinct request/attempt/artifact identities. The four descriptor preflight rejections and one full-GET checksum rejection passed. Exact-ELF IPC decoder corruption remains NOT_EXERCISED; this is not a claim of decoder-corruption coverage, deployed Lambda memory qualification, performance, or main campaign admission. Source/binary IDs remain the frozen 77c/197/13b values. The previous unsafe-ID failure is retained.
+
+Standalone operator-stream witness build-guard tests `745d85368e964d668f65d2e689a3ab19` passed. The earlier incorrectly named test-discovery invocation returned exit code 5 and is retained; it is not a test pass. The actual standalone x86 build has started through the recorded runner and must finish before any compilation claim.
