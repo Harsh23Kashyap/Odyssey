@@ -2,6 +2,21 @@
 
 ## Current status and next action
 
+**Verified checkpoint — 29 October:** all40 readiness configurations are accepted. All16 low-memory stress configurations are classified:14 feasible and two confirmed infeasible, from18 settled worker attempts. The ordinary stress gate and platform-stress gate passed. Both Q18/SF10/1,769MB partition settings exhausted their permitted attempts with typed engine-memory failures; they remain visible and are not zero-time samples. No reserve evidence has been opened.
+
+**Capture has advanced to transfer calibration:** the first supervised slice completed8 worker attempts, all eligible instrumented captures, with8 complete archives and one successfully full-GET-audited original session. These include conditioning and are fetch-only measurements, not8 retained SQL-model observations. The second slice has a fresh reviewed baseline and is in preflight. Transfer calibration is not yet complete. Global/source/resource limits remain unchanged, and every earlier attempt remains charged.
+
+**Auxiliary engineering:** the128-row validation repair passed14 native Rust tests and built as exact x86 Linux worker77c88b97… . Its local functional run passed6 positive output cases plus5 negative cases using the same worker/helper processes, with all246 listed artifact hashes independently checked. A separate x86 synthetic operator-stream executable4afe5b44… also ran successfully:257 referenced integer rows and445 complete trace events, zero audit errors and zero unfinished spans. These local results do not establish deployed auxiliary execution, full T-suite coverage, bootstrap/helper memory qualification, or performance. Fresh deployment-proof and T-witness binding revisions passed independent review; active controller renewal and deployment metadata remain required.
+
+**Next actions:** finish the bounded calibration slices, platform calibration, tracing-on/off qualification and fault checks; finish auxiliary role/controller admission and the124-cell auxiliary suite; then discovery, model fitting/selection, frozen confirmation, unopened reserve capture, archive/replay, final report and study material. No new fitted equation or accuracy result exists. Overall completion and remaining time are not yet verified; older46% and4–7-day estimates are superseded. Repeated source-validation work is being investigated for safe optimization, with no optimization activated.
+
+**Canonical identity:** qualified main controller source/build remain `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`, qualification `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The deployed main worker is unchanged. Exact commands, failures, receipts and hashes are retained in the chronological entries below and their linked action directories. The source/proof updates were pushed through `0d7aee18a`; later entries distinguish local changes from remote publication.
+
+### Superseded status snapshot retained for provenance
+
+The following snapshot predates the completed stress classification and successful Linux runs. Its pending-state statements are historical.
+
+
 **Authoritative checkpoint:** All 40 readiness configurations remain accepted. Fifteen of sixteen low-memory stress configurations are terminal: fourteen feasible and one confirmed infeasible, from seventeen settled worker attempts. The last configuration, Q18/SF10/1,769 MB/N1, produced its first retained `ENGINE_MEMORY_EXHAUSTED` failure in attempt `90c6f2cf-4aca-45d9-845c-d9113a9b32b8`. Trace, archive, collector, platform, identity and cleanup checks passed; correctness and eligibility are false. Independent S3-only audit `a3a658d13a70492d9d1c7229af1dfc76` passed. The configuration remains unclassified until its existing second allowed attempt. The next root-reviewed r18 baseline preserves all charges and limits; dispatch awaits storage headroom. No reserve evidence has been opened.
 
 **Output engineering:** The bounded 128-row digest source is frozen as candidate `a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482`, with source freeze `bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2`. Its 90,007,993-byte archive passed complete local and S3 full-GET SHA verification (`3f2255df0c474c8d9ed9fea182ecb326`). Actual native Rust execution passed all fourteen auxiliary tests with exit 0 in `06b58edbb22345b6bda4cc6fc8283ec9`, including the window-boundary regression, three fixture sizes in IPC/Parquet, corruption checks and typed/null/decimal/duplicate cases. The exact successful test executable and r1/r2 results are preserved. This proves native logical tests, not the production telemetry envelope or Linux/Lambda execution.
@@ -125670,6 +125685,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 86e1dce0e40446bdae2fe57e3d980da1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/86e1dce0e40446bdae2fe57e3d980da1/terminal.json) |
 | a277386b992747e7856dc509aa28f8bb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a277386b992747e7856dc509aa28f8bb/terminal.json) |
 | 48db257799044f3ca8dc5fe06b3e359a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/48db257799044f3ca8dc5fe06b3e359a/terminal.json) |
+| ae276a0c9dbd4e899475cfd77f833cda | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ae276a0c9dbd4e899475cfd77f833cda/terminal.json) |
+| 43f2ffcf242643429f7300a24f4ad518 | run-local-entrypoint-with-postresponse-fullget-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/43f2ffcf242643429f7300a24f4ad518/terminal.json) |
+| 096d99a09af04574a6c0961aac2d747d | calibration | SUCCEEDED | [receipt](capture-v10/evidence/actions/096d99a09af04574a6c0961aac2d747d/terminal.json) |
+| fefbb5a1333647169a35c99adc3a6aaf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fefbb5a1333647169a35c99adc3a6aaf/terminal.json) |
+| fd855dce3e1d4f0098662c4117617b83 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fd855dce3e1d4f0098662c4117617b83/terminal.json) |
+| 6856fdcf0df041288d1dbf66a62117a0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6856fdcf0df041288d1dbf66a62117a0/terminal.json) |
+| 47562a7a2ffa46a28dca918d34afe1c4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/47562a7a2ffa46a28dca918d34afe1c4/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -206165,6 +206187,218 @@ env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Le
 [Machine receipt](capture-v10/evidence/actions/48db257799044f3ca8dc5fe06b3e359a/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · ae276a0c9dbd4e899475cfd77f833cda</summary>
+
+**Why:** Run the first reviewed transfer-calibration slice after all predecessor gates and calibration preflight passed; at most eight worker attempts
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-fault-context-v2/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-fault-context-v2/calibration-r1.reviewed.json --baseline-sha 92cf41064a0c1b9cb188e3a0edeffb6a688f89e5658bd794711409b4d1ea0bdc --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:27:26.845378+00:00 · **UTC completion:** 2026-10-29T04:36:07.613128+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ae276a0c9dbd4e899475cfd77f833cda/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · SUCCEEDED · 43f2ffcf242643429f7300a24f4ad518</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-fault-context-v2/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-fault-context-v2/readiness-bounded-driver-v8/91cc5c7d-4ee5-4786-aedd-864526a0ed25/batch-01/calibration-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 8
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:30:17.858089+00:00 · **UTC completion:** 2026-10-29T04:35:51.955751+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "auditor_control_s3_retries_added": true,
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/measurement-fault-context-v2/readiness-bounded-driver-v8/91cc5c7d-4ee5-4786-aedd-864526a0ed25/batch-01/calibration-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "hard_wall_deadline": false,
+  "http_or_aws_retries_added": true,
+  "ip_overrides": false,
+  "read_only_lambda_metadata_route": true,
+  "retry_scope": "post-response-full-object-and-owned-session-control-json",
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+  "worker_invoke_retries_added": false
+}
+```
+
+- [Artifact: evidence/qualification/measurement-fault-context-v2/readiness-bounded-driver-v8/91cc5c7d-4ee5-4786-aedd-864526a0ed25/batch-01/calibration-cli/dns-events.jsonl](capture-v10/evidence/qualification/measurement-fault-context-v2/readiness-bounded-driver-v8/91cc5c7d-4ee5-4786-aedd-864526a0ed25/batch-01/calibration-cli/dns-events.jsonl) · SHA-256 `cb1031ad9eaba5b8bf001caebc8a1285c4138144bde15bf11b2cf7c89a266f96`
+- [Artifact: evidence/qualification/measurement-fault-context-v2/readiness-bounded-driver-v8/91cc5c7d-4ee5-4786-aedd-864526a0ed25/batch-01/calibration-cli/full-get-events.jsonl](capture-v10/evidence/qualification/measurement-fault-context-v2/readiness-bounded-driver-v8/91cc5c7d-4ee5-4786-aedd-864526a0ed25/batch-01/calibration-cli/full-get-events.jsonl) · SHA-256 `e03569520d6592ef54a443e0d78ea529e75c74c29efd9a0cb08d670ef7adc38a`
+
+[Machine receipt](capture-v10/evidence/actions/43f2ffcf242643429f7300a24f4ad518/terminal.json)
+
+</details>
+
+<details><summary>calibration · SUCCEEDED · 096d99a09af04574a6c0961aac2d747d</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpzImxX4/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 8
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:30:18.807608+00:00 · **UTC completion:** 2026-10-29T04:35:51.948702+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "calibration",
+  "completed_cells": 1,
+  "exhausted_cells": 0,
+  "new_attempts": 8,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/calibration.jsonl](capture-v10/evidence/raw/calibration.jsonl) · SHA-256 `2723e37764522a0379e1548bfb49372174dce605313f5316d29d4bb89d37c306`
+
+[Machine receipt](capture-v10/evidence/actions/096d99a09af04574a6c0961aac2d747d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fefbb5a1333647169a35c99adc3a6aaf</summary>
+
+**Why:** Produce fresh root Linux evidence attestation through independently reviewed v4 source-isolated deployment validator
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v4/output_role_deployment.py --root . --prepare-linux-review --linux-evidence-dir evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/result --destination evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v4/root-linux-review-r1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:33:33.349652+00:00 · **UTC completion:** 2026-10-29T04:33:33.529389+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fefbb5a1333647169a35c99adc3a6aaf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fd855dce3e1d4f0098662c4117617b83</summary>
+
+**Why:** Prepare the next calibration slice baseline after all eight first-slice attempts and its original archive session settled and passed full-GET audit
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-fault-context-v2/prepare_measurement_baseline.py --root . --block calibration --output evidence/qualification/measurement-fault-context-v2/calibration-r2.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:36:50.045539+00:00 · **UTC completion:** 2026-10-29T04:39:50.391803+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fd855dce3e1d4f0098662c4117617b83/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6856fdcf0df041288d1dbf66a62117a0</summary>
+
+**Why:** Review second calibration baseline against eight eligible settled attempts, complete archives, audited original session, exact updated counters and all68 file pins
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/stress-completion-only-v1/review_calibration_baseline_r2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:40:27.628902+00:00 · **UTC completion:** 2026-10-29T04:40:27.671599+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6856fdcf0df041288d1dbf66a62117a0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 47562a7a2ffa46a28dca918d34afe1c4</summary>
+
+**Why:** Preflight second transfer-calibration slice with the newly reviewed settled baseline and unchanged source/admission checks
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-fault-context-v2/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-fault-context-v2/calibration-r2.reviewed.json --baseline-sha 01b6bbfe0d29525b3ba53c8b3f97f7c21e88676f8fbfe10ec8df6fafeaf8796d
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T04:40:42.904739+00:00 · **UTC completion:** 2026-10-29T04:42:11.345140+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/47562a7a2ffa46a28dca918d34afe1c4/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -209203,3 +209437,24 @@ Standalone synthetic VM action `03dbdd3999cb4c0dbba041a35d389c93` succeeded with
 Calibration baseline preparation initially failed (`2a3f3807de98457fa0e6996686c53e59`) because the canonical calibration storage catalog did not yet exist. Ordinary controller catalog initialization `48d1eb3bf02c4d0bb0af938e7471f2d4` succeeded from readiness/stress spill observations. Fresh pending-baseline action `677bc38d7c4c414cb7c5957b72d2b89b` succeeded, followed by root review `c92dea44104c490381afaf0665d1bafe`. Reviewed baseline SHA `92cf41064a0c1b9cb188e3a0edeffb6a688f89e5658bd794711409b4d1ea0bdc` binds66 files, 48 calibration cells, 825 shared dispatches before this slice, 250 historical shared calibration dispatches, zero current calibration dispatches, and39 settled auditor sessions. It retains an eight-attempt/eight-session slice ceiling, global15,584 and auditor1,536 ceilings; it does not admit discovery.
 
 First supervisor preflight `86e1dce0e40446bdae2fe57e3d980da1` failed on a deferred canonical-module import because the campaign Python directory was not on PYTHONPATH. No source or gate was weakened. With explicit PYTHONPATH to this campaign’s python directory, unchanged supervisor preflight `a277386b992747e7856dc509aa28f8bb` passed. The exact environment is recorded in its argv. Actual first slice action `ae276a0c9dbd4e899475cfd77f833cda` is STARTED; retained counts, terminal outcomes and any gate remain unproven until its terminal evidence is checked. No concurrent build or VM was live at launch; host disk free space exceeded the unchanged48GiB AWS pre-dispatch floor.
+
+
+### Independent predeployment review — two binding gaps retained as blockers
+
+The independent v13 reviewer found that the fresh auxiliary deployment issuer deferred-imported worker_roles without an exact source-origin check, and that the proposed T witness validator compared document status/values without fully binding the actual five-document chain. Neither candidate has been activated or used to deploy. Fresh revisions will pin the exact worker_roles source bytes/origin and actual witness document hashes before another review. This review does not invalidate the completed local Linux execution; it blocks broader deployment/qualification claims until the evidence chain is enforced. The active calibration slice continues on the unchanged qualified main worker.
+
+
+### First transfer-calibration slice settled successfully
+
+Action `ae276a0c9dbd4e899475cfd77f833cda` SUCCEEDED. The supervisor batch report at `capture-v10/evidence/qualification/measurement-fault-context-v2/runs/91cc5c7d-4ee5-4786-aedd-864526a0ed25/batch-01/batch-result.json` records eight worker attempts, one new original auditor session, eight ELIGIBLE_INSTRUMENTED outcomes and eight complete archives. Audit status AUTO_TERMINAL_SESSIONS_AUDITED; original session `f06722c8-6859-421a-a553-315f4a2c6255` settled and passed full-object GET/SHA checks. The raw calibration ledger has8 DISPATCH and8 OUTCOME rows, with no ineligible outcome. These are fetch_only transfer-calibration invocations, including conditioning; they are not8 retained SQL-model observations. No calibration gate or discovery admission is claimed. A fresh second-slice pending baseline is being prepared after checking this terminal report.
+
+Independent source review closed both auxiliary binding findings in fresh issuer v4 and T witness validator v2 (`capture-v10/evidence/qualification/output-t-renewal-review-v2/review.json`, SHA `cfdf4c9c174a7a352dadaeedc26ed0f35d6e9c920ac56c104832e234b64441b8`). Root v4 proof production `fefbb5a1333647169a35c99adc3a6aaf` succeeded. This permits staged metadata preparation, not active controller installation or main admission. No extra Linux execution was needed because the actual evidence bytes are unchanged.
+
+A read-only performance audit identified repeated full source-closure validation as a startup cost. Any proposed reuse must be confined to an explicit locked checkpoint, with independent full verification before dispatch and afterward; live counters, ledgers, gates, ACKs and platform state must never be cached. No such optimization has been activated.
+
+
+### Second calibration slice admitted under unchanged checks
+
+Second pending-baseline action `fd855dce3e1d4f0098662c4117617b83` succeeded; root review `6856fdcf0df041288d1dbf66a62117a0` bound all68 current file pins and the first batch’s eight eligible archives/original-session audit. Reviewed baseline SHA is `01b6bbfe0d29525b3ba53c8b3f97f7c21e88676f8fbfe10ec8df6fafeaf8796d`. Preflight `47562a7a2ffa46a28dca918d34afe1c4` passed with eight current calibration dispatches/outcomes,40 settled auditor sessions,834 shared dispatches and258 shared calibration charges. Actual second-slice action `79da4cfd44fd4fbf99297f587d04613e` is STARTED, capped at eight additional worker attempts. Its results remain pending. No VM or compiler was live, and free disk exceeded48GiB at launch.
+
+A further predeployment shape check found that raw AWS Layer configuration dictionaries need an explicit ARN canonicalization boundary before the frozen strict helper, whose expected layer list contains ARN strings. Raw metadata must remain retained unchanged. A fresh successor is being prepared and independently reviewed; no auxiliary function has been created from these candidates. This is separate from the running unchanged main-worker calibration.
