@@ -1,0 +1,92 @@
+--- evidence/qualification/output-role-deploy-executor-v2/deploy.py
++++ evidence/qualification/output-role-deploy-executor-v3/deploy.py
+@@ -11,6 +11,7 @@
+ REMOTE=ROOT/'python/remote_archive.py'
+ REMOTE_SHA='b16659fa8def2faccf58c8a4fc039b7cca24f96de4921e66a7aed92494c3a66a'
+ DEPENDENCIES={'actions':('python/actions.py','256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b'),'archive':('python/archive.py','9aba9ab42299ff3bcdf19af7ee779e461caba8fc9666fc9a6bbe43234394a02f'),'remote_archive':('python/remote_archive.py',REMOTE_SHA)}
++LEGACY_PINS={'evidence/qualification/output-role-deploy-executor-v2/apply-r1/1769-intent.json': '60579bff5aa609fbab8d79095bea18a755034ca6fb1e2f5c291e930d025e4f28', 'evidence/qualification/output-role-deploy-executor-v2/apply-r1/1769-create-response.json': '842723faffa331cfe109b7fc6b6a1ea57b6f198a0294d4abd9d3e58d4a33c66e', 'evidence/qualification/output-role-deploy-executor-v2/apply-r1/both-fresh-before-create.json': 'bd786f2799361c21a47447d49354acaf39e183b66fc3becb3d27198b6c45cb03', 'evidence/qualification/output-role-deploy-executor-v2/root-approval-r1.json': '4147a8a409033b498d9f1cb5ffb94453d71a59fea460a29523cae9d0cf23971f', 'evidence/qualification/output-role-deploy-executor-v2/apply-r1/source-bundle-fullget-c65f47a5061f4035b4dd9b7d1da39106.json': '73a82c3739f51b90ae0ee5d1e7df6bf75546b29bbfeee55d3ab77f53d65537ab', 'evidence/qualification/output-role-deploy-executor-v2/apply-r1/worker-package-fullget-efdf800c642f4cf0a6150161f19ae41e.json': 'a9c887537bf3f6465c9448898e2a8c100a61c211a5a3eb419468dd3e63e2f65e'}
+ def need(ok,code):
+  if not ok:raise ValueError(code)
+ def sha(p):
+@@ -65,22 +66,40 @@
+   if error_code(e)=='ResourceNotFoundException':return True
+   raise
+  return False
+-def wait_published(client,spec,intent,sleep=time.sleep):
+- name=spec['function_name']
++def exact_published_configuration(actual,spec,intent,version):
++ need(isinstance(version,str) and version.isascii() and version.isdigit() and int(version)>0,'EXACT_PUBLISHED_VERSION_REQUIRED')
++ need(isinstance(actual,dict),'PUBLISHED_CONFIGURATION_INVALID')
++ expected_arn='arn:aws:lambda:us-west-1:356764711652:function:'+spec['function_name']+':'+version
++ need(actual.get('FunctionName')==spec['function_name'] and actual.get('Version')==version and actual.get('FunctionArn')==expected_arn,'PUBLISHED_IDENTITY_MISMATCH')
++ need(actual.get('Description')=='root-reviewed-output-intent-'+intent['intent_id'],'INTENT_DESCRIPTION_MISMATCH')
++ need(actual.get('CodeSha256')==base64.b64encode(bytes.fromhex(spec['s3_code']['sha256'])).decode(),'PUBLISHED_PACKAGE_MISMATCH')
++ for key,value in spec['create_function_configuration'].items():
++  observed=actual.get(key)
++  if key=='Layers':
++   need(isinstance(observed,list) and len(observed)==1 and isinstance(observed[0],dict),'PUBLISHED_LAYER_SHAPE')
++   observed=[r.get('Arn') for r in observed]
++  need(observed==value,'PUBLISHED_CONFIGURATION_MISMATCH:'+key)
++ return actual
++
++def wait_published(client,spec,intent,response,sleep=time.sleep):
++ version=response.get('Version') if isinstance(response,dict) else None
++ exact_published_configuration(response,spec,intent,version)
+  for ordinal in range(12):
+   try:
+-   versions=client.list_versions_by_function(FunctionName=name)['Versions'];matches=[]
+-   for row in versions:
+-    if not str(row.get('Version','')).isdigit():continue
+-    actual=client.get_function_configuration(FunctionName=name,Qualifier=str(row['Version']))
+-    arn=':'.join(actual.get('FunctionArn','').split(':')[:7]);tags=client.list_tags(Resource=arn)['Tags']
+-    if tags.get('deployment_intent')==intent['intent_id'] and actual.get('State')=='Active' and actual.get('LastUpdateStatus') in (None,'Successful'):matches.append((actual,tags))
+-   if len(matches)==1:return matches[0]
+-   need(not len(matches)>1,'AMBIGUOUS_PUBLISHED_VERSIONS')
++   actual=client.get_function_configuration(FunctionName=spec['function_name'],Qualifier=version)
++   exact_published_configuration(actual,spec,intent,version)
++   arn=actual['FunctionArn'].rsplit(':',1)[0]
++   tags=client.list_tags(Resource=arn)['Tags']
++   need(all(tags.get(k)==v for k,v in {**spec['tags'],'deployment_intent':intent['intent_id']}.items()),'PUBLISHED_INTENT_TAGS_MISMATCH')
++   if actual.get('State')=='Active' and actual.get('LastUpdateStatus') in (None,'Successful'):return actual,tags
+   except Exception as e:
+    if error_code(e)!='ResourceNotFoundException':raise
+   sleep(2)
+- raise ValueError('PUBLISHED_VERSION_NOT_RECONCILED_NO_RECREATE')
++ raise ValueError('EXACT_PUBLISHED_VERSION_NOT_READY_NO_RECREATE')
++def copy_metadata(row):
++ # Request IDs/HTTP headers change on each live read; preserve saved raw metadata.
++ value=json.loads(json.dumps(row));value.get('configuration',{}).pop('ResponseMetadata',None);return value
++
+ def create_one(client,spec,out,approval_sha,sleep=time.sleep):
+  ip=out/(str(spec['memory_mb'])+'-intent.json');terminal=out/(str(spec['memory_mb'])+'-metadata.json')
+  need(not ip.is_symlink() and not terminal.is_symlink(),'INTENT_SYMLINK')
+@@ -94,9 +113,14 @@
+    save(out/(str(spec['memory_mb'])+'-create-error.json'),{'error_class':type(error).__name__,'error_code':error_code(error),'recovery':'Metadata reconciliation only; never repeat CreateFunction for this intent.'})
+    # A definite or ambiguous failure never authorizes another CreateFunction.
+    # Matching published metadata is the sole recovery evidence.
+- actual,tags=wait_published(client,spec,intent,sleep);need(actual.get('Description')=='root-reviewed-output-intent-'+intent['intent_id'],'INTENT_DESCRIPTION_MISMATCH')
++ response_path=out/(str(spec['memory_mb'])+'-create-response.json')
++ need(response_path.is_file() and not response_path.is_symlink(),'DURABLE_CREATE_RESPONSE_REQUIRED_NO_RECREATE')
++ response=json.loads(response_path.read_bytes())
++ actual,tags=wait_published(client,spec,intent,response,sleep);need(actual.get('Description')=='root-reviewed-output-intent-'+intent['intent_id'],'INTENT_DESCRIPTION_MISMATCH')
+  row={'memory_mb':spec['memory_mb'],'function_name':spec['function_name'],'role':'output','version':str(actual['Version']),'configuration':actual,'tags':tags}
+- if terminal.exists():need(json.loads(terminal.read_bytes())==row,'EXISTING_METADATA_CHANGED')
++ if terminal.exists():
++  prior=json.loads(terminal.read_bytes());prior_compare=copy_metadata(prior);current_compare=copy_metadata(row)
++  need(prior_compare==current_compare,'EXISTING_METADATA_CHANGED');return prior
+  else:save(terminal,row)
+  return row
+ 
+@@ -107,7 +131,11 @@
+  return approval,sha(approval_path),issuer,plan,data
+ 
+ def execute(approval_path,out):
+- approval,approval_sha,issuer,plan,data=prepare(approval_path);out=safe(out);need(out.parent==HERE,'OUTPUT_SCOPE');out.mkdir(exist_ok=True)
++ approval,approval_sha,issuer,plan,data=prepare(approval_path);out=safe(out);
++ if out==ROOT/'evidence/qualification/output-role-deploy-executor-v2/apply-r1':
++  for rel,pin in LEGACY_PINS.items():
++   p=ROOT/rel;need(p.is_file() and not p.is_symlink() and sha(p)==pin,'LEGACY_RECOVERY_EVIDENCE_CHANGED')
++ need(out.parent==HERE or out==ROOT/'evidence/qualification/output-role-deploy-executor-v2/apply-r1','OUTPUT_SCOPE');out.mkdir(exist_ok=True)
+  import boto3
+  from botocore.config import Config
+  session=boto3.Session(profile_name=plan['profile'],region_name=plan['region']);cfg=Config(connect_timeout=10,read_timeout=120,retries={'total_max_attempts':1});identity=session.client('sts',config=cfg).get_caller_identity();need(identity['Account']==plan['account'] and identity['Arn'].endswith(':user/harsh'),'AWS_ACCOUNT_IDENTITY');client=session.client('lambda',config=cfg);s3=session.client('s3',config=cfg);role=session.client('iam',config=cfg).get_role(RoleName=data['config']['aws']['role_name'])['Role'];need(role['Arn']==plan['iam_role_arn'],'APPROVED_ROLE_CHANGED')

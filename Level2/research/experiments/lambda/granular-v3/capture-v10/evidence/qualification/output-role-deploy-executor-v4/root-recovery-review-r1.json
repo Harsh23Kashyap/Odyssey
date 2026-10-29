@@ -1,0 +1,14 @@
+{
+  "active_local_query_controller": false,
+  "no_invoke": true,
+  "no_main_admission": true,
+  "no_reserve_access": true,
+  "original_intent_directory": "evidence/qualification/output-role-deploy-executor-v2/apply-r1",
+  "peer_review_sha256": "b8dd899552a7bbf18e7847043d4f57cd1e2df217ebc4fc4ed73829ca332007ba",
+  "pending_query_preserved": "9a538fe3-9ff1-4a94-9c04-08c21a48120c",
+  "root_offline_preflight_action": "bf87f87cb00c441ea7a15b02c9e32d87",
+  "root_scope_decision": "No admitted query is being dispatched or measured during this recovery. Main ambiguous attempt remains blocked and untouched. Auxiliary create/metadata/archive work may proceed independently without Invoke; it provides no main-query completion or timing claim.",
+  "root_test_action": "ee3d3b9bf2cf4dd3b74d8a6a2a407608",
+  "source_sha256": "e4e22ca4cf0812ec446ed2857e8526267895125ce336ab7070989e6449d9b60e",
+  "status": "ROOT_REVIEWED_CREATE_ONLY_RECOVERY"
+}

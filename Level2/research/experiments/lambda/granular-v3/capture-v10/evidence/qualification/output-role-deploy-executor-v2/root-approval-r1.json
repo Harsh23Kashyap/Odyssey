@@ -1,0 +1,18 @@
+{
+  "issuer_sha256": "2901e74e3e3ae4d6955e882fade70e5652bfa69de192433fb8240b17c77f041d",
+  "linux_evidence_marker": {
+    "path": "evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/result/summary.json",
+    "sha256": "bc94009f4c7062b6540b236b53092032ac210f3f63c3f0a91b5c4334897afe8c"
+  },
+  "linux_review": {
+    "path": "evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v4/root-linux-review-r1.json",
+    "sha256": "11dac7c067adae128851c9717a376c64c9c47e1da5eae04c7ade0442e0c493c7"
+  },
+  "plan": {
+    "path": "evidence/qualification/output-role-deploy-executor-v2/root-plan-r1.json",
+    "sha256": "1d6eaabcf5780e19c0c938c4aa537a199243d11465d3f41e0bf25a7811f7f2f9"
+  },
+  "review_basis": "Exact local Linux six positive and five negative cases; pinned source package and helper; raw AWS layer shape validation; create-only executor independent review. No performance or Lambda memory claim.",
+  "scope": "CREATE_TWO_OUTPUT_FUNCTIONS_ONLY_NO_INVOKE_NO_MAIN_ADMISSION",
+  "status": "ROOT_REVIEWED_OUTPUT_DEPLOYMENT_APPLY"
+}

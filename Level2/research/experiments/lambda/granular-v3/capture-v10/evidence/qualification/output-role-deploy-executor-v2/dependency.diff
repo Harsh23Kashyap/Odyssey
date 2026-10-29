@@ -1,0 +1,68 @@
+--- executor-v1
++++ executor-v2
+@@ -1,6 +1,7 @@
+ """Proposal: exact two create-only auxiliary functions; no Invoke/PublishLayer/index/gate writes."""
+ import sys
+ sys.dont_write_bytecode=True
++import contextlib,types
+ import argparse,base64,hashlib,importlib.util,json,os,time,uuid
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent
+@@ -9,6 +10,7 @@
+ ISSUER_SHA='2901e74e3e3ae4d6955e882fade70e5652bfa69de192433fb8240b17c77f041d'
+ REMOTE=ROOT/'python/remote_archive.py'
+ REMOTE_SHA='b16659fa8def2faccf58c8a4fc039b7cca24f96de4921e66a7aed92494c3a66a'
++DEPENDENCIES={'actions':('python/actions.py','256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b'),'archive':('python/archive.py','9aba9ab42299ff3bcdf19af7ee779e461caba8fc9666fc9a6bbe43234394a02f'),'remote_archive':('python/remote_archive.py',REMOTE_SHA)}
+ def need(ok,code):
+  if not ok:raise ValueError(code)
+ def sha(p):
+@@ -27,6 +29,34 @@
+  with p.open('x') as f:json.dump(v,f,sort_keys=True,indent=2,default=str);f.flush();os.fsync(f.fileno())
+ def load(p,pin,name):
+  need(sha(p)==pin,'MODULE_CHANGED');spec=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(spec);exec(compile(p.read_bytes(),str(p),'exec'),m.__dict__);need(Path(m.__file__).resolve()==p.resolve(),'MODULE_ORIGIN');return m
++@contextlib.contextmanager
++def isolated_remote():
++    names=tuple(DEPENDENCIES)
++    previous={name:sys.modules.get(name) for name in names}
++    present={name:name in sys.modules for name in names}
++    old_path=list(sys.path)
++    loaded={}
++    try:
++        for name,(rel,pin) in DEPENDENCIES.items():
++            path=ROOT/rel
++            cursor=Path(path.anchor)
++            for part in path.parts[1:]:
++                cursor/=part;need(not cursor.is_symlink(),'REMOTE_DEPENDENCY_PATH_SYMLINK:'+name)
++            need(not path.is_symlink() and path.is_file() and sha(path)==pin,'REMOTE_DEPENDENCY_CHANGED:'+name)
++            module=types.ModuleType(name);module.__file__=str(path);module.__package__=''
++            sys.modules[name]=module
++            exec(compile(path.read_bytes(),str(path),'exec'),module.__dict__)
++            need(Path(module.__file__).resolve()==path.resolve() and sha(path)==pin,'REMOTE_DEPENDENCY_ORIGIN_CHANGED:'+name)
++            loaded[name]=module
++        yield loaded['remote_archive']
++        for name,(rel,pin) in DEPENDENCIES.items():
++            need(sys.modules.get(name) is loaded[name] and sha(ROOT/rel)==pin,'REMOTE_DEPENDENCY_CHANGED_DURING_USE:'+name)
++    finally:
++        sys.path[:]=old_path
++        for name in names:
++            if present[name]:sys.modules[name]=previous[name]
++            else:sys.modules.pop(name,None)
++
+ def error_code(error):
+  r=getattr(error,'response',None);return str(r.get('Error',{}).get('Code')) if isinstance(r,dict) else None
+ def absent(client,name):
+@@ -84,10 +114,12 @@
+  layer=client.get_layer_version_by_arn(Arn=plan['shared_telemetry_layer_arn']);shared={'arn':layer['LayerVersionArn'],'version':layer['Version'],'CodeSha256':layer['Content']['CodeSha256'],'CompatibleArchitectures':layer['CompatibleArchitectures'],'CompatibleRuntimes':layer['CompatibleRuntimes']};need(shared=={'arn':issuer.PIN['layer_arn'],'version':1,'CodeSha256':base64.b64encode(bytes.fromhex(issuer.PIN['layer'])).decode(),'CompatibleArchitectures':['x86_64'],'CompatibleRuntimes':['provided.al2023']},'SHARED_LAYER_CHANGED')
+  # Full archive prerequisites are acquired only under explicit apply, using the
+  # existing conditional content-addressed uploader and complete GET verifier.
+- remote=load(REMOTE,REMOTE_SHA,'pinned_output_remote_archive');freeze=json.loads(data['source_freeze_path'].read_bytes());bundle=freeze['source_bundle'];artifacts=[('source-bundle',ROOT/bundle['path'],bundle['sha256'],bundle['bytes']),('worker-package',data['package_path'],issuer.PIN['package'],data['package_path'].stat().st_size)]
++ freeze=json.loads(data['source_freeze_path'].read_bytes());bundle=freeze['source_bundle'];artifacts=[('source-bundle',ROOT/bundle['path'],bundle['sha256'],bundle['bytes']),('worker-package',data['package_path'],issuer.PIN['package'],data['package_path'].stat().st_size)]
+  proofs={}
+  for label,path,digest,size in artifacts:
+-  need(sha(path)==digest and path.stat().st_size==size,'ARCHIVE_INPUT_CHANGED');proof=remote._upload_representation(s3,data['config'],path,digest,size);need(proof['verification']=='DOWNLOADED_FULL_OBJECT_SHA256','FULL_ARCHIVE_BYTES_REQUIRED');proofs[label]=proof
++  need(sha(path)==digest and path.stat().st_size==size,'ARCHIVE_INPUT_CHANGED');
++  with isolated_remote() as remote:proof=remote._upload_representation(s3,data['config'],path,digest,size)
++  need(proof['verification']=='DOWNLOADED_FULL_OBJECT_SHA256','FULL_ARCHIVE_BYTES_REQUIRED');proofs[label]=proof
+   receipt=out/(label+'-fullget-'+uuid.uuid4().hex+'.json');save(receipt,proof)
+  fresh=out/'both-fresh-before-create.json'
+  if fresh.exists():

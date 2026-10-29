@@ -1,0 +1,25 @@
+--- v3/deploy.py
++++ v4/deploy.py
+@@ -66,10 +66,11 @@
+   if error_code(e)=='ResourceNotFoundException':return True
+   raise
+  return False
+-def exact_published_configuration(actual,spec,intent,version):
++def exact_published_configuration(actual,spec,intent,version,*,create_response=False):
+  need(isinstance(version,str) and version.isascii() and version.isdigit() and int(version)>0,'EXACT_PUBLISHED_VERSION_REQUIRED')
+  need(isinstance(actual,dict),'PUBLISHED_CONFIGURATION_INVALID')
+- expected_arn='arn:aws:lambda:us-west-1:356764711652:function:'+spec['function_name']+':'+version
++ expected_arn='arn:aws:lambda:us-west-1:356764711652:function:'+spec['function_name']
++ if not create_response:expected_arn+=':'+version
+  need(actual.get('FunctionName')==spec['function_name'] and actual.get('Version')==version and actual.get('FunctionArn')==expected_arn,'PUBLISHED_IDENTITY_MISMATCH')
+  need(actual.get('Description')=='root-reviewed-output-intent-'+intent['intent_id'],'INTENT_DESCRIPTION_MISMATCH')
+  need(actual.get('CodeSha256')==base64.b64encode(bytes.fromhex(spec['s3_code']['sha256'])).decode(),'PUBLISHED_PACKAGE_MISMATCH')
+@@ -83,7 +84,7 @@
+ 
+ def wait_published(client,spec,intent,response,sleep=time.sleep):
+  version=response.get('Version') if isinstance(response,dict) else None
+- exact_published_configuration(response,spec,intent,version)
++ exact_published_configuration(response,spec,intent,version,create_response=True)
+  for ordinal in range(12):
+   try:
+    actual=client.get_function_configuration(FunctionName=spec['function_name'],Qualifier=version)

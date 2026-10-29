@@ -1,0 +1,68 @@
+{
+  "Architectures": [
+    "x86_64"
+  ],
+  "CodeSha256": "WsE5OU8bm8qC2ol1nkbXKyOVxJ9qL8AIiuBebazGfos=",
+  "CodeSize": 29855144,
+  "Description": "root-reviewed-output-intent-b851da6738ed469bb6554884ae319022",
+  "Environment": {
+    "Variables": {
+      "BUILD_ID": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+      "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+      "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+      "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+      "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+      "TELEMETRY_BUILD_ID": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+      "TOKIO_WORKER_THREADS": "2"
+    }
+  },
+  "EphemeralStorage": {
+    "Size": 10240
+  },
+  "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-bc925309-10f7ff0e-m1769",
+  "FunctionName": "harsh-lambda-v3-output-bc925309-10f7ff0e-m1769",
+  "Handler": "bootstrap",
+  "LastModified": "2026-10-29T20:23:41.879+0000",
+  "Layers": [
+    {
+      "Arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+      "CodeSize": 5840594
+    }
+  ],
+  "LoggingConfig": {
+    "LogFormat": "Text",
+    "LogGroup": "/aws/lambda/harsh-lambda-v3-output-bc925309-10f7ff0e-m1769"
+  },
+  "MemorySize": 1769,
+  "PackageType": "Zip",
+  "ResponseMetadata": {
+    "HTTPHeaders": {
+      "connection": "keep-alive",
+      "content-length": "2247",
+      "content-type": "application/json",
+      "date": "Thu, 29 Oct 2026 20:23:42 GMT",
+      "x-amzn-requestid": "3573a728-28a8-4d0f-bd8f-3a6b53874733"
+    },
+    "HTTPStatusCode": 201,
+    "RequestId": "3573a728-28a8-4d0f-bd8f-3a6b53874733",
+    "RetryAttempts": 0
+  },
+  "RevisionId": "32ed643e-3e8e-4bab-aac6-cb55eb0c0de9",
+  "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+  "Runtime": "provided.al2023",
+  "RuntimeVersionConfig": {
+    "RuntimeVersionArn": "arn:aws:lambda:us-west-1::runtime:ad4edae0ce7eed91f4a7e16231f6ace264cc87b0608875c69007f5b9fc8a1ff7"
+  },
+  "SnapStart": {
+    "ApplyOn": "None",
+    "OptimizationStatus": "Off"
+  },
+  "State": "Pending",
+  "StateReason": "The function is being created.",
+  "StateReasonCode": "Creating",
+  "Timeout": 900,
+  "TracingConfig": {
+    "Mode": "PassThrough"
+  },
+  "Version": "1"
+}

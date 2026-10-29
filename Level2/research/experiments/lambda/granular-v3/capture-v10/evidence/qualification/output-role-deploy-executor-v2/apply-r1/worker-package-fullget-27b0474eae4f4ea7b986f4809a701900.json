@@ -1,0 +1,11 @@
+{
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "bytes": 29855144,
+  "etag": "\"ccf7db5e4b5dd74bd95496219e05086a\"",
+  "key": "campaigns/lambda-granular-v3-capture-r10/local-cache/objects/5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+  "mutation_limit": "Future unversioned/null-version replacement remains possible; restoration rechecks all bytes.",
+  "sha256": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+  "verification": "DOWNLOADED_FULL_OBJECT_SHA256",
+  "version_id": null,
+  "version_state": "UNVERSIONED"
+}

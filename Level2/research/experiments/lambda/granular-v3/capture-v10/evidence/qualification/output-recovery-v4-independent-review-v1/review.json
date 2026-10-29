@@ -1,0 +1,30 @@
+{
+  "active_source_changes": false,
+  "aws_calls": 0,
+  "checks": [
+    "Create response requires exact base ARN plus exact positive numeric returned Version; live response requires exact qualified ARN for that same version.",
+    "Actual durable1769 response and intent/spec pass; original legacy intent/response/approval/fresh/archiveproof pins are preserved.",
+    "No ListVersions call, inferred-version fallback or duplicate CreateFunction on existing intent; absent or ambiguous durable response refuses.",
+    "Expected source/build/package/layer/account/role/config/description and all expected intent tags remain checked.",
+    "SDK attempt count remains1; full source/package archive proofs precede creation; no Invoke/PublishLayer/main source/index/gate writes.",
+    "Exclusive intent/response/metadata writes remain; resume comparison excludes only volatile SDK ResponseMetadata and preserves original raw saved metadata."
+  ],
+  "limits": [
+    "Reviewer made no AWS call and did not independently obtain live metadata; root separately confirmed exact qualified ARN and matching live tags.",
+    "Full fake workflow stubs prepare/archive and SDK; actual independent offline prepare covers the immutable source/package/Linux approval prerequisites.",
+    "No current admission for benchmark calls; root must verify calibration process terminal before output recovery apply.",
+    "Files are exclusive and fsynced, but an interrupted partial receipt can require manual repair; code refuses rather than silently overwrites."
+  ],
+  "reserve_access": false,
+  "review_findings": [],
+  "status": "GO_ROOT_GUARDED_APPLY_AFTER_CALIBRATION_SETTLED",
+  "subject": "evidence/qualification/output-role-deploy-executor-v4/deploy.py",
+  "subject_sha256": "e4e22ca4cf0812ec446ed2857e8526267895125ce336ab7070989e6449d9b60e",
+  "tests": {
+    "actual_create_response_boundary_checked": true,
+    "independently_passed": 6,
+    "offline_actual_prepare": "PASS",
+    "offline_prepare_chunk": "d88991",
+    "test_output_chunk": "17b773"
+  }
+}

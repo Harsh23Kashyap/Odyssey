@@ -1,0 +1,130 @@
+{
+  "account": "356764711652",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "execution": {
+    "create_only_two_functions": true,
+    "first_output_invocations": "only normal auxiliary conditioning after complete ordinary qualification",
+    "invoke_count": 0,
+    "output_deployed_execution": "NOT_EXERCISED"
+  },
+  "functions": [
+    {
+      "code_package_path": "evidence/build/output-role-package-windowed-r1/prepared-r1/worker.zip",
+      "code_package_sha256": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+      "create_function_configuration": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "Environment": {
+          "Variables": {
+            "BUILD_ID": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+            "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+            "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+            "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+            "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+            "TELEMETRY_BUILD_ID": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+            "TOKIO_WORKER_THREADS": "2"
+          }
+        },
+        "EphemeralStorage": {
+          "Size": 10240
+        },
+        "FunctionName": "harsh-lambda-v3-output-bc925309-10f7ff0e-m1769",
+        "Handler": "bootstrap",
+        "Layers": [
+          "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1"
+        ],
+        "MemorySize": 1769,
+        "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+        "Runtime": "provided.al2023",
+        "Timeout": 900
+      },
+      "function_name": "harsh-lambda-v3-output-bc925309-10f7ff0e-m1769",
+      "memory_mb": 1769,
+      "publish_version": true,
+      "tags": {
+        "build_manifest": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2",
+        "worker_role": "output"
+      }
+    },
+    {
+      "code_package_path": "evidence/build/output-role-package-windowed-r1/prepared-r1/worker.zip",
+      "code_package_sha256": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+      "create_function_configuration": {
+        "Architectures": [
+          "x86_64"
+        ],
+        "Environment": {
+          "Variables": {
+            "BUILD_ID": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+            "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+            "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+            "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+            "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+            "TELEMETRY_BUILD_ID": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+            "TOKIO_WORKER_THREADS": "2"
+          }
+        },
+        "EphemeralStorage": {
+          "Size": 10240
+        },
+        "FunctionName": "harsh-lambda-v3-output-bc925309-10f7ff0e-m10240",
+        "Handler": "bootstrap",
+        "Layers": [
+          "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1"
+        ],
+        "MemorySize": 10240,
+        "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+        "Runtime": "provided.al2023",
+        "Timeout": 900
+      },
+      "function_name": "harsh-lambda-v3-output-bc925309-10f7ff0e-m10240",
+      "memory_mb": 10240,
+      "publish_version": true,
+      "tags": {
+        "build_manifest": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "source_freeze": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2",
+        "worker_role": "output"
+      }
+    }
+  ],
+  "iam_role_arn": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+  "main_identity": {
+    "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "main_index_path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/index.json",
+  "main_index_sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d",
+  "output_build_manifest_sha256": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df",
+  "output_function_prefix": "harsh-lambda-v3-output-bc925309-10f7ff0e",
+  "output_layer_zip_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "output_package_sha256": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+  "output_source_freeze_sha256": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2",
+  "output_worker_elf_sha256": "77c88b976c0a032bb0cc7386863eb18ac4a33b9ca18f08bb80f94b9791f65564",
+  "post_create_validation": [
+    "GetFunctionConfiguration for each published version",
+    "exact function configuration and CodeSha256 match",
+    "tags bind campaign, output source freeze, output role, output build",
+    "both rows only; no output-layer publish; no Invoke"
+  ],
+  "preconditions": [
+    "root-reviewed exact local AL2023 Linux result and source/package identity",
+    "STS account equals 356764711652 under profile edinburgh-shyam",
+    "live main layer GET matches pinned ARN, version 1, CodeSha256, x86_64, provided.al2023",
+    "both fresh output names are absent before any CreateFunction call",
+    "no main config, source, deployment index, gate, or worker package mutation"
+  ],
+  "profile": "edinburgh-shyam",
+  "region": "us-west-1",
+  "schema_version": 1,
+  "scope": "OUTPUT_FIXTURE_CELLS_ONLY",
+  "shared_layer_must_be_reused_without_publish": true,
+  "shared_telemetry_layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+  "status": "WAITING_FOR_ROOT_REVIEWED_LOCAL_LINUX_RESULT"
+}

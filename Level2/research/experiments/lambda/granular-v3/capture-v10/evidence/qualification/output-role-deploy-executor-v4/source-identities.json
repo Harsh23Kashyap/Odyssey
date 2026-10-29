@@ -1,0 +1,16 @@
+{
+  "files": {
+    "README.md": "49c5f5c9fccae8aa341cf963b35662fe249f31aeaabd5bb02ea371667e4c23e9",
+    "deploy.py": "e4e22ca4cf0812ec446ed2857e8526267895125ce336ab7070989e6449d9b60e",
+    "response-boundary.diff": "3fc14018f7513e7dfc28f8e1623f94d63e0fa1c3a221dc191a1408093f0fad4a",
+    "test_recovery.py": "70544821d0920a9e8677ab196357dda25d50db74159a8891095080099c3d4a2f"
+  },
+  "status": "STAGED_PENDING_REVIEW",
+  "tests": {
+    "actual_durable_response_test": true,
+    "live_response": "SYNTHETIC_QUALIFIED_NOT_AWS_OBSERVED",
+    "methods": 6,
+    "pass": true,
+    "tool_chunk": "706f74"
+  }
+}
