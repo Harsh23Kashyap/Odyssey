@@ -1,0 +1,26 @@
+{
+  "attempt_id": "9b7319f1-24a0-4d19-9223-006f030d6ad3",
+  "boundary": "application-future-wall-v1",
+  "cell_id": "Q3-sf2-m3072-n1",
+  "input_tables": [
+    "customer",
+    "lineitem",
+    "orders"
+  ],
+  "lifecycle": "cold",
+  "mode": "fetch_only",
+  "model_stages_ns": {
+    "cleanup_ns": 87949001,
+    "fetch_ns": 7224233958,
+    "finalization_suffix_ns": 1121507819,
+    "handler_ns": 11158734348,
+    "input_verify_ns": 2695249934,
+    "other_sequential_ns": 29793636
+  },
+  "outcome_record_sha256": "02722dc5cff47ce7f27e87ff280e3cf26159f32872f377771e871f7988953c7f",
+  "predicted": false,
+  "request_id": "6d1330df-7323-4cc6-ac68-a8a82e972a71",
+  "scope": "ONE_COLD_FETCH_ONLY_ILLUSTRATION_NOT_RETAINED_WARM_OR_SQL_RESULT",
+  "sql_executed": false,
+  "total_input_bytes": 633749508
+}
