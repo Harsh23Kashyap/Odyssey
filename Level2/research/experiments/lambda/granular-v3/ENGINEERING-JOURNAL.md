@@ -125708,9 +125708,12 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e5b9d47f72b4413d8193b506b5ee1195 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5b9d47f72b4413d8193b506b5ee1195/terminal.json) |
 | 0013d52be3204e659e3d484331960a6b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0013d52be3204e659e3d484331960a6b/terminal.json) |
 | fd569b844e29476496b6fbf58b6456f7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fd569b844e29476496b6fbf58b6456f7/terminal.json) |
-| 93e313f50f16468ca39648cdde4bb562 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/93e313f50f16468ca39648cdde4bb562/started.json) |
+| 93e313f50f16468ca39648cdde4bb562 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/93e313f50f16468ca39648cdde4bb562/terminal.json) |
 | d681c01de2f8436f8a2da3c452dbbb13 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d681c01de2f8436f8a2da3c452dbbb13/terminal.json) |
 | 52df2203d6df4ccf8b97768cf58399df | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/52df2203d6df4ccf8b97768cf58399df/terminal.json) |
+| e3c9a0862bce4d20a9d0a32f5a4e4fa2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e3c9a0862bce4d20a9d0a32f5a4e4fa2/terminal.json) |
+| 54aee078b4004647910229b331deb884 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/54aee078b4004647910229b331deb884/terminal.json) |
+| 9776f3d3ae834ad388d136bd5d9261b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9776f3d3ae834ad388d136bd5d9261b5/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -206897,7 +206900,7 @@ env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Le
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 93e313f50f16468ca39648cdde4bb562</summary>
+<details><summary>engineering-command · FAILED · 93e313f50f16468ca39648cdde4bb562</summary>
 
 **Why:** Create only the two qualified output-role functions after successful actual offline preflight; reuse existing layer; no invocation or main admission
 
@@ -206909,9 +206912,9 @@ env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Le
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-29T12:24:33.477706+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-29T12:24:33.477706+00:00 · **UTC completion:** 2026-10-29T12:29:47.606105+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -206919,8 +206922,10 @@ env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Le
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/output-role-deploy-executor-v2/deploy.py', '--approval', 'evidence/qualification/output-role-deploy-executor-v2/root-approval-r1.json', '--apply', '--output', 'evidence/qualification/output-role-deploy-executor-v2/apply-r1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/93e313f50f16468ca39648cdde4bb562/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/93e313f50f16468ca39648cdde4bb562/terminal.json)
 
 </details>
 
@@ -206975,6 +206980,87 @@ env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Le
 
 
 [Machine receipt](capture-v10/evidence/actions/52df2203d6df4ccf8b97768cf58399df/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e3c9a0862bce4d20a9d0a32f5a4e4fa2</summary>
+
+**Why:** Run root offline regression checks for create-only deployment and real pinned dependency import while AWS TLS is unavailable
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/output-role-deploy-executor-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T12:30:10.358798+00:00 · **UTC completion:** 2026-10-29T12:30:10.565970+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e3c9a0862bce4d20a9d0a32f5a4e4fa2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 54aee078b4004647910229b331deb884</summary>
+
+**Why:** Revalidate all existing124 auxiliary pre-execution plans and31 independent references before staged controller renewal; no SQL or AWS
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' python3 -B python/auxiliary_schema.py --root . --output evidence/qualification/auxiliary-static-recheck-20261029.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T12:33:05.717166+00:00 · **UTC completion:** 2026-10-29T12:33:05.824757+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/54aee078b4004647910229b331deb884/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9776f3d3ae834ad388d136bd5d9261b5</summary>
+
+**Why:** Root independently execute staged auxiliary controller renewal closure and fake-SDK control-flow regressions; no install or AWS
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -m unittest discover -s evidence/qualification/auxiliary-controller-renewal-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T12:34:07.893352+00:00 · **UTC completion:** 2026-10-29T12:34:08.090094+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9776f3d3ae834ad388d136bd5d9261b5/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -210076,3 +210162,24 @@ Third-slice preflight `56b25b24276c42bf82c090b5c700eb8b` passed with the expecte
 The original third calibration slice settled successfully (action `d86651efa7184d62960dfaf858dd1628`): eight eligible instrumented attempts, eight complete archives, and one terminal original auditor session verified by full GET. The native cell inspector then completed as action `e5b9d47f72b4413d8193b506b5ee1195`: 24 total calibration attempts, four complete cells out of 48, and 12 retained warm observations. These are calibration-only counts, not total-project completion.
 
 The fresh fourth bounded baseline is being prepared from the current ledgers. No fourth query batch has started. Actual output executor offline preflight `fd569b844e29476496b6fbf58b6456f7` passed against the concrete pinned v5 plan, source/package, and actual Linux evidence. The create-only output deployment action is now running; its result remains pending. It is restricted to two fresh output functions, reuses the existing telemetry layer, and invokes no benchmark. Discovery, confirmation and reserve remain unstarted and the reserve remains unopened.
+
+
+### Output deployment stopped before creation; fourth calibration preflight passed
+
+Actual create-only deployment action `93e313f50f16468ca39648cdde4bb562` terminated with an AWS sign-in token endpoint read timeout (`https://us-west-1.signin.aws.amazon.com/v1/token`). Its fresh apply directory contains no artifact receipts, create intents or function metadata. No CreateFunction or benchmark invocation was reached. The process is terminal; it must not be treated as still running. Independent unsigned HTTPS checks to the regional STS and sign-in endpoints also timed out at TLS. Routing is through en0 and the ordinary local gateway, with no configured HTTP proxy observed; this does not establish the external network cause. No network settings were changed.
+
+Fourth calibration root review `d681c01de2f8436f8a2da3c452dbbb13` passed 72 current file pins and counters (global 852, shared calibration 274, current calibration 24 dispatch/24 terminal, auditor 42 dispatch/42 terminal). Ordinary preflight `52df2203d6df4ccf8b97768cf58399df` passed with eight-attempt allowance and zero network calls. No fourth dispatch occurred while AWS transport is unavailable.
+
+Root offline executor regression action `e3c9a0862bce4d20a9d0a32f5a4e4fa2` passed five tests, including the real pinned dependency import and synthetic raw AWS metadata verifier. These are local tests, not deployment evidence. A separate agent is preparing a fresh staged auxiliary-controller/source renewal while network recovery is pending. Main sources and reserve remain unchanged. Documentation checkpoint `6484cb45b` was pushed to the existing branch.
+
+
+### 2026-10-29 — Existing auxiliary plans and references revalidated
+
+Recorded action `54aee078b4004647910229b331deb884` ran the actual auxiliary-schema CLI against the existing catalog, every referenced snapshot and independent result reference. It passed all 124 cell entries and 31 references; report [auxiliary-static-recheck-20261029.json](capture-v10/evidence/qualification/auxiliary-static-recheck-20261029.json), SHA-256 `206f8abe83224bc8fb59ece5d082d4c0758c5bb641470deb32e1f88e4fe9b8dc`. This checks static SQL/data/workload/schema/planner identities and executed-reference provenance. It executes neither SQL nor AWS and does not prove parity with a newly deployed worker.
+
+The next controller generation can reuse these intact evidence bytes subject to its new identity/role checks. Reporting all plans or references as absent would be incorrect. The actual blockers are live qualified output metadata, refreshed role/qualification bindings and any required new-worker plan-parity evidence. AWS sign-in, STS and Lambda regional TLS checks currently time out; ordinary example.com HTTPS succeeds, without any network-setting change.
+
+
+### Fresh auxiliary controller integration reviewed locally
+
+Root action `9776f3d3ae834ad388d136bd5d9261b5` independently passed all nine tests of the fresh staged six-file integration package. It joins the reviewed T routing, exact five-document Linux witness, and AWS layer normalization while preserving raw metadata. Root also inspected the complete controller/campaign delta against the active source; the delta inventory lists two added controller helpers, five changed controller functions and two changed campaign functions, with no removed definitions. [Root review](capture-v10/evidence/qualification/auxiliary-controller-renewal-v2/root-review-r1.json) records conditional local acceptance. This is not an installation, source freeze, role issuance or campaign admission. Actual W metadata and the new role/source/ordinary qualification bindings remain pending.

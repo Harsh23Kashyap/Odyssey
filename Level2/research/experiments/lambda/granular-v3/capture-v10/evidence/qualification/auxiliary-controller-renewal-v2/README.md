@@ -1,0 +1,19 @@
+# Auxiliary controller renewal source closure
+
+STAGED ONLY. This small Python integration closure is not a complete native source candidate, source freeze, qualification receipt, output/T role manifest or admission. Existing reviewed source candidates and all active files remain untouched.
+
+`closure.json` binds six exact reviewed files: T-routing controller/campaign; witness-v2 auxiliary contract and fixed five-document witness; normalized worker role and its layer boundary. The files were copied without edits. Normalization preserves the original strict W verifier body and raw AWS metadata, projecting only the exactly matched single Layer ARN. T retains exact112-cell plans/reference coverage and actual W-manifest alias binding. Nonauxiliary request construction retains the reviewed original semantics apart from the explicitly selected native build expression. Existing main native ZIP/layer/generation remain the historical bridge subjects; this candidate does not assert current-controller compatibility automatically.
+
+Tests run only isolated fake SDK/controller objects, source/AST comparisons and synthetic metadata. Nine tests pass, including the real merged normalization boundary and prior real CellState/run_block fake-SDK integration. They do not load actual benchmark datasets, create receipts or contact AWS.
+
+Actual external prerequisites remain blocked. Executor v2 apply failed at TLS before any create; there are no actual new output function metadata records to substitute. The reviewed v5 issuer requires exact published1769/10240 function metadata, safe shared-layer metadata and local Linux attestation before a W manifest/qualification can be issued. Existing config/auxiliary-preinvoke-catalog.json already has all124 snapshots (112 T +12 W), and evidence/references/auxiliary has31 independent references (28 T +3 W). Root static audit54aee078b4004647910229b331deb884 revalidated them successfully in auxiliary-static-recheck-20261029.json. T qualification needs a NEW manifest linking those intact bytes to actual qualified W-manifest identity and the fixed five-document witness, not regenerated SQL results. Its scope is synthetic shared-source T01 functionality, not bootstrap/helper16MiB or AWS T evidence. First ordinary auxiliary conditioning remains charged under original finite caps; no hidden qualification invocation is introduced.
+
+Before active installation, root must review the whole source delta against active controller848ed/campaign30ba, including the prior output-fixture/routing foundation (candidate controller7d5c is not merely a patch against active848ed). The normal controller-only compatibility allowlist, source closure/freeze/build reuse, ordinary qualification artifacts and stale gate renewal must be completed under separately reviewed tools. No old gate/receipt may be relabelled. New paths auxiliary_roles.py, t_witness.py, worker_roles.py and layer_boundary.py need explicit source/allowlist review. Native worker inputs remain separately frozen a796; no build is claimed or required by this staging action.
+
+Root offline test command:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/auxiliary-controller-renewal-v2 -p 'test_*.py'
+```
+
+Existing offline generators, only if a separately reviewed identity repair becomes necessary: `python/models.py auxiliary-plan-catalog --binary <approved-planner> --manifest config/dataset-manifest.json --data-root /Users/harshkashyap/data --output <fresh-evidence-directory> --catalog-output <fresh-catalog-path>` prepares124 plans with --plan-only --trace-off; `python/references.py auxiliary-generate --manifest config/dataset-manifest.json --output <fresh-reference-directory> --no-outputs` computes14 templates × SF1/10 offline. Neither is needed for intact current124/31 evidence and neither depends on AWS function metadata. Do not overwrite current frozen catalogs/references.

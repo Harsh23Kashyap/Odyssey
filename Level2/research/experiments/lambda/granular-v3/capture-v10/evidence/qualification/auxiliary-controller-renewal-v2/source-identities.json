@@ -1,0 +1,21 @@
+{
+  "files": {
+    "README.md": "ad45128ef0c7fcb2635f4c7463155b38d8b892ca6d1a444de1122fbca7637fb4",
+    "candidate/auxiliary_roles.py": "a81e7d0f974c49e2b3ce3a2410f8b2b39e5dbbf9b32b52c721ff7221b78b1221",
+    "candidate/campaign.py": "ead205d6082cb432b282ed44c33f8cb46b48e31e2f7af4973e10155e3e4ed754",
+    "candidate/controller.py": "7d5c1f285fe3041d98a8ba7028f164c26c0a27cd363902f4681ce62c59f64cea",
+    "candidate/layer_boundary.py": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+    "candidate/t_witness.py": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+    "candidate/worker_roles.py": "daaf96a424ff1c98a1eaf1bf0ed32b58a86a1f240e31d70100a1398c2201f7ef",
+    "closure.json": "bd267fd4821331532fe39b0e6143a43ee7297808556bbfd40a5f5055278573b7",
+    "test_closure.py": "2f4452660349d1277d60df2ffa3a710544dc9a4423e399a6e87950790d593055",
+    "test_execution.py": "3707eceee2e697434087fc062084da070d7d24d08420a61864331f8d5e8bff4f"
+  },
+  "status": "STAGED_NOT_ADMITTED",
+  "tests": {
+    "actual_sdk_calls": 0,
+    "methods": 9,
+    "passed": true,
+    "tool_chunk": "ae4644"
+  }
+}
