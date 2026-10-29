@@ -1,0 +1,19 @@
+--- local32/prepare_renewal.py
++++ safeids/prepare_renewal.py
+@@ -25,7 +25,7 @@
+  templates=root/'evidence/qualification/output-linux-functional-v1'
+  config_path=root/'config/campaign.json';need(sha(config_path)=='68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da','AWS_CONFIG_CHANGED');config=json.loads(config_path.read_bytes());need(config['local_archive_cache']['min_free_bytes']==48*1024**3,'AWS_CACHE_FLOOR_CHANGED')
+  for name,h in PINS.items():need(sha(templates/name)==h,'TEMPLATE_CHANGED:'+name)
+- elf=safe(root,elf);package=safe(root,package);freeze=safe(root,freeze);destination=safe(root,destination);need(destination.parent==root/'evidence/qualification/output-linux-renewal-local32-v1' and not destination.exists(),'DESTINATION_SCOPE_OR_EXISTS')
++ elf=safe(root,elf);package=safe(root,package);freeze=safe(root,freeze);destination=safe(root,destination);need(destination.parent==root/'evidence/qualification/output-linux-renewal-safeids-v1' and not destination.exists(),'DESTINATION_SCOPE_OR_EXISTS')
+  f=json.loads(freeze.read_bytes());need(f['source_candidate_manifest_sha256']==NEW_SOURCE,'SOURCE_FREEZE_CHANGED');build_path=safe(root,package/'build-manifest.json');zip_path=safe(root,package/'worker.zip');build=json.loads(build_path.read_bytes());elf_sha=sha(elf);package_sha=sha(zip_path);build_sha=sha(build_path);freeze_sha=sha(freeze)
+  need(build['source_freeze_sha256']==freeze_sha and build['package_sha256']==package_sha,'BUILD_CONTEXT_CHANGED');need(elf_sha!=OLD_ELF,'OLD_WORKER_FORBIDDEN')
+  with elf.open('rb') as stream:header=stream.read(20)
+@@ -37,6 +37,7 @@
+  plan_obj=json.loads(plan);need(len(plan_obj['cases'])==6 and len(plan_obj['negative_cases'])==5,'CASE_SCOPE_CHANGED');plan_sha=hashlib.sha256(plan.encode()).hexdigest()
+  runner=(templates/'al2023_output_fixture_runner_v3.py').read_text()
+  for a,b in mapping.items():runner=runner.replace(a,b)
++ runner=runner.replace("req['attempt_id']='linux-negative-'+name", "safe_id='linux-negative-'+name.replace('_','-')\n        req['attempt_id']=safe_id").replace("req['artifact_prefix'].rsplit('/',1)[0]+'/linux-negative-'+name", "req['artifact_prefix'].rsplit('/',1)[0]+'/'+safe_id").replace("'request_id':'linux-negative-'+name", "'request_id':safe_id")
+  runner=runner.replace(PINS['fixture-plan-r4.json'],plan_sha).replace('from __future__ import annotations', 'from __future__ import annotations\nimport sys\nsys.dont_write_bytecode = True');runner_sha=hashlib.sha256(runner.encode()).hexdigest()
+  prep=(templates/'prepare_guest_run_v4.py').read_text().replace('CAPTURE=HERE.parents[2]', 'CAPTURE=HERE.parents[3]')
+  prep=prep.replace('MIN_FREE=48*1024**3', 'MIN_FREE=32*1024**3').replace('HOST_FREE_SPACE_BELOW_48_GIB', 'LOCAL_VM_FREE_SPACE_BELOW_32_GIB').replace('HOST_FREE_SPACE_DROPPED_BELOW_48_GIB', 'LOCAL_VM_FREE_SPACE_DROPPED_BELOW_32_GIB')
