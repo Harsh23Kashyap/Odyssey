@@ -1,0 +1,28 @@
+{
+  "approved_by": "human_owner",
+  "approved_unix_ns": 1793307046824612000,
+  "attempt_id": "9a538fe3-9ff1-4a94-9c04-08c21a48120c",
+  "cell_id": "Q3-sf1-m3072-n1",
+  "error_sha256": "35a78e0b77e99d8aae3dfa5e64841907ab2876ee79d4ce86f6a3c5b21336cc40",
+  "existing_plan_rule": "No blind retry of ambiguous invocation; unresolved dispatch blocks further serial invocation until reconciled.",
+  "known": "Controller connection closed before a valid response; no final worker object or matching attempt log found in bounded checks. Absence is not proof of nonexecution.",
+  "option_continue": {
+    "attempt_cap_refunded": false,
+    "benchmark_eligible": false,
+    "cell_cap_current": 8,
+    "cell_cap_proposed": 9,
+    "classification": "TRANSPORT_AMBIGUITY",
+    "global_ceiling": 15584,
+    "operational_uncertainty": "A time margin plus missing logs does not prove a latest AWS execution start. Owner would explicitly accept this uncertainty for continuation; it is not a new scientific timing sample.",
+    "original_attempt_retried": false,
+    "requires_fresh_reviewed_protocol_before_append": true,
+    "shared_calibration_allocation": 634,
+    "timing_values": null
+  },
+  "option_strict": "Keep worker unresolved; no further main-query dispatch without original positive final evidence or definite nonexecution evidence.",
+  "owner_approval_evidence": "User selected: Record unknown and continue under reviewed recovery. Question explicitly described excluding all timings, retaining attempt charge, accepting residual execution uncertainty, only this cell cap9 versus8, unchanged global15584 and shared634, no retry or success claim for original attempt.",
+  "pending_proposal_sha256": "1f240228af095b5c34c96cd8d74551b895a20e5c9fecd048c9d4cc49237be71b",
+  "request_sha256": "a5635abbd3721da346b1db4018b5fd83fac6a0e8fe79b1acab48fbd1f637c508",
+  "selected_option": "continue",
+  "status": "OWNER_APPROVED_TRANSPORT_AMBIGUITY_CONTINUATION"
+}

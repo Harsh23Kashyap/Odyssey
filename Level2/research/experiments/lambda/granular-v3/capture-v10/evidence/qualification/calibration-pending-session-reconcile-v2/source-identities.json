@@ -1,0 +1,11 @@
+{
+  "README.md": "1a2c329482a8a1936a297a4c78f91a5e907e6489a171a03869d4a689758c39f8",
+  "candidate.diff": "22cdc30062d4e0501791215fd9569a087f9e3483271bff36caddaf92b2cb15c0",
+  "future-worker-artifact-recovery.json": "334f11f151ca81efcfe0e64c3b06139fbd29269800ce210a3bf5194df754813d",
+  "prepare_scope_plan.py": "1d19d0c9f90bf097edfbbb0d5535e228dcf0e531c03c3cc60f2c6aa8f38230b8",
+  "reconcile_terminal_sessions.py": "5be4662671da94fba5e52c1b896db295ca2efac7497c5cb25acbea9f4b4fb5e5",
+  "scope-plan.pending.json": "59bc6c50f5c8f0a6520dea41f24cb043fe8370ca7a13be53397712d2ee88b986",
+  "settled-job-inputs.json": "7b80a04156ad91a0226db58d1061452f0948a12675b308ef8e9d2c8a727f1348",
+  "test_scope.py": "c15ebfa644c82b8ffd3f850e8f7fca8d4a55567cd02ea4772cf33e5d0a37451a",
+  "transport-ambiguity-assessment.json": "7f8e89a734e1dec0f2d74b9740ce8ad8db0bba093e0a3125b380577183053e8f"
+}

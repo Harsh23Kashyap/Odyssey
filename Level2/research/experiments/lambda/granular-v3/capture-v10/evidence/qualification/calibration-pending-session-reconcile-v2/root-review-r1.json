@@ -1,0 +1,56 @@
+{
+  "allowed_pending_worker": {
+    "attempt_id": "9a538fe3-9ff1-4a94-9c04-08c21a48120c",
+    "block": "calibration",
+    "cell_id": "Q3-sf1-m3072-n1",
+    "classification": "TRANSPORT_AMBIGUITY_PENDING_NOT_TERMINAL",
+    "controller_error_path": "evidence/attempts/calibration/Q3-sf1-m3072-n1/9a538fe3-9ff1-4a94-9c04-08c21a48120c/controller-error.json",
+    "controller_error_sha256": "35a78e0b77e99d8aae3dfa5e64841907ab2876ee79d4ce86f6a3c5b21336cc40",
+    "execution_or_nonexecution_proven": false,
+    "outcome_created_for_pending_worker": false,
+    "request_path": "evidence/attempts/calibration/Q3-sf1-m3072-n1/9a538fe3-9ff1-4a94-9c04-08c21a48120c/request.json",
+    "request_sha256": "a5635abbd3721da346b1db4018b5fd83fac6a0e8fe79b1acab48fbd1f637c508",
+    "saved_worker_response_present": false,
+    "worker_invocations_performed": 0,
+    "worker_retry_forbidden": true
+  },
+  "analysis_ledger_sha256": "03c25dd5e5b42cafc5f73fad0c8d5a410610a20278cd4fcc5012f4ee87b2a3c5",
+  "binding_path": "python/archive_auditor_binding.json",
+  "binding_sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+  "calibration_ledger_sha256": "b3e7872df156c18a28e0bb9120a1a0c2014209cb92c2b708f341073e3086b20f",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "job_budget_sha256": "1238bc6f868489325fe5eb9c29a819c3f97d81e3b08031e910cdd7fc3cd3cc30",
+  "job_counts": {
+    "2f2e9de9-9d58-4b16-97eb-7a575bc85241": 3
+  },
+  "job_registry_sha256": "1238bc6f868489325fe5eb9c29a819c3f97d81e3b08031e910cdd7fc3cd3cc30",
+  "main_campaign_admitted": false,
+  "max_jobs_per_session": 64,
+  "observed_end_sha256": "d9d50722db8f5c32cc8b4713ef252ced3d9401cfd71d12107b0b53fdfd9e796c",
+  "observed_end_status": "EXPIRED_INSUFFICIENT_JOB_HEADROOM",
+  "pending_worker_dispatch_count": 1,
+  "pending_worker_dispatch_ids": [
+    "calibration:9a538fe3-9ff1-4a94-9c04-08c21a48120c"
+  ],
+  "reserve_ledger_opened": false,
+  "review_scope": "Original expired auditor three jobs only; preserves exact END status and pending worker; no new Lambda invocation",
+  "reviewed_unix_ns": 1793307182796846000,
+  "root_preflight_stdout_sha256": "3ad5ec59cc7d400d76ff89354f8dbbdb9e35618935b598a91060d5742892ea01",
+  "root_test_action": "045ed891952a47f9bc3f080a59f17298",
+  "schema_version": 1,
+  "session_ids": [
+    "2f2e9de9-9d58-4b16-97eb-7a575bc85241"
+  ],
+  "settled_job_inputs_sha256": "7b80a04156ad91a0226db58d1061452f0948a12675b308ef8e9d2c8a727f1348",
+  "status": "ROOT_REVIEWED_AUDITOR_SESSION_RECONCILIATION",
+  "worker_ledger_sha256": {
+    "auxiliary": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "calibration": "b3e7872df156c18a28e0bb9120a1a0c2014209cb92c2b708f341073e3086b20f",
+    "confirmation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "discovery": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "faults": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "overhead": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "readiness": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8",
+    "stress": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b"
+  }
+}

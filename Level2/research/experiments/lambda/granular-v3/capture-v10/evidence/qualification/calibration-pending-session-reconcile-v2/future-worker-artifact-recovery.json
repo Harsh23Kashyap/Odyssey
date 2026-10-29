@@ -1,0 +1,22 @@
+{
+  "attempt_id": "9a538fe3-9ff1-4a94-9c04-08c21a48120c",
+  "bucket": "harsh-lambda-full-v1-356764711652",
+  "native_checks": [
+    "Original request SHA must still match immutable DISPATCH.",
+    "S3 key derived from original request; arbitrary proof URLs are not accepted.",
+    "Full observation bytes hashed; object Metadata.sha256 must match full payload.",
+    "attempt/cell/block/campaign identities must match original request.",
+    "Ordinary settlement validates source/build/config/reference identities, correctness, trace archive and platform boundaries.",
+    "Original worker is never invoked again; original attempt remains charged; timing/cleanup unknown if not saved."
+  ],
+  "native_command_after_root_review": "python -B python/campaign.py --root . reconcile --block calibration --attempt-id 9a538fe3-9ff1-4a94-9c04-08c21a48120c --proof <fresh-exact-proof-path>",
+  "native_proof_to_create_only_after_positive_evidence": {
+    "attempt_id": "9a538fe3-9ff1-4a94-9c04-08c21a48120c",
+    "kind": "FINAL_WORKER_ARTIFACT"
+  },
+  "new_analysis_session": "Native recovery may start and charge a fresh auditor session to verify recovered trace bytes; preflight remaining global/auditor budget before use. This is not a worker retry.",
+  "no_proof_created": true,
+  "partial_recovery_caution": "Native recovery writes recovered-response.bin/recovery-evidence.json exclusively before full settlement; if later settlement fails, inspect existing recovery receipts and original auditor state rather than blindly repeating and overwriting.",
+  "required_exact_key": "campaigns/lambda-granular-v3-capture-r10/calibration/Q3-sf1-m3072-n1/9a538fe3-9ff1-4a94-9c04-08c21a48120c/observation.json",
+  "status": "NOT_READY_NO_WORKER_FINAL_ARTIFACT_SEEN"
+}
