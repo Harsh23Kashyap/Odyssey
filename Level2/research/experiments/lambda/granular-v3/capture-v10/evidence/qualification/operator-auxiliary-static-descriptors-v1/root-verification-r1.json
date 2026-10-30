@@ -1,0 +1,14 @@
+{
+  "deployed_qualification_claimed": false,
+  "excluded_W_cells": 12,
+  "input_sha256": "9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3",
+  "measured_target_eligibility_claimed": false,
+  "model_integration": false,
+  "nodes": 376,
+  "output_sha256": "4eab2fe7849137759ac49e1d033f7357dc6df9d8f8efe993ddea6cd247f70c4a",
+  "parser_sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+  "selected_T_cells": 112,
+  "selector_sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626",
+  "status": "ROOT_RECORDED_STATIC_T_EXTRACTION_VERIFIED_NOT_TARGET_ADMISSION",
+  "timing_outcomes_used": false
+}

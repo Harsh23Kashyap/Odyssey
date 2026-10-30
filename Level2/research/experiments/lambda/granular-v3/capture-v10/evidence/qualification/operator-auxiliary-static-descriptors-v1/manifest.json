@@ -1,0 +1,42 @@
+{
+  "artifact": "operator-auxiliary-static-descriptors-v1",
+  "created_utc": "2026-10-31",
+  "files": {
+    "README.md": {
+      "bytes": 3105,
+      "sha256": "77a087d4e4066318341c1af7b2b53ce4de3f71b6c3913eb5f5092bc80770464c"
+    },
+    "auxiliary_descriptors.py": {
+      "bytes": 9165,
+      "sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626"
+    },
+    "frozen_parser/extract_descriptors.py": {
+      "bytes": 11417,
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    "test_auxiliary_descriptors.py": {
+      "bytes": 9411,
+      "sha256": "968529c9425b459af72ee325dbf007331d66a9dc7048ec02c1344cd60e39d13c"
+    }
+  },
+  "pins": {
+    "auxiliary_catalog_path": "config/auxiliary-preinvoke-catalog.json",
+    "auxiliary_catalog_sha256": "9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3",
+    "operator_id_set_sha256": "b99be9a14cba28c8bf98a12375c110ea5579a192ec36e09e13bd6adaaeba677d",
+    "parser_sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+    "selection_code_sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626",
+    "workloads_path": "config/workloads.json",
+    "workloads_sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+  },
+  "schema_version": 1,
+  "status": "STAGED_AWAITING_RECEIPTED_ACTUAL_EXTRACTION",
+  "verification": {
+    "actual_source_extraction": "NOT_RUN",
+    "aws_calls": 0,
+    "fit_or_activation": false,
+    "reserve_access": false,
+    "result": "PASS",
+    "timing_outcomes_read": false,
+    "unit_tests": 14
+  }
+}
