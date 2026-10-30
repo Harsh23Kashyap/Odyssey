@@ -1,0 +1,59 @@
+{
+  "status": "STAGED_ONLY_NOT_APPROVED",
+  "files": [
+    {
+      "target": "python/archive_auditor_session.py",
+      "candidate_path": "evidence/qualification/auxiliary-source-compatibility-v1/candidate/archive_auditor_session.py",
+      "sha256": "64f04cdd60a3001418c10c5943cc19456350c2f5a5d829db381a3fb83d6b8afd",
+      "bytes": 85177,
+      "active_before_sha256": "3612adbccdf01bc63dbd1555c477968d3414fc56d2973479c30b4a4083968a5f"
+    },
+    {
+      "target": "python/auxiliary_roles.py",
+      "candidate_path": "evidence/qualification/auxiliary-source-compatibility-v1/candidate/auxiliary_roles.py",
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40",
+      "bytes": 11066,
+      "active_before_sha256": null
+    },
+    {
+      "target": "python/campaign.py",
+      "candidate_path": "evidence/qualification/auxiliary-source-compatibility-v1/candidate/campaign.py",
+      "sha256": "452fb053be899302a94b9e3d638e800968be216f697530bcb0b5dbac5c775f04",
+      "bytes": 82873,
+      "active_before_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252"
+    },
+    {
+      "target": "python/controller.py",
+      "candidate_path": "evidence/qualification/auxiliary-source-compatibility-v1/candidate/controller.py",
+      "sha256": "7d5c1f285fe3041d98a8ba7028f164c26c0a27cd363902f4681ce62c59f64cea",
+      "bytes": 177596,
+      "active_before_sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912"
+    },
+    {
+      "target": "python/layer_boundary.py",
+      "candidate_path": "evidence/qualification/auxiliary-source-compatibility-v1/candidate/layer_boundary.py",
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+      "bytes": 1267,
+      "active_before_sha256": null
+    },
+    {
+      "target": "python/t_witness.py",
+      "candidate_path": "evidence/qualification/auxiliary-source-compatibility-v1/candidate/t_witness.py",
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+      "bytes": 3646,
+      "active_before_sha256": null
+    },
+    {
+      "target": "python/worker_roles.py",
+      "candidate_path": "evidence/qualification/auxiliary-source-compatibility-v1/candidate/worker_roles.py",
+      "sha256": "437e11131c8fdf3b32cc4a53912e7137e5a49744e7fe91581f3811396c614a32",
+      "bytes": 23945,
+      "active_before_sha256": null
+    }
+  ],
+  "catalog": {
+    "target": "config/output-fixture-catalog.json",
+    "source": "evidence/qualification/output-role-promotion-windowed-v2/rootview/config/output-fixture-catalog.json",
+    "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+  }
+}

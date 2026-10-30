@@ -1,0 +1,38 @@
+{
+  "activation_timing": "After live calibration/overhead/fault gates settle; current admitted32-v2 wrappers remain unchanged until explicit successor activation.",
+  "aws_calls": 0,
+  "exact_catalog_exemption_only": true,
+  "full_fixture_result_sha256": "7356bd438381c840a762c3f0ad36137ff5b227a4a122bf2a4b99243f06ae9717",
+  "full_native_input_equality_required": true,
+  "limits": [
+    "No active receipt or ordinary campaign gate issued.",
+    "Full positive and adverse preparer tests ran in isolated rootview; original and actual proposal sources were read/hardlinked or copied, never edited.",
+    "Catalog exclusion requires independent approval as explicit compiler-input policy change.",
+    "Failure receipt preserves first observed readiness selection failure; original failed source hash unavailable and explicitly not invented."
+  ],
+  "reserve_reads": 0,
+  "scientific_identity_preserved": true,
+  "source_active_writes": 0,
+  "source_identities_sha256": "e8627e6496427e277f8ddf6b43f150a5e64d66bb9458ae1ddbd6c077dbf5d878",
+  "source_subject_count": 7,
+  "status": "STAGED_SUCCESSOR_COMPLETE_PENDING_INDEPENDENT_ROOT_REVIEW_NO_ACTIVATION",
+  "tests": {
+    "auxiliary_v4": {
+      "passed": 8,
+      "tool_chunk": "e21ca6"
+    },
+    "full_real_preparer": {
+      "negative_cases": 4,
+      "passed": true,
+      "tool_chunk": "b59583"
+    },
+    "original_auditor_session": {
+      "passed": 19,
+      "tool_chunk": "d5d941"
+    },
+    "policy": {
+      "passed": 6,
+      "tool_chunk": "b66392"
+    }
+  }
+}

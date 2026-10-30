@@ -1,0 +1,29 @@
+--- evidence/qualification/auxiliary-controller-renewal-v4/candidate/worker_roles.py
++++ evidence/qualification/auxiliary-source-compatibility-v1/candidate/worker_roles.py
+@@ -63,6 +63,14 @@
+     if not current.is_file():
+         raise ValueError(f"OUTPUT_ROLE_{label}_MISSING")
+     return current
++
++
++def _fixture_source_pins_match(catalog_pins, manifest_pins, data_sha, workload_sha):
++    """Compare declared catalog identities; full manifest bytes stay hash-bound."""
++    expected = {"dataset_manifest_sha256": data_sha,
++                "workload_catalog_sha256": workload_sha}
++    return (catalog_pins == expected and isinstance(manifest_pins, dict)
++            and all(manifest_pins.get(key) == value for key, value in expected.items()))
+ 
+ 
+ def load_output_role(root, config, manifest_path, *, main_identity):
+@@ -171,9 +179,8 @@
+         raise ValueError("OUTPUT_ROLE_FIXTURE_SOURCE_MANIFEST_STATUS")
+     data_sha = _sha(_file(root, "config/dataset-manifest.json", "DATA_MANIFEST"))
+     workload_sha = _sha(_file(root, "config/workloads.json", "WORKLOADS"))
+-    if (fixture_data.get("source_pins") != fixture_manifest.get("source_pins")
+-            or fixture_data["source_pins"].get("dataset_manifest_sha256") != data_sha
+-            or fixture_data["source_pins"].get("workload_catalog_sha256") != workload_sha):
++    if not _fixture_source_pins_match(fixture_data.get("source_pins"),
++            fixture_manifest.get("source_pins"), data_sha, workload_sha):
+         raise ValueError("OUTPUT_ROLE_FIXTURE_SOURCE_PINS_MISMATCH")
+     manifest_rows = {row.get("identity"): row for row in fixture_manifest.get("fixtures", [])}
+     publisher_path = _file(root, _FIXTURE_PUBLISHER_PATH, "FIXTURE_PUBLISHER")

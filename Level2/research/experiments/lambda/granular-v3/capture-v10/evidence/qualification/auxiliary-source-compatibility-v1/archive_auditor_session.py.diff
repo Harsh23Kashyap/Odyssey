@@ -1,0 +1,21 @@
+--- python/archive_auditor_session.py
++++ evidence/qualification/auxiliary-source-compatibility-v1/candidate/archive_auditor_session.py
+@@ -1400,6 +1400,18 @@
+         "tests/test_controller_partial_audit.py",
+         "tests/test_remote_archive_partial_not_run.py",
+         "python/archive_auditor_binding.json"}
++    if not isinstance(source_paths_previous, dict) or not isinstance(source_paths_current, dict):
++        raise SessionAuditError("COMPATIBILITY_SOURCE_PATH_MAPS_MISSING")
++    allowed_controller_paths.update({
++        "python/auxiliary_roles.py", "python/t_witness.py", "python/worker_roles.py",
++        "python/layer_boundary.py", "config/output-fixture-catalog.json"})
++    if ("config/output-fixture-catalog.json" in source_paths_current
++            or "config/output-fixture-catalog.json" in source_paths_previous):
++        if (source_paths_previous.get("config/output-fixture-catalog.json") not in
++                (None, "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62")
++                or source_paths_current.get("config/output-fixture-catalog.json") !=
++                "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"):
++            raise SessionAuditError("OUTPUT_FIXTURE_CONTROLLER_CATALOG_CHANGED")
+     delta = receipt.get("controller_only_changed_paths")
+     if (not isinstance(delta, list) or not delta or len(delta) != len(set(delta))
+             or not set(delta) <= allowed_controller_paths):

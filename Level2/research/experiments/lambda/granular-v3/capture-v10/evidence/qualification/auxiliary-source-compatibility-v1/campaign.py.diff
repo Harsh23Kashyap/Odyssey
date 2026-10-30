@@ -1,0 +1,15 @@
+--- evidence/qualification/auxiliary-controller-renewal-v4/candidate/campaign.py
++++ evidence/qualification/auxiliary-source-compatibility-v1/candidate/campaign.py
+@@ -310,6 +310,12 @@
+     root = Path(root).resolve()
+     source = Path(source).resolve()
+     source.relative_to(root)
++    # This exact catalog is controller admission metadata, never a native input.
++    # Keep it frozen in the complete source map; exempt only its reviewed bytes.
++    if str(source.relative_to(root)) == 'config/output-fixture-catalog.json':
++        if source.is_symlink() or not source.is_file() or digest(source) != 'a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62':
++            raise ValueError('OUTPUT_FIXTURE_CONTROLLER_CATALOG_CHANGED')
++        return False
+     return not any(source.is_relative_to(root / name) for name in ('python', 'tests'))
+ 
+ 

@@ -1,0 +1,25 @@
+{
+  "status": "ROOT_REVIEWED_STAGED_RENEWAL_NO_ACTIVATION",
+  "time_utc": "2026-10-30T14:36:34.397735+00:00",
+  "pins": {
+    "release.json": "c2f762344796625f0c212d600cff147dad3903fe6d785e0f8946bbd18af02547",
+    "source-identities.json": "e8627e6496427e277f8ddf6b43f150a5e64d66bb9458ae1ddbd6c077dbf5d878"
+  },
+  "policy_tests_action": "105151b887aa48b190fbe8561c043182",
+  "full_actual_fixture_action": "17d26bf2e1f44f079f05b5bd472995bb",
+  "verified": {
+    "current_source_files": 24534,
+    "previous_source_files": 24523,
+    "accepted_original_readiness": 40,
+    "W_cells": 12,
+    "T_cells": 112,
+    "native_inputs_equal": true,
+    "adverse_actual_preparer_cases": 4,
+    "sdk_imports": 0,
+    "active_source_writes": 0
+  },
+  "activation_deferred_until": "Current calibration, overhead, fault and platform gates settle, then reviewed installation and ordinary source/qualification renewal",
+  "aws_admission_granted": false,
+  "main_worker_redeployment_required": false,
+  "owner_cap9_policy_must_be_carried_forward": true
+}

@@ -1,0 +1,9 @@
+{
+  "status": "FAILED_TEST_THEN_CORRECTED",
+  "tool_chunk": "aece80",
+  "error": "Expected ACK_PRESENT but received OUTPUT_SYMLINK_ANCESTOR",
+  "cause": "macOS tempfile returned /var path whose system ancestor is a symlink; production issuer intentionally rejects symlink ancestors.",
+  "correction": "Resolve disposable fixture root before constructing its issuer path. Production guard unchanged.",
+  "rerun": "b66392 six tests PASS",
+  "active_writes": 0
+}

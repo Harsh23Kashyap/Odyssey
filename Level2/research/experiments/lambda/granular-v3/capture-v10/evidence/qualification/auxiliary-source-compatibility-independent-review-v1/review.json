@@ -1,0 +1,57 @@
+{
+  "active_source_edits": 0,
+  "aws_calls": 0,
+  "checks": [
+    "Exact a808 catalog exception only in compiler-input predicate; full source closure and exact delta retain catalog. Other config/native byte changes fail.",
+    "Seven staged source subjects include strict compatibility validator; complete original/current native maps and all eleven hard runtime/query identity fields remain equal.",
+    "Previous actual deployed generation remains original8e9/223b; accepted40 IDs rederived against exact original function/version/package, never relabelled as new runtime evidence.",
+    "Current sourcefreeze/build/generation fields remain None, sidecar excluded from derivation, receipt precedes sidecar and postfreeze proof remains external.",
+    "Actual Wcanonical6004 and T15023 alias resolve through strict saved-evidence loaders; local proposal scope does not imply new deployed execution/memory qualification.",
+    "New owner unknown RESOLUTION remains charged/excluded in raw ledger; preparer only requires settled accounting, never refunds or adds caps. Future wrapper cap9 policy remains separately bound.",
+    "Raw/sealed reserve and ACK existing/dangling-symlink guards before/after; fresh lexical direct output, exclusive/fsynced candidate writes."
+  ],
+  "findings": [],
+  "independent_verification": {
+    "all_manifest_file_hashes": 24,
+    "current_source_files": 24534,
+    "full_actual_disposable_fixture_pass": true,
+    "full_fixture_chunk": "133379",
+    "full_fixture_negative_cases": [
+      "changed-catalog",
+      "missing-catalog",
+      "symlink-catalog",
+      "other-config"
+    ],
+    "manifest_check_chunk": "926d61",
+    "native_analysis_hashes_verified": 111,
+    "native_worker_inputs_equal": true,
+    "ordinary_auditor_chunk": "068c25",
+    "ordinary_auditor_tests": 19,
+    "ordinary_auditor_tests_pass": true,
+    "original_readiness_ids": 40,
+    "original_source_files": 24523,
+    "policy_chunk": "e1fad1",
+    "policy_test_methods": 6,
+    "policy_tests_pass": true,
+    "strict_T_cells": 112,
+    "strict_W_cells": 12
+  },
+  "limits": [
+    "Activation is root-owned serialized work only after active calibration/overhead/fault controllers and sessions settle. This is not permission to install during live capture or dispatch AWS.",
+    "Actual source installation, full ordinary verify-local, freeze/build-native-reuse, postfreeze proof/canonical renewal and all scientific gate/wrapper renewals remain required.",
+    "Native analysis is finite111 project/build source search, not a proof against arbitrary dynamic dependency filesystem behavior; complete pre-existing native closure equality remains mandatory.",
+    "Compatibility preparer must run in a fresh pinned standalone Python process with the exact root-reviewed role-inventory argument. Review does not approve arbitrary CLI input paths or reuse of ambient mutated modules.",
+    "Independent fullfixture had already started before root requested avoiding redundant execution; it completed once, no repeat. Temporary hardlinks read-only by fixture; candidate replacements unlink their own links first; full active source hashes unchanged."
+  ],
+  "reserve_reads": 0,
+  "status": "GO_STAGED_ACTIVATION_PACKAGE_ONLY",
+  "subjects": {
+    "catalog-native-input-analysis.json": "e34558e082029bccf625897640f691e0d2e3c4748693c571535d1810d915b692",
+    "prepare_compatibility.py": "8005160ebc7fdff595cf65bc84dfee80873ac0f53747bf949bcd82d43d244522",
+    "release.json": "c2f762344796625f0c212d600cff147dad3903fe6d785e0f8946bbd18af02547",
+    "source-identities.json": "e8627e6496427e277f8ddf6b43f150a5e64d66bb9458ae1ddbd6c077dbf5d878",
+    "source-subjects.json": "c76893b9d5fa874ac5b47eaa990bd34acabd14d08784a3f20bfdc33e51bfedbb",
+    "test_policy.py": "cd8d399b72282c6e69ddcab3b5c01bde885fa1b088fa1ca7acb20f2a7eee9937",
+    "verify_preparer_fixture.py": "bd7f2e9a43de841ba2e53bb1ab1f10740319049cc72e145191a1fef7adff731a"
+  }
+}

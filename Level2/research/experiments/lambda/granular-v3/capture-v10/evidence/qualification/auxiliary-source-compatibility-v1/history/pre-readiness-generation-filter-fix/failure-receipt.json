@@ -1,0 +1,14 @@
+{
+  "status": "FAILED_ACTUAL_DISPOSABLE_ROOTVIEW_PREPARER",
+  "tool_chunk": "dbd279",
+  "exit_code": 1,
+  "error": "ValueError: ACCEPTED_READINESS_CHANGED",
+  "boundary": "Strict real W/T role validation and exact original/current source/native-input comparisons completed; refusal at accepted readiness selection.",
+  "cause": "Initial selection included every benchmark-eligible historical readiness outcome, including earlier deployed generations. The exact v15 receipt permits original runtime generation40 IDs only.",
+  "correction": "Use the existing v15 exact per-cell original function_name/version/package deployment filter, require all original qualification flags, and compare sorted exact40 accepted IDs. No old IDs rewritten or new runtime evidence claimed.",
+  "source_bytes_at_failure_retained": false,
+  "source_retention_limitation": "The failed source was revised before an immutable source snapshot was created. This receipt retains the observed failure and exact correction; it does not assert an unavailable original source hash.",
+  "active_writes": 0,
+  "aws_calls": 0,
+  "temporary_view_removed": true
+}
