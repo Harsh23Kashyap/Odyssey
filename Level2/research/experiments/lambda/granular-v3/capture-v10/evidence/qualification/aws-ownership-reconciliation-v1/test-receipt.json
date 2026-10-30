@@ -1,0 +1,8 @@
+{
+  "action_id": "e0d084c2c2c44845b7fd50291d0b1674",
+  "path": "evidence/actions/e0d084c2c2c44845b7fd50291d0b1674/terminal.json",
+  "real_aws_calls": 0,
+  "sha256": "8ec424ec14106bd8bf59a6abd4670550dc0c46dbb1edff1f460b74577ab1b5b9",
+  "status": "PASS",
+  "tests": 9
+}

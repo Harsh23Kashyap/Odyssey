@@ -1,0 +1,13 @@
+{
+  "complete_current_nonlambda_inventory": false,
+  "ec2_dry_run": {
+    "path": "evidence/qualification/host-permission-dryrun-v1.json",
+    "scope": "Root checked UnauthorizedOperation and resources_created=false; no EC2 inventory or creation by this tool",
+    "sha256": "71dc3661c30c95d479df1e56f96d1a63a053a447e46695676207fb45db58b288"
+  },
+  "status": "ROOT_PROVIDED_NONLAMBDA_CONTEXT_REFERENCES_ONLY",
+  "temporary_delivery_secret": {
+    "authority": "../ENGINEERING-JOURNAL.md:140375 and :140402",
+    "scope": "Root reports removal and absence verification; no value, encoded auth error, secret read or GitHub API call retained here"
+  }
+}

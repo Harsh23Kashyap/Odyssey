@@ -4,7 +4,7 @@
 
 **Verified checkpoint — 29 October:** all40 readiness configurations are accepted. All16 low-memory stress configurations are classified:14 feasible and two confirmed infeasible, from18 settled worker attempts. The ordinary stress gate and platform-stress gate passed. Both Q18/SF10/1,769MB partition settings exhausted their permitted attempts with typed engine-memory failures; they remain visible and are not zero-time samples. No reserve evidence has been opened.
 
-**Transfer calibration —30 October:** bounded32 run `e228f38e-dfa6-4e5e-9391-dcc5bc2ed57d` completed successfully, including final archive audit (action `badfab8c92f244cf8e1737421f607da1`). All32 new attempts are eligible across four settled verifier sessions. Native accounting (`9841e0347faa4780a7972000a43afcb0`) reports **26/48 completed cells and78 retained warm observations**, across144 worker attempts, with no cap-exhausted cell. The ledger has143 OUTCOME plus the single earlier owner-approved excluded RESOLUTION. V4 calibration-r9 actual preparation (`2cd3e8745b624f61b64fe8b233906d3c`) and preflight (`4e850adcf10349208891d35ce23192f2`) passed. Root-reviewed baseline SHA `6174a049f61133f7fc089c718eb469227441515f034a7ab3d5d05b527bf468b4` admits one bounded32 apply, which has started. It changes only redundant controller source hashing; all final CURRENT+ARCHIVED byte checks remain. No new worker outcome is claimed yet. Existing cap9, charges, source/resource identities and global/shared ceilings are unchanged. Discovery, fitting, confirmation and reserve have not started. Overall completion and ETA remain unverified.
+**Transfer calibration —30 October:** bounded32 run 52d9236c-6142-4d8a-af8d-f69a1d9794f3 completed with all 32 instrument-qualified captures and four fully audited verifier sessions (action 1c6bfa9cdd3147ee8792dd3863c52510). Independent root byte checks passed in 45354d2befd34bd08b4ea3d1cb852f34. Native accounting a6c167cdcfed4c6b8fab2e645ffd1cde reports **32/48 completed cells and 96 retained warm observations**, across 176 settled worker attempts: 175 outcomes plus the original owner-excluded resolution, with no exhausted cell cap. The full-GET audit checked 76 session-control objects totaling 1,382,572 bytes. The next r10 baseline passed actual preparation 9ac5caebddb842f8af53dab76bef831f. Root initially used the wrong review-status label; preflight 5e9a648c753e43f2a0743bfd0d57d60a rejected it before any invocation. The original review is retained. Its exact-status successor SHA 70445f8790d67988231126973935b10386eaf8f4dc814586d6b53f72d01415c8 passed fresh preflight 116f266c115c43339572fea3a62ee9b2, and one bounded32 apply is now running. These are capture counts, not overall completion or fitted accuracy. Native worker, source/build, cap9 treatment and all attempt ceilings remain unchanged. Discovery, fitting, confirmation and reserve have not started.
 
 **Auxiliary engineering:** the128-row validation repair passed14 native Rust tests and built as exact x86 Linux worker77c88b97… . Its local functional run passed6 positive output cases plus5 negative cases using the same worker/helper processes, with all246 listed artifact hashes independently checked. A separate x86 synthetic operator-stream executable4afe5b44… also ran successfully:257 referenced integer rows and445 complete trace events, zero audit errors and zero unfinished spans. These local results do not establish deployed auxiliary execution, full T-suite coverage, bootstrap/helper memory qualification, or performance. Fresh deployment-proof and T-witness binding revisions passed independent review. Both output-function deployment metadata records are already verified; active controller-role renewal and the remaining auxiliary runtime/qualification gates still apply.
 
@@ -125813,9 +125813,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 511fbde903e3470a801debe1e6ce1e3e | source-context-v4-peer-test-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/511fbde903e3470a801debe1e6ce1e3e/terminal.json) |
 | 2cd3e8745b624f61b64fe8b233906d3c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2cd3e8745b624f61b64fe8b233906d3c/terminal.json) |
 | 4e850adcf10349208891d35ce23192f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4e850adcf10349208891d35ce23192f2/terminal.json) |
-| 1c6bfa9cdd3147ee8792dd3863c52510 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/1c6bfa9cdd3147ee8792dd3863c52510/started.json) |
-| 1c0c6a3836314ea7a9120b6c4a5b3a44 | run-local-entrypoint-with-postresponse-fullget-retries | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/1c0c6a3836314ea7a9120b6c4a5b3a44/started.json) |
-| 8d07cb58ed814527b32a5eb0755ddecb | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8d07cb58ed814527b32a5eb0755ddecb/started.json) |
+| 1c6bfa9cdd3147ee8792dd3863c52510 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1c6bfa9cdd3147ee8792dd3863c52510/terminal.json) |
+| 1c0c6a3836314ea7a9120b6c4a5b3a44 | run-local-entrypoint-with-postresponse-fullget-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/1c0c6a3836314ea7a9120b6c4a5b3a44/terminal.json) |
+| 8d07cb58ed814527b32a5eb0755ddecb | calibration | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d07cb58ed814527b32a5eb0755ddecb/terminal.json) |
 | 38ad8f82ec6e4ac89e76a05c1f591fc5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/38ad8f82ec6e4ac89e76a05c1f591fc5/terminal.json) |
 | 084146af035d4ebb8296b1f566846f12 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/084146af035d4ebb8296b1f566846f12/terminal.json) |
 | d0d89262a8d6446f9f46db3970470eda | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d0d89262a8d6446f9f46db3970470eda/terminal.json) |
@@ -125834,6 +125834,28 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e2bdab13051f4dcead6aaccc3b46cd98 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e2bdab13051f4dcead6aaccc3b46cd98/terminal.json) |
 | ec8caac90eca46cf87124177c521176a | source-renewal-integration-read-only-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/ec8caac90eca46cf87124177c521176a/terminal.json) |
 | f5338296c37b4f038f4adb3472c61fc7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f5338296c37b4f038f4adb3472c61fc7/terminal.json) |
+| e0d084c2c2c44845b7fd50291d0b1674 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e0d084c2c2c44845b7fd50291d0b1674/terminal.json) |
+| 1e751495fd6b4389b1f486e421977772 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1e751495fd6b4389b1f486e421977772/terminal.json) |
+| 19936c0d05084d84ae9edffb9304fe23 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/19936c0d05084d84ae9edffb9304fe23/terminal.json) |
+| 252191c1901b47bda0567c6852489caa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/252191c1901b47bda0567c6852489caa/terminal.json) |
+| a6c167cdcfed4c6b8fab2e645ffd1cde | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a6c167cdcfed4c6b8fab2e645ffd1cde/terminal.json) |
+| 9ac5caebddb842f8af53dab76bef831f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9ac5caebddb842f8af53dab76bef831f/terminal.json) |
+| 45354d2befd34bd08b4ea3d1cb852f34 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/45354d2befd34bd08b4ea3d1cb852f34/terminal.json) |
+| 17e19bcf6d75475bb2221fd354581db7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/17e19bcf6d75475bb2221fd354581db7/terminal.json) |
+| d8d6e493795d4923a78e14df4c74d411 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d8d6e493795d4923a78e14df4c74d411/terminal.json) |
+| b426a67f8b3249028f6923792892e59e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b426a67f8b3249028f6923792892e59e/terminal.json) |
+| b5ce3a73b41a4d0981795689338f4032 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b5ce3a73b41a4d0981795689338f4032/terminal.json) |
+| ce732cb1c0de4d48bbb9d875d597dac8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ce732cb1c0de4d48bbb9d875d597dac8/terminal.json) |
+| 5e9a648c753e43f2a0743bfd0d57d60a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/5e9a648c753e43f2a0743bfd0d57d60a/terminal.json) |
+| 90e7dab4d3b24484abd9de0dade1901a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90e7dab4d3b24484abd9de0dade1901a/terminal.json) |
+| 38922af5306f4508b6dcaf23d5a1c53c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/38922af5306f4508b6dcaf23d5a1c53c/terminal.json) |
+| aff57dc2a6bc4590b98d3477c0d90244 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aff57dc2a6bc4590b98d3477c0d90244/terminal.json) |
+| 116f266c115c43339572fea3a62ee9b2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/116f266c115c43339572fea3a62ee9b2/terminal.json) |
+| 3e607f5bbe5a4efaaf1e461f5458a11e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3e607f5bbe5a4efaaf1e461f5458a11e/terminal.json) |
+| eda3c5170d3a4899905af583ed816c85 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eda3c5170d3a4899905af583ed816c85/terminal.json) |
+| 15fe7ec17cb24e86af9c3ddd9a61fdfe | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/15fe7ec17cb24e86af9c3ddd9a61fdfe/started.json) |
+| cfa5b223c4b147c18730d8a358a54134 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cfa5b223c4b147c18730d8a358a54134/terminal.json) |
+| 54261b8eee884bfc9fac0d7ab172ea0b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/54261b8eee884bfc9fac0d7ab172ea0b/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -209977,7 +209999,7 @@ env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 1c6bfa9cdd3147ee8792dd3863c52510</summary>
+<details><summary>engineering-command · SUCCEEDED · 1c6bfa9cdd3147ee8792dd3863c52510</summary>
 
 **Why:** Execute next v4 root-admitted calibration32 batch after full pending/preflight plus root and independent35 tests; final live/archive SHA checks retained, no scientific worker changes
 
@@ -209989,9 +210011,9 @@ env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-30T20:34:57.518746+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-30T20:34:57.518746+00:00 · **UTC completion:** 2026-10-30T21:24:42.882849+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -210000,11 +210022,11 @@ env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/1c6bfa9cdd3147ee8792dd3863c52510/started.json)
+[Machine receipt](capture-v10/evidence/actions/1c6bfa9cdd3147ee8792dd3863c52510/terminal.json)
 
 </details>
 
-<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · STARTED / NO TERMINAL RECEIPT · 1c0c6a3836314ea7a9120b6c4a5b3a44</summary>
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · SUCCEEDED · 1c0c6a3836314ea7a9120b6c4a5b3a44</summary>
 
 **Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
 
@@ -210016,22 +210038,38 @@ env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-30T20:39:15.541913+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-30T20:39:15.541913+00:00 · **UTC completion:** 2026-10-30T21:23:55.338696+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "auditor_control_s3_retries_added": true,
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/measurement-context32-cap9-v4/readiness-bounded-driver-v8/52d9236c-6142-4d8a-af8d-f69a1d9794f3/batch-01/calibration-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "hard_wall_deadline": false,
+  "http_or_aws_retries_added": true,
+  "ip_overrides": false,
+  "read_only_lambda_metadata_route": true,
+  "retry_scope": "post-response-full-object-and-owned-session-control-json",
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+  "worker_invoke_retries_added": false
+}
 ```
 
+- [Artifact: evidence/qualification/measurement-context32-cap9-v4/readiness-bounded-driver-v8/52d9236c-6142-4d8a-af8d-f69a1d9794f3/batch-01/calibration-cli/dns-events.jsonl](capture-v10/evidence/qualification/measurement-context32-cap9-v4/readiness-bounded-driver-v8/52d9236c-6142-4d8a-af8d-f69a1d9794f3/batch-01/calibration-cli/dns-events.jsonl) · SHA-256 `fddb5a7268f733f34f17117e7a41828740fec62353e5f00d9ab939554d7708cf`
+- [Artifact: evidence/qualification/measurement-context32-cap9-v4/readiness-bounded-driver-v8/52d9236c-6142-4d8a-af8d-f69a1d9794f3/batch-01/calibration-cli/full-get-events.jsonl](capture-v10/evidence/qualification/measurement-context32-cap9-v4/readiness-bounded-driver-v8/52d9236c-6142-4d8a-af8d-f69a1d9794f3/batch-01/calibration-cli/full-get-events.jsonl) · SHA-256 `ea24c63e08ad0b25f59751d70282d300e95768242579a547f6cad0e39d894b18`
 
-[Machine receipt](capture-v10/evidence/actions/1c0c6a3836314ea7a9120b6c4a5b3a44/started.json)
+[Machine receipt](capture-v10/evidence/actions/1c0c6a3836314ea7a9120b6c4a5b3a44/terminal.json)
 
 </details>
 
-<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · 8d07cb58ed814527b32a5eb0755ddecb</summary>
+<details><summary>calibration · SUCCEEDED · 8d07cb58ed814527b32a5eb0755ddecb</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -210043,18 +210081,25 @@ env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-30T20:39:17.298525+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-30T20:39:17.298525+00:00 · **UTC completion:** 2026-10-30T21:23:55.315232+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "block": "calibration",
+  "completed_cells": 32,
+  "exhausted_cells": 0,
+  "new_attempts": 32,
+  "state": "PARTIAL"
+}
 ```
 
+- [Artifact: evidence/raw/calibration.jsonl](capture-v10/evidence/raw/calibration.jsonl) · SHA-256 `9470c2eb6a313529f19a4ec9dcd50dfff309030bd443b0259cbe24ff993c3456`
 
-[Machine receipt](capture-v10/evidence/actions/8d07cb58ed814527b32a5eb0755ddecb/started.json)
+[Machine receipt](capture-v10/evidence/actions/8d07cb58ed814527b32a5eb0755ddecb/terminal.json)
 
 </details>
 
@@ -210560,6 +210605,632 @@ python3 -
 
 
 [Machine receipt](capture-v10/evidence/actions/f5338296c37b4f038f4adb3472c61fc7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e0d084c2c2c44845b7fd50291d0b1674</summary>
+
+**Why:** Offline read-only ownership reconciler tests: account/profile, scoped pagination/permissions, exact saved comparisons, no secret fields and no mutation APIs; zero real AWS
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/aws-ownership-reconciliation-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:16:01.566204+00:00 · **UTC completion:** 2026-10-30T21:16:01.688646+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e0d084c2c2c44845b7fd50291d0b1674/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1e751495fd6b4389b1f486e421977772</summary>
+
+**Why:** Independent root tests of read-only phase ownership checker before actual AWS metadata capture
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/aws-ownership-reconciliation-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:18:16.171099+00:00 · **UTC completion:** 2026-10-30T21:18:16.291046+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1e751495fd6b4389b1f486e421977772/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 19936c0d05084d84ae9edffb9304fe23</summary>
+
+**Why:** Capture phase-scoped read-only AWS ownership metadata after source review and9 root synthetic tests; no compute invocation or deletion authority
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/aws-ownership-reconciliation-v1/capture.py --root . --capture-readonly --output evidence/qualification/aws-ownership-reconciliation-v1/observed-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:18:30.058145+00:00 · **UTC completion:** 2026-10-30T21:20:48.841616+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/19936c0d05084d84ae9edffb9304fe23/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 252191c1901b47bda0567c6852489caa</summary>
+
+**Why:** Record actual read-only AWS ownership snapshot with explicit visibility and tag limits; no cleanup authority
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:23:59.994728+00:00 · **UTC completion:** 2026-10-30T21:24:00.036825+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/252191c1901b47bda0567c6852489caa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a6c167cdcfed4c6b8fab2e645ffd1cde</summary>
+
+**Why:** Recompute settled native calibration cell and warm-retention accounting after first v4 batch full archive audit
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/reports/calibration-progress-cap9-v1/inspect_cells.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:25:43.430390+00:00 · **UTC completion:** 2026-10-30T21:25:43.668587+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a6c167cdcfed4c6b8fab2e645ffd1cde/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9ac5caebddb842f8af53dab76bef831f</summary>
+
+**Why:** Prepare fresh pending calibration r10 only after v4 r9 completed32 eligible attempts and4 fullGET-audited sessions; no admission or invoke in builder
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v4/prepare_measurement_baseline.py --root . --block calibration --output evidence/qualification/measurement-context32-cap9-v4/calibration-r10.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:26:11.682448+00:00 · **UTC completion:** 2026-10-30T21:31:24.980534+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9ac5caebddb842f8af53dab76bef831f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 45354d2befd34bd08b4ea3d1cb852f34</summary>
+
+**Why:** Independent root byte checks of all32 completed batch request/index references and4 local terminal-audit proofs, with settled native ledgers
+
+**Command:**
+
+~~~sh
+python3 -B -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:26:25.544973+00:00 · **UTC completion:** 2026-10-30T21:26:25.760236+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/45354d2befd34bd08b4ea3d1cb852f34/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 17e19bcf6d75475bb2221fd354581db7</summary>
+
+**Why:** Run synthetic tests for staged rich C_R T auxiliary core v1; tests use synthetic target rows and pinned static catalog only
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/operator-aware-model-rich-aux-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:28:36.806530+00:00 · **UTC completion:** 2026-10-30T21:28:54.515444+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/17e19bcf6d75475bb2221fd354581db7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d8d6e493795d4923a78e14df4c74d411</summary>
+
+**Why:** Run final synthetic tests for staged rich C_R T auxiliary core v1; tests use synthetic targets and pinned static catalog only
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/operator-aware-model-rich-aux-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:29:52.201834+00:00 · **UTC completion:** 2026-10-30T21:30:08.025950+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d8d6e493795d4923a78e14df4c74d411/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b426a67f8b3249028f6923792892e59e</summary>
+
+**Why:** Sample current CPU-bound pending baseline process for1second to identify validation bottleneck without restarting or changing it
+
+**Command:**
+
+~~~sh
+/usr/bin/sample 69336 1 10 -file evidence/qualification/calibration-baseline-profile-v1/sample.txt
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:31:20.740713+00:00 · **UTC completion:** 2026-10-30T21:31:22.196173+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b426a67f8b3249028f6923792892e59e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b5ce3a73b41a4d0981795689338f4032</summary>
+
+**Why:** Run final compatibility-corrected synthetic rich C_R T auxiliary core v2 suite; no target outcomes, AWS, confirmation, or reserve access
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/operator-aware-model-rich-aux-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:32:11.802313+00:00 · **UTC completion:** 2026-10-30T21:32:27.816164+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b5ce3a73b41a4d0981795689338f4032/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ce732cb1c0de4d48bbb9d875d597dac8</summary>
+
+**Why:** Root reviews exact r10 pending snapshot against settled r9 proof, native counts, fixed limits and all62 file pins; publishes distinct reviewed baseline, no ACK or invoke
+
+**Command:**
+
+~~~sh
+python3 -B -c '
+from pathlib import Path
+import json,hashlib,os
+root=Path.cwd(); h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+p=root/"evidence/qualification/measurement-context32-cap9-v4/calibration-r10.pending.json"
+assert h(p)=="c11c5160fc6c0b477ef0ca6c040215872de62e54c0ad3b36eab688ab3b0d6abd"
+v=json.loads(p.read_text()); assert v["status"]=="PENDING_ROOT_REVIEW" and v["reviewer"] is None
+assert v["block"]=="calibration" and v["scope"]=="CALIBRATION_ONLY"
+assert v["expected_counters"]==dict(global_dispatches=1022,shared_block_dispatches=426,block_dispatches=176,block_terminals=176,analysis_dispatches=60,analysis_terminals=60)
+assert v["max_query_attempts"]==v["max_new_sessions"]==32 and v["global_ceiling"]==15584 and v["auditor_session_ceiling"]==1536 and v["shared_block_allocation"]==634
+assert v["main_campaign_admitted"] is False and v["reserve_access"] is False
+assert v["source_freeze_sha256"]=="8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c" and v["build_manifest_sha256"]=="f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463"
+assert v["source_verification_adapter"]["adapter_sha256"]=="208902d537d16c59b4e886dca516dcc4335d5b0b6c76103b0be3e905129355d7" and v["source_verification_adapter"]["current_and_archived_full_sha_each_call"] is True
+assert len(v["required_file_pins"])==62
+for rel,expected in v["required_file_pins"].items():
+ q=root/rel; assert not Path(rel).is_absolute() and ".." not in Path(rel).parts and q.resolve().is_relative_to(root) and not q.is_symlink() and h(q)==expected,rel
+assert v["preparation"]["attempt_allowance"]==32 and not v["preparation"]["ack_created"] and v["preparation"]["aws_calls"]==0
+assert not (root/"evidence/control/stop-resumed.json").exists()
+v["status"]="ROOT_REVIEWED"; v["reviewer"]="root settled r9 action1c6bfa9c, independent32/4 byte review45354d2b and native32cells96warm a6c167cd;62 pins and exact counters1022/426/176/60 verified; unchanged v4/native/cap9 limits"
+out=p.with_name("calibration-r10.root-reviewed.json")
+with out.open("x") as f: json.dump(v,f,sort_keys=True,indent=2,allow_nan=False);f.write("\n");f.flush();os.fsync(f.fileno())
+print(json.dumps(dict(status=v["status"],path=str(out.relative_to(root)),sha256=h(out),expected_counters=v["expected_counters"]),sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:33:12.007020+00:00 · **UTC completion:** 2026-10-30T21:33:12.063622+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ce732cb1c0de4d48bbb9d875d597dac8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 5e9a648c753e43f2a0743bfd0d57d60a</summary>
+
+**Why:** Fresh network-free r10 supervisor preflight against separately root-reviewed baseline; no ACK or invocation
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v4/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-context32-cap9-v4/calibration-r10.root-reviewed.json --baseline-sha 88895911263590c30a61169c894df2cc82f00e08e27c4345174e4dcf2c603003
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:33:20.453082+00:00 · **UTC completion:** 2026-10-30T21:33:20.579808+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPATH=python', 'PYTHONDONTWRITEBYTECODE=1', 'OPENBLAS_NUM_THREADS=1', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/measurement-context32-cap9-v4/measurement_supervisor.py', '--root', '.', '--baseline', 'evidence/qualification/measurement-context32-cap9-v4/calibration-r10.root-reviewed.json', '--baseline-sha', '88895911263590c30a61169c894df2cc82f00e08e27c4345174e4dcf2c603003']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/5e9a648c753e43f2a0743bfd0d57d60a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 90e7dab4d3b24484abd9de0dade1901a</summary>
+
+**Why:** Revalidate staged rich C_R T auxiliary v2 after correcting combined-store T-only static provenance hashes
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/operator-aware-model-rich-aux-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:33:28.207639+00:00 · **UTC completion:** 2026-10-30T21:33:44.346282+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/90e7dab4d3b24484abd9de0dade1901a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 38922af5306f4508b6dcaf23d5a1c53c</summary>
+
+**Why:** Preserve rejected generic-status review and issue distinct r10-r2 review using exact required measurement-baseline status; no invocation
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import json,hashlib,os;p=Path("evidence/qualification/measurement-context32-cap9-v4/calibration-r10.root-reviewed.json");h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert h(p)=="88895911263590c30a61169c894df2cc82f00e08e27c4345174e4dcf2c603003";v=json.loads(p.read_text());assert v["status"]=="ROOT_REVIEWED";v["status"]="ROOT_REVIEWED_MEASUREMENT_BASELINE";v["reviewer"]+="; corrected exact status after no-invoke rejection5e9a648c, original preserved";q=p.with_name("calibration-r10.root-reviewed-r2.json");f=q.open("x");json.dump(v,f,sort_keys=True,indent=2,allow_nan=False);f.write("\n");f.flush();os.fsync(f.fileno());f.close();print(json.dumps(dict(path=str(q),sha256=h(q),status=v["status"])))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:33:50.536802+00:00 · **UTC completion:** 2026-10-30T21:33:50.574831+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/38922af5306f4508b6dcaf23d5a1c53c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · aff57dc2a6bc4590b98d3477c0d90244</summary>
+
+**Why:** Final synthetic rich C_R T auxiliary v2 validation, including JSON roundtrip stability for the 112-cell static T store
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/operator-aware-model-rich-aux-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:33:58.391785+00:00 · **UTC completion:** 2026-10-30T21:34:14.512368+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/aff57dc2a6bc4590b98d3477c0d90244/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 116f266c115c43339572fea3a62ee9b2</summary>
+
+**Why:** Rerun fresh network-free r10 preflight using exact-status successor review; prior failure preserved with zero invocations
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v4/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-context32-cap9-v4/calibration-r10.root-reviewed-r2.json --baseline-sha 70445f8790d67988231126973935b10386eaf8f4dc814586d6b53f72d01415c8
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:34:00.161579+00:00 · **UTC completion:** 2026-10-30T21:36:11.158013+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/116f266c115c43339572fea3a62ee9b2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3e607f5bbe5a4efaaf1e461f5458a11e</summary>
+
+**Why:** Independent root18-test rich C_R/T auxiliary core verification; synthetic targets and static catalogs only, no model promotion
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -m unittest discover -s evidence/qualification/operator-aware-model-rich-aux-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:35:48.670251+00:00 · **UTC completion:** 2026-10-30T21:36:04.728764+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3e607f5bbe5a4efaaf1e461f5458a11e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eda3c5170d3a4899905af583ed816c85</summary>
+
+**Why:** Offline bounded parallel source digest prototype tests; deterministic original-order failures and pure hash workers, no real closure benchmark or active hooks
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/source-verification-parallel-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:35:59.412924+00:00 · **UTC completion:** 2026-10-30T21:36:00.513670+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eda3c5170d3a4899905af583ed816c85/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 15fe7ec17cb24e86af9c3ddd9a61fdfe</summary>
+
+**Why:** Run one r10 bounded32 calibration slice after corrected exact-status review and successful actual preflight116f266c; preserve all caps and archive postflight checks
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v4/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-context32-cap9-v4/calibration-r10.root-reviewed-r2.json --baseline-sha 70445f8790d67988231126973935b10386eaf8f4dc814586d6b53f72d01415c8 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:37:24.075550+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/15fe7ec17cb24e86af9c3ddd9a61fdfe/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cfa5b223c4b147c18730d8a358a54134</summary>
+
+**Why:** Update canonical current checkpoint after completed v4 r9 audit and corrected r10 admission, preserving the rejected review and historical counts
+
+**Command:**
+
+~~~sh
+python3 -B -c '
+from pathlib import Path
+from datetime import datetime,timezone
+p=Path("../ENGINEERING-JOURNAL.md");s=p.read_text();start=s.index("**Transfer calibration —30 October:**");end=s.index("\n\n",start)
+new="**Transfer calibration —30 October:** bounded32 run 52d9236c-6142-4d8a-af8d-f69a1d9794f3 completed with all 32 instrument-qualified captures and four fully audited verifier sessions (action 1c6bfa9cdd3147ee8792dd3863c52510). Independent root byte checks passed in 45354d2befd34bd08b4ea3d1cb852f34. Native accounting a6c167cdcfed4c6b8fab2e645ffd1cde reports **32/48 completed cells and 96 retained warm observations**, across 176 settled worker attempts: 175 outcomes plus the original owner-excluded resolution, with no exhausted cell cap. The full-GET audit checked 76 session-control objects totaling 1,382,572 bytes. The next r10 baseline passed actual preparation 9ac5caebddb842f8af53dab76bef831f. Root initially used the wrong review-status label; preflight 5e9a648c753e43f2a0743bfd0d57d60a rejected it before any invocation. The original review is retained. Its exact-status successor SHA 70445f8790d67988231126973935b10386eaf8f4dc814586d6b53f72d01415c8 passed fresh preflight 116f266c115c43339572fea3a62ee9b2, and one bounded32 apply is now running. These are capture counts, not overall completion or fitted accuracy. Native worker, source/build, cap9 treatment and all attempt ceilings remain unchanged. Discovery, fitting, confirmation and reserve have not started."
+s=s[:start]+new+s[end:]
+s += "\n\n### Settled r9 and next r10 admission "+datetime.now(timezone.utc).isoformat()+"\n\nThe first admitted v4 batch completed successfully; its report SHA is aa68f28542afb7cf6c32053fa46908fd244cb0199842d24ace966350ece6ca75. The independent root check rehashed every new request and attempt index and every locally recovered full-GET proof object. All 176 calibration dispatches are terminal. Last settled global/shared-calibration counts are 1022/426; all 60 auditors are settled. No reserve was opened. R10 uses a fresh pending snapshot and separate root review, with the status-label rejection and distinct correction preserved. The running r10 slice is not yet a completed capture.\n\nRoot also independently passed all 18 synthetic rich-auxiliary-v2 tests in action 3e607f5bbe5a4efaaf1e461f5458a11e against core SHA 023463084668553492dd6d9566627ab959f42ed0f6d01ea1097d1c8b80dff90b. The source review found a separate-store C_W interface gap; the production combined-store route is unaffected, and a preserved successor is being prepared. No scientific candidate is promoted or fitted on real measurements.\n"
+p.write_text(s)
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:38:11.134700+00:00 · **UTC completion:** 2026-10-30T21:38:11.194848+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cfa5b223c4b147c18730d8a358a54134/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 54261b8eee884bfc9fac0d7ab172ea0b</summary>
+
+**Why:** Refresh study-guide calibration checkpoint from independently verified settled176-attempt accounting
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;p=Path("../../../../../reports/study-guide/edinburgh-study-guide.html");s=p.read_text();a="<b>Verified calibration progress:</b> 144 worker attempts are settled: 143 outcomes and one previously approved transport ambiguity. Native cell accounting reports <b>26 of 48 configurations complete and 78 retained warm observations</b>";b="<b>Verified calibration progress:</b> 176 worker attempts are settled: 175 outcomes and one previously approved transport ambiguity. Native cell accounting reports <b>32 of 48 configurations complete and 96 retained warm observations</b>";assert s.count(a)==1;s=s.replace(a,b);s=s.replace("Its reviewed controller removes an unused source-hashing pass", "The current reviewed controller removes an unused source-hashing pass");p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:39:06.018767+00:00 · **UTC completion:** 2026-10-30T21:39:06.053125+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/54261b8eee884bfc9fac0d7ab172ea0b/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -213949,3 +214620,17 @@ Root read the pending final-closure/ownership builder and passed its5 synthetic 
 Root read the complete [integration map](capture-v10/evidence/qualification/source-renewal-integration-map-v1/README.md), recorded by review actionec8caac90eca46cf87124177c521176a (SHAbae83448b8ed4857617890277e16dd6bce63a1741b12c885c3640e63e6f1ac9f). The auxiliary and scientific controller candidates independently start from the same old controller; sequentially installing them would overwrite role routing. Eventual promotion must start from the full auxiliary candidate, merge only the scientific prediction hunk, regenerate the complete diff, renew exact scientific pins/source-delta allowlists, and pass normal native-input equality and source/qualification renewal once. No install may overlap current capture. The auxiliary controller diff file is stale; candidate bytes are the authority.
 
 The production model predecessor lacks a qualified T-only ingestion path. Its main-only StaticStore and manifest block restriction cannot admit auxiliary targets. Root directed the successor to implement exact T-role/catalog/static-versus-execution identity bridging and valid positive auxiliary weighting through nested validation, including C_R; λ0-only support is not the completed approved model scope. Existing112 T static cells/376 nodes provide descriptors but do not establish eligible deployed targets. W remains output-only and excluded from operator fitting. All main-only baselines, common main population, fold exclusions and original prediction barriers must remain. These are identified implementation gaps, not observed model results; no real timings were fitted or reserve data opened.
+
+
+### Actual read-only AWS ownership snapshot 2026-10-30T21:24:00.031340+00:00
+
+Root read the complete ownership checker and passed its nine synthetic tests in action 1e751495fd6b4389b1f486e421977772, then executed only its read APIs in action 19936c0d05084d84ae9edffb9304fe23. [Snapshot](capture-v10/evidence/qualification/aws-ownership-reconciliation-v1/observed-r1/observation.json), SHA 8edeb19a9f1cd6471dabd781bafafb56d1530b960b4200727a754718f46e82e7, records 68 phase-prefix functions across 29 listing pages. All seven saved main/output/auditor subjects are present and match their exact published ARN/version/package; all six selected saved main/output configuration comparisons match. The other 61 names are unresolved historical prefix matches, not deletion-approved resources.
+
+Tags were visible for all 68; published-version and alias listing were permission-denied for all 68. Known main functions lack a retained build_manifest tag, and the auditor has no retained fields in this narrow tag allowlist; those comparisons remain unresolved rather than proving package drift. Both output roles match all retained ownership-tag expectations. The observed nine layer references are phase-only consumers, not a complete account-wide dependency inventory. No environment variables, code-download URLs or nonphase function details were persisted. No write, worker Invoke, auditor Invoke or deletion occurred. This dated snapshot is not final cleanup authority and does not change benchmark admission.
+
+
+### Settled r9 and next r10 admission 2026-10-30T21:38:11.175909+00:00
+
+The first admitted v4 batch completed successfully; its report SHA is aa68f28542afb7cf6c32053fa46908fd244cb0199842d24ace966350ece6ca75. The independent root check rehashed every new request and attempt index and every locally recovered full-GET proof object. All 176 calibration dispatches are terminal. Last settled global/shared-calibration counts are 1022/426; all 60 auditors are settled. No reserve was opened. R10 uses a fresh pending snapshot and separate root review, with the status-label rejection and distinct correction preserved. The running r10 slice is not yet a completed capture.
+
+Root also independently passed all 18 synthetic rich-auxiliary-v2 tests in action 3e607f5bbe5a4efaaf1e461f5458a11e against core SHA 023463084668553492dd6d9566627ab959f42ed0f6d01ea1097d1c8b80dff90b. The source review found a separate-store C_W interface gap; the production combined-store route is unaffected, and a preserved successor is being prepared. No scientific candidate is promoted or fitted on real measurements.

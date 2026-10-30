@@ -1,0 +1,22 @@
+{
+  "README.md": {
+    "bytes": 5904,
+    "sha256": "27e27bce4614ad504bf34508aed562244c72025ba2c6f3239b959bcbb84c7489"
+  },
+  "capture.py": {
+    "bytes": 15143,
+    "sha256": "94c4a8bed604489ddd7c44ebffd6c8b2a74749763db5efaf7c5877b60a5a2d1c"
+  },
+  "nonlambda-context.json": {
+    "bytes": 651,
+    "sha256": "0d286b5093f029971783d155d9ee9d6d11f025fea304c86547a71e09ddb79493"
+  },
+  "test-receipt.json": {
+    "bytes": 268,
+    "sha256": "a272c12e92cf25c89c97d88db6073302223282fc2aac6686c38da4e29b28cd18"
+  },
+  "test_capture.py": {
+    "bytes": 8523,
+    "sha256": "1dbab130d9b0c589f8dbf43c8d0f8556df82337acd68ed47e28e5cfc174f85d0"
+  }
+}
