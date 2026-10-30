@@ -1,0 +1,14 @@
+{
+  "adapter_sha256": "40f5163a8ba269892d705f8b5cd179ec5075e568e7471d13a748cd1171ef5dd9",
+  "legacy_key_note": "Legacy v5 keys identify the narrow V6 successor; no native source change or baseline admission.",
+  "original_readiness_auditor_sha256": "ac4bcc12fe8ebae76efebcf6bc4ed3e2882ef624dfbc379e9e5409f9ea1ce98f",
+  "phase_auditor_sha256": "19847d8fea7bc3b7c403918dc601651ee246b8447d9d306beb82ad419f5cb7f2",
+  "reviewed_helper_generation": "Pending v4 exact two-view canonical raw-controller alias ownership",
+  "stress_auditor_original_path": "evidence/qualification/bounded-stress-driver-v1/audit_stress_sessions.py",
+  "stress_auditor_original_sha256": "e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387",
+  "stress_auditor_sha256": "e202ecfb14c0217c2ca1ab1d8e032d6684da5bec6a9107fc5aa5999c1d5d6387",
+  "v5_path": "evidence/qualification/measurement-fault-context-v2/fault_adapter.py",
+  "v5_sha256": "4f37dc540fab469b6640f4cb55bc11c868126a368b3e21dfe8caa295de8bbe93",
+  "v8_path": "evidence/qualification/partial-audit-continuation-v1/bounded-readiness-driver-v8/run_bounded_readiness.py",
+  "v8_sha256": "99bb82e4b27ed66e476536cf2f9792d7cf19d799eec33eb09c7e970fa11d62ae"
+}

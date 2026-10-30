@@ -1,0 +1,77 @@
+{
+  "files": {
+    "audit_measurement_sessions.py": {
+      "bytes": 33305,
+      "sha256": "19847d8fea7bc3b7c403918dc601651ee246b8447d9d306beb82ad419f5cb7f2"
+    },
+    "budget_adapter.py": {
+      "bytes": 1484,
+      "sha256": "5b46860d7b3eae542f2c5d93b35cdc4a4cea38f81771de2d6588c704d1c2b4e1"
+    },
+    "calibration.pending.json": {
+      "bytes": 1423,
+      "sha256": "01c899422016f73e63df06800ce3614b135e66d98cbf4c4942c0c68c6422cad9"
+    },
+    "cap_policy.py": {
+      "bytes": 7168,
+      "sha256": "ce298a56893f61fad25b70b6f7417089aee402a944df84c2aeac89022a987cae"
+    },
+    "context_contract.py": {
+      "bytes": 1242,
+      "sha256": "df48abc1c3520803508448fd7a583650038a278ebcdb28ccffa4869900ebd3b1"
+    },
+    "fault_contract.py": {
+      "bytes": 7231,
+      "sha256": "df1748ed512445a432ebb27399e9f991b4d61a93047706f9a5911901d4c15706"
+    },
+    "lambda_metadata.py": {
+      "bytes": 4540,
+      "sha256": "5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f"
+    },
+    "measurement_adapter.py": {
+      "bytes": 94983,
+      "sha256": "40f5163a8ba269892d705f8b5cd179ec5075e568e7471d13a748cd1171ef5dd9"
+    },
+    "measurement_supervisor.py": {
+      "bytes": 22548,
+      "sha256": "e2f45db5b9c6980aa0e791e9324e74072e1123308c09dec1319b23f92a2b6a90"
+    },
+    "overhead.pending.json": {
+      "bytes": 1418,
+      "sha256": "257b3097b632d2e038c15162ea8812e31a94decf8959fd3cdeab57701ce2e215"
+    },
+    "postresponse_scope.py": {
+      "bytes": 11293,
+      "sha256": "bc5dda5aec4985b1d6db708079d4f7a1bdcd00cb764a4262e4781f38b99e2400"
+    },
+    "resolution-row.expected.json": {
+      "bytes": 1349,
+      "sha256": "f4b4db9f27cd031fde86a1184867350c82ad9743d461d4b6d4939cca6be523c4"
+    },
+    "retry_verifier.py": {
+      "bytes": 3385,
+      "sha256": "0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8"
+    },
+    "session_s3_proxy.py": {
+      "bytes": 8477,
+      "sha256": "8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9"
+    },
+    "source-reuse-pins.json": {
+      "bytes": 1196,
+      "sha256": "72a07f069cd8aa41826ae93866aec3c087ec9a124771aa84a6aa0c855f620a1d"
+    },
+    "source_dedup_verifier.py": {
+      "bytes": 4200,
+      "sha256": "7920d227f7300d46622864529a6229b32c38519951b77e082404608845e8ae5e"
+    },
+    "source_hook.py": {
+      "bytes": 5042,
+      "sha256": "208902d537d16c59b4e886dca516dcc4335d5b0b6c76103b0be3e905129355d7"
+    },
+    "transport_entrypoint.py": {
+      "bytes": 13273,
+      "sha256": "3dfa2e5782c04b4bba5a596c3266ee9533c4d592a8c7615c41e771ce60c98e16"
+    }
+  },
+  "status": "PENDING_REVIEW_NO_ADMISSION"
+}

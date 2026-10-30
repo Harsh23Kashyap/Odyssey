@@ -1,0 +1,10 @@
+{
+  "action_id": "5d99e4e0618b43f3bcf1aee43bba160b",
+  "actual_gates_or_ledgers_validated": false,
+  "actual_source_closure_verifications": 0,
+  "sdk_calls": 0,
+  "status": "PASS",
+  "terminal_path": "evidence/actions/5d99e4e0618b43f3bcf1aee43bba160b/terminal.json",
+  "terminal_sha256": "e70ba16c6405ca965df55d9b136f4b32b8979a5693b63481eeb3d09dcc3031b0",
+  "tests": 35
+}
