@@ -125817,6 +125817,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 1c0c6a3836314ea7a9120b6c4a5b3a44 | run-local-entrypoint-with-postresponse-fullget-retries | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/1c0c6a3836314ea7a9120b6c4a5b3a44/started.json) |
 | 8d07cb58ed814527b32a5eb0755ddecb | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8d07cb58ed814527b32a5eb0755ddecb/started.json) |
 | 38ad8f82ec6e4ac89e76a05c1f591fc5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/38ad8f82ec6e4ac89e76a05c1f591fc5/terminal.json) |
+| 084146af035d4ebb8296b1f566846f12 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/084146af035d4ebb8296b1f566846f12/terminal.json) |
+| d0d89262a8d6446f9f46db3970470eda | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d0d89262a8d6446f9f46db3970470eda/terminal.json) |
+| e5e05616e6e2467bae5a3475005bdb32 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5e05616e6e2467bae5a3475005bdb32/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -210067,6 +210070,87 @@ python3 -c 'from pathlib import Path; from datetime import datetime, timezone; p
 [Machine receipt](capture-v10/evidence/actions/38ad8f82ec6e4ac89e76a05c1f591fc5/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 084146af035d4ebb8296b1f566846f12</summary>
+
+**Why:** Independent root check of staged production adapter v1 lifecycle before successor; synthetic fixtures only, no active installation
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -m unittest discover -s evidence/qualification/model-production-adapter-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T20:56:51.717497+00:00 · **UTC completion:** 2026-10-30T20:57:00.456415+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/084146af035d4ebb8296b1f566846f12/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d0d89262a8d6446f9f46db3970470eda</summary>
+
+**Why:** Record independently completed production-adapter synthetic check without promoting staged code or asserting real model fit
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; from datetime import datetime,timezone; p=Path("../ENGINEERING-JOURNAL.md"); f=p.open("a"); f.write("\n\n### Production adapter independent check "+datetime.now(timezone.utc).isoformat()+"\n\nRoot independently ran all five staged production-adapter-v1 synthetic lifecycle tests; action084146af035d4ebb8296b1f566846f12 passed in8.461s. This verifies its declared synthetic ingestion/freeze/prediction/evaluation/replay fixtures, not real discovery ingestion or improved accuracy. Peer-review hardening, native qualification-proof issuer, source/CLI integration and affected gate renewal remain outstanding. The v1 candidate is not installed. The same live calibration process remains active; partial ledger counts are not a completed-batch or overall-progress claim.\n"); f.close()'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T20:57:26.572249+00:00 · **UTC completion:** 2026-10-30T20:57:26.606946+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d0d89262a8d6446f9f46db3970470eda/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e5e05616e6e2467bae5a3475005bdb32</summary>
+
+**Why:** Prepare pending archive authority and seven known resource ownership metadata from saved receipts only; no AWS, payload/tree enumeration or deletion
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/final-closure-ownership-v1/prepare.py --root . --output evidence/qualification/final-closure-ownership-v1/metadata-r1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T20:59:12.413691+00:00 · **UTC completion:** 2026-10-30T20:59:12.528298+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e5e05616e6e2467bae5a3475005bdb32/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -213428,3 +213512,8 @@ The first v4 bounded32 apply has started. V2 and the unadmitted v3 remain unchan
 ### Full-plan review and current runbook 2026-10-30T20:56:10.830828+00:00
 
 Root read the complete full-plan audit and successor runbook. [Requirement audit](capture-v10/evidence/qualification/full-plan-gap-audit-v1/AUDIT.md) maps all approved sections to evidence and remaining dependencies; [current operational runbook](capture-v10/evidence/design/next-qualification-runbook-v4/runbook.md) preserves current source identities, exact cap9 scope, fresh-baseline review and ordinary finalizers. These are review artifacts, not qualification gates. The audit records missing final scenario, full qualification, scientific capture/evaluation, archive closure/replay and cleanup evidence. Existing historical source-recovery limitations remain explicit. Root also corrected the opening stale optimization wording; chronological prior claims remain intact. The original live v4 batch remains in progress, not restarted, and no reserve was inspected.
+
+
+### Production adapter independent check 2026-10-30T20:57:26.602585+00:00
+
+Root independently ran all five staged production-adapter-v1 synthetic lifecycle tests; action084146af035d4ebb8296b1f566846f12 passed in8.461s. This verifies its declared synthetic ingestion/freeze/prediction/evaluation/replay fixtures, not real discovery ingestion or improved accuracy. Peer-review hardening, native qualification-proof issuer, source/CLI integration and affected gate renewal remain outstanding. The v1 candidate is not installed. The same live calibration process remains active; partial ledger counts are not a completed-batch or overall-progress claim.
