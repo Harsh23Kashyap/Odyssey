@@ -1,0 +1,29 @@
+{
+  "auditor_invocations": 0,
+  "completed_utc": "2026-10-30T21:03:04.062969+00:00",
+  "objects": [
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 72373,
+      "http_status": 200,
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/f0e89cfc-79c2-471a-90af-89be00548fb3/jobs/job-00000000.json",
+      "path": "job-00000000.json",
+      "request_id": "W0RMT2JXK22A67QR",
+      "sha256": "12a867464799c4485f5c034457082c58b08cd7c0fe4eb6c807cab511aec52547",
+      "version_id": null
+    },
+    {
+      "bucket": "harsh-lambda-full-v1-356764711652",
+      "bytes": 148948,
+      "http_status": 200,
+      "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/f0e89cfc-79c2-471a-90af-89be00548fb3/results/job-00000000.json",
+      "path": "result-00000000.json",
+      "request_id": "PDADV9659MGRNN6E",
+      "sha256": "51973ada5990bb6f61de22aecb57ea88cdd1a8aa3c41ba253d6eac264641e7f1",
+      "version_id": null
+    }
+  ],
+  "scope": "Original accepted readiness auditor job0 documents only; no worker or auditor Invoke, no new qualification.",
+  "status": "FULL_GET_SHA_VERIFIED_NATIVE_DOCUMENTS",
+  "worker_invocations": 0
+}

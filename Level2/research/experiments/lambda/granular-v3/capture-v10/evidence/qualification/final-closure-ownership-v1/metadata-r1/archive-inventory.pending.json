@@ -1,0 +1,125 @@
+{
+  "authority_files": [
+    {
+      "bytes": 17441,
+      "path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/index.json",
+      "sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d"
+    },
+    {
+      "bytes": 9132,
+      "path": "evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1/output-deployment-index.json",
+      "sha256": "eafda36f386e4d96b250ce7015646a2536b774d454e6a097a947ea9ef76b1631"
+    },
+    {
+      "bytes": 2599,
+      "path": "evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1/output-role-qualification.json",
+      "sha256": "ca4d5eada18ffcd8197cd00d462636e4a0ee89edbbc20e5e4f4bf17f447c546b"
+    },
+    {
+      "bytes": 7298681,
+      "path": "python/archive_auditor_binding.json",
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+    },
+    {
+      "bytes": 7879958,
+      "path": "evidence/source/freeze.json",
+      "sha256": "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c"
+    },
+    {
+      "bytes": 7610,
+      "path": "evidence/build/manifest.json",
+      "sha256": "f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463"
+    },
+    {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 22282,
+      "path": "config/dataset-manifest.json",
+      "sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b"
+    },
+    {
+      "bytes": 9609729,
+      "path": "config/preinvoke-catalog.json",
+      "sha256": "447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd"
+    },
+    {
+      "bytes": 1166061,
+      "path": "config/auxiliary-preinvoke-catalog.json",
+      "sha256": "9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3"
+    },
+    {
+      "bytes": 29695,
+      "path": "config/workloads.json",
+      "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+    },
+    {
+      "bytes": 2507,
+      "path": "config/measurement-contract.json",
+      "sha256": "bdcd9b02b964aa66040d33396963994b06d30b4630d767d642c6266c8d55de52"
+    },
+    {
+      "bytes": 53282,
+      "path": "config/worker-measurement-catalog.json",
+      "sha256": "ba6cae6f294959070a7ae7ec07c584544f1ce4f58233e840cf56f4e0c2c50d90"
+    },
+    {
+      "bytes": 22857,
+      "path": "evidence/inputs/remote-full.json",
+      "sha256": "abf4695f9da82f4b4f03ebb63de89c2bf28d85ca829a4e24d7bfabec66af4bc6"
+    },
+    {
+      "bytes": 60993,
+      "path": "evidence/inputs/remote-heads.json",
+      "sha256": "8e8f7fb7f5e64a814c5cbed706de54883d0d1f8cbccf21dd5b564a5a7d31b044"
+    },
+    {
+      "bytes": 23215,
+      "path": "evidence/historical/v2/index.json",
+      "sha256": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344"
+    },
+    {
+      "bytes": 135050,
+      "path": "evidence/validation/operator-mapping.json",
+      "sha256": "ca5c942df4c02b5490aac9c77d20309ed5b59f6b393b4bbea5ab4c1e25f3c158"
+    }
+  ],
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "protected_payloads_opened": false,
+  "required_completion_sets": [
+    {
+      "authority": "current freeze/build plus actual archived bytes and source package receipts",
+      "subject": "actual current sources/dependencies/patches/build recipe/native binaries"
+    },
+    {
+      "authority": "remote-full/head manifests and fixed independent reference/export provenance",
+      "subject": "32 original inputs and20 main +31 auxiliary references/catalogs"
+    },
+    {
+      "authority": "native ledgers, per-attempt indexes, auditor fullGET proofs and immutable local/remote references; enumerate only under later reviewed scope",
+      "subject": "all ordinary accepted/failed/ambiguous/reconciled attempts and raw traces/platform logs"
+    },
+    {
+      "authority": "future actual scientific freeze/receipts and local-analysis archive manifest; not present in this pending inventory",
+      "subject": "actual model fit/prediction/evaluation/report and analysis code/dependency closure"
+    },
+    {
+      "authority": "future dedicated safe counts/hash/pass-fail receipt; no protected tree or payload enumeration by this builder",
+      "subject": "protected-block integrity-only closure"
+    },
+    {
+      "authority": "journal-at-close snapshot plus final terminal/upload/replay/cleanup receipts",
+      "subject": "final journal and actions, restoration pointers and retained-storage cost accounting"
+    }
+  ],
+  "scope": "Hash-bound metadata authorities only, not payload presence/durability verification. No tree/prefix enumeration.",
+  "sdk_calls": 0,
+  "status": "PENDING_FINAL_CAPTURE_AND_ARCHIVE_CLOSURE",
+  "unresolved": [
+    "Final evidence/closure/index.json not produced by this builder.",
+    "Complete remote raw audit is separate from retained local-analysis replay; no partial cache is called a full offline raw archive.",
+    "Future controller/role/model source identities must be refreshed through a new exact pending inventory after scientific promotion."
+  ]
+}

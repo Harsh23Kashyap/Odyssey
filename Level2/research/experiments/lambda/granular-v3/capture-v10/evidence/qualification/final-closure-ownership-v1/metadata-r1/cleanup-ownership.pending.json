@@ -1,0 +1,188 @@
+{
+  "account": "356764711652",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "delete_operations_implemented": false,
+  "execution_order": [
+    "final scientific and platform gates",
+    "complete local analysis closure + separate remote raw durability audit",
+    "real offline replay and closure upload",
+    "fresh complete owned-resource/consumer reconciliation and root review",
+    "exact owned function cleanup before last shared layer consumer cleanup",
+    "verify absences and record retained storage costs; retain all inputs/evidence"
+  ],
+  "known_functions": [
+    {
+      "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m1769",
+      "layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+      "live_existence_verified": false,
+      "must_verify_before_delete": [
+        "exact current account/region",
+        "fresh qualified/unqualified config versus saved code/source/build/version",
+        "current ownership tags and durable original creation/deployment receipt",
+        "no unowned aliases/versions/consumers",
+        "final archive and root cleanup review"
+      ],
+      "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+      "published_version": "1",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m1769:1",
+      "role": "main",
+      "saved_tags": null,
+      "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f"
+    },
+    {
+      "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m3072",
+      "layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+      "live_existence_verified": false,
+      "must_verify_before_delete": [
+        "exact current account/region",
+        "fresh qualified/unqualified config versus saved code/source/build/version",
+        "current ownership tags and durable original creation/deployment receipt",
+        "no unowned aliases/versions/consumers",
+        "final archive and root cleanup review"
+      ],
+      "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+      "published_version": "1",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m3072:1",
+      "role": "main",
+      "saved_tags": null,
+      "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f"
+    },
+    {
+      "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m6144",
+      "layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+      "live_existence_verified": false,
+      "must_verify_before_delete": [
+        "exact current account/region",
+        "fresh qualified/unqualified config versus saved code/source/build/version",
+        "current ownership tags and durable original creation/deployment receipt",
+        "no unowned aliases/versions/consumers",
+        "final archive and root cleanup review"
+      ],
+      "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+      "published_version": "1",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m6144:1",
+      "role": "main",
+      "saved_tags": null,
+      "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f"
+    },
+    {
+      "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m10240",
+      "layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+      "live_existence_verified": false,
+      "must_verify_before_delete": [
+        "exact current account/region",
+        "fresh qualified/unqualified config versus saved code/source/build/version",
+        "current ownership tags and durable original creation/deployment receipt",
+        "no unowned aliases/versions/consumers",
+        "final archive and root cleanup review"
+      ],
+      "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+      "published_version": "1",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m10240:1",
+      "role": "main",
+      "saved_tags": null,
+      "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f"
+    },
+    {
+      "build_manifest_sha256": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df",
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-v3-output-bc925309-10f7ff0e-m1769",
+      "layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+      "live_existence_verified": false,
+      "must_verify_before_delete": [
+        "exact current account/region",
+        "fresh qualified/unqualified config versus saved code/source/build/version",
+        "current ownership tags and durable original creation/deployment receipt",
+        "no unowned aliases/versions/consumers",
+        "final archive and root cleanup review"
+      ],
+      "package_sha256": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+      "published_version": "1",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-bc925309-10f7ff0e-m1769:1",
+      "role": "output",
+      "saved_tags": {
+        "build_manifest": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "deployment_intent": "b851da6738ed469bb6554884ae319022",
+        "source_freeze": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2",
+        "worker_role": "output"
+      },
+      "source_freeze_sha256": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2"
+    },
+    {
+      "build_manifest_sha256": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df",
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-v3-output-bc925309-10f7ff0e-m10240",
+      "layer_arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+      "live_existence_verified": false,
+      "must_verify_before_delete": [
+        "exact current account/region",
+        "fresh qualified/unqualified config versus saved code/source/build/version",
+        "current ownership tags and durable original creation/deployment receipt",
+        "no unowned aliases/versions/consumers",
+        "final archive and root cleanup review"
+      ],
+      "package_sha256": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+      "published_version": "1",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-bc925309-10f7ff0e-m10240:1",
+      "role": "output",
+      "saved_tags": {
+        "build_manifest": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df",
+        "campaign": "lambda-granular-v3-capture-r10",
+        "deployment_intent": "4ff140ef148e4173bf1f923500d3077b",
+        "source_freeze": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2",
+        "worker_role": "output"
+      },
+      "source_freeze_sha256": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2"
+    },
+    {
+      "cleanup_authorized": false,
+      "function_name": "harsh-lambda-granular-v3-r10-analysis-d4565f00e98f",
+      "live_existence_verified": false,
+      "package_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+      "published_version": "1",
+      "qualified_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-analysis-d4565f00e98f:1",
+      "role": "auditor",
+      "saved_tags": null,
+      "session_runtime_source_sha256": "dd4127d611fdcbea4e9e8f45a99d0f279fd80c49580958b09a1b29f083a01e06",
+      "source_manifest_sha256": "c5e7cb117f1f19e789f8fa94a49e8387a17dc38e470b47f9fb6ff593ad9ec228",
+      "unresolved": [
+        "original auditor deployment/create/tag ownership proof must be selected and reviewed; binding is not deletion permission"
+      ]
+    }
+  ],
+  "known_layer": {
+    "arn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry:1",
+    "cleanup_authorized": false,
+    "known_saved_consumers": [
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m1769:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m3072:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m6144:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m10240:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-bc925309-10f7ff0e-m1769:1",
+      "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-v3-output-bc925309-10f7ff0e-m10240:1"
+    ],
+    "layer_name": "harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-telemetry",
+    "package_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "unresolved": [
+      "fresh layer identity and all current consumers, including other historical generations, must be checked before deletion"
+    ],
+    "version": 1
+  },
+  "not_an_aws_resource_inventory": true,
+  "region": "us-west-1",
+  "s3_or_input_deletion_allowed": false,
+  "status": "PENDING_FINAL_ARCHIVE_AND_ROOT_CLEANUP_REVIEW",
+  "unresolved": [
+    "Other historical deployment/function/layer generations were not enumerated. Known seven is not proof that only seven resources exist.",
+    "Final close/archive-upload/remote raw audit/real analysis replay and exact root cleanup review are not complete."
+  ]
+}

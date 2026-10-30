@@ -1,0 +1,30 @@
+{
+  "README.md": {
+    "bytes": 5409,
+    "sha256": "2b95d5da0e8ad595fd3eb40188b2bbda46783814697b05e28bbcf039286d3042"
+  },
+  "additional-authorities.json": {
+    "bytes": 4088,
+    "sha256": "46fea4a4ad52b6c3fc39fb5f80e543466f6c437afaae7242dbb9f79226f3b602"
+  },
+  "execution-receipts.json": {
+    "bytes": 467,
+    "sha256": "50574a5adc4a3bd91bc54c16d3de2faeb491ff3e510b98f79c04b0f8d816747a"
+  },
+  "metadata-r1/archive-inventory.pending.json": {
+    "bytes": 5230,
+    "sha256": "b3e95d1e52d03d3867d03575a6fe812c596068289a3f57c86a1d0ae88221e4be"
+  },
+  "metadata-r1/cleanup-ownership.pending.json": {
+    "bytes": 10682,
+    "sha256": "c1ae554ed0cadd831341b63d34708f7801c141cba7338dfbcaccf0413f120cb7"
+  },
+  "prepare.py": {
+    "bytes": 10387,
+    "sha256": "6d3ed15686a7b0395ee330a48689c4a2e77cc4b207eaf5bb90f188264be26369"
+  },
+  "test_prepare.py": {
+    "bytes": 4201,
+    "sha256": "0b1b1379215f86500d12db225e2fc1b50f9dcf93d7f5883b1706e7426bc75b35"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "authorities": [
+    {
+      "base": "phase_parent",
+      "bytes": 8170969,
+      "path": "evidence/dependencies/index.json",
+      "scope": "Saved metadata authority, payload files not opened or enumerated",
+      "sha256": "5bfd5a4fa7b3a23021335820e4d52ba7690a02ad7c858716ee79166f8abd97ad"
+    },
+    {
+      "base": "phase_parent",
+      "bytes": 19942,
+      "path": "evidence/metadata/parquet/catalog.json",
+      "scope": "Saved metadata authority, payload files not opened or enumerated",
+      "sha256": "7b6cc4ed86674ddffc197731eb0740ec6997660b161f0c2331498a12263992d8"
+    },
+    {
+      "base": "phase_parent",
+      "bytes": 7083,
+      "path": "evidence/references/coverage.json",
+      "scope": "Saved metadata authority, payload files not opened or enumerated",
+      "sha256": "0a87330711c824c08fccaede5e587ca19a22b6b6b705e661ce16c9fdb9945caf"
+    },
+    {
+      "base": "phase_parent",
+      "bytes": 11871,
+      "path": "evidence/references/auxiliary/coverage.json",
+      "scope": "Saved metadata authority, payload files not opened or enumerated",
+      "sha256": "604c43f0a7ec3cc296dd51cf4f07eabd6b3033757a15c1796a2cc353a5e74b3b"
+    },
+    {
+      "base": "phase_parent",
+      "bytes": 12961,
+      "path": "evidence/historical-import/EXPORT-MANIFEST.json",
+      "scope": "Saved metadata authority, payload files not opened or enumerated",
+      "sha256": "07926f85c5196a78980d3c585f531388a2d3f0010ef57faa6a92c4d742dbe722"
+    },
+    {
+      "base": "capture_root",
+      "bytes": 658,
+      "path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/s3-worker-package.json",
+      "scope": "Saved source/build/archive metadata authority only; not revalidation of raw package or remote object",
+      "sha256": "193e8c647ab6312583ff6314cfa82bdd705bd6896c0f18b6f8695c155f3f081e"
+    },
+    {
+      "base": "capture_root",
+      "bytes": 665,
+      "path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/s3-telemetry-layer-package.json",
+      "scope": "Saved source/build/archive metadata authority only; not revalidation of raw package or remote object",
+      "sha256": "c18d828dd5cce4833a6d324ffb7e8b95f60a646a30b8bef999e285f3506bc948"
+    },
+    {
+      "base": "capture_root",
+      "bytes": 11347,
+      "path": "evidence/build/output-role-package-windowed-r1/prepared-r1/build-manifest.json",
+      "scope": "Saved source/build/archive metadata authority only; not revalidation of raw package or remote object",
+      "sha256": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df"
+    },
+    {
+      "base": "capture_root",
+      "bytes": 3181,
+      "path": "evidence/build/output-role-package-windowed-r1/prepared-r1/package-proof.json",
+      "scope": "Saved source/build/archive metadata authority only; not revalidation of raw package or remote object",
+      "sha256": "ebe8c7aea6bb65093ec1d2435b69e61e1199a5cb6a3e4fef0ea0a02e540793d5"
+    },
+    {
+      "base": "capture_root",
+      "bytes": 1647,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/package/deployment-config.json",
+      "scope": "Saved source/build/archive metadata authority only; not revalidation of raw package or remote object",
+      "sha256": "f9c092616c98f6b23014705e7e936595a0bb7d1eafd03f8d42c3e826a1509416"
+    },
+    {
+      "base": "capture_root",
+      "bytes": 338093,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/package/source-manifest.json",
+      "scope": "Saved source/build/archive metadata authority only; not revalidation of raw package or remote object",
+      "sha256": "f93ffec75dcac50e21e5270aea247e027579cc24ed9823c67266e1e30ee419b6"
+    }
+  ],
+  "canonical_journal": "phase_parent/ENGINEERING-JOURNAL.md; final snapshot deferred to close",
+  "protected_payloads_opened": false,
+  "status": "PENDING_FINAL_ARCHIVE_REVIEW_METADATA_ONLY"
+}

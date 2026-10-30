@@ -125823,6 +125823,15 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 5748494d82c0473d938405469f32fc98 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5748494d82c0473d938405469f32fc98/terminal.json) |
 | 777fa7a3def9424cafc2711f32ef246c | finalize-scenario-evidence | SUCCEEDED | [receipt](capture-v10/evidence/actions/777fa7a3def9424cafc2711f32ef246c/terminal.json) |
 | ef566888317c40b491974591730c33bc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ef566888317c40b491974591730c33bc/terminal.json) |
+| 6b7fdfa3acdd4e3ca4592671859903b6 | accepted-readiness-duckdb-reference-crosscheck | FAILED | [receipt](capture-v10/evidence/actions/6b7fdfa3acdd4e3ca4592671859903b6/terminal.json) |
+| 3708614a05664e469d0a955d069b2822 | accepted-readiness-duckdb-reference-crosscheck | FAILED | [receipt](capture-v10/evidence/actions/3708614a05664e469d0a955d069b2822/terminal.json) |
+| b00d010612cb48c89447367332b4cc1c | accepted-readiness-duckdb-reference-crosscheck | SUCCEEDED | [receipt](capture-v10/evidence/actions/b00d010612cb48c89447367332b4cc1c/terminal.json) |
+| 73ecee6bad9148aa8d8b9e4606417052 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/73ecee6bad9148aa8d8b9e4606417052/terminal.json) |
+| dcb3a3274854416b8fd108fbd60b4452 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dcb3a3274854416b8fd108fbd60b4452/terminal.json) |
+| 6d499826985c49feab9dad4e98d6eff7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d499826985c49feab9dad4e98d6eff7/terminal.json) |
+| 4709da6c24084c93916cd2c96ab0f8a1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4709da6c24084c93916cd2c96ab0f8a1/terminal.json) |
+| 8fc9194ead374b7cb9fba4a4696e36ac | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8fc9194ead374b7cb9fba4a4696e36ac/terminal.json) |
+| e2bdab13051f4dcead6aaccc3b46cd98 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e2bdab13051f4dcead6aaccc3b46cd98/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -210242,6 +210251,257 @@ python3 -
 [Machine receipt](capture-v10/evidence/actions/ef566888317c40b491974591730c33bc/terminal.json)
 
 </details>
+
+<details><summary>accepted-readiness-duckdb-reference-crosscheck · FAILED · 6b7fdfa3acdd4e3ca4592671859903b6</summary>
+
+**Why:** Crosscheck accepted readiness output rows against the existing 20 DuckDB references without rerunning queries; preserve historical coverage PENDING.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/readiness-duckdb-reference-crosscheck-v1/crosscheck.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:01:56.614672+00:00 · **UTC completion:** 2026-10-30T21:01:57.210980+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', 'evidence/qualification/readiness-duckdb-reference-crosscheck-v1/crosscheck.py', '--root', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6b7fdfa3acdd4e3ca4592671859903b6/terminal.json)
+
+</details>
+
+<details><summary>accepted-readiness-duckdb-reference-crosscheck · FAILED · 3708614a05664e469d0a955d069b2822</summary>
+
+**Why:** Crosscheck accepted readiness output rows against the existing 20 DuckDB references without rerunning queries; preserve historical coverage PENDING.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/readiness-duckdb-reference-crosscheck-v1/crosscheck.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:02:11.397876+00:00 · **UTC completion:** 2026-10-30T21:02:11.952524+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', 'evidence/qualification/readiness-duckdb-reference-crosscheck-v1/crosscheck.py', '--root', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3708614a05664e469d0a955d069b2822/terminal.json)
+
+</details>
+
+<details><summary>accepted-readiness-duckdb-reference-crosscheck · SUCCEEDED · b00d010612cb48c89447367332b4cc1c</summary>
+
+**Why:** Crosscheck accepted readiness output rows against the existing 20 DuckDB references without rerunning queries; preserve historical coverage PENDING.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/readiness-duckdb-reference-crosscheck-v1/crosscheck.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:02:33.049901+00:00 · **UTC completion:** 2026-10-30T21:02:33.548232+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "scope": "read-only saved-output comparison; no engine rerun, AWS, confirmation/reserve access, or ledger mutation"
+}
+```
+
+- [Artifact: evidence/qualification/readiness-duckdb-reference-crosscheck-v1/summary.json](capture-v10/evidence/qualification/readiness-duckdb-reference-crosscheck-v1/summary.json) · SHA-256 `3cc9ab825d393491c4970fb9df3567533bd3f0270e0c98c8ebc63420935b8b10`
+- [Artifact: evidence/qualification/readiness-duckdb-reference-crosscheck-v1/README.md](capture-v10/evidence/qualification/readiness-duckdb-reference-crosscheck-v1/README.md) · SHA-256 `9396599750102aaed0915c61d601ed9af6471d6469c57660914b2eeb258bdbb2`
+
+[Machine receipt](capture-v10/evidence/actions/b00d010612cb48c89447367332b4cc1c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 73ecee6bad9148aa8d8b9e4606417052</summary>
+
+**Why:** Read-only recover exact SHA-bound original accepted-readiness auditor job0 documents for native model-input provenance validation; no compute invocation
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/readiness-native-proof-rehydration-v1/rehydrate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:03:00.570345+00:00 · **UTC completion:** 2026-10-30T21:03:04.107107+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/73ecee6bad9148aa8d8b9e4606417052/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dcb3a3274854416b8fd108fbd60b4452</summary>
+
+**Why:** Independently rerun read-only readiness/DuckDB crosscheck computation and compare exact saved summary without query execution or overwriting evidence
+
+**Command:**
+
+~~~sh
+python3 -B -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:03:24.068721+00:00 · **UTC completion:** 2026-10-30T21:03:24.549646+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dcb3a3274854416b8fd108fbd60b4452/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6d499826985c49feab9dad4e98d6eff7</summary>
+
+**Why:** Independent root synthetic tests of staged archive/cleanup ownership preparer; no AWS calls or deletion implementation
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/final-closure-ownership-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:03:50.367769+00:00 · **UTC completion:** 2026-10-30T21:03:50.477915+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6d499826985c49feab9dad4e98d6eff7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4709da6c24084c93916cd2c96ab0f8a1</summary>
+
+**Why:** Independently recompute pending archive and cleanup metadata against saved immutable authorities; no live resource action
+
+**Command:**
+
+~~~sh
+python3 -B -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:03:57.780305+00:00 · **UTC completion:** 2026-10-30T21:03:57.880264+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4709da6c24084c93916cd2c96ab0f8a1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8fc9194ead374b7cb9fba4a4696e36ac</summary>
+
+**Why:** Record independently verified reference linkage, original proof recovery and pending final ownership metadata; preserve qualification limits
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:04:27.058328+00:00 · **UTC completion:** 2026-10-30T21:04:27.091913+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8fc9194ead374b7cb9fba4a4696e36ac/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e2bdab13051f4dcead6aaccc3b46cd98</summary>
+
+**Why:** Add independently verified saved-result crosscheck to engineering study explanation
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:04:37.472139+00:00 · **UTC completion:** 2026-10-30T21:04:37.506368+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e2bdab13051f4dcead6aaccc3b46cd98/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -213613,3 +213873,12 @@ Root independently ran all five staged production-adapter-v1 synthetic lifecycle
 ### Actual partial scenario finalization 2026-10-30T21:01:27.069407+00:00
 
 The ordinary scenario finalizer ran against current successful verify-local action c35b1af9c68f4f9a9d311c1c2bb9955c and its retained fixtures, with --no-publish. Action777fa7a3def9424cafc2711f32ef246c produced PARTIAL_PENDING_EVIDENCE (expected CLI exit2):20 executed local scenarios pass,112 production source identities bind without errors, and exact frozen input types are covered. Only checksum_failure,storage_pressure,upload_failure remain pending, each requiring the later completed deployed fault/platform evidence. No tests or worker queries were rerun, no AWS client was invoked, and no canonical scenario certificate or admission gate was published. This narrows the missing evidence without replacing the16 planned fault cases. [Immutable partial report](capture-v10/evidence/validation/scenario-runs/81c3a8dd4f8644c48c9687757c56be50/finalization.json), SHA 0813cbf78a741bbd30f8574867d619f82f41a9e0172b5424a05ed4f36b31d98a.
+
+
+### Independent reference and archive-preparation evidence 2026-10-30T21:04:27.087251+00:00
+
+Root read the complete saved readiness/DuckDB crosscheck implementation and independently recomputed its exact summary (actiondcb3a3274854416b8fd108fbd60b4452). All40 COMPLETE readiness configurations and42 successful current-worker outputs match all20 query/scale reference pairs under each saved numerical policy. The original producer actionb00d010612cb48c89447367332b4cc1c and summary SHA3cc9ab825d393491c4970fb9df3567533bd3f0270e0c98c8ebc63420935b8b10 remain linked. [Crosscheck](capture-v10/evidence/qualification/readiness-duckdb-reference-crosscheck-v1/README.md). This compares saved result values and identities; it reruns no engine and rehashes no source Parquet bytes. Historical coverage PENDING remains unchanged.
+
+Original accepted-readiness ca3e2071-96fa-4d68-9bf5-aaad24b52b2e auditor job0/result documents were recovered by read-only S3 GET in action73ecee6bad9148aa8d8b9e4606417052. Exact original sizes72373/148948 and SHAs12a86746…/51973ada… match. [Recovery metadata](capture-v10/evidence/qualification/readiness-native-proof-rehydration-v1/objects-r1/rehydration.json) records bothHTTP200 responses. No worker or auditor was invoked. The original session remains legitimately reconciled PARTIAL; its individual verified job and native qualification remain distinct. The native proof issuer is still staged.
+
+Root read the pending final-closure/ownership builder and passed its5 synthetic tests (6d499826985c49feab9dad4e98d6eff7), then independently recomputed its actual saved-metadata outputs exactly (4709da6c24084c93916cd2c96ab0f8a1). [Pending closure recipe](capture-v10/evidence/qualification/final-closure-ownership-v1/README.md) identifies4 main,2 output and1 auditor function plus6 saved shared-layer consumer references. Every cleanup-authorized/live-verified flag stays false. These7 known functions are not a complete AWS inventory, nor a cleanup authorization or finished archive. Fresh ownership/version/consumer checks and final closure/replay remain required before removal.
