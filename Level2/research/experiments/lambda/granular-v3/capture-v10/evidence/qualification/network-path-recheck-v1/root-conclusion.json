@@ -1,0 +1,17 @@
+{
+  "time_utc": "2026-10-30T14:21:04.712537+00:00",
+  "status": "AWS_TLS_PATH_BLOCKED",
+  "aws_cli_identity_verified": false,
+  "owner_reported_browser_success": true,
+  "aws_cli_error": "ReadTimeoutError at regional signin /v1/token",
+  "dns_override_result": "Fresh addresses did not restore certificate-verified TLS",
+  "independent_python_tls": {
+    "sts": "handshake timeout",
+    "signin": "handshake timeout",
+    "github": "TLSv1.3 success"
+  },
+  "aws_worker_dispatch_delta": 0,
+  "no_certificate_verification_disabled": true,
+  "next_cloud_dependency": "Working AWS TLS plus verified Edinburgh STS identity; then revalidate admission and fresh counters",
+  "local_progress": "auxiliary exact reference binding, permit ownership recovery, actual role evidence issuer and explicit compatibility review"
+}
