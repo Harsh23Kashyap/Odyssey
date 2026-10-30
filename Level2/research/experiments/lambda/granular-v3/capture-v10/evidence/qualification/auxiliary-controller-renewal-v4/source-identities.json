@@ -1,0 +1,27 @@
+{
+  "files": {
+    "README.md": "7818ea2843bbd9505521df9eab33438e72e9a7340b752da12afa22027d9e30e1",
+    "auxiliary_roles.diff": "e56644706e7922cb12a6b801c3d86c29e8964b9a92ea570767a2312b8e9dc65c",
+    "candidate/auxiliary_roles.py": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40",
+    "candidate/campaign.py": "ead205d6082cb432b282ed44c33f8cb46b48e31e2f7af4973e10155e3e4ed754",
+    "candidate/controller.py": "7d5c1f285fe3041d98a8ba7028f164c26c0a27cd363902f4681ce62c59f64cea",
+    "candidate/layer_boundary.py": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+    "candidate/t_witness.py": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+    "candidate/worker_roles.py": "daaf96a424ff1c98a1eaf1bf0ed32b58a86a1f240e31d70100a1398c2201f7ef",
+    "closure.json": "e9feb5f4e294b76a2807c1340f6753ef4db205da0c1f2f30d900c617574562c9",
+    "existing-t-bindings.json": "07752143e5aef823859b823f8116e3e70a0cd617fe45600d630478048dbd1e28",
+    "test_execution.py": "3707eceee2e697434087fc062084da070d7d24d08420a61864331f8d5e8bff4f",
+    "test_reference_identity.py": "8576bba2ec48e511ebbbe74f5b85a345ef951a8d9af3f8d7ee575efe0183d792"
+  },
+  "status": "FROZEN_STAGED_UNQUALIFIED",
+  "tests": {
+    "actual_independent_reference_bindings": 28,
+    "actual_static_plan_bindings": 112,
+    "actual_witness_documents": 5,
+    "methods": 8,
+    "passed": true,
+    "role_envelope": "SYNTHETIC_TEMPORARY_NOT_ISSUED",
+    "sdk_calls": 0,
+    "tool_chunk": "866080"
+  }
+}

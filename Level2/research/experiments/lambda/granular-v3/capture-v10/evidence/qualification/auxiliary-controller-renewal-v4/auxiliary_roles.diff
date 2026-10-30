@@ -1,0 +1,11 @@
+--- v3/auxiliary_roles.py
++++ v4/auxiliary_roles.py
+@@ -63,7 +63,7 @@
+         plan = json.loads(bound(root, row['preinvoke_plan']).read_bytes())
+         reference = json.loads(bound(root, row['reference']).read_bytes())
+         need(all(plan.get('cell', {}).get(k) == v for k, v in cell.items()) and plan['cell'].get('template') == template and plan.get('sql_sha256') == template['sql_sha256'] and plan.get('query_executed') is False, 'T_PLAN_BINDING_CHANGED')
+-        need(reference.get('identity') == cell['template_id'] and reference.get('scale_factor') == cell['scale_factor'] and reference.get('sql_sha256') == template['sql_sha256'] and isinstance(reference.get('digest'), dict), 'T_REFERENCE_BINDING_CHANGED')
++        need(reference.get('identity') == f"{cell['template_id']}-SF{cell['scale_factor']}" and reference.get('scale_factor') == cell['scale_factor'] and reference.get('sql_sha256') == template['sql_sha256'] and isinstance(reference.get('digest'), dict), 'T_REFERENCE_BINDING_CHANGED')
+         by_id[cell['cell_id']] = row
+     return {'role': 'auxiliary_t', 'manifest_sha256': manifest_ref['sha256'], 'manifest': m, 'cells': by_id, 'functions': output_role['functions']}
+ 
