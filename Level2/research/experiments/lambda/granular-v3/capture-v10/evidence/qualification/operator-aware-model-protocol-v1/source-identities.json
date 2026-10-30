@@ -1,0 +1,28 @@
+{
+  "active_source_changes": 0,
+  "aws_calls": 0,
+  "confirmation_or_reserve_reads": 0,
+  "files": {
+    "PROPOSAL.md": {
+      "bytes": 16418,
+      "sha256": "43933a197fb9dc30343626cd55d74e53e7c51d8b4bdb414cd357fed08008d775"
+    },
+    "protocol.proposed.json": {
+      "bytes": 5542,
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+    }
+  },
+  "model_fits": 0,
+  "query_summary_columns": 28,
+  "skill_boundary": "Design only; approved context supplied decisions, no new questions or implementation. No memory/history or external publication edits.",
+  "skills": [
+    "brainstorming",
+    "data-scientist"
+  ],
+  "source_descriptor_sha256": "fce29fed01482816a0d6fc56a474093bd690d59db6c541fa894c1357f7441c77",
+  "static_cells": 160,
+  "static_feature_columns": 16,
+  "static_nodes": 2984,
+  "status": "STAGED_DESIGN_ONLY_PENDING_ROOT_REVIEW",
+  "timing_target_or_measurement_reads": 0
+}
