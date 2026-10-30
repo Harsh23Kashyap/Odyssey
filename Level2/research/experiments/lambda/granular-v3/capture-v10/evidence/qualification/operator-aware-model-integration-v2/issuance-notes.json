@@ -1,0 +1,8 @@
+{
+  "initial_manifest_attempt": {
+    "output_chunk": "a5ce99",
+    "result": "FAILED_BEFORE_WRITE",
+    "reason": "relative_path.relative_to_absolute_root",
+    "repair": "Resolve package against current root before inventory; no source changes or tests replaced."
+  }
+}

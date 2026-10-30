@@ -1,0 +1,87 @@
+{
+  "schema": "staged-operator-discovery-core-source-v2",
+  "status": "NOT_DEPLOYABLE_PARTIAL_INTEGRATION",
+  "files": [
+    {
+      "path": "evidence/qualification/operator-aware-model-integration-v2/core.py",
+      "bytes": 11310,
+      "sha256": "34bf80ef7ce896a23f0a2738928e9398701fa212f1073f3e858be6203c5eb57d"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-integration-v2/foundation.py",
+      "bytes": 14292,
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-integration-v2/test_core.py",
+      "bytes": 6850,
+      "sha256": "efdccf8e0248306297576568d56c2879eddeca85c3ea6459f49973443d0443e6"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-integration-v2/adapter-pins.json",
+      "bytes": 4625,
+      "sha256": "a7b36497a6d477ece7cc18cb545587260e08a051d857b330c9f93b96fcbcf1eb"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-integration-v2/SEAM-NOTES.md",
+      "bytes": 7304,
+      "sha256": "0a8e185a366a8233337aeb4b6092ea4fd3e301ad09e490c050473173df06bbe4"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-integration-v2/issuance-notes.json",
+      "bytes": 272,
+      "sha256": "14f2c62e3aa42ced0847279cba56ac4e27f4a93280415b9d773abbb4ce05b259"
+    }
+  ],
+  "references": [
+    {
+      "path": "evidence/qualification/operator-aware-model-protocol-v1/protocol.proposed.json",
+      "bytes": 5542,
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-candidate-v1/source-identities.json",
+      "bytes": 2470,
+      "sha256": "341896b481f9db1f0ca4a63182dbf255a57bbd9630be1a52e62690cbeca32815"
+    },
+    {
+      "path": "evidence/qualification/model-pipeline-gap-review-v1/candidate/models.py",
+      "bytes": 76136,
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
+    },
+    {
+      "path": "config/preinvoke-catalog.json",
+      "bytes": 9609729,
+      "sha256": "447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd"
+    },
+    {
+      "path": "evidence/qualification/operator-static-descriptors-v2/descriptors.root-r1.json",
+      "bytes": 4604886,
+      "sha256": "fce29fed01482816a0d6fc56a474093bd690d59db6c541fa894c1357f7441c77"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-integration-v1/core.py",
+      "bytes": 10599,
+      "sha256": "e57c29e6a1d272633d30b9958e6c51ce71c44fea5bf226ef942e9a6817ccfa4c"
+    }
+  ],
+  "validation": {
+    "test_count": 9,
+    "result": "PASS",
+    "output_chunk": "0a5726",
+    "synthetic_cells": 15,
+    "measured_targets_read": false,
+    "aws_calls": 0,
+    "protected_data_access": false,
+    "local_prior_seconds": 3.381,
+    "local_final_seconds": 3.522
+  },
+  "remaining": [
+    "schema4 strict loader/receipts",
+    "pre-dispatch durable prediction issuance",
+    "evaluate/explanation/offline replay integration",
+    "production qualified target/provenance ingestion",
+    "holdout diagnostic/report integration"
+  ],
+  "predecessor_manifest_sha256": "53585c8afed2e3a68bd9145ac6169bc1bc95e90281df17059a8354e2a2be3ce3"
+}
