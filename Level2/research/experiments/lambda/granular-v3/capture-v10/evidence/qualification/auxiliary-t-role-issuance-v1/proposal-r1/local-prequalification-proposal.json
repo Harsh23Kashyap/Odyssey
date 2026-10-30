@@ -1,0 +1,90 @@
+{
+  "bootstrap_helper_memory_qualified": false,
+  "claims": {
+    "aws_t_tested": false,
+    "aws_w_tested": false,
+    "bounded_digest_witness": true,
+    "local_t_fixture_witness": true
+  },
+  "controller_source_closure": "PENDING_RENEWAL",
+  "evidence": [
+    {
+      "path": "evidence/qualification/local-t-wrapper-vm-v1/verified-result-r1.json",
+      "sha256": "725785ff43133b8f0f236164f5ee6972f4a4ede8f71ca3104d9bb23921c0fcce"
+    },
+    {
+      "path": "evidence/qualification/local-t-wrapper-vm-v1/guest-run-r1/preparation.json",
+      "sha256": "08fca0c68dbcae7ec9464db58749ee3b6531deed23a1f2f177fb9d2a5bafcc4a"
+    },
+    {
+      "path": "evidence/qualification/local-t-stream-wrapper-v3/prepared-r1/preparation.json",
+      "sha256": "c5a0fb1f1900cb7f2f4dc2fb30e4fb77cf12ce5139a3d5805fc598718c8f791b"
+    },
+    {
+      "path": "evidence/qualification/local-t-wrapper-build-v1/build-r1/result.json",
+      "sha256": "09af9e8b035c1f0f88c14fb42ef908195b0fceeb318f46f681001d26c8513856"
+    },
+    {
+      "path": "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/freeze.json",
+      "sha256": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2"
+    },
+    {
+      "path": "evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1/output-role-qualification.json",
+      "sha256": "ca4d5eada18ffcd8197cd00d462636e4a0ee89edbbc20e5e4f4bf17f447c546b"
+    },
+    {
+      "path": "evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/result/summary.json",
+      "sha256": "bc94009f4c7062b6540b236b53092032ac210f3f63c3f0a91b5c4334897afe8c"
+    },
+    {
+      "path": "evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/result/run-plan-binding.json",
+      "sha256": "f90a0b89275b6fb86fdd56685b7cbba1a24f4a5b6724c0f3c18b8a3e684debde"
+    },
+    {
+      "path": "evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/artifact-hashes.tsv",
+      "sha256": "9bf4e5281afc3c66932a3dd43749a53e7b0285a688c28f9204f840f7b73ef400"
+    },
+    {
+      "path": "evidence/qualification/output-only-deployment-v2/deployment-plan-windowed-v4/root-linux-review-r1.json",
+      "sha256": "11dac7c067adae128851c9717a376c64c9c47e1da5eae04c7ade0442e0c493c7"
+    }
+  ],
+  "local_t_witness_chain": {
+    "verified_result": {
+      "path": "evidence/qualification/local-t-wrapper-vm-v1/verified-result-r1.json",
+      "sha256": "725785ff43133b8f0f236164f5ee6972f4a4ede8f71ca3104d9bb23921c0fcce"
+    },
+    "vm_preparation": {
+      "path": "evidence/qualification/local-t-wrapper-vm-v1/guest-run-r1/preparation.json",
+      "sha256": "08fca0c68dbcae7ec9464db58749ee3b6531deed23a1f2f177fb9d2a5bafcc4a"
+    },
+    "worker_source_freeze": {
+      "path": "evidence/qualification/output-only-deployment-v2/source-freezes/output-digest-windowed-r1/freeze.json",
+      "sha256": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2"
+    },
+    "wrapper_build": {
+      "path": "evidence/qualification/local-t-wrapper-build-v1/build-r1/result.json",
+      "sha256": "09af9e8b035c1f0f88c14fb42ef908195b0fceeb318f46f681001d26c8513856"
+    },
+    "wrapper_preparation": {
+      "path": "evidence/qualification/local-t-stream-wrapper-v3/prepared-r1/preparation.json",
+      "sha256": "c5a0fb1f1900cb7f2f4dc2fb30e4fb77cf12ce5139a3d5805fc598718c8f791b"
+    }
+  },
+  "main_campaign_admitted": false,
+  "ordinary_campaign_qualification": "NOT_ISSUED",
+  "proposal_only": true,
+  "scope": "LOCAL_FUNCTIONAL_W_AND_SYNTHETIC_T01_SHARED_SOURCE_ONLY",
+  "shared_worker_identity": {
+    "build_manifest_sha256": "10f7ff0e40943c7f75251f1f7b6346f8276ac8f159cb836049b2d27005da97df",
+    "package_sha256": "5ac139394f1b9bca82da89759e46d72b2395c49f6a2fc0088ae05e6dacc67e8b",
+    "source_freeze_sha256": "bc925309bb10bd913566c2ad3757680709636c2f346780847173c16cabdeb3f2",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7"
+  },
+  "status": "PASSED_LOCAL_AUXILIARY_PREQUALIFICATION",
+  "w_local_cases": {
+    "deployed_execution": "NOT_EXERCISED",
+    "negative": 5,
+    "positive": 6
+  }
+}

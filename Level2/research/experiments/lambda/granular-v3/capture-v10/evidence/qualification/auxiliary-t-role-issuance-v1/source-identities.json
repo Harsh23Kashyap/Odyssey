@@ -1,0 +1,28 @@
+{
+  "actual_staging_tool_chunk": "8d5f14",
+  "files": {
+    "README.md": "7355335a44ccd709292997a76de4cec58b20f460c243652dea9d9d5a20da1064",
+    "controller-source-closure.json": "093f65ae433a9a738c0409dbadb61bd840eb0930bd7404d4e198bfd1c4b6676b",
+    "inputs.json": "5034bcbeb4b90b1f1603ef897ad273c53b69ef31ddb5dc67266f31f83ceb00d7",
+    "issue_t_role.py": "904ec3ccf665d55a98760dee63ceff5ceba426903ecac79504e56a5c8414e01a",
+    "proposal-r1/author-execution-binding.json": "bcc3eb6fe48e3fb42162f64ab444ab8ba957fdf344f5a1feb02dc172448a1412",
+    "proposal-r1/auxiliary-t-role-candidate.json": "15023e15e15c9af19d3fe9fbd201fcf4e041d5effec433460f6be08599df0f93",
+    "proposal-r1/local-prequalification-proposal.json": "fd53bc35ac9f151f58987245c88646959763016bd2b4c13c97adc147cd47874a",
+    "proposal-r1/proposal-validation.json": "7019545f64963bfec8e14d87a0bec59e2aecf6bff6d4163a9558ea79d3de599c",
+    "proposal-r1/rootview-files.json": "3c80da99b99e67dfde0b6843abd6417b4854563fd2dc551c90f775c9d22affed",
+    "sources/auxiliary_roles.py": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40",
+    "sources/campaign.py": "ead205d6082cb432b282ed44c33f8cb46b48e31e2f7af4973e10155e3e4ed754",
+    "sources/controller.py": "7d5c1f285fe3041d98a8ba7028f164c26c0a27cd363902f4681ce62c59f64cea",
+    "sources/layer_boundary.py": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+    "sources/t_witness.py": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+    "sources/worker_roles.py": "437e11131c8fdf3b32cc4a53912e7137e5a49744e7fe91581f3811396c614a32",
+    "test_issuer.py": "7847428d16d83fea2d572a9631852b5550951372a08688988369eaffda786851"
+  },
+  "status": "FROZEN_STAGED_REAL_EVIDENCE_PROPOSAL_NOT_ACTIVE",
+  "tests": {
+    "actual_sdk_calls": 0,
+    "methods": 5,
+    "passed": true,
+    "tool_chunk": "e76eff"
+  }
+}

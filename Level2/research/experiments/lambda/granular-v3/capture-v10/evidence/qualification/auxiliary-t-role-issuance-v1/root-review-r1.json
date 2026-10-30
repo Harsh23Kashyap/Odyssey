@@ -1,0 +1,15 @@
+{
+  "status": "ROOT_REVIEWED_LOCAL_PROPOSAL_ONLY",
+  "time_utc": "2026-10-30T14:27:18.674156+00:00",
+  "pins": {
+    "source-identities.json": "ce8051a94386f8bf2a528413027c9e4fc8dcb9e35b41f35dfa88062160e1a31b",
+    "issue_t_role.py": "904ec3ccf665d55a98760dee63ceff5ceba426903ecac79504e56a5c8414e01a",
+    "proposal-r1/auxiliary-t-role-candidate.json": "15023e15e15c9af19d3fe9fbd201fcf4e041d5effec433460f6be08599df0f93",
+    "proposal-r1/local-prequalification-proposal.json": "fd53bc35ac9f151f58987245c88646959763016bd2b4c13c97adc147cd47874a"
+  },
+  "root_test_action": "eb7134e117a243d99dccae62e85448a3",
+  "active_installation": false,
+  "ordinary_campaign_admission": false,
+  "aws_execution_claimed": false,
+  "next_dependency": "Exact source compatibility closure and ordinary qualification; runtime-specific remaining gates remain required"
+}

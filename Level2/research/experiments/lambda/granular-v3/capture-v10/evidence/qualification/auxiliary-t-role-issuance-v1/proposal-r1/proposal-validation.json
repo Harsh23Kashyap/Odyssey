@@ -1,0 +1,21 @@
+{
+  "active_mutations": false,
+  "aws_calls": 0,
+  "copied_input_bytes": 73402429,
+  "copied_input_files": 416,
+  "hardlinks_created": 0,
+  "independent_t_reference_bindings": 28,
+  "memory_qualification": false,
+  "ordinary_campaign_qualification": "NOT_ISSUED",
+  "proposal_manifest_sha256": "15023e15e15c9af19d3fe9fbd201fcf4e041d5effec433460f6be08599df0f93",
+  "proposal_qualification_sha256": "fd53bc35ac9f151f58987245c88646959763016bd2b4c13c97adc147cd47874a",
+  "rootview": "evidence/qualification/auxiliary-t-role-issuance-v1/proposal-r1/rootview",
+  "source_closure": "PENDING_CONTROLLER_RENEWAL_AND_CATALOG_NATIVE_INPUT_POLICY_REVIEW",
+  "status": "STAGED_REAL_T_ROLE_PROPOSAL_VALIDATED_NOT_INSTALLED",
+  "t_plan_bindings": 112,
+  "t_witness_documents": 5,
+  "w_local_negative_cases": 5,
+  "w_local_positive_cases": 6,
+  "w_manifest_sha256": "6004d9229e5bb80ad5d7668835d61a8bf49b9ab2ae0477a71f4c4236584abf95",
+  "worker_invocations": 0
+}

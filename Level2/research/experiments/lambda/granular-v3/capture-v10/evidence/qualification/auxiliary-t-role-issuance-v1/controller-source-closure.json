@@ -1,0 +1,50 @@
+{
+  "base_closure": {
+    "path": "evidence/qualification/auxiliary-controller-renewal-v4/closure.json",
+    "sha256": "e9feb5f4e294b76a2807c1340f6753ef4db205da0c1f2f30d900c617574562c9"
+  },
+  "change": "Six-source integration replaces worker_roles with exact reviewed437e source-pin boundary; aux/Txx-SFx/witness/normalizer retained. Minimal loader rootview exercises four modules only, not full CLI runtime.",
+  "files": [
+    {
+      "bytes": 11066,
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40",
+      "source_path": "evidence/qualification/auxiliary-t-role-issuance-v1/sources/auxiliary_roles.py",
+      "target": "python/auxiliary_roles.py"
+    },
+    {
+      "bytes": 82394,
+      "sha256": "ead205d6082cb432b282ed44c33f8cb46b48e31e2f7af4973e10155e3e4ed754",
+      "source_path": "evidence/qualification/auxiliary-t-role-issuance-v1/sources/campaign.py",
+      "target": "python/campaign.py"
+    },
+    {
+      "bytes": 177596,
+      "sha256": "7d5c1f285fe3041d98a8ba7028f164c26c0a27cd363902f4681ce62c59f64cea",
+      "source_path": "evidence/qualification/auxiliary-t-role-issuance-v1/sources/controller.py",
+      "target": "python/controller.py"
+    },
+    {
+      "bytes": 1267,
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+      "source_path": "evidence/qualification/auxiliary-t-role-issuance-v1/sources/layer_boundary.py",
+      "target": "python/layer_boundary.py"
+    },
+    {
+      "bytes": 3646,
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+      "source_path": "evidence/qualification/auxiliary-t-role-issuance-v1/sources/t_witness.py",
+      "target": "python/t_witness.py"
+    },
+    {
+      "bytes": 23945,
+      "sha256": "437e11131c8fdf3b32cc4a53912e7137e5a49744e7fe91581f3811396c614a32",
+      "source_path": "evidence/qualification/auxiliary-t-role-issuance-v1/sources/worker_roles.py",
+      "target": "python/worker_roles.py"
+    }
+  ],
+  "main_campaign_admitted": false,
+  "native_source_changed": false,
+  "new_catalog_native_input_policy_review_pending": true,
+  "source_renewal_pending": true,
+  "status": "STAGED_CONTROLLER_SOURCE_SUBJECTS_NOT_FROZEN_OR_INSTALLED"
+}
