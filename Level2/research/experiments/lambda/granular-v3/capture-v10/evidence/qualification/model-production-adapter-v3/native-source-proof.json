@@ -1,0 +1,71 @@
+{
+  "status": "SOURCE_ONLY_REFERENCE_ANALYSIS_NOT_REUSE_AUTHORIZATION",
+  "rust_files_scanned": 15115,
+  "inventory_sha256": "15b84dbba740c9bf764a32f02f72e3eaa452fc65f4c2994be84a2bb74b42b471",
+  "direct_protocol_references": [],
+  "project_literal_includes": [
+    {
+      "source": "src/auxiliary.rs",
+      "literal": "../config/workloads.json"
+    },
+    {
+      "source": "src/bin/bootstrap.rs",
+      "literal": "../../config/campaign.json"
+    },
+    {
+      "source": "src/bin/bootstrap.rs",
+      "literal": "../../config/dataset-manifest.json"
+    },
+    {
+      "source": "src/bin/bootstrap.rs",
+      "literal": "../../config/campaign.json"
+    },
+    {
+      "source": "src/bin/bootstrap.rs",
+      "literal": "../../config/campaign.json"
+    },
+    {
+      "source": "src/bin/bootstrap.rs",
+      "literal": "../../config/campaign.json"
+    },
+    {
+      "source": "src/bin/telemetry_extension_allocator.rs",
+      "literal": "../../config/telemetry-allocation-contract-v2.json"
+    },
+    {
+      "source": "src/lib.rs",
+      "literal": "../config/sql/Q1.sql"
+    },
+    {
+      "source": "src/lib.rs",
+      "literal": "../config/sql/Q3.sql"
+    },
+    {
+      "source": "src/lib.rs",
+      "literal": "../config/sql/Q6.sql"
+    },
+    {
+      "source": "src/lib.rs",
+      "literal": "../config/sql/Q9.sql"
+    },
+    {
+      "source": "src/lib.rs",
+      "literal": "../config/sql/Q18.sql"
+    },
+    {
+      "source": "src/lib.rs",
+      "literal": "../config/dataset-manifest.json"
+    },
+    {
+      "source": "src/lib.rs",
+      "literal": "../config/dataset-manifest.json"
+    },
+    {
+      "source": "src/lib.rs",
+      "literal": "../vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs"
+    }
+  ],
+  "campaign_current_rule": "requires_worker_rebuild returns true for every config path; no exemption installed",
+  "required_next_step": "Rebuild or separately reviewed exact-path/exact-content source compatibility amendment plus unchanged full native input inventory; absence of direct Rust reference alone does not admit reuse.",
+  "candidate_protocol_sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+}

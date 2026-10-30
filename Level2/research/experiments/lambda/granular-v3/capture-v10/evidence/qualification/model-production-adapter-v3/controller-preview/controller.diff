@@ -1,0 +1,17 @@
+--- a/python/controller.py
++++ b/python/controller.py
+@@ -2143,12 +2143,10 @@
+                 global_remaining=capacity['remaining_global'], trace_expected=True)
+         prediction = None
+         if block == 'confirmation':
+-            from models import receipt
++            from model_production_adapter.controller_bridge import prepare_prediction
+             with timer.measure('frozen_prediction_prepare_and_persist'):
+                 model = json.loads((root / 'evidence/models/frozen.json').read_text())
+-                snapshot = dict(request, feature_snapshots={'preinvoke': request['preinvoke_snapshot']})
+-                prediction = receipt(model, snapshot)
+-                atomic_create_json(base / 'prediction.json', prediction)
++                prediction = prepare_prediction(root, base, model, request)
+                 append_jsonl(root / 'evidence/predictions/confirmation.jsonl', prediction)
+         dispatch = {'record_type': 'DISPATCH', 'schema_version': 3, 'block': block, 'cell_id': cell['cell_id'],
+                     'attempt_id': attempt_id, 'request_sha256': digest(base / 'request.json'),

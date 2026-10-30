@@ -1,0 +1,237 @@
+{
+  "active_changes": false,
+  "actual_measurement_fitting": false,
+  "authorized_readiness_provenance_check": true,
+  "aws_calls": 0,
+  "combined_proposal": {
+    "path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/combined-source.pending.json",
+    "sha256": "2f54c47683f6fd8433d647d891819353fa4fc5e7682e1a8061302da755fa9f5f"
+  },
+  "files": [
+    {
+      "bytes": 15511,
+      "path": "evidence/qualification/model-production-adapter-v3/README.md",
+      "sha256": "ea37c4395c2cff748302945ebc38dca3684a74ed1293fe387d545ba449ec6f1e"
+    },
+    {
+      "bytes": 5542,
+      "path": "evidence/qualification/model-production-adapter-v3/analysis/model-protocol.json",
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+    },
+    {
+      "bytes": 9461,
+      "path": "evidence/qualification/model-production-adapter-v3/auxiliary.py",
+      "sha256": "e62bc6d736397b732b357c888d2a2ae2e25205bcf90683af3a495b172db9f066"
+    },
+    {
+      "bytes": 3221,
+      "path": "evidence/qualification/model-production-adapter-v3/cli.py",
+      "sha256": "7c9a4ed3a7be7c77a7fcf1d4c9e0ecbe129a58c864a793dbaa3075dd8a9dd8b0"
+    },
+    {
+      "bytes": 7565,
+      "path": "evidence/qualification/model-production-adapter-v3/combined_promotion.py",
+      "sha256": "c87fabd19ca12fcc6ede9f546ac95443b051af1c7c176bc4ce36970b04e37161"
+    },
+    {
+      "bytes": 1129,
+      "path": "evidence/qualification/model-production-adapter-v3/controller-preview/controller.diff",
+      "sha256": "5f6313dbbf8ffd46fc4d457a6eb79fe696bdad7972bc8b7b329f9a6c124f0344"
+    },
+    {
+      "bytes": 166918,
+      "path": "evidence/qualification/model-production-adapter-v3/controller-preview/controller.py.candidate",
+      "sha256": "f412209ad466f27336ccaaa07b66213322f388c31153d57f5864bd4b258c7016"
+    },
+    {
+      "bytes": 416,
+      "path": "evidence/qualification/model-production-adapter-v3/controller-preview/promotion.pending.json",
+      "sha256": "165d73a684a9da078bada9d39ffec3019f96d69251edee7571fcd9e5cfb07bb3"
+    },
+    {
+      "bytes": 597,
+      "path": "evidence/qualification/model-production-adapter-v3/controller_bridge.py",
+      "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867"
+    },
+    {
+      "bytes": 687,
+      "path": "evidence/qualification/model-production-adapter-v3/development-failures.json",
+      "sha256": "4cbfbffadefe8f63812a2b6aba4cbc46b2d3414aaf7c50bb10bde9d48203bb43"
+    },
+    {
+      "bytes": 6705,
+      "path": "evidence/qualification/model-production-adapter-v3/excluded.py",
+      "sha256": "dd8d9a48b8d93c686fd76db5dd582134eb30a3bd5c3a86ab09e5e74f1272aa05"
+    },
+    {
+      "bytes": 587,
+      "path": "evidence/qualification/model-production-adapter-v3/issuer-pins.json",
+      "sha256": "82c2d5a8d9dbb5e6db65297c6a514f232c7530cc81e0d2421263c72d5a2d8066"
+    },
+    {
+      "bytes": 828,
+      "path": "evidence/qualification/model-production-adapter-v3/native-signature-r2.json",
+      "sha256": "1154cb4103f3f9841f814bd1441a3ea8dcb9702157c7ea0c5e02174a0ec48a7f"
+    },
+    {
+      "bytes": 2165,
+      "path": "evidence/qualification/model-production-adapter-v3/native-source-proof.json",
+      "sha256": "56e3b2bd3a80983ad3c9af3c6d5be846d1025164e497b70deb1472a5112f2306"
+    },
+    {
+      "bytes": 10944,
+      "path": "evidence/qualification/model-production-adapter-v3/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    {
+      "bytes": 2420,
+      "path": "evidence/qualification/model-production-adapter-v3/native_signature.py",
+      "sha256": "f1b0c275f4533eb103a1b618b414316a6d48d3c1b3a012c4fc47e9d3e153732f"
+    },
+    {
+      "bytes": 2571,
+      "path": "evidence/qualification/model-production-adapter-v3/operations_hook.py",
+      "sha256": "f40525c5a33e392fe80d1ea36cdf770aa41c8822492736fe80a88a1ee69a75a8"
+    },
+    {
+      "bytes": 26670,
+      "path": "evidence/qualification/model-production-adapter-v3/pipeline.py",
+      "sha256": "c55e817e1fb450e3fd8ea07985ba247d934e9c824b94e17287af45ab2557dc3a"
+    },
+    {
+      "bytes": 2149,
+      "path": "evidence/qualification/model-production-adapter-v3/promotion.py",
+      "sha256": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc"
+    },
+    {
+      "bytes": 4625,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/adapter-pins.json",
+      "sha256": "a7b36497a6d477ece7cc18cb545587260e08a051d857b330c9f93b96fcbcf1eb"
+    },
+    {
+      "bytes": 19642,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/core.py",
+      "sha256": "711c11af4d1b13bea8b4f386e72694897ecbbc1e8e7db95b804cb70371effe0b"
+    },
+    {
+      "bytes": 14292,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/foundation.py",
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229"
+    },
+    {
+      "bytes": 9165,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/T_descriptor_selector.py",
+      "sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626"
+    },
+    {
+      "bytes": 13514,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "bytes": 17578,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/application_timing.py",
+      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825"
+    },
+    {
+      "bytes": 3363,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/closure.json",
+      "sha256": "6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae"
+    },
+    {
+      "bytes": 11417,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/frozen_parser/extract_descriptors.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "bytes": 8098,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/historical_transfer.py",
+      "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c"
+    },
+    {
+      "bytes": 9729,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/historical_v2_inference.py",
+      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343"
+    },
+    {
+      "bytes": 76136,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/legacy_science.py",
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
+    },
+    {
+      "bytes": 10030,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/plan_diff.py",
+      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b"
+    },
+    {
+      "bytes": 21014,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/reporting.py",
+      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9"
+    },
+    {
+      "bytes": 9060,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/rust_debug.py",
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
+    },
+    {
+      "bytes": 11417,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/static_descriptor_parser.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "bytes": 12128,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/legacy/workloads.py",
+      "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7"
+    },
+    {
+      "bytes": 24010,
+      "path": "evidence/qualification/model-production-adapter-v3/runtime/schema4.py",
+      "sha256": "48c6a59e5fcc925a74900d92da4d42cceb01a03a3a7723dc1e125475fabc5a70"
+    },
+    {
+      "bytes": 1774,
+      "path": "evidence/qualification/model-production-adapter-v3/scientific_loader.py",
+      "sha256": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735"
+    },
+    {
+      "bytes": 7813,
+      "path": "evidence/qualification/model-production-adapter-v3/test_operations.py",
+      "sha256": "c600f14f868c9272aba31ad64bd90c1d2af4d537531a764523a0b3532deb2d0f"
+    },
+    {
+      "bytes": 34078,
+      "path": "evidence/qualification/model-production-adapter-v3/test_pipeline.py",
+      "sha256": "57d39d5d1bf10393db5968f161be56acd0dcf75edb5179b6dd6a1ddbc212173a"
+    },
+    {
+      "bytes": 3070,
+      "path": "evidence/qualification/model-production-adapter-v3/tests-v3-final.log",
+      "sha256": "034d18210292133fe191f9a69b09152d0d86946e3f40565da52ff936b0b09a2c"
+    },
+    {
+      "bytes": 3070,
+      "path": "evidence/qualification/model-production-adapter-v3/tests-v3-r1.log",
+      "sha256": "ce870b60911b99db4a44039129a2974b2c797bc894c26080cd3c3d28f7424a84"
+    }
+  ],
+  "frozen_utc": "2026-10-30T22:27:43.152510+00:00",
+  "limits": [
+    "No active install or gate admission",
+    "positive operations hook tests use autospec actual source-verifier signature and explicit synthetic scientific doubles",
+    "relocated actual scientific lifecycle separately tested on synthetic campaign",
+    "native signature for V3 combined proposal still requires root full byte inventory/reuse verification; unchanged-native policy predicate alone is not admission"
+  ],
+  "predecessor": {
+    "path": "evidence/qualification/model-production-adapter-v2/source-identities.json",
+    "sha256": "b879928ca363b226aca291a8392b29cf44ca3647c704e5414ef083479e30175a"
+  },
+  "schema": "STAGED_MODEL_PRODUCTION_ADAPTER_V3_FROZEN_BYTES",
+  "status": "STAGED_ONLY_NOT_INSTALLED_OR_ADMITTED",
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evidence/qualification/model-production-adapter-v3 -p 'test_*.py' -v",
+    "elapsed_seconds": 24.571,
+    "exit_code": 0,
+    "log_sha256": "034d18210292133fe191f9a69b09152d0d86946e3f40565da52ff936b0b09a2c",
+    "tests_passed": 22
+  }
+}

@@ -1,0 +1,27 @@
+test_all_positive_operations_use_actual_source_verifier_signature (test_operations.Operations.test_all_positive_operations_use_actual_source_verifier_signature) ... ok
+test_enum_rejection_before_any_path_reads (test_operations.Operations.test_enum_rejection_before_any_path_reads) ... ok
+test_installed_package_closed_science_and_output_boundary (test_operations.Operations.test_installed_package_closed_science_and_output_boundary) ... ok
+test_original_admitted_terminal_is_unique_and_immutable (test_operations.Operations.test_original_admitted_terminal_is_unique_and_immutable) ... ok
+test_output_alias_escape_and_safe_nested_destination (test_operations.Operations.test_output_alias_escape_and_safe_nested_destination) ... ok
+test_relocated_actual_synthetic_lifecycle (test_operations.Operations.test_relocated_actual_synthetic_lifecycle) ... ok
+test_report_escape_refuses_before_evaluation (test_operations.Operations.test_report_escape_refuses_before_evaluation) ... ok
+test_actual_request_shape_only_and_projection_negatives (test_pipeline.Pipeline.test_actual_request_shape_only_and_projection_negatives) ... ok
+test_auxiliary_held_tuple_rule (test_pipeline.Pipeline.test_auxiliary_held_tuple_rule) ... ok
+test_cli_freeze_and_diff_only_promotion (test_pipeline.Pipeline.test_cli_freeze_and_diff_only_promotion) ... ok
+test_discovery_only_scopes_and_manifest_tamper (test_pipeline.Pipeline.test_discovery_only_scopes_and_manifest_tamper) ... ok
+test_merged_aux_controller_and_pin_renewal_diff_only (test_pipeline.Pipeline.test_merged_aux_controller_and_pin_renewal_diff_only) ... ok
+test_native_config_reuse_not_silently_exempted (test_pipeline.Pipeline.test_native_config_reuse_not_silently_exempted) ... ok
+test_native_readiness_issuer_no_training (test_pipeline.Pipeline.test_native_readiness_issuer_no_training) ... ok
+test_operations_gates_precede_any_model_read (test_pipeline.Pipeline.test_operations_gates_precede_any_model_read) ... ok
+test_qualified_T_positive_rich_nested_freeze_predict_replay (test_pipeline.Pipeline.test_qualified_T_positive_rich_nested_freeze_predict_replay) ... ok
+test_qualified_W_evidence_never_operator_targets (test_pipeline.Pipeline.test_qualified_W_evidence_never_operator_targets) ... ok
+test_real_T_static_bytes_do_not_admit_targets (test_pipeline.Pipeline.test_real_T_static_bytes_do_not_admit_targets) ... ok
+test_self_contained_scientific_bytes_and_transitive_imports (test_pipeline.Pipeline.test_self_contained_scientific_bytes_and_transitive_imports) ... ok
+test_static_only_request_and_boolean_nested_audit_guards (test_pipeline.Pipeline.test_static_only_request_and_boolean_nested_audit_guards) ... ok
+test_temp_campaign_ingest_freeze_dispatch_evaluate_report_replay (test_pipeline.Pipeline.test_temp_campaign_ingest_freeze_dispatch_evaluate_report_replay) ... ok
+test_typed_excluded_failures_and_exact_transport_resolution (test_pipeline.Pipeline.test_typed_excluded_failures_and_exact_transport_resolution) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 24.458s
+
+OK

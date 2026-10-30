@@ -1,0 +1,29 @@
+{
+  "status": "DEVELOPMENT_FAILURES_PRESERVED_IN_EXPLANATION",
+  "actual_test_outputs": "tool output in this agent turn; final log separate",
+  "failures": [
+    {
+      "run": "initial-focused",
+      "exit": 1,
+      "issues": [
+        "missing actions dependency import path",
+        "macOS /var alias assertion"
+      ]
+    },
+    {
+      "run": "second-focused",
+      "exit": 1,
+      "issues": [
+        "synthetic frozen bundle missing model_sha256"
+      ]
+    },
+    {
+      "run": "initial-native-terminal",
+      "exit": 1,
+      "issues": [
+        "native admission raw-line digest differs from scientific canonical digest"
+      ]
+    }
+  ],
+  "active_changes": false
+}

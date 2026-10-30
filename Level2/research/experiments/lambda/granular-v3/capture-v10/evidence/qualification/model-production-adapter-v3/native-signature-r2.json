@@ -1,0 +1,14 @@
+{
+  "build_toolchain_profile_launcher_binary_reuse_validated": false,
+  "combined_proposal_sha256": "3fe21c9ecaa773b2a683c96d082706e7158be1a859da9eaba3fb16827d66d226",
+  "maps_equal": true,
+  "model_protocol_active_config_added": false,
+  "native_after_signature_sha256": "ec6cd7a83f8f9650e6f8662c4c255b901522617be81ee19089a4cb71058331b3",
+  "native_before_signature_sha256": "ec6cd7a83f8f9650e6f8662c4c255b901522617be81ee19089a4cb71058331b3",
+  "native_input_bytes_verified": 742855625,
+  "native_input_count": 24413,
+  "policy": "Existing exact auxiliary output-catalog exemption; no new model config exemption",
+  "source_compatibility_or_gate_issued": false,
+  "source_freeze_sha256": "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+  "status": "NATIVE_SOURCE_INPUT_MAPS_IDENTICAL_NOT_BUILD_ADMISSION"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "DIFF_ONLY_NOT_INSTALLED",
+  "controller_previous_sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+  "controller_candidate_sha256": "f412209ad466f27336ccaaa07b66213322f388c31153d57f5864bd4b258c7016",
+  "required_new_package": "python/model_production_adapter",
+  "runtime_legacy_pin_renewal_required": true,
+  "source_compatibility_and_capture_readmission_required": true
+}

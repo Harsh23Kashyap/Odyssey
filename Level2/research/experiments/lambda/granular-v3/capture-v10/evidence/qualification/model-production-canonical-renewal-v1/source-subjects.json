@@ -1,0 +1,229 @@
+{
+  "files": [
+    {
+      "bytes": 7577,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/config/output-fixture-catalog.json",
+      "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+      "target": "config/output-fixture-catalog.json"
+    },
+    {
+      "bytes": 86958,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/archive_auditor_session.py",
+      "sha256": "e34d86049c231f3777e4389f13e399a414cb7dd805c50ab417da8deeaba1746d",
+      "target": "python/archive_auditor_session.py"
+    },
+    {
+      "bytes": 11066,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/auxiliary_roles.py",
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40",
+      "target": "python/auxiliary_roles.py"
+    },
+    {
+      "bytes": 83377,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/campaign.py",
+      "sha256": "ea0f7ad71800766fff7883b25f027c055db5cdf62c584a13ab55e8b1c064a206",
+      "target": "python/campaign.py"
+    },
+    {
+      "bytes": 177487,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/controller.py",
+      "sha256": "b1805bde9419a82fef92a9b77b6975a559181b93f34cf1f7822dd53ec75aff6c",
+      "target": "python/controller.py"
+    },
+    {
+      "bytes": 1267,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/layer_boundary.py",
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+      "target": "python/layer_boundary.py"
+    },
+    {
+      "bytes": 64,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/__init__.py",
+      "sha256": "cce628792d9e89dabff4eeb21a856994036bdfc8b07c2f0bba377b007cdaff86",
+      "target": "python/model_production_adapter/__init__.py"
+    },
+    {
+      "bytes": 5542,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/analysis/model-protocol.json",
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486",
+      "target": "python/model_production_adapter/analysis/model-protocol.json"
+    },
+    {
+      "bytes": 9461,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/auxiliary.py",
+      "sha256": "e62bc6d736397b732b357c888d2a2ae2e25205bcf90683af3a495b172db9f066",
+      "target": "python/model_production_adapter/auxiliary.py"
+    },
+    {
+      "bytes": 3221,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/cli.py",
+      "sha256": "7c9a4ed3a7be7c77a7fcf1d4c9e0ecbe129a58c864a793dbaa3075dd8a9dd8b0",
+      "target": "python/model_production_adapter/cli.py"
+    },
+    {
+      "bytes": 597,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/controller_bridge.py",
+      "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867",
+      "target": "python/model_production_adapter/controller_bridge.py"
+    },
+    {
+      "bytes": 6705,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/excluded.py",
+      "sha256": "dd8d9a48b8d93c686fd76db5dd582134eb30a3bd5c3a86ab09e5e74f1272aa05",
+      "target": "python/model_production_adapter/excluded.py"
+    },
+    {
+      "bytes": 587,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/issuer-pins.json",
+      "sha256": "bb6476d87e173d7f56e42090fa0f93069215992594f08cab35a235313b32d0e0",
+      "target": "python/model_production_adapter/issuer-pins.json"
+    },
+    {
+      "bytes": 10944,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819",
+      "target": "python/model_production_adapter/native_issuer.py"
+    },
+    {
+      "bytes": 2571,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/operations_hook.py",
+      "sha256": "f40525c5a33e392fe80d1ea36cdf770aa41c8822492736fe80a88a1ee69a75a8",
+      "target": "python/model_production_adapter/operations_hook.py"
+    },
+    {
+      "bytes": 26670,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/pipeline.py",
+      "sha256": "c55e817e1fb450e3fd8ea07985ba247d934e9c824b94e17287af45ab2557dc3a",
+      "target": "python/model_production_adapter/pipeline.py"
+    },
+    {
+      "bytes": 2149,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/promotion.py",
+      "sha256": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc",
+      "target": "python/model_production_adapter/promotion.py"
+    },
+    {
+      "bytes": 4625,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/adapter-pins.json",
+      "sha256": "9333bd8a94ebc270e40ce1d00f599d7b553797e804cdb7534540ea8ab933b767",
+      "target": "python/model_production_adapter/runtime/adapter-pins.json"
+    },
+    {
+      "bytes": 19642,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/core.py",
+      "sha256": "711c11af4d1b13bea8b4f386e72694897ecbbc1e8e7db95b804cb70371effe0b",
+      "target": "python/model_production_adapter/runtime/core.py"
+    },
+    {
+      "bytes": 14292,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/foundation.py",
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229",
+      "target": "python/model_production_adapter/runtime/foundation.py"
+    },
+    {
+      "bytes": 9165,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/T_descriptor_selector.py",
+      "sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626",
+      "target": "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py"
+    },
+    {
+      "bytes": 13514,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+      "target": "python/model_production_adapter/runtime/legacy/actions.py"
+    },
+    {
+      "bytes": 17578,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/application_timing.py",
+      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+      "target": "python/model_production_adapter/runtime/legacy/application_timing.py"
+    },
+    {
+      "bytes": 3363,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/closure.json",
+      "sha256": "6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae",
+      "target": "python/model_production_adapter/runtime/legacy/closure.json"
+    },
+    {
+      "bytes": 11417,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+      "target": "python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py"
+    },
+    {
+      "bytes": 8098,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/historical_transfer.py",
+      "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c",
+      "target": "python/model_production_adapter/runtime/legacy/historical_transfer.py"
+    },
+    {
+      "bytes": 9729,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/historical_v2_inference.py",
+      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+      "target": "python/model_production_adapter/runtime/legacy/historical_v2_inference.py"
+    },
+    {
+      "bytes": 76136,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/legacy_science.py",
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30",
+      "target": "python/model_production_adapter/runtime/legacy/legacy_science.py"
+    },
+    {
+      "bytes": 10030,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/plan_diff.py",
+      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+      "target": "python/model_production_adapter/runtime/legacy/plan_diff.py"
+    },
+    {
+      "bytes": 21014,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/reporting.py",
+      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9",
+      "target": "python/model_production_adapter/runtime/legacy/reporting.py"
+    },
+    {
+      "bytes": 9060,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/rust_debug.py",
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+      "target": "python/model_production_adapter/runtime/legacy/rust_debug.py"
+    },
+    {
+      "bytes": 11417,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/static_descriptor_parser.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+      "target": "python/model_production_adapter/runtime/legacy/static_descriptor_parser.py"
+    },
+    {
+      "bytes": 12128,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/legacy/workloads.py",
+      "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7",
+      "target": "python/model_production_adapter/runtime/legacy/workloads.py"
+    },
+    {
+      "bytes": 24010,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/runtime/schema4.py",
+      "sha256": "48c6a59e5fcc925a74900d92da4d42cceb01a03a3a7723dc1e125475fabc5a70",
+      "target": "python/model_production_adapter/runtime/schema4.py"
+    },
+    {
+      "bytes": 1774,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/model_production_adapter/scientific_loader.py",
+      "sha256": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735",
+      "target": "python/model_production_adapter/scientific_loader.py"
+    },
+    {
+      "bytes": 3646,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/t_witness.py",
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+      "target": "python/t_witness.py"
+    },
+    {
+      "bytes": 23945,
+      "candidate_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4/candidate/python/worker_roles.py",
+      "sha256": "437e11131c8fdf3b32cc4a53912e7137e5a49744e7fe91581f3811396c614a32",
+      "target": "python/worker_roles.py"
+    }
+  ],
+  "proposal_path": "evidence/qualification/model-production-adapter-v3/combined-proposal-r4",
+  "proposal_sha256": "2f54c47683f6fd8433d647d891819353fa4fc5e7682e1a8061302da755fa9f5f",
+  "schema": "EXACT_COMBINED_SOURCE_SUBJECTS_V1"
+}
