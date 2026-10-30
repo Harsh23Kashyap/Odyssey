@@ -1,0 +1,69 @@
+{
+  "schema": "operator-aware-model-candidate-foundation-v1",
+  "status": "STAGED_FOUNDATION_NOT_ACTIVE",
+  "owned_files": [
+    {
+      "path": "evidence/qualification/operator-aware-model-candidate-v1/foundation.py",
+      "bytes": 13083,
+      "sha256": "d99210684e6c3578266b19b8580dd5a169b32573165be5ce38dda7d30f0bc60e"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-candidate-v1/test_foundation.py",
+      "bytes": 7062,
+      "sha256": "2c4632e9a78c69c04c0150a635f7dce2b13961c513212b068646efd01cfdffce"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-candidate-v1/README.md",
+      "bytes": 5275,
+      "sha256": "05e8479fa3e626ece0c348d81d074b97dc8112eda763c86a6ba98c3931702c4f"
+    }
+  ],
+  "read_only_references": [
+    {
+      "path": "evidence/qualification/operator-aware-model-protocol-v1/protocol.proposed.json",
+      "bytes": 5542,
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-protocol-v1/PROPOSAL.md",
+      "bytes": 16418,
+      "sha256": "43933a197fb9dc30343626cd55d74e53e7c51d8b4bdb414cd357fed08008d775"
+    },
+    {
+      "path": "evidence/qualification/operator-static-descriptors-v2/descriptors.root-r1.json",
+      "bytes": 4604886,
+      "sha256": "fce29fed01482816a0d6fc56a474093bd690d59db6c541fa894c1357f7441c77"
+    },
+    {
+      "path": "evidence/qualification/operator-static-descriptors-v2/extract_descriptors.py",
+      "bytes": 11417,
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "path": "config/preinvoke-catalog.json",
+      "bytes": 9609729,
+      "sha256": "447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd"
+    },
+    {
+      "path": "python/models.py",
+      "bytes": 74558,
+      "sha256": "d45d3316e49512686e73259291a577300cbc727c5680eb40b88217b0df9bdd83"
+    }
+  ],
+  "validation": {
+    "tests": 10,
+    "result": "PASS",
+    "output_chunk": "05d730",
+    "fits": "SYNTHETIC_ONLY",
+    "actual_static_scope": {
+      "cells": 160,
+      "nodes": 2984
+    }
+  },
+  "limits": [
+    "No active edits or promotion",
+    "No measurement timing targets read",
+    "No AWS or reserve access",
+    "No full pipeline integration or model selection claim"
+  ]
+}
