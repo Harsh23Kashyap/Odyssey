@@ -1,0 +1,27 @@
+Measurement32 cap9 v3 — staged process-owned source-verification deduplication
+
+Status PENDING REVIEW; no baseline generated or approved, no ACK, query, SDK, install or actual source-closure verification by this package. V2 and source-verification-dedup-v1 remain unchanged.
+
+The successor preserves the exact native source freeze/build/canonical qualification, owner decision830baa…, excluded original resolution, calibration48-cell cap8 except the exact approved cap9 cell, overhead320-cell cap8,32-attempt orchestration cadence, global15584, auditor1536, shared634/2291, normal CellState and ACK retirement, and all existing transport/session/fullGET guards. It changes control-package paths/pins and adds an explicitly declared process adapter. No worker/config bytes or scientific protocol changes.
+
+source_dedup_verifier.py carries the same private transformation as verifier242e…: discard only identity.artifacts hashing while retaining both source_paths calls, approval state, inventory equality, contained/size checks, full current and archived SHA per call, and freezeSHA return. The constructor is hardened beyond v1: hashes original module bytes; rejects lexical source symlink components; compiles those exact bytes without executing module code; compares declared function code/name/module/globals/closures to the compiled functions (including known contextmanager wrappers); checks digest/source_paths and Path/json namespace aliases; extracts the two function texts directly from AST, never inspect or linecache. No result, stat or source-verification cache exists.
+
+source_hook.installed owns exactly archive.verify_sources, campaign.verify_sources and controller.verify_sources. Original object equality is required before installation. Matching same-thread nested scopes reuse ownership, not a verification result. Foreign aliases/roots/thread ownership refuse. Every invocation still runs the full transformed verifier. Normal/error exits restore all three original aliases; stolen aliases cause refusal after restoring. No lock acquisition is added. This integration does not replace existing live gate/ledger/counter/budget checks.
+
+The existing cap_policy.installed_policy encloses this hook in builder, supervisor snapshots/apply and transport child. Its unchanged original normalization/runpy behavior is wrapped, and the actual runpy-loaded campaign namespace must contain the owned verifier alias before original main executes. Child scopes are new process-local ownership; nothing from a parent cache/token is trusted. Source and native identities continue to describe the original files truthfully; the executed control transformation is declared separately.
+
+Provenance: a mandatory source_verification_adapter reference is in pending/reviewed baselines, batch reviews and owned ACKs. Child engineering action inputs include both new helper files. Journal events identify installation, every completed source verification and each calibration/overhead DISPATCH with the adapter/verifier SHA. Runtime dependencies, helper pins, source-reuse-pins, context-index and builder INDEX_SHA were refreshed coherently.
+
+Offline tests
+
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/measurement-context32-cap9-v3 -p 'test_*.py' -v
+
+Final31 tests PASS action5a7362b5218f45a7b0d4b53926295267. They retain17 v2 tests (ordinary inherited ACK/fullGET/CellState/owner/cap bounds); legacy fake cap-policy namespace cases explicitly call the original policy layer because they intentionally lack real module origins. New cases exercise actual module aliases and exact real campaign main/runpy namespace in fresh interpreters, normal and exception restoration, nested/foreign/stolen ownership, current/archive mutation with no stale result, callable replacement with same filename/name, stale linecache denial, source symlink and foreign dependency rejection. The nine original/new synthetic verifier equivalence cases run against the hardened constructor too.
+
+Limits: lifecycle tests substitute the verifier BODY with a synthetic full-content check to avoid another actual24534-file verification; the equivalence cases execute real source function text on temporary files. Fresh transport entry tests exercise actual _run_target and installed policy/runpy path but mock the existing transport backend context and action/dispatch/telemetry boundaries, using exception-only botocore stand-ins; there is no SDK session/client or AWS claim. Existing fullGET tests independently retain their documented FakeS3/result-validation scope. The original v1 actual comparison was19.925s vs15.099s once; this hardened successor has not repeated that closure comparison and makes no new speedup/ETA claim.
+
+Future root commands only AFTER current batch and auditor session are settled and independent review passes:
+
+python3 -B evidence/qualification/measurement-context32-cap9-v3/prepare_measurement_baseline.py --root . --block calibration --output evidence/qualification/measurement-context32-cap9-v3/calibration-next.pending.json
+
+Root must review the freshly generated pending baseline/counters and hash a distinct ROOT_REVIEWED_MEASUREMENT_BASELINE document; never relabel an old v2 baseline. Then ordinary successor supervisor --baseline/--baseline-sha preflight, and separately authorized --apply. Do not activate midbatch. No such preparation/preflight/apply was run by the author.

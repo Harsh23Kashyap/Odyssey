@@ -1,0 +1,9 @@
+{
+  "action_id": "5a7362b5218f45a7b0d4b53926295267",
+  "actual_source_closure_verifications": 0,
+  "sdk_calls": 0,
+  "status": "PASS",
+  "terminal_path": "evidence/actions/5a7362b5218f45a7b0d4b53926295267/terminal.json",
+  "terminal_sha256": "bb3e4928330f4f79f4d2cc4b722d8281800bc3bacc4f68253aa5c5e5d5aa3e1c",
+  "tests": 31
+}
