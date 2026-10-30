@@ -1,0 +1,10 @@
+{
+  "README.md": "37c452c1930aa6ea864d577de9a7e0d42939d3df1768fdfbede49ddd0d719766",
+  "actual-comparison-r1.json": "80b021fa9bf3a08837751a22482361574f0223d31e0d12d7a4f204e50148f3ce",
+  "approval-state.diff": "106f352c5a14220ec11ec125c00d1033a120efaa412637daf781b7012be00e29",
+  "compare_actual.py": "9c3df116520a3ffb4f8e9766c440d011c37f1dab3e491cb50e7ba3df91ccdab9",
+  "comparison-receipt.json": "1e32794373c989fef0c0d193431295ab63fcd5c88a6577c30d009334cc5cfaf4",
+  "source-pins.json": "d58195afd5c52862a3530ab38b8634f82927bd66cda88d3c4af3f5a14b2360eb",
+  "test_verifier.py": "d9ec5da781cc5c134971a050e9d2b671fedf516f6c6ae97f293f67b010fd94f6",
+  "verifier.py": "242e3c741ffd33a4b9b080d3322074d850d337e48fbb49a492f71370c70c63dd"
+}

@@ -1,0 +1,13 @@
+--- pinned_campaign.source_identity
++++ private_approval_state_only
+@@ -2,9 +2,7 @@
+     """Bound verification to the same code/config/dependency inventory as the build freeze."""
+     root = Path(root).resolve()
+     paths = source_paths(root, allow_pending_approvals=allow_pending_approvals)
+-    identity = {'schema_version': 3, 'artifacts': [
+-        {'path': str(path.relative_to(root)), 'bytes': path.stat().st_size, 'sha256': digest(path)}
+-        for path in paths]}
++    identity = {'schema_version': 3}
+     if allow_pending_approvals:
+         campaign_path = root / 'config/campaign.json'
+         config = json.loads(campaign_path.read_text()) if campaign_path.is_file() else {}

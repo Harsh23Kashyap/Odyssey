@@ -1,0 +1,9 @@
+{
+  "action_id": "b9ae629c294b47d1b64981ccff867b3f",
+  "report_path": "evidence/qualification/source-verification-dedup-v1/actual-comparison-r1.json",
+  "report_sha256": "80b021fa9bf3a08837751a22482361574f0223d31e0d12d7a4f204e50148f3ce",
+  "terminal_path": "evidence/actions/b9ae629c294b47d1b64981ccff867b3f/terminal.json",
+  "terminal_sha256": "e9fb643de6542bad97a83d6fc6f282427b1a0a73108c0d805912682c48ef94b7",
+  "test_sha256": "d9ec5da781cc5c134971a050e9d2b671fedf516f6c6ae97f293f67b010fd94f6",
+  "verifier_sha256": "242e3c741ffd33a4b9b080d3322074d850d337e48fbb49a492f71370c70c63dd"
+}
