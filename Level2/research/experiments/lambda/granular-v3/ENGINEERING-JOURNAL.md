@@ -4,7 +4,7 @@
 
 **Verified checkpoint — 29 October:** all40 readiness configurations are accepted. All16 low-memory stress configurations are classified:14 feasible and two confirmed infeasible, from18 settled worker attempts. The ordinary stress gate and platform-stress gate passed. Both Q18/SF10/1,769MB partition settings exhausted their permitted attempts with typed engine-memory failures; they remain visible and are not zero-time samples. No reserve evidence has been opened.
 
-**Transfer calibration —30 October:** bounded32 batch `1355633a-2f88-4583-b342-c1a4e8814eaa` completed successfully, including final archive audit (action `6074c9afe9b24872860267bb383b112a`). Its32 new worker attempts are settled. Native accounting now reports 14/48 completed cells and 42 retained warm observations across80 worker attempts, with no cap-exhausted cell. The ledger has79 OUTCOME and the single earlier owner-approved excluded RESOLUTION. Fresh calibration-r7 baseline preparation is running before the next bounded batch; no next dispatch is claimed yet. Existing cap9 exception, all charges and ceilings remain unchanged. Discovery, fitting, confirmation and reserve have not started. Auxiliary source/model safeguards remain staged for later reviewed renewal. Overall completion and ETA remain unverified.
+**Transfer calibration —30 October:** bounded32 run `b19eb1b8-b5ec-436d-99b0-4ef1819edd96` completed successfully, including final archive audit (action `eb6eb5eb3ac7448fb5c629046ca528c0`). All32 new attempts are eligible. Native accounting reports 20/48 completed cells and 60 retained warm observations across112 worker attempts, with no cap-exhausted cell. The ledger has111 OUTCOME plus the single earlier owner-approved excluded RESOLUTION. Calibration-r8 preparation (`ab349b3cc5e74162a97bb14b9cb0cb56`), exact root review and actual preflight (`f9e76920b227439aa862bebd35906bd4`) passed; its bounded32 apply process has started. This does not claim new worker outcomes. Existing cap9, charges, source/resource identities and global/shared ceilings remain unchanged. Auxiliary safeguards and richer operator-model foundations are staged; active model/controller source is unchanged. Discovery, fitting, confirmation and reserve have not started. Overall completion and ETA remain unverified.
 
 **Auxiliary engineering:** the128-row validation repair passed14 native Rust tests and built as exact x86 Linux worker77c88b97… . Its local functional run passed6 positive output cases plus5 negative cases using the same worker/helper processes, with all246 listed artifact hashes independently checked. A separate x86 synthetic operator-stream executable4afe5b44… also ran successfully:257 referenced integer rows and445 complete trace events, zero audit errors and zero unfinished spans. These local results do not establish deployed auxiliary execution, full T-suite coverage, bootstrap/helper memory qualification, or performance. Fresh deployment-proof and T-witness binding revisions passed independent review; active controller renewal and deployment metadata remain required.
 
@@ -125785,6 +125785,19 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 06308e4665bf4504a9d9c11f0242e20a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/06308e4665bf4504a9d9c11f0242e20a/terminal.json) |
 | 757fa6e92bbe4e37a08a24eeb4001b2c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/757fa6e92bbe4e37a08a24eeb4001b2c/terminal.json) |
 | f893083f646a409fbf7fe8380242f401 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f893083f646a409fbf7fe8380242f401/terminal.json) |
+| eb6eb5eb3ac7448fb5c629046ca528c0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eb6eb5eb3ac7448fb5c629046ca528c0/terminal.json) |
+| 40b9186feca44aa5894c59ee5cf9f176 | run-local-entrypoint-with-postresponse-fullget-retries | SUCCEEDED | [receipt](capture-v10/evidence/actions/40b9186feca44aa5894c59ee5cf9f176/terminal.json) |
+| bda56cd450264093be957b2bc85999a3 | calibration | SUCCEEDED | [receipt](capture-v10/evidence/actions/bda56cd450264093be957b2bc85999a3/terminal.json) |
+| ad6b06bd998042acb887fd24a58f69e5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ad6b06bd998042acb887fd24a58f69e5/terminal.json) |
+| ab349b3cc5e74162a97bb14b9cb0cb56 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ab349b3cc5e74162a97bb14b9cb0cb56/terminal.json) |
+| f64b089755c64accb59647558ea2d1ba | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f64b089755c64accb59647558ea2d1ba/terminal.json) |
+| f9e76920b227439aa862bebd35906bd4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f9e76920b227439aa862bebd35906bd4/terminal.json) |
+| 43e94758d7e54dd182cb58a8082d3e02 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/43e94758d7e54dd182cb58a8082d3e02/terminal.json) |
+| badfab8c92f244cf8e1737421f607da1 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/badfab8c92f244cf8e1737421f607da1/started.json) |
+| c4de97722ed44d479f6970848ba6a0c8 | run-local-entrypoint-with-postresponse-fullget-retries | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/c4de97722ed44d479f6970848ba6a0c8/started.json) |
+| 73d2df5dc9dc47178a91d50cba6f4a3a | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/73d2df5dc9dc47178a91d50cba6f4a3a/started.json) |
+| 43fddac602104a9ea58b1ec08b4b78dc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/43fddac602104a9ea58b1ec08b4b78dc/terminal.json) |
+| b9ce8eea724f428b89b2462cf2401bf3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b9ce8eea724f428b89b2462cf2401bf3/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -209108,6 +209121,380 @@ python3 -B evidence/qualification/operator-static-descriptors-v2/extract_descrip
 [Machine receipt](capture-v10/evidence/actions/f893083f646a409fbf7fe8380242f401/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · eb6eb5eb3ac7448fb5c629046ca528c0</summary>
+
+**Why:** Execute fresh admitted calibration-r7 bounded32 batch after successful preflight06308e; exact cap9 and all admission/budget guards preserved
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-context32-cap9-v2/calibration-r7.root-reviewed.json --baseline-sha 65ac5a7d826add9b7ac44d34e1503721f435b1ad6a13378039eadc7db6aa6bf1 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T18:16:33.273643+00:00 · **UTC completion:** 2026-10-30T18:54:01.600400+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eb6eb5eb3ac7448fb5c629046ca528c0/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · SUCCEEDED · 40b9186feca44aa5894c59ee5cf9f176</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v2/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v2/readiness-bounded-driver-v8/b19eb1b8-b5ec-436d-99b0-4ef1819edd96/batch-01/calibration-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T18:21:05.245779+00:00 · **UTC completion:** 2026-10-30T18:53:05.995565+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "auditor_control_s3_retries_added": true,
+  "dns_cache_ttl_seconds": 30.0,
+  "dns_event_log_path": "evidence/qualification/measurement-context32-cap9-v2/readiness-bounded-driver-v8/b19eb1b8-b5ec-436d-99b0-4ef1819edd96/batch-01/calibration-cli/dns-events.jsonl",
+  "dns_retry_limit": 4,
+  "hard_wall_deadline": false,
+  "http_or_aws_retries_added": true,
+  "ip_overrides": false,
+  "read_only_lambda_metadata_route": true,
+  "retry_scope": "post-response-full-object-and-owned-session-control-json",
+  "status": "TARGET_RETURNED_NORMALLY",
+  "target_path": "python/campaign.py",
+  "target_sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+  "worker_invoke_retries_added": false
+}
+```
+
+- [Artifact: evidence/qualification/measurement-context32-cap9-v2/readiness-bounded-driver-v8/b19eb1b8-b5ec-436d-99b0-4ef1819edd96/batch-01/calibration-cli/dns-events.jsonl](capture-v10/evidence/qualification/measurement-context32-cap9-v2/readiness-bounded-driver-v8/b19eb1b8-b5ec-436d-99b0-4ef1819edd96/batch-01/calibration-cli/dns-events.jsonl) · SHA-256 `10114f1e131a67e2cedf622f67584f7a79d28c2b211fa16c4b084eb7f5f7ceaa`
+- [Artifact: evidence/qualification/measurement-context32-cap9-v2/readiness-bounded-driver-v8/b19eb1b8-b5ec-436d-99b0-4ef1819edd96/batch-01/calibration-cli/full-get-events.jsonl](capture-v10/evidence/qualification/measurement-context32-cap9-v2/readiness-bounded-driver-v8/b19eb1b8-b5ec-436d-99b0-4ef1819edd96/batch-01/calibration-cli/full-get-events.jsonl) · SHA-256 `f89a9bc91da895fd286ce6643f1f96cb58e2046d698c44e55c5f49bfb5508a13`
+
+[Machine receipt](capture-v10/evidence/actions/40b9186feca44aa5894c59ee5cf9f176/terminal.json)
+
+</details>
+
+<details><summary>calibration · SUCCEEDED · bda56cd450264093be957b2bc85999a3</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpadLdGf/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T18:21:06.836886+00:00 · **UTC completion:** 2026-10-30T18:53:05.979153+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "calibration",
+  "completed_cells": 20,
+  "exhausted_cells": 0,
+  "new_attempts": 32,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/calibration.jsonl](capture-v10/evidence/raw/calibration.jsonl) · SHA-256 `00260b041951c16bbf6c6b4e54eee0336922c5fe02b76b0288583f88454d4c7a`
+
+[Machine receipt](capture-v10/evidence/actions/bda56cd450264093be957b2bc85999a3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ad6b06bd998042acb887fd24a58f69e5</summary>
+
+**Why:** Recompute settled native calibration progress after successful r7 bounded32 run and its terminal archive audit
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/reports/calibration-progress-cap9-v1/inspect_cells.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:13:39.790911+00:00 · **UTC completion:** 2026-10-30T19:13:40.018602+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ad6b06bd998042acb887fd24a58f69e5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ab349b3cc5e74162a97bb14b9cb0cb56</summary>
+
+**Why:** Prepare next calibration-r8 fresh bounded32 baseline after successful r7 terminal proof; no automatic admission
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/prepare_measurement_baseline.py --root . --block calibration --output evidence/qualification/measurement-context32-cap9-v2/calibration-r8.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:13:40.945163+00:00 · **UTC completion:** 2026-10-30T19:18:45.352642+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ab349b3cc5e74162a97bb14b9cb0cb56/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f64b089755c64accb59647558ea2d1ba</summary>
+
+**Why:** Root independently validates staged weighted operator foundation12 synthetic/static tests including finite prediction refusal and actual static identity join
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -m unittest discover -s evidence/qualification/operator-aware-model-candidate-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:15:06.217386+00:00 · **UTC completion:** 2026-10-30T19:15:06.551435+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f64b089755c64accb59647558ea2d1ba/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f9e76920b227439aa862bebd35906bd4</summary>
+
+**Why:** Preflight exact fresh calibration-r8 reviewed32 baseline after all112 worker attempts and52 auditor sessions are settled
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-context32-cap9-v2/calibration-r8.root-reviewed.json --baseline-sha 704a382604520d3ed8ca2f4f49ffddf0dbb458997d6ab38bfaf0aae0dee8b725
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:19:36.498432+00:00 · **UTC completion:** 2026-10-30T19:21:54.760430+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f9e76920b227439aa862bebd35906bd4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 43e94758d7e54dd182cb58a8082d3e02</summary>
+
+**Why:** Root verifies14 synthetic T-only static selector and source/output boundary cases before any actual extraction
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/operator-auxiliary-static-descriptors-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:21:45.878518+00:00 · **UTC completion:** 2026-10-30T19:21:45.999270+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/43e94758d7e54dd182cb58a8082d3e02/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · badfab8c92f244cf8e1737421f607da1</summary>
+
+**Why:** Execute root-admitted calibration-r8 bounded32 after actual preflightf9e769; preserve112 prior charges and all source/gate/accounting bounds
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-context32-cap9-v2/calibration-r8.root-reviewed.json --baseline-sha 704a382604520d3ed8ca2f4f49ffddf0dbb458997d6ab38bfaf0aae0dee8b725 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:22:25.654742+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/badfab8c92f244cf8e1737421f607da1/started.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · STARTED / NO TERMINAL RECEIPT · c4de97722ed44d479f6970848ba6a0c8</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v2/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v2/readiness-bounded-driver-v8/e228f38e-dfa6-4e5e-9391-dcc5bc2ed57d/batch-01/calibration-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:26:55.915619+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c4de97722ed44d479f6970848ba6a0c8/started.json)
+
+</details>
+
+<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · 73d2df5dc9dc47178a91d50cba6f4a3a</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp9qz5eU/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:26:57.604093+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/73d2df5dc9dc47178a91d50cba6f4a3a/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 43fddac602104a9ea58b1ec08b4b78dc</summary>
+
+**Why:** Root independently verifies revised staged nested operator integration9 synthetic/static tests and legacy science compatibility
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -m unittest discover -s evidence/qualification/operator-aware-model-integration-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:43:45.130313+00:00 · **UTC completion:** 2026-10-30T19:43:48.887774+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/43fddac602104a9ea58b1ec08b4b78dc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b9ce8eea724f428b89b2462cf2401bf3</summary>
+
+**Why:** Extract exact112 T static descriptors excluding12 W using pinned source/workload/parser; no measurements or fitting
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/operator-auxiliary-static-descriptors-v1/auxiliary_descriptors.py --output descriptors.root-r1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T19:43:46.271440+00:00 · **UTC completion:** 2026-10-30T19:43:46.352612+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b9ce8eea724f428b89b2462cf2401bf3/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -212419,3 +212806,22 @@ A separate extractor prototype demonstrated static estimate/graph descriptor ava
 Root independently passed16 synthetic extractor tests (action `757fa6e92bbe4e37a08a24eeb4001b2c`) and performed the actual pinned160-cell extraction under standard action `f893083f646a409fbf7fe8380242f401`. The versioned result contains2,984 nodes. All2,984 available row estimates and1,372 available byte estimates match the original numeric fields. Another1,612 byte estimates are ABSENT, retained as null/status rather than zero. Node graph depth/degree, names/families/partitions and Exact/Inexact/Absent precision are saved with original cell/plan identities. Output SHA `fce29fed01482816a0d6fc56a474093bd690d59db6c541fa894c1357f7441c77`, parser SHA `bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e`, input SHA `447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd`. Root separately compared all160 cell identities, plan fingerprints and node counts. [Verification](capture-v10/evidence/qualification/operator-static-descriptors-v2/root-verification-r1.json). These are future feature descriptors only: no outcome timing, fitting, new plan execution or runtime integration occurred.
 
 Calibration-r7 baseline preparation succeeded (`29002098912245af8da411a98eac1803`). Root verified all exact pins and current counters global915/sharedcalibration330/calibration80 settled/analysis49 settled; root review SHA `65ac5a7d826add9b7ac44d34e1503721f435b1ad6a13378039eadc7db6aa6bf1`. Its separate preflight is running; no new worker invocation is yet claimed.
+
+
+### Parallel modeling protocol review 2026-10-30T18:44:35.801461+00:00
+
+Root read the complete richer operator protocol proposal (`operator-aware-model-protocol-v1/PROPOSAL.md`, SHA `43933a197fb9dc30343626cd55d74e53e7c51d8b4bdb414cd357fed08008d775`). It preserves existing A/B/C baselines and separately identifies C_W (equal-main-cell component loss) and C_R (weighted components plus16 static node columns and28 query-summary columns). Alpha/auxiliary-weight choices remain discovery-only nested validation; schema4/new receipts must be explicit and schema3 backward inference retained. Root approved staged pure-function implementation and synthetic tests, not active promotion or model selection. The raw main catalog/descriptor identities remain bound; positive rich auxiliary weighting requires separately validated T descriptors. No timing measurements, current confirmation or reserve outcomes were used in this design. Full pipeline integration remains required before any claim that these candidates are implemented end to end.
+
+
+### Rich operator foundation 2026-10-30T19:17:18.510271+00:00
+
+Root independently passed12 staged foundation tests (`f64b089755c64accb59647558ea2d1ba`) against source `fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229`, manifest `341896b481f9db1f0ca4a63182dbf255a57bbd9630be1a52e62690cbeca32815`. Coverage includes actual160-cell static identity joins, estimate/missingness masks, cell-balanced component mass, weighted training-only preprocessing and ridge normal equations, duplicate-node invariance, graph/path proxies, main-wall/aux separation, and nonfinite prediction refusal. Every fitted target was synthetic; no measurement timing was used. The earlier foundation is retained in history. Full nested search, schema4 receipts and campaign/report/replay integration remain required. A separate integration core is being developed outside active source while calibration continues.
+
+The existing auxiliary static catalog has124 entries (112 T and12 W), SHA `9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3`. A separate pinned T-only descriptor extractor is being prepared, with explicit W exclusions and no query execution. This does not establish deployed T qualification or measured target eligibility.
+
+
+### Additional offline integration evidence 2026-10-30T19:45:21.713214+00:00
+
+Root independently passed the staged nested-integration v2 nine-test suite (`43fddac602104a9ea58b1ec08b4b78dc`). It exercises synthetic outer/inner/component crossfits and both objectives, source-pinned baseline compatibility, common-cell populations, resource-alias parity, current-cell identity checks and full-store checks at fit/export boundaries. Its code SHA is `34bf80ef7ce896a23f0a2738928e9398701fa212f1073f3e858be6203c5eb57d`. Only synthetic targets were fitted. Schema4 archival/prediction/evaluation/replay integration remains in development and no active model code was promoted.
+
+Root also ran actual T-only static extraction through action `b9ce8eea724f428b89b2462cf2401bf3`, following the14-test selector suite `43e94758d7e54dd182cb58a8082d3e02`. Exactly112 T cells and376 nodes retain original source identities and plan fingerprints;12 W cells are explicitly excluded. Output SHA `4eab2fe7849137759ac49e1d033f7357dc6df9d8f8efe993ddea6cd247f70c4a`; selector SHA `1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626`. N1/N2 denotes target partitions, separate from later conditioning/repetition counts. [T descriptor verification](capture-v10/evidence/qualification/operator-auxiliary-static-descriptors-v1/root-verification-r1.json). This metadata does not establish deployed auxiliary qualification or admit realized T targets to model fitting.
