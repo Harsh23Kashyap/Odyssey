@@ -125774,6 +125774,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 213ba9a47038470994bdff306ba73dd9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/213ba9a47038470994bdff306ba73dd9/terminal.json) |
 | 8e3add44bf3b4113963cfc8553e4ce9a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8e3add44bf3b4113963cfc8553e4ce9a/terminal.json) |
 | eca1a74657b54fd0a8e06f21c2b6e2e2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eca1a74657b54fd0a8e06f21c2b6e2e2/terminal.json) |
+| 7fa5f339f99c4b17a71b5fb152f48e2c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7fa5f339f99c4b17a71b5fb152f48e2c/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -208777,6 +208778,33 @@ env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/h
 [Machine receipt](capture-v10/evidence/actions/eca1a74657b54fd0a8e06f21c2b6e2e2/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 7fa5f339f99c4b17a71b5fb152f48e2c</summary>
+
+**Why:** Preflight exact root-reviewed calibration-r6 baseline before bounded32 capture; current settled counters879 and cap9 preserved
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-context32-cap9-v2/calibration-r6.root-reviewed.json --baseline-sha 1162116b9be306ba1829681e992eeed1f8f11f3d6a04c6b6b66a304e70461339
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:50:55.250155+00:00 · **UTC completion:** 2026-10-30T16:53:16.151044+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7fa5f339f99c4b17a71b5fb152f48e2c/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -212060,3 +212088,10 @@ Root independently passed all 12 saved-response recovery tests (action `4fe1a608
 Actual action `213ba9a47038470994bdff306ba73dd9` succeeded. The original f3 saved HTTP response was settled through native FINAL_INVOKE_RESPONSE; zero worker invocations, one charged auditor session `19ee8e0f-6924-4b29-88c7-c5a323b1c8aa`, no cap refund, no postcheck error. Terminal receipt: [recovery result](capture-v10/evidence/qualification/calibration32-final-response-recovery-v2/apply-root-r1/terminal.json). It is a conditioning observation, not a retained warm repetition.
 
 Native settled-cell accounting action `8e3add44bf3b4113963cfc8553e4ce9a` reports **8/48 calibration cells complete, 24 retained warm observations, 48 charged calibration worker attempts, zero cap-exhausted cells**. Raw ledger has 48 DISPATCH, 47 OUTCOME and the single earlier owner-approved RESOLUTION. This is calibration progress only, not percent of the entire phase. Fresh calibration-r6 pending baseline preparation has started; no new worker batch is claimed until root admission.
+
+
+### Next bounded calibration batch 2026-10-30T16:53:58.193617+00:00
+
+Fresh baseline preparation `eca1a74657b54fd0a8e06f21c2b6e2e2` passed with global879, shared-calibration298, calibration48 dispatches/48 terminals and analysis45 dispatches/45 terminals. Root checked all57 exact file pins and created `calibration-r6.root-reviewed.json`, SHA `1162116b9be306ba1829681e992eeed1f8f11f3d6a04c6b6b66a304e70461339`. Actual supervisor preflight `7fa5f339f99c4b17a71b5fb152f48e2c` passed. The corresponding apply process has started with at most32 worker attempts and32 new auditor sessions; no completed batch is claimed yet. It preserves exact owner cap9 and all global/shared limits, no reserve access, and no automatic phase advancement.
+
+Reviewed recovery code/evidence and the journal/study guide were pushed to the existing branch at `c1562618f` (preceded by recovery implementation `eb3922098`). The separate source-only validation-cost proposal remains unactivated.
