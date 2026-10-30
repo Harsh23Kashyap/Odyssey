@@ -125754,6 +125754,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | eb7134e117a243d99dccae62e85448a3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eb7134e117a243d99dccae62e85448a3/terminal.json) |
 | 21fd1d5818f34e60be87a0bcaaa1b4c7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/21fd1d5818f34e60be87a0bcaaa1b4c7/terminal.json) |
 | 105151b887aa48b190fbe8561c043182 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/105151b887aa48b190fbe8561c043182/terminal.json) |
+| 17d26bf2e1f44f079f05b5bd472995bb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/17d26bf2e1f44f079f05b5bd472995bb/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -208201,6 +208202,33 @@ env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualif
 [Machine receipt](capture-v10/evidence/actions/105151b887aa48b190fbe8561c043182/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 17d26bf2e1f44f079f05b5bd472995bb</summary>
+
+**Why:** Root independent full actual-source auxiliary compatibility fixture with real W/T loaders, original40 accepted readiness, unchanged native inputs and adverse catalog cases; isolated no SDK no active writes
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/auxiliary-source-compatibility-v1/verify_preparer_fixture.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T14:34:58.032470+00:00 · **UTC completion:** 2026-10-30T14:36:03.981202+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/17d26bf2e1f44f079f05b5bd472995bb/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -211430,3 +211458,8 @@ Root action21fd1d5818f34e60be87a0bcaaa1b4c7 extracted accepted original-generati
 | table_register_ns | 99851439 | 99.851 |
 
 The72.175851429-second pre-finalization checkpoint plus19.453341143-second finalization suffix equals91.629192572 seconds. The suffix is the remaining application-future boundary, not a claim of pure upload time. Node13 HashJoinExec partition0 recorded7,497,255 build rows and1,718,428,255ns build_time; partition1 recorded7,502,745 rows and1,672,768,653ns. Native partition work can overlap and must not be summed as disjoint wall time or subtracted to manufacture decoder/decompression time. These values are post-execution outcomes; no pre-execution predictor or learned coefficient uses them here. The HTML study sheet now explains this exact distinction.
+
+
+## Auxiliary compatibility successor reviewed — 2026-10-30T14:37:32.266455+00:00
+
+Root final policy action105151b887aa48b190fbe8561c043182 passed six tests. Root full preparer action17d26bf2e1f44f079f05b5bd472995bb passed over24,534 current and24,523 prior source entries, exact native-input equality, original40 readiness IDs, strictW12/T112 loaders and four adverse catalog/config cases. Independent peer review657c3f263de976dc59c88d58e4805a460d10a3b5261698368015f7f6a4145d65 independently confirmed the source manifest,111 native-analysis inputs, six policy and19 ordinary auditor tests, and its one complete actual fixture. The exact catalog remains in full source closure and is exempt only from the compiler-input comparison by exact reviewed path and SHA; all other native inputs stay strict. No scientific identity, attempt charge, unknown-outcome policy or runtime qualification was relabelled. Root approval is staged-only in auxiliary-source-compatibility-v1/root-review-r1.json. Activation is deferred to a settled later boundary so current calibration32-v2 stays admitted. Normal verification, source freeze, strict build reuse, postfreeze/canonical renewal and fresh cap9-aware wrappers are still mandatory. No cloud run or reserve access occurred.
