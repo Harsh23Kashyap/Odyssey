@@ -1,0 +1,16 @@
+{
+  "activation_requirement": "Explicit reviewed source renewal and ordinary validation, strict worker reuse and context rebind before model use",
+  "active_source_changed": false,
+  "candidate_sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30",
+  "focused_tests_passed": 9,
+  "limits": [
+    "Procedural resolved path barrier; not OS sandbox or hardlink detector",
+    "No model fitting or protected outcome reads",
+    "Current capture source remains unchanged",
+    "Broader descriptor and weighting gaps are separate work"
+  ],
+  "reviewed_at_utc": "2026-10-30T17:09:56.407045+00:00",
+  "root_test_action": "6fe0e72aff164b659667bf21f42fba3b",
+  "source_manifest_sha256": "4ab592ba81d3cf5b49fe1f00f0576a9104cf8f7b9e906522c64f7d4e6fcf54c8",
+  "status": "ROOT_REVIEWED_STAGED_ONLY_NOT_ACTIVE"
+}

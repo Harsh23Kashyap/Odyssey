@@ -1,0 +1,86 @@
+--- python/models.py
++++ candidate/models.py
+@@ -226,8 +226,21 @@
+         raise ValueError('feature snapshot checksum mismatch')
+     return result
+ 
++def ordinary_model_path(path, *, must_exist=True):
++    """Validate lexical and resolved paths before ordinary model I/O.
++
++    Open the resolved target so a benign alias cannot hide a sealed path.
++    This is a procedural path barrier, not an OS sandbox or hardlink detector.
++    """
++    refuse_reserve(str(path))
++    resolved = Path(path).resolve(strict=must_exist)
++    refuse_reserve(str(resolved))
++    if must_exist and not resolved.is_file():
++        raise ValueError('ordinary model input must be a regular file')
++    return resolved
++
+ def read_records(path):
+-    refuse_reserve(str(path))
++    path = ordinary_model_path(path)
+     result = []
+     with Path(path).open() as handle:
+         for line in handle:
+@@ -937,6 +950,7 @@
+                 limitation='Confirmation repeats the measured grid; it does not prove unseen SQL or unknown feasibility.')
+ 
+ def write_new(path, value):
++    path = ordinary_model_path(path, must_exist=False)
+     from actions import atomic_create_json
+     atomic_create_json(Path(path),value)
+ 
+@@ -965,7 +979,11 @@
+ def plan_catalog(binary, manifest, data_root, output, catalog_output=None):
+     """Run metadata-only preparation for 160 cells; never collect a SQL result."""
+     from actions import run_action, subprocess_checked, digest as file_digest
+-    output, manifest, binary = Path(output).resolve(), Path(manifest).resolve(), Path(binary).resolve()
++    output = ordinary_model_path(output, must_exist=False)
++    manifest, binary = ordinary_model_path(manifest), ordinary_model_path(binary)
++    data_root = ordinary_model_path(data_root, must_exist=False)
++    if catalog_output is not None:
++        catalog_output = ordinary_model_path(catalog_output, must_exist=False)
+     campaign_root = Path(__file__).resolve().parents[1]
+     entries = []
+     cells = {}
+@@ -1023,7 +1041,11 @@
+     """
+     from actions import run_action, subprocess_checked, digest as file_digest
+     campaign_root = Path(__file__).resolve().parents[1]
+-    output, manifest, binary = Path(output).resolve(), Path(manifest).resolve(), Path(binary).resolve()
++    output = ordinary_model_path(output, must_exist=False)
++    manifest, binary = ordinary_model_path(manifest), ordinary_model_path(binary)
++    data_root = ordinary_model_path(data_root, must_exist=False)
++    if catalog_output is not None:
++        catalog_output = ordinary_model_path(catalog_output, must_exist=False)
+     workload_path = campaign_root/'config/workloads.json'
+     workloads = json.loads(workload_path.read_text())
+     inputs = json.loads(manifest.read_text())['files']
+@@ -1114,6 +1136,14 @@
+     parser.add_argument('--source-file',type=Path,nargs='+')
+     parser.add_argument('--cells',type=Path)
+     args = parser.parse_args()
++    lexical_input = args.input
++    for name in ('input', 'model', 'receipts', 'aux_input', 'mapping', 'cells', 'manifest', 'binary', 'catalog_output', 'data_root'):
++        value = getattr(args, name, None)
++        if value is not None:
++            setattr(args, name, ordinary_model_path(value, must_exist=False))
++    if args.source_file:
++        args.source_file = [ordinary_model_path(p) for p in args.source_file]
++    args.output = ordinary_model_path(args.output, must_exist=False)
+     if args.command in ('plan-catalog','auxiliary-plan-catalog'):
+         if not args.binary or not args.manifest:
+             parser.error('plan-catalog requires binary and manifest')
+@@ -1168,9 +1198,10 @@
+             if not args.receipts:
+                 parser.error('receipts required')
+             receipt_rows = [json.loads(line) for line in args.receipts.read_text().splitlines() if line.strip()]
+-            sidecar = args.cells or args.input.with_suffix('.cells.json')
++            sidecar = args.cells or lexical_input.with_suffix('.cells.json')
+             feasibility = None
+             if sidecar.exists():
++                sidecar = ordinary_model_path(sidecar)
+                 refuse_reserve(sidecar)
+                 cell_states=json.loads(sidecar.read_text())
+                 refuse_reserve(cell_states.get('block'))

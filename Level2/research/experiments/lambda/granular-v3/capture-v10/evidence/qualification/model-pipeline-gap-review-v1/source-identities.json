@@ -1,0 +1,42 @@
+{
+  "activation": "Only later reviewed source renewal after calibration/overhead/fault gates settle",
+  "active_source_edits": 0,
+  "aws_calls": 0,
+  "files": {
+    "REVIEW.md": {
+      "bytes": 12262,
+      "sha256": "9f70b2020346999ccb5e00f2d664f69f337041b1096dfaff38f4ab4ae1184c8c"
+    },
+    "candidate/models.py": {
+      "bytes": 76136,
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
+    },
+    "models.diff": {
+      "bytes": 4255,
+      "sha256": "eb8f603379bbbe629ff000c6f9346a5c808c3d09959f83915f89023809f2c1e1"
+    },
+    "test_preopen_guard.py": {
+      "bytes": 7778,
+      "sha256": "71d0aacda79f9d74719ab97c9e71c1e4143000fdd99678348dc50bec61da35d2"
+    }
+  },
+  "focused_synthetic_tests": {
+    "passed": 9,
+    "tool_chunk": "51c81a"
+  },
+  "inspected_source_pins": {
+    "config/model-protocol.json": "6c450bbdbfe7b71713254f62d32d48a416f43a9159a63a7f6e23a09c9dc95fb9",
+    "python/campaign.py": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+    "python/controller.py": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+    "python/models.py": "d45d3316e49512686e73259291a577300cbc727c5680eb40b88217b0df9bdd83",
+    "python/offline_replay.py": "8a157f750217ffe728a872b9646d58d22388ee7956c7e14c55074c38b487adb4",
+    "python/operations.py": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d",
+    "python/workloads.py": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7",
+    "src/lib.rs": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+  },
+  "main_model_fits": 0,
+  "prior_candidate_manifest_sha256": "27e39ee88a594aed0691ec7f007bb3d80781fa57def55ad229b95deaf6b3bb80",
+  "prior_lexical_sidecar_candidate_manifest_sha256": "8d8751cc94514aaad653df15461c7f6646b9a329a23391f1c7bc7047c75647cc",
+  "real_confirmation_or_reserve_data_reads": 0,
+  "status": "STAGED_PREOPEN_PATH_GUARD_AND_SOURCE_ONLY_GAP_REVIEW"
+}
