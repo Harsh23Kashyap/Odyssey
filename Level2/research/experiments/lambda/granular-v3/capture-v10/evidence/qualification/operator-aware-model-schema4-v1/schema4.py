@@ -1,0 +1,130 @@
+"""Staged schema4 transport. No campaign or network calls. Schema3 delegates unchanged."""
+import copy,datetime,hashlib,importlib.util,json,math,os,tempfile,time,types
+from pathlib import Path
+H=Path(__file__).resolve().parent
+s=importlib.util.spec_from_file_location('schema4_core',H/'core.py');c=importlib.util.module_from_spec(s);s.loader.exec_module(c);f=c.f
+PROTOCOL='96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486'
+def source_pins():return {n:hashlib.sha256((H/n).read_bytes()).hexdigest()for n in ('schema4.py','core.py','foundation.py','adapter-pins.json')}
+def checked_path(path,exists=True):
+ p=Path(path);f.need(not any(x in str(p).lower()for x in ('reserve','sealed','confirmation')),'PROTECTED_PATH');q=p.resolve(strict=exists);f.need(not any(x in str(q).lower()for x in ('reserve','sealed','confirmation')),'PROTECTED_ALIAS');return q
+def signed(value,key):
+ value=copy.deepcopy(value);value[key]=c.digest(value);return value
+def verify(value,key):f.need(isinstance(value,dict)and value.get(key)==c.digest({k:v for k,v in value.items()if k!=key}),'HASH_'+key)
+def finite_tree(value):
+ if isinstance(value,float):f.need(math.isfinite(value),'NONFINITE_BUNDLE')
+ elif isinstance(value,dict):
+  for v in value.values():finite_tree(v)
+ elif isinstance(value,list):
+  for v in value:finite_tree(v)
+def audit_folds(folds,parent,expected=None):
+ f.need(isinstance(folds,list)and len(folds)==5,'FIVE_FOLDS_REQUIRED');held_all=[]
+ for fold in folds:
+  tr=fold.get('training_cells',[]);he=fold.get('held_cells',[]);f.need(tr and he and len(tr)==len(set(tr))and len(he)==len(set(he))and not set(tr)&set(he)and set(tr)|set(he)==set(parent),'GROUPED_AUDIT_PARTITION');held_all+=he
+  if 'operator_crossfit'in fold and fold['operator_crossfit']:audit_folds(fold['operator_crossfit'],tr)
+ f.need(sorted(held_all)==sorted(parent),'GROUPED_AUDIT_COVERAGE')
+def legacy_ridge(stage,names,old):
+ f.need(isinstance(stage,dict)and old._valid_ridge(stage,set(names))and set(stage['features'])==set(names),'LEGACY_RIDGE_STATE');f.need(stage.get('alpha')in c.ALPHAS,'RIDGE_ALPHA')
+def weighted_ridge(stage,names):
+ f.need(stage['preprocessor']['features']==list(names)and stage.get('alpha')in c.ALPHAS and stage.get('regression_parameter_count')==len(names)+1,'WEIGHTED_FEATURE_SCHEMA');p=stage['preprocessor'];f.need(set(p['log1p'])=={n for n in names if n in f.LOG_FEATURES or n.endswith('_work_ns')}and set(p['nullable'])==({n for n in names if n in f.NULLABLE or n=='predicted_path_work_ns'}),'WEIGHTED_TRANSFORM_POLICY');dummy={n:None if n in p['nullable']else 0 for n in names};f.transform(p,dummy);f.need(len(stage['coefficients'])==len(names)and all(f.number(x)for x in stage['coefficients'])and f.number(stage['intercept'])and f.number(p['weight_sum'])and p['weight_sum']>0,'WEIGHTED_RIDGE_STATE');f.need(isinstance(p.get('all_missing'),list)and len(p['all_missing'])==len(names)and all(type(v)is bool for v in p['all_missing']),'WEIGHTED_MISSING_STATE')
+def validate_model(model,variant,objective,store,old):
+ f.need(model['candidate']==variant and model['selection_objective']==objective and model['alpha']in c.ALPHAS,'MODEL_IDENTITY');stages=model['stages'];training=model['training_cell_ids'];f.need(len(training)==len(set(training))and training,'TRAINING_IDENTITY')
+ if variant=='A':spec={'fetch_ns':old.FETCH,'query_collect_ns':old.BASE,'other_ns':old.OTHER}
+ else:
+  f.need('handler_ns'not in stages and all(old._valid_stage_name(n)for n in stages),'OUTER_STAGE_SCHEMA');spec={n:old.BASE for n in stages}
+  if variant in ('B','C'):f.need('query_collect_ns'in stages,'QUERY_STAGE_REQUIRED')
+  else:f.need('query_collect_ns'not in stages,'WEIGHTED_QUERY_DUPLICATE')
+ f.need(set(stages)==set(spec),'STAGE_SCHEMA')
+ for name,stage in stages.items():
+  legacy_ridge(stage,old.QUERY_SUMMARY_FEATURES if variant=='C'and name=='query_collect_ns'else spec[name],old);f.need(stage.get('target')==name and stage.get('alpha')==model['alpha']and stage.get('training_cell_ids')==training,'LEGACY_STAGE_TARGET_OR_TRAINING')
+ if variant=='C':f.need(old._valid_operator_model(model['operators']),'LEGACY_OPERATORS');legacy_ridge(model['operators']['pooled'],old.NODE_FEATURES,old)
+ if variant in ('C_W','C_R'):
+  f.need(model['lambda_aux']in c.LAMBDAS and (variant!='C_R'or model['lambda_aux']==0),'AUX_GRID');f.need(model['static_sha256']==store.sha and model['static_source_sha256']==store.source_sha,'MODEL_STATIC_SOURCE');ops=model['operators'];names=f.NODE_FEATURES if variant=='C_R'else old.NODE_FEATURES
+  f.need(set(ops['families'])<=set(f.FAMILIES)and ops['supported_operator_names']and len(ops['supported_operator_names'])==len(set(ops['supported_operator_names'])),'OPERATOR_SCHEMA')
+  for fitted in [ops['pooled'],*ops['families'].values()]:
+   weighted_ridge(fitted['model'],names);receipt=fitted['weight_receipt'];f.need(math.isclose(receipt['total_weight'],fitted['model']['preprocessor']['weight_sum'])and receipt['total_weight']==receipt['main_cells']and math.isclose(sum(receipt['cell_weight_totals'].values()),receipt['main_cells']),'WEIGHT_MASS_RECEIPT')
+  summary_names=tuple(c.summary(ops,{'cell_id':training[0],**store.cells[training[0]],'features':store.cells[training[0]]['preinvoke_features'],'memory_mb':store.cells[training[0]]['preinvoke_features']['memory_mb'],'target_partitions':store.cells[training[0]]['preinvoke_features']['target_partitions']},store,variant,old))
+  weighted_ridge(model['weighted_query_wall'],summary_names);audit_folds(model['operator_crossfit'],training)
+ # Validate all legacy families, not only pooled.
+ if variant=='C':
+  for stage in model['operators']['families'].values():legacy_ridge(stage,old.NODE_FEATURES,old)
+def freeze(rows,store,old,aux=(),variants=c.ORDER,billing_contract=None,historical_contract=None):
+ output=c.discover(rows,store,old,aux,variants);boundaries={r.get('target_boundary','LEGACY_PREFIX_TIMING')for r in rows};f.need(len(boundaries)==1,'MIXED_TARGET_BOUNDARY');b={'schema_version':4,'status':'STAGED_FROZEN_FROM_DISCOVERY','protocol_sha256':PROTOCOL,'source_sha256':source_pins(),'discovery_sha256':c.digest(rows),'auxiliary_sha256':c.digest(aux),'target_boundary':next(iter(boundaries)),'billing_contract':copy.deepcopy(billing_contract),'historical_v2_reference':copy.deepcopy(historical_contract),**output};return signed(b,'model_sha256')
+def validate(bundle,old):
+ if bundle.get('schema_version')==3:old.validate_bundle(bundle);return None
+ verify(bundle,'model_sha256');finite_tree(bundle);f.need(bundle.get('schema_version')==4 and bundle.get('status')=='STAGED_FROZEN_FROM_DISCOVERY'and bundle.get('not_deployable')is True,'STAGED_SCHEMA4_ONLY');f.need(bundle['protocol_sha256']==PROTOCOL and bundle['source_sha256']==source_pins(),'PROTOCOL_OR_SOURCE_DRIFT');st=bundle['static_identity'];store=c.StaticStore(st['cells'],st['sha256'],st['source_sha256']);ids=bundle['discovery_cell_ids'];f.need(ids and len(ids)==len(set(ids)),'DISCOVERY_IDS')
+ for objective,report in bundle['objectives'].items():
+  f.need(objective in ('handler_ns','query_collect_ns')and set(report['models'])==set(report['results'])and report['selected']in report['models'],'OBJECTIVE_SCHEMA')
+  for variant,model in report['models'].items():
+   f.need(variant in c.ORDER and model['training_cell_ids']==ids,'CANDIDATE_TRAINING_SCOPE');validate_model(model,variant,objective,store,old);result=report['results'][variant];f.need(result['evaluation_cell_ids']==ids and result['complexity']==c.complexity(model,old),'COMPLEXITY_OR_POPULATION');folds=result['outer_folds'];audit_folds(folds,ids)
+   for fold in folds:
+    for grid in fold['inner_grid']:audit_folds(grid['folds'],fold['training_cells'])
+  f.need(report['selected']==c.choose(report['results'],objective=='query_collect_ns'),'SELECTION_CHANGED')
+ f.need(set(bundle['objectives'])=={'handler_ns','query_collect_ns'},'MISSING_OBJECTIVE');return store
+
+def safe_legacy_ridge(stage,features,old):
+ import numpy as np
+ with np.errstate(over='ignore',invalid='ignore',divide='ignore'):
+  z=(np.asarray(old.transform(features,stage['features']))-stage['mean'])/stage['std'];score=stage['intercept']+float(z@np.asarray(stage['coefficients']))
+ f.need(np.isfinite(z).all()and f.number(score),'NONFINITE_LEGACY_PREDICTION');return max(0,math.expm1(min(700,max(-20,score))))
+def safe_model_prediction(model,row,store,old):
+ store.lookup(row);variant=model['candidate']
+ if variant=='C':
+  namespace=dict(old.operator_summary.__globals__);namespace['ridge_predict']=lambda stage,features:safe_legacy_ridge(stage,features,old);summary=types.FunctionType(old.operator_summary.__code__,namespace)(model['operators'],row)
+ elif variant in ('C_W','C_R'):summary=c.summary(model['operators'],row,store,variant,old)
+ result={name:safe_legacy_ridge(stage,summary if variant=='C'and name=='query_collect_ns'else row['features'],old)for name,stage in model['stages'].items()}
+ if variant in ('C_W','C_R'):result['query_collect_ns']=f.predict(model['weighted_query_wall'],summary)
+ result['handler_ns']=sum(result.values());f.need(all(f.number(x)and x>=0 for x in result.values()),'NONFINITE_FINAL_PREDICTION');return result
+def predict(bundle,row,old):
+ store=validate(bundle,old);f.need(store is not None,'USE_LEGACY_SCHEMA3_RECEIPT_ROUTE');out={}
+ for objective,report in bundle['objectives'].items():out[objective]=safe_model_prediction(report['models'][report['selected']],row,store,old)
+ return out
+
+def write_immutable(path,value):
+ p=Path(path);checked_path(p,False);f.need(not p.exists()and not p.is_symlink(),'ARTIFACT_EXISTS');p.parent.mkdir(parents=True,exist_ok=True);raw=json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()+b'\n';fd,tmp=tempfile.mkstemp(prefix='.staged-',dir=p.parent)
+ try:
+  with os.fdopen(fd,'wb')as stream:stream.write(raw);stream.flush();os.fsync(stream.fileno())
+  os.link(tmp,p)
+  dfd=os.open(p.parent,os.O_RDONLY)
+  try:os.fsync(dfd)
+  finally:os.close(dfd)
+ finally:os.unlink(tmp)
+ return hashlib.sha256(raw).hexdigest()
+def issue(bundle,snapshot,request,path,old):
+ f.need(snapshot.get('block')in ('discovery','confirmation_current','confirmation'),'PREDICTION_BLOCK');f.need(snapshot['cell_id']==snapshot['row']['cell_id']and request.get('campaign_id')==snapshot['campaign_id']and request.get('block')==snapshot['block']and request.get('identities')==snapshot['row']['identities'],'REQUEST_CONTEXT');f.need('targets'not in snapshot['row']and all('targets_ns'not in n for n in snapshot['row'].get('nodes',[])),'POSTEXECUTION_SNAPSHOT_FORBIDDEN');f.need(request.get('attempt_id')==snapshot['attempt_id']and request.get('cell_id')==snapshot['cell_id'],'REQUEST_IDENTITY');pred=predict(bundle,snapshot['row'],old);result=signed({'schema_version':4,'record_type':'PREDICTION_BEFORE_INVOKE','campaign_id':snapshot['campaign_id'],'block':snapshot['block'],'cell_id':snapshot['cell_id'],'attempt_id':snapshot['attempt_id'],'model_sha256':bundle['model_sha256'],'target_boundary':bundle['target_boundary'],'identities':snapshot['row']['identities'],'feature_sha256':c.digest(snapshot['row']['features']),'original_snapshot':copy.deepcopy(snapshot),'request_sha256':c.digest(request),'request':copy.deepcopy(request),'predictions_ns':pred['handler_ns'],'secondary_predictions_ns':pred['query_collect_ns'],'issued_utc_ns':time.time_ns(),'requires_plan_parity':True},'receipt_sha256');write_immutable(path,result);return result
+
+def replay(bundle,receipt,old):
+ verify(receipt,'receipt_sha256');finite_tree(receipt);snapshot=receipt['original_snapshot'];f.need(receipt.get('record_type')=='PREDICTION_BEFORE_INVOKE'and receipt.get('schema_version')==4 and type(receipt.get('issued_utc_ns'))is int and receipt['issued_utc_ns']>0 and receipt.get('requires_plan_parity')is True,'RECEIPT_SCHEMA');f.need(all(receipt[k]==snapshot[k]==receipt['request'][k]for k in ('campaign_id','block','cell_id','attempt_id'))and receipt['identities']==snapshot['row']['identities']==receipt['request']['identities']and receipt['feature_sha256']==c.digest(snapshot['row']['features'])and receipt['target_boundary']==bundle['target_boundary'],'RECEIPT_ORIGINAL_CONTEXT');f.need(receipt['model_sha256']==bundle['model_sha256']and receipt['request_sha256']==c.digest(receipt['request']),'REPLAY_IDENTITY');snapshot=receipt['original_snapshot'];pred=predict(bundle,snapshot['row'],old);f.need(pred['handler_ns']==receipt['predictions_ns']and pred['query_collect_ns']==receipt['secondary_predictions_ns'],'REPLAY_NUMERIC_MISMATCH');return {'status':'REPLAYED_ORIGINAL_PREDICTION','receipt_sha256':receipt['receipt_sha256'],'original_issued_utc_ns':receipt['issued_utc_ns'],'predictions':pred}
+
+def explanation(bundle,row,old):
+ store=validate(bundle,old);pred=predict(bundle,row,old);out={}
+ for objective,report in bundle['objectives'].items():
+  model=report['models'][report['selected']]
+  if model['candidate']in ('A','B','C'):out[objective]=old.explain_prediction(model,row);continue
+  features=c.summary(model['operators'],row,store,model['candidate'],old);ridge=model['weighted_query_wall'];z=f.transform(ridge['preprocessor'],features);out[objective]={'query_features':features,'standardized':z.tolist(),'coefficients':ridge['coefficients'],'intercept':ridge['intercept'],'weighted_terms':(z*ridge['coefficients']).tolist(),'query_prediction_ns':pred[objective]['query_collect_ns'],'note':'Predicted overlapping operator work summarizes inputs; not additive measured wall.'}
+ return out
+
+def load(path,old):
+ value=json.loads(checked_path(path).read_bytes());validate(value,old);return value
+
+def evaluate(bundle,records,receipts,old,repetitions=10,feasibility=None):
+ if bundle.get('schema_version')==3:return old.evaluate(bundle,records,receipts,repetitions,feasibility)
+ store=validate(bundle,old)
+ by_attempt={}
+ for receipt in receipts:
+  replay(bundle,receipt,old);f.need(receipt['attempt_id']not in by_attempt,'DUPLICATE_ORIGINAL_RECEIPT');by_attempt[receipt['attempt_id']]=receipt
+ for record in records:
+  original=by_attempt.get(record['attempt_id'])
+  if original is not None:f.need(record.get('request_sha256')==original['request_sha256'],'OBSERVATION_REQUEST_ANCHOR')
+ # Preserve native qualification, parity, identity, prior-dispatch anchor, coverage,
+ # historical transfer, billing and common-population accounting unchanged.
+ proxy=copy.deepcopy(bundle);primary=bundle['objectives']['handler_ns'];secondary=bundle['objectives']['query_collect_ns'];proxy.update(selected_candidate=primary['selected'],secondary_query_candidate=secondary['selected'],candidates=primary['models'],secondary_candidates=secondary['models'],protocol={'primary_target_boundary':bundle['target_boundary']})
+ namespace=dict(old.evaluate.__globals__)
+ namespace['validate_bundle']=lambda _:validate(bundle,old)
+ def explain(model,row):
+  cell=store.cells[row['cell_id']];row=dict(row,plan_sha256=cell['plan_sha256']);return explanation(bundle,row,old)
+ namespace['explain_prediction']=explain
+ adapted=types.FunctionType(old.evaluate.__code__,namespace,old.evaluate.__name__,old.evaluate.__defaults__);result=adapted(proxy,records,receipts,repetitions,feasibility);result.update(schema_version=4,status='STAGED_'+result['status']);return result
+
+def issue_schema3(bundle,snapshot,path,old):
+ """Exact legacy numerical/receipt route; adds durable file publication only."""
+ f.need(bundle.get('schema_version')==3,'SCHEMA3_ROUTE_ONLY');old.validate_bundle(bundle);result=old.receipt(bundle,snapshot);write_immutable(path,result);return result

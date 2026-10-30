@@ -1,0 +1,81 @@
+{
+  "schema": "staged-schema4-lifecycle-source-v2",
+  "status": "NOT_DEPLOYABLE_STAGED_LIFECYCLE",
+  "files": [
+    {
+      "path": "evidence/qualification/operator-aware-model-schema4-v2/schema4.py",
+      "bytes": 18220,
+      "sha256": "27167bde4fcce682c3c239596a5e3d8e6d9ebb549c28b9dab99e4013520364d4"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-schema4-v2/core.py",
+      "bytes": 11310,
+      "sha256": "34bf80ef7ce896a23f0a2738928e9398701fa212f1073f3e858be6203c5eb57d"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-schema4-v2/foundation.py",
+      "bytes": 14292,
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-schema4-v2/adapter-pins.json",
+      "bytes": 4625,
+      "sha256": "a7b36497a6d477ece7cc18cb545587260e08a051d857b330c9f93b96fcbcf1eb"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-schema4-v2/test_schema4.py",
+      "bytes": 8446,
+      "sha256": "383d47e57cab09504ab47f4b827613a8bd788f38630a9f97c571f2a56ebd0808"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-schema4-v2/README.md",
+      "bytes": 7183,
+      "sha256": "e6681fdbdf74c1d0cd218a0819b86e8fef1a71c0070c53acd6578eb09dba4d32"
+    }
+  ],
+  "references": [
+    {
+      "path": "evidence/qualification/operator-aware-model-integration-v2/source-identities.json",
+      "bytes": 3259,
+      "sha256": "f48f6988f9ec8abe2a97a7a87fde48de2a27bb0b3a8d3f13e2441c2874b6e4b0"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-integration-v2/test_core.py",
+      "bytes": 6850,
+      "sha256": "efdccf8e0248306297576568d56c2879eddeca85c3ea6459f49973443d0443e6"
+    },
+    {
+      "path": "evidence/qualification/operator-aware-model-protocol-v1/protocol.proposed.json",
+      "bytes": 5542,
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+    },
+    {
+      "path": "evidence/qualification/model-pipeline-gap-review-v1/candidate/models.py",
+      "bytes": 76136,
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
+    }
+  ],
+  "validation": {
+    "tests": 6,
+    "result": "PASS",
+    "output_chunk": "5a72ff",
+    "seconds": 6.686,
+    "scope": "SYNTHETIC_DEFAULT_ALL5_DISCOVERY_AND_EACH_CANDIDATE_RECEIPT_EVALUATION_REPLAY",
+    "aws_calls": 0,
+    "measured_target_reads": false
+  },
+  "remaining": [
+    "Production qualified target/provenance ingestion",
+    "Actual controller receipt/request anchor wiring",
+    "Production confirmation file path loader",
+    "CLI/report/journal integration",
+    "Exhaustive mutation review and archive replay",
+    "Admission and active source promotion"
+  ],
+  "predecessor_manifest_sha256": "727cf4f6bb6a66e6bb49ae80c5c5b11081b974be4a29a7973d5cc8a781ec6c0b",
+  "preserved_failure": {
+    "action_id": "f8b5b4c8a85e4d52ab480e13f4441b75",
+    "package": "schema4-v1",
+    "reason": "GROUPED_AUDIT_PARTITION legacy C train_cells spelling missed by C_R-only test"
+  }
+}
