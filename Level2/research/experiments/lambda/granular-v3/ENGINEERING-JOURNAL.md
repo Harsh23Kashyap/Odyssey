@@ -125832,6 +125832,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 4709da6c24084c93916cd2c96ab0f8a1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4709da6c24084c93916cd2c96ab0f8a1/terminal.json) |
 | 8fc9194ead374b7cb9fba4a4696e36ac | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8fc9194ead374b7cb9fba4a4696e36ac/terminal.json) |
 | e2bdab13051f4dcead6aaccc3b46cd98 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e2bdab13051f4dcead6aaccc3b46cd98/terminal.json) |
+| ec8caac90eca46cf87124177c521176a | source-renewal-integration-read-only-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/ec8caac90eca46cf87124177c521176a/terminal.json) |
+| f5338296c37b4f038f4adb3472c61fc7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f5338296c37b4f038f4adb3472c61fc7/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -210502,6 +210504,64 @@ python3 -
 [Machine receipt](capture-v10/evidence/actions/e2bdab13051f4dcead6aaccc3b46cd98/terminal.json)
 
 </details>
+
+<details><summary>source-renewal-integration-read-only-review · SUCCEEDED · ec8caac90eca46cf87124177c521176a</summary>
+
+**Why:** Record exact overlap and source/native reuse integration constraints for one future T/W plus scientific model renewal; do not promote or mutate active sources.
+
+**Command:**
+
+~~~sh
+'read-only review' auxiliary-source-compatibility-v1 model-production-adapter-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:09:32.751835+00:00 · **UTC completion:** 2026-10-30T21:09:32.793404+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "mutable_model_v2_reviewed": false,
+  "scope": "read-only source integration map; no active source/gate edits, AWS, or confirmation/reserve access"
+}
+```
+
+- [Artifact: evidence/qualification/source-renewal-integration-map-v1/README.md](capture-v10/evidence/qualification/source-renewal-integration-map-v1/README.md) · SHA-256 `bae83448b8ed4857617890277e16dd6bce63a1741b12c885c3640e63e6f1ac9f`
+
+[Machine receipt](capture-v10/evidence/actions/ec8caac90eca46cf87124177c521176a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f5338296c37b4f038f4adb3472c61fc7</summary>
+
+**Why:** Record integration review blockers and full auxiliary-model scope before combined source promotion
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:10:08.108771+00:00 · **UTC completion:** 2026-10-30T21:10:08.142449+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f5338296c37b4f038f4adb3472c61fc7/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -213882,3 +213942,10 @@ Root read the complete saved readiness/DuckDB crosscheck implementation and inde
 Original accepted-readiness ca3e2071-96fa-4d68-9bf5-aaad24b52b2e auditor job0/result documents were recovered by read-only S3 GET in action73ecee6bad9148aa8d8b9e4606417052. Exact original sizes72373/148948 and SHAs12a86746…/51973ada… match. [Recovery metadata](capture-v10/evidence/qualification/readiness-native-proof-rehydration-v1/objects-r1/rehydration.json) records bothHTTP200 responses. No worker or auditor was invoked. The original session remains legitimately reconciled PARTIAL; its individual verified job and native qualification remain distinct. The native proof issuer is still staged.
 
 Root read the pending final-closure/ownership builder and passed its5 synthetic tests (6d499826985c49feab9dad4e98d6eff7), then independently recomputed its actual saved-metadata outputs exactly (4709da6c24084c93916cd2c96ab0f8a1). [Pending closure recipe](capture-v10/evidence/qualification/final-closure-ownership-v1/README.md) identifies4 main,2 output and1 auditor function plus6 saved shared-layer consumer references. Every cleanup-authorized/live-verified flag stays false. These7 known functions are not a complete AWS inventory, nor a cleanup authorization or finished archive. Fresh ownership/version/consumer checks and final closure/replay remain required before removal.
+
+
+### Combined source and auxiliary-model review 2026-10-30T21:10:08.137660+00:00
+
+Root read the complete [integration map](capture-v10/evidence/qualification/source-renewal-integration-map-v1/README.md), recorded by review actionec8caac90eca46cf87124177c521176a (SHAbae83448b8ed4857617890277e16dd6bce63a1741b12c885c3640e63e6f1ac9f). The auxiliary and scientific controller candidates independently start from the same old controller; sequentially installing them would overwrite role routing. Eventual promotion must start from the full auxiliary candidate, merge only the scientific prediction hunk, regenerate the complete diff, renew exact scientific pins/source-delta allowlists, and pass normal native-input equality and source/qualification renewal once. No install may overlap current capture. The auxiliary controller diff file is stale; candidate bytes are the authority.
+
+The production model predecessor lacks a qualified T-only ingestion path. Its main-only StaticStore and manifest block restriction cannot admit auxiliary targets. Root directed the successor to implement exact T-role/catalog/static-versus-execution identity bridging and valid positive auxiliary weighting through nested validation, including C_R; λ0-only support is not the completed approved model scope. Existing112 T static cells/376 nodes provide descriptors but do not establish eligible deployed targets. W remains output-only and excluded from operator fitting. All main-only baselines, common main population, fold exclusions and original prediction barriers must remain. These are identified implementation gaps, not observed model results; no real timings were fitted or reserve data opened.
