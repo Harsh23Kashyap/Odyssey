@@ -1,0 +1,43 @@
+{
+  "artifact": "operator-static-descriptors-v2",
+  "created_utc": "2026-10-30",
+  "files": {
+    "README.md": {
+      "bytes": 2722,
+      "sha256": "d1e481bb9051009c2d36f15e1a5895a6991f917ccfe00e02139d01d0da5b9cc8"
+    },
+    "extract_descriptors.py": {
+      "bytes": 11417,
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    "test_extract_descriptors.py": {
+      "bytes": 8079,
+      "sha256": "d0daa4261d25ef521fd41e26484e87939c29f7cf35c61ad42a91ffbdd54ea4b3"
+    }
+  },
+  "input_pin": {
+    "path": "config/preinvoke-catalog.json",
+    "sha256": "447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd"
+  },
+  "parser_sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+  "runtime": {
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7"
+  },
+  "schema_version": 1,
+  "scope": {
+    "aws_calls": 0,
+    "fitting_or_model_selection": false,
+    "reserve_access": false,
+    "runtime_or_plan_generation": false,
+    "source_files_modified": false,
+    "timing_outcomes_read": false
+  },
+  "status": "STAGED_HARDENED_CLI_NOT_RUN_ON_SOURCE",
+  "verification": {
+    "actual_source_extraction": "NOT_RUN",
+    "reason": "root will execute after review through standard record_command into a fresh output filename",
+    "result": "PASS",
+    "unit_tests": 16
+  }
+}
