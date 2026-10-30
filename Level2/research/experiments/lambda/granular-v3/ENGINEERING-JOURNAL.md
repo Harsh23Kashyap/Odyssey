@@ -125739,6 +125739,17 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | c5c1a6b8c01f4d6c92f94ce0cbfd07d8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c5c1a6b8c01f4d6c92f94ce0cbfd07d8/terminal.json) |
 | 58fd28f0711e4b99bd32917fe21e6194 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/58fd28f0711e4b99bd32917fe21e6194/terminal.json) |
 | 0d9c5c86e01543d5851498e7e0697f79 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0d9c5c86e01543d5851498e7e0697f79/terminal.json) |
+| ff420fbdc639468881615124ec18c848 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ff420fbdc639468881615124ec18c848/terminal.json) |
+| 8f28f94148fa4bb88700afdbd3f73217 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8f28f94148fa4bb88700afdbd3f73217/terminal.json) |
+| 4431f7f0dbf542419814439125b14347 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4431f7f0dbf542419814439125b14347/terminal.json) |
+| fc1c98e8873243059d824e6c28c1e3c5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/fc1c98e8873243059d824e6c28c1e3c5/terminal.json) |
+| 517819ba441f46078950e25d3e64f983 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/517819ba441f46078950e25d3e64f983/terminal.json) |
+| 30120c9aa7414b0bbf9804756fa17873 | run-local-entrypoint-with-postresponse-fullget-retries | FAILED | [receipt](capture-v10/evidence/actions/30120c9aa7414b0bbf9804756fa17873/terminal.json) |
+| 18a8c7f87b4647b4a8664fd1777bab16 | calibration | FAILED | [receipt](capture-v10/evidence/actions/18a8c7f87b4647b4a8664fd1777bab16/terminal.json) |
+| 350e10f29ef441499098305f876fa833 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/350e10f29ef441499098305f876fa833/terminal.json) |
+| 90829b867b5f4f8aad77e73e4cf10165 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90829b867b5f4f8aad77e73e4cf10165/terminal.json) |
+| e5f60c4286684662945eeaf8945fc665 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5f60c4286684662945eeaf8945fc665/terminal.json) |
+| cc5d8821891a412a8f19186793a9daf9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cc5d8821891a412a8f19186793a9daf9/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -207775,6 +207786,309 @@ env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Le
 [Machine receipt](capture-v10/evidence/actions/0d9c5c86e01543d5851498e7e0697f79/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · ff420fbdc639468881615124ec18c848</summary>
+
+**Why:** Root independently verify finalized exact child-namespace cap9 policy and32-attempt cadence including fresh interpreter and real fake-S3 audit tests
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/measurement-context32-cap9-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:12:43.125965+00:00 · **UTC completion:** 2026-10-29T21:12:43.942521+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ff420fbdc639468881615124ec18c848/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8f28f94148fa4bb88700afdbd3f73217</summary>
+
+**Why:** Prepare fresh actual calibration baseline with owner-approved one-cell cap9 and reviewed32-attempt cadence; read-only no SDK or ACK
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v1/prepare_measurement_baseline.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --block calibration --output evidence/qualification/measurement-context32-cap9-v1/calibration-next.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:12:44.526744+00:00 · **UTC completion:** 2026-10-29T21:17:39.185568+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8f28f94148fa4bb88700afdbd3f73217/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4431f7f0dbf542419814439125b14347</summary>
+
+**Why:** Fresh reviewed calibration32 baseline preflight after owner-authorized excluded unknown resolution; no worker dispatch
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v1/measurement_supervisor.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --baseline evidence/qualification/measurement-context32-cap9-v1/calibration-next.reviewed.json --baseline-sha 4dc8e0b0f352b914b388f6036c6b28bde3abab852f0817d46f85217d2cc3b2ff
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:18:00.314730+00:00 · **UTC completion:** 2026-10-29T21:20:56.144220+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4431f7f0dbf542419814439125b14347/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · fc1c98e8873243059d824e6c28c1e3c5</summary>
+
+**Why:** Execute exactly one root-reviewed calibration32 batch after successful fresh preflight4431f7 and owner-approved unknown resolution; unchanged global/shared caps, no discovery or reserve
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v1/measurement_supervisor.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --baseline evidence/qualification/measurement-context32-cap9-v1/calibration-next.reviewed.json --baseline-sha 4dc8e0b0f352b914b388f6036c6b28bde3abab852f0817d46f85217d2cc3b2ff --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:48:44.010091+00:00 · **UTC completion:** 2026-10-29T21:59:26.852669+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python', 'PYTHONDONTWRITEBYTECODE=1', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/measurement-context32-cap9-v1/measurement_supervisor.py', '--root', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10', '--baseline', 'evidence/qualification/measurement-context32-cap9-v1/calibration-next.reviewed.json', '--baseline-sha', '4dc8e0b0f352b914b388f6036c6b28bde3abab852f0817d46f85217d2cc3b2ff', '--apply']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/fc1c98e8873243059d824e6c28c1e3c5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 517819ba441f46078950e25d3e64f983</summary>
+
+**Why:** Root independent auxiliary-v4 actual112 plans28 reference identity regression; local only
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/auxiliary-controller-renewal-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:48:51.974123+00:00 · **UTC completion:** 2026-10-29T21:48:52.815693+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/517819ba441f46078950e25d3e64f983/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · FAILED · 30120c9aa7414b0bbf9804756fa17873</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v1/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v1/readiness-bounded-driver-v8/219e61b3-8f87-48a3-9528-3d756f084a21/batch-01/calibration-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:53:22.113183+00:00 · **UTC completion:** 2026-10-29T21:59:26.722722+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Read timeout on endpoint URL: \"https://us-west-1.signin.aws.amazon.com/v1/token\"", "type": "ReadTimeoutError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/30120c9aa7414b0bbf9804756fa17873/terminal.json)
+
+</details>
+
+<details><summary>calibration · FAILED · 18a8c7f87b4647b4a8664fd1777bab16</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpzf8qF3/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T21:53:23.641776+00:00 · **UTC completion:** 2026-10-29T21:59:26.718634+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Read timeout on endpoint URL: \"https://us-west-1.signin.aws.amazon.com/v1/token\"", "type": "ReadTimeoutError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/18a8c7f87b4647b4a8664fd1777bab16/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 350e10f29ef441499098305f876fa833</summary>
+
+**Why:** Root independent successor-v2 ACK ownership normal exception foreign-review regression, offline only
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/measurement-context32-cap9-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T23:18:48.666600+00:00 · **UTC completion:** 2026-10-29T23:18:49.524023+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/350e10f29ef441499098305f876fa833/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 90829b867b5f4f8aad77e73e4cf10165</summary>
+
+**Why:** Prepare successor-v2 fresh calibration baseline after independent17 test GO and proven zero-dispatch signin failure; no AWS
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/prepare_measurement_baseline.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --block calibration --output evidence/qualification/measurement-context32-cap9-v2/calibration-next.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-29T23:48:44.688391+00:00 · **UTC completion:** 2026-10-29T23:53:32.154014+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/90829b867b5f4f8aad77e73e4cf10165/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e5f60c4286684662945eeaf8945fc665</summary>
+
+**Why:** Root-reviewed successor-v2 calibration baseline offline preflight, exact unchanged counters and owner cap exception, no AWS
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/measurement_supervisor.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --baseline evidence/qualification/measurement-context32-cap9-v2/calibration-next.reviewed.json --baseline-sha 695bf59ca6e6d306f3e67420bb65b82d04d3e0d5eebd4e1ebf3abc7b1b97d463
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T00:19:01.045640+00:00 · **UTC completion:** 2026-10-30T00:21:28.115432+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e5f60c4286684662945eeaf8945fc665/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cc5d8821891a412a8f19186793a9daf9</summary>
+
+**Why:** Bounded network path diagnosis using fresh public DNS answers and certificate-verified HTTPS, compare AWS with ordinary website; no auth or invoke
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/network-path-recheck-v1/check.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T14:16:32.487597+00:00 · **UTC completion:** 2026-10-30T14:16:37.066818+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cc5d8821891a412a8f19186793a9daf9/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -210952,3 +211266,18 @@ Actual controller-only cProfile measured28.323s total for that reconciliation, i
 The reviewed exact-response recovery succeeded as action `6dfa7398ff024a4f8a670b10a21acf69`, validating both actual output functions with zero Invoke. Fresh v5 packet creation `2287448dd01b49cc9aa3c982660bea3d` succeeded. Initial direct strict-loader verification `cfae83c810874bd18d5fde9bc1b4120f` rejected the packet's frozen-source fixture-catalog path because the controller contract requires config/output-fixture-catalog.json (not yet active). A regular-hardlink rootview staged only that canonical manifest path; its original attempt `26175cf45e484488a64a3cefb4e44d29` then exposed an actual schema difference: catalog source_pins contains exactly two manifest hashes, while the hash-bound preparation manifest also retains generator/path provenance. Full dictionary equality was incorrect.
 
 A fresh staged verifier compares the exact two declared catalog identities against the corresponding values in the full, separately hash-verified manifest; all additional raw manifest provenance remains preserved and hash-bound. Focused tests `6cbe88e7f12848adb3be7cc2f8dac3fb` passed. Actual rootview verification `7b80d2bfce0944b7900b590d9519a49c` then passed all12 output-cell bindings, both actual function metadata rows and original archived fixture receipts. This does not install the changed verifier, promote config/catalog/role files or establish ordinary auxiliary admission; those remain part of the next reviewed controller source closure.
+
+
+## Recovery checkpoint — 2026-10-29T22:48:57.268452+00:00
+
+The calibration32 apply failed during initial STS credential refresh at the AWS sign-in token endpoint, before any new worker or auditor dispatch. Ledgers remain28 dispatches/27 outcomes/one excluded owner-approved resolution and43/43 auditor dispatches/outcomes. Independent review82835f5bc4627914904435f3d7a29f905c7242bd8c8dbf40f30bc013134f919f verified this boundary. No new timing, retry, refund, or outcome was fabricated. The ACK was already safely retired to exact preserved history; its cleanup warning exposed missing run_id/batch fields in the staged supervisor review record. A separate frozen successor and ownership regression checks are being prepared before restart. Auxiliary-v4 independently passed eight local tests, including112 actual plan/28 reference bindings; this does not admit cloud auxiliary execution. Discovery, confirmation and reserve remain unstarted.
+
+
+## Successor recovery qualification — 2026-10-29T23:48:53.159716+00:00
+
+Root independently passed17 offline tests for measurement-context32-cap9-v2 (action350e10f29ef441499098305f876fa833). Independent peer review9c546c5b30e3dec7865235f830590cbde06b79d0c72aa7c7d30756d3960ef7bb confirmed the only behavioral change is exact run_id/batch provenance for existing ACK ownership checks. Both normal and exception retirement preserve exact permit history; foreign permits are rejected. Limits and scientific identities are unchanged. A fresh pending baseline is being prepared without SDK calls or invocation. AWS connectivity remains unresolved; no dispatch is authorized by these offline tests alone.
+
+
+## Local delivery and renewed sign-in verification — 2026-10-30T14:18:52.299021+00:00
+
+Committed and pushed3d80745e6 (exact auxiliary template/scale references) and2f66a5459 (owned measurement permit recovery) to origin/codex/lambda-granular-v3-r10; push completed successfully. Root source/gate preflight actione5f60c4286684662945eeaf8945fc665 passed with28/28 calibration terminals and43/43 auditor terminals, allowance32 and zero AWS calls. The owner reported browser sign-in success; a subsequent explicit Edinburgh STS command failed at the sign-in token endpoint with ReadTimeoutError. No new worker attempt followed. Bounded direct-address HTTPS diagnostic actioncc5d8821891a412a8f19186793a9daf9 retained normal certificate verification and did not authenticate or invoke. Fresh auxiliary compatibility work must explicitly account for the new catalog input and strict compatibility allowlist; active policy remains unchanged. The study guide now explains these distinctions from basics.
