@@ -1,0 +1,224 @@
+{
+  "artifact_sha256": {
+    "evidence/budget/launch-forecast.json": "c883021819175bbe186fd2b4ff6cfa0a8491ec2a336f6ff2478713ea3c9c3b17",
+    "evidence/build/manifest.json": "f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463",
+    "evidence/design/next-qualification-runbook-v3/runbook.md": "58c44779b71a6d9def13cfc6549f03b17629a0e0e4dd8c3cfcf61c09016df120",
+    "evidence/historical-import/phase3-2-operator-audit-v4/audit.json": "be76a6359fe9fd4144be52a2a66e6cca068e8bd6f4f60c7702c36ce80ed852b7",
+    "evidence/historical/v2/index.json": "6ff5624a8685682c62fc6e3bd95fdd6b7ff143eb1dab168c921c565f50279344",
+    "evidence/qualification/auxiliary-static-recheck-20261029.json": "206f8abe83224bc8fb59ece5d082d4c0758c5bb641470deb32e1f88e4fe9b8dc",
+    "evidence/qualification/model-production-adapter-v1/README.md": "2c8e35c31e8a4f5d34b4b61feb92b982537ce83cd389b748257e1886621f3696",
+    "evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1/output-role-qualification.json": "ca4d5eada18ffcd8197cd00d462636e4a0ee89edbbc20e5e4f4bf17f447c546b",
+    "evidence/qualification/telemetry-allocation-x86.json": "6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d",
+    "evidence/source/freeze.json": "8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c",
+    "python/campaign.py": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+    "python/controller.py": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+    "python/offline_replay.py": "8a157f750217ffe728a872b9646d58d22388ee7956c7e14c55074c38b487adb4",
+    "python/qualification.py": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+  },
+  "completion_percent": "Not yet verified",
+  "created_utc": "2026-10-30T20:48:18.389034+00:00",
+  "eta": "Estimate pending qualification",
+  "existing_gate_metadata": {
+    "build": {
+      "action_id": "50b6d315fe514640b1e0309773cecc03",
+      "gate_sha256": "e8c2ccceff441f6e7f5bb85d0c4dbec8e80874d32d4c39ca6f5a1ff6adb1b82a",
+      "receipt_path": "evidence/actions/50b6d315fe514640b1e0309773cecc03/terminal.json",
+      "receipt_sha256": "5088a5d23aa6038be5d7dc2a81a02860cdd72160a4ca82b69b17f7e6fdd2723e",
+      "status": "SUCCEEDED"
+    },
+    "deploy": {
+      "action_id": "2093b0a533c14b178094b841b0ae17ab",
+      "gate_sha256": "635ae15085703d40b1335b21c61f12ca34f311e84abb01933c049a86fd5cd517",
+      "receipt_path": "evidence/actions/2093b0a533c14b178094b841b0ae17ab/terminal.json",
+      "receipt_sha256": "b63d64ba8bbd8bb61651fd99f9b6319d32a342ed8c77acffd16f7d12564a37b8",
+      "status": "SUCCEEDED"
+    },
+    "forecast": {
+      "action_id": "0fd5095f2f5b461480da974fe636809a",
+      "gate_sha256": "64bdb51593a350bcfbbc06e68553039b417140388a73fe932a3d354f1449b162",
+      "receipt_path": "evidence/actions/0fd5095f2f5b461480da974fe636809a/terminal.json",
+      "receipt_sha256": "c3993cad347df4d0638de623529a75c21ba644b9b499d17c459540cd52739478",
+      "status": "SUCCEEDED"
+    },
+    "freeze-source": {
+      "action_id": "072a39e1954049e080f8355e93c4a3d4",
+      "gate_sha256": "f553f5ba0f85aad81bb79299549d44bed45170f4e7138e0a53e0ae4092adbbdf",
+      "receipt_path": "evidence/actions/072a39e1954049e080f8355e93c4a3d4/terminal.json",
+      "receipt_sha256": "50ac02e8911a814f17c651c7a9956b5eae2ef7cdc120ba8ae595c0ce3383ab7a",
+      "status": "SUCCEEDED"
+    },
+    "input-heads": {
+      "action_id": "3d1986249919429a9c665128f5d2de4b",
+      "gate_sha256": "073c912e981021c8e185982d01646fb4320e454f2fa554c77486b3ee6b62951c",
+      "receipt_path": "evidence/actions/3d1986249919429a9c665128f5d2de4b/terminal.json",
+      "receipt_sha256": "50056bdb131e82e3c42dc322236e20654ef7cf1bcf4c7cc01ce889a56f7f9c31",
+      "status": "SUCCEEDED"
+    },
+    "inputs": {
+      "action_id": "45b47aa4d85c48a093b7991c5939cade",
+      "gate_sha256": "d6f48c9b36f3bde73712094d9d6fa7758c63f028c5a3a2f71a3720bfccc8dd03",
+      "receipt_path": "evidence/actions/45b47aa4d85c48a093b7991c5939cade/terminal.json",
+      "receipt_sha256": "43957c728002778ae1d8e3b5847aa9bd13eb98e553466dae669f7d1a89d5e95c",
+      "status": "SUCCEEDED"
+    },
+    "operator-mapping": {
+      "action_id": "6b5a7268ba4043a3813a115f015219c2",
+      "gate_sha256": "b207830b9adf79b38b44fd7486286d83b474ae42231d033d3ba2106bcdf9cd7c",
+      "receipt_path": "evidence/actions/6b5a7268ba4043a3813a115f015219c2/terminal.json",
+      "receipt_sha256": "92c1b0ea6114e49b816da16379f09da8637722950602c161a570d9df249682e0",
+      "status": "SUCCEEDED"
+    },
+    "platform-readiness": {
+      "action_id": "d4c1510e3e8e4edb937b8290067ee6da",
+      "gate_sha256": "8409746a4aeb33aa9dd020d20cb376e52224ca2eff205f2a248d5610b68def8d",
+      "receipt_path": "evidence/actions/d4c1510e3e8e4edb937b8290067ee6da/terminal.json",
+      "receipt_sha256": "3bbe6203625573aaf0e5d36536160b872ff21ca65c71dc677b3bf47a8ff744df",
+      "status": "SUCCEEDED"
+    },
+    "platform-stress": {
+      "action_id": "5ac9c88ff6c04d8db6541b1ca1592841",
+      "gate_sha256": "72863c0889dfd74d0004e6fbc985ee2d6584f5ea8518cee951609e0cb7f8bc71",
+      "receipt_path": "evidence/actions/5ac9c88ff6c04d8db6541b1ca1592841/terminal.json",
+      "receipt_sha256": "d4e3b68f0042e5181ffa8c3919933743b4d82bd68407ca14268596f4a1301a0c",
+      "status": "SUCCEEDED"
+    },
+    "prepare": {
+      "action_id": "18768f9761b64e19b168481af27fce61",
+      "gate_sha256": "f5d2c9ee6b7edc5e8cbbfe5097a30fd9d9c7d18888bb028de1079f1695c3dcb9",
+      "receipt_path": "evidence/actions/18768f9761b64e19b168481af27fce61/terminal.json",
+      "receipt_sha256": "71bc0608b9d86dd94a2b21e4496c110a4c28d5308546cac46b761c6194865320",
+      "status": "SUCCEEDED"
+    },
+    "readiness": {
+      "action_id": "76d0b1a5b24145ad911f594796179a35",
+      "gate_sha256": "6bf0ab56badd0f24fd671748b276064a721db2a1e1b111e36e333740c4a00160",
+      "receipt_path": "evidence/actions/76d0b1a5b24145ad911f594796179a35/terminal.json",
+      "receipt_sha256": "2df7f04eff8c3698c828f6c07d5dfc661133e306191646cefdc0f91bc9371b86",
+      "status": "SUCCEEDED"
+    },
+    "references": {
+      "action_id": "42c05f768d53428fb5a2c8e455f26454",
+      "gate_sha256": "50ff6bfe48e1c0a32124ce07d4909ad9ff3979c184792d356e6145a172e9070e",
+      "receipt_path": "evidence/actions/42c05f768d53428fb5a2c8e455f26454/terminal.json",
+      "receipt_sha256": "b95da653083c909a74cffcb41a793a3f66f4925cc98e660bff1b19acbfb3247b",
+      "status": "SUCCEEDED"
+    },
+    "stress": {
+      "action_id": "acec3526e0524e27b2cd4614f07904a4",
+      "gate_sha256": "5b4a456789962c88f51f400b31336780b7b5eaacb2801eb48734c8954f36738e",
+      "receipt_path": "evidence/actions/acec3526e0524e27b2cd4614f07904a4/terminal.json",
+      "receipt_sha256": "404f70ffa568bc5a90c414ee198f727f253d023baf2edf2efc15e1365da1c020",
+      "status": "SUCCEEDED"
+    },
+    "verify-local": {
+      "action_id": "c35b1af9c68f4f9a9d311c1c2bb9955c",
+      "gate_sha256": "50ff108c36af2724acc1ee6dbb5309afc19883d53890a9be3a217399e3b513c7",
+      "receipt_path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+      "receipt_sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290",
+      "status": "SUCCEEDED"
+    }
+  },
+  "file_existence_only": {
+    "evidence/closure/index.json": false,
+    "evidence/models/frozen.json": false,
+    "evidence/validation/scenario-evidence.json": false
+  },
+  "historical_count_producer": {
+    "current_confirmation_or_reserve_opened": false,
+    "output_sha256": "be76a6359fe9fd4144be52a2a66e6cca068e8bd6f4f60c7702c36ce80ed852b7",
+    "producer_sha256": "28fa94d3041cdb3d50f1d9772e34ad1dce557168a53a95e05fd34da88195fbce",
+    "receipt_path": "evidence/actions/ee4de1d90a8649a9a6e8e9f778cf6a7c/terminal.json",
+    "receipt_sha256": "f9907b1d0037f738b280fe3e107bbca5cfda6003bcd71978253c6387a6cb5ec0",
+    "result": {
+      "audit_sha256": "be76a6359fe9fd4144be52a2a66e6cca068e8bd6f4f60c7702c36ce80ed852b7",
+      "normalized_metric_rows": 1251536,
+      "observations": 4222,
+      "readiness_successes_without_operator_metrics": 40,
+      "status": "AUDITED_WITH_SCOPE_GAP_RECORDED",
+      "successful_discovery_confirmation_operator_payloads": 3834
+    }
+  },
+  "journal": {
+    "coverage": "Current header and selected historical/source-reading/meeting sections plus recent chronological tail inspected; NOT all213313 lines read. Journal is live; no immutable whole-journal-currentness claim.",
+    "path": "../ENGINEERING-JOURNAL.md"
+  },
+  "missing_gate_check": {
+    "archive-upload": true,
+    "auxiliary": true,
+    "calibration": true,
+    "cleanup": true,
+    "close": true,
+    "discovery": true,
+    "faults": true,
+    "freeze": true,
+    "overhead": true,
+    "platform-auxiliary": true,
+    "platform-calibration": true,
+    "platform-discovery": true,
+    "platform-faults": true,
+    "platform-overhead": true,
+    "qualification": true,
+    "report": true
+  },
+  "missing_gate_files_checked": [
+    "calibration",
+    "platform-calibration",
+    "overhead",
+    "platform-overhead",
+    "faults",
+    "platform-faults",
+    "qualification",
+    "auxiliary",
+    "platform-auxiliary",
+    "discovery",
+    "platform-discovery",
+    "freeze",
+    "report",
+    "close",
+    "archive-upload",
+    "cleanup"
+  ],
+  "plan": {
+    "bytes": 54723,
+    "lines": 1179,
+    "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+    "read_ranges_inclusive": [
+      [
+        1,
+        205
+      ],
+      [
+        206,
+        405
+      ],
+      [
+        406,
+        605
+      ],
+      [
+        606,
+        805
+      ],
+      [
+        806,
+        1005
+      ],
+      [
+        1006,
+        1179
+      ]
+    ],
+    "read_to_eof": true,
+    "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7"
+  },
+  "scope": "Read-only document/source/receipt metadata audit; not a gate revalidation or full archive audit. No AWS or active mutations. Current confirmation and reserve content were not opened.",
+  "stable_calibration_checkpoint": {
+    "authority": "Root native accounting9841e0347faa4780a7972000a43afcb0 and current journal header",
+    "cells": 48,
+    "completed_cells": 26,
+    "owner_excluded_resolution": 1,
+    "retained_warm": 78,
+    "scope": "Settled pre-v4 checkpoint; v4 batch is live, not recounted.",
+    "worker_dispatches_settled": 144
+  }
+}

@@ -6,9 +6,9 @@
 
 **Transfer calibration —30 October:** bounded32 run `e228f38e-dfa6-4e5e-9391-dcc5bc2ed57d` completed successfully, including final archive audit (action `badfab8c92f244cf8e1737421f607da1`). All32 new attempts are eligible across four settled verifier sessions. Native accounting (`9841e0347faa4780a7972000a43afcb0`) reports **26/48 completed cells and78 retained warm observations**, across144 worker attempts, with no cap-exhausted cell. The ledger has143 OUTCOME plus the single earlier owner-approved excluded RESOLUTION. V4 calibration-r9 actual preparation (`2cd3e8745b624f61b64fe8b233906d3c`) and preflight (`4e850adcf10349208891d35ce23192f2`) passed. Root-reviewed baseline SHA `6174a049f61133f7fc089c718eb469227441515f034a7ab3d5d05b527bf468b4` admits one bounded32 apply, which has started. It changes only redundant controller source hashing; all final CURRENT+ARCHIVED byte checks remain. No new worker outcome is claimed yet. Existing cap9, charges, source/resource identities and global/shared ceilings are unchanged. Discovery, fitting, confirmation and reserve have not started. Overall completion and ETA remain unverified.
 
-**Auxiliary engineering:** the128-row validation repair passed14 native Rust tests and built as exact x86 Linux worker77c88b97… . Its local functional run passed6 positive output cases plus5 negative cases using the same worker/helper processes, with all246 listed artifact hashes independently checked. A separate x86 synthetic operator-stream executable4afe5b44… also ran successfully:257 referenced integer rows and445 complete trace events, zero audit errors and zero unfinished spans. These local results do not establish deployed auxiliary execution, full T-suite coverage, bootstrap/helper memory qualification, or performance. Fresh deployment-proof and T-witness binding revisions passed independent review; active controller renewal and deployment metadata remain required.
+**Auxiliary engineering:** the128-row validation repair passed14 native Rust tests and built as exact x86 Linux worker77c88b97… . Its local functional run passed6 positive output cases plus5 negative cases using the same worker/helper processes, with all246 listed artifact hashes independently checked. A separate x86 synthetic operator-stream executable4afe5b44… also ran successfully:257 referenced integer rows and445 complete trace events, zero audit errors and zero unfinished spans. These local results do not establish deployed auxiliary execution, full T-suite coverage, bootstrap/helper memory qualification, or performance. Fresh deployment-proof and T-witness binding revisions passed independent review. Both output-function deployment metadata records are already verified; active controller-role renewal and the remaining auxiliary runtime/qualification gates still apply.
 
-**Next actions:** finish the bounded calibration slices, platform calibration, tracing-on/off qualification and fault checks; finish auxiliary role/controller admission and the124-cell auxiliary suite; then discovery, model fitting/selection, frozen confirmation, unopened reserve capture, archive/replay, final report and study material. No new fitted equation or accuracy result exists. Overall completion and remaining time are not yet verified; older46% and4–7-day estimates are superseded. Repeated source-validation work is being investigated for safe optimization, with no optimization activated.
+**Next actions:** finish the bounded calibration slices, platform calibration, tracing-on/off qualification and fault checks; finish auxiliary role/controller admission and the124-cell auxiliary suite; then discovery, model fitting/selection, frozen confirmation, unopened reserve capture, archive/replay, final report and study material. No new fitted equation or accuracy result exists. Overall completion and remaining time are not yet verified; older46% and4–7-day estimates are superseded. The admitted v4 controller context now removes discarded intermediate source hashes while retaining full current and archived byte verification; its first bounded batch is running. Scientific worker and measurement settings remain unchanged.
 
 **Canonical identity:** qualified main controller source/build remain `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`, qualification `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The deployed main worker is unchanged. Exact commands, failures, receipts and hashes are retained in the chronological entries below and their linked action directories. The source/proof updates were pushed through `0d7aee18a`; later entries distinguish local changes from remote publication.
 
@@ -125813,6 +125813,10 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 511fbde903e3470a801debe1e6ce1e3e | source-context-v4-peer-test-review | SUCCEEDED | [receipt](capture-v10/evidence/actions/511fbde903e3470a801debe1e6ce1e3e/terminal.json) |
 | 2cd3e8745b624f61b64fe8b233906d3c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2cd3e8745b624f61b64fe8b233906d3c/terminal.json) |
 | 4e850adcf10349208891d35ce23192f2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4e850adcf10349208891d35ce23192f2/terminal.json) |
+| 1c6bfa9cdd3147ee8792dd3863c52510 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/1c6bfa9cdd3147ee8792dd3863c52510/started.json) |
+| 1c0c6a3836314ea7a9120b6c4a5b3a44 | run-local-entrypoint-with-postresponse-fullget-retries | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/1c0c6a3836314ea7a9120b6c4a5b3a44/started.json) |
+| 8d07cb58ed814527b32a5eb0755ddecb | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8d07cb58ed814527b32a5eb0755ddecb/started.json) |
+| 38ad8f82ec6e4ac89e76a05c1f591fc5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/38ad8f82ec6e4ac89e76a05c1f591fc5/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -209955,6 +209959,114 @@ env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --
 [Machine receipt](capture-v10/evidence/actions/4e850adcf10349208891d35ce23192f2/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 1c6bfa9cdd3147ee8792dd3863c52510</summary>
+
+**Why:** Execute next v4 root-admitted calibration32 batch after full pending/preflight plus root and independent35 tests; final live/archive SHA checks retained, no scientific worker changes
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v4/measurement_supervisor.py --root . --baseline evidence/qualification/measurement-context32-cap9-v4/calibration-r9.root-reviewed.json --baseline-sha 6174a049f61133f7fc089c718eb469227441515f034a7ab3d5d05b527bf468b4 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T20:34:57.518746+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1c6bfa9cdd3147ee8792dd3863c52510/started.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · STARTED / NO TERMINAL RECEIPT · 1c0c6a3836314ea7a9120b6c4a5b3a44</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v4/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v4/readiness-bounded-driver-v8/52d9236c-6142-4d8a-af8d-f69a1d9794f3/batch-01/calibration-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T20:39:15.541913+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1c0c6a3836314ea7a9120b6c4a5b3a44/started.json)
+
+</details>
+
+<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · 8d07cb58ed814527b32a5eb0755ddecb</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpRgb8zV/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T20:39:17.298525+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8d07cb58ed814527b32a5eb0755ddecb/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 38ad8f82ec6e4ac89e76a05c1f591fc5</summary>
+
+**Why:** Reconcile current journal summary with admitted v4 source context and root-read full-plan audit; preserve all historical entries
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; from datetime import datetime, timezone; p=Path("../ENGINEERING-JOURNAL.md"); s=p.read_text(); old="Repeated source-validation work is being investigated for safe optimization, with no optimization activated."; new="The admitted v4 controller context now removes discarded intermediate source hashes while retaining full current and archived byte verification; its first bounded batch is running. Scientific worker and measurement settings remain unchanged."; assert s.count(old)==1; s=s.replace(old,new); s += "\n\n### Full-plan review and current runbook " + datetime.now(timezone.utc).isoformat() + "\n\nRoot read the complete full-plan audit and successor runbook. [Requirement audit](capture-v10/evidence/qualification/full-plan-gap-audit-v1/AUDIT.md) maps all approved sections to evidence and remaining dependencies; [current operational runbook](capture-v10/evidence/design/next-qualification-runbook-v4/runbook.md) preserves current source identities, exact cap9 scope, fresh-baseline review and ordinary finalizers. These are review artifacts, not qualification gates. The audit records missing final scenario, full qualification, scientific capture/evaluation, archive closure/replay and cleanup evidence. Existing historical source-recovery limitations remain explicit. Root also corrected the opening stale optimization wording; chronological prior claims remain intact. The original live v4 batch remains in progress, not restarted, and no reserve was inspected.\n"; p.write_text(s)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T20:56:10.787269+00:00 · **UTC completion:** 2026-10-30T20:56:10.869734+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/38ad8f82ec6e4ac89e76a05c1f591fc5/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -213311,3 +213423,8 @@ Root passed31 offline v3 tests (`cc2f2e34170540e68e28e8f455106b0e`) but found th
 Root passed35 offline v4 tests (`f3198c93b9d04eb1a9fa0cad87c75790`), peer independently passed35 (`511fbde903e3470a801debe1e6ce1e3e`) and issued conditional pending-only GO. The actual pending-only CLI then passed all real source/gate/ledger/owner/cap checks (`2cd3e8745b624f61b64fe8b233906d3c`), and root checked every file pin, adapter declaration and settled counters:986 global,394 shared calibration,144 worker dispatches/terminals and56 auditor dispatches/terminals. Distinct root baseline SHA `6174a049f61133f7fc089c718eb469227441515f034a7ab3d5d05b527bf468b4` passed actual network-free preflight (`4e850adcf10349208891d35ce23192f2`). Root inspected the calibration call path: the sole controller pool is artifact-mirror; mirror/remote archive leaves contain no source-verifier/generation-policy calls. Lifecycle entry and source checks remain on the serialized control path; the hook explicitly refuses foreign-thread calls.
 
 The first v4 bounded32 apply has started. V2 and the unadmitted v3 remain unchanged, including failed view-seam evidence. The unused v2 calibration-r9 pending baseline remains PENDING and was not applied. V4 retains the same worker/build/config/SQL/data and native byte-validation identity; it removes only unused intermediate source hashing, without caching verification results. Its adapter hashes are bound in baseline, batch review, ACK, child action inputs and per-DISPATCH journal events. Actual postflight source restoration, fresh attempt qualification and final archive audit remain required before calling this new batch complete. No model/schema4 production code was activated.
+
+
+### Full-plan review and current runbook 2026-10-30T20:56:10.830828+00:00
+
+Root read the complete full-plan audit and successor runbook. [Requirement audit](capture-v10/evidence/qualification/full-plan-gap-audit-v1/AUDIT.md) maps all approved sections to evidence and remaining dependencies; [current operational runbook](capture-v10/evidence/design/next-qualification-runbook-v4/runbook.md) preserves current source identities, exact cap9 scope, fresh-baseline review and ordinary finalizers. These are review artifacts, not qualification gates. The audit records missing final scenario, full qualification, scientific capture/evaluation, archive closure/replay and cleanup evidence. Existing historical source-recovery limitations remain explicit. Root also corrected the opening stale optimization wording; chronological prior claims remain intact. The original live v4 batch remains in progress, not restarted, and no reserve was inspected.

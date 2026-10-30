@@ -1,0 +1,48 @@
+{
+  "copy_ready_status": "The exact output worker passed six positive and five negative local Linux cases. Saved metadata verifies both1769/10240MB published output function versions, under LOCAL_LINUX_X86_AND_DEPLOYMENT_METADATA with zero output worker invocations and deployed_execution=NOT_EXERCISED. Active auxiliary controller/role source renewal and ordinary qualified auxiliary capture remain pending.",
+  "deployed_execution": "NOT_EXERCISED",
+  "functions": [
+    {
+      "CodeSha256": "WsE5OU8bm8qC2ol1nkbXKyOVxJ9qL8AIiuBebazGfos=",
+      "function_name": "harsh-lambda-v3-output-bc925309-10f7ff0e-m1769",
+      "memory_mb": 1769,
+      "version": "1"
+    },
+    {
+      "CodeSha256": "WsE5OU8bm8qC2ol1nkbXKyOVxJ9qL8AIiuBebazGfos=",
+      "function_name": "harsh-lambda-v3-output-bc925309-10f7ff0e-m10240",
+      "memory_mb": 10240,
+      "version": "1"
+    }
+  ],
+  "limits": "Metadata files and three local summary/index bindings checked only;246 Linux artifacts not rehashed, no new remote metadata read, no Lambda invocation or ordinary campaign role/source promotion.",
+  "output_worker_invocation_count": 0,
+  "qualification_receipt": {
+    "path": "evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1/output-role-qualification.json",
+    "sha256": "ca4d5eada18ffcd8197cd00d462636e4a0ee89edbbc20e5e4f4bf17f447c546b"
+  },
+  "qualification_scope": "LOCAL_LINUX_X86_AND_DEPLOYMENT_METADATA",
+  "status": "SAVED_W_PACKET_LOCAL_AND_METADATA_REFERENCE_BINDINGS_MATCH",
+  "verified_saved_reference_files": {
+    "index_sha256": {
+      "path": "evidence/qualification/output-only-deployment-v2/qualification-packet-windowed-v5-r1/output-deployment-index.json",
+      "sha256": "eafda36f386e4d96b250ce7015646a2536b774d454e6a097a947ea9ef76b1631"
+    },
+    "local_linux_artifact_hash_list_sha256": {
+      "path": "evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/artifact-hashes.tsv",
+      "sha256": "9bf4e5281afc3c66932a3dd43749a53e7b0285a688c28f9204f840f7b73ef400"
+    },
+    "local_linux_run_plan_binding_sha256": {
+      "path": "evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/result/run-plan-binding.json",
+      "sha256": "f90a0b89275b6fb86fdd56685b7cbba1a24f4a5b6724c0f3c18b8a3e684debde"
+    },
+    "local_linux_summary_sha256": {
+      "path": "evidence/qualification/output-linux-renewal-safeids-v1/guest-output-r1/result/summary.json",
+      "sha256": "bc94009f4c7062b6540b236b53092032ac210f3f63c3f0a91b5c4334897afe8c"
+    },
+    "metadata_capture_sha256": {
+      "path": "evidence/qualification/output-role-deploy-executor-v2/apply-r1/validated-lambda-metadata.json",
+      "sha256": "dae437712df481176a5bd5c645bd9caba6bfd731a207e09fad5db696a120cd31"
+    }
+  }
+}
