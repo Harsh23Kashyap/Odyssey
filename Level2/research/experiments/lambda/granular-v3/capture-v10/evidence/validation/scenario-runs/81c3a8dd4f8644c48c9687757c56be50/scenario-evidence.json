@@ -1,0 +1,1289 @@
+{
+  "input_type_coverage": {
+    "missing": [],
+    "observed": [
+      "date32[day]",
+      "decimal128(15,2)",
+      "float64",
+      "int32",
+      "int64",
+      "string"
+    ],
+    "required": [
+      "date32[day]",
+      "decimal128(15,2)",
+      "int32",
+      "int64",
+      "string"
+    ]
+  },
+  "pending": [
+    "checksum_failure",
+    "storage_pressure",
+    "upload_failure"
+  ],
+  "producer_receipts": [
+    {
+      "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+      "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+    }
+  ],
+  "scenarios": {
+    "actual_input_types": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "actual_values_and_on_off_results_checked": true,
+        "exact_frozen_input_type_set_covered": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+          "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/scenario-checks.json",
+          "sha256": "a76dbbc352f996e1cbe0d94fb8a39b1da3b849995354015f2c16909b05c07c91"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/trace-corrupt/trace-index.json",
+          "sha256": "2d4ba9a632746e1ced2c555f5e49cfadfd44d28c85f358be18247ea1979e0448"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/trace-typed/trace-index.json",
+          "sha256": "1a62db8d230e03f9d2152f126cda5f16447f1c21fbeda3849640167fed853467"
+        },
+        {
+          "path": "config/dataset-manifest.json",
+          "sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b"
+        }
+      ],
+      "observed_types": [
+        "date32[day]",
+        "decimal128(15,2)",
+        "float64",
+        "int32",
+        "int64",
+        "string"
+      ],
+      "passed": true,
+      "required_types": [
+        "date32[day]",
+        "decimal128(15,2)",
+        "int32",
+        "int64",
+        "string"
+      ],
+      "scope": "Exact frozen manifest types across separately executed typed and Int64 codec fixtures; this is representation coverage, not arbitrary SQL proof."
+    },
+    "aggregation_update_merge": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "aggregation_update_merge": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "compressed_pages": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "compressed_pages": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "consecutive_invocation_isolation": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "consecutive_invocation_isolation": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "corrupt_page": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "corrupt_page": true,
+        "returned_error_retained": true,
+        "trace_complete_on_query_error": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/scenario-checks.json",
+          "sha256": "a76dbbc352f996e1cbe0d94fb8a39b1da3b849995354015f2c16909b05c07c91"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/trace-corrupt/trace-index.json",
+          "sha256": "2d4ba9a632746e1ced2c555f5e49cfadfd44d28c85f358be18247ea1979e0448"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/trace-typed/trace-index.json",
+          "sha256": "1a62db8d230e03f9d2152f126cda5f16447f1c21fbeda3849640167fed853467"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "dictionary_decode": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "dictionary_decode": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "early_limit_or_cancellation": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "early_limit_or_cancellation": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/scenario-checks.json",
+          "sha256": "a412675effc7443bc09a08669b4d8771ce07c6dbf5c2b22207027f83b67a4323"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/trace-false/trace-index.json",
+          "sha256": "561bc41e7917bc2b457ac65cd280c7ec0112cb3b6a41b930c17d46e0485ae32f"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/trace-true/trace-index.json",
+          "sha256": "5a249c1d734a80c55d04f9f597f1195dc1a27263bf916f7d080c2fdfe94f2db0"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "interrupted_execution": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "actual_polled_stream_cancelled": true,
+        "native_metrics_on_stream_drop": true,
+        "stream_instance_links": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/scenario-checks.json",
+          "sha256": "a412675effc7443bc09a08669b4d8771ce07c6dbf5c2b22207027f83b67a4323"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/trace-false/trace-index.json",
+          "sha256": "561bc41e7917bc2b457ac65cd280c7ec0112cb3b6a41b930c17d46e0485ae32f"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/trace-true/trace-index.json",
+          "sha256": "5a249c1d734a80c55d04f9f597f1195dc1a27263bf916f7d080c2fdfe94f2db0"
+        }
+      ],
+      "passed": true,
+      "scope": "Real local stream cancelled by dropping it after one batch. This establishes cancellation coverage, not a process kill or an AWS timeout."
+    },
+    "join_build_probe": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "join_build_probe": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "missing_vs_zero": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "measured_zero_count_preserved": true,
+        "minimum_recorded_duration_preserved": true,
+        "native_unrecorded_time_zero_preserved": true,
+        "unset_timestamp_not_measured": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/metric-semantics-82b3434f-d56c-4df0-81dd-5fb9d45b611d/scenario-checks.json",
+          "sha256": "0feda2e0ea784a9286b257884829fddc97adf24ff5aa5dffcfe1a6c68af55035"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/metric-semantics-82b3434f-d56c-4df0-81dd-5fb9d45b611d/fixture-passed.json",
+          "sha256": "feec97e7ffdd4f8daac2e288641f8352c1b42f12aa6edf27218b9fc02f42558d"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed current worker native metric serializer assertions. Unrecorded native time zero and measured count zero have separate availability."
+    },
+    "multi_partition": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "multi_partition": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "native_metrics_on_stream_drop": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "native_metrics_on_stream_drop": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/scenario-checks.json",
+          "sha256": "a412675effc7443bc09a08669b4d8771ce07c6dbf5c2b22207027f83b67a4323"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/trace-false/trace-index.json",
+          "sha256": "561bc41e7917bc2b457ac65cd280c7ec0112cb3b6a41b930c17d46e0485ae32f"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-82054963-cf81-4a4a-a22b-912d0886cacf/trace-true/trace-index.json",
+          "sha256": "5a249c1d734a80c55d04f9f597f1195dc1a27263bf916f7d080c2fdfe94f2db0"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "nonnullable_data": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "nonnullable_data": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "nullable_data": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "nullable_data": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "plain_decode": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "plain_decode": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/scenario-checks.json",
+          "sha256": "a76dbbc352f996e1cbe0d94fb8a39b1da3b849995354015f2c16909b05c07c91"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/trace-corrupt/trace-index.json",
+          "sha256": "2d4ba9a632746e1ced2c555f5e49cfadfd44d28c85f358be18247ea1979e0448"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-56c3abe0-5495-41f1-862b-004c7036e45d/trace-typed/trace-index.json",
+          "sha256": "1a62db8d230e03f9d2152f126cda5f16447f1c21fbeda3849640167fed853467"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "predicate_decode": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "predicate_decode": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "projected_column_decode": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "projected_column_decode": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "sort_spill_write_read": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "bounded_real_sql_sort": true,
+        "correct_order_and_multiplicity": true,
+        "positive_native_spill_count": true,
+        "sort_spill_write_read": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-61321206-a7ee-4c5c-bb45-19355d7aa3b3/scenario-checks.json",
+          "sha256": "1a6518b2ddc84f87724d3ba8c3da879c9971b3c017e16e10e6fdd14e8eaedafa"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-61321206-a7ee-4c5c-bb45-19355d7aa3b3/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-61321206-a7ee-4c5c-bb45-19355d7aa3b3/trace/trace-index.json",
+          "sha256": "803151af17b4e141d28b9e8e4348618aa11ae826d36527003df9def08476e81f"
+        }
+      ],
+      "passed": true,
+      "scope": "Natural SQL sort forced to spill with a bounded engine pool; actual sorted output checked."
+    },
+    "uncompressed_pages": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "uncompressed_pages": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/scenario-checks.json",
+          "sha256": "75a1c499997884bd802e97ef7b77c5adf478c1070e88c9e5d9e5a9c2ff17842a"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/fixture-passed.json",
+          "sha256": "9cd33ad50a72ca779a86f317ab3097f2d7913f8441dde84d1a59c28d531fedfd"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-plain.json",
+          "sha256": "4130fe17ce646e655b7f4daa5f1752d8635a825305933111bb431d04b4fc360b"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/shape-snappy.json",
+          "sha256": "06f9c136bff88f17d71fea2028382b71072c0c5aab0c2e0cde54032b48bb5eb2"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-false/trace-index.json",
+          "sha256": "4c6111c6d358daa51a959341c0c149b0fa491073713e4f427be70464d76ca70c"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-plain-true/trace-index.json",
+          "sha256": "dfbfcf893e6ca950c235a5cea8d828d084ea398f866f4c400d22735bef13c835"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-false/trace-index.json",
+          "sha256": "145e36934232439c5910b18c74e7c4255cf9a184071f816c630418b0046bd7d0"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53/trace-snappy-true/trace-index.json",
+          "sha256": "a018adec4c7306abd167f8e879aad0e2dda18042dcb88a132144190b9159adb5"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed local instrumented fixture; no deployed AWS or overhead claim."
+    },
+    "unknown_native_metrics": {
+      "action_receipt": {
+        "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json",
+        "sha256": "66d0cf3efe422db63361f89a0b598966342a1aca2f303849a2098511be000290"
+      },
+      "checks": {
+        "future_count_preserved": true,
+        "future_custom_preserved": true
+      },
+      "evidence": [
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/metric-semantics-82b3434f-d56c-4df0-81dd-5fb9d45b611d/scenario-checks.json",
+          "sha256": "0feda2e0ea784a9286b257884829fddc97adf24ff5aa5dffcfe1a6c68af55035"
+        },
+        {
+          "path": "evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/metric-semantics-82b3434f-d56c-4df0-81dd-5fb9d45b611d/fixture-passed.json",
+          "sha256": "feec97e7ffdd4f8daac2e288641f8352c1b42f12aa6edf27218b9fc02f42558d"
+        }
+      ],
+      "passed": true,
+      "scope": "Executed current worker native metric serializer assertions. Unrecorded native time zero and measured count zero have separate availability."
+    }
+  },
+  "schema_version": 3,
+  "scope": "Local executed scenario assertions and optional completed deployed fault block. This is not full-campaign or instrumentation-overhead admission.",
+  "source_binding_errors": [],
+  "source_identities": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "e76ef5087f99af146bd4edeea75e233c635fe72daae9f6bc06bcd0cb6100f74b"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "a43ca292048181236f3df5bbc523737a9fd6c98d414e1183cb5f64ba648ff413"
+    },
+    {
+      "path": "crates/granular-trace/Cargo.toml",
+      "sha256": "1d2e308d9906f368dd6295e596f5177e5b14a14566307aef914ecffb20ed1b39"
+    },
+    {
+      "path": "crates/granular-trace/src/arena.rs",
+      "sha256": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725"
+    },
+    {
+      "path": "crates/granular-trace/src/lib.rs",
+      "sha256": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd"
+    },
+    {
+      "path": "crates/granular-trace/src/memory_pool.rs",
+      "sha256": "348b04e448e39bc07af848f66cc44808a336a0f18cc4a999590814caf8d1e7a1"
+    },
+    {
+      "path": "crates/granular-trace/src/tests.rs",
+      "sha256": "41408c10af63a5a16b50bbc7ce40becd3cdf741ccea37f8ad1c80ac4a8caad2a"
+    },
+    {
+      "path": "crates/granular-trace/src/wire.rs",
+      "sha256": "f4f07ff11c86482cb351a81131ff15d2c2ca77bfd2460b47aac274012b4bbb68"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/Cargo.toml",
+      "sha256": "0c125534632f79d7ac5b716906ddf3fe7001224b1bf64a09571d4316ef1a06ec"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/src/bin/heap_qualify.rs",
+      "sha256": "94fbc519d79845e00742bd79877ce683155e812bb79c96d2333b03c5b055afda"
+    },
+    {
+      "path": "crates/telemetry-fixed-heap/src/lib.rs",
+      "sha256": "1df4860da8b76857862b8111dd25e5599539248e3af1e119a7e07f8b6a629ae9"
+    },
+    {
+      "path": "crates/telemetry-shared-ring/Cargo.toml",
+      "sha256": "c6cb044ad84ad3a8570f43caeffd597decfaa43bd2df7978da0313dad60ecc43"
+    },
+    {
+      "path": "crates/telemetry-shared-ring/src/bin/ring_qualify.rs",
+      "sha256": "09b2470f7f065ca6a1709b061137112cfd37e149c9ce987a6e919bcda536e68a"
+    },
+    {
+      "path": "crates/telemetry-shared-ring/src/lib.rs",
+      "sha256": "cd27ab100a965e8f45704a8c27eac70f176760dfab8c45afe81bd1bf2f75d6f6"
+    },
+    {
+      "path": "src/application_timing.rs",
+      "sha256": "18061437f8ff3354409cb5d4d107cfc9d7c77d3289f3e85520f8b58b2711457a"
+    },
+    {
+      "path": "src/auxiliary.rs",
+      "sha256": "2da76dffbfb35071a1c021b937421d5576140a95d00a11508267bed33e3d79c3"
+    },
+    {
+      "path": "src/auxiliary_output.rs",
+      "sha256": "4a21569902075cd468665de61918bc34bbd624084e3f95f069bb494896ae2949"
+    },
+    {
+      "path": "src/bin/bootstrap.rs",
+      "sha256": "78f4af29911236d913a5f6875f9fa390385fa5527c60484c004179c02a7f4c39"
+    },
+    {
+      "path": "src/bin/local_run.rs",
+      "sha256": "e241dcdbe6e08a43146f8549b519de264935f4f22da35fb1878f4362cb04131e"
+    },
+    {
+      "path": "src/bin/remote_query_probe.rs",
+      "sha256": "6408b7b6a11856ed6e77ab20a12e38db21c2dc4855703022cb86492787c6a301"
+    },
+    {
+      "path": "src/bin/remote_trace_probe.rs",
+      "sha256": "c218bc498bfcbca2a930d9a4cf197fb8520da886654ed7f0d3d3e3d5ba687e9f"
+    },
+    {
+      "path": "src/bin/remote_trace_session.rs",
+      "sha256": "a6ca232b7ae1d8f694f57fa7951fb0f777239059e8cf215f6673396d3effa32b"
+    },
+    {
+      "path": "src/bin/runtime_response_probe.rs",
+      "sha256": "3fb6eb549c0fb7f023b0d19dcb9be8c469ac5dcbd214ab46ac24bf3c7b545f2b"
+    },
+    {
+      "path": "src/bin/target_process_probe.rs",
+      "sha256": "3c45e73f410c3262a1b742c9a07345c57ac2d1eca2b5658a0c6541f043d9ca3a"
+    },
+    {
+      "path": "src/bin/telemetry_extension.rs",
+      "sha256": "95ca6a9dbd12d7c760105b2c247b7b168253b9e5158609f96e3a2cc4b237bc7e"
+    },
+    {
+      "path": "src/bin/telemetry_extension_allocator.rs",
+      "sha256": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6"
+    },
+    {
+      "path": "src/bin/telemetry_extension_main.rs",
+      "sha256": "fd0d95f5b5c5b2fe1de1829b31ce1db4164247a891c81d26338a7a7d2f47b0e5"
+    },
+    {
+      "path": "src/bin/telemetry_memory_probe.rs",
+      "sha256": "fe233c5fef4d15990836935d67e7ff76c7433068d57db354fe7f547e32485450"
+    },
+    {
+      "path": "src/bin/telemetry_process_limit.rs",
+      "sha256": "0b0dd8fa3984ed44d2570b8050d137e1a2e669add6aa9148dc215e51254c929f"
+    },
+    {
+      "path": "src/bin/worker_remote_trace.rs",
+      "sha256": "e44fda6d8e5a32191162378e4deba6146016daa3bb0827274459262f353b6ebf"
+    },
+    {
+      "path": "src/bin/workspace_sampler_probe.rs",
+      "sha256": "690dec09f6a4c3cceb8bf749bbe8cb4328701cced81a8cc3dbf824d95c217c44"
+    },
+    {
+      "path": "src/collector_s3.rs",
+      "sha256": "0c8e3225734b13e435ab9c59c3a6317991a3ef78f088f43d0b0c7849b9945872"
+    },
+    {
+      "path": "src/input_verification.rs",
+      "sha256": "b57dea925c487393faa5c4abe433ac1e3cd5199a3d644e384c6abc078171befd"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "0b6a67198c81e58f0422f5647f4ce1734fbbfbe8fa0368c1dfbce7eec0489050"
+    },
+    {
+      "path": "src/memory.rs",
+      "sha256": "4088437471c28c076a11ae58309be33fd3ae6b088609c0acb1c29c8659bcfdae"
+    },
+    {
+      "path": "src/resources/target_process.rs",
+      "sha256": "520081ff2b8ca5d9b7fa0085bcb9da2c93678616c6e3c5daaafd4ac78ef97e54"
+    },
+    {
+      "path": "src/resources.rs",
+      "sha256": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f"
+    },
+    {
+      "path": "src/s3.rs",
+      "sha256": "7ad91a2a4b1429eb78a3ffd3a851e650b04878b9c35ac0c0a76c5e64f9b47154"
+    },
+    {
+      "path": "src/telemetry_allocations.rs",
+      "sha256": "f111e7589559fb456250a28dd993929ac5f5edadfe1ba10e5d216534405ab7f2"
+    },
+    {
+      "path": "src/worker_chunk_ipc.rs",
+      "sha256": "9c05eb989c21b46b7c6a910235257d17d2106fc3b07c6e89b7cec3acf270824a"
+    },
+    {
+      "path": "src/worker_telemetry_allocator.rs",
+      "sha256": "465aee19303b34b56c41dde4913bacde45ea44ec54cd2802c84662b482e5a9ec"
+    },
+    {
+      "path": "vendor/datafusion-50.3.0/Cargo.toml",
+      "sha256": "038078862240a99d0af42ec8198ac01ff920b9fac9e6b50ae4e4d0c2d61df8b0"
+    },
+    {
+      "path": "vendor/datafusion-50.3.0/src/execution/session_state.rs",
+      "sha256": "836f0976168c21d410e021b26e3b5f1cdd56097a68c46c4a0afcdcc73b65d90a"
+    },
+    {
+      "path": "vendor/datafusion-50.3.0/src/physical_planner.rs",
+      "sha256": "384f252f18ee49e18b4fa6d445b60c1e963488ca0d727acdb97fa568895a8b64"
+    },
+    {
+      "path": "vendor/datafusion-datasource-parquet-50.3.0/Cargo.toml",
+      "sha256": "6819ee60a3a9ea66bc54fdb3cbd321588b0a245a3f9c6425a68a0a0cd031d5cb"
+    },
+    {
+      "path": "vendor/datafusion-datasource-parquet-50.3.0/src/opener.rs",
+      "sha256": "d3228a2219d9714cfd34f0f19ea5cbce701b0e26832c37039ec4dcea6e9208c7"
+    },
+    {
+      "path": "vendor/datafusion-datasource-parquet-50.3.0/src/page_filter.rs",
+      "sha256": "f60f2eddf2d7ad6c31b5f6ad550c85780c42d8c28dd9316b87babd0ae0e54d8e"
+    },
+    {
+      "path": "vendor/datafusion-datasource-parquet-50.3.0/src/reader.rs",
+      "sha256": "9edec0f5d90a349c3daccaa23b8234f03fd65c79fd87a21c096d7272effc663a"
+    },
+    {
+      "path": "vendor/datafusion-datasource-parquet-50.3.0/src/row_group_filter.rs",
+      "sha256": "5aee3d63970bd196f6b2e2261b5b0a200d5923c2826d376dc7e4c5b16f33eeb3"
+    },
+    {
+      "path": "vendor/datafusion-optimizer-50.3.0/Cargo.toml",
+      "sha256": "083d93f2ca147d6677fe4b3f688b449c49f5b6b986b893115edac0e3faa61d6e"
+    },
+    {
+      "path": "vendor/datafusion-optimizer-50.3.0/src/analyzer/mod.rs",
+      "sha256": "25de9b82c52bd8a32046df51c13c887124827ca072706089a191d239f59ffaf1"
+    },
+    {
+      "path": "vendor/datafusion-optimizer-50.3.0/src/optimizer.rs",
+      "sha256": "632f11d5cdacb7969a18ae5cdfca05273bdb06fb1e41d030a549e947ff7f2f16"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/Cargo.toml",
+      "sha256": "591329cd1217f165d3afe84641bdf9858de6412f9a0d64602dec49d06e827812"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/binary.rs",
+      "sha256": "2f9152849d8d19778aca1b896bb8de16f41998b6a49646c0f356870fa99eda95"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/case.rs",
+      "sha256": "e611c9a043ff2b3051b7e394b8457e32689dd69eb7612a84220ae568eb657cef"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/cast.rs",
+      "sha256": "1b87ea5332c7aa1cb2332aba0533f6264e00d2bf1b5fc7041f2ed39804f46614"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/column.rs",
+      "sha256": "e6d9755315ad857a86244836bca57d337f93854128ec0afdccb7a4697c27b469"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/in_list.rs",
+      "sha256": "a64220ca5b870fdbd263c72676916bd94216669dc8b4e83d8612694e3614112a"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/is_not_null.rs",
+      "sha256": "51fe33b49bfc4bc69f889ac861866991da18f54ea1e040d2e787141d125a973b"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/is_null.rs",
+      "sha256": "b9ed9213aa47e1affb43e22a286fc47144194f51af04712cfa9c158d6f60dbb4"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/like.rs",
+      "sha256": "cdbdec416180f041b5ed2e4bb21e9db2d3833a331c2587bbbc66ba1a4f1b12d5"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/negative.rs",
+      "sha256": "9e83ce12066db4556bd92f885884a9ea5a14f8a720c2d71a1fda2d7d5327caf9"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/not.rs",
+      "sha256": "a84334e798c9d0ffb70dd1ccaf9f1dcb8a8d385492ab7b571e3bf8ec864f6f54"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/expressions/try_cast.rs",
+      "sha256": "1a9ac27bb2e9f4f2ce5c1ee9f833c7352d4cb93e6c5903f10034099e4eb5291d"
+    },
+    {
+      "path": "vendor/datafusion-physical-expr-50.3.0/src/scalar_function.rs",
+      "sha256": "c03873d2c4484a36f1b932bf3f355f1ea8cbf0cd278d78b0f93b2cd8fe33003a"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/Cargo.toml",
+      "sha256": "01e1a2f5148c9bdebbcde52c2e897f5f8c395c8a35dfe98423f53cf7d6f9791b"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/aggregates/no_grouping.rs",
+      "sha256": "87ab6b450b8a49b40c99e53611f10cdca069fa483438c9493fa2c3a26ee5a1da"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/aggregates/row_hash.rs",
+      "sha256": "16448f0f35524a6cc935f2326a684af61a2f989a6c2e1dba9b4f7ba608053361"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/coalesce/mod.rs",
+      "sha256": "f632a6dcc7d17c36217f540c22a565a42a7c1f49278b18838a2d5b096560b621"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/filter.rs",
+      "sha256": "dffd171cd3b3084b090618109ff53970f0d2effad0559f61bc7a9c066ed547ee"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/granular_instrumentation.rs",
+      "sha256": "fd860ad643e600bcbd24f546e3579d9ce248d70c3b3968555d928a43496738c8"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/exec.rs",
+      "sha256": "c363b61db759f6958dca2acd155435ccbaf86c70041282206aff3f39e70beb8a"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/joins/hash_join/stream.rs",
+      "sha256": "1c017746fcdd43d143222bb157dc36a176ed7206b549882adaa52fe832a38e6b"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/joins/utils.rs",
+      "sha256": "1b3a020d8c07fdf3c1f7039448345d2dc248fb2f9fe5bb4a47d7c0bb0fa09aa5"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/limit.rs",
+      "sha256": "19825d41b46fc0a057bbf229dbc784d239b4a32e2e90d513564f9c58be7ade5b"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/projection.rs",
+      "sha256": "0b9c603203cdf88fd6e100fd4d8d048cdc9a27d3764e0fe6ed31ce470cfa9bf8"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/repartition/mod.rs",
+      "sha256": "7b414d7e3a396eba99c6bffc621143b792bb2677e157cd3d24897aab129da35b"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/sorts/merge.rs",
+      "sha256": "66e582c95c618b5a9afd350e2f3f67fb5a57f1209b7f8748d70ba5429e3135b4"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/sorts/multi_level_merge.rs",
+      "sha256": "94c4667ba637a5d3a5649e93bd362513a9351b9aeb938c0bbca448e184048880"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/sorts/sort.rs",
+      "sha256": "5af33bcd0106776079c9e5381320a06edb172ed9a971df036efe6199a97b7d12"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/sorts/stream.rs",
+      "sha256": "f9f58df02520a24c4128e9ae7c53eab69a47bde80d60b6e90396e6cadbb3bc50"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/spill/in_progress_spill_file.rs",
+      "sha256": "ef9d3cf30521d5f24d6b54d6fb4a96e449df2c0c25389ad10e7cf8734546f936"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/spill/mod.rs",
+      "sha256": "dd7bf1a1701c70151b1b0025380c9ff72fc66492c85651597b32493c26231085"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/spill/spill_manager.rs",
+      "sha256": "822544b2f4fedada744e5c1ef884747bd53fe4c8f52e5d42b4a2382297d1bb19"
+    },
+    {
+      "path": "vendor/datafusion-physical-plan-50.3.0/src/topk/mod.rs",
+      "sha256": "b4d07ac4af16c4112b9e6d085a30a0c5cee981d5bb4fe8f75f71fecd98a317f1"
+    },
+    {
+      "path": "vendor/lambda_runtime-0.14.4/Cargo.toml",
+      "sha256": "d13cb6bf7a723b1b269691ae9d4bdb3fa4ba4a86009e8b4fb39574d0393965f2"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/Cargo.toml",
+      "sha256": "7192c2bfe0b7397195bf74a079ae20a3365d2ddce7f877014a1b4aee852df31e"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/byte_array.rs",
+      "sha256": "cf3b5c7e81e13901be616a9717fb18587f7b2d41cc775113e2d187b0d13bc37c"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/byte_array_dictionary.rs",
+      "sha256": "dc13e2667f4e50a38b5eb8c8427dee04184ca9b52cccfcb63d8dcdb6244926a9"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/byte_view_array.rs",
+      "sha256": "bcad21c68694adea54f24ae68fa137faf95eb9af5e2f5cfb3a48d1e99af598c5"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/cached_array_reader.rs",
+      "sha256": "2614188d08baeff507f5d813afe3b102f9d61cb2a6e481f46988f54235adee2e"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/empty_array.rs",
+      "sha256": "945f21e852c916451413b0e1838be3fc1282716898ad895d5c768e4a71634fe6"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/fixed_len_byte_array.rs",
+      "sha256": "d0b85e2eaa070ac30af424fe2d0f3105a3a3b5af9bf3f3e0ef30a564cfa062aa"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/fixed_size_list_array.rs",
+      "sha256": "f0932d0429e3a80a80ce25c7fd62eaae39d0922e3e754979900997516a38be21"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/list_array.rs",
+      "sha256": "871df502a7d56900ea90595eeb2ada2f065d7ba46d224ba9bfdd5b2ec0f0e7ae"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/map_array.rs",
+      "sha256": "11aec1b1dc2aec29e065f2a521e17fb4289c34e44ab55608f78dfc8423adbc09"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/mod.rs",
+      "sha256": "19348c2ca9f4544b324357cb28c3ef6bc59e18914d07956262de9718aad18d47"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/null_array.rs",
+      "sha256": "6857eaaa670b2f4a662ea316c2277e231902caa1ef068826d272535e4e49108d"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/primitive_array.rs",
+      "sha256": "98d349660ea6e6e609aedfc3d0b7696441d30afaf3075499b0b766609ce57863"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/struct_array.rs",
+      "sha256": "303b8a3fcd2d11b0c9c7b31c887e6208609373c241f28737c012e0af3a59ff8a"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/array_reader/test_util.rs",
+      "sha256": "e9597f72720d0aa14ff876662b27db1b9e338f7742f7a4c8036527c14405089a"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/arrow_reader/mod.rs",
+      "sha256": "fc02867d2bc2444bf3bb8ec824d46399d42e8947d84d5c5a540f379c1c4ceaa1"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/arrow_reader/read_plan.rs",
+      "sha256": "6074db8421c473940da435a5e9be488813d85cf5b64c63660cb1b0bd932da3b7"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/async_reader/mod.rs",
+      "sha256": "73e2a567d3f33e59e70ada9489b847fcd5085276abe19d65e6a56d96d7ae5aba"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/arrow/record_reader/mod.rs",
+      "sha256": "7d4508e659134f4a1e1c05e9fd19cdb66edd6b78df010c32f34e4f797239ba3b"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/column/reader.rs",
+      "sha256": "64cb86a1a5f501f106a4ec703c5ed37d6d7fbac0840061c7d37447764216d52e"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/column/writer/mod.rs",
+      "sha256": "dcfd3ca64ae0b41db5686191917f18410e5b5a989abaf37ffb133e5fc340762d"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/file/metadata/reader.rs",
+      "sha256": "d40c5b6bac79b291e8443cab6cbad3b0423b11237e9e2f7c3671e87b0dcf2159"
+    },
+    {
+      "path": "vendor/parquet-56.2.1/src/file/serialized_reader.rs",
+      "sha256": "9fac0f59be52ddf031a809f88df724cf8dbeea9e16edd03b349da4ff63712427"
+    },
+    {
+      "path": "vendor/tempfile-3.27.0/Cargo.toml",
+      "sha256": "962fcc238aaaca95a151e5bf7b6f69e27dbce2177af15621b1d97e5f145d1c1c"
+    },
+    {
+      "path": "vendor/tempfile-3.27.0/src/dir/mod.rs",
+      "sha256": "e5fae54b99bbf81fc80499f60dfff9e8b9dae52ad4fbba23a48fe337eabc3a29"
+    },
+    {
+      "path": "vendor/tempfile-3.27.0/src/file/mod.rs",
+      "sha256": "cc86bb4f7f90b1947a38278862f6cec17609a487014b710b8d4323f5f7c11bfc"
+    }
+  ]
+}

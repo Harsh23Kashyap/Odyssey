@@ -125820,6 +125820,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 084146af035d4ebb8296b1f566846f12 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/084146af035d4ebb8296b1f566846f12/terminal.json) |
 | d0d89262a8d6446f9f46db3970470eda | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d0d89262a8d6446f9f46db3970470eda/terminal.json) |
 | e5e05616e6e2467bae5a3475005bdb32 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5e05616e6e2467bae5a3475005bdb32/terminal.json) |
+| 5748494d82c0473d938405469f32fc98 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5748494d82c0473d938405469f32fc98/terminal.json) |
+| 777fa7a3def9424cafc2711f32ef246c | finalize-scenario-evidence | SUCCEEDED | [receipt](capture-v10/evidence/actions/777fa7a3def9424cafc2711f32ef246c/terminal.json) |
+| ef566888317c40b491974591730c33bc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ef566888317c40b491974591730c33bc/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -210151,6 +210154,94 @@ python3 -B evidence/qualification/final-closure-ownership-v1/prepare.py --root .
 [Machine receipt](capture-v10/evidence/actions/e5e05616e6e2467bae5a3475005bdb32/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 5748494d82c0473d938405469f32fc98</summary>
+
+**Why:** Offline pending closure/ownership builder regressions: exact known subjects, binding errors, protected path refusal and no-overwrite; no AWS or deletion
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/final-closure-ownership-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:00:08.033138+00:00 · **UTC completion:** 2026-10-30T21:00:08.139521+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5748494d82c0473d938405469f32fc98/terminal.json)
+
+</details>
+
+<details><summary>finalize-scenario-evidence · SUCCEEDED · 777fa7a3def9424cafc2711f32ef246c</summary>
+
+**Why:** Bind completed current-source test assertions and deployed fault outcomes to explicit scenario coverage without rerunning queries
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpsMtnIb/bin/python python/scenario_evidence.py --root . --receipt evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/terminal.json --fixture-dir evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures --no-publish
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:00:40.952265+00:00 · **UTC completion:** 2026-10-30T21:00:46.199173+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "advertised": false,
+  "complete": false,
+  "scenario_evidence_path": "evidence/validation/scenario-runs/81c3a8dd4f8644c48c9687757c56be50/scenario-evidence.json",
+  "state": "PARTIAL_PENDING_EVIDENCE"
+}
+```
+
+- [Artifact: evidence/validation/scenario-runs/81c3a8dd4f8644c48c9687757c56be50/scenario-evidence.json](capture-v10/evidence/validation/scenario-runs/81c3a8dd4f8644c48c9687757c56be50/scenario-evidence.json) · SHA-256 `a41faa30421f643038709fb351da9830f53cadda5e325b8296c07be59ee5ca51`
+- [Artifact: evidence/validation/scenario-runs/81c3a8dd4f8644c48c9687757c56be50/finalization.json](capture-v10/evidence/validation/scenario-runs/81c3a8dd4f8644c48c9687757c56be50/finalization.json) · SHA-256 `0813cbf78a741bbd30f8574867d619f82f41a9e0172b5424a05ed4f36b31d98a`
+
+[Machine receipt](capture-v10/evidence/actions/777fa7a3def9424cafc2711f32ef246c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ef566888317c40b491974591730c33bc</summary>
+
+**Why:** Document actual partial scenario finalization and explain local-versus-deployed evidence in canonical journal and study guide
+
+**Command:**
+
+~~~sh
+python3 -
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:01:27.036554+00:00 · **UTC completion:** 2026-10-30T21:01:27.075577+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ef566888317c40b491974591730c33bc/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -213517,3 +213608,8 @@ Root read the complete full-plan audit and successor runbook. [Requirement audit
 ### Production adapter independent check 2026-10-30T20:57:26.602585+00:00
 
 Root independently ran all five staged production-adapter-v1 synthetic lifecycle tests; action084146af035d4ebb8296b1f566846f12 passed in8.461s. This verifies its declared synthetic ingestion/freeze/prediction/evaluation/replay fixtures, not real discovery ingestion or improved accuracy. Peer-review hardening, native qualification-proof issuer, source/CLI integration and affected gate renewal remain outstanding. The v1 candidate is not installed. The same live calibration process remains active; partial ledger counts are not a completed-batch or overall-progress claim.
+
+
+### Actual partial scenario finalization 2026-10-30T21:01:27.069407+00:00
+
+The ordinary scenario finalizer ran against current successful verify-local action c35b1af9c68f4f9a9d311c1c2bb9955c and its retained fixtures, with --no-publish. Action777fa7a3def9424cafc2711f32ef246c produced PARTIAL_PENDING_EVIDENCE (expected CLI exit2):20 executed local scenarios pass,112 production source identities bind without errors, and exact frozen input types are covered. Only checksum_failure,storage_pressure,upload_failure remain pending, each requiring the later completed deployed fault/platform evidence. No tests or worker queries were rerun, no AWS client was invoked, and no canonical scenario certificate or admission gate was published. This narrows the missing evidence without replacing the16 planned fault cases. [Immutable partial report](capture-v10/evidence/validation/scenario-runs/81c3a8dd4f8644c48c9687757c56be50/finalization.json), SHA 0813cbf78a741bbd30f8574867d619f82f41a9e0172b5424a05ed4f36b31d98a.
