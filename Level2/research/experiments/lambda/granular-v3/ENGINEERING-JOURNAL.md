@@ -125856,6 +125856,10 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 15fe7ec17cb24e86af9c3ddd9a61fdfe | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/15fe7ec17cb24e86af9c3ddd9a61fdfe/started.json) |
 | cfa5b223c4b147c18730d8a358a54134 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cfa5b223c4b147c18730d8a358a54134/terminal.json) |
 | 54261b8eee884bfc9fac0d7ab172ea0b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/54261b8eee884bfc9fac0d7ab172ea0b/terminal.json) |
+| 3e84345496da484f89b478dddb01551f | run-local-entrypoint-with-postresponse-fullget-retries | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/3e84345496da484f89b478dddb01551f/started.json) |
+| 66373bf4c8234e7280414727435f152e | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/66373bf4c8234e7280414727435f152e/started.json) |
+| a67cd84b25544d17bec381fed9bee66e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a67cd84b25544d17bec381fed9bee66e/terminal.json) |
+| 6115c88a3bbf4269a916225f205990d5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6115c88a3bbf4269a916225f205990d5/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -211233,6 +211237,114 @@ python3 -B -c 'from pathlib import Path;p=Path("../../../../../reports/study-gui
 [Machine receipt](capture-v10/evidence/actions/54261b8eee884bfc9fac0d7ab172ea0b/terminal.json)
 
 </details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · STARTED / NO TERMINAL RECEIPT · 3e84345496da484f89b478dddb01551f</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v4/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v4/readiness-bounded-driver-v8/6c18d90f-3430-4fa3-a0a5-58bb94d3a2c4/batch-01/calibration-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:41:46.351577+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3e84345496da484f89b478dddb01551f/started.json)
+
+</details>
+
+<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · 66373bf4c8234e7280414727435f152e</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpKSQASL/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:41:48.209700+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/66373bf4c8234e7280414727435f152e/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a67cd84b25544d17bec381fed9bee66e</summary>
+
+**Why:** Independent root9 synthetic tests of bounded parallel full-byte source digest prototype; no real A/B or context installation
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/source-verification-parallel-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:42:17.804985+00:00 · **UTC completion:** 2026-10-30T21:42:18.937089+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a67cd84b25544d17bec381fed9bee66e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6115c88a3bbf4269a916225f205990d5</summary>
+
+**Why:** Record root source-parallel prototype review and9-test result; retain live v4 capture and defer actual A/B until settled boundary
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;from datetime import datetime,timezone;p=Path("../ENGINEERING-JOURNAL.md");f=p.open("a");f.write("\n\n### Separate source-verification performance prototype "+datetime.now(timezone.utc).isoformat()+"\n\nRoot read all prototype/benchmark source and passed nine synthetic tests in action a67cd84b25544d17bec381fed9bee66e. [Prototype scope and root-only recipe](capture-v10/evidence/qualification/source-verification-parallel-v1/README.md). It uses one to four bounded digest workers, a maximum eight pending tasks, unchanged full-byte streaming digests, ordered error reporting and no result cache. Source inventory, pending approval, containment, size checks and final freeze digest remain on the control thread. All source checks still run on every call.\n\nThis is not installed in the admitted context. Actual A/B timing is deferred to a settled measurement boundary; a one-second local CPU sample showed both SHA work and serial path work and cannot establish a speedup or ETA. The running r10 capture keeps v4 unchanged and has begun producing new outcomes; no repeated dispatch or model selection was introduced by these tests.\n");f.close()'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T21:47:32.379239+00:00 · **UTC completion:** 2026-10-30T21:47:32.411766+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6115c88a3bbf4269a916225f205990d5/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -214634,3 +214746,10 @@ Tags were visible for all 68; published-version and alias listing were permissio
 The first admitted v4 batch completed successfully; its report SHA is aa68f28542afb7cf6c32053fa46908fd244cb0199842d24ace966350ece6ca75. The independent root check rehashed every new request and attempt index and every locally recovered full-GET proof object. All 176 calibration dispatches are terminal. Last settled global/shared-calibration counts are 1022/426; all 60 auditors are settled. No reserve was opened. R10 uses a fresh pending snapshot and separate root review, with the status-label rejection and distinct correction preserved. The running r10 slice is not yet a completed capture.
 
 Root also independently passed all 18 synthetic rich-auxiliary-v2 tests in action 3e607f5bbe5a4efaaf1e461f5458a11e against core SHA 023463084668553492dd6d9566627ab959f42ed0f6d01ea1097d1c8b80dff90b. The source review found a separate-store C_W interface gap; the production combined-store route is unaffected, and a preserved successor is being prepared. No scientific candidate is promoted or fitted on real measurements.
+
+
+### Separate source-verification performance prototype 2026-10-30T21:47:32.407408+00:00
+
+Root read all prototype/benchmark source and passed nine synthetic tests in action a67cd84b25544d17bec381fed9bee66e. [Prototype scope and root-only recipe](capture-v10/evidence/qualification/source-verification-parallel-v1/README.md). It uses one to four bounded digest workers, a maximum eight pending tasks, unchanged full-byte streaming digests, ordered error reporting and no result cache. Source inventory, pending approval, containment, size checks and final freeze digest remain on the control thread. All source checks still run on every call.
+
+This is not installed in the admitted context. Actual A/B timing is deferred to a settled measurement boundary; a one-second local CPU sample showed both SHA work and serial path work and cannot establish a speedup or ETA. The running r10 capture keeps v4 unchanged and has begun producing new outcomes; no repeated dispatch or model selection was introduced by these tests.
