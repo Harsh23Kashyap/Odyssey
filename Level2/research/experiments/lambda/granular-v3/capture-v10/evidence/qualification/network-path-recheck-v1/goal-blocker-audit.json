@@ -1,0 +1,43 @@
+{
+  "status": "EXTERNAL_AWS_TLS_BLOCKER_AFTER_LOCAL_PREREQUISITE_PROGRESS",
+  "time_utc": "2026-10-30T14:40:09.987295+00:00",
+  "same_blocker_verified_in_at_least_three_consecutive_goal_turns": true,
+  "latest_probe": {
+    "host": "sts.us-west-1.amazonaws.com",
+    "exit_code": 28,
+    "http_code": 0,
+    "error": "SSL connection timeout"
+  },
+  "no_live_controller_build_or_test": true,
+  "review_agents_complete": true,
+  "calibration": {
+    "dispatches": 28,
+    "outcomes": 27,
+    "excluded_owner_resolutions": 1,
+    "pending": 0
+  },
+  "active_resume_ack": false,
+  "local_deliveries": {
+    "source_renewal_package": "ROOT_AND_PEER_REVIEWED_STAGED_ONLY",
+    "actual_preparer_root_action": "17d26bf2e1f44f079f05b5bd472995bb",
+    "source_peer_review_sha256": "657c3f263de976dc59c88d58e4805a460d10a3b5261698368015f7f6a4145d65",
+    "real_readiness_walkthrough_root_action": "21fd1d5818f34e60be87a0bcaaa1b4c7"
+  },
+  "resume_dependencies": [
+    "Restore certificate-verified TLS to AWS STS and regional signin",
+    "Verify edinburgh-shyam account356764711652 regionus-west-1 identity",
+    "Revalidate unchanged source/gate/counter and owner cap9 pins under existing locks",
+    "Run one bounded calibration32-v2 batch only after passing preflight"
+  ],
+  "admitted_baseline": {
+    "path": "evidence/qualification/measurement-context32-cap9-v2/calibration-next.reviewed.json",
+    "sha256": "695bf59ca6e6d306f3e67420bb65b82d04d3e0d5eebd4e1ebf3abc7b1b97d463"
+  },
+  "do_not": [
+    "Retry or relabel the excluded unknown",
+    "Activate auxiliary source renewal mid calibration/overhead/fault capture",
+    "Inspect reserve",
+    "Claim completion or fitted v3 results"
+  ],
+  "full_objective_complete": false
+}
