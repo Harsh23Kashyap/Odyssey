@@ -1,0 +1,119 @@
+{
+  "attempt_id": "ca3e2071-96fa-4d68-9bf5-aaad24b52b2e",
+  "broad_stages_ns": {
+    "cleanup_ns": 414634756,
+    "feature_snapshot_ns": 2482494,
+    "fetch_ns": 46920522386,
+    "finalization_suffix_ns": 19453341143,
+    "handler_ns": 91629192572,
+    "input_verify_ns": 11594006040,
+    "metric_harvest_ns": 5632251,
+    "other_sequential_ns": 40206637,
+    "planning_ns": 167540513,
+    "pre_execution_persist_ns": 85065462,
+    "pre_execution_serialize_ns": 11117060,
+    "query_collect_ns": 12727859266,
+    "reference_load_ns": 461235,
+    "result_materialize_ns": 2323645,
+    "result_validate_ns": 333423,
+    "runtime_setup_ns": 103814822,
+    "table_register_ns": 99851439
+  },
+  "cell_id": "Q9-sf10-m10240-n2",
+  "join_node": {
+    "metrics": [
+      {
+        "availability": "MEASURED",
+        "display": "1.718428255s",
+        "labels": [],
+        "name": "build_time",
+        "native_name": "build_time",
+        "native_value": "1718428255",
+        "partition_id": 0,
+        "semantics": "overlapping_elapsed_work",
+        "unit": "ns",
+        "value": "1718428255",
+        "variant": "Time"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "7497255",
+        "labels": [],
+        "name": "build_input_rows",
+        "native_name": "build_input_rows",
+        "native_value": "7497255",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "native_count",
+        "value": "7497255",
+        "variant": "Count"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "375179788",
+        "labels": [],
+        "name": "build_mem_used",
+        "native_name": "build_mem_used",
+        "native_value": "375179788",
+        "partition_id": 0,
+        "semantics": "native",
+        "unit": "native_gauge",
+        "value": "375179788",
+        "variant": "Gauge"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "1.672768653s",
+        "labels": [],
+        "name": "build_time",
+        "native_name": "build_time",
+        "native_value": "1672768653",
+        "partition_id": 1,
+        "semantics": "overlapping_elapsed_work",
+        "unit": "ns",
+        "value": "1672768653",
+        "variant": "Time"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "7502745",
+        "labels": [],
+        "name": "build_input_rows",
+        "native_name": "build_input_rows",
+        "native_value": "7502745",
+        "partition_id": 1,
+        "semantics": "native",
+        "unit": "native_count",
+        "value": "7502745",
+        "variant": "Count"
+      },
+      {
+        "availability": "MEASURED",
+        "display": "375245668",
+        "labels": [],
+        "name": "build_mem_used",
+        "native_name": "build_mem_used",
+        "native_value": "375245668",
+        "partition_id": 1,
+        "semantics": "native",
+        "unit": "native_gauge",
+        "value": "375245668",
+        "variant": "Gauge"
+      }
+    ],
+    "name": "HashJoinExec",
+    "node_id": 13
+  },
+  "ledger": "evidence/raw/readiness.jsonl",
+  "model_target_boundary": "application-future-wall-v1",
+  "original_compatibility_receipt": {
+    "path": "evidence/qualification/platform-context-v15/metadata/compatibility-v15-r2/compatibility-receipt.json",
+    "sha256": "b8b42880d1b50914214a9474b8fd927c7375eba04a61683e1802874ba4050a03"
+  },
+  "pre_finalization_handler_ns": 72175851429,
+  "record_sha256": "e45a55f7938d9b314ae774590a4438f497fb519b9eeb06f0f612c54a5df6309c",
+  "request_id": "5cd3d2a8-9596-4494-9ed1-29d38bcf4086",
+  "scope": "ONE_ACCEPTED_READINESS_INVOCATION_NOT_DISCOVERY_OR_MODEL_OUTPUT",
+  "semantics": "Outer model stages partition this one application future. Native join partition work may overlap and is not added to query wall time. Actual times are outcomes, not pre-execution predictors. No coefficient or causal generalization is inferred.",
+  "timing_contract": "application-future-wall-v1"
+}

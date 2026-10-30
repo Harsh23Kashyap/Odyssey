@@ -125750,6 +125750,10 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 90829b867b5f4f8aad77e73e4cf10165 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/90829b867b5f4f8aad77e73e4cf10165/terminal.json) |
 | e5f60c4286684662945eeaf8945fc665 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5f60c4286684662945eeaf8945fc665/terminal.json) |
 | cc5d8821891a412a8f19186793a9daf9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cc5d8821891a412a8f19186793a9daf9/terminal.json) |
+| 6c76c07f155541fe9974e14fbb1b6135 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6c76c07f155541fe9974e14fbb1b6135/terminal.json) |
+| eb7134e117a243d99dccae62e85448a3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eb7134e117a243d99dccae62e85448a3/terminal.json) |
+| 21fd1d5818f34e60be87a0bcaaa1b4c7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/21fd1d5818f34e60be87a0bcaaa1b4c7/terminal.json) |
+| 105151b887aa48b190fbe8561c043182 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/105151b887aa48b190fbe8561c043182/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -208089,6 +208093,114 @@ python3 -B evidence/qualification/network-path-recheck-v1/check.py
 [Machine receipt](capture-v10/evidence/actions/cc5d8821891a412a8f19186793a9daf9/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 6c76c07f155541fe9974e14fbb1b6135</summary>
+
+**Why:** Root independent exact auxiliary compatibility policy tests; offline, source candidate only, no active renewal or AWS
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/auxiliary-source-compatibility-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T14:25:09.352947+00:00 · **UTC completion:** 2026-10-30T14:25:09.545872+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6c76c07f155541fe9974e14fbb1b6135/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eb7134e117a243d99dccae62e85448a3</summary>
+
+**Why:** Root independent frozen real T issuance proposal: actual112plan28reference and W/T witnesses, isolated copies, no active install or AWS
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/auxiliary-t-role-issuance-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T14:26:34.685665+00:00 · **UTC completion:** 2026-10-30T14:26:35.536324+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eb7134e117a243d99dccae62e85448a3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 21fd1d5818f34e60be87a0bcaaa1b4c7</summary>
+
+**Why:** Extract real accepted original-generation Q9 readiness timing and join walkthrough with arithmetic checks and record provenance, no model fitting or AWS
+
+**Command:**
+
+~~~sh
+python3 -B evidence/reports/readiness-walkthrough-v1/extract.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T14:33:27.728687+00:00 · **UTC completion:** 2026-10-30T14:33:27.919404+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/21fd1d5818f34e60be87a0bcaaa1b4c7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 105151b887aa48b190fbe8561c043182</summary>
+
+**Why:** Root final frozen auxiliary source compatibility tests, exact catalog/native input policy and acyclic receipts; offline only
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/auxiliary-source-compatibility-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T14:34:34.904639+00:00 · **UTC completion:** 2026-10-30T14:34:35.133819+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/105151b887aa48b190fbe8561c043182/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -211281,3 +211393,40 @@ Root independently passed17 offline tests for measurement-context32-cap9-v2 (act
 ## Local delivery and renewed sign-in verification — 2026-10-30T14:18:52.299021+00:00
 
 Committed and pushed3d80745e6 (exact auxiliary template/scale references) and2f66a5459 (owned measurement permit recovery) to origin/codex/lambda-granular-v3-r10; push completed successfully. Root source/gate preflight actione5f60c4286684662945eeaf8945fc665 passed with28/28 calibration terminals and43/43 auditor terminals, allowance32 and zero AWS calls. The owner reported browser sign-in success; a subsequent explicit Edinburgh STS command failed at the sign-in token endpoint with ReadTimeoutError. No new worker attempt followed. Bounded direct-address HTTPS diagnostic actioncc5d8821891a412a8f19186793a9daf9 retained normal certificate verification and did not authenticate or invoke. Fresh auxiliary compatibility work must explicitly account for the new catalog input and strict compatibility allowlist; active policy remains unchanged. The study guide now explains these distinctions from basics.
+
+
+## Real auxiliary evidence proposal — 2026-10-30T14:28:35.068545+00:00
+
+Root actioneb7134e117a243d99dccae62e85448a3 independently passed five frozen issuer tests. The strict staged loaders resolve both saved W function versions,12 W cells,112 T plan bindings,28 independent T references, the fixed five-document synthetic T witness and the W six-positive/five-negative local witness with246 artifact hashes. Root reviewed exact proposal bytes in auxiliary-t-role-issuance-v1/root-review-r1.json. This remains an uninstalled local proposal: AWS T/W execution and memory qualification remain explicitly false; no ordinary campaign gate was issued. Committeda794249a9 and pushed successfully with a command-local HTTP/1.1 Git transport override after two ordinary pushes returned GitHub Internal Server Error. The earlier local diagnostic commit66ff42782 is now also remote. The separate full compatibility dry run correctly rejected an overly broad historical readiness selection; the successor preserves the original generation filter and exact original40 accepted IDs. Its second full dry run is in progress without SDK access or active source edits.
+
+
+## Compatibility preparer actual-inventory checkpoint — 2026-10-30T14:30:47.160167+00:00
+
+The staged preparer completed a positive isolated-view run over24,534 actual current source files and24,523 original frozen files. It used the real strict W12/T112 role loaders, exact original40 readiness-generation filter and exact native worker input-map equality, with SDK imports forbidden and no validator mocks. This is a source-compatibility preparation result, not an active source installation, ordinary qualification gate or Lambda observation. Final changed/missing/symlink catalog and unrelated-config negatives plus independent peer review remain pending. Original readiness-selection failure is being preserved with its actual evidence limits.
+
+
+## Real measured invocation walkthrough — 2026-10-30T14:34:25.854836+00:00
+
+Root action21fd1d5818f34e60be87a0bcaaa1b4c7 extracted accepted original-generation readiness attempt`ca3e2071-96fa-4d68-9bf5-aaad24b52b2e`, request`5cd3d2a8-9596-4494-9ed1-29d38bcf4086`, Q9/SF10/10,240MB/N2. The extractor checks original readiness receipt membership, correct/eligible outcome, unique record identity and exact integer-nanosecond outer-stage sum. This is one readiness example, not discovery or model output. Exact record SHA and original receipt binding are in [example.json](capture-v10/evidence/reports/readiness-walkthrough-v1/example.json); the reproducible command is `python3 -B evidence/reports/readiness-walkthrough-v1/extract.py` from capture-v10 (create-once output).
+
+| Stage | Integer nanoseconds | Milliseconds, rounded |
+|---|---:|---:|
+| cleanup_ns | 414634756 | 414.635 |
+| feature_snapshot_ns | 2482494 | 2.482 |
+| S3 fetch | 46920522386 | 46,920.522 |
+| Remaining application finalization boundary | 19453341143 | 19,453.341 |
+| Complete application future | 91629192572 | 91,629.193 |
+| Input checksum verification | 11594006040 | 11,594.006 |
+| metric_harvest_ns | 5632251 | 5.632 |
+| other_sequential_ns | 40206637 | 40.207 |
+| planning_ns | 167540513 | 167.541 |
+| pre_execution_persist_ns | 85065462 | 85.065 |
+| pre_execution_serialize_ns | 11117060 | 11.117 |
+| Query collection | 12727859266 | 12,727.859 |
+| reference_load_ns | 461235 | 0.461 |
+| result_materialize_ns | 2323645 | 2.324 |
+| result_validate_ns | 333423 | 0.333 |
+| runtime_setup_ns | 103814822 | 103.815 |
+| table_register_ns | 99851439 | 99.851 |
+
+The72.175851429-second pre-finalization checkpoint plus19.453341143-second finalization suffix equals91.629192572 seconds. The suffix is the remaining application-future boundary, not a claim of pure upload time. Node13 HashJoinExec partition0 recorded7,497,255 build rows and1,718,428,255ns build_time; partition1 recorded7,502,745 rows and1,672,768,653ns. Native partition work can overlap and must not be summed as disjoint wall time or subtracted to manufacture decoder/decompression time. These values are post-execution outcomes; no pre-execution predictor or learned coefficient uses them here. The HTML study sheet now explains this exact distinction.
