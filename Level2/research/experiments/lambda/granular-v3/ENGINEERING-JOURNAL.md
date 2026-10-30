@@ -4,7 +4,7 @@
 
 **Verified checkpoint — 29 October:** all40 readiness configurations are accepted. All16 low-memory stress configurations are classified:14 feasible and two confirmed infeasible, from18 settled worker attempts. The ordinary stress gate and platform-stress gate passed. Both Q18/SF10/1,769MB partition settings exhausted their permitted attempts with typed engine-memory failures; they remain visible and are not zero-time samples. No reserve evidence has been opened.
 
-**Capture has advanced to transfer calibration:** three original supervised slices settled24 eligible instrumented attempts. The fourth produced three more successful captures and one transport-ambiguous attempt. All28 dispatches now have27 outcomes and one explicitly owner-approved excluded ambiguity resolution; no timing or execution claim was invented and its budget charge remains. The original three-job auditor session was full-GET reconciled as PARTIAL with its actual expiry reason preserved. The exact cap9 exception for Q3-sf1-m3072-n1 is recorded and validated in the reviewed successor controller; other cell caps, shared/global limits and scientific gates remain unchanged. Successor offline preflight passed, but restart stopped during AWS token refresh before any new dispatch. Fresh TLS tests reach GitHub while the AWS STS and sign-in handshakes time out. The next cloud step requires restored AWS connectivity and revalidated authentication; active local auxiliary admission work continues. Both output-role functions are created and metadata-validated without Invoke; their controller/source admission remains staged. Main discovery, confirmation and reserve have not begun. No fitted v3 accuracy claim exists.
+**Capture has advanced to transfer calibration —30 October:** 48 worker dispatches are now settled:47 outcomes and one excluded owner-approved transport ambiguity. Native accounting reports **8/48 cells complete and24 retained warm observations**, with no cap-exhausted cell. Root verified the original19-job archive session and recovered the twentieth saved response without rerunning a worker; one newly charged auditor closed normally, and all postchecks passed (action `213ba9a47038470994bdff306ba73dd9`). The recovered observation is conditioning, not a retained warm sample. A fresh calibration-r6 baseline is being prepared before the next bounded batch. The cap9 exception remains limited to Q3-sf1-m3072-n1; old charges/exclusions and shared/global ceilings remain unchanged. The network workaround uses local MTU1400 with standard verified TLS and the normal named-profile SDK; rollback to1500 is documented. Both output-role functions remain metadata-validated, with auxiliary admission staged for its later activation boundary. Discovery, fitting, confirmation and reserve have not begun; no v3 accuracy claim exists.
 
 **Auxiliary engineering:** the128-row validation repair passed14 native Rust tests and built as exact x86 Linux worker77c88b97… . Its local functional run passed6 positive output cases plus5 negative cases using the same worker/helper processes, with all246 listed artifact hashes independently checked. A separate x86 synthetic operator-stream executable4afe5b44… also ran successfully:257 referenced integer rows and445 complete trace events, zero audit errors and zero unfinished spans. These local results do not establish deployed auxiliary execution, full T-suite coverage, bootstrap/helper memory qualification, or performance. Fresh deployment-proof and T-witness binding revisions passed independent review; active controller renewal and deployment metadata remain required.
 
@@ -125755,6 +125755,25 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 21fd1d5818f34e60be87a0bcaaa1b4c7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/21fd1d5818f34e60be87a0bcaaa1b4c7/terminal.json) |
 | 105151b887aa48b190fbe8561c043182 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/105151b887aa48b190fbe8561c043182/terminal.json) |
 | 17d26bf2e1f44f079f05b5bd472995bb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/17d26bf2e1f44f079f05b5bd472995bb/terminal.json) |
+| 531f6bd49c0d46e583b15253fd331585 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/531f6bd49c0d46e583b15253fd331585/terminal.json) |
+| c4afe270fa0a49dfb14127144930881a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/c4afe270fa0a49dfb14127144930881a/terminal.json) |
+| 3404fd01a0f1416b9fcf7fe9a7a1522c | run-local-entrypoint-with-postresponse-fullget-retries | FAILED | [receipt](capture-v10/evidence/actions/3404fd01a0f1416b9fcf7fe9a7a1522c/terminal.json) |
+| 3d121fdf25c7444c9377fc79cec73e6b | calibration | FAILED | [receipt](capture-v10/evidence/actions/3d121fdf25c7444c9377fc79cec73e6b/terminal.json) |
+| 706d20d5bda84a22ba15b2226cd76837 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/706d20d5bda84a22ba15b2226cd76837/terminal.json) |
+| 739d74b2deaf46e090d2211559d8bf25 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/739d74b2deaf46e090d2211559d8bf25/terminal.json) |
+| cb16ee164a8c4da985df0ba4e4c8222e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/cb16ee164a8c4da985df0ba4e4c8222e/terminal.json) |
+| 9a53824cbc6a4503b0b578af15fa337b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9a53824cbc6a4503b0b578af15fa337b/terminal.json) |
+| 81d05e5aa7934b4cba7fbbc9da812157 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/81d05e5aa7934b4cba7fbbc9da812157/terminal.json) |
+| e4ddf480a26c4441a457d1a98a45c5f2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e4ddf480a26c4441a457d1a98a45c5f2/terminal.json) |
+| 689ccd48b5b648f9867079217caeb7c2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/689ccd48b5b648f9867079217caeb7c2/terminal.json) |
+| 024b39d7334b44eea0ee5530c3361a79 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/024b39d7334b44eea0ee5530c3361a79/terminal.json) |
+| d9f23a99471a4e4e8db481392c3c6d83 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d9f23a99471a4e4e8db481392c3c6d83/terminal.json) |
+| 55828cef535145c9a938f6372afc71ce | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/55828cef535145c9a938f6372afc71ce/terminal.json) |
+| 4fe1a608b1bf4080b219043c3e640d6b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4fe1a608b1bf4080b219043c3e640d6b/terminal.json) |
+| 209fc2530caa4ad8b2156d409f64f890 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/209fc2530caa4ad8b2156d409f64f890/terminal.json) |
+| 213ba9a47038470994bdff306ba73dd9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/213ba9a47038470994bdff306ba73dd9/terminal.json) |
+| 8e3add44bf3b4113963cfc8553e4ce9a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8e3add44bf3b4113963cfc8553e4ce9a/terminal.json) |
+| eca1a74657b54fd0a8e06f21c2b6e2e2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eca1a74657b54fd0a8e06f21c2b6e2e2/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -208229,6 +208248,535 @@ env PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/auxiliary-source
 [Machine receipt](capture-v10/evidence/actions/17d26bf2e1f44f079f05b5bd472995bb/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 531f6bd49c0d46e583b15253fd331585</summary>
+
+**Why:** Revalidate reviewed calibration32-v2 source/gates/counters after owner network repair and successful Edinburgh STS identity; no invocation in preflight
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/measurement_supervisor.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --baseline evidence/qualification/measurement-context32-cap9-v2/calibration-next.reviewed.json --baseline-sha 695bf59ca6e6d306f3e67420bb65b82d04d3e0d5eebd4e1ebf3abc7b1b97d463
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:07:52.297345+00:00 · **UTC completion:** 2026-10-30T15:10:32.261862+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/531f6bd49c0d46e583b15253fd331585/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · c4afe270fa0a49dfb14127144930881a</summary>
+
+**Why:** Resume one bounded calibration32-v2 batch after restored AWS HTTPS, verified Edinburgh STS identity and fresh passing source/gate/counter preflight531f6bd; exact cap9 only for approved cell, no discovery or reserve
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/measurement_supervisor.py --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --baseline evidence/qualification/measurement-context32-cap9-v2/calibration-next.reviewed.json --baseline-sha 695bf59ca6e6d306f3e67420bb65b82d04d3e0d5eebd4e1ebf3abc7b1b97d463 --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:10:48.431813+00:00 · **UTC completion:** 2026-10-30T15:33:19.756112+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python', 'PYTHONDONTWRITEBYTECODE=1', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/measurement-context32-cap9-v2/measurement_supervisor.py', '--root', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10', '--baseline', 'evidence/qualification/measurement-context32-cap9-v2/calibration-next.reviewed.json', '--baseline-sha', '695bf59ca6e6d306f3e67420bb65b82d04d3e0d5eebd4e1ebf3abc7b1b97d463', '--apply']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/c4afe270fa0a49dfb14127144930881a/terminal.json)
+
+</details>
+
+<details><summary>run-local-entrypoint-with-postresponse-fullget-retries · FAILED · 3404fd01a0f1416b9fcf7fe9a7a1522c</summary>
+
+**Why:** Run unchanged named CLI with bounded AWS DNS and at most three whole-object verification calls only after saved response, plus conditional JSON control publication/full GET retries for current newly charged auditor session; no Invoke retries or hard wall deadline.
+
+**Command:**
+
+~~~sh
+'/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v2/transport_entrypoint.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --log '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/measurement-context32-cap9-v2/readiness-bounded-driver-v8/7a1c3c11-b7fb-4622-acc9-06c85d936835/batch-01/calibration-cli/dns-events.jsonl' -- '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:15:34.540796+00:00 · **UTC completion:** 2026-10-30T15:33:19.605315+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "SESSION_END_WITHOUT_LAMBDA_RESPONSE", "type": "SessionAuditError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3404fd01a0f1416b9fcf7fe9a7a1522c/terminal.json)
+
+</details>
+
+<details><summary>calibration · FAILED · 3d121fdf25c7444c9377fc79cec73e6b</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpmeRRY5/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' calibration --limit 32
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:15:36.126622+00:00 · **UTC completion:** 2026-10-30T15:33:19.599649+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "SESSION_END_WITHOUT_LAMBDA_RESPONSE", "type": "SessionAuditError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3d121fdf25c7444c9377fc79cec73e6b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 706d20d5bda84a22ba15b2226cd76837</summary>
+
+**Why:** Fetch exact original ended auditor session7346 full S3 bytes for read-only recovery evidence; no worker/auditor invocation and no ledger mutation
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration32-recovery-v1/fetch_original_end.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:35:04.200542+00:00 · **UTC completion:** 2026-10-30T15:35:04.436443+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/calibration32-recovery-v1/fetch_original_end.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/706d20d5bda84a22ba15b2226cd76837/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 739d74b2deaf46e090d2211559d8bf25</summary>
+
+**Why:** Read-only original END full GET using actual nested binding schema; prior KeyError happened before AWS and is preserved, no invocation or ledger mutation
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration32-recovery-v1/fetch_original_end_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:35:23.111500+00:00 · **UTC completion:** 2026-10-30T15:35:25.324240+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/739d74b2deaf46e090d2211559d8bf25/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · cb16ee164a8c4da985df0ba4e4c8222e</summary>
+
+**Why:** Preserve raw CloudWatch records for exact original auditor requestd9773fbc, independent platform evidence; no Lambda invoke or ledger mutation
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration32-recovery-v1/fetch_auditor_platform.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:54:04.305600+00:00 · **UTC completion:** 2026-10-30T15:59:17.483335+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/calibration32-recovery-v1/fetch_auditor_platform.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/cb16ee164a8c4da985df0ba4e4c8222e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9a53824cbc6a4503b0b578af15fa337b</summary>
+
+**Why:** Root independent frozen CLOSED19 reconciliation tests using real production protocol validator; no AWS or ledger mutation
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s evidence/qualification/calibration32-original-session19-reconcile-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:55:19.572576+00:00 · **UTC completion:** 2026-10-30T15:55:19.769175+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9a53824cbc6a4503b0b578af15fa337b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 81d05e5aa7934b4cba7fbbc9da812157</summary>
+
+**Why:** Root full-source offline preflight for exact original19job session and saved pending worker; no SDK or invocation
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration32-original-session19-reconcile-v1/reconcile_terminal_sessions.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:55:20.829122+00:00 · **UTC completion:** 2026-10-30T15:55:29.985628+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/81d05e5aa7934b4cba7fbbc9da812157/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e4ddf480a26c4441a457d1a98a45c5f2</summary>
+
+**Why:** Apply root-reviewed exact original CLOSED19 session fullGET reconciliation;40objects, preserve missingclientHTTP, nativeanalysis terminal only, zero worker/auditor Invoke
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration32-original-session19-reconcile-v1/reconcile_terminal_sessions.py --apply --review '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration32-original-session19-reconcile-v1/root-review-r1.json' --review-sha 94f12b359bd16e4772c372e7435596368f4647b8bafbccfc7ae392a72eea10af
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T15:57:25.192967+00:00 · **UTC completion:** 2026-10-30T16:02:40.678015+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python', 'PYTHONDONTWRITEBYTECODE=1', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/calibration32-original-session19-reconcile-v1/reconcile_terminal_sessions.py', '--apply', '--review', '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration32-original-session19-reconcile-v1/root-review-r1.json', '--review-sha', '94f12b359bd16e4772c372e7435596368f4647b8bafbccfc7ae392a72eea10af']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e4ddf480a26c4441a457d1a98a45c5f2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 689ccd48b5b648f9867079217caeb7c2</summary>
+
+**Why:** Read-only diagnostic: official AWS CLI credential export passed in memory to pinned SDK for exact Edinburgh STS identity, no credential output/files and zero Lambda invocation
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/cli-credential-bridge-v1/probe.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:07:15.136926+00:00 · **UTC completion:** 2026-10-30T16:07:21.105713+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/cli-credential-bridge-v1/probe.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/689ccd48b5b648f9867079217caeb7c2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 024b39d7334b44eea0ee5530c3361a79</summary>
+
+**Why:** Read-only standard verified TLS-context diagnostic for pinned SDK credential refresh/STS; preserve CERT_REQUIRED hostname checks TLS1.2minimum, no Lambda invoke or source/config change
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/verified-tls-probe-v1/probe.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:21:33.084494+00:00 · **UTC completion:** 2026-10-30T16:26:45.200829+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['env', 'PYTHONDONTWRITEBYTECODE=1', 'uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/verified-tls-probe-v1/probe.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/024b39d7334b44eea0ee5530c3361a79/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d9f23a99471a4e4e8db481392c3c6d83</summary>
+
+**Why:** Retry exact original CLOSED19 fullGET-only reconciliation after verified standard SDK authentication at recorded MTU1400; earlier attempt failed pre-S3, no worker/auditor invocation or charge refund
+
+**Command:**
+
+~~~sh
+env 'PYTHONPATH=/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python' PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration32-original-session19-reconcile-v1/reconcile_terminal_sessions.py --apply --review '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration32-original-session19-reconcile-v1/root-review-r1.json' --review-sha 94f12b359bd16e4772c372e7435596368f4647b8bafbccfc7ae392a72eea10af
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:29:21.263985+00:00 · **UTC completion:** 2026-10-30T16:30:03.243011+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d9f23a99471a4e4e8db481392c3c6d83/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 55828cef535145c9a938f6372afc71ce</summary>
+
+**Why:** Retry exact original auditor CloudWatch record read after MTU1400 restored standard SDK authentication; no invocation or ledger mutation, preserve prior failed log read
+
+**Command:**
+
+~~~sh
+env PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration32-recovery-v1/fetch_auditor_platform.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:35:04.198551+00:00 · **UTC completion:** 2026-10-30T16:35:07.610279+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/55828cef535145c9a938f6372afc71ce/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4fe1a608b1bf4080b219043c3e640d6b</summary>
+
+**Why:** Root independently verifies twelve exact saved-response recovery tests before admission
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration32-final-response-recovery-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:40:53.070143+00:00 · **UTC completion:** 2026-10-30T16:40:53.228618+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4fe1a608b1bf4080b219043c3e640d6b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 209fc2530caa4ad8b2156d409f64f890</summary>
+
+**Why:** Root exact SHA offline preflight of saved f3 response recovery with original19 proof and owner cap policy
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration32-final-response-recovery-v2/recover.py --review evidence/qualification/calibration32-final-response-recovery-v2/plan.root-reviewed-r1.json --review-sha 8204eb7aff525182f25c23fdbe343894dbaae05a71718c3533f2fd04107855b0
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:41:04.913824+00:00 · **UTC completion:** 2026-10-30T16:42:16.055849+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/209fc2530caa4ad8b2156d409f64f890/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 213ba9a47038470994bdff306ba73dd9</summary>
+
+**Why:** Recover original saved f3 HTTP200 response through native resolution after root and independent admission; zero worker rerun and at most one charged auditor
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration32-final-response-recovery-v2/recover.py --review evidence/qualification/calibration32-final-response-recovery-v2/plan.root-reviewed-r1.json --review-sha 8204eb7aff525182f25c23fdbe343894dbaae05a71718c3533f2fd04107855b0 --apply --output '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration32-final-response-recovery-v2/apply-root-r1'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:42:23.383255+00:00 · **UTC completion:** 2026-10-30T16:45:26.993440+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/213ba9a47038470994bdff306ba73dd9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8e3add44bf3b4113963cfc8553e4ce9a</summary>
+
+**Why:** Compute settled native calibration cell and retained warm counts with exact owner cap9 policy
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/reports/calibration-progress-cap9-v1/inspect_cells.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:45:28.346424+00:00 · **UTC completion:** 2026-10-30T16:45:28.489394+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8e3add44bf3b4113963cfc8553e4ce9a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eca1a74657b54fd0a8e06f21c2b6e2e2</summary>
+
+**Why:** Prepare fresh calibration-only bounded batch baseline after exact saved-response settlement and terminal auditor closure
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/measurement-context32-cap9-v2/prepare_measurement_baseline.py --root . --block calibration --output evidence/qualification/measurement-context32-cap9-v2/calibration-r6.pending.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-30T16:45:39.383221+00:00 · **UTC completion:** 2026-10-30T16:50:28.003888+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eca1a74657b54fd0a8e06f21c2b6e2e2/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -211468,3 +212016,47 @@ Root final policy action105151b887aa48b190fbe8561c043182 passed six tests. Root 
 ## External blocker and exact resumption checkpoint — 2026-10-30T14:40:09.987295+00:00
 
 The same AWS TLS handshake timeout has been verified across at least three consecutive goal turns. DNS/direct-address and independent TLS tests did not restore AWS; GitHub access succeeded. No controller/build/test is live, both review agents are complete, no active resume ACK exists, and calibration remains28 dispatches with27 outcomes and one excluded owner-approved RESOLUTION. Necessary local auxiliary proposal/compatibility reviews and the real measured study walkthrough are complete and saved; no remaining campaign measurement, model fit or confirmation can be truthfully produced without AWS. The goal is being marked externally blocked, not complete or paused. [Blocker audit](capture-v10/evidence/qualification/network-path-recheck-v1/goal-blocker-audit.json) pins the exact unused reviewed calibration32-v2 baseline695bf59... and restart dependencies. On restored connectivity, verify Edinburgh STS identity, rerun source/gate/counter preflight under existing locks and resume one bounded calibration batch. The auxiliary source renewal stays staged until its planned settled activation boundary. No reserve content was accessed. User action requested: change the Mac internet connection and report when connected; another browser-success message alone has not established CLI access.
+
+
+## AWS connectivity restored — 2026-10-30T15:08:13.241025+00:00
+
+After the owner reported the network change, certificate-verified STS HTTPS returned302 and `aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 5 --cli-read-timeout 10 --no-cli-pager` succeeded for account356764711652/userharsh. No fresh browser login was required. A new read-only calibration32-v2 preflight is running against the unchanged reviewed baseline695bf59ca6e6d306f3e67420bb65b82d04d3e0d5eebd4e1ebf3abc7b1b97d463. Root will dispatch only after the source/gate/counter checks pass. The owner-excluded unknown remains charged and excluded; auxiliary renewal remains staged. The UI goal tracker still reports blocked and its API cannot resume it; work is authorized by the owner reply and continues in this turn.
+
+
+## Bounded calibration restart — 2026-10-30T15:12:44.076237+00:00
+
+Fresh preflight action531f6bd49c0d46e583b15253fd331585 passed with32-attempt allowance, calibration28 dispatches/28 terminals, auditors43/43, global857 and shared calibration278. After verified AWS identity, root launched one --apply of measurement-context32-cap9-v2 against exact reviewed baseline695bf59ca6e6d306f3e67420bb65b82d04d3e0d5eebd4e1ebf3abc7b1b97d463. The supervised process is live and revalidates admission before SDK dispatch; no success count is inferred from launch. No second controller, role promotion, discovery or reserve was started.
+
+
+## First new post-recovery captures — 2026-10-30T15:20:07.042009+00:00
+
+The owner resumed the UI goal; get_goal now reports active. The same supervised batch produced new Q3/SF1/3072MB/N1 outcomes b947eeac-d38b-4f5a-abf6-fbeeb64631f7 and f8617907-4ba9-4729-a428-ac17d7973504, each marked benchmark_eligible, trace_complete and archive_complete with no failure. These are fetch-only calibration outcomes, not SQL-query benchmark or retained-warm counts. The batch remains live; no independent restart, source promotion or reserve action was launched. Final slice/session reconciliation is pending and will establish its accepted retained-cell counts.
+
+
+## Calibration32 stopped at archive session closure — 2026-10-30T15:42:10.564536+00:00
+
+The one live process11746 ended with errorSESSION_END_WITHOUT_LAMBDA_RESPONSE (engineering actionc4afe270fa0a49dfb14127144930881a; child3404fd01a0f1416b9fcf7fe9a7a1522c and3d121fdf25c7444c9377fc79cec73e6b). It dispatched20 new workers, not32. Calibration now has48 dispatches,46 outcomes, one excluded owner RESOLUTION and one pending worker. Pending f3c7b052-a658-4c60-9a31-5c7aca28761b has a genuine saved HTTP200/version1 response e07eab5... and metadata ce6e0a39...; final-invoke-response-proof.json binds exact bytes. No worker is being retried. Original auditor session7346ad8c-becf-41c2-ba88-8ee266176464 is charged and pending terminal accounting. Root full GET action739d74b2deaf46e090d2211559d8bf25 retrieved its original END385bytes SHA d60bdf9469e41b2064d228ff22649c8e5c48696fca7c2e378b49c3c584501237: actualstatusCLOSED,19 successful jobs,0 failed, next_job19. The pending twentieth worker has no job in that original session. The missing client Invoke response remains NOT_CAPTURED, not synthetic HTTP200. Exact19-job closed-protocol reconciliation is being reviewed separately; then native saved-response recovery can audit the existing twentieth worker result with at most one newly charged auditor session and zero worker invocations. The first read-only END helper failed before AWS because the sidecar stores its operational fields under binding; the corrected v2 helper and original failure706d20d5bda84a22ba15b2226cd76837 remain preserved. Raw campaign settings, source, budgets and reserve are unchanged.
+
+
+## Local network packet-size workaround — 2026-10-30T16:29:21.207393+00:00
+
+The original19-session apply actione4ddf480a26c4441a457d1a98a45c5f2 failed during the SDK credential-refresh request before creating a reconciliation output or appending any ledger row. Optional CloudWatch actioncb16ee164a8c4da985df0ba4e4c8222e also failed at the sign-in endpoint; no absence-of-log inference is made. A process sample of the diagnostic SDK request showed TLS handshake waiting. CLI export and a later explicit-credential SDK probe were diagnostic only, with all keys kept in memory and no values logged; that probe failed with STS TLS timeout. A standard TLS-context diagnostic did not establish a stable cause: the follow-up default-context probe also succeeded, so no production TLS-context change was installed.
+
+Read current MTU1500 and supported1280–1500; `networksetup -setMTU en0 1400` succeeded and read-back confirmed1400. The normal, unmodified pinned boto3/botocore1.43.103 HTTPS checks returned302 for STS and regional sign-in, and a standard named-profile SDK STS identity call succeeded for account356764711652/userharsh. Certificate verification remained enabled. This is a reversible local controller-network workaround, not proof of a universal root cause. [Diagnostic receipt](capture-v10/evidence/qualification/network-mtu-diagnostic-v1/result.json) records settings and limitations. Restore command is `networksetup -setMTU en0 1500`; no rollback has been executed because the authenticated check improved. Lambda/Rust input-download/query/resource settings are unchanged. Existing20 captures preceded this local transport change; future controller round-trip comparisons must retain this environment distinction. Root will retry only immutable original-session S3 reads with existing exact review, not any worker or auditor Invoke.
+
+
+## Original19 session successfully reconciled — 2026-10-30T16:33:37.464671+00:00
+
+Root apply actiond9f23a99471a4e4e8db481392c3c6d83 succeeded after verified MTU1400 SDK access. It full-GET validated40 objects/394,155bytes and appended exactly one native analysis OUTCOME/COMPLETED for originalsession7346ad8c-becf-41c2-ba88-8ee266176464, with zero Lambda invocations. Terminal evidence path is `capture-v10/evidence/qualification/calibration32-original-session19-reconcile-v1/session-reconciliation/04ad225272ca43f6b0454ba464f845ed/7346ad8c-becf-41c2-ba88-8ee266176464/terminal-evidence.json`, SHAef5d7894267f36d8481d893f90d07fdacfd6e83bf923c4560a5a00373af0e8a1. It preserves ROOT_RECONCILED_CLOSED_SUCCESS, actualCLOSED19 and null Lambda status/version for the missing client response. Analysis ledger is now44 dispatches/44 outcomes. Saved worker f3 remains pending and its request, body, timing, source and original attempt charge are unchanged. Independent review blocked the initial response-recovery executor until fresh review-SHA provenance, exact ledger-delta checks, original-owner-resolution validation and established original-session proof validation are added; a fresh v2 is being prepared with those guards before use.
+
+
+### Recovery admission 2026-10-30T16:42:51.437475+00:00
+
+Root independently passed all 12 saved-response recovery tests (action `4fe1a608b1bf4080b219043c3e640d6b`) and actual exact-SHA offline preflight (action `209fc2530caa4ad8b2156d409f64f890`). Independent review `calibration32-final-response-independent-review-v2/review.json` is conditional GO. Distinct root receipt SHA `8204eb7aff525182f25c23fdbe343894dbaae05a71718c3533f2fd04107855b0` admits only original f3 saved-response settlement, zero worker invocations and at most one newly charged qualified auditor. The admitted executor is `d27adecf3698189b3f6c2bf711e1bde627e56fad92ba6b7646e6653d80da2939`. Actual recovery has started; its result is pending, and this entry does not claim settlement. Original saved response, timing, owner-excluded unknown and all charged attempts remain preserved.
+
+
+### Saved response recovered 2026-10-30T16:45:51.577005+00:00
+
+Actual action `213ba9a47038470994bdff306ba73dd9` succeeded. The original f3 saved HTTP response was settled through native FINAL_INVOKE_RESPONSE; zero worker invocations, one charged auditor session `19ee8e0f-6924-4b29-88c7-c5a323b1c8aa`, no cap refund, no postcheck error. Terminal receipt: [recovery result](capture-v10/evidence/qualification/calibration32-final-response-recovery-v2/apply-root-r1/terminal.json). It is a conditioning observation, not a retained warm repetition.
+
+Native settled-cell accounting action `8e3add44bf3b4113963cfc8553e4ce9a` reports **8/48 calibration cells complete, 24 retained warm observations, 48 charged calibration worker attempts, zero cap-exhausted cells**. Raw ledger has 48 DISPATCH, 47 OUTCOME and the single earlier owner-approved RESOLUTION. This is calibration progress only, not percent of the entire phase. Fresh calibration-r6 pending baseline preparation has started; no new worker batch is claimed until root admission.
