@@ -1,0 +1,27 @@
+{
+  "status": "STAGED_UNEXECUTED_REDUCED_HELPER_REPRODUCTION",
+  "exact_main_Q6_reproduction": false,
+  "test_action": "c8fb4e841e3f4f82b6fd5faf1d2e1cf3",
+  "files": {
+    "observer.py": {
+      "sha256": "70386c23bfd062d406a8625b589bde8c4b55085cba1a0f028c1be06514ba4fc3",
+      "bytes": 2013
+    },
+    "test_fixture.py": {
+      "sha256": "ff4e213ec49be368a66c4409d6d78cbfaed865ceb18d051fd5bc137b15f049b2",
+      "bytes": 2463
+    },
+    "LINUX-RECIPE.md": {
+      "sha256": "067d3df197fb563c5d29b0fad16760f1ab8ba7e5147848b03066962625f129f2",
+      "bytes": 3156
+    },
+    "README.md": {
+      "sha256": "4c2ee396f4c97cdbc76e7ed730bfc8b85367058b583f71af6c6a8e8123e0b3b2",
+      "bytes": 4557
+    },
+    "prepare_runner.py": {
+      "sha256": "a7dce90ee2b485dbbeee960c432fbbb6e87f3087884fd8f51d516917c5a78882",
+      "bytes": 3843
+    }
+  }
+}

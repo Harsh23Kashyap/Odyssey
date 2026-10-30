@@ -1,0 +1,9 @@
+{
+  "crates/granular-trace/src/lib.rs": "74f59a5bf907e20bae1fcfd6642c2366a9b4261ed66110cb371ad5f95b40cbbd",
+  "crates/granular-trace/src/arena.rs": "7817a2020ccf71dbc8f7b34401cd44f42676c98bd6cd6529bafed0d85f284725",
+  "src/bin/telemetry_extension_allocator.rs": "ab4f61a819f6b142cb56d7472fa63bab818cdc9afc85114878da433210a3dad6",
+  "src/bin/telemetry_limit_launcher.c": "c9c7c0cdfdb5fa3bfce51083639d17e39313bab4c1315cc7e11487c32cbfddf8",
+  "src/bin/remote_trace_session.rs": "a6ca232b7ae1d8f694f57fa7951fb0f777239059e8cf215f6673396d3effa32b",
+  "src/resources.rs": "458b0747bc137da859175df44e12417865281d2cb2ee6f1735d20c60cec2c08f",
+  "evidence/attempts/calibration/Q6-sf1-m3072-n1/348e84ec-63e7-46cd-b4b0-039d7002a4a2/platform-tail.log": "f3f4433c873eb28f317dc93527baf6a6f365a340af3e715194bce35d10898332"
+}
