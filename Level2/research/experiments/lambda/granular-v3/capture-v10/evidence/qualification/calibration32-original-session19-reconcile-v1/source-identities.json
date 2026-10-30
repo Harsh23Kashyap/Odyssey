@@ -1,0 +1,30 @@
+{
+  "aws_calls_by_author": 0,
+  "files": {
+    "README.md": {
+      "bytes": 5076,
+      "sha256": "b1d9a62724ff2b36cef291e6249b3495e9091eeedab2ca75e1266071d93df2f9"
+    },
+    "fixed-subjects.json": {
+      "bytes": 30341,
+      "sha256": "42d252609252717eee8e7bc849413a311f0961f8698a96b7161da1e0093d77ad"
+    },
+    "reconcile.diff": {
+      "bytes": 19754,
+      "sha256": "103aba02b2e236fa5315868433b2ed543e086a3cccf271c96c18eff298c83613"
+    },
+    "reconcile_terminal_sessions.py": {
+      "bytes": 41137,
+      "sha256": "62e40c49402a48f72c8077f484aef3a96e386d3d0379dd52ed688008dd3335c5"
+    },
+    "test_protocol.py": {
+      "bytes": 8370,
+      "sha256": "5a6a3300b3ac625f3d12a1c5bc6588fda77c27a51f9c0f16114970b881cb2ed4"
+    }
+  },
+  "ledger_mutations_by_author": 0,
+  "reserve_reads": 0,
+  "status": "FROZEN_STAGED_ORIGINAL_SESSION19_RECOVERY_NO_ADMISSION",
+  "tests_passed": 6,
+  "worker_invocations_by_author": 0
+}

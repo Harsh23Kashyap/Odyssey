@@ -1,0 +1,50 @@
+{
+  "status": "PREFLIGHT_ONLY_NO_NETWORK_NO_LEDGER_WRITES",
+  "plan": {
+    "reconciler_sha256": "a9c8fc4b790a085f3c8150c9e57ee9b33e0f88d43e770b0b7db6e86be577c271",
+    "fixed_subjects_sha256": "42d252609252717eee8e7bc849413a311f0961f8698a96b7161da1e0093d77ad",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "session_ids": [
+      "7346ad8c-becf-41c2-ba88-8ee266176464"
+    ],
+    "job_counts": {
+      "7346ad8c-becf-41c2-ba88-8ee266176464": 19
+    },
+    "analysis_ledger_sha256": "34cb9b9295cf38dd930c9ac333f9b3e010d04c5f366972fe21c4431d730cba47",
+    "job_registry_sha256": "95d6f09709e70330033a6fd46797dd26f5bd89b27d3b78bb3b9975a701a99b84",
+    "job_budget_sha256": "95d6f09709e70330033a6fd46797dd26f5bd89b27d3b78bb3b9975a701a99b84",
+    "worker_ledger_sha256": {
+      "auxiliary": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calibration": "57cfbc16e26ca460b95c365e5f3114bdd22718402e5e1608fb7eb1604ce8f364",
+      "confirmation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "discovery": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "faults": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "overhead": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readiness": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8",
+      "stress": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b"
+    },
+    "binding_path": "python/archive_auditor_binding.json",
+    "binding_sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+    "reserve_ledger_opened": false,
+    "pending_worker_dispatch_count": 1,
+    "pending_worker_dispatch_ids": [
+      "calibration:f3c7b052-a658-4c60-9a31-5c7aca28761b"
+    ],
+    "allowed_pending_worker": {
+      "attempt_id": "f3c7b052-a658-4c60-9a31-5c7aca28761b",
+      "block": "calibration",
+      "cell_id": "Q3-sf1-m6144-n1",
+      "request_path": "evidence/attempts/calibration/Q3-sf1-m6144-n1/f3c7b052-a658-4c60-9a31-5c7aca28761b/request.json",
+      "request_sha256": "0d523916ac9d9728e83b6ff509d389b54f905fff526663ab0242918aeef4b06d",
+      "metadata_path": "evidence/attempts/calibration/Q3-sf1-m6144-n1/f3c7b052-a658-4c60-9a31-5c7aca28761b/invoke-metadata.json",
+      "metadata_sha256": "ce6e0a39ca71d1d463731c822a3902165a69201bf8bb8afd83fc5ab4eb9ae36e",
+      "response_path": "evidence/attempts/calibration/Q3-sf1-m6144-n1/f3c7b052-a658-4c60-9a31-5c7aca28761b/invoke-response.bin",
+      "response_sha256": "e07eab5b835fa7c4b91f56489d4a1a8f9a3b37303b3ec3ad4e3901c50e151039",
+      "saved_status_code": 200,
+      "worker_invocations_performed": 0,
+      "outcome_created_for_pending_worker": false
+    },
+    "calibration_ledger_sha256": "57cfbc16e26ca460b95c365e5f3114bdd22718402e5e1608fb7eb1604ce8f364",
+    "max_jobs_per_session": 64
+  }
+}

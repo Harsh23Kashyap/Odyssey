@@ -1,0 +1,50 @@
+{
+  "active_edits": 0,
+  "aws_calls": 0,
+  "decision": "GO_FOR_FRESH_ROOT_REVIEW_AND_OFFLINE_PREFLIGHT_THEN_EXACT_SCOPED_NATIVE_RECOVERY_ONLY",
+  "fixed_blockers": [
+    "Mandatory review SHA required before runtime, verified against exact read JSON, rechecked after and preserved in final report.",
+    "Calibration delta restricted to zero/one exact native f3 OUTCOME; no other attempt, DISPATCH or resolution appended.",
+    "Original analysis raw prefix preserved and only zero/one new qualified charged session plus its native OUTCOME allowed.",
+    "Exact original ownerexcluded unknown resolution validated via cap_policy.validate_resolution.",
+    "Original19 proof uses established nonreserve validator specialized privately at exactly two fixed readiness literals to calibration; occurrence guards, copied namespace and immutable original helper retained."
+  ],
+  "history": "Initial v1 NO-GO retained. Direct readiness-only validator reuse failed actual calibration preparation; author preserved prior bytes and added narrowly guarded specialization, then actual pending preparation passed.",
+  "independent_tests": {
+    "passed": 12,
+    "tool_chunk": "984949"
+  },
+  "limitations": [
+    "No actual SDK or native settlement invoked by this reviewer. Tests cover focused seams, not a complete synthetic resolve_attempt slice.",
+    "Root must create distinct ROOT_REVIEWED receipt preserving pending fields, supply exact SHA and run actual offline preflight before applying exact one recovery.",
+    "CLI review argument currently uses root-relative path; use documented root-relative form.",
+    "Any new charged auditor failure or pending state requires separate reconciliation; no blind retry or cap refund."
+  ],
+  "pending_plan_observed": {
+    "actual_original_terminal_sha256": "ef5d7894267f36d8481d893f90d07fdacfd6e83bf923c4560a5a00373af0e8a1",
+    "counts": {
+      "analysis_dispatches": 44,
+      "calibration_dispatches": 48,
+      "global_dispatches": 878,
+      "shared_calibration_dispatches": 298
+    },
+    "preparation_executed_by": "author agent, successful zeroSDK run; this reviewer inspected hash-bound output rather than duplicating it",
+    "sha256": "76443579f1754d334a235d89f8d55649e2dd7834be32d154777cf1d1f33478c5",
+    "status": "PENDING_ROOT_REVIEW"
+  },
+  "reserve_reads": 0,
+  "scope": [
+    "No worker Invoke route; at most one newlycharged qualified auditor/version with native dispatch/budget identity, SDK total_max_attempts1 and guard consumption before call.",
+    "Original CLOSED19 actual native terminal and40 local fullGET objects/19 original job refs required. Missing auditor HTTP stays null; genuine saved worker HTTP remains original.",
+    "Campaign lock spans recovery, shared locks cover snapshots and budget admission; unchanged native core takes its own locks.",
+    "Native durable OUTCOME followed by auditor close failure remains failed recovery report with durable outcome flag and repeat_allowedfalse; native re-entry rejects terminal f3 before SDK."
+  ],
+  "subjects": {
+    "invoke_guard.py": "77e9855d3c061183a356b16a9c78ba983200ae4c3bc47c829bb66b4e88adfce0",
+    "plan.pending-r2.json": "76443579f1754d334a235d89f8d55649e2dd7834be32d154777cf1d1f33478c5",
+    "recover.py": "d27adecf3698189b3f6c2bf711e1bde627e56fad92ba6b7646e6653d80da2939",
+    "runtime-pins.json": "9d18d905ca17880263ddfc584307be6ca1af544a1c8346bc6909004dc3366e88",
+    "source-identities.json": "b18818bf1ba9c7674e6f592dd92fa1976e2cb9d3a409a490bb238a2f12113a65",
+    "test_recovery.py": "36d954cf0236a38b61612b538e5e52fcc24012b32e88697a58c1d4b1a714896d"
+  }
+}

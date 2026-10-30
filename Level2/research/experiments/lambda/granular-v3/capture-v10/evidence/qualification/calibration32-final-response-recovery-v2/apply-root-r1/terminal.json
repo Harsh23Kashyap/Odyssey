@@ -1,0 +1,22 @@
+{
+  "attempt_cap_refunded": false,
+  "attempt_id": "f3c7b052-a658-4c60-9a31-5c7aca28761b",
+  "error_class": null,
+  "native_outcome_durable": true,
+  "new_auditor_session": "19ee8e0f-6924-4b29-88c7-c5a323b1c8aa",
+  "new_charged_session_ids": [
+    "19ee8e0f-6924-4b29-88c7-c5a323b1c8aa"
+  ],
+  "postcheck_error_class": null,
+  "repeat_allowed": false,
+  "result": {
+    "attempt_cap_refunded": false,
+    "cohort": "conditioning",
+    "recovery": "FINAL_INVOKE_RESPONSE",
+    "resolved": "f3c7b052-a658-4c60-9a31-5c7aca28761b"
+  },
+  "review_path": "evidence/qualification/calibration32-final-response-recovery-v2/plan.root-reviewed-r1.json",
+  "review_sha256": "8204eb7aff525182f25c23fdbe343894dbaae05a71718c3533f2fd04107855b0",
+  "status": "NATIVE_FINAL_RESPONSE_RECOVERED",
+  "worker_invocations": 0
+}
