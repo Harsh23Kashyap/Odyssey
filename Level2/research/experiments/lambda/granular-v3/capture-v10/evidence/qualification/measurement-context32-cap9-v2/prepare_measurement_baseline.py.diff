@@ -1,0 +1,18 @@
+--- cap9-v1/prepare_measurement_baseline.py
++++ cap9-v2/prepare_measurement_baseline.py
+@@ -11,13 +11,13 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ if Path(cap_policy.__file__).resolve()!=HERE/'cap_policy.py':raise ValueError('CAP_POLICY_MODULE_ORIGIN')
+-PACKAGE_REL = 'evidence/qualification/measurement-context32-cap9-v1'
++PACKAGE_REL = 'evidence/qualification/measurement-context32-cap9-v2'
+ BLOCKS = ('calibration', 'overhead')
+ PACKAGE = HERE
+ GATES = ('prepare','references','verify-local','freeze-source','build','forecast','inputs','input-heads',
+          'deploy','readiness','platform-readiness','operator-mapping','stress','platform-stress')
+ CONTEXT_SHA = '6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d'
+-INDEX_SHA = '54aac80954cbaa8fa02a8c7d09819707f7a1293c4d92aeefae84f37356b7fe1d'
++INDEX_SHA = '021e154a4c0ad8bde789589bb04a6ec3982c59a840c6eda711d85639ef0d8257'
+ BUDGET_REL = 'evidence/qualification/bounded-fault-driver-v1/budget_adapter.py'
+ CONTRACT_REL = 'evidence/qualification/bounded-fault-driver-v1/fault_contract.py'
+ BUDGET_SHA = '5b46860d7b3eae542f2c5d93b35cdc4a4cea38f81771de2d6588c704d1c2b4e1'

@@ -1,0 +1,60 @@
+{
+  "ack_active_exists": false,
+  "analysis_counts": {
+    "dispatch": 43,
+    "outcome": 43
+  },
+  "aws_calls": 0,
+  "cleanup_finding": "Supervisor root-reviewed-batch omits run_id/batch expected by inherited ownership cleanup. created_by_this_locked_call fallback archived exact ACK and removed active permit.",
+  "global_count_independently_recomputed": false,
+  "images": {
+    "evidence/actions/18a8c7f87b4647b4a8664fd1777bab16/terminal.json": {
+      "bytes": 13063,
+      "sha256": "91b90a693e7f5e4c66232cd3887bc9d19bcbcbdd6eb37fa6793fd4cbcbe76713"
+    },
+    "evidence/actions/30120c9aa7414b0bbf9804756fa17873/terminal.json": {
+      "bytes": 4297,
+      "sha256": "be3ffe1067e33d8c98d80b42bb498d5da85af401fba0dcfeafe231300c6eda48"
+    },
+    "evidence/actions/fc1c98e8873243059d824e6c28c1e3c5/terminal.json": {
+      "bytes": 2429,
+      "sha256": "a73d7e94c42cf7a5c4466e2f83fa2296a1233fd6c8c41e38b47b1663f32a6137"
+    },
+    "evidence/control/history/stop-resumed.json.971a5922c24fe1baf999abcfede22f82936d5d63292449627d8cb3b79af0c414.json": {
+      "bytes": 481,
+      "sha256": "971a5922c24fe1baf999abcfede22f82936d5d63292449627d8cb3b79af0c414"
+    },
+    "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl": {
+      "bytes": 63335,
+      "sha256": "c586de80605266f287253cf5c3bd7ac09490a3a772547095095b8a1bb8920906"
+    },
+    "evidence/qualification/measurement-context32-cap9-v1/runs/219e61b3-8f87-48a3-9528-3d756f084a21/batch-01/root-reviewed-batch.json": {
+      "bytes": 652,
+      "sha256": "2c3e59b22c226629104b9e40136f82e9a797e69ccfeb835b5800b406b39ce5dc"
+    },
+    "evidence/raw/calibration.jsonl": {
+      "bytes": 3270320,
+      "sha256": "09bb8bafad46421b6913946608562131bb984441b79a1671ce4cf17fd6d9d4de"
+    }
+  },
+  "ledger_mutations": 0,
+  "no_new_worker_dispatch_evidence": [
+    "Current exact worker and auditor counts match reviewed baseline.",
+    "Saved traceback fails in original run_block session_clients at line2332 before auditor construction or per-cell dispatch.",
+    "Saved underlying error is token refresh ReadTimeoutError, not a Lambda Invoke response."
+  ],
+  "recovery": [
+    "Do not alter any ledger, refund attempts, fabricate outcomes or rewrite failed action terminals.",
+    "Preserve original frozen package and failed batch. Successor supervisor should include run_id and batch=1 in owned review and add normal and exception ACK retirement regressions.",
+    "Verify no active controller, take campaign/shared locks, recheck exact ACK absence/history binding and ledger state. If active ACK reappears or ledgers differ, refuse and investigate rather than unlinking blindly.",
+    "Root performs fresh credential connectivity check, prepares fresh pending baseline and reviews it against successor source/context hashes, preflights, then starts one bounded new run ID."
+  ],
+  "reserve_reads": 0,
+  "reviewed_baseline_global_dispatches": 857,
+  "status": "READ_ONLY_RECOVERY_REVIEW",
+  "worker_counts": {
+    "dispatch": 28,
+    "outcome": 27,
+    "resolution": 1
+  }
+}

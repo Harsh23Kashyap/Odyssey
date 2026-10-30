@@ -1,0 +1,11 @@
+{
+  "base_manifest": {
+    "path": "evidence/qualification/measurement-context32-cap9-v1/source-identities.json",
+    "sha256": "57804bd444f90f01cafea55af728faa0fbb8e34426946c2eb2a77a5214ec7957"
+  },
+  "only_behavior_change": "Review includes exact run_id and batch=1; remaining module changes are context/pin renewal",
+  "previous_failure_review": {
+    "path": "evidence/qualification/measurement32-signin-failure-review-v1/review.json",
+    "sha256": "82835f5bc4627914904435f3d7a29f905c7242bd8c8dbf40f30bc013134f919f"
+  }
+}

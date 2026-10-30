@@ -1,0 +1,26 @@
+--- cap9-v1/measurement_adapter.py
++++ cap9-v2/measurement_adapter.py
+@@ -26,7 +26,7 @@
+ STOP_REQUEST_SHA256 = "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+ BASE_RESUME = "evidence/qualification/partial-audit-continuation-v1/readiness-resume-v2/prepare_bounded_resume.py"
+ BASE_RESUME_SHA256 = "b3e13df860ba3e69d673d28bad88653afb7443bb55e4542250c114fd2e7ef79e"
+-DNS_ADAPTER = "evidence/qualification/measurement-context32-cap9-v1/transport_entrypoint.py"
++DNS_ADAPTER = "evidence/qualification/measurement-context32-cap9-v2/transport_entrypoint.py"
+ DNS_ADAPTER_SHA256 = '964ac34372c143ffff4dd609d2b1007069dc3a80e96bb8adab7179253a651d81'
+ RECONCILER = "evidence/qualification/stop-resume-current-auditor-v9/readiness-sweep-v1/reconcile_terminal_sessions.py"
+ RECONCILER_SHA256 = "75fc2b975fe3cc0c48c4ce8cbf65070ff0e02b4e599d2fae995c88ae257ce928"
+@@ -726,10 +726,10 @@
+             "python/archive_auditor_session.py": ARCHIVE_CLIENT_SHA256,
+             "python/archive_auditor_binding.json": AUDITOR_BINDING_SHA256,
+             DNS_ADAPTER: DNS_ADAPTER_SHA256,
+-            'evidence/qualification/measurement-context32-cap9-v1/lambda_metadata.py': '5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f',
+-            'evidence/qualification/measurement-context32-cap9-v1/session_s3_proxy.py': '8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9',
+-            'evidence/qualification/measurement-context32-cap9-v1/postresponse_scope.py': 'bc5dda5aec4985b1d6db708079d4f7a1bdcd00cb764a4262e4781f38b99e2400',
+-            'evidence/qualification/measurement-context32-cap9-v1/retry_verifier.py': '0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8',
++            'evidence/qualification/measurement-context32-cap9-v2/lambda_metadata.py': '5ea9b4d8fcd0e8a28590d7134740dc03420833b76a63284a55f08092f0c27e3f',
++            'evidence/qualification/measurement-context32-cap9-v2/session_s3_proxy.py': '8821d026db824c53302f8fcdce6ba080212dcb0c6ddbb766a8782e0358e5f5d9',
++            'evidence/qualification/measurement-context32-cap9-v2/postresponse_scope.py': 'bc5dda5aec4985b1d6db708079d4f7a1bdcd00cb764a4262e4781f38b99e2400',
++            'evidence/qualification/measurement-context32-cap9-v2/retry_verifier.py': '0a8f291f466e7a48c731501b7fe3abf8437c23a1e884df4ccea258b1f0e10ce8',
+ 
+             RECONCILER: RECONCILER_SHA256,
+             AUTO_TERMINAL_AUDITOR: AUTO_TERMINAL_AUDITOR_SHA256,

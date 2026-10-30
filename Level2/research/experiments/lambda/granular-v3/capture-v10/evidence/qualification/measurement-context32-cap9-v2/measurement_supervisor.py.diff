@@ -1,0 +1,11 @@
+--- cap9-v1/measurement_supervisor.py
++++ cap9-v2/measurement_supervisor.py
+@@ -152,7 +152,7 @@
+    with self.campaign.campaign_lock(self.root),self.controller.shared_budget_lock(self.root,state['config']):
+     checked=self.snapshot();need(checked['counts']==state['counts'] and checked['limit']==state['limit'],'STATE_CHANGED_BEFORE_ACK')
+     need(sha(self.root/'evidence/control/stop-request.json')==self.baseline['stop_request_sha256'],'STOP_CHANGED')
+-    review={'operation':'ROOT_REVIEWED_MEASUREMENT_BATCH','block':self.block,'scope':self.baseline['scope'],'limit':state['limit'],'counts':state['counts'],'baseline_sha256':sha(self.manifest),'main_campaign_admitted':False,'cell_cap_policy':cap_policy_reference()}
++    review={'run_id':self.run_id,'batch':1,'operation':'ROOT_REVIEWED_MEASUREMENT_BATCH','block':self.block,'scope':self.baseline['scope'],'limit':state['limit'],'counts':state['counts'],'baseline_sha256':sha(self.manifest),'main_campaign_admitted':False,'cell_cap_policy':cap_policy_reference()}
+     rp=batch/'root-reviewed-batch.json';self.campaign.atomic_create_json(rp,review)
+     need(not ack.exists(),'ACK_APPEARED_BEFORE_CREATE');owned=True
+     self.campaign.atomic_create_json(ack,{'campaign_id':state['config']['campaign_id'],'operation':'RESUME_AFTER_REVIEW','stop_request_sha256':self.baseline['stop_request_sha256'],'review_path':str(rp.relative_to(self.root)),'review_sha256':sha(rp),'scope':self.baseline['scope'],'query_attempt_limit':state['limit']})

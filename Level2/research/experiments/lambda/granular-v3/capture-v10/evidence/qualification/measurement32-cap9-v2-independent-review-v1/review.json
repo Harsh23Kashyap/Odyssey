@@ -1,0 +1,30 @@
+{
+  "active_edits": 0,
+  "aws_calls": 0,
+  "checks": [
+    "Normal exact owned ACK archives original bytes and removes active path.",
+    "Exception exact owned ACK uses ordinary identity path without fallback error notes or retirement marker.",
+    "Foreign run review remains active and ownership warning recorded when no failed-create ownership override exists.",
+    "Cap9 exception,32 attempt batch,global15584/shared634/native64-job and8GiB limits unchanged.",
+    "V1 preserved; original campaign/controller/configuration source bytes unchanged."
+  ],
+  "decision": "GO_FRESH_PENDING_BASELINE_PREPARATION_AND_OFFLINE_PREFLIGHT_ONLY",
+  "diff_review": "After context directory rebinding, only behavioral code change from v1 is review.run_id=self.run_id and review.batch=1; builder index hash follows updated closure. New ACK tests use actual inherited retirement methods with isolated locks/invocation.",
+  "independent_tests": {
+    "passed": 17,
+    "tool_chunk": "fd6a3d"
+  },
+  "limits": [
+    "Fresh root pending baseline, independent review, source/gate/ledger preflight and credential connectivity remain required before dispatch.",
+    "Synthetic ACK tests substitute lock and invocation boundaries; not a concurrency stress or live AWS proof.",
+    "No authorization to remove a foreign ACK. Existing explicit created-by-current-locked-call fallback is retained unchanged."
+  ],
+  "reserve_reads": 0,
+  "subjects": {
+    "context-index.json": "021e154a4c0ad8bde789589bb04a6ec3982c59a840c6eda711d85639ef0d8257",
+    "measurement_supervisor.py": "592689556f5fe54cf62348dc15ebdc45ae15637022bd91546121e748329cfc8a",
+    "source-identities.json": "08235c88936edad76555137ed561dd7e1d20b753d8fbcb7e704d0672410dda8f",
+    "test_ack_ownership.py": "e03188ab60856c81a1642f8a6ba9b31a6d7a8912750eeca0489da962844c7db8"
+  },
+  "worker_invocations": 0
+}
