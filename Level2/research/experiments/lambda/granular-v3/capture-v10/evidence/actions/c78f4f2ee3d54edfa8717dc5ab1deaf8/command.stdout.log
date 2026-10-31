@@ -1,0 +1,1 @@
+{"fresh_full_get_performed": false, "fresh_head_performed": false, "gates": {"input-heads": {"action_id": "d8c9a4fc46504721a7427b8e224dfef6", "status": "SUCCEEDED"}, "inputs": {"action_id": "c68d4eeb4b834a23aa48bdcf5eeb8c87", "status": "SUCCEEDED"}}, "invoke_allowed": false, "status": "INPUT_GATES_REBOUND_BY_ACTUAL_OFFLINE_VALIDATORS"}

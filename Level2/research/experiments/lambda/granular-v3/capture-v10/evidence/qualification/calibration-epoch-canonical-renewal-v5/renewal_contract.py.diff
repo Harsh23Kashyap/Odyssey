@@ -1,0 +1,29 @@
+--- v4/renewal_contract.py
++++ v5/renewal_contract.py
+@@ -59,7 +59,7 @@
+     need(len(paths) == len(set(paths)) and set(paths) == set(plan['exact_subject_paths'])
+          and REQUIRED_SUBJECTS <= set(paths), 'EPOCH_EXACT_SUBJECT_SET')
+     for row in rows:
+-        need(row['active_path'].startswith(('python/', 'tests/')), 'EPOCH_NATIVE_SUBJECT_FORBIDDEN')
++        verify_subject_namespace(root, plan, row)
+         candidate = bound(root, {'path': row['candidate_path'], 'bytes': row['candidate_bytes'],
+                                  'sha256': row['candidate_sha256']})
+         if require_promoted:
+@@ -152,3 +152,17 @@
+         after=row['after_candidate_ref'];bound(root,after)
+         current=regular(root,row['target']);need(sha(current)==after['sha256'] and current.stat().st_size==after['bytes'],'EPOCH_INSTALL_TARGET_CHANGED')
+     return {'action_ref':action_ref,'context_ref':ref(context_path),'review_ref':ref(review_path),'transaction_terminal_ref':ref(regular(root,transaction+'/terminal.json'))}
++
++
++CATALOG_PATH='evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json'
++CATALOG_SHA='a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62'
++CONTRACT_SHA='b558249614733d62b2fc8075cf0ae5d13c82b572ff5f8b87ca0135909f466a56'
++def verify_subject_namespace(root, plan, row):
++    name=row['active_path']
++    if name.startswith(('python/','tests/')):return
++    need(name==CATALOG_PATH and row.get('candidate_bytes')==7577 and row.get('candidate_sha256')==CATALOG_SHA,'EPOCH_NATIVE_SUBJECT_FORBIDDEN')
++    refs=plan.get('source_contract_references',{});reference=refs.get('contract_ref',{})
++    need(reference.get('path')=='python/calibration_epoch_auditor_contract.json' and reference.get('sha256')==CONTRACT_SHA,'EPOCH_CATALOG_EXACT_CONTRACT_REQUIRED')
++    contract=json.loads(bound(root,reference).read_bytes())
++    need(contract.get('managed_source_hashes',{}).get(CATALOG_PATH)==CATALOG_SHA,'EPOCH_CATALOG_NOT_MANAGED')
++    actual=regular(root,CATALOG_PATH);need(actual.stat().st_size==7577 and sha(actual)==CATALOG_SHA,'EPOCH_CATALOG_CHANGED')

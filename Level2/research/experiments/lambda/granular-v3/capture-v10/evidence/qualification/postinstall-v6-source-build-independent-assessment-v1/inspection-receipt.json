@@ -1,0 +1,28 @@
+{
+  "actual_local_test_execution_by_reviewer": false,
+  "body_checks_completed_before_persistence": {
+    "ZIP_member_bodies": 4,
+    "build_output_bodies": 4,
+    "freeze_output_bodies": 1,
+    "native_binary_bodies": 3,
+    "qualification_output_bodies": 57,
+    "subprocess_log_pairs": 5,
+    "total_recorded_output_bodies": 62
+  },
+  "campaign_lock_acquired": false,
+  "completed_inspection_tool_chunk": "77e6e4",
+  "full_source_body_scan_rerun": false,
+  "inspection_exit_code": 0,
+  "inspection_script_sha256": "b7e4acbf86b86704e32f7bd4e8461754179ab338936bbf1b94c74598290f8380",
+  "kind": "INDEPENDENT_READ_ONLY_INSPECTION_NOT_NATIVE_ACTION_RECEIPT_OR_GATE",
+  "native_action_created": false,
+  "persistence_repeated_artifact_body_scan": false,
+  "persistence_repeated_tests": false,
+  "prior_scratch_schema_error": {
+    "correction": "cwd belongs to subprocess STARTED; exit retains argv/status/log hashes. Corrected inspection checked schema-correct provenance without changing evidence.",
+    "error": "KeyError cwd in child exit record",
+    "tool_chunk": "de233c"
+  },
+  "reserve_or_confirmation_data_access": false,
+  "sdk_calls": 0
+}

@@ -1,0 +1,1 @@
+{"aws_calls": 0, "candidate_sha256": "5fe4081d521833d4ed91a8f102002beb258440bb31aab153994c0c7f13dfde31", "canonical_modified": false, "reserve_access": false, "scope": "DISPOSABLE_TEMP_ROOT_ONLY", "status": "PASS", "validators": ["campaign.telemetry_resource_contract", "campaign.require_telemetry_allocation_qualification"]}

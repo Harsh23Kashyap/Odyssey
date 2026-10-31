@@ -1,0 +1,62 @@
+{
+  "action_terminal_ref": {
+    "bytes": 1482,
+    "path": "evidence/actions/185c9f61aa3f4a2886b639c701a3fe52/terminal.json",
+    "sha256": "4ee4c9224c004c6d1cc64735680bdb8224231d659f214f896e27c7f231235d97"
+  },
+  "backup_rows": 25,
+  "canonical_v4_verify_installation_result": {
+    "action_ref": {
+      "bytes": 1482,
+      "path": "evidence/actions/185c9f61aa3f4a2886b639c701a3fe52/terminal.json",
+      "sha256": "4ee4c9224c004c6d1cc64735680bdb8224231d659f214f896e27c7f231235d97"
+    },
+    "context_ref": {
+      "bytes": 51438,
+      "path": "evidence/qualification/prequalification-controller-repair-contexts/actual-v6-context-1/context.json",
+      "sha256": "9c7dab7cb0ffb272aef7b6af4f82434bb1a55977f9fef1b68edec392b660fe6c"
+    },
+    "review_ref": {
+      "bytes": 3366,
+      "path": "evidence/qualification/prequalification-controller-repair-contexts/actual-v6-context-1/root-review.json",
+      "sha256": "3cc95ca98e4fe9cd3819f0e8e51fbbd037bf32a843ea2c58a279990eea127d4f"
+    },
+    "transaction_terminal_ref": {
+      "bytes": 3192,
+      "path": "evidence/qualification/calibration-source-installations/9d22962764bc400786e9cc9456eaf364/terminal.json",
+      "sha256": "431a71abc5c0f618720cb586f46ee88ca550f726d44759e96ccff48a0d3892c7"
+    }
+  },
+  "checks": [
+    "Actual canonicalV4.verify_installation executed read-only against genuine185c action and passed complete command/context/rootreview/tool/sourceauthority/transaction/currenttarget joins.",
+    "Recorded STARTED/terminal/child argv/cwd/time/exit and hash-boundstdout/stderr verified; actual source installation terminal25operations/invariants unchanged.",
+    "All25 beforeimage entries preserve exact old source SHA or explicit prior absence; intent operations equal reviewed context;47protected state refs freshly match preinstall snapshots.",
+    "Current25aftertarget bytes verified by actual canonical verifier; stop/ACK/query/auditor metadata unchanged."
+  ],
+  "context_ref": {
+    "bytes": 51438,
+    "path": "evidence/qualification/prequalification-controller-repair-contexts/actual-v6-context-1/context.json",
+    "sha256": "9c7dab7cb0ffb272aef7b6af4f82434bb1a55977f9fef1b68edec392b660fe6c"
+  },
+  "creates": 3,
+  "findings": [],
+  "limitations": [
+    "Installed source bytes do not renew source freeze/build/gates or admit cloud capture. Existing cal/platformcal/qualification postrepair work remains required.",
+    "Outstanding auditor session remains unresolved; preserving bytes is not resolving it.",
+    "No fullsource/nativeproof rerun, SDK, source/gate write or actualcampaign lock by reviewer."
+  ],
+  "operations": 25,
+  "protected_paths_verified": 47,
+  "replacements": 22,
+  "root_review_ref": {
+    "bytes": 3366,
+    "path": "evidence/qualification/prequalification-controller-repair-contexts/actual-v6-context-1/root-review.json",
+    "sha256": "3cc95ca98e4fe9cd3819f0e8e51fbbd037bf32a843ea2c58a279990eea127d4f"
+  },
+  "status": "VERIFIED_ACTUAL_INSTALLED_SOURCE_BYTES_ONLY_NOT_GATE_ADMISSION",
+  "transaction_terminal_ref": {
+    "bytes": 3192,
+    "path": "evidence/qualification/calibration-source-installations/9d22962764bc400786e9cc9456eaf364/terminal.json",
+    "sha256": "431a71abc5c0f618720cb586f46ee88ca550f726d44759e96ccff48a0d3892c7"
+  }
+}

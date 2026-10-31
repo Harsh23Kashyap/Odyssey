@@ -1,0 +1,15 @@
+{
+  "actual_source_freeze_sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69",
+  "canonical_modified": false,
+  "cloud_calls": 0,
+  "effective_delta_count": 21458,
+  "gates_changed": false,
+  "plan_ref": {
+    "bytes": 33295,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-minimal-v6-2/plan.proposed.json",
+    "sha256": "a214fb709fee27760b9262328e1e8e1ff8d7e9e3bd6f1eb22d9ce620eb40fcba"
+  },
+  "requires_actual_root_reviewed_plan_before_preparer": true,
+  "source_subjects": 68,
+  "status": "PREPARED_EPOCH_CANONICAL_RENEWAL_PLAN_NOT_REVIEWED"
+}

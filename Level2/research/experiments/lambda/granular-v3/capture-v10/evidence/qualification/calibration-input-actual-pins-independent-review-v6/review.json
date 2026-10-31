@@ -1,0 +1,88 @@
+{
+  "checks": [
+    "Actualpins SHA98eb and15identity+53python/currentruntime/tool/priorrefs freshly hash-size checked.",
+    "Original32DOWNLOADED_FULL_OBJECT_SHA256 receipts/identities+sum6932308562bytes exact preservedindex joins. Originalobject bodies not downloaded or reread.",
+    "Actual frozen V5 old_terminal executed for both oldgates; changed source input snapshots verified, byte-equivalent duplicate records deduplicated before uniqueness; no inventedJSON/rawbody reconstruction.",
+    "Actual0f310 producer STARTED/terminal command/log/exit provenance verified. Nativefull/HEAD validators and currentallocation/source/gates are required freshagain by apply; root running separateinspect."
+  ],
+  "cloud_admission": false,
+  "findings": [],
+  "fresh_full_get_performed": false,
+  "fresh_head_performed": false,
+  "invoke_allowed": false,
+  "limits": [
+    "Reviewer did not rerun expensive complete native validate; actual reviewed producer already performed it and explicitrootinspect is separate. Apply must still execute unmodifiedfreshvalidators/campaignlock/noACK/gatepointerchecks.",
+    "No gateapply/sourcewrite/SDK/operational lock/protecteddata read. Reviewauthorizes only bounded toolcontract inputgate rebind, not query admission."
+  ],
+  "old_gate_source_snapshot_checks": {
+    "input-heads": {
+      "changed_inputs_recovered_from_snapshots": [
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/f001a0efd3f26f2b9cfd346b09b08385699ce224dc22d6f48c8e0a02c1957c07",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/90f8e7b1b1561cc70328054d12ed8b21a6fc9fcdab35926b46cea62647f1dfbf",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/c99f0bf34d4e94cad297443f07bb7fffbb2a4981eece9a06275f23257fa4a444",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/8fb000cfa54cbbcab4444f7da5332d71cbd3cb58ca04c8cc2fde4ed597c001ef",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/255a7622d7b406b6641cd6c6ebb3fcf7990afd2b33df472ef582cce719ae0a9d",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/c99f0bf34d4e94cad297443f07bb7fffbb2a4981eece9a06275f23257fa4a444",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/8fb000cfa54cbbcab4444f7da5332d71cbd3cb58ca04c8cc2fde4ed597c001ef",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/6bf9dedcf41e74869891331d8a394f54c4cd732d3b94ca9dbce5c47cb73373b9",
+        "evidence/actions/eb067885d27f435d97c4e1604bc928a2/input-snapshots/b16659fa8def2faccf58c8a4fc039b7cca24f96de4921e66a7aed92494c3a66a"
+      ],
+      "exact_frozen_source_resolutions": [],
+      "terminal": {
+        "bytes": 32291,
+        "path": "evidence/actions/eb067885d27f435d97c4e1604bc928a2/terminal.json",
+        "sha256": "39e1a076ed71e5645203ac5f07547f65ff64b44e2937de36589949e5205cd00d"
+      }
+    },
+    "inputs": {
+      "changed_inputs_recovered_from_snapshots": [
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/f001a0efd3f26f2b9cfd346b09b08385699ce224dc22d6f48c8e0a02c1957c07",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/90f8e7b1b1561cc70328054d12ed8b21a6fc9fcdab35926b46cea62647f1dfbf",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/c99f0bf34d4e94cad297443f07bb7fffbb2a4981eece9a06275f23257fa4a444",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/8fb000cfa54cbbcab4444f7da5332d71cbd3cb58ca04c8cc2fde4ed597c001ef",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/255a7622d7b406b6641cd6c6ebb3fcf7990afd2b33df472ef582cce719ae0a9d",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/c99f0bf34d4e94cad297443f07bb7fffbb2a4981eece9a06275f23257fa4a444",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/8fb000cfa54cbbcab4444f7da5332d71cbd3cb58ca04c8cc2fde4ed597c001ef",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/6bf9dedcf41e74869891331d8a394f54c4cd732d3b94ca9dbce5c47cb73373b9",
+        "evidence/actions/6cdba831d6fe4b60913191db36393cd4/input-snapshots/b16659fa8def2faccf58c8a4fc039b7cca24f96de4921e66a7aed92494c3a66a"
+      ],
+      "exact_frozen_source_resolutions": [],
+      "terminal": {
+        "bytes": 32151,
+        "path": "evidence/actions/6cdba831d6fe4b60913191db36393cd4/terminal.json",
+        "sha256": "0238cf8fd01ae1f33353ca8aa425e3d5b4cb58ada1f8efc0a5569ed343d2e0ca"
+      }
+    }
+  },
+  "pins_ref": {
+    "bytes": 33529,
+    "path": "evidence/qualification/calibration-input-contexts/actual-minimal-v6-1/pins.json",
+    "sha256": "98eb465643e3a68afb99c1fce9a9129265ecdf48179cc96cb731a48f08f2c294"
+  },
+  "producer_terminal_ref": {
+    "bytes": 1052,
+    "path": "evidence/actions/0f3109512f9c4f2fa90791d9e4f83f1e/terminal.json",
+    "sha256": "e6eba7d3ad97e102ed4a8ba94d3f8c28cb26f7a2db23d11fff1005b1f8ac9849"
+  },
+  "scope": "Offline rebind inputs/input-heads from original immutable fullGET/HEAD proofs to actual installed source/build/canonical; no fresh remote read/invocation claim.",
+  "status": "BOUNDED_GO_FOR_CALIBRATION_EPOCH_INPUT_GATE_REBIND_NOT_CLOUD_ADMISSION",
+  "tool_ref": {
+    "bytes": 8804,
+    "path": "evidence/qualification/calibration-epoch-input-renewal-v5/renew.py",
+    "sha256": "4aed436756715282feb9b884a57d019cac716d2d6504025e9f42d42564926207"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 2843,
+      "path": "evidence/qualification/postinstall-v6-source-build-independent-assessment-v1/assessment.json",
+      "sha256": "1e85dd249d0348d8367a9cc6cd00f0d6c9abd6e82b98fab7e4d44c06a3d64aff"
+    },
+    {
+      "bytes": 1148,
+      "path": "evidence/qualification/postinstall-v6-source-build-independent-assessment-v1/inspection-receipt.json",
+      "sha256": "7b0186aa24b83a1b5d48d15c6dfc47a7eb0909e3317638a37e6c93934e3fbc7d"
+    },
+    {
+      "bytes": 5826,
+      "path": "evidence/qualification/postinstall-v6-source-build-independent-assessment-v1/source-refs.json",
+      "sha256": "e66e9e15612bf9ca2380eacaf29c332178c7f7b7069852fad0bc3fb54cec96d1"
+    }
+  ],
+  "status": "FROZEN_INDEPENDENT_LOCAL_ASSESSMENT_NOT_GATE"
+}

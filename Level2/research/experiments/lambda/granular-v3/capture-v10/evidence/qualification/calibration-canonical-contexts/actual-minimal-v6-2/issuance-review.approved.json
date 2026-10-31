@@ -1,0 +1,35 @@
+{
+  "accepted_readiness_count": 40,
+  "action": "ISSUE_CANONICAL_LOCAL_QUALIFICATION",
+  "added_evidence_rows": 6,
+  "allow_atomic_canonical_write": true,
+  "allow_rollback_on_validator_rejection": true,
+  "bridge_proof_sha256": "6bfc71c80c97f8c9fb956d255c3905313a91d5de2c5feab714e0dd36ce0e114b",
+  "build_manifest_sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a",
+  "candidate_path": "evidence/qualification/calibration-canonical-contexts/actual-minimal-v6-2/qualification-candidate.json",
+  "candidate_sha256": "5fe4081d521833d4ed91a8f102002beb258440bb31aab153994c0c7f13dfde31",
+  "canonical_precondition_sha256": "90f8e7b1b1561cc70328054d12ed8b21a6fc9fcdab35926b46cea62647f1dfbf",
+  "compatibility_sha256": "b8b42880d1b50914214a9474b8fd927c7375eba04a61683e1802874ba4050a03",
+  "disposable_validation": {
+    "aws_calls": 0,
+    "candidate_sha256": "5fe4081d521833d4ed91a8f102002beb258440bb31aab153994c0c7f13dfde31",
+    "canonical_modified": false,
+    "reserve_access": false,
+    "scope": "DISPOSABLE_TEMP_ROOT_ONLY",
+    "status": "PASS",
+    "validators": [
+      "campaign.telemetry_resource_contract",
+      "campaign.require_telemetry_allocation_qualification"
+    ]
+  },
+  "fresh_runtime_qualification_claimed": false,
+  "issuer_source_sha256": "94352bf4e2b40a28aba5651b36f5ef4b0e7e0af25024f31a75a89022f9ccc15e",
+  "main_campaign_admitted": false,
+  "normal_campaign_qualification_guard": "PASSED_IN_DISPOSABLE_VIEW",
+  "preserved_evidence_rows": 1607,
+  "reviewer": "root: actual native proof, independent assessment, exact candidate ancestry and completed production disposable validators reviewed",
+  "sidecar_sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+  "source_freeze_sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69",
+  "status": "APPROVED",
+  "total_evidence_rows": 1613
+}

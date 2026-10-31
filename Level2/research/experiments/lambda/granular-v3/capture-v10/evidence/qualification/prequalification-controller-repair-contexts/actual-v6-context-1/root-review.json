@@ -1,0 +1,67 @@
+{
+  "authorization_scope": "Apply exactly the 25 context-bound local Python source/pointer operations with original transaction backups, rollback and fresh validation. No worker role, native code, gate, query ledger or cloud operation is authorized by this review.",
+  "builder_ref": {
+    "bytes": 3733,
+    "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/build_context.py",
+    "sha256": "6b8cd044ef2d055ce862bd29a3418868a1c9dc809c1d187c7ce8e1b0b000ec66"
+  },
+  "cloud_admission": false,
+  "composition_inventory_ref": {
+    "bytes": 4424,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v6/inventory.json",
+    "sha256": "c63b21932a0371077b425561175b864691e5205ad87d6cdf85f68da67e2a512a"
+  },
+  "context_ref": {
+    "bytes": 51438,
+    "path": "evidence/qualification/prequalification-controller-repair-contexts/actual-v6-context-1/context.json",
+    "sha256": "9c7dab7cb0ffb272aef7b6af4f82434bb1a55977f9fef1b68edec392b660fe6c"
+  },
+  "independent_actual_context_assessment_ref": {
+    "bytes": 2514,
+    "path": "evidence/qualification/prequalification-controller-repair-actual-context-independent-assessment-v6/assessment.json",
+    "sha256": "07b212dbd0310fb33325c6f5647b7cb9b7adc66f87effd1ba4dd5bedee356320"
+  },
+  "independent_source_review_ref": {
+    "bytes": 1971,
+    "path": "evidence/qualification/granular-finite64-independent-parser-review-v6/review.json",
+    "sha256": "a88d6a48fbb33c2e31cd426605d995aa2d24e1efaf8c3c2927d9d54069c44430"
+  },
+  "installer_ref": {
+    "bytes": 2556,
+    "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/install.py",
+    "sha256": "4a7766e058fd06dc11a5f41067ea4d334a9250f4dca8d94b601a0493dea6914f"
+  },
+  "projected_native_proof_ref": {
+    "bytes": 2342,
+    "path": "evidence/qualification/granular-projection-descriptor-verifier-v5/actual-descriptor.json",
+    "sha256": "bf664f5890ac839dad027c551ce598eaa6a497985a796b270523d88fb959ac23"
+  },
+  "protocol_ref": {
+    "bytes": 17278,
+    "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/protocol.py",
+    "sha256": "d1ce7fdb23df83d165606cf2f111f57e09a71b75ab1b4bd88593253ec98334d4"
+  },
+  "reviewed_utc_ns": 1793484356514190000,
+  "scientific_gate_waiver": false,
+  "source_bindings_ref": {
+    "bytes": 1122,
+    "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/source-bindings.json",
+    "sha256": "69de54e331d97a8174e30163f6f99b742b8fd48b820e0fd6010433a390b6e820"
+  },
+  "source_contract_review_ref": {
+    "bytes": 14014,
+    "path": "evidence/qualification/granular-finite64-source-review-v6/source-compatibility-review.json",
+    "sha256": "2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f"
+  },
+  "staged_pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/granular-finite64-source-review-v6/review-pointer.staged.json",
+    "sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7"
+  },
+  "status": "ROOT_APPROVED_EXACT_PRE_QUALIFICATION_CONTROLLER_REPAIR_CONTEXT",
+  "transaction_core_ref": {
+    "bytes": 15133,
+    "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/transaction_core.py",
+    "sha256": "8fe7521665c940ccabbd9e9778cebdddc4c20ad9bbf537becea7dc663f1eff2e"
+  }
+}

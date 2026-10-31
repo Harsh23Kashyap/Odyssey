@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/calibration-epoch-canonical-renewal-v5/prepare_epoch_renewal.py",
+    "--plan",
+    "evidence/qualification/calibration-canonical-contexts/actual-minimal-v6-2/plan.reviewed.json",
+    "--plan-sha256",
+    "40df8f9c23b47a73d2563ec6ca37cd2c35cf4aac22c8d7af91742d93bf4ded3f",
+    "--verify-postfreeze",
+    "evidence/qualification/platform-context-v15/metadata/compatibility-v15-r2/compatibility-receipt.json",
+    "evidence/qualification/calibration-canonical-contexts/actual-minimal-v6-2/postfreeze-proof.json",
+    "evidence/qualification/telemetry-allocation-x86.json"
+  ],
+  "completed_utc_ns": 1793486137920458000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "cd274d02d089a1196ae8881eb47897ba510b56fe37b77b7e8104cb919434d834"
+}

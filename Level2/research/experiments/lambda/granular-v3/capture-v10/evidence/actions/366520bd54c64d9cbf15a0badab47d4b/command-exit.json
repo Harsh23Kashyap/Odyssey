@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/calibration-epoch-canonical-renewal-v5/issue_epoch_qualification.py",
+    "--candidate",
+    "evidence/qualification/calibration-canonical-contexts/actual-minimal-v6-2/qualification-candidate.json",
+    "--inspect"
+  ],
+  "completed_utc_ns": 1793486153672621000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "5fae04c47def691dfead966908502a4ae0b35853ef282213cc564739d0c7648e"
+}

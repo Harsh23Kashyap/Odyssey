@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "Allinventory member hashes/sizes verified; prepare_plan/preparer/issuer byte-identical V4. Only consumer namespace check delegates to exact catalog validator.",
+    "Independent actual68proposal copied onlyinmemory, status/toolrefs adjusted solelyfor parserexercise; genuine actual185installation validation and all68snapshot/currentbytes passed. Wrongpath/hash/size/contract negatives refused. No actualreviewedplan or authority emitted.",
+    "V4 strictinstallation command/context/rootreview/25optransaction/currenttarget join unchanged; canonical90/1607 and64managed+11dependency scope unchanged.",
+    "Actualproposal independent earlier ref/delta checks bcdce8 remain:21458sortedunique finite delta,21391evidence56python11tests, no canonical src/vendor/config/.cargo/tools/Cargo path."
+  ],
+  "findings": [],
+  "inventory_sha256": "d7b47e9597c8ada7a55f273b1cb1aa5a75ed13aeeb8a43d46601c702454c2272",
+  "limits": [
+    "Source-only narrow fix and actualdocument parser exercise, not canonical qualification issuance.",
+    "No actual plan approval/staging/proof/issuance/source edits/SDK/operational lock/protected-data access."
+  ],
+  "required_next": [
+    "Preserve old actual V4 proposal unreviewed. Produce actual successor plan with exact V5 toolrefs and obtain separate root review before preparation/issuance.",
+    "Canonical producer retains original evidence/readiness/equality/rollback checks and normal installed source/build/gates; this review cannot replace them."
+  ],
+  "resolved": "Actual68subjectplan archivedcatalog refusal fixed by a single exactpath/7577byte/a808SHA exception bound to exactb558contract managedentry+freshcatalogbody. No general evidence/config/Rust/vendor exception.",
+  "status": "GO_SOURCE_ONLY_EXACT_CATALOG_SUCCESSOR",
+  "tests": [
+    {
+      "chunk": "fa2302",
+      "result": "PASS",
+      "seconds": 0.168,
+      "tests": 17
+    },
+    {
+      "chunk": "e3d547",
+      "result": "PASS_ACTUAL68PLAN_MEMORY_ONLY_V5TOOLS_GENUINEINSTALL_AND4NEGATIVES_NOAPPROVALWRITE"
+    }
+  ]
+}

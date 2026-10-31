@@ -121,7 +121,7 @@
     }
   ],
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
-  "created_utc": "2026-10-31T10:24:06.375925+00:00",
+  "created_utc": "2026-10-31T22:42:35.830551+00:00",
   "ephemeral_storage_usd_scenario": 9.870952352,
   "hard_dollar_limit": null,
   "historical_duration_scenario": {
@@ -1000,7 +1000,7 @@
   "lambda_compute_usd_upper_bound": 2456.218666073341,
   "lambda_duration_scenario_seconds_per_attempt": 1802,
   "lambda_requests_usd_upper_bound": 0.0031168,
-  "local_disk_free_bytes_at_forecast": 51601506304,
+  "local_disk_free_bytes_at_forecast": 52722331648,
   "local_trace_evidence": {
     "bytes": 10945176,
     "bytes_semantics": "SUM_OF_TRACE_INDEX_CHUNK_BYTE_COUNTS",
@@ -1018,9 +1018,9 @@
   },
   "planned_attempts_if_no_failure": 8292,
   "price_currentness_check": {
-    "checked_at_utc": "2026-10-31T10:24:04.873676+00:00",
+    "checked_at_utc": "2026-10-31T22:42:30.097862+00:00",
     "path": "evidence/sources/pricing/current-head-check.json",
-    "sha256": "f363735e24c5cff2de5a0fd5359c8b665ab55b704ee53aca6d822c40557c8af0"
+    "sha256": "a44f5c833fc15afe30a23119673e58c8c7aa4171123d1d161cf7e5569c13cf7e"
   },
   "price_sources": [
     {
@@ -1091,7 +1091,7 @@
         },
         "current_campaign_dispatches_by_block": {
           "auxiliary": 0,
-          "calibration": 205,
+          "calibration": 232,
           "confirmation": 0,
           "discovery": 0,
           "faults": 0,
@@ -1157,8 +1157,8 @@
     },
     "attempt_ceiling": 15584,
     "auditor_budget_root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
-    "auditor_job_assignments": 255,
-    "auditor_session_dispatches": 63,
+    "auditor_job_assignments": 281,
+    "auditor_session_dispatches": 74,
     "blocks": {
       "auxiliary": {
         "allocation": 992,
@@ -1167,8 +1167,8 @@
       },
       "calibration": {
         "allocation": 634,
-        "dispatches": 455,
-        "remaining": 179
+        "dispatches": 482,
+        "remaining": 152
       },
       "confirmation": {
         "allocation": 3840,
@@ -1226,7 +1226,7 @@
         "campaign_id": "lambda-granular-v3-capture-r10",
         "dispatches_by_block": {
           "auxiliary": 0,
-          "calibration": 205,
+          "calibration": 232,
           "confirmation": 0,
           "discovery": 0,
           "faults": 0,
@@ -1373,11 +1373,11 @@
         "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2"
       }
     ],
-    "query_dispatches": 991,
-    "remaining_global": 14530,
+    "query_dispatches": 1018,
+    "remaining_global": 14492,
     "schema_version": 4,
     "semantics": "Combined dispatches count query DISPATCH rows plus auditor SESSION_DISPATCH rows across configured campaign roots. Job assignments are separately bounded and do not count as Lambda invocations. No dispatch charge is refunded. Reserve is count-only integrity access.",
-    "total_dispatches": 1054
+    "total_dispatches": 1092
   },
   "storage_arrangement": {
     "contract": "complete-s3-raw-bounded-local-v1",

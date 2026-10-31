@@ -1,0 +1,11 @@
+{
+  "cloud_calls": 0,
+  "fresh_get_or_head": false,
+  "gates_changed": false,
+  "pins_ref": {
+    "bytes": 33529,
+    "path": "evidence/qualification/calibration-input-contexts/actual-minimal-v6-1/pins.json",
+    "sha256": "98eb465643e3a68afb99c1fce9a9129265ecdf48179cc96cb731a48f08f2c294"
+  },
+  "status": "PREPARED_GATE_RENEWAL_NOT_APPLIED"
+}

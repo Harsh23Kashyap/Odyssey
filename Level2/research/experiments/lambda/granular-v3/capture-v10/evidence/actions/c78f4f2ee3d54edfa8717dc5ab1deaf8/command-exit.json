@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/calibration-epoch-input-renewal-v5/renew.py",
+    "--pins",
+    "evidence/qualification/calibration-input-contexts/actual-minimal-v6-1/pins.json",
+    "--pins-sha256",
+    "98eb465643e3a68afb99c1fce9a9129265ecdf48179cc96cb731a48f08f2c294",
+    "--apply-inputs",
+    "--review",
+    "evidence/qualification/calibration-input-actual-pins-independent-review-v6/review.json"
+  ],
+  "completed_utc_ns": 1793486534105213000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "82d7e0aea4a24d03d7d030f414de3cf11d72e94de61322b4dde8d576b0b48b02"
+}

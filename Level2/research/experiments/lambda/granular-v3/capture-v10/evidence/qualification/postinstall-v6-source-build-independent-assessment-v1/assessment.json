@@ -1,0 +1,50 @@
+{
+  "build_manifest_sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a",
+  "findings": {
+    "all_62_selected_recorded_output_bodies_hash_match": true,
+    "all_five_gate_terminal_config_and_started_joins_pass": true,
+    "all_five_qualification_subprocesses_exit_zero_and_logs_hash_bound": true,
+    "explicit_identical_worker_reuse": true,
+    "four_ZIP_member_bodies_hash_match": true,
+    "pending_approval_references": [],
+    "prior_native_package_layer_toolchain_profile_launcher_identities_equal": true,
+    "python_tests_recorded": 593,
+    "three_current_native_bodies_hash_match": true,
+    "verified_identity_path_size_SHA_set_equals_freeze": true
+  },
+  "genuine_native_actions": {
+    "build": "5dfdfb8528d94d1589aad1b58979cf5b",
+    "freeze_source": "0b30cac65bfb4b96b10caba8490204df",
+    "prepare": "5ad01c4c8a19401b81844d3ced0c0a7b",
+    "references": "dec30daf192c4debb6f5f336177acf34",
+    "verify_local": "8cb01b54fab54afcbd02f8f8c1284ab4"
+  },
+  "inspection_receipt_ref": {
+    "bytes": 1148,
+    "path": "evidence/qualification/postinstall-v6-source-build-independent-assessment-v1/inspection-receipt.json",
+    "sha256": "7b0186aa24b83a1b5d48d15c6dfc47a7eb0909e3317638a37e6c93934e3fbc7d"
+  },
+  "installation_or_cloud_authorized": false,
+  "previous_build_manifest_sha256": "f001a0efd3f26f2b9cfd346b09b08385699ce224dc22d6f48c8e0a02c1957c07",
+  "schema_version": 1,
+  "scope_limits": [
+    "Local verification/source/build evidence only; no new source closure or scientific campaign admission proof issued by reviewer.",
+    "Existing native build performed strict worker-input reuse checks. Reviewer checked receipt/code path and native artifacts; did not repeat the entire worker-input source-body scan.",
+    "Reference gate provenance checked; the persistence does not reread reserve/confirmation order or data files.",
+    "Canonical renewal, current gates, runtime equivalence, cloud admission and any dispatch remain separate.",
+    "No claim that previous warm allocation failure is repaired by identical worker reuse."
+  ],
+  "source_freeze": {
+    "artifacts": 45970,
+    "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+  },
+  "source_refs_ref": {
+    "bytes": 5826,
+    "path": "evidence/qualification/postinstall-v6-source-build-independent-assessment-v1/source-refs.json",
+    "sha256": "e66e9e15612bf9ca2380eacaf29c332178c7f7b7069852fad0bc3fb54cec96d1"
+  },
+  "status": "INDEPENDENTLY_VERIFIED_POSTINSTALL_LOCAL_SOURCE_BUILD_EVIDENCE_NOT_CLOUD_ADMISSION",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "verified_source_identity_sha256": "b3015cc711123488456bd581f096394f7b2d8d54a011df9e53fa4c9cf2069b72",
+  "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+}

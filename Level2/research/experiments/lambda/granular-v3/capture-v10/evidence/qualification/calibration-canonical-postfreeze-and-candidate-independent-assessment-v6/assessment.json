@@ -1,0 +1,54 @@
+{
+  "accepted_readiness_attempt_count": 40,
+  "action_refs": [
+    {
+      "bytes": 1463,
+      "path": "evidence/actions/e6878f0b0cf44659aa40a047da492eea/terminal.json",
+      "sha256": "d81b8b73b242a9a5fdd754e9b9934ab740332d4ac7cd8c3c41990710691ad1a8"
+    },
+    {
+      "bytes": 1403,
+      "path": "evidence/actions/89f957f35d88449fbbf37bbda9e9c52d/terminal.json",
+      "sha256": "03d7bb4aef4ddb324d9bb2651b9902d9df44bfdfd3fc574329f4035893eda856"
+    },
+    {
+      "bytes": 1088,
+      "path": "evidence/actions/366520bd54c64d9cbf15a0badab47d4b/terminal.json",
+      "sha256": "7c65d28af4bc1a540fbdb1745c3445a4e3d9963412f64564fdfea6024fb46777"
+    }
+  ],
+  "appended_evidence_rows": 6,
+  "candidate_evidence_rows": 1613,
+  "candidate_ref": {
+    "bytes": 1002879,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-minimal-v6-2/qualification-candidate.json",
+    "sha256": "5fe4081d521833d4ed91a8f102002beb258440bb31aab153994c0c7f13dfde31"
+  },
+  "checks": [
+    "Genuine postfreeze/producer/issuer-inspect actions all STARTED+terminal+childargv/exit/loghash joins verified.",
+    "All6new evidence refs/snapshots hash verified; original1607 evidence entries exactly preserved and prior controller context rebind retained. Full historical1607body reread not repeated.",
+    "Actual current source68bf/build628/gate receipts verified;40readiness exactIDs/ledgerSHA/outcome membership and native compatibility acceptedset join verified.",
+    "Exact reviewedV6contract/plan/tool sourcebindings, oldcanonical90, worker/layer identities and nofresh-runtime/no deployment/noAWS/no mainadmission flags preserved."
+  ],
+  "findings": [],
+  "limits": [
+    "Did not rerun native postfreeze proof or fulloriginalevidence validation; used genuine completed reviewedtool executions and independentref/content joins.",
+    "No canonical/source/gate writes,SDK,operational lock or protected-data read by reviewer."
+  ],
+  "pending": [
+    "Disposable validator terminal/actualproducer rootreview/canonical issuance not established by this assessment."
+  ],
+  "preserved_evidence_rows": 1607,
+  "proof_ref": {
+    "bytes": 4360486,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-minimal-v6-2/postfreeze-proof.json",
+    "sha256": "6bfc71c80c97f8c9fb956d255c3905313a91d5de2c5feab714e0dd36ce0e114b"
+  },
+  "reviewed_plan_ref": {
+    "bytes": 33287,
+    "path": "evidence/qualification/calibration-canonical-contexts/actual-minimal-v6-2/plan.reviewed.json",
+    "sha256": "40df8f9c23b47a73d2563ec6ca37cd2c35cf4aac22c8d7af91742d93bf4ded3f"
+  },
+  "scope": "Successive local pinned x86 readiness controller-context rebind; prior generic8e observations retain originalidentity. Calibration runtime4e is not relabelled as8e.",
+  "status": "VERIFIED_ACTUAL_POSTFREEZE_PROOF_AND_CANDIDATE_NOT_ISSUED"
+}

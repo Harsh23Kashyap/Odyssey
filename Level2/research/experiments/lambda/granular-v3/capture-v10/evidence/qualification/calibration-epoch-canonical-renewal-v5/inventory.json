@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/RUNBOOK.md",
+      "bytes": 7160,
+      "sha256": "8f4cb17962f0c23c19f1c4f73dd1660ed01cdb6ea0f8b01ebbf9780c1a09f070"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/issue_epoch_qualification.py",
+      "bytes": 20344,
+      "sha256": "94352bf4e2b40a28aba5651b36f5ef4b0e7e0af25024f31a75a89022f9ccc15e"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/prepare_epoch_renewal.py",
+      "bytes": 20685,
+      "sha256": "928de88d1fef6563111dd14e7d1fcec2f935bfc522821c3c2edf6fcab9e7f451"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/prepare_plan.py",
+      "bytes": 7715,
+      "sha256": "b9204d64f49a3d7b396382934d3d41d73d3e7d825ab44e86973dd0b53b1bfc17"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/renewal_contract.py",
+      "bytes": 11357,
+      "sha256": "a228ecf6092959cbf157ad4cf32241df9201c1c297d6b361b9fce000fedd1b66"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/renewal_contract.py.diff",
+      "bytes": 2158,
+      "sha256": "0def2935a1faa03c66054bd27264c9cd55c2efe9e60685f79a918f5e043d8695"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/test_catalog.py",
+      "bytes": 1779,
+      "sha256": "1dd1f38df36d62462a13943411581096225859a5c7fa682d555693c0b54668ef"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/test_installation.py",
+      "bytes": 3382,
+      "sha256": "92e84876f31c2b1be6eb69403b12d1639f36bd70e2308127cdb84446736918ef"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/test_prepare_plan.py",
+      "bytes": 1785,
+      "sha256": "9a998d532c3a6cf187cdee3ccb72b184bee6ebb9f73ba86a9d0bb895f0279ff5"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v5/test_renewal.py",
+      "bytes": 8591,
+      "sha256": "788e55de4adbaa306ac87b773f0ee47f2437d38055d6f1bf7de3d124f9de68e7"
+    }
+  ]
+}

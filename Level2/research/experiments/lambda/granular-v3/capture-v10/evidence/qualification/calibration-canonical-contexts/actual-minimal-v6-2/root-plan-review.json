@@ -1,0 +1,15 @@
+{
+  "status": "ROOT_REVIEWED_EXACT_CANONICAL_RENEWAL_PROPOSAL",
+  "created_utc": "2026-10-31T22:31:54.068352+00:00",
+  "proposal_sha256": "a214fb709fee27760b9262328e1e8e1ff8d7e9e3bd6f1eb22d9ce620eb40fcba",
+  "reviewed_plan_sha256": "40df8f9c23b47a73d2563ec6ca37cd2c35cf4aac22c8d7af91742d93bf4ded3f",
+  "independent_assessment_sha256": "7dfab656857573e3254892b38a9840177c854a782051cee301f7915bab006309",
+  "root_checks": [
+    "68 current and snapshot source pairs",
+    "new source and build identities",
+    "prior canonical identity",
+    "all three tool refs",
+    "only status changed in reviewed plan"
+  ],
+  "scope": "Local stage/proof/candidate workflow only; no cloud admission, dispatch, readiness rerun, or reserve access"
+}
