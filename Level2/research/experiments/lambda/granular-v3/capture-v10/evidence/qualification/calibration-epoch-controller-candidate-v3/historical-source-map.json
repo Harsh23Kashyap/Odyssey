@@ -1,0 +1,12 @@
+{
+  "config/campaign.json": {
+    "bytes": 11084,
+    "path": "evidence/qualification/calibration-epoch-controller-candidate-v3/original-config.json",
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  "python/controller.py": {
+    "bytes": 167027,
+    "path": "evidence/qualification/calibration-epoch-controller-candidate-v3/original-controller.py",
+    "sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912"
+  }
+}

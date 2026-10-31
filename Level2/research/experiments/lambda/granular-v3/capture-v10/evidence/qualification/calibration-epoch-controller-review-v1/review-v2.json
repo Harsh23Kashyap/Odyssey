@@ -1,0 +1,34 @@
+{
+  "activation_allowed": false,
+  "checks": [
+    "Pinned root wrapper transform preserves imports/helper functions and main checks; removes only final output publication using a pinned exact source.",
+    "compile optimize=0 retains original assertions even under an optimized interpreter.",
+    "Historical/new current IDs derive from immutable function/version/package equality; suffix foreign identity stops.",
+    "Current correctness mismatch, native recorder fatal, qualification errors, terminal cell mismatch, duplicate/unresolved attempts stop.",
+    "Full-order state construction fixes never-attempted-cell KeyError; actual native cap accounting remains unchanged.",
+    "Creation intent returns invoke_allowed=false and postcreate invocation_admission always refuses."
+  ],
+  "limitations": [
+    "Did not admit deployment, invoke AWS, mutate active source/gates, inspect protected blocks, or rerun root actual binding during this review.",
+    "Caller supplied runtime dictionaries/creation intents are structural only; actual immutable index, source closure, budgets and locks remain required by existing native gates."
+  ],
+  "native_controller_sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+  "remaining_findings": [
+    {
+      "id": "V2-R1",
+      "issue": "Historical reconstruction still reads mutable active python/controller.py and config/campaign.json with original hashes. Promoting controller/config changes breaks reconstruction.",
+      "minimal_change": "Preserve original exact independent source/config snapshots and add finite explicit historical mappings for those two inputs; keep current source/config admission separate. Do not weaken original hashes.",
+      "priority": "high",
+      "promotion_blocker": true
+    },
+    {
+      "id": "V2-R2",
+      "issue": "Suffix request verifier gained real spec and telemetry checks but tests do not yet exercise a valid request followed by changed spec/config/layer bytes.",
+      "minimal_change": "Add bounded actual temp-fixture request-identity regressions; no cloud needed.",
+      "priority": "medium",
+      "promotion_blocker": true
+    }
+  ],
+  "reviewed_source_sha256": "f81fa6f9872d0fe928e7ffb3e9bf0056475517c9acca1ed7b2a53376e7fe7522",
+  "status": "BOUNDED_SOURCE_REVIEW_STAGED_ONLY"
+}

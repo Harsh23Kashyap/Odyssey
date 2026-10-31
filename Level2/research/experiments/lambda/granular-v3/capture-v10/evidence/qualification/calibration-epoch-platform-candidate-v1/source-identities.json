@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 7208,
+      "path": "evidence/qualification/calibration-epoch-platform-candidate-v1/platform_epoch.py",
+      "sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd"
+    },
+    {
+      "bytes": 5065,
+      "path": "evidence/qualification/calibration-epoch-platform-candidate-v1/test_platform_epoch.py",
+      "sha256": "b4f6e10980b302e356588ce2f21bc9ad15297c95f8c76b2a2367b3d64ec8a8b5"
+    },
+    {
+      "bytes": 2451,
+      "path": "evidence/qualification/calibration-epoch-platform-candidate-v1/INTEGRATION.md",
+      "sha256": "398c7a3ca21e239c7a2828069014699710694a2cd53b352b333932ac25264f95"
+    }
+  ],
+  "status": "STAGED_NOT_EPOCH_ADMISSION"
+}

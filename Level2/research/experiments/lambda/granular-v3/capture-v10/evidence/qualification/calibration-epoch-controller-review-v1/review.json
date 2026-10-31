@@ -1,0 +1,56 @@
+{
+  "activation_allowed": false,
+  "communicated_to_implementer": true,
+  "files": {
+    "evidence/qualification/calibration-epoch-controller-candidate-v1/epoch_candidate.py": {
+      "bytes": 6310,
+      "sha256": "b19b08e8d876a502bb3fc9e7c2336bd9551675333f13746ba3a54d9b0de5c68f"
+    },
+    "evidence/qualification/calibration-epoch-controller-candidate-v1/test_candidate.py": {
+      "bytes": 3047,
+      "sha256": "362192b88950643b7e04afd99f930a7ef181534a4b1916e2f905cc0a64c91cfc"
+    },
+    "python/controller.py": {
+      "bytes": 167027,
+      "sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912"
+    },
+    "python/platform_logs.py": {
+      "bytes": 26866,
+      "sha256": "ded8f51030a548dc246b5afb79e5905bec41a356bd075c89f05f9ad40515404d"
+    }
+  },
+  "findings": [
+    {
+      "change": "Construct every validated matrix cell state, including empty native CellState; add unseen-cell regression.",
+      "id": "R1",
+      "issue": "EpochView builds states only for recorded cells. A never-attempted cell cannot be selected because complete/cohort lookups raise KeyError.",
+      "priority": "high"
+    },
+    {
+      "change": "Preserve this native fatal check in candidate and test it. V2 working code observed adding it; final version not yet reviewed.",
+      "id": "R2",
+      "issue": "V1 omits the native query_success true plus query_correct false fatal check.",
+      "priority": "high"
+    },
+    {
+      "change": "Derive IDs from native immutable deployment identity and exact request/config/source bindings; reject foreign suffixes and terminal-cell mismatch.",
+      "id": "R3",
+      "issue": "V1 accepts caller-supplied current IDs and only tests runtime dict inequality.",
+      "priority": "high"
+    },
+    {
+      "change": "Reconstruct exact reviewed binding from frozen wrapper and compare full result; preserve read-only behavior and no publication overwrite.",
+      "id": "R4",
+      "issue": "V1 loader trusts root check booleans in a prior receipt instead of reexecuting original snapshot/cap/proof checks.",
+      "priority": "high"
+    },
+    {
+      "change": "Separate source/build/name/budget creation intent from post-create immutable deployment/equivalence invocation admission.",
+      "id": "R5",
+      "issue": "Creation validation cannot require an already-existing deployment for the function being created.",
+      "priority": "medium"
+    }
+  ],
+  "scope": "Local source review only; no cloud, gate, ledger or production-source mutation",
+  "status": "REVIEWED_STAGED_V1_NOT_ACTIVATION_READY"
+}

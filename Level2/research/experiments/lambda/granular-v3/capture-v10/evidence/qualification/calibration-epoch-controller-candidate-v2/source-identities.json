@@ -1,0 +1,18 @@
+{
+  "files": {
+    "INTEGRATION.md": {
+      "bytes": 3304,
+      "sha256": "d42e00ac961a5030433425916a48bae21d73eb99998c1d722f298994a6e7d9d8"
+    },
+    "epoch_candidate.py": {
+      "bytes": 14276,
+      "sha256": "f81fa6f9872d0fe928e7ffb3e9bf0056475517c9acca1ed7b2a53376e7fe7522"
+    },
+    "test_candidate.py": {
+      "bytes": 5639,
+      "sha256": "5a8268840fdf0a6eb31aea5b407161df32a4dc2582af34efb2724fc72e424fce"
+    }
+  },
+  "schema_version": 1,
+  "status": "STAGED_NOT_ADMITTED"
+}

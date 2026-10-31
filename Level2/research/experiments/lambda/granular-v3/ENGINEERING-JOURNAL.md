@@ -126063,6 +126063,12 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | bcaa37d646d847c2b81395fff24bad24 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bcaa37d646d847c2b81395fff24bad24/terminal.json) |
 | 08d680cfea2c447c827571c4bf76d46d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08d680cfea2c447c827571c4bf76d46d/terminal.json) |
 | 04bcb873c5c141a8afd9816ab9eeb7b9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/04bcb873c5c141a8afd9816ab9eeb7b9/terminal.json) |
+| e394ebc9ed36467aae13e1e8a3125edb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e394ebc9ed36467aae13e1e8a3125edb/terminal.json) |
+| f852b958c4dc4f2eba02756e569eedc6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f852b958c4dc4f2eba02756e569eedc6/terminal.json) |
+| 5e2bd725fa804952a61c6a4013ede433 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e2bd725fa804952a61c6a4013ede433/terminal.json) |
+| 0238d59756e949af88c3600ab4246a7a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0238d59756e949af88c3600ab4246a7a/terminal.json) |
+| a0c9763ff35e4ba5adf5604b4194839e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a0c9763ff35e4ba5adf5604b4194839e/terminal.json) |
+| 9de4874300604dedbecd37a8f84e7c87 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9de4874300604dedbecd37a8f84e7c87/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -217216,6 +217222,168 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-cont
 [Machine receipt](capture-v10/evidence/actions/04bcb873c5c141a8afd9816ab9eeb7b9/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · e394ebc9ed36467aae13e1e8a3125edb</summary>
+
+**Why:** Independently test concrete v2 recovery adapter before native production integration.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-candidate-v2 -p test_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:25:04.344402+00:00 · **UTC completion:** 2026-10-31T08:25:04.628653+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e394ebc9ed36467aae13e1e8a3125edb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f852b958c4dc4f2eba02756e569eedc6</summary>
+
+**Why:** Independently verify exact historical UNKNOWN treatment and platform scope separation against all original calibration charges.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-platform-candidate-v1 -p test_platform_epoch.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:25:13.500536+00:00 · **UTC completion:** 2026-10-31T08:25:14.257895+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f852b958c4dc4f2eba02756e569eedc6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5e2bd725fa804952a61c6a4013ede433</summary>
+
+**Why:** Reconstruct and compare actual 37-cell original calibration binding through v2 instead of trusting stored success flags.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,json,pathlib,hashlib; root=pathlib.Path.cwd(); p=root/"evidence/qualification/calibration-epoch-controller-candidate-v2/epoch_candidate.py"; s=importlib.util.spec_from_file_location("candidate",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); b=root/m.BINDING_PATH; raw=b.read_bytes(); v=m.load_binding(root,{"path":m.BINDING_PATH,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}); print(json.dumps({"cells":len(v["complete_cells"]),"proofs":len(v["proof_refs"]),"charges":v["charged_dispatches"],"activation_allowed":v["activation_allowed"]}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:25:23.899158+00:00 · **UTC completion:** 2026-10-31T08:25:24.418163+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5e2bd725fa804952a61c6a4013ede433/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0238d59756e949af88c3600ab4246a7a</summary>
+
+**Why:** Recheck frozen twelve-test v2 successor after full-order and request-spec fixes; prior eleven-test receipt remains separate.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-candidate-v2 -p test_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:25:43.472544+00:00 · **UTC completion:** 2026-10-31T08:25:43.777604+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0238d59756e949af88c3600ab4246a7a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a0c9763ff35e4ba5adf5604b4194839e</summary>
+
+**Why:** Independently validate snapshot-safe v3 adapter and actual-byte suffix request mismatch coverage before native integration.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-candidate-v3 -p test_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:26:28.958025+00:00 · **UTC completion:** 2026-10-31T08:26:29.385751+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a0c9763ff35e4ba5adf5604b4194839e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9de4874300604dedbecd37a8f84e7c87</summary>
+
+**Why:** Reconstruct actual original calibration evidence using independent historical controller/config copies in v3.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,json,pathlib,hashlib; root=pathlib.Path.cwd(); p=root/"evidence/qualification/calibration-epoch-controller-candidate-v3/epoch_candidate.py"; s=importlib.util.spec_from_file_location("candidate",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); b=root/m.BINDING_PATH; raw=b.read_bytes(); v=m.load_binding(root,{"path":m.BINDING_PATH,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}); print(json.dumps({"cells":len(v["complete_cells"]),"proofs":len(v["proof_refs"]),"charges":v["charged_dispatches"],"activation_allowed":v["activation_allowed"]}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:26:42.490949+00:00 · **UTC completion:** 2026-10-31T08:26:43.031332+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9de4874300604dedbecd37a8f84e7c87/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -220811,3 +220979,12 @@ Root action 04bcb873c5c141a8afd9816ab9eeb7b9 independently passed all seven stag
 The next implementation closes the loader trust gap by reconstructing the original proof binding instead of accepting a stored success flag, derives current-runtime attempt identity from deployment evidence, and retains the native correctness stop. A separate platform adapter handles the exact owner-accepted unknown transport attempt without inventing an AWS REPORT or claiming nonexecution. Independent review runs alongside both implementation tasks.
 
 No new Lambda dispatch, deployment, reserve access, or active controller-source change occurred at this checkpoint. The failed AWS helper allocation remains unexplained. Calibration remains 37 of 48 complete cells, 111 retained observations, and 205 charged attempts. The full-phase percentage and ETA are not verified.
+
+
+### Snapshot-safe recovery adapter and platform scope verified
+
+Root e394ebc9ed36467aae13e1e8a3125edb passed the first 11-test v2 revision; root 0238d59756e949af88c3600ab4246a7a passed its frozen 12-test successor after full-order empty-cell and request-spec coverage fixes. Actual root replay 5e2bd725fa804952a61c6a4013ede433 reconstructed the 37-cell/201-proof/205-charge binding instead of trusting stored success flags. Platform adapter root f852b958c4dc4f2eba02756e569eedc6 passed nine tests, including the exact original UNKNOWN authority and proof scope.
+
+Independent review found that historical reconstruction would fail after production source changes because it read the active controller/configuration under original hashes. Separate v3 now uses exactly two independently copied, read-only original files with mandatory original hashes. Current source/build admission remains separate. Root a0c9763ff35e4ba5adf5604b4194839e passed 13 tests, including actual-file valid suffix requests and memory/config/layer mismatches. Actual root 9de4874300604dedbecd37a8f84e7c87 again reconstructed 37 cells, 201 proof subjects and 205 charges. Independent review 3be6a20c06580e320bd72ecc086f329edfc8df0fbeea1f9643baefe2a83fbfd1 permits native source-copy integration only. Every candidate inventory was checked against its actual bytes.
+
+Git checkout does not preserve read-only permissions as an archive guarantee. Reproduction must materialize independent verified historical copies and check hash/inode/link/permissions; it must never chmod or overwrite active source to pretend it is history. Native integration source copies are the next dependency, followed by ordinary source/build/deployment/equivalence and live-budget qualification. No invocation admission has been issued.
