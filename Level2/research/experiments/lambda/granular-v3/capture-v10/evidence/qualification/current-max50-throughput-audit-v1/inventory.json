@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "bytes": 3688,
+      "path": "evidence/qualification/current-max50-throughput-audit-v1/ASSESSMENT.md",
+      "sha256": "c2966bda06309cad7bf56f5289f5441c2fdc12ee10ce627cec5262a35b3b99f8"
+    },
+    {
+      "bytes": 7346,
+      "path": "evidence/qualification/current-max50-throughput-audit-v1/timing.json",
+      "sha256": "719d0033f7ed51bac6a45bd3eee82fdbb5f2303b59a97f63a88e27eab08d7dfb"
+    }
+  ],
+  "status": "FROZEN_READ_ONLY_ORDINARY_BATCH_RATE_NOT_OVERALL_ETA"
+}

@@ -1,0 +1,212 @@
+{
+  "before_dispatch_count": 215,
+  "conditional_remaining_batch_hours_range": [
+    2.83459119,
+    3.4891491805555557
+  ],
+  "first_dispatch_delay_seconds": 842.856232,
+  "intent_ref": {
+    "path": "evidence/control/calibration-bounded-batch-v3/5974f206a16b4560abc7b991954b16a4/intent.json",
+    "sha256": "8cbb756a368687094b36bf9b462854d8b4bd38113feffb7718c3af1ef9001c35"
+  },
+  "interval_max_seconds": 330.550975,
+  "interval_median_seconds": 321.340394,
+  "interval_min_seconds": 268.540218,
+  "items": [
+    {
+      "attempt_id": "76d1cc4c-abbf-4d73-8625-087f37955d30",
+      "cell_id": "Q6-sf10-m10240-n1",
+      "controller_invoke_round_trip_seconds": 50.353697833,
+      "dispatch_utc_ns": 1793473406099522000,
+      "next_dispatch_gap_seconds": 329.449033,
+      "outside_prior_invoke_round_trip_seconds": 279.095335167,
+      "outside_prior_worker_application_seconds": 284.258365669,
+      "worker_application_seconds": 45.190667331
+    },
+    {
+      "attempt_id": "235be122-c419-492d-8ce7-b3ff31f80dbd",
+      "cell_id": "Q6-sf10-m10240-n1",
+      "controller_invoke_round_trip_seconds": 47.526760291,
+      "dispatch_utc_ns": 1793473735548555000,
+      "next_dispatch_gap_seconds": 330.550975,
+      "outside_prior_invoke_round_trip_seconds": 283.024214709,
+      "outside_prior_worker_application_seconds": 285.74145721499997,
+      "worker_application_seconds": 44.809517785
+    },
+    {
+      "attempt_id": "64f2b10f-9fea-4032-bca7-8eba51c6d6e6",
+      "cell_id": "Q6-sf10-m10240-n1",
+      "controller_invoke_round_trip_seconds": 47.462604666,
+      "dispatch_utc_ns": 1793474066099530000,
+      "next_dispatch_gap_seconds": 323.484778,
+      "outside_prior_invoke_round_trip_seconds": 276.022173334,
+      "outside_prior_worker_application_seconds": 279.810622707,
+      "worker_application_seconds": 43.674155293
+    },
+    {
+      "attempt_id": "0cf82182-a45e-41dc-a280-ec6f67f6895b",
+      "cell_id": "Q6-sf10-m10240-n1",
+      "controller_invoke_round_trip_seconds": 49.16552925,
+      "dispatch_utc_ns": 1793474389584308000,
+      "next_dispatch_gap_seconds": 323.093836,
+      "outside_prior_invoke_round_trip_seconds": 273.92830675,
+      "outside_prior_worker_application_seconds": 276.61984750700003,
+      "worker_application_seconds": 46.473988493
+    },
+    {
+      "attempt_id": "e0479221-94f9-4316-b657-36fda6b56156",
+      "cell_id": "Q6-sf10-m10240-n1",
+      "controller_invoke_round_trip_seconds": 48.905819625,
+      "dispatch_utc_ns": 1793474712678144000,
+      "next_dispatch_gap_seconds": 317.169548,
+      "outside_prior_invoke_round_trip_seconds": 268.263728375,
+      "outside_prior_worker_application_seconds": 272.07685844900004,
+      "worker_application_seconds": 45.092689551
+    },
+    {
+      "attempt_id": "5116f1df-6bca-4f50-b058-5357c1c23863",
+      "cell_id": "Q6-sf10-m6144-n1",
+      "controller_invoke_round_trip_seconds": 48.335946125,
+      "dispatch_utc_ns": 1793475029847692000,
+      "next_dispatch_gap_seconds": 328.131846,
+      "outside_prior_invoke_round_trip_seconds": 279.795899875,
+      "outside_prior_worker_application_seconds": 283.33357830299997,
+      "worker_application_seconds": 44.798267697
+    },
+    {
+      "attempt_id": "83cfd753-5530-40b8-a1a4-63a22aeac603",
+      "cell_id": "Q6-sf10-m6144-n1",
+      "controller_invoke_round_trip_seconds": 49.018502417,
+      "dispatch_utc_ns": 1793475357979538000,
+      "next_dispatch_gap_seconds": 321.340394,
+      "outside_prior_invoke_round_trip_seconds": 272.321891583,
+      "outside_prior_worker_application_seconds": 276.415986711,
+      "worker_application_seconds": 44.924407289
+    },
+    {
+      "attempt_id": "a498e40b-55a1-4792-b4b7-42a3288879ce",
+      "cell_id": "Q6-sf10-m6144-n1",
+      "controller_invoke_round_trip_seconds": 47.763000958,
+      "dispatch_utc_ns": 1793475679319932000,
+      "next_dispatch_gap_seconds": 297.549706,
+      "outside_prior_invoke_round_trip_seconds": 249.78670504200002,
+      "outside_prior_worker_application_seconds": 252.569494975,
+      "worker_application_seconds": 44.980211025
+    },
+    {
+      "attempt_id": "254c80be-46d5-4750-800d-3154b0913b9b",
+      "cell_id": "Q6-sf10-m6144-n1",
+      "controller_invoke_round_trip_seconds": 48.656226167,
+      "dispatch_utc_ns": 1793475976869638000,
+      "next_dispatch_gap_seconds": 321.192554,
+      "outside_prior_invoke_round_trip_seconds": 272.536327833,
+      "outside_prior_worker_application_seconds": 276.312722764,
+      "worker_application_seconds": 44.879831236
+    },
+    {
+      "attempt_id": "2065df0d-b95d-4d91-ba12-c05db1e464a4",
+      "cell_id": "Q6-sf10-m6144-n1",
+      "controller_invoke_round_trip_seconds": 47.677653375,
+      "dispatch_utc_ns": 1793476298062192000,
+      "next_dispatch_gap_seconds": 309.020792,
+      "outside_prior_invoke_round_trip_seconds": 261.343138625,
+      "outside_prior_worker_application_seconds": 264.08409892599997,
+      "worker_application_seconds": 44.936693074
+    },
+    {
+      "attempt_id": "dae36089-2e8e-4829-baa6-fa0275e54469",
+      "cell_id": "Q9-sf2-m10240-n1",
+      "controller_invoke_round_trip_seconds": 16.654038542,
+      "dispatch_utc_ns": 1793476607082984000,
+      "next_dispatch_gap_seconds": 268.540218,
+      "outside_prior_invoke_round_trip_seconds": 251.886179458,
+      "outside_prior_worker_application_seconds": 257.16498716499996,
+      "worker_application_seconds": 11.375230835
+    },
+    {
+      "attempt_id": "8b6bd8d5-65bd-44ad-a204-53d30c1d3795",
+      "cell_id": "Q9-sf2-m10240-n1",
+      "controller_invoke_round_trip_seconds": 15.606458292,
+      "dispatch_utc_ns": 1793476875623202000,
+      "next_dispatch_gap_seconds": null,
+      "outside_prior_invoke_round_trip_seconds": null,
+      "outside_prior_worker_application_seconds": null,
+      "worker_application_seconds": 11.715370117
+    }
+  ],
+  "ledger_ref": {
+    "bytes": 30806639,
+    "path": "evidence/raw/calibration.jsonl",
+    "sha256": "c495711b6d2090e0898fd61b85fa38b7da7159f864aa8dd9e32e6ac94be4d5a6"
+  },
+  "new_dispatches": 12,
+  "new_outcomes": 12,
+  "public_blocks": {
+    "auxiliary": {
+      "cap": 8,
+      "cells": 124,
+      "conditioning": 2,
+      "retained": 3,
+      "seed": 3105
+    },
+    "calibration": {
+      "cap": 8,
+      "cells": 48,
+      "conditioning": 2,
+      "retained": 3,
+      "seed": 3103
+    },
+    "confirmation": {
+      "cap": 24,
+      "cells": 160,
+      "conditioning": 2,
+      "retained": 10,
+      "seed": 3107
+    },
+    "discovery": {
+      "cap": 24,
+      "cells": 160,
+      "conditioning": 2,
+      "retained": 10,
+      "seed": 3106
+    },
+    "faults": {
+      "cap": 1,
+      "cells": 16,
+      "conditioning": 0,
+      "retained": 1,
+      "seed": 3109
+    },
+    "overhead": {
+      "cap": 8,
+      "cells": 320,
+      "conditioning": 2,
+      "retained": 3,
+      "seed": 3104
+    },
+    "readiness": {
+      "cap": 2,
+      "cells": 40,
+      "conditioning": 0,
+      "retained": 1,
+      "seed": 3101
+    },
+    "reserve": {
+      "cap": 24,
+      "cells": 160,
+      "conditioning": 2,
+      "retained": 10,
+      "seed": 3108
+    },
+    "stress": {
+      "cap": 2,
+      "cells": 16,
+      "conditioning": 0,
+      "retained": 1,
+      "seed": 3102
+    }
+  },
+  "remaining_current_batch_max": 38,
+  "sealed_timing_files_read": false,
+  "status": "LIVE_ORDINARY_CALIBRATION_TIMING_SNAPSHOT_NOT_ETA"
+}
