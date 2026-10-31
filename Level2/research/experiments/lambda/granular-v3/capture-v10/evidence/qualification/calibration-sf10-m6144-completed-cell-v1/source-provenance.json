@@ -1,0 +1,10 @@
+{
+  "candidate_sha256": "3e265dcb94949b5945f2cc126c2dd1f36f8eca0f96199b15d64fe41fe5bd39ba",
+  "changes": [
+    "Exact cell id",
+    "Exact output record-reference namespace"
+  ],
+  "source_path": "evidence/qualification/calibration-sf10-completed-cell-v1/assess_cell.py",
+  "source_sha256": "53ce327eb054e95ff7ce6316fe4682553e6765ceb73563697cf3ea5e39d74932",
+  "verification_logic_unchanged": true
+}
