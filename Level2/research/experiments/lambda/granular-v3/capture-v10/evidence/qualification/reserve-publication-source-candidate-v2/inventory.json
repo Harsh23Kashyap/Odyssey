@@ -1,0 +1,60 @@
+{
+  "status": "SOURCE_ONLY_V2_RESERVE_PUBLICATION_INDEPENDENT_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/DESIGN.md",
+      "bytes": 5734,
+      "sha256": "08060e6597acc4bbaf13f580f82637db1ee4e71c1a053863f0b03f94651efc74"
+    },
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/actions.py.diff",
+      "bytes": 8413,
+      "sha256": "d9a1f95a4a6bc7f7cbda31b007b9b3e37f2d7fe9b8e5417bbf272e2d98493a0a"
+    },
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/before/python/actions.py",
+      "bytes": 13514,
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/before/python/record_command.py",
+      "bytes": 852,
+      "sha256": "6bf9dedcf41e74869891331d8a394f54c4cd732d3b94ca9dbce5c47cb73373b9"
+    },
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/candidate/python/actions.py",
+      "bytes": 17402,
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/candidate/python/record_command.py",
+      "bytes": 1020,
+      "sha256": "c3c314086a920fbacd1a07d08faa826ef6816369fff82f3c552520c2a2ab1f31"
+    },
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/record_command.py.diff",
+      "bytes": 983,
+      "sha256": "a0ff6d548f79a7db6539b5ad8269e16c209c13cc59f92bc97eef18b376e5bbfe"
+    },
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/test-execution.json",
+      "bytes": 627,
+      "sha256": "354bdde64a7eb235ef2edda26c46ff4b91bc82d482963c73c9db2ae84c6c375f"
+    },
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/test_sealing.py",
+      "bytes": 7465,
+      "sha256": "f3afc35aa09e5b95ea64418fd49c51241a0def8847b8caaaaaeea965619c563f"
+    },
+    {
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/v1-to-v2.diff",
+      "bytes": 4483,
+      "sha256": "418cc2ab4fa975265139370511c9a86c2fcca424e66b72fd488b621f1e6f16fa"
+    }
+  ],
+  "tests_passed": 10,
+  "preserved_v1_inventory_sha256": "fa4c206ae1096b40a1efbb5d9b6f72287777ccf2c96d00c6990af49315d98c34",
+  "active_source_changed": false,
+  "actualreserve_access": false,
+  "futurecontract_and_qualification_pending": true
+}

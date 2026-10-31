@@ -1,0 +1,72 @@
+--- frozen-v1/actions.py
++++ v2/actions.py
+@@ -120,8 +120,38 @@
+     args = list(map(str, argv))
+     campaign_command = any(Path(x).name == 'campaign.py' for x in args)
+     known = operation == 'reserve' or campaign_command and 'reserve' in args
+-    known = known or ('--block' in args and args[args.index('--block')+1:args.index('--block')+2] == ['reserve'])
++    # Known entrypoints can use argparse equals or abbreviated options.
++    # Opaque wrappers must opt in; filenames merely containing reserve do not.
++    for i, arg in enumerate(args):
++        if arg.startswith('--'):
++            key, equal, value = arg.partition('=')
++            selected = value if equal else (args[i+1] if i+1 < len(args) else None)
++            relevant = key == '--block' or campaign_command and any(option.startswith(key) for option in ('--block', '--until'))
++            if relevant and selected == 'reserve': known = True
+     return bool(explicit or inherited == 'SEALED_RESERVE' or known)
++
++def private_directory(root, directory):
++    root = Path(root).resolve()
++    directory = Path(directory)
++    if not directory.is_absolute(): directory = root / directory
++    if '..' in directory.parts: raise ValueError('SEALED_DIRECTORY_TRAVERSAL')
++    private = root / 'evidence/sealed-reserve'
++    # A similarly named component in ordinary actions is never private.
++    selected = directory if directory.is_relative_to(private) else private / 'subprocess' / uuid.uuid4().hex
++    for path in (selected, *selected.parents):
++        if path.is_symlink(): raise ValueError('SEALED_DIRECTORY_SYMLINK')
++    return selected
++
++def public_reserve_result(result, status):
++    safe = {'integrity_only': True, 'status': status}
++    if not isinstance(result, dict): return safe
++    if result.get('block') == 'reserve': safe['block'] = 'reserve'
++    states = {'CAPTURE_COMPLETE', 'PARTIAL', 'STOP_REQUESTED', 'PAUSED_RECORDER_FAILURE',
++              'PAUSED_REMOTE_CACHE', 'PAUSED_CACHE_HOLD', 'EXPECTED_FAILURE_VALIDATION_INCOMPLETE'}
++    if isinstance(result.get('state'), str) and result['state'] in states: safe['state'] = result['state']
++    for name in ('collection_complete', 'platform_complete', 'platform_gate_eligible'):
++        if type(result.get(name)) is bool: safe[name] = result[name]
++    return safe
+ 
+ @contextlib.contextmanager
+ def inherited_reserve_scope(sensitive):
+@@ -146,7 +176,7 @@
+     root = Path(root).resolve()
+     action_id = uuid.uuid4().hex
+     public_directory = root / 'evidence' / 'actions' / action_id
+-    directory = (root / 'evidence/sealed-reserve/actions' / action_id) if sensitive else public_directory
++    directory = private_directory(root, root / 'evidence/sealed-reserve/actions' / action_id) if sensitive else public_directory
+     started = {'schema_version': 3, 'action_id': action_id, 'operation': operation,
+                'status': 'STARTED', 'started_utc_ns': time.time_ns(),
+                'argv': [str(arg) for arg in argv], 'cwd': str(root), 'why': why,
+@@ -178,8 +208,7 @@
+         # Ordinary action index exposes integrity/status only, including on failure.
+         public = {k: receipt[k] for k in ('schema_version', 'action_id', 'operation', 'status')}
+         public['sensitivity'] = 'SEALED_RESERVE'
+-        safe_result = {k: v for k, v in receipt.get('result', {}).items() if k in ('block', 'state', 'collection_complete', 'platform_complete', 'platform_gate_eligible')}
+-        safe_result.update(integrity_only=True, status=receipt['status'])
++        safe_result = public_reserve_result(receipt.get('result', {}), receipt['status'])
+         public.update(outputs=[], result=safe_result,
+                       sealed_receipt={'path': str(sealed.relative_to(root)), 'sha256': digest(sealed)})
+         atomic_create_json(public_directory / 'terminal.json', public)
+@@ -209,8 +238,8 @@
+         raise ValueError('INVALID_EVIDENCE_SENSITIVITY')
+     sensitive = reserve_scope('subprocess', argv, env is not None and env.get(SEALED_SCOPE_ENV) == 'SEALED_RESERVE')
+     root = Path(root).resolve()
+-    if sensitive and 'sealed-reserve' not in directory.relative_to(root).parts:
+-        directory = root / 'evidence/sealed-reserve/subprocess' / uuid.uuid4().hex
++    if sensitive:
++        directory = private_directory(root, directory)
+     if sensitive:
+         env = dict(os.environ if env is None else env, **{SEALED_SCOPE_ENV: 'SEALED_RESERVE'})
+     atomic_create_json(directory / f'{name}-started.json', {

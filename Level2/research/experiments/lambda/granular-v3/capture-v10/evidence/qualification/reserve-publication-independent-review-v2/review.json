@@ -1,0 +1,41 @@
+{
+  "candidate_inventory": {
+    "bytes": 2530,
+    "sha256": "586ca4497084b003b076b3576873dabb1b7cf4142fb1e22901b0a65542f583af"
+  },
+  "checks": [
+    "Known campaign equals/separated and argparse abbreviation forms select sensitivity before public timestamps/files; opaque/module aliases explicitly require opt-in",
+    "Closed result projection permits only literal reserve block, fixed native state enums and exact boolean flags; malformed/nested/private strings remain private",
+    "Private directory must be canonical root/evidence/sealed-reserve descendant; falsefriend public component reroutes; full ancestor symlinks/traversal refuse before action publication",
+    "Inherited sensitivity cannot be downgraded by nested explicit false/custom child env; private exceptions and child output stay private in exercised paths",
+    "Public stub and renderer do not dereference sealed receipt; interrupted-start and actual SIGKILL fixture remain redacted",
+    "Ordinary action clocks/results remain unchanged in smoke test; active beforeimages match both files"
+  ],
+  "findings": [],
+  "limits": [
+    "Not universal secrecy: public action UUID/operation/status and filesystem activity permit coarse inference",
+    "Trusted fixed operation/name arguments and cooperating single operation assumed; arbitrary malicious callback/subprocess name/path, process-global multithreading or adversarial rename not sandboxed",
+    "Python -m, aliases, opaque supervisors require explicit topmost --sealed-reserve; external supervisors/OS logging are outside helper coverage",
+    "Historical receipts remain unchanged; renderer is not retrospective sanitizer",
+    "No actual reserve/confirmation/sealed data or metadata inspected or statted; only candidate source and synthetic temp trees",
+    "No active installation, SDK, lock, gate, qualification or future source-contract approval; full native gate/export/report and source closure qualification still required"
+  ],
+  "observed_utc": "2026-10-31T20:04:34.665189+00:00",
+  "prior_three_leak_classes_resolved": true,
+  "status": "BOUNDED_SOURCE_ONLY_GO",
+  "tests": [
+    {
+      "kind": "direct temporary unittest discovery; no record_command",
+      "seconds": 0.39,
+      "status": "PASS",
+      "tests": 10,
+      "tool_chunk": "a5e4b0"
+    },
+    {
+      "kind": "Independent former three V1 leak reproductions now assert fixes",
+      "status": "PASS",
+      "tool_chunk": "14ba40"
+    }
+  ],
+  "verified_inventory_members": 10
+}
