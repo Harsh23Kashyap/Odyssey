@@ -1,0 +1,40 @@
+from pathlib import Path
+import hashlib,json
+root=Path('.');base=root/'evidence/qualification/calibration-epoch-runtime-bridge-v1/candidate/python';out=root/'evidence/qualification/calibration-epoch-final-auditor-contract-v1';dest=out/'candidate/python'
+old=json.loads((root/'python/calibration_epoch_auditor_contract.json').read_text());extra=sorted('python/'+str(p.relative_to(base)) for p in base.rglob('*') if p.is_file() and '__pycache__' not in p.parts and 'python/'+str(p.relative_to(base)) not in old['managed_source_hashes'])
+s=(base/'archive_auditor_session.py').read_text();s=s.replace('from calibration_epoch_admission import controller_only_historical_paths, policy, review_dependency_paths','from calibration_epoch_admission import controller_only_historical_paths, policy, review_dependency_paths, runtime_dependency_paths, prior_contract_dependency_paths')
+s=s.replace('historical!=set(refs)|set(review_dependency_paths(root))','historical!=set(refs)|set(review_dependency_paths(root))|set(runtime_dependency_paths(root))|set(prior_contract_dependency_paths(root))')
+s=s.replace("    if set(managed)!=required|legacy:","    extension="+repr(set(extra))+"\n    runtime_binding={'python/calibration_epoch_runtime_binding.json'} if (root/'python/calibration_epoch_runtime_binding.json').exists() else set()\n    if set(managed)!=required|legacy|extension|runtime_binding:")
+needle="    extras=set(managed)|historical|{static_policy_name,contract_name,review_name}"
+s=s.replace(needle,"""    prior=contract.get('preserved_original_contract_refs')
+    if not isinstance(prior,list) or len(prior)!=2:
+        raise SessionAuditError('EPOCH_AUDITOR_ORIGINAL_CONTRACT_HISTORY_MISSING')
+    for ref in prior:
+        load_ref(ref)
+        if current_sources.get(ref['path'])!=ref['sha256']:
+            raise SessionAuditError('EPOCH_AUDITOR_ORIGINAL_CONTRACT_HISTORY_NOT_FROZEN')
+"""+needle)
+(dest/'archive_auditor_session.py').write_text(s)
+s=(base/'calibration_epoch_admission.py').read_text();s=s.replace("+[root/ref['path'] for ref in source_refs(root)]","+[root/ref['path'] for ref in source_refs(root)]+[root/path for path in prior_contract_dependency_paths(root)]")
+s=s.replace('|runtime_dependency_paths(root)','|runtime_dependency_paths(root)|prior_contract_dependency_paths(root)')
+refs=[]
+for name in ('original-source-contract.json','original-source-review.json'):
+ p=out/'history'/name;raw=p.read_bytes();refs.append({'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+s+='''
+
+def prior_contract_dependency_paths(root):
+    refs='''+repr(refs)+'''
+    for ref in refs:read(root,ref)
+    return frozenset(ref['path'] for ref in refs)
+'''
+(dest/'calibration_epoch_admission.py').write_text(s)
+managed=dict(old['managed_source_hashes'])
+for path in sorted(base.rglob('*')):
+ if path.is_file() and '__pycache__' not in path.parts:
+  rel='python/'+str(path.relative_to(base));override=dest/path.relative_to(base);actual=override if override.exists() else path
+  managed[rel]=hashlib.sha256(actual.read_bytes()).hexdigest()
+old['managed_source_hashes']=dict(sorted(managed.items()));old['preserved_original_contract_refs']=refs
+(out/'source-contract.candidate.json').write_text(json.dumps(old,sort_keys=True,indent=2)+'\n')
+(out/'exact-managed-paths.json').write_text(json.dumps(sorted(managed),indent=2)+'\n')
+(out/'extension-paths.json').write_text(json.dumps(extra,indent=2)+'\n')
+print({'managed':len(managed),'extension':len(extra),'preserved_refs':refs})

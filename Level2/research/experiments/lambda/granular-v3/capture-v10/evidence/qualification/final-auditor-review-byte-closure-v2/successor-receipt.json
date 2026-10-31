@@ -1,0 +1,34 @@
+{
+  "contract_recovery_inventory_ref": {
+    "bytes": 733,
+    "path": "evidence/qualification/final-auditor-contract-byte-recovery-v1/inventory.json",
+    "sha256": "477e97ff2f8b59cbb1c638a278d619b6478c09c12a808844586ea6c53fa8ab4e"
+  },
+  "contract_recovery_receipt_ref": {
+    "bytes": 1814,
+    "path": "evidence/qualification/final-auditor-contract-byte-recovery-v1/recovery.json",
+    "sha256": "fe73ab999b4d627447ad6fefd875b816d5cdfe7166038c87f553df2bb5fe80da"
+  },
+  "frozen_packet_or_prior_audit_mutated": false,
+  "previous_partial_report_ref": {
+    "bytes": 149108,
+    "path": "evidence/qualification/final-auditor-review-byte-closure-v1/report.json",
+    "sha256": "96a401bda67ba5118cafbd2392cb874ebf761a97ef29274e3ca77925d24a0364"
+  },
+  "source_audit_same_bytes_as_v1": {
+    "bytes": 4469,
+    "path": "evidence/qualification/final-auditor-review-byte-closure-v1/audit_review_bytes.py",
+    "sha256": "32577e0ef2f8828fa89ba081e9799aeab7407b3ba13b92b7800464a4d8aeab72"
+  },
+  "status": "PRIOR_GAP_RECOVERED_WITH_EXACT_HASHES",
+  "successor_report_ref": {
+    "bytes": 191731,
+    "path": "evidence/qualification/final-auditor-review-byte-closure-v2/report.json",
+    "sha256": "dcf9f4e6c36fd5917b0f389816d8c6c0b8e047a4ba951edbeb76e2cc58413f88"
+  },
+  "test_recovery_receipt_ref": {
+    "bytes": 1070,
+    "path": "evidence/qualification/final-auditor-review-byte-closure-v1/recovery-receipt.json",
+    "sha256": "7fd5ddd4be90d0993090d815507dbd40a762ea181da95a746e1f71f19eb82ca6"
+  }
+}

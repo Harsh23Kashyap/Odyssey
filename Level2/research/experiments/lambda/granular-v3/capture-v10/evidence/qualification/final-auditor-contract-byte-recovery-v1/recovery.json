@@ -1,0 +1,30 @@
+{
+  "active_or_frozen_sources_changed": false,
+  "additional_subject_recovered": {
+    "bytes": 22150,
+    "original_path": "python/calibration_epoch_admission.py",
+    "path": "evidence/qualification/final-auditor-contract-byte-recovery-v1/067711f8f07926129bea22a5cb465ee0f2666b93caffc918e76ddeda7ff9c835",
+    "sha256": "067711f8f07926129bea22a5cb465ee0f2666b93caffc918e76ddeda7ff9c835"
+  },
+  "cloud_calls": 0,
+  "method": "Reconstruct exact pre-cache admission source from original generation tool string, hash067711..., retain actual corrected pin hashes3d38b.../ea743... and every other final managed/static/history field; sorted indent2 JSON with terminal newline. SHA-256 and size match initial preserved review exactly.",
+  "original_generation_script_snapshot": {
+    "bytes": 3499,
+    "execution": "Snapshot only; original script writes candidate files. Recovery neutralized both write_text calls and stopped before managed output writes.",
+    "original_path": "/tmp/stage_final_contract.py",
+    "path": "evidence/qualification/final-auditor-contract-byte-recovery-v1/2c7ddb817130538194bcb4c0bbb0bc833d273bde79b0ca5f43d05e7e8b13444d",
+    "sha256": "2c7ddb817130538194bcb4c0bbb0bc833d273bde79b0ca5f43d05e7e8b13444d"
+  },
+  "original_reference": {
+    "bytes": 8520,
+    "path": "evidence/qualification/calibration-epoch-final-auditor-contract-v1/source-contract.candidate.json",
+    "sha256": "e420e078f00d57eb48725eb520746a58546e8ab9ad53ba30d50952df3421f333"
+  },
+  "recovered_ref": {
+    "bytes": 8520,
+    "path": "evidence/qualification/final-auditor-contract-byte-recovery-v1/e420e078f00d57eb48725eb520746a58546e8ab9ad53ba30d50952df3421f333",
+    "sha256": "e420e078f00d57eb48725eb520746a58546e8ab9ad53ba30d50952df3421f333"
+  },
+  "schema_version": 1,
+  "status": "EXACT_HASH_MATCH_RECOVERED"
+}

@@ -1,0 +1,23 @@
+{
+  "frozen_source_or_review_mutated": false,
+  "recovered_ref": {
+    "bytes": 5194,
+    "path": "evidence/qualification/final-auditor-review-byte-closure-v1/recovered/1c70f0071ac140325eaa537fb2650409206074bfcbfb3b37fd1c595baa1e6060",
+    "sha256": "1c70f0071ac140325eaa537fb2650409206074bfcbfb3b37fd1c595baa1e6060"
+  },
+  "review_ref": {
+    "bytes": 3943,
+    "path": "evidence/qualification/calibration-epoch-controller-review-v1/review-final-auditor-contract-pins-corrected-v1.json",
+    "sha256": "8af5b627cb8f271dbc3daa6519e6a3877c3de206294222ec779a4df41a3619aa"
+  },
+  "source_ref": {
+    "bytes": 6214,
+    "path": "evidence/qualification/calibration-epoch-final-auditor-contract-v1/test_contract.py",
+    "sha256": "4db5b6d695314177e3c1c807719cb863f9d97fcc72d78c519a50d63acab02272"
+  },
+  "status": "EXACT_REVIEW_HASH_MATCHED",
+  "transformation": [
+    "Remove entire later test_dependency_union_reuses_exact_sets_and_refreshes_changed_sets method, preserving the trailing __main__ line.",
+    "Remove importlib.util, from the shared import statement."
+  ]
+}

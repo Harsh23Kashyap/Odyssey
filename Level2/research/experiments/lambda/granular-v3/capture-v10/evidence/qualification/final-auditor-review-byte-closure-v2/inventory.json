@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 4469,
+      "path": "evidence/qualification/final-auditor-review-byte-closure-v2/audit_review_bytes.py",
+      "sha256": "32577e0ef2f8828fa89ba081e9799aeab7407b3ba13b92b7800464a4d8aeab72"
+    },
+    {
+      "bytes": 2413,
+      "path": "evidence/qualification/final-auditor-review-byte-closure-v2/README.md",
+      "sha256": "766d7f621ee90ebed49624f01b6b7178c6a256b841b6e636526c4f8491366e98"
+    },
+    {
+      "bytes": 191731,
+      "path": "evidence/qualification/final-auditor-review-byte-closure-v2/report.json",
+      "sha256": "dcf9f4e6c36fd5917b0f389816d8c6c0b8e047a4ba951edbeb76e2cc58413f88"
+    },
+    {
+      "bytes": 1500,
+      "path": "evidence/qualification/final-auditor-review-byte-closure-v2/successor-receipt.json",
+      "sha256": "94bce1a5cb8b91e5aead35b2563209efda208578ef3a0a2dd1f53bddc23fc99a"
+    },
+    {
+      "bytes": 22150,
+      "path": "evidence/qualification/final-auditor-review-byte-closure-v2/recovered/067711f8f07926129bea22a5cb465ee0f2666b93caffc918e76ddeda7ff9c835",
+      "sha256": "067711f8f07926129bea22a5cb465ee0f2666b93caffc918e76ddeda7ff9c835"
+    },
+    {
+      "bytes": 5194,
+      "path": "evidence/qualification/final-auditor-review-byte-closure-v2/recovered/1c70f0071ac140325eaa537fb2650409206074bfcbfb3b37fd1c595baa1e6060",
+      "sha256": "1c70f0071ac140325eaa537fb2650409206074bfcbfb3b37fd1c595baa1e6060"
+    },
+    {
+      "bytes": 8520,
+      "path": "evidence/qualification/final-auditor-review-byte-closure-v2/recovered/e420e078f00d57eb48725eb520746a58546e8ab9ad53ba30d50952df3421f333",
+      "sha256": "e420e078f00d57eb48725eb520746a58546e8ab9ad53ba30d50952df3421f333"
+    }
+  ],
+  "status": "COMPLETE_REFERENCED_BYTE_CLOSURE"
+}

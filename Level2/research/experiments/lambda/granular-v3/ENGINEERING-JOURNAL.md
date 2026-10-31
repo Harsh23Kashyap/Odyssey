@@ -2,7 +2,36 @@
 
 ## Current status and next action
 
-**Recovery engineering — 31 October:** The exact controller/auditor recovery sources are installed and locally verified. The final Rust harness run was serialized after a preserved 50 ms parallel-test deadline failure; runtime timers were unchanged. Source freeze `4e8948db357c…` and build `227b0c339735…` retain byte-identical worker, helper and layer artifacts. Actual post-freeze proof and disposable production validation passed. Canonical local qualification is now `dc4f6dba0d78…`, preserving the old 1,595 evidence rows and all 40 accepted readiness identities, with six new context-proof rows. No new Lambda invocation or fresh-runtime qualification is claimed. The next step is affected gate renewal, then admitted fresh calibration deployment and capture.
+**Current checkpoint — 31 October:** the recovery controller is locally qualified and frozen. The worker, helper and telemetry layer retain exactly the same compiled bytes. Deployment recovery is progressing through S3 because the earlier direct ZIP upload lost its connection. No new benchmark query has run during this deployment recovery.
+
+| Area | Verified state | What happens next |
+|---|---|---|
+| Worker deployment | The 1,769 MB, 3,072 MB and 6,144 MB functions returned published version 1 with the expected code hash. The 10,240 MB creation is running. | Finish 10,240 MB, then let normal deployment read back and adopt all four. A creation response alone is not admission. |
+| Input and spending checks | Archived identities for 32 input files were revalidated. The refreshed price forecast passed under the existing global attempt ceiling. | Preserve these receipts and satisfy all remaining native gates. |
+| Readiness renewal | The reserve-safe zero-dispatch tool passed nine tests and independent review. It refuses query execution and reserve-content reads. | Run it only after the actual new deployment gate exists. No new readiness attempt is being claimed. |
+| Calibration | The actual ledger has 205 settled attempts, 37 historically proof-complete configurations and 111 retained warm observations. The other 11 configurations remain unverified. | Admit the new epoch, then collect only the remaining work under the existing budgets. |
+| Auxiliary and models | Combined source candidates route all 112 operator probes and 12 output-writing cells to their intended workers. The richer model integration and exact-refit path passed staged tests. | Bind them to actual runtime evidence, qualify the exact final source delta and promote only after the required checks. They are not active yet. |
+| Archive | The earlier contract, admission source and test have been recovered with exact original hashes. The finite local review-byte audit now passes with zero missing objects. | Complete the broader remote archive and replay audits; this local result is not full campaign archive closure. |
+| Git | Verified source/evidence packages are pushed through commit `01dfd7f1d` on `codex/lambda-granular-v3-r10`. | Continue pushing bounded, verified changes. |
+
+The immediate path is:
+
+```text
+Exact worker ZIP on S3
+  → create the four memory configurations
+  → normal deployment verifies code, settings, tags and published versions
+  → renew readiness/stress without dispatching queries
+  → validate and issue the calibration epoch
+  → resume the remaining calibration measurements
+```
+
+Source freeze `4e8948db357c…`, build `227b0c339735…` and canonical local qualification `dc4f6dba0d78…` identify the active recovery context. The canonical record preserves the original 1,595 evidence rows and 40 accepted readiness identities, with six additional context-proof rows. Source checking and control-plane upload time are engineering work; they are not query-performance samples.
+
+**Still required for the full project:** remaining calibration, instrumentation overhead and fault qualification, the auxiliary suite, discovery capture, actual model fitting and selection, frozen confirmation, unopened reserve capture, archive/replay, final report, learning material and scoped cleanup. No new fitted equation or accuracy result exists. Overall completion percentage and a measured ETA remain unverified.
+
+### Earlier checkpoints retained for provenance
+
+The entries below retain their original dated outcomes. They do not override the current checkpoint above.
 
 **Latest verified calibration checkpoint:** 37/48 completed cells and 111 retained warm observations, from 205 settled charged attempts, with no exhausted cell cap. Native accounting action 7cef89a5126d44f4af802791fb2c6b72 follows successful original-session full-GET proof cefc44c5a0d047ff99a6689bfb19dec8 and independent verification ec42a20312294416927a7b3dfa65eba9 (65 objects,908804 bytes). The recorder-start failure remains excluded and capture remains paused for reviewed recovery. This is calibration progress, not total-project completion or model accuracy.
 
@@ -31,7 +60,7 @@ The following snapshot predates the completed stress classification and successf
 
 **Next dependencies:** continue the remaining stress cells under existing limits; finish transfer calibration, instrumentation on/off and faults before ordinary full qualification. Execute the fresh exact-ELF Linux qualification, then verify and deploy that separate output role under its scoped admission contract before ordinary output capture. Auxiliary measurements, discovery fitting, frozen confirmation, unopened reserve capture, archive replay and final reporting remain unfinished. The earlier 46% / 54% estimate and 4–7-day range are historical provisional figures, not current verified completion or ETA. Authentication is currently valid; qualification and actual capture remain the determining dependencies.
 
-**Identity reference:** current qualified controller source/build are `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`; canonical qualification is `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The actually deployed main worker retains its separately bridged original native generation. Historical entries below retain their original outcomes and are not current live-process or unresolved-attempt claims.
+**Historical identity reference (superseded above):** the earlier qualified controller source/build were `8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c` / `f195a48fa694670d8a378cd3be5baa1434ffe7c38022dcc60c6f68f209b67463`; canonical qualification is `6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d`. The actually deployed main worker retains its separately bridged original native generation. Historical entries below retain their original outcomes and are not current live-process or unresolved-attempt claims.
 
 ### Earlier checkpoints and recovered example
 
@@ -126157,9 +126186,10 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 5b26d279c48e48be8390b31a010794d3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5b26d279c48e48be8390b31a010794d3/terminal.json) |
 | 1ef4b1c21b6d4536998cb2eb47840a05 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ef4b1c21b6d4536998cb2eb47840a05/terminal.json) |
 | 0cf284a967ef442581843ef2e97240a6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0cf284a967ef442581843ef2e97240a6/terminal.json) |
-| 661438e3103744ca9ef03b94bb1a01ec | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/661438e3103744ca9ef03b94bb1a01ec/started.json) |
+| 661438e3103744ca9ef03b94bb1a01ec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/661438e3103744ca9ef03b94bb1a01ec/terminal.json) |
 | a6c1fd7065ca40daa1224ec76309b401 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a6c1fd7065ca40daa1224ec76309b401/terminal.json) |
 | fe68060fea31469d8b556c7cdbdac037 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fe68060fea31469d8b556c7cdbdac037/terminal.json) |
+| 33759b3777404fcd968af98f3aab6f43 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/33759b3777404fcd968af98f3aab6f43/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -220048,7 +220078,7 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-fina
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 661438e3103744ca9ef03b94bb1a01ec</summary>
+<details><summary>engineering-command · SUCCEEDED · 661438e3103744ca9ef03b94bb1a01ec</summary>
 
 **Why:** Create approved 6144MB epoch function via exact reviewed S3 transport; review35cc3474 same4e/227b, single durable create, no Invoke and normal native adoption required.
 
@@ -220060,9 +220090,9 @@ python -B evidence/qualification/deployment-s3-code-transport-v1/s3_code_transpo
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-31T11:13:42.058315+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-31T11:13:42.058315+00:00 · **UTC completion:** 2026-10-31T11:27:16.991570+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -220071,7 +220101,7 @@ python -B evidence/qualification/deployment-s3-code-transport-v1/s3_code_transpo
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/661438e3103744ca9ef03b94bb1a01ec/started.json)
+[Machine receipt](capture-v10/evidence/actions/661438e3103744ca9ef03b94bb1a01ec/terminal.json)
 
 </details>
 
@@ -220126,6 +220156,33 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-fina
 
 
 [Machine receipt](capture-v10/evidence/actions/fe68060fea31469d8b556c7cdbdac037/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 33759b3777404fcd968af98f3aab6f43</summary>
+
+**Why:** Root rerun of finite historical review byte closure with exact recovered contract/admission/test; no broad archive or remote durability claim.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/final-auditor-review-byte-closure-v2/audit_review_bytes.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:24:31.553554+00:00 · **UTC completion:** 2026-10-31T11:24:31.657131+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/33759b3777404fcd968af98f3aab6f43/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -223854,3 +223911,16 @@ The runtime bridge inventory665e38fe4b0db3c7f565f38a3e4a12fa98a093faf98d35ddccda
 Review of the final auditor overlay caught inherited stale model pins. The initial REVISE finding and intermediate hash-scoped reviews remain preserved. Final frozen inventory3bde6486f1ba332b9237e468c90f4229f7bd12a5ae05ff6e1e34609feda7b410 binds corrected pin overlays and candidate contract086b24abd388aeeb2ccb928df65c3109d1c16db481fa9662c7f771edbf657a31. It names57 exact managed paths, preserving20 existing paths and37 literal additions, with no wildcard. Original contract/review remain explicit historical dependencies. Dependency caching preserves membership and refreshes when its review/runtime sets change.
 
 Independent final review6a57753a272adcbd6b8d74cc6d0b3d334e4763f9142502f82da7a53db9177e0d verified15 packet files and four tests. Root four-test regressionfe68060fea31469d8b556c7cdbdac037 also passed. The separately recorded actual read-only preflight reports24,413 identical native inputs (mapb92e7c9bee6ea21f49c7cd9806b805b139d36b1aad1e2ee4ee3e3a9625bce256),44 current proposed changed paths and21,181 projected legacy-delta paths. Its tool-execution record is not a native ActionReceipt or gate. Still-unissued real runtime-binding/review/pointer bytes need a final actual proof and separate review before any source promotion. Active4e source and runtime remain unchanged.
+
+
+### Finite review-byte closure audit remains partial
+
+The separate final-auditor-review-byte-closure-v1 report (inventoryefd546e1bad888df2d44140b5cee7dc928a4f43db94e3ecf8c003b7ecc64d7bd) checks31 explicit reference occurrences,174 managed-source occurrences and all15 final packet members. It recovered the old5,194-byte test into a separate history file, exactly matching1c70f0071ac140325eaa537fb2650409206074bfcbfb3b37fd1c595baa1e6060. One initial reviewed8,520-byte contract remains missing: e420e078f00d57eb48725eb520746a58546e8ab9ad53ba30d50952df3421f333. The report correctly remains PARTIAL_MISSING_HISTORICAL_BYTES. Initial regression action input snapshots are empty; the final contract is not substituted for the missing earlier bytes. Exact author-side reconstruction is pending. This is an archive-provenance gap in an intermediate staged contract, not a changed worker or a new scientific result; archive closure remains unproven. No frozen packet was rewritten to hide it.
+
+
+### Historical review-byte gap recovered and independently audited
+
+The author recovered the exact8,520-byte initial contract e420e078f00d57eb48725eb520746a58546e8ab9ad53ba30d50952df3421f333 and22,150-byte admission source067711f8f07926129bea22a5cb465ee0f2666b93caffc918e76ddeda7ff9c835 in separate immutable history. Root independently checked the contract hash/length and parsed its JSON. The unchanged finite audit was rerun using the separate v2 recovery objects. Root recorded action33759b3777404fcd968af98f3aab6f43 passed COMPLETE_REFERENCED_BYTE_CLOSURE:34 explicit reference occurrences,231 managed-source occurrences and15 inventory members, with zero missing objects. The original partialv1 report and old reviews remain unchanged. This closes this finite local provenance gap only; remote archive durability and full campaign closure remain separate requirements.
+
+
+Actual6,144MB creation action661438e3103744ca9ef03b94bb1a01ec succeeded with immutable version1, expected worker code hash and AWS request27283765-20fc-4727-9337-32f55ac291b2. The final10,240MB creation is running under the same reviewed one-intent/one-create protocol. Three created functions are not yet a normal native deployment gate; no benchmark query was invoked.
