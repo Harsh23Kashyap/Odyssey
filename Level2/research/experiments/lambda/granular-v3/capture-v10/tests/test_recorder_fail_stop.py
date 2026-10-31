@@ -88,11 +88,12 @@ class RecorderFailStopTests(unittest.TestCase):
         return outcome
 
     def run_mocked(self, root, config, block, guards, effect, limit=None):
-        def fixture_execute(*args, auditor=None, **kwargs):
+        def fixture_execute(*args, auditor=None, worker_selection=None, **kwargs):
             # These fixtures have no frozen auditor sidecar. Verify that the
             # controller explicitly takes the disabled-backend path instead of
             # silently accepting a real or unexpected auditor client.
             self.assertIsNone(auditor)
+            self.assertIsNone(worker_selection)
             self.assertEqual(kwargs, {})
             return effect(*args)
 

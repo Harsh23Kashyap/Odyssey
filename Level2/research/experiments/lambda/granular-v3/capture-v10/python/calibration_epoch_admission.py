@@ -27,7 +27,12 @@ def policy(root):
     return value
 
 def adapter(root,p):
-    read(root,p['adapter_ref']);path=Path(root)/ADAPTER_PATH
+    # Preserve the original static policy and historical adapter bytes. This
+    # separately reviewed source successor selects only its hash-bound v5 replay.
+    read(root,p['adapter_ref'])
+    for reference in REPLAY_DEPENDENCY_REFS:read(root,reference)
+    replay_dependency_paths(root)
+    path=Path(root)/REPLAY_DEPENDENCY_REFS[0]['path']
     spec=importlib.util.spec_from_file_location('verified_calibration_epoch_v3',path)
     value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 
@@ -66,18 +71,24 @@ def source_paths(root):
             needed.update(recovery if isinstance(recovery,dict) else [r['path'] for r in recovery])
     need(needed<=set(paths),'EPOCH_SOURCE_CLOSURE_MISSING')
     for ref in refs:read(root,ref)
-    return [root/path for path in paths]+[root/path for path in review_dependency_paths(root,refresh=True)]
+    from calibration_epoch_runtime import source_refs
+    return [root/path for path in paths]+[root/path for path in review_dependency_paths(root,refresh=True)]+[root/ref['path'] for ref in source_refs(root)]+[root/path for path in prior_contract_dependency_paths(root)]+[root/path for path in replay_dependency_paths(root)]
 
-def validate_creation_source(root,config,generation):
+def validate_creation_source(root,config,generation,context=None):
     from archive import verify_sources
     from campaign import require_gate
     root=Path(root).resolve();p=policy(root);a=adapter(root,p)
-    need(verify_sources(root)==generation.source_freeze_sha256,'EPOCH_SOURCE_FREEZE_CHANGED')
+    if context is None:
+        need(verify_sources(root)==generation.source_freeze_sha256,'EPOCH_SOURCE_FREEZE_CHANGED')
+    else:
+        need(context.identity=={k:getattr(generation,k) for k in context.identity},'EPOCH_RUNTIME_GENERATION_CHANGED')
+        context.verify_current(config)
     for name in ('verify-local','freeze-source','build'):
         require_gate(root,name)
     source_paths(root)
     verify_native_input_equivalence(root,p,generation)
-    intent=json.loads(read(root,runtime_ref(root,generation,'creation-intent.json')))
+    intent_ref=runtime_ref(root,generation,'creation-intent.json')
+    intent=json.loads(context.read(intent_ref) if context else read(root,intent_ref))
     expected=[generation.function_prefix+'-m'+str(m) for m in config['matrix']['memory_mb']]
     binding=a.load_binding(root,p['original_binding_ref'])
     previous=json.loads(read(root,p['previous_generation_index_ref']))
@@ -90,30 +101,38 @@ def load_admitted_epoch(root,config,order,records,*,generation=None):
     from controller import build_artifact_path,platform_capture_mode
     from deployment_generation import resolve_generation,load_generation_index,generation_index_path
     root=Path(root).resolve();p=policy(root);a=adapter(root,p)
-    if generation is None:
+    from calibration_epoch_runtime import load_context
+    context=load_context(root)
+    if context is not None:
+        pinned=context.generation()
+        if generation is not None:
+            need(generation==pinned,'EPOCH_RUNTIME_GENERATION_CHANGED')
+        generation=pinned
+    elif generation is None:
         layer=None if platform_capture_mode(config) in ('cloudwatch_only','telemetry_api_internal') else build_artifact_path(root,'telemetry_layer_path','telemetry-layer.zip')
         generation=resolve_generation(root,config,build_artifact_path(root,'worker_package_path','worker.zip'),layer)
     manifest_ref=runtime_ref(root,generation,'calibration-epoch.json')
-    manifest=json.loads(read(root,manifest_ref))
-    view=validate_epoch_document(root,config,order,records,generation,manifest)
+    manifest=json.loads(context.read(manifest_ref) if context else read(root,manifest_ref))
+    view=validate_epoch_document(root,config,order,records,generation,manifest,context=context)
     view.manifest_sha256=manifest_ref['sha256']
     return view
 
 
-def validate_epoch_document(root,config,order,records,generation,manifest):
+def validate_epoch_document(root,config,order,records,generation,manifest,context=None):
     """Same complete checks for prepublication candidate and persisted epoch."""
     from deployment_generation import load_generation_index,generation_index_path
     root=Path(root).resolve();p=policy(root);a=adapter(root,p)
-    validate_creation_source(root,config,generation)
+    validate_creation_source(root,config,generation,context=context)
+    runtime_read=lambda ref: context.read(ref) if context else read(root,ref)
     need(manifest.get('schema_version')==1 and manifest.get('block')=='calibration' and manifest.get('status')=='REVIEWED_CALIBRATION_EPOCH_ADMITTED','EPOCH_NOT_ADMITTED')
     expected={k:getattr(generation,k) for k in ('source_freeze_sha256','build_manifest_sha256','worker_package_sha256','telemetry_layer_sha256','function_prefix')}
     need(manifest.get('generation')==expected,'EPOCH_GENERATION_CHANGED')
     index=load_generation_index(generation,config)
-    index_raw=read(root,manifest['deployment_index_ref'])
+    index_raw=runtime_read(manifest['deployment_index_ref'])
     need(index_raw==generation_index_path(generation).read_bytes() and json.loads(index_raw)==index,'EPOCH_DEPLOYMENT_INDEX_CHANGED')
-    equivalence=json.loads(read(root,manifest['native_equivalence_ref']))
+    equivalence=json.loads(runtime_read(manifest['native_equivalence_ref']))
     need(equivalence.get('status')=='PASS' and equivalence.get('generation')==expected and equivalence.get('worker_package_sha256')==generation.worker_package_sha256 and equivalence.get('telemetry_layer_sha256')==generation.telemetry_layer_sha256,'EPOCH_NATIVE_EQUIVALENCE_MISSING')
-    validate_equivalence_action(root,manifest,equivalence)
+    validate_equivalence_action(root,manifest,equivalence,context=context)
     # Normal native gates remain provenance-backed and config-bound; never accept manifest booleans.
     from campaign import require_gate
     for name in ('deploy','readiness','stress'):
@@ -125,7 +144,9 @@ def validate_epoch_document(root,config,order,records,generation,manifest):
     definition['approved_cell_caps']={'Q3-sf1-m3072-n1':9}
     view=a.view_from_native_identity(binding,records,index,order,definition,a.native_subset((root/'evidence/qualification/calibration-epoch-controller-candidate-v3/original-controller.py').read_bytes()),
        old_runtime=json.loads(read(root,p['previous_generation_index_ref'])),new_runtime=index,root=root,
-       config_ref=manifest['config_ref'],freeze_ref=manifest['source_freeze_ref'],build_ref=manifest['build_manifest_ref'])
+       config_ref=context.mapped(manifest['config_ref']) if context else manifest['config_ref'],
+       freeze_ref=context.mapped(manifest['source_freeze_ref']) if context else manifest['source_freeze_ref'],
+       build_ref=context.mapped(manifest['build_manifest_ref']) if context else manifest['build_manifest_ref'])
     need(manifest['config_ref']['path']=='config/campaign.json' and manifest['source_freeze_ref']['path']=='evidence/source/freeze.json' and manifest['build_manifest_ref']['path']=='evidence/build/manifest.json','EPOCH_CURRENT_REFERENCES')
     view.runtime_identity=expected;view.manifest_sha256=hashlib.sha256((json.dumps(manifest,sort_keys=True,indent=2)+'\n').encode()).hexdigest()
     return view
@@ -150,8 +171,8 @@ def admit_dispatch(root,config,cell,deployment):
     need(view.states[cid].can_dispatch(),'EPOCH_CELL_CAP_OR_COMPLETE')
     # Resolve actual index again; never trust an arbitrary deployment argument.
     from deployment_generation import resolve_generation,load_generation_index
-    from controller import build_artifact_path
-    gen=resolve_generation(root,config,build_artifact_path(root,'worker_package_path','worker.zip'),build_artifact_path(root,'telemetry_layer_path','telemetry-layer.zip'))
+    from controller import build_artifact_path,resolve_controller_generation
+    gen,_=resolve_controller_generation(root,config,build_artifact_path(root,'worker_package_path','worker.zip'),build_artifact_path(root,'telemetry_layer_path','telemetry-layer.zip'),purpose='calibration')
     actual=next(r for r in load_generation_index(gen,config)['functions'] if r['memory_mb']==cell['memory_mb'])
     need(deployment==actual,'EPOCH_DISPATCH_DEPLOYMENT_CHANGED')
     return assert_dispatch_budget(root,config,'calibration')
@@ -178,10 +199,11 @@ def verify_native_input_equivalence(root,p,generation):
     return {'worker_input_files':len(old_inputs),'identical_native_inputs':True}
 
 
-def validate_equivalence_action(root,manifest,equivalence):
+def validate_equivalence_action(root,manifest,equivalence,context=None):
     """Validate actual native ActionReceipt formats without rewriting their bytes."""
     root=Path(root).resolve()
-    terminal=json.loads(read(root,manifest['native_equivalence_action_ref']))
+    runtime_read=lambda ref: context.read(ref) if context else read(root,ref)
+    terminal=json.loads(runtime_read(manifest['native_equivalence_action_ref']))
     need(terminal.get('status')=='SUCCEEDED' and terminal.get('exit_code')==0 and terminal.get('operation')=='calibration-epoch-native-equivalence' and terminal.get('result')==equivalence,'EPOCH_EQUIVALENCE_ACTION_NOT_SUCCESSFUL')
     normalized=[]
     for item in terminal.get('inputs',[]):
@@ -189,13 +211,16 @@ def validate_equivalence_action(root,manifest,equivalence):
         need(path.is_absolute() and path.is_relative_to(root),'EPOCH_ACTION_INPUT_OUTSIDE_ROOT')
         relative=str(path.relative_to(root))
         from archive import contained
-        actual=contained(root,relative);raw=actual.read_bytes()
+        if context:
+            raw=context.read({'path':relative,'sha256':item['sha256']})
+        else:
+            actual=contained(root,relative);raw=actual.read_bytes()
         reference={'path':relative,'bytes':len(raw),'sha256':item['sha256']}
-        read(root,reference);normalized.append(reference)
+        runtime_read(reference);normalized.append(reference)
     need(all(r in normalized for r in (manifest['source_freeze_ref'],manifest['build_manifest_ref'],manifest['deployment_index_ref'])),'EPOCH_EQUIVALENCE_INPUT_BINDINGS')
     outputs=terminal.get('outputs',[])
     need(manifest['native_equivalence_ref'] in outputs,'EPOCH_EQUIVALENCE_OUTPUT_BINDING')
-    for output in outputs:read(root,output)
+    for output in outputs:runtime_read(output)
     return {'native_action_receipt_verified':True,'inputs':normalized,'outputs':outputs}
 
 
@@ -208,7 +233,7 @@ def controller_only_historical_paths(root):
     need(not path.is_symlink(),'EPOCH_POLICY_SYMLINK')
     stat=path.stat();stamp=(str(root),stat.st_dev,stat.st_ino,stat.st_mtime_ns,stat.st_size)
     cached=_HISTORICAL_STAT_CACHE.get(stamp)
-    if cached is not None:return _HISTORICAL_PATH_CACHE[cached]|review_dependency_paths(root)
+    if cached is not None:return controller_dependency_union(root,_HISTORICAL_PATH_CACHE[cached])
     need(stat.st_size<=32*1024*1024,'EPOCH_POLICY_METADATA_CAP')
     raw=path.read_bytes();key=(str(root),hashlib.sha256(raw).hexdigest())
     if key not in _HISTORICAL_PATH_CACHE:
@@ -230,7 +255,7 @@ def controller_only_historical_paths(root):
         need(0<len(paths)<=100000 and len(paths)==len(set(paths)),'EPOCH_HISTORICAL_PATH_SET')
         _HISTORICAL_PATH_CACHE[key]=frozenset(paths)
     _HISTORICAL_STAT_CACHE[stamp]=key
-    return _HISTORICAL_PATH_CACHE[key]|review_dependency_paths(root)
+    return controller_dependency_union(root,_HISTORICAL_PATH_CACHE[key])
 
 
 _REVIEW_DEPENDENCY_CACHE={}
@@ -251,3 +276,57 @@ def review_dependency_paths(root,refresh=False):
     review=json.loads(read(root,ref));raw=contract.read_bytes()
     need(review.get('status')=='BOUNDED_GO_FOR_CALIBRATION_EPOCH_AUDITOR_SOURCE_COMPATIBILITY_NOT_CLOUD_ADMISSION' and review.get('source_contract_ref')=={'path':'python/calibration_epoch_auditor_contract.json','bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()},'EPOCH_AUDITOR_REVIEW_NOT_BOUND')
     result=frozenset({ref['path']});_REVIEW_DEPENDENCY_CACHE[key]=result;return result
+
+
+_RUNTIME_DEPENDENCY_CACHE={}
+def runtime_dependency_paths(root):
+    from calibration_epoch_runtime import source_refs,BINDING,original_review_dependency_paths
+    root=Path(root).resolve();path=root/BINDING
+    if not path.exists():return frozenset()
+    need(not path.is_symlink(),'EPOCH_RUNTIME_BINDING_SYMLINK')
+    raw=path.read_bytes();need(len(raw)<=32*1024*1024,'EPOCH_RUNTIME_BINDING_CAP')
+    key=(str(root),hashlib.sha256(raw).hexdigest())
+    if key in _RUNTIME_DEPENDENCY_CACHE:return _RUNTIME_DEPENDENCY_CACHE[key]
+    refs=source_refs(root)
+    original_reviews=original_review_dependency_paths(root)
+    paths=set()
+    for ref in refs:
+        rel=Path(ref['path'])
+        need(rel.is_relative_to('evidence/source/objects') or rel.is_relative_to('evidence/qualification/calibration-epoch-runtime-bridge-v1') or str(rel) in original_reviews,'EPOCH_RUNTIME_DEPENDENCY_NAMESPACE')
+        paths.add(str(rel))
+    result=frozenset(paths)
+    _RUNTIME_DEPENDENCY_CACHE[key]=result
+    return result
+
+
+_PRIOR_CONTRACT_PATH_CACHE={}
+def prior_contract_dependency_paths(root):
+    root=Path(root).resolve()
+    if str(root) in _PRIOR_CONTRACT_PATH_CACHE:return _PRIOR_CONTRACT_PATH_CACHE[str(root)]
+    refs=[{'path': 'evidence/qualification/calibration-epoch-final-auditor-contract-v1/history/original-source-contract.json', 'bytes': 3322, 'sha256': '5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5'}, {'path': 'evidence/qualification/calibration-epoch-final-auditor-contract-v1/history/original-source-review.json', 'bytes': 2631, 'sha256': '45d9a66adb0991f3996c57c43007dd74a6e67526c4b0e1250350026dc03a7aab'}]
+    for ref in refs:read(root,ref)
+    result=frozenset(ref['path'] for ref in refs)
+    _PRIOR_CONTRACT_PATH_CACHE[str(root)]=result
+    return result
+
+
+_CONTROLLER_DEPENDENCY_UNION_CACHE={}
+def controller_dependency_union(root,historical):
+    review=review_dependency_paths(root)
+    runtime=runtime_dependency_paths(root)
+    prior=prior_contract_dependency_paths(root)
+    replay=replay_dependency_paths(root)
+    key=(str(Path(root).resolve()),historical,review,runtime,prior,replay)
+    if key not in _CONTROLLER_DEPENDENCY_UNION_CACHE:
+        _CONTROLLER_DEPENDENCY_UNION_CACHE[key]=historical|review|runtime|prior|replay
+    return _CONTROLLER_DEPENDENCY_UNION_CACHE[key]
+
+
+REPLAY_DEPENDENCY_REFS=[{'path': 'evidence/qualification/calibration-epoch-controller-candidate-v5/epoch_candidate.py', 'bytes': 17288, 'sha256': '0afcf1fe63e80a46531128cba52e1800510d7993572c1e4863a0dbc5b42bd4b3'}, {'path': 'evidence/qualification/calibration-epoch-controller-candidate-v5/historical-source-map.json', 'bytes': 476, 'sha256': 'dcd056935854421c74e61bcc099d2f98419b854055152d3f6c487ad6b4bb1cfe'}]
+_REPLAY_PATHS_CACHE={}
+def replay_dependency_paths(root):
+    root=Path(root).resolve();key=str(root)
+    if key not in _REPLAY_PATHS_CACHE:
+        for ref in REPLAY_DEPENDENCY_REFS:read(root,ref)
+        _REPLAY_PATHS_CACHE[key]=frozenset(ref['path'] for ref in REPLAY_DEPENDENCY_REFS)
+    return _REPLAY_PATHS_CACHE[key]

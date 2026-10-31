@@ -1451,7 +1451,7 @@ def validate_worker_compatibility(receipt, *, previous, current,
 def validate_calibration_epoch_source_contract(root, receipt, previous_sources, current_sources):
     """Authenticate a separately reviewed finite source delta without altering old receipt."""
     from archive import contained
-    from calibration_epoch_admission import controller_only_historical_paths, policy, review_dependency_paths
+    from calibration_epoch_admission import controller_only_historical_paths, policy, review_dependency_paths, runtime_dependency_paths, prior_contract_dependency_paths, replay_dependency_paths
     root=Path(root).resolve()
     contract_name='python/calibration_epoch_auditor_contract.json'
     review_name='python/calibration_epoch_auditor_review.json'
@@ -1488,7 +1488,7 @@ def validate_calibration_epoch_source_contract(root, receipt, previous_sources, 
     p=policy(root)
     historical=controller_only_historical_paths(root)
     refs={r['path']:r for r in p['historical_source_refs']}
-    if historical!=set(refs)|set(review_dependency_paths(root)) or any(current_sources.get(name)!=ref['sha256'] for name,ref in refs.items()):
+    if historical!=set(refs)|set(review_dependency_paths(root))|set(runtime_dependency_paths(root))|set(prior_contract_dependency_paths(root))|set(replay_dependency_paths(root)) or any(current_sources.get(name)!=ref['sha256'] for name,ref in refs.items()):
         raise SessionAuditError('EPOCH_AUDITOR_HISTORICAL_SOURCE_MAP_CHANGED')
     required={'python/archive.py','python/campaign.py','python/controller.py','python/platform_logs.py',
        'python/archive_auditor_session.py','python/calibration_epoch_admission.py','python/calibration_epoch_platform.py'}
@@ -1496,13 +1496,22 @@ def validate_calibration_epoch_source_contract(root, receipt, previous_sources, 
     if not isinstance(managed,dict) or not required<=set(managed):
         raise SessionAuditError('EPOCH_AUDITOR_MANAGED_SOURCE_SET')
     legacy=set(receipt['controller_only_changed_paths'])-{'python/archive_auditor_binding.json'}
-    if set(managed)!=required|legacy:
+    extension={'python/model_production_adapter/promotion.py', 'python/model_production_adapter/controller_bridge.py', 'python/t_witness.py', 'python/model_production_adapter/runtime/legacy/static_descriptor_parser.py', 'python/output_fixture_contract.py', 'python/model_production_adapter/runtime/legacy/historical_v2_inference.py', 'python/model_production_adapter/analysis/model-protocol.json', 'python/model_production_adapter/__init__.py', 'python/calibration_epoch_reference_map.py', 'python/layer_boundary.py', 'python/model_production_adapter/runtime/adapter-pins.json', 'python/model_production_adapter/runtime/legacy/T_descriptor_selector.py', 'python/model_production_adapter/issuer-pins.json', 'python/model_production_adapter/native_issuer.py', 'python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py', 'python/model_production_adapter/runtime/legacy/closure.json', 'python/model_production_adapter/runtime/legacy/rust_debug.py', 'python/model_production_adapter/cli.py', 'python/model_production_adapter/runtime/legacy/application_timing.py', 'python/model_production_adapter/runtime/legacy/actions.py', 'python/model_production_adapter/pipeline.py', 'python/model_production_adapter/auxiliary.py', 'python/model_production_adapter/refit.py', 'python/model_production_adapter/runtime/legacy/legacy_science.py', 'python/model_production_adapter/scientific_loader.py', 'python/model_production_adapter/excluded.py', 'python/model_production_adapter/runtime/core.py', 'python/calibration_epoch_runtime.py', 'python/worker_roles.py', 'python/model_production_adapter/runtime/schema4.py', 'python/model_production_adapter/operations_hook.py', 'python/model_production_adapter/runtime/legacy/workloads.py', 'python/model_production_adapter/runtime/legacy/plan_diff.py', 'python/auxiliary_roles.py', 'python/model_production_adapter/runtime/foundation.py', 'python/model_production_adapter/runtime/legacy/reporting.py', 'python/model_production_adapter/runtime/legacy/historical_transfer.py'}
+    runtime_binding={'python/calibration_epoch_runtime_binding.json'} if (root/'python/calibration_epoch_runtime_binding.json').exists() else set()
+    if set(managed)!=required|legacy|extension|runtime_binding:
         raise SessionAuditError('EPOCH_AUDITOR_MANAGED_SOURCE_SET')
     if any(current_sources.get(name)!=expected or not _sha(expected) for name,expected in managed.items()):
         raise SessionAuditError('EPOCH_AUDITOR_MANAGED_SOURCE_BYTES_CHANGED')
     # A different running validator cannot claim this reviewed source map.
     if managed['python/archive_auditor_session.py']!=sha256_bytes(Path(__file__).read_bytes()):
         raise SessionAuditError('EPOCH_AUDITOR_VALIDATOR_BYTES_CHANGED')
+    prior=contract.get('preserved_original_contract_refs')
+    if not isinstance(prior,list) or len(prior)!=2:
+        raise SessionAuditError('EPOCH_AUDITOR_ORIGINAL_CONTRACT_HISTORY_MISSING')
+    for ref in prior:
+        load_ref(ref)
+        if current_sources.get(ref['path'])!=ref['sha256']:
+            raise SessionAuditError('EPOCH_AUDITOR_ORIGINAL_CONTRACT_HISTORY_NOT_FROZEN')
     extras=set(managed)|historical|{static_policy_name,contract_name,review_name}
     return {'status':'SEPARATELY_REVIEWED_FINITE_CALIBRATION_EPOCH_SOURCE_DELTA',
        'contract_ref':contract_ref,'review_pointer_ref':pointer_ref,'review_ref':pointer['review_ref'],

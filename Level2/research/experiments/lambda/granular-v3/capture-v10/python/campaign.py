@@ -33,7 +33,7 @@ CLOSURE_EVIDENCE_DIRECTORIES = (
     'raw', 'attempts', 'sealed-reserve', 'source', 'build', 'references', 'models',
     'predictions', 'reports', 'derived', 'inputs', 'metadata', 'plans', 'plans-r2',
     'historical', 'historical-import', 'platform', 'orders', 'qualification',
-    'validation', 'sources', 'dependencies', 'deployment', 'budget', 'receipts',
+    'validation', 'model-inputs', 'sources', 'dependencies', 'deployment', 'budget', 'receipts',
     'reviews', 'operations', 'state', 'calibration', 'discovery', 'confirmation', 'remote-cache',
 )
 
@@ -989,6 +989,9 @@ def current_status(root, config):
 
 def dispatch(args, root, config, directory):
     command = args.command
+    if command in ('model-freeze4','model-report4','model-replay4','model-refit4'):
+        from model_production_adapter.operations_hook import execute
+        return execute(args, root, config, directory, require_gate, verify_sources)
     if command == 'prepare':
         return prepare(root, config)
     if command == 'historical':
@@ -1074,7 +1077,12 @@ def dispatch(args, root, config, directory):
             require_gate(root, prerequisites[block])
         return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
     if command == 'qualification':
-        return qualify_capture(root, config)
+        result = qualify_capture(root, config)
+        if getattr(args, 'auxiliary_role_manifest', None):
+            from auxiliary_roles import qualification_artifacts
+            result['artifact_paths'] = [*result.get('artifact_paths', []),
+                *qualification_artifacts(root, config, args.auxiliary_role_manifest)]
+        return result
     if command == 'operator-mapping':
         require_gate(root, 'readiness')
         exported = Path(directory) / 'readiness.jsonl'
@@ -1215,9 +1223,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['prepare', 'historical', 'references', 'verify-local', 'freeze-source', 'verify-archive', 'build', 'forecast', 'usage', 'inputs', 'input-heads', 'deploy', 'smoke',
         'readiness', 'stress', 'calibration', 'overhead', 'qualification', 'operator-mapping', 'auxiliary', 'discovery', 'freeze', 'confirmation',
-        'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal'])
+        'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal', 'model-freeze4', 'model-report4', 'model-replay4', 'model-refit4'])
     parser.add_argument('--deployment-purpose', choices=['calibration'], help='Explicit fresh calibration epoch creation; ordinary deploy remains unchanged.')
     parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--auxiliary-role-manifest', type=Path)
+    parser.add_argument('--aux-model-input-manifest', type=Path)
     parser.add_argument('--source', type=Path); parser.add_argument('--output', type=Path)
     parser.add_argument('--manifest', type=Path); parser.add_argument('--block')
     parser.add_argument('--archive-scope', choices=['full-local', 'local-analysis', 'remote-complete'], default='full-local')
@@ -1233,19 +1243,21 @@ def main(argv=None):
         parser.error('limit must be positive')
     if args.output and not args.output.is_absolute():
         args.output = root / args.output
+    if args.auxiliary_role_manifest is not None and args.command != 'qualification':
+        parser.error('--auxiliary-role-manifest is valid only for qualification')
     with campaign_lock(root):
         if args.command in ('status', 'render-journal'):
             result = dispatch(args, root, config, None)
             print(json.dumps(result, default=str)); return
         # A completed immutable gate is resumed only if all its artifacts still match.
-        effective_gate = 'platform-' + args.block if args.command == 'platform' and args.block else args.command
+        effective_gate = 'platform-' + args.block if args.command == 'platform' and args.block else {'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4','model-refit4':'model-refit4'}.get(args.command,args.command)
         if gate_path(root, effective_gate).exists() and gate_is_current(root, effective_gate):
             print(json.dumps({'status': 'ALREADY_COMPLETED_AND_VERIFIED', 'command': args.command})); return
         receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
             lambda directory: dispatch(args, root, config, directory), inputs=[root / 'config/campaign.json', *sorted((root / 'python').glob('*.py'))],
             why='Execute the approved granular capture plan with durable, independently checkable evidence.')
         result = receipt['result']
-        unconditionally_gated = ('prepare', 'references', 'verify-local', 'freeze-source', 'build', 'forecast', 'inputs', 'input-heads', 'deploy', 'qualification', 'operator-mapping', 'freeze', 'report', 'close', 'archive-upload')
+        unconditionally_gated = ('model-freeze4','model-report4','model-replay4','model-refit4','prepare', 'references', 'verify-local', 'freeze-source', 'build', 'forecast', 'inputs', 'input-heads', 'deploy', 'qualification', 'operator-mapping', 'freeze', 'report', 'close', 'archive-upload')
         if args.command in unconditionally_gated or (result.get('state') == 'CAPTURE_COMPLETE' and args.command != 'smoke') or (args.command == 'platform' and result.get('platform_gate_eligible')):
             if args.command == 'readiness' and result.get('exhausted_cells'):
                 raise ValueError('READINESS_CELLS_EXHAUSTED; raw failures retained, readiness gate not passed')
