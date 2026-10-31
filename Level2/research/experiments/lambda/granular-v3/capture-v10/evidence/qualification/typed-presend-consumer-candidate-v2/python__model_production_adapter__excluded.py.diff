@@ -1,0 +1,12 @@
+--- current/python/model_production_adapter/excluded.py
++++ candidate/python/model_production_adapter/excluded.py
+@@ -32,6 +32,9 @@
+    if evidence_mode=='NATIVE_CAPTURE':p.f.need(attempt_id==OWNER_ATTEMPT and record['cell_id']==OWNER_CELL and record['block']=='calibration'and owner_ref['sha256']==OWNER_SHA,'OWNER_WAIVER_EXACT_ORIGINAL_ONLY')
+    else:p.f.need(evidence_mode=='SYNTHETIC_ONLY'and owner.get('policy_scope')=='EXACT_SYNTHETIC_ATTEMPT_ONLY','SYNTHETIC_OWNER_POLICY_LABEL')
+    p.f.need(owner.get('attempt_id')==attempt_id and owner.get('cell_id')==record['cell_id']and owner.get('approved_by')=='human_owner'and owner.get('status')=='OWNER_APPROVED_TRANSPORT_AMBIGUITY_CONTINUATION','OWNER_DECISION_SUBJECT');p.f.need(t.get('owner_decision_sha256')==owner_ref['sha256']and t.get('original_attempt_retried')is False and t.get('execution_proven')is False and t.get('nonexecution_proven')is False and t.get('conditioning_reset')is True,'OWNER_RESOLUTION_PRESERVES_UNCERTAINTY');p.f.need(not record.get('stages_ns')and record.get('model_stages_ns')is None and t.get('timing_values')is None,'OWNER_RESOLUTION_NO_TIMING');category='TRANSPORT_AMBIGUITY'
++  elif t.get('outcome')=='PROVEN_NONEXECUTION_BEFORE_SEND':
++   from presend_resolution import validate
++   validate(root,t,d);category='PROVEN_NONEXECUTION_BEFORE_SEND'
+   elif t.get('outcome')=='DEFINITE_REJECTION_NO_EXECUTION':
+    p.f.need('error_response'in objects,'DEFINITE_REJECTION_RESPONSE_REQUIRED');error=json.loads(objects['error_response']);p.f.need(error.get('Error',{}).get('Code')in ('AccessDeniedException','ResourceNotFoundException','InvalidParameterValueException','TooManyRequestsException')and error.get('ResponseMetadata',{}).get('HTTPStatusCode')in (400,403,404,429),'DEFINITE_REJECTION_NATIVE_RESPONSE');category='DEFINITE_REJECTION_NO_EXECUTION'
+   else:raise ValueError('UNKNOWN_NATIVE_RESOLUTION_NOT_A_WAIVER')

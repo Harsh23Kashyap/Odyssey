@@ -1,0 +1,37 @@
+{
+  "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore-1.43.103.dist-info/METADATA": {
+    "bytes": 5570,
+    "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/ce0b1a834589d6d8a9860b3d299bc34f6538cfd63cd641abd56ac9e35805de57",
+    "sha256": "ce0b1a834589d6d8a9860b3d299bc34f6538cfd63cd641abd56ac9e35805de57"
+  },
+  "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/client.py": {
+    "bytes": 54779,
+    "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/0e7b790ccb6aa2ca34803c6878aaead7db9108eee4e3fba0aa66008b647967f9",
+    "sha256": "0e7b790ccb6aa2ca34803c6878aaead7db9108eee4e3fba0aa66008b647967f9"
+  },
+  "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/credentials.py": {
+    "bytes": 101908,
+    "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/38f95561c553c7e76d9da6d23d30a779dcfb0403a254cb98562e92e12cc0b0e8",
+    "sha256": "38f95561c553c7e76d9da6d23d30a779dcfb0403a254cb98562e92e12cc0b0e8"
+  },
+  "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/endpoint.py": {
+    "bytes": 17469,
+    "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/0ce924a118e3ad98a2c71293541508efc1b3e0f84fb1b80272394829ba656262",
+    "sha256": "0ce924a118e3ad98a2c71293541508efc1b3e0f84fb1b80272394829ba656262"
+  },
+  "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/signers.py": {
+    "bytes": 34984,
+    "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/3340dfd41a217eea8a8418eabeab1a00c68a21057b75c3b094c0fc33d2e1f17e",
+    "sha256": "3340dfd41a217eea8a8418eabeab1a00c68a21057b75c3b094c0fc33d2e1f17e"
+  },
+  "python/campaign.py": {
+    "bytes": 83458,
+    "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-historical-source/bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf",
+    "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+  },
+  "python/controller.py": {
+    "bytes": 179339,
+    "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-historical-source/2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da",
+    "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+  }
+}

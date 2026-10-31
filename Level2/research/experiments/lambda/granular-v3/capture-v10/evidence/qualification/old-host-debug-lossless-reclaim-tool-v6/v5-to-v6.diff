@@ -1,0 +1,97 @@
+--- frozen-v5/tool.py
++++ v6/tool.py
+@@ -4,6 +4,8 @@
+ HERE=Path(__file__).resolve().parent;CAPTURE=HERE.parents[2];REPO=CAPTURE.parents[5]
+ PLAN=CAPTURE/'evidence/qualification/old-host-debug-headroom-plan-v1';PLAN_SHA='970dbb41e8399c5fa9ee2f48d42b4b60fac4515650838afc9590d4a3782fe96e'
+ MIN=51539607552;MARGIN=128*1024**2;CAP=384*1024**2;METADATA_CAP=4*1024**2;CENSUS_BYTES_CAP=512*1024**2;CENSUS_FILES_CAP=4096
++RESTORE_POLICY_SHA='dbb5c46fa953d9eb6c4d0c7f0ed54e521eedf6b0c287fc8e04d86ee85e0339d9'
++RESTORE_POLICY=Path(__file__).with_name('restore-policy.json')
+ def need(ok,message):
+  if not ok:raise ValueError(message)
+ def encoded(v):return(json.dumps(v,sort_keys=True,indent=2)+'\n').encode()
+@@ -41,8 +43,9 @@
+ def native_lock(root):
+  sys.path.insert(0,str(CAPTURE/'python'));from actions import campaign_lock
+  return campaign_lock(CAPTURE if Path(root).resolve()==REPO else Path(root).resolve())
+-def meta(path,value,free):
+- raw=encoded(value);existing=sum(p.stat().st_size for p in path.parent.glob('*.json')if p.is_file());need(existing+len(raw)<=METADATA_CAP,'METADATA_BUDGET');need(free()>=MIN+MARGIN+len(raw),'METADATA_HEADROOM');create(path,value);need(free()>=MIN+MARGIN,'FINAL_METADATA_HEADROOM')
++def meta(path,value,free,*,minimum_free=None):
++ minimum_free=MIN+MARGIN if minimum_free is None else minimum_free
++ raw=encoded(value);existing=sum(p.stat().st_size for p in path.parent.glob('*.json')if p.is_file());need(existing+len(raw)<=METADATA_CAP,'METADATA_BUDGET');need(free()>=minimum_free+len(raw),'METADATA_HEADROOM');create(path,value);need(free()>=minimum_free,'FINAL_METADATA_HEADROOM')
+ def strings(value):
+  if isinstance(value,str):yield value
+  elif isinstance(value,dict):
+@@ -163,8 +166,8 @@
+     historical=review.get('superseded_review_refs',[]);need(isinstance(historical,list) and len(historical)<=8,'FINITE_SUPERSEDED_REVIEWS');oldreviews={}
+     allowed_tools={sha(Path(__file__))}
+     if root==REPO:
+-        for version in ('v3','v4'):
+-            path=CAPTURE/'evidence/qualification'/('old-host-debug-lossless-reclaim-tool-'+version)/'tool.py';expected={'v3':'a1232e222a3bb6db96b042b931b900f325ff4e0b057f6f26576192eea64dfdf5','v4':'a7177773f2c70a720b389dece28d8c3a3535a1b5457dc71eaf97547b212b3413'}[version];need(sha(path)==expected,'FROZEN_HISTORICAL_TOOL_CHANGED');allowed_tools.add(expected);refs.append(ref(root,path))
++        for version in ('v3','v4','v5'):
++            path=CAPTURE/'evidence/qualification'/('old-host-debug-lossless-reclaim-tool-'+version)/'tool.py';expected={'v5':'655dd2b00376f4d566192a088c898f8452ee5d0c5a520ad3da5caa3263c4f75d','v3':'a1232e222a3bb6db96b042b931b900f325ff4e0b057f6f26576192eea64dfdf5','v4':'a7177773f2c70a720b389dece28d8c3a3535a1b5457dc71eaf97547b212b3413'}[version];need(sha(path)==expected,'FROZEN_HISTORICAL_TOOL_CHANGED');allowed_tools.add(expected);refs.append(ref(root,path))
+     archive_tool=Path(action['argv'][2]);archive_tool=archive_tool if archive_tool.is_absolute()else Path(action['cwd'])/archive_tool;need(archive_tool.is_relative_to(root) and sha(safe(root,str(archive_tool.relative_to(root))))in allowed_tools,'ORIGINAL_ARCHIVE_TOOL_JOIN');refs.append(ref(root,archive_tool))
+     for oldref in historical:
+         old=json.loads(checked(root,oldref).read_bytes());need(old.get('status')=='ROOT_APPROVED_EXACT_EIGHT_OLD_HOST_RECLAIM' and old.get('archive_receipt_ref')==receipt_ref and old.get('selected_paths')==paths and old.get('independent_assessment_ref')==assessment_ref and old.get('tool_sha256')in allowed_tools,'SUPERSEDED_REVIEW_ARCHIVE_SCOPE');oldreviews[oldref['sha256']]=(oldref,old);refs.append(oldref)
+@@ -192,13 +195,23 @@
+     if review.get('source_independent_review_ref')is not None:checked(root,review['source_independent_review_ref']);refs.append(review['source_independent_review_ref'])
+     return refs
+ 
+-def _reclaim(root,plan,archive_receipt_ref,review_ref,transaction,*,liveness=no_open_files,inspection=None,after_unlink=lambda path:None):
++def _reclaim(root,plan,archive_receipt_ref,review_ref,transaction,*,liveness=no_open_files,inspection=None,after_unlink=lambda path:None,restore_headroom_only=False):
+  root=Path(root).resolve();transaction=Path(transaction);need(transaction.is_relative_to(root) and '..'not in transaction.parts,'TRANSACTION_SCOPE');safe(root,str(transaction.relative_to(root)));receipt=json.loads(checked(root,archive_receipt_ref).read_bytes());review=json.loads(checked(root,review_ref).read_bytes());rows=selection(plan);index=index_for(plan)
++ need(type(restore_headroom_only)is bool,'RESTORE_MODE_BOOL')
++ free_now=lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize
++ if restore_headroom_only:
++  need(sha(RESTORE_POLICY)==RESTORE_POLICY_SHA and review.get('restore_headroom_policy_sha256')==RESTORE_POLICY_SHA,'EXACT_ROOT_RESTORE_POLICY_REQUIRED')
++  need(free_now()>=MARGIN+METADATA_CAP,'RESTORE_METADATA_RESERVATION_REQUIRED')
++  projected=sum(r['stat']['blocks']*512 for r in rows if safe(root,r['path']).exists())
++  need((transaction/'intent.json').exists() or free_now()+projected>=MIN+MARGIN+METADATA_CAP,'PROJECTED_RECLAIM_CANNOT_RESTORE_HEADROOM')
++ else:need(review.get('restore_headroom_policy_sha256')is None,'RESTORE_FLAG_REQUIRED')
++ def reclaim_meta(path,value,free):return meta(path,value,free,minimum_free=MARGIN+METADATA_CAP if restore_headroom_only else None)
+  need(review.get('status')=='ROOT_APPROVED_EXACT_EIGHT_OLD_HOST_RECLAIM' and review.get('archive_receipt_ref')==archive_receipt_ref and review.get('selected_paths')==[r['path']for r in rows] and review.get('tool_sha256')==sha(Path(__file__)),'EXACT_ROOT_REVIEW_REQUIRED');need(receipt['status']=='LOSSLESS_ARCHIVE_FULL_STREAM_VERIFIED_NO_DELETION' and receipt['selected_paths']==review['selected_paths'],'VERIFIED_ARCHIVE_REQUIRED');archive=checked(root,receipt['archive_ref']);checked(root,receipt['index_ref']);verify_archive(archive,index);protected(root,plan);pack_intent_ref=verified_pack_intent(root,plan,archive_receipt_ref,receipt,index);historical_refs=provenance_refs(root,plan,archive_receipt_ref,receipt,pack_intent_ref,review);inspection=inspection or fresh_inspection;initial=inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,pack_intent_ref,*historical_refs,*progress_refs(root,transaction,rows),*([ref(root,transaction/'intent.json')]if(transaction/'intent.json').exists()else[])])
+  need(not (transaction/'terminal.json').exists(),'TERMINAL_TRANSACTION_REFUSED');intent=transaction/'intent.json';expected={'archive_receipt_ref':archive_receipt_ref,'review_ref':review_ref,'rows':rows,'protected_refs':plan['current_protected_refs'],'inspection':initial}
++ if restore_headroom_only:expected.update(restore_headroom_only=True,restore_headroom_policy_sha256=RESTORE_POLICY_SHA)
+  if intent.exists():need(json.loads(intent.read_bytes())==expected,'RECLAIM_INTENT_CHANGED')
+  else:
+-  need(not transaction.exists(),'FOREIGN_TRANSACTION_DIRECTORY');sources(root,rows);liveness(root,rows);meta(intent,expected,lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize)
++  need(not transaction.exists(),'FOREIGN_TRANSACTION_DIRECTORY');sources(root,rows);liveness(root,rows);reclaim_meta(intent,expected,lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize)
+  # All remaining BEFORE bytes/stat and protected refs are checked before any unlink.
+  sources(root,rows,allow_absent=True);liveness(root,rows);protected(root,plan)
+  for number,row in enumerate(rows):
+@@ -206,24 +219,31 @@
+   if progress.exists():
+    need(not progress.is_symlink(),'PROGRESS_SYMLINK');record=json.loads(progress.read_bytes());need(record.get('path')==row['path'] and record.get('sha256')==row['sha256'] and record.get('status')in ('UNLINKED_EXACT_SELECTED_CACHE_FILE','ABSENT_AFTER_DURABLE_INTENT_NOT_ATTRIBUTED'),'PROGRESS_CHANGED');need(not path.exists(),'RECREATED_PATH_PRESERVED');continue
+   if path.exists():
++   if restore_headroom_only:need(sha(RESTORE_POLICY)==RESTORE_POLICY_SHA,'RESTORE_POLICY_CHANGED')
+    protected(root,plan);checked(root,pack_intent_ref)
+    for historical_ref in historical_refs:checked(root,historical_ref)
+    liveness(root,rows);need(inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,pack_intent_ref,*historical_refs,ref(root,intent),*progress_refs(root,transaction,rows)])==initial,'REFERENCE_OR_LIVENESS_CHANGED');sources(root,[row]);path.unlink();sync(path.parent);after_unlink(path);status='UNLINKED_EXACT_SELECTED_CACHE_FILE'
+   else:status='ABSENT_AFTER_DURABLE_INTENT_NOT_ATTRIBUTED'
+-  meta(progress,{'path':row['path'],'sha256':row['sha256'],'status':status},lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize)
+- protected(root,plan);terminal={'status':'EXACT_EIGHT_SELECTED_PATHS_ABSENT_ARCHIVE_RETAINED','selected_paths':review['selected_paths'],'archive_ref':receipt['archive_ref'],'directories_removed':0};meta(transaction/'terminal.json',terminal,lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize);return terminal
++  reclaim_meta(progress,{'path':row['path'],'sha256':row['sha256'],'status':status},lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize)
++ protected(root,plan);terminal={'status':'EXACT_EIGHT_SELECTED_PATHS_ABSENT_ARCHIVE_RETAINED','selected_paths':review['selected_paths'],'archive_ref':receipt['archive_ref'],'directories_removed':0}
++ if restore_headroom_only:
++  observed=free_now();terminal.update(status='EXACT_EIGHT_ABSENT_HEADROOM_RESTORED' if observed>=MIN+MARGIN+METADATA_CAP else 'EXACT_EIGHT_ABSENT_HEADROOM_RESTORE_INCOMPLETE',restore_headroom_policy_sha256=RESTORE_POLICY_SHA,actual_free_before_terminal_bytes=observed,required_floor_plus_margin_bytes=MIN+MARGIN,dispatch_authorized=False,headroom_measurement_scope='BEFORE_TERMINAL_WRITE_NOT_A_SPACE_RESERVATION')
++ reclaim_meta(transaction/'terminal.json',terminal,free_now)
++ if restore_headroom_only and terminal['status']=='EXACT_EIGHT_ABSENT_HEADROOM_RESTORED':need(free_now()>=MIN+MARGIN,'RESTORE_TERMINAL_HEADROOM_CHANGED')
++ return terminal
+ def reclaim(root,plan,archive_receipt_ref,review_ref,transaction,**kwargs):
++ if kwargs.get('restore_headroom_only'):need(os.statvfs(root).f_bavail*os.statvfs(root).f_frsize>=MARGIN+METADATA_CAP,'RESTORE_METADATA_RESERVATION_REQUIRED')
+  try:
+   with native_lock(root):return _reclaim(root,plan,archive_receipt_ref,review_ref,transaction,**kwargs)
+  except BaseException as error:
+   transaction=Path(transaction)
+   if transaction.is_relative_to(Path(root).resolve()) and '..'not in transaction.parts and (transaction/'intent.json').is_file() and not (transaction/'terminal.json').exists():
+-   safe(Path(root).resolve(),str(transaction.relative_to(Path(root).resolve())));meta(transaction/('failure-'+uuid.uuid4().hex+'.json'),{'status':'RECLAIM_INTERRUPTED_OR_FAILED_ORIGINAL_ARCHIVE_RETAINED','error':{'type':type(error).__name__,'message':str(error)[:4096]}},lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize)
++   safe(Path(root).resolve(),str(transaction.relative_to(Path(root).resolve())));meta(transaction/('failure-'+uuid.uuid4().hex+'.json'),{'status':'RECLAIM_INTERRUPTED_OR_FAILED_ORIGINAL_ARCHIVE_RETAINED','error':{'type':type(error).__name__,'message':str(error)[:4096]}},lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize,minimum_free=MARGIN+METADATA_CAP if kwargs.get('restore_headroom_only')else None)
+   raise
+ if __name__=='__main__':
+- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('stage',choices=['inspect','archive','reclaim']);parser.add_argument('--output',type=Path);parser.add_argument('--archive-receipt-ref',type=Path);parser.add_argument('--root-review-ref',type=Path);parser.add_argument('--transaction',type=Path);args=parser.parse_args();plan=load_plan()
++ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('stage',choices=['inspect','archive','reclaim']);parser.add_argument('--output',type=Path);parser.add_argument('--archive-receipt-ref',type=Path);parser.add_argument('--root-review-ref',type=Path);parser.add_argument('--transaction',type=Path);parser.add_argument('--restore-headroom-only',action='store_true');args=parser.parse_args();need(not args.restore_headroom_only or args.stage=='reclaim','RESTORE_RECLAIM_ONLY');plan=load_plan()
+  if args.stage=='inspect':print(json.dumps({'status':'SOURCE_ONLY_PLAN_INSPECTED_NO_ARCHIVE_OR_DELETE','selected_paths':[r['path']for r in selection(plan)]},indent=2))
+  elif args.stage=='archive':
+   need(args.output is not None,'OUTPUT_REQUIRED');print(json.dumps(pack(REPO,plan,args.output.resolve(),lambda:os.statvfs(CAPTURE).f_bavail*os.statvfs(CAPTURE).f_frsize),indent=2))
+  else:
+-  need(args.archive_receipt_ref and args.root_review_ref and args.transaction,'ACTUAL_ARCHIVE_REVIEW_TRANSACTION_REQUIRED');print(json.dumps(reclaim(REPO,plan,json.loads(args.archive_receipt_ref.read_bytes()),json.loads(args.root_review_ref.read_bytes()),args.transaction.resolve()),indent=2))
++  need(args.archive_receipt_ref and args.root_review_ref and args.transaction,'ACTUAL_ARCHIVE_REVIEW_TRANSACTION_REQUIRED');print(json.dumps(reclaim(REPO,plan,json.loads(args.archive_receipt_ref.read_bytes()),json.loads(args.root_review_ref.read_bytes()),args.transaction.resolve(),restore_headroom_only=args.restore_headroom_only),indent=2))

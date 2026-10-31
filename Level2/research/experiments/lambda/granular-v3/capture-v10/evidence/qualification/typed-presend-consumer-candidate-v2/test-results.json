@@ -1,0 +1,10 @@
+{
+  "new_tests": [
+    "both receipt leaf symlinks refuse",
+    "changed canonical source uses exact archived original; archive tamper refuses"
+  ],
+  "preserved_v1_inventory_sha256": "06b3a411c08421e7a74d9ebf967adfcf9eaf059b5e9e2baf328a94282defd6b3",
+  "status": "EIGHT_SYNTHETIC_TESTS_PASS_NOT_ACTUAL_GATE_OR_RECOVERY",
+  "tests": 8,
+  "tool_chunk": "c88cc3"
+}

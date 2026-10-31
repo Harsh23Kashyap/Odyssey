@@ -1,0 +1,38 @@
+{
+  "status": "REVISE_SOURCE_ONLY_NO_ACTUAL_APPEND_OR_PLATFORM_AUTHORITY",
+  "inventory_sha256": "06b3a411c08421e7a74d9ebf967adfcf9eaf059b5e9e2baf328a94282defd6b3",
+  "tests": {
+    "chunk": "ea248e",
+    "passed": 6,
+    "scope": "Temporary actual helper/platformjoin/excluded branch with documented pipeline IO and synthetic subject seams"
+  },
+  "positive": [
+    "Distinct checked NOT_APPLICABLE_PROVEN_PRESEND only after shared proof validation; no barelabel or fabricated REPORT/runtimeDone",
+    "All platform join/cloudwatch/reports/environment/telemetry completeness inclusion points include distinct checkedstatus; old remote branches unchanged",
+    "Exact pinned V2subject/tool, prefix/request/dispatch/provenance/norefund/noobservation/rootreviewintent/success terminal checked; SDK offline originals exact archived5 source objects, never executed",
+    "Model excluded branch invokes sharedvalidator with actual dispatchedrecord; no benchmark timing issuance"
+  ],
+  "findings": [
+    {
+      "priority": "P1",
+      "issue": "Authoritative receipt leaf symlinks accepted",
+      "detail": "Only transaction directory is safe-checked. intent.json and terminal.json leaves are read directly; symlink leaves bypass contained/no-symlink proof requirement and can dereference unrelated/protected files.",
+      "reproduction": {
+        "chunk": "4a6e9c",
+        "scope": "Synthetic temporary root only",
+        "result": "intent.json symlink to copied foreign-intent.json accepted by validate"
+      },
+      "remedy": "safe-check both exact leaves and require regularfiles before read; add both symlink refusal tests, no foreign target read."
+    },
+    {
+      "priority": "integration-blocker",
+      "issue": "Historical active controller/campaign refs need immutable routing before future composition",
+      "detail": "OFFLINE maps only SDK; subject refs old python/controller.py2f and campaignbfff are checked against canonical active paths. Installing proposed composedcontroller/campaign will fail closed. Bind exact historical snapshots in finite future source closure rather than broad exclusions or relaxing hashes."
+    }
+  ],
+  "limits": [
+    "No actual append/SDK/lock/protectedmetadata or sourceinstallation",
+    "Six tests do not execute actual telemetry collection/fullplatform run or genuine model boundIO/native issuer admission",
+    "Future finite managedhelper/archive historicalsource refs/pins/contract/projected equality/fullqualification required; frozenV4 untouched"
+  ]
+}

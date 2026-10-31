@@ -1,0 +1,54 @@
+{
+  "archive_receipt_ref": {
+    "bytes": 1615,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/archive-receipt.json",
+    "sha256": "c883ffb9855455a83df6074aa669c89f53ac1ab0af5a43495674d620f839ff39"
+  },
+  "failed_action_terminal_ref": {
+    "bytes": 1792,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/503a08a120fc450bb6eea820ef56da38/terminal.json",
+    "sha256": "2679c528c2f1b9e69af1d754938cb5b7ee8ea7877c4293d61ec1b96927c3e913"
+  },
+  "independent_assessment_ref": {
+    "bytes": 5117,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-independent-assessment-v1/assessment.json",
+    "sha256": "60434d811b3fefa8d2a21de1f3778b21f4696a460ae309407b35a6cb9cf03e68"
+  },
+  "restore_headroom_policy_sha256": "dbb5c46fa953d9eb6c4d0c7f0ed54e521eedf6b0c287fc8e04d86ee85e0339d9",
+  "scope": "Only exact eight already archived old host paths; local headroom restoration only. Preserve full archive/source/reference/liveness/per-unlink guards, all charge and protected evidence; native dispatch floor unchanged. No dispatch authorized.",
+  "selected_paths": [
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/bootstrap",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-ac53f6c5e4812c93",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-0b3171af88d3854a",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/local-run",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-d77d03c989543cb5",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-037dffbb9e1b48d4",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-0278f1a7d5ef7d8e",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/rust_instrumentation_fixture-bc4edaa9b900954f"
+  ],
+  "source_independent_review_ref": {
+    "bytes": 2227,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-lossless-reclaim-independent-review-v6/review.json",
+    "sha256": "718c19502450ff3171c19365bd73bbe473f86b9bc297d984dfbece3439bfbce1"
+  },
+  "status": "ROOT_APPROVED_EXACT_EIGHT_OLD_HOST_RECLAIM",
+  "superseded_review_refs": [
+    {
+      "bytes": 1846,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/root-reclaim-review.json",
+      "sha256": "1718a7d33e64d6911c002d1ed422cfb0b302992c297cc28a73557c92feff1cfb"
+    },
+    {
+      "bytes": 2225,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/root-reclaim-review-v4.json",
+      "sha256": "21820a67f903f8d918ec41f2881c99806fc59847a4983b165614d2851e4f829b"
+    },
+    {
+      "bytes": 3109,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/root-reclaim-review-v5.json",
+      "sha256": "0a2cbc2224f7dd0b0287c5c44e8c647ed5f0a1f1fc2b861cdafca6902b7a1254"
+    }
+  ],
+  "supersedes_failed_tool_execution": "503a08a120fc450bb6eea820ef56da38",
+  "tool_sha256": "8337039acdf9fa3a524132ae470f735aa9348da052c222b10f411dedaddc4b03"
+}

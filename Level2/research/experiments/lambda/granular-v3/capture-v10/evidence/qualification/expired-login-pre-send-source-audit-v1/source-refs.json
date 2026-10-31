@@ -1,0 +1,52 @@
+{
+  "attempt_id": "3af82a01-85e5-4f77-bb33-972a9ce63214",
+  "botocore_version": "1.43.103",
+  "refs": [
+    {
+      "bytes": 179339,
+      "path": "python/controller.py",
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "bytes": 83458,
+      "path": "python/campaign.py",
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "bytes": 23297,
+      "path": "evidence/actions/d89b79c579c145d4846bdb959413fe5e/command.stderr.log",
+      "sha256": "19bd95c19285ec27a17ce46fce2008059896c16d4175218f973e9cb5c9b2a313"
+    },
+    {
+      "bytes": 326,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/controller-error.json",
+      "sha256": "ba584209e77040eef97d26f2c72170b204a4a16949d8e261e6a65631c3cbe50d"
+    },
+    {
+      "bytes": 17469,
+      "path": "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/endpoint.py",
+      "sha256": "0ce924a118e3ad98a2c71293541508efc1b3e0f84fb1b80272394829ba656262"
+    },
+    {
+      "bytes": 34984,
+      "path": "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/signers.py",
+      "sha256": "3340dfd41a217eea8a8418eabeab1a00c68a21057b75c3b094c0fc33d2e1f17e"
+    },
+    {
+      "bytes": 101908,
+      "path": "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/credentials.py",
+      "sha256": "38f95561c553c7e76d9da6d23d30a779dcfb0403a254cb98562e92e12cc0b0e8"
+    },
+    {
+      "bytes": 54779,
+      "path": "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore/client.py",
+      "sha256": "0e7b790ccb6aa2ca34803c6878aaead7db9108eee4e3fba0aa66008b647967f9"
+    },
+    {
+      "bytes": 5570,
+      "path": "/Users/harshkashyap/.cache/uv/archive-v0/u_W64Ema_C3F3Rvz/lib/python3.14/site-packages/botocore-1.43.103.dist-info/METADATA",
+      "sha256": "ce0b1a834589d6d8a9860b3d299bc34f6538cfd63cd641abd56ac9e35805de57"
+    }
+  ],
+  "status": "READ_ONLY_LOCAL_PINNED_SOURCE_AND_ORIGINAL_EXCEPTION_CHAIN"
+}

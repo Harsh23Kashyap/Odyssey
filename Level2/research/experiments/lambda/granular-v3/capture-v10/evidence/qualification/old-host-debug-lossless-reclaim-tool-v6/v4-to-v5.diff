@@ -1,0 +1,65 @@
+--- v4/tool.py
++++ v5/tool.py
+@@ -151,9 +151,50 @@
+     for reference in inspection['reference_hits']:need(known.get(reference['path'])==reference,'PACK_INTENT_UNEXPECTED_REFERENCE');checked(root,reference)
+     return ref(root,path)
+ 
++def provenance_refs(root,plan,receipt_ref,receipt,pack_ref,review):
++    paths=[r['path']for r in selection(plan)];refs=[]
++    assessment_ref=review.get('independent_assessment_ref');need(isinstance(assessment_ref,dict),'EXACT_INDEPENDENT_ASSESSMENT_REQUIRED');assessment=json.loads(checked(root,assessment_ref).read_bytes());refs.append(assessment_ref)
++    need(assessment.get('status')=='INDEPENDENTLY_VERIFIED_COMPLETE_LOSSLESS_ARCHIVE_ORIGINALS_PRESERVED_NO_RECLAIM_APPROVAL' and assessment.get('archive_ref')==receipt['archive_ref'] and assessment.get('index_ref')==receipt['index_ref'] and assessment.get('receipt_ref')==receipt_ref and assessment.get('pack_intent_ref')==pack_ref and assessment.get('selected_paths')==paths,'INDEPENDENT_ARCHIVE_SUBJECT_JOIN')
++    unique={r['sha256']:r for r in selection(plan)};decoded=assessment.get('decoded',{});preserved=assessment.get('preservation',{})
++    need(decoded=={'unique_payloads':len(unique),'decoded_payload_bytes':sum(r['stat']['bytes']for r in unique.values()),'unexpected_members':0,'stream_only_no_extraction':True},'INDEPENDENT_FULL_STREAM_JOIN')
++    need(preserved.get('all_eight_original_bytes_modes_stats_preserved')is True and preserved.get('protected_refs_verified')==plan['current_protected_refs'] and preserved.get('files_removed')==0 and preserved.get('excluded_exporter_still_present')is True and assessment.get('full_compressed_hash_verified')is True,'INDEPENDENT_PRESERVATION_JOIN')
++    action_ref=assessment['original_action_terminal_ref'];action=json.loads(checked(root,action_ref).read_bytes());refs.append(action_ref);argv=action.get('argv',[])
++    need(action.get('status')=='SUCCEEDED' and action.get('exit_code')==0 and len(argv)==6 and argv[1]=='-B' and argv[3]=='archive' and argv[4]=='--output' and Path(argv[5])==(root/receipt['archive_ref']['path']).parent,'ORIGINAL_ARCHIVE_ACTION_JOIN')
++    historical=review.get('superseded_review_refs',[]);need(isinstance(historical,list) and len(historical)<=8,'FINITE_SUPERSEDED_REVIEWS');oldreviews={}
++    allowed_tools={sha(Path(__file__))}
++    if root==REPO:
++        for version in ('v3','v4'):
++            path=CAPTURE/'evidence/qualification'/('old-host-debug-lossless-reclaim-tool-'+version)/'tool.py';expected={'v3':'a1232e222a3bb6db96b042b931b900f325ff4e0b057f6f26576192eea64dfdf5','v4':'a7177773f2c70a720b389dece28d8c3a3535a1b5457dc71eaf97547b212b3413'}[version];need(sha(path)==expected,'FROZEN_HISTORICAL_TOOL_CHANGED');allowed_tools.add(expected);refs.append(ref(root,path))
++    archive_tool=Path(action['argv'][2]);archive_tool=archive_tool if archive_tool.is_absolute()else Path(action['cwd'])/archive_tool;need(archive_tool.is_relative_to(root) and sha(safe(root,str(archive_tool.relative_to(root))))in allowed_tools,'ORIGINAL_ARCHIVE_TOOL_JOIN');refs.append(ref(root,archive_tool))
++    for oldref in historical:
++        old=json.loads(checked(root,oldref).read_bytes());need(old.get('status')=='ROOT_APPROVED_EXACT_EIGHT_OLD_HOST_RECLAIM' and old.get('archive_receipt_ref')==receipt_ref and old.get('selected_paths')==paths and old.get('independent_assessment_ref')==assessment_ref and old.get('tool_sha256')in allowed_tools,'SUPERSEDED_REVIEW_ARCHIVE_SCOPE');oldreviews[oldref['sha256']]=(oldref,old);refs.append(oldref)
++        if old.get('source_independent_review_ref')is not None:checked(root,old['source_independent_review_ref']);refs.append(old['source_independent_review_ref'])
++    failed_ref=review.get('failed_action_terminal_ref')
++    if historical:
++        need(isinstance(failed_ref,dict),'EXACT_FAILED_ACTION_REQUIRED');failed=json.loads(checked(root,failed_ref).read_bytes());refs.append(failed_ref);argv=failed.get('argv',[])
++        need(failed.get('status')=='FAILED' and len(argv)==10 and argv[1]=='-B' and argv[3]=='reclaim' and argv[4::2]==['--archive-receipt-ref','--root-review-ref','--transaction'],'FAILED_ACTION_COMMAND_SCOPE')
++        def argument(flag):need(argv.count(flag)==1 and argv.index(flag)+1<len(argv),'FAILED_ACTION_ARGUMENT');return argv[argv.index(flag)+1]
++        cwd=Path(failed['cwd']);need(cwd.is_relative_to(root),'FAILED_ACTION_CWD_SCOPE')
++        for _,old in oldreviews.values():
++            if old.get('supersedes_failed_tool_execution')is not None:need(old['supersedes_failed_tool_execution']==failed.get('action_id'),'SUPERSEDED_FAILED_ACTION_ID_JOIN')
++        def argpath(flag):
++            path=Path(argument(flag));path=path if path.is_absolute()else cwd/path;return safe(root,str(path.relative_to(root)))
++        actual_receipt=json.loads(argpath('--archive-receipt-ref').read_bytes());oldref=json.loads(argpath('--root-review-ref').read_bytes());need(actual_receipt==receipt_ref and oldref['sha256']in oldreviews and oldreviews[oldref['sha256']][0]==oldref,'FAILED_ACTION_HISTORICAL_REVIEW_JOIN')
++        tool=Path(argv[2]);tool=tool if tool.is_absolute()else cwd/tool;need(sha(safe(root,str(tool.relative_to(root))))==oldreviews[oldref['sha256']][1]['tool_sha256'],'FAILED_ACTION_TOOL_JOIN')
++        transaction=argpath('--transaction');need(not(transaction/'intent.json').exists(),'FAILED_ACTION_ALREADY_HAS_INTENT_REVIEW_REQUIRED')
++        refs.extend([ref(root,argpath('--archive-receipt-ref')),ref(root,argpath('--root-review-ref'))]);directory=(root/failed_ref['path']).parent
++        records={}
++        for name in ('started.json','command-started.json','command-exit.json'):
++            reference=ref(root,directory/name);records[name]=json.loads(checked(root,reference).read_bytes());refs.append(reference)
++        need(records['started.json'].get('argv')==records['command-started.json'].get('argv')==records['command-exit.json'].get('argv')==argv and records['started.json'].get('status')=='STARTED' and records['command-started.json'].get('status')=='STARTED' and records['command-exit.json'].get('exit_code')==failed.get('exit_code') and failed.get('exit_code')not in (None,0),'FAILED_NATIVE_ACTION_RECORD_JOIN')
++        for stream in ('stdout','stderr'):
++            reference=ref(root,directory/('command.'+stream+'.log'));need(reference['sha256']==records['command-exit.json'][stream+'_sha256'],'FAILED_ACTION_LOG_CHANGED');refs.append(reference)
++    if review.get('source_independent_review_ref')is not None:checked(root,review['source_independent_review_ref']);refs.append(review['source_independent_review_ref'])
++    return refs
++
+ def _reclaim(root,plan,archive_receipt_ref,review_ref,transaction,*,liveness=no_open_files,inspection=None,after_unlink=lambda path:None):
+  root=Path(root).resolve();transaction=Path(transaction);need(transaction.is_relative_to(root) and '..'not in transaction.parts,'TRANSACTION_SCOPE');safe(root,str(transaction.relative_to(root)));receipt=json.loads(checked(root,archive_receipt_ref).read_bytes());review=json.loads(checked(root,review_ref).read_bytes());rows=selection(plan);index=index_for(plan)
+- need(review.get('status')=='ROOT_APPROVED_EXACT_EIGHT_OLD_HOST_RECLAIM' and review.get('archive_receipt_ref')==archive_receipt_ref and review.get('selected_paths')==[r['path']for r in rows] and review.get('tool_sha256')==sha(Path(__file__)),'EXACT_ROOT_REVIEW_REQUIRED');need(receipt['status']=='LOSSLESS_ARCHIVE_FULL_STREAM_VERIFIED_NO_DELETION' and receipt['selected_paths']==review['selected_paths'],'VERIFIED_ARCHIVE_REQUIRED');archive=checked(root,receipt['archive_ref']);checked(root,receipt['index_ref']);verify_archive(archive,index);protected(root,plan);pack_intent_ref=verified_pack_intent(root,plan,archive_receipt_ref,receipt,index);inspection=inspection or fresh_inspection;initial=inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,pack_intent_ref,*progress_refs(root,transaction,rows),*([ref(root,transaction/'intent.json')]if(transaction/'intent.json').exists()else[])])
++ need(review.get('status')=='ROOT_APPROVED_EXACT_EIGHT_OLD_HOST_RECLAIM' and review.get('archive_receipt_ref')==archive_receipt_ref and review.get('selected_paths')==[r['path']for r in rows] and review.get('tool_sha256')==sha(Path(__file__)),'EXACT_ROOT_REVIEW_REQUIRED');need(receipt['status']=='LOSSLESS_ARCHIVE_FULL_STREAM_VERIFIED_NO_DELETION' and receipt['selected_paths']==review['selected_paths'],'VERIFIED_ARCHIVE_REQUIRED');archive=checked(root,receipt['archive_ref']);checked(root,receipt['index_ref']);verify_archive(archive,index);protected(root,plan);pack_intent_ref=verified_pack_intent(root,plan,archive_receipt_ref,receipt,index);historical_refs=provenance_refs(root,plan,archive_receipt_ref,receipt,pack_intent_ref,review);inspection=inspection or fresh_inspection;initial=inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,pack_intent_ref,*historical_refs,*progress_refs(root,transaction,rows),*([ref(root,transaction/'intent.json')]if(transaction/'intent.json').exists()else[])])
+  need(not (transaction/'terminal.json').exists(),'TERMINAL_TRANSACTION_REFUSED');intent=transaction/'intent.json';expected={'archive_receipt_ref':archive_receipt_ref,'review_ref':review_ref,'rows':rows,'protected_refs':plan['current_protected_refs'],'inspection':initial}
+  if intent.exists():need(json.loads(intent.read_bytes())==expected,'RECLAIM_INTENT_CHANGED')
+  else:
+@@ -165,7 +206,9 @@
+   if progress.exists():
+    need(not progress.is_symlink(),'PROGRESS_SYMLINK');record=json.loads(progress.read_bytes());need(record.get('path')==row['path'] and record.get('sha256')==row['sha256'] and record.get('status')in ('UNLINKED_EXACT_SELECTED_CACHE_FILE','ABSENT_AFTER_DURABLE_INTENT_NOT_ATTRIBUTED'),'PROGRESS_CHANGED');need(not path.exists(),'RECREATED_PATH_PRESERVED');continue
+   if path.exists():
+-   protected(root,plan);checked(root,pack_intent_ref);liveness(root,rows);need(inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,pack_intent_ref,ref(root,intent),*progress_refs(root,transaction,rows)])==initial,'REFERENCE_OR_LIVENESS_CHANGED');sources(root,[row]);path.unlink();sync(path.parent);after_unlink(path);status='UNLINKED_EXACT_SELECTED_CACHE_FILE'
++   protected(root,plan);checked(root,pack_intent_ref)
++   for historical_ref in historical_refs:checked(root,historical_ref)
++   liveness(root,rows);need(inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,pack_intent_ref,*historical_refs,ref(root,intent),*progress_refs(root,transaction,rows)])==initial,'REFERENCE_OR_LIVENESS_CHANGED');sources(root,[row]);path.unlink();sync(path.parent);after_unlink(path);status='UNLINKED_EXACT_SELECTED_CACHE_FILE'
+   else:status='ABSENT_AFTER_DURABLE_INTENT_NOT_ATTRIBUTED'
+   meta(progress,{'path':row['path'],'sha256':row['sha256'],'status':status},lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize)
+  protected(root,plan);terminal={'status':'EXACT_EIGHT_SELECTED_PATHS_ABSENT_ARCHIVE_RETAINED','selected_paths':review['selected_paths'],'archive_ref':receipt['archive_ref'],'directories_removed':0};meta(transaction/'terminal.json',terminal,lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize);return terminal

@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 5422,
+      "path": "evidence/qualification/credential-presend-recovery-candidate-v2/DESIGN.md",
+      "sha256": "5ee6adf52848fbaf26e36d987576a52fd17a4cff216ee300b0c92d16da7399b2"
+    },
+    {
+      "bytes": 7199,
+      "path": "evidence/qualification/credential-presend-recovery-candidate-v2/recover.py",
+      "sha256": "7974ad0715d07f4174eac89f3db89613f8e3695ff62603374801582ee2929f8a"
+    },
+    {
+      "bytes": 4701,
+      "path": "evidence/qualification/credential-presend-recovery-candidate-v2/subject.json",
+      "sha256": "e3de2f2a0e6b38fb816e5b06c1ba8ffd65e1baf539f1a04d988de6ef9fe9c356"
+    },
+    {
+      "bytes": 226,
+      "path": "evidence/qualification/credential-presend-recovery-candidate-v2/test-results.json",
+      "sha256": "11c8c0208f4cbf72cb4f479b379123584c75a6cdbdfe2b6f8774d7deb1d27657"
+    },
+    {
+      "bytes": 5770,
+      "path": "evidence/qualification/credential-presend-recovery-candidate-v2/test_recover.py",
+      "sha256": "2f284e0d7880cf0785fa68e485c6867d111284360d8f18a5d137eb79fd4a1d9f"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_EXACT_PRESEND_RECOVERY_V2_REVIEW_REQUIRED"
+}

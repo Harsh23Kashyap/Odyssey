@@ -1,0 +1,46 @@
+{
+  "approved_plan_ref": {
+    "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+    "bytes": 54723,
+    "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7"
+  },
+  "plan_sections_read": [
+    "7 Phase3 full",
+    "8 validation full",
+    "11 accounting/executionorder full",
+    "15 runbook/acceptance/amendments full"
+  ],
+  "source_refs": [
+    {
+      "path": "python/platform_logs.py",
+      "bytes": 28393,
+      "sha256": "9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292"
+    },
+    {
+      "path": "python/model_production_adapter/excluded.py",
+      "bytes": 6705,
+      "sha256": "dd8d9a48b8d93c686fd76db5dd582134eb30a3bd5c3a86ab09e5e74f1272aa05"
+    },
+    {
+      "path": "python/controller.py",
+      "bytes": 179339,
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "path": "python/campaign.py",
+      "bytes": 83458,
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/protocol.py",
+      "bytes": 14684,
+      "sha256": "f2a48ee8e709be2a894ce4d8223413bbc151699d2b3a22e69759a9670fac07e2"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/build_context.py",
+      "bytes": 3573,
+      "sha256": "fc987b1e349b5e4e6b6b415b1f51cc93c76eaf7fc389a528d9b0cb96012ecde4"
+    }
+  ],
+  "scope": "CODE_AND_OWNER_PLAN_ONLY_NO_PROTECTED_DATA"
+}

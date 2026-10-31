@@ -1,0 +1,1 @@
+{"error":{"message":"DIRECTORY_IDENTITY_CHANGED:evidence/qualification","type":"ValueError"},"partial_observation":{"audit_file_open_events":235429,"complete":false,"counters":{"completed_native_digest_bytes":2204615369,"completed_native_digest_calls":45972},"elapsed_ns":198531459208},"status":"SHADOW_PHASE_FAILED_PARTIAL_NOT_ADMISSION"}

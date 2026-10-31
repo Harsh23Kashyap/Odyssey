@@ -1,0 +1,10 @@
+{
+  "archive_creation_policy_unchanged": true,
+  "metadata_budget_bytes": 4194304,
+  "metadata_margin_bytes": 134217728,
+  "mode": "RESTORE_HEADROOM_ONLY_V1",
+  "schema_version": 1,
+  "scope": "ONLY_EXISTING_LOSSLESS_VERIFIED_EXACT_EIGHT_OLD_HOST_PATHS",
+  "terminal_target_bytes": 51673825280,
+  "worker_predispatch_floor_bytes": 51539607552
+}

@@ -1,0 +1,79 @@
+{
+  "status": "SOURCE_ONLY_V6_RESTORE_HEADROOM_POLICY_INDEPENDENT_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/RUNBOOK.md",
+      "bytes": 4350,
+      "sha256": "e34b7d6241a9f2e879b8dc76cc4761e302f9741f796791b7fee41c5f62a98211"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/restore-policy.json",
+      "bytes": 345,
+      "sha256": "dbb5c46fa953d9eb6c4d0c7f0ed54e521eedf6b0c287fc8e04d86ee85e0339d9"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/source-references.json",
+      "bytes": 700,
+      "sha256": "b6e4306a69cf7b7192222d321b69e04805b64de103065132ef7c48f12b372e1c"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/test-execution.json",
+      "bytes": 664,
+      "sha256": "ae5999701d7d176b04b52820583543f0ba2749b2abeab8fda74396e6b4b2bfe2"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/test_cli_roundtrip.py",
+      "bytes": 8180,
+      "sha256": "913f8ba3794990423610b490b93edb4c8de7060dd99d406a4a35aa0013d0ff63"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/test_restore.py",
+      "bytes": 3765,
+      "sha256": "435b91a9f17fc5a88fe80cfcdc0f1de1665629a174a2e402344e607d7dd0d8df"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/test_safety.py",
+      "bytes": 8163,
+      "sha256": "3fb6fe7a85df000c81eaecee5a0213a9ce6764f512508b472bdb39b87e17ecd0"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/test_tool.py",
+      "bytes": 6438,
+      "sha256": "033dea02f2693fc74f37b17335b9eec7808284730a8a0371668f67da9cfaef38"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/tool.py",
+      "bytes": 27886,
+      "sha256": "8337039acdf9fa3a524132ae470f735aa9348da052c222b10f411dedaddc4b03"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/v1-to-v2.diff",
+      "bytes": 15521,
+      "sha256": "32981d1006c021b6abff73e777d8cc170ae7a62b9b084f96247d0d082b4d2e15"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/v2-to-v3.diff",
+      "bytes": 3606,
+      "sha256": "8fc38ca3340d99367fd8274116a4a755a08a65ead1de587d96d49d083ce47eed"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/v3-to-v4.diff",
+      "bytes": 6405,
+      "sha256": "8fa020b8771d517164cb18aeaea529c573f8e55768e21edba55714965d92eb65"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/v4-to-v5.diff",
+      "bytes": 11240,
+      "sha256": "a4be7d79b167fc126a4a63e843c9d55a5746db56d7c44a43299cc1799ded4943"
+    },
+    {
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/v5-to-v6.diff",
+      "bytes": 13279,
+      "sha256": "0a854b60414c1c500c3fcb1362606d61c287bb2709e7ed25ce28e2bf0438a14a"
+    }
+  ],
+  "tests_passed": 22,
+  "preserved_v5_inventory_sha256": "d6eab1b2bbc1aea4ed4aecfc34d57f8a60062d6dfd6425b8a73abd0fe871bcb9",
+  "actualreclaim_executed": false,
+  "worker_predispatch_floor_relaxed": false
+}

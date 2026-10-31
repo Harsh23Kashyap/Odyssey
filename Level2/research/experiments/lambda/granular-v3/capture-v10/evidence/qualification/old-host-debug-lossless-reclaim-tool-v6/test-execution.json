@@ -1,0 +1,22 @@
+{
+  "scope": "SMALL_SYNTHETIC_SOURCE_TESTS_NOT_ACTUAL_RECLAIM_ACTION",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6",
+    "-p",
+    "test_*.py"
+  ],
+  "started_utc_ns": 1793478892430825000,
+  "completed_utc_ns": 1793478893621753000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "......................\n----------------------------------------------------------------------\nRan 22 tests in 1.081s\n\nOK\n",
+  "actualarchive_or_selectedpayload_read": false,
+  "actualunlink": false,
+  "realjournalrender": false
+}

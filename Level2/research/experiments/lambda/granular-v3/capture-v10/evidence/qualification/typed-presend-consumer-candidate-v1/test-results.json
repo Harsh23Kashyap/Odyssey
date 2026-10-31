@@ -1,0 +1,16 @@
+{
+  "fixture_seams": [
+    "temporary root only",
+    "SUBJECT_SHA replaced with synthetic subject canonical SHA",
+    "actual excluded.issue with labeled bound-IO/pipeline digest seam",
+    "real platform.join_reports and helper validate",
+    "offline mapped source synthetic mapping"
+  ],
+  "preserved_test_harness_failures": [
+    "ce60b3 assumed join_reports list instead of joins dict",
+    "d06f8c assumed top-level model category instead of native_issuer.category"
+  ],
+  "status": "SIX_SYNTHETIC_CONSUMER_TESTS_PASS_NOT_ACTUAL_RECOVERY",
+  "tests": 6,
+  "tool_chunk": "cd1ba3"
+}

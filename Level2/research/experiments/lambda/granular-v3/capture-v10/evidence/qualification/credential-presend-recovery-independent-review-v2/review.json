@@ -1,0 +1,34 @@
+{
+  "checks": [
+    "Exact subject binds attempt-directory namespace7 entries with ordinary bodySHA and mode/size/mtime/inode; dispatch request parent must equal exact bound attemptdirectory",
+    "Namespace enumerated each derive beforeintent, afterintent immediatelypreappend and resume; new response/observation/index/completion/nested evidence, symlinks or any changed entry refuse",
+    "Ordinary timing sealed.json marker fingerprint metadata only, no body opened; not real reserve data",
+    "Truthful PROVEN_NONEXECUTION_BEFORE_SEND, excluded/nonbenchmark/no observation or duration, attempt_cap_refunded false unchanged",
+    "Original source/trace/request/ledger binding and real CLI native campaign_lock retained; fsynced intent/append/verification/idempotency/foreign-suffix refusal retained",
+    "Native CellState test clears pending while preserving original dispatch/cap and zero retained; no global/cellcap reallocation"
+  ],
+  "inventory_sha256": "e7a9d9145e10e53810f39a3083b89d5f3991d28b75efe3446eb36db458448c21",
+  "limits": [
+    "No actual namespace reread, append, resolution, SDK, lock, protecteddata or active source edits during this review",
+    "Seven metadata/body namespace entries taken as proposed frozen subject; actual run must freshly match them",
+    "Cooperating native lock checkpoint, not adversarial rename/atomic snapshot guarantee; torn intent/suffix safely refuses for manual recovery"
+  ],
+  "prior_P1_resolved": true,
+  "remaining_operational_blockers": [
+    "Existing platform and model excluded consumers lack this distinct pre-send type; deliberate reviewed proof-aware downstream support required before actual append/continuation",
+    "Actual exact root subject/tool review still required; auditor session closure separate and no refund implied"
+  ],
+  "status": "BOUNDED_SOURCE_ONLY_GO_NOT_ACTUAL_APPEND_AUTHORIZATION",
+  "tests": [
+    {
+      "chunk": "4e1070",
+      "passed": 7,
+      "scope": "Tiny temp fixtures actual native CellState; lock fixture seam, not operational lock"
+    },
+    {
+      "chunk": "ac66b6",
+      "scope": "Independent prior response200 reproduction now refused before intent, ledger unchanged",
+      "status": "PASS"
+    }
+  ]
+}

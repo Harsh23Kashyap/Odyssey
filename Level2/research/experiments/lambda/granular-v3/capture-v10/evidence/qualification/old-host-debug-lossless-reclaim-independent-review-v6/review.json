@@ -1,0 +1,28 @@
+{
+  "checks": [
+    "All14 frozen inventory files size/SHA verified",
+    "Only four function deltas meta/provenance_refs/_reclaim/reclaim; archive pack AST byte semantics unchanged; default minimum and archive compressed-cap policy retained",
+    "Restore flag legal only reclaim, policy SHA must match exact file and new root review; tool/currentarchive/eightpath bindings unchanged",
+    "Below worker floor permitted solely restore metadata path with128MiB+4MiB reserve; no worker dispatch threshold or authority change",
+    "Remaining stat.blocks projection required before firstintent; physical gain not assumed; finalactualfree status distinguishes restored/incomplete and success postterminal rechecks workerfloor+margin",
+    "All8 archive fullstream/index/source/protected refs/census/liveness/perunlink identity checks retained; no added path wildcard",
+    "Finite V5 historical ancestor tool SHA655dd2b matches exact frozen V5 bytes alongside priorV3/V4; historical reviews still exact archive/assessment/eightpath joins",
+    "Durable intent/progress and interrupted resume/foreign recreation preservation retained"
+  ],
+  "inventory_sha256": "74ad17a819ed1413af5343e705dd3d730e1169a96f754379956e44a9848b2685",
+  "limits": [
+    "Source-only; root must issue fresh exact tool/policy/archive-bound actualreview and wait operational lock release before reclaim",
+    "No actual archive fullhash/fullstream or census, native lock, unlink, SDK, protecteddata or heavycopy by reviewer",
+    "Projection is optimistic stat.blocks and may doublecount shared storage; only actual finalfree supports restored claim",
+    "Free checks are checkpoints not disk reservations against unrelated writers; incomplete status does not authorize campaign dispatch"
+  ],
+  "policy_sha256": "dbb5c46fa953d9eb6c4d0c7f0ed54e521eedf6b0c287fc8e04d86ee85e0339d9",
+  "status": "BOUNDED_SOURCE_ONLY_GO_REQUIRES_NEW_EXACT_ROOT_RECLAIM_REVIEW",
+  "tests": {
+    "chunk": "783a14",
+    "passed": 22,
+    "scope": "Tiny temporary roots, synthetic space/liveness seams, real local CLI/census fixtures; no actual cache/archive read",
+    "seconds": 1.081
+  },
+  "tool_sha256": "8337039acdf9fa3a524132ae470f735aa9348da052c222b10f411dedaddc4b03"
+}

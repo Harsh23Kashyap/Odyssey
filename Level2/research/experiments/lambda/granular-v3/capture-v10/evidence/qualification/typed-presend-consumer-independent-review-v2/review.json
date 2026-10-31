@@ -1,0 +1,35 @@
+{
+  "checks": [
+    "Both intent/terminal leaves individually safe-checked and required regularfiles beforeeitherread; prior symlink bypass now refuses",
+    "Seven literal offline mappings each match exact originalsubject hash/size and newly archived body: five SDK sources+originalcontroller/campaign; no execution of archiveobjects",
+    "Platform/excluded candidates byte-identical reviewedV1; allcompleteness inclusion points use distinct proof-checked NOT_APPLICABLE_PROVEN_PRESEND; old remote rejection branch unchanged",
+    "Shared validator binds actualV2subject/tool/rootreviewintent/successfulterminal/request/uniquedispatch/originalprefix/exactappend/allrowhash/provenance/namespace; no barelabel, timing,refund or scientific sample",
+    "Laterledger suffix permitted while originalprefix and exactunique resolution preserved; archivecorruption and canonicalchangedfixture exercise offline authority"
+  ],
+  "inventory_sha256": "15932cf30ab248ffc2470236968e36d11398c5be547548adc3162167814f32ba",
+  "limits": [
+    "No actualappend, SDK, lock, protectedmetadata/data or active source edit",
+    "Stable cooperating checkpoint; no universal adversarial filesystem/receipt forgery protection",
+    "FrozenV4 remains unchanged; this packet does not authorize composedfuturecounts or installation"
+  ],
+  "prior_findings_resolved": true,
+  "remaining_integration": [
+    "Add exacthelper path and seven archivaldeps to finite future source/historical dependency closure; renew exactpins/contract/review/nativeequality/fullqualification before installation",
+    "Actual root recoveryreview and successful transaction do notexist by thisreview; no actual resolution or platformgate proven",
+    "Model issuer test uses synthetic boundIO and no genuine admission/fit; fullnative telemetrycollection and completeplatformrun not executed"
+  ],
+  "status": "BOUNDED_SOURCE_ONLY_GO_NOT_ACTUAL_RECOVERY_OR_PLATFORM_ADMISSION",
+  "tests": [
+    {
+      "chunk": "61fbad",
+      "passed": 8,
+      "scope": "Tiny temporary actualhelper/platformjoin/excludedcontrolflow; synthetic subject and pipelineIO seams explicitly retained"
+    },
+    {
+      "chunk": "467847",
+      "scope": "Independent bothintent/terminal symlink reproductions now refuse",
+      "status": "PASS"
+    }
+  ],
+  "verified_inventory_files": 17
+}

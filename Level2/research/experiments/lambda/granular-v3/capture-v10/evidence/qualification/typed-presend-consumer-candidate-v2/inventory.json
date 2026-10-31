@@ -1,0 +1,90 @@
+{
+  "files": [
+    {
+      "bytes": 5796,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/DESIGN.md",
+      "sha256": "eec4375089d94b6debb66416c8fe767a4f575bd8f1895b42c47080215f5ad21b"
+    },
+    {
+      "bytes": 179339,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-historical-source/2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da",
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "bytes": 83458,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-historical-source/bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf",
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "bytes": 17469,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/0ce924a118e3ad98a2c71293541508efc1b3e0f84fb1b80272394829ba656262",
+      "sha256": "0ce924a118e3ad98a2c71293541508efc1b3e0f84fb1b80272394829ba656262"
+    },
+    {
+      "bytes": 54779,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/0e7b790ccb6aa2ca34803c6878aaead7db9108eee4e3fba0aa66008b647967f9",
+      "sha256": "0e7b790ccb6aa2ca34803c6878aaead7db9108eee4e3fba0aa66008b647967f9"
+    },
+    {
+      "bytes": 34984,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/3340dfd41a217eea8a8418eabeab1a00c68a21057b75c3b094c0fc33d2e1f17e",
+      "sha256": "3340dfd41a217eea8a8418eabeab1a00c68a21057b75c3b094c0fc33d2e1f17e"
+    },
+    {
+      "bytes": 101908,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/38f95561c553c7e76d9da6d23d30a779dcfb0403a254cb98562e92e12cc0b0e8",
+      "sha256": "38f95561c553c7e76d9da6d23d30a779dcfb0403a254cb98562e92e12cc0b0e8"
+    },
+    {
+      "bytes": 5570,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/ce0b1a834589d6d8a9860b3d299bc34f6538cfd63cd641abd56ac9e35805de57",
+      "sha256": "ce0b1a834589d6d8a9860b3d299bc34f6538cfd63cd641abd56ac9e35805de57"
+    },
+    {
+      "bytes": 6873,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/candidate/python/model_production_adapter/excluded.py",
+      "sha256": "e683519c32e3b98ebd8d00378e9996199dec4beb344c23ace23a8ba9a2747713"
+    },
+    {
+      "bytes": 29572,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/candidate/python/platform_logs.py",
+      "sha256": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4"
+    },
+    {
+      "bytes": 7659,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/candidate/python/presend_resolution.py",
+      "sha256": "8b702f60bf034de280bf4583e31844ef8a6e1a8bc6fbb1de0b5d920ab739e202"
+    },
+    {
+      "bytes": 2483,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/offline-source-map.json",
+      "sha256": "28efbb8796f4bfa68d7a092af3337b701fdda2ca2e103762398e0a40e623d741"
+    },
+    {
+      "bytes": 1903,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/python__model_production_adapter__excluded.py.diff",
+      "sha256": "43ce6c6225796a6348ed6ae86d6d037580c882392ede390a6d6301a8e41d4a0a"
+    },
+    {
+      "bytes": 5491,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/python__platform_logs.py.diff",
+      "sha256": "f790f203d2baa231a9febafd0e5f6fba53f893f94aabc2562ef951d7f0e8a430"
+    },
+    {
+      "bytes": 7795,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/python__presend_resolution.py.diff",
+      "sha256": "9ffab09ad9632c01bf6bf79a8b58e1f9123eda4793e1db1b0db291231479ffe1"
+    },
+    {
+      "bytes": 363,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/test-results.json",
+      "sha256": "6e54d874e41d99facdafcd4775f6dfb39719ac1361ff808e1e2e0ef65d8bba1c"
+    },
+    {
+      "bytes": 7359,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/test_consumers.py",
+      "sha256": "d2dafdc6d03cd0ec14ea38b793d1fdc3fc7e73351fd51cd6d722b9dafae2d71f"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_TYPED_PRESEND_CONSUMERS_V2_NOT_ACTUAL_GATE_OR_ADMISSION"
+}

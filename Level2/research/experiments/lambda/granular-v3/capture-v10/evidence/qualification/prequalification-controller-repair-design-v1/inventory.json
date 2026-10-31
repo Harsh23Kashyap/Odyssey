@@ -1,0 +1,16 @@
+{
+  "status": "SOURCE_ONLY_PREQUALIFICATION_REPAIR_DESIGN_NOT_AUTHORIZATION",
+  "files": [
+    {
+      "path": "evidence/qualification/prequalification-controller-repair-design-v1/AUDIT.md",
+      "bytes": 8185,
+      "sha256": "d9cf7aa668027c126de2435380b1e893e3f35b8fe6a680c1a3a390ece24a35ac"
+    },
+    {
+      "path": "evidence/qualification/prequalification-controller-repair-design-v1/source-refs.json",
+      "bytes": 1572,
+      "sha256": "2bd312cd5ee869e111cccb82fdde1454d40666abccca8ffec2e72a52f96cb3d7"
+    }
+  ],
+  "active_or_gate_changes": false
+}
