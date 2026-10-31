@@ -229060,3 +229060,13 @@ Independent review8a54c082 checked frozeninstaller-v1 and passed14isolatedtests,
 ### Future-only installer correction and finite-cache proposal reviewed
 
 Installer-v2 inventory834540dc fixes only the native result.state completion check; originaltransactionengine/protocol/protections remain unchanged. Independent reviewdca3ce7a passed17tests3ba1257b including actualbuilder nativeformat cases. No actualcontext/installapproval was created. Finite-cache proposalcc914dcf was separately source-reviewed72b6d5c4 with6tests6b2bb181;5379nonexecutablecompiler intermediates/583,390,227logicalbytes are candidates after115explicit hash-boundexclusions. No unlink occurred. Its boundedreference scan omitsactions/text/extensionless/source-snapshotdata and cannot prove universalabsence; actualfuturecleanup requires rootassessment/exactreview/freshchecks. Neither proposal bypasses sourcequalification or changes any runtime/attemptlimit.
+
+
+### Actual bounded calibration execution started
+
+Subject preparationbc51b7b7c43e4ac8b26a205a714982f2 SUCCEEDED; exact19,308-byte subjectbccb91f131a78d1389ca0d729b2a97b3293275750c4600b3668ae4f75b51ad4a binds64contextrefs and native_state404816. Root recheckedall64bytes and canonicalencoding. Independentactualreview6488dcfe verified13gates,206settledcharges,Q6fourremainingagainstcap8, sharedcalibration456/634 and global1056/15584, unchangedstop0595 and original06266assessment. Rootexecutionreviewfcacf4c5 permits one ordinary CLIcall with upperlimit4 and no waiver/newwarming/allocation-fix claim. The reviewed runner has started and mustfreshlyrevalidate allstate/gates/budgets/fatals/pending underlock before temporaryACK and any invocation. No new dispatched/successful count is claimed at start. Runid121c47bac3774191865a5c2c550c30cb; controllerc21/f001 remains separate from runtime4e/227b.
+
+
+### Live bounded-batch preflight observation
+
+At 2026-10-31T17:05:09.902903+00:00, session69560 / PID11442 was confirmed live at approximately11minutes with CPU near100%. Ledger remained206DISPATCH/205OUTCOME/1RESOLUTION; transaction121c47bac3774191865a5c2c550c30cb had durable intent and temporary ACK, without a terminal. A one-second macOS sample was preserved at `evidence/qualification/controller-preflight-profile-20261031-v1/bounded-batch-11442-003ca9310bfa.sample.txt` (SHA-256 003ca9310bfa4317a9b5df831060c24342645a786752f03a0389167482a523d7). The sample contains filesystem lstat/stat frames; it establishes ongoing local work during that sampling interval, not a measured total-time attribution or a successful AWS dispatch. No restart, source change, gate bypass or new attempt was performed by this observation. Disk free was52,368,121,856 bytes, above the51,539,607,552-byte guard.
