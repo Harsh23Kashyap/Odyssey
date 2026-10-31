@@ -1,0 +1,18 @@
+{
+  "block": "calibration",
+  "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+  "function_names": [
+    "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769",
+    "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m3072",
+    "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m6144",
+    "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m10240"
+  ],
+  "native_input_equivalence": {
+    "identical_native_inputs": true,
+    "worker_input_files": 24413
+  },
+  "schema_version": 1,
+  "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+}
