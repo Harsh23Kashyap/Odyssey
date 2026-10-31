@@ -1,0 +1,8 @@
+{
+  "tests_passed": 6,
+  "chunk": "67ff1f",
+  "seconds": 0.194,
+  "initial_harness_failure": "70ce49",
+  "no_actual_SDK_or_root_lock": true,
+  "scope": "Explicit staticproof/opaqueauthority/SDK and callbackbudget fixture seams; actual native validators/SessionClientconstructor/indexvalidator"
+}

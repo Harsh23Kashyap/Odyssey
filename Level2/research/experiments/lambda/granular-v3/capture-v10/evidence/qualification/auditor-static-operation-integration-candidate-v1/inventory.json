@@ -1,0 +1,48 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_UNACTIVATED_AUDITOR_STATIC_INTEGRATION_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "evidence/qualification/auditor-static-operation-integration-candidate-v1/DESIGN.md",
+      "bytes": 6714,
+      "sha256": "60692dca38a2960090831fc716c24236a303905538afb90ec4d897260bf52642"
+    },
+    {
+      "path": "evidence/qualification/auditor-static-operation-integration-candidate-v1/before/python/controller.py",
+      "bytes": 179855,
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "path": "evidence/qualification/auditor-static-operation-integration-candidate-v1/candidate/python/auditor_operation_static.py",
+      "bytes": 5285,
+      "sha256": "c6988732208459be1c5452a3b24180879a8a9cd0d62765a64729bcdde53c7dfb"
+    },
+    {
+      "path": "evidence/qualification/auditor-static-operation-integration-candidate-v1/candidate/python/controller.py",
+      "bytes": 181004,
+      "sha256": "5a6c6846c4214e6e0c5997fcc119bf8268f5bf2cdf445abc2d29b87b6c47be00"
+    },
+    {
+      "path": "evidence/qualification/auditor-static-operation-integration-candidate-v1/controller.py.diff",
+      "bytes": 6838,
+      "sha256": "7818db69f0a8944c703046a3d45e974116453976dc118c8302fb5599fd3af857"
+    },
+    {
+      "path": "evidence/qualification/auditor-static-operation-integration-candidate-v1/source-refs.json",
+      "bytes": 465,
+      "sha256": "44904c2dff35aa127ac6490d3170a91008f87a48f7d6de0211a49534f70e27f2"
+    },
+    {
+      "path": "evidence/qualification/auditor-static-operation-integration-candidate-v1/test-results.json",
+      "bytes": 296,
+      "sha256": "969fe70a92a35a6f48606730f348b55dc40700e4256d59086dc836b31cbb729a"
+    },
+    {
+      "path": "evidence/qualification/auditor-static-operation-integration-candidate-v1/test_auditor.py",
+      "bytes": 12123,
+      "sha256": "e9765f40e47bb6c1ea8ee09c3226e5224535954ce54e06acda0bcc7c1f40dc12"
+    }
+  ],
+  "tests_passed": 6,
+  "actual_activation": false,
+  "active_changes": false
+}

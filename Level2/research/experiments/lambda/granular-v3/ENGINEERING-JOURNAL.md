@@ -233809,3 +233809,15 @@ The first frozen real-module capsule candidate (inventory SHA 56a08274e7beab1b5f
 ### Archived-module capsule V2 independent rerun — 2026-10-31T21:32:52.013880+00:00
 
 The successor inventory 51f91761733086ff800042b73b8d0caebb6d732fdb2ccc48d5e9d94dec010f77 passed nine independently rerun tests in 2.453 seconds. It binds complete project modules to exact c21 archived source objects and adds descriptor-function and annotation integrity checks, including the actual ArtifactMirrorSession staticmethod mutation reproduced above. Receipt: [root rerun](capture-v10/evidence/qualification/capsule-v2-root-test-rerun-v1/receipt.json). Actual CellState and JSONL parsing execute from archive-compiled modules with temporary fixture activation. Actual epoch/auditor provider integration and full native production activation remain incomplete; no scientific gate is advanced by these results.
+
+
+### Auditor integration independent check — 2026-10-31T21:34:12.051255+00:00
+
+Reviewed the frozen auditor static-operation helper and independently reran its six tests (0.192 seconds, all passed). Receipt: capture-v10/evidence/qualification/auditor-static-root-rerun-v1/receipt.json. Tests exercise real validators and SessionClient construction, with explicit static-proof/authority/SDK/callback fixtures. They do not prove a full source-validation count or actual production activation. The preparation stores fixed provenance and readiness identities, while client construction retains fresh configuration readback and session state. Integration requires exact readiness order/ledger/index paths in the authority allowlist; the current API only declared calibration paths. This dependency was communicated to the authority author.
+
+A separate single-lock integration is being implemented because campaign.main already holds the native campaign lock: nesting native_operation would acquire it twice. Actual manager/lease ownership must be adopted or the existing lock slot replaced, preserving action and gate behavior. No Boolean lock assertion or production fallback is authorized.
+
+
+### Actual calibration ledger compatibility — 2026-10-31T21:35:03.888615+00:00
+
+A read-only compatibility probe supplied the actual 31,372,133-byte calibration ledger (SHA 51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb) to the archived-controller capsule under synthetic temporary activation. The real native JSONL parser returned all 464 records exactly equal to independent JSON parsing. All 48 broad native CellState predicates executed. The configuration, order and ledger bytes matched before and after. Receipt: [compatibility result](capture-v10/evidence/qualification/capsule-calibration-ledger-compatibility-v1/result.json). This deliberately excludes epoch cohort eligibility and approved cap overrides; these diagnostic predicates must never authorize dispatch. No actual campaign lock, SDK, reserve, source change or production activation was involved.

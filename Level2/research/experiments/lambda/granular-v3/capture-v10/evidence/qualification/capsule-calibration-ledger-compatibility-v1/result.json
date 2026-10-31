@@ -1,0 +1,275 @@
+{
+  "scope": "ACTUAL_CALIBRATION_RECORD_COMPATIBILITY_WITH_SYNTHETIC_TEMP_ACTIVATION_NOT_NATIVE_ADMISSION",
+  "started_ns": 1793482491399215000,
+  "ended_ns": 1793482493149322000,
+  "inputs": [
+    {
+      "path": "config/campaign.json",
+      "bytes": 11084,
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "evidence/orders/calibration.json",
+      "bytes": 6531,
+      "sha256": "928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839"
+    },
+    {
+      "path": "evidence/raw/calibration.jsonl",
+      "bytes": 31372133,
+      "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb"
+    }
+  ],
+  "records": 464,
+  "parser_exact_parity": true,
+  "cell_evaluations": [
+    {
+      "cell_id": "Q3-sf2-m3072-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf2-m1769-n1",
+      "records": 14,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf1-m10240-n1",
+      "records": 14,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf1-m10240-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf1-m3072-n1",
+      "records": 16,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf2-m6144-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf5-m10240-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf2-m3072-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf1-m6144-n1",
+      "records": 12,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf1-m6144-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf5-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf10-m6144-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf10-m10240-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf10-m3072-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf10-m3072-n1",
+      "records": 14,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf5-m3072-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf1-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf5-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf1-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf2-m10240-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf1-m3072-n1",
+      "records": 14,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf5-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf10-m6144-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf2-m3072-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf5-m3072-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf10-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf10-m10240-n1",
+      "records": 14,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf1-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf5-m3072-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf5-m6144-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf10-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf10-m3072-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf5-m6144-n1",
+      "records": 14,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf5-m10240-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf10-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf2-m6144-n1",
+      "records": 12,
+      "decision": false
+    },
+    {
+      "cell_id": "Q3-sf5-m6144-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf1-m3072-n1",
+      "records": 16,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf2-m1769-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf10-m10240-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf10-m6144-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q9-sf2-m10240-n1",
+      "records": 10,
+      "decision": false
+    },
+    {
+      "cell_id": "Q6-sf2-m6144-n1",
+      "records": 4,
+      "decision": true
+    },
+    {
+      "cell_id": "Q3-sf2-m1769-n1",
+      "records": 0,
+      "decision": true
+    },
+    {
+      "cell_id": "Q9-sf1-m6144-n1",
+      "records": 0,
+      "decision": true
+    },
+    {
+      "cell_id": "Q3-sf1-m10240-n1",
+      "records": 0,
+      "decision": true
+    },
+    {
+      "cell_id": "Q6-sf2-m10240-n1",
+      "records": 0,
+      "decision": true
+    },
+    {
+      "cell_id": "Q6-sf5-m10240-n1",
+      "records": 0,
+      "decision": true
+    }
+  ],
+  "limitations": [
+    "Uses broad native CellState only, not epoch cohort eligibility or approved per-cell overrides",
+    "Decisions are diagnostic and must never authorize dispatch",
+    "Full static native source proof and production activation not executed"
+  ],
+  "actual_root_lock": false,
+  "cloud_calls": false,
+  "reserve_access": false,
+  "active_source_changed": false
+}

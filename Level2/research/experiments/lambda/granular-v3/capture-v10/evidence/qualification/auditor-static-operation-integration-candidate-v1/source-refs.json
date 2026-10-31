@@ -1,0 +1,17 @@
+[
+  {
+    "path": "python/controller.py",
+    "bytes": 179339,
+    "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+  },
+  {
+    "path": "python/archive_auditor_session.py",
+    "bytes": 92423,
+    "sha256": "255a7622d7b406b6641cd6c6ebb3fcf7990afd2b33df472ef582cce719ae0a9d"
+  },
+  {
+    "path": "python/deployment_generation.py",
+    "bytes": 9959,
+    "sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
+  }
+]

@@ -1,0 +1,107 @@
+--- frozenV5/controller.py
++++ candidate/controller.py
+@@ -793,9 +793,16 @@
+     return True
+ 
+ 
+-def create_archive_auditor_client(root, config, session, block):
++def create_archive_auditor_client(root, config, session, block, *, operation_authority=None, auditor_static_handle=None):
+     """Create the frozen-sidecar, version-pinned auditor client, never `$LATEST`."""
+-    policy = load_archive_auditor_policy(root)
++    if (operation_authority is None) != (auditor_static_handle is None):
++        raise ValueError('AUDITOR_AUTHORITY_AND_STATIC_HANDLE_REQUIRED_TOGETHER')
++    facts = None
++    if operation_authority is not None:
++        if block != 'calibration':raise ValueError('AUDITOR_STATIC_OPERATION_BLOCK_SCOPE')
++        from auditor_operation_static import load_auditor_static
++        facts = load_auditor_static(root, config, operation_authority, auditor_static_handle)
++    policy = load_archive_auditor_policy(root) if facts is None else facts['policy']
+     if policy is None or not archive_auditor_block_enabled(policy, block):
+         return None
+     from archive_auditor_session import (SessionClient, validate_auditor_binding,
+@@ -811,36 +818,46 @@
+         connect_timeout=5, read_timeout=900, retries={'total_max_attempts': 1, 'mode': 'standard'}))
+     actual = lambda_client.get_function_configuration(FunctionName=binding['function_arn'])
+     live = verify_published_lambda_config(actual, binding)
+-    compat = policy['compatibility']
+-    receipt_path = contained(root, compat['receipt_path'])
+-    if digest(receipt_path) != compat['receipt_sha256']:
+-        raise ValueError('AUDITOR_COMPATIBILITY_RECEIPT_HASH_MISMATCH')
+-    worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+-    layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(
+-        root, 'telemetry_layer_path', 'telemetry-layer.zip')
+-    _, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package)
+-    if generation_bridge is None:
+-        raise ValueError('ARCHIVE_AUDITOR_COMPATIBILITY_BRIDGE_MISSING')
+-    compatibility = generation_bridge['compatibility_validation']
+-    receipt = json.loads(receipt_path.read_text())
+-    readiness_order = json.loads((root / 'evidence/orders/readiness.json').read_text())
+-    readiness_rows = read_records(ledger_path(root, 'readiness'))
+-    readiness_cohort = deployment_generation_cohort(root, config, 'readiness',
+-        readiness_order, readiness_rows, require_restart_review=True)
+-    if readiness_cohort is None:
+-        raise ValueError('AUDITOR_READINESS_COHORT_NOT_REPRODUCIBLE')
+-    current_ids = set(readiness_cohort['current_attempt_ids'] or [])
+-    current_accepted = sorted(row['attempt_id'] for row in readiness_rows
+-        if row.get('record_type') == 'OUTCOME'
+-        and row.get('attempt_id') in current_ids
+-        and row.get('qualification', {}).get('benchmark_eligible') is True)
+-    seed_ids = receipt.get('accepted_readiness_attempt_ids')
+-    if (not isinstance(seed_ids, list) or not seed_ids
+-            or seed_ids != sorted(set(seed_ids))
+-            or not set(seed_ids) <= set(current_accepted)):
+-        raise ValueError('AUDITOR_READINESS_SEED_ATTEMPT_INVALID')
+-    readiness_ledger = ledger_path(root, 'readiness')
+-    readiness_ledger_sha = digest(readiness_ledger)
++    if facts is not None:
++        compat = policy['compatibility']
++        receipt_path = contained(root, facts['receipt_ref']['path'])
++        receipt_sha = facts['receipt_ref']['sha256']
++        compatibility = facts['compatibility']
++        current_accepted = facts['current_accepted']
++        readiness_cohort = {'identity':facts['readiness_cohort_identity']}
++        readiness_ledger_sha = facts['readiness_ledger_sha256']
++    else:
++        compat = policy['compatibility']
++        receipt_path = contained(root, compat['receipt_path'])
++        if digest(receipt_path) != compat['receipt_sha256']:
++            raise ValueError('AUDITOR_COMPATIBILITY_RECEIPT_HASH_MISMATCH')
++        worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
++        layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(
++            root, 'telemetry_layer_path', 'telemetry-layer.zip')
++        _, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package)
++        if generation_bridge is None:
++            raise ValueError('ARCHIVE_AUDITOR_COMPATIBILITY_BRIDGE_MISSING')
++        compatibility = generation_bridge['compatibility_validation']
++        receipt = json.loads(receipt_path.read_text())
++        readiness_order = json.loads((root / 'evidence/orders/readiness.json').read_text())
++        readiness_rows = read_records(ledger_path(root, 'readiness'))
++        readiness_cohort = deployment_generation_cohort(root, config, 'readiness',
++            readiness_order, readiness_rows, require_restart_review=True)
++        if readiness_cohort is None:
++            raise ValueError('AUDITOR_READINESS_COHORT_NOT_REPRODUCIBLE')
++        current_ids = set(readiness_cohort['current_attempt_ids'] or [])
++        current_accepted = sorted(row['attempt_id'] for row in readiness_rows
++            if row.get('record_type') == 'OUTCOME'
++            and row.get('attempt_id') in current_ids
++            and row.get('qualification', {}).get('benchmark_eligible') is True)
++        seed_ids = receipt.get('accepted_readiness_attempt_ids')
++        if (not isinstance(seed_ids, list) or not seed_ids
++                or seed_ids != sorted(set(seed_ids))
++                or not set(seed_ids) <= set(current_accepted)):
++            raise ValueError('AUDITOR_READINESS_SEED_ATTEMPT_INVALID')
++        readiness_ledger = ledger_path(root, 'readiness')
++        readiness_ledger_sha = digest(readiness_ledger)
++        receipt_sha = digest(receipt_path)
+     configured_proof_path = compat.get('compatibility_proof_path')
+     if configured_proof_path is not None:
+         if not isinstance(configured_proof_path, str) or '{readiness_ledger_sha256}' not in configured_proof_path:
+@@ -856,7 +873,7 @@
+     from archive_auditor_session import persist_exact_json
+     persist_exact_json(proof_path, {'schema_version': 1, 'compatibility': compatibility,
+         'live_auditor': live, 'compatibility_receipt': {
+-            'path': str(receipt_path.relative_to(root)), 'sha256': digest(receipt_path)},
++            'path': str(receipt_path.relative_to(root)), 'sha256': receipt_sha},
+         'readiness_ledger': {'path': str(ledger_path(root, 'readiness').relative_to(root)),
+             'sha256': digest(ledger_path(root, 'readiness')),
+             'accepted_attempt_ids': current_accepted,
