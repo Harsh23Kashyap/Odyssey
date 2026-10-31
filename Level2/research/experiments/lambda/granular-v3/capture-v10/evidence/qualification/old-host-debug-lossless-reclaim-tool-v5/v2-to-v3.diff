@@ -1,0 +1,50 @@
+--- v2/tool.py
++++ v3/tool.py
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent;CAPTURE=HERE.parents[2];REPO=CAPTURE.parents[5]
+ PLAN=CAPTURE/'evidence/qualification/old-host-debug-headroom-plan-v1';PLAN_SHA='970dbb41e8399c5fa9ee2f48d42b4b60fac4515650838afc9590d4a3782fe96e'
+-MIN=51539607552;MARGIN=128*1024**2;CAP=384*1024**2;METADATA_CAP=4*1024**2
++MIN=51539607552;MARGIN=128*1024**2;CAP=384*1024**2;METADATA_CAP=4*1024**2;CENSUS_BYTES_CAP=512*1024**2;CENSUS_FILES_CAP=4096
+ def need(ok,message):
+  if not ok:raise ValueError(message)
+ def encoded(v):return(json.dumps(v,sort_keys=True,indent=2)+'\n').encode()
+@@ -49,6 +49,24 @@
+   for key,item in value.items():yield from strings(key);yield from strings(item)
+  elif isinstance(value,list):
+   for item in value:yield from strings(item)
++def matches_selected_reference(root,metadata_path,value,selected_paths):
++    """Exact lexical path normalization in the original declared owner contexts."""
++    if not isinstance(value,str) or 'target/debug'not in value:return False
++    q=Path(value)
++    if q.is_absolute():choices=[q]
++    else:
++        owners=[root]
++        if root==REPO:
++            owners.append(CAPTURE.parent)
++            if metadata_path.is_relative_to(CAPTURE.parent):
++                parts=metadata_path.relative_to(CAPTURE.parent).parts
++                if parts and parts[0].startswith(('capture-v','cloudwatch-only-v')):owners.append(CAPTURE.parent/parts[0])
++        choices=[owner/q for owner in owners]
++    for candidate in choices:
++        normalized=Path(os.path.normpath(str(candidate)))
++        if normalized.is_relative_to(root) and normalized in selected_paths:return True
++    return False
++
+ def fresh_inspection(root,plan,self_refs):
+  rows=selection(plan)
+  if root==REPO:need(load_plan()==plan,'PINNED_PLAN_DOCUMENT_CHANGED')
+@@ -62,9 +80,10 @@
+  scopes=[str(safe(root,name))for name in plan.get('reference_scan_scopes',[])];hits=[]
+  if scopes:
+   command=['rg','-l','--glob','*.json','--glob','!**/candidate/**','--glob','!**/reserve/**','--glob','!**/sealed-reserve/**','--glob','!**/confirmation/**','--max-filesize','32M','target/debug|'+'|'.join(r['sha256']for r in rows),*scopes];scan=subprocess.run(command,capture_output=True,text=True);need(scan.returncode in (0,1) and not scan.stderr.strip(),'REFERENCE_CENSUS_FAILED');total=0
+-  for name in scan.stdout.splitlines():
+-   path=Path(name);need(path.is_relative_to(root),'REFERENCE_CENSUS_ROOT');relative=str(path.relative_to(root));raw=safe(root,relative).read_bytes();total+=len(raw);need(total<=64*1024*1024,'REFERENCE_CENSUS_BOUND');values=set(strings(json.loads(raw)))
+-   if any(r['sha256']in values or r['path']in values for r in rows):
++  names=scan.stdout.splitlines();need(len(names)<=CENSUS_FILES_CAP,'REFERENCE_CENSUS_FILE_BOUND')
++  for name in names:
++   path=Path(name);need(path.is_relative_to(root),'REFERENCE_CENSUS_ROOT');relative=str(path.relative_to(root));raw=safe(root,relative).read_bytes();total+=len(raw);need(total<=CENSUS_BYTES_CAP,'REFERENCE_CENSUS_BOUND');values=set(strings(json.loads(raw)))
++   if any(r['sha256']in values for r in rows) or any(matches_selected_reference(root,path,value,{root/r['path']for r in rows})for value in values):
+     need(relative in allowed and ref(root,path)==allowed[relative],'NEW_OR_CHANGED_REFERENCE_HIT:'+relative)
+     if relative not in {r['path']for r in self_refs}:hits.append(allowed[relative])
+  return {'reference_hits':sorted(hits,key=lambda r:r['path']),'compiler_or_linker_live':False,'selected_open_files':0,'git_tracked_selected_files':0}

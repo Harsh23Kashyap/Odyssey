@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_FINITE_LOSSLESS_OLD_HOST_RECLAIM_V5_SOURCE_NOT_EXECUTION",
+  "inventory_ref": {
+    "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v5/inventory.json",
+    "bytes": 2379,
+    "sha256": "d6eab1b2bbc1aea4ed4aecfc34d57f8a60062d6dfd6425b8a73abd0fe871bcb9"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v5/tool.py",
+    "bytes": 25472,
+    "sha256": "655dd2b00376f4d566192a088c898f8452ee5d0c5a520ad3da5caa3263c4f75d"
+  },
+  "test_action_id": "77302c89ff2b4a96b484917b89d4aef9",
+  "tests_passed": 16,
+  "actual_metadata_check_ref": {
+    "path": "evidence/qualification/calibration-epoch-controller-review-v1/reclaim-v5-actual-metadata-provenance-check.json",
+    "bytes": 4831,
+    "sha256": "460703d0dcccd9900e903fb051e54c1c33cee27e343581dbad433a0c3d133b17"
+  },
+  "findings": [],
+  "verified_scope": [
+    "Exact eight selection and pinned original plan; full archive stream verification retained before any unlink.",
+    "Independent assessment joins exact archive/index/receipt/packintent, selected paths, decoded unique payload counts and preservation facts.",
+    "Both original root reviews bound finite exact refs and original known toolSHAs; actual failed503 action joins exact argv/cwd/ref argument files, original review/tool, STARTED/exit/loghash provenance and absent old intent.",
+    "Only exact validated provenance refs become census selfrefs; no assessment/review namespace exemption. Each historical ref rehashed before each unlink and every fresh census.",
+    "Native lock, liveness/git/protectedrefs, byte/stat recheck, archive retention, durable intent/perfile progress and interruption/refusal behavior preserved.",
+    "Actual metadata-only provenance resolver succeeded17refs without archive/sourcepayload hash, census, lock or mutation."
+  ],
+  "limits": [
+    "Source-only GO is not exact root reclaim authorization. New realV5 rootreview must bind exact tool, archive, assessment, BOTH original reviews and failed503terminal; earlier reviews do not authorize V5.",
+    "No actual fresh liveness/reference census/full archive or selectedpayload verification repeated; real tool must perform all retained checks under lock before any unlink.",
+    "Bounded JSON scopes/caps and prior candidate/rawprotected exclusions are not universal absence-of-reference proof.",
+    "Synthetic CLI tests mock host probes/plan seams; actual rg and native temporary lock exercised only in fixtures.",
+    "Only exact eight original cache paths may be removed; all archive/evidence/current binaries and excluded exporter preserved."
+  ],
+  "actual_deletion_authorized": false,
+  "files_removed": 0,
+  "cloud_admission": false
+}

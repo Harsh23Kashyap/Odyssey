@@ -1,0 +1,44 @@
+{
+  "status": "READ_ONLY_CONFIRMED_SAFE_REFUSAL_EXPECTED_NO_ACTUAL_RETRY",
+  "tool_scope": "FrozenV4 _reclaim/fresh_inspection exactmetadata argument sets",
+  "findings": [
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/root-reclaim-review.json",
+      "ref": {
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/root-reclaim-review.json",
+        "bytes": 1846,
+        "sha256": "1718a7d33e64d6911c002d1ed422cfb0b302992c297cc28a73557c92feff1cfb"
+      },
+      "selected_path_string_count": 8,
+      "reason": "Preserved V3 root review is not current review_ref and absent from known/self refs."
+    },
+    {
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-independent-assessment-v1/assessment.json",
+      "ref": {
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-independent-assessment-v1/assessment.json",
+        "bytes": 5117,
+        "sha256": "60434d811b3fefa8d2a21de1f3778b21f4696a460ae309407b35a6cb9cf03e68"
+      },
+      "selected_path_string_count": 8,
+      "reason": "Current root review explicitly binds independent_assessment_ref, but V4 _reclaim does not resolve/validate/add it."
+    }
+  ],
+  "actual_current_review_ref": {
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/root-reclaim-review-v4.json",
+    "bytes": 2225,
+    "sha256": "21820a67f903f8d918ec41f2881c99806fc59847a4983b165614d2851e4f829b"
+  },
+  "census_scope": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification",
+  "expected_result": "NEW_OR_CHANGED_REFERENCE_HIT before actual reclaim intent/unlink; whichever unmatched file rg returns first",
+  "proposed_exact_successor": [
+    "Preserve all historical review and assessment bytes; do not delete/move them to evade census.",
+    "Resolve only explicit current root review independent_assessment_ref; validate exact ref/hash, expected independent status, exact samearchive/index/receipt/packintent refs,8selectedpaths,6decodedpayloads/fullstreamflags/original8preservation and original8fa successful action/provenance. Add only that exactvalidatedref to self_refs and freshly recheck at everyunlink.",
+    "Add explicit finite superseded_review_refs or strictly validated bounded ancestry in newrootreview; eachdocument samearchive/all8/status and exact historical tool/source review and failedaction identity. A new V5review makes preserved V4review an additionalhit too, so bind both V3+V4 if present. Historical reviews are provenance, never currenttool execution authorization.",
+    "Retain exact root current toolsha approval; ensure no arbitrarydocument/directory exemption or permission status substitution. Unknown additional selected references must still refuse.",
+    "Add actualCLI pack\u2192independentassessment\u2192V3review\u2192V4review\u2192newreview\u2192reclaim test usingrealrg, plus tampered assessment/archive/scope/oldreview/action and unknownsibling negatives beforeunlink."
+  ],
+  "inspection_limits": [
+    "Only finite named JSONmetadata and V4 source read. No fullcensus, cache lock, actualretry, archive/sourcebody hash, unlink, SDK or mutation.",
+    "Expectedrefusal derived from exactactual selectedstrings and declaredscope plus sourceallowedref sets, not an executedactualreclaim."
+  ]
+}

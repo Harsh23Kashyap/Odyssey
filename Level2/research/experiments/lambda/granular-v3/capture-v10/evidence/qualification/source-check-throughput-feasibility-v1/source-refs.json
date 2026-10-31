@@ -1,0 +1,40 @@
+{
+  "scope": "READ_ONLY_FEASIBILITY_NOT_ACCELERATION_APPROVAL",
+  "refs": [
+    {
+      "path": "python/archive.py",
+      "bytes": 22368,
+      "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+    },
+    {
+      "path": "python/campaign.py",
+      "bytes": 83458,
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "path": "python/controller.py",
+      "bytes": 179339,
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "path": "python/calibration_epoch_runtime.py",
+      "bytes": 9982,
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "path": "python/calibration_epoch_admission.py",
+      "bytes": 23969,
+      "sha256": "140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07"
+    },
+    {
+      "path": "evidence/source/freeze.json",
+      "bytes": 15129345,
+      "sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py",
+      "bytes": 12534,
+      "sha256": "fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24"
+    }
+  ]
+}
