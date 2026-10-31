@@ -66,11 +66,17 @@ Action `8fa987d294824c9aad97d72e52337b49` successfully preserved the exact eight
 
 The fresh maximum-50 calibration subject was produced by successful action `9520695f69394eb1bbadc09bee9f5e41`, independently reviewed, and accepted with its exact root execution review by action `65549ff54ad345d7ada5af6036a38e1c`. The CLI batch limit changes no cell/shared/global/auditor cap. Execution still performs fresh native checks.
 
+## Completed SF10 cell at 6,144 MB
+
+Q6/SF10/6,144 MB/N1 completed two conditioning calls and three retained warm calls in process `13fdd04d-6fb1-4c73-b5be-aa8e6d2be203`. All five passed all eight native qualification flags. The retained application totals including finalization were 44,980,211,025; 44,879,831,236; and 44,936,693,074 ns. This is fetch-only evidence, without SQL execution or Parquet decoding.
+
+Action `d8c4f069be5d4dc1920af4b1912742b1` verified the five original dispatch/outcome pairs, request hashes, 60 local artifact bodies and exact outer-stage sums. The cell-specific assessor changes only the prior assessor's cell ID and output-reference namespace; its source provenance is saved with the assessment under `capture-v10/evidence/qualification/calibration-sf10-m6144-completed-cell-v1/`. Independent review is pending. The batch remains live. Calibration now has 40 complete cells, one exhausted incomplete cell and seven remaining.
+
 ## Completed SF10 calibration cell, batch still running
 
 Q6/SF10/10,240 MB/N1 completed two conditioning successes followed by three retained warm successes in process `9e3bd476-4cf6-4a64-85fa-1a04cc33f936`. All five native outcomes passed all eight qualification flags without errors. The retained application totals including finalization were 43,674,155,293; 46,473,988,493; and 45,092,689,551 ns. These are fetch-only measurements, not SQL execution or Parquet decode timings.
 
-Action `e702061d1bfb40088e045d7b55453882` checked the five original dispatch/outcome pairs, request hashes, all local artifact bodies and exact outer-stage sums. Its assessment and original cell records are under `capture-v10/evidence/qualification/calibration-sf10-completed-cell-v1/`. The assessment explicitly does not claim fresh remote reverification, batch closure or permission for another batch. Independent review `capture-v10/evidence/qualification/calibration-epoch-controller-review-v1/review-sf10-completed-cell-actual-v1.json` verified the ledger prefix, all ten original cell rows, five request/index identities, 60 local artifact bodies, configured runtime/spec and disjoint timing partitions. Its SHA-256 is `502ccdb6bde35ebe74e408d8f807640d19f8f0602a5a2716f3a1c908df38b1a3`. This individual-cell review does not claim full platform-block completeness or batch ACK cleanup. Calibration has 39 complete cells, one fixed-cap exhausted incomplete cell, and eight remaining cells. The existing maximum-50 batch remains live.
+Action `e702061d1bfb40088e045d7b55453882` checked the five original dispatch/outcome pairs, request hashes, all local artifact bodies and exact outer-stage sums. Its assessment and original cell records are under `capture-v10/evidence/qualification/calibration-sf10-completed-cell-v1/`. The assessment explicitly does not claim fresh remote reverification, batch closure or permission for another batch. Independent review `capture-v10/evidence/qualification/calibration-epoch-controller-review-v1/review-sf10-completed-cell-actual-v1.json` verified the ledger prefix, all ten original cell rows, five request/index identities, 60 local artifact bodies, configured runtime/spec and disjoint timing partitions. Its SHA-256 is `502ccdb6bde35ebe74e408d8f807640d19f8f0602a5a2716f3a1c908df38b1a3`. This individual-cell review does not claim full platform-block completeness or batch ACK cleanup. At that checkpoint, calibration had 39 complete cells, one fixed-cap exhausted incomplete cell, and eight remaining cells. The existing maximum-50 batch remains live.
 
 ## First new SF10 calibration call in the maximum-50 continuation
 
@@ -126601,6 +126607,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | c80aaa7bd3774fb081f4d33288217b5f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c80aaa7bd3774fb081f4d33288217b5f/terminal.json) |
 | e702061d1bfb40088e045d7b55453882 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e702061d1bfb40088e045d7b55453882/terminal.json) |
 | 1a71dc9adb014d0f8affeaa6d9b9fff2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1a71dc9adb014d0f8affeaa6d9b9fff2/terminal.json) |
+| d8c4f069be5d4dc1920af4b1912742b1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d8c4f069be5d4dc1920af4b1912742b1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -229165,6 +229172,33 @@ python -B -m unittest discover -s evidence/qualification/fresh-source-shadow-bac
 [Machine receipt](capture-v10/evidence/actions/1a71dc9adb014d0f8affeaa6d9b9fff2/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · d8c4f069be5d4dc1920af4b1912742b1</summary>
+
+**Why:** Verify completed SF10 6144MB cell with unchanged five-call evidence checks and exact cell-specific output scope
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-sf10-m6144-completed-cell-v1/assess_cell.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T19:58:23.399407+00:00 · **UTC completion:** 2026-10-31T19:58:23.651163+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d8c4f069be5d4dc1920af4b1912742b1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -233443,3 +233477,10 @@ Attemptc137bfed-fba6-481c-ac63-b881054f8900 passednativequalification as warmfet
 ### Five-call batch completed one new calibration cell
 
 Transaction23b71ffb382449c99e0307fe320807e4 COMPLETED; outer2ea78a1880f3436089869848d2eaf563 SUCCEEDED. Exactly5calls passedall8qualificationflags inoneprocess304dba52-df65-4d87-a3ca-ea8c122b3b2d:2conditioning then3retained warmfetch_only. Retained applicationtotals8,979,215,928ns /9,776,978,884ns /8,923,469,716ns. Rootrehashedall60localartifacts and originalrequest identities/stage sums; ACKabsent/originalstopunchanged. Q6SF2m1769N1 now3/3retained at5/cap8. Ledger215D/214O/1resolution SHA2dbcfcbdd23d1563cc02c286ede308932d33b9b96bcfba168cbb6eb93af25196. Assessment calibration-bounded-batch5-completed-assessment-v1/assessment.json; no nextbatchauthority/globalcalcomplete/SQLdecode claim.
+
+
+### SF10 / 6,144 MB calibration cell: independent assessment passed
+
+The independent assessment verified the fixed ledger prefix and ten original records, five unique request/index pairs, all 60 local artifact bodies, all eight qualification flags, exact runtime and request identities, two conditioning outcomes followed by three retained warm outcomes in one process, and integer stage sums. Five attempts remain charged against the eight-attempt cap. This verifies the local completed-cell evidence; the live batch, ACK cleanup and fresh platform gate remain separate.
+
+Evidence: [independent assessment](capture-v10/evidence/qualification/calibration-sf10-m6144-independent-assessment-v1/assessment.json), SHA-256 `e771ff158bd3127604be14a48f4f0c7759682a99bd933b746fe17ff03d473bb1`.
