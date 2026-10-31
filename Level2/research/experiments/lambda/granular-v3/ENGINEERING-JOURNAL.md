@@ -6,14 +6,14 @@
 
 | Area | Verified state | What happens next |
 |---|---|---|
-| Worker deployment | All four functions passed unchanged normal native deployment adoption. Exact-version readback and provenance resolved the unavailable version-listing path. The telemetry layer is deployed. Zero-dispatch readiness and stress renewals passed. Platform readiness evidence is now being joined. | Renew readiness/stress and platform evidence, then validate and issue the calibration epoch. No new benchmark query has run. |
+| Worker deployment | All four functions passed unchanged normal native deployment adoption. Exact-version readback and provenance resolved the unavailable version-listing path. The telemetry layer is deployed. Zero-dispatch readiness and stress renewals passed. Readiness platform evidence passed with50/50 joins. The actual calibration epoch was issued and revalidated; stress-platform verification is running. | Complete stress-platform evidence and operator mapping, then prepare/review the one-call resume. No new benchmark query has run. |
 | Input and spending checks | Archived identities for 32 input files were revalidated. The refreshed price forecast passed under the existing global attempt ceiling. | Preserve these receipts and satisfy all remaining native gates. |
 | Readiness and stress renewal | Genuine native readiness renewed with40 complete cells; stress renewed with14 complete and2 confirmed resource-infeasible cells. Both added zero attempts and preserved exact ledger snapshots. | Complete platform joins and operator mapping before calibration admission. |
-| Calibration | The actual ledger has 205 settled attempts, 37 historically proof-complete configurations and 111 retained warm observations. The other 11 configurations remain unverified. | Admit the new epoch, then collect only the remaining work under the existing budgets. |
+| Calibration | The actual ledger has 205 settled attempts, 37 historically proof-complete configurations and 111 retained warm observations. The other 11 configurations remain unverified. | The epoch carries37 completed cells and205 charges. Complete remaining gates and exact-call review before collecting further work. |
 | Auxiliary and models | Combined source candidates route all 112 operator probes and 12 output-writing cells to their intended workers. The richer model integration and exact-refit path passed staged tests. | Bind them to actual runtime evidence, qualify the exact final source delta and promote only after the required checks. They are not active yet. |
 | Archive | The earlier contract, admission source and test have been recovered with exact original hashes. The finite local review-byte audit now passes with zero missing objects. | Complete the broader remote archive and replay audits; this local result is not full campaign archive closure. |
 | Build storage | Reviewed cleanup removed 339 rebuildable incremental compiler-cache files. Observed free space is 54,964,367,360 bytes, above the unchanged 52,076,478,464-byte build guard. | Recheck space before the next build; all research inputs, raw evidence and binaries remain retained. |
-| Git | Verified source/evidence packages are pushed through commit `56d769cbd` on `codex/lambda-granular-v3-r10`. | Continue pushing bounded, verified changes. |
+| Git | Verified source/evidence packages are pushed through commit `27f17394b` on `codex/lambda-granular-v3-r10`. | Continue pushing bounded, verified changes. |
 
 The immediate path is:
 
@@ -126215,12 +126215,20 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 2c0fe2fe258045838ad6766b3fad2523 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2c0fe2fe258045838ad6766b3fad2523/terminal.json) |
 | ca46a2c7662a405d8826167a305c186c | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/ca46a2c7662a405d8826167a305c186c/terminal.json) |
 | 38eabe4a956848cba470dc59dfa68e75 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/38eabe4a956848cba470dc59dfa68e75/terminal.json) |
-| 49e4cf387b83468b83a8d34f9a08afb4 | platform | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/49e4cf387b83468b83a8d34f9a08afb4/started.json) |
+| 49e4cf387b83468b83a8d34f9a08afb4 | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/49e4cf387b83468b83a8d34f9a08afb4/terminal.json) |
 | c3afbd7133154dfa914f7370308fba3f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c3afbd7133154dfa914f7370308fba3f/terminal.json) |
-| 71af75ee102a4dd89c49da36340c4b2e | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/71af75ee102a4dd89c49da36340c4b2e/started.json) |
+| 71af75ee102a4dd89c49da36340c4b2e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/71af75ee102a4dd89c49da36340c4b2e/terminal.json) |
 | d594a9bf3e054179b5abb5f85640b3a2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d594a9bf3e054179b5abb5f85640b3a2/terminal.json) |
 | 258fc9650a5f4acaaa4f5a2b4b068085 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/258fc9650a5f4acaaa4f5a2b4b068085/terminal.json) |
 | 60587b3e85004aa6b1c128c6b85f239b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/60587b3e85004aa6b1c128c6b85f239b/terminal.json) |
+| 326b2e6e33f24b34a5034679d9ad3385 | calibration-epoch-native-equivalence | SUCCEEDED | [receipt](capture-v10/evidence/actions/326b2e6e33f24b34a5034679d9ad3385/terminal.json) |
+| 7d38858bb1ce4977955402ec02933925 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7d38858bb1ce4977955402ec02933925/terminal.json) |
+| 75f7fb39ac7d461cbdc26aadb999d22c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/75f7fb39ac7d461cbdc26aadb999d22c/terminal.json) |
+| cff78cf9584044c88fb7bc0913ee48e2 | platform | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/cff78cf9584044c88fb7bc0913ee48e2/started.json) |
+| c2fd718325c74671959c3f27aac370c1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c2fd718325c74671959c3f27aac370c1/terminal.json) |
+| 6c90135ce82646959e14348082b0a46f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6c90135ce82646959e14348082b0a46f/terminal.json) |
+| d6ece18d0817457abc5769df6c2728af | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d6ece18d0817457abc5769df6c2728af/terminal.json) |
+| ccceb50c2a7749829850bf6a5e2c6073 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ccceb50c2a7749829850bf6a5e2c6073/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -220894,7 +220902,7 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-one-call-r
 
 </details>
 
-<details><summary>platform · STARTED / NO TERMINAL RECEIPT · 49e4cf387b83468b83a8d34f9a08afb4</summary>
+<details><summary>platform · SUCCEEDED · 49e4cf387b83468b83a8d34f9a08afb4</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -220906,18 +220914,32 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-one-call-r
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-31T12:22:38.252717+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-31T12:22:38.252717+00:00 · **UTC completion:** 2026-10-31T12:39:57.194784+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "all_recorded_platform_complete": false,
+  "all_recorded_runtime_done_complete": false,
+  "block": "readiness",
+  "current_cohort_platform_complete": true,
+  "current_cohort_runtime_done_complete": true,
+  "joined": 50,
+  "joins": 50,
+  "missing": 0,
+  "platform_complete": true,
+  "platform_completeness_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS",
+  "platform_gate_eligible": true,
+  "qualification_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS"
+}
 ```
 
+- [Artifact: evidence/platform/readiness/dc5c084dc67447e4aa87a38fdfb01628/index.json](capture-v10/evidence/platform/readiness/dc5c084dc67447e4aa87a38fdfb01628/index.json) · SHA-256 `9e518d8a9dff859910f0a78dc9529566ee43c5daf6c2ff7a95c35dc6f910b51c`
 
-[Machine receipt](capture-v10/evidence/actions/49e4cf387b83468b83a8d34f9a08afb4/started.json)
+[Machine receipt](capture-v10/evidence/actions/49e4cf387b83468b83a8d34f9a08afb4/terminal.json)
 
 </details>
 
@@ -220948,7 +220970,7 @@ python -B evidence/qualification/calibration-epoch-issuer-v1/issue_epoch.py nati
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 71af75ee102a4dd89c49da36340c4b2e</summary>
+<details><summary>engineering-command · SUCCEEDED · 71af75ee102a4dd89c49da36340c4b2e</summary>
 
 **Why:** Issue genuine native equivalence evidence after successful read-only preflight, recomputing source identities inside the native action; no query invocation.
 
@@ -220960,9 +220982,9 @@ python -B evidence/qualification/calibration-epoch-issuer-v1/issue_epoch.py nati
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-31T12:29:08.215878+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-31T12:29:08.215878+00:00 · **UTC completion:** 2026-10-31T12:34:18.816320+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -220971,7 +220993,7 @@ python -B evidence/qualification/calibration-epoch-issuer-v1/issue_epoch.py nati
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/71af75ee102a4dd89c49da36340c4b2e/started.json)
+[Machine receipt](capture-v10/evidence/actions/71af75ee102a4dd89c49da36340c4b2e/terminal.json)
 
 </details>
 
@@ -221053,6 +221075,228 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-one-call-s
 
 
 [Machine receipt](capture-v10/evidence/actions/60587b3e85004aa6b1c128c6b85f239b/terminal.json)
+
+</details>
+
+<details><summary>calibration-epoch-native-equivalence · SUCCEEDED · 326b2e6e33f24b34a5034679d9ad3385</summary>
+
+**Why:** Recompute native source/artifact equivalence from actual frozen bytes for a separately qualified fresh calibration generation.
+
+**Command:**
+
+~~~sh
+evidence/qualification/calibration-epoch-issuer-v1/issue_epoch.py native-equivalence --root . --admission-source python/calibration_epoch_admission.py --admission-sha256 e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052 --write
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T12:31:43.950951+00:00 · **UTC completion:** 2026-10-31T12:34:18.784146+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "scope": "Exact archived/current worker-source maps and runtime package bytes; not proof original allocation fault is fixed.",
+  "status": "PASS",
+  "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+  "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+}
+```
+
+- [Artifact: evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/native-equivalence.json](capture-v10/evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/native-equivalence.json) · SHA-256 `5ba750b1cf8a91372c1e331a032fba8d295f3eb25835e47eeead2a001693f480`
+
+[Machine receipt](capture-v10/evidence/actions/326b2e6e33f24b34a5034679d9ad3385/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7d38858bb1ce4977955402ec02933925</summary>
+
+**Why:** Read-only full epoch admission preflight using the actual successful native equivalence action and current deployment, readiness and stress gates.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/calibration-epoch-issuer-v1/issue_epoch.py epoch --root . --admission-source python/calibration_epoch_admission.py --admission-sha256 e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052 --equivalence-action evidence/actions/326b2e6e33f24b34a5034679d9ad3385/terminal.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T12:34:35.281635+00:00 · **UTC completion:** 2026-10-31T12:38:08.910889+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7d38858bb1ce4977955402ec02933925/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 75f7fb39ac7d461cbdc26aadb999d22c</summary>
+
+**Why:** Exclusively issue and revalidate the actual calibration epoch following successful full read-only admission; preserve all historical charges and no query invocation.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/calibration-epoch-issuer-v1/issue_epoch.py epoch --root . --admission-source python/calibration_epoch_admission.py --admission-sha256 e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052 --equivalence-action evidence/actions/326b2e6e33f24b34a5034679d9ad3385/terminal.json --write
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T12:38:47.299022+00:00 · **UTC completion:** 2026-10-31T12:43:32.017420+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/75f7fb39ac7d461cbdc26aadb999d22c/terminal.json)
+
+</details>
+
+<details><summary>platform · STARTED / NO TERMINAL RECEIPT · cff78cf9584044c88fb7bc0913ee48e2</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpWroR5r/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . platform --block stress
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T12:42:05.785250+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cff78cf9584044c88fb7bc0913ee48e2/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c2fd718325c74671959c3f27aac370c1</summary>
+
+**Why:** Read-only calibration coverage audit after actual epoch issuance; validate retained-success counts and preserve failure/unknown charges without any SDK invocation.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/calibration-completion-audit-v1/audit_completion.py --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T12:44:40.750859+00:00 · **UTC completion:** 2026-10-31T12:46:12.417339+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c2fd718325c74671959c3f27aac370c1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6c90135ce82646959e14348082b0a46f</summary>
+
+**Why:** Root isolated regression of staged runtime-bridge classifier under changed future review pointer; preserve24413 native inputs and reject native worker drift without active source changes.
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/calibration-epoch-runtime-bridge-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T12:51:37.934302+00:00 · **UTC completion:** 2026-10-31T12:51:50.770279+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6c90135ce82646959e14348082b0a46f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d6ece18d0817457abc5769df6c2728af</summary>
+
+**Why:** Root verify actual staged epoch and native ActionReceipt reference closure for later runtime-binding proposal; no active binding, source promotion or SDK invocation.
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/calibration-runtime-binding-proposal-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T12:51:48.794798+00:00 · **UTC completion:** 2026-10-31T12:51:48.906624+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d6ece18d0817457abc5769df6c2728af/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ccceb50c2a7749829850bf6a5e2c6073</summary>
+
+**Why:** Independent runtime bridge v2 exact original-review classifier regression on archived4e metadata and native input/worker tamper checks; no actual binding approval or cloud
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-runtime-bridge-v2 -p test_pointer.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T12:51:51.495131+00:00 · **UTC completion:** 2026-10-31T12:52:04.478390+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ccceb50c2a7749829850bf6a5e2c6073/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -224854,3 +225098,59 @@ Engineering action c3afbd7133154dfa914f7370308fba3f started the read-only native
 Actual read-only engineering actionc3afbd7133154dfa914f7370308fba3f succeeded and reported identical_native_inputs=true across24,413 worker input files. A separate native evidence-issuance command is now recomputing the proof; no epoch or query invocation is claimed before its terminal outcome.
 
 Independent review found lexical output-path traversal in the staged subject-builderv1 and preserved the REVISE findingb342ec914d646a57f86faa5b42338736a4b356c7a6b4fdf4f7d660533437b2e2. The separately versionedv2 rejects dot-dot paths and symlink ancestors and verifies resolved containment. Inventory57293aaa0410295bb4d98f62c2f82087656ba268da23206f94fc346d419ea9bd binds the corrected bytes. Root seven-test action60587b3e85004aa6b1c128c6b85f239b and independent seven-test action258fc9650a5f4acaaa4f5a2b4b068085 passed. Source reviewd5e74fffc0b7170bae8d77e80a07a9c1e71c2170644585c9a57f2c009338aaa4 approves only the mechanism; actual gate/epoch-bound subject creation and separate execution review remain required. No ACK was issued.
+
+
+### Actual native equivalence evidence issued
+
+Outer command71af75ee102a4dd89c49da36340c4b2e and native action326b2e6e33f24b34a5034679d9ad3385 succeeded. The native action recomputed identical24,413 worker inputs after STARTED and recorded generation-scoped native-equivalence.json, SHA5ba750b1cf8a91372c1e331a032fba8d295f3eb25835e47eeead2a001693f480. Its real terminal SHA is7e63247b6920422fbf353c1ac42b2930ac30367ac2e26036fcf1263eeb756cff. The result remains invoke_allowed=false. Full epoch preflight has started using that actual terminal; no epoch issuance or query success is claimed yet. Documentation was pushed as934e64454, confirmed by git push output.
+
+
+### Full epoch preflight validated historical carryover
+
+Engineering action7d38858bb1ce4977955402ec02933925 succeeded with READ_ONLY_EPOCH_PREFLIGHT_FULLY_VALIDATED,37 carried cells,205 charged dispatches and invoke_allowed=false. It used the actual native equivalence terminal, current deployed generation and genuine readiness/stress gates. Exclusive epoch issuance and post-write revalidation have now started separately. No ACK or query has been issued.
+
+Read-only platform diagnosis established the current latency source: thousands of sequential small S3 GETs across campaign-wide raw/status/orphan/error/unjoined prefixes, rather than a large byte volume. The running normal collection is preserved; no synthetic response, cache shortcut or collector source change was introduced. The saved telemetry population reached roughly2,500 files before the process entered further CPU-intensive validation. A complete index/gate remains unclaimed until its terminal success.
+
+
+### Readiness platform gate passed
+
+Normal native action49e4cf387b83468b83a8d34f9a08afb4 succeeded:50 joins,50 joined,0 missing request reports, platform_complete=true and platform_gate_eligible=true for CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS. Current runtime-done evidence is complete. Historical missing runtime-done records remain explicitly listed; all_recorded_platform_complete=false is preserved rather than promoted to universal completeness. The genuine platform-readiness gate now references this real action. Root started the ordinary stress-platform command next; no query was invoked.
+
+
+### Reviewed resume tooling saved to branch
+
+Explicit path-scoped commits preserved the one-call runner and its source review, then the original and corrected subject builders with their independent REVISE/GO findings. The normal fast-forward git push confirmed934e64454..27f17394b on codex/lambda-granular-v3-r10. No active controller source, gate, ACK or invocation was changed by publication. Credential-pattern scans of the selected packet source files found zero matches. A git diff whitespace check reported one trailing-space line in the frozen runner test; its reviewed bytes were preserved, and this style warning is not represented as a clean lint result. The root seven-test behavior regression remains the actual60587b3e85004aa6b1c128c6b85f239b receipt. Exact commands used git add -f with explicit packet members, git commit with the descriptive single-purpose headers and git push origin codex/lambda-granular-v3-r10.
+
+
+### Actual calibration epoch issued and revalidated
+
+Engineering action75f7fb39ac7d461cbdc26aadb999d22c succeeded with EPOCH_ISSUED_AND_REVALIDATED. The exclusive1,981-byte calibration-epoch.json has SHA1dab384de171b27db2923ed3b67009b451e9aa30f8f99824387cc91a6a3e4be4 under the actual4e8948/227b0c generation. Root independently read the saved object and checked exact length/SHA. Native load preserved37 carried cells and205 charged dispatches. invoke_allowed=false remains explicit: normal locked admission, required gates and the separately reviewed exact resume call still precede invocation. Original stop and absent ACK remain unchanged. Stress-platform collection is live; no new query is claimed.
+
+
+### Admitted-epoch calibration coverage audit passed
+
+Root read-only actionc2fd718325c74671959c3f27aac370c1 succeeded with ADMITTED_EPOCH_COMPLETION_AUDIT and admission_error=null. The actual epoch-backed state confirms37 scientifically complete cells out of48,205 charged dispatches,205 terminal records and pending_attempt_id=null. all_48_cells_have_required_successes=false remains explicit;11 configurations still need completion. activation_allowed=false and gate_written=false distinguish this coverage audit from campaign admission or platform closure. The report retains each attempt and failure/unknown charge, without zero-time substitution. Stress-platform collection remains live.
+
+
+### Later source-promotion dependency found before activation
+
+Read-only integration review found that the staged future auditor-review pointer changes classification of an old canonical review dependency in the archived4e source map. The earlier prospective proof used the old pointer, so it cannot establish parity after that later pointer changes. The staged integration remains inactive. A separately versioned classifier successor is being prepared to derive and exclude only the exact old controller-review dependency from its archived freeze/pointer identity, with native worker-source changes still required to fail parity. The active calibration source and current epoch are unchanged. No broad qualification-directory exclusion, future approval or successful promotion is claimed.
+
+Normal branch publication of the actual deployed generation and native epoch/gate metadata was confirmed27f17394b..880a5eeee. Fourteen selected metadata files totaled114,995bytes and matched zero credential patterns; stored Lambda environment names were limited to build/campaign/config/data/telemetry identifiers and worker-thread configuration. This saves metadata, not a claim that the entire archive has closed.
+
+
+### Exact remaining calibration budgets checked
+
+The admitted audit identifies Q6-sf1-m3072-n1 as the sole partially attempted cell:3 charges against its unchanged8-attempt cap, leaving5. Its fresh runtime must establish its own conditioning before retaining successes; old conditioning is not credited. The other10 outstanding cells each have0 charges and cap8. No new per-cell exception is assumed. This is attempt accounting, not a success or completion estimate; every later failure still consumes its allowed attempt and remains visible.
+
+
+### Learning sheet explains calibration versus main-grid counts
+
+Updated the existing engineering checkpoint in edinburgh-study-guide.html with the exact48-cell calibration matrix (Q3/Q6/Q9 × four scales × four memories × N1) versus the160-cell main matrix (five queries × four scales × four memories × N1/N2). The text distinguishes three retained calibration measurements per completed cell from ten main-block repetitions, explains37×3=111 retained observations versus205 charges, and preserves the partially attempted Q6cell budget without promising success. The added explanation is based on the admitted audit, not a newly fitted model.
+
+
+### Staged pointer-classifier successor qualified locally
+
+Bridge-v2 inventoryc9881e62c5821ff3f641cd6619b24eff5299509a224a694438b28a7341eefea1 preserves the original bridge/57-path packets. Root three-test action6c90135ce82646959e14348082b0a46f and independent three-test actionccceb50c2a7749829850bf6a5e2c6073 passed. Independent source reviewc0a4bbdf94d89ae5d583638708e3d2f93690a784ad5f652eaaed2c826820e6ed verifies the finite derivation of only the old canonical45d controller-review dependency from archived freeze/pointer/contract identities; no wildcard namespace exemption exists. The changed-pointer regression changes an isolated declared input set from24,414 to24,413 and rejects Rust-map/worker tampering. This is not the still-pending actual full post-promotion native proof.
+
+The separate runtime-binding proposal inventoryead743c96a324da1ef1b1646388b033105e6f826ea7a2eead92b93506a5a7361 stages11 exact reference objects totaling23,016,162bytes, including the actual epoch and original native-equivalence ActionReceipt inputs. Root three-test actiond6ece18d0817457abc5769df6c2728af passed integrity/receipt checks. The subject3ad389917670b08d7ba3ef1ef5747523bc90aedcf598b667007caade0e9368dc omits a real review reference and is not active. Actual calibration checkpoint/platform/export evidence, runtime review,58-path contract successor and complete installation/source proof remain required before promotion.
