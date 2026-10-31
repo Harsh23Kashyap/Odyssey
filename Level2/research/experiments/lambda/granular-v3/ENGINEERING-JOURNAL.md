@@ -233514,3 +233514,12 @@ Inventory SHA-256 `47a74d7b6cddb6b6babd257ee16bb7c0dc9586b411b109e9810afa8cbb059
 The successor binds the actual V4 inventory, finite-63 source review, staged pointer and independent dependency-parser review. It requires 66 source rows and exactly 21 operations (20 source changes plus pointer), including two new files. Independent review verified that the transaction core, context builder and installer remain byte-identical to V3, and the complete original-source recovery verifier remains AST-identical. All 17 isolated tests passed, covering interruption/recovery, rollback, foreign-byte preservation and changed-context/source/ledger refusal.
 
 [Independent review](capture-v10/evidence/qualification/granular-source-installation-independent-review-v4/review.json), SHA-256 `7ad0ca8973bc614e299936c581058d36e16da2b70ddfd288321ccc6e3146d7fb`. The production tool still requires a genuine fresh projected proof bound to a successful action, plus actual qualification gates and exact installation review. No context, installation or real gate was created.
+
+
+### Measured dispatch throughput and ETA correction
+
+The ordinary-ledger rate audit covered 12 new dispatches/outcomes in the current batch. Eleven dispatch gaps ranged from 268.54 to 330.55 seconds, median 321.34 seconds. The first dispatch followed the durable transaction start by 842.86 seconds. Worker application durations were about 44–46 seconds for the first ten observations and 11–12 seconds for the next query. Of measured inter-dispatch time, 85.54% lay outside the preceding SDK invocation. This includes settlement, archival, auditor/network and admission work; it cannot all be assigned to source validation.
+
+The earlier provisional 5–8 day whole-project estimate is not supported at this unoptimized rate. If all 38 remaining permitted calls in this batch are needed, the observed dispatch spacing alone projects 2.83–3.49 hours, plus closure; native completion may occur earlier. This is a conditional batch estimate, not a whole-project ETA. The existing reviewed shadow comparison is the next performance evidence to collect after the live lock is released; full scientific and integrity checks remain required.
+
+[Rate assessment](capture-v10/evidence/qualification/current-max50-throughput-audit-v1/ASSESSMENT.md), inventory SHA-256 `c0391f3160964114947b406faac320d696b0b816e38e46431c3fc2ea238ba19c`. No protected block data was inspected.
