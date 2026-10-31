@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENTLY_VERIFIED_SINGLE_FETCH_ONLY_CELL_COMPLETE_BATCH_STILL_LIVE",
+  "cell_id": "Q6-sf10-m10240-n1",
+  "charged_attempts": 5,
+  "attempt_cap": 8,
+  "conditioning_successes": 2,
+  "retained_warm_successes": 3,
+  "all_eight_native_qualification_flags": true,
+  "checked_local_artifact_count": 60,
+  "ledger_prefix_verified": {
+    "bytes": 29901215,
+    "path": "evidence/raw/calibration.jsonl",
+    "sha256": "b3725833296a752643e1f276095d8f099b7086efa442f3766b607f9e7a5db92b"
+  },
+  "selected_records_ref": {
+    "path": "evidence/qualification/calibration-sf10-completed-cell-v1/original-cell-records.jsonl",
+    "bytes": 597601,
+    "sha256": "aa3c5d836fa8755fb34a748961fb601275e74dfc5f28cd1e28de9118da9781d8"
+  },
+  "root_assessment_ref": {
+    "path": "evidence/qualification/calibration-sf10-completed-cell-v1/assessment.json",
+    "bytes": 25078,
+    "sha256": "a78c313e2badb5c7d734f47eb7d523c3d00ab99e2e6af326efd25dbd8478f110"
+  },
+  "root_assessor_ref": {
+    "path": "evidence/qualification/calibration-sf10-completed-cell-v1/assess_cell.py",
+    "bytes": 4505,
+    "sha256": "53ce327eb054e95ff7ce6316fe4682553e6765ceb73563697cf3ea5e39d74932"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/e702061d1bfb40088e045d7b55453882/terminal.json",
+    "bytes": 716,
+    "sha256": "45e3d2a144aedf3b2bc04c0a3e456b77f22855d537ecde475d9c0058f2d1eb46"
+  },
+  "config_ref": {
+    "path": "config/campaign.json",
+    "bytes": 11084,
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  "order_ref": {
+    "path": "evidence/orders/calibration.json",
+    "bytes": 6531,
+    "sha256": "928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839"
+  },
+  "observations": [
+    {
+      "attempt_id": "76d1cc4c-abbf-4d73-8625-087f37955d30",
+      "request_id": "560f4736-d1fc-42c7-83ae-4b96b741770c",
+      "cohort": "conditioning",
+      "lifecycle": "cold",
+      "process_uuid": "9e3bd476-4cf6-4a64-85fa-1a04cc33f936",
+      "native_qualification_flags": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "application_prefix_status_preserved": "AWAITING_OUTER_FUTURE_RETURN",
+      "application_join_complete": true,
+      "model_stages_ns": {
+        "cleanup_ns": 345318368,
+        "fetch_ns": 32756033549,
+        "input_verify_ns": 10893008250,
+        "other_sequential_ns": 31216727,
+        "finalization_suffix_ns": 1165090437,
+        "handler_ns": 45190667331
+      }
+    },
+    {
+      "attempt_id": "235be122-c419-492d-8ce7-b3ff31f80dbd",
+      "request_id": "6de86cb3-e9ad-4e13-b58b-062bf273dcaa",
+      "cohort": "conditioning",
+      "lifecycle": "warm",
+      "process_uuid": "9e3bd476-4cf6-4a64-85fa-1a04cc33f936",
+      "native_qualification_flags": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "application_prefix_status_preserved": "AWAITING_OUTER_FUTURE_RETURN",
+      "application_join_complete": true,
+      "model_stages_ns": {
+        "cleanup_ns": 335430611,
+        "fetch_ns": 32463466413,
+        "input_verify_ns": 10846563351,
+        "other_sequential_ns": 11361848,
+        "finalization_suffix_ns": 1152695562,
+        "handler_ns": 44809517785
+      }
+    },
+    {
+      "attempt_id": "64f2b10f-9fea-4032-bca7-8eba51c6d6e6",
+      "request_id": "d07f3907-fb81-4780-ab08-13cc609ed9e3",
+      "cohort": "retained",
+      "lifecycle": "warm",
+      "process_uuid": "9e3bd476-4cf6-4a64-85fa-1a04cc33f936",
+      "native_qualification_flags": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "application_prefix_status_preserved": "AWAITING_OUTER_FUTURE_RETURN",
+      "application_join_complete": true,
+      "model_stages_ns": {
+        "cleanup_ns": 338082936,
+        "fetch_ns": 31196257449,
+        "input_verify_ns": 10845088447,
+        "other_sequential_ns": 8427421,
+        "finalization_suffix_ns": 1286299040,
+        "handler_ns": 43674155293
+      }
+    },
+    {
+      "attempt_id": "0cf82182-a45e-41dc-a280-ec6f67f6895b",
+      "request_id": "e1b4f7c3-3d6b-4423-bf45-6e6673337842",
+      "cohort": "retained",
+      "lifecycle": "warm",
+      "process_uuid": "9e3bd476-4cf6-4a64-85fa-1a04cc33f936",
+      "native_qualification_flags": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "application_prefix_status_preserved": "AWAITING_OUTER_FUTURE_RETURN",
+      "application_join_complete": true,
+      "model_stages_ns": {
+        "cleanup_ns": 344865485,
+        "fetch_ns": 34175514474,
+        "input_verify_ns": 10806972361,
+        "other_sequential_ns": 8595117,
+        "finalization_suffix_ns": 1138041056,
+        "handler_ns": 46473988493
+      }
+    },
+    {
+      "attempt_id": "e0479221-94f9-4316-b657-36fda6b56156",
+      "request_id": "28ecfc5f-d30c-483d-a2bf-9ba5ee50590a",
+      "cohort": "retained",
+      "lifecycle": "warm",
+      "process_uuid": "9e3bd476-4cf6-4a64-85fa-1a04cc33f936",
+      "native_qualification_flags": {
+        "query_correct": true,
+        "trace_complete": true,
+        "archive_complete": true,
+        "collector_s3_capture_complete": true,
+        "platform_join_complete": true,
+        "identity_complete": true,
+        "cleanup_success": true,
+        "benchmark_eligible": true,
+        "qualification_errors": []
+      },
+      "application_prefix_status_preserved": "AWAITING_OUTER_FUTURE_RETURN",
+      "application_join_complete": true,
+      "model_stages_ns": {
+        "cleanup_ns": 342295740,
+        "fetch_ns": 32802672214,
+        "input_verify_ns": 10800180854,
+        "other_sequential_ns": 8847373,
+        "finalization_suffix_ns": 1138693370,
+        "handler_ns": 45092689551
+      }
+    }
+  ],
+  "limitations": [
+    "Only this five-attempt cell and fixed prefix reviewed; running batch remains live and may append later. No terminal batch or ACK-cleanup claim.",
+    "Fetch-only transport/inputverification timings, not SQL execution/decode.",
+    "Original AWAITING_OUTER_FUTURE_RETURN prefix status remains preserved; direct completion/application timing join independently checked complete.",
+    "Local recorded artifacts/qualification proof checked; no remote objects reverified or full runtimeDone/platform block gate established.",
+    "Old allocation failure not claimed fixed; no change to cell/global/shared caps or exhaustedSF1 state."
+  ],
+  "batch_complete": false,
+  "next_batch_authorized": false,
+  "remote_reverification_performed": false,
+  "sdk_used": false,
+  "lock_acquired": false
+}
