@@ -1,0 +1,41 @@
+--- prior/calibration_epoch_admission.py
++++ candidate/calibration_epoch_admission.py
+@@ -160,20 +160,32 @@
+     raw=path.read_bytes()
+     return {'path':str(path.relative_to(Path(root).resolve())),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+ 
+-def admit_dispatch(root,config,cell,deployment):
++def admit_dispatch(root,config,cell,deployment,*,operation_authority=None,epoch_static_handle=None):
+     """Called while the native shared budget lock is held, before durable dispatch."""
+     from controller import read_records,ledger_path,assert_dispatch_budget
+-    records=read_records(ledger_path(root,'calibration'))
+-    order=json.loads((Path(root)/'evidence/orders/calibration.json').read_bytes())
+-    view=load_admitted_epoch(root,config,order,records)
++    if operation_authority is None:
++        need(epoch_static_handle is None,'EPOCH_HANDLE_WITHOUT_AUTHORITY')
++        records=read_records(ledger_path(root,'calibration'))
++        order=json.loads((Path(root)/'evidence/orders/calibration.json').read_bytes())
++        view=load_admitted_epoch(root,config,order,records)
++    else:
++        from epoch_static import authority,project_epoch_records
++        a=authority(root,operation_authority);a.assert_capsule_entry('calibration_epoch_admission','admit_dispatch')
++        need(epoch_static_handle is not None,'EPOCH_STATIC_HANDLE_REQUIRED')
++        need(config==json.loads(a.load_static(epoch_static_handle))['config'],'EPOCH_CALLER_CONFIG_CHANGED')
++        a.begin_projection()
++        view=project_epoch_records(root,operation_authority,epoch_static_handle)
+     cid=cell['cell_id']
+     need(cid not in view.carried,'EPOCH_CARRIED_CELL_DISPATCH')
+     need(view.states[cid].can_dispatch(),'EPOCH_CELL_CAP_OR_COMPLETE')
+     # Resolve actual index again; never trust an arbitrary deployment argument.
+     from deployment_generation import resolve_generation,load_generation_index
+     from controller import build_artifact_path,resolve_controller_generation
+-    gen,_=resolve_controller_generation(root,config,build_artifact_path(root,'worker_package_path','worker.zip'),build_artifact_path(root,'telemetry_layer_path','telemetry-layer.zip'),purpose='calibration')
+-    actual=next(r for r in load_generation_index(gen,config)['functions'] if r['memory_mb']==cell['memory_mb'])
++    if operation_authority is None:
++        gen,_=resolve_controller_generation(root,config,build_artifact_path(root,'worker_package_path','worker.zip'),build_artifact_path(root,'telemetry_layer_path','telemetry-layer.zip'),purpose='calibration')
++        actual=next(r for r in load_generation_index(gen,config)['functions'] if r['memory_mb']==cell['memory_mb'])
++    else:
++        actual=next(r for r in view.deployment_index['functions']if r['memory_mb']==cell['memory_mb'])
+     need(deployment==actual,'EPOCH_DISPATCH_DEPLOYMENT_CHANGED')
+     return assert_dispatch_budget(root,config,'calibration')
+ 

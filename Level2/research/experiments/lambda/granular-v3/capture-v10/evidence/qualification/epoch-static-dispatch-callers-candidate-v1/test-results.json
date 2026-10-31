@@ -1,0 +1,11 @@
+{
+  "SDK_fixture_only": true,
+  "actual_authority": false,
+  "actualroot_lock": false,
+  "legacy_default_preserved": true,
+  "seconds": 1.494,
+  "static_proof_mocked": true,
+  "status": "TEN_SOURCE_ONLY_NATIVE_CALLER_FIXTURE_TESTS_PASS_NO_ACTUALCAPSULE_OR_SDK",
+  "tests": 10,
+  "tool_chunk": "4cba46"
+}

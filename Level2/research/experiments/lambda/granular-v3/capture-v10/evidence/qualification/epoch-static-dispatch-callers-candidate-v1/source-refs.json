@@ -1,0 +1,32 @@
+[
+  {
+    "bytes": 179855,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/controller.py",
+    "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+  },
+  {
+    "bytes": 24281,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/calibration_epoch_admission.py",
+    "sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37"
+  },
+  {
+    "bytes": 6132,
+    "path": "evidence/qualification/epoch-static-dynamic-split-candidate-v1/candidate/python/epoch_static.py",
+    "sha256": "0d78bf8cbdd2e3b245bc722467dd57e49a7b425e06eccc3b2c04d45c5bf68462"
+  },
+  {
+    "bytes": 11613,
+    "path": "evidence/qualification/epoch-static-dynamic-split-candidate-v1/candidate/python/epoch_dynamic.py",
+    "sha256": "86658c241d5f39686f5566c3010d8249b879c29b9336fdb512d24e7058b0b228"
+  },
+  {
+    "bytes": 1290,
+    "path": "evidence/qualification/frozen-operation-authority-api-candidate-v1/inventory.json",
+    "sha256": "b08f470213903dd3cff3428a3d62280cbb7f3daf1595f6f48b42d625495df2c3"
+  },
+  {
+    "bytes": 2030,
+    "path": "evidence/qualification/auditor-static-operation-integration-candidate-v1/inventory.json",
+    "sha256": "66018fd075c0c835262543d86061ae908ad43ae7ec0ae436018b7392d660b19f"
+  }
+]

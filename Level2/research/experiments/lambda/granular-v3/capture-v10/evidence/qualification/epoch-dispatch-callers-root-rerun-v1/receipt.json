@@ -1,0 +1,22 @@
+{
+  "scope": "SOURCE_CALLER_ORDERING_PAYLOAD_PARITY_AND_NATIVE_PROJECTION_WITH_FIXTURE_AUTHORITY_SDK_NOT_PRODUCTION",
+  "inventory_sha256": "4a6b19825df79d12d7f3b9b1ad47680cf18502576b78c1f529b9ef0bed6e5b33",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/epoch-static-dispatch-callers-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "start_ns": 1793482550421712000,
+  "end_ns": 1793482552034057000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 1.499s\n\nOK\n",
+  "cloud_calls": false,
+  "active_source_changed": false
+}

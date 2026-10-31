@@ -1,0 +1,1302 @@
+#!/usr/bin/env python3
+"""One receipt-producing entry point. Each gate validates evidence, not prose claims."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import zipfile
+from actions import (atomic_create, atomic_create_json, campaign_lock, digest, json_bytes,
+                     render_journal, run_action, subprocess_checked, supersede_json)
+from archive import create_manifest, freeze_sources, source_paths, verify_manifest, verify_sources
+from controller import (block_ledger_binding, build_artifact_path, cells, deploy, export_block,
+                        ledger_path, platform_capture_mode, read_records, resolve_attempt, run_block)
+
+ROOT = Path(__file__).resolve().parents[1]
+NATIVE_MAPPING_SOURCES = (
+    'vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs',
+    'vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs',
+)
+EXTENSION_BUILD_PROFILE = {
+    'package': 'edinburgh-granular-v3', 'profile': 'release', 'opt_level': 'z',
+    'lto': 'thin', 'codegen_units': 1,
+}
+BOOTSTRAP_BUILD_PROFILE = {
+    'package': 'edinburgh-granular-v3', 'profile': 'release', 'opt_level': 3,
+    'lto': 'thin', 'codegen_units': 1,
+}
+EXTENSION_PROFILE_OVERRIDE = 'profile.release.package."edinburgh-granular-v3".opt-level="z"'
+CLOSURE_EVIDENCE_DIRECTORIES = (
+    'raw', 'attempts', 'sealed-reserve', 'source', 'build', 'references', 'models',
+    'predictions', 'reports', 'derived', 'inputs', 'metadata', 'plans', 'plans-r2',
+    'historical', 'historical-import', 'platform', 'orders', 'qualification',
+    'validation', 'model-inputs', 'sources', 'dependencies', 'deployment', 'budget', 'receipts',
+    'reviews', 'operations', 'state', 'calibration', 'discovery', 'confirmation', 'remote-cache',
+)
+
+
+def normalize_command_output(argv):
+    normalized = list(argv or [])
+    try:
+        index = normalized.index('-o')
+        normalized[index + 1] = '<output>'
+    except (ValueError, IndexError):
+        pass
+    return normalized
+
+
+def telemetry_resource_contract(config, root=ROOT):
+    contract = config.get('telemetry_resource_contract', {})
+    recorder, extension, combined = (contract.get(key, {}) for key in ('recorder', 'extension', 'combined_telemetry_rss'))
+    manifest_ref = config.get('telemetry_memory_pool_manifest', {})
+    relative_manifest = Path(manifest_ref.get('path', ''))
+    if relative_manifest.is_absolute() or '..' in relative_manifest.parts:
+        raise ValueError('TELEMETRY_MEMORY_POOL_MANIFEST_PATH_INVALID')
+    root = Path(root).resolve()
+    manifest_path = root / relative_manifest
+    if (manifest_path.is_symlink() or not manifest_path.resolve().is_relative_to(root)
+            or not manifest_ref.get('path') or not manifest_path.is_file()
+            or digest(manifest_path) != manifest_ref.get('sha256')):
+        raise ValueError('TELEMETRY_MEMORY_POOL_MANIFEST_MISSING_OR_CHANGED')
+    manifest = json.loads(manifest_path.read_text())
+    allocation_ref = config.get('telemetry_allocation_contract', {})
+    allocation_relative = Path(allocation_ref.get('path', ''))
+    if allocation_relative.is_absolute() or '..' in allocation_relative.parts:
+        raise ValueError('TELEMETRY_ALLOCATION_CONTRACT_PATH_INVALID')
+    allocation_path = root / allocation_relative
+    if (allocation_path.is_symlink() or not allocation_path.resolve().is_relative_to(root)
+            or not allocation_ref.get('path') or not allocation_path.is_file()
+            or digest(allocation_path) != allocation_ref.get('sha256')):
+        raise ValueError('TELEMETRY_ALLOCATION_CONTRACT_MISSING_OR_CHANGED')
+    allocation = json.loads(allocation_path.read_text())
+    strict_gate_state = 'NOT_MET'
+    class_rows = manifest.get('classes', [])
+    caps = {row.get('id'): row.get('limit_bytes') for row in class_rows
+            if isinstance(row, dict)}
+    expected_caps = {'worker_fixed_heap':16*1024**2,'helper_rlimit_as':40*1024**2,
+                     'unassigned_headroom':8*1024**2}
+    accounting = manifest.get('accounting_model', {})
+    nested = manifest.get('nested_limits', {})
+    if (manifest.get('schema_version') != 2
+            or manifest.get('policy_id') != 'lambda-granular-v3-remote-helper-pool-v2'
+            or manifest.get('total_budget_bytes') != 64*1024**2
+            or manifest.get('physical_rss_hard_cap') is not False or caps != expected_caps
+            or sum(caps.values()) != manifest.get('total_budget_bytes')
+            or manifest.get('strict_64_mib_allocation_gate') != strict_gate_state
+            or manifest.get('producer_wait_ms') != 100):
+        raise ValueError('TELEMETRY_MEMORY_POOL_MANIFEST_INVALID')
+    expected_nested = {'worker_producer_arena_bytes':4*1024**2,
+                       'helper_rust_global_alloc_bytes':31*1024**2,
+                       'shared_ring_mapping_bytes':1_052_672,
+                       'shared_ring_slots':4096,'shared_ring_record_bytes':176,
+                       'trace_protocol_version':1}
+    if (accounting.get('worker_fixed_heap_bytes') != 16*1024**2
+            or accounting.get('helper_rlimit_as_bytes') != 40*1024**2
+            or accounting.get('helper_rust_global_alloc_cap_bytes') != 31*1024**2
+            or accounting.get('producer_arena_bytes') != 4*1024**2
+            or accounting.get('producer_arena_is_nested_in_worker_heap') is not True
+            or accounting.get('shared_ring_mapping_bytes') != 1_052_672
+            or accounting.get('shared_ring_is_counted_once') is not True
+            or accounting.get('shared_ring_is_inside_helper_rlimit_as') is not True
+            or accounting.get('total_envelope_bytes') != 56*1024**2
+            or accounting.get('unassigned_headroom_bytes') != 8*1024**2
+            or nested != expected_nested):
+        raise ValueError('TELEMETRY_MEMORY_POOL_NESTED_LIMITS_INVALID')
+    if (allocation.get('schema_version') != 2
+            or allocation.get('contract_id') != 'lambda-granular-v3-remote-helper-telemetry-allocation-v1'
+            or allocation.get('combined_allocation_cap_bytes') != 64*1024**2
+            or allocation.get('accounting_envelope_bytes') != 56*1024**2
+            or allocation.get('unassigned_headroom_bytes') != 8*1024**2
+            or allocation.get('worker_arena_cap_bytes') != 16*1024**2
+            or allocation.get('worker_producer_arena_bytes') != 4*1024**2
+            or allocation.get('helper_process_rlimit_as_bytes') != 40*1024**2
+            or allocation.get('external_extension_rust_heap_cap_bytes') != 31*1024**2
+            or allocation.get('shared_ring_mapping_bytes') != 1_052_672
+            or allocation.get('safety_reserve_bytes') != 8*1024**2
+            or allocation.get('trace_protocol_version') != 1
+            or allocation.get('ring_slots') != 4096
+            or allocation.get('ring_record_bytes') != 176
+            or allocation.get('producer_wait_ms') != 100
+            or allocation.get('physical_rss_hard_cap') is not False
+            or allocation.get('qualification_policy') != 'REQUIRED_BEFORE_READINESS_DEPLOYMENT'
+            or allocation.get('qualification_receipt_path') != 'evidence/qualification/telemetry-allocation-x86.json'
+            or allocation.get('qualification_receipt_binding') != [
+                'contract_id','source_freeze_sha256','build_manifest_sha256','worker_package_sha256','telemetry_layer_sha256',
+                'architecture','trace_protocol_version','worker_fixed_heap_bytes','worker_producer_arena_bytes',
+                'helper_rlimit_as_bytes','helper_rust_global_alloc_cap_bytes','shared_ring_mapping_bytes','producer_wait_ms']):
+        raise ValueError('TELEMETRY_ALLOCATION_CONTRACT_LIMITS_INVALID')
+    mode = platform_capture_mode(config)
+    platform_profile = config.get('platform_capture', {})
+    if mode == 'telemetry_api' and (
+            platform_profile.get('external_extension') != 'REQUIRED_EXTERNAL_PROCESS'
+            or platform_profile.get('external_extension_semantics') != 'REQUIREMENT_ONLY_ACTUAL_DEPLOYMENT_PROVEN_BY_DEPLOYMENT_AND_READINESS_RECEIPTS'):
+        raise ValueError('PLATFORM_CAPTURE_EXTERNAL_REQUIREMENT_INVALID')
+    expected_kind = {'telemetry_api': 'EXTERNAL_EXTENSION_PROCESS',
+                     'telemetry_api_internal': 'INTERNAL_RUNTIME_THREADS'}.get(mode)
+    if expected_kind and extension.get('deployment_kind') != expected_kind:
+        raise ValueError('TELEMETRY_EXTENSION_PROCESS_SCOPE_MISMATCH')
+    if (mode == 'cloudwatch_only' and extension.get('deployed') is not False
+            or mode in ('telemetry_api', 'telemetry_api_internal') and extension.get('deployed', True) is not True):
+        raise ValueError('TELEMETRY_EXTENSION_DEPLOYMENT_SCOPE_MISMATCH')
+    if (contract.get('version') != 'remote-shared-ring-v1'
+            or contract.get('request_reference_cap_bytes') != 128 * 1024
+            or recorder.get('controlled_buffer_budget_bytes') != 16 * 1024 ** 2
+            or recorder.get('worker_fixed_heap_bytes') != 16 * 1024 ** 2
+            or recorder.get('remote_producer_arena_bytes') != 4 * 1024 ** 2
+            or recorder.get('producer_arena_nested_in_worker_heap') is not True
+            or recorder.get('shared_ring_mapping_bytes') != 1_052_672
+            or recorder.get('total_process_rss_hard_cap') is not False
+            or recorder.get('producer_wait_ms') != 100
+            or extension.get('helper_rlimit_as_bytes') != 40 * 1024 ** 2
+            or extension.get('rust_global_alloc_cap_bytes') != 31 * 1024 ** 2
+            or extension.get('rust_cap_nested_in_helper_rlimit_as') is not True
+            or extension.get('shared_ring_mapping_bytes') != 1_052_672
+            or extension.get('shared_ring_slots') != 4096
+            or extension.get('shared_ring_record_bytes') != 176
+            or extension.get('trace_protocol_version') != 1
+            or extension.get('raw_batch_cap_bytes') != 256 * 1024
+            or extension.get('pending_disk_spool_cap_bytes') != 64 * 1024 ** 2
+            or extension.get('pending_file_cap') != 2048
+            or extension.get('parser_workspace_reservation_bytes') != 12 * 1024 ** 2
+            or extension.get('platform_upload_workspace_reservation_bytes') != 8 * 1024 ** 2
+            or extension.get('max_events_per_batch') != 1000
+            or extension.get('max_platform_record_bytes') != 1024 * 1024
+            or extension.get('receiver_threads') != 1 or extension.get('uploader_threads') != 1
+            or combined.get('hard_cap_bytes', 'missing') is not None
+            or combined.get('policy') != '64_MIB_ACCOUNTING_ENVELOPE_NOT_PHYSICAL_RSS_CAP'
+            or combined.get('worker_resource_sampler_scope') != ('WORKER_PROCESS_INCLUDES_INTERNAL_EXTENSION' if mode == 'telemetry_api_internal' else 'WORKER_PROCESS_ONLY_EXCLUDES_EXTERNAL_HELPER')
+            or contract.get('accounting_envelope_bytes') != 56 * 1024 ** 2
+            or contract.get('unassigned_headroom_bytes') != 8 * 1024 ** 2
+            or contract.get('strict_64_mib_allocation_gate') != strict_gate_state):
+        raise ValueError('TELEMETRY_RESOURCE_SCOPE_CONTRACT_MISMATCH')
+    return contract
+
+
+def configuration(root):
+    path = Path(root) / 'config/campaign.json'
+    value = json.loads(path.read_text())
+    total = sum(b['cells'] * b['cap'] for b in value['blocks'].values())
+    if total != value['attempt_ceiling'] or total != 15584:
+        raise ValueError('ATTEMPT_BUDGET_DOES_NOT_RECONCILE')
+    for block in value['blocks'].values():
+        if block['conditioning'] + block['retained'] > block['cap']:
+            raise ValueError('IMPOSSIBLE_BLOCK_CONTROLS')
+    telemetry_resource_contract(value, root)
+    from budget_policy import approved_cell_caps
+    overrides = approved_cell_caps(root, value)
+    if overrides:
+        value['blocks']['readiness']['approved_cell_caps'] = overrides
+    value['_config_sha256'] = digest(path)
+    value['_data_sha256'] = digest(Path(root) / 'config/dataset-manifest.json')
+    return value
+
+
+def gate_path(root, name):
+    return Path(root) / 'evidence/gates' / (name + '.json')
+
+
+def require_gate(root, name):
+    path = gate_path(root, name)
+    if not path.exists():
+        raise RuntimeError('REQUIRED_GATE_MISSING:' + name)
+    gate = json.loads(path.read_text())
+    terminal = Path(root) / gate['receipt_path']
+    if digest(terminal) != gate['receipt_sha256']:
+        raise ValueError('GATE_RECEIPT_CHANGED')
+    receipt = json.loads(terminal.read_text())
+    if receipt['status'] != 'SUCCEEDED':
+        raise ValueError('GATE_NOT_SUCCESSFUL')
+    if receipt.get('sealed_receipt'):
+        sealed = receipt['sealed_receipt']
+        if digest(Path(root) / sealed['path']) != sealed['sha256']:
+            raise ValueError('SEALED_GATE_RECEIPT_CHANGED')
+        # Integrity-only use: inspect hashes, never expose reserve outcomes or timings.
+        receipt = json.loads((Path(root) / sealed['path']).read_text())
+    if gate['config_sha256'] != digest(Path(root) / 'config/campaign.json'):
+        raise ValueError('GATE_CONFIGURATION_CHANGED')
+    for item in receipt.get('inputs', []):
+        source = Path(item['path'])
+        if not source.is_file() or digest(source) != item.get('sha256'):
+            raise ValueError('GATE_INPUT_CHANGED:' + str(source))
+    for artifact in receipt.get('outputs', []):
+        path = Path(root) / artifact['path']
+        if not path.is_file() or digest(path) != artifact['sha256']:
+            raise ValueError('GATE_OUTPUT_CHANGED:' + artifact['path'])
+    if name.startswith('platform-'):
+        recorded = gate.get('ledger_binding')
+        if not recorded or recorded != receipt.get('result', {}).get('ledger_binding'):
+            raise ValueError('PLATFORM_GATE_LEDGER_BINDING_REQUIRED')
+        current = block_ledger_binding(root, configuration(root), name.removeprefix('platform-'))
+        if recorded != current or current['terminal_full_block'] is not True:
+            raise ValueError('PLATFORM_GATE_LEDGER_CHANGED_OR_NOT_TERMINAL')
+    return gate
+
+
+def mark_gate(root, name, receipt):
+    path = Path(root) / 'evidence/actions' / receipt['action_id'] / 'terminal.json'
+    record = {'name': name, 'receipt_path': str(path.relative_to(root)), 'receipt_sha256': digest(path),
+              'config_sha256': digest(Path(root) / 'config/campaign.json')}
+    if name.startswith('platform-'):
+        original = receipt
+        if receipt.get('sealed_receipt'):
+            sealed = receipt['sealed_receipt']
+            if digest(Path(root) / sealed['path']) != sealed['sha256']:
+                raise ValueError('SEALED_GATE_RECEIPT_CHANGED')
+            original = json.loads((Path(root) / sealed['path']).read_text())
+        result = original.get('result', {})
+        current = block_ledger_binding(root, configuration(root), name.removeprefix('platform-'))
+        if (result.get('platform_gate_eligible') is not True or not current['terminal_full_block']
+                or result.get('ledger_binding') != current):
+            raise ValueError('PLATFORM_GATE_REQUIRES_MATCHING_TERMINAL_FULL_LEDGER')
+        record['ledger_binding'] = current
+    supersede_json(gate_path(root, name), record, Path(root) / 'evidence/gates/history')
+
+
+def gate_is_current(root, name):
+    """An older successful gate remains evidence, but cannot mask changed inputs."""
+    path = gate_path(root, name)
+    if not path.exists():
+        return False
+    try:
+        gate = require_gate(root, name)
+        receipt = json.loads((Path(root) / gate['receipt_path']).read_text())
+        outputs = {Path(item['path']).name: Path(root) / item['path'] for item in receipt.get('outputs', [])}
+        if name == 'verify-local':
+            candidate = next((p for key, p in outputs.items() if key == 'verified-source-identity.json'), None)
+            return candidate is not None and json.loads(candidate.read_text()) == source_identity(root, allow_pending_approvals=True)
+        if name == 'freeze-source':
+            return verify_sources(root) == digest(Path(root) / 'evidence/source/freeze.json')
+        if name == 'build':
+            manifest = outputs.get('manifest.json')
+            return bool(manifest and json.loads(manifest.read_text()).get('source_freeze_sha256') == digest(Path(root) / 'evidence/source/freeze.json'))
+        return True
+    except (RuntimeError, ValueError, KeyError, FileNotFoundError):
+        return False
+
+
+def prepare(root, config):
+    from workloads import catalog
+    root = Path(root); workloads = catalog()
+    workloads_path = root / 'config/workloads.json'
+    if workloads_path.exists():
+        existing = json.loads(workloads_path.read_text())
+        existing.pop('catalog_sha256', None)
+        if existing != workloads:
+            raise ValueError('WORKLOAD_CATALOG_DIFFERS_FROM_SOURCE')
+    else:
+        atomic_create_json(workloads_path, workloads)
+    outputs = [root / 'config/workloads.json']
+    for block in config['blocks']:
+        path = root / 'evidence/orders' / (block + '.json')
+        atomic_create_json(path, cells(config, block, workloads)); outputs.append(path)
+    budget = {'schema_version': 3, 'maximum_attempts': config['attempt_ceiling'],
+              'blocks': {b: {'cells': v['cells'], 'cap': v['cap'], 'maximum_attempts': v['cells'] * v['cap']} for b, v in config['blocks'].items()},
+              'hard_dollar_ceiling': None, 'status': 'FINITE_REQUEST_PLAN_NOT_COST_FORECAST',
+              'required_before_launch': 'Timestamped price/rate/storage/request forecast with source links; no actual cost claimed.'}
+    path = root / 'evidence/budget/attempt-plan.json'; atomic_create_json(path, budget); outputs.append(path)
+    return {'status': 'PREPARED_NOT_EXECUTED', 'artifact_paths': outputs}
+
+
+def requires_worker_rebuild(root, source):
+    """Only root controller code and tests can change without rebuilding Rust.
+
+    Config and SQL are embedded with include_str!/include_bytes!, and vendored
+    dependency patches, Cargo configuration and build tools affect compilation.
+    Keep every other frozen input in the conservative reuse comparison.
+    """
+    root = Path(root).resolve()
+    source = Path(source).resolve()
+    relative = source.relative_to(root)
+    from output_fixture_contract import ARCHIVED_CATALOG_RELATIVE
+    if str(relative) == ARCHIVED_CATALOG_RELATIVE:
+        from output_fixture_contract import archived_catalog_source_paths
+        return source not in archived_catalog_source_paths(root)
+    if (root / 'python/calibration_epoch_binding.json').exists():
+        from calibration_epoch_admission import controller_only_historical_paths
+        if str(relative) in controller_only_historical_paths(root):
+            return False
+    return not any(source.is_relative_to(root / name) for name in ('python', 'tests'))
+
+
+def source_identity(root, allow_pending_approvals=False):
+    """Bound verification to the same code/config/dependency inventory as the build freeze."""
+    root = Path(root).resolve()
+    paths = source_paths(root, allow_pending_approvals=allow_pending_approvals)
+    identity = {'schema_version': 3, 'artifacts': [
+        {'path': str(path.relative_to(root)), 'bytes': path.stat().st_size, 'sha256': digest(path)}
+        for path in paths]}
+    if allow_pending_approvals:
+        campaign_path = root / 'config/campaign.json'
+        config = json.loads(campaign_path.read_text()) if campaign_path.is_file() else {}
+        pending = []
+        for name in ('shared_budget_amendment', 'local_archive_cache'):
+            reference = config.get(name)
+            if reference is None or name == 'local_archive_cache' and reference.get('mode') != 's3_durable_bounded':
+                continue
+            approval = root / reference['approval_path']
+            if not approval.is_file():
+                pending.append({'name': name, 'path': reference['approval_path'],
+                                'expected_sha256': reference.get('approval_sha256'),
+                                'status': 'APPROVAL_BYTES_MISSING_LOCAL_VERIFICATION_ONLY'})
+        if pending:
+            identity['pending_approval_references'] = pending
+    return identity
+
+
+def require_pinned_operator_mapping_sources(root, mapping=None):
+    """Bind C mapping IDs and current bytes to the exact frozen native sources."""
+    root = Path(root).resolve()
+    require_gate(root, 'freeze-source')
+    verify_sources(root)
+    freeze_path = root / 'evidence/source/freeze.json'
+    frozen = json.loads(freeze_path.read_text())
+    frozen_rows = {row['path']: row for row in frozen.get('artifacts', [])}
+    supplied = None
+    if mapping is not None:
+        identities = mapping.get('source_identities')
+        if not isinstance(identities, list):
+            raise ValueError('OPERATOR_MAPPING_SOURCE_IDENTITIES_REQUIRED')
+        supplied = {}
+        for item in identities:
+            if not isinstance(item, dict) or not isinstance(item.get('path'), str):
+                raise ValueError('OPERATOR_MAPPING_SOURCE_IDENTITY_INVALID')
+            path = Path(item['path'])
+            path = path if path.is_absolute() else root / path
+            try:
+                relative = path.resolve().relative_to(root).as_posix()
+            except ValueError as error:
+                raise ValueError('OPERATOR_MAPPING_SOURCE_OUTSIDE_ROOT') from error
+            if relative in supplied:
+                raise ValueError('OPERATOR_MAPPING_SOURCE_DUPLICATE')
+            supplied[relative] = item.get('sha256')
+        if set(supplied) != set(NATIVE_MAPPING_SOURCES):
+            raise ValueError('OPERATOR_MAPPING_SOURCE_SET_MISMATCH')
+    for relative in NATIVE_MAPPING_SOURCES:
+        row = frozen_rows.get(relative)
+        source = root / relative
+        if (row is None or (supplied is not None and supplied[relative] != row.get('sha256'))
+                or not source.is_file() or digest(source) != row.get('sha256')):
+            raise ValueError('OPERATOR_MAPPING_SOURCE_NOT_FROZEN:' + relative)
+    return True
+
+
+def require_verified_sources(root):
+    gate = require_gate(root, 'verify-local')
+    receipt = json.loads((Path(root) / gate['receipt_path']).read_text())
+    matches = [item for item in receipt.get('outputs', []) if Path(item['path']).name == 'verified-source-identity.json']
+    if len(matches) != 1:
+        raise ValueError('LOCAL_VERIFICATION_SOURCE_IDENTITY_REQUIRED; preserve prior receipt and re-run verify-local')
+    verified = json.loads((Path(root) / matches[0]['path']).read_text())
+    if verified != source_identity(root, allow_pending_approvals=True):
+        raise ValueError('LOCAL_VERIFICATION_STALE_SOURCE; preserve prior receipt and re-run verify-local')
+    return verified
+
+
+def verify_local(root, directory):
+    before = source_identity(root, allow_pending_approvals=True)
+    identity_path = Path(directory) / 'verified-source-identity.json'
+    atomic_create_json(identity_path, before)
+    subprocess_checked([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], root, directory, 'python-tests')
+    fixture_environment = os.environ.copy()
+    fixture_environment['CAPTURE_FIXTURE_EVIDENCE_DIR'] = str(Path(directory) / 'fixtures')
+    subprocess_checked(['cargo', 'test', '--offline', '--locked', '--workspace', '--features', 'lambda', '-j', '4'], root, directory, 'rust-tests', env=fixture_environment)
+    # These isolated manifests are in the frozen source closure but are not
+    # Cargo workspace members. Run their suites explicitly so the source gate
+    # cannot qualify a changed foundation using only the worker's tests.
+    for name in ('telemetry-fixed-heap', 'telemetry-shared-ring'):
+        subprocess_checked(['cargo', 'test', '--offline', '--locked', '--manifest-path',
+                            f'crates/{name}/Cargo.toml'], root, directory, name + '-tests')
+    subprocess_checked(['cargo', 'test', '--offline', '--locked', '--manifest-path', 'crates/granular-trace/Cargo.toml'], root, directory, 'recorder-tests')
+    from auxiliary_schema import require_compatible
+    auxiliary_schema_path = Path(directory) / 'auxiliary-schema-compatibility.json'
+    require_compatible(root, auxiliary_schema_path)
+    coverage = json.loads((Path(root) / 'evidence/references/coverage.json').read_text())
+    references = [Path(root) / 'evidence/references' / f'{q}-SF{s}.json'
+                  for q in ('Q1', 'Q3', 'Q6', 'Q9', 'Q18') for s in (1, 2, 5, 10)]
+    if len(references) != 20 or any(not p.is_file() for p in references):
+        raise ValueError('TWENTY_INDEPENDENT_REFERENCES_REQUIRED')
+    checked = []
+    for reference in references:
+        data = json.loads(reference.read_text())
+        if 'rows' not in data or 'sql_sha256' not in data:
+            raise ValueError('INVALID_INDEPENDENT_REFERENCE')
+        checked.append({'path': str(reference.relative_to(root)), 'sha256': digest(reference)})
+    if source_identity(root, allow_pending_approvals=True) != before:
+        raise ValueError('SOURCE_CHANGED_DURING_LOCAL_VERIFICATION; no successful gate may be issued')
+    output = Path(directory) / 'local-checks.json'
+    atomic_create_json(output, {'status': 'LOCAL_TESTS_AND_REFERENCES_PRESENT', 'references': checked,
+                               'cloud_readiness': 'REQUIRES_DEPLOYED_SMOKE_AND_TRACE_QUALIFICATION'})
+    fixture_assertions = sorted((Path(directory) / 'fixtures').rglob('scenario-checks.json'))
+    fixture_markers = sorted((Path(directory) / 'fixtures').rglob('fixture-passed.json'))
+    fixture_shapes = sorted((Path(directory) / 'fixtures').rglob('shape-*.json'))
+    fixture_metrics = sorted((Path(directory) / 'fixtures').rglob('metric-records.json'))
+    fixture_traces = sorted((Path(directory) / 'fixtures').rglob('trace-index.json'))
+    return {'status': 'VERIFIED_LOCAL_ONLY', 'artifact_paths': [output, identity_path, auxiliary_schema_path, *references, *fixture_assertions, *fixture_markers, *fixture_shapes, *fixture_metrics, *fixture_traces]}
+
+
+def build(root, directory, reuse_identical_worker=False):
+    verified = require_verified_sources(root)
+    root = Path(root).resolve()
+    # Artifact names are keyed by the immutable source closure. Keep previous
+    # packages intact and let the mutable manifest point at the active build.
+    freeze = freeze_sources(root, allow_pending_approvals=True)
+    source_freeze_sha = digest(freeze)
+    artifact_dir = Path('evidence/build/artifacts') / source_freeze_sha
+    artifact_dir_abs = root / artifact_dir
+    lambda_dir = artifact_dir / 'lambda'
+    config_path = root / 'config/campaign.json'
+    capture_mode = platform_capture_mode(json.loads(config_path.read_text()) if config_path.exists() else {})
+    toolchain_path = root / 'config/build-toolchain.json'
+    toolchain = json.loads(toolchain_path.read_text()) if toolchain_path.is_file() else None
+    build_env = os.environ.copy()
+    overridden_profile_environment = sorted(
+        key for key in build_env
+        if (key.startswith('CARGO_PROFILE_')
+            or key in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_BUILD_RUSTFLAGS')
+            or (key.startswith('CARGO_TARGET_') and key.endswith('_RUSTFLAGS')))
+    )
+    for key in overridden_profile_environment:
+        build_env.pop(key, None)
+    if toolchain:
+        for item in toolchain.get('tools', {}).values():
+            candidate = root / item['path']
+            if candidate.stat().st_size != item['bytes'] or digest(candidate) != item['sha256']:
+                raise ValueError('PINNED_BUILD_TOOL_CHANGED:' + item['path'])
+        cargo_lambda = root / toolchain['tools']['cargo_lambda_executable']['path']
+        zig = root / toolchain['tools']['zig_executable']['path']
+        build_env['PATH'] = os.pathsep.join((str(cargo_lambda.parent), str(zig.parent), build_env.get('PATH', '')))
+    command = ['cargo', 'lambda', 'build', '--release', '--locked', '--offline', '--x86-64', '--features', 'lambda', '--bin', 'bootstrap',
+               '--lambda-dir', str(lambda_dir), '--output-format', 'binary', '-j', '4']
+    extension_command = None if capture_mode == 'telemetry_api_internal' else [
+        'cargo', 'lambda', 'build', '--release', '--locked', '--offline', '--x86-64', '--features', 'lambda', '--bin', 'telemetry-extension',
+        '--lambda-dir', str(lambda_dir), '--output-format', 'binary', '-j', '4']
+    if extension_command:
+        extension_command.extend(['--config', EXTENSION_PROFILE_OVERRIDE])
+    launcher_source = root / 'src/bin/telemetry_limit_launcher.c'
+    launcher_license = root / 'src/bin/musl-COPYRIGHT.txt'
+    launcher = artifact_dir_abs / 'telemetry-limit-launcher'
+    launcher_command = None
+    if extension_command:
+        if not launcher_source.is_file() or not launcher_license.is_file():
+            raise RuntimeError('TELEMETRY_LIMIT_LAUNCHER_SOURCE_OR_LICENSE_MISSING')
+        if not toolchain:
+            raise RuntimeError('PINNED_ZIG_TOOLCHAIN_REQUIRED_FOR_STATIC_TELEMETRY_LAUNCHER')
+        zig = root / toolchain['tools']['zig_executable']['path']
+        launcher_command = [str(zig), 'cc', '-target', 'x86_64-linux-musl', '-static', '-Os',
+                            '-fno-stack-protector', '-Wl,--build-id=none', str(launcher_source), '-o', str(launcher)]
+    reused_manifest = None
+    reuse_reason = None
+    cargo_lambda_available = bool(shutil.which('cargo-lambda', path=build_env.get('PATH')))
+    if not toolchain and not cargo_lambda_available:
+        cargo_lambda_available = os.system('command -v cargo-lambda >/dev/null 2>&1') == 0
+    if cargo_lambda_available and not reuse_identical_worker:
+        subprocess_checked(command, root, directory, 'lambda-build', env=build_env)
+        if extension_command:
+            subprocess_checked(extension_command, root, directory, 'telemetry-extension-build', env=build_env)
+    else:
+        reuse_error_prefix = ('IDENTICAL_WORKER_REUSE' if reuse_identical_worker
+                              else 'CARGO_LAMBDA_UNAVAILABLE')
+        # Controller/archive-only edits do not change the already-built worker.
+        # Reuse is admitted only when every worker/compiler input in the prior
+        # frozen closure and all external launcher identities verify.
+        prior_path = root / 'evidence/build/manifest.json'
+        prior = json.loads(prior_path.read_text()) if prior_path.is_file() else None
+        old_hash = prior.get('source_freeze_sha256') if prior else None
+        old_freeze = root / 'evidence/source/history' / f'freeze.json.{old_hash}.json' if old_hash else None
+        if not old_freeze or not old_freeze.is_file() or digest(old_freeze) != old_hash:
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_FROZEN_BUILD_NOT_RECOVERABLE')
+        old_rows = {item['path']: item for item in json.loads(old_freeze.read_text())['artifacts']}
+        current_worker_inputs = {str(p.relative_to(root)) for p in source_paths(root)
+                                 if requires_worker_rebuild(root, p)}
+        prior_worker_inputs = set()
+        for rel in old_rows:
+            relative = Path(rel)
+            if relative.is_absolute() or '..' in relative.parts:
+                raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_FROZEN_INPUT_PATH_INVALID:' + rel)
+            candidate = root / relative
+            if requires_worker_rebuild(root, candidate):
+                prior_worker_inputs.add(rel)
+        if prior_worker_inputs != current_worker_inputs:
+            raise RuntimeError(reuse_error_prefix + '_AND_WORKER_INPUT_SET_CHANGED')
+        for rel in sorted(current_worker_inputs):
+            source = root / rel
+            old = old_rows.get(rel)
+            if old is None or old['sha256'] != digest(source) or old['bytes'] != source.stat().st_size:
+                raise RuntimeError(reuse_error_prefix + '_AND_WORKER_INPUT_CHANGED:' + rel)
+        old_lambda_dir = root / prior.get('lambda_dir', '')
+        if (old_lambda_dir.is_symlink() or not old_lambda_dir.is_dir()
+                or not old_lambda_dir.resolve().is_relative_to(root)):
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_ARTIFACT_PATH_INVALID')
+        old_artifact_dir = old_lambda_dir.parent
+        old_binary = old_lambda_dir / 'bootstrap/bootstrap'
+        old_extension = old_lambda_dir / 'telemetry-extension/bootstrap'
+        if not old_extension.is_file():
+            old_extension = old_lambda_dir / 'telemetry-extension/telemetry-extension'
+        old_launcher = old_artifact_dir / 'telemetry-limit-launcher'
+        if not old_binary.is_file() or (extension_command and not old_extension.is_file()):
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_BINARY_MISSING')
+        if digest(old_binary) != prior.get('bootstrap_sha256') or (extension_command and digest(old_extension) != prior.get('extension_sha256')):
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_BINARY_CHANGED')
+
+        def normalize_lambda_dir(argv):
+            normalized = list(argv or [])
+            try:
+                index = normalized.index('--lambda-dir')
+                normalized[index + 1] = '<lambda-dir>'
+            except (ValueError, IndexError):
+                pass
+            return normalized
+
+        if (normalize_lambda_dir(prior.get('command')) != normalize_lambda_dir(command)
+                or prior.get('build_toolchain') != toolchain):
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_BUILD_COMMAND_MISMATCH')
+        if extension_command and (
+                prior.get('extension_build_profile') != EXTENSION_BUILD_PROFILE
+                or prior.get('bootstrap_build_profile') != BOOTSTRAP_BUILD_PROFILE
+                or normalize_lambda_dir(prior.get('extension_command')) != normalize_lambda_dir(extension_command)
+                or prior.get('extension_profile_override') != EXTENSION_PROFILE_OVERRIDE):
+            raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_EXTENSION_PROFILE_MISMATCH')
+        if extension_command:
+            if not old_launcher.is_file() or digest(old_launcher) != prior.get('launcher_sha256'):
+                raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_LAUNCHER_BINARY_CHANGED_OR_MISSING')
+            if (prior.get('launcher_source_sha256') != digest(launcher_source)
+                    or prior.get('launcher_license_sha256') != digest(launcher_license)):
+                raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_LAUNCHER_SOURCE_CHANGED')
+            if normalize_command_output(prior.get('launcher_command')) != normalize_command_output(launcher_command):
+                raise RuntimeError(reuse_error_prefix + '_AND_PRIOR_LAUNCHER_COMMAND_MISMATCH')
+        binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
+        extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap' if extension_command else None
+        binary.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(old_binary, binary)
+        if extension_command:
+            extension.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(old_extension, extension)
+            shutil.copyfile(old_launcher, launcher)
+        reused_manifest = digest(prior_path)
+        reuse_reason = ('EXPLICIT_IDENTICAL_WORKER_OPT_IN' if reuse_identical_worker
+                        else 'CARGO_LAMBDA_UNAVAILABLE_STRICT_REUSE_FALLBACK')
+    binary = artifact_dir_abs / 'lambda/bootstrap/bootstrap'
+    extension = None
+    if extension_command:
+        extension = artifact_dir_abs / 'lambda/telemetry-extension/bootstrap'
+        if not extension.exists():
+            extension = artifact_dir_abs / 'lambda/telemetry-extension/telemetry-extension'
+        if cargo_lambda_available and not reuse_identical_worker:
+            subprocess_checked(launcher_command, root, directory, 'telemetry-limit-launcher-build', env=build_env)
+    if source_identity(root, allow_pending_approvals=True) != verified:
+        raise ValueError('SOURCE_CHANGED_DURING_BUILD; no deployable build gate may be issued')
+    # e_machine 62 is x86-64. Never deploy the host macOS binary accidentally.
+    for candidate in (binary, *([extension] if extension else [])):
+        with candidate.open('rb') as stream:
+            header = stream.read(64)
+        if header[:4] != b'\x7fELF' or header[4] != 2 or int.from_bytes(header[18:20], 'little') != 62:
+            raise ValueError('PACKAGE_BINARY_IS_NOT_X86_64_ELF:' + str(candidate))
+    if extension:
+        data = launcher.read_bytes()
+        if (len(data) < 64 or data[:4] != b'\x7fELF' or data[4] != 2 or data[5] != 1
+                or data[6] != 1 or int.from_bytes(data[16:18], 'little') not in (2, 3)
+                or int.from_bytes(data[18:20], 'little') != 62
+                or int.from_bytes(data[20:24], 'little') != 1
+                or int.from_bytes(data[52:54], 'little') < 64):
+            raise ValueError('PACKAGE_LAUNCHER_IS_NOT_X86_64_ELF:' + str(launcher))
+        phoff = int.from_bytes(data[32:40], 'little')
+        phentsize = int.from_bytes(data[54:56], 'little')
+        phnum = int.from_bytes(data[56:58], 'little')
+        if phnum == 0 or phoff < 64 or phentsize < 56 or phoff + phentsize * phnum > len(data):
+            raise ValueError('PACKAGE_LAUNCHER_HAS_INVALID_PROGRAM_HEADERS:' + str(launcher))
+        if any(int.from_bytes(data[phoff + i * phentsize:phoff + i * phentsize + 4], 'little') == 3 for i in range(phnum)):
+            raise ValueError('PACKAGE_LAUNCHER_HAS_PT_INTERP:' + str(launcher))
+    import io
+    def package_binary(name, source, destination):
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as package:
+            item = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            item.external_attr = 0o100755 << 16
+            item.compress_type = zipfile.ZIP_DEFLATED
+            package.writestr(item, source.read_bytes())
+        atomic_create(destination, buffer.getvalue())
+    destination = artifact_dir_abs / 'worker.zip'
+    layer = artifact_dir_abs / 'telemetry-layer.zip'
+    package_binary('bootstrap', binary, destination)
+    if extension:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as package:
+            for name, source, mode in (
+                    ('extensions/granular-telemetry', launcher, 0o100755),
+                    ('granular-telemetry/telemetry-extension', extension, 0o100755),
+                    ('granular-telemetry/musl-COPYRIGHT.txt', launcher_license, 0o100644)):
+                item = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+                item.external_attr = mode << 16
+                item.compress_type = zipfile.ZIP_DEFLATED
+                package.writestr(item, source.read_bytes())
+        atomic_create(layer, buffer.getvalue())
+    manifest = root / 'evidence/build/manifest.json'
+    manifest_record = {'schema_version': 5, 'architecture': 'x86_64', 'package_sha256': digest(destination),
+                                 'bootstrap_sha256': digest(binary), 'extension_sha256': digest(extension) if extension else None,
+                                 'launcher_sha256': digest(launcher) if extension else None,
+                                 'launcher_source_sha256': digest(launcher_source) if extension else None,
+                                 'launcher_license_sha256': digest(launcher_license) if extension else None,
+                                 'launcher_command': launcher_command,
+                                 'extension_payload_install_path': '/opt/granular-telemetry/telemetry-extension' if extension else None,
+                                 'remote_trace_memory_identity': ({
+                                     'worker_fixed_heap_bytes': 16 * 1024 ** 2,
+                                     'worker_producer_arena_bytes': 4 * 1024 ** 2,
+                                     'helper_rlimit_as_bytes': 40 * 1024 ** 2,
+                                     'helper_rust_global_alloc_cap_bytes': 31 * 1024 ** 2,
+                                     'shared_ring_mapping_bytes': 1_052_672,
+                                     'ring_slots': 4096,
+                                     'ring_record_bytes': 176,
+                                     'trace_protocol_version': 1,
+                                     'producer_wait_ms': 100,
+                                 } if extension else None),
+                                 'launcher_rlimit_as_bytes': 40 * 1024 ** 2 if extension else None,
+                                 'telemetry_layer_sha256': digest(layer) if extension else None,
+                                 'extension_install_path': 'INTERNAL_RUNTIME_THREADS_IN_BOOTSTRAP' if capture_mode == 'telemetry_api_internal' else ('/opt/extensions/granular-telemetry' if extension else None),
+                                 'platform_capture_mode': capture_mode,
+                                 'extension_deployment_status': 'INTERNAL_RUNTIME_THREADS_NOT_A_LAYER' if capture_mode == 'telemetry_api_internal' else ('NOT_DEPLOYED' if capture_mode == 'cloudwatch_only' else 'PENDING_DEPLOYMENT'),
+                                 'source_freeze_sha256': digest(freeze),
+                                 'worker_package_path': str(destination.relative_to(root)),
+                                 'telemetry_layer_path': str(layer.relative_to(root)) if extension else None,
+                                 'lambda_dir': str(lambda_dir),
+                                 'verified_source_identity_sha256': hashlib.sha256(json_bytes(verified)).hexdigest(),
+                                 'command': command, 'extension_command': extension_command,
+                                 'bootstrap_build_profile': BOOTSTRAP_BUILD_PROFILE if extension else None,
+                                 'extension_build_profile': EXTENSION_BUILD_PROFILE if extension else None,
+                                 'extension_profile_override': EXTENSION_PROFILE_OVERRIDE if extension else None,
+                                 'profile_environment_policy': {
+                                     'removed_ambient_override_names': overridden_profile_environment,
+                                     'policy': 'CARGO_PROFILE_* and rustflags overrides are removed before pinned release builds',
+                                 },
+                                 'build_toolchain': toolchain,
+                                 'reuse_identical_worker_requested': bool(reuse_identical_worker),
+                                 'reuse_reason': reuse_reason,
+                                 'pending_approval_references': json.loads(freeze.read_text()).get('pending_approval_references', [])}
+    if reused_manifest:
+        manifest_record.update(build_mode='REUSED_IDENTICAL_FROZEN_WORKER_BINARIES', previous_build_manifest_sha256=reused_manifest,
+            reuse_check='All src/, crates/, Cargo manifests and locked dependency inputs matched the previously frozen source closure; controller Python changes are represented in the new source identity.')
+    supersede_json(manifest, manifest_record, root / 'evidence/build/history')
+    return {'status': 'BUILT_NOT_DEPLOYED',
+            'artifact_paths': [destination, manifest, freeze, *([layer] if extension else [])]}
+
+
+def launch_preconditions(root):
+    campaign_path = Path(root) / 'config/campaign.json'
+    campaign = json.loads(campaign_path.read_text())
+    allocation_path = Path(root) / 'config/telemetry-allocation-contract-v2.json'
+    allocation = json.loads(allocation_path.read_text()) if allocation_path.is_file() else {}
+    require_telemetry_allocation_qualification(root, allocation)
+    owner_gate = campaign.get('deployment_owner_clarification', {})
+    owner_identity_matches = owner_gate.get('campaign_id') == campaign.get('campaign_id')
+    recorded_approval = owner_gate.get('status') == 'APPROVED' and bool(owner_gate.get('approval_path'))
+    user_scope_authorized = (
+        owner_gate.get('status') == 'USER_SCOPE_AUTHORIZED_QUALIFICATION_PENDING'
+        and owner_gate.get('authorization_basis') == (
+            'Direct user instruction authorizes including AWS SDK, TLS, runtime, and native paths in the requested strict memory scope; it does not claim qualification or approve a policy deviation.'
+        )
+    )
+    if not owner_identity_matches or not (recorded_approval or user_scope_authorized):
+        raise RuntimeError('DEPLOYMENT_BLOCKED_PENDING_OWNER_CLARIFICATION')
+    from auxiliary_schema import require_compatible
+    require_compatible(root)
+    require_gate(root, 'build')
+    require_gate(root, 'forecast')
+    require_gate(root, 'inputs')
+    require_gate(root, 'input-heads')
+    path = Path(root) / 'evidence/budget/launch-forecast.json'
+    forecast = json.loads(path.read_text())
+    if forecast.get('config_sha256') != digest(Path(root) / 'config/campaign.json'):
+        raise ValueError('FORECAST_CONFIGURATION_CHANGED')
+    if not forecast.get('created_utc') or not forecast.get('price_sources') or not forecast.get('request_count_upper_bound') == 15584:
+        raise ValueError('CURRENT_PRICE_REQUEST_STORAGE_FORECAST_REQUIRED')
+    price_check = forecast.get('price_currentness_check', {})
+    check_path = Path(root) / price_check.get('path', '')
+    if (not price_check.get('path') or check_path.is_symlink() or not check_path.is_file()
+            or digest(check_path) != price_check.get('sha256')
+            or json.loads(check_path.read_text()).get('checked_at_utc') != price_check.get('checked_at_utc')):
+        raise ValueError('LIVE_PRICE_INDEX_CURRENTNESS_RECEIPT_MISSING_OR_CHANGED')
+    for name in ('lambda_compute_usd_upper_bound', 's3_requests_usd_upper_bound', 'archive_storage_gb_upper_bound'):
+        if not isinstance(forecast.get(name), (int, float)) or forecast[name] < 0:
+            raise ValueError('INCOMPLETE_FORECAST:' + name)
+    verify_sources(root)
+    catalog = json.loads((Path(root) / 'config/preinvoke-catalog.json').read_text())
+    if len(catalog.get('cells', {})) != 160:
+        raise ValueError('COMPLETE_PREINVOKE_PLAN_CATALOG_REQUIRED')
+
+
+def require_telemetry_allocation_qualification(root, allocation):
+    root = Path(root).resolve()
+    expected_receipt = allocation.get('qualification_receipt_path')
+    if expected_receipt != 'evidence/qualification/telemetry-allocation-x86.json':
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_CONTRACT_INVALID')
+    relative = Path(expected_receipt)
+    path = root / relative
+    if (relative.is_absolute() or '..' in relative.parts or path.is_symlink()
+            or not path.resolve().is_relative_to(root) or not path.is_file()):
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_NOT_QUALIFIED')
+    receipt = json.loads(path.read_text())
+    required_scope = set(allocation.get('requested_scope', []))
+    covered_scope = set(receipt.get('covered_scope', []))
+    build_path = root / 'evidence/build/manifest.json'
+    freeze_path = root / 'evidence/source/freeze.json'
+    if (not build_path.is_file() or build_path.is_symlink()
+            or not freeze_path.is_file() or freeze_path.is_symlink()):
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_BUILD_IDENTITY_MISSING')
+    build = json.loads(build_path.read_text())
+    remote_identity = {
+        'worker_fixed_heap_bytes': 16 * 1024 ** 2,
+        'worker_producer_arena_bytes': 4 * 1024 ** 2,
+        'helper_rlimit_as_bytes': 40 * 1024 ** 2,
+        'helper_rust_global_alloc_cap_bytes': 31 * 1024 ** 2,
+        'shared_ring_mapping_bytes': 1_052_672,
+        'ring_slots': 4096,
+        'ring_record_bytes': 176,
+        'trace_protocol_version': 1,
+        'producer_wait_ms': 100,
+    }
+    try:
+        worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+        telemetry_layer = build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+    except (OSError, ValueError) as error:
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_BUILD_ARTIFACT_MISSING') from error
+    identity_matches = (
+        receipt.get('qualification_stage') == 'LOCAL_PINNED_X86_READINESS'
+        and receipt.get('architecture') == 'x86_64'
+        and receipt.get('source_freeze_sha256') == digest(freeze_path) == build.get('source_freeze_sha256')
+        and receipt.get('build_manifest_sha256') == digest(build_path)
+        and receipt.get('worker_package_sha256') == digest(worker_package) == build.get('package_sha256')
+        and receipt.get('telemetry_layer_sha256') == digest(telemetry_layer) == build.get('telemetry_layer_sha256')
+        and receipt.get('remote_trace_memory_identity') == remote_identity
+        and build.get('architecture') == 'x86_64'
+        and build.get('remote_trace_memory_identity') == remote_identity
+        and build.get('launcher_rlimit_as_bytes') == 40 * 1024 ** 2
+        and build.get('extension_payload_install_path') == '/opt/granular-telemetry/telemetry-extension'
+        and build.get('extension_build_profile') == EXTENSION_BUILD_PROFILE
+        and build.get('bootstrap_build_profile') == BOOTSTRAP_BUILD_PROFILE
+        and build.get('extension_profile_override') == EXTENSION_PROFILE_OVERRIDE
+    )
+    if (receipt.get('contract_id') != allocation.get('contract_id')
+            or receipt.get('outcome') != 'PASS' or not required_scope.issubset(covered_scope)
+            or not identity_matches):
+        raise RuntimeError('DEPLOYMENT_BLOCKED_TELEMETRY_ALLOCATION_SCOPE_NOT_PROVEN')
+
+
+def identity_coverage_rows(root, records, records_by_block, generation_cohorts,
+                           archive_only_predicate=None):
+    """Separate verified audit-not-run failures from trace-identity samples.
+
+    The attempt remains in ``records`` and ineligible counts. It is excluded
+    only from the identity-validation population when the controller verifies
+    its original dispatch, request, partial auditor receipt, and chunk proofs.
+    """
+    if archive_only_predicate is None:
+        from controller import is_partial_audit_incomplete_outcome as archive_only_predicate
+    dispatch_by_attempt = {}
+    for block, rows in records_by_block.items():
+        cohort = generation_cohorts.get(block)
+        current_ids = cohort.get('current_attempt_ids') if cohort else None
+        for row in rows:
+            if row.get('record_type') != 'DISPATCH':
+                continue
+            if current_ids is not None and row.get('attempt_id') not in current_ids:
+                continue
+            dispatch_by_attempt[row.get('attempt_id')] = row
+    identity_rows = []
+    archive_incomplete_attempt_ids = []
+    for row in records:
+        if (not row['observation'].get('query_success') or row['block'] == 'calibration'
+                or row['cell_id'].endswith('-off')):
+            continue
+        dispatch = dispatch_by_attempt.get(row.get('attempt_id'))
+        if dispatch is not None and archive_only_predicate(root, row, dispatch):
+            archive_incomplete_attempt_ids.append(row['attempt_id'])
+        else:
+            identity_rows.append(row)
+    return identity_rows, sorted(archive_incomplete_attempt_ids)
+
+
+def qualify_capture(root, config):
+    """Never turn a cap-exhausted readiness grid into instrumentation qualification."""
+    for name in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
+        require_gate(root, name)
+        require_gate(root, 'platform-' + name)
+    require_gate(root, 'operator-mapping')
+    from controller import deployment_generation_cohort, scientific_attempt_ids
+    records_by_block = {}
+    generation_cohorts = {}
+    for block in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
+        block_records = read_records(ledger_path(root, block))
+        order_path = Path(root) / 'evidence/orders' / (block + '.json')
+        if order_path.is_file():
+            order = json.loads(order_path.read_text())
+            generation_cohorts[block] = deployment_generation_cohort(
+                root, config, block, order, block_records, require_restart_review=True)
+        else:
+            # Direct unit callers may construct qualification rows without campaign
+            # preparation; production gates require the frozen order files.
+            generation_cohorts[block] = None
+        records_by_block[block] = block_records
+    records = [r for block in ('readiness', 'stress', 'calibration', 'overhead')
+               for r in records_by_block[block] if r['record_type'] == 'OUTCOME'
+               and (generation_cohorts[block] is None
+                    or r.get('attempt_id') in scientific_attempt_ids(generation_cohorts[block]))]
+    eligible = [r for r in records if r['qualification'].get('benchmark_eligible')]
+    resource_contract = telemetry_resource_contract(config)
+    from trace_reader import IDENTITY_CONTRACT
+    identity_rows, archive_incomplete_attempt_ids = identity_coverage_rows(
+        root, records, records_by_block, generation_cohorts)
+    if not identity_rows or any(r['observation'].get('trace_identity_coverage', {}).get('contract') != IDENTITY_CONTRACT
+            or r['observation'].get('trace_identity_coverage', {}).get('complete') is not True for r in identity_rows):
+        raise ValueError('PARQUET_IDENTITY_COVERAGE_NOT_QUALIFIED')
+    observed_remote_limits = {
+        (r['observation'].get('trace_index', {}).get('remote_producer_arena_bytes'),
+         r['observation'].get('trace_index', {}).get('shared_ring_mapping_bytes'),
+         r['observation'].get('trace_index', {}).get('configured_producer_wait_ms'))
+        for r in identity_rows
+    }
+    expected_remote_limits = {(resource_contract['recorder']['remote_producer_arena_bytes'],
+                               resource_contract['recorder']['shared_ring_mapping_bytes'],
+                               resource_contract['recorder']['producer_wait_ms'])}
+    if observed_remote_limits != expected_remote_limits:
+        raise ValueError('REMOTE_TRACE_MEMORY_LIMITS_MISMATCH')
+    expected_worker_heap_bytes = resource_contract['recorder']['worker_fixed_heap_bytes']
+    for row in identity_rows:
+        heap = row['observation'].get('worker_telemetry_heap')
+        heap_counters = ('fixed_metadata_bytes', 'allocatable_bytes', 'requested_live_bytes',
+                         'requested_peak_bytes', 'charged_live_bytes', 'charged_peak_bytes',
+                         'denied_allocations')
+        if (not isinstance(heap, dict)
+                or heap.get('capacity_bytes') != expected_worker_heap_bytes
+                or heap.get('measurement_scope') != 'WORKER_PROCESS_LIFETIME_CUMULATIVE'
+                or heap.get('peak_scope') != 'PROCESS_LIFETIME_NOT_QUERY'
+                or heap.get('snapshot_boundary') != 'AFTER_TRACE_FINALIZATION_BEFORE_OBSERVATION_SERIALIZATION_AND_UPLOAD'
+                or heap.get('live_values_are_per_query') is not False
+                or any(type(heap.get(name)) is not int or heap[name] < 0 for name in heap_counters)
+                or heap.get('denied_allocations') != 0):
+            raise ValueError('WORKER_FIXED_HEAP_SNAPSHOT_MISSING_OR_INVALID')
+    if any(r['observation'].get('plan_parity_status') != 'MATCH' for r in eligible if r['block'] == 'readiness'):
+        raise ValueError('PREINVOKE_PLAN_CATALOG_PARITY_NOT_QUALIFIED')
+    required_boundaries = {'parquet.batch.decode_to_arrow', 'parquet.batch.reader_ordinal',
+        'parquet.codec.decompress', 'parquet.codec.bytes', 'parquet.page.decode_setup',
+        'parquet.page.reader_ordinal', 'parquet.page.native_type', 'parquet.page.offsets', 'parquet.page.sizes',
+        'parquet.values.decode', 'parquet.column.read_records'}
+    measured = set()
+    for row in eligible:
+        trace = row['observation'].get('trace_index', {})
+        measured.update(trace.get('boundaries', {}).values())
+    missing = sorted(required_boundaries - measured)
+    if missing:
+        raise ValueError('DIRECT_SOURCE_BOUNDARY_COVERAGE_MISSING:' + ','.join(missing))
+    evidence = Path(root) / 'evidence/qualification/overhead.json'
+    from qualification import overhead_report
+    paired = []
+    overhead_cohort = generation_cohorts['overhead']
+    overhead_current_ids = overhead_cohort['current_attempt_ids'] if overhead_cohort else None
+    for record in records:
+        if record['block'] == 'overhead' and record['cohort'] == 'retained' and record['qualification'].get('benchmark_eligible'):
+            observation = record['observation']; cell, treatment = record['cell_id'].rsplit('-', 1)
+            paired.append({'cell_id': cell, 'treatment': treatment,
+                           'handler_total_ns': observation['model_stages_ns']['handler_ns'] if config.get('application_timing_contract') else observation['stages_ns']['handler_ns']})
+    from controller import cell_terminal_states
+    order = json.loads((Path(root) / 'evidence/orders/overhead.json').read_text())
+    statuses = cell_terminal_states(config['blocks']['overhead'], order,
+                                    records_by_block['overhead'], overhead_current_ids)
+    report = overhead_report(paired, config, statuses)
+    if not report['feasibility_coverage']['complete']:
+        raise ValueError('OVERHEAD_160_CELL_ACCOUNTING_INCOMPLETE; unknown failures cannot be labelled infeasible')
+    atomic_create_json(evidence, dict(report, source_boundaries=sorted(measured),
+                                    identity_contract=IDENTITY_CONTRACT, identity_verified_attempts=len(identity_rows),
+                                    archive_incomplete_attempt_ids=archive_incomplete_attempt_ids,
+                                    archive_incomplete_attempt_count=len(archive_incomplete_attempt_ids),
+                                    deployment_generation_cohorts={block: ({
+                                        'identity': cohort['identity'],
+                                        'restart_review_sha256': cohort['restart_review_sha256'],
+                                        'historical_attempt_ids': cohort['historical_attempt_ids'],
+                                        'current_attempt_count': len(cohort['current_attempt_ids']),
+                                    } if cohort else None) for block, cohort in generation_cohorts.items()},
+                                    telemetry_resource_admission={'contract': resource_contract,
+                                        'observed_remote_trace_limits': [
+                                            {'producer_arena_bytes': arena,
+                                             'shared_ring_mapping_bytes': ring,
+                                             'configured_producer_wait_ms': wait_ms}
+                                            for arena, ring, wait_ms in sorted(observed_remote_limits)],
+                                        'worker_heap_snapshot_scope': 'PROCESS_LIFETIME_CUMULATIVE_NOT_PER_QUERY',
+                                        'worker_heap_observations': [
+                                            {'attempt_id': row.get('attempt_id'),
+                                             'capacity_bytes': row['observation']['worker_telemetry_heap']['capacity_bytes'],
+                                             'requested_live_bytes': row['observation']['worker_telemetry_heap']['requested_live_bytes'],
+                                             'requested_peak_bytes': row['observation']['worker_telemetry_heap']['requested_peak_bytes'],
+                                             'charged_live_bytes': row['observation']['worker_telemetry_heap']['charged_live_bytes'],
+                                             'charged_peak_bytes': row['observation']['worker_telemetry_heap']['charged_peak_bytes'],
+                                             'denied_allocations': row['observation']['worker_telemetry_heap']['denied_allocations'],
+                                             'measurement_scope': row['observation']['worker_telemetry_heap']['measurement_scope'],
+                                             'peak_scope': row['observation']['worker_telemetry_heap']['peak_scope']}
+                                            for row in identity_rows],
+                                        'extension_bounds_basis': 'NOT_DEPLOYED_CONFIGURED_EXTENSION_LIMITS_INACTIVE' if platform_capture_mode(config) == 'cloudwatch_only' else ('INTERNAL_RUNTIME_THREAD_COLLECTOR_SAME_PROCESS_RESOURCES_SINGLE_RECEIVER_UPLOADER' if platform_capture_mode(config) == 'telemetry_api_internal' else 'PINNED_EXTENSION_SOURCE_CONSTANTS_AND_SINGLE_RECEIVER_UPLOADER_TOPOLOGY'),
+                                        'total_telemetry_rss_cap_enforced': False}))
+    from qualification import write_admission_supplement
+    supplement = write_admission_supplement(root, config)
+    return {'status': 'QUALIFIED_INSTRUMENTED_TIMINGS', 'artifact_paths': [evidence, *supplement['artifact_paths']]}
+
+
+def gate_statuses(root):
+    gate_files = sorted((Path(root) / 'evidence/gates').glob('*.json'))
+    gate_status = {}
+    for path in gate_files:
+        name = path.stem
+        # The reserve contract is deliberately integrity-only. Ordinary status
+        # must neither open its sealed receipt nor expose whether it contains
+        # outcomes or timings.
+        if name == 'reserve' or name == 'platform-reserve':
+            gate_status[name] = {'state': 'SEALED', 'details_omitted': True}
+            continue
+        try:
+            require_gate(root, name)
+            current = gate_is_current(root, name)
+            gate_status[name] = {'state': 'CURRENT' if current else 'STALE_OR_INVALID'}
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
+            gate_status[name] = {
+                'state': 'STALE_OR_INVALID',
+                'reason': str(error)[:240],
+            }
+    return [path.stem for path in gate_files], gate_status
+
+
+def current_status(root, config):
+    from controller import shared_budget_summary
+    try:
+        shared_budget = shared_budget_summary(root, config)
+    except (OSError, ValueError, json.JSONDecodeError) as error:
+        # Status is a read-only diagnostic. Show local ledgers even when an
+        # approval or related-campaign record is missing; dispatch still calls
+        # the strict budget validator and remains fail-closed.
+        shared_budget = {'status': 'UNRESOLVED_FAIL_CLOSED',
+                         'error_type': type(error).__name__, 'error': str(error)}
+    gates, gate_status = gate_statuses(root)
+    result = {'campaign_id': config['campaign_id'],
+              'gates': gates,
+              'gate_status': gate_status,
+              'blocks': {}, 'shared_budget': shared_budget}
+    for name in config['blocks']:
+        if name == 'reserve':
+            result['blocks'][name] = {'status': 'SEALED', 'ordinary_status_omits_outcomes_and_timings': True}
+            continue
+        rows = read_records(ledger_path(root, name))
+        dispatches = {r['attempt_id'] for r in rows if r['record_type'] == 'DISPATCH'}
+        outcomes = {r['attempt_id'] for r in rows if r['record_type'] in ('OUTCOME', 'RESOLUTION')}
+        result['blocks'][name] = {'dispatches': len(dispatches), 'outcomes': len(outcomes),
+                                 'pending': sorted(dispatches - outcomes)}
+    return result
+
+
+def dispatch(args, root, config, directory, *, operation_authority=None):
+    command = args.command
+    if operation_authority is not None:
+        if command != 'calibration':raise ValueError('FROZEN_OPERATION_COMMAND_SCOPE')
+        from frozen_operation_authority import require_activation
+        operation_authority=require_activation(operation_authority)
+        operation_authority.assert_operation(root, 'calibration')
+        operation_authority.assert_capsule_entry('campaign', 'dispatch')
+    if command in ('model-inputs4','model-freeze4','model-report4','model-replay4','model-refit4'):
+        from model_production_adapter.operations_hook import execute
+        return execute(args, root, config, directory, require_gate, verify_sources)
+    if command == 'prepare':
+        return prepare(root, config)
+    if command == 'historical':
+        from historical import import_historical
+        source = args.source or root.parents[4] / '.implementation/lambda-full-v1/Level2/lambda-model-v2'
+        return import_historical(root, source)
+    if command == 'references':
+        require_gate(root, 'prepare')
+        coverage_path = root / 'evidence/references/coverage.json'
+        if coverage_path.exists():
+            coverage = json.loads(coverage_path.read_text())
+            if coverage.get('generated') != 20 or len(coverage.get('records', [])) != 20:
+                raise ValueError('PARTIAL_REFERENCE_GENERATION_REQUIRES_EXPLICIT_RECOVERY')
+            expected_names = {f'{query}-SF{scale}.json' for query in config['matrix']['queries']
+                              for scale in config['matrix']['scale_factors']}
+            reused, seen = [], set()
+            for item in coverage['records']:
+                name = Path(item['path']).name
+                if name not in expected_names or name in seen or name != f"{item['query']}-SF{item['scale_factor']}.json":
+                    raise ValueError('REFERENCE_COVERAGE_IDENTITY_MISMATCH')
+                seen.add(name)
+                # Coverage retains the original oracle location as provenance. The
+                # copied campaign qualifies only its own byte-identical artifact.
+                reference = root / 'evidence/references' / name
+                if item['status'] != 'DUCKDB_REFERENCE_GENERATED' or digest(reference) != item['sha256']:
+                    raise ValueError('REFERENCE_COVERAGE_IDENTITY_MISMATCH')
+                data = json.loads(reference.read_text())
+                if data.get('oracle', {}).get('source') != 'actual_local_execution':
+                    raise ValueError('REFERENCE_EXECUTION_PROVENANCE_MISSING')
+                reused.append({'original_path': item['path'], 'local_path': str(reference.relative_to(root)),
+                               'sha256': item['sha256']})
+            if seen != expected_names:
+                raise ValueError('REFERENCE_COVERAGE_IDENTITY_MISMATCH')
+            return {'status': 'VERIFIED_EXISTING_INDEPENDENT_REFERENCE_ARTIFACTS',
+                    'reference_reuse': reused,
+                    'artifact_paths': [coverage_path, *[root / item['local_path'] for item in reused]]}
+        subprocess_checked([sys.executable, 'python/references.py', 'generate', '--manifest', 'config/dataset-manifest.json',
+            '--sql-directory', 'config/sql', '--output', 'evidence/references'], root, directory, 'references')
+        return {'artifact_paths': list((root / 'evidence/references').glob('*.json'))}
+    if command == 'verify-local':
+        require_gate(root, 'references')
+        return verify_local(root, directory)
+    if command == 'freeze-source':
+        require_verified_sources(root)
+        output = freeze_sources(root, allow_pending_approvals=True)
+        pending = json.loads(output.read_text()).get('pending_approval_references', [])
+        return {'status': 'LOCAL_SOURCE_BYTES_FROZEN_APPROVALS_PENDING' if pending else 'ACTUAL_SOURCE_BYTES_FROZEN',
+                'pending_approval_references': pending, 'artifact_paths': [output]}
+    if command == 'verify-archive':
+        manifest = args.manifest or root / 'evidence/closure/index.json'
+        if not manifest.is_absolute():
+            manifest = root / manifest
+        scope = getattr(args, 'archive_scope', 'full-local')
+        if scope == 'remote-complete':
+            from archive_upload import audit_remote
+            return audit_remote(root, config, manifest, directory)
+        result = verify_manifest(root, manifest, integrity_only=True, allow_remote=scope == 'local-analysis')
+        output = directory / 'archive-verification.json'
+        atomic_create_json(output, result)
+        return {'status': 'ARCHIVE_BYTES_VERIFIED_OFFLINE' if scope == 'full-local' else 'LOCAL_ANALYSIS_AND_REFERENCE_BINDINGS_VERIFIED_OFFLINE', 'artifact_paths': [output]}
+    if command == 'build':
+        return build(root, directory, reuse_identical_worker=getattr(args, 'reuse_identical_worker', False))
+    if command == 'usage':
+        from operations import write_usage_report
+        return write_usage_report(root, config, directory / 'observed-usage.json')
+    if command == 'forecast':
+        from forecast import forecast
+        return forecast(root, config, args.output)
+    if command == 'inputs':
+        from input_archive import verify_remote_inputs_full
+        return verify_remote_inputs_full(root, config)
+    if command == 'input-heads':
+        from input_archive import verify_remote_inputs
+        return verify_remote_inputs(root, config)
+    if command == 'deploy':
+        launch_preconditions(root); return deploy(root, config, purpose=getattr(args,'deployment_purpose',None))
+    if command in ('smoke', 'readiness', 'stress', 'calibration', 'overhead', 'auxiliary', 'faults', 'discovery', 'confirmation', 'reserve'):
+        launch_preconditions(root); require_gate(root, 'deploy')
+        block = 'readiness' if command == 'smoke' else command
+        prerequisites = {'stress': 'readiness', 'calibration': 'readiness', 'overhead': 'readiness', 'faults': 'readiness',
+                         'auxiliary': 'qualification', 'discovery': 'qualification', 'confirmation': 'freeze', 'reserve': 'confirmation'}
+        if block in prerequisites:
+            require_gate(root, prerequisites[block])
+        if operation_authority is not None:
+            return run_block(root, config, block, limit=args.limit, operation_authority=operation_authority)
+        return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
+    if command == 'qualification':
+        result = qualify_capture(root, config)
+        if getattr(args, 'auxiliary_role_manifest', None):
+            from auxiliary_roles import qualification_artifacts
+            result['artifact_paths'] = [*result.get('artifact_paths', []),
+                *qualification_artifacts(root, config, args.auxiliary_role_manifest)]
+        return result
+    if command == 'operator-mapping':
+        require_gate(root, 'readiness')
+        exported = Path(directory) / 'readiness.jsonl'
+        export_result = export_block(root, 'readiness', exported)
+        records = [row for row in read_records(exported) if row.get('query_success') and row.get('correctness_success')
+                   and row.get('benchmark_eligible') and row.get('plan_parity_status') == 'MATCH']
+        source = Path(directory) / 'operator-mapping-input.jsonl'
+        atomic_create(source, b''.join(json.dumps(row, separators=(',', ':')).encode() + b'\n' for row in records))
+        native_sources = [root / 'vendor/datafusion-physical-plan-50.3.0/src/metrics/value.rs',
+                          root / 'vendor/datafusion-datasource-parquet-50.3.0/src/metrics.rs']
+        require_pinned_operator_mapping_sources(root)
+        subprocess_checked([sys.executable, 'python/models.py', 'validate-operator-mapping', '--input', str(source),
+            '--output', 'evidence/validation/operator-mapping.json', '--source-file', *map(str, native_sources)], root, directory, 'validate-native-mapping')
+        mapping_path = root / 'evidence/validation/operator-mapping.json'
+        require_pinned_operator_mapping_sources(root, json.loads(mapping_path.read_text()))
+        return {'artifact_paths': [*export_result['artifact_paths'], source, mapping_path]}
+    if command == 'freeze':
+        require_gate(root, 'discovery')
+        require_gate(root, 'platform-discovery')
+        require_gate(root, 'operator-mapping')
+        require_gate(root, 'auxiliary')
+        require_gate(root, 'platform-auxiliary')
+        output = root / 'evidence/derived/discovery.jsonl'
+        export_block(root, 'discovery', output)
+        freeze_command = [sys.executable, 'python/models.py', 'freeze', '--input', str(output), '--output', 'evidence/models/frozen.json']
+        mapping = root / 'evidence/validation/operator-mapping.json'
+        if mapping.exists():
+            require_pinned_operator_mapping_sources(root, json.loads(mapping.read_text()))
+            freeze_command += ['--mapping', str(mapping)]
+        auxiliary = root / 'evidence/derived/auxiliary.jsonl'
+        export_block(root, 'auxiliary', auxiliary)
+        freeze_command += ['--aux-input', str(auxiliary)]
+        subprocess_checked(freeze_command, root, directory, 'freeze-model')
+        return {'artifact_paths': [root / 'evidence/models/frozen.json', output, output.with_suffix('.cells.json'),
+                                   auxiliary, auxiliary.with_suffix('.cells.json')]}
+    if command == 'export':
+        if not args.block or not args.output:
+            raise ValueError('EXPORT_REQUIRES_BLOCK_AND_OUTPUT')
+        return export_block(root, args.block, args.output, unseal=args.unseal_receipt)
+    if command == 'platform':
+        if not args.block:
+            raise ValueError('PLATFORM_REQUIRES_BLOCK')
+        from platform_logs import collect
+        return collect(root, config, args.block)
+    if command == 'replay':
+        if not args.manifest:
+            raise ValueError('REPLAY_REQUIRES_MANIFEST')
+        from offline_replay import replay
+        manifest = args.manifest if args.manifest.is_absolute() else root / args.manifest
+        return replay(root, manifest, directory, archive_scope=getattr(args, 'archive_scope', 'full-local'))
+    if command == 'report':
+        require_gate(root, 'confirmation'); require_gate(root, 'freeze')
+        require_gate(root, 'platform-confirmation')
+        output = root / 'evidence/derived/confirmation.jsonl'
+        export_block(root, 'confirmation', output)
+        subprocess_checked([sys.executable, 'python/models.py', 'evaluate', '--model', 'evidence/models/frozen.json',
+            '--input', str(output), '--receipts', 'evidence/predictions/confirmation.jsonl', '--output', 'evidence/reports/confirmation.json'], root, directory, 'evaluate')
+        return {'artifact_paths': [output, root / 'evidence/reports/confirmation.json']}
+    if command == 'close':
+        for gate in ('report', 'reserve', 'platform-reserve', 'platform-auxiliary'):
+            require_gate(root, gate)
+        # Validate pending state without printing sealed outcomes.
+        for block in config['blocks']:
+            rows = read_records(ledger_path(root, block))
+            pending = {r['attempt_id'] for r in rows if r['record_type'] == 'DISPATCH'} - {r['attempt_id'] for r in rows if r['record_type'] in ('OUTCOME', 'RESOLUTION')}
+            if pending:
+                raise ValueError('CANNOT_CLOSE_UNRESOLVED_ATTEMPTS')
+        output = root / 'evidence/closure/index.json'
+        # Capture all completed action directories; this close action's terminal receipt
+        # is written afterward and binds the resulting closure manifest by SHA.
+        includes = [root / 'evidence' / name for name in CLOSURE_EVIDENCE_DIRECTORIES
+                    if (root / 'evidence' / name).exists()]
+        includes += [p for p in sorted((root / 'evidence/actions').iterdir()) if p.is_dir() and p != Path(directory) and (p / 'terminal.json').exists()]
+        includes.append(root / 'evidence/gates')
+        includes += [path for path in source_paths(root) if not path.is_relative_to(root / 'evidence')]
+        journal_source = config.get('documentation', {}).get('canonical_journal', 'ENGINEERING-JOURNAL.md')
+        journal = (root / journal_source).resolve()
+        allowed_journal = (root.parent if config.get('documentation', {}).get('canonical_journal') else root).resolve() / 'ENGINEERING-JOURNAL.md'
+        if journal != allowed_journal:
+            raise ValueError('CANONICAL_JOURNAL_MUST_BE_PARENT_PHASE_JOURNAL')
+        snapshot = root / 'evidence/closure/journal-at-close.json'
+        atomic_create_json(snapshot, {'source_path': journal_source, 'resolved_source_path': str(journal), 'sha256': digest(journal),
+            'text': journal.read_text(), 'scope': 'Narrative snapshot before close; later close/upload/cleanup receipt entries are outside this self-referential snapshot.'})
+        includes.append(snapshot)
+        bounded = config.get('local_archive_cache', {}).get('mode') == 's3_durable_bounded'
+        if bounded:
+            from remote_archive import external_references, raw_remote_objects
+            create_manifest(root, includes, output, integrity_only=True,
+                remote_references=external_references(root, integrity_only=True),
+                remote_objects=raw_remote_objects(root, integrity_only=True))
+        else:
+            create_manifest(root, includes, output, integrity_only=True)
+        verify_manifest(root, output, integrity_only=True, allow_remote=bounded)
+        return {'status': 'LOCAL_ANALYSIS_CLOSURE_CREATED_COMPLETE_REMOTE_AUDIT_PENDING' if bounded else 'ARCHIVE_CLOSED_CLOUD_RESOURCES_REQUIRE_EXPLICIT_CLEANUP',
+                'complete_remote_raw_audit': False, 'artifact_paths': [output]}
+    if command == 'archive-rehydrate':
+        from archive_upload import rehydrate_archive
+        manifest = args.manifest or root / 'evidence/closure/index.json'
+        if not manifest.is_absolute():
+            manifest = root / manifest
+        return rehydrate_archive(root, config, manifest, directory, paths=getattr(args, 'archive_path', None))
+    if command == 'cleanup':
+        require_gate(root, 'close')
+        require_gate(root, 'archive-upload')
+        from controller import cleanup
+        return cleanup(root, config)
+    if command == 'archive-upload':
+        require_gate(root, 'close')
+        from archive_upload import upload
+        return upload(root, config)
+    if command == 'reconcile':
+        if not args.block or not args.attempt_id or not args.proof:
+            raise ValueError('RECONCILE_REQUIRES_BLOCK_ATTEMPT_AND_PROOF')
+        return resolve_attempt(root, args.block, args.attempt_id, args.proof, config=config)
+    if command == 'status':
+        return current_status(root, config)
+    if command == 'render-journal':
+        return {'artifact_paths': [render_journal(root)]}
+    raise ValueError('UNKNOWN_COMMAND')
+
+
+def operation_context(root, args):
+    """Exactly one native lease at the existing CLI lock slot; never a held flag."""
+    if not args.frozen_operation:
+        return campaign_lock(root)
+    if (args.command != 'calibration' or Path(root).resolve() != ROOT.resolve()
+            or type(args.limit) is not int or not 1 <= args.limit <= 50):
+        raise ValueError('EXPLICIT_BOUNDED_CALIBRATION_OPERATION_REQUIRED')
+    from frozen_operation_authority import native_operation
+    # The real authority factory owns the genuine native manager/lease itself.
+    # Its production/capsule guards remain mandatory; no legacy fallback.
+    return native_operation(root, 'calibration', args.limit)
+
+
+def main(argv=None):
+    raw = list(sys.argv[1:] if argv is None else argv)
+    from operations import resolve_command_alias
+    commands = resolve_command_alias(raw)
+    if commands and (len(commands) != 1 or commands[0] != raw):
+        for command in commands:
+            if command and command[0] == 'replay' and '--manifest' not in command:
+                command = [*command, '--manifest', 'evidence/closure/index.json']
+            main(command)
+            if raw and raw[0] == 'run':
+                selected_root = Path(command[command.index('--root') + 1]).resolve() if '--root' in command else ROOT
+                name = ('platform-' + command[command.index('--block') + 1]) if command[0] == 'platform' else command[0]
+                # PARTIAL and STOP_REQUESTED deliberately return without a gate.
+                # Their process exit alone is insufficient to advance the chain.
+                require_gate(selected_root, name)
+        return
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command', choices=['prepare', 'historical', 'references', 'verify-local', 'freeze-source', 'verify-archive', 'build', 'forecast', 'usage', 'inputs', 'input-heads', 'deploy', 'smoke',
+        'readiness', 'stress', 'calibration', 'overhead', 'qualification', 'operator-mapping', 'auxiliary', 'discovery', 'freeze', 'confirmation',
+        'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal', 'model-inputs4', 'model-freeze4', 'model-report4', 'model-replay4', 'model-refit4'])
+    parser.add_argument('--frozen-operation', action='store_true',
+                        help='Explicit bounded calibration only; requires reviewed native capsule authority.')
+    parser.add_argument('--deployment-purpose', choices=['calibration'], help='Explicit fresh calibration epoch creation; ordinary deploy remains unchanged.')
+    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--auxiliary-role-manifest', type=Path)
+    parser.add_argument('--aux-model-input-manifest', type=Path)
+    parser.add_argument('--source', type=Path); parser.add_argument('--output', type=Path)
+    parser.add_argument('--manifest', type=Path); parser.add_argument('--block')
+    parser.add_argument('--archive-scope', choices=['full-local', 'local-analysis', 'remote-complete'], default='full-local')
+    parser.add_argument('--archive-path', action='append', help='Exact relative manifest payload path to restore; repeat to select multiple. Omit to restore every referenced raw payload.')
+    parser.add_argument('--limit', type=int); parser.add_argument('--attempt-id')
+    parser.add_argument('--reuse-identical-worker', action='store_true',
+                        help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
+    parser.add_argument('--proof', type=Path); parser.add_argument('--unseal-receipt', type=Path)
+    args = parser.parse_args(raw); root = args.root.resolve(); config = configuration(root)
+    if args.reuse_identical_worker and args.command != 'build':
+        parser.error('--reuse-identical-worker is valid only with the build command')
+    if args.limit is not None and args.limit <= 0:
+        parser.error('limit must be positive')
+    if args.output and not args.output.is_absolute():
+        args.output = root / args.output
+    if args.auxiliary_role_manifest is not None and args.command != 'qualification':
+        parser.error('--auxiliary-role-manifest is valid only for qualification')
+    with operation_context(root, args) as operation_authority:
+        if args.command in ('status', 'render-journal'):
+            result = dispatch(args, root, config, None)
+            print(json.dumps(result, default=str)); return
+        # A completed immutable gate is resumed only if all its artifacts still match.
+        effective_gate = 'platform-' + args.block if args.command == 'platform' and args.block else {'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4','model-refit4':'model-refit4'}.get(args.command,args.command)
+        if gate_path(root, effective_gate).exists() and gate_is_current(root, effective_gate):
+            print(json.dumps({'status': 'ALREADY_COMPLETED_AND_VERIFIED', 'command': args.command})); return
+        receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
+            lambda directory: dispatch(args, root, config, directory, operation_authority=operation_authority), inputs=[root / 'config/campaign.json', *sorted((root / 'python').glob('*.py'))],
+            why='Execute the approved granular capture plan with durable, independently checkable evidence.')
+        result = receipt['result']
+        unconditionally_gated = ('model-freeze4','model-report4','model-replay4','model-refit4','prepare', 'references', 'verify-local', 'freeze-source', 'build', 'forecast', 'inputs', 'input-heads', 'deploy', 'qualification', 'operator-mapping', 'freeze', 'report', 'close', 'archive-upload')
+        if args.command in unconditionally_gated or (result.get('state') == 'CAPTURE_COMPLETE' and args.command != 'smoke') or (args.command == 'platform' and result.get('platform_gate_eligible')):
+            if args.command == 'readiness' and result.get('exhausted_cells'):
+                raise ValueError('READINESS_CELLS_EXHAUSTED; raw failures retained, readiness gate not passed')
+            if args.command == 'stress' and result.get('exhausted_cells'):
+                from controller import cell_terminal_states
+                statuses = cell_terminal_states(config['blocks']['stress'],
+                    json.loads((root / 'evidence/orders/stress.json').read_text()), read_records(ledger_path(root, 'stress')))
+                if any(row['feasibility_status'] == 'UNKNOWN' for row in statuses.values()):
+                    raise ValueError('STRESS_CAPTURE_INCOMPLETE; known resource infeasibility is distinct from missing trace or unknown failure')
+            mark_gate(root, effective_gate, receipt)
+        print(json.dumps({'action_id': receipt['action_id'], 'status': receipt['status'], 'result': result}))
+
+
+if __name__ == '__main__':
+    main()

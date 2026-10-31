@@ -1,0 +1,8 @@
+{
+  "status": "CAPSULE3_RUN_IS_WIP_OBSERVATION_NOT_FROZEN_REVIEW",
+  "time": "2026-10-31T21:36:41.582092+00:00",
+  "reason": "Capsule V3 directory was copied from V2 and its inventory still described V2 members at execution. Thirteen tests passed, but the recorded inventory hash is not an identity for the tested V3 source. Do not use this run as acceptance or production evidence.",
+  "single_lock_result": "Six tests against the frozen single-lock packet passed; its inventory is independently identified.",
+  "required_next_step": "Wait for author freeze with a verified V3 member inventory, then execute a separate independently pinned rerun.",
+  "original_receipt_preserved": true
+}

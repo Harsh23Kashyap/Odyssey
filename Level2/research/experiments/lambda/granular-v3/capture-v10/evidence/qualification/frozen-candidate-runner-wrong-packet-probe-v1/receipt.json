@@ -1,0 +1,8 @@
+{
+  "scope": "SYNTHETIC_STALE_INVENTORY_REFUSAL_BEFORE_TEST_EXECUTION",
+  "start_ns": 1793482627407968000,
+  "end_ns": 1793482627469167000,
+  "exit_code": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/frozen-candidate-test-runner-v1/run.py\", line 37, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ~~~~^^\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/frozen-candidate-test-runner-v1/run.py\", line 29, in main\n    before=snapshot(packet)\n  File \"/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/frozen-candidate-test-runner-v1/run.py\", line 15, in snapshot\n    if not path.is_relative_to(packet):raise ValueError('INVENTORY_DESCRIBES_OTHER_PACKET:'+str(name))\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: INVENTORY_DESCRIBES_OTHER_PACKET:evidence/qualification/campaign-single-lock-activation-candidate-v1/DESIGN.md\n",
+  "output_created": false
+}

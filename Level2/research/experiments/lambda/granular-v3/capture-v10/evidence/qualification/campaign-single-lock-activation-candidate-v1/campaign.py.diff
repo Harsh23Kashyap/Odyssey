@@ -1,0 +1,74 @@
+--- frozenV5/campaign.py
++++ candidate/campaign.py
+@@ -991,8 +991,14 @@
+     return result
+ 
+ 
+-def dispatch(args, root, config, directory):
++def dispatch(args, root, config, directory, *, operation_authority=None):
+     command = args.command
++    if operation_authority is not None:
++        if command != 'calibration':raise ValueError('FROZEN_OPERATION_COMMAND_SCOPE')
++        from frozen_operation_authority import require_activation
++        operation_authority=require_activation(operation_authority)
++        operation_authority.assert_operation(root, 'calibration')
++        operation_authority.assert_capsule_entry('campaign', 'dispatch')
+     if command in ('model-inputs4','model-freeze4','model-report4','model-replay4','model-refit4'):
+         from model_production_adapter.operations_hook import execute
+         return execute(args, root, config, directory, require_gate, verify_sources)
+@@ -1079,6 +1085,8 @@
+                          'auxiliary': 'qualification', 'discovery': 'qualification', 'confirmation': 'freeze', 'reserve': 'confirmation'}
+         if block in prerequisites:
+             require_gate(root, prerequisites[block])
++        if operation_authority is not None:
++            return run_block(root, config, block, limit=args.limit, operation_authority=operation_authority)
+         return run_block(root, config, block, limit=1 if command == 'smoke' else args.limit)
+     if command == 'qualification':
+         result = qualify_capture(root, config)
+@@ -1208,6 +1216,19 @@
+     raise ValueError('UNKNOWN_COMMAND')
+ 
+ 
++def operation_context(root, args):
++    """Exactly one native lease at the existing CLI lock slot; never a held flag."""
++    if not args.frozen_operation:
++        return campaign_lock(root)
++    if (args.command != 'calibration' or Path(root).resolve() != ROOT.resolve()
++            or type(args.limit) is not int or not 1 <= args.limit <= 50):
++        raise ValueError('EXPLICIT_BOUNDED_CALIBRATION_OPERATION_REQUIRED')
++    from frozen_operation_authority import native_operation
++    # The real authority factory owns the genuine native manager/lease itself.
++    # Its production/capsule guards remain mandatory; no legacy fallback.
++    return native_operation(root, 'calibration', args.limit)
++
++
+ def main(argv=None):
+     raw = list(sys.argv[1:] if argv is None else argv)
+     from operations import resolve_command_alias
+@@ -1228,6 +1249,8 @@
+     parser.add_argument('command', choices=['prepare', 'historical', 'references', 'verify-local', 'freeze-source', 'verify-archive', 'build', 'forecast', 'usage', 'inputs', 'input-heads', 'deploy', 'smoke',
+         'readiness', 'stress', 'calibration', 'overhead', 'qualification', 'operator-mapping', 'auxiliary', 'discovery', 'freeze', 'confirmation',
+         'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal', 'model-inputs4', 'model-freeze4', 'model-report4', 'model-replay4', 'model-refit4'])
++    parser.add_argument('--frozen-operation', action='store_true',
++                        help='Explicit bounded calibration only; requires reviewed native capsule authority.')
+     parser.add_argument('--deployment-purpose', choices=['calibration'], help='Explicit fresh calibration epoch creation; ordinary deploy remains unchanged.')
+     parser.add_argument('--root', type=Path, default=ROOT)
+     parser.add_argument('--auxiliary-role-manifest', type=Path)
+@@ -1249,7 +1272,7 @@
+         args.output = root / args.output
+     if args.auxiliary_role_manifest is not None and args.command != 'qualification':
+         parser.error('--auxiliary-role-manifest is valid only for qualification')
+-    with campaign_lock(root):
++    with operation_context(root, args) as operation_authority:
+         if args.command in ('status', 'render-journal'):
+             result = dispatch(args, root, config, None)
+             print(json.dumps(result, default=str)); return
+@@ -1258,7 +1281,7 @@
+         if gate_path(root, effective_gate).exists() and gate_is_current(root, effective_gate):
+             print(json.dumps({'status': 'ALREADY_COMPLETED_AND_VERIFIED', 'command': args.command})); return
+         receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
+-            lambda directory: dispatch(args, root, config, directory), inputs=[root / 'config/campaign.json', *sorted((root / 'python').glob('*.py'))],
++            lambda directory: dispatch(args, root, config, directory, operation_authority=operation_authority), inputs=[root / 'config/campaign.json', *sorted((root / 'python').glob('*.py'))],
+             why='Execute the approved granular capture plan with durable, independently checkable evidence.')
+         result = receipt['result']
+         unconditionally_gated = ('model-freeze4','model-report4','model-replay4','model-refit4','prepare', 'references', 'verify-local', 'freeze-source', 'build', 'forecast', 'inputs', 'input-heads', 'deploy', 'qualification', 'operator-mapping', 'freeze', 'report', 'close', 'archive-upload')

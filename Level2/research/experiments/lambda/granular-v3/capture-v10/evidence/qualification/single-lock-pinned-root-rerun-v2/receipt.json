@@ -1,0 +1,51 @@
+{
+  "scope": "SOURCE_ONLY_TEST_RERUN_NOT_NATIVE_ADMISSION",
+  "packet": "evidence/qualification/campaign-single-lock-activation-candidate-v1",
+  "before": {
+    "inventory_sha256": "9126a5c5699f32673371736a3d25b481a1c96969a2e54d0b2afc846faf6783fc",
+    "members": {
+      "evidence/qualification/campaign-single-lock-activation-candidate-v1/DESIGN.md": {
+        "bytes": 4909,
+        "sha256": "7ccaf636e075c87fe0685b4c28c71a253eb90b729a6c5315cec8210e34118038"
+      },
+      "evidence/qualification/campaign-single-lock-activation-candidate-v1/before/python/campaign.py": {
+        "bytes": 83747,
+        "sha256": "16c7409256d6ad94a668298252ef2ba70bbb8b41add26bd11120aa72f7658784"
+      },
+      "evidence/qualification/campaign-single-lock-activation-candidate-v1/campaign.py.diff": {
+        "bytes": 5120,
+        "sha256": "9eb47cc486a6b991d01f5da76b290720f4627196a9bf35facf494e3c2fb09f54"
+      },
+      "evidence/qualification/campaign-single-lock-activation-candidate-v1/candidate/python/campaign.py": {
+        "bytes": 85276,
+        "sha256": "847f03f6d51c88400379e65c20948f4bf4923c98e85bea25cea1af1547ccdf7e"
+      },
+      "evidence/qualification/campaign-single-lock-activation-candidate-v1/test-results.json": {
+        "bytes": 209,
+        "sha256": "3127c267665ab2c8ba8ea3ff5e73a07834221fdd22bb661ba2b48de2eb1b2fa2"
+      },
+      "evidence/qualification/campaign-single-lock-activation-candidate-v1/test_main.py": {
+        "bytes": 6783,
+        "sha256": "0f58632f9bdad460152f944e9e3d8cbdb9a9977b87faaa98e11b655266197eb5"
+      }
+    }
+  },
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/campaign-single-lock-activation-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "start_ns": 1793482616791168000,
+  "end_ns": 1793482617049627000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.157s\n\nOK\n",
+  "members_stable_after": true,
+  "postcheck_error": null
+}

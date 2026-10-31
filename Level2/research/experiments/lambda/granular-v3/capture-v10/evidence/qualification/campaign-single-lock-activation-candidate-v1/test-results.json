@@ -1,0 +1,8 @@
+{
+  "tests_passed": 6,
+  "chunk": "6a3ff6",
+  "seconds": 0.161,
+  "actual_native_temp_kernel_lock_and_receipts": true,
+  "real_staticproof_or_capsule_or_run_block": false,
+  "no_actual_root_operation": true
+}

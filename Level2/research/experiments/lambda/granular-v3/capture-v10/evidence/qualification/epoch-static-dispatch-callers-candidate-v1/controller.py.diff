@@ -1,0 +1,108 @@
+--- prior/controller.py
++++ candidate/controller.py
+@@ -2251,7 +2251,12 @@
+ 
+ 
+ def execute_attempt(root, config, block, cell, state, client, s3, deployment, auditor=None,
+-                    worker_selection=None):
++                    worker_selection=None, *, operation_authority=None,epoch_static_handle=None):
++    if operation_authority is not None:
++        from epoch_static import authority
++        a=authority(root,operation_authority);a.assert_capsule_entry('controller','execute_attempt')
++        if block!='calibration' or epoch_static_handle is None:raise ValueError('EPOCH_EXECUTION_AUTHORITY_SCOPE')
++    elif epoch_static_handle is not None:raise ValueError('EPOCH_HANDLE_WITHOUT_AUTHORITY')
+     if block == 'auxiliary':
+         if not isinstance(worker_selection, dict) or worker_selection.get('role') not in ('output', 'auxiliary_t'):
+             raise ValueError('AUXILIARY_ROLE_NOT_QUALIFIED')
+@@ -2296,7 +2301,10 @@
+         with shared_budget_lock(root, config):
+             if calibration_epoch_requested(root, block):
+                 from calibration_epoch_admission import admit_dispatch
+-                timed_call('calibration_epoch_dispatch_admission', admit_dispatch, root, config, cell, deployment)
++                if operation_authority is None:
++                    timed_call('calibration_epoch_dispatch_admission', admit_dispatch, root, config, cell, deployment)
++                else:
++                    timed_call('calibration_epoch_dispatch_admission',admit_dispatch,root,config,cell,deployment,operation_authority=operation_authority,epoch_static_handle=epoch_static_handle)
+             timed_call('shared_budget_validation', assert_dispatch_budget, root, config, block)
+             timed_call('dispatch_ledger_fsync', append_jsonl, path, dispatch); state.consume(dispatch)
+             if state.eligible_attempt_ids is not None:
+@@ -2432,8 +2440,17 @@
+     return result
+ 
+ 
+-def run_block(root, config, block, limit=None):
+-    root = Path(root); verify_sources(root)
++def run_block(root, config, block, limit=None, *, operation_authority=None):
++    root = Path(root)
++    epoch_static_handle=None
++    if operation_authority is None:
++        verify_sources(root)
++    else:
++        if block!='calibration':raise ValueError('EPOCH_AUTHORITY_CALIBRATION_ONLY')
++        from epoch_static import authority,prepare_epoch_static
++        a=authority(root,operation_authority);a.assert_capsule_entry('controller','run_block')
++        epoch_static_handle=prepare_epoch_static(root,operation_authority)
++        if config!=json.loads(a.load_static(epoch_static_handle))['config']:raise ValueError('EPOCH_CALLER_CONFIG_CHANGED')
+     order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())
+     records = read_records(ledger_path(root, block)); attempted = 0
+     states = {c['cell_id']: CellState(config['blocks'][block], [r for r in records if r['cell_id'] == c['cell_id']], cell_id=c['cell_id']) for c in order}
+@@ -2442,8 +2459,14 @@
+     from deployment_generation import resolve_generation, load_generation_index
+     worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
+     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+-    generation, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package, purpose=block)
+-    deployment = load_generation_index(generation, config)
++    if operation_authority is None:
++        generation, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package, purpose=block)
++    else:
++        from epoch_static import generation_from_verified_static
++        generation,deployment= generation_from_verified_static(root,operation_authority,epoch_static_handle)
++        generation_bridge={'scope':'OPERATION_STATIC_FACTS_CURRENT_NATIVE_CHECKS_NOT_DISPATCH_AUTHORITY'}
++    if operation_authority is None:
++        deployment = load_generation_index(generation, config)
+     role_selections = {}
+     role_bindings = None
+     output_role = None
+@@ -2465,7 +2488,11 @@
+ 
+     # Keep one fully validated epoch local to this operation. Projection and
+     # state selection below perform no I/O, mutation or external boundary.
+-    epoch = calibration_epoch_view(root, config, block, order, records, generation)
++    if operation_authority is None:
++        epoch = calibration_epoch_view(root, config, block, order, records, generation)
++    else:
++        from epoch_static import project_epoch_records
++        epoch=project_epoch_records(root,operation_authority,epoch_static_handle)
+     if epoch is not None:
+         cohort = _cohort_from_validated_calibration_epoch(epoch)
+     else:
+@@ -2524,7 +2551,12 @@
+                 'role': 'output', 'deployment': row,
+                 'package_sha256': output_role['manifest']['package_sha256']})
+     guards = storage_guard_catalog(root, block)
+-    auditor = create_archive_auditor_client(root, config, session, block)
++    if operation_authority is None:
++        auditor = create_archive_auditor_client(root, config, session, block)
++    else:
++        from auditor_operation_static import prepare_auditor_static
++        auditor_static_handle=prepare_auditor_static(root,config,operation_authority)
++        auditor=create_archive_auditor_client(root,config,session,block,operation_authority=operation_authority,auditor_static_handle=auditor_static_handle)
+     guard_path = root / 'evidence/orders' / (block + '-storage-guard.json')
+     guard_sha = digest(guard_path)
+     # Reserve counts can be used for integrity/cap checks without exposing its outcomes.
+@@ -2557,9 +2589,12 @@
+             previous_outcomes = set(state.outcomes)
+             settlement_error = None
+             try:
+-                outcome = execute_attempt(root, config, block, cell, state, client, s3,
+-                                          (worker_selection['deployment'] if worker_selection else by_memory[cell['memory_mb']]), auditor=auditor,
+-                                          worker_selection=worker_selection)
++                if operation_authority is None:
++                    outcome = execute_attempt(root, config, block, cell, state, client, s3,
++                                              (worker_selection['deployment'] if worker_selection else by_memory[cell['memory_mb']]), auditor=auditor,
++                                              worker_selection=worker_selection)
++                else:
++                    outcome=execute_attempt(root,config,block,cell,state,client,s3,(worker_selection['deployment']if worker_selection else by_memory[cell['memory_mb']]),auditor=auditor,worker_selection=worker_selection,operation_authority=operation_authority,epoch_static_handle=epoch_static_handle)
+             except CacheHoldError:
+                 settled = [row for identity, row in state.outcomes.items() if identity not in previous_outcomes]
+                 if len(settled) > 1:

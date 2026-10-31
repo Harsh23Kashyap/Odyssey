@@ -9,9 +9,10 @@
 - **Active source:** unchanged c21/f001 controller with retained 4e/227b calibration worker. The V5 controller-repair candidate is staged and source-reviewed; it is not installed or capture-qualified.
 - **Disk recovery:** all eight selected old host executables were removed after lossless archival. Actual reclaim action `be1d96b89403494d818067d64d693e8c` succeeded with `EXACT_EIGHT_ABSENT_HEADROOM_RESTORED`; the archive is retained. Follow-up free space was 52,978,016,256 bytes (about 49.3 GiB). Independent full-stream archive, exact absence and protected-reference checks passed; this is not a space reservation or dispatch permission.
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
+- **Local controller integration:** the archived-module capsule successor passed nine independently rerun tests; it also parsed all 464 actual calibration ledger records exactly in a diagnostic temporary context. The staged caller path passed ten independent ordering, payload-parity and native-projection tests; auditor integration passed six. These are not production activation or scientific gates. Single-lock activation, full capsule/provider composition, SDK boundaries and final source qualification are still incomplete.
 - **Next dependencies:** review and integrate controller-throughput changes; complete local repair proofs; renew AWS authentication; positively reconcile query and auditor accounting; renew affected source/build/admission gates before capture.
 
-This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T20:55:57.115982+00:00.
+This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T21:36:01.053720+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -233821,3 +233822,15 @@ A separate single-lock integration is being implemented because campaign.main al
 ### Actual calibration ledger compatibility — 2026-10-31T21:35:03.888615+00:00
 
 A read-only compatibility probe supplied the actual 31,372,133-byte calibration ledger (SHA 51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb) to the archived-controller capsule under synthetic temporary activation. The real native JSONL parser returned all 464 records exactly equal to independent JSON parsing. All 48 broad native CellState predicates executed. The configuration, order and ledger bytes matched before and after. Receipt: [compatibility result](capture-v10/evidence/qualification/capsule-calibration-ledger-compatibility-v1/result.json). This deliberately excludes epoch cohort eligibility and approved cap overrides; these diagnostic predicates must never authorize dispatch. No actual campaign lock, SDK, reserve, source change or production activation was involved.
+
+
+### Dispatch caller independent rerun — 2026-10-31T21:36:01.059398+00:00
+
+Ten frozen caller integration tests passed independently in 1.499 seconds. The tests cover actual source-body ordering and worker-payload equality plus native state projections, with explicit fixture authority/SDK boundaries. Receipt: capture-v10/evidence/qualification/epoch-dispatch-callers-root-rerun-v1/receipt.json. This does not qualify a real capsule activation or authorize a dispatch. The current-state section above has been refreshed to make the remaining production integration visible without reading code.
+
+
+### Single-lock verification and packet identity correction — 2026-10-31T21:37:18.380848+00:00
+
+The frozen campaign single-lock candidate passed six independent tests. A subsequent exact member-hash runner confirmed all declared members before and after testing (six passed in 0.157 seconds), at capture-v10/evidence/qualification/single-lock-pinned-root-rerun-v2/receipt.json. This is temporary-root lock/action behavior with static-proof and capsule fixtures, not production activation.
+
+I also ran capsule V3 prematurely while it was still a working copy carrying the V2 inventory. The test process passed, but its inventory was not an identity for the tested V3 bytes. The original output remains preserved, with an explicit non-acceptance qualification note at capture-v10/evidence/qualification/single-lock-and-capsule3-root-rerun-v1/qualification-note.json. It must not be used for source approval or a scientific gate. Added a reusable source-only runner that verifies every inventory member belongs to the selected packet, rejects uninventoried Python files, and checks member bytes before and after execution. A synthetic stale inventory was refused before any tests or output creation; capture-v10/evidence/qualification/frozen-candidate-runner-wrong-packet-probe-v1/receipt.json preserves that check. Will rerun V3 only after its actual freeze is confirmed.

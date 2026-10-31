@@ -1,0 +1,65 @@
+{
+  "files": [
+    {
+      "bytes": 6723,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/DESIGN.md",
+      "sha256": "eaf13e8e10a9a86979fc91073822697261b5403d38b59ff4a55a297d38508858"
+    },
+    {
+      "bytes": 2929,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/calibration_epoch_admission.py.diff",
+      "sha256": "f301604d7761e60dc23a7ce08a4af7e32f5b956c56298aeb78f0e2f08af615b9"
+    },
+    {
+      "bytes": 25101,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/candidate/python/calibration_epoch_admission.py",
+      "sha256": "1d855c36b8ed72fe740ce1f72bb144ae204ddec77e79e395f3495900352b1bae"
+    },
+    {
+      "bytes": 182422,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/candidate/python/controller.py",
+      "sha256": "043aa333f16a4ab66dc68bf37a216785a42337c47c2319b47e026f53e0eb3d8a"
+    },
+    {
+      "bytes": 11613,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/candidate/python/epoch_dynamic.py",
+      "sha256": "86658c241d5f39686f5566c3010d8249b879c29b9336fdb512d24e7058b0b228"
+    },
+    {
+      "bytes": 6579,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/candidate/python/epoch_static.py",
+      "sha256": "ba11b6959fa13f3e5a6b8c03f95a18334aeaf2346d88c1009b7a69fc9f743ee7"
+    },
+    {
+      "bytes": 7091,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/controller.py.diff",
+      "sha256": "fa8c85742e6bd71c60379c24cf0cb590b38d421d84d533858ff6084c9bd2b028"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/epoch_dynamic.py.diff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7718,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/epoch_static.py.diff",
+      "sha256": "a877a2f150a3d62fe646d13835b1d07ff5e356b890773624e42d40bf0a473d80"
+    },
+    {
+      "bytes": 1335,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/source-refs.json",
+      "sha256": "f0be6af5048d94fc7b40f2a54060b2ba112498c509cb3e75f540578624e3c9d7"
+    },
+    {
+      "bytes": 304,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/test-results.json",
+      "sha256": "5f5901d1746f8833e16390c658e9ef0ab4d69449edf17f3046364634ee17a642"
+    },
+    {
+      "bytes": 7831,
+      "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/test_callers.py",
+      "sha256": "1203a061e74a875ecf0042fd09688531953c4f6095846f15cc800bee0d4527da"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_ACTUAL_CALLER_OPTIN_FAILCLOSED_NO_ACTIVATION"
+}

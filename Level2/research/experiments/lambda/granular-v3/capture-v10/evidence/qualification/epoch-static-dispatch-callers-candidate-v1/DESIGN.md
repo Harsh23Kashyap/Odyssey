@@ -1,0 +1,33 @@
+# Staged real controller/admission caller adoption
+
+SOURCE ONLY. V5base+separatelyreviewedepochsplit; no sourceinstall/SDK/rootlock/actualproductionoperation. Four candidatefiles controller.py, calibration_epoch_admission.py, epoch_static.py, epoch_dynamic.py. Actual sourcebodies are staged, not an AST-onlydesign; tests extract selected realfunctions only to provide safe fixture dependencies. Existing defaults remain legacy/fullverification.
+
+## Explicit call path
+
+run_block(...,operation_authority=None) default executes originalverify_sources/resolver/epoch loader/nativecreator/execute_attempt calls. Optin calibrationONLY requires real require_activation+assert_capsule_entry(controller,run_block), preparesopaque epochhandle, validates passedconfig against exactstaticconfig, uses fresh generation/index fromstatic facts, projectsinitial currentrecords and retains normalnative states/loop/fatal controls. Otherblockoptin refuses. At attemptcall it forwards authority+handle only to execute_attempt/controller admission; build_request AST unchanged and NO authorityfield added toworkerpayload.
+
+execute_attempt optional authority/handle asserts its actualcapsuleentry and calibrationpurpose; then original remote-cache/disk/requestprepare+persist/auditorcapacity/prediction/dispatch flow. Under ORIGINAL shared_budget_lock, optin calls admit_dispatch withhandle, then ORIGINAL assert_dispatch_budget→DISPATCHfsync→state.consume→workerSDK. Originalpending/exception/failurecharge path untouched. No newbudgetgreen.
+
+admit_dispatch optional authority/handle validates genuinecapsuleentry, exactpassedconfig, begin_projection (counts ONLYattemptadmission, notinitial/read-onlyprojections), freshlyprojects allrecords, checks carried/can_dispatch and freshlyverified actualindexrow equals supplieddeployment, then actualassert_dispatch_budget. No resolver/current-source proof rerun onthisoptinpath; allmutable checks are fresh. Defaultfullbody route retains originalsource/native/equivalence/gate validation unchanged.
+
+## Static bootstrap, not ambient reload
+
+Newprepare consumes genuineinitialepochview ONCE from operationauthority bootstrap; no duplicate load_admitted_epoch, sourceproof or ambientload_context/policy. It extracts onlystatic binding/runtime/manifest identity, discards dynamicview/state. Immutable runtimebinding reference_map maps originalepoch/config/freeze/build exactrefs to their sourcefrozen snapshots; immutable staticpolicy supplies previousindexref. Both parsedfromrealcapsulemanifest bytes. Config/order/indexbytes hashes pinned; original848native code immutable/fullSHAchecked. Newgeneration helper uses read_dynamic exactindexbytes + unchanged native validate_generation_index pure, avoiding incidental Path read. Project now uses exact native read_records_from_bytes over onefreshdynamicledger snapshot, rather than extraambient read_records(path). Actualrequest guards read via finite freshrequestprovider; nativeEpochView/currentID algorithms unchangedAST.
+
+## Realcapsule blocker remains failclosed
+
+Actual API candidate b08f provides native_operation/require_activation/consume_initial_epoch/read_immutable/read_dynamic/opaquehandles, but assert_capsule_entry ALWAYSraises PRODUCTION_CAPSULE_EXECUTION_NOT_YET_INTEGRATED. This packet deliberatelycalls that guard; doesnot convert describe/native_admissionfalse or a receiptSHA/heldbool into authority. Actualsourceexecution still unsupported until capsuleauthor includes these modules, trustedserviceentry-frame attestation, immutable/sourcecode imports and declared static/dynamic Path/nativecalls. Tests use explicitfixtureauthority only, never actualAPIgreen.
+
+Required immutablemanifest data: actualconfig/order/staticpolicy/runtimebinding, originalepochmanifest snapshot, mappedoldconfig/freeze/build snapshots, originalcontroller848, previousruntimeindex, historicalbinding/proofs/sourceobjects/equivalence/action/gates/packages alreadygenuinelyverifiedbybootstrap. Dynamiccategories: exactcurrentconfig/order/calibrationledger/retainedruntimeindex/newrequestpaths; nativebudget/session/cache/disk/stop/outcome/remoteSDK scopes remain separatelyfresh. No generic arbitraryrelativepath or globalreader bypass. Capsule must retain native partialaudit/fatal helperdata reads, imports and SDKschemas. Source-only API doesnot yetexecute ordinary SDK path.
+
+Auditor forwarding is conditionallystaged in run_block: prepare_auditor_static(root,config,authority), then create_archive_auditor_client(...operation_authority=authority,auditor_static_handle=handle). REQUIRED COMPOSITION: merge ONLY creatorfunction AST from separatelyfrozen auditor-static-operation-integration-candidate-v1 +its newhelper. This packet leaves creatorfunction unchangedV5, so optin mustnot beactivated fromthese4filesalone; realcapsuleguard prevents accidentaluse. Auditor livequalifiedconfig/session/jobcallbacks remain native, no sourcepolicy/lifecycle skip.
+
+## Single-lock CLI route still separate
+
+campaign.main owns campaign_lock thenrun_action/dispatch. native_operation currentlyalsoowns lock. Do NOT wrapmain in it or bypassnative lock. Campaign agent must replace oneexactlockslot or adopt provenrealexistingmanager/frame/fd intoopaquelease, preserving run_action, all launchgates and boundedstop/ACK/recovery. dispatch forwards operation_authority explicitlyonlyforcalibration. No CLIactivation flag/main edit inthispacket. Defaults remain fullpath until finalsourcecomposition/qualification and realcapsulepath review. Workerpayload unchanged; authorityref eventualcontrollerreceipt only.
+
+## Tests
+
+Ten tests pass. Seven inheritedrealnative48cell/fournestedindex projection tests nowbootstrapconsume exactlyonce withsyntheticproof; appendedconditioning/resolution/processreset/retainedcompletion/pending/fatal/cap/config/order/index/request/carried failures remainfresh. Three realcallerbody tests prove allunmodifiedfunction ASTs/build_request preserved, actualadmit defaultvsoptin callflow/deployment/carried/freshbudget, and actualexecute body ordering underfixturesharedlock plus byte-identicalworkerpayload default/optin. SDK is fakeclient raising NO_SDK_FIXTURE beforeanynetwork; controllerstate remainspending. Staticbootstrap fullproof and capsuleregistration are labeledfixture seams, NOT actualvalidation. No actualroot API, lock, SDK or protectedpayload called.
+
+Remaining finalcomposition must manage/pin these2newsplitmodules, actualauthority/capsule/auditor modules and completeclosure, renew current/historicalproofs/gates normally. No installedthroughput gain, completeproductionpath, futuregate or finalmanagedcount claimed. Capsuleauthor has exactpacket to compose genuine prepare→handle→project execution next.
