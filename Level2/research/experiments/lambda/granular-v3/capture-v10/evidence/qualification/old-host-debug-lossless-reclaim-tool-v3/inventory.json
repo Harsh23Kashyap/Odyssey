@@ -1,0 +1,44 @@
+{
+  "actual_archives_created": 0,
+  "actual_selected_files_deleted": 0,
+  "files": [
+    {
+      "bytes": 6879,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v3/RUNBOOK.md",
+      "sha256": "6b3d9310e27ad3ca7335489675ac28f8a66dcab6ec30c931ac1de1d7eb3de7e2"
+    },
+    {
+      "bytes": 700,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v3/source-references.json",
+      "sha256": "b6e4306a69cf7b7192222d321b69e04805b64de103065132ef7c48f12b372e1c"
+    },
+    {
+      "bytes": 7955,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v3/test_safety.py",
+      "sha256": "8554a500888466c92cd60ced82635139bd32c010e026d948373bd057a1f5023a"
+    },
+    {
+      "bytes": 4304,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v3/test_tool.py",
+      "sha256": "2f58688e8517b0219c54c011ac7618a5751109485c73a701d36f217213b5fe58"
+    },
+    {
+      "bytes": 17066,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v3/tool.py",
+      "sha256": "a1232e222a3bb6db96b042b931b900f325ff4e0b057f6f26576192eea64dfdf5"
+    },
+    {
+      "bytes": 15521,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v3/v1-to-v2.diff",
+      "sha256": "32981d1006c021b6abff73e777d8cc170ae7a62b9b084f96247d0d082b4d2e15"
+    },
+    {
+      "bytes": 3606,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v3/v2-to-v3.diff",
+      "sha256": "8fc38ca3340d99367fd8274116a4a755a08a65ead1de587d96d49d083ce47eed"
+    }
+  ],
+  "preserved_v2_inventory_sha256": "7330463ed0d52b310c219296563c52919e2b99c80c2866be70844a114e6e206c",
+  "status": "SOURCE_ONLY_FINITE_HEADROOM_V3_REVIEW_REQUIRED",
+  "synthetic_tests_passed": 12
+}

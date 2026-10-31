@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_ONLY_SCOPED_GO_ABSOLUTE_REFERENCE_GAP_RESOLVED_ACTUAL_HEADROOM_STILL_REQUIRED",
+  "inventory_sha256": "47fb48405b29bfc98e7227daa8b1be590ac2265a51ac83aae119049bfc5f0294",
+  "blocking_source_findings": [],
+  "tests": [
+    {
+      "action_id": "2ce439a6575b43a8bbd1a3c0e88cdd83",
+      "tests": 12,
+      "result": "FAILED_1FAILURE_1ERROR_REAL_HOST_HEADROOM_GUARD",
+      "detail": "Two synthetic reclaim cases used actual os.statvfs(temp) and refused METADATA_HEADROOM before unlink; preserve failed outcome, no native guard changed."
+    },
+    {
+      "action_id": "bfff6673cf854202b6f43cf4bf60bd36",
+      "tests": 12,
+      "result": "PASS",
+      "detail": "Unchanged V3 tests under explicit temp-root-only statvfs high-headroom seam; metadata boundary custom-counter tests unchanged. No production source edit."
+    },
+    {
+      "action_id": "fcfd4fbc5fd541a693eacf6bc1f210c7",
+      "result": "PASS",
+      "detail": "Exact prior unknown absolute selected reference reproduction now refused NEW_OR_CHANGED_REFERENCE_HIT before writes."
+    }
+  ],
+  "verified": [
+    "All frozen inventory members verified. AST comparison shows onlyfresh_inspection changes and addedmatches_selected_reference versus V2; genuine locks, pack intent, perunlink liveness/source/protection, metadata budgets, streamdecode and recovery logic preserved.",
+    "Absolute path-only references and explicit supported repo/granular-parent/owning-capture relative contexts now normalize lexical dots and compare exact contained selected paths. Unknown/changed hits fail without needing companion SHA. No arbitrary external path grants/relative owner expansion.",
+    "Census remains bounded to33pinnedplan scopes and<=32MiB JSON files with same exclusions; caps512MiB and4096files encompass recorded276600655B/768matchingfile corpus. This changes only bounded metadata inspection workload, not scientific/cache/free-space limits.",
+    "Exact8selectedpaths/6deduppayloads, compressed384MiB cap,4MiBmetadata budget,48GiBmin+128MiBmargin unchanged. Original3372exporter excluded. No broad reference exemption added."
+  ],
+  "execution_prerequisites": [
+    "Actual root currently needs fresh free-space measurement; isolated real-stat tests demonstrated guardrefusal, not permission to lower it. No actual pack until native lock available and allguards pass.",
+    "Fresh real census must still run; historical corpus fit does not prove currentmetadatafit/absence. It may failclosed on new/changed refs or caps; do not waive.",
+    "After actual archive/fullstream/hash proof, separate exact root archive/removal review required before8unlink. Physicalreclaim/compressionratio remain unmeasured."
+  ],
+  "limits": [
+    "No actual source/metadata census, selected multigiBhash, archive, deletion, rootcampaignlock, Cargo or SDK by reviewer.",
+    "Reference detection deliberately bounded to declared target/debug path-string/owner conventions and exactSHA; not globalabsenceproof for arbitrary aliases, text/actions/extensionless/external consumers. Uncertainownership remains for root review.",
+    "No V1/V2 packet modification, actual root descriptor provenance remains separate; this review issues no real removal approval."
+  ]
+}

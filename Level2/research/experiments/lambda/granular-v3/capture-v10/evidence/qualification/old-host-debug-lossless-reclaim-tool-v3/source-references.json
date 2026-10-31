@@ -1,0 +1,21 @@
+{
+  "actual_archive_created": false,
+  "actual_cache_files_deleted": 0,
+  "refs": [
+    {
+      "bytes": 1405,
+      "path": "evidence/qualification/old-host-debug-headroom-plan-v1/inventory.json",
+      "sha256": "970dbb41e8399c5fa9ee2f48d42b4b60fac4515650838afc9590d4a3782fe96e"
+    },
+    {
+      "bytes": 56096,
+      "path": "evidence/qualification/old-host-debug-headroom-plan-v1/files.json",
+      "sha256": "61d5d3d27880ef65daac7873a0ea17a3a3f9e0b857f94fdcb3f4fd285ee22ee7"
+    },
+    {
+      "bytes": 4811,
+      "path": "evidence/qualification/source-byte-pass-clone-recovery-v1/pack_clone.py",
+      "sha256": "39ad3e70b20ca9160fb750d795769ec0d68fdd44cb97212cda23384506f7be14"
+    }
+  ]
+}

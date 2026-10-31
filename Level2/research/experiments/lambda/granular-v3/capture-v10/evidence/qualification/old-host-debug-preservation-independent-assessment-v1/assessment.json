@@ -1,0 +1,97 @@
+{
+  "status": "INDEPENDENTLY_VERIFIED_COMPLETE_LOSSLESS_ARCHIVE_ORIGINALS_PRESERVED_NO_RECLAIM_APPROVAL",
+  "archive_ref": {
+    "bytes": 312294868,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/archive.tar.gz",
+    "sha256": "394f85ca8e9fd77051c4269a68bff33e3d507aac747396788b23aae6d618cb90"
+  },
+  "index_ref": {
+    "bytes": 4601,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/index.json",
+    "sha256": "41fea933b5fb9e17370296993a7a523d9940de85bc34ee99948d6f492a508274"
+  },
+  "receipt_ref": {
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/archive-receipt.json",
+    "bytes": 1615,
+    "sha256": "c883ffb9855455a83df6074aa669c89f53ac1ab0af5a43495674d620f839ff39"
+  },
+  "pack_intent_ref": {
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/pack-intent.json",
+    "bytes": 5384,
+    "sha256": "258ad7db4b56a376271aa8952309d7c4a5b488d4af22fb013f7c430fbd4c17a4"
+  },
+  "original_action_terminal_ref": {
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/8fa987d294824c9aad97d72e52337b49/terminal.json",
+    "bytes": 910,
+    "sha256": "37189014fe99f09356061fc18ff0c2acc85375997c0861359565fa0b1f7acaf3"
+  },
+  "decoded": {
+    "unique_payloads": 6,
+    "decoded_payload_bytes": 1380781496,
+    "unexpected_members": 0,
+    "stream_only_no_extraction": true
+  },
+  "preservation": {
+    "all_eight_original_bytes_modes_stats_preserved": true,
+    "protected_refs_verified": [
+      {
+        "bytes": 15129345,
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+        "sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d"
+      },
+      {
+        "bytes": 7610,
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+        "sha256": "f001a0efd3f26f2b9cfd346b09b08385699ce224dc22d6f48c8e0a02c1957c07"
+      },
+      {
+        "bytes": 965441,
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/telemetry-allocation-x86.json",
+        "sha256": "90f8e7b1b1561cc70328054d12ed8b21a6fc9fcdab35926b46cea62647f1dfbf"
+      },
+      {
+        "bytes": 7218,
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_runtime_binding.json",
+        "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e"
+      },
+      {
+        "bytes": 8641,
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_auditor_contract.json",
+        "sha256": "c99f0bf34d4e94cad297443f07bb7fffbb2a4981eece9a06275f23257fa4a444"
+      },
+      {
+        "bytes": 244,
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_auditor_review.json",
+        "sha256": "8fb000cfa54cbbcab4444f7da5332d71cbd3cb58ca04c8cc2fde4ed597c001ef"
+      },
+      {
+        "bytes": 29785729,
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d/worker.zip",
+        "sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+      },
+      {
+        "bytes": 5840594,
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d/telemetry-layer.zip",
+        "sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7"
+      }
+    ],
+    "excluded_exporter_still_present": true,
+    "files_removed": 0
+  },
+  "selected_paths": [
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/bootstrap",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-ac53f6c5e4812c93",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-0b3171af88d3854a",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/local-run",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-d77d03c989543cb5",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-037dffbb9e1b48d4",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-0278f1a7d5ef7d8e",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/rust_instrumentation_fixture-bc4edaa9b900954f"
+  ],
+  "logical_original_bytes": 1859410456,
+  "compressed_bytes": 312294868,
+  "full_compressed_hash_verified": true,
+  "no_lock_or_unlink_performed": true,
+  "physical_reclaim_measured": false,
+  "separate_root_unlink_review_required": true
+}

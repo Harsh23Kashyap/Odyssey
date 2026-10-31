@@ -1,0 +1,24 @@
+{
+  "actual_descriptor_created": false,
+  "files": [
+    {
+      "bytes": 2424,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v1/RUNBOOK.md",
+      "sha256": "35996a0fadf52217e5a760bcf6ec0476c7d23d2a4368166ae4ec07f9a5fbf8fd"
+    },
+    {
+      "bytes": 4074,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v1/test_descriptor.py",
+      "sha256": "36c237b99b0020244af16f66e674fe8e9b1036df1bbbab1869ee1a08845a0261"
+    },
+    {
+      "bytes": 5755,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v1/verify_descriptor.py",
+      "sha256": "059fd242f8484c9986de8dd206302644ffb7c75e8aeb4e1831f9ecfddff78c7a"
+    }
+  ],
+  "heavy_proof_rerun": false,
+  "status": "SOURCE_ONLY_RECORDED_INTERPRETER_VERIFIER_REVIEW_REQUIRED",
+  "tamper_subcases": 4,
+  "tests_passed": 2
+}

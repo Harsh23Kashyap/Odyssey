@@ -1,0 +1,53 @@
+{
+  "actual_reclaim_retries": 0,
+  "files": [
+    {
+      "bytes": 8223,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v4/RUNBOOK.md",
+      "sha256": "2c454e092a535fc42a4d08d9cfa5f7f2ddf0a307481afdf0385e903fc32cc780"
+    },
+    {
+      "bytes": 700,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v4/source-references.json",
+      "sha256": "b6e4306a69cf7b7192222d321b69e04805b64de103065132ef7c48f12b372e1c"
+    },
+    {
+      "bytes": 3675,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v4/test_cli_roundtrip.py",
+      "sha256": "5033ea42ab4b2e99ede3571e46dbec7378389bfd82c2dd82a6520cd69855f50a"
+    },
+    {
+      "bytes": 8061,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v4/test_safety.py",
+      "sha256": "5e06af7b3f9b6561630455a1bbc2d2c7ceaa915b67022a7a65b7fcc068ef9a44"
+    },
+    {
+      "bytes": 5046,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v4/test_tool.py",
+      "sha256": "7c567f63a5367c9b6f555926de1d74eea577e8052fafaf97ca94bb901ec149ae"
+    },
+    {
+      "bytes": 18925,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v4/tool.py",
+      "sha256": "a7177773f2c70a720b389dece28d8c3a3535a1b5457dc71eaf97547b212b3413"
+    },
+    {
+      "bytes": 15521,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v4/v1-to-v2.diff",
+      "sha256": "32981d1006c021b6abff73e777d8cc170ae7a62b9b084f96247d0d082b4d2e15"
+    },
+    {
+      "bytes": 3606,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v4/v2-to-v3.diff",
+      "sha256": "8fc38ca3340d99367fd8274116a4a755a08a65ead1de587d96d49d083ce47eed"
+    },
+    {
+      "bytes": 6405,
+      "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v4/v3-to-v4.diff",
+      "sha256": "8fa020b8771d517164cb18aeaea529c573f8e55768e21edba55714965d92eb65"
+    }
+  ],
+  "preserved_v3_inventory_sha256": "47fb48405b29bfc98e7227daa8b1be590ac2265a51ac83aae119049bfc5f0294",
+  "status": "SOURCE_ONLY_V4_VERIFIED_PACK_INTENT_REVIEW_REQUIRED",
+  "synthetic_tests_passed": 14
+}

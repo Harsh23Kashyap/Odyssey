@@ -1,0 +1,36 @@
+--- v3/tool.py
++++ v4/tool.py
+@@ -137,9 +137,23 @@
+   if path.exists():
+    need(not path.is_symlink(),'PROGRESS_SYMLINK');value=json.loads(path.read_bytes());need(value.get('path')==row['path'] and value.get('sha256')==row['sha256'] and value.get('status')in ('UNLINKED_EXACT_SELECTED_CACHE_FILE','ABSENT_AFTER_DURABLE_INTENT_NOT_ATTRIBUTED'),'PROGRESS_CHANGED');refs.append(ref(root,path))
+  return refs
++def verified_pack_intent(root,plan,archive_receipt_ref,receipt,index):
++    receipt_path=checked(root,archive_receipt_ref);archive_path=safe(root,receipt['archive_ref']['path']);index_path=checked(root,receipt['index_ref'])
++    need(receipt_path.name=='archive-receipt.json' and archive_path.name=='archive.tar.gz' and index_path.name=='index.json' and receipt_path.parent==archive_path.parent==index_path.parent,'ARCHIVE_SIBLING_PATH_BINDING')
++    need(index_path.read_bytes()==encoded(index),'ARCHIVE_INDEX_PLAN_BINDING')
++    path=safe(root,str((receipt_path.parent/'pack-intent.json').relative_to(root)));document=json.loads(path.read_bytes())
++    need(set(document)=={'status','plan_index','inspection'} and document['status']=='PACK_STARTED_NO_DELETION' and document['plan_index']==index,'PACK_INTENT_PLAN_BINDING')
++    inspection=document['inspection'];need(set(inspection)=={'reference_hits','compiler_or_linker_live','selected_open_files','git_tracked_selected_files'} and inspection['compiler_or_linker_live']is False and inspection['selected_open_files']==0 and inspection['git_tracked_selected_files']==0,'PACK_INTENT_INSPECTION_SCOPE')
++    known={r['path']:r for r in [*plan.get('current_protected_refs',[]),*[x['metadata_ref']for x in plan.get('reference_matches',[])],*[x['metadata_ref']for x in plan.get('supplemental_reference_matches',[])]]}
++    if root==REPO:
++        for row in json.loads((PLAN/'inventory.json').read_bytes())['files']:
++            actual=ref(root,CAPTURE/row['path']);known[actual['path']]=actual
++    for reference in inspection['reference_hits']:need(known.get(reference['path'])==reference,'PACK_INTENT_UNEXPECTED_REFERENCE');checked(root,reference)
++    return ref(root,path)
++
+ def _reclaim(root,plan,archive_receipt_ref,review_ref,transaction,*,liveness=no_open_files,inspection=None,after_unlink=lambda path:None):
+  root=Path(root).resolve();transaction=Path(transaction);need(transaction.is_relative_to(root) and '..'not in transaction.parts,'TRANSACTION_SCOPE');safe(root,str(transaction.relative_to(root)));receipt=json.loads(checked(root,archive_receipt_ref).read_bytes());review=json.loads(checked(root,review_ref).read_bytes());rows=selection(plan);index=index_for(plan)
+- need(review.get('status')=='ROOT_APPROVED_EXACT_EIGHT_OLD_HOST_RECLAIM' and review.get('archive_receipt_ref')==archive_receipt_ref and review.get('selected_paths')==[r['path']for r in rows] and review.get('tool_sha256')==sha(Path(__file__)),'EXACT_ROOT_REVIEW_REQUIRED');need(receipt['status']=='LOSSLESS_ARCHIVE_FULL_STREAM_VERIFIED_NO_DELETION' and receipt['selected_paths']==review['selected_paths'],'VERIFIED_ARCHIVE_REQUIRED');archive=checked(root,receipt['archive_ref']);checked(root,receipt['index_ref']);verify_archive(archive,index);protected(root,plan);inspection=inspection or fresh_inspection;initial=inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,*progress_refs(root,transaction,rows),*([ref(root,transaction/'intent.json')]if(transaction/'intent.json').exists()else[])])
++ need(review.get('status')=='ROOT_APPROVED_EXACT_EIGHT_OLD_HOST_RECLAIM' and review.get('archive_receipt_ref')==archive_receipt_ref and review.get('selected_paths')==[r['path']for r in rows] and review.get('tool_sha256')==sha(Path(__file__)),'EXACT_ROOT_REVIEW_REQUIRED');need(receipt['status']=='LOSSLESS_ARCHIVE_FULL_STREAM_VERIFIED_NO_DELETION' and receipt['selected_paths']==review['selected_paths'],'VERIFIED_ARCHIVE_REQUIRED');archive=checked(root,receipt['archive_ref']);checked(root,receipt['index_ref']);verify_archive(archive,index);protected(root,plan);pack_intent_ref=verified_pack_intent(root,plan,archive_receipt_ref,receipt,index);inspection=inspection or fresh_inspection;initial=inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,pack_intent_ref,*progress_refs(root,transaction,rows),*([ref(root,transaction/'intent.json')]if(transaction/'intent.json').exists()else[])])
+  need(not (transaction/'terminal.json').exists(),'TERMINAL_TRANSACTION_REFUSED');intent=transaction/'intent.json';expected={'archive_receipt_ref':archive_receipt_ref,'review_ref':review_ref,'rows':rows,'protected_refs':plan['current_protected_refs'],'inspection':initial}
+  if intent.exists():need(json.loads(intent.read_bytes())==expected,'RECLAIM_INTENT_CHANGED')
+  else:
+@@ -151,7 +165,7 @@
+   if progress.exists():
+    need(not progress.is_symlink(),'PROGRESS_SYMLINK');record=json.loads(progress.read_bytes());need(record.get('path')==row['path'] and record.get('sha256')==row['sha256'] and record.get('status')in ('UNLINKED_EXACT_SELECTED_CACHE_FILE','ABSENT_AFTER_DURABLE_INTENT_NOT_ATTRIBUTED'),'PROGRESS_CHANGED');need(not path.exists(),'RECREATED_PATH_PRESERVED');continue
+   if path.exists():
+-   protected(root,plan);liveness(root,rows);need(inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,ref(root,intent),*progress_refs(root,transaction,rows)])==initial,'REFERENCE_OR_LIVENESS_CHANGED');sources(root,[row]);path.unlink();sync(path.parent);after_unlink(path);status='UNLINKED_EXACT_SELECTED_CACHE_FILE'
++   protected(root,plan);checked(root,pack_intent_ref);liveness(root,rows);need(inspection(root,plan,[archive_receipt_ref,receipt['index_ref'],review_ref,pack_intent_ref,ref(root,intent),*progress_refs(root,transaction,rows)])==initial,'REFERENCE_OR_LIVENESS_CHANGED');sources(root,[row]);path.unlink();sync(path.parent);after_unlink(path);status='UNLINKED_EXACT_SELECTED_CACHE_FILE'
+   else:status='ABSENT_AFTER_DURABLE_INTENT_NOT_ATTRIBUTED'
+   meta(progress,{'path':row['path'],'sha256':row['sha256'],'status':status},lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize)
+  protected(root,plan);terminal={'status':'EXACT_EIGHT_SELECTED_PATHS_ABSENT_ARCHIVE_RETAINED','selected_paths':review['selected_paths'],'archive_ref':receipt['archive_ref'],'directories_removed':0};meta(transaction/'terminal.json',terminal,lambda:os.statvfs(root).f_bavail*os.statvfs(root).f_frsize);return terminal

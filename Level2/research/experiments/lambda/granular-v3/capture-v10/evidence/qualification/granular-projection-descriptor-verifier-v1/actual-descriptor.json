@@ -1,0 +1,55 @@
+{
+  "action_terminal_ref": {
+    "bytes": 2968,
+    "path": "evidence/actions/18c386cb3540494db22e4067e137e9da/terminal.json",
+    "sha256": "1b9139c10b8a159fabf04a952465f6e32618996b1e664abe3aaee34bd30e83d8"
+  },
+  "composition_inventory_ref": {
+    "bytes": 37587,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v3/inventory.json",
+    "sha256": "1f56cce8d132ab735584679bd84075848422697d802f63c626820cdb70cdf651"
+  },
+  "execution_provenance": {
+    "interpreter_recreated": false,
+    "recorded_interpreter": "/Users/harshkashyap/.cache/uv/builds-v0/.tmpDLN7fW/bin/python",
+    "recorded_interpreter_exists_now": false,
+    "records": [
+      {
+        "bytes": 2068,
+        "path": "evidence/actions/18c386cb3540494db22e4067e137e9da/started.json",
+        "sha256": "ade9b23e5ce6a1cd6e8f2a890cbb910a8225c555c7cae1fe14ac60893628296c"
+      },
+      {
+        "bytes": 516,
+        "path": "evidence/actions/18c386cb3540494db22e4067e137e9da/projected-native-equality-started.json",
+        "sha256": "a70940fd4753f11a8ae4433653210dfae03d4185d395aaebdf4a3500056651db"
+      },
+      {
+        "bytes": 554,
+        "path": "evidence/actions/18c386cb3540494db22e4067e137e9da/projected-native-equality-exit.json",
+        "sha256": "baee2541f3a32802b7bf3a1df04de18a6da6150894c95427f78274ea8c76f7ad"
+      },
+      {
+        "bytes": 1118,
+        "path": "evidence/actions/18c386cb3540494db22e4067e137e9da/projected-native-equality.stdout.log",
+        "sha256": "536ca5c90c3adb53ca07a2f377a7abb6f471a2107c2f770c640965f930e11634"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/actions/18c386cb3540494db22e4067e137e9da/projected-native-equality.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "proof_artifact_ref": {
+    "bytes": 1624,
+    "path": "evidence/qualification/granular-projection-native-action-adapter-v3/derived-equality.json",
+    "sha256": "f0b5d4f17920c7262de4410352009156cfa3ae389ceba56d41e9573b8c4f1839"
+  },
+  "scope": "PROJECTED_FOUNDATION_ONLY_NOT_INSTALL_AUTHORIZATION",
+  "staged_pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/granular-finite61-source-review-v3/review-pointer.staged.json",
+    "sha256": "64ed00ffa083e5cb8b611ea648f0b3e4bcfca5047a2de41dfccc71aaac72f788"
+  }
+}

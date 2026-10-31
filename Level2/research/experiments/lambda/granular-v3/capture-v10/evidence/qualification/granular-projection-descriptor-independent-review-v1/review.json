@@ -1,0 +1,32 @@
+{
+  "status": "SOURCE_ONLY_SCOPED_GO_RECORDED_INTERPRETER_PROVENANCE_NOT_NEW_PROOF",
+  "inventory_sha256": "f5e2fded5654f0ca1dd0986bb29f3f33335bb89db8af371cbcb806f19174e11a",
+  "blocking_findings": [],
+  "tests": [
+    {
+      "action_id": "42c5f891e79a4d15ab8f08a88e537c65",
+      "tests": 2,
+      "tamper_subcases": 4,
+      "result": "PASS",
+      "scope": "Genuine native actions/subprocess temp interpreter removed; actual installerV3 consumer roundtrip, synthetic raw proof and load_base seam."
+    },
+    {
+      "action_id": "8da04708008940129035ec85c52f0366",
+      "result": "PASS",
+      "scope": "Read-only genuine actual18c metadata/logs/four original source inputs/three output byte refs. execution_records only; descriptor() not called and no descriptor emitted."
+    }
+  ],
+  "verified": [
+    "All three frozen candidate inventory members verified. load_base pins original dbccV3 inventory and every frozen adapter member before executing exact original derive code; does not mutate original adapter/proof/results.",
+    "Historical absolute interpreter comes from recorded argv; no current sys.executable equality/existence requirement or recreation. Same exact argv required across actual action started/terminal and child started/exit; actual starttimestamp equal, monotonic UTC ordering, exact actionID/path/cwd/op and genuine exit0, logs hash checked.",
+    "Four original input source hashes required in recorded terminal, no replacement current interpreter source assertion. Original boundplan/sourcefreeze/composition/review/pointer and raw/map/derived all retain exact original byte identities.",
+    "Fresh original derive from two passes/map required ==stored derived; allthree artifacts terminal-bound. Actual installer V3 accepts emitted four core fields plus informational execution_provenance in finite roundtrip.",
+    "Actual18c386cb3540494db22e4067e137e9da successful metadata matches these joins; output4827Braw/map3548459B/derived1624B hashchecked. No heavy native24413 comparison rerun or interpreter reconstructed.",
+    "CLI output exclusive under verifierpacket, traversal/symlink checked; no actualdescriptor output issued by reviewer."
+  ],
+  "limits": [
+    "This validates recorded execution provenance and descriptor compatibility; it is not a new Python binary/environment qualification or fresh installed-source native proof. Actual18c existing successful proof remains original authority.",
+    "No actual descriptor issuance, full derive of actualmap, heavyproof, context/install, gate, SDK, protectedheldout access by reviewer. Root may separately execute reviewed verifier for actualdescriptor.",
+    "Projectedc21/calibration4e foundation is not ordinary generic8e bridge proof, W/T qualification or postinstall scientific admission."
+  ]
+}
