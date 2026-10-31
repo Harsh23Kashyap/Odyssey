@@ -7,11 +7,11 @@
 - **Calibration:** 41 of 48 cells complete; one cell exhausted its fixed cap; six cells remain. Completed-cell checks are linked in the chronological entries below.
 - **Cloud execution:** stopped after AWS authentication expired. Attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` remains charged and unresolved. Source review confirms a pre-send credential failure, but no resolution has been appended. Auditor session settlement remains separate.
 - **Active source:** unchanged c21/f001 controller with retained 4e/227b calibration worker. The V5 controller-repair candidate is staged and source-reviewed; it is not installed or capture-qualified.
-- **Local work running:** reviewed reclaim of exactly eight already archived old host executables. Per-file progress exists; final completion and space verification are pending. The lossless archive is retained.
+- **Disk recovery:** all eight selected old host executables were removed after lossless archival. Actual reclaim action `be1d96b89403494d818067d64d693e8c` succeeded with `EXACT_EIGHT_ABSENT_HEADROOM_RESTORED`; the archive is retained. Follow-up free space was 52,978,016,256 bytes (about 49.3 GiB). Independent full-stream archive, exact absence and protected-reference checks passed; this is not a space reservation or dispatch permission.
 - **Performance comparison:** first pair failed because evidence directories changed during candidate validation. Only the baseline completed; no parity or speedup is claimed. Repeat with writers quiescent after reclaim and verification.
-- **Next dependencies:** finish and verify reclaim; complete local repair proofs; renew AWS authentication; positively reconcile query and auditor accounting; renew affected source/build/admission gates before capture.
+- **Next dependencies:** repeat the local comparison with quiet writers; complete local repair proofs; renew AWS authentication; positively reconcile query and auditor accounting; renew affected source/build/admission gates before capture.
 
-This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T20:52:25.263148+00:00.
+This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T20:55:57.115982+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -126623,6 +126623,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 1a71dc9adb014d0f8affeaa6d9b9fff2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1a71dc9adb014d0f8affeaa6d9b9fff2/terminal.json) |
 | d8c4f069be5d4dc1920af4b1912742b1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d8c4f069be5d4dc1920af4b1912742b1/terminal.json) |
 | 1ab99abded6540b990f9fe778c1a0bc0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ab99abded6540b990f9fe778c1a0bc0/terminal.json) |
+| 62b33326d2b746d2851472d37db87ce0 | current-source-shadow-benchmark | FAILED | [receipt](capture-v10/evidence/actions/62b33326d2b746d2851472d37db87ce0/terminal.json) |
+| be1d96b89403494d818067d64d693e8c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/be1d96b89403494d818067d64d693e8c/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -229245,6 +229247,62 @@ python3 -B evidence/qualification/calibration-q9-sf2-m10240-completed-cell-v1/as
 [Machine receipt](capture-v10/evidence/actions/1ab99abded6540b990f9fe778c1a0bc0/terminal.json)
 
 </details>
+
+<details><summary>current-source-shadow-benchmark · FAILED · 62b33326d2b746d2851472d37db87ce0</summary>
+
+**Why:** One serial actual-source baseline/candidate pair, source shadow only; no admission, speedup or historical-runtime claim.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp1YRQ0S/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-source-shadow-benchmark-runner-v1/runner.py' --execute-reviewed-pair
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T20:30:07.452480+00:00 · **UTC completion:** 2026-10-31T20:39:50.633760+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "DIRECTORY_IDENTITY_CHANGED:evidence/qualification", "type": "ValueError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/62b33326d2b746d2851472d37db87ce0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · be1d96b89403494d818067d64d693e8c</summary>
+
+**Why:** Restore local headroom using the exact eight independently archived old host executables under reviewed V6 restoration-only policy; no worker or evidence deletion
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/tool.py reclaim --archive-receipt-ref evidence/qualification/old-host-debug-preservation-actual-v1/archive-receipt.ref.json --root-review-ref evidence/qualification/old-host-debug-preservation-actual-v1/root-reclaim-review-v6.ref.json --transaction '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-reclaim-actual-v6' --restore-headroom-only
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T20:40:32.119207+00:00 · **UTC completion:** 2026-10-31T20:53:31.092507+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/be1d96b89403494d818067d64d693e8c/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -233611,3 +233669,17 @@ The typed consumer’s first version was rejected for receipt-leaf symlinks and 
 Actual local source comparison action `62b33326d2b746d2851472d37db87ce0` ended FAILED with `DIRECTORY_IDENTITY_CHANGED:evidence/qualification`. Parallel packet preparation changed that directory while the candidate pass ran. The baseline completed in 384,438,031,708 ns including profiling/audit overhead (137,881 pinned digest calls, 5,411,356,316 bytes, 271,523 open events). The candidate did not complete, so there is no parity or speedup result. Preserve all partial records and repeat only with evidence writers quiescent.
 
 The V6 local restoration-only reclaim policy passed 22 tests and independent review. Root bound the exact eight-file archive, policy, current tool and review ancestry in a new review. Actual reclaim is live with durable intent and per-file progress; no completion or final headroom claim is made here. Worker dispatch floors remain unchanged.
+
+
+### Actual V6 reclaim completed and restored headroom
+
+Action `be1d96b89403494d818067d64d693e8c` succeeded. The exact eight-file transaction recorded all eight progress entries, zero directory removals and terminal status `EXACT_EIGHT_ABSENT_HEADROOM_RESTORED`. Its 312,294,868-byte lossless archive remains at the original path with SHA-256 `394f85ca8e9fd77051c4269a68bff33e3d507aac747396788b23aae6d618cb90`. Actual free space before the terminal write was 52,977,991,680 bytes; the required floor plus margin was 51,673,825,280 bytes. The later check showed 52,978,016,256 bytes. These measurements are not a reservation.
+
+[Reclaim terminal](capture-v10/evidence/qualification/old-host-debug-reclaim-actual-v6/terminal.json). Independent post-reclaim full-stream/archive/source/absence verification is underway. No experiment records, current worker artifacts or directories were selected for removal, and no new query was authorized by this operation.
+
+
+### Independent actual reclaim verification passed
+
+[Independent assessment](capture-v10/evidence/qualification/old-host-debug-reclaim-independent-assessment-v6/assessment.json), SHA-256 `37c0577ba17783974d7d6ddbe7951d19b2c3b48f96ae53483bcaf599a4509cb0`, freshly checked the compressed archive and every decoded payload, all eight removals/progress records and parent directories, and eight protected source/build/native artifact refs. The query ledger still matches the earlier failure snapshot; the original stop hash matches and ACK is absent at observation. The assessment does not claim an independently captured pre-action stop/ACK equality because the parent action had no input snapshots. No SDK call or extraction occurred.
+
+The separate repair installer and V5 proof chain also passed independent source review. The latter received seven extra tests against the actual repair protocol after an inherited fixture was found to target the older consumer. No actual V5 proof, append, install or new gate has been generated. All evidence writers are quiescent for repeating the actual source comparison.
