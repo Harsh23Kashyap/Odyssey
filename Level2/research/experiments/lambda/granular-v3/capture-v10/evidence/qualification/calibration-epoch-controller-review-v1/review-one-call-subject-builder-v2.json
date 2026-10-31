@@ -1,0 +1,46 @@
+{
+  "active_source_changed": false,
+  "actual_subject_approved": false,
+  "actual_subject_created": false,
+  "builder_ref": {
+    "bytes": 8423,
+    "path": "evidence/qualification/calibration-one-call-subject-builder-v2/prepare_subject.py",
+    "sha256": "2ac9ed7ef4f10d18bea3b2b4bec406df9e2aa94f7fe24628ba2445af3a32f5d9"
+  },
+  "cloud_admission": false,
+  "findings": [],
+  "independent_test_action_id": "258fc9650a5f4acaaa4f5a2b4b068085",
+  "inventory_ref": {
+    "bytes": 570,
+    "path": "evidence/qualification/calibration-one-call-subject-builder-v2/inventory.json",
+    "sha256": "57293aaa0410295bb4d98f62c2f82087656ba268da23206f94fc346d419ea9bd"
+  },
+  "limits": [
+    "Source-only approval; no actualsubject or actualfuture rootreview approved",
+    "Requires genuine current actualepoch/gates and state at execution; tests isolate syntheticmetadata, do not assert current readiness/platform/operator gates passed",
+    "This builder targets currentfreeze/currentepoch as explicitly checked; later bridgedruntime may require separatelyreviewed builder successor",
+    "No source/gate/index/ack/cloud/reservecontent writes or reads authorized by this review"
+  ],
+  "previous_v1_finding_ref": {
+    "bytes": 1980,
+    "path": "evidence/qualification/calibration-epoch-controller-review-v1/review-one-call-subject-builder-v1.json",
+    "sha256": "b342ec914d646a57f86faa5b42338736a4b356c7a6b4fdf4f7d660533437b2e2"
+  },
+  "resolved": [
+    "Output dotdot rejected before native imports/lock/create; lexical and normalized resolved namespace/root containment checked; ancestorsymlinks refused and rechecked before exclusivewrite",
+    "Traversal relative/absolute variants and symlinkescape regressions create nooutsidepath; v1 retainedunchanged"
+  ],
+  "resume_authorized": false,
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_ONE_CALL_SUBJECT_BUILDER_SOURCE_NOT_ACTUAL_SUBJECT_OR_RESUME",
+  "tests_passed": 7,
+  "verified": [
+    "All previousfunctions except prepare ASTidentical; only strictvalidate_output added and called at entry/beforewrite",
+    "Pinnedrunner ASTderivation preserves every nativepreflight check, defers only comparison to unknownexpectedstatehash and returnsactualstate",
+    "Actualcurrent epoch/source/build/config/index/equivalence refs and nativegate receipts collected/hashbound; nooldergeneration fallback",
+    "Operator-mapping independentlyrequire_gate validated and exactgate/receipt included in contextrefs",
+    "Campaignlock and exactfrozenreserveguard enclose nativebudget/state capture; pending/currentfatal/sharedcaps/source checks remainnative",
+    "Proposal hash uses exactrunnerencoding; no review, resume authority or acknowledgement produced",
+    "Optionalwrite is exclusive and restricted to evidence/qualification/calibration-one-call-subjects; actual subject generation remains parentowned"
+  ]
+}

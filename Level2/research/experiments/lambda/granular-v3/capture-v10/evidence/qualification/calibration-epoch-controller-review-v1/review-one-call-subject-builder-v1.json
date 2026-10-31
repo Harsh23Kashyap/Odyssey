@@ -1,0 +1,35 @@
+{
+  "active_source_changed": false,
+  "actual_subject_approved": false,
+  "builder_ref": {
+    "bytes": 7767,
+    "path": "evidence/qualification/calibration-one-call-subject-builder-v1/prepare_subject.py",
+    "sha256": "c6abfd8401d94682c982c734b71cf891ad833640c1ea5b03f72dd9a7138f84ac"
+  },
+  "cloud_admission": false,
+  "findings": [
+    {
+      "example": "evidence/qualification/calibration-one-call-subjects/../../control/new.json",
+      "fix": "Reject all dotdot components before creation and require normalized resolved output inside normalized resolved subjects directory. Retain ancestor symlink refusal and exclusive creation. Add disposable-fixture fullwrite tests for traversal and existingoutput refusal.",
+      "location": "prepare write output validation",
+      "priority": "P2",
+      "problem": "Path.is_relative_to is lexical. An output under allowed prefix followed by dotdot passes both root and allowed-prefix tests, escaping the declared subjects subtree; unlike reference(), this write branch never rejects dotdot."
+    }
+  ],
+  "inventory_ref": {
+    "bytes": 526,
+    "path": "evidence/qualification/calibration-one-call-subject-builder-v1/inventory.json",
+    "sha256": "f5707ed8fd09145d8d5ae7ba2ce0a166fde50b176fac45edb41ce7122830d624"
+  },
+  "resume_authorized": false,
+  "schema_version": 1,
+  "sound_parts": [
+    "Pinnedrunner hash and AST terminal-shape checks derive actualnativepreflight by changing only finalexpectedstate comparison/return",
+    "Actualoperator-mapping gate now explicitly required and bound with its receipt, alongside source/build/deploy/readiness/stress/platform and actualepoch",
+    "Realnativebudget/state hashes captured under campaignlock/reserveguard; no manufacturedstate or approval",
+    "No subject/review/ack generated during review; tests synthetic only"
+  ],
+  "status": "REVISE_OUTPUT_PATH_CONTAINMENT_BEFORE_SOURCE_APPROVAL",
+  "test_action_id": "d594a9bf3e054179b5abb5f85640b3a2",
+  "tests_passed": 5
+}

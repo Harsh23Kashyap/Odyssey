@@ -1,0 +1,20 @@
+{
+  "cloud_calls": 0,
+  "files": {
+    "README.md": {
+      "bytes": 3553,
+      "sha256": "b8fbc37836e1d0c3f251a8b34be914541f9f5968bd7d5f1e0327fb9cb2fa028e"
+    },
+    "prepare_subject.py": {
+      "bytes": 7767,
+      "sha256": "c6abfd8401d94682c982c734b71cf891ad833640c1ea5b03f72dd9a7138f84ac"
+    },
+    "test_builder.py": {
+      "bytes": 5801,
+      "sha256": "50a8d046942ddb6738c8a2e663289829ac2989b51ba5301e7bdd4a6d933db88f"
+    }
+  },
+  "resume_authorized": false,
+  "schema_version": 1,
+  "subject_created": false
+}
