@@ -1,0 +1,21 @@
+{
+  "activation_allowed": false,
+  "findings": [
+    {
+      "id": "NATIVE-FORMAT-1",
+      "issue": "Admission treats ActionReceipt input/output references as relative path+bytes+sha records, but native actions.run_action emits absolute path+sha without bytes.",
+      "priority": "high",
+      "required_change": "Parse and validate actual native ActionReceipt identity format with root containment and exact hashes; do not fabricate different receipts. Add roundtrip test produced by actual run_action."
+    },
+    {
+      "id": "NATIVE-FORMAT-2",
+      "issue": "Adapter verify_suffix_requests expects worker_package_sha256 at index top level, whereas native generation index nests it under generation. Even an empty suffix fails BUILD_DEPLOYMENT_JOIN against a real native index.",
+      "priority": "high",
+      "required_change": "Use actual nested native generation schema and exact runtime identity joins; add real native-index fixture roundtrip before promotion."
+    }
+  ],
+  "lesson": "Prior bounded source review and mocked adapter tests did not exercise these native format boundaries. Its promotion GO is withdrawn pending successor correction and real-format roundtrip tests.",
+  "original_review_preserved": true,
+  "status": "REVISE_BEFORE_PROMOTION",
+  "supersedes_promotion_verdict": "review-native-integration-v1.json"
+}

@@ -1,0 +1,27 @@
+{
+  "activation_allowed": false,
+  "checks": [
+    "Fresh generation selection is explicitly calibration-purpose scoped; ordinary deploy and all other block cohort selection preserve native behavior.",
+    "campaign deploy CLI passes validated --deployment-purpose calibration to the new branch, so the branch is reachable without a global bypass.",
+    "All dispatch charges remain in native CellState. epoch.states and native execute_attempt share eligible-ID set/state references, so new conditioning and retained outcomes advance completion correctly.",
+    "Native current fatal guard loops remain unchanged. Original scientific rows are separate from current runtime eligibility in export/qualification.",
+    "Platform collection filters current attempt-to-environment status while preserving raw original joins and the unknown transport outcome. Proof adapter authenticates original scientific scope separately.",
+    "Static source policy rejects derived intent/epoch/equivalence hashes; generation-scoped runtime documents avoid the source/build hash cycle.",
+    "Admission validates complete actual old/current native input maps and runtime package bytes plus equivalence action input/result/output bindings; no standalone PASS boolean grants admission.",
+    "Per-dispatch epoch reload and carried/pending/cap/deployment checks execute under native shared budget lock before durable dispatch."
+  ],
+  "independent_tests": {
+    "earlier_fixture_failure": "Noncanonical macOS temporary directory path; fixed fixture to resolve root. No frozen source change.",
+    "file": "evidence/qualification/calibration-epoch-controller-review-v1/test_admission_contract.py",
+    "passed": 3,
+    "successful_action": "c4aaa4e011674b2ab0a0136ed3d94f53"
+  },
+  "remaining_implementation": [
+    "Package intentionally has no actual static policy installation, evidence-backed intent/epoch issuer or newly admitted deployment. Those must be implemented and checked through normal gates.",
+    "Complete native verify-local and admission/platform integration tests remain required before cloud execution; bounded fixture tests do not prove the entire workflow.",
+    "Preserve original immutable-source copies and historical evidence bytes; never infer reserve access or permission from this review."
+  ],
+  "source_inventory_files_verified": 15,
+  "source_inventory_sha256": "55a4cfb63808f1c162b978d04abbafae2de25efc81be91674d8f52120f4c32cd",
+  "status": "BOUNDED_GO_FOR_SOURCE_PROMOTION_NOT_CLOUD_ADMISSION"
+}

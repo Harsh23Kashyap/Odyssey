@@ -126069,6 +126069,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 0238d59756e949af88c3600ab4246a7a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0238d59756e949af88c3600ab4246a7a/terminal.json) |
 | a0c9763ff35e4ba5adf5604b4194839e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a0c9763ff35e4ba5adf5604b4194839e/terminal.json) |
 | 9de4874300604dedbecd37a8f84e7c87 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9de4874300604dedbecd37a8f84e7c87/terminal.json) |
+| 7c9bb9b1bd644572ac6230ec3cc1b115 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7c9bb9b1bd644572ac6230ec3cc1b115/terminal.json) |
+| 41821ef1512845cc9e9f6db2a90f48b1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/41821ef1512845cc9e9f6db2a90f48b1/terminal.json) |
+| c4aaa4e011674b2ab0a0136ed3d94f53 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c4aaa4e011674b2ab0a0136ed3d94f53/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -217384,6 +217387,89 @@ python3 -B -c 'import importlib.util,json,pathlib,hashlib; root=pathlib.Path.cwd
 [Machine receipt](capture-v10/evidence/actions/9de4874300604dedbecd37a8f84e7c87/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 7c9bb9b1bd644572ac6230ec3cc1b115</summary>
+
+**Why:** Independently test frozen native controller source-copy integration over real 48-cell calibration state and preserved charge/export/failure semantics.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-native-integration-v1 -p test_native_integration.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:33:50.613180+00:00 · **UTC completion:** 2026-10-31T08:33:51.739852+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7c9bb9b1bd644572ac6230ec3cc1b115/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 41821ef1512845cc9e9f6db2a90f48b1</summary>
+
+**Why:** Independent bounded review verifies acyclic static-policy/runtime outputs and carried-cell dispatch refusal in staged epoch admission.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-review-v1 -p test_admission_contract.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:34:45.650723+00:00 · **UTC completion:** 2026-10-31T08:34:45.763265+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/calibration-epoch-controller-review-v1', '-p', 'test_admission_contract.py', '-v']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/41821ef1512845cc9e9f6db2a90f48b1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c4aaa4e011674b2ab0a0136ed3d94f53</summary>
+
+**Why:** Independent admission fixtures use canonical macOS temp paths; rerun acyclic-policy and carried-cell predispatch checks.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-review-v1 -p test_admission_contract.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:34:56.523318+00:00 · **UTC completion:** 2026-10-31T08:34:56.620571+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c4aaa4e011674b2ab0a0136ed3d94f53/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -220988,3 +221074,24 @@ Root e394ebc9ed36467aae13e1e8a3125edb passed the first 11-test v2 revision; root
 Independent review found that historical reconstruction would fail after production source changes because it read the active controller/configuration under original hashes. Separate v3 now uses exactly two independently copied, read-only original files with mandatory original hashes. Current source/build admission remains separate. Root a0c9763ff35e4ba5adf5604b4194839e passed 13 tests, including actual-file valid suffix requests and memory/config/layer mismatches. Actual root 9de4874300604dedbecd37a8f84e7c87 again reconstructed 37 cells, 201 proof subjects and 205 charges. Independent review 3be6a20c06580e320bd72ecc086f329edfc8df0fbeea1f9643baefe2a83fbfd1 permits native source-copy integration only. Every candidate inventory was checked against its actual bytes.
 
 Git checkout does not preserve read-only permissions as an archive guarantee. Reproduction must materialize independent verified historical copies and check hash/inode/link/permissions; it must never chmod or overwrite active source to pretend it is history. Native integration source copies are the next dependency, followed by ordinary source/build/deployment/equivalence and live-budget qualification. No invocation admission has been issued.
+
+
+### Native integration review: runtime identity and lifecycle outputs
+
+The staged controller now connects carried complete-cell selection, scientific export flags and qualification input selection. Review confirmed the native current-runtime fatal guard region is unchanged and state objects share the current-attempt set, so newly retained outcomes update completion without borrowing old conditioning. A purpose-scoped generation branch keeps other blocks on their existing path. Active production source remains unchanged while the source copies are reviewed.
+
+Two concrete integration problems were identified before promotion. First, the normal deploy command needs an explicit validated calibration purpose so the new branch is reachable without changing every deployment. Second, a frozen policy cannot embed the hash of a future epoch manifest that itself includes the source-freeze/build identity: that creates a hash dependency cycle. The correction separates static frozen historical policy from runtime intent/deployment/admission outputs derived under the actual generation directory. Those outputs must be validated against actual generation evidence and native gates; an unchecked success label is insufficient. These findings are implementation dependencies, not new measurement results or permissions.
+
+
+### Native source-copy integration passed independent root regression
+
+Root 7c9bb9b1bd644572ac6230ec3cc1b115 passed all seven frozen integration tests. Tests execute successor native functions over the actual 48-cell order and original ledger: 37 carried complete cells, all 205 original charges, no old runtime conditioning credit, native export with 201 scientific rows kept separate from current-runtime eligibility, current fatal-stop preservation, and in-place completion after new conditioning/retained outcomes. Fifteen inventory entries matched actual file bytes. These are local integration checks, not new benchmark observations.
+
+The concrete package includes successor controller, campaign, platform, archive and admission modules with unified patches. The CLI now explicitly accepts calibration deployment purpose. Static historical policy and derived generation outputs are separated to avoid self-referential hashes. Native worker-input maps and runtime artifact bytes are checked for equivalence. Independent review of admission and platform branches, evidence-backed issuance, installation and normal qualification remain before cloud use. No active source or campaign gate was changed by these tests.
+
+
+### Issuer integration exposed two real format mismatches before promotion
+
+The first native source-copy review supported integration, but constructing the real issuer exposed two additional blockers. Native deployment indexes put worker_package_sha256 inside generation, while the staged suffix verifier expected a top-level field. Native ActionReceipt inputs contain absolute path and SHA-256, while the staged admission validator expected relative references with byte lengths. These mismatches would reject genuine native artifacts, including an empty new suffix; the earlier unit checks did not cover this full producer-to-consumer contract.
+
+Promotion is deferred. Separate successors will use the actual native index and ActionReceipt formats, with positive producer-to-consumer round-trip checks and tampering negatives. Frozen earlier packets and their passing test evidence remain retained with these limitations. No synthetic success receipt or altered native index will be used to mask the mismatch.

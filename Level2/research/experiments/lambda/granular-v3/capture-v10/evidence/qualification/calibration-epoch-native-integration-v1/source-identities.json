@@ -1,0 +1,66 @@
+{
+  "files": {
+    "INTEGRATION.md": {
+      "bytes": 5076,
+      "sha256": "03dfcc393ee05dc8ec2dceb3aa948a1c3054bd5adc4e2f24db6aa65bbe47f990"
+    },
+    "archive.py": {
+      "bytes": 22368,
+      "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+    },
+    "archive.py.patch": {
+      "bytes": 541,
+      "sha256": "80e7702f1b35a0a073c53fd3b9cb6d09e74ff32eca7e9a5bb5cef745bfa02060"
+    },
+    "calibration_epoch_admission.py": {
+      "bytes": 13451,
+      "sha256": "216b8c1c5311cd2119f4fb8274c5914fa515577609a7bf0593e80f6475a3bb9a"
+    },
+    "campaign.py": {
+      "bytes": 82088,
+      "sha256": "75eee104add7aa6d88c22e528560b41999becbcf0084a20feef1d66d67160f58"
+    },
+    "campaign.py.patch": {
+      "bytes": 2652,
+      "sha256": "901835cf1967a4e4a7ee85af15ee81d2688f99e40b46c5b7c1733eae1f1a77f4"
+    },
+    "controller.py": {
+      "bytes": 170505,
+      "sha256": "d3f094fc0a28f616889374f21a3ac82af95efb1cb8ce2297e4ee1b1a230303e8"
+    },
+    "controller.py.patch": {
+      "bytes": 12705,
+      "sha256": "e305531994071a50e7f573406e3fa17a017a1653fdcd1f5e1b9e415bd4bfb3cd"
+    },
+    "original-archive.py": {
+      "bytes": 22170,
+      "sha256": "9aba9ab42299ff3bcdf19af7ee779e461caba8fc9666fc9a6bbe43234394a02f"
+    },
+    "original-campaign.py": {
+      "bytes": 81855,
+      "sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252"
+    },
+    "original-controller.py": {
+      "bytes": 167027,
+      "sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912"
+    },
+    "original-platform_logs.py": {
+      "bytes": 26866,
+      "sha256": "ded8f51030a548dc246b5afb79e5905bec41a356bd075c89f05f9ad40515404d"
+    },
+    "platform_logs.py": {
+      "bytes": 28393,
+      "sha256": "9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292"
+    },
+    "platform_logs.py.patch": {
+      "bytes": 4147,
+      "sha256": "d690f5ba51ce9be0575b42ecbeeb2fb7de9896e61c249b00534a32b38c5a666d"
+    },
+    "test_native_integration.py": {
+      "bytes": 6402,
+      "sha256": "1f3a5c69a81f7675356b3bfd74dbd09325843f7bb11d83d30212fe34a20f7e6a"
+    }
+  },
+  "schema_version": 1,
+  "status": "STAGED_NATIVE_SOURCE_NOT_ADMITTED"
+}
