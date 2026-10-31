@@ -1,0 +1,17 @@
+{
+  "actual_full_native_proof_executed": false,
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/frozen-operation-authority-api-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "exit_code": 0,
+  "kind": "LOCAL_TEST_EXECUTION_NOT_NATIVE_ACTION_RECEIPT_OR_GATE",
+  "tests": 6
+}

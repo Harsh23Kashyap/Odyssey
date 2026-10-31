@@ -1,0 +1,87 @@
+{
+  "api_dependency": {
+    "bytes": 1290,
+    "path": "evidence/qualification/frozen-operation-authority-api-candidate-v1/inventory.json",
+    "sha256": "b08f470213903dd3cff3428a3d62280cbb7f3daf1595f6f48b42d625495df2c3"
+  },
+  "archived_module_inputs": [
+    {
+      "archived_ref": {
+        "bytes": 179339,
+        "path": "evidence/source/objects/2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da",
+        "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+      },
+      "logical_path": "python/controller.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 13514,
+        "path": "evidence/source/objects/256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+        "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+      },
+      "logical_path": "python/actions.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 22368,
+        "path": "evidence/source/objects/e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4",
+        "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+      },
+      "logical_path": "python/archive.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 43141,
+        "path": "evidence/source/objects/2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+        "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+      },
+      "logical_path": "python/qualification.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 25103,
+        "path": "evidence/source/objects/c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d",
+        "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+      },
+      "logical_path": "python/operations.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 40117,
+        "path": "evidence/source/objects/0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54",
+        "sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54"
+      },
+      "logical_path": "python/budget_policy.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 23969,
+        "path": "evidence/source/objects/140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07",
+        "sha256": "140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07"
+      },
+      "logical_path": "python/calibration_epoch_admission.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 9982,
+        "path": "evidence/source/objects/0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87",
+        "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+      },
+      "logical_path": "python/calibration_epoch_runtime.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 2993,
+        "path": "evidence/source/objects/ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f",
+        "sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f"
+      },
+      "logical_path": "python/calibration_epoch_reference_map.py"
+    }
+  ],
+  "baseline_freeze_ref": {
+    "bytes": 15129345,
+    "path": "evidence/source/freeze.json",
+    "sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d"
+  },
+  "scope": "EXACT_C21_ARCHIVED_MODULE_BODIES_SYNTHETIC_DATA_NOT_FULL_SOURCE_PROOF"
+}

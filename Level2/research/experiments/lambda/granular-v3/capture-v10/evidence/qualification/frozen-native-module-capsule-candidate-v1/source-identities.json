@@ -1,0 +1,60 @@
+{
+  "actual_code_inputs": [
+    {
+      "bytes": 179339,
+      "path": "python/controller.py",
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "bytes": 13514,
+      "path": "python/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "bytes": 22368,
+      "path": "python/archive.py",
+      "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+    },
+    {
+      "bytes": 43141,
+      "path": "python/qualification.py",
+      "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+    },
+    {
+      "bytes": 25103,
+      "path": "python/operations.py",
+      "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+    },
+    {
+      "bytes": 40117,
+      "path": "python/budget_policy.py",
+      "sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54"
+    },
+    {
+      "bytes": 23969,
+      "path": "python/calibration_epoch_admission.py",
+      "sha256": "140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07"
+    },
+    {
+      "bytes": 9982,
+      "path": "python/calibration_epoch_runtime.py",
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "bytes": 2993,
+      "path": "python/calibration_epoch_reference_map.py",
+      "sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f"
+    }
+  ],
+  "api_dependency": {
+    "bytes": 1290,
+    "path": "evidence/qualification/frozen-operation-authority-api-candidate-v1/inventory.json",
+    "sha256": "b08f470213903dd3cff3428a3d62280cbb7f3daf1595f6f48b42d625495df2c3"
+  },
+  "primitive_dependency": {
+    "bytes": 1847,
+    "path": "evidence/qualification/frozen-operation-authority-primitive-v2/inventory.json",
+    "sha256": "e9737192aa368545c3b8c16e66cc51c564cedff0729a02128f1a2a98c902e1de"
+  },
+  "scope": "ACTUAL_CODE_BYTES_WITH_SYNTHETIC_NATIVE_LOCK_AND_DATA_NOT_CAMPAIGN_PROOF"
+}

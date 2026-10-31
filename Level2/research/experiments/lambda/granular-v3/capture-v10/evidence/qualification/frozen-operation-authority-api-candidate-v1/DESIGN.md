@@ -1,0 +1,17 @@
+# Native activation API candidate, not installed
+
+This is a source-only production-adapter candidate. `native_operation(root, 'calibration', limit)` owns the genuine native campaign lock, calls genuine `archive.verify_sources` and `calibration_epoch_admission.load_admitted_epoch` (no caller callback or Boolean success), and creates an opaque registered process/operation-scoped token. The staged capture-root execution barrier is deliberate. No actual full proof was run.
+
+The epoch split can use `require_activation`, `assert_operation`, exact `read_immutable`, finite `read_dynamic`, opaque canonical-byte `store_static` / `load_static`, and single-use `consume_initial_epoch`. `begin_projection` enforces the operation bound. No static handle contains a dynamic view. Fresh dynamic byte reads neither reuse nor assert previous budget/fatal/stop results. The API does not supply fresh request expected hashes: the consuming native projection must validate each request's native identity. Dynamic paths allow only declared calibration config/order/ledger/index and two-component cell/attempt request.json paths, never reserve/confirmation namespaces.
+
+## Real integration boundary
+
+`assert_capsule_entry` deliberately REFUSES. This token cannot authorize executing ambient controller code as frozen code. The existing isolated capsule supports only a small import API; actual controller/admission/runtime modules have direct Path I/O, ambient imports and runtime-dependent globals. Adopting the API without replacing those ambient reads would preserve source-workspace authority and falsely claim a frozen execution boundary. No production caller should catch this refusal and fall back to an optimized path.
+
+The native static adapter invokes actual native verification code, but its current imported-module checks verify module file bytes, not the provenance of preexisting compiled function code objects. Thus it is not a proof that all executing globals arose from those source bytes. Full activation must compile the actual finite native import closure from freshly verified archived bytes and reconcile every supported filesystem/provider operation through V2 audit capabilities. The copied reviewed V2 lease helper is currently an import dependency, not a complete capsule composition. These limitations prevent production activation, rather than waive validation.
+
+Required next composition: attest module/entrypoint/global/closure/default aliases; supply full real controller capsule import closure; exact immutable bootstrap context for epoch_static without ambient load_context reload; bind dynamic read provider and native request/layout semantics; keep fresh global/shared/cell/auditor accounting, pending/fatal, stop/ACK, resources, worker/config/invoke and S3 full-GET/trace checks in their actual normal order. SDK/credential access is unsupported inside the audited capsule until independently bounded. No broad filesystem or credential namespace exemption is provided.
+
+## Validation
+
+Six small synthetic API tests use the actual native campaign lock and reviewed lease implementation. They test opaque tokens/handles, one-use bootstrap, operation caps/PID/released lock, mutation/symlink/protected/unknown path refusal, actual-root barrier, and the adapter's absence of a supplied-success callback. They do not execute the real full calibration proof or attest production callables; source-only API tests are not native admission. No cloud, active source, actual campaign lock, protected metadata, installation, gate or ledger change occurred.

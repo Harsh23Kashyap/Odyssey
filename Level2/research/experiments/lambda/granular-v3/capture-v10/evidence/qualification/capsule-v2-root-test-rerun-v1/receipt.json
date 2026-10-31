@@ -1,0 +1,22 @@
+{
+  "scope": "ACTUAL_ARCHIVED_PROJECT_MODULES_SYNTHETIC_ACTIVATION_NOT_PRODUCTION_PROOF",
+  "inventory_sha256": "51f91761733086ff800042b73b8d0caebb6d732fdb2ccc48d5e9d94dec010f77",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/frozen-native-module-capsule-candidate-v2",
+    "-p",
+    "test_*.py"
+  ],
+  "start_ns": 1793482356264220000,
+  "end_ns": 1793482358810351000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ".........\n----------------------------------------------------------------------\nRan 9 tests in 2.453s\n\nOK\n",
+  "cloud_calls": false,
+  "active_source_changed": false
+}

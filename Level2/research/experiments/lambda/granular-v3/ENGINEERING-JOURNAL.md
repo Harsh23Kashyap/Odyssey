@@ -233799,3 +233799,13 @@ The initial temporary-package probe failed because the thin V5 override set does
 Independently reran six staged activation API tests and seven static/dynamic projection tests; all passed. Commands and outputs are retained at capture-v10/evidence/qualification/root-api-and-epoch-rerun-v1/receipt.json. Static native-proof seams remain mocked in these tests; they do not qualify a production activation. Code review identified that the dynamic provider checks file size before reading but needs a bounded read and post-read check to enforce the cap during concurrent growth; this requirement was sent to the integration author.
 
 Added a study-sheet explanation with a fixed-versus-changing checks table, a failed-attempt example, the meaning and limits of the archived-code capsule, and the current qualification boundary. HTMLParser completed successfully; this was a content edit, not a browser interaction test.
+
+
+### Independent capsule review finding — 2026-10-31T21:32:17.154377+00:00
+
+The first frozen real-module capsule candidate (inventory SHA 56a08274e7beab1b5f945795b8eddd220a12a06e963fcb4928034fc8ebe59e7c) does not fingerprint the function behind a staticmethod descriptor. A root probe changed the actual compiled controller ArtifactMirrorSession._identity.__func__.__code__ inside a synthetic temporary native-lock fixture. The method output changed, but capsule.check did not detect it. The function code was restored in finally. Exact probe, outputs and scope are retained at [the independent reproduction](capture-v10/evidence/qualification/capsule-staticmethod-independent-probe-v1/receipt.json). This candidate is not accepted for production. The author is preparing V2 with descriptor-function and annotation checks and exact archived-baseline fixture provenance. No operational source, cloud or ledger was changed.
+
+
+### Archived-module capsule V2 independent rerun — 2026-10-31T21:32:52.013880+00:00
+
+The successor inventory 51f91761733086ff800042b73b8d0caebb6d732fdb2ccc48d5e9d94dec010f77 passed nine independently rerun tests in 2.453 seconds. It binds complete project modules to exact c21 archived source objects and adds descriptor-function and annotation integrity checks, including the actual ArtifactMirrorSession staticmethod mutation reproduced above. Receipt: [root rerun](capture-v10/evidence/qualification/capsule-v2-root-test-rerun-v1/receipt.json). Actual CellState and JSONL parsing execute from archive-compiled modules with temporary fixture activation. Actual epoch/auditor provider integration and full native production activation remain incomplete; no scientific gate is advanced by these results.

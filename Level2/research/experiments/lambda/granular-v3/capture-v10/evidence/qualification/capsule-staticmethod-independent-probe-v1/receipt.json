@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/capsule-staticmethod-independent-probe-v1/probe.py"
+  ],
+  "start_ns": 1793482327900951000,
+  "end_ns": 1793482328239108000,
+  "candidate_inventory_sha256": "56a08274e7beab1b5f945795b8eddd220a12a06e963fcb4928034fc8ebe59e7c",
+  "exit_code": 0,
+  "stdout": "{\"before\": [\"expected\", null, null, null, null, null, null], \"after\": [\"tampered\"], \"mutation_detected\": false, \"scope\": \"SYNTHETIC_TEMP_NATIVE_LEASE_REAL_CONTROLLER_CLASS_NO_SDK\"}\n",
+  "stderr": "",
+  "active_change": false,
+  "cloud_calls": false
+}

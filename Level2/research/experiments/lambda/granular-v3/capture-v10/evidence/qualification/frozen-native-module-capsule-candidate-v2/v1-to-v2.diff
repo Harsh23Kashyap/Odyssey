@@ -1,0 +1,96 @@
+--- v1/capsule.py
++++ v2/capsule.py
+@@ -1,6 +1,7 @@
+ """Finite verified-archive project module execution; no SDK or ambient fallback."""
+ import ast,builtins,contextlib,hashlib,importlib,os,sys,types
+ from pathlib import Path
++from types import MappingProxyType
+ H=Path(__file__).resolve().parent
+ sys.path.insert(0,str(H.parent/'frozen-operation-authority-api-candidate-v1'))
+ import frozen_operation_authority as authority
+@@ -13,8 +14,9 @@
+  if identity in memo:return('cycle',memo[identity])
+  memo[identity]=len(memo)
+  if isinstance(value,types.FunctionType)and value.__module__ in project:
+-  return('function',identity,id(value.__code__),graph_fingerprint(value.__defaults__,project,memo),graph_fingerprint(value.__kwdefaults__,project,memo),graph_fingerprint(value.__dict__,project,memo),tuple(graph_fingerprint(c.cell_contents,project,memo)for c in(value.__closure__ or ())))
++  return('function',identity,id(value.__code__),graph_fingerprint(value.__defaults__,project,memo),graph_fingerprint(value.__kwdefaults__,project,memo),graph_fingerprint(value.__annotations__,project,memo),graph_fingerprint(value.__dict__,project,memo),tuple(graph_fingerprint(c.cell_contents,project,memo)for c in(value.__closure__ or ())))
+  if isinstance(value,type)and value.__module__ in project:return('class',identity,tuple((k,graph_fingerprint(v,project,memo))for k,v in sorted(vars(value).items())))
++ if isinstance(value,(staticmethod,classmethod)):return(type(value).__name__,graph_fingerprint(value.__func__,project,memo))
+  if isinstance(value,property):return('property',graph_fingerprint(value.fget,project,memo),graph_fingerprint(value.fset,project,memo))
+  if isinstance(value,dict):return('dict',tuple((repr(k),graph_fingerprint(v,project,memo))for k,v in sorted(value.items(),key=lambda kv:repr(kv[0]))))
+  if type(value)in(tuple,list,set,frozenset):return(type(value).__name__,tuple(graph_fingerprint(v,project,memo)for v in(sorted(value,key=repr)if type(value)in(set,frozenset)else value)))
+@@ -29,6 +31,7 @@
+    if name.startswith('python/')and name.endswith('.py')and name.count('/')==1:
+     module=Path(name).stem
+     if module.isidentifier():self.raw[module]=self.a.read_immutable(logical)
++  self.raw=MappingProxyType(dict(self.raw))
+   authority.need({'controller','calibration_epoch_admission','calibration_epoch_runtime'}<=self.raw.keys(),'NATIVE_CAPSULE_CLOSURE_REQUIRED')
+   self.stdlib={};self.pending=set();self._path=tuple(sys.path);self._meta=tuple(sys.meta_path)
+   # Preload finite standard-library imports before the no-I/O boundary. Never
+@@ -82,7 +85,7 @@
+   except BaseException:self.modules.pop(name,None);raise
+   self.sigs[name]=module_fingerprint(m,self.raw);return m
+  def prepare(self,entries=('controller','calibration_epoch_admission','calibration_epoch_runtime')):
+-  self.check();self.compiled={name:compile(raw,'verified-archive:'+hashlib.sha256(raw).hexdigest(),'exec')for name,raw in self.raw.items()};self.codes=set(self.compiled.values())
++  self.check();self.compiled=MappingProxyType({name:compile(raw,'verified-archive:'+hashlib.sha256(raw).hexdigest(),'exec')for name,raw in self.raw.items()});self.codes=frozenset(self.compiled.values())
+   with self.boundary():
+    for name in entries:self._load(name)
+   self.check();return self
+--- v1/test_capsule.py
++++ v2/test_capsule.py
+@@ -5,14 +5,18 @@
+ sys.path.insert(0,str(H));from capsule import Capsule,authority
+ sys.path.insert(0,str(ROOT/'python'));from actions import campaign_lock
+ from lease_authority import NativeLease,_KEY
++FREEZE_SHA='c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d'
++def archived_baseline():
++ raw=(ROOT/'evidence/source/freeze.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==FREEZE_SHA
++ return {r['path']:r for r in json.loads(raw)['artifacts']}
+ MODULES=('controller','actions','archive','qualification','operations','budget_policy','calibration_epoch_admission','calibration_epoch_runtime','calibration_epoch_reference_map')
+ class NativeCapsule(unittest.TestCase):
+  @contextlib.contextmanager
+  def fixture(self):
+   with tempfile.TemporaryDirectory()as tmp:
+-   root=Path(tmp).resolve();(root/'objects').mkdir();refs={}
++   root=Path(tmp).resolve();(root/'objects').mkdir();refs={};baseline=archived_baseline()
+    for name in MODULES:
+-    raw=(ROOT/'python'/ (name+'.py')).read_bytes();digest=hashlib.sha256(raw).hexdigest();(root/'objects'/digest).write_bytes(raw);logical=dict(path='python/'+name+'.py',bytes=len(raw),sha256=digest);refs[logical['path']]=(logical,dict(logical,path='objects/'+digest))
++    row=baseline['python/'+name+'.py'];raw=(ROOT/row['archived_path']).read_bytes();digest=hashlib.sha256(raw).hexdigest();assert digest==row['sha256'] and len(raw)==row['bytes'];(root/'objects'/digest).write_bytes(raw);logical=dict(path='python/'+name+'.py',bytes=len(raw),sha256=digest);refs[logical['path']]=(logical,dict(logical,path='objects/'+digest))
+    manager=campaign_lock(root)
+    with manager:
+     lease=NativeLease(_KEY,root,manager);proof=dict(initial=None,immutable=refs,dynamic={'evidence/ledgers/calibration.jsonl'},request_prefix='evidence/attempts/calibration/',modules={});token=authority.Activation(authority._KEY,root,'calibration',2,manager,lease,proof);authority._LIVE[id(token)]=token
+@@ -50,4 +54,15 @@
+     fn.__code__=(lambda *a,**kw:None).__code__
+     with self.assertRaisesRegex(ValueError,'STDLIB_CHANGED'):c.can_dispatch(dict(cap=8,conditioning=2,retained=3),[])
+    finally:fn.__code__=old
++ def test_descriptor_and_annotation_fingerprint(self):
++  from capsule import graph_fingerprint
++  def f(x):return x
++  f.__module__='controller'
++  class Holder:pass
++  Holder.__module__='controller';Holder.static=staticmethod(f);before=graph_fingerprint(Holder,{'controller'})
++  f.__code__=(lambda x:None).__code__;self.assertNotEqual(before,graph_fingerprint(Holder,{'controller'}));before=graph_fingerprint(Holder,{'controller'});f.__annotations__={'x':'mutated'};self.assertNotEqual(before,graph_fingerprint(Holder,{'controller'}));Holder.method=classmethod(f);before=graph_fingerprint(Holder,{'controller'});f.__code__=(lambda x:1).__code__;self.assertNotEqual(before,graph_fingerprint(Holder,{'controller'}))
++ def test_actual_artifact_mirror_staticmethod_tamper(self):
++  with self.fixture()as(c,root):
++   fn=vars(c.modules['controller'].ArtifactMirrorSession)['_identity'].__func__;fn.__code__=(lambda reference:('tampered',)).__code__
++   with self.assertRaisesRegex(ValueError,'MODULE_CHANGED'):c.check()
+ if __name__=='__main__':unittest.main()
+--- v1/DESIGN.md
++++ v2/DESIGN.md
+@@ -2,7 +2,7 @@
+ 
+ This packet advances beyond the API-only prototype. It compiles exact archived project bytes into distinct module dictionaries with a finite custom project importer. It does not substitute AST-extracted functions or ambient controller objects. Source modules come from the activation's **complete current source-freeze namespace**, including baseline dependencies; a thin managed-source composition is not a complete import closure.
+ 
+-Seven synthetic native-lock tests execute the complete unchanged current controller module (2f3ae991...), actual calibration_epoch_admission and calibration_epoch_runtime modules, plus actions/archive/qualification/operations/budget_policy/calibration_epoch_reference_map dependencies. `controller.CellState.can_dispatch` is the real compiled native method. Empty/cap/pending cases retain native decisions and errors. Fresh ledger provider reads bounded bytes on every call and passes them to actual `controller.read_records_from_bytes`, preserving torn-record refusal. These tests use copied actual code and synthetic fixture data; they do not execute current campaign admission or inspect its real ledger.
++Nine synthetic native-lock tests execute the complete unchanged current controller module (2f3ae991...), actual calibration_epoch_admission and calibration_epoch_runtime modules, plus actions/archive/qualification/operations/budget_policy/calibration_epoch_reference_map dependencies. `controller.CellState.can_dispatch` is the real compiled native method. Empty/cap/pending cases retain native decisions and errors. Fresh ledger provider reads bounded bytes on every call and passes them to actual `controller.read_records_from_bytes`, preserving torn-record refusal. These tests resolve the exact c21 freeze SHA and each declared archived_path/bytes/SHA, copy those archived original bytes into a temporary object store, and use synthetic fixture data; they do not execute current campaign admission or inspect its real ledger.
+ 
+ The loader receives only an opaque activation accepted by the API candidate. Project source is freshly checked by `read_immutable` before compilation; compile filenames identify the exact archive SHA. Project modules never replace ambient sys.modules. Standard-library imports and explicit from-import attributes are loaded before the no-I/O boundary; third-party/SDK imports have no fallback. Module graphs are checked for code/default/closure/global/class-method tampering, including recursive graphs. Standard-library module aliases and function code/defaults are checked. Initial cyclic project imports are supported only to Python's normal partially initialized module semantics; missing dependencies fail closed.
+ 
+@@ -17,3 +17,7 @@
+ ## Honest local failures retained as development facts
+ 
+ The first run refused concurrent.futures' lazy ThreadPoolExecutor import. The loader now resolves declared standard-library from-import attributes before entering the boundary. A second run exposed cyclic external class/closure fingerprint recursion; the candidate now uses cycle-aware project graph traversal, retaining external interpreter objects by identity. A transient typo in that fix also failed locally before seven final passing tests. No frozen predecessor or active source was changed. No old passing review is copied as this packet's approval.
++
++## Separately versioned V2 corrections
++
++V1 remains immutable. V2 fingerprints staticmethod/classmethod __func__ code and function annotations, with an exact regression on actual controller.ArtifactMirrorSession._identity plus a declared classmethod fixture. This resolves the root independently reproduced V1 undetected descriptor-code mutation. Raw source and compiled-code tables are read-only mapping proxies. Fixture authority now comes from exact c21 freeze metadata and nine hash/size-checked archived bodies, never live ROOT/python reads. No whole c21 closure or future staged override adoption is claimed.

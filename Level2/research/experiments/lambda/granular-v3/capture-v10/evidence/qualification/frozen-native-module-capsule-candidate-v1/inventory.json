@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "bytes": 4563,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v1/DESIGN.md",
+      "sha256": "31c9ce71fbf9213d4474f6671a09e7484c706e9a388c677682a10af6154e7911"
+    },
+    {
+      "bytes": 7675,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v1/capsule.py",
+      "sha256": "f36e14bd776ba6b2298fd7deb37f6d931a87359c614cc30341f8857279de7288"
+    },
+    {
+      "bytes": 2026,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v1/source-identities.json",
+      "sha256": "410a8212a374f3ba7d2a4a906a6fd02a94f921170aafc12504dbf482b3c689a8"
+    },
+    {
+      "bytes": 367,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v1/test-execution.json",
+      "sha256": "6a34eb41d5848779f584adcd9547920e067d84a1e3b23fabbd87bfc2509e604f"
+    },
+    {
+      "bytes": 4318,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v1/test_capsule.py",
+      "sha256": "53c53bbb77b652b9860bba591b1d15bd233e743396c90e49447771b83e6fc461"
+    }
+  ],
+  "production_capsule_entry_enabled": false,
+  "schema": 1,
+  "scope": "SOURCE_ONLY_REAL_NATIVE_MODULE_CAPSULE_NOT_PRODUCTION_ADMISSION"
+}
