@@ -1,0 +1,29 @@
+{
+  "refs": [
+    {
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/inventory.json",
+      "bytes": 44851,
+      "sha256": "47a74d7b6cddb6b6babd257ee16bb7c0dc9586b411b109e9810afa8cbb059859"
+    },
+    {
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/composition.json",
+      "bytes": 58150,
+      "sha256": "28c567472af3e234421908bce2e3fa98aa0a0c5bfc0231755e871d2107d7540a"
+    },
+    {
+      "path": "evidence/qualification/granular-finite63-source-review-v4/source-compatibility-review.json",
+      "bytes": 10690,
+      "sha256": "97beddaf3e5e196df52af6d1c14119ba60396142454d0850b851a6b3078cb61c"
+    },
+    {
+      "path": "evidence/qualification/granular-finite63-source-review-v4/review-pointer.staged.json",
+      "bytes": 233,
+      "sha256": "d3b8438035b4369636161b267f4f5f014db81c67c97b6d58f1fd81b36f5963c0"
+    },
+    {
+      "path": "evidence/qualification/granular-finite63-independent-parser-review-v4/review.json",
+      "bytes": 1674,
+      "sha256": "234e17a92e66a68c4d29794a93648f67449c206dfe89cf84f51f98782370ee6a"
+    }
+  ]
+}

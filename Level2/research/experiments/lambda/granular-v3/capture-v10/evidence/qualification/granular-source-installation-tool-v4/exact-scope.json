@@ -1,0 +1,34 @@
+{
+  "operations": 21,
+  "source_operation_targets": [
+    "python/actions.py",
+    "python/archive.py",
+    "python/archive_auditor_session.py",
+    "python/calibration_epoch_admission.py",
+    "python/calibration_epoch_auditor_contract.json",
+    "python/campaign.py",
+    "python/controller.py",
+    "python/model_production_adapter/auxiliary.py",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/operations_hook.py",
+    "python/model_production_adapter/pipeline.py",
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py",
+    "python/model_production_adapter/runtime/adapter-pins.json",
+    "python/model_production_adapter/runtime/core.py",
+    "python/model_production_adapter/runtime/schema4.py",
+    "python/output_fixture_contract.py",
+    "python/record_command.py",
+    "python/remote_archive.py",
+    "python/worker_roles.py",
+    "python/calibration_epoch_auditor_review.json"
+  ],
+  "new_paths": [
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py"
+  ],
+  "last_operation": "python/calibration_epoch_auditor_review.json",
+  "actual_context_created": false,
+  "actual_install_review_created": false,
+  "actual_projected_proof_created": false
+}

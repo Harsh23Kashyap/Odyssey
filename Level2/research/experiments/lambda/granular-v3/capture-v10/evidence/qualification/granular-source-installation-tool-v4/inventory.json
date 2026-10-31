@@ -1,0 +1,91 @@
+{
+  "status": "SOURCE_ONLY_V4_EXACT_21_OPERATION_INSTALLER_INDEPENDENT_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/RUNBOOK.md",
+      "bytes": 3799,
+      "sha256": "2c8710026a37a0486de8bcdf36516211d9f8ef60a90385b9b2f91f76f037e5e0"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/build_context.py",
+      "bytes": 3573,
+      "sha256": "fc987b1e349b5e4e6b6b415b1f51cc93c76eaf7fc389a528d9b0cb96012ecde4"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/exact-scope.json",
+      "bytes": 1326,
+      "sha256": "090ed18400172035e1c63e485be1e537d2f5be7d89cfeb1d93d210b57af559b8"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/historical-v2-test-receipts.json",
+      "bytes": 4267,
+      "sha256": "0660c6ea1c943f1d498acc8e3ad6ff3089e8231e3f5f05d4de5fb5b1636950ac"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/install.py",
+      "bytes": 2544,
+      "sha256": "bb1b67829d4e38217915271fd7ab7c1cac879997d2c2b070485cd1b0017a32d8"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/protocol.py",
+      "bytes": 14684,
+      "sha256": "f2a48ee8e709be2a894ce4d8223413bbc151699d2b3a22e69759a9670fac07e2"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/source-bindings.json",
+      "bytes": 1123,
+      "sha256": "e7f73202650a532027c28754f065035736b0a400739f1d0ab3c7c171608314c5"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/test-execution.json",
+      "bytes": 621,
+      "sha256": "b238a22752bae882d183d6a639b4c5f4b6f01691be3c80bae89b0c27e730e893"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/test_context.py",
+      "bytes": 6518,
+      "sha256": "f66fcb5b296d6e3fcbbf582a8d0f2dcf277875e0fe03121fe5c34a1cb1960c2d"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/test_final_subjects.py",
+      "bytes": 1955,
+      "sha256": "827776aa0eda9bd96bf7e3cafbe0f3640892816909c7b2b0fb8bec34e96ee6b3"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/test_resume_source.py",
+      "bytes": 5050,
+      "sha256": "11631c42724c3fc3e16908617060ce5bf3c0099a46f91f4a623f0ad081cbc86d"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/test_transaction.py",
+      "bytes": 8924,
+      "sha256": "d016c5e40190ad482de33eacde54a011a1f811163e6b143fc1c88c7295e19725"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/transaction_core.py",
+      "bytes": 15133,
+      "sha256": "8fe7521665c940ccabbd9e9778cebdddc4c20ad9bbf537becea7dc663f1eff2e"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/v1-to-v2.diff",
+      "bytes": 10704,
+      "sha256": "4add9b8eca7523bfb306ba70c8c01b2f08cdd8c92468421504ba62124c1d9e3d"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/v2-to-v3.diff",
+      "bytes": 9109,
+      "sha256": "3599c6d5b20c97d1be4d4618432e57cbf0023409a50b9b662f6f3b26627ea330"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v4/v3-to-v4.diff",
+      "bytes": 5315,
+      "sha256": "c00fa9ad4a2d1faa4b81167068a4f45ca122257e16860e9fcbcdd8ae30d257e7"
+    }
+  ],
+  "tests_passed": 17,
+  "actualcontext_created": false,
+  "actualprojectedproof_created": false,
+  "actualinstall_approval_created": false,
+  "active_source_changed": false,
+  "transaction_core_sha256": "8fe7521665c940ccabbd9e9778cebdddc4c20ad9bbf537becea7dc663f1eff2e"
+}

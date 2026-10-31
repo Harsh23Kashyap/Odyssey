@@ -1,0 +1,21 @@
+{
+  "scope": "SYNTHETIC_SOURCE_TEST_EXECUTION_NOT_NATIVE_ACTION_OR_GATE",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/granular-source-installation-tool-v4",
+    "-p",
+    "test_*.py"
+  ],
+  "started_utc_ns": 1793477325331199000,
+  "completed_utc_ns": 1793477326628608000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 1.182s\n\nOK\n",
+  "actualcontext_or_install": false,
+  "realjournalrender": false
+}

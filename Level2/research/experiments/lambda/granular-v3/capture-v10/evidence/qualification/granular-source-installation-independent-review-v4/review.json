@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "Exact original8fe transaction core, build_context and install byte-identical V3",
+    "Only protocol functions source_authority/validate_context changed; full original frozen live+archived body and namespace resume verifier AST unchanged",
+    "All frozen inventory members and source-binding refs checked against actual bytes; genuine47a74/97bedd/d3b843/234e17 refs exact",
+    "Finite66source rows20changes+pointer21; exactly population.py/population_assembler.py creates; expected before/after refs/order bound",
+    "Actual future projected proof descriptor still mandatory: exact subject joins, SUCCEEDED action terminal,24413/equal artifact and terminal outputs binding; no production fixture replacement",
+    "Fresh native gates/calibration result.state CAPTURE_COMPLETE, settled ledgers, budget/stop/ACK preservation remain; genuine lock and fsynced immutable transaction recovery retained",
+    "Synthetic tests exercise SIGKILL partial/backup recovery, rollback modes/two creates/foreign preservation, context tamper, Rust/vendor/archive/insert/symlink/ledger negatives before writes"
+  ],
+  "inventory_sha256": "a53ec1eec97048ff8aa5526c76445ba740b247e65d8afae27aa94904ce9ab3d2",
+  "limits": [
+    "No actual context, projected proof, install review or installation issued; mock proof seam only in tests",
+    "Existing V3 proof/descriptor/19-op installer not authority for V4; exact new proof/context/rootreview still needed",
+    "No active source change, real protected metadata/data, SDK, operational lock or full closure; tests use isolated temporary roots",
+    "Full production Python/Rust qualification and ordinary freeze/build/canonical/gate renewal remain separate"
+  ],
+  "status": "BOUNDED_SOURCE_ONLY_GO_NOT_INSTALL_AUTHORIZATION",
+  "tests": {
+    "chunk": "4ad6ca",
+    "kind": "direct local synthetic temporary trees; no native command/journal rendering",
+    "passed": 17,
+    "seconds": 1.186
+  },
+  "verified_members": 16
+}
