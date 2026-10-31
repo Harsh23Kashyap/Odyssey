@@ -5,7 +5,7 @@
 
 - **Full next-phase goal remains incomplete.** No discovery block, new fitted model, confirmation block or reserve capture has started.
 - **Calibration:** 41 of 48 cells complete; one cell exhausted its fixed cap; six cells remain. Completed-cell checks are linked in the chronological entries below.
-- **Cloud execution:** stopped after AWS authentication expired. Attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` remains charged and unresolved. Source review confirms a pre-send credential failure, but no resolution has been appended. Auditor session settlement remains separate.
+- **Cloud execution:** stopped after AWS authentication expired. Attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` is now independently verified as `PROVEN_NONEXECUTION_BEFORE_SEND`. All 232 calibration dispatch charges remain; accounting has 230 outcomes, two resolutions and no pending query attempts. No timing sample was created. Auditor session settlement and authentication remain outstanding.
 - **Active source:** unchanged c21/f001 controller with retained 4e/227b calibration worker. The V5 controller-repair candidate is staged and source-reviewed; it is not installed or capture-qualified.
 - **Disk recovery:** all eight selected old host executables were removed after lossless archival. Actual reclaim action `be1d96b89403494d818067d64d693e8c` succeeded with `EXACT_EIGHT_ABSENT_HEADROOM_RESTORED`; the archive is retained. Follow-up free space was 52,978,016,256 bytes (about 49.3 GiB). Independent full-stream archive, exact absence and protected-reference checks passed; this is not a space reservation or dispatch permission.
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
@@ -126625,6 +126625,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 1ab99abded6540b990f9fe778c1a0bc0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ab99abded6540b990f9fe778c1a0bc0/terminal.json) |
 | 62b33326d2b746d2851472d37db87ce0 | current-source-shadow-benchmark | FAILED | [receipt](capture-v10/evidence/actions/62b33326d2b746d2851472d37db87ce0/terminal.json) |
 | be1d96b89403494d818067d64d693e8c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/be1d96b89403494d818067d64d693e8c/terminal.json) |
+| 4bb0cb0d3b1a4d4ea4b31c05bd0f15a5 | current-source-shadow-benchmark | SUCCEEDED | [receipt](capture-v10/evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/terminal.json) |
+| 66949f7acb3e44459f0dfcf8418591e0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/66949f7acb3e44459f0dfcf8418591e0/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -229303,6 +229305,65 @@ python3 -B evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/tool.p
 [Machine receipt](capture-v10/evidence/actions/be1d96b89403494d818067d64d693e8c/terminal.json)
 
 </details>
+
+<details><summary>current-source-shadow-benchmark · SUCCEEDED · 4bb0cb0d3b1a4d4ea4b31c05bd0f15a5</summary>
+
+**Why:** One serial actual-source baseline/candidate pair, source shadow only; no admission, speedup or historical-runtime claim.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpXnIYhL/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/current-source-shadow-benchmark-runner-v1/runner.py' --execute-reviewed-pair
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T20:56:14.866246+00:00 · **UTC completion:** 2026-10-31T21:05:32.440356+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "CURRENT_SOURCE_SHADOW_PARITY_PAIR_NOT_ADMISSION"
+}
+```
+
+- [Artifact: evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/source-shadow-result.json](capture-v10/evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/source-shadow-result.json) · SHA-256 `cfbb88799baf3985f6ab7c71d67789bd6c0d8a9a613c61ad252a6c46cadbff0e`
+- [Artifact: evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/baseline-observation.json](capture-v10/evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/baseline-observation.json) · SHA-256 `580c5d0bf60deec4e6f9aa5680d884d640dab01bb5c5e92b461a97d20c91cefa`
+- [Artifact: evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/candidate-observation.json](capture-v10/evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/candidate-observation.json) · SHA-256 `2231a172960e030043eef89a1cea704eb007e08fcab63aa7bba351488baf69e0`
+
+[Machine receipt](capture-v10/evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 66949f7acb3e44459f0dfcf8418591e0</summary>
+
+**Why:** Resolve exact pending attempt from independently verified first-send credential failure; retain charge and scientific exclusion, no reinvocation or dispatch permission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/credential-presend-recovery-candidate-v2/recover.py --execute-root-reviewed --review evidence/qualification/credential-presend-recovery-root-review-v2.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T21:14:19.214895+00:00 · **UTC completion:** 2026-10-31T21:14:19.958097+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/66949f7acb3e44459f0dfcf8418591e0/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -233699,3 +233760,12 @@ Actual action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded. [Independent assessm
 This is one baseline-then-candidate pair with unflushed filesystem cache, varying system load and profiling/audit overhead. The observed elapsed ratio is 1.86, but it is not statistical or production speedup evidence. File-open events increased, and primitive work must be included rather than reporting only native digest counters. Scope is the current source closure; historical/runtime/per-dispatch admission parity is not established.
 
 Next work targets generic production integration and the authority boundary responsible for repeated per-attempt validation. Any change must preserve real source/build/config/input/trace identities, live controls and budgets, actual executed code identity, and full scientific admission. No new capture is authorized by this comparison.
+
+
+### Actual pre-send resolution appended and independently validated
+
+Exact root-reviewed recovery action `66949f7acb3e44459f0dfcf8418591e0` succeeded while the original source pins matched. It appended exactly one 33,711-byte excluded resolution to the original `f78f` prefix under the native campaign lock, with durable intent and terminal. The attempt was proven not to have reached the query HTTP-send boundary; no Lambda rejection response, runtime, observation or refund was invented.
+
+[Independent actual assessment](capture-v10/evidence/qualification/credential-presend-resolution-actual-independent-assessment-v1/assessment.json), SHA-256 `323cf26136696176e78aaf3bc2e8f3ca7807e970ba6cec3a4c5d8fbbc250ec42`, checked the exact ledger suffix, root review, source/tool/subject/provenance, successful action and native state. Accounting is 232 dispatches, 230 outcomes and two resolutions, with zero pending query attempts; all charges remain. It also ran the actual frozen but uninstalled V5 proof validator successfully against the real row and all 11 dependencies.
+
+This does not install the consumers, settle auditor session `ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d`, pass a platform gate or authorize a new query. Reviewed repair installation and all affected source/build/scientific admission still precede capture.
