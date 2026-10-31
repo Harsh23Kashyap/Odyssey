@@ -1,0 +1,43 @@
+{
+  "acknowledgement_created": false,
+  "active_source_changed": false,
+  "actual_future_subject_approved": false,
+  "actual_resume_authorized": false,
+  "cloud_admission": false,
+  "conditions_ref": {
+    "bytes": 4284,
+    "path": "evidence/qualification/calibration-epoch-controller-review-v1/stop-resume-conditions-v1.json",
+    "sha256": "975844db4fec1496ff420517a90aece329699e65b3407a2d8a2f0f990835a55a"
+  },
+  "execution_conditions": [
+    "Parent explicitly requested actualoperator-mapping prerequisite beforefutureack; runner native_preflight doesnotrequirethatgate itself. Futureactualrootreview must verify/bind operator-mapping gate/receipt, or use a separatelyreviewed runner successor enforcingit. No prerequisitewaiver is granted here.",
+    "Actualfreshdeploy/readiness/stress/platform/epoch nativeadmission and realoriginalreference replay must precede future subject/review",
+    "This is only boundedsource approval; do notuse thisdocument as ROOT_APPROVED_EXACT_SINGLE_CALIBRATION_CLI_CALL",
+    "Any ackcleanup failure or killedprocess requires explicitrecovery preservingobservedbytes; no automaticreissue",
+    "Fetchonlycalibration doesnot establish fixed40MiB warmalternativestackallocation"
+  ],
+  "findings": [],
+  "independent_test_action_id": "08e53a1e90324956a57e87489c5d3d18",
+  "inventory_ref": {
+    "bytes": 502,
+    "path": "evidence/qualification/calibration-one-call-resume-v1/inventory.json",
+    "sha256": "4b6fc937fc62798d391a81ef23d0b777e437bbfbd1b429e2aa7cf136e7ba4bfe"
+  },
+  "runner_ref": {
+    "bytes": 11647,
+    "path": "evidence/qualification/calibration-one-call-resume-v1/resume_once.py",
+    "sha256": "1550a30b893a640baea0f9c175ad6bcf84f26c390ebe4508b234a6c0f21f9096"
+  },
+  "schema_version": 1,
+  "source_assessment": [
+    "Owns actual nativecampaignlock acrosspreflight/ack/ordinaryCLI/finally; borrowedlock is root-exact, permitsoneentry and checkedaftercall",
+    "Only campaign.campaign_lock patched; nativeCLI/main/run_block/execute_attempt/fatalguards/budgets/sourcehooks unchanged",
+    "Actualfuture subject+review are required and match exactrunner/conditions/controller/context/source/budgetstate hashes; current packet suppliesneither",
+    "Durable intent precedesack; exactobservedack archived beforedeletion/fsync; originalstopbyteequality checked; ledgerprefix and maxonenewdispatch audited",
+    "OrdinaryCLI uses calibration --root exactroot --limit1; native pending/fatal/currentgeneration/lockedbudget/epoch guards remainactive",
+    "Unfinishedintent/leftoverack failsbeforevalidation; SIGKILL test demonstrates leftoverack blocksnewattempt and reallockreleased",
+    "Reserveguards reuse exactfrozenabsence-onlyguard and forbiddencontentreads; no reseal/unseal or outcomeanalysis"
+  ],
+  "status": "BOUNDED_GO_FOR_ONE_CALL_RESUME_RUNNER_SOURCE_NOT_ACTUAL_RESUME",
+  "tests_passed": 7
+}
