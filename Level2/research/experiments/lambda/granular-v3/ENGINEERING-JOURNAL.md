@@ -126062,6 +126062,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 4b0aba56e72f496bac7eccea07074721 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4b0aba56e72f496bac7eccea07074721/terminal.json) |
 | bcaa37d646d847c2b81395fff24bad24 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bcaa37d646d847c2b81395fff24bad24/terminal.json) |
 | 08d680cfea2c447c827571c4bf76d46d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08d680cfea2c447c827571c4bf76d46d/terminal.json) |
+| 04bcb873c5c141a8afd9816ab9eeb7b9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/04bcb873c5c141a8afd9816ab9eeb7b9/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -217188,6 +217189,33 @@ python3 -c 'from pathlib import Path;p=Path("../ENGINEERING-JOURNAL.md");p.open(
 [Machine receipt](capture-v10/evidence/actions/08d680cfea2c447c827571c4bf76d46d/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 04bcb873c5c141a8afd9816ab9eeb7b9</summary>
+
+**Why:** Root independently verifies staged epoch state separation, fatal guards and unchanged attempt charging before integration work.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-candidate-v1 -p test_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:23:42.291980+00:00 · **UTC completion:** 2026-10-31T08:23:42.539215+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/04bcb873c5c141a8afd9816ab9eeb7b9/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -220774,3 +220802,12 @@ Rootca75fdf949d54d9d8384ecd0fdefe9e2 copied original auditor ledger and source m
 Independent source review151b37b8a0630e51b556ec9b15a59d0e382ed2fff294a093411e735f252c7ffd found generic unused-freeze-mapping provenance possible. Root constrained runner always passes exact mapped freeze ref; root cell-prefix wrapper additionally verifies all201 proofs source_freeze_ref equality and all3 historical canonical refs actually appear in checked_evidence_refs. Frozen binder-v2 remains preserved; this specific root route closes that generic caller gap without inventing a blanket admission.
 
 Root4b0aba56e72f496bac7eccea07074721 passed7 cell-prefix module tests. Actual rootbcaa37d646d847c2b81395fff24bad24 then bound37 complete cells/201 native proofs/all205 charged dispatches to exact original append-only prefix. Proof SHA3cc01e658fe89ed540c16a430384e318ff8e9a87b31ecb5acac6b1ba82b13e5c. In addition to pinned original CellState/fatal guards, the wrapper validated original cap policyce298 functions and exact owner830 consent plus original ambiguity resolution through validate/validate_resolution/normalized(config688). Complete cells contain no identity/correctness qualification errors; unknown resolution remains excluded/charged. This remains STAGED_COMPLETE_CELL_BINDINGS_NOT_EPOCH_ADMISSION. Live-budget, fresh-runtime equivalence/qualification and real controller/export integration remain unimplemented; no capture/gate/ledger changes occurred.
+
+
+### Controller recovery implementation checkpoint
+
+Root action 04bcb873c5c141a8afd9816ab9eeb7b9 independently passed all seven staged controller-adapter tests. These cover separation of carried scientific cells from current-runtime conditioning, preservation of historical dispatch charges, current fatal recorder stops, pending invocation refusal, and activation refusal. The source inventory was separately checked against actual file bytes. This is a local synthetic result, not campaign admission.
+
+The next implementation closes the loader trust gap by reconstructing the original proof binding instead of accepting a stored success flag, derives current-runtime attempt identity from deployment evidence, and retains the native correctness stop. A separate platform adapter handles the exact owner-accepted unknown transport attempt without inventing an AWS REPORT or claiming nonexecution. Independent review runs alongside both implementation tasks.
+
+No new Lambda dispatch, deployment, reserve access, or active controller-source change occurred at this checkpoint. The failed AWS helper allocation remains unexplained. Calibration remains 37 of 48 complete cells, 111 retained observations, and 205 charged attempts. The full-phase percentage and ETA are not verified.

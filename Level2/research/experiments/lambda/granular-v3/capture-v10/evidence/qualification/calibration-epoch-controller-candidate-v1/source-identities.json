@@ -1,0 +1,26 @@
+{
+  "status": "STAGED_INTEGRATION_CANDIDATE_ACTIVATION_BLOCKED",
+  "tests_passed": 7,
+  "files": {
+    "epoch_candidate.py": {
+      "bytes": 6310,
+      "sha256": "b19b08e8d876a502bb3fc9e7c2336bd9551675333f13746ba3a54d9b0de5c68f"
+    },
+    "test_candidate.py": {
+      "bytes": 3047,
+      "sha256": "362192b88950643b7e04afd99f930a7ef181534a4b1916e2f905cc0a64c91cfc"
+    },
+    "INTEGRATION.md": {
+      "bytes": 3795,
+      "sha256": "32341d2d8dc28dd16d954f1d7f28f54818a82311412129b4a2b9cc28bed7a8ee"
+    }
+  },
+  "backing_sources": {
+    "python/controller.py": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912",
+    "python/campaign.py": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252",
+    "python/platform_logs.py": "ded8f51030a548dc246b5afb79e5905bec41a356bd075c89f05f9ad40515404d",
+    "evidence/qualification/calibration-prefix-native-review-v1/run_cell_prefix_binding.py": "cdcdd60a77dbeb2ee0800d916fdfcadffa63dfaf4356c31169b43ed334ef3d44",
+    "evidence/qualification/calibration-cell-prefix-binding-v1/cell_prefix_binding.py": "8b97d548d30c29ce48f3ee70bbd5fe105b451669b9780a21771c5faa1ff5f37b",
+    "evidence/qualification/calibration-native-proof-binder-v2/binder.py": "c079cda911a6bef9db926a7bee92e5137170d8825bf7a97976b60dbbff2e33b4"
+  }
+}
