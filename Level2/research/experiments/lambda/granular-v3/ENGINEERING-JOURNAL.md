@@ -126317,6 +126317,17 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 78e406d8f0dd412ea816354fe7888ebb | deploy | SUCCEEDED | [receipt](capture-v10/evidence/actions/78e406d8f0dd412ea816354fe7888ebb/terminal.json) |
 | e5b9c5653d014349970d4199923b9504 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5b9c5653d014349970d4199923b9504/terminal.json) |
 | 163c1cb4c6fe42cba9dc24c048408717 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/163c1cb4c6fe42cba9dc24c048408717/terminal.json) |
+| e771cc5897ca485c9947f521799a2142 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e771cc5897ca485c9947f521799a2142/terminal.json) |
+| 1e5241d2bbe54d36bfdc9c2233aab6c1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1e5241d2bbe54d36bfdc9c2233aab6c1/terminal.json) |
+| 5d24c82b0e8a40168333318ec24a2c5a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5d24c82b0e8a40168333318ec24a2c5a/terminal.json) |
+| 3f0f58138c7f4e2cb45210cd50bdfa2c | readiness | FAILED | [receipt](capture-v10/evidence/actions/3f0f58138c7f4e2cb45210cd50bdfa2c/terminal.json) |
+| 2a6f86fd3cef4fc1baf1d2da245eb785 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2a6f86fd3cef4fc1baf1d2da245eb785/terminal.json) |
+| ec49632d39964d7d87ca6ff3cb745285 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ec49632d39964d7d87ca6ff3cb745285/terminal.json) |
+| eab093e532ad4c7a9ed413d2beeed09f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eab093e532ad4c7a9ed413d2beeed09f/terminal.json) |
+| 8b07bce4983a4495878a889ecc6fa977 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8b07bce4983a4495878a889ecc6fa977/started.json) |
+| 9abc158889b847ec8d802820949cdd39 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9abc158889b847ec8d802820949cdd39/terminal.json) |
+| 0c3ab24d19b54f62885c200b852a2d21 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0c3ab24d19b54f62885c200b852a2d21/terminal.json) |
+| 9d4f79d8c43749619c5352b1c625a831 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d4f79d8c43749619c5352b1c625a831/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -223878,6 +223889,309 @@ python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v3/rene
 [Machine receipt](capture-v10/evidence/actions/163c1cb4c6fe42cba9dc24c048408717/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · e771cc5897ca485c9947f521799a2142</summary>
+
+**Why:** Run genuine reviewed zero-dispatch readiness renewal under native lock and reserve/invocation guards; require unchanged query/auditor ledgers and40 completed cells before gate
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v3/renew_zero.py --block readiness --pins evidence/qualification/calibration-zero-renewal-subjects-v3/actual-c21-context-1.json --pins-sha 05e7bc13b01a5f667e67791ce49afe960acfd2eeb49d9450800c668b925a5809 --apply --review evidence/qualification/calibration-zero-renewal-subjects-v3/review-actual-c21-context-1.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T14:50:47.924686+00:00 · **UTC completion:** 2026-10-31T15:04:28.026655+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', 'evidence/qualification/calibration-epoch-zero-dispatch-renewal-v3/renew_zero.py', '--block', 'readiness', '--pins', 'evidence/qualification/calibration-zero-renewal-subjects-v3/actual-c21-context-1.json', '--pins-sha', '05e7bc13b01a5f667e67791ce49afe960acfd2eeb49d9450800c668b925a5809', '--apply', '--review', 'evidence/qualification/calibration-zero-renewal-subjects-v3/review-actual-c21-context-1.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e771cc5897ca485c9947f521799a2142/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1e5241d2bbe54d36bfdc9c2233aab6c1</summary>
+
+**Why:** Independent source-byte-pass stage1 genuine lock lease and fresh source tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/source-byte-pass-stage1-v1 -p test_stage1.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T14:54:21.777231+00:00 · **UTC completion:** 2026-10-31T14:54:22.629467+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1e5241d2bbe54d36bfdc9c2233aab6c1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5d24c82b0e8a40168333318ec24a2c5a</summary>
+
+**Why:** Take one-second read-only host-controller stack sample during live zero-dispatch validation to identify repeated validation work; not a Lambda or query timing measurement
+
+**Command:**
+
+~~~sh
+sample 86930 1 -file evidence/qualification/controller-preflight-profile-20261031-v1/zero-readiness-sample.txt
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T14:59:04.245210+00:00 · **UTC completion:** 2026-10-31T14:59:08.364090+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5d24c82b0e8a40168333318ec24a2c5a/terminal.json)
+
+</details>
+
+<details><summary>readiness · FAILED · 3f0f58138c7f4e2cb45210cd50bdfa2c</summary>
+
+**Why:** Execute genuine native zero-work run_block with query/auditor dispatch entrypoints disabled and before/after ledger identities checked. No timing rows or attempts are added; live configuration/archive reads remain normal validation.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpDuNhuf/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-epoch-zero-dispatch-renewal-v3/renew_zero.py' --block readiness --apply --review evidence/qualification/calibration-zero-renewal-subjects-v3/review-actual-c21-context-1.json --pins '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-zero-renewal-subjects-v3/actual-c21-context-1.json' --pins-sha 05e7bc13b01a5f667e67791ce49afe960acfd2eeb49d9450800c668b925a5809
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:01:30.049674+00:00 · **UTC completion:** 2026-10-31T15:04:27.979139+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "NATIVE_ZERO_WORK_RESULT_REQUIRED", "type": "ValueError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3f0f58138c7f4e2cb45210cd50bdfa2c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2a6f86fd3cef4fc1baf1d2da245eb785</summary>
+
+**Why:** Recover unchanged approved local archive headroom by clearing only reproducible Cargo dev output after completed qualification; inventory cache and prove source/qualified artifacts/query ledgers unchanged
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/controller-cache-headroom-recovery-v1/clean_dev_cache.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:07:53.616323+00:00 · **UTC completion:** 2026-10-31T15:07:59.042404+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2a6f86fd3cef4fc1baf1d2da245eb785/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ec49632d39964d7d87ca6ff3cb745285</summary>
+
+**Why:** Independent zero-renewal-v4 durable native result diagnostic review tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:09:37.028541+00:00 · **UTC completion:** 2026-10-31T15:09:37.262237+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ec49632d39964d7d87ca6ff3cb745285/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eab093e532ad4c7a9ed413d2beeed09f</summary>
+
+**Why:** Root tests zero-renewal result-preservation successor: paused native returns stay archived and cannot issue gates; existing guards unchanged
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:09:50.731496+00:00 · **UTC completion:** 2026-10-31T15:09:50.976248+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eab093e532ad4c7a9ed413d2beeed09f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 8b07bce4983a4495878a889ecc6fa977</summary>
+
+**Why:** Prepare current exact v4 zero-dispatch subject with durable native-result semantics; no query or gate issuance
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py --prepare-pins
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:12:24.935932+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8b07bce4983a4495878a889ecc6fa977/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9abc158889b847ec8d802820949cdd39</summary>
+
+**Why:** Independent clone recovery restore path rejection tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/source-byte-pass-clone-recovery-v1 -p test_rehydrate.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:12:37.504598+00:00 · **UTC completion:** 2026-10-31T15:12:37.589278+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9abc158889b847ec8d802820949cdd39/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0c3ab24d19b54f62885c200b852a2d21</summary>
+
+**Why:** Reclaim only independently verified losslessly archived isolated source clone; preserve archive and all experiment results
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/source-byte-pass-clone-recovery-v1/reclaim_clone.py --apply --review evidence/qualification/source-byte-pass-clone-recovery-v1/root-review.json --review-sha256 8253722a5a081ebd6f07cc0504eeb1d1113c1ebe3e9e126705cbb3fe596fb2a2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:13:26.643286+00:00 · **UTC completion:** 2026-10-31T15:13:38.926392+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/source-byte-pass-clone-recovery-v1/reclaim_clone.py', '--apply', '--review', 'evidence/qualification/source-byte-pass-clone-recovery-v1/root-review.json', '--review-sha256', '8253722a5a081ebd6f07cc0504eeb1d1113c1ebe3e9e126705cbb3fe596fb2a2']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0c3ab24d19b54f62885c200b852a2d21/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9d4f79d8c43749619c5352b1c625a831</summary>
+
+**Why:** Reclaim exact isolated clone with frozen strengthened symlink-check tool and refreshed exact root review; prior refusal retained
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/source-byte-pass-clone-recovery-v1/reclaim_clone.py --apply --review evidence/qualification/source-byte-pass-clone-recovery-v1/root-review-frozen.json --review-sha256 b631c3ccfe7e0e0972f7e342f25e72f86b646015ef9dfd747fdaa998263f0c3d
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:14:13.158519+00:00 · **UTC completion:** 2026-10-31T15:14:38.126412+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9d4f79d8c43749619c5352b1c625a831/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -227933,3 +228247,22 @@ Its proposed bounded optimization would share full-byte proof only within one fr
 Actual preparation163c1cb4c6fe42cba9dc24c048408717 succeeded. Root retained its exact stdout as11,852-byte subject05e7bc13b01a5f667e67791ce49afe960acfd2eeb49d9450800c668b925a5809 with71 byte-bound references, currentc21/f001/canonical90 and separate runtime4e/227b bridge. Independent recommendation97c894c383c93a45c6088c385bbd317e9983c9a3ed91dadd8442d96c960fbaa2 checked all references and actual deployment78e/index/bridge. It explicitly does not substitute subject preparation for zero-work state replay.
 
 Root read it and issued exact readiness/stress zero-only reviewd67e991814ea7c4251a6be6a9ea77eac0b688a59fc857b25a4050118036d8467. Actual readiness apply has started under the native campaign lock. The reviewed tool must run original cohort/fatal/pending/infeasibility/cap checks and genuine run_block with query/auditor invocation and dispatch blocked, prove query/auditor ledgers unchanged, and freshly revalidate context/deployment before issuing any gate. Readiness success is not claimed while the process runs; stress remains dependent on readiness. No attempt allocation was changed.
+
+
+### Live zero-readiness host sample retained without changing execution
+
+One-second read-only macOS sample action5d24c82b0e8a40168333318ec24a2c5a succeeded against live controller PID86930. Its751 main-thread samples included265 at the os_lstat frame; this is bounded sampled stack evidence, not a full latency decomposition or throughput benchmark. Host footprint687.6MB/peak742.2MB belongs to the Mac controller, not the64MiB worker telemetry contract. No code, process, timer or gate was changed; there was no Lambda query running in this zero-dispatch operation. Existing validation continued.
+
+
+### Zero-readiness refusal and storage recovery checkpoint
+
+Actual zero-readiness v3 outer action e771cc5897ca485c9947f521799a2142 and native action 3f0f58138c7f4e2cb45210cd50bdfa2c FAILED with NATIVE_ZERO_WORK_RESULT_REQUIRED. The native returned value was not saved by v3, so its precise pause category remains unknown. Before/after query and auditor ledgers and the original stop identity were unchanged; no query or renewed gate was produced.
+
+Independent disk inspection showed free space below the approved 51,539,607,552-byte minimum. Recorded cache cleanup 2a6f86fd3cef4fc1baf1d2da245eb785 removed only rebuildable Cargo development cache after verifying protected source, qualified artifacts and ledgers. Free space reached 51,196,268,544 bytes, still 343,339,008 bytes short. The guard remains unchanged.
+
+A completed isolated source-copy experiment is being retained losslessly as clone.tar.gz, with an actual full private rehydration and all 45,994 files byte-verified. Original expansion remains present pending independent scope review; no research outputs are eligible for deletion. Source-reviewed zero-renewal v4 persists native-result.json before validating the returned state and preserves all previous guards. A new actual pins preparation has started; its preparation is not readiness success or query admission.
+
+
+### Verified isolated clone reclaimed
+
+Independent full archive/member audit a0eb3d0b and actual full restoration verified all 45,994 files. Initial reclaim action 0c3ab24d refused before intent because the tool received final ancestor-symlink hardening after the initial root review. The exact two-line strengthening was inspected; prior refusal remains visible. Refreshed exact review b631c3cc binds frozen tool b3c5c932. Actual reclaim action 9d4f79d8c43749619c5352b1c625a831 SUCCEEDED, removing only the redundant rootview clone and preserving its 488,829,173-byte lossless archive, manifest, restoration scripts and all experiment results. Post-cleanup headroom: {'free_bytes': 51929751552, 'required_free_bytes': 51539607552, 'clone_removed': True, 'archive_retained': True, 'cleanup_action': '9d4f79d8c43749619c5352b1c625a831', 'headroom_pass': True}
