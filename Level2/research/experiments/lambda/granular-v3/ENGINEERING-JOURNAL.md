@@ -6,16 +6,16 @@
 
 | Area | Verified state | What happens next |
 |---|---|---|
-| Controller and build | Installed actions `77008278…` and `d530452f…`; full local qualification `022672cd…`; new freeze `c21aaa135896…`; build `f001a0efd3f2…` with byte-identical native artifacts. | Complete postfreeze proof, disposable validation and reviewed canonical issuance. |
+| Controller and build | Installed actions `77008278…` and `d530452f…`; full local qualification `022672cd…`; new freeze `c21aaa135896…`; build `f001a0efd3f2…` with byte-identical native artifacts. | Postfreeze proof and canonical issuance are complete; retain their exact receipts while renewing operational gates. |
 | Retained Lambda runtime | Ordinary native deployment `78e406d8…` revalidated all four functions and deployed layer, linking runtime `4e8948db357c…` / `227b0c339735…` to controller `c21aaa135896…` / `f001a0efd3f2…`. All 24,413 native inputs matched. | Use the actual current deployment bridge in zero-dispatch renewal; no query was invoked. |
 | Canonical qualification | Controlled issuance `9df7cdfe…` published `90f8e7b1b156…`, retaining the exact `dc4f6dba…` predecessor in history. All 1,601 prior rows remain and six context rows give 1,607; the same 40 readiness IDs remain accepted. | Use this actual current context for reviewed input and admission renewal; it is not full campaign admission. |
 | Calibration | 206 settled charges: 206 dispatches, 205 outcomes and one resolution. 37/48 cells remain complete with 111 retained warm observations. Fresh call `84a40482…` passed as cold fetch-only conditioning. | Renew all actual gates, then prepare and review a bounded continuation subject. Preserve conditioning/reset rules and every old charge. |
-| Inputs and spending | The current launch forecast refreshed (`f48fda74…`). Actual reviewed input renewal `12e3019f…` passed both archived validators: inputs `6cdba831…`, input-heads `eb067885…`, preserving 32 objects / 6,932,308,562 bytes. | Retain original remote-read provenance; neither gate claims a fresh GET/HEAD. Normal calibration runtime readback is now running. |
-| Readiness and stress | Earlier zero-dispatch renewals accepted 40 readiness cells; stress preserves 14 complete and two confirmed infeasible cells. Earlier platform joins and operator mapping passed in their recorded context. | Renew source-sensitive gates through reviewed tools; prior green gates are not automatically current. |
+| Inputs and spending | The current launch forecast refreshed (`f48fda74…`). Actual reviewed input renewal `12e3019f…` passed both archived validators: inputs `6cdba831…`, input-heads `eb067885…`, preserving 32 objects / 6,932,308,562 bytes. | Retain original remote-read provenance; neither gate claims a fresh GET/HEAD. Normal retained-runtime readback passed; no fresh input-download claim is made. |
+| Readiness and stress | Earlier zero-dispatch renewals accepted 40 readiness cells; stress preserves 14 complete and two confirmed infeasible cells. Earlier platform joins and operator mapping passed in their recorded context. | Actual v4 zero-dispatch readiness renewal is running after reviewed subject preparation; prior v3 failure and unknown returned state remain preserved. Stress/platform/operator renewal follows only on success. |
 | Auxiliary and models | Rich model and role-routing source is installed and locally tested. The 112 operator probes, 12 output cells, runtime role bindings and missing active output catalog still require their own admission work. | Complete auxiliary qualification and actual capture before fitting. There is no new fitted equation or accuracy result. |
 | Archive | Historical review/source bytes and current local evidence checks are retained. Full raw evidence authority is S3 with a bounded local cache, as approved. | Complete remote closure, replay and final archive audits after capture; local source checks are not full archive closure. |
-| Build storage | Latest observed free space was approximately 46.7 GB after local Rust compilation. Earlier 55 GB observations are historical. | Recheck the relevant guard before any further compiling build; preserve inputs, raw evidence and qualified artifacts. |
-| Git | Qualified source snapshot pushed through `4384f0b97` on `codex/lambda-granular-v3-r10`; earlier journal/study backup is `1bd50623c`. | Continue bounded pushes. A source commit is not the complete raw archive. |
+| Build storage | Verified Cargo development-cache cleanup and lossless isolated-clone recovery completed. Observed free space 51,929,751,552 bytes exceeded the unchanged minimum 51,539,607,552. Recovery archive and all results retained. | Recheck actual cache guard before dispatch; narrow headroom is not a permanent guarantee. |
+| Git | Qualified source snapshot `4384f0b97`; journal/study updates pushed through `138ff1cb4` on `codex/lambda-granular-v3-r10`. | Continue bounded pushes. A source commit is not the complete raw archive. |
 
 The immediate path is:
 
@@ -126328,6 +126328,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 9abc158889b847ec8d802820949cdd39 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9abc158889b847ec8d802820949cdd39/terminal.json) |
 | 0c3ab24d19b54f62885c200b852a2d21 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0c3ab24d19b54f62885c200b852a2d21/terminal.json) |
 | 9d4f79d8c43749619c5352b1c625a831 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d4f79d8c43749619c5352b1c625a831/terminal.json) |
+| 287654b5b17146508548a21bfdd66791 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/287654b5b17146508548a21bfdd66791/started.json) |
+| cea41d9e3b8942e3b37068f1850f36a2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cea41d9e3b8942e3b37068f1850f36a2/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -224192,6 +224194,60 @@ python3 -B evidence/qualification/source-byte-pass-clone-recovery-v1/reclaim_clo
 [Machine receipt](capture-v10/evidence/actions/9d4f79d8c43749619c5352b1c625a831/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 287654b5b17146508548a21bfdd66791</summary>
+
+**Why:** Execute reviewed native zero-dispatch readiness renewal after verified storage recovery; no query or auditor invocation permitted
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py --block readiness --apply --review evidence/qualification/calibration-zero-renewal-subjects-v4/review-actual-c21-context-1.json --pins evidence/qualification/calibration-zero-renewal-subjects-v4/actual-c21-context-1.json --pins-sha 744f4b9502125404e8047398e73a7510e83384eda28531c6802f9b80693c6189
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:16:29.608069+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/287654b5b17146508548a21bfdd66791/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cea41d9e3b8942e3b37068f1850f36a2</summary>
+
+**Why:** Independent archived W T role pair semantic integrity tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/auxiliary-archived-role-pair-v1 -p test_pair.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:22:39.216152+00:00 · **UTC completion:** 2026-10-31T15:22:39.308899+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cea41d9e3b8942e3b37068f1850f36a2/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -228276,3 +228332,13 @@ Recorded preparation 8b07bce4983a4495878a889ecc6fa977 SUCCEEDED. Its exact stdou
 ### Study sheet reconciled with current gate state
 
 The HTML engineering checkpoint now distinguishes successful retained-runtime deployment readback from pending current readiness/stress/platform/operator gates. It explains the unknown prior zero-work return, verified lossless storage recovery, and zero-dispatch renewal. Q6/SF1/3072/N1 budget wording now correctly shows4 charged/4 remaining, preserving206 total settled charges and111 retained observations. No model results or new measurements were added.
+
+
+### Auxiliary manifest dependency prepared in parallel
+
+Read-only checklist5fe90356 identified pending canonical W, missing canonical T, and catalog routing dependencies. Staged archived-role-pair inventorybd0b4f44 changes only W.fixture_catalog_path to the existing SHAa80844 catalog and T.output_role_manifest_sha256 to the resulting W bytes. Actual candidates Wf5415106 and T0557f62b preserve every other field, including proposal-only and false AWS claims. Independent review68b96303 and three tests cea41d9e passed complete inventory/JSON comparisons and catalog/alias negatives. This is pair integrity only; strict loader, full composed-source qualification, native parity, runtime admission and durable promotion remain required. No active source or role was installed and no query launched.
+
+
+### Genuine v4 readiness returned complete; final gate checks running
+
+Native action811629329c62463b8210ed62a88da01b saved native-result.json before eligibility checking: CAPTURE_COMPLETE,40 completed cells,0 exhausted,0 new attempts, archive audit CLOSED. Root checked ledger-before equals ledger-after exactly. The original v3 failure remains unchanged and its returned state remains unknown. Final split-context/deployment checks are still running; the renewed gate is not yet claimed.
