@@ -233530,3 +233530,8 @@ The earlier provisional 5–8 day whole-project estimate is not supported at thi
 The source-only proof successor binds the actual V4 candidate, finite source review and staged pointer. Independent review verified the unchanged guard, fresh complete source checks before and after, two independent full native-map comparisons, all 24,413 native inputs, package/ZIP checks and output limits. Fourteen synthetic tests passed. The strong descriptor verifier checks the real action/subprocess provenance and uses the recorded interpreter as historical provenance without recreating a vanished executable.
 
 [Independent review](capture-v10/evidence/qualification/granular-v4-projection-proof-independent-review-v1/review.json), SHA-256 `ffe861637893d922ceaee0877aeb8ff203a0ab69bfb8b6e76d84caff6296fb26`. No actual V4 proof has run. After the current batch settles and releases its lock, check ACK cleanup and headroom, perform the separately reviewed disk reclaim if its guards pass, then the source-throughput comparison and fresh V4 proof as applicable. These operations cannot bypass the actual capture-qualification gates.
+
+
+### Study-sheet explanation of controller versus worker timing
+
+Added a beginner-facing flow diagram and the measured dispatch-rate example to the study sheet. It distinguishes the worker application, SDK invocation and controller inter-dispatch boundary, and explicitly identifies these calls as fetch-only calibration. No residual is labeled SQL execution or attributed wholly to source validation. The example uses the frozen rate audit rather than invented substage times.
