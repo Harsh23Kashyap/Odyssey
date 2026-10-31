@@ -1,0 +1,50 @@
+{
+  "actual_ledger_bytes": 31338422,
+  "actual_ledger_sha256": "f78f37ac21315bbc32eb67c1da2f20c5ffa0abcc440b9b9771fe90110d92644c",
+  "attempt_id": "3af82a01-85e5-4f77-bb33-972a9ce63214",
+  "cell_cap": 8,
+  "cell_charged_attempts": 2,
+  "cell_id": "Q6-sf2-m6144-n1",
+  "counts": {
+    "DISPATCH": 232,
+    "OUTCOME": 230,
+    "RESOLUTION": 1
+  },
+  "derived_row_bytes": 33711,
+  "derived_row_canonical_sha256": "8819023aa04e4aaff82618c02eea7031d9495322832af8d797daf6c2f26318fe",
+  "exact_sources_trace_request_and_namespace_match": true,
+  "ledger_prefix_ref": {
+    "bytes": 31338422,
+    "path": "evidence/raw/calibration.jsonl",
+    "sha256": "f78f37ac21315bbc32eb67c1da2f20c5ffa0abcc440b9b9771fe90110d92644c"
+  },
+  "limits": [
+    "Read-only derive no operational lock; root actualrun must lock and revalidate everything; no futurestate guarantee",
+    "CellState afterappend result is in-memory simulation only; actualledger unchanged",
+    "No actualintent/terminal/rootexecutionapproval, SDK/network/subprocess/lock/sourcechange or reserve access"
+  ],
+  "no_refund_or_observation_or_timing": true,
+  "observed_utc": "2026-10-31T21:13:31.765817+00:00",
+  "pending_before": [
+    "3af82a01-85e5-4f77-bb33-972a9ce63214"
+  ],
+  "repair_order": [
+    "Root exactreview then nativecampaignlocked resolution append while original2f/bfff/SDK sourcepins stillmatch",
+    "No query dispatch/model or platform gate before consumer installation and ordinaryqualification/renewals",
+    "ActualV5proof+strongdescriptor then PRE_QUALIFICATION_CONTROLLER_REPAIR context/rootreview/install; no fake Lambda errorresponse",
+    "Auditor ff8 remains separately unsettled; no resolution/refund from queryrepair"
+  ],
+  "status": "ACTUAL_READONLY_DERIVE_PREFLIGHT_PASSED_NOT_APPENDED",
+  "subject_canonical_sha256": "8ee80a4f1420ba1265df11d9ae1586f17b0711fcca67a43745c1d2181673168e",
+  "subject_ref": {
+    "bytes": 4701,
+    "path": "evidence/qualification/credential-presend-recovery-candidate-v2/subject.json",
+    "sha256": "e3de2f2a0e6b38fb816e5b06c1ba8ffd65e1baf539f1a04d988de6ef9fe9c356"
+  },
+  "synthetic_after_append_pending": [],
+  "tool_ref": {
+    "bytes": 7199,
+    "path": "evidence/qualification/credential-presend-recovery-candidate-v2/recover.py",
+    "sha256": "7974ad0715d07f4174eac89f3db89613f8e3695ff62603374801582ee2929f8a"
+  }
+}

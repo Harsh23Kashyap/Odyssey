@@ -1,0 +1,23 @@
+{
+  "action_id": "66949f7acb3e44459f0dfcf8418591e0",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/credential-presend-recovery-candidate-v2/recover.py",
+    "--execute-root-reviewed",
+    "--review",
+    "evidence/qualification/credential-presend-recovery-root-review-v2.json"
+  ],
+  "completed_utc_ns": 1793481259958097000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 741489792,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793481259214895000,
+  "status": "SUCCEEDED",
+  "why": "Resolve exact pending attempt from independently verified first-send credential failure; retain charge and scientific exclusion, no reinvocation or dispatch permission"
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/credential-presend-recovery-candidate-v2/recover.py",
+    "--execute-root-reviewed",
+    "--review",
+    "evidence/qualification/credential-presend-recovery-root-review-v2.json"
+  ],
+  "completed_utc_ns": 1793481259957064000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b67b1f0139f52339bc3ce68e8af7d9a4024b97f8b06238e1eb4c880817ba334d"
+}

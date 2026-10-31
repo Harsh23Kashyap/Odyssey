@@ -1,0 +1,85 @@
+{
+  "cell_cap": 8,
+  "cell_charged": 2,
+  "checks": [
+    "Exact oldprefix plus exactly one authorized deterministic resolutionline; no duplicates, no priorrecord mutation",
+    "Genuine exactrootreview/tool/subject/intent/successfulterminal/actionexit0 joins; read-only derive reproduces exactrow",
+    "No fabricated APIerror, observation, timing or refund; every original dispatch remains charged",
+    "Actual nativeCellState clears pending; frozen uninstalled V5 helper validates realtransition+all11sourceproofdeps",
+    "Distinct checked nonexecution/N/A semantics ready for future platformconsumer, not actualplatformcollection or gate"
+  ],
+  "counts": {
+    "DISPATCH": 232,
+    "OUTCOME": 230,
+    "RESOLUTION": 2
+  },
+  "current_ledger_ref": {
+    "bytes": 31372133,
+    "path": "evidence/raw/calibration.jsonl",
+    "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb"
+  },
+  "frozen_V5_helper_actual_proof": {
+    "attempt_charged": true,
+    "kind": "PROVEN_NONEXECUTION_BEFORE_SEND",
+    "lambda_http_response_observed": false,
+    "origin": "LOCAL_CREDENTIAL_PROVIDER",
+    "subject_sha256": "8ee80a4f1420ba1265df11d9ae1586f17b0711fcca67a43745c1d2181673168e"
+  },
+  "limits": [
+    "Auditor session ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d remains separately unsettled",
+    "No installedsource change, platform/modelgate or queryretry/invocation; fullqualification andconsumerinstall remain required",
+    "Independentassessment noSDK/operationallock/protecteddata/fullproof; actualappend was parentaction66949 only"
+  ],
+  "observed_utc": "2026-10-31T21:15:20.657480+00:00",
+  "old_prefix_ref": {
+    "bytes": 31338422,
+    "path": "evidence/raw/calibration.jsonl",
+    "sha256": "f78f37ac21315bbc32eb67c1da2f20c5ffa0abcc440b9b9771fe90110d92644c"
+  },
+  "pending_attempts": [],
+  "references": [
+    {
+      "bytes": 1828,
+      "path": "evidence/qualification/credential-presend-recovery-root-review-v2.json",
+      "sha256": "83555293a5697b6b7f80505aa80277e72ed4d34c9afc8cdfff37bd6da10bcad1"
+    },
+    {
+      "bytes": 35467,
+      "path": "evidence/qualification/credential-presend-recovery-actual-v2/intent.json",
+      "sha256": "3645800ba24ca043dfec43062f94284e200883cae3073de41cf04afd44db986a"
+    },
+    {
+      "bytes": 369,
+      "path": "evidence/qualification/credential-presend-recovery-actual-v2/terminal.json",
+      "sha256": "aef9172e9f8a6db061ba4dea3c7fecfb94527f7391b84a6bf2c8cdce2e7a6a3f"
+    },
+    {
+      "bytes": 7199,
+      "path": "evidence/qualification/credential-presend-recovery-candidate-v2/recover.py",
+      "sha256": "7974ad0715d07f4174eac89f3db89613f8e3695ff62603374801582ee2929f8a"
+    },
+    {
+      "bytes": 4701,
+      "path": "evidence/qualification/credential-presend-recovery-candidate-v2/subject.json",
+      "sha256": "e3de2f2a0e6b38fb816e5b06c1ba8ffd65e1baf539f1a04d988de6ef9fe9c356"
+    },
+    {
+      "bytes": 10405,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/presend_resolution.py",
+      "sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51"
+    },
+    {
+      "bytes": 879,
+      "path": "evidence/actions/66949f7acb3e44459f0dfcf8418591e0/terminal.json",
+      "sha256": "654c4ede8fa74094eddf1f8e5aaa374d23f7600004bef6c25c3520daf6a2d371"
+    },
+    {
+      "bytes": 486,
+      "path": "evidence/actions/66949f7acb3e44459f0dfcf8418591e0/command-exit.json",
+      "sha256": "97bdcc2b93d0e1f154b91f44500fd192ecdba1a6703f19d875c1b7fb6853d1aa"
+    }
+  ],
+  "resolution_line_bytes": 33711,
+  "resolution_line_sha256": "8819023aa04e4aaff82618c02eea7031d9495322832af8d797daf6c2f26318fe",
+  "status": "ACTUAL_EXACT_PRESEND_RESOLUTION_AND_FROZEN_V5_CONSUMER_VALIDATED"
+}
