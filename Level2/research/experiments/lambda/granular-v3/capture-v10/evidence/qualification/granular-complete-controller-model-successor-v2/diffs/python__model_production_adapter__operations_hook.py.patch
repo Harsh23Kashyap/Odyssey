@@ -1,0 +1,20 @@
+--- v1/python/model_production_adapter/operations_hook.py
++++ v2/python/model_production_adapter/operations_hook.py
+@@ -5,7 +5,16 @@
+ except ImportError:import pipeline as p
+ COMMAND_GATES={'model-freeze4':('freeze-source','build','qualification','discovery','platform-discovery','auxiliary','platform-auxiliary','operator-mapping'),'model-report4':('freeze-source','freeze','confirmation','platform-confirmation'),'model-replay4':('freeze-source','freeze','report'),'model-refit4':('freeze-source','freeze')}
+ def execute(args,root,config,directory,require_gate,verify_sources):
+- root=Path(root);command=args.command;p.f.need(command in COMMAND_GATES,'MODEL_OPERATION');p.f.need(command=='model-refit4' or args.manifest is not None,'MODEL_OPERATION_MANIFEST_REQUIRED')
++ root=Path(root);command=args.command;
++ if command=='model-inputs4':
++  p.f.need(args.manifest is not None,'POPULATION_BINDING_SPEC_REQUIRED')
++  from .population import execute_binding_spec,reference
++  relative=str(args.manifest.relative_to(root))if args.manifest.is_absolute()else str(args.manifest)
++  spec_ref=reference(root,root/relative);spec_path=p.scoped(root,relative);raw=spec_path.read_bytes();spec=json.loads(raw)
++  result=execute_binding_spec(root,spec,config,require_gate,verify_sources)
++  p.f.need(reference(root,root/relative)==spec_ref and spec_path.read_bytes()==raw,'BINDING_SPEC_CHANGED')
++  result['artifact_paths'].append(spec_path);return result
++ p.f.need(command in COMMAND_GATES,'MODEL_OPERATION');p.f.need(command=='model-refit4' or args.manifest is not None,'MODEL_OPERATION_MANIFEST_REQUIRED')
+  for gate in COMMAND_GATES[command]:require_gate(root,gate)
+  verify_sources(root)
+  # Import only after ordinary gate/source closure has passed.

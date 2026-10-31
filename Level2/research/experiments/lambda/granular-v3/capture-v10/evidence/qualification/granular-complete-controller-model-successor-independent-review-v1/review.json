@@ -1,0 +1,205 @@
+{
+  "active_source_changed": false,
+  "blocking_source_findings": [],
+  "candidate_files": 64,
+  "changed_paths": 16,
+  "concurrency_limit": "Operationlocal view retains latest full boundary before pure consumers, not arbitrary-writer immutability or crossSDKproofsharing.",
+  "deployment_approved": false,
+  "installation_constraint": "Old finite59/10-operation installer context cannot authorize this16-path change set. Fresh exact finite61contract review/pointer plus independently reviewed installation plan must account for14replacements+2newfiles and separate seventeenth pointer operation. Require actual source/native equality, production pins, full local qualification/freeze/build/canonical/gates and runtime/scientific admission.",
+  "inventory_ref": {
+    "bytes": 41345,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v1/inventory.json",
+    "sha256": "5f62d030fd6b821a7445017f2156324bfea4240d7c17808377a321754cb8c52a"
+  },
+  "managed_subjects": 61,
+  "new_active_paths_currently_absent": [
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py"
+  ],
+  "operational_gaps": [
+    "Population producer is an explicit Python package API only: native_assemble requires store/catalog/complete native authority context and exact verify/issue functions; no argparse/main or ordinary campaign model-inputs4 route exists in V1. Do not call this operationally complete.",
+    "Model/routing/population tests are synthetic; no actual complete native population or593full local qualification proven by48tests.",
+    "No actual fresh24413native-input byte equality; saved map-name classification is finite test data only.",
+    "Warm helper allocation issue is untouched; no measured controller speedup."
+  ],
+  "real_project_fit": false,
+  "reserve_access": false,
+  "reviewed_utc_ns": 1793467829056276000,
+  "reviewer": "epoch_platform_adapter",
+  "schema_version": 1,
+  "sdk_calls": 0,
+  "source_checks": [
+    "Every candidate identity and all actual existing active beforeimages match declared references; immutable before snapshots match actual bytes",
+    "61 finite managed source hashes resolve candidate files; all6 issuer and46 adapter pin entries resolve exact composed or unchanged current bytes",
+    "Archived a808 catalog route, heldout/rich model math, population producer role-specific fixes and operationlocal epoch-sharing all preserved in complete candidate",
+    "Only controller build_request, deployment_generation_cohort and run_block differ, with pure helper addition; entire SDK/perdispatch/budget/stop/cap/settlement tail unchanged",
+    "Finite443 immutable review dependency appends only exact2458byte4431098f reference to two unchanged original refs; no wildcard/pathprefix/native/runtime exclusion",
+    "Existing prior-path derived-set cache remains; not new filebyte authority or claimed arbitrary-concurrentwrite protection",
+    "No future finite61 review pointer present, no copied green approval, no source/build/gate authority synthesized"
+  ],
+  "source_installation_approved": false,
+  "status": "BOUNDED_GO_SOURCE_ONLY_NOT_INSTALLATION_OR_DEPLOYMENT",
+  "tests": {
+    "all_target_complete_candidate": true,
+    "numpy": "2.4.4",
+    "runs": [
+      {
+        "receipt_ref": {
+          "bytes": 770,
+          "path": "evidence/actions/ae3e21cba5364aeebbafb814eb5f40a3/terminal.json",
+          "sha256": "695481ece2bd1ca20b40ec60868ac1047d3fead7b9a705befdfaf7378728a780"
+        },
+        "stderr_ref": {
+          "bytes": 105,
+          "path": "evidence/actions/ae3e21cba5364aeebbafb814eb5f40a3/command.stderr.log",
+          "sha256": "08280bc7987e1231f18c5c7cbf9d21cef6c1429c3254d153e320cd1a1d11a949"
+        },
+        "suite": "assembler",
+        "tests": 7
+      },
+      {
+        "receipt_ref": {
+          "bytes": 770,
+          "path": "evidence/actions/88281d38ed59417f8bdd4dc6bc276724/terminal.json",
+          "sha256": "cb81a4a1939f37eb8be484584232d96c30a60a84c8ae82b87e76149101cf753b"
+        },
+        "stderr_ref": {
+          "bytes": 99,
+          "path": "evidence/actions/88281d38ed59417f8bdd4dc6bc276724/command.stderr.log",
+          "sha256": "5a933ac5d5ec4cfa6cba231ee9c1744732238c963b051f5f767aa6f410a807e3"
+        },
+        "suite": "composed",
+        "tests": 1
+      },
+      {
+        "receipt_ref": {
+          "bytes": 774,
+          "path": "evidence/actions/c064a2da30914eae8ce1756ead58a9f5/terminal.json",
+          "sha256": "ce645f4aafb8402835e7ae17307401fb139c3c536be7bf2843bd7a3f9eb39d59"
+        },
+        "stderr_ref": {
+          "bytes": 102,
+          "path": "evidence/actions/c064a2da30914eae8ce1756ead58a9f5/command.stderr.log",
+          "sha256": "cd7a126ff2cbf7a815787a5a807868ce8f1c4bee651c667ec26d25016438a201"
+        },
+        "suite": "composition",
+        "tests": 4
+      },
+      {
+        "receipt_ref": {
+          "bytes": 779,
+          "path": "evidence/actions/365d086fa5024209b27c1f0ef4c5a55a/terminal.json",
+          "sha256": "944817149c26c57e0a9a572cde83f7ac9885277b1b2fe8689226f8f34bbf02f3"
+        },
+        "stderr_ref": {
+          "bytes": 105,
+          "path": "evidence/actions/365d086fa5024209b27c1f0ef4c5a55a/command.stderr.log",
+          "sha256": "65ec4dcc6d71fe28c09c5f43cbe98b990e4e9d25c6dcf2c07eaedeaed5737922"
+        },
+        "suite": "epoch_sharing",
+        "tests": 7
+      },
+      {
+        "receipt_ref": {
+          "bytes": 770,
+          "path": "evidence/actions/f11a872d8dd84547883ef4fe0bc99f55/terminal.json",
+          "sha256": "4a5d60b4c773b33bcc25818e3055322dcc94c9b3a15c6a4519c6c510e05147e0"
+        },
+        "stderr_ref": {
+          "bytes": 106,
+          "path": "evidence/actions/f11a872d8dd84547883ef4fe0bc99f55/command.stderr.log",
+          "sha256": "583fbab3cdde4fd1dc9cacfb4cbbae2bce3ed01cd1e84c028c9bcad5ef1b9f85"
+        },
+        "suite": "holdouts",
+        "tests": 7
+      },
+      {
+        "receipt_ref": {
+          "bytes": 762,
+          "path": "evidence/actions/280c340edcfd4734a8d50092f962f924/terminal.json",
+          "sha256": "e8a37372f049b99568a4e855a58ddf211c751405b80f2ba61478953d1e642a8a"
+        },
+        "stderr_ref": {
+          "bytes": 100,
+          "path": "evidence/actions/280c340edcfd4734a8d50092f962f924/command.stderr.log",
+          "sha256": "de1e4dc395dd332191f4ae068c290036f41ed19925cd4f3442e0901c2bdad22e"
+        },
+        "suite": "mixed",
+        "tests": 2
+      },
+      {
+        "receipt_ref": {
+          "bytes": 797,
+          "path": "evidence/actions/078deddbfe8d48f699e9b17ab9842493/terminal.json",
+          "sha256": "a905ebe178b4b46b98259fe351188dd305390c2cf8631eb458c41aae445ab813"
+        },
+        "stderr_ref": {
+          "bytes": 101,
+          "path": "evidence/actions/078deddbfe8d48f699e9b17ab9842493/command.stderr.log",
+          "sha256": "e4a19079e6c30eb35b0e93bc0d5778529f59a598ec0d52558bfc76a476041d47"
+        },
+        "suite": "population_integration",
+        "tests": 3
+      },
+      {
+        "receipt_ref": {
+          "bytes": 778,
+          "path": "evidence/actions/faf7a422f18a49258347432b54dba05f/terminal.json",
+          "sha256": "c725b0887cae71a992ac8f299cf62871664150e0210983805b1d45a9f19a758c"
+        },
+        "stderr_ref": {
+          "bytes": 102,
+          "path": "evidence/actions/faf7a422f18a49258347432b54dba05f/command.stderr.log",
+          "sha256": "7f03e72558c42bd7f4f19af5d006a73919d73d704d6183f336e7736e07c31b8f"
+        },
+        "suite": "prior_review",
+        "tests": 3
+      },
+      {
+        "receipt_ref": {
+          "bytes": 766,
+          "path": "evidence/actions/f75848bd214747f6abcce76f5817a7af/terminal.json",
+          "sha256": "d83a0424dfbada88f78080de6248bda663a7095d782ecf1e8f82d5793f61f5bb"
+        },
+        "stderr_ref": {
+          "bytes": 103,
+          "path": "evidence/actions/f75848bd214747f6abcce76f5817a7af/command.stderr.log",
+          "sha256": "5351d8b7e65a8d85c4880e591308f2bb3688d7b47579022df0d5e5b7ea070ed9"
+        },
+        "suite": "routing",
+        "tests": 5
+      },
+      {
+        "receipt_ref": {
+          "bytes": 762,
+          "path": "evidence/actions/31af81248d5a4eddb9f2209d8fd47c5c/terminal.json",
+          "sha256": "6e865645ed46d9d04fa267928bf0cb056e800900199ee50efa2eb08c4682e276"
+        },
+        "stderr_ref": {
+          "bytes": 103,
+          "path": "evidence/actions/31af81248d5a4eddb9f2209d8fd47c5c/command.stderr.log",
+          "sha256": "d696f1c26f2015b17a696a05a08857ceb721833bf50f2085fe7a7b172670ab76"
+        },
+        "suite": "scope",
+        "tests": 5
+      },
+      {
+        "receipt_ref": {
+          "bytes": 764,
+          "path": "evidence/actions/a1bab59a9add44138eb40b77f7333386/terminal.json",
+          "sha256": "5c30dcd07c0f73d1987464d4beb63aa3de1b496ff61b3b248ffadb85c03b987d"
+        },
+        "stderr_ref": {
+          "bytes": 102,
+          "path": "evidence/actions/a1bab59a9add44138eb40b77f7333386/command.stderr.log",
+          "sha256": "b975f21fc36900d09e02e66ed5b8b90f29685e9d834e49485dc354245946626f"
+        },
+        "suite": "worked",
+        "tests": 4
+      }
+    ],
+    "separate_runs": 11,
+    "total": 48
+  },
+  "verified_inventory_files": 161
+}

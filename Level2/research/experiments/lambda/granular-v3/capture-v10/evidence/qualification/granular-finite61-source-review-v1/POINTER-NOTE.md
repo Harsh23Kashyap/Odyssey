@@ -1,0 +1,1 @@
+The proposed pointer includes an unnecessary schema_version field. It was never activated or declared validated. The staged pointer matches the current canonical review_ref-only shape. Both remain source-only; schema checks and independent review precede projected proof or installation.

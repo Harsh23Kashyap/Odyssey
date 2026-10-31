@@ -1,0 +1,81 @@
+{
+  "active_source_changed": false,
+  "blocking_minimal_delta_findings": [],
+  "cloud_calls": 0,
+  "delta_from_immutable_v1": [
+    "python/campaign.py",
+    "python/calibration_epoch_auditor_contract.json",
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/operations_hook.py",
+    "python/model_production_adapter/runtime/adapter-pins.json"
+  ],
+  "deployment_approved": false,
+  "installation_approved": false,
+  "inventory_files_verified": 79,
+  "inventory_ref": {
+    "bytes": 20602,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v2/inventory.json",
+    "sha256": "726def068bfcfa6bf2a23a91f1cf48436ed795d2c01b550c5915ea570de7d834"
+  },
+  "limits": [
+    "Seven command tests explicitly mock gate/source/store/producer seams, seven assembler tests use synthetic callbacks. They do not demonstrate real native command population closure or end-to-end installed command with genuine authority. A bounded completed real nonreserve fixture still required.",
+    "Private _native_assemble_locked and execute_binding_spec conventions do not prevent arbitrary Python callers from bypassing CLI lock. Supported operational paths each acquire the real lock once; this is not hostile-caller lock attestation.",
+    "Caller supplied positive repetitions/target boundary are checked by downstream assembler and native qualification joins, not independently hardcoded to campaign retained count at command front. Full real population parity must be checked before use.",
+    "Output is a protected-name-free relative exclusive newdirectory, not limited to a single evidenceprefix; new outputs must be deliberately chosen under intended evidence namespace. Source verification afterward does not make arbitrary source-directory output appropriate.",
+    "No fit/query dispatch/gate/source installation or AWS capability established. Old finite59installer remains incompatible; actual reviewed full composition installation/pins/qualification/native evidence still pending."
+  ],
+  "managed_subjects_verified": 61,
+  "pin_entries_verified": {
+    "adapter": 46,
+    "issuer": 6
+  },
+  "real_population_used": false,
+  "reserve_access": false,
+  "reviewed_utc_ns": 1793467938865835000,
+  "reviewer": "epoch_platform_adapter",
+  "schema_version": 1,
+  "status": "BOUNDED_GO_SOURCE_ONLY_V2_COMMAND_DELTA_NOT_NATIVE_ADMISSION",
+  "tests": {
+    "numpy": "2.4.4",
+    "runs": [
+      {
+        "receipt_ref": {
+          "bytes": 785,
+          "path": "evidence/actions/96fbbb63c217400087bedd03eef5d766/terminal.json",
+          "sha256": "da8cbf1600cc24a14fc78150a5710f8fcbbc67ac3cb42a6f1554845ee72874e5"
+        },
+        "stderr_ref": {
+          "bytes": 105,
+          "path": "evidence/actions/96fbbb63c217400087bedd03eef5d766/command.stderr.log",
+          "sha256": "5ededeb609c7acdc121da6c97b87fb419910252a11342b3ca610b5e13a673a89"
+        },
+        "suite": "command",
+        "tests": 7
+      },
+      {
+        "receipt_ref": {
+          "bytes": 789,
+          "path": "evidence/actions/8ef15cd790884186ad603c0eba37a61c/terminal.json",
+          "sha256": "ab85aa0e8973d670151a57824d4731b2eae3a665158f18c1df8f52b9a32c6580"
+        },
+        "stderr_ref": {
+          "bytes": 105,
+          "path": "evidence/actions/8ef15cd790884186ad603c0eba37a61c/command.stderr.log",
+          "sha256": "aeb8eab8eeb87c97d150804b54d470279b25d480780ccf79e9464381ccfc401a"
+        },
+        "suite": "assembler",
+        "tests": 7
+      }
+    ],
+    "total": 14
+  },
+  "verified_controls": [
+    "Ordinary campaign parser/dispatch reaches model-inputs4 operations hook, not fit route; no new gate registered or CAPTURE_COMPLETE result produced",
+    "Exact native-only spec fields, campaign/block identity, qualified source/build/mapping/selectedblock/platform gates and fresh pre/post verify_sources required",
+    "Original spec byte/hash preserved across operation; recursive exact path/bytes/hash reference comparison with traversal/protected/symlink checks before/after; explicit synthetic markers refused",
+    "Internally constructs verified main store/catalog and joins catalogsource; auxiliary context derived from supplied strict role evidence internally rather than accepted caller verdict",
+    "Existing assembler/issuer/verifier contracts preserve complete original ledger/export population, allattemptrequests/identities, exclusions, admission/protocol/source/target boundary and exclusive newoutputdir checks",
+    "Normal campaign.main enters genuine campaign_lock once; hook invokes private locked body without reacquiring; standalone native_assemble wraps same body in own native campaign_lock",
+    "V1 features and exact61managed/pin closure preserved; no new finite61 approval pointer or futurefreeze/gate authority supplied"
+  ]
+}

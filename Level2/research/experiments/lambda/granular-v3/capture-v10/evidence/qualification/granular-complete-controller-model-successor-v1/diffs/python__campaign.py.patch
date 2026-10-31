@@ -1,0 +1,13 @@
+--- python/campaign.py
++++ candidate/python/campaign.py
+@@ -310,6 +310,10 @@
+     root = Path(root).resolve()
+     source = Path(source).resolve()
+     relative = source.relative_to(root)
++    from output_fixture_contract import ARCHIVED_CATALOG_RELATIVE
++    if str(relative) == ARCHIVED_CATALOG_RELATIVE:
++        from output_fixture_contract import archived_catalog_source_paths
++        return source not in archived_catalog_source_paths(root)
+     if (root / 'python/calibration_epoch_binding.json').exists():
+         from calibration_epoch_admission import controller_only_historical_paths
+         if str(relative) in controller_only_historical_paths(root):

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_PACKAGE_API_AND_CLI_CONTRACT_NOT_EXECUTION_APPROVAL",
+  "package_paths": [
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py"
+  ],
+  "python_api": "model_production_adapter.population.native_assemble(root, *, store, catalog_cells, auxiliary_context=None, **options)",
+  "cli_implemented": false,
+  "cli_note": "No argparse/main entry point is supplied. A future CLI must wrap this API and preserve every native verifier/admission contract; python -m is not presently an operational command.",
+  "allowed_blocks": [
+    "discovery",
+    "auxiliary"
+  ],
+  "forbidden_inputs": [
+    "confirmation population",
+    "reserve contents"
+  ],
+  "required_authority": "Genuine source, ledger, protocol, identity, mapping, admission and complete attempt_inputs; auxiliary requires its qualified W/T parent and role manifest. Exact native verify/issue callbacks remain authoritative.",
+  "future_installation_approved": false,
+  "cloud_admission": false
+}

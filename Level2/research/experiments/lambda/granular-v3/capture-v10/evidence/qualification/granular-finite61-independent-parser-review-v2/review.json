@@ -1,0 +1,67 @@
+{
+  "active_source_changed": false,
+  "actual_candidate_review_dependency_parser_temp_matching_and_tamper": "PASS",
+  "actual_v2_to_current_changed_paths": [
+    "python/archive.py",
+    "python/archive_auditor_session.py",
+    "python/calibration_epoch_admission.py",
+    "python/calibration_epoch_auditor_contract.json",
+    "python/campaign.py",
+    "python/controller.py",
+    "python/model_production_adapter/auxiliary.py",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/operations_hook.py",
+    "python/model_production_adapter/pipeline.py",
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py",
+    "python/model_production_adapter/runtime/adapter-pins.json",
+    "python/model_production_adapter/runtime/core.py",
+    "python/model_production_adapter/runtime/schema4.py",
+    "python/output_fixture_contract.py",
+    "python/worker_roles.py"
+  ],
+  "contract_and61_source_hashes_unchanged": true,
+  "contract_ref": {
+    "bytes": 9096,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v2/candidate/python/calibration_epoch_auditor_contract.json",
+    "sha256": "714ba34aff63c27377be5b48d93765db2debbe59fe02015fe7473af2527aa8d5"
+  },
+  "deployment_approved": false,
+  "installation_approved": false,
+  "limits": [
+    "Canonical source/pointer unchanged; expected newcanonical after independently reviewed18-operation installation only",
+    "No repeated48suite/fullqualification/projectednativeproof or AWS execution",
+    "Prior V1 source review remains historical; corrected operation count applies final V2 composition",
+    "Fullauditor historical-source-map/native-byte equality and futurefreeze membership remain unproved by finite parser check"
+  ],
+  "new_file_count": 2,
+  "only_review_fields_changed": [
+    "amendment",
+    "reviewed_utc_ns",
+    "limitations"
+  ],
+  "prior_review_preserved_ref": {
+    "bytes": 11264,
+    "path": "evidence/qualification/granular-finite61-source-review-v1/source-compatibility-review.json",
+    "sha256": "a9060069ebceefaf0a8bf85ebb36f46ba968fa941ba470e3571ee1d1117bb86e"
+  },
+  "replacement_count": 15,
+  "review_ref": {
+    "bytes": 11654,
+    "path": "evidence/qualification/granular-finite61-source-review-v2/source-compatibility-review.json",
+    "sha256": "538cb3c31ebb8ae8bb1a61730d07278f87a3df8caab693767a2156a9c4af983d"
+  },
+  "reviewed_utc_ns": 1793468102689034000,
+  "reviewer": "epoch_platform_adapter",
+  "schema_version": 1,
+  "sdk_calls": 0,
+  "separate_pointer_operation_count": 1,
+  "source_changes_before_pointer": 17,
+  "staged_pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/granular-finite61-source-review-v2/review-pointer.staged.json",
+    "sha256": "1cff117fed917c5f4726d08264f46ff2217eeceaf7ee3a45879aa48720de3ef8"
+  },
+  "status": "FINITE_V2_DOCUMENTARY_AMENDMENT_AND_PARSER_BINDING_CONSISTENT",
+  "total_required_install_operations": 18
+}

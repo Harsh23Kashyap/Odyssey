@@ -1,0 +1,44 @@
+{
+  "active_source_changed": false,
+  "actual_candidate_review_dependency_parser_temp_test": {
+    "matching_future_canonical_contract": "PASS",
+    "refresh": true,
+    "tampered_pointed_review_refused": "PASS"
+  },
+  "candidate_and_predecessor_inventory_and_independent_reviews_verified": true,
+  "candidate_contract_ref": {
+    "bytes": 9096,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v2/candidate/python/calibration_epoch_auditor_contract.json",
+    "sha256": "714ba34aff63c27377be5b48d93765db2debbe59fe02015fe7473af2527aa8d5"
+  },
+  "canonical_shape_staged_pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/granular-finite61-source-review-v1/review-pointer.staged.json",
+    "sha256": "871ec0ae9fe537c044441f94e566278fd73ea2c6e7cc9c53865a07abaa212786"
+  },
+  "deployment_approved": false,
+  "exact_auditor_required_legacy_extension_runtime_catalog_set_verified": true,
+  "findings": [],
+  "installation_approved": false,
+  "limits": [
+    "Expected source_contract_ref is canonical python/calibration_epoch_auditor_contract.json AFTER separate installation; active canonical remains unchanged",
+    "Proposed draft pointer with schema_version remains historical only; staged review_ref-only shape is the intended canonical bytes",
+    "Full validate_calibration_epoch_source_contract source-map/historical closure and current/prior native-input equality not executed; this is finite parser/source binding review before projected proof",
+    "No projected/native byte equality, installation, full qualification, gate, runtime or cloud approval supplied",
+    "All candidate source inventory and existing independent review hashes match, but this does not replace required genuine future freeze membership of pointer/review/contract"
+  ],
+  "managed_subjects_verified": 61,
+  "original_receipt_digest_and_delta_verified": true,
+  "reserve_access": false,
+  "review_ref": {
+    "bytes": 11264,
+    "path": "evidence/qualification/granular-finite61-source-review-v1/source-compatibility-review.json",
+    "sha256": "a9060069ebceefaf0a8bf85ebb36f46ba968fa941ba470e3571ee1d1117bb86e"
+  },
+  "reviewed_utc_ns": 1793468060506303000,
+  "reviewer": "epoch_platform_adapter",
+  "schema_version": 1,
+  "sdk_calls": 0,
+  "static_policy_and_original_history_refs_verified": true,
+  "status": "FINITE_PARSER_AND_SOURCE_REVIEW_BINDING_CONSISTENT_NOT_NATIVE_PROOF"
+}

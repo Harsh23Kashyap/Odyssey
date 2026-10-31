@@ -1,0 +1,28 @@
+--- v1/python/calibration_epoch_auditor_contract.json
++++ v2/python/calibration_epoch_auditor_contract.json
+@@ -10,7 +10,7 @@
+     "python/calibration_epoch_reference_map.py": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f",
+     "python/calibration_epoch_runtime.py": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87",
+     "python/calibration_epoch_runtime_binding.json": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e",
+-    "python/campaign.py": "cd41192fabec11e5868bffca1344d785ee6effd2224a3bf8fa2bf46694f01cf5",
++    "python/campaign.py": "16c7409256d6ad94a668298252ef2ba70bbb8b41add26bd11120aa72f7658784",
+     "python/controller.py": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15",
+     "python/helper_capture.py": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+     "python/layer_boundary.py": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+@@ -22,13 +22,13 @@
+     "python/model_production_adapter/excluded.py": "dd8d9a48b8d93c686fd76db5dd582134eb30a3bd5c3a86ab09e5e74f1272aa05",
+     "python/model_production_adapter/issuer-pins.json": "bc8bf5c38d5de3e4f62627e4fd812049fa7b3172352e37e90e49d7fc9b578df4",
+     "python/model_production_adapter/native_issuer.py": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819",
+-    "python/model_production_adapter/operations_hook.py": "a8f6850ebae739a5a54417e74b999a698cd87dc5a03c2d00d60f55c234272fa9",
++    "python/model_production_adapter/operations_hook.py": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd",
+     "python/model_production_adapter/pipeline.py": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419",
+-    "python/model_production_adapter/population.py": "dcba7ec7959909fe1d3eac06ff49589be8c811cbe108124c6c3b2c220f7a5272",
++    "python/model_production_adapter/population.py": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+     "python/model_production_adapter/population_assembler.py": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+     "python/model_production_adapter/promotion.py": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc",
+     "python/model_production_adapter/refit.py": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a",
+-    "python/model_production_adapter/runtime/adapter-pins.json": "b6b69bbe37f834bd9ca3f70c490c4dd260ae8f051929c6c5075f3d8bf0ca5ae7",
++    "python/model_production_adapter/runtime/adapter-pins.json": "916f156780806ef9b2dce3b809376e173d29ecd94ce3be1d68866e124cc38cd8",
+     "python/model_production_adapter/runtime/core.py": "15377106ac1fb17e9b977dd0d369ee34656f890bb6a0c2038035189592a9de8e",
+     "python/model_production_adapter/runtime/foundation.py": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229",
+     "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626",

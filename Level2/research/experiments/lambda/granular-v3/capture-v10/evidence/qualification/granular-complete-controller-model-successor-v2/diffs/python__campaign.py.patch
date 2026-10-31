@@ -1,0 +1,20 @@
+--- v1/python/campaign.py
++++ v2/python/campaign.py
+@@ -993,7 +993,7 @@
+ 
+ def dispatch(args, root, config, directory):
+     command = args.command
+-    if command in ('model-freeze4','model-report4','model-replay4','model-refit4'):
++    if command in ('model-inputs4','model-freeze4','model-report4','model-replay4','model-refit4'):
+         from model_production_adapter.operations_hook import execute
+         return execute(args, root, config, directory, require_gate, verify_sources)
+     if command == 'prepare':
+@@ -1227,7 +1227,7 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('command', choices=['prepare', 'historical', 'references', 'verify-local', 'freeze-source', 'verify-archive', 'build', 'forecast', 'usage', 'inputs', 'input-heads', 'deploy', 'smoke',
+         'readiness', 'stress', 'calibration', 'overhead', 'qualification', 'operator-mapping', 'auxiliary', 'discovery', 'freeze', 'confirmation',
+-        'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal', 'model-freeze4', 'model-report4', 'model-replay4', 'model-refit4'])
++        'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal', 'model-inputs4', 'model-freeze4', 'model-report4', 'model-replay4', 'model-refit4'])
+     parser.add_argument('--deployment-purpose', choices=['calibration'], help='Explicit fresh calibration epoch creation; ordinary deploy remains unchanged.')
+     parser.add_argument('--root', type=Path, default=ROOT)
+     parser.add_argument('--auxiliary-role-manifest', type=Path)

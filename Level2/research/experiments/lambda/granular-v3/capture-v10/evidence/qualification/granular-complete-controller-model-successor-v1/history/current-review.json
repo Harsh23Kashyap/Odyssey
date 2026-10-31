@@ -1,0 +1,43 @@
+{
+  "active_source_changed": false,
+  "cloud_admission": false,
+  "findings": [],
+  "fixture_candidate_ref": {
+    "bytes": 18233,
+    "path": "evidence/qualification/calibration-recorder-fixture-contract-v1/candidate/tests/test_recorder_fail_stop.py",
+    "sha256": "026c3a66219f75adc935e8774f25ee6dc36897db71b934bcd44a90e2252abb08"
+  },
+  "independent_test_action_id": "5908efa34c784db8ae68593eba37298c",
+  "install_plan_ref": {
+    "bytes": 3497,
+    "path": "evidence/qualification/calibration-recorder-fixture-contract-v1/install-plan.json",
+    "sha256": "896275841f9cd1151d4c826af9f7a31454f83936ab4ce15575ce86d26e0f2987"
+  },
+  "inventory_ref": {
+    "bytes": 1941,
+    "path": "evidence/qualification/calibration-recorder-fixture-contract-v1/inventory.json",
+    "sha256": "03d951b333f587fefa8c22f9dae495a34c70cf8bca4feeeedd93367482fa53c1"
+  },
+  "limitations": [
+    "This finite source compatibility review is not installation approval, full installed qualification, canonical/gate success, source equivalence proof or cloud admission. Root must run actual qualified transaction and renewed source/full local checks.",
+    "No attempt allocation change, stop acknowledgement or dispatch authorized; original warm helper failure is not proven fixed."
+  ],
+  "prior_contract_review_ref": {
+    "bytes": 5845,
+    "path": "evidence/qualification/calibration-recorder-fixture-contract-v1/history/prior-9ff-contract-review.json",
+    "sha256": "9ff857b371f2ec170135f40fa585b8f30cd542bb1a99c3bbffbbbed571eeb231"
+  },
+  "schema_version": 1,
+  "source_contract_ref": {
+    "bytes": 8641,
+    "path": "python/calibration_epoch_auditor_contract.json",
+    "sha256": "c99f0bf34d4e94cad297443f07bb7fffbb2a4981eece9a06275f23257fa4a444"
+  },
+  "status": "BOUNDED_GO_FOR_CALIBRATION_EPOCH_AUDITOR_SOURCE_COMPATIBILITY_NOT_CLOUD_ADMISSION",
+  "tests_passed": 13,
+  "verified": [
+    "All inventoried bytes verified. Exact fixture diff adds only explicit keyword-only worker_selection=None and assertIsNone(worker_selection). Auditor None and strict kwargs=={} checks remain.",
+    "Exactly one of58 managed hashes changes, for the test fixture. All other contract fields/history and57 managed hashes unchanged. Old585 contract/9ff review/pointer and test bytes preserved as exact history.",
+    "Narrow plan replaces test and finite contract only; separately required actual review pointer is pending. No production controller/runtime/worker source change."
+  ]
+}
