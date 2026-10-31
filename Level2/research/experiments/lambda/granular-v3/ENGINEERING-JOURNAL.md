@@ -126016,6 +126016,52 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | dc90f7bea84f488f8e327269ffcb6ac0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dc90f7bea84f488f8e327269ffcb6ac0/terminal.json) |
 | 7242d2e0c0044c11908156ff30378245 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7242d2e0c0044c11908156ff30378245/terminal.json) |
 | a68c53d1c8a3435bacecda2616e54c1a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a68c53d1c8a3435bacecda2616e54c1a/terminal.json) |
+| 433cd699eb5a415dbc0971d1b2d2ee7e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/433cd699eb5a415dbc0971d1b2d2ee7e/terminal.json) |
+| 52368d939edc469e89437698acbf3735 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/52368d939edc469e89437698acbf3735/terminal.json) |
+| 2492d664b58649f7aac6db64b89645a0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2492d664b58649f7aac6db64b89645a0/terminal.json) |
+| 9163dde5d3a141f08c2da5df83f4fd90 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9163dde5d3a141f08c2da5df83f4fd90/terminal.json) |
+| cb3b320813ee49c49173cc77c4808a0e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cb3b320813ee49c49173cc77c4808a0e/terminal.json) |
+| 69bd0d2412c843189477c29abb72d8b7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/69bd0d2412c843189477c29abb72d8b7/terminal.json) |
+| 33c78b0c382c49a0941702cbb233565e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/33c78b0c382c49a0941702cbb233565e/terminal.json) |
+| 58da5c8fc2c541ac9a32fd6bcc33cd79 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/58da5c8fc2c541ac9a32fd6bcc33cd79/terminal.json) |
+| 45c0d531ee1d4d618eb0d7ce03bad3cc | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/45c0d531ee1d4d618eb0d7ce03bad3cc/terminal.json) |
+| 6318496091784082b1d358e4c557dbd9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6318496091784082b1d358e4c557dbd9/terminal.json) |
+| ab46f1ab00654dbcba0cf092c386e600 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ab46f1ab00654dbcba0cf092c386e600/terminal.json) |
+| 2b5ee383348b42679a1e0e703a46c0ca | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2b5ee383348b42679a1e0e703a46c0ca/terminal.json) |
+| 6b98f477a67d4858ad4740802cf25d0e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6b98f477a67d4858ad4740802cf25d0e/terminal.json) |
+| d1e5b70e1f2e43e5b43382746743e481 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d1e5b70e1f2e43e5b43382746743e481/terminal.json) |
+| c9a87dee364e4453bbda726e4542077c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c9a87dee364e4453bbda726e4542077c/terminal.json) |
+| feebaa9594a6409cad869a4f1f24dbed | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/feebaa9594a6409cad869a4f1f24dbed/terminal.json) |
+| 014630e49b5046e280212f08963f20d9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/014630e49b5046e280212f08963f20d9/terminal.json) |
+| 0dea146dd3d3454487d5dfa18c4264fa | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0dea146dd3d3454487d5dfa18c4264fa/terminal.json) |
+| 8689968ec8c84b5792ceda8df5d00851 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8689968ec8c84b5792ceda8df5d00851/terminal.json) |
+| 0ead0e2dcf1446fe95fa1b70c6c357df | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0ead0e2dcf1446fe95fa1b70c6c357df/terminal.json) |
+| 71f99ec9bc2b443c89cb2522ff0805d9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/71f99ec9bc2b443c89cb2522ff0805d9/terminal.json) |
+| 334a2033f41b407390c8bc29d91c0e08 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/334a2033f41b407390c8bc29d91c0e08/terminal.json) |
+| a47ad5433c7546188d5000197aa22af8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a47ad5433c7546188d5000197aa22af8/terminal.json) |
+| bacf428844c34e5f99bde4a9a31af3e5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bacf428844c34e5f99bde4a9a31af3e5/terminal.json) |
+| 18d242a9eb8b40df88cf241ff58a2912 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/18d242a9eb8b40df88cf241ff58a2912/terminal.json) |
+| 2deb8022fe1d43a4ae1e1f4dd6202c98 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2deb8022fe1d43a4ae1e1f4dd6202c98/terminal.json) |
+| c5a65733a55d464e8f0627893c3c8808 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c5a65733a55d464e8f0627893c3c8808/terminal.json) |
+| f3e082b4185845cab9d74c6ed0003f7c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f3e082b4185845cab9d74c6ed0003f7c/terminal.json) |
+| f63e3b3e12d74298aa25a67f76ae4f1a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f63e3b3e12d74298aa25a67f76ae4f1a/terminal.json) |
+| f5f953e294c94319b06282f50e117ff5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f5f953e294c94319b06282f50e117ff5/terminal.json) |
+| a4a1709c6bba49e98bb89b9a11e5c335 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a4a1709c6bba49e98bb89b9a11e5c335/terminal.json) |
+| 56f23de8836741729ac145e8b734b3bf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/56f23de8836741729ac145e8b734b3bf/terminal.json) |
+| d9fe0329b5fa45f8adff5c082e4366f7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d9fe0329b5fa45f8adff5c082e4366f7/terminal.json) |
+| 57f21bceb6e94a2ab71dabfdee90dd91 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/57f21bceb6e94a2ab71dabfdee90dd91/terminal.json) |
+| b0642a5e6d0d44e78f341b7777301a77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b0642a5e6d0d44e78f341b7777301a77/terminal.json) |
+| 0d99cc649a0b40fbb6919dc8f4cb9e4d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0d99cc649a0b40fbb6919dc8f4cb9e4d/terminal.json) |
+| ca75fdf949d54d9d8384ecd0fdefe9e2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ca75fdf949d54d9d8384ecd0fdefe9e2/terminal.json) |
+| fab64cc9a6aa469e9ca6640b91706bfd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fab64cc9a6aa469e9ca6640b91706bfd/terminal.json) |
+| 41626e9859a14f8885ff1a8928f75ef8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/41626e9859a14f8885ff1a8928f75ef8/terminal.json) |
+| c09a4c6333b44b8fa8d11f7fbedb30ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c09a4c6333b44b8fa8d11f7fbedb30ff/terminal.json) |
+| 8992a456d4ad454db9d332bb5c128a84 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8992a456d4ad454db9d332bb5c128a84/terminal.json) |
+| f67ecfe4178d4687b7dfac54d5b2f073 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f67ecfe4178d4687b7dfac54d5b2f073/terminal.json) |
+| c6ace679179244c2b0a62ddfbba66d3a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c6ace679179244c2b0a62ddfbba66d3a/terminal.json) |
+| 4b0aba56e72f496bac7eccea07074721 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4b0aba56e72f496bac7eccea07074721/terminal.json) |
+| bcaa37d646d847c2b81395fff24bad24 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bcaa37d646d847c2b81395fff24bad24/terminal.json) |
+| 08d680cfea2c447c827571c4bf76d46d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08d680cfea2c447c827571c4bf76d46d/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -215868,6 +215914,1280 @@ python3 -c 'from pathlib import Path;import hashlib; p=Path("evidence/qualificat
 [Machine receipt](capture-v10/evidence/actions/a68c53d1c8a3435bacecda2616e54c1a/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 433cd699eb5a415dbc0971d1b2d2ee7e</summary>
+
+**Why:** Independent epoch structural boundary tests: actual native cell-generator metadata and synthetic ledger only; no real ledger or activation
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-capture-epoch-independent-review-v1 -p 'test_*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:21:48.401592+00:00 · **UTC completion:** 2026-10-31T00:21:48.550369+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/433cd699eb5a415dbc0971d1b2d2ee7e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 52368d939edc469e89437698acbf3735</summary>
+
+**Why:** Independent frozen calibration epoch diagnostic twelve-test regression, synthetic records only; no actual ledger/admission
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-capture-epoch-v1 -p 'test_*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:22:20.358572+00:00 · **UTC completion:** 2026-10-31T00:22:20.472889+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/52368d939edc469e89437698acbf3735/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2492d664b58649f7aac6db64b89645a0</summary>
+
+**Why:** Create separate staged epoch-v2 successor enforcing exact calibration roster and canonical published versions; preserve frozen v1
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import hashlib; b=Path("evidence/qualification"); old=b/"calibration-capture-epoch-v1"; new=b/"calibration-capture-epoch-v2"; new.mkdir(); p=old/"epoch_protocol.py"; raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=="bce1df2b495a6a606af2903f1dbbed7624f1887b57020942c6607601a53c81eb"; s=raw.decode().replace("STAGED_CALIBRATION_CAPTURE_EPOCH_V1","STAGED_CALIBRATION_CAPTURE_EPOCH_V2"); needle="    identity = context[\"native_identity\"]"; needle=needle.replace(chr(34),chr(39)); insertion="    expected_cells = {f\"{q}-sf{sf}-m{memory}-n1\": memory for q in (\"Q3\", \"Q6\", \"Q9\") for sf in (1, 2, 5, 10) for memory in (1769, 3072, 6144, 10240)}\n    need({c[\"cell_id\"]: c[\"memory_mb\"] for c in cells} == expected_cells, \"EXACT_NATIVE_CALIBRATION_MATRIX\")\n    need(context.get(\"campaign_id\") == \"lambda-granular-v3-capture-r10\", \"EXACT_CAMPAIGN_ID\")\n"; assert s.count(needle)==1;s=s.replace(needle,insertion+needle); a="row[\"version\"].isdigit() and int(row[\"version\"]) >= 1".replace(chr(34),chr(39)); assert s.count(a)==1;s=s.replace(a,a+" and str(int(row[\"version\"])) == row[\"version\"]".replace(chr(34),chr(39))); (new/"epoch_protocol.py").write_text(s); t=(old/"test_epoch_protocol.py").read_text(); start=t.index("    cells = [{"); end=t.index("    def runtime(prefix):",start); replacement="    cells = [{\"cell_id\": f\"{q}-sf{sf}-m{memory}-n1\", \"memory_mb\": memory} for q in (\"Q3\", \"Q6\", \"Q9\") for sf in (1, 2, 5, 10) for memory in (1769, 3072, 6144, 10240)]\n    special = (\"Q6-sf1-m3072-n1\", p.CAP9_CELL)\n    ordinary = [c for c in cells if c[\"cell_id\"] not in special]\n    cells = ordinary[:2] + [next(c for c in cells if c[\"cell_id\"] == cid) for cid in special] + ordinary[2:]\n";t=t[:start]+replacement+t[end:];t=t.replace("synthetic-campaign","lambda-granular-v3-capture-r10");(new/"test_epoch_protocol.py").write_text(t); print("Created separate v2 source and adapted synthetic matrix fixtures; activation remains disabled")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:22:56.988147+00:00 · **UTC completion:** 2026-10-31T00:22:57.027738+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2492d664b58649f7aac6db64b89645a0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9163dde5d3a141f08c2da5df83f4fd90</summary>
+
+**Why:** Test epoch-v2 exact native matrix, campaign and canonical-version boundaries plus inherited provenance regressions
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-capture-epoch-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:23:09.180843+00:00 · **UTC completion:** 2026-10-31T00:23:09.297083+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9163dde5d3a141f08c2da5df83f4fd90/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cb3b320813ee49c49173cc77c4808a0e</summary>
+
+**Why:** Freeze staged epoch-v2 boundary fixes and document limits without altering predecessor or active controller
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path; import json,hashlib; d=Path("evidence/qualification/calibration-capture-epoch-v2"); (d/"README.md").write_text("# Staged capture-epoch v2 boundary fixes\n\nThis is an inactive successor to the preserved v1 diagnostic. It enforces exactly Q3/Q6/Q9 × SF1/2/5/10 × memory1769/3072/6144/10240 × N1, with cell identifiers matching memory. It requires the exact campaign context and canonical positive published-version strings, rejecting aliases such as01.\n\nRoot action9163dde5d3a141f08c2da5df83f4fd90 passed18 synthetic tests: the inherited12 provenance/state regressions and6 scope/version boundary tests. Matrix names in invented fixtures are realistic identifiers; their observations and component bytes remain synthetic.\n\nActivation is still unconditionally refused. Exact campaign context does not authenticate the campaign inside original request bytes. Real native qualification, trace/archive/platform proof issuers, owner cap-exception receipt binding, current atomic shared budgets, genuine new runtime qualification and native controller/export integration remain unimplemented and require review. This code neither fixes nor reproduces the AWS allocation failure. No active source, original ledger, gate, cloud resource or cap was changed.\n\nThe original v1 and its independent defect report remain preserved; do not substitute this source into v1 identities or treat test success as campaign admission.\n"); files={p.name:{"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(d.iterdir()) if p.is_file()}; doc={"status":"STAGED_V2_NO_ACTIVATION","test_action":"9163dde5d3a141f08c2da5df83f4fd90","tests_passed":18,"files":files,"active_source_changed":False,"activation_allowed":False}; p=d/"source-identities.json";f=p.open("x");json.dump(doc,f,indent=2,sort_keys=True);f.write("\n");f.close();print(hashlib.sha256(p.read_bytes()).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:23:26.376243+00:00 · **UTC completion:** 2026-10-31T00:23:26.414569+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cb3b320813ee49c49173cc77c4808a0e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 69bd0d2412c843189477c29abb72d8b7</summary>
+
+**Why:** Independent epochv2 exactnative scope/canonicalversion delta and inherited synthetic protocol regressions; no actual ledger/admission
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-capture-epoch-v2 -p 'test_*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:24:15.431940+00:00 · **UTC completion:** 2026-10-31T00:24:15.547305+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/69bd0d2412c843189477c29abb72d8b7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 33c78b0c382c49a0941702cbb233565e</summary>
+
+**Why:** Reconstruct exact complete calibration-cell roster using pinned native CellState and immutable original prefix; no admission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/build_cell_roster.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:24:16.504237+00:00 · **UTC completion:** 2026-10-31T00:24:16.760794+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/33c78b0c382c49a0941702cbb233565e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 58da5c8fc2c541ac9a32fd6bcc33cd79</summary>
+
+**Why:** Record original native completed-cell reconstruction and staged v2 boundary corrections
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path; p=Path("../ENGINEERING-JOURNAL.md"); p.open("a").write("\n\n### Original native cell-state roster and staged validator boundary fixes\n\nRoot33c78b0c382c49a0941702cbb233565e reconstructed37 completed calibration cells/111 retained observations with every205 original dispatch charged. The diagnostic compiles only CellState from exact controller848ed bytes and binds config68d and immutable original prefix9a7bd1. Its output lists every original whole-cell attempt, line hash, runtime/request identity and artifact-index path. It neither validates remote archive proof afresh nor authorizes carryforward. No original ledger or gate changed.\n\nIndependent review of staged epoch-v1 found permissive roster IDs and published-version aliases. Separate root epoch-v2 action2492d664b58649f7aac6db64b89645a0 enforces the exact native48-cell calibration matrix and canonical numeric versions, with exact campaign context. Action9163dde5d3a141f08c2da5df83f4fd90 passed18 synthetic tests; cb3b320813ee49c49173cc77c4808a0e froze its separate source inventory. V1 stays untouched. Context campaign equality is not original-request campaign authentication; actual native component proofs, owner cap-exception bindings and runtime/canonical integration remain required. Both validators refuse activation.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:24:34.044698+00:00 · **UTC completion:** 2026-10-31T00:24:34.077567+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/58da5c8fc2c541ac9a32fd6bcc33cd79/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 45c0d531ee1d4d618eb0d7ce03bad3cc</summary>
+
+**Why:** Locate original hash-bound full-GET job/result and admitted terminal files for every completed-cell eligible attempt; no native replay or SDK
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/locate_original_audit_refs.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:26:32.541845+00:00 · **UTC completion:** 2026-10-31T00:26:32.611881+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/calibration-prefix-native-review-v1/locate_original_audit_refs.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/45c0d531ee1d4d618eb0d7ce03bad3cc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6318496091784082b1d358e4c557dbd9</summary>
+
+**Why:** Inventory completed-cell original audit refs while explicitly recording missing local job/result bytes; preserve first failed lookup
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/locate_original_audit_refs_v2.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:27:04.248010+00:00 · **UTC completion:** 2026-10-31T00:27:04.925384+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6318496091784082b1d358e4c557dbd9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ab46f1ab00654dbcba0cf092c386e600</summary>
+
+**Why:** Locate hash-bound original audit refs including separate calibration reconciliation receipts; preserve earlier lookup and explicit gaps
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/locate_original_audit_refs_v3.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:27:34.455087+00:00 · **UTC completion:** 2026-10-31T00:27:35.223225+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ab46f1ab00654dbcba0cf092c386e600/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2b5ee383348b42679a1e0e703a46c0ca</summary>
+
+**Why:** Resolve original calibration audit refs across the historical measurement wrappers by exact session/job/hash; no protected block reads
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/locate_original_audit_refs_v4.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:28:08.768696+00:00 · **UTC completion:** 2026-10-31T00:28:09.615561+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2b5ee383348b42679a1e0e703a46c0ca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6b98f477a67d4858ad4740802cf25d0e</summary>
+
+**Why:** Complete original audit-reference inventory including historical calibration32 reconciliation directories; exact session/job/hash only
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/locate_original_audit_refs_v5.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:28:31.464555+00:00 · **UTC completion:** 2026-10-31T00:28:32.502989+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6b98f477a67d4858ad4740802cf25d0e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d1e5b70e1f2e43e5b43382746743e481</summary>
+
+**Why:** Restore two exact missing original calibration auditor job/result objects by saved hash; read-only S3 GET, no invocation
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -c 'import boto3,json,hashlib;from pathlib import Path;from botocore.config import Config; sid="19ee8e0f-6924-4b29-88c7-c5a323b1c8aa"; base=Path("evidence/qualification/calibration-original-job-rehydration-v1")/sid; binding=json.loads(Path("python/archive_auditor_binding.json").read_bytes())["binding"];assert binding["bucket"]=="harsh-lambda-full-v1-356764711652" and binding["session_prefix"]=="campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1";s=boto3.Session(profile_name="edinburgh-shyam",region_name="us-west-1"); cfg=Config(connect_timeout=5,read_timeout=20,retries={"total_max_attempts":1});assert s.client("sts",config=cfg).get_caller_identity()["Account"]=="356764711652"; c=s.client("s3",config=cfg); items=[("jobs",3929,"e74ccc27689bcccafbc6cde1f8563755bd61dec4e791b030ad087ff1a4089c80"),("results",8426,"e8714f3ae6b0d2e2904810e2d364559d26985a6bcc1ad83f931321de2e916cb7")]; receipts=[]
+for kind,n,sha in items:
+ key=binding["session_prefix"]+"/"+sid+"/"+kind+"/job-00000000.json";res=c.get_object(Bucket=binding["bucket"],Key=key);body=res["Body"]
+ try:raw=body.read(n+1)
+ finally:body.close()
+ assert len(raw)==n and hashlib.sha256(raw).hexdigest()==sha;json.loads(raw);p=base/kind/"job-00000000.json";p.parent.mkdir(parents=True,exist_ok=True);f=p.open("xb");f.write(raw);f.close();receipts.append({"path":str(p),"key":key,"bytes":n,"sha256":sha,"version_id":res.get("VersionId"),"verification":"ORIGINAL_RECEIPT_FULL_GET_SHA256_SIZE"})
+p=base/"rehydration-receipt.json";f=p.open("x");json.dump({"status":"ORIGINAL_JOB_RESULT_BYTES_RESTORED_NOT_NEW_AUDIT","objects":receipts,"lambda_invocations":0},f,indent=2);f.write("\n");f.close();print(json.dumps({"status":"RESTORED","objects":len(receipts)}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:29:16.781319+00:00 · **UTC completion:** 2026-10-31T00:29:20.368056+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d1e5b70e1f2e43e5b43382746743e481/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c9a87dee364e4453bbda726e4542077c</summary>
+
+**Why:** Verify closed original audit-reference inventory after exact two-object S3 restoration
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/locate_original_audit_refs_v6.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:29:29.703282+00:00 · **UTC completion:** 2026-10-31T00:29:30.949752+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c9a87dee364e4453bbda726e4542077c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · feebaa9594a6409cad869a4f1f24dbed</summary>
+
+**Why:** Record completed original audit-reference closure and exact read-only S3 restoration, including failed early lookup
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;p=Path("../ENGINEERING-JOURNAL.md");p.open("a").write("\n\n### Original completed-cell audit references closed locally\n\nFirst lookup45c0d531ee1d4d618eb0d7ce03bad3cc failed because it searched only one historical measurement-wrapper family; no output/admission was published. Separate v2–v5 diagnostic inventories preserved explicit gaps while resolving older measurement-fault and calibration32 session reconciliations by exact session/job/receipt SHA. They never changed original source evidence or counted missing bytes as checked.\n\nThe37 complete cells contain201 eligible original conditioning/retained attempts (111 retained plus90 conditioning, including process resets), not merely the ideal minimum185. Native ref inventory c9a87dee364e4453bbda726e4542077c now locates all201 original job/result/admitted-terminal reference sets with zero missing local job/result bytes. The final missing original session19ee8e0f job0 was restored by exact S3 GET actiond1e5b70e1f2e43e5b43382746743e481:3929-byte job SHAe74ccc27689bcccafbc6cde1f8563755bd61dec4e791b030ad087ff1a4089c80 and8426-byte result SHAe8714f3ae6b0d2e2904810e2d364559d26985a6bcc1ad83f931321de2e916cb7 match original receipt hashes. No auditor/Lambda query was invoked.\n\nThis is local byte/reference closure, not full native issuer replay or carryforward admission. A calibration-only native binder is being developed separately to replay the original request/response/platform/archive/session validations. Existing active guards, original205 charges and failed outcomes remain unchanged.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:29:46.830400+00:00 · **UTC completion:** 2026-10-31T00:29:46.863020+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/feebaa9594a6409cad869a4f1f24dbed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 014630e49b5046e280212f08963f20d9</summary>
+
+**Why:** Replay pinned native original audit-result validator and exact admitted session terminal chain for all completed-cell references; no SDK or epoch admission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/replay_audit_results.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:31:04.822810+00:00 · **UTC completion:** 2026-10-31T00:31:05.329456+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/014630e49b5046e280212f08963f20d9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0dea146dd3d3454487d5dfa18c4264fa</summary>
+
+**Why:** Independently validate corrected main6 member-root and full selected source bytes before actual compression
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/main-fetch-warm-fixture-v2/archive-v2/tests -p test_main6_archive_v2.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:32:04.785876+00:00 · **UTC completion:** 2026-10-31T00:32:05.140505+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0dea146dd3d3454487d5dfa18c4264fa/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8689968ec8c84b5792ceda8df5d00851</summary>
+
+**Why:** Build corrected reviewed main6 archive with exact471 members and unchanged disk/size limits
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/main-fetch-warm-fixture-v2/archive-v2/build_bundle.py --build
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:32:15.489891+00:00 · **UTC completion:** 2026-10-31T00:32:16.460057+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8689968ec8c84b5792ceda8df5d00851/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0ead0e2dcf1446fe95fa1b70c6c357df</summary>
+
+**Why:** Verify every local artifact byte in the201 original completed-cell indexes; retain original remote-proof scope and no admission
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import json,hashlib;from pathlib import Path;root=Path(".").resolve();rpath=root/"evidence/qualification/calibration-prefix-native-review-v1/original-native-audit-refs-v6.json";rb=rpath.read_bytes();roster=json.loads(rb);assert roster["attempt_count"]==201; h=lambda b:hashlib.sha256(b).hexdigest(); checked=[];total=0
+for r in roster["attempts"]:
+ ir=r["artifact_index_ref"];p=root/ir["path"];b=p.read_bytes();assert len(b)==ir["bytes"] and h(b)==ir["sha256"];idx=json.loads(b);base=p.parent
+ for item in idx["artifacts"]:
+  q=root/item["path"];assert q.resolve().is_relative_to(base.resolve()) and not q.is_symlink();assert not item.get("compression");digest=hashlib.sha256();n=0
+  with q.open("rb") as f:
+   for block in iter(lambda:f.read(1048576),b""):digest.update(block);n+=len(block)
+  assert n==item["bytes"] and digest.hexdigest()==item["sha256"];remote=item["remote_verification"];assert remote["verification"]=="DOWNLOADED_FULL_OBJECT_SHA256" and remote["sha256"]==item["sha256"] and remote["bytes"]==n;total+=n;checked.append({"attempt_id":r["attempt_id"],"path":item["path"],"bytes":n,"sha256":item["sha256"]})
+assert len(checked)==2412 and total==370122166;p=root/"evidence/qualification/calibration-prefix-native-review-v1/local-index-byte-verification.json";doc={"status":"ORIGINAL_LOCAL_INDEX_BYTES_VERIFIED_NOT_EPOCH_ADMISSION","reference_inventory_sha256":h(rb),"local_artifact_entries":len(checked),"bytes":total,"artifacts":checked,"raw_remote_trace_downloads":0,"activation_allowed":False};f=p.open("x");json.dump(doc,f,indent=2,sort_keys=True);f.write("\n");f.close();print(json.dumps({"entries":len(checked),"bytes":total,"sha256":h(p.read_bytes())}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:32:34.332954+00:00 · **UTC completion:** 2026-10-31T00:32:35.351097+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0ead0e2dcf1446fe95fa1b70c6c357df/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 71f99ec9bc2b443c89cb2522ff0805d9</summary>
+
+**Why:** Record native original audit replay, local byte closure and corrected main6 bundle result
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;p=Path("../ENGINEERING-JOURNAL.md");p.open("a").write("\n\n### Original native audit replay and local artifact-byte closure\n\nRoot014630e49b5046e280212f08963f20d9 replayed exact native archive_auditor_session3612 validate_audit_result for all201 original completed-cell eligible attempts. Each original job/result SHA/size matches its recorded full-GET receipt; manifest/request campaign/block/cell/attempt/prefix/source/request-ID joins passed. Every replayed complete per-job trace/byte result matched its original receipt fields. Unique native auditor DISPATCH/OUTCOME raw-line SHA/package/version and exact admitted terminal path/hash/status links passed; complete selected jobs inside legitimately PARTIAL sessions remain distinct from full session completion. Replay proof SHA05a70ec350f1539aefe501097708eec46f595cbcd76e6bd9329b96929ea365c3. This is original receipt replay, not a new remote raw-trace download or epoch admission.\n\nRoot0ead0e2dcf1446fe95fa1b70c6c357df independently hashed all2412 locally indexed artifact entries/370122166 bytes, preserving original remote verification identity checks. Zero missing/mismatched local payloads; proof SHAb29c794655fdf4f4d94beded7898694f3371ccdba8358f7b9046ab28759aa6fa. Full invoke/platform/helper/collector/application binding remains under separate native-binder review.\n\nRoot source review found archive-v1 passed capture root into a core whose member paths were qualification-relative. Its metadata-only preflight could not detect this payload-resolution bug. V1 remains preserved and was never built/uploaded. Separate archive-v2 corrected the member root, retained the exact reviewed core, and passed independent small fixture plus all471-source rehash tests0dea146dd3d3454487d5dfa18c4264fa. Actual build8689968ec8c84b5792ceda8df5d00851 produced4540456-byte main6 bundle SHAdf7bb8b32b6c6d4f2c31d22758a06b6e9666156ac5b056725e52968f14fb4a80, index SHA066d4ffc8d71d62fc972337c8bf72f024deb5ea5c572ec4472d4f3c2a2e70830.471 members/58669189 uncompressed bytes. This main6 bundle is local only; no remote archival claim before its separate uploader completes. R3 remote archive remains fully verified and unaffected.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:33:03.709788+00:00 · **UTC completion:** 2026-10-31T00:33:03.742002+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/71f99ec9bc2b443c89cb2522ff0805d9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 334a2033f41b407390c8bc29d91c0e08</summary>
+
+**Why:** Replay exact original invocation response, executed version, request joins and native REPORT parser for all201 completed-cell eligible attempts
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/replay_invocation_platform.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:33:44.946401+00:00 · **UTC completion:** 2026-10-31T00:33:45.469348+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/334a2033f41b407390c8bc29d91c0e08/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a47ad5433c7546188d5000197aa22af8</summary>
+
+**Why:** Record original invocation and REPORT byte replay for every201 completed-cell eligible attempt
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;p=Path("../ENGINEERING-JOURNAL.md");p.open("a").write("\n\n### Original invocation and platform REPORT replay passed\n\nRoot334a2033f41b407390c8bc29d91c0e08 checked all201 original completed-cell eligible attempts: original request SHA/campaign/calibration/fetch_only scope, invoke-metadata StatusCode200 and exact published version, no FunctionError, response/request/observation/platform request-ID and correlation joins, exact pinned qualification2843 platform_report output equality with saved platform fields, and requested/reported memory equality. The derived receipt retains SHA/size refs for each original request, invoke metadata, response and platform-tail byte file. No SDK call, new invocation, epoch admission or claim of SQL correctness. Fetch-only correctness remains input-integrity evidence. Full helper/resource/collector/application closure is still separately required.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:34:22.166345+00:00 · **UTC completion:** 2026-10-31T00:34:22.201186+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a47ad5433c7546188d5000197aa22af8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bacf428844c34e5f99bde4a9a31af3e5</summary>
+
+**Why:** Replay original application-completion byte provenance, monotonic boundary and model-partition validation for all201 completed-cell eligible attempts
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 python3 -B -c 'from pathlib import Path;import json,hashlib;root=Path(".").resolve();h=lambda b:hashlib.sha256(b).hexdigest();assert h(Path("python/application_timing.py").read_bytes())=="17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825";from application_timing import validate_completion,model_partition;raw=Path("evidence/raw/calibration.jsonl").read_bytes();assert h(raw)=="9a7bd1d4af96d45c44915979b1104ddd2a6ebac4221642689ab8d77bc4b6ab1c";rows=[json.loads(l) for l in raw.splitlines()];ds={r["attempt_id"]:r for r in rows if r["record_type"]=="DISPATCH"};os={r["attempt_id"]:r for r in rows if r["record_type"]=="OUTCOME"};subjects=json.loads(Path("evidence/qualification/calibration-prefix-native-review-v1/original-native-audit-refs-v6.json").read_bytes())["attempts"];checked=[]
+def bound(ref):
+ p=root/ref["path"];assert p.resolve().is_relative_to(root) and not p.is_symlink();b=p.read_bytes();assert len(b)==ref["bytes"] and h(b)==ref["sha256"];return b
+for subject in subjects:
+ aid=subject["attempt_id"];o=os[aid]["observation"];d=ds[aid];rq=(root/d["request_path"]).read_bytes();assert h(rq)==d["request_sha256"];request=json.loads(rq);prov=o["application_completion_provenance"];a=bound(prov["original_worker_bytes"]);b=bound(prov["verified_remote"]);assert a==b;value=json.loads(a);assert value==o["application_completion"];remote=prov["verified_remote"]["remote_verification"];assert remote["verification"]=="DOWNLOADED_FULL_OBJECT_SHA256" and remote["sha256"]==h(a) and remote["bytes"]==len(a);index=json.loads(bound(subject["artifact_index_ref"]));assert any(i["path"]==prov["verified_remote"]["path"] and i["sha256"]==h(a) and i["bytes"]==len(a) for i in index["artifacts"]);completion=validate_completion(value,request,o);assert model_partition(o,completion)==o["model_stages_ns"];checked.append({"attempt_id":aid,"completion_sha256":h(a),"original_ref":prov["original_worker_bytes"],"archived_ref":{k:prov["verified_remote"][k] for k in ("path","bytes","sha256")}})
+assert len(checked)==201;p=Path("evidence/qualification/calibration-prefix-native-review-v1/native-application-completion-replay.json");f=p.open("x");json.dump({"status":"ORIGINAL_COMPLETION_BYTES_AND_NATIVE_BOUNDARIES_REPLAYED_NOT_EPOCH_ADMISSION","attempts":checked,"count":201,"sdk_calls":0,"activation_allowed":False},f,indent=2,sort_keys=True);f.write("\n");f.close();print(json.dumps({"attempts":201,"sha256":h(p.read_bytes())}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:35:01.428660+00:00 · **UTC completion:** 2026-10-31T00:35:01.921205+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bacf428844c34e5f99bde4a9a31af3e5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 18d242a9eb8b40df88cf241ff58a2912</summary>
+
+**Why:** Replay original helper receipt, target-resource identity, retention and collector journal validators for all201 completed-cell eligible attempts using verified local control artifacts
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 python3 -B -c 'from pathlib import Path;import json,hashlib;root=Path(".").resolve();h=lambda b:hashlib.sha256(b).hexdigest();assert h(Path("python/helper_capture.py").read_bytes())=="31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208";assert h(Path("python/qualification.py").read_bytes())=="2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a";from helper_capture import validate_receipt,audit_target_samples,audit_retained_chunks;from qualification import audit_collector_s3_journal;cb=Path("config/campaign.json").read_bytes();assert h(cb)=="68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da";cfg=json.loads(cb);raw=Path("evidence/raw/calibration.jsonl").read_bytes();assert h(raw)=="9a7bd1d4af96d45c44915979b1104ddd2a6ebac4221642689ab8d77bc4b6ab1c";rows=[json.loads(l) for l in raw.splitlines()];ds={r["attempt_id"]:r for r in rows if r["record_type"]=="DISPATCH"};outs={r["attempt_id"]:r for r in rows if r["record_type"]=="OUTCOME"};subjects=json.loads(Path("evidence/qualification/calibration-prefix-native-review-v1/original-native-audit-refs-v6.json").read_bytes())["attempts"];checked=[]
+def bound(item):
+ p=root/item["path"];assert not p.is_symlink() and p.resolve().is_relative_to(root);b=p.read_bytes();assert h(b)==item["sha256"] and len(b)==item["bytes"];return b
+for s in subjects:
+ aid=s["attempt_id"];d=ds[aid];rb=(root/d["request_path"]).read_bytes();assert h(rb)==d["request_sha256"];req=json.loads(rb);obs=outs[aid]["observation"];idx=json.loads(bound(s["artifact_index_ref"]));local=idx["artifacts"];bykey={i["source"]["key"]:i for i in local};cap=obs["helper_capture"];receiptrow=next(i for i in local if i["sha256"]==cap["receipt"]["sha256"] and i["source"]["key"]==cap["receipt"]["key"]);receipt=json.loads(bound(receiptrow));refs=validate_receipt(req,obs,receipt)
+ for ref in refs:
+  key=ref.get("key",ref.get("s3_key"));i=bykey[key];assert i["sha256"]==ref["sha256"] and i["bytes"]==ref["bytes"]
+ target=bykey[req["artifact_prefix"]+"/trace/target-process.jsonl"];resource=audit_target_samples(root/target["path"],receipt);assert resource==cap["resource_identity_audit"] and resource["complete"] is True;traceidx=json.loads(bound(bykey[req["artifact_prefix"]+"/trace/trace-index.json"]));retention,rawrefs=audit_retained_chunks(root/bykey[req["artifact_prefix"]+"/trace/retained-chunks.jsonl"]["path"],traceidx,req);assert retention==cap["retention_integrity_audit"] and retention["complete"] is True and retention["chunk_count"]==receipt["retained_chunk_count"];collector=audit_collector_s3_journal(root,cfg,req,obs,local);stored={k:v for k,v in obs["collector_s3_audit"].items() if k!="evidence"};assert collector==stored and collector["complete"] is True;assert receipt["archive_complete"] and receipt["resources_complete"] and cap["archive_complete"] and cap["resources_complete"];checked.append({"attempt_id":aid,"helper_receipt_sha256":receiptrow["sha256"],"target_ref":{k:target[k] for k in ("path","bytes","sha256")},"resource_complete":True,"retention_complete":True,"collector_complete":True})
+assert len(checked)==201;p=Path("evidence/qualification/calibration-prefix-native-review-v1/native-helper-collector-replay.json");f=p.open("x");json.dump({"status":"ORIGINAL_HELPER_RESOURCE_RETENTION_COLLECTOR_REPLAYED_NOT_EPOCH_ADMISSION","attempts":checked,"count":201,"sdk_calls":0,"activation_allowed":False},f,indent=2,sort_keys=True);f.write("\n");f.close();print(json.dumps({"attempts":201,"sha256":h(p.read_bytes())}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:35:53.488055+00:00 · **UTC completion:** 2026-10-31T00:35:55.658562+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/18d242a9eb8b40df88cf241ff58a2912/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2deb8022fe1d43a4ae1e1f4dd6202c98</summary>
+
+**Why:** Independently test corrected main6 archive uploader guards, conditional-write settlement and actual local preflight before archival
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/main-fetch-warm-fixture-v2/archive-v2/tests -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:36:38.933722+00:00 · **UTC completion:** 2026-10-31T00:36:39.555987+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2deb8022fe1d43a4ae1e1f4dd6202c98/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c5a65733a55d464e8f0627893c3c8808</summary>
+
+**Why:** Root independently verify frozen main6 uploader source and full real-bundle preflight before exact archive upload
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import hashlib,subprocess,sys;from pathlib import Path;p=Path("evidence/qualification/main-fetch-warm-fixture-v2/archive-v2/upload_bundle.py");assert hashlib.sha256(p.read_bytes()).hexdigest()=="98cd433312163624f8d4085911a1a875f45ea55bdd15ff006ec0f50711870d5c";subprocess.run([sys.executable,"-B",str(p),"--preflight-only"],check=True)'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:37:04.683714+00:00 · **UTC completion:** 2026-10-31T00:37:04.881773+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c5a65733a55d464e8f0627893c3c8808/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f3e082b4185845cab9d74c6ed0003f7c</summary>
+
+**Why:** Archive exact reviewed main6 bundle and index using conditional S3 writes and full downloaded member verification; no Lambda invocation
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=python PYTHONDONTWRITEBYTECODE=1 uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/main-fetch-warm-fixture-v2/archive-v2/upload_bundle.py --apply
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:37:15.667799+00:00 · **UTC completion:** 2026-10-31T00:37:51.416208+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f3e082b4185845cab9d74c6ed0003f7c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f63e3b3e12d74298aa25a67f76ae4f1a</summary>
+
+**Why:** Record full original completion/helper/resource/collector replay and reviewed main6 archive transfer start
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;p=Path("../ENGINEERING-JOURNAL.md");p.open("a").write("\n\n### Original completion, helper/resource and collector replay passed\n\nRootbacf428844c34e5f99bde4a9a31af3e5 verified all201 original application-completion records: original worker and archived indexed bytes are identical and hash/size-bound; exact completion/request/observation monotonic identity/split checks and native model_partition equality passed. Derived proof SHAc00b0c06eb4586239e38f10b5dd0d1ee765686b6e38417ee7c2fbabe82d5247d.\n\nRoot18d242a9eb8b40df88cf241ff58a2912 replayed pinned helper31b9 validate_receipt, every declared helper artifact key/SHA/size against the verified local index, audit_target_samples exact equality with original resource audit, audit_retained_chunks exact original integrity/count, and qualification2843 audit_collector_s3_journal exact equality with saved audit excluding its evidence wrapper. All201 passed. Derived proof SHA3af3ceee5247223c73e6af21b6c6b410d91da55dea65dc6f94644059aaeeafed. Original archive/resources flags stayed separate; no worker UUID was substituted for helper PID, no timing target was invented, no SDK/new invocation. These are native original-proof replays, not epoch admission.\n\nMain6 uploader frozen source98cd433312163624f8d4085911a1a875f45ea55bdd15ff006ec0f50711870d5c/inventoryb1ec6220852afa92a5d66911237a3d0b4931a41b0e6b44cdded3ddc5c7504d54 passed12 independent root package tests2deb8022fe1d43a4ae1e1f4dd6202c98 and normal full-bundle preflightc5a65733a55d464e8f0627893c3c8808. It derives destinations from exact config/selection and the real built index shape without altering the existing bundle/index. Conditional two-object S3 upload and full GET member verification now runs under original handle74721; remote success is not yet claimed.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:37:33.683257+00:00 · **UTC completion:** 2026-10-31T00:37:33.715869+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f63e3b3e12d74298aa25a67f76ae4f1a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f5f953e294c94319b06282f50e117ff5</summary>
+
+**Why:** Calibration-only native proof binder synthetic complete chain and adversarial source/manifest/resource/capture/terminal/cap tests; no actual ledger or SDK
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-native-proof-binder-v1 -p 'test_*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:38:13.910948+00:00 · **UTC completion:** 2026-10-31T00:38:14.494926+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f5f953e294c94319b06282f50e117ff5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a4a1709c6bba49e98bb89b9a11e5c335</summary>
+
+**Why:** Record completed main6 S3 full-GET archive and exact receipt identity
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;import json,hashlib;p=Path("evidence/qualification/main-fetch-warm-fixture-v2/archive-v2/main6-bundle-upload-verification-v2.json");b=p.read_bytes();d=json.loads(b);assert d["status"]=="BUNDLE_AND_INDEX_FULL_GET_VERIFIED" and d["member_count"]==471 and d["bundle_verification"]["member_count"]==471;j=Path("../ENGINEERING-JOURNAL.md");j.open("a").write("\n\n### Main6 S3 archive fully verified\n\nActual main6 archival actionf3e082b4185845cab9d74c6ed0003f7c SUCCEEDED. Bundle4540456B SHAdf7bb8b32b6c6d4f2c31d22758a06b6e9666156ac5b056725e52968f14fb4a80 and index126501B SHA066d4ffc8d71d62fc972337c8bf72f024deb5ea5c572ec4472d4f3c2a2e70830 were conditionally written and fully downloaded. Every471 member/58669189 decoded byte matched; verification receipt SHA"+hashlib.sha256(b).hexdigest()+". Local raw output copies remain retained, and original failed archive-v1 remains separate. No benchmark or auditor invocation. Both R3 and main6 diagnostic raw-output selections now have remote bundle/index full-GET evidence. This does not certify the remaining campaign, establish the AWS allocation cause, or admit capture recovery.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:39:05.483482+00:00 · **UTC completion:** 2026-10-31T00:39:05.519885+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a4a1709c6bba49e98bb89b9a11e5c335/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 56f23de8836741729ac145e8b734b3bf</summary>
+
+**Why:** Independently run calibration-only proof-binder tests against pinned native validators; synthetic evidence only and no SDK
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-native-proof-binder-v1 -p test_binder.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:39:45.513667+00:00 · **UTC completion:** 2026-10-31T00:39:46.100417+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/56f23de8836741729ac145e8b734b3bf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d9fe0329b5fa45f8adff5c082e4366f7</summary>
+
+**Why:** Apply frozen reusable native calibration proof binder to one original completed-cell attempt before full201 replay; no SDK or admission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/run_native_binder.py --binder-sha 005f01e328650eaa94f90e4b3deef2868d903dac062652368ed00fe961c30be4 --limit 1 --output native-binder-single-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:40:34.431194+00:00 · **UTC completion:** 2026-10-31T00:40:34.843129+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d9fe0329b5fa45f8adff5c082e4366f7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 57f21bceb6e94a2ab71dabfdee90dd91</summary>
+
+**Why:** Replay frozen reusable native proof binder across all201 original completed-cell eligible attempts after successful real single-attempt check
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/run_native_binder.py --binder-sha 005f01e328650eaa94f90e4b3deef2868d903dac062652368ed00fe961c30be4 --limit 201 --output native-binder-all-v1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:40:39.578116+00:00 · **UTC completion:** 2026-10-31T00:41:17.072974+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/57f21bceb6e94a2ab71dabfdee90dd91/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b0642a5e6d0d44e78f341b7777301a77</summary>
+
+**Why:** Preserve independent read-only original calibration prefix bytes before future epoch work; no hardlinks, ledger edits or admission
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os,json,hashlib,shutil;from pathlib import Path;src=Path("evidence/raw/calibration.jsonl");raw=src.read_bytes();h=lambda b:hashlib.sha256(b).hexdigest();assert h(raw)=="9a7bd1d4af96d45c44915979b1104ddd2a6ebac4221642689ab8d77bc4b6ab1c" and raw.endswith(b"\n");assert shutil.disk_usage(".").free>=48*1024**3+len(raw);base=Path("evidence/qualification/calibration-prefix-native-review-v1/immutable-prefix-v1");base.mkdir();dst=base/"calibration.jsonl";f=dst.open("xb");f.write(raw);f.flush();os.fsync(f.fileno());f.close();assert dst.stat().st_ino!=src.stat().st_ino and dst.stat().st_nlink==1 and h(dst.read_bytes())==h(raw);dst.chmod(0o444);p=base/"prefix-copy-receipt.json";doc={"status":"INDEPENDENT_HASH_BOUND_READ_ONLY_PREFIX_COPY_NOT_EPOCH_ADMISSION","source_path":str(src),"copy_path":str(dst),"bytes":len(raw),"sha256":h(raw),"independent_inode":True,"copy_nlink":1,"read_only_mode":"0444","original_ledger_changed":False,"activation_allowed":False,"immutability_limit":"Owner can still alter filesystem contents; every future use must verify exact size/SHA and prefix contract."};f=p.open("x");json.dump(doc,f,indent=2,sort_keys=True);f.write("\n");f.close();print(json.dumps({"bytes":len(raw),"sha256":h(raw),"receipt_sha256":h(p.read_bytes())}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:42:28.318742+00:00 · **UTC completion:** 2026-10-31T00:42:28.472652+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b0642a5e6d0d44e78f341b7777301a77/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0d99cc649a0b40fbb6919dc8f4cb9e4d</summary>
+
+**Why:** Record reusable201-attempt native binder result and independent original prefix copy in canonical journal
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;p=Path("../ENGINEERING-JOURNAL.md");p.open("a").write("\n\n### Reusable native proof binder passed all201 original attempts\n\nFrozen binder005f01e328650eaa94f90e4b3deef2868d903dac062652368ed00fe961c30be4/inventory2aba174f4350fe1d68ffe6526de01e609dbb8aef94c368aab57612dc811747bf passed6 independent root synthetic tests56f23de8836741729ac145e8b734b3bf. Actual single-attempt root replayd9fe0329b5fa45f8adff5c082e4366f7 passed, followed by full201 original-attempt run57f21bceb6e94a2ab71dabfdee90dd91. Exact request/raw ledger/invocation/platform/index/auditor/job/terminal/helper/resources/collector/application/native qualification checks passed through the reusable private pinned module loader; native sources and read evidence were rechecked after each invocation. Terminal SHAda16b8040017374264087a8975709f4cb4f09e27106670ad1848c4861dda0825 binds201 individual proof receipts. Zero worker/auditor/SDK calls and no timing fitting.\n\nThe result remains ORIGINAL_NATIVE_REPLAY_COMPLETED_NOT_EPOCH_ADMISSION. It does not verify live budgets, owner policy, fresh runtime/native-equivalence, full source closure or current S3 raw trace bytes. The binder whole-ledger input is explicitly pre-append only; a separately reviewed prefix contract is required for future dispatch integration.\n\nRootb0642a5e6d0d44e78f341b7777301a77 independently copied exact original prefix9a7bd1 bytes into immutable-prefix-v1/calibration.jsonl with fsync, different inode, nlink1 and read-only0444 mode. The original ledger remains untouched. This is hash-bound evidence, not cryptographic immutability: owner filesystem writes remain possible and every future use must verify exact identity. No hardlink to appendable history or epoch activation.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:42:41.413408+00:00 · **UTC completion:** 2026-10-31T00:42:41.445719+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0d99cc649a0b40fbb6919dc8f4cb9e4d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ca75fdf949d54d9d8384ecd0fdefe9e2</summary>
+
+**Why:** Preserve independent original auditor-ledger and source-freeze snapshots for explicit future historical proof binding; originals untouched
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import os,json,hashlib,shutil;from pathlib import Path;h=lambda b:hashlib.sha256(b).hexdigest();base=Path("evidence/qualification/calibration-prefix-native-review-v1/immutable-prefix-v1");inv=json.loads(Path("evidence/qualification/calibration-prefix-native-review-v1/original-native-audit-refs-v6.json").read_bytes());a=inv["analysis_ledger_ref"];pairs=[(Path(a["path"]),"analysis-ledger.jsonl",a["sha256"]),(Path("evidence/source/freeze.json"),"source-freeze.json","8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c")];copies=[]
+for src,name,expected in pairs:
+ raw=src.read_bytes();assert h(raw)==expected;assert shutil.disk_usage(".").free>=48*1024**3+len(raw);dst=base/name;f=dst.open("xb");f.write(raw);f.flush();os.fsync(f.fileno());f.close();assert dst.stat().st_ino!=src.stat().st_ino and dst.stat().st_nlink==1 and h(dst.read_bytes())==expected;dst.chmod(0o444);copies.append({"canonical_original_path":str(src),"snapshot_path":str(dst),"bytes":len(raw),"sha256":expected,"independent_inode":True,"read_only_mode":"0444"})
+p=base/"analysis-and-source-snapshot-receipt.json";f=p.open("x");json.dump({"status":"HISTORICAL_SNAPSHOTS_COPIED_NOT_PREFIX_ADMISSION","copies":copies,"originals_changed":False,"activation_allowed":False,"limit":"Read-only mode is not cryptographic immutability; identity must be reverified."},f,indent=2,sort_keys=True);f.write("\n");f.close();print(json.dumps({"copies":len(copies),"receipt_sha256":h(p.read_bytes())}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:43:58.459318+00:00 · **UTC completion:** 2026-10-31T00:43:58.517948+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ca75fdf949d54d9d8384ecd0fdefe9e2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fab64cc9a6aa469e9ca6640b91706bfd</summary>
+
+**Why:** Staged calibration native binder v2 immutable historical snapshots; synthetic append, freeze replacement, copy mutation, curated-map and unchanged evidence refusal; no actual ledger or SDK
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-native-proof-binder-v2 -p 'test_*.py' -q
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:44:18.866261+00:00 · **UTC completion:** 2026-10-31T00:44:19.708975+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fab64cc9a6aa469e9ca6640b91706bfd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 41626e9859a14f8885ff1a8928f75ef8</summary>
+
+**Why:** Create the frozen binder-v2 exact curated freeze snapshot filename as an independent byte copy; retain prior snapshot and receipts
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;import os,json,hashlib;h=lambda b:hashlib.sha256(b).hexdigest();base=Path("evidence/qualification/calibration-prefix-native-review-v1/immutable-prefix-v1");src=base/"source-freeze.json";raw=src.read_bytes();assert h(raw)=="8bf792cf019c0f6ef69cb3b11340da30e84771b37acf43e1ab9683db86ec800c";dst=base/"freeze.json";f=dst.open("xb");f.write(raw);f.flush();os.fsync(f.fileno());f.close();assert dst.stat().st_ino!=src.stat().st_ino and dst.stat().st_nlink==1;dst.chmod(0o444);p=base/"binder-v2-freeze-name-receipt.json";f=p.open("x");json.dump({"status":"INDEPENDENT_EXACT_CURATED_FILENAME_COPY","retained_source_copy":str(src),"new_copy":str(dst),"bytes":len(raw),"sha256":h(raw),"hardlink_or_symlink":False,"prior_copy_or_receipts_changed":False,"activation_allowed":False},f,indent=2,sort_keys=True);f.write("\n");f.close();print(h(p.read_bytes()))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:45:12.190625+00:00 · **UTC completion:** 2026-10-31T00:45:12.250568+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/41626e9859a14f8885ff1a8928f75ef8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c09a4c6333b44b8fa8d11f7fbedb30ff</summary>
+
+**Why:** Independently test finite historical snapshot binder-v2, including synthetic appends and canonical-freeze replacement; no active ledger mutation
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-native-proof-binder-v2 -p test_binder.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:46:13.930667+00:00 · **UTC completion:** 2026-10-31T00:46:14.776056+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c09a4c6333b44b8fa8d11f7fbedb30ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8992a456d4ad454db9d332bb5c128a84</summary>
+
+**Why:** Prepare separate root runner that supplies explicit finite historical snapshot bindings to frozen binder-v2; original runner preserved
+
+**Command:**
+
+~~~sh
+python3 -B -c 'from pathlib import Path;p=Path("evidence/qualification/calibration-prefix-native-review-v1/run_native_binder.py");q=p.with_name("run_native_binder_v2.py");s=p.read_text().replace("calibration-native-proof-binder-v1/binder.py","calibration-native-proof-binder-v2/binder.py");a="    ledger_path = ROOT / \u0027evidence/raw/calibration.jsonl\u0027\n    ledger_ref = ref(ledger_path)";b="    snapshots = HERE / \u0027immutable-prefix-v1\u0027\n    historical_bindings = []\n    for canonical, filename in binder.PREFIX_COPIES.items():\n        snapshot_path = ROOT / filename\n        snapshot = ref(snapshot_path)\n        assert snapshot_path.stat().st_nlink == 1\n        current = ROOT / canonical\n        assert not current.exists() or current.stat().st_ino != snapshot_path.stat().st_ino\n        original = dict(snapshot, path=canonical)\n        historical_bindings.append({\u0027canonical_ref\u0027: original, \u0027snapshot_ref\u0027: snapshot})\n    old_refs = {b[\u0027canonical_ref\u0027][\u0027path\u0027]: b[\u0027canonical_ref\u0027] for b in historical_bindings}\n    ledger_path = snapshots / \u0027calibration.jsonl\u0027\n    ledger_ref = old_refs[\u0027evidence/raw/calibration.jsonl\u0027]";assert a in s;s=s.replace(a,b);s=s.replace("source_freeze_ref=ref(ROOT / \u0027evidence/source/freeze.json\u0027)","source_freeze_ref=old_refs[\u0027evidence/source/freeze.json\u0027]");s=s.replace("evidence_mode=\u0027ORIGINAL_NATIVE_EVIDENCE_REPLAY\u0027)","evidence_mode=\u0027ORIGINAL_NATIVE_EVIDENCE_REPLAY\u0027, historical_bindings=historical_bindings)");s=s.replace("            assert proof[\u0027activation_allowed\u0027] is False","            assert proof[\u0027activation_allowed\u0027] is False\n            assert proof[\u0027current_canonical_bytes_verified\u0027] is False\n            assert len(proof[\u0027historical_snapshot_provenance\u0027]) == 3");q.open("x").write(s);print("Prepared finite historical snapshot runner; no replay or active-source change")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:46:38.484615+00:00 · **UTC completion:** 2026-10-31T00:46:38.517836+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8992a456d4ad454db9d332bb5c128a84/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f67ecfe4178d4687b7dfac54d5b2f073</summary>
+
+**Why:** Validate one real original calibration proof through explicit historical snapshot bindings before full replay
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/run_native_binder_v2.py --binder-sha c079cda911a6bef9db926a7bee92e5137170d8825bf7a97976b60dbbff2e33b4 --limit 1 --output native-binder-historical-single-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:46:49.680160+00:00 · **UTC completion:** 2026-10-31T00:46:50.110905+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f67ecfe4178d4687b7dfac54d5b2f073/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c6ace679179244c2b0a62ddfbba66d3a</summary>
+
+**Why:** Replay all201 original calibration proofs from three explicit independent historical snapshots; no current suffix credit or epoch admission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/run_native_binder_v2.py --binder-sha c079cda911a6bef9db926a7bee92e5137170d8825bf7a97976b60dbbff2e33b4 --limit 201 --output native-binder-historical-all-v2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:46:56.738412+00:00 · **UTC completion:** 2026-10-31T00:47:33.719718+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c6ace679179244c2b0a62ddfbba66d3a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4b0aba56e72f496bac7eccea07074721</summary>
+
+**Why:** Independently test staged native cell-prefix reconstruction, whole proof-set completeness and charge/failure preservation
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-cell-prefix-binding-v1 -p test_binding.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:49:20.642911+00:00 · **UTC completion:** 2026-10-31T00:49:21.139779+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4b0aba56e72f496bac7eccea07074721/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bcaa37d646d847c2b81395fff24bad24</summary>
+
+**Why:** Bind actual37 completed calibration cells to201 historical native proofs and immutable prefix, validating original cap9 owner policy and resolution without admission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-prefix-native-review-v1/run_cell_prefix_binding.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:50:31.720795+00:00 · **UTC completion:** 2026-10-31T00:50:32.183214+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bcaa37d646d847c2b81395fff24bad24/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 08d680cfea2c447c827571c4bf76d46d</summary>
+
+**Why:** Record historical snapshot replay and actual completed-cell binding with preserved owner exception and all charges
+
+**Command:**
+
+~~~sh
+python3 -c 'from pathlib import Path;p=Path("../ENGINEERING-JOURNAL.md");p.open("a").write("\n\n### Historical snapshot replay and real complete-cell bindings passed\n\nRootca75fdf949d54d9d8384ecd0fdefe9e2 copied original auditor ledger and source manifest independently; root41626e9859a14f8885ff1a8928f75ef8 supplied the frozen v2 exact freeze.json leaf as an additional independent copy without replacing earlier source-freeze.json/receipts. All three curated snapshots have independent inodes, nlink1,0444 mode and exact original hashes. Rootc09a4c6333b44b8fa8d11f7fbedb30ff passed9 synthetic historical-binding tests. One real subjectf67ecfe4178d4687b7dfac54d5b2f073 passed, then all201 original native proofs passedc6ace679179244c2b0a62ddfbba66d3a through binder-v2c079; terminal SHA736fd3fe72a0b050d575f0fc54e9432447653fdd6d677c9a05f0a49e575a72c7. Original references and actual historical-copy provenance remain separate; no new suffix credit or claim that current canonical files were checked as historical bytes.\n\nIndependent source review151b37b8a0630e51b556ec9b15a59d0e382ed2fff294a093411e735f252c7ffd found generic unused-freeze-mapping provenance possible. Root constrained runner always passes exact mapped freeze ref; root cell-prefix wrapper additionally verifies all201 proofs source_freeze_ref equality and all3 historical canonical refs actually appear in checked_evidence_refs. Frozen binder-v2 remains preserved; this specific root route closes that generic caller gap without inventing a blanket admission.\n\nRoot4b0aba56e72f496bac7eccea07074721 passed7 cell-prefix module tests. Actual rootbcaa37d646d847c2b81395fff24bad24 then bound37 complete cells/201 native proofs/all205 charged dispatches to exact original append-only prefix. Proof SHA3cc01e658fe89ed540c16a430384e318ff8e9a87b31ecb5acac6b1ba82b13e5c. In addition to pinned original CellState/fatal guards, the wrapper validated original cap policyce298 functions and exact owner830 consent plus original ambiguity resolution through validate/validate_resolution/normalized(config688). Complete cells contain no identity/correctness qualification errors; unknown resolution remains excluded/charged. This remains STAGED_COMPLETE_CELL_BINDINGS_NOT_EPOCH_ADMISSION. Live-budget, fresh-runtime equivalence/qualification and real controller/export integration remain unimplemented; no capture/gate/ledger changes occurred.\n")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T00:51:34.359591+00:00 · **UTC completion:** 2026-10-31T00:51:34.391994+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/08d680cfea2c447c827571c4bf76d46d/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -219392,3 +220712,65 @@ Actual archive actioncc0b7a12e6ed47e89060ee94b07fad94 SUCCEEDED. Both immutable 
 Root read-only prefix actiondc90f7bea84f488f8e327269ffcb6ac0 fixed205 dispatches/all terminals, prefix SHA9a7bd1d4af96d45c44915979b1104ddd2a6ebac4221642689ab8d77bc4b6ab1c and line-identity proof SHAe2d49bbc7bdaaec175c2f8046190f9a3bd65cf118a9a92ad52af76c7cf656751. Native qualification recomputation7242d2e0c0044c11908156ff30378245 checked203 previously eligible original outcomes against their original request bytes and platform/observation fields; every recomputed qualification exactly matched. Proof SHAd7e3f09b8d6b4be3077131d2fd046fcfd61c8914fb3005d73c46b599634fac09. This does not independently reaudit remote raw bytes or authorize scientific carryforward.
 
 The staged pure capture-epoch protocol passed12 root tests2897f5616faf4ab9b99a695ef7877e11. It unconditionally refuses activation and marks native proof authenticity unverified. Independent adversarial review, real native proof binding, fresh-runtime qualification and normal controller/export integration remain outstanding. Current cloud capture remains paused.
+
+
+### Original native cell-state roster and staged validator boundary fixes
+
+Root33c78b0c382c49a0941702cbb233565e reconstructed37 completed calibration cells/111 retained observations with every205 original dispatch charged. The diagnostic compiles only CellState from exact controller848ed bytes and binds config68d and immutable original prefix9a7bd1. Its output lists every original whole-cell attempt, line hash, runtime/request identity and artifact-index path. It neither validates remote archive proof afresh nor authorizes carryforward. No original ledger or gate changed.
+
+Independent review of staged epoch-v1 found permissive roster IDs and published-version aliases. Separate root epoch-v2 action2492d664b58649f7aac6db64b89645a0 enforces the exact native48-cell calibration matrix and canonical numeric versions, with exact campaign context. Action9163dde5d3a141f08c2da5df83f4fd90 passed18 synthetic tests; cb3b320813ee49c49173cc77c4808a0e froze its separate source inventory. V1 stays untouched. Context campaign equality is not original-request campaign authentication; actual native component proofs, owner cap-exception bindings and runtime/canonical integration remain required. Both validators refuse activation.
+
+
+### Original completed-cell audit references closed locally
+
+First lookup45c0d531ee1d4d618eb0d7ce03bad3cc failed because it searched only one historical measurement-wrapper family; no output/admission was published. Separate v2–v5 diagnostic inventories preserved explicit gaps while resolving older measurement-fault and calibration32 session reconciliations by exact session/job/receipt SHA. They never changed original source evidence or counted missing bytes as checked.
+
+The37 complete cells contain201 eligible original conditioning/retained attempts (111 retained plus90 conditioning, including process resets), not merely the ideal minimum185. Native ref inventory c9a87dee364e4453bbda726e4542077c now locates all201 original job/result/admitted-terminal reference sets with zero missing local job/result bytes. The final missing original session19ee8e0f job0 was restored by exact S3 GET actiond1e5b70e1f2e43e5b43382746743e481:3929-byte job SHAe74ccc27689bcccafbc6cde1f8563755bd61dec4e791b030ad087ff1a4089c80 and8426-byte result SHAe8714f3ae6b0d2e2904810e2d364559d26985a6bcc1ad83f931321de2e916cb7 match original receipt hashes. No auditor/Lambda query was invoked.
+
+This is local byte/reference closure, not full native issuer replay or carryforward admission. A calibration-only native binder is being developed separately to replay the original request/response/platform/archive/session validations. Existing active guards, original205 charges and failed outcomes remain unchanged.
+
+
+### Original native audit replay and local artifact-byte closure
+
+Root014630e49b5046e280212f08963f20d9 replayed exact native archive_auditor_session3612 validate_audit_result for all201 original completed-cell eligible attempts. Each original job/result SHA/size matches its recorded full-GET receipt; manifest/request campaign/block/cell/attempt/prefix/source/request-ID joins passed. Every replayed complete per-job trace/byte result matched its original receipt fields. Unique native auditor DISPATCH/OUTCOME raw-line SHA/package/version and exact admitted terminal path/hash/status links passed; complete selected jobs inside legitimately PARTIAL sessions remain distinct from full session completion. Replay proof SHA05a70ec350f1539aefe501097708eec46f595cbcd76e6bd9329b96929ea365c3. This is original receipt replay, not a new remote raw-trace download or epoch admission.
+
+Root0ead0e2dcf1446fe95fa1b70c6c357df independently hashed all2412 locally indexed artifact entries/370122166 bytes, preserving original remote verification identity checks. Zero missing/mismatched local payloads; proof SHAb29c794655fdf4f4d94beded7898694f3371ccdba8358f7b9046ab28759aa6fa. Full invoke/platform/helper/collector/application binding remains under separate native-binder review.
+
+Root source review found archive-v1 passed capture root into a core whose member paths were qualification-relative. Its metadata-only preflight could not detect this payload-resolution bug. V1 remains preserved and was never built/uploaded. Separate archive-v2 corrected the member root, retained the exact reviewed core, and passed independent small fixture plus all471-source rehash tests0dea146dd3d3454487d5dfa18c4264fa. Actual build8689968ec8c84b5792ceda8df5d00851 produced4540456-byte main6 bundle SHAdf7bb8b32b6c6d4f2c31d22758a06b6e9666156ac5b056725e52968f14fb4a80, index SHA066d4ffc8d71d62fc972337c8bf72f024deb5ea5c572ec4472d4f3c2a2e70830.471 members/58669189 uncompressed bytes. This main6 bundle is local only; no remote archival claim before its separate uploader completes. R3 remote archive remains fully verified and unaffected.
+
+
+### Original invocation and platform REPORT replay passed
+
+Root334a2033f41b407390c8bc29d91c0e08 checked all201 original completed-cell eligible attempts: original request SHA/campaign/calibration/fetch_only scope, invoke-metadata StatusCode200 and exact published version, no FunctionError, response/request/observation/platform request-ID and correlation joins, exact pinned qualification2843 platform_report output equality with saved platform fields, and requested/reported memory equality. The derived receipt retains SHA/size refs for each original request, invoke metadata, response and platform-tail byte file. No SDK call, new invocation, epoch admission or claim of SQL correctness. Fetch-only correctness remains input-integrity evidence. Full helper/resource/collector/application closure is still separately required.
+
+
+### Original completion, helper/resource and collector replay passed
+
+Rootbacf428844c34e5f99bde4a9a31af3e5 verified all201 original application-completion records: original worker and archived indexed bytes are identical and hash/size-bound; exact completion/request/observation monotonic identity/split checks and native model_partition equality passed. Derived proof SHAc00b0c06eb4586239e38f10b5dd0d1ee765686b6e38417ee7c2fbabe82d5247d.
+
+Root18d242a9eb8b40df88cf241ff58a2912 replayed pinned helper31b9 validate_receipt, every declared helper artifact key/SHA/size against the verified local index, audit_target_samples exact equality with original resource audit, audit_retained_chunks exact original integrity/count, and qualification2843 audit_collector_s3_journal exact equality with saved audit excluding its evidence wrapper. All201 passed. Derived proof SHA3af3ceee5247223c73e6af21b6c6b410d91da55dea65dc6f94644059aaeeafed. Original archive/resources flags stayed separate; no worker UUID was substituted for helper PID, no timing target was invented, no SDK/new invocation. These are native original-proof replays, not epoch admission.
+
+Main6 uploader frozen source98cd433312163624f8d4085911a1a875f45ea55bdd15ff006ec0f50711870d5c/inventoryb1ec6220852afa92a5d66911237a3d0b4931a41b0e6b44cdded3ddc5c7504d54 passed12 independent root package tests2deb8022fe1d43a4ae1e1f4dd6202c98 and normal full-bundle preflightc5a65733a55d464e8f0627893c3c8808. It derives destinations from exact config/selection and the real built index shape without altering the existing bundle/index. Conditional two-object S3 upload and full GET member verification now runs under original handle74721; remote success is not yet claimed.
+
+
+### Main6 S3 archive fully verified
+
+Actual main6 archival actionf3e082b4185845cab9d74c6ed0003f7c SUCCEEDED. Bundle4540456B SHAdf7bb8b32b6c6d4f2c31d22758a06b6e9666156ac5b056725e52968f14fb4a80 and index126501B SHA066d4ffc8d71d62fc972337c8bf72f024deb5ea5c572ec4472d4f3c2a2e70830 were conditionally written and fully downloaded. Every471 member/58669189 decoded byte matched; verification receipt SHAf4262df3080a8da4b2386e069cd0f7aa37317df4f8a59c7dbc1fae0096c932dc. Local raw output copies remain retained, and original failed archive-v1 remains separate. No benchmark or auditor invocation. Both R3 and main6 diagnostic raw-output selections now have remote bundle/index full-GET evidence. This does not certify the remaining campaign, establish the AWS allocation cause, or admit capture recovery.
+
+
+### Reusable native proof binder passed all201 original attempts
+
+Frozen binder005f01e328650eaa94f90e4b3deef2868d903dac062652368ed00fe961c30be4/inventory2aba174f4350fe1d68ffe6526de01e609dbb8aef94c368aab57612dc811747bf passed6 independent root synthetic tests56f23de8836741729ac145e8b734b3bf. Actual single-attempt root replayd9fe0329b5fa45f8adff5c082e4366f7 passed, followed by full201 original-attempt run57f21bceb6e94a2ab71dabfdee90dd91. Exact request/raw ledger/invocation/platform/index/auditor/job/terminal/helper/resources/collector/application/native qualification checks passed through the reusable private pinned module loader; native sources and read evidence were rechecked after each invocation. Terminal SHAda16b8040017374264087a8975709f4cb4f09e27106670ad1848c4861dda0825 binds201 individual proof receipts. Zero worker/auditor/SDK calls and no timing fitting.
+
+The result remains ORIGINAL_NATIVE_REPLAY_COMPLETED_NOT_EPOCH_ADMISSION. It does not verify live budgets, owner policy, fresh runtime/native-equivalence, full source closure or current S3 raw trace bytes. The binder whole-ledger input is explicitly pre-append only; a separately reviewed prefix contract is required for future dispatch integration.
+
+Rootb0642a5e6d0d44e78f341b7777301a77 independently copied exact original prefix9a7bd1 bytes into immutable-prefix-v1/calibration.jsonl with fsync, different inode, nlink1 and read-only0444 mode. The original ledger remains untouched. This is hash-bound evidence, not cryptographic immutability: owner filesystem writes remain possible and every future use must verify exact identity. No hardlink to appendable history or epoch activation.
+
+
+### Historical snapshot replay and real complete-cell bindings passed
+
+Rootca75fdf949d54d9d8384ecd0fdefe9e2 copied original auditor ledger and source manifest independently; root41626e9859a14f8885ff1a8928f75ef8 supplied the frozen v2 exact freeze.json leaf as an additional independent copy without replacing earlier source-freeze.json/receipts. All three curated snapshots have independent inodes, nlink1,0444 mode and exact original hashes. Rootc09a4c6333b44b8fa8d11f7fbedb30ff passed9 synthetic historical-binding tests. One real subjectf67ecfe4178d4687b7dfac54d5b2f073 passed, then all201 original native proofs passedc6ace679179244c2b0a62ddfbba66d3a through binder-v2c079; terminal SHA736fd3fe72a0b050d575f0fc54e9432447653fdd6d677c9a05f0a49e575a72c7. Original references and actual historical-copy provenance remain separate; no new suffix credit or claim that current canonical files were checked as historical bytes.
+
+Independent source review151b37b8a0630e51b556ec9b15a59d0e382ed2fff294a093411e735f252c7ffd found generic unused-freeze-mapping provenance possible. Root constrained runner always passes exact mapped freeze ref; root cell-prefix wrapper additionally verifies all201 proofs source_freeze_ref equality and all3 historical canonical refs actually appear in checked_evidence_refs. Frozen binder-v2 remains preserved; this specific root route closes that generic caller gap without inventing a blanket admission.
+
+Root4b0aba56e72f496bac7eccea07074721 passed7 cell-prefix module tests. Actual rootbcaa37d646d847c2b81395fff24bad24 then bound37 complete cells/201 native proofs/all205 charged dispatches to exact original append-only prefix. Proof SHA3cc01e658fe89ed540c16a430384e318ff8e9a87b31ecb5acac6b1ba82b13e5c. In addition to pinned original CellState/fatal guards, the wrapper validated original cap policyce298 functions and exact owner830 consent plus original ambiguity resolution through validate/validate_resolution/normalized(config688). Complete cells contain no identity/correctness qualification errors; unknown resolution remains excluded/charged. This remains STAGED_COMPLETE_CELL_BINDINGS_NOT_EPOCH_ADMISSION. Live-budget, fresh-runtime equivalence/qualification and real controller/export integration remain unimplemented; no capture/gate/ledger changes occurred.
