@@ -50,9 +50,55 @@ def _plain_file(root: Path, relative: str) -> Path:
     return result
 
 
-def descriptor_for(root, bucket, cell, sql_sha, data_sha, workload_sha, reference_sha):
+ARCHIVED_CATALOG_RELATIVE = 'evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json'
+ARCHIVED_CATALOG_SHA256 = 'a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62'
+ROLE_MANIFEST_RELATIVE = 'evidence/qualification/output-only-deployment-v2/output-role.json'
+
+def archived_catalog_path(root, path, expected_sha):
+    if path != ARCHIVED_CATALOG_RELATIVE or expected_sha != ARCHIVED_CATALOG_SHA256:
+        raise ValueError('OUTPUT_FIXTURE_ARCHIVED_CATALOG_NOT_PINNED')
+    result = _plain_file(Path(root), path)
+    if sha256(result) != expected_sha:
+        raise ValueError('OUTPUT_FIXTURE_ARCHIVED_CATALOG_CHANGED')
+    return result
+
+def catalog_for_role(root, role_manifest_sha256):
+    manifest_path = _plain_file(Path(root), ROLE_MANIFEST_RELATIVE)
+    if sha256(manifest_path) != role_manifest_sha256:
+        raise ValueError('OUTPUT_FIXTURE_ROLE_MANIFEST_CHANGED')
+    role = json.loads(manifest_path.read_bytes())
+    if role.get('status') != 'QUALIFIED_OUTPUT_ONLY' or role.get('role') != 'output':
+        raise ValueError('OUTPUT_FIXTURE_ROLE_NOT_QUALIFIED')
+    return archived_catalog_path(root, role.get('fixture_catalog_path'), role.get('fixture_catalog_sha256'))
+
+def archived_catalog_source_paths(root):
+    root = Path(root)
+    declared = False
+    contract_path = root / 'python/calibration_epoch_auditor_contract.json'
+    if contract_path.is_file() and not contract_path.is_symlink():
+        try:
+            contract = json.loads(contract_path.read_bytes())
+        except json.JSONDecodeError:
+            if (root / 'python/calibration_epoch_binding.json').exists():
+                raise
+        else:
+            managed = contract.get('managed_source_hashes') if isinstance(contract, dict) else None
+            if isinstance(managed, dict) and ARCHIVED_CATALOG_RELATIVE in managed:
+                if (contract.get('kind') != 'CALIBRATION_EPOCH_FINITE_AUDITOR_SOURCE_CONTRACT'
+                        or contract.get('schema_version') != 1
+                        or managed[ARCHIVED_CATALOG_RELATIVE] != ARCHIVED_CATALOG_SHA256):
+                    raise ValueError('OUTPUT_FIXTURE_DECLARED_CATALOG_IDENTITY')
+                declared = True
+    catalog = root / ARCHIVED_CATALOG_RELATIVE
+    if declared or catalog.exists() or catalog.is_symlink():
+        return [archived_catalog_path(root, ARCHIVED_CATALOG_RELATIVE, ARCHIVED_CATALOG_SHA256)]
+    return []
+
+
+def descriptor_for(root, bucket, cell, sql_sha, data_sha, workload_sha, reference_sha, *, role_manifest_sha256=None):
     root = Path(root).resolve()
-    catalog_path = _plain_file(root, CATALOG_RELATIVE)
+    catalog_path = (catalog_for_role(root, role_manifest_sha256) if role_manifest_sha256 is not None
+                    else _plain_file(root, CATALOG_RELATIVE))
     catalog_sha = sha256(catalog_path)
     catalog = json.loads(catalog_path.read_bytes())
     if (set(catalog) != {'schema_version', 'status', 'manifest_path', 'manifest_sha256', 'source_pins', 'fixtures'}

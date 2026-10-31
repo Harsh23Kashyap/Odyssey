@@ -47,7 +47,7 @@ def parse_event(event):
     return result
 
 
-def join_reports(attempts, events):
+def join_reports(attempts, events, root=None):
     by_request = defaultdict(list)
     unique_events = {}; duplicate_ids = []
     for event in events:
@@ -63,6 +63,13 @@ def join_reports(attempts, events):
             by_request[parsed['request_id']].append(parsed)
     joined = []
     for attempt in attempts:
+        if attempt.get('record_type') == 'RESOLUTION' and attempt.get('outcome') == 'PROVEN_NONEXECUTION_BEFORE_SEND':
+            if root is None:
+                raise ValueError('PRESEND_ROOT_PROOF_REQUIRED')
+            from presend_resolution import validate
+            proof = validate(root, attempt)
+            joined.append({'attempt_id':attempt['attempt_id'], 'cell_id':attempt.get('cell_id'), 'request_id':None, 'event_ids':[], 'platform':None, 'status':'NOT_APPLICABLE_PROVEN_PRESEND', 'nonexecution_proof':proof})
+            continue
         if attempt.get('record_type') == 'RESOLUTION' and attempt.get('outcome') == 'DEFINITE_REJECTION_NO_EXECUTION':
             joined.append({'attempt_id': attempt['attempt_id'], 'cell_id': attempt.get('cell_id'),
                            'request_id': None, 'event_ids': [], 'platform': None,
@@ -101,9 +108,9 @@ def platform_completeness_scope(joins, telemetry_integrity, status_checks, attem
                 or cohort.get('restart_review_sha256') != binding.get('restart_review_sha256')):
             raise ValueError('PLATFORM_SCOPE_COHORT_OR_FROZEN_IDENTITY_CHANGED')
         scope = 'CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS'
-    reports_complete = all(row['status'] in ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION') for row in joins)
+    reports_complete = all(row['status'] in ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION', 'NOT_APPLICABLE_PROVEN_PRESEND') for row in joins)
     environments_complete = (all(row['integrity_complete'] for row in status_checks)
-        and (bool(status_checks) or all(row['status'] == 'NOT_APPLICABLE_DEFINITE_REJECTION' for row in joins)))
+        and (bool(status_checks) or all(row['status'] in ('NOT_APPLICABLE_DEFINITE_REJECTION','NOT_APPLICABLE_PROVEN_PRESEND') for row in joins)))
     telemetry = {row['attempt_id']: row for row in telemetry_integrity}
     current_runtime_complete = all(telemetry[identity]['complete'] for identity in current)
     all_runtime_complete = all(row['complete'] for row in telemetry_integrity)
@@ -176,14 +183,14 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
                     raise ValueError('CLOUDWATCH_PAGINATION_TOKEN_REPEATED; raw pages preserved')
                 seen_tokens.add(token)
             groups.append({'log_group': group, 'pagination_complete': complete, 'next_token': token})
-    result = join_reports(attempts, all_events)
+    result = join_reports(attempts, all_events, root=root)
     if cloudwatch_only:
         # This profile never subscribes to the Telemetry API or looks for its S3
         # objects. A REPORT is a separate platform boundary, not runtimeDone.
         ledger_stable = block_ledger_binding(root, config, block) == binding
         collection_complete = all(g['pagination_complete'] for g in groups)
         reports_complete = collection_complete and all(
-            j['status'] in ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION') for j in result['joins'])
+            j['status'] in ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION', 'NOT_APPLICABLE_PROVEN_PRESEND') for j in result['joins'])
         platform_complete = reports_complete and ledger_stable and binding['terminal_full_block']
         result.update(schema_version=3, block=block, capture_id=capture_id, groups=groups,
             raw_pages=pages, ledger_binding=binding, ledger_stable=ledger_stable,
@@ -210,7 +217,7 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
                 'platform_capture_mode': 'cloudwatch_only', 'artifact_paths': [path]}
         return {'block': block, 'joins': len(result['joins']),
             'joined': sum(j['status'] == 'JOINED' for j in result['joins']),
-            'missing': sum(j['status'] not in ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION') for j in result['joins']),
+            'missing': sum(j['status'] not in ('JOINED', 'NOT_APPLICABLE_DEFINITE_REJECTION', 'NOT_APPLICABLE_PROVEN_PRESEND') for j in result['joins']),
             'collection_complete': True, 'reports_complete': reports_complete,
             'platform_complete': platform_complete, 'platform_gate_eligible': platform_complete,
             'platform_capture_mode': 'cloudwatch_only', 'ledger_binding': binding,
@@ -338,6 +345,11 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
             'export_errors': status.get('export_errors'), 'shutdown_flush_complete': status.get('shutdown_flush_complete')})
     telemetry_integrity = []
     for attempt in attempts:
+        if attempt.get('record_type') == 'RESOLUTION' and attempt.get('outcome') == 'PROVEN_NONEXECUTION_BEFORE_SEND':
+            from presend_resolution import validate
+            proof = validate(root, attempt)
+            telemetry_integrity.append({'attempt_id':attempt['attempt_id'], 'request_id':None, 'complete':True, 'status':'NOT_APPLICABLE_PROVEN_PRESEND', 'joined_event_types':[], 'logs_dropped_observed':False, 'nonexecution_proof':proof})
+            continue
         if attempt.get('record_type') == 'RESOLUTION' and attempt.get('outcome') == 'DEFINITE_REJECTION_NO_EXECUTION':
             telemetry_integrity.append({'attempt_id': attempt['attempt_id'], 'request_id': None,
                 'complete': True, 'status': 'NOT_APPLICABLE_DEFINITE_REJECTION', 'joined_event_types': [],

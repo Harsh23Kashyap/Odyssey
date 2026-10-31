@@ -310,6 +310,10 @@ def requires_worker_rebuild(root, source):
     root = Path(root).resolve()
     source = Path(source).resolve()
     relative = source.relative_to(root)
+    from output_fixture_contract import ARCHIVED_CATALOG_RELATIVE
+    if str(relative) == ARCHIVED_CATALOG_RELATIVE:
+        from output_fixture_contract import archived_catalog_source_paths
+        return source not in archived_catalog_source_paths(root)
     if (root / 'python/calibration_epoch_binding.json').exists():
         from calibration_epoch_admission import controller_only_historical_paths
         if str(relative) in controller_only_historical_paths(root):
@@ -989,7 +993,7 @@ def current_status(root, config):
 
 def dispatch(args, root, config, directory):
     command = args.command
-    if command in ('model-freeze4','model-report4','model-replay4','model-refit4'):
+    if command in ('model-inputs4','model-freeze4','model-report4','model-replay4','model-refit4'):
         from model_production_adapter.operations_hook import execute
         return execute(args, root, config, directory, require_gate, verify_sources)
     if command == 'prepare':
@@ -1207,7 +1211,8 @@ def dispatch(args, root, config, directory):
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
     from operations import resolve_command_alias
-    commands = resolve_command_alias(raw)
+    from model_production_adapter.cli import frontdoor_plan, frontdoor_document
+    commands = frontdoor_plan(raw, ROOT, resolve_command_alias)
     if commands and (len(commands) != 1 or commands[0] != raw):
         for command in commands:
             if command and command[0] == 'replay' and '--manifest' not in command:
@@ -1218,12 +1223,15 @@ def main(argv=None):
                 name = ('platform-' + command[command.index('--block') + 1]) if command[0] == 'platform' else command[0]
                 # PARTIAL and STOP_REQUESTED deliberately return without a gate.
                 # Their process exit alone is insufficient to advance the chain.
+                name={'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4'}.get(name,name)
                 require_gate(selected_root, name)
         return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['prepare', 'historical', 'references', 'verify-local', 'freeze-source', 'verify-archive', 'build', 'forecast', 'usage', 'inputs', 'input-heads', 'deploy', 'smoke',
         'readiness', 'stress', 'calibration', 'overhead', 'qualification', 'operator-mapping', 'auxiliary', 'discovery', 'freeze', 'confirmation',
-        'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal', 'model-freeze4', 'model-report4', 'model-replay4', 'model-refit4'])
+        'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal', 'model-inputs4', 'model-freeze4', 'model-report4', 'model-replay4', 'model-refit4'])
+    parser.add_argument('--model-runbook'); parser.add_argument('--model-runbook-sha256')
+    parser.add_argument('--legacy-model-schema3', action='store_true'); parser.add_argument('--sealed-reserve', action='store_true')
     parser.add_argument('--deployment-purpose', choices=['calibration'], help='Explicit fresh calibration epoch creation; ordinary deploy remains unchanged.')
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--auxiliary-role-manifest', type=Path)
@@ -1237,6 +1245,7 @@ def main(argv=None):
                         help='Reuse prior frozen worker binaries only after the strict input, toolchain, profile, launcher, and hash checks pass.')
     parser.add_argument('--proof', type=Path); parser.add_argument('--unseal-receipt', type=Path)
     args = parser.parse_args(raw); root = args.root.resolve(); config = configuration(root)
+    if args.model_runbook and root != ROOT.resolve():raise ValueError('SCHEMA4_FRONTDOOR_CONTROLLER_ROOT_MISMATCH')
     if args.reuse_identical_worker and args.command != 'build':
         parser.error('--reuse-identical-worker is valid only with the build command')
     if args.limit is not None and args.limit <= 0:
@@ -1246,16 +1255,32 @@ def main(argv=None):
     if args.auxiliary_role_manifest is not None and args.command != 'qualification':
         parser.error('--auxiliary-role-manifest is valid only for qualification')
     with campaign_lock(root):
+        frontdoor_inputs=[]; gate_binding_inputs=[]
+        if args.model_runbook:
+            document,runbook_ref=frontdoor_document(root,args.model_runbook,args.model_runbook_sha256)
+            frontdoor_inputs=[root/runbook_ref['path'],*[root/ref['path']for ref in document['manifests'].values()]]
+            role={'model-freeze4':'discovery','model-report4':'evaluation','model-replay4':'replay'}.get(args.command)
+            if role:
+                selected_roles=('discovery','qualified_T') if args.command=='model-freeze4' else (role,)
+                gate_binding_inputs=[root/document['manifests'][key]['path'] for key in selected_roles if key in document['manifests']]
+            if role and (role not in document['manifests'] or args.manifest is None or (args.manifest if args.manifest.is_absolute() else root/args.manifest).resolve()!=(root/document['manifests'][role]['path']).resolve()):raise ValueError('MODEL_RUNBOOK_DISPATCH_MANIFEST_MISMATCH')
+            if args.command=='model-freeze4' and (args.aux_model_input_manifest is None or (args.aux_model_input_manifest if args.aux_model_input_manifest.is_absolute() else root/args.aux_model_input_manifest).resolve()!=(root/document['manifests']['qualified_T']['path']).resolve()):raise ValueError('MODEL_RUNBOOK_DISPATCH_T_MISMATCH')
         if args.command in ('status', 'render-journal'):
             result = dispatch(args, root, config, None)
             print(json.dumps(result, default=str)); return
         # A completed immutable gate is resumed only if all its artifacts still match.
         effective_gate = 'platform-' + args.block if args.command == 'platform' and args.block else {'model-freeze4':'freeze','model-report4':'report','model-replay4':'model-replay4','model-refit4':'model-refit4'}.get(args.command,args.command)
+        if args.command.startswith('model-') and effective_gate in ('freeze','report','model-replay4') and gate_path(root,effective_gate).exists():
+            model=json.loads((root/'evidence/models/frozen.json').read_bytes())
+            gate=json.loads(gate_path(root,effective_gate).read_bytes());prior=json.loads((root/gate['receipt_path']).read_bytes())
+            if model.get('schema_version')!=4 or args.command not in prior.get('argv',[]):raise ValueError('MODEL_GATE_SCHEMA_OR_COMMAND_MISMATCH')
+            for path in gate_binding_inputs:
+                if not any(item.get('path')==str(path.resolve()) and item.get('sha256')==digest(path)for item in prior.get('inputs',[])):raise ValueError('MODEL_GATE_DIFFERENT_FRONTDOOR_INPUTS')
         if gate_path(root, effective_gate).exists() and gate_is_current(root, effective_gate):
             print(json.dumps({'status': 'ALREADY_COMPLETED_AND_VERIFIED', 'command': args.command})); return
         receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
-            lambda directory: dispatch(args, root, config, directory), inputs=[root / 'config/campaign.json', *sorted((root / 'python').glob('*.py'))],
-            why='Execute the approved granular capture plan with durable, independently checkable evidence.')
+            lambda directory: dispatch(args, root, config, directory), inputs=[root / 'config/campaign.json', *sorted((root / 'python').glob('*.py')), *frontdoor_inputs],
+            why='Execute the approved granular capture plan with durable, independently checkable evidence.', sealed_reserve=args.sealed_reserve)
         result = receipt['result']
         unconditionally_gated = ('model-freeze4','model-report4','model-replay4','model-refit4','prepare', 'references', 'verify-local', 'freeze-source', 'build', 'forecast', 'inputs', 'input-heads', 'deploy', 'qualification', 'operator-mapping', 'freeze', 'report', 'close', 'archive-upload')
         if args.command in unconditionally_gated or (result.get('state') == 'CAPTURE_COMPLETE' and args.command != 'smoke') or (args.command == 'platform' and result.get('platform_gate_eligible')):

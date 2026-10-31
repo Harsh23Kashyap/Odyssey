@@ -1,7 +1,7 @@
 {
   "review_ref": {
-    "bytes": 2458,
-    "path": "evidence/qualification/calibration-epoch-controller-review-v1/review-recorder-fixture-contract-v1.json",
-    "sha256": "4431098f4f2c8c645fd28ee32184000d2961b1d64960b1f65a41c47c007806a2"
+    "bytes": 14014,
+    "path": "evidence/qualification/granular-finite64-source-review-v6/source-compatibility-review.json",
+    "sha256": "2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f"
   }
 }

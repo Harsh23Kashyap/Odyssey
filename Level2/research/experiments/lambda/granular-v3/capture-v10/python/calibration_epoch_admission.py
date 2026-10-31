@@ -303,7 +303,7 @@ _PRIOR_CONTRACT_PATH_CACHE={}
 def prior_contract_dependency_paths(root):
     root=Path(root).resolve()
     if str(root) in _PRIOR_CONTRACT_PATH_CACHE:return _PRIOR_CONTRACT_PATH_CACHE[str(root)]
-    refs=[{'path': 'evidence/qualification/calibration-epoch-final-auditor-contract-v1/history/original-source-contract.json', 'bytes': 3322, 'sha256': '5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5'}, {'path': 'evidence/qualification/calibration-epoch-final-auditor-contract-v1/history/original-source-review.json', 'bytes': 2631, 'sha256': '45d9a66adb0991f3996c57c43007dd74a6e67526c4b0e1250350026dc03a7aab'}]
+    refs=[{'path': 'evidence/qualification/calibration-epoch-final-auditor-contract-v1/history/original-source-contract.json', 'bytes': 3322, 'sha256': '5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5'}, {'path': 'evidence/qualification/calibration-epoch-final-auditor-contract-v1/history/original-source-review.json', 'bytes': 2631, 'sha256': '45d9a66adb0991f3996c57c43007dd74a6e67526c4b0e1250350026dc03a7aab'}, {'bytes': 2458, 'path': 'evidence/qualification/calibration-epoch-controller-review-v1/review-recorder-fixture-contract-v1.json', 'sha256': '4431098f4f2c8c645fd28ee32184000d2961b1d64960b1f65a41c47c007806a2'}]
     for ref in refs:read(root,ref)
     result=frozenset(ref['path'] for ref in refs)
     _PRIOR_CONTRACT_PATH_CACHE[str(root)]=result
@@ -316,9 +316,11 @@ def controller_dependency_union(root,historical):
     runtime=runtime_dependency_paths(root)
     prior=prior_contract_dependency_paths(root)
     replay=replay_dependency_paths(root)
-    key=(str(Path(root).resolve()),historical,review,runtime,prior,replay)
+    from presend_resolution import dependency_paths
+    presend=dependency_paths(root)
+    key=(str(Path(root).resolve()),historical,review,runtime,prior,replay,presend)
     if key not in _CONTROLLER_DEPENDENCY_UNION_CACHE:
-        _CONTROLLER_DEPENDENCY_UNION_CACHE[key]=historical|review|runtime|prior|replay
+        _CONTROLLER_DEPENDENCY_UNION_CACHE[key]=historical|review|runtime|prior|replay|presend
     return _CONTROLLER_DEPENDENCY_UNION_CACHE[key]
 
 

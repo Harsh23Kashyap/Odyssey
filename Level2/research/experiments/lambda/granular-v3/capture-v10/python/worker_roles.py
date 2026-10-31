@@ -131,7 +131,8 @@ def load_output_role(root, config, manifest_path, *, main_identity):
     if m["scope"] != {"kind": "output_fixture_cells_only", "cells": sorted(
             row["cell_id"] for row in json.loads((root / "config/workloads.json").read_text())["output_cells"])}:
         raise ValueError("OUTPUT_ROLE_SCOPE_MISMATCH")
-    if m["fixture_catalog_path"] != "config/output-fixture-catalog.json":
+    from output_fixture_contract import archived_catalog_path
+    if archived_catalog_path(root, m["fixture_catalog_path"], m["fixture_catalog_sha256"]) != fixture_catalog:
         raise ValueError("OUTPUT_ROLE_FIXTURE_CATALOG_PATH_MISMATCH")
     catalog_data = json.loads(catalog.read_text())
     if (not isinstance(catalog_data, dict) or catalog_data.get("status") != "ARCHIVED_VERIFIED"
