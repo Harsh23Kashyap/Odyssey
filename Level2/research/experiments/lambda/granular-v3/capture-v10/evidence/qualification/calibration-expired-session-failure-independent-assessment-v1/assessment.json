@@ -1,0 +1,171 @@
+{
+  "absent_local_final_evidence": [
+    "observation.json",
+    "artifact-index.json",
+    "response.json"
+  ],
+  "cell_id": "Q6-sf2-m6144-n1",
+  "counts": {
+    "DISPATCH": 232,
+    "OUTCOME": 230,
+    "RESOLUTION": 1
+  },
+  "error_chain": "Refresh token expiry/CreateOAuth2Token AccessDenied\u2192LoginRefreshRequired at sdk_invoke; finally auditor.close CLOSE.json pre-GET credential refresh also fails\u2192SESSION_OBJECT_GET_FAILED",
+  "job_ledger_tail_metadata": {
+    "job-budget.jsonl": {
+      "last_row": {
+        "attempt_id": "b6ad9011-4b5e-4b25-8a2e-bcfaf317a516",
+        "charge": "CONSUMED_NO_REFUND",
+        "job_number": 1,
+        "manifest_sha256": "27dfbfcfeea4329e430a77855dd0c058ee918aef34a9006d7dc2685ad1483f83",
+        "ordinal": 280,
+        "record_type": "AUDIT_JOB_ASSIGNMENT",
+        "schema_version": 1,
+        "session_id": "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d"
+      },
+      "rows": 281
+    },
+    "job-registry.jsonl": {
+      "last_row": {
+        "attempt_id": "b6ad9011-4b5e-4b25-8a2e-bcfaf317a516",
+        "charge": "CONSUMED_NO_REFUND",
+        "job_number": 1,
+        "manifest_sha256": "27dfbfcfeea4329e430a77855dd0c058ee918aef34a9006d7dc2685ad1483f83",
+        "ordinal": 280,
+        "record_type": "AUDIT_JOB_ASSIGNMENT",
+        "schema_version": 1,
+        "session_id": "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d"
+      },
+      "rows": 281
+    },
+    "job-status.jsonl": {
+      "last_row": {
+        "assignment_sha256": "e4107b74a871a75ca0592abbcb2b072c0ff7bf32c637b13247f65b08158be2e0",
+        "attempt_id_sha256": "ab102fb585ee4adc4b2cff41afdac264e1c1bca85550bca5d7eb7456de81c5f2",
+        "byte_verification_complete": true,
+        "error_code": null,
+        "event_index": 0,
+        "expected_object_count": 12,
+        "identity_coverage_complete": true,
+        "job_number": 1,
+        "manifest_sha256": "27dfbfcfeea4329e430a77855dd0c058ee918aef34a9006d7dc2685ad1483f83",
+        "record_type": "AUDIT_JOB_EVENT",
+        "schema_version": 1,
+        "session_id_sha256": "ae24817a5af8369f8647f2ca8a2e470b07793f176acd9bafe43dd904bbac6dfe",
+        "status": "VERIFIED_COMPLETE",
+        "trace_integrity_status": "COMPLETE",
+        "verified_object_count": 12
+      },
+      "rows": 280
+    }
+  },
+  "ledger_prefix": {
+    "bytes": 31338422,
+    "path": "evidence/raw/calibration.jsonl",
+    "sha256": "f78f37ac21315bbc32eb67c1da2f20c5ffa0abcc440b9b9771fe90110d92644c"
+  },
+  "limits": [
+    "No SDK/lock/source mutation/ledger append/reserve access",
+    "ACKremoved and stopunchanged were reported by parent, not independently established here",
+    "Absence of local final artifacts alone does not prove remote nonexecution; credential trace is evidence for root review, not automatic outcome resolution",
+    "No batch completion or next-batch authorization"
+  ],
+  "local_files": [
+    {
+      "bytes": 16594,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/request.json"
+    },
+    {
+      "bytes": 326,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/controller-error.json"
+    },
+    {
+      "bytes": 241,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/controller-timings/c336b2c03aac4e58b01d411eec13df7f/sealed.json"
+    },
+    {
+      "bytes": 394,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/controller-timings/c336b2c03aac4e58b01d411eec13df7f/started.json"
+    },
+    {
+      "bytes": 4880,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/controller-timings/c336b2c03aac4e58b01d411eec13df7f/events.jsonl"
+    }
+  ],
+  "masked_terminal_error": {
+    "message": "SESSION_OBJECT_GET_FAILED",
+    "type": "SessionAuditError"
+  },
+  "observed_utc": "2026-10-31T20:30:14.669651+00:00",
+  "pending_attempts": [
+    "3af82a01-85e5-4f77-bb33-972a9ce63214"
+  ],
+  "primary_local_error": {
+    "attempt_id": "3af82a01-85e5-4f77-bb33-972a9ce63214",
+    "message": "Your session has expired or credentials have changed. Please reauthenticate using 'aws login'.",
+    "pending": true,
+    "recovery": "Positive final evidence or definite pre-execution rejection required; no blind retry.",
+    "type": "LoginRefreshRequired"
+  },
+  "recovery_requirements": [
+    "Root authenticate then independently reconcile exact pending query from positive final evidence or genuine definite nonexecution evidence; no blind retry/no ambiguity classification from this assessment",
+    "Reconcile unsettled exact auditor session(s) via existing END/Lambda response/CLOSE/session/job registry/status receipts and native reviewed protocol; preserve every charged dispatch",
+    "Recheck current ledger suffix/state before any recovery; recorded refs are observed prefixes, not immutable future full-ledger assertions"
+  ],
+  "references": [
+    {
+      "bytes": 31338422,
+      "path": "evidence/raw/calibration.jsonl",
+      "sha256": "f78f37ac21315bbc32eb67c1da2f20c5ffa0abcc440b9b9771fe90110d92644c"
+    },
+    {
+      "bytes": 326,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/controller-error.json",
+      "sha256": "ba584209e77040eef97d26f2c72170b204a4a16949d8e261e6a65631c3cbe50d"
+    },
+    {
+      "bytes": 4880,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/controller-timings/c336b2c03aac4e58b01d411eec13df7f/events.jsonl",
+      "sha256": "8c1c7c60d5e8eb2dcbf89bb64200af96cf1845ec2efefb9f7e433c9f3ddd6082"
+    },
+    {
+      "bytes": 16594,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/request.json",
+      "sha256": "cf8caefe734bcd06f093834b44b0da73fdcb6849153c30a557528c0654fcd926"
+    },
+    {
+      "bytes": 15395,
+      "path": "evidence/actions/b9575bdebd0d4dcdb0b26ee19d28b6c5/terminal.json",
+      "sha256": "6d2c3298046502946342d6b7d4adc83b56f7422888019890ddf6c5e366d6d719"
+    },
+    {
+      "bytes": 23297,
+      "path": "evidence/actions/d89b79c579c145d4846bdb959413fe5e/command.stderr.log",
+      "sha256": "19bd95c19285ec27a17ce46fce2008059896c16d4175218f973e9cb5c9b2a313"
+    },
+    {
+      "bytes": 106832,
+      "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl",
+      "sha256": "7de9f880f645c082055ffe2e1c5139770477646c8a0d053d611909d883ec93ac"
+    },
+    {
+      "bytes": 85897,
+      "path": "evidence/qualification/in-region-archive-auditor/job-budget.jsonl",
+      "sha256": "3c06d53f67bca854c7f5ea46de6088ec5a2913dbfa45e1769beaeb81dd5bd178"
+    },
+    {
+      "bytes": 85897,
+      "path": "evidence/qualification/in-region-archive-auditor/job-registry.jsonl",
+      "sha256": "3c06d53f67bca854c7f5ea46de6088ec5a2913dbfa45e1769beaeb81dd5bd178"
+    },
+    {
+      "bytes": 177785,
+      "path": "evidence/qualification/in-region-archive-auditor/job-status.jsonl",
+      "sha256": "482f5c61b4fda0778559f9b58311ac86f4789c79b5302f24513dca71040b009d"
+    }
+  ],
+  "status": "LOCAL_FAILURE_AND_PENDING_EVIDENCE_ONLY_NO_EXECUTION_CLASSIFICATION",
+  "unsettled_auditor_sessions_at_observation": [
+    "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d"
+  ]
+}
