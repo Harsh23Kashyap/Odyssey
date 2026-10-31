@@ -1,0 +1,15 @@
+{
+  "action_id": "0f5389afd1384f919a267125ec0509c1",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/compiler-cache-readiness-20261031-v1/reclaim.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793446630900831000,
+  "status": "STARTED",
+  "why": "Validate exact frozen final incremental-cache transaction12058d68 against actual339-file inventory, without applying removal."
+}

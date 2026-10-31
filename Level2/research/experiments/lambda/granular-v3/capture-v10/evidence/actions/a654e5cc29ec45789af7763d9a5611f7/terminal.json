@@ -1,0 +1,25 @@
+{
+  "action_id": "a654e5cc29ec45789af7763d9a5611f7",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/compiler-cache-readiness-20261031-v1/reclaim.py",
+    "--apply",
+    "--review",
+    "evidence/qualification/compiler-cache-readiness-20261031-v1/independent-review-final.json",
+    "--review-sha256",
+    "03f37b0d565beb9983e6ed4add4dca5de12bd666a60168fb977426abc8b41926"
+  ],
+  "completed_utc_ns": 1793446704752835000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 30609002166,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793446674142079000,
+  "status": "SUCCEEDED",
+  "why": "Apply final independently reviewed exact339-file rebuildable Rust incremental-cache transaction; restore futurebuildheadroom, retain all raw/source/binary/qualification evidence."
+}

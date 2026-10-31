@@ -1,0 +1,52 @@
+{
+  "active_source_changed": false,
+  "actual_stop_resume_receipt_present": false,
+  "cloud_admission": false,
+  "controller_ref": {
+    "bytes": 170601,
+    "path": "python/controller.py",
+    "sha256": "f43785f660e2b9ea2412e299b0c5d5e80808608e3523c86e824985b66a19a189"
+  },
+  "findings": [
+    {
+      "detail": "Native acknowledgement parser enforces only exact stop_request_sha256 and operation=RESUME_AFTER_REVIEW; epoch identity, expiry and max_attempts fields are documentary. A live acknowledgement waives this same stop for any block until removed. Use an externally enforced one-call transaction with finally cleanup, no concurrent campaign process.",
+      "severity": "EXECUTION_SCOPE_LIMITATION"
+    }
+  ],
+  "guard_assessment": [
+    "epoch derive_current_ids includes every nonhistorical settled suffix and validates deployment identity; old reviewed prefix failures alone excluded",
+    "run_block rejects pendinginvocation beforecloud and checks existing current recorder/terminal/correctness failures before session_clients",
+    "postsettlement recorderloss returns PAUSED_RECORDER_FAILURE independently of stopack, typedterminal/identity/correctness failures remainfatal",
+    "Locked epoch dispatch admission and shared caps remain enforced; acknowledgement cannot reset them"
+  ],
+  "limits": [
+    "No actual acknowledgement or review of future evidence generated",
+    "Calibration remains fetch_only and cannot establish repairedquery/helperallocation lifecycle",
+    "No stop deletion, no claimedallocationfix, no cloudinvoke/source/gate/reserveaccess"
+  ],
+  "prerequisites_before_actual_ack": [
+    "Actual fresh4e/227b deployment adopted with exact immutable function versions, all ordinary current deploy/readiness/stress/platform requirements passed",
+    "Actual original source/build/config/request/deployment/native-equivalence evidence validated and epoch admitted by real native validator",
+    "Actual authoritative snapshot/replay confirms charged205prefix, carriedcomplete cells, remaining budgets/caps and no unresolved suffix",
+    "No current recorder/correctness/identity/terminal fatal finding or pending invocation; ordinary source/generation checks unchanged",
+    "Durable root action/review binds exact oldstopSHA, actual epoch manifest+native-equivalence receipts+deployment index and one intended command; no old bounded32 acknowledgement reused"
+  ],
+  "recipe": [
+    "Keep oldstop-request.json exactbytes untouched. Verify acknowledgement path absent and sole controller ownership. Complete zero-dispatch gates without issuing acknowledgement.",
+    "Only after real prerequisites and separate review: persist action STARTED plus original stop/epoch/gate refs; create new stop-resumed.json with RESUME_AFTER_REVIEW, exactstopSHA and documentary actual4e/227b epoch refs, max_new_attempts1, one-call intent.",
+    "Execute exactly python/campaign.py calibration --limit 1 through ordinary CLI, using reviewed4e/227b generation; no direct execute_attempt or modified guard. Dispatch outcome may be zero or one, never assume success.",
+    "In a finally block preserve exact acknowledgement bytes to unique evidence receipt then remove only live acknowledgement path, fsync control directory, complete action with actual exit/outcome. Leave originalstop unchanged. If interruption prevents cleanup, next controller must detect leftoverack and preserve/remove it before any work; do not silently reuse.",
+    "Reconcile any ambiguous dispatch before another call; preserve charged attempt. A recorder/identity/correctness/extension failure ends this scope; no automatic second acknowledgement or retry.",
+    "Review actual onecall outcome and trace/archive/platform completeness before any proposed continuation. Old40MiB warm alternative-stack allocation failure remains unresolved unless directly validated by appropriate actual evidence."
+  ],
+  "resume_authorized": false,
+  "schema_version": 1,
+  "status": "CONDITIONAL_RECIPE_ONLY_NO_RESUME_ACKNOWLEDGEMENT_OR_ADMISSION",
+  "stop_request_ref": {
+    "bytes": 398,
+    "path": "evidence/control/stop-request.json",
+    "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+  },
+  "test_action_id": "b610d150f9a049f4a4ccdb6c24e5f2f1",
+  "tests_passed": 5
+}

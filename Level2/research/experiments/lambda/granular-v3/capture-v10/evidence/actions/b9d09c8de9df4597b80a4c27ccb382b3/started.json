@@ -1,0 +1,31 @@
+{
+  "action_id": "b9d09c8de9df4597b80a4c27ccb382b3",
+  "argv": [
+    "aws",
+    "lambda",
+    "get-function-configuration",
+    "--function-name",
+    "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769",
+    "--qualifier",
+    "1",
+    "--profile",
+    "edinburgh-shyam",
+    "--region",
+    "us-west-1",
+    "--cli-connect-timeout",
+    "5",
+    "--cli-read-timeout",
+    "15",
+    "--query",
+    "{Name:FunctionName,Version:Version,State:State,Code:CodeSha256,Memory:MemorySize}",
+    "--output",
+    "json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793447130344742000,
+  "status": "STARTED",
+  "why": "Read allowed exact immutable version1 after ListVersionsByFunction denial; verify observed code/state only, no listing claim or mutation."
+}

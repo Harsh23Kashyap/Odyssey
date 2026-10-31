@@ -1,0 +1,1 @@
+{"absent_after_intent_this_run": 0, "all_research_evidence_and_binaries_retained": true, "build_guard_pass": true, "free_bytes_after": 54964367360, "free_bytes_before": 51198181376, "removed_this_run": 339, "required_build_guard_bytes": 52076478464, "selected_files": 339, "status": "EXACT_COMPILER_CACHE_TRANSACTION_COMPLETE"}

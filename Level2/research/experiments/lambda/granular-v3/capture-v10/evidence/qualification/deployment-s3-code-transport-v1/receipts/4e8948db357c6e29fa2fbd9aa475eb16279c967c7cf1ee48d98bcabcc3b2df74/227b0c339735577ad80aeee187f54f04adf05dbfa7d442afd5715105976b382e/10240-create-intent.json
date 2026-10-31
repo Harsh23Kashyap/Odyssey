@@ -1,0 +1,52 @@
+{
+  "code": {
+    "S3Bucket": "harsh-lambda-full-v1-356764711652",
+    "S3Key": "campaigns/lambda-granular-v3-capture-r10/deployment-code/sha256/8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea.zip"
+  },
+  "expected": {
+    "Architectures": [
+      "x86_64"
+    ],
+    "Environment": {
+      "Variables": {
+        "BUILD_ID": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+        "CAMPAIGN_BUCKET": "harsh-lambda-full-v1-356764711652",
+        "CAMPAIGN_ID": "lambda-granular-v3-capture-r10",
+        "CONFIG_ID": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+        "DATA_ID": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b",
+        "TELEMETRY_BUILD_ID": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+        "TOKIO_WORKER_THREADS": "2"
+      }
+    },
+    "EphemeralStorage": {
+      "Size": 10240
+    },
+    "FunctionName": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m10240",
+    "Handler": "bootstrap",
+    "Layers": [
+      "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-telemetry:1"
+    ],
+    "MemorySize": 10240,
+    "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+    "Runtime": "provided.al2023",
+    "Timeout": 900
+  },
+  "invoke_allowed": false,
+  "operation": "CreateFunction",
+  "package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+  "publish": true,
+  "s3_full_get": {
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "bytes": 29785729,
+    "key": "campaigns/lambda-granular-v3-capture-r10/deployment-code/sha256/8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea.zip",
+    "sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea",
+    "verification": "FULL_GET_SHA256",
+    "version_id": null
+  },
+  "sdk_total_max_attempts": 1,
+  "status": "CREATE_STARTED",
+  "tags": {
+    "campaign": "lambda-granular-v3-capture-r10",
+    "source_freeze": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74"
+  }
+}

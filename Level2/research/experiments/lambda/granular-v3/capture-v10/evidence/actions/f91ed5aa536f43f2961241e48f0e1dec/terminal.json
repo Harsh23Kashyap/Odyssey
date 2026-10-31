@@ -1,0 +1,20 @@
+{
+  "action_id": "f91ed5aa536f43f2961241e48f0e1dec",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/compiler-cache-readiness-20261031-v1/test_reclaim.py"
+  ],
+  "completed_utc_ns": 1793446625856947000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 239298542,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793446625616307000,
+  "status": "SUCCEEDED",
+  "why": "Rerun twelve tests of frozen final compiler-cache transaction12058d68 after final source/identity guard additions; no production unlink."
+}

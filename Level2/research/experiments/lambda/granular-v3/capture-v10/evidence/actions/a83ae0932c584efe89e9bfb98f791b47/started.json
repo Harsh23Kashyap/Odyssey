@@ -1,0 +1,15 @@
+{
+  "action_id": "a83ae0932c584efe89e9bfb98f791b47",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/deployment-explicit-version-finalizer-v2/test_finalizer.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793447447227899000,
+  "status": "STARTED",
+  "why": "Root-test final batch receipt producer with two genuine full pre/post source preparations and all four immutable-version proofs; drift must prevent publication."
+}

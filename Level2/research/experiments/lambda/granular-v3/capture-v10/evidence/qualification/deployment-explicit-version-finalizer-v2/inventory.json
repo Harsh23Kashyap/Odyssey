@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 8079,
+      "path": "evidence/qualification/deployment-explicit-version-finalizer-v2/plan.json",
+      "sha256": "671e3b680cd05ed2f9794cef62556f36f1aa50cd204c9572afc5d017d527739e"
+    },
+    {
+      "bytes": 18614,
+      "path": "evidence/qualification/deployment-explicit-version-finalizer-v2/finalize_receipts.py",
+      "sha256": "ed84ab72739ff6ec8ed6dde40a12f0f34bdd1ab48b14341265f6c66f1d0ea1d0"
+    },
+    {
+      "bytes": 11551,
+      "path": "evidence/qualification/deployment-explicit-version-finalizer-v2/test_finalizer.py",
+      "sha256": "799e6e75cb05eeda76e75c09677cee63523aebb47b538a3b6689ea2c285697ff"
+    },
+    {
+      "bytes": 6039,
+      "path": "evidence/qualification/deployment-explicit-version-finalizer-v2/README.md",
+      "sha256": "b16a60896ef217ff219e3e575b42bbe9abc75dd03dd3cc164d511cac55096188"
+    }
+  ],
+  "status": "STAGED_V2_TWO_GLOBAL_PREFLIGHTS_NOT_APPLIED"
+}

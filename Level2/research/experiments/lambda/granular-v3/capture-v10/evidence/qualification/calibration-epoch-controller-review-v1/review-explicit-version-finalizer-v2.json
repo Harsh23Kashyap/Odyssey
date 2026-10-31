@@ -1,0 +1,50 @@
+{
+  "active_source_changed": false,
+  "cloud_admission": false,
+  "findings": [],
+  "function_receipt_finalization_authorized": true,
+  "independent_test_action_id": "8df64dadc390455182385fce49ade415",
+  "index_or_gate_issuance_authorized": false,
+  "inventory_ref": {
+    "bytes": 932,
+    "path": "evidence/qualification/deployment-explicit-version-finalizer-v2/inventory.json",
+    "sha256": "9a7a7014e7ac7306c996e0b7d00bbe57513e74909ad7a0c9e48ba7644a91dbd0"
+  },
+  "limits": [
+    "Root sole actual executor; no reviewer cloudcall, realreadback, native receipt/index write or gatechange",
+    "Authorization scoped exactv2tool/plan/inventory; v1 remains preserved separately reviewed",
+    "Actualnativepreflight and liveAWSproof must pass duringfinalization; mockedlocaltest is not a deploymentresult",
+    "Unchanged normalnativedeploy must independently revalidate selectedqualifiedversions then issue actualindex/gate",
+    "No queryadmission or relaxation of readiness/stress/epoch/budget/failure guards"
+  ],
+  "native_rows_written_during_review": false,
+  "plan_ref": {
+    "bytes": 8079,
+    "path": "evidence/qualification/deployment-explicit-version-finalizer-v2/plan.json",
+    "sha256": "671e3b680cd05ed2f9794cef62556f36f1aa50cd204c9572afc5d017d527739e"
+  },
+  "previous_v1_review_ref": {
+    "bytes": 2984,
+    "path": "evidence/qualification/calibration-epoch-controller-review-v1/review-explicit-version-finalizer-v1.json",
+    "sha256": "23532ccbceca1b28f01ec8f51629d4ddfcd52ba8d94f5a019b2735b29ae435a3"
+  },
+  "query_admission": false,
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_EXPLICIT_CREATE_VERSION_RECEIPT_FINALIZATION_NOT_QUERY_ADMISSION",
+  "tests_passed": 10,
+  "tool_ref": {
+    "bytes": 18614,
+    "path": "evidence/qualification/deployment-explicit-version-finalizer-v2/finalize_receipts.py",
+    "sha256": "ed84ab72739ff6ec8ed6dde40a12f0f34bdd1ab48b14341265f6c66f1d0ea1d0"
+  },
+  "verified": [
+    "Existing check_create_evidence/live_readback/native_row/publish_rows and all other v1 functions AST-identical; only main routing changed and two batch helpers added",
+    "One complete genuine nativeglobal preflight at1769 beforebatch and one afterall4readbacks; no source-byte check removed from underlyinghelper",
+    "Actual nativefunction_config derives exactexpected for each of1769/3072/6144/10240; expected1769 matches originalhelper and matrixliteral exact",
+    "Before and after complete serializedconfig/generationdirectory/generationhashes/layer/packagepath+hash/per-memory expectedtagsversion comparison; snapshots independent of later dictmutation",
+    "Every actualCreate evidencechain checked both preparations; every function freshlatest/qualified/tags/layer proof remains unchanged",
+    "Nonfirst6144 postvalidation drift refuses beforepublication; test actualproducer callback yields allfourrows accepted by actualnativeindexvalidator",
+    "New explicit STSaccount match retained alongside existing source/generation/ownership checks",
+    "Finalpublication rechecks exactplan/tool/review bytes; exclusivefunctionrow receipts only, noindex/gate/invoke/listversions/uniquenessclaim"
+  ]
+}

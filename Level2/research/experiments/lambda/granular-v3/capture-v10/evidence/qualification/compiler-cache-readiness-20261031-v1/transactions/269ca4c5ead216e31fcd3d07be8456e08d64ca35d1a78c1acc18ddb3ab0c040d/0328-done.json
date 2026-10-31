@@ -1,0 +1,11 @@
+{
+  "binding": {
+    "inventory_sha256": "269ca4c5ead216e31fcd3d07be8456e08d64ca35d1a78c1acc18ddb3ab0c040d",
+    "ordinal": 328,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/incremental/tempfile-0gfw4aa2l6ema/s-hnc79xm599-1bcke6d-bg8u7t5id3llrz7o497u4pc2v/query-cache.bin",
+    "review_sha256": "03f37b0d565beb9983e6ed4add4dca5de12bd666a60168fb977426abc8b41926",
+    "row_sha256": "441759cff49007fc942bce49019f46682eb150095cf05b8ff6c64bdc25fdd164",
+    "tool_sha256": "12058d68c1701624561f2d5001f6a8180af004ac073bb3757319a9b517c5e3a0"
+  },
+  "status": "UNLINK_OBSERVED_AND_PARENT_FSYNCED"
+}

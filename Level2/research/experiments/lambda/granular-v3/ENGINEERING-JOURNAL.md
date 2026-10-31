@@ -6,13 +6,14 @@
 
 | Area | Verified state | What happens next |
 |---|---|---|
-| Worker deployment | The 1,769 MB, 3,072 MB and 6,144 MB functions returned published version 1 with the expected code hash. The 10,240 MB creation is running. | Finish 10,240 MB, then let normal deployment read back and adopt all four. A creation response alone is not admission. |
+| Worker deployment | All four memory configurations returned published version 1 with the expected worker code hash. Native adoption stopped on a missing version-listing permission; direct version-1 readback works and the independently reviewed bounded receipt producer is running. | Verify the explicitly recorded immutable versions, then let normal deployment adopt all four. A creation response alone is not admission. |
 | Input and spending checks | Archived identities for 32 input files were revalidated. The refreshed price forecast passed under the existing global attempt ceiling. | Preserve these receipts and satisfy all remaining native gates. |
 | Readiness renewal | The reserve-safe zero-dispatch tool passed nine tests and independent review. It refuses query execution and reserve-content reads. | Run it only after the actual new deployment gate exists. No new readiness attempt is being claimed. |
 | Calibration | The actual ledger has 205 settled attempts, 37 historically proof-complete configurations and 111 retained warm observations. The other 11 configurations remain unverified. | Admit the new epoch, then collect only the remaining work under the existing budgets. |
 | Auxiliary and models | Combined source candidates route all 112 operator probes and 12 output-writing cells to their intended workers. The richer model integration and exact-refit path passed staged tests. | Bind them to actual runtime evidence, qualify the exact final source delta and promote only after the required checks. They are not active yet. |
 | Archive | The earlier contract, admission source and test have been recovered with exact original hashes. The finite local review-byte audit now passes with zero missing objects. | Complete the broader remote archive and replay audits; this local result is not full campaign archive closure. |
-| Git | Verified source/evidence packages are pushed through commit `01dfd7f1d` on `codex/lambda-granular-v3-r10`. | Continue pushing bounded, verified changes. |
+| Build storage | Reviewed cleanup removed 339 rebuildable incremental compiler-cache files. Observed free space is 54,964,367,360 bytes, above the unchanged 52,076,478,464-byte build guard. | Recheck space before the next build; all research inputs, raw evidence and binaries remain retained. |
+| Git | Verified source/evidence packages are pushed through commit `69b3f3bd2` on `codex/lambda-granular-v3-r10`. | Continue pushing bounded, verified changes. |
 
 The immediate path is:
 
@@ -126190,6 +126191,22 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | a6c1fd7065ca40daa1224ec76309b401 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a6c1fd7065ca40daa1224ec76309b401/terminal.json) |
 | fe68060fea31469d8b556c7cdbdac037 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fe68060fea31469d8b556c7cdbdac037/terminal.json) |
 | 33759b3777404fcd968af98f3aab6f43 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/33759b3777404fcd968af98f3aab6f43/terminal.json) |
+| da9bfe5731474e2db79c04ec893e8fda | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/da9bfe5731474e2db79c04ec893e8fda/terminal.json) |
+| fafb71b7c3da4958a74840b51af62cd3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fafb71b7c3da4958a74840b51af62cd3/terminal.json) |
+| 69d1ad42e2ef42e18a5c007027456095 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/69d1ad42e2ef42e18a5c007027456095/terminal.json) |
+| 477e000d918f4527a3257b056749c416 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/477e000d918f4527a3257b056749c416/terminal.json) |
+| f91ed5aa536f43f2961241e48f0e1dec | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f91ed5aa536f43f2961241e48f0e1dec/terminal.json) |
+| 9780505c39ab4f148527651916490ddd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9780505c39ab4f148527651916490ddd/terminal.json) |
+| 0f5389afd1384f919a267125ec0509c1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0f5389afd1384f919a267125ec0509c1/terminal.json) |
+| a654e5cc29ec45789af7763d9a5611f7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a654e5cc29ec45789af7763d9a5611f7/terminal.json) |
+| 80dd297935384a369fb0b6a8d066dccf | deploy | FAILED | [receipt](capture-v10/evidence/actions/80dd297935384a369fb0b6a8d066dccf/terminal.json) |
+| b610d150f9a049f4a4ccdb6c24e5f2f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b610d150f9a049f4a4ccdb6c24e5f2f1/terminal.json) |
+| b9d09c8de9df4597b80a4c27ccb382b3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b9d09c8de9df4597b80a4c27ccb382b3/terminal.json) |
+| 5104e176266d4ccfa4d039df43e01ad9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5104e176266d4ccfa4d039df43e01ad9/terminal.json) |
+| bc19f7e6afac46ebb8c82743feac969f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bc19f7e6afac46ebb8c82743feac969f/terminal.json) |
+| fce0199073ce4f09b6990609111cd863 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fce0199073ce4f09b6990609111cd863/terminal.json) |
+| a83ae0932c584efe89e9bfb98f791b47 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a83ae0932c584efe89e9bfb98f791b47/terminal.json) |
+| 8df64dadc390455182385fce49ade415 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8df64dadc390455182385fce49ade415/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -220185,6 +220202,440 @@ python3 -B evidence/qualification/final-auditor-review-byte-closure-v2/audit_rev
 [Machine receipt](capture-v10/evidence/actions/33759b3777404fcd968af98f3aab6f43/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · da9bfe5731474e2db79c04ec893e8fda</summary>
+
+**Why:** Create approved 10240MB final epoch function via exact reviewed S3 transport; review35cc3474 same4e/227b, one durable create, no Invoke and normal native adoption required.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/deployment-s3-code-transport-v1/s3_code_transport.py create --root . --memory 10240
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:27:21.474192+00:00 · **UTC completion:** 2026-10-31T11:41:23.580157+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/da9bfe5731474e2db79c04ec893e8fda/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fafb71b7c3da4958a74840b51af62cd3</summary>
+
+**Why:** Independent exact compiler-cache reclamation transaction review tests; deletions confined to disposable synthetic fixtures
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/compiler-cache-readiness-20261031-v1 -p test_reclaim.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:36:34.403095+00:00 · **UTC completion:** 2026-10-31T11:36:34.576585+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fafb71b7c3da4958a74840b51af62cd3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 69d1ad42e2ef42e18a5c007027456095</summary>
+
+**Why:** Root-test exact incremental-cache reclamation guards and crash/resume behavior in temporary fixtures; no actual cache deletion.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-readiness-20261031-v1/test_reclaim.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:36:38.265111+00:00 · **UTC completion:** 2026-10-31T11:36:38.440792+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/69d1ad42e2ef42e18a5c007027456095/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 477e000d918f4527a3257b056749c416</summary>
+
+**Why:** Revalidate actual exact339-file compiler-cache inventory and source guard without unlinking anything.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-readiness-20261031-v1/reclaim.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:36:42.908849+00:00 · **UTC completion:** 2026-10-31T11:36:45.665900+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/477e000d918f4527a3257b056749c416/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f91ed5aa536f43f2961241e48f0e1dec</summary>
+
+**Why:** Rerun twelve tests of frozen final compiler-cache transaction12058d68 after final source/identity guard additions; no production unlink.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-readiness-20261031-v1/test_reclaim.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:37:05.616307+00:00 · **UTC completion:** 2026-10-31T11:37:05.856947+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f91ed5aa536f43f2961241e48f0e1dec/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9780505c39ab4f148527651916490ddd</summary>
+
+**Why:** Independent final frozen compiler-cache transaction 12-test review after per-file authority byte rechecks; synthetic fixture deletions only
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/compiler-cache-readiness-20261031-v1 -p test_reclaim.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:37:09.406516+00:00 · **UTC completion:** 2026-10-31T11:37:09.602585+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9780505c39ab4f148527651916490ddd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0f5389afd1384f919a267125ec0509c1</summary>
+
+**Why:** Validate exact frozen final incremental-cache transaction12058d68 against actual339-file inventory, without applying removal.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-readiness-20261031-v1/reclaim.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:37:10.900831+00:00 · **UTC completion:** 2026-10-31T11:37:13.649750+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0f5389afd1384f919a267125ec0509c1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a654e5cc29ec45789af7763d9a5611f7</summary>
+
+**Why:** Apply final independently reviewed exact339-file rebuildable Rust incremental-cache transaction; restore futurebuildheadroom, retain all raw/source/binary/qualification evidence.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-readiness-20261031-v1/reclaim.py --apply --review evidence/qualification/compiler-cache-readiness-20261031-v1/independent-review-final.json --review-sha256 03f37b0d565beb9983e6ed4add4dca5de12bd666a60168fb977426abc8b41926
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:37:54.142079+00:00 · **UTC completion:** 2026-10-31T11:38:24.752835+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a654e5cc29ec45789af7763d9a5611f7/terminal.json)
+
+</details>
+
+<details><summary>deploy · FAILED · 80dd297935384a369fb0b6a8d066dccf</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpeATsw1/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' --root . deploy --deployment-purpose calibration
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:41:27.803856+00:00 · **UTC completion:** 2026-10-31T11:43:59.484437+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "An error occurred (AccessDeniedException) when calling the ListVersionsByFunction operation: User: arn:aws:iam::356764711652:user/harsh is not authorized to perform: lambda:ListVersionsByFunction on resource: arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769 because no identity-based policy allows the lambda:ListVersionsByFunction action", "type": "ClientError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/80dd297935384a369fb0b6a8d066dccf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b610d150f9a049f4a4ccdb6c24e5f2f1</summary>
+
+**Why:** Read-only stop/resume review: synthetic bound acknowledgement and current settled recorder/extension failure refusal tests, no actual acknowledgement or invocation
+
+**Command:**
+
+~~~sh
+env PYTHONPATH=tests:python python3 -B -m unittest test_operations.OperationsTests.test_stop_request_checked_between_attempts_and_bound_resume test_recorder_fail_stop.RecorderFailStopTests.test_existing_settled_loss_blocks_before_any_cloud_or_budget_call test_recorder_fail_stop.RecorderFailStopTests.test_new_settled_loss_preserves_original_and_does_not_retry test_recorder_fail_stop.RecorderFailStopTests.test_new_extension_crash_without_trace_is_durable_and_not_retried test_recorder_fail_stop.RecorderFailStopTests.test_trace_identity_exception_after_durable_settlement_becomes_typed_pause
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:44:47.309425+00:00 · **UTC completion:** 2026-10-31T11:44:47.479792+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b610d150f9a049f4a4ccdb6c24e5f2f1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b9d09c8de9df4597b80a4c27ccb382b3</summary>
+
+**Why:** Read allowed exact immutable version1 after ListVersionsByFunction denial; verify observed code/state only, no listing claim or mutation.
+
+**Command:**
+
+~~~sh
+aws lambda get-function-configuration --function-name harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769 --qualifier 1 --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 5 --cli-read-timeout 15 --query '{Name:FunctionName,Version:Version,State:State,Code:CodeSha256,Memory:MemorySize}' --output json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:45:30.344742+00:00 · **UTC completion:** 2026-10-31T11:45:31.853743+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b9d09c8de9df4597b80a4c27ccb382b3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5104e176266d4ccfa4d039df43e01ad9</summary>
+
+**Why:** Independent explicit-version finalizer tests against actual saved CreateFunction evidence and native validator; mocked readbacks only
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/deployment-explicit-version-finalizer-v1 -p test_finalizer.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:48:34.904196+00:00 · **UTC completion:** 2026-10-31T11:48:35.042068+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5104e176266d4ccfa4d039df43e01ad9/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bc19f7e6afac46ebb8c82743feac969f</summary>
+
+**Why:** Independent full native deployment-index schema compatibility of all four explicit-version producer rows, with source tamper rejection; no index or row written
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-review-v1 -p test_explicit_version_consumer.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:48:46.100893+00:00 · **UTC completion:** 2026-10-31T11:48:46.179709+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bc19f7e6afac46ebb8c82743feac969f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fce0199073ce4f09b6990609111cd863</summary>
+
+**Why:** Root verify explicit-version producer evidence chain and native row behavior in local fixtures; no AWS readback or canonical receipt writes.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/deployment-explicit-version-finalizer-v1/test_finalizer.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:49:37.191822+00:00 · **UTC completion:** 2026-10-31T11:49:37.363515+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fce0199073ce4f09b6990609111cd863/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a83ae0932c584efe89e9bfb98f791b47</summary>
+
+**Why:** Root-test final batch receipt producer with two genuine full pre/post source preparations and all four immutable-version proofs; drift must prevent publication.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/deployment-explicit-version-finalizer-v2/test_finalizer.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:50:47.227899+00:00 · **UTC completion:** 2026-10-31T11:50:47.465521+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a83ae0932c584efe89e9bfb98f791b47/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8df64dadc390455182385fce49ade415</summary>
+
+**Why:** Independent frozen v2 finalizer review: two global preflight producer tests, all four actual create chains, per-function proof tampering and native consumer compatibility; mocked APIs only
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/deployment-explicit-version-finalizer-v2 -p test_finalizer.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T11:52:37.059032+00:00 · **UTC completion:** 2026-10-31T11:52:37.293029+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8df64dadc390455182385fce49ade415/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -223924,3 +224375,27 @@ The author recovered the exact8,520-byte initial contract e420e078f00d57eb48725e
 
 
 Actual6,144MB creation action661438e3103744ca9ef03b94bb1a01ec succeeded with immutable version1, expected worker code hash and AWS request27283765-20fc-4727-9337-32f55ac291b2. The final10,240MB creation is running under the same reviewed one-intent/one-create protocol. Three created functions are not yet a normal native deployment gate; no benchmark query was invoked.
+
+
+### Build headroom restored with exact compiler-cache transaction
+
+The read-only registry check found insufficient eligible trace-cache space, so no speculative raw-evidence cleanup was used. The selected alternative was339 hash-verified Rust incremental files under cloudwatch-only-v1/target/debug/incremental, bound by inventory269ca4c5ead216e31fcd3d07be8456e08d64ca35d1a78c1acc18ddb3ab0c040d. These are rebuildable compiler state, not source, executables, libraries, datasets or research traces.
+
+The final transaction tool12058d68c1701624561f2d5001f6a8180af004ac073bb3757319a9b517c5e3a0 passed root twelve-test actionf91ed5aa536f43f2961241e48f0e1dec, independent twelve-test action9780505c39ab4f148527651916490ddd and real final dry-run0f5389afd1384f919a267125ec0509c1. Earlier ten-test/dry-run receipts remain preserved and are not substituted for final-byte qualification. Independent final review03f37b0d565beb9983e6ed4add4dca5de12bd666a60168fb977426abc8b41926 bound the exact final tool and inventory.
+
+Root applya654e5cc29ec45789af7763d9a5611f7 succeeded under durable global/per-file intents:339 observed unlinks, zero inferred interrupted removals,113 lock files retained. Root rechecked all selected paths absent afterward. Free bytes were51,198,181,376 before and54,964,367,360 after; actual build_guard_pass=true against52,076,478,464. All other paths were outside the unlink selection. Deleted cache hashes describe the explicit rebuildable-cache deletion; they are not missing research payloads or a remote-restoration claim. No AWS query/deployment or active source was changed by this cleanup.
+
+
+The final10,240MB creation actionda9bfe5731474e2db79c04ec893e8fda succeeded: version1, expected code hash, AWS requestc07ac3bf-f70f-4bf3-a5f8-24e9ce6cc979. All four functions now have creation responses. The ordinary pinned campaign deploy --deployment-purpose calibration command is running to verify/adopt actual live functions and issue its genuine immutable deployment index/gate. No native index was synthesized from transport responses; query dispatch remains pending the remaining gates.
+
+
+### Known-version adoption after version-list permission denial
+
+Normal native deployment action80dd297935384a369fb0b6a8d066dccf failed at ListVersionsByFunction with AccessDenied on the first function. It had not issued a new deployment index/gate. All four successful CreateFunction responses remain preserved; no function is recreated because of this read-only permission failure. Root direct qualified readbackb9d09c8de9df4597b80a4c27ccb382b3 succeeded for m1769/version1: Active,1769MB and exact expected code SHA. This is a permission distinction, not a login failure.
+
+Independent code inspection found that native creation derives the selected version directly from the actual CreateFunction response, and the existing-known-receipt branch independently verifies that qualified version. ListVersions is used by the unknown-version recovery branch. A separately staged producer can therefore verify the actual recorded Publish=True response and durable intent, exact qualified version/ARN, current settings/tags/layer and native source identities, then generate only the per-function receipt with explicit provenance. It must not fabricate a ListVersions response or claim version-list completeness/uniqueness. Unchanged native deployment must subsequently re-read those qualified receipts and issue the real index/gate. This producer is being prepared for review; no such row or gate has yet been issued.
+
+
+The explicit-version finalizerv1 passed independent review23532ccbceca1b28f01ec8f51629d4ddfcd52ba8d94f5a019b2735b29ae435a3 and root8-test actionfce0199073ce4f09b6990609111cd863. A separatev2 preserves all four per-function proofs but avoids eight repeated identical global source preparations: it runs the complete native preparation before the batch and again after live readback, then compares immutable serialized snapshots of all generation/configuration/package/layer/tag/version expectations before any receipt publication.
+
+V2tooled84ab72739ff6ec8ed6dde40a12f0f34bdd1ab48b14341265f6c66f1d0ea1d0 and inventory9a7a7014e7ac7306c996e0b7d00bbe57513e74909ad7a0c9e48ba7644a91dbd0 passed root10-test actiona83ae0932c584efe89e9bfb98f791b47 and independent10-test action8df64dadc390455182385fce49ade415. Actual native consumer schema acceptance and nonfirst-memory drift refusal were included. Bounded reviewced953e900c4f5310e448386802b5e0f163217d756d19bd5540e514d64bec4b3 authorizes only machine per-function receipts; normal native deployment still owns index/gate issuance. Root actual finalize command is now running. No list response, uniqueness claim, query invocation or gate has been manufactured.

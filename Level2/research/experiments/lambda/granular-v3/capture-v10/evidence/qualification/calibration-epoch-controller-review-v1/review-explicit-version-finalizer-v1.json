@@ -1,0 +1,57 @@
+{
+  "active_source_changed": false,
+  "assessment": [
+    "All four actual durable createintents/results match actual STARTED/SUCCEEDED command identities and exact stdout; PublishTrue and oneattempt SDK retain provenance",
+    "Select only actual positive CreateResponse projected version; do not infer version or fabricate versionlist/uniqueness",
+    "Fresh latest/qualified version, fully qualified account/region/name/version ARN, ownershiptags, exact layer and nativeconfig validations required before row writes",
+    "Native source/build/generation preconditions rechecked before publication under campaign lock",
+    "Writes exact four perfunction native receipts only after separate durableintent; mismatch refuses, resume preserves original observationbytes",
+    "Normal unchanged native deploy must independently reread selected qualifier and write actual index/gate afterward"
+  ],
+  "cloud_admission": false,
+  "findings": [],
+  "function_receipt_finalization_authorized": true,
+  "independent_consumer_test_ref": {
+    "bytes": 2350,
+    "path": "evidence/qualification/calibration-epoch-controller-review-v1/test_explicit_version_consumer.py",
+    "sha256": "2e47329c7035a296b89f8d1d0e23fa33494839f657bfe090c51043575e9095d2"
+  },
+  "independent_test_actions": [
+    {
+      "action_id": "5104e176266d4ccfa4d039df43e01ad9",
+      "tests_passed": 8
+    },
+    {
+      "action_id": "bc19f7e6afac46ebb8c82743feac969f",
+      "purpose": "All four produced rows accepted by actual native deployment index validator; source tamper rejected",
+      "tests_passed": 1
+    }
+  ],
+  "index_or_gate_issuance_authorized": false,
+  "inventory_ref": {
+    "bytes": 934,
+    "path": "evidence/qualification/deployment-explicit-version-finalizer-v1/inventory.json",
+    "sha256": "7114d6a71192ee760bf3293c64e24507a9d42383164b89c36883b2b096abf6a5"
+  },
+  "limits": [
+    "Root sole actual executor; reviewer made no cloudcall or live functionrow write",
+    "This review is producer authorization, not proof fresh AWS readbacks have passed",
+    "No index/gate/Invoke/Create/Update/Publish/ListVersions authority",
+    "Projected original CreateResponse honestly lacks original ARN/account; fresh qualified readback supplies that independent check",
+    "Creation uncertainty from prior failedtransport is neither refunded nor relabeled by this producer"
+  ],
+  "native_rows_written_during_review": false,
+  "plan_ref": {
+    "bytes": 8079,
+    "path": "evidence/qualification/deployment-explicit-version-finalizer-v1/plan.json",
+    "sha256": "671e3b680cd05ed2f9794cef62556f36f1aa50cd204c9572afc5d017d527739e"
+  },
+  "query_admission": false,
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_EXPLICIT_CREATE_VERSION_RECEIPT_FINALIZATION_NOT_QUERY_ADMISSION",
+  "tool_ref": {
+    "bytes": 16246,
+    "path": "evidence/qualification/deployment-explicit-version-finalizer-v1/finalize_receipts.py",
+    "sha256": "9c69881459dbb5ba0e1ce8cb617e0c4aa739c7e8c663a30e40c3c25532d288b2"
+  }
+}

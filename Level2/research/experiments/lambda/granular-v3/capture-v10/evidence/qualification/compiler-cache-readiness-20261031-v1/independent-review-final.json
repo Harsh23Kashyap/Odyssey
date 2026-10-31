@@ -1,0 +1,63 @@
+{
+  "apply_authorized": true,
+  "cloud_admission": false,
+  "findings": [],
+  "inventory_ref": {
+    "bytes": 193798,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-readiness-20261031-v1/inventory.json",
+    "sha256": "269ca4c5ead216e31fcd3d07be8456e08d64ca35d1a78c1acc18ddb3ab0c040d"
+  },
+  "limits": [
+    "Root is sole actual executor; this review does not run apply",
+    "Only exact339 inventoryfiles may be unlinked; no recursive removal, .lock, source, raw evidence or executable deletion",
+    "Apply must keep its process checks and own transaction lock; root must not start a build concurrently",
+    "Full actual3.487GiB hash verification remains enforced by dryrun/apply tool; independent live check here inspected stats/signatures rather than redundantly rehashing full cache",
+    "Freed disk is rebuildable compiler cache only, not research progress or gate admission"
+  ],
+  "production_files_deleted_during_review": 0,
+  "schema_version": 1,
+  "selection": {
+    "allocated_bytes": 3744002048,
+    "files": 339,
+    "logical_bytes": 3743328000,
+    "names": [
+      "query-cache.bin",
+      "dep-graph.bin",
+      "work-products.bin"
+    ]
+  },
+  "status": "BOUNDED_GO_FOR_EXACT_COMPILER_INCREMENTAL_CACHE_RECLAMATION",
+  "supersedes_review_ref": {
+    "bytes": 2950,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-readiness-20261031-v1/independent-review.json",
+    "sha256": "edf5a8a6dfd62a597433dd01cdf5061bcc803756c1a6448b77f43f7bb1a73082"
+  },
+  "test_action_id": "9780505c39ab4f148527651916490ddd",
+  "test_ref": {
+    "bytes": 5975,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-readiness-20261031-v1/test_reclaim.py",
+    "sha256": "495e0c2cf4ff41ff86efaaf85d5835f853bf438d74d116c4129ed1b87fcd8b06"
+  },
+  "tests_passed": 12,
+  "tool_inventory_ref": {
+    "bytes": 1398,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-readiness-20261031-v1/reclaim-tool-inventory.json",
+    "sha256": "6ed824e7f868526b24700e903fac03e91130d2dba61222b6c16b80c5d40f08f7"
+  },
+  "tool_ref": {
+    "bytes": 13039,
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-readiness-20261031-v1/reclaim.py",
+    "sha256": "12058d68c1701624561f2d5001f6a8180af004ac073bb3757319a9b517c5e3a0"
+  },
+  "verified": [
+    "Exact inventory hash269ca4c5ead216e31fcd3d07be8456e08d64ca35d1a78c1acc18ddb3ab0c040d",
+    "All339live row stat fields, single links, bounded namespace and ancestor/file no-symlink checks",
+    "All339 first4bytes exclude ELF and MachO signatures",
+    "No live compiler/linker observed during independent read-only check; tool repeats checks before every unlink",
+    "Bound original source-freeze bytes exclude selectedcachepaths",
+    "Immutable global intent and perfile start persisted/fsynced before unlink; parentdirectory fsynced afterward",
+    "Interrupt after unlink resumes only with matching perfile intent and labels absence without claiming independently observed deletion",
+    "Changed hash/stat, missing without intent, reappearance, foreign filename, symlink, wrongreview and tampered progress refuse",
+    "Final frozen tool12058d68 additionally rechecks inventory/tool before global intent and inventory/tool/review before each perfile action; final12tests pass"
+  ]
+}

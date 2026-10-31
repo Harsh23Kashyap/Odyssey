@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 193798,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-readiness-20261031-v1/inventory.json",
+      "sha256": "269ca4c5ead216e31fcd3d07be8456e08d64ca35d1a78c1acc18ddb3ab0c040d"
+    },
+    {
+      "bytes": 13039,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-readiness-20261031-v1/reclaim.py",
+      "sha256": "12058d68c1701624561f2d5001f6a8180af004ac073bb3757319a9b517c5e3a0"
+    },
+    {
+      "bytes": 5975,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-readiness-20261031-v1/test_reclaim.py",
+      "sha256": "495e0c2cf4ff41ff86efaaf85d5835f853bf438d74d116c4129ed1b87fcd8b06"
+    },
+    {
+      "bytes": 3333,
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-readiness-20261031-v1/RECLAIM.md",
+      "sha256": "edc742524a0bc0c7979501fc1941c0be11f4ef73db46af93918dbfedf15a5d8e"
+    }
+  ],
+  "status": "STAGED_NOT_APPLIED_REQUIRES_INDEPENDENT_REVIEW"
+}
