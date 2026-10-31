@@ -48,9 +48,34 @@ The integer parts add exactly. The AWS REPORT for the same request recorded 7,53
 **Where the project stands:** the current-status section below is the short operational account. The dated engineering entries explain decisions and failures. Expand the receipt sections only when you need exact commands and machine evidence. Historical successes retain their original scope; they do not imply the new discovery, model fitting, confirmation or reserve capture has finished.
 
 
+## Latest verified calibration and proof checkpoint
+
+The next five-invocation batch completed Q6/SF2/1,769 MB/N1: two conditioning calls followed by three retained warm calls in one process. The three retained application-future durations were 8.979215928, 9.776978884 and 8.923469716 seconds. These are `fetch_only` measurements, not SQL execution or Parquet decoding. All five passed their recorded qualification checks, and an independent assessment verified the batch. Calibration now has 38 complete cells, one exhausted incomplete cell, and nine remaining cells out of 48. The exhausted cell retains its charged failures and valid partial measurements.
+
+The actual two-pass projected native-equivalence proof also succeeded under action `18c386cb3540494db22e4067e137e9da`. Its outputs are preserved; this proves the reviewed projected source/native comparison, not installation or admission of a new main campaign. A later descriptor-writing command failed because its temporary Python interpreter path had disappeared. The separately reviewed recorded-interpreter validator has now generated the actual descriptor under action `319ccc6916344ee8b47992510bf7b94f`. The exact frozen installer V3 consumer accepted it under action `32f17c8dd48f470e940e179fcc90ddc6`. The original successful proof was not replaced or rerun, and no source installation occurred. The descriptor is 2,343 bytes with SHA-256 `0356656ffdc4d062a923388cfe0e1fe4f4666d37f596932e564538b776a84d65`.
+
+A fresh proposal for up to 50 calibration attempts is undergoing native preflight. It is not an execution approval and does not increase any per-cell, shared or global limit. Discovery, model fitting, confirmation and reserve capture remain unstarted. The reserve remains unopened.
+
+## What the earlier four-invocation batch establishes
+
+This earlier completed bounded batch tested **S3 transfer and input verification**, not SQL processing. Its request mode was `fetch_only`. The cell label includes Q6, but that does not mean this calibration call executed Q6 SQL or decoded Parquet.
+
+| Invocation in the batch | Worker lifecycle | Scientific use | Application-future elapsed time |
+|---|---|---|---:|
+| 1 | Cold | Conditioning | 5.479 s |
+| 2 | Warm, same process | Conditioning | 4.790 s |
+| 3 | Warm, same process | Retained measurement | 4.736 s |
+| 4 | Warm, same process | Retained measurement | 4.689 s |
+
+All four passed their recorded identity, correctness, trace, archive, platform and cleanup checks. Each has twelve verified local artifacts, and saved auditor evidence binds its remote trace chunks. The three warm calls show successful reuse for this fetch workload in this process. They do not prove that every SQL workload or configuration is robust.
+
+Why is the cell still incomplete? The protocol requires three retained observations after conditioning. Earlier attempts remain charged, and this cell reached its eight-attempt cap with only two retained observations. We preserve both valid measurements, but do not call the cell complete or insert a zero for the missing repetition. Its failures and exhausted status remain part of the evidence.
+
+The next live batch targets the remaining eligible cells, beginning with SF2 at 1,769 MB and one partition. A successful fresh cell normally needs two conditioning calls and three retained calls. Actual lifecycle, failures and caps determine what is retained; this is a target, not a promised outcome.
+
 ## Current status and next action
 
-**Current checkpoint — 31 October:** the reviewed historical-replay/runtime correction and narrow fixture update are installed with real beforeimages. Complete ordinary local qualification passed: 593 Python tests plus Rust, fixed-heap, shared-ring and recorder checks. New source freeze and identical-worker build reuse passed. The Rust worker, helper, package and layer remain unchanged. Actual postfreeze proof, disposable validation and independent candidate review passed. Controlled canonical issuance succeeded with all 1,601 prior rows preserved and six context rows added. Input renewal, retained-runtime deployment, readiness/stress renewal and fresh readiness-platform reconciliation have passed. Fresh stress-platform reconciliation and operator validation have also passed. All three serial native gates are verified. The reviewed four-attempt calibration batch completed in transaction `121c47bac3774191865a5c2c550c30cb`: two conditioning calls and two retained warm fetch-only measurements in one process, all qualified. The ledger is now 210 dispatches, 209 outcomes and one resolution. Q6/SF1/3072 MB/N1 reached its cap of eight attempts with only two of three retained observations and remains exhausted/incomplete. A fresh max-five subject is being prepared in session `53251`; it is not yet approved or executing.
+**Current checkpoint — 31 October:** the reviewed historical-replay/runtime correction and narrow fixture update are installed with real beforeimages. Complete ordinary local qualification passed: 593 Python tests plus Rust, fixed-heap, shared-ring and recorder checks. New source freeze and identical-worker build reuse passed. The Rust worker, helper, package and layer remain unchanged. Actual postfreeze proof, disposable validation and independent candidate review passed. Controlled canonical issuance succeeded with all 1,601 prior rows preserved and six context rows added. Input renewal, retained-runtime deployment, readiness/stress renewal and fresh readiness-platform reconciliation have passed. Fresh stress-platform reconciliation and operator validation have also passed. All three serial native gates are verified. The reviewed four-attempt calibration batch completed in transaction `121c47bac3774191865a5c2c550c30cb`: two conditioning calls and two retained warm fetch-only measurements in one process, all qualified. The ledger is now 210 dispatches, 209 outcomes and one resolution. Q6/SF1/3072 MB/N1 reached its cap of eight attempts with only two of three retained observations and remains exhausted/incomplete. The fresh max-five subject `dabade6e…` passed independent actual review and root execution review. Its batch is live in session `68762` / transaction `23b71ffb382449c99e0307fe320807e4`, on the unchanged controller/runtime; its durable intent is present. No new outcome from that batch is claimed yet.
 
 | Area | Verified state | What happens next |
 |---|---|---|
@@ -126448,11 +126473,77 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e933e1ae9abe4137b8a7fd24214756b2 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e933e1ae9abe4137b8a7fd24214756b2/terminal.json) |
 | b33d6c5a0f0b4ee7ac58a2e55594b84c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b33d6c5a0f0b4ee7ac58a2e55594b84c/terminal.json) |
 | 897ca10e5dc144079878e08794248e79 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/897ca10e5dc144079878e08794248e79/terminal.json) |
-| 2ea78a1880f3436089869848d2eaf563 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/2ea78a1880f3436089869848d2eaf563/started.json) |
+| 2ea78a1880f3436089869848d2eaf563 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2ea78a1880f3436089869848d2eaf563/terminal.json) |
 | af0eaae9e5d5428492c9b881007420b3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/af0eaae9e5d5428492c9b881007420b3/terminal.json) |
 | e7f3015aa5f8424e9ad6fe5159a0e878 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e7f3015aa5f8424e9ad6fe5159a0e878/terminal.json) |
 | 4dc287fd521646a68e54097f42f8c771 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4dc287fd521646a68e54097f42f8c771/terminal.json) |
 | 0dbea0631bc94d46a6c4508c28082c5b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0dbea0631bc94d46a6c4508c28082c5b/terminal.json) |
+| a627b287568944509511858d43e87268 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/a627b287568944509511858d43e87268/terminal.json) |
+| eaadd6abe13a4157b891a6240a438003 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eaadd6abe13a4157b891a6240a438003/terminal.json) |
+| 34993bf5f2354adf873bada712c40322 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/34993bf5f2354adf873bada712c40322/terminal.json) |
+| 6e0a7b59f4314b4fb70b7cc7e78bc26d | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6e0a7b59f4314b4fb70b7cc7e78bc26d/terminal.json) |
+| 360dd0468f7642928e25099d14a87872 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/360dd0468f7642928e25099d14a87872/terminal.json) |
+| ea5e7eed85af47678c1c689658e3a8c4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ea5e7eed85af47678c1c689658e3a8c4/terminal.json) |
+| 34493b5b8ea142bf9f8d0da0fd12f937 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/34493b5b8ea142bf9f8d0da0fd12f937/terminal.json) |
+| f516238596404598b6b703d840b678f5 | calibration | SUCCEEDED | [receipt](capture-v10/evidence/actions/f516238596404598b6b703d840b678f5/terminal.json) |
+| baf1ca4b6f6f4663884e92f1e9cfc849 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/baf1ca4b6f6f4663884e92f1e9cfc849/terminal.json) |
+| 766f6d0a197e4c91b26856abe6eff12e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/766f6d0a197e4c91b26856abe6eff12e/terminal.json) |
+| ca96a7c08ab541e3874032838ac5a5c5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/ca96a7c08ab541e3874032838ac5a5c5/terminal.json) |
+| 08e9d08faa49469d91d24dfa8fc11219 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/08e9d08faa49469d91d24dfa8fc11219/terminal.json) |
+| c1e5a27b3cd642aebf506b3b5960a577 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c1e5a27b3cd642aebf506b3b5960a577/terminal.json) |
+| 4c7b4bf7f0a3430da599c8faa6f9f81f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4c7b4bf7f0a3430da599c8faa6f9f81f/terminal.json) |
+| 73dd6e2b36d645dea0ac031cd3dce871 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/73dd6e2b36d645dea0ac031cd3dce871/terminal.json) |
+| 140170e8a2d74c2bba5cca771a47e3b8 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/140170e8a2d74c2bba5cca771a47e3b8/terminal.json) |
+| 2cd22b1ba4c746ea898d624061758de0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2cd22b1ba4c746ea898d624061758de0/terminal.json) |
+| 99a03d7e51f14af7953b0893198db64a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/99a03d7e51f14af7953b0893198db64a/terminal.json) |
+| 4676c11539c341a2aa16c27eced1796c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4676c11539c341a2aa16c27eced1796c/terminal.json) |
+| 6d0f5e71d46046119af8be49bbc645b5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6d0f5e71d46046119af8be49bbc645b5/terminal.json) |
+| 8e59bb37a03e44268bec45b5ecf5748f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8e59bb37a03e44268bec45b5ecf5748f/terminal.json) |
+| 0c5cdcefcab249afbe62a5a5dfb956ce | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0c5cdcefcab249afbe62a5a5dfb956ce/terminal.json) |
+| 52c7fd1b1ac14edb991bd3ff667b8c7d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/52c7fd1b1ac14edb991bd3ff667b8c7d/terminal.json) |
+| 2a6fe8bcca8047089ec65af2f8993037 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2a6fe8bcca8047089ec65af2f8993037/terminal.json) |
+| 139d01fcf7e444d19e49e5302c9132ee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/139d01fcf7e444d19e49e5302c9132ee/terminal.json) |
+| 65bde2e7928243239ff8787003f3ee0a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/65bde2e7928243239ff8787003f3ee0a/terminal.json) |
+| 257a72d05dde4d2dabcb104ea3321890 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/257a72d05dde4d2dabcb104ea3321890/terminal.json) |
+| 054986c226d04cfd9480fe1cd344d815 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/054986c226d04cfd9480fe1cd344d815/terminal.json) |
+| f1aac7972f1a49a4830a2c2dac938b0a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f1aac7972f1a49a4830a2c2dac938b0a/terminal.json) |
+| 00db69f8373f4b9a8bf8b80bc8ed89e0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/00db69f8373f4b9a8bf8b80bc8ed89e0/terminal.json) |
+| 8f2bfc328c59463b95ccbe67a2890833 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8f2bfc328c59463b95ccbe67a2890833/terminal.json) |
+| 38d3806a1f024446839e0e7da481b465 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/38d3806a1f024446839e0e7da481b465/terminal.json) |
+| 01855766491c432fad1389bfe6d4e3af | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/01855766491c432fad1389bfe6d4e3af/terminal.json) |
+| cca82df5ebf4438a80a50400900b590a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cca82df5ebf4438a80a50400900b590a/terminal.json) |
+| f5ef4de19cb84646b299cab646c1dd75 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f5ef4de19cb84646b299cab646c1dd75/terminal.json) |
+| b119635c5e9a42ce84c2d5cf099728f7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b119635c5e9a42ce84c2d5cf099728f7/terminal.json) |
+| 52aecbb4a9c745459c383e4b5894d532 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/52aecbb4a9c745459c383e4b5894d532/terminal.json) |
+| 1139e658912542b79440d038e6a0bada | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1139e658912542b79440d038e6a0bada/terminal.json) |
+| e542a20af6d345a5b238ef5819da1c71 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/e542a20af6d345a5b238ef5819da1c71/terminal.json) |
+| 4609e159eb4a42b4b9e05c1d06e21cdb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4609e159eb4a42b4b9e05c1d06e21cdb/terminal.json) |
+| a62af9872f054484a07c4c3824de6b43 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a62af9872f054484a07c4c3824de6b43/terminal.json) |
+| 19a48cd2657f4b22a6bbcb424059f521 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/19a48cd2657f4b22a6bbcb424059f521/terminal.json) |
+| 4518b39c1ad54ccfaf3666a49a309326 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4518b39c1ad54ccfaf3666a49a309326/terminal.json) |
+| 94697db35fa849519c7ab2b584827f81 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/94697db35fa849519c7ab2b584827f81/terminal.json) |
+| dd9c95b11d23461d9961b8b01f0d9e4d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dd9c95b11d23461d9961b8b01f0d9e4d/terminal.json) |
+| 3bf8d24100e241028276e087814a6714 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3bf8d24100e241028276e087814a6714/terminal.json) |
+| 4fd6086cf29e43f0bb513c710001e382 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4fd6086cf29e43f0bb513c710001e382/terminal.json) |
+| 8d388b49f26642bda46518dab3e81d87 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8d388b49f26642bda46518dab3e81d87/terminal.json) |
+| 69f20b79539a49a29afc651b16b40f15 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/69f20b79539a49a29afc651b16b40f15/terminal.json) |
+| d7ce8d7e73364283a2467c90a55f0182 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d7ce8d7e73364283a2467c90a55f0182/terminal.json) |
+| fb8fa4b2c4df4ef7a9f37fe723ee0b22 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fb8fa4b2c4df4ef7a9f37fe723ee0b22/terminal.json) |
+| 11e4c22f06374b9d82360f9a53b3f393 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/11e4c22f06374b9d82360f9a53b3f393/terminal.json) |
+| e695eaec20c6432ab146570e03a94c60 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e695eaec20c6432ab146570e03a94c60/terminal.json) |
+| 1710d5a4baf24721896fd752e478daa9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1710d5a4baf24721896fd752e478daa9/terminal.json) |
+| 18c386cb3540494db22e4067e137e9da | projected-native-equality | SUCCEEDED | [receipt](capture-v10/evidence/actions/18c386cb3540494db22e4067e137e9da/terminal.json) |
+| bfe386b4ba8a42f5b2661675cb1f2d21 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bfe386b4ba8a42f5b2661675cb1f2d21/terminal.json) |
+| 3b2672f38bf84d5687ab6b1530bce076 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3b2672f38bf84d5687ab6b1530bce076/terminal.json) |
+| 9520695f69394eb1bbadc09bee9f5e41 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/9520695f69394eb1bbadc09bee9f5e41/started.json) |
+| 9fa343dca6e04eaa97439970f4d4b335 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9fa343dca6e04eaa97439970f4d4b335/terminal.json) |
+| e97153a4cb8044ddb51b7ba3066a5e8c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e97153a4cb8044ddb51b7ba3066a5e8c/terminal.json) |
+| 42c5f891e79a4d15ab8f08a88e537c65 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/42c5f891e79a4d15ab8f08a88e537c65/terminal.json) |
+| 8da04708008940129035ec85c52f0366 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8da04708008940129035ec85c52f0366/terminal.json) |
+| 319ccc6916344ee8b47992510bf7b94f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/319ccc6916344ee8b47992510bf7b94f/terminal.json) |
+| 32f17c8dd48f470e940e179fcc90ddc6 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/32f17c8dd48f470e940e179fcc90ddc6/terminal.json) |
+| 2ce439a6575b43a8bbd1a3c0e88cdd83 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/2ce439a6575b43a8bbd1a3c0e88cdd83/terminal.json) |
+| fcfd4fbc5fd541a693eacf6bc1f210c7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fcfd4fbc5fd541a693eacf6bc1f210c7/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -226335,7 +226426,7 @@ python3 -B -m unittest discover -s evidence/qualification/granular-source-instal
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 2ea78a1880f3436089869848d2eaf563</summary>
+<details><summary>engineering-command · SUCCEEDED · 2ea78a1880f3436089869848d2eaf563</summary>
 
 **Why:** Execute independently reviewed exact max-five next calibration CLI batch within unchanged caps; skip exhausted Q6 cell and retain all failures
 
@@ -226347,9 +226438,9 @@ python -B evidence/qualification/calibration-bounded-batch-resume-v2/resume_batc
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-31T17:39:13.055878+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-31T17:39:13.055878+00:00 · **UTC completion:** 2026-10-31T18:20:15.070806+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -226358,7 +226449,7 @@ python -B evidence/qualification/calibration-bounded-batch-resume-v2/resume_batc
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/2ea78a1880f3436089869848d2eaf563/started.json)
+[Machine receipt](capture-v10/evidence/actions/2ea78a1880f3436089869848d2eaf563/terminal.json)
 
 </details>
 
@@ -226469,6 +226560,1815 @@ python -B -m unittest discover -s evidence/qualification/granular-source-install
 
 
 [Machine receipt](capture-v10/evidence/actions/0dbea0631bc94d46a6c4508c28082c5b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · a627b287568944509511858d43e87268</summary>
+
+**Why:** Source-only V2 actual resume wrapper/native budget interrupted-state full original source-byte reconciliation tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/granular-source-installation-tool-v2 -p test_resume_source.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:42:45.136753+00:00 · **UTC completion:** 2026-10-31T17:42:45.957917+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/granular-source-installation-tool-v2', '-p', 'test_resume_source.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/a627b287568944509511858d43e87268/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · eaadd6abe13a4157b891a6240a438003</summary>
+
+**Why:** V2 actual wrapper resume after genuine sealed-backup partial-apply SIGKILL; native budget and full source negatives
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/granular-source-installation-tool-v2 -p test_resume_source.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:43:00.110975+00:00 · **UTC completion:** 2026-10-31T17:43:01.046001+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/eaadd6abe13a4157b891a6240a438003/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 34993bf5f2354adf873bada712c40322</summary>
+
+**Why:** Final V2 full isolated installer suite: exact18-context plus genuine wrapper SIGKILL resume source reconciliation
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/granular-source-installation-tool-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:43:14.727870+00:00 · **UTC completion:** 2026-10-31T17:43:15.877207+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/granular-source-installation-tool-v2', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/34993bf5f2354adf873bada712c40322/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6e0a7b59f4314b4fb70b7cc7e78bc26d</summary>
+
+**Why:** Final V2 exact target length/hash plus full original frozen source reconciliation and wrapper crash resume suite
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/granular-source-installation-tool-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:43:23.046597+00:00 · **UTC completion:** 2026-10-31T17:43:24.220955+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/granular-source-installation-tool-v2', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6e0a7b59f4314b4fb70b7cc7e78bc26d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 360dd0468f7642928e25099d14a87872</summary>
+
+**Why:** Final V2 full source reconciliation suite after fixing test-only parameterized crash marker
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/granular-source-installation-tool-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:43:40.405363+00:00 · **UTC completion:** 2026-10-31T17:43:41.530838+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/360dd0468f7642928e25099d14a87872/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ea5e7eed85af47678c1c689658e3a8c4</summary>
+
+**Why:** Final V2 fifteen unique isolated tests: real native-budget wrapper partial resume plus every original frozen source invariant
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/granular-source-installation-tool-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:43:44.719149+00:00 · **UTC completion:** 2026-10-31T17:43:45.870477+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ea5e7eed85af47678c1c689658e3a8c4/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 34493b5b8ea142bf9f8d0da0fd12f937</summary>
+
+**Why:** Independent V2 source installer fifteen synthetic tests, including full-source transaction-aware resume; no actual installation
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/granular-source-installation-tool-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:44:57.578336+00:00 · **UTC completion:** 2026-10-31T17:44:58.718902+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/34493b5b8ea142bf9f8d0da0fd12f937/terminal.json)
+
+</details>
+
+<details><summary>calibration · SUCCEEDED · f516238596404598b6b703d840b678f5</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpntt8RY/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' calibration --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --limit 5
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:45:24.352570+00:00 · **UTC completion:** 2026-10-31T18:20:14.815506+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "calibration",
+  "carried_complete_cells": 37,
+  "completed_cells": 38,
+  "exhausted_cells": 1,
+  "new_attempts": 5,
+  "state": "PARTIAL"
+}
+```
+
+- [Artifact: evidence/raw/calibration.jsonl](capture-v10/evidence/raw/calibration.jsonl) · SHA-256 `2dbcfcbdd23d1563cc02c286ede308932d33b9b96bcfba168cbb6eb93af25196`
+
+[Machine receipt](capture-v10/evidence/actions/f516238596404598b6b703d840b678f5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · baf1ca4b6f6f4663884e92f1e9cfc849</summary>
+
+**Why:** Independent projection adapter four synthetic receipt tests; mocked child only, no native proof
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/granular-projection-native-action-adapter-v1 -p test_adapter.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:48:00.846039+00:00 · **UTC completion:** 2026-10-31T17:48:01.197630+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/baf1ca4b6f6f4663884e92f1e9cfc849/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 766f6d0a197e4c91b26856abe6eff12e</summary>
+
+**Why:** Independent projection adapter V2 five synthetic tests and actual installer consumer roundtrip; mocked child no native proof
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/granular-projection-native-action-adapter-v2 -p test_adapter.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:50:08.666831+00:00 · **UTC completion:** 2026-10-31T17:50:09.337763+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/766f6d0a197e4c91b26856abe6eff12e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · ca96a7c08ab541e3874032838ac5a5c5</summary>
+
+**Why:** Source-only offline complete-population binding builder synthetic mixed native reference-resolution tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v1 -p test_binding.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:50:30.603946+00:00 · **UTC completion:** 2026-10-31T17:50:30.733470+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/model-input-binding-generator-candidate-v1', '-p', 'test_binding.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/ca96a7c08ab541e3874032838ac5a5c5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 08e9d08faa49469d91d24dfa8fc11219</summary>
+
+**Why:** Corrected JSONL fixture encoding; offline complete-attempt binding and original-proof ambiguity tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v1 -p test_binding.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:50:37.600104+00:00 · **UTC completion:** 2026-10-31T17:50:37.739011+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/08e9d08faa49469d91d24dfa8fc11219/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c1e5a27b3cd642aebf506b3b5960a577</summary>
+
+**Why:** Offline binding generator complete mixed W/T attempts and exact qualified role parent joins
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v1 -p test_binding.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:50:55.360497+00:00 · **UTC completion:** 2026-10-31T17:50:55.520087+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c1e5a27b3cd642aebf506b3b5960a577/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4c7b4bf7f0a3430da599c8faa6f9f81f</summary>
+
+**Why:** Single explicitly authorized ca3 readiness raw reference resolver; no issuer, fitting or training
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v1 -p test_ca3_resolver.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:51:20.352677+00:00 · **UTC completion:** 2026-10-31T17:51:20.486302+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4c7b4bf7f0a3430da599c8faa6f9f81f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 73dd6e2b36d645dea0ac031cd3dce871</summary>
+
+**Why:** Final offline native binding source-only complete mixed population, mutation/synthetic rejection and exact authorized readiness resolver tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:51:38.761557+00:00 · **UTC completion:** 2026-10-31T17:51:39.021201+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/73dd6e2b36d645dea0ac031cd3dce871/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 140170e8a2d74c2bba5cca771a47e3b8</summary>
+
+**Why:** Final offline binding generator eight tests after final prepublication full reference recheck boundary
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:52:05.819352+00:00 · **UTC completion:** 2026-10-31T17:52:06.077038+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/140170e8a2d74c2bba5cca771a47e3b8/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2cd22b1ba4c746ea898d624061758de0</summary>
+
+**Why:** Final offline population binding eight tests with target boundary/current source/protocol/catalog preflight boundaries
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:52:35.481219+00:00 · **UTC completion:** 2026-10-31T17:52:35.739941+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2cd22b1ba4c746ea898d624061758de0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 99a03d7e51f14af7953b0893198db64a</summary>
+
+**Why:** Independent conditional max50 calibration-bounded-batch-resume-v3 isolated tests; no actual subject or invocation
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/calibration-bounded-batch-resume-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:52:43.332732+00:00 · **UTC completion:** 2026-10-31T17:52:43.591512+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/99a03d7e51f14af7953b0893198db64a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4676c11539c341a2aa16c27eced1796c</summary>
+
+**Why:** Independent conditional max50 calibration-bounded-batch-subject-builder-v3 isolated tests; no actual subject or invocation
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/calibration-bounded-batch-subject-builder-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:52:43.332806+00:00 · **UTC completion:** 2026-10-31T17:52:43.591507+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4676c11539c341a2aa16c27eced1796c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 6d0f5e71d46046119af8be49bbc645b5</summary>
+
+**Why:** Final standalone binding producer help parser and no operational execution
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/model-input-binding-generator-candidate-v1/prepare_binding.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:52:51.549560+00:00 · **UTC completion:** 2026-10-31T17:52:51.612064+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6d0f5e71d46046119af8be49bbc645b5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8e59bb37a03e44268bec45b5ecf5748f</summary>
+
+**Why:** Independent offline binding generator eight finite tests including permitted readiness resolver only; no population issuance
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:54:33.479501+00:00 · **UTC completion:** 2026-10-31T17:54:33.730644+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8e59bb37a03e44268bec45b5ecf5748f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0c5cdcefcab249afbe62a5a5dfb956ce</summary>
+
+**Why:** Independent standalone binding generator actual argparse help only
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/model-input-binding-generator-candidate-v1/prepare_binding.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:54:34.492450+00:00 · **UTC completion:** 2026-10-31T17:54:34.558049+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0c5cdcefcab249afbe62a5a5dfb956ce/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 52c7fd1b1ac14edb991bd3ff667b8c7d</summary>
+
+**Why:** Derived analysis-only admission issuer isolated original native gate/source helper graph tests; no actual admission
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v1 -p test_admission.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:56:57.627473+00:00 · **UTC completion:** 2026-10-31T17:56:58.393685+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/52c7fd1b1ac14edb991bd3ff667b8c7d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2a6fe8bcca8047089ec65af2f8993037</summary>
+
+**Why:** Source-only derived admission five native-helper graph, binding-consumer roundtrip, settled exclusion and exact role-parent mismatch tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v1 -p test_admission.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:58:03.971737+00:00 · **UTC completion:** 2026-10-31T17:58:05.038564+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2a6fe8bcca8047089ec65af2f8993037/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 139d01fcf7e444d19e49e5302c9132ee</summary>
+
+**Why:** Final derived analysis-input admission six original-native-helper graph tests including consumer roundtrip, role/exclusion/mutation/exclusive output
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v1 -p test_admission.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:58:52.459895+00:00 · **UTC completion:** 2026-10-31T17:58:53.813420+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/139d01fcf7e444d19e49e5302c9132ee/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 65bde2e7928243239ff8787003f3ee0a</summary>
+
+**Why:** Final seven derived-admission source-only native-helper fixtures and exact protected-data versus vendor-source audit guard
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v1 -p test_admission.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:59:31.767544+00:00 · **UTC completion:** 2026-10-31T17:59:33.049471+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/65bde2e7928243239ff8787003f3ee0a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 257a72d05dde4d2dabcb104ea3321890</summary>
+
+**Why:** Final eight admission fixture tests including genuine archive.verify_sources under exact protected-data audit with vendor sealed.rs
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v1 -p test_admission.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:00:28.727501+00:00 · **UTC completion:** 2026-10-31T18:00:30.243122+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/257a72d05dde4d2dabcb104ea3321890/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 054986c226d04cfd9480fe1cd344d815</summary>
+
+**Why:** Standalone derived model-input admission issuer parser only, no operational context or admission
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/model-input-admission-issuer-candidate-v1/issue_admission.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:01:00.501133+00:00 · **UTC completion:** 2026-10-31T18:01:00.567276+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/054986c226d04cfd9480fe1cd344d815/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f1aac7972f1a49a4830a2c2dac938b0a</summary>
+
+**Why:** Independent derived admission issuer eight isolated tests; no actual admission or campaign read
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:01:58.750353+00:00 · **UTC completion:** 2026-10-31T18:02:00.407465+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f1aac7972f1a49a4830a2c2dac938b0a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 00db69f8373f4b9a8bf8b80bc8ed89e0</summary>
+
+**Why:** Binding generatorV2 narrow protected-data guard11 tests including genuine archive helper vendor source and sibling protected-open refusals
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:01:59.522172+00:00 · **UTC completion:** 2026-10-31T18:02:00.083424+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/00db69f8373f4b9a8bf8b80bc8ed89e0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8f2bfc328c59463b95ccbe67a2890833</summary>
+
+**Why:** Independent admission issuer actual argparse help only
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/model-input-admission-issuer-candidate-v1/issue_admission.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:01:59.905312+00:00 · **UTC completion:** 2026-10-31T18:01:59.989924+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8f2bfc328c59463b95ccbe67a2890833/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 38d3806a1f024446839e0e7da481b465</summary>
+
+**Why:** Final bindingV2 twelve tests including protected data case/lexical/symlink aliases and genuine archive source guard regression
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:02:55.592188+00:00 · **UTC completion:** 2026-10-31T18:02:56.123168+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/38d3806a1f024446839e0e7da481b465/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 01855766491c432fad1389bfe6d4e3af</summary>
+
+**Why:** BindingV2 parser with SyntaxWarning errors enabled, no operational execution
+
+**Command:**
+
+~~~sh
+python3 -B -W error::SyntaxWarning evidence/qualification/model-input-binding-generator-candidate-v2/prepare_binding.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:03:09.532068+00:00 · **UTC completion:** 2026-10-31T18:03:09.598636+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/01855766491c432fad1389bfe6d4e3af/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cca82df5ebf4438a80a50400900b590a</summary>
+
+**Why:** Independent isolated source successor validation only; no live data or SDK
+
+**Command:**
+
+~~~sh
+python -B -W error -m unittest discover -s evidence/qualification/model-input-binding-generator-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:03:56.034808+00:00 · **UTC completion:** 2026-10-31T18:03:56.606611+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cca82df5ebf4438a80a50400900b590a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f5ef4de19cb84646b299cab646c1dd75</summary>
+
+**Why:** Independent isolated source successor validation only; no live data or SDK
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/same-total-original-proof-reservation-candidate-v1/run_existing_partial_tests.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:03:56.035459+00:00 · **UTC completion:** 2026-10-31T18:03:56.476172+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f5ef4de19cb84646b299cab646c1dd75/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b119635c5e9a42ce84c2d5cf099728f7</summary>
+
+**Why:** Independent isolated source successor validation only; no live data or SDK
+
+**Command:**
+
+~~~sh
+python -B -W error evidence/qualification/model-input-binding-generator-candidate-v2/prepare_binding.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:03:56.035509+00:00 · **UTC completion:** 2026-10-31T18:03:56.104487+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b119635c5e9a42ce84c2d5cf099728f7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 52aecbb4a9c745459c383e4b5894d532</summary>
+
+**Why:** Independent isolated source successor validation only; no live data or SDK
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/same-total-original-proof-reservation-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:03:56.037550+00:00 · **UTC completion:** 2026-10-31T18:03:56.181401+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/52aecbb4a9c745459c383e4b5894d532/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1139e658912542b79440d038e6a0bada</summary>
+
+**Why:** Independent fake free-space boundary reproduction; no real GET or live data
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/same-total-original-proof-independent-review-v1/reproduce_headroom.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:04:16.010378+00:00 · **UTC completion:** 2026-10-31T18:04:16.083483+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1139e658912542b79440d038e6a0bada/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · e542a20af6d345a5b238ef5819da1c71</summary>
+
+**Why:** IssuerV2 exact runtime main identity from native generation-index validator, inherited native-helper graph tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v2 -p test_admission.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:04:51.413993+00:00 · **UTC completion:** 2026-10-31T18:04:52.427716+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/model-input-admission-issuer-candidate-v2', '-p', 'test_admission.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/e542a20af6d345a5b238ef5819da1c71/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4609e159eb4a42b4b9e05c1d06e21cdb</summary>
+
+**Why:** Corrected synthetic native cohort fixture shape; issuerV2 runtime-index identity inherited tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v2 -p test_admission.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:05:45.201482+00:00 · **UTC completion:** 2026-10-31T18:05:46.830805+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4609e159eb4a42b4b9e05c1d06e21cdb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a62af9872f054484a07c4c3824de6b43</summary>
+
+**Why:** IssuerV2 exact final pipeline main/T parent join and native deployment-index negatives plus inherited admission graph suite
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:06:17.961580+00:00 · **UTC completion:** 2026-10-31T18:06:19.932917+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a62af9872f054484a07c4c3824de6b43/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 19a48cd2657f4b22a6bbcb424059f521</summary>
+
+**Why:** Independent reservation V2 fourteen finite metadata/headroom tests; no SDK or reservation
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/same-total-original-proof-reservation-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:06:40.513389+00:00 · **UTC completion:** 2026-10-31T18:06:40.655159+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/19a48cd2657f4b22a6bbcb424059f521/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4518b39c1ad54ccfaf3666a49a309326</summary>
+
+**Why:** Independent exact prior1139 free-boundary regression against V2; fake GET only
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/same-total-original-proof-independent-review-v2/reproduce_headroom.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:06:50.062171+00:00 · **UTC completion:** 2026-10-31T18:06:50.135908+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4518b39c1ad54ccfaf3666a49a309326/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 94697db35fa849519c7ab2b584827f81</summary>
+
+**Why:** Final issuerV2 eleven tests exact runtime main identity/native deploy-output proof and real final pipeline parent-join branch
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:07:03.352711+00:00 · **UTC completion:** 2026-10-31T18:07:05.367802+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/94697db35fa849519c7ab2b584827f81/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · dd9c95b11d23461d9961b8b01f0d9e4d</summary>
+
+**Why:** IssuerV2 help parser with SyntaxWarning-as-error, no context/admission execution
+
+**Command:**
+
+~~~sh
+python3 -B -W error::SyntaxWarning evidence/qualification/model-input-admission-issuer-candidate-v2/issue_admission.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:07:11.361664+00:00 · **UTC completion:** 2026-10-31T18:07:11.429255+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dd9c95b11d23461d9961b8b01f0d9e4d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3bf8d24100e241028276e087814a6714</summary>
+
+**Why:** Independent derived admission V2 isolated source/consumer tests only; no actual admission
+
+**Command:**
+
+~~~sh
+python -B -W error evidence/qualification/model-input-admission-issuer-candidate-v2/issue_admission.py --help
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:08:40.033763+00:00 · **UTC completion:** 2026-10-31T18:08:40.119855+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3bf8d24100e241028276e087814a6714/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4fd6086cf29e43f0bb513c710001e382</summary>
+
+**Why:** Independent derived admission V2 isolated source/consumer tests only; no actual admission
+
+**Command:**
+
+~~~sh
+python -B -W error -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:08:40.035819+00:00 · **UTC completion:** 2026-10-31T18:08:42.097784+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-W', 'error', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/model-input-admission-issuer-candidate-v2', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4fd6086cf29e43f0bb513c710001e382/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8d388b49f26642bda46518dab3e81d87</summary>
+
+**Why:** Independent admission V2 documented eleven-test command; inherited V1 fixture warning remains explicit
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/model-input-admission-issuer-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:09:02.376986+00:00 · **UTC completion:** 2026-10-31T18:09:04.440606+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8d388b49f26642bda46518dab3e81d87/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 69f20b79539a49a29afc651b16b40f15</summary>
+
+**Why:** Independent FINAL V3 cache20 tests actual final module; no reservation or SDK
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/granular-complete-controller-model-successor-v3/run_cache_tests.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:09:53.413082+00:00 · **UTC completion:** 2026-10-31T18:09:54.014341+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/69f20b79539a49a29afc651b16b40f15/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · d7ce8d7e73364283a2467c90a55f0182</summary>
+
+**Why:** Independent FINAL V3 composed55 tests; no install or native proof
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/granular-complete-controller-model-successor-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:09:53.413226+00:00 · **UTC completion:** 2026-10-31T18:10:43.465833+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d7ce8d7e73364283a2467c90a55f0182/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fb8fa4b2c4df4ef7a9f37fe723ee0b22</summary>
+
+**Why:** Independent C_v3 finite61 actual metadata parser temp binding and tamper; no heavy proof
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/granular-finite61-independent-parser-review-v3/check_parser.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:12:33.222816+00:00 · **UTC completion:** 2026-10-31T18:12:33.287821+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fb8fa4b2c4df4ef7a9f37fe723ee0b22/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 11e4c22f06374b9d82360f9a53b3f393</summary>
+
+**Why:** Independent coherent FINAL C_v3 source-only chain finite tests; no proof/context/install
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/granular-successor-projected-native-equality-candidate-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:16:02.609335+00:00 · **UTC completion:** 2026-10-31T18:16:02.879446+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/11e4c22f06374b9d82360f9a53b3f393/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e695eaec20c6432ab146570e03a94c60</summary>
+
+**Why:** Independent coherent FINAL C_v3 source-only chain finite tests; no proof/context/install
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/granular-projection-native-action-adapter-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:16:02.609518+00:00 · **UTC completion:** 2026-10-31T18:16:03.336539+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e695eaec20c6432ab146570e03a94c60/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1710d5a4baf24721896fd752e478daa9</summary>
+
+**Why:** Independent coherent FINAL C_v3 source-only chain finite tests; no proof/context/install
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/granular-source-installation-tool-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:16:02.609605+00:00 · **UTC completion:** 2026-10-31T18:16:03.952120+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1710d5a4baf24721896fd752e478daa9/terminal.json)
+
+</details>
+
+<details><summary>projected-native-equality · SUCCEEDED · 18c386cb3540494db22e4067e137e9da</summary>
+
+**Why:** Execute exact reviewed projection and preserve raw proof plus derived format; no installed qualification claim.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpDLN7fW/bin/python -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v3/validate.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:21:12.100646+00:00 · **UTC completion:** 2026-10-31T18:25:24.963559+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "DERIVED_PROJECTED_NATIVE_EQUALITY_NOT_INSTALLED_QUALIFICATION"
+}
+```
+
+- [Artifact: evidence/qualification/granular-successor-projected-native-equality-candidate-v3/result.json](capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v3/result.json) · SHA-256 `05282afa04bb35c42dea73bc73c86351c8487d049d6ebc9327a5584bf2f357e3`
+- [Artifact: evidence/qualification/granular-successor-projected-native-equality-candidate-v3/native-input-map.json](capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v3/native-input-map.json) · SHA-256 `e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08`
+- [Artifact: evidence/qualification/granular-projection-native-action-adapter-v3/derived-equality.json](capture-v10/evidence/qualification/granular-projection-native-action-adapter-v3/derived-equality.json) · SHA-256 `f0b5d4f17920c7262de4410352009156cfa3ae389ceba56d41e9573b8c4f1839`
+
+[Machine receipt](capture-v10/evidence/actions/18c386cb3540494db22e4067e137e9da/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bfe386b4ba8a42f5b2661675cb1f2d21</summary>
+
+**Why:** Read-only genuine V3 previous-batch checker accepts actual independently verified completed batch5; no subject or execution approval
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-bounded-batch5-independent-assessment-v1/check_v3_previous.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:23:08.277666+00:00 · **UTC completion:** 2026-10-31T18:23:08.395694+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bfe386b4ba8a42f5b2661675cb1f2d21/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 3b2672f38bf84d5687ab6b1530bce076</summary>
+
+**Why:** Independent old host reclaim four isolated tests only; no actual archive/delete
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/old-host-debug-lossless-reclaim-tool-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:25:14.600325+00:00 · **UTC completion:** 2026-10-31T18:25:14.752965+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/3b2672f38bf84d5687ab6b1530bce076/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 9520695f69394eb1bbadc09bee9f5e41</summary>
+
+**Why:** Prepare fresh reviewed maximum-50 calibration continuation from completed five-attempt evidence; no invocation
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/calibration-bounded-batch-subject-builder-v3/prepare_subject.py --root . --max-new-attempts 50 --first-call-assessment evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json --previous-assessment evidence/qualification/calibration-bounded-batch5-completed-assessment-v1/assessment.json --previous-independent evidence/qualification/calibration-bounded-batch5-independent-assessment-v1/assessment.json --output evidence/qualification/calibration-bounded-batch-subjects-v3/continuation-after-batch5-max50.json --write
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:29:18.735522+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9520695f69394eb1bbadc09bee9f5e41/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9fa343dca6e04eaa97439970f4d4b335</summary>
+
+**Why:** Independent old host reclaim V2 isolated temporary tests only; no actual lock/archive/unlink
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/old-host-debug-lossless-reclaim-tool-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:29:38.200030+00:00 · **UTC completion:** 2026-10-31T18:29:38.481115+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9fa343dca6e04eaa97439970f4d4b335/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e97153a4cb8044ddb51b7ba3066a5e8c</summary>
+
+**Why:** Independent synthetic absolute executable reference census reproduction; no actual scan/archive/unlink
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/old-host-debug-lossless-reclaim-independent-review-v2/reproduce_absolute_reference.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:30:01.034305+00:00 · **UTC completion:** 2026-10-31T18:30:01.150937+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e97153a4cb8044ddb51b7ba3066a5e8c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 42c5f891e79a4d15ab8f08a88e537c65</summary>
+
+**Why:** Independent historical interpreter descriptor verifier finite tests only; no actual descriptor or proof
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/granular-projection-descriptor-verifier-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:30:54.505989+00:00 · **UTC completion:** 2026-10-31T18:30:55.031699+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/42c5f891e79a4d15ab8f08a88e537c65/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8da04708008940129035ec85c52f0366</summary>
+
+**Why:** Independent actual18c historical execution metadata and output refs read-only; no descriptor or proof rerun
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/granular-projection-descriptor-independent-review-v1/check_actual_records.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:31:08.851060+00:00 · **UTC completion:** 2026-10-31T18:31:08.906875+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8da04708008940129035ec85c52f0366/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 319ccc6916344ee8b47992510bf7b94f</summary>
+
+**Why:** Generate descriptor from independently reviewed successful native proof without rerunning proof or recreating its interpreter
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/granular-projection-descriptor-verifier-v1/verify_descriptor.py --terminal-ref evidence/qualification/granular-projection-native-action-adapter-v3/actual-terminal.ref.json --derived-ref evidence/qualification/granular-projection-native-action-adapter-v3/actual-derived.ref.json --output evidence/qualification/granular-projection-descriptor-verifier-v1/actual-descriptor.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:31:30.114587+00:00 · **UTC completion:** 2026-10-31T18:31:30.245830+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/319ccc6916344ee8b47992510bf7b94f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 32f17c8dd48f470e940e179fcc90ddc6</summary>
+
+**Why:** Verify actual successful proof descriptor through exact frozen installer V3 consumer; no installation
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,json,pathlib; r=pathlib.Path.cwd(); p=r/"evidence/qualification/granular-source-installation-tool-v3/protocol.py"; s=importlib.util.spec_from_file_location("actual_protocol",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); d=r/"evidence/qualification/granular-projection-descriptor-verifier-v1/actual-descriptor.json"; v=json.loads(d.read_bytes()); m.validate_projected_proof(r,m.core.reference(r,d),v["composition_inventory_ref"],v["staged_pointer_ref"]); print("ACTUAL_DESCRIPTOR_ACCEPTED_BY_FROZEN_INSTALLER_NO_INSTALLATION")'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:31:52.713618+00:00 · **UTC completion:** 2026-10-31T18:31:52.771065+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/32f17c8dd48f470e940e179fcc90ddc6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 2ce439a6575b43a8bbd1a3c0e88cdd83</summary>
+
+**Why:** Independent old-host reclaim V3 finite synthetic tests only; no real census/archive/unlink
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/old-host-debug-lossless-reclaim-tool-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:31:53.345408+00:00 · **UTC completion:** 2026-10-31T18:31:53.658655+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/old-host-debug-lossless-reclaim-tool-v3', '-p', 'test_*.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/2ce439a6575b43a8bbd1a3c0e88cdd83/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · fcfd4fbc5fd541a693eacf6bc1f210c7</summary>
+
+**Why:** Independent exact prior absolute-reference repro against V3; mock command metadata only
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/old-host-debug-lossless-reclaim-independent-review-v3/check_absolute_reference.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T18:32:06.069289+00:00 · **UTC completion:** 2026-10-31T18:32:06.176038+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fcfd4fbc5fd541a693eacf6bc1f210c7/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -230724,3 +232624,28 @@ Transaction121c47bac3774191865a5c2c550c30cb terminalCOMPLETED and outerfee788d9b
 ### Next calibration batch launched; projection lock refusal preserved
 
 Freshsubjectdabade6e9db81dce2914889fdb8c997ad71226ec88243b7e542e48ab60a1192f was prepared by actual4130f46768df4fef8bd0b68d164a3c60 SUCCEEDED. Rootrecheckedall64refs/canonicalbytes; independentactualreviewa5dc30163ed0c469d82f4621d1888d69bd9e4cefedb37613fbe3727bd23b2e61 verified13gates/210settledcharges/sharedcal460of634/global1062of15584, Q6cap8skip and nextQ6SF2m1769cap8. Exactrootexecutionreview issued formax5 ordinaryCLI; live session68762/run23b71ffb382449c99e0307fe320807e4. No capreset/extra warming/sourcechange. IndependentthinproofV2 reviewf38275a00add23e6a5d07fd54f607da4fa26f7e702bf15b5932a053ae9af0474 passed7finite tests. Rootattempt4dc287fd521646a68e54097f42f8c771 was refused by genuine nonblocking campaignlock with ANOTHER_OPERATION_IS_ACTIVE before proofbody, because calibration ownslock. Root had expected waiting; correction: runproofonlyafterbatchterminal. Noheavyproof/output/nativeequalityclaim orqueryattempt fromthatrefusal.
+
+
+### Installer recovery correction independently verified
+
+Source-only installerV1 review6acf7d55df1fba20f4e5b642fa72f0ec40039d8a422a7e2eae586c60d6181bee reproduced the actualfullsource-resume gap; priorbudget suspicion waswithdrawn. SeparateV2 inventory5aaec9a9d0f2de124c6fdba3fe38c78aa88cc6a30bd0b1f7b653640ae8667c1f retains originaltransactioncore and checksfulloriginallive/archivebytes+automaticnamespace eachresume withonly18exactbefore/aftertargets/twoallowedcreates. Independentreview45ec1c4f2d2aefe977ac7f7cb4bbc28ce659d40d90a13d59af58412dc349fa4d reran15unique tests and independentlyconfirmedpriorunexpectedRustdriftnowrefusedbeforewrites. Realprojectcontext/proof/install/postfreezequalification remainpending. Theprojectionexecutionadapter is separatelystaged tobindactualchildsuccess/raw/map/derivedproofartifact in genuineactionoutputs; noactualproof ordescriptor hasbeenissued.
+
+
+### Offline evidence preparation and bounded batching reviewed
+
+ConditionalcalibrationV3 runner/sourcebuilder inventoriesf80eb552 and4e575934 permit1..50 attempts inoneordinaryCLIcall onlyafter latestactualclosedbatch+independentassessment+newexactsubject/rootreview. Independentreview1b6d192bae338fd86b773951ff207e68b6304391b32f6b3f8e3d886e0676cae4 reran10runner+7buildertests; nativeexecution/preflight/stopping/cell/shared/globalcaps unchanged. Current5batch68762/V2unchanged. Standaloneautomaticbindinggeneratorac8c64d9 passedindependent8testsbd5b0cc7 andca3originalresolver; actualCLIsealed.rs guardfalsepositive discoveredbeforeanyproductionuse and separateV2fixinprogress. Missingoriginaljob/resultblobs oradmission emitNOSPEC typeddiagnostics. Derivedanalysisadmissionissuercandidate1114f03a isunderreview, notactualadmission. ProjectionadapterV2a6ebac27 actualconsumerroundtrip passedindependent5tests86018add; noheavyproofyet. GET-onlyrecoverycandidatea942df1d remainsblocked: recordedowneramendmentsets totalrawcache17179869184B; no16.5GiBincrease wasapplied. Futurewithin-totalreservationdesign requiredbeforeGET, minimumfree51539607552Bunchanged. NoSDK/recovery/admission/sourceinstall/modelfit fromtheseproposals.
+
+
+### Next cell cold conditioning succeeded
+
+Currentmax5batch attempt938ac03f-be85-4d91-b83c-cbb8b3d4a449 atQ6SF2m1769N1 passedall8qualificationflags/noerrors as cold fetch_only conditioning. Rootverifiedrequesthash,12localartifacthashes and exactdisjointapplication sum11,144,179,916ns (fetch7,328,242,527; verify2,494,769,167; cleanup96,036,448; other39,838,936; finalsuffix1,185,292,838). Process304dba52-df65-4d87-a3ca-ea8c122b3b2d. Assessment calibration-batch5-first-outcome-v1/assessment.json; noSQL/decode/retainedwarm/cellcompleteclaim. Ledger211D/210O/1resolutionatobservation. Batchstilllive.
+
+
+### SF2 low-memory warm conditioning succeeded
+
+Attemptc137bfed-fba6-481c-ac63-b881054f8900 passednativequalification as warmfetch_only conditioning in sameprocess304dba52-df65-4d87-a3ca-ea8c122b3b2d. Rootverifiedoriginalrequesthash/mode,12localartifacthashes and exactdisjointstage sum9,418,046,107ns. This completes two successfulconditioningcalls for Q6SF2m1769N1; retainedmeasurementsstillpending, noSQL/decode orcellcompleteclaim. Assessment calibration-batch5-second-outcome-v1/assessment.json.
+
+
+### Five-call batch completed one new calibration cell
+
+Transaction23b71ffb382449c99e0307fe320807e4 COMPLETED; outer2ea78a1880f3436089869848d2eaf563 SUCCEEDED. Exactly5calls passedall8qualificationflags inoneprocess304dba52-df65-4d87-a3ca-ea8c122b3b2d:2conditioning then3retained warmfetch_only. Retained applicationtotals8,979,215,928ns /9,776,978,884ns /8,923,469,716ns. Rootrehashedall60localartifacts and originalrequest identities/stage sums; ACKabsent/originalstopunchanged. Q6SF2m1769N1 now3/3retained at5/cap8. Ledger215D/214O/1resolution SHA2dbcfcbdd23d1563cc02c286ede308932d33b9b96bcfba168cbb6eb93af25196. Assessment calibration-bounded-batch5-completed-assessment-v1/assessment.json; no nextbatchauthority/globalcalcomplete/SQLdecode claim.
