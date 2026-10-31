@@ -126586,10 +126586,10 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 6082cf5759504da8a777a3807ee52678 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6082cf5759504da8a777a3807ee52678/terminal.json) |
 | 503a08a120fc450bb6eea820ef56da38 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/503a08a120fc450bb6eea820ef56da38/terminal.json) |
 | 32179e183d014706b09c08d223c5761c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/32179e183d014706b09c08d223c5761c/terminal.json) |
-| d89b79c579c145d4846bdb959413fe5e | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/d89b79c579c145d4846bdb959413fe5e/started.json) |
+| d89b79c579c145d4846bdb959413fe5e | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/d89b79c579c145d4846bdb959413fe5e/terminal.json) |
 | f5dbbf0e4ac547a8a603dc3348b95039 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f5dbbf0e4ac547a8a603dc3348b95039/terminal.json) |
 | a88c18e9780540ec9bba5b36c3c02288 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a88c18e9780540ec9bba5b36c3c02288/terminal.json) |
-| b9575bdebd0d4dcdb0b26ee19d28b6c5 | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/b9575bdebd0d4dcdb0b26ee19d28b6c5/started.json) |
+| b9575bdebd0d4dcdb0b26ee19d28b6c5 | calibration | FAILED | [receipt](capture-v10/evidence/actions/b9575bdebd0d4dcdb0b26ee19d28b6c5/terminal.json) |
 | 7052a16a5f124273a45a920f0c65f141 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7052a16a5f124273a45a920f0c65f141/terminal.json) |
 | b90a3e0080834921bffe569ae678b272 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b90a3e0080834921bffe569ae678b272/terminal.json) |
 | 77302c89ff2b4a96b484917b89d4aef9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/77302c89ff2b4a96b484917b89d4aef9/terminal.json) |
@@ -228603,7 +228603,7 @@ python -B evidence/qualification/calibration-bounded-batch-resume-v3/resume_batc
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · d89b79c579c145d4846bdb959413fe5e</summary>
+<details><summary>engineering-command · FAILED · d89b79c579c145d4846bdb959413fe5e</summary>
 
 **Why:** Execute same exact reviewed subject bytes from frozen runners accepted namespace; prior namespace refusal dispatched nothing
 
@@ -228615,9 +228615,9 @@ python -B evidence/qualification/calibration-bounded-batch-resume-v3/resume_batc
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-31T18:42:40.160270+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-31T18:42:40.160270+00:00 · **UTC completion:** 2026-10-31T20:29:04.599612+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** 1
 
 **Outcome:**
 
@@ -228625,8 +228625,10 @@ python -B evidence/qualification/calibration-bounded-batch-resume-v3/resume_batc
 {}
 ```
 
+**Recorded failure:** {"message": "Command '['python', '-B', 'evidence/qualification/calibration-bounded-batch-resume-v3/resume_batch.py', '--root', '.', '--subject', 'evidence/qualification/calibration-bounded-batch-subjects-v2/continuation-after-batch5-max50.json', '--review', 'evidence/qualification/calibration-bounded-batch-subjects-v3/continuation-after-batch5-max50.root-review.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
 
-[Machine receipt](capture-v10/evidence/actions/d89b79c579c145d4846bdb959413fe5e/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/d89b79c579c145d4846bdb959413fe5e/terminal.json)
 
 </details>
 
@@ -228684,7 +228686,7 @@ python -B evidence/qualification/old-host-debug-lossless-reclaim-independent-rev
 
 </details>
 
-<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · b9575bdebd0d4dcdb0b26ee19d28b6c5</summary>
+<details><summary>calibration · FAILED · b9575bdebd0d4dcdb0b26ee19d28b6c5</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -228696,9 +228698,9 @@ python -B evidence/qualification/old-host-debug-lossless-reclaim-independent-rev
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-31T18:49:23.262886+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-31T18:49:23.262886+00:00 · **UTC completion:** 2026-10-31T20:29:04.161790+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** None
 
 **Outcome:**
 
@@ -228706,8 +228708,10 @@ python -B evidence/qualification/old-host-debug-lossless-reclaim-independent-rev
 {}
 ```
 
+**Recorded failure:** {"message": "SESSION_OBJECT_GET_FAILED", "type": "SessionAuditError"}
 
-[Machine receipt](capture-v10/evidence/actions/b9575bdebd0d4dcdb0b26ee19d28b6c5/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/b9575bdebd0d4dcdb0b26ee19d28b6c5/terminal.json)
 
 </details>
 
@@ -233573,3 +233577,12 @@ Actual action `1ab99abded6540b990f9fe778c1a0bc0` succeeded. The unchanged assess
 
 
 The Q9/SF2 cell’s independent local evidence assessment subsequently passed. It checked the exact 31,268,063-byte ledger prefix, all original records and artifact bodies, cohort order, actual settings/runtime identities and separately joined completion bytes. The raw worker prefix remains `AWAITING_OUTER_FUTURE_RETURN`; no raw status was rewritten. [Independent assessment](capture-v10/evidence/qualification/calibration-q9-sf2-m10240-independent-assessment-v1/assessment.json), SHA-256 `4d07775825a6839eb20ea2ab51021855444d17baf8f6c4cc000728f3eb6237f1`.
+
+
+### Maximum-50 continuation terminated: expired credentials and pending attempt
+
+Native calibration action `b9575bdebd0d4dcdb0b26ee19d28b6c5` and outer command `d89b79c579c145d4846bdb959413fe5e` ended FAILED. Transaction `5974f206a16b4560abc7b991954b16a4` records 17 new dispatches, ACK removal and unchanged original stop request. The ledger contains 232 dispatches, 230 outcomes and one historical resolution: attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` for Q6/SF2/6,144 MB/N1 is pending.
+
+The primary controller-error records `LoginRefreshRequired` because AWS credentials expired. The top-level `SESSION_OBJECT_GET_FAILED` occurred in auditor.close during final S3 access and masked the primary diagnostic. A direct STS check independently confirmed expired authentication. All charges and partial evidence remain; no blind retry or fabricated outcome is allowed. A fresh browser login was started, with user authentication requested separately.
+
+While authentication is pending, root started the already reviewed local source-only comparison, which uses no SDK calls and cannot dispatch Lambda. Reconciliation must positively establish the pending attempt and auditor state before calibration continuation. The 41 completed scientific cells remain complete; the broader campaign is not qualified or complete.
