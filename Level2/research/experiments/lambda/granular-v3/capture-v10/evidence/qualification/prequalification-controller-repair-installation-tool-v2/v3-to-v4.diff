@@ -1,0 +1,48 @@
+--- frozen-v3/protocol.py
++++ v4/protocol.py
+@@ -2,13 +2,13 @@
+ import hashlib,importlib.util,json,os,sys
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];MIN_FREE=51539607552
+-BINDINGS_SHA='b4e63c0f8d4798c81d0b0d391ddfc4b4ac979ff4ee1954fb83b66db6c170de23'
++BINDINGS_SHA='e7f73202650a532027c28754f065035736b0a400739f1d0ab3c7c171608314c5'
+ CORE_SHA='8fe7521665c940ccabbd9e9778cebdddc4c20ad9bbf537becea7dc663f1eff2e'
+-COMPOSITION='evidence/qualification/granular-complete-controller-model-successor-v3'
+-COMPOSITION_SHA='1f56cce8d132ab735584679bd84075848422697d802f63c626820cdb70cdf651'
+-CONTRACT_REVIEW='evidence/qualification/granular-finite61-source-review-v3/source-compatibility-review.json';REVIEW_SHA='f6f6643e39ad875c81c0a70a7662cd8a1e6a3d58cb3076e578e04af85499d14a'
+-POINTER='evidence/qualification/granular-finite61-source-review-v3/review-pointer.staged.json';POINTER_SHA='64ed00ffa083e5cb8b611ea648f0b3e4bcfca5047a2de41dfccc71aaac72f788'
+-INDEPENDENT='evidence/qualification/granular-finite61-independent-parser-review-v3/review.json';INDEPENDENT_SHA='1d40c170b1e7e676a9813c9a20d681ab84853e76510e5a92790f9b501e374ac5'
++COMPOSITION='evidence/qualification/granular-complete-controller-model-successor-v4'
++COMPOSITION_SHA='47a74d7b6cddb6b6babd257ee16bb7c0dc9586b411b109e9810afa8cbb059859'
++CONTRACT_REVIEW='evidence/qualification/granular-finite63-source-review-v4/source-compatibility-review.json';REVIEW_SHA='97beddaf3e5e196df52af6d1c14119ba60396142454d0850b851a6b3078cb61c'
++POINTER='evidence/qualification/granular-finite63-source-review-v4/review-pointer.staged.json';POINTER_SHA='d3b8438035b4369636161b267f4f5f014db81c67c97b6d58f1fd81b36f5963c0'
++INDEPENDENT='evidence/qualification/granular-finite63-independent-parser-review-v4/review.json';INDEPENDENT_SHA='234e17a92e66a68c4d29794a93648f67449c206dfe89cf84f51f98782370ee6a'
+ BLOCKS=('readiness','stress','calibration','overhead','faults','auxiliary','discovery')
+ GATES=('references','verify-local','freeze-source','build','inputs','input-heads','forecast','deploy','readiness','stress','platform-readiness','platform-stress','operator-mapping','calibration','platform-calibration','qualification')
+ def need(ok,code):
+@@ -21,6 +21,7 @@
+ def free(root):
+  s=os.statvfs(root);return s.f_bavail*s.f_frsize
+ def source_authority(root,projected_proof_ref):
++ need(all(isinstance(v,str)and v for v in (BINDINGS_SHA,CONTRACT_REVIEW,REVIEW_SHA,POINTER,POINTER_SHA,INDEPENDENT,INDEPENDENT_SHA)),'V4_ACTUAL_FINITE_REVIEW_BINDINGS_NOT_YET_ISSUED')
+  root=Path(root).resolve();binding_raw=(HERE/'source-bindings.json').read_bytes();need(sha(binding_raw)==BINDINGS_SHA,'EXACT_SOURCE_BINDING_SET_CHANGED');bindings=json.loads(binding_raw)
+  for ref in bindings['refs']:core.checked(root,ref)
+  need(core.sha((root/COMPOSITION/'inventory.json').read_bytes())==COMPOSITION_SHA,'FROZEN_COMPOSITION_CHANGED')
+@@ -33,7 +34,7 @@
+  need(pointer=={'review_ref':core.reference(root,review_path)},'ACTUAL_POINTER_JOIN')
+  candidate=json.loads((root/COMPOSITION/'composition.json').read_bytes());rows=[{'active_path':x['active_path'],'candidate_ref':x['candidate_ref'],'before_ref':x['before_ref']}for x in candidate['source_files']]
+  changed=[x['active_path']for x in rows if x['before_ref']is None or x['before_ref']['sha256']!=x['candidate_ref']['sha256']]
+- need(len(rows)==64 and len(changed)==18,'EXACT_SOURCE_SCOPE_CHANGED')
++ need(len(rows)==66 and len(changed)==20,'EXACT_SOURCE_SCOPE_CHANGED')
+  need([x['active_path']for x in rows if x['before_ref']is None]==['python/model_production_adapter/population.py','python/model_production_adapter/population_assembler.py'],'EXACT_TWO_NEW_SOURCE_PATHS')
+  validate_projected_proof(root,projected_proof_ref,core.reference(root,root/COMPOSITION/'inventory.json'),core.reference(root,pointer_path))
+  plan={'source_files':rows,'changed_paths':changed}
+@@ -138,7 +139,7 @@
+  need(fresh_budget(root)==context['budget_snapshot'],'FRESH_BUDGET_CHANGED');plan,authority=source_authority(root,context['source_authority']['projected_native_proof_ref']);need(context['source_authority']==authority,'CONTEXT_AUTHORITY_CHANGED')
+  for field,name in (('builder_ref','build_context.py'),('installer_ref','install.py'),('transaction_core_ref','transaction_core.py'),('protocol_ref','protocol.py')):
+   need(context.get(field)==core.reference(root,HERE/name),'EXACT_TOOL_CONTEXT_CHANGED:'+field)
+- rows=context['operations'];validate_original_source_transaction(root,context,rows);expected_names=plan['changed_paths']+['python/calibration_epoch_auditor_review.json'];need([r['target'] for r in rows]==expected_names and len(rows)==19,'EXACT_NINETEEN_SOURCE_OPERATIONS_REQUIRED')
++ rows=context['operations'];validate_original_source_transaction(root,context,rows);expected_names=plan['changed_paths']+['python/calibration_epoch_auditor_review.json'];need([r['target'] for r in rows]==expected_names and len(rows)==21,'EXACT_TWENTY_ONE_SOURCE_OPERATIONS_REQUIRED')
+  source_rows={r['active_path']:r for r in plan['source_files']}
+  pointer_before=core.reference(root,root/'evidence/qualification/granular-complete-controller-model-successor-v1/history/calibration_epoch_auditor_review.json');pointer_before=dict(pointer_before,path='python/calibration_epoch_auditor_review.json')
+  for row in rows:

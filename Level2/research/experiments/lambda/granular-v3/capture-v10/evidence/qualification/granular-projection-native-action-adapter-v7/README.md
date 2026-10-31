@@ -1,0 +1,1 @@
+Source-only corrected V7nativeaction adapter FORsameV6subject. Only proofpackage identity changed to thinresolver-fixedrunnerV7; all action/STARTED/subprocess/raw/map/derived provenance and noexistingoutputs guards unchanged. StrongdescriptorV5 required after genuine success. No actualproof executed.

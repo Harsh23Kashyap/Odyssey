@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/granular-projection-descriptor-verifier-v5/verify_descriptor.py",
+    "--terminal-ref",
+    "evidence/qualification/granular-projection-descriptor-verifier-v5/actual-terminal-ref.json",
+    "--derived-ref",
+    "evidence/qualification/granular-projection-descriptor-verifier-v5/actual-derived-ref.json",
+    "--output",
+    "evidence/qualification/granular-projection-descriptor-verifier-v5/actual-descriptor.json"
+  ],
+  "completed_utc_ns": 1793483821699917000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

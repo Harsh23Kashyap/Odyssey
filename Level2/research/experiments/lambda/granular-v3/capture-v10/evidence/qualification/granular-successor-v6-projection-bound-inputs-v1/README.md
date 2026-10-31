@@ -1,0 +1,1 @@
+Source-only exact minimal V6 bound inputs,78 rows/64 managed/24 changes+pointer25,3 new files/11 immutable dependencies. No optional capsule. No proof executed. Current c21/runtime4e/history443 unchanged.

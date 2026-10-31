@@ -1,0 +1,27 @@
+{
+  "adapter": {
+    "bytes": 1186,
+    "path": "evidence/qualification/granular-projection-native-action-adapter-v6/inventory.json",
+    "sha256": "7cf26e1bd2abd2291e415211704e178f527d2b93db5f478ca94a8d2046aef2ea"
+  },
+  "bound": {
+    "bytes": 509,
+    "path": "evidence/qualification/granular-successor-v6-projection-bound-inputs-v1/inventory.json",
+    "sha256": "949f9058c4268a4528460015e3c8e7c3a1f79c743f8e9379fe63407b4a051c80"
+  },
+  "proof": {
+    "bytes": 1934,
+    "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/inventory.json",
+    "sha256": "08ac04c5959329a61374a9049ddb0119ca72704af35e02b030cd2582b89cb277"
+  },
+  "repair_installer": {
+    "bytes": 4995,
+    "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/inventory.json",
+    "sha256": "d9bab82fbf41838b3dd02d39d71a9b24d35d1c7f987b2b3efcc611d84998e87b"
+  },
+  "strong_descriptor": {
+    "bytes": 992,
+    "path": "evidence/qualification/granular-projection-descriptor-verifier-v4/inventory.json",
+    "sha256": "4ff7027696b113533014d6d8aecd5f5754c3747729fc12e7b0ad8933699294e5"
+  }
+}

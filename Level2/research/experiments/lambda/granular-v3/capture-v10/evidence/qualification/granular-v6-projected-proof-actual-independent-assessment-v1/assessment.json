@@ -1,0 +1,81 @@
+{
+  "action_id": "731239d7ac914005969c8811075af7a6",
+  "action_terminal_ref": {
+    "bytes": 2968,
+    "path": "evidence/actions/731239d7ac914005969c8811075af7a6/terminal.json",
+    "sha256": "a1a7a25d8cba545aa87356e4021037369de7e68ca2586004f8e084ada786a960"
+  },
+  "canonical_native_map_sha256": "b92e7c9bee6ea21f49c7cd9806b805b139d36b1aad1e2ee4ee3e3a9625bce256",
+  "checks": [
+    "STARTED/terminal/child argv/cwd/operation/time/exit joins and all input snapshots verified.",
+    "All three native outputs freshly size/SHA verified; actual adapter derive recomputed exactly from raw/map/bound.",
+    "Execution review inventories/source review/preflight/tests/protected observation refs all freshly verified; all candidate78 and finite11 dependencies checked.",
+    "Worker bootstrap and all three layer ZIP members independently decoded and hash matched native build.",
+    "Current source/build/calibration ledger/stop bytes match root execution-review observations. No whole source/native proof rerun."
+  ],
+  "elapsed_ns": 253454164791,
+  "exact_override_count": 25,
+  "findings": [],
+  "limitations": [
+    "Actual two source/native passes and no SDK behavior are supported by exact reviewed driver/guard plus genuine successful action receipts; reviewer did not rerun full45953/45656/45969 maps or trace every system call.",
+    "Foundation is current C21/retained4e only, not generic8e proof or installed-postfreeze qualification.",
+    "No actual installer context/install/cloud admission/gate issuance or protected-data access by reviewer."
+  ],
+  "native_input_count": 24413,
+  "outputs": [
+    {
+      "bytes": 7632,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/result.json",
+      "sha256": "6470f381d663407e20d72a8955bbf9595816b65a117179fa88c678926729d0fa"
+    },
+    {
+      "bytes": 3548459,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/native-input-map.json",
+      "sha256": "e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08"
+    },
+    {
+      "bytes": 1623,
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v7/derived-equality.json",
+      "sha256": "7c58029f55d251031bc08e70da30db87257543a544d5992261055e80a5ac77f3"
+    }
+  ],
+  "passes": [
+    {
+      "current_map_sha256": "2b2fcaac243083f572bd24d86785e23186a976d9fd1782d2853d20056b11ae32",
+      "current_source_map_files": 45953,
+      "native_input_files": 24413,
+      "native_map_sha256": "b92e7c9bee6ea21f49c7cd9806b805b139d36b1aad1e2ee4ee3e3a9625bce256",
+      "pass": 1,
+      "projected_map_sha256": "512a643b7d8cc698c5aca5a7309f2d84e2ff4d955e88252b911f63063afbf638",
+      "projected_source_map_files": 45969,
+      "runtime_map_sha256": "5c8fe85f8868ae6238a6428ba8f7836b06b290d6e733155c3c24d2e4de344e89",
+      "runtime_source_map_files": 45656
+    },
+    {
+      "current_map_sha256": "2b2fcaac243083f572bd24d86785e23186a976d9fd1782d2853d20056b11ae32",
+      "current_source_map_files": 45953,
+      "native_input_files": 24413,
+      "native_map_sha256": "b92e7c9bee6ea21f49c7cd9806b805b139d36b1aad1e2ee4ee3e3a9625bce256",
+      "pass": 2,
+      "projected_map_sha256": "512a643b7d8cc698c5aca5a7309f2d84e2ff4d955e88252b911f63063afbf638",
+      "projected_source_map_files": 45969,
+      "runtime_map_sha256": "5c8fe85f8868ae6238a6428ba8f7836b06b290d6e733155c3c24d2e4de344e89",
+      "runtime_source_map_files": 45656
+    }
+  ],
+  "root_execution_review_ref": {
+    "bytes": 3635,
+    "path": "evidence/qualification/granular-projection-execution-review-v7/review.json",
+    "sha256": "e1370354a4c1669c8c2ee46475b75ace93832eecf625e524b48b0fa77d888f3f"
+  },
+  "runtime_identity": {
+    "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33",
+    "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "status": "VERIFIED_ACTUAL_PROJECTED_FOUNDATION_ONLY",
+  "verified_candidate_rows": 78,
+  "verified_input_snapshots": 4
+}

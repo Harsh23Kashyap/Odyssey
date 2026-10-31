@@ -1,0 +1,8 @@
+{
+  "actual_context": false,
+  "actual_install": false,
+  "actual_resolution": false,
+  "exit_code": 0,
+  "kind": "LOCAL_TESTS_NOT_NATIVE_ACTION_RECEIPT_OR_GATE",
+  "tests": 19
+}

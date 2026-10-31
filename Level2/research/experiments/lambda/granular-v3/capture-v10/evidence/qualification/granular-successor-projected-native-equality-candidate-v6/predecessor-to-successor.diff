@@ -1,0 +1,51 @@
+--- granular-successor-projected-native-equality-candidate-v5/test_projection.py
++++ granular-successor-projected-native-equality-candidate-v6/test_projection.py
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ from projection import *
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+-PLAN=ROOT/'evidence/qualification/granular-successor-v5-projection-bound-inputs-v1/bound-plan.json'
++PLAN=ROOT/'evidence/qualification/granular-successor-v6-projection-bound-inputs-v1/bound-plan.json'
+ class Projection(unittest.TestCase):
+  def test_all64_actual_candidate_rows_and_new_modules_applied(self):
+   plan=json.loads(PLAN.read_bytes());current={'src/lib.rs':'rust','vendor/x':'vendor'}
+@@ -11,7 +11,7 @@
+    ref=row['candidate_ref'];raw=(ROOT/ref['path']).read_bytes();self.assertEqual(hashlib.sha256(raw).hexdigest(),ref['sha256']);self.assertEqual(len(raw),ref['bytes'])
+   result=apply_overrides(current,plan['candidate_source_rows'],plan['genuine_pointer_ref'],plan['genuine_source_review_ref'],policy_path='python/archive_auditor_binding.json');self.assertEqual(result['src/lib.rs'],'rust');self.assertEqual(result['vendor/x'],'vendor')
+   for name in plan['new_paths']:self.assertIn(name,result)
+-  self.assertEqual(len(plan['new_paths']),3);self.assertEqual(len(plan['changed_source_rows']),23)
++  self.assertEqual(len(plan['new_paths']),3);self.assertEqual(len(plan['changed_source_rows']),24)
+  def test_exact_future_review_only_not_blanket_evidence_exception(self):
+   future={'path':'evidence/qualification/exact.json','sha256':'bound'};source={future['path']:'bound','evidence/qualification/unrelated.rs':'changed','src/lib.rs':'rust'};out=native_map(ROOT,source,lambda root,path:True,future_review=future);self.assertEqual(out,{'evidence/qualification/unrelated.rs':'changed','src/lib.rs':'rust'})
+   source[future['path']]='tampered'
+@@ -26,7 +26,7 @@
+ if __name__=='__main__':unittest.main()
+ class ThinV5(unittest.TestCase):
+  def test_all78_refs_three_new_paths_and_eleven_finite_dependencies(self):
+-  plan=json.loads(PLAN.read_bytes());self.assertEqual(len(plan['candidate_source_rows']),78);self.assertEqual(len(plan['new_paths']),3);self.assertEqual(len(plan['controller_only_dependency_refs']),11);self.assertEqual(len(plan['changed_source_rows']),23);self.assertEqual(plan['expected_managed_count'],64)
++  plan=json.loads(PLAN.read_bytes());self.assertEqual(len(plan['candidate_source_rows']),78);self.assertEqual(len(plan['new_paths']),3);self.assertEqual(len(plan['controller_only_dependency_refs']),11);self.assertEqual(len(plan['changed_source_rows']),24);self.assertEqual(plan['expected_managed_count'],64)
+   rows={x['expected_active_path']:x['candidate_ref']for x in plan['candidate_source_rows']}
+   self.assertIn('granular-complete-controller-model-successor-v4/',rows['python/archive_auditor_binding.json']['path']);self.assertIn('granular-complete-controller-model-successor-v5/',rows['python/presend_resolution.py']['path'])
+   deps={x['path']:x['sha256']for x in plan['controller_only_dependency_refs']};self.assertTrue(set(deps)<=set(rows))
+--- granular-successor-projected-native-equality-candidate-v5/validate.py
++++ granular-successor-projected-native-equality-candidate-v6/validate.py
+@@ -1,8 +1,8 @@
+ """Root-only heavy proof candidate; no automatic execution on import."""
+ import hashlib,importlib.util,json,os,sys,zipfile
+ from pathlib import Path
+-ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent;CANDIDATE=ROOT/'evidence/qualification/granular-complete-controller-model-successor-v5/candidate';MIN=51539607552
+-COMPOSITION_SHA='8471801d24b6b2ba8aea2ca4c179a29004733d0f86e02d7dbe5b4be02ef44581';CATALOG='evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json';CATALOG_SHA='a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62'
++ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent;CANDIDATE=ROOT/'evidence/qualification/granular-complete-controller-model-successor-v6/candidate';MIN=51539607552
++COMPOSITION_SHA='c63b21932a0371077b425561175b864691e5205ad87d6cdf85f68da67e2a512a';CATALOG='evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json';CATALOG_SHA='a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62'
+ def need(ok,code):
+  if not ok:raise ValueError(code)
+ def digest(path):
+@@ -37,7 +37,7 @@
+  return r,p
+ 
+ def main():
+- need(free()>=MIN,'APPROVED_FREE_SPACE_REQUIRED');composition=CANDIDATE.parents[0];need(digest(composition/'inventory.json')==COMPOSITION_SHA,'FROZEN_COMPOSITION_CHANGED');need(digest(ROOT/'evidence/qualification/granular-successor-v5-projection-bound-inputs-v1/bound-plan.json')=='738334f7257a0f3bbceb2b41fe86f14ec4535c81e96f187f081dfb8a95e07ce5','BOUND_PLAN_CHANGED');plan=json.loads((ROOT/'evidence/qualification/granular-successor-v5-projection-bound-inputs-v1/bound-plan.json').read_bytes());need(len(plan['candidate_source_rows'])==78 and len(plan['changed_source_rows'])==23,'EXACT_FINAL_COMPOSITION_REQUIRED');review_ref,pointer_ref=verify_review(plan)
++ need(free()>=MIN,'APPROVED_FREE_SPACE_REQUIRED');composition=CANDIDATE.parents[0];need(digest(composition/'inventory.json')==COMPOSITION_SHA,'FROZEN_COMPOSITION_CHANGED');need(digest(ROOT/'evidence/qualification/granular-successor-v6-projection-bound-inputs-v1/bound-plan.json')=='b880af1d5e53a076d75ba198e667da40853a80df50b0d0181529a273aa4ace5a','BOUND_PLAN_CHANGED');plan=json.loads((ROOT/'evidence/qualification/granular-successor-v6-projection-bound-inputs-v1/bound-plan.json').read_bytes());need(len(plan['candidate_source_rows'])==78 and len(plan['changed_source_rows'])==24,'EXACT_FINAL_COMPOSITION_REQUIRED');review_ref,pointer_ref=verify_review(plan)
+  candidate_before=candidate_bytes(plan);contract=json.loads((CANDIDATE/'python/calibration_epoch_auditor_contract.json').read_bytes());need(contract['managed_source_hashes'][CATALOG]==CATALOG_SHA,'DECLARED_CATALOG_PIN_REQUIRED');need(digest(ROOT/CATALOG)==CATALOG_SHA,'ACTUAL_ARCHIVED_CATALOG_CHANGED')
+  sys.path.insert(0,str(ROOT/'python'));import archive,controller,campaign,calibration_epoch_runtime as runtime
+  active_classifier=campaign.requires_worker_rebuild;source_before=archive.verify_sources(ROOT);need(source_before=='c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d','ACTUAL_C21_FOUNDATION_REQUIRED');print('CURRENT_SOURCE_VERIFIED',flush=True)

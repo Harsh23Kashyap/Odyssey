@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "All frozen inventory member sizes/SHA verified. prepare_epoch_renewal.py and issue_epoch_qualification.py byte-identical V3; original ancestry/equality/readiness/disposable/rollback/artifact rules retained. Prior canonical90/1607, V6b558 and64managed pins unchanged.",
+    "New verify_installation is invoked by both proposal and require-promoted plan consumer; arbitrary successful action no longer suffices.",
+    "Recordedcommand terminal+childstarted/exit argv join requires exact repairV2 tool/--apply/contextSHA/rootreviewSHA. Context purpose/settled/no-waiver flags and all reviewed tool/sourceauthority references join exact root review.",
+    "Hash-bound stdout transaction must equal actual25operation INSTALLED terminal, whose authorization matches intent and context/rootreview/tool/sourceauthority. All25 target after-candidate refs and actual installed bytes freshly checked.",
+    "Compared actual repairV2 install authorization construction and transaction terminal serialization against verifier expectations. No-op/dryrun/failed/context/transaction/target tamper negatives refuse in finite synthetic fixtures."
+  ],
+  "findings": [],
+  "inventory_sha256": "0b85b430db1f3d3d6d37f48baeb6307d155e7645f4b81090764fcfad7079fa3a",
+  "limitations": [
+    "Source-only and synthetic real-format receipt coverage; no actual future installation action was validated. Actual recorded command must use supported root-relative tool/context/review paths; final action provenance validation remains required after genuine installation.",
+    "Existing root-reviewed-plan step remains mandatory. Proposal writes unreviewed context only; no canonical issuance/permission/role promotion follows from this review.",
+    "No actual plan/qualification issuance, source edits, native campaign lock, SDK or protected-data read by reviewer."
+  ],
+  "schema": "BOUNDED_CANONICAL_RENEWAL_SOURCE_REVIEW_V1",
+  "status": "GO_SOURCE_ONLY",
+  "supersedes_revise_sha256": "a0cfc90959970c4b6cffe7c0f2dd04af102434096fc613ac9be38afcda26c366",
+  "tests": {
+    "result": "PASS",
+    "seconds": 0.111,
+    "tests": 14,
+    "tool_chunk": "fa08bd"
+  }
+}

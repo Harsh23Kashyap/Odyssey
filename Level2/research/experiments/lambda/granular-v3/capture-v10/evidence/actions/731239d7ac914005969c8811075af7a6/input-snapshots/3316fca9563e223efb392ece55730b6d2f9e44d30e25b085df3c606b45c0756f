@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 1652,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/README.md",
+      "sha256": "5b8c0ff154acbf20d0890779dbdfd7fa9da8549a703b1acdb01f438dbfe1bc6e"
+    },
+    {
+      "bytes": 356,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/SOURCE-TESTS.json",
+      "sha256": "753277921711b4405a430151ea2ff228624d06dd0130e6d2f1e4c8c017575028"
+    },
+    {
+      "bytes": 1859,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/guard.py",
+      "sha256": "3752e1bba5fd088d5ef456da4b0450b05c93b1d7e8dd0dceaafa72e11394be85"
+    },
+    {
+      "bytes": 646,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/inspect_inputs.py",
+      "sha256": "5d9e507927b131f8179d5ed7bb9c922079e18995f3c84e4bd7694a34eec935ab"
+    },
+    {
+      "bytes": 5098,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/predecessor-to-successor.diff",
+      "sha256": "abec3d5e58c1e2fad41862a640e0dd80eee1403fa087f9326bc53f10a95e9b52"
+    },
+    {
+      "bytes": 1139,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/projection.py",
+      "sha256": "1432006a6fceb459a5cc2bb7257b5992077cd1eb26d8de28faf46ba2eea5b2e9"
+    },
+    {
+      "bytes": 2219,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/subjects.py",
+      "sha256": "4de4e9603f5af12d8cb38eb1290bad44deaa499fd4775f07d4508531c2b5a9c7"
+    },
+    {
+      "bytes": 2629,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/test_guard.py",
+      "sha256": "bc58c790c9e11dfde468e10b799467fd79675052854d5030a3768691f58abea8"
+    },
+    {
+      "bytes": 4619,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/test_projection.py",
+      "sha256": "86fb2061a9999c041ffb61e1b3d217e2a12a29f08a92d31402cb572f677574ec"
+    },
+    {
+      "bytes": 2850,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/test_subjects.py",
+      "sha256": "e7c9db46244980b8e5d23fa34abbd31df8f7221aebbed44645d1741bf457cb4c"
+    },
+    {
+      "bytes": 10720,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/validate.py",
+      "sha256": "bde20dd20c88d91b82efbd7af70336612d39a49ae970cd68447b07cf605e6422"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_THIN_FIXED_RUNNER_FOR_V6_SUBJECT_NOT_EXECUTED"
+}

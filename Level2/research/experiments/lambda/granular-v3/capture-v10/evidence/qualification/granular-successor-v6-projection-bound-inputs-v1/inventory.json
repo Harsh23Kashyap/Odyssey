@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "bytes": 205,
+      "path": "evidence/qualification/granular-successor-v6-projection-bound-inputs-v1/README.md",
+      "sha256": "d4c4852675fb36fc7497e8ddefd7d9359b5979f46be12b7d27354226cedfc977"
+    },
+    {
+      "bytes": 47414,
+      "path": "evidence/qualification/granular-successor-v6-projection-bound-inputs-v1/bound-plan.json",
+      "sha256": "b880af1d5e53a076d75ba198e667da40853a80df50b0d0181529a273aa4ace5a"
+    }
+  ],
+  "status": "FROZEN_BOUND_V6_INPUTS_NOT_EXECUTED"
+}

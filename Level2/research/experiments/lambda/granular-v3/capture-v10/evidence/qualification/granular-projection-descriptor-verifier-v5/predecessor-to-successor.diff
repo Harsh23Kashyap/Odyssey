@@ -1,0 +1,27 @@
+--- granular-projection-descriptor-verifier-v4/test_descriptor.py
++++ granular-projection-descriptor-verifier-v5/test_descriptor.py
+@@ -4,9 +4,9 @@
+ from unittest.mock import patch
+ import verify_descriptor as v
+ ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT/'python'));import actions
+-spec=importlib.util.spec_from_file_location('original_v3_test_fixture',ROOT/'evidence/qualification/granular-projection-native-action-adapter-v6/test_adapter.py');fixtures=importlib.util.module_from_spec(spec)
++spec=importlib.util.spec_from_file_location('original_v3_test_fixture',ROOT/'evidence/qualification/granular-projection-native-action-adapter-v7/test_adapter.py');fixtures=importlib.util.module_from_spec(spec)
+ # Its import adapter must bind the exact frozen V3 implementation.
+-speca=importlib.util.spec_from_file_location('adapter',ROOT/'evidence/qualification/granular-projection-native-action-adapter-v6/adapter.py');a=importlib.util.module_from_spec(speca);sys.modules['adapter']=a;speca.loader.exec_module(a);spec.loader.exec_module(fixtures)
++speca=importlib.util.spec_from_file_location('adapter',ROOT/'evidence/qualification/granular-projection-native-action-adapter-v7/adapter.py');a=importlib.util.module_from_spec(speca);sys.modules['adapter']=a;speca.loader.exec_module(a);spec.loader.exec_module(fixtures)
+ class Descriptor(unittest.TestCase):
+  def setup(self,root):
+   proof,out,bound,raw,mapping,inv,child=fixtures.Adapter().fixture(root);basefile=root/v.BASE/'adapter.py';basefile.parent.mkdir(parents=True);basefile.write_text('# synthetic source input only\n');interpreter=root/'ephemeral-python';interpreter.symlink_to(sys.executable);command=[str(interpreter),'-B',str(proof/'validate.py')]
+--- granular-projection-descriptor-verifier-v4/verify_descriptor.py
++++ granular-projection-descriptor-verifier-v5/verify_descriptor.py
+@@ -2,8 +2,8 @@
+ import argparse,hashlib,importlib.util,json,sys
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+-BASE='evidence/qualification/granular-projection-native-action-adapter-v6'
+-BASE_INVENTORY_SHA='7cf26e1bd2abd2291e415211704e178f527d2b93db5f478ca94a8d2046aef2ea'
++BASE='evidence/qualification/granular-projection-native-action-adapter-v7'
++BASE_INVENTORY_SHA='3523d6f3478b9227c2c4ba9e3aea2b4f76fe70df6ad0d82068c437caf55b5632'
+ def need(ok,message):
+  if not ok:raise ValueError(message)
+ def load_base(root):

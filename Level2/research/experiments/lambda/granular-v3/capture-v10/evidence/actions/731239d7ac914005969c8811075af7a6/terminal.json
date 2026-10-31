@@ -1,0 +1,55 @@
+{
+  "action_id": "731239d7ac914005969c8811075af7a6",
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpPhz62o/bin/python",
+    "-B",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v7/validate.py"
+  ],
+  "completed_utc_ns": 1793483796342515000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 253454164791,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v7/inventory.json",
+      "sha256": "3316fca9563e223efb392ece55730b6d2f9e44d30e25b085df3c606b45c0756f"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-successor-v6-projection-bound-inputs-v1/bound-plan.json",
+      "sha256": "b880af1d5e53a076d75ba198e667da40853a80df50b0d0181529a273aa4ace5a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v7/validate.py",
+      "sha256": "bde20dd20c88d91b82efbd7af70336612d39a49ae970cd68447b07cf605e6422"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-projection-native-action-adapter-v7/adapter.py",
+      "sha256": "5ee83fff4a8be1a981c9f06ab8ce6c12789c33bf30f9fc1b78262d46ba7b3a05"
+    }
+  ],
+  "operation": "projected-native-equality",
+  "outputs": [
+    {
+      "bytes": 7632,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/result.json",
+      "sha256": "6470f381d663407e20d72a8955bbf9595816b65a117179fa88c678926729d0fa"
+    },
+    {
+      "bytes": 3548459,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/native-input-map.json",
+      "sha256": "e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08"
+    },
+    {
+      "bytes": 1623,
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v7/derived-equality.json",
+      "sha256": "7c58029f55d251031bc08e70da30db87257543a544d5992261055e80a5ac77f3"
+    }
+  ],
+  "result": {
+    "status": "DERIVED_PROJECTED_NATIVE_EQUALITY_NOT_INSTALLED_QUALIFICATION"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1793483542880580000,
+  "status": "SUCCEEDED",
+  "why": "Execute exact reviewed projection and preserve raw proof plus derived format; no installed qualification claim."
+}

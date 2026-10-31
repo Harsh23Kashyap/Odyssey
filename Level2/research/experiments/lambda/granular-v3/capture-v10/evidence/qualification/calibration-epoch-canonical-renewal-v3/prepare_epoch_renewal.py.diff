@@ -1,0 +1,20 @@
+--- v2/prepare_epoch_renewal.py
++++ v3/prepare_epoch_renewal.py
+@@ -23,7 +23,7 @@
+ FREEZE = ROOT / "evidence/source/freeze.json"
+ BUILD = ROOT / "evidence/build/manifest.json"
+ READINESS = ROOT / "evidence/raw/readiness.jsonl"
+-OLD_CANONICAL_SHA256 = "dc4f6dba0d78cc63c9eaf67f15968915d183d92d8e7a5d7c6a23cc157ef820ff"
++OLD_CANONICAL_SHA256 = "90f8e7b1b1561cc70328054d12ed8b21a6fc9fcdab35926b46cea62647f1dfbf"
+ OLD_BRIDGE_SHA256 = "7c810e5e242d6eab221ae4c23614aa7450ad959cf8a7cbb5b8bb64b78f797d7c"
+ PLAN_SHA256 = "004b1d4c2ac6413e2948b9f559995f004cc85ff43554153524fb60926ee1eecf"
+ V14_RECEIPT = ROOT / "evidence/qualification/platform-context-v14/metadata/compatibility-v14-r1/compatibility-receipt.json"
+@@ -135,7 +135,7 @@
+     if sha(CANONICAL) != OLD_CANONICAL_SHA256:
+         raise ValueError("V15_CANONICAL_PRECONDITION_CHANGED")
+     canonical = load_json(CANONICAL, "CANONICAL_QUALIFICATION_INVALID")
+-    if (len(canonical.get("evidence", [])) != 1601
++    if (len(canonical.get("evidence", [])) != 1607
+             or canonical.get("outcome") != "PASS"
+             or canonical.get("qualification_stage") != "LOCAL_PINNED_X86_READINESS"
+             or canonical.get("main_campaign_admitted") is not False):

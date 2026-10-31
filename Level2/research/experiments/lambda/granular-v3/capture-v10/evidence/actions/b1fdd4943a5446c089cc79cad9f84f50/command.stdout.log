@@ -1,0 +1,18 @@
+{
+  "composition_inventory_ref": {
+    "bytes": 4424,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v6/inventory.json",
+    "sha256": "c63b21932a0371077b425561175b864691e5205ad87d6cdf85f68da67e2a512a"
+  },
+  "native_lock": false,
+  "native_scan": false,
+  "sdk": false,
+  "sources": {
+    "python/calibration_epoch_admission.py": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/calibration_epoch_admission.py",
+    "python/calibration_epoch_auditor_contract.json": "evidence/qualification/granular-complete-controller-model-successor-v6/candidate/python/calibration_epoch_auditor_contract.json",
+    "python/campaign.py": "evidence/qualification/granular-complete-controller-model-successor-v6/candidate/python/campaign.py",
+    "python/output_fixture_contract.py": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/output_fixture_contract.py",
+    "python/presend_resolution.py": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/presend_resolution.py"
+  },
+  "status": "THIN_CANDIDATE_INPUTS_RESOLVED_NOT_NATIVE_PROOF"
+}

@@ -1,0 +1,38 @@
+{
+  "findings": [
+    {
+      "file": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/validate.py",
+      "line": 53,
+      "priority": "P1",
+      "problem": "Driver loads output_fixture_contract, calibration_epoch_admission and presend_resolution from physical minimal V6 candidate/python tree. Those unchanged files exist only at retained V5 candidate_ref locations. Actual main therefore fails FileNotFoundError before completing projection. Synthetic source tests did not exercise these loads.",
+      "required_fix": "Preserve V6 packet; separate successor must resolve exact logical paths through hash/size-verified candidate_source_rows and test missing physical siblings with actual thin V6 refs. Do not copy old success or bypass source identity."
+    }
+  ],
+  "inventory_sha256": "f077cc93f9f2fdbaecc98b8d3bdd574f606361b74d3705be1dd6306ba2b79fc8",
+  "limitations": [
+    "Passing16 synthetic tests is not a successful heavy native projection. No actual proof/descriptor/context/SDK/lock/protected-data access.",
+    "Author independently reported same blocker and is preparing separately versioned proof/adapter/descriptor successor."
+  ],
+  "other_checks": [
+    "All umbrella/component inventory members verified. Guard/projection helpers byte-identical V5; adapter and strong verifier function/class AST identical V5/V3. Genuine V6 bound rows78/changed24/currentC21/retained4e/64managed/11deps verified.",
+    "Two fresh whole-source/native equality passes and ZIP/artifact/current-source end checks remain in source. Strong verifier uses recorded interpreter/action/subprocess/input/output joins, and tests actual repair V2 descriptor consumer."
+  ],
+  "status": "REVISE_DO_NOT_EXECUTE",
+  "tests": [
+    {
+      "chunk": "dc19fe",
+      "result": "PASS",
+      "tests": 9
+    },
+    {
+      "chunk": "cbd1a3",
+      "result": "PASS",
+      "tests": 5
+    },
+    {
+      "chunk": "a08707",
+      "result": "PASS",
+      "tests": 2
+    }
+  ]
+}

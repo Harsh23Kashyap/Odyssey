@@ -1,0 +1,1 @@
+Exact minimalV6 nativeaction adapter, not executed. Preserves real run_action/subprocess STARTED/terminal/raw/map/derived outputs and all identity/byte joins. Strong descriptorV4 must be used after actual successful proof; retained compatibility descriptor is not the prescribed installer handoff. See umbrella runbook.

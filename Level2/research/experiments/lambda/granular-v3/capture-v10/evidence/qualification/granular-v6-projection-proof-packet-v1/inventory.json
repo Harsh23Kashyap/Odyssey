@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "bytes": 2095,
+      "path": "evidence/qualification/granular-v6-projection-proof-packet-v1/RUNBOOK.md",
+      "sha256": "c80aeceab09ca659d3e7cb6b5089949c24906876186fca9d17c10f221ddfb89d"
+    },
+    {
+      "bytes": 1132,
+      "path": "evidence/qualification/granular-v6-projection-proof-packet-v1/source-packets.json",
+      "sha256": "0caeacd29ac3eab3efa4d59d5a6ba4c9cf238869f1c06261e131ec0cee575414"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_MINIMAL_V6_PROOF_AND_REPAIR_CHAIN_NOT_EXECUTED"
+}

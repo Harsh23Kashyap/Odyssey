@@ -1,0 +1,71 @@
+{
+  "scope": "SOURCE_ONLY_TEST_RERUN_NOT_NATIVE_ADMISSION",
+  "packet": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7",
+  "before": {
+    "inventory_sha256": "3316fca9563e223efb392ece55730b6d2f9e44d30e25b085df3c606b45c0756f",
+    "members": {
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/README.md": {
+        "bytes": 1652,
+        "sha256": "5b8c0ff154acbf20d0890779dbdfd7fa9da8549a703b1acdb01f438dbfe1bc6e"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/SOURCE-TESTS.json": {
+        "bytes": 356,
+        "sha256": "753277921711b4405a430151ea2ff228624d06dd0130e6d2f1e4c8c017575028"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/guard.py": {
+        "bytes": 1859,
+        "sha256": "3752e1bba5fd088d5ef456da4b0450b05c93b1d7e8dd0dceaafa72e11394be85"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/inspect_inputs.py": {
+        "bytes": 646,
+        "sha256": "5d9e507927b131f8179d5ed7bb9c922079e18995f3c84e4bd7694a34eec935ab"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/predecessor-to-successor.diff": {
+        "bytes": 5098,
+        "sha256": "abec3d5e58c1e2fad41862a640e0dd80eee1403fa087f9326bc53f10a95e9b52"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/projection.py": {
+        "bytes": 1139,
+        "sha256": "1432006a6fceb459a5cc2bb7257b5992077cd1eb26d8de28faf46ba2eea5b2e9"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/subjects.py": {
+        "bytes": 2219,
+        "sha256": "4de4e9603f5af12d8cb38eb1290bad44deaa499fd4775f07d4508531c2b5a9c7"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/test_guard.py": {
+        "bytes": 2629,
+        "sha256": "bc58c790c9e11dfde468e10b799467fd79675052854d5030a3768691f58abea8"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/test_projection.py": {
+        "bytes": 4619,
+        "sha256": "86fb2061a9999c041ffb61e1b3d217e2a12a29f08a92d31402cb572f677574ec"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/test_subjects.py": {
+        "bytes": 2850,
+        "sha256": "e7c9db46244980b8e5d23fa34abbd31df8f7221aebbed44645d1741bf457cb4c"
+      },
+      "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/validate.py": {
+        "bytes": 10720,
+        "sha256": "bde20dd20c88d91b82efbd7af70336612d39a49ae970cd68447b07cf605e6422"
+      }
+    }
+  },
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v7",
+    "-p",
+    "test_*.py"
+  ],
+  "start_ns": 1793483413393231000,
+  "end_ns": 1793483413663377000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.196s\n\nOK\n",
+  "members_stable_after": true,
+  "postcheck_error": null
+}

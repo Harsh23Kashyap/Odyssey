@@ -1,0 +1,39 @@
+--- prequalification-controller-repair-installation-tool-v1/protocol.py
++++ prequalification-controller-repair-installation-tool-v2/protocol.py
+@@ -2,18 +2,18 @@
+ import hashlib,importlib.util,json,os,sys
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];MIN_FREE=51539607552
+-BINDINGS_SHA='2ec9ccb136e78ac7f212a1bc5c5dc7b5ce2bfeac22049539b4652189a40b3fd6'
++BINDINGS_SHA='69de54e331d97a8174e30163f6f99b742b8fd48b820e0fd6010433a390b6e820'
+ CORE_SHA='8fe7521665c940ccabbd9e9778cebdddc4c20ad9bbf537becea7dc663f1eff2e'
+-COMPOSITION='evidence/qualification/granular-complete-controller-model-successor-v5'
+-COMPOSITION_SHA='8471801d24b6b2ba8aea2ca4c179a29004733d0f86e02d7dbe5b4be02ef44581'
+-CONTRACT_REVIEW='evidence/qualification/granular-finite64-source-review-v5/source-compatibility-review.json';REVIEW_SHA='fa57dbd6edcb1632628fb6189b3e878d83498602ae12c4ea4074c8166f120c24'
+-POINTER='evidence/qualification/granular-finite64-source-review-v5/review-pointer.staged.json';POINTER_SHA='426574c7d46710ca2d01fb25509d9ebb40305a929f4798be896e408ad167aabe'
+-INDEPENDENT='evidence/qualification/granular-finite64-independent-parser-review-v5/review.json';INDEPENDENT_SHA='48a0a0626ff7ff1851efe70cbae93b1f6848726a739ce461f309d586b19a7d09'
++COMPOSITION='evidence/qualification/granular-complete-controller-model-successor-v6'
++COMPOSITION_SHA='c63b21932a0371077b425561175b864691e5205ad87d6cdf85f68da67e2a512a'
++CONTRACT_REVIEW='evidence/qualification/granular-finite64-source-review-v6/source-compatibility-review.json';REVIEW_SHA='2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f'
++POINTER='evidence/qualification/granular-finite64-source-review-v6/review-pointer.staged.json';POINTER_SHA='fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7'
++INDEPENDENT='evidence/qualification/granular-finite64-independent-parser-review-v6/review.json';INDEPENDENT_SHA='a88d6a48fbb33c2e31cd426605d995aa2d24e1efaf8c3c2927d9d54069c44430'
+ BLOCKS=('readiness','stress','calibration','overhead','faults','auxiliary','discovery')
+ GATES=('references','verify-local','freeze-source','build','inputs','input-heads','forecast','deploy','readiness','stress','platform-readiness','platform-stress','operator-mapping')
+ POST_REPAIR_GATES=('calibration','platform-calibration','qualification')
+ PURPOSE='PRE_QUALIFICATION_CONTROLLER_REPAIR'
+-EXPECTED_ROWS=78;EXPECTED_CHANGED=23;EXPECTED_OPERATIONS=24
++EXPECTED_ROWS=78;EXPECTED_CHANGED=24;EXPECTED_OPERATIONS=25
+ def need(ok,code):
+  if not ok:raise ValueError(code)
+ def sha(raw):return hashlib.sha256(raw).hexdigest()
+--- prequalification-controller-repair-installation-tool-v1/test_final_subjects.py
++++ prequalification-controller-repair-installation-tool-v2/test_final_subjects.py
+@@ -8,7 +8,7 @@
+   self.assertEqual(len(p.GATES),13);self.assertEqual(set(p.POST_REPAIR_GATES),{'calibration','platform-calibration','qualification'});self.assertFalse(set(p.GATES)&set(p.POST_REPAIR_GATES))
+   root=Path(__file__).resolve().parents[3]
+   with patch.object(p,'validate_projected_proof',return_value=None):plan,authority=p.source_authority(root,{'SYNTHETIC_SEAM_NO_ACTUAL_PROOF':True})
+-  self.assertEqual(len(plan['source_files']),78);self.assertEqual(len(plan['changed_paths'])+1,24);self.assertEqual(sum(r['before_ref']is None for r in plan['source_files']),3);self.assertEqual(authority['independent_source_review_ref']['sha256'],'48a0a0626ff7ff1851efe70cbae93b1f6848726a739ce461f309d586b19a7d09')
++  self.assertEqual(len(plan['source_files']),78);self.assertEqual(len(plan['changed_paths'])+1,25);self.assertEqual(sum(r['before_ref']is None for r in plan['source_files']),3);self.assertEqual(authority['independent_source_review_ref']['sha256'],'a88d6a48fbb33c2e31cd426605d995aa2d24e1efaf8c3c2927d9d54069c44430')
+   deps=json.loads((root/p.COMPOSITION/'composition.json').read_bytes())['controller_only_dependency_refs'];self.assertEqual(len(deps),11)
+   for d in deps:
+    r=next(r for r in plan['source_files']if r['active_path']==d['path']);self.assertEqual(r['before_ref'],r['candidate_ref']);self.assertNotIn(d['path'],plan['changed_paths'])

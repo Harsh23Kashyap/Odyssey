@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 270,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v5/README.md",
+      "sha256": "10935b6e1f6b8d3b9e26cca2e27876954bcf063deb49a281141ada39a79dedd9"
+    },
+    {
+      "bytes": 340,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v5/SOURCE-TESTS.json",
+      "sha256": "60025e25ceaf04882547694915fb8df2500c501c8e34bb16ec0b2b32fca864d5"
+    },
+    {
+      "bytes": 2427,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v5/predecessor-to-successor.diff",
+      "sha256": "d42e0ee57ac49049d1ddc62a29a6c2bb5905094efd81760cd015399d20ba00bc"
+    },
+    {
+      "bytes": 4093,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v5/test_descriptor.py",
+      "sha256": "7f38b7c836f79dc6331d800256751d78866367c18da154e05fcb9873a8da4999"
+    },
+    {
+      "bytes": 5755,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v5/verify_descriptor.py",
+      "sha256": "1e3f13ff7f448839efe523a23748630bf8c66b9c1411e38b9040dbcac92e9a8a"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_THIN_FIXED_STRONG_DESCRIPTOR_FOR_V6_NOT_ACTUAL_DESCRIPTOR"
+}

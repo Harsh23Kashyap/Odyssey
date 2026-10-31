@@ -1,0 +1,20 @@
+{
+  "action_id": "b1fdd4943a5446c089cc79cad9f84f50",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/inspect_inputs.py"
+  ],
+  "completed_utc_ns": 1793483333795106000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 41032833,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793483333752724000,
+  "status": "SUCCEEDED",
+  "why": "Inspect exact minimal V6 thin-source inputs with the same resolver used by proof main; no native proof or cloud admission."
+}

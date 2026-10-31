@@ -1,0 +1,51 @@
+{
+  "adapter_inventory_sha256": "3523d6f3478b9227c2c4ba9e3aea2b4f76fe70df6ad0d82068c437caf55b5632",
+  "checks": [
+    "Reviewed full subjects.py and exact main delta. Driver still pins composition inventory and bound-plan bytes before resolution. No latest-path/ambient-source fallback.",
+    "guard.py/projection.py exact prior bytes. Both fresh full-source/native passes, exact24413 native-map equality, ZIP member/body/artifact checks, source/ref/build end checks,48GiB floor,32MiB output bound, native campaign lock and reserve/audit barrier remain.",
+    "Adapter/strong verifier functions AST-identical preceding reviewed versions; only exact new runner/adapter pins and output namespace change. Genuine native action/subprocess argv/cwd/input/output/exit/time joins remain; strong verifier uses recorded interpreter provenance without recreating it.",
+    "Tests exercise actual repair installer V2 descriptor consumer, removed-interpreter provenance, actual thin input resolution and missing/swapped/body tamper negatives. Mock child fixtures remain explicitly synthetic.",
+    "Repair installer V2 unchanged d9bab82f; its separate source GO d7c225bb remains applicable. No context/install permission or gate waiver added."
+  ],
+  "descriptor_inventory_sha256": "65ce3077073af7204baae3f4d07c4e223f82921dd9f7719d5ea0db7e02a1f5ea",
+  "filesystem_writes_quiescent_after_review": true,
+  "findings": [],
+  "limitations": [
+    "This is corrected source-chain review, not a completed heavy native proof. Root must separately authorize/run actual proof under its genuine lock and retain actual outputs/terminal; never copy prior success.",
+    "No actual proof/descriptor/context/install/SDK/campaign lock/protected-data access by reviewer. Parent-reported successful cheap preflight is separate evidence, not claimed as reviewer execution.",
+    "Projected foundation remains current C21/retained4e only; not generic8e compatibility, installed-postfreeze qualification, cloud admission or campaign completion."
+  ],
+  "proof_inventory_sha256": "3316fca9563e223efb392ece55730b6d2f9e44d30e25b085df3c606b45c0756f",
+  "resolved_prior_blocker": {
+    "prior_review_sha256": "27c105705837cb041ce4025a113f46d7aa56b5783e6a3eaa9703e2186652e530",
+    "resolution": "Actual main now uses the shared resolver for all five contract/helper/campaign/admission/presend reads/imports. Resolver checks inventory\u2192composition\u2192bound logical row equality and fresh bytes/size, rejecting missing/duplicate/swapped/tampered refs and symlinks. Actual thin V6 regression resolves retained V5 files without creating physical siblings. Frozen rejected chain remains preserved."
+  },
+  "schema": "BOUNDED_PROJECTED_PROOF_SOURCE_REVIEW_V1",
+  "status": "GO_SOURCE_ONLY_FOR_ROOT_REVIEWED_EXECUTION",
+  "subject": "Minimal scientific V6 c63b2193 inventory/b5582496 contract/2aad8c5d review/fecb4c07 pointer; unchanged bound-plan b880af1d",
+  "tests": [
+    {
+      "chunk": "d0c1c0",
+      "result": "PASS",
+      "seconds": 0.193,
+      "tests": 12
+    },
+    {
+      "chunk": "324406",
+      "result": "PASS",
+      "seconds": 0.559,
+      "tests": 5
+    },
+    {
+      "chunk": "f8dd8d",
+      "result": "PASS",
+      "seconds": 0.422,
+      "tests": 2
+    },
+    {
+      "chunk": "1a6836",
+      "result": "All4inventories/members and exact prior guard/projection/adapter/descriptor functions PASS"
+    }
+  ],
+  "umbrella_inventory_sha256": "29bff22112a9399cefa7e57f199816b803ab0c18b590312f95df624e2e104a8f"
+}

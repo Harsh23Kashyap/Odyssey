@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpPhz62o/bin/python",
+    "-B",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v7/validate.py"
+  ],
+  "completed_utc_ns": 1793483796290838000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1ca0b4cfca13f2e37f886bdc8d461300e35b988f2bfa734957003c8afe199e14"
+}

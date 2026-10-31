@@ -1,0 +1,1 @@
+Source-only strongdescriptorV5 FORcorrectedV7adapter and unchangedV6scientificsubject. Recordedinterpreter/STARTED/terminal/childexit/log/input/output/ref/derive checks unchanged. ActualnewrepairinstallerV2 consumer roundtrip remains tested. No actualdescriptor exists.

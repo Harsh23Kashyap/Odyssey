@@ -1,0 +1,101 @@
+{
+  "status": "ROOT_APPROVED_EXACT_LOCAL_PROJECTED_NATIVE_PROOF_ONLY",
+  "reviewed_utc_ns": 1793483534923353000,
+  "inventories": [
+    {
+      "path": "evidence/qualification/granular-v6-projection-proof-packet-v2/inventory.json",
+      "bytes": 514,
+      "sha256": "29bff22112a9399cefa7e57f199816b803ab0c18b590312f95df624e2e104a8f"
+    },
+    {
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/inventory.json",
+      "bytes": 2637,
+      "sha256": "3316fca9563e223efb392ece55730b6d2f9e44d30e25b085df3c606b45c0756f"
+    },
+    {
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v7/inventory.json",
+      "bytes": 1193,
+      "sha256": "3523d6f3478b9227c2c4ba9e3aea2b4f76fe70df6ad0d82068c437caf55b5632"
+    },
+    {
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v5/inventory.json",
+      "bytes": 1208,
+      "sha256": "65ce3077073af7204baae3f4d07c4e223f82921dd9f7719d5ea0db7e02a1f5ea"
+    }
+  ],
+  "independent_source_review_ref": {
+    "path": "evidence/qualification/granular-v6-projection-proof-independent-review-v2/review.json",
+    "bytes": 3495,
+    "sha256": "e7075a56cf7da0a4f5e73878a8c3ec64a2350823c2e4b91cff043c7e5c53c057"
+  },
+  "actual_resolver_preflight_terminal_ref": {
+    "path": "evidence/actions/b1fdd4943a5446c089cc79cad9f84f50/terminal.json",
+    "bytes": 769,
+    "sha256": "00f9dff43987001ba319277b2832f61d2577c73f0ff271999e6b77f98d5bf985"
+  },
+  "root_test_receipts": [
+    {
+      "path": "evidence/qualification/proof7-pinned-root-tests-v1/receipt.json",
+      "bytes": 3420,
+      "sha256": "dca257df80b919464300ecabf91381903bbfed8f1c8b9dd39239401e81dbafdc"
+    },
+    {
+      "path": "evidence/qualification/adapter7-pinned-root-tests-v1/receipt.json",
+      "bytes": 1978,
+      "sha256": "8ce9fe6d19cbe99434d0ca6a018d5004eeed172c4f5ea7a6cfc2dc0f668267f6"
+    },
+    {
+      "path": "evidence/qualification/descriptor5-pinned-root-tests-v1/receipt.json",
+      "bytes": 1974,
+      "sha256": "d6139ab55dcb89864b7b85f477f75613dd13c4d372eb8736865101ad3c061762"
+    }
+  ],
+  "protected_observation_refs": [
+    {
+      "path": "evidence/control/stop-request.json",
+      "bytes": 398,
+      "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+    },
+    {
+      "path": "evidence/raw/calibration.jsonl",
+      "bytes": 31372133,
+      "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb"
+    },
+    {
+      "path": "evidence/source/freeze.json",
+      "bytes": 15129345,
+      "sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d"
+    },
+    {
+      "path": "evidence/build/manifest.json",
+      "bytes": 7610,
+      "sha256": "f001a0efd3f26f2b9cfd346b09b08385699ce224dc22d6f48c8e0a02c1957c07"
+    }
+  ],
+  "free_bytes": 52890337280,
+  "required_free_bytes": 51539607552,
+  "agent_writers_reported_quiescent": true,
+  "scope": "Fresh current/retained/projected native source maps and ZIP checks for exact minimal V6 only. Genuine campaign lock, all existing guards and two passes mandatory.",
+  "installation_approved": false,
+  "cloud_admission": false,
+  "query_or_sdk_calls_approved": false,
+  "reserve_access_approved": false,
+  "command": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/granular-projection-native-action-adapter-v7/adapter.py",
+    "--execute-reviewed-proof"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "evidence": "Existing test_renewal.test_exact_subject_plan_and_tool_bytes itself passes a fixture terminal with no action_id/operation/argv/result/transaction at all. Code does not join the actual reviewed repair tool, successful native action output transaction, context subject or installed25-operation receipt.",
+      "file": "prepare_plan.py",
+      "line": 53,
+      "priority": "P2",
+      "problem": "Dynamic --installation-action IDs now accept any schema3 SUCCEEDED exit0 action, including an unrelated status/test/proof action, and label these actual minimalV6 repair installation evidence. renewal_contract.verify_plan checks the same status-only shape. V2 used fixed known installation IDs, so replacing them with arbitrary inputs loses the actual-installation identity join.",
+      "required_fix": "Bind supplied action to exact reviewed repair installation tool+operation/argv/context/review/transaction result and its actual source subject, or require a separate exact root-reviewed installation-provenance ref validated by factory+consumer. Add unrelated-success and wrongsubject/transaction negatives; preserve root review and installed-byte checks."
+    }
+  ],
+  "inventory_sha256": "ad62ab421a0d5a46ee3880902bbdc5e3474aeae483959204c6afe17844d42db2",
+  "limits": [
+    "No direct source/gate bypass was demonstrated: source bodies/gates remain verified and proposal still needs exact root review. Finding concerns truthful machine-enforced installation evidence required by requested workflow.",
+    "No actual proposal/qualification issuance, source edits, locks, SDK or protected-data inspection performed."
+  ],
+  "preserved": [
+    "All inventory member bodies size/SHA verified. renewal_contract byte-identical V2.",
+    "Preparer/issuer full AST matches V2 after ONLY prior canonical dc4\u219290 and1601\u21921607 literal substitutions (b400f2). All ancestry/equality/artifact/readiness/disposable/rollback checks retained.",
+    "Plan remains explicitly PREPARED_NOT_REVIEWED; source freeze/build/three gates/current64 managed bodies/exact b558contract+review/native compatibility checks required; no future source hashes invented."
+  ],
+  "status": "REVISE_SOURCE_ONLY_INSTALLATION_PROVENANCE",
+  "tests": {
+    "chunk": "b2d632",
+    "note": "Subsequent overly strict AST equality assertion failed because intended1601\u21921607 constants changed; corrected normalization b400f2 PASS.",
+    "result": "PASS",
+    "tests": 12
+  }
+}

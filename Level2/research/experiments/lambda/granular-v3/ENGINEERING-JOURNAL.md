@@ -126628,6 +126628,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | be1d96b89403494d818067d64d693e8c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/be1d96b89403494d818067d64d693e8c/terminal.json) |
 | 4bb0cb0d3b1a4d4ea4b31c05bd0f15a5 | current-source-shadow-benchmark | SUCCEEDED | [receipt](capture-v10/evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/terminal.json) |
 | 66949f7acb3e44459f0dfcf8418591e0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/66949f7acb3e44459f0dfcf8418591e0/terminal.json) |
+| b1fdd4943a5446c089cc79cad9f84f50 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b1fdd4943a5446c089cc79cad9f84f50/terminal.json) |
+| 731239d7ac914005969c8811075af7a6 | projected-native-equality | SUCCEEDED | [receipt](capture-v10/evidence/actions/731239d7ac914005969c8811075af7a6/terminal.json) |
+| a81ca28471894b30a065f2e0bb905569 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a81ca28471894b30a065f2e0bb905569/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -229365,6 +229368,92 @@ python3 -B evidence/qualification/credential-presend-recovery-candidate-v2/recov
 [Machine receipt](capture-v10/evidence/actions/66949f7acb3e44459f0dfcf8418591e0/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · b1fdd4943a5446c089cc79cad9f84f50</summary>
+
+**Why:** Inspect exact minimal V6 thin-source inputs with the same resolver used by proof main; no native proof or cloud admission.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/granular-successor-projected-native-equality-candidate-v7/inspect_inputs.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T21:48:53.752724+00:00 · **UTC completion:** 2026-10-31T21:48:53.795106+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b1fdd4943a5446c089cc79cad9f84f50/terminal.json)
+
+</details>
+
+<details><summary>projected-native-equality · SUCCEEDED · 731239d7ac914005969c8811075af7a6</summary>
+
+**Why:** Execute exact reviewed projection and preserve raw proof plus derived format; no installed qualification claim.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpPhz62o/bin/python -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v7/validate.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T21:52:22.880580+00:00 · **UTC completion:** 2026-10-31T21:56:36.342515+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "DERIVED_PROJECTED_NATIVE_EQUALITY_NOT_INSTALLED_QUALIFICATION"
+}
+```
+
+- [Artifact: evidence/qualification/granular-successor-projected-native-equality-candidate-v7/result.json](capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v7/result.json) · SHA-256 `6470f381d663407e20d72a8955bbf9595816b65a117179fa88c678926729d0fa`
+- [Artifact: evidence/qualification/granular-successor-projected-native-equality-candidate-v7/native-input-map.json](capture-v10/evidence/qualification/granular-successor-projected-native-equality-candidate-v7/native-input-map.json) · SHA-256 `e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08`
+- [Artifact: evidence/qualification/granular-projection-native-action-adapter-v7/derived-equality.json](capture-v10/evidence/qualification/granular-projection-native-action-adapter-v7/derived-equality.json) · SHA-256 `7c58029f55d251031bc08e70da30db87257543a544d5992261055e80a5ac77f3`
+
+[Machine receipt](capture-v10/evidence/actions/731239d7ac914005969c8811075af7a6/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a81ca28471894b30a065f2e0bb905569</summary>
+
+**Why:** Verify genuine V6 projected-native action, recorded subprocess provenance and fresh raw/map/derived joins before repair context; no installation or cloud admission.
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/granular-projection-descriptor-verifier-v5/verify_descriptor.py --terminal-ref evidence/qualification/granular-projection-descriptor-verifier-v5/actual-terminal-ref.json --derived-ref evidence/qualification/granular-projection-descriptor-verifier-v5/actual-derived-ref.json --output evidence/qualification/granular-projection-descriptor-verifier-v5/actual-descriptor.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T21:57:01.573660+00:00 · **UTC completion:** 2026-10-31T21:57:01.701121+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a81ca28471894b30a065f2e0bb905569/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -233862,3 +233951,26 @@ All original measurement, correctness, source proof, archive, budgets, lifecycle
 The minimal bundle inventory c63b21932a0371077b425561175b864691e5205ad87d6cdf85f68da67e2a512a passed nineteen independent tests (0.972 seconds), with every packet member stable before/after. Root verified all 18 inventory members, all 78 logical source refs and their declared beforeimages/snapshots, 64 managed hashes and 11 unchanged historical dependencies. Root inspected the four V5 deltas and the frontdoor capacity/routing code; all other scientific/controller/auditor/native bodies remain V5.
 
 Created [the finite source review](capture-v10/evidence/qualification/granular-finite64-source-review-v6/source-compatibility-review.json), SHA 2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f, and staged review pointer fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7. These are bounded source-compatibility facts only, not installation approval, a native-equivalence result or cloud admission. Exact V6 proof/descriptor/installer adaptation and independent parser review are underway. The installation scope is 24 source changes plus its separately reviewed pointer (25 operations); the active source remains unchanged.
+
+
+### Proof-driver thin-source blocker caught before execution — 2026-10-31T21:47:52.086069+00:00
+
+Do not execute the frozen V6 proof chain. Its validate.py line 53 still loads unchanged helper/admission/pre-send files from a physical candidate/python directory, while the minimal V6 bundle deliberately retains those files through exact V5 candidate_ref rows. The author and independent reviewer found the same missing-path defect; root inspected the driver and review. Review: capture-v10/evidence/qualification/granular-v6-projection-proof-independent-review-v1/review.json (REVISE_DO_NOT_EXECUTE). The finite proof tests passed but did not cover these full-driver module loads, so they do not qualify the actual proof. No heavy proof was started.
+
+The repair installer V2 separately received bounded source-only review (d7c225bb729be8e16a97f22a658e941dd6052802332364b0abe4c1113ced241a); it already resolves exact candidate_ref rows. A separate proof V7/adapter V7/descriptor V5 successor is being prepared for the same minimal V6 subject, retaining all full-source, native-map, ZIP, provenance and transaction checks. Required new coverage exercises the exact resolver used by main when physical siblings are absent. Earlier frozen source and failed coverage evidence remain preserved.
+
+
+### Corrected thin-resolver actual preflight — 2026-10-31T21:51:41.242914+00:00
+
+Actual action b1fdd4943a5446c089cc79cad9f84f50 SUCCEEDED running the corrected proof main shared-resolver inspection. It resolved the V6 contract/campaign plus the retained V5 helper/admission/pre-send files from their exact manifest rows. No full native scan, campaign lock, SDK call, context or installation occurred. Captured output remains in evidence/actions/b1fdd4943a5446c089cc79cad9f84f50/command.stdout.log.
+
+Root inspected the shared resolver, actual-main delta and complete action adapter, then independently ran twelve proof/resolver, five action-adapter and two strong-descriptor tests using exact packet member verification before/after. All passed; receipts are capture-v10/evidence/qualification/proof7-pinned-root-tests-v1, adapter7-pinned-root-tests-v1 and descriptor5-pinned-root-tests-v1. Independent source review of this corrected chain is still required before the heavy proof. The author and post-install runbook agent have confirmed filesystem quiescence; the independent reviewer has been explicitly restarted for the corrected successor.
+
+
+### Genuine projected-native proof succeeded — 2026-10-31T22:00:46.387555+00:00
+
+Actual action 731239d7ac914005969c8811075af7a6 completed successfully in 253.454 seconds. Both fresh passes matched 24,413 native inputs with canonical map hash b92e7c9bee6ea21f49c7cd9806b805b139d36b1aad1e2ee4ee3e3a9625bce256. Current/retained/projected source maps were stable across passes; final full current-source, build, package/member and free-space guards passed. Raw result, map and derived result are hash-bound native action outputs. No Lambda/SDK invocation, source installation or new scientific measurement occurred.
+
+Independent assessment ca2e4078a4feef3a4bc9e4ad3aabf939ba74413b23d0b09c29c09131f76293e3 verifies the real command/subprocess/input snapshots, all three outputs, exact derived-map recomputation, candidate references and independently decoded worker/layer members. It also confirms the stop, calibration ledger, source-freeze and build bytes stayed unchanged from the root execution review. Scope remains projected C21/retained4e foundation compatibility, not installed qualification.
+
+Actual strong-descriptor verification action a81ca28471894b30a065f2e0bb905569 SUCCEEDED. The descriptor SHA is bf664f5890ac839dad027c551ce598eaa6a497985a796b270523d88fb959ac23. Its recorded temporary uv interpreter no longer exists; the verifier checked recorded command provenance without recreating that path. Actual repair-context capture action fccf8ef748d942d3968eb4b158ebee17 is currently running through existing native gates/accounting/source checks. No installation has been applied.

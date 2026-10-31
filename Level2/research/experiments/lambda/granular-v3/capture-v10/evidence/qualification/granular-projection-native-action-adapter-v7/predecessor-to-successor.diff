@@ -1,0 +1,17 @@
+--- granular-projection-native-action-adapter-v6/adapter.py
++++ granular-projection-native-action-adapter-v7/adapter.py
+@@ -2,11 +2,11 @@
+ import argparse,hashlib,json,sys
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+-PROOF='evidence/qualification/granular-successor-projected-native-equality-candidate-v6'
+-INVENTORY_SHA='08ac04c5959329a61374a9049ddb0119ca72704af35e02b030cd2582b89cb277'
++PROOF='evidence/qualification/granular-successor-projected-native-equality-candidate-v7'
++INVENTORY_SHA='3316fca9563e223efb392ece55730b6d2f9e44d30e25b085df3c606b45c0756f'
+ BOUND='evidence/qualification/granular-successor-v6-projection-bound-inputs-v1/bound-plan.json'
+ BOUND_SHA='b880af1d5e53a076d75ba198e667da40853a80df50b0d0181529a273aa4ace5a'
+-BASE='evidence/qualification/granular-projection-native-action-adapter-v6'
++BASE='evidence/qualification/granular-projection-native-action-adapter-v7'
+ STATUS='PROJECTED_FINAL64_FOUNDATION_NATIVE_EQUALITY_NOT_INSTALLED_POSTFREEZE_PROOF'
+ def need(ok,message):
+  if not ok:raise ValueError(message)

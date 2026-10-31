@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "bytes": 463,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/README.md",
+      "sha256": "4c5f6aeb29c7db9c083f9b3253db1772d9d90ac6e60321a12c2d6268c601924e"
+    },
+    {
+      "bytes": 382,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/SOURCE-TESTS.json",
+      "sha256": "e680b2cf41f4719b96fe651ff6cc76eb57fa3235be37f66f6e050cec4a447d50"
+    },
+    {
+      "bytes": 1859,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/guard.py",
+      "sha256": "3752e1bba5fd088d5ef456da4b0450b05c93b1d7e8dd0dceaafa72e11394be85"
+    },
+    {
+      "bytes": 6503,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/predecessor-to-successor.diff",
+      "sha256": "1f040ee284e0df4e2a36d891581085d16d4ab91297414487f877b37548bed9a5"
+    },
+    {
+      "bytes": 1139,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/projection.py",
+      "sha256": "1432006a6fceb459a5cc2bb7257b5992077cd1eb26d8de28faf46ba2eea5b2e9"
+    },
+    {
+      "bytes": 2629,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/test_guard.py",
+      "sha256": "bc58c790c9e11dfde468e10b799467fd79675052854d5030a3768691f58abea8"
+    },
+    {
+      "bytes": 4619,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/test_projection.py",
+      "sha256": "86fb2061a9999c041ffb61e1b3d217e2a12a29f08a92d31402cb572f677574ec"
+    },
+    {
+      "bytes": 10722,
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v6/validate.py",
+      "sha256": "29a0a9711126fcd0867b8e38f787043611b65b2a5a1da2f12fc679d60b381beb"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_MINIMAL_V6_PROJECTION_NOT_EXECUTED"
+}

@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "All inventory members exact. build_context.py/install.py/transaction_core.py byte-identical prior reviewed repair V1; original core8fe preserved. All protocol function/class AST identical; only finite pins/count constants changed.",
+    "Exact V6 c63b composition/2aad source review/fecb pointer/a88d parser review source refs freshly verified;78 logical/64 managed/11 historical dependencies/24 source changes+pointer25/3creates.",
+    "13 genuine baseline gates unchanged; calibration/platform-calibration/qualification remain explicitly postrepair, not waived. Actual presend resolution proof, settled query/noACK/stop/auditor preservation and full original freeze/body/namespace resume guards unchanged.",
+    "Wrapper interruption/resume/rollback/tamper tests retain genuine native accounting fixture and refuse source/archive/ledger drift before writes."
+  ],
+  "findings": [],
+  "inventory_sha256": "d9bab82fbf41838b3dd02d39d71a9b24d35d1c7f987b2b3efcc611d84998e87b",
+  "limitations": [
+    "Source-only; actual projected proof is still required by production protocol. Current V6 proof driver is blocked by separate thin-source loader defect; this source GO does not authorize using it.",
+    "No actual context/install/proof/lock/SDK/protected-data access. Tests have synthetic gates/proof seams and are not capture qualification."
+  ],
+  "status": "GO_SOURCE_ONLY",
+  "tests": {
+    "chunk": "79f492",
+    "result": "PASS",
+    "seconds": 1.082,
+    "unique_tests": 19
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "SOURCE_ONLY_TEST_RERUN_NOT_NATIVE_ADMISSION",
+  "packet": "evidence/qualification/granular-projection-native-action-adapter-v7",
+  "before": {
+    "inventory_sha256": "3523d6f3478b9227c2c4ba9e3aea2b4f76fe70df6ad0d82068c437caf55b5632",
+    "members": {
+      "evidence/qualification/granular-projection-native-action-adapter-v7/README.md": {
+        "bytes": 302,
+        "sha256": "0fe327cf3e24aba9e5e624b4ffa117c2d46f9168c5ac740fc5f114047bdb4a3d"
+      },
+      "evidence/qualification/granular-projection-native-action-adapter-v7/SOURCE-TESTS.json": {
+        "bytes": 342,
+        "sha256": "eccd822016700c8543d3c46f733bd903d78b41f2a688f065bd4b63623315b1eb"
+      },
+      "evidence/qualification/granular-projection-native-action-adapter-v7/adapter.py": {
+        "bytes": 7445,
+        "sha256": "5ee83fff4a8be1a981c9f06ab8ce6c12789c33bf30f9fc1b78262d46ba7b3a05"
+      },
+      "evidence/qualification/granular-projection-native-action-adapter-v7/predecessor-to-successor.diff": {
+        "bytes": 1075,
+        "sha256": "4da41eb0740e374501f5c70c07b34bec01af169e800d07ffed21b70afc573602"
+      },
+      "evidence/qualification/granular-projection-native-action-adapter-v7/test_adapter.py": {
+        "bytes": 6849,
+        "sha256": "68b46ec1ea18d20499b56ef3674ad5f90d9cf75d6d4de0a20be661d2f4fed78e"
+      }
+    }
+  },
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-projection-native-action-adapter-v7",
+    "-p",
+    "test_*.py"
+  ],
+  "start_ns": 1793483413392322000,
+  "end_ns": 1793483414068711000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.573s\n\nOK\n",
+  "members_stable_after": true,
+  "postcheck_error": null
+}

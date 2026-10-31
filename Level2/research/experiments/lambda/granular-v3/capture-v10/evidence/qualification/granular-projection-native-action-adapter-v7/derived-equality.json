@@ -1,0 +1,35 @@
+{
+  "cloud_admission": false,
+  "composition_inventory_ref": {
+    "bytes": 4424,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v6/inventory.json",
+    "sha256": "c63b21932a0371077b425561175b864691e5205ad87d6cdf85f68da67e2a512a"
+  },
+  "installed_postfreeze_proof": false,
+  "native_input_count": 24413,
+  "native_inputs_equal": true,
+  "native_map_ref": {
+    "bytes": 3548459,
+    "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/native-input-map.json",
+    "sha256": "e0e30c3b18876d73bba23b638712cdecb3d8f13cee598af582e1b1fdfb9a7a08"
+  },
+  "native_map_sha256": "b92e7c9bee6ea21f49c7cd9806b805b139d36b1aad1e2ee4ee3e3a9625bce256",
+  "raw_result_ref": {
+    "bytes": 7632,
+    "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v7/result.json",
+    "sha256": "6470f381d663407e20d72a8955bbf9595816b65a117179fa88c678926729d0fa"
+  },
+  "scope": "PROJECTED_FOUNDATION_ONLY",
+  "source_freeze_sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d",
+  "source_review_ref": {
+    "bytes": 14014,
+    "path": "evidence/qualification/granular-finite64-source-review-v6/source-compatibility-review.json",
+    "sha256": "2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f"
+  },
+  "staged_pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/granular-finite64-source-review-v6/review-pointer.staged.json",
+    "sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7"
+  },
+  "status": "DERIVED_PROJECTED_NATIVE_EQUALITY_NOT_INSTALLED_QUALIFICATION"
+}

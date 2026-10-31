@@ -1,0 +1,13 @@
+--- v3/prepare_plan.py
++++ v4/prepare_plan.py
+@@ -49,8 +49,9 @@
+  metadata=compatibility['calibration_epoch_source_contract'];need(metadata['cloud_admission'] is False,'RENEWAL_SOURCE_SCOPE_CHANGED')
+  for key in ('contract_ref','review_pointer_ref','review_ref'):need(reference(regular(metadata[key]['path']))==metadata[key],'RENEWAL_CONTRACT_CONTEXT_CHANGED')
+  installation_actions=[]
++ spec=importlib.util.spec_from_file_location('renewal_installation_contract',HERE/'renewal_contract.py');installation_contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(installation_contract)
+  for identifier in installation_ids:
+-  path=regular('evidence/actions/'+identifier+'/terminal.json');value=json.loads(path.read_bytes());need(value.get('schema_version')==3 and value.get('status')=='SUCCEEDED' and value.get('exit_code')==0,'RENEWAL_INSTALL_ACTION_NOT_SUCCESSFUL');installation_actions.append(reference(path))
++  path=regular('evidence/actions/'+identifier+'/terminal.json');value=json.loads(path.read_bytes());need(value.get('schema_version')==3 and value.get('status')=='SUCCEEDED' and value.get('exit_code')==0,'RENEWAL_INSTALL_ACTION_NOT_SUCCESSFUL');installation_contract.verify_installation(ROOT,reference(path));installation_actions.append(reference(path))
+  names=set(contract['managed_source_hashes'])|{'python/archive_auditor_binding.json','python/calibration_epoch_binding.json','python/calibration_epoch_auditor_contract.json','python/calibration_epoch_auditor_review.json'}
+  snapshots={};rows=[]
+  for name in sorted(names):

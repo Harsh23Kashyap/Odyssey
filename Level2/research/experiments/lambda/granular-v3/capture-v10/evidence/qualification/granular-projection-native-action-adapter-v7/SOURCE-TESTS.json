@@ -1,0 +1,17 @@
+{
+  "actual_native_proof": false,
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/granular-projection-native-action-adapter-v7",
+    "-p",
+    "test_*.py"
+  ],
+  "exit_code": 0,
+  "kind": "LOCAL_SOURCE_AND_SYNTHETIC_TESTS_NOT_NATIVE_ACTION_RECEIPT_OR_GATE",
+  "tests": 5
+}

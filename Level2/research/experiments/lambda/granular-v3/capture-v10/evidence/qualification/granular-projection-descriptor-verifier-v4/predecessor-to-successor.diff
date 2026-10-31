@@ -1,0 +1,36 @@
+--- granular-projection-descriptor-verifier-v3/test_descriptor.py
++++ granular-projection-descriptor-verifier-v4/test_descriptor.py
+@@ -4,9 +4,9 @@
+ from unittest.mock import patch
+ import verify_descriptor as v
+ ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT/'python'));import actions
+-spec=importlib.util.spec_from_file_location('original_v3_test_fixture',ROOT/'evidence/qualification/granular-projection-native-action-adapter-v5/test_adapter.py');fixtures=importlib.util.module_from_spec(spec)
++spec=importlib.util.spec_from_file_location('original_v3_test_fixture',ROOT/'evidence/qualification/granular-projection-native-action-adapter-v6/test_adapter.py');fixtures=importlib.util.module_from_spec(spec)
+ # Its import adapter must bind the exact frozen V3 implementation.
+-speca=importlib.util.spec_from_file_location('adapter',ROOT/'evidence/qualification/granular-projection-native-action-adapter-v5/adapter.py');a=importlib.util.module_from_spec(speca);sys.modules['adapter']=a;speca.loader.exec_module(a);spec.loader.exec_module(fixtures)
++speca=importlib.util.spec_from_file_location('adapter',ROOT/'evidence/qualification/granular-projection-native-action-adapter-v6/adapter.py');a=importlib.util.module_from_spec(speca);sys.modules['adapter']=a;speca.loader.exec_module(a);spec.loader.exec_module(fixtures)
+ class Descriptor(unittest.TestCase):
+  def setup(self,root):
+   proof,out,bound,raw,mapping,inv,child=fixtures.Adapter().fixture(root);basefile=root/v.BASE/'adapter.py';basefile.parent.mkdir(parents=True);basefile.write_text('# synthetic source input only\n');interpreter=root/'ephemeral-python';interpreter.symlink_to(sys.executable);command=[str(interpreter),'-B',str(proof/'validate.py')]
+@@ -18,7 +18,7 @@
+   with tempfile.TemporaryDirectory()as tmp:
+    root=Path(tmp).resolve();tr,dr,bound=self.setup(root)
+    with patch.object(v,'load_base',return_value=(a,{'files':[]})),patch.object(a,'BOUND_SHA',hashlib.sha256((root/a.BOUND).read_bytes()).hexdigest()),patch.object(sys,'executable','/different/verifier/python'):value=v.descriptor(root,tr,dr)
+-   self.assertFalse(value['execution_provenance']['recorded_interpreter_exists_now']);self.assertFalse(value['execution_provenance']['interpreter_recreated']);path=root/'descriptor.json';path.write_text(json.dumps(value));spec=importlib.util.spec_from_file_location('actual_installer_consumer',ROOT/'evidence/qualification/granular-source-installation-tool-v4/protocol.py');consumer=importlib.util.module_from_spec(spec);spec.loader.exec_module(consumer);consumer.validate_projected_proof(root,a.reference(root,path),bound['bundle_inventory_ref'],bound['genuine_pointer_ref'])
++   self.assertFalse(value['execution_provenance']['recorded_interpreter_exists_now']);self.assertFalse(value['execution_provenance']['interpreter_recreated']);path=root/'descriptor.json';path.write_text(json.dumps(value));spec=importlib.util.spec_from_file_location('actual_installer_consumer',ROOT/'evidence/qualification/prequalification-controller-repair-installation-tool-v2/protocol.py');consumer=importlib.util.module_from_spec(spec);spec.loader.exec_module(consumer);consumer.validate_projected_proof(root,a.reference(root,path),bound['bundle_inventory_ref'],bound['genuine_pointer_ref'])
+  def test_command_logs_and_original_frozen_input_tamper_fail(self):
+   for mode in ('command','log','source','childexit'):
+    with self.subTest(mode=mode),tempfile.TemporaryDirectory()as tmp:
+--- granular-projection-descriptor-verifier-v3/verify_descriptor.py
++++ granular-projection-descriptor-verifier-v4/verify_descriptor.py
+@@ -2,8 +2,8 @@
+ import argparse,hashlib,importlib.util,json,sys
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+-BASE='evidence/qualification/granular-projection-native-action-adapter-v5'
+-BASE_INVENTORY_SHA='08e0e1e5a6b957e43c3b3b195274c0cf097d421a48a980e7d6d4dfcd4f13a991'
++BASE='evidence/qualification/granular-projection-native-action-adapter-v6'
++BASE_INVENTORY_SHA='7cf26e1bd2abd2291e415211704e178f527d2b93db5f478ca94a8d2046aef2ea'
+ def need(ok,message):
+  if not ok:raise ValueError(message)
+ def load_base(root):

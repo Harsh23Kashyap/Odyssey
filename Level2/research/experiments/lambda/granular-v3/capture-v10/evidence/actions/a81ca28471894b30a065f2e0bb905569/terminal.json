@@ -1,0 +1,26 @@
+{
+  "action_id": "a81ca28471894b30a065f2e0bb905569",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/granular-projection-descriptor-verifier-v5/verify_descriptor.py",
+    "--terminal-ref",
+    "evidence/qualification/granular-projection-descriptor-verifier-v5/actual-terminal-ref.json",
+    "--derived-ref",
+    "evidence/qualification/granular-projection-descriptor-verifier-v5/actual-derived-ref.json",
+    "--output",
+    "evidence/qualification/granular-projection-descriptor-verifier-v5/actual-descriptor.json"
+  ],
+  "completed_utc_ns": 1793483821701121000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 126147166,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793483821573660000,
+  "status": "SUCCEEDED",
+  "why": "Verify genuine V6 projected-native action, recorded subprocess provenance and fresh raw/map/derived joins before repair context; no installation or cloud admission."
+}
