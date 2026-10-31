@@ -233484,3 +233484,10 @@ Transaction23b71ffb382449c99e0307fe320807e4 COMPLETED; outer2ea78a1880f343608986
 The independent assessment verified the fixed ledger prefix and ten original records, five unique request/index pairs, all 60 local artifact bodies, all eight qualification flags, exact runtime and request identities, two conditioning outcomes followed by three retained warm outcomes in one process, and integer stage sums. Five attempts remain charged against the eight-attempt cap. This verifies the local completed-cell evidence; the live batch, ACK cleanup and fresh platform gate remain separate.
 
 Evidence: [independent assessment](capture-v10/evidence/qualification/calibration-sf10-m6144-independent-assessment-v1/assessment.json), SHA-256 `e771ff158bd3127604be14a48f4f0c7759682a99bd933b746fe17ff03d473bb1`.
+
+
+### Reserve publication V2: independent source review passed
+
+The revised copied-source candidate fixes equals/abbreviated known campaign options, restricts public results to closed enums and exact booleans, and verifies canonical private-directory containment with ancestor symlink refusal. All ten candidate tests passed; independent testing also repeated the three prior leakage reproductions. Root verified all ten inventory members by byte length and SHA-256. Explicit outer `--sealed-reserve` remains required for future reserve execution. The review assumes trusted operation names and one cooperating writer; it does not claim arbitrary callback or operating-system logger secrecy.
+
+Inventory SHA-256: `586ca4497084b003b076b3576873dabb1b7cf4142fb1e22901b0a65542f583af`. [Independent review](capture-v10/evidence/qualification/reserve-publication-independent-review-v2/review.json), SHA-256 `f223f82a4f401fc694a7bde1dd07f6fbc97b3ead643cd87f9108095f55a84921`. Active source remains unchanged; future bundle composition, native integration and qualification are outstanding. No actual reserve data or metadata was inspected.
