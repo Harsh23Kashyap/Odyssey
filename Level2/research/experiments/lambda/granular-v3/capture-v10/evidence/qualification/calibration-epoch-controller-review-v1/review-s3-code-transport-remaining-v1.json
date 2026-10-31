@@ -1,0 +1,82 @@
+{
+  "active_writes_by_reviewer": false,
+  "approved_transport_targets": [
+    {
+      "function_name": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m3072",
+      "memory_mb": 3072
+    },
+    {
+      "function_name": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m6144",
+      "memory_mb": 6144
+    },
+    {
+      "function_name": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m10240",
+      "memory_mb": 10240
+    }
+  ],
+  "checks": [
+    "Actual native deployment iterates the matrix sequentially in order 1769/3072/6144/10240, with unhandled CreateFunction errors ending the function before later iterations.",
+    "Recorded direct-deploy ConnectionClosedError targets the CreateFunction endpoint at the first 1769 iteration; later three native creates were not reached by that failed call.",
+    "The unchanged reviewed transport derives each target from actual native function_config, approved memory matrix, generation prefix, tags and existing exact layer receipt. Only memory/derived deterministic name vary; runtime, role, code and layer remain frozen.",
+    "First S3-backed 1769 action succeeded with version 1 response and matching base64 code SHA. That response still requires normal native readback/adoption and is not itself readiness.",
+    "Exactly one CreateFunction per target durable intent, SDK total attempts 1, verified content-addressed S3 bytes, foreign/config/version checks and no automatic create retry remain unchanged.",
+    "Root must run normal native deployment afterward to validate/adopt all four exact published functions and create the actual immutable generation index/gate."
+  ],
+  "cloud_calls_by_reviewer": 0,
+  "generation": {
+    "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+    "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "independent_tests_reused": {
+    "action_id": "c23bdf6eed3a4451847714d5f47dfa31",
+    "reason": "Exact tool and inventory bytes unchanged; this extension changes only approved native matrix target scope.",
+    "tests": 8
+  },
+  "inspected_actual_evidence": {
+    "earlier_direct_deploy_failure_ref": {
+      "bytes": 13563,
+      "path": "evidence/actions/f4660fa8fffc459f977a6622e5c2a140/terminal.json",
+      "sha256": "a15e59cb64df6eb8ce435f0a7f519c7ea1893642de9dbb114404c53c41996be1"
+    },
+    "first_s3_create_action_ref": {
+      "bytes": 868,
+      "path": "evidence/actions/8f3301f922804030a55d0f5dddd8d1e8/terminal.json",
+      "sha256": "2c243d5c36ed3e88eae01cfb4d99ab40a6c9ccf432335cf433a2932991f1fb82"
+    },
+    "first_s3_create_result_ref": {
+      "bytes": 354,
+      "path": "evidence/qualification/deployment-s3-code-transport-v1/receipts/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/1769-create-intent-result.json",
+      "sha256": "fbe3d837cec939041a22852eeeab56f716deb2386916a5f64d1aea0c449f1c30"
+    },
+    "native_controller_ref": {
+      "bytes": 170601,
+      "path": "python/controller.py",
+      "sha256": "f43785f660e2b9ea2412e299b0c5d5e80808608e3523c86e824985b66a19a189"
+    }
+  },
+  "inventory_ref": {
+    "bytes": 699,
+    "path": "evidence/qualification/deployment-s3-code-transport-v1/source-identities.json",
+    "sha256": "3d3626831ccf727bd5ea6f814978e82ee9fd968c50fd1021790bc56600c833aa"
+  },
+  "prior_bounded_review_ref": {
+    "bytes": 3647,
+    "path": "evidence/qualification/calibration-epoch-controller-review-v1/review-s3-code-transport-v1.json",
+    "sha256": "5bb255406b864bccef2dc202b4594120d4c4332d15556487175ffb3c767ef4a4"
+  },
+  "query_admission": false,
+  "reviewer": "/root/epoch_adapter_review",
+  "scope_limits": [
+    "Root alone executes these three planned control-plane creations under the existing campaign lock and normal native preconditions.",
+    "No earlier creation ambiguity is accepted for these three targets; any new unresolved response follows the existing stop/read-only-reconcile path.",
+    "The separate original 1769 uncertainty memo is not broadened into a query uncertainty waiver, a new name, a refund or an automatic retry.",
+    "No Lambda Invoke, query measurement, deployment gate fabrication or active-source change is authorized by this transport review."
+  ],
+  "status": "BOUNDED_GO_FOR_S3_CODE_TRANSPORT_REMAINING_MATRIX_FUNCTION_CREATION_NOT_QUERY_ADMISSION",
+  "tool_ref": {
+    "bytes": 11546,
+    "path": "evidence/qualification/deployment-s3-code-transport-v1/s3_code_transport.py",
+    "sha256": "3fb39614bb25933d8a745ea7866004bba95c5d8e62ea6da0946d58186b197b18"
+  }
+}

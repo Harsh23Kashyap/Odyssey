@@ -1,0 +1,32 @@
+{
+  "active_source_changed": false,
+  "cloud_admission": false,
+  "created_utc": "2026-10-31T11:10:50.585165+00:00",
+  "findings": [],
+  "inventory_ref": {
+    "bytes": 8413,
+    "path": "evidence/qualification/calibration-epoch-runtime-bridge-v1/inventory.json",
+    "sha256": "665e38fe4b0db3c7f565f38a3e4a12fa98a093faf98d35ddccdacde86d3430f1"
+  },
+  "limitations": [
+    "Synthetic local tests and code/inventory review do not establish actual 4e epoch admission or runtime binding",
+    "Root must first validate actual completed 4e epoch and original replay; then issue a separate actual binding-subject review and finite source contract successor",
+    "Current auditor exact managed source set intentionally rejects this delta until a separately reviewed successor is prepared",
+    "Deployment index remains live exact runtime index and must continue matching archived original index",
+    "Root remains sole executor of source promotion and normal admission"
+  ],
+  "runtime_binding_approved": false,
+  "schema_version": 1,
+  "scope": [
+    "Finite logical original references map to separately retained identical bytes; canonical originals are never rewritten",
+    "Original ActionReceipt absolute inputs normalize to root-contained logical refs and preserve exact terminal bytes",
+    "Current verify-local/freeze-source/build gates and worker-input/artifact equivalence remain required separately from pinned runtime",
+    "Deployment/readiness/stress ordinary gates remain required in admitted-epoch validation",
+    "Calibration only; other block resolution and auxiliary/rich model functions preserved",
+    "No actual binding, source installation, gate issuance, worker dispatch or reserve-content access"
+  ],
+  "status": "BOUNDED_GO_FOR_STAGED_RUNTIME_BRIDGE_SOURCE_NOT_BINDING_OR_CLOUD_ADMISSION",
+  "test_action_id": "5b26d279c48e48be8390b31a010794d3",
+  "tests_passed": 9,
+  "verified_inventory_files": 48
+}

@@ -1,0 +1,25 @@
+{
+  "action_id": "ed9f697e8cbe4805a4aa1140fcd0b744",
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/deployment-s3-code-transport-v1/s3_code_transport.py",
+    "create",
+    "--root",
+    ".",
+    "--memory",
+    "3072"
+  ],
+  "completed_utc_ns": 1793445214627243000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 815109960583,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793444399526206000,
+  "status": "SUCCEEDED",
+  "why": "Create approved 3072MB epoch function via exact reviewed S3 transport; remaining-scope review35cc3474 binds same4e/227b generation, one durable create, no Invoke, native adoption required."
+}

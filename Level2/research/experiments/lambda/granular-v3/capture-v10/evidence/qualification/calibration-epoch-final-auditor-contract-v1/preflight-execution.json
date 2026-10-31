@@ -1,0 +1,22 @@
+{
+  "actual_exit_code": 0,
+  "cloud_calls": 0,
+  "command": [
+    "python3",
+    "-B",
+    "evidence/qualification/calibration-epoch-final-auditor-contract-v1/preflight.py"
+  ],
+  "completed_observed_utc": "2026-10-31T11:14:31.143355+00:00",
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "note": "Tool execution record; not a native ActionReceipt or admission gate.",
+  "operation": "read-only-proposed-native-map-preflight",
+  "result_ref": {
+    "bytes": 18434,
+    "path": "evidence/qualification/calibration-epoch-final-auditor-contract-v1/actual-proposed-native-map.json",
+    "sha256": "d467dba3d5475d29981e8f0b345d2f9c41f25d200eb507f372c2d2e2c60bb9c0"
+  },
+  "schema_version": 1,
+  "source_promotion": false,
+  "start_time_not_separately_recorded": true,
+  "tool_session_id": 88731
+}

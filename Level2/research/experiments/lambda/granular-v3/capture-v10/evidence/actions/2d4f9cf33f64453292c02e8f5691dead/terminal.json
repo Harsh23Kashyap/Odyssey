@@ -1,0 +1,20 @@
+{
+  "action_id": "2d4f9cf33f64453292c02e8f5691dead",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/calibration-completion-audit-v1/test_completion.py"
+  ],
+  "completed_utc_ns": 1793444618871946000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 65378833,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793444618805174000,
+  "status": "SUCCEEDED",
+  "why": "Independently validate calibration success-coverage audit; terminal/cap labels must not substitute for required retained successes."
+}

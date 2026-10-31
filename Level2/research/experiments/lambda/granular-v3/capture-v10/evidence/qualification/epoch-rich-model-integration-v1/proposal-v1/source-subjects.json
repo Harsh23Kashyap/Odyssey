@@ -1,0 +1,273 @@
+{
+  "base_source_tree": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-epoch-auxiliary-merge-v1/candidate",
+  "model_paths": [
+    "python/model_production_adapter/__init__.py",
+    "python/model_production_adapter/analysis/model-protocol.json",
+    "python/model_production_adapter/auxiliary.py",
+    "python/model_production_adapter/cli.py",
+    "python/model_production_adapter/controller_bridge.py",
+    "python/model_production_adapter/excluded.py",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/native_issuer.py",
+    "python/model_production_adapter/operations_hook.py",
+    "python/model_production_adapter/pipeline.py",
+    "python/model_production_adapter/promotion.py",
+    "python/model_production_adapter/refit.py",
+    "python/model_production_adapter/runtime/adapter-pins.json",
+    "python/model_production_adapter/runtime/core.py",
+    "python/model_production_adapter/runtime/foundation.py",
+    "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py",
+    "python/model_production_adapter/runtime/legacy/actions.py",
+    "python/model_production_adapter/runtime/legacy/application_timing.py",
+    "python/model_production_adapter/runtime/legacy/closure.json",
+    "python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py",
+    "python/model_production_adapter/runtime/legacy/historical_transfer.py",
+    "python/model_production_adapter/runtime/legacy/historical_v2_inference.py",
+    "python/model_production_adapter/runtime/legacy/legacy_science.py",
+    "python/model_production_adapter/runtime/legacy/plan_diff.py",
+    "python/model_production_adapter/runtime/legacy/reporting.py",
+    "python/model_production_adapter/runtime/legacy/rust_debug.py",
+    "python/model_production_adapter/runtime/legacy/static_descriptor_parser.py",
+    "python/model_production_adapter/runtime/legacy/workloads.py",
+    "python/model_production_adapter/runtime/schema4.py",
+    "python/model_production_adapter/scientific_loader.py"
+  ],
+  "remaining": [
+    "Finite auditor source contract must bind all model subjects and real separate review",
+    "Normal source closure, compatibility, qualification and canonical renewal",
+    "Actual qualified discovery and auxiliary capture before fit",
+    "No post-confirmation model selection"
+  ],
+  "status": "STAGED_ONLY_NOT_INSTALLED_OR_ADMITTED",
+  "subjects": [
+    {
+      "bytes": 89634,
+      "path": "python/archive_auditor_session.py",
+      "previous_sha256": "7642098b9cb3bd36eed3b6f0115567b994c5e53be6026dceec7c4f18295185f0",
+      "sha256": "7642098b9cb3bd36eed3b6f0115567b994c5e53be6026dceec7c4f18295185f0"
+    },
+    {
+      "bytes": 11066,
+      "path": "python/auxiliary_roles.py",
+      "previous_sha256": null,
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+    },
+    {
+      "bytes": 83458,
+      "path": "python/campaign.py",
+      "previous_sha256": "315a0b6f1825e4099fa7ad636bcc204a3c920d36ac2aafcf176c78e35182321b",
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "bytes": 179079,
+      "path": "python/controller.py",
+      "previous_sha256": "f43785f660e2b9ea2412e299b0c5d5e80808608e3523c86e824985b66a19a189",
+      "sha256": "23389497ea39d5d07121ceb99d5895103a075de3f2e996e43298d24043dd10a8"
+    },
+    {
+      "bytes": 1267,
+      "path": "python/layer_boundary.py",
+      "previous_sha256": null,
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472"
+    },
+    {
+      "bytes": 64,
+      "path": "python/model_production_adapter/__init__.py",
+      "previous_sha256": null,
+      "sha256": "cce628792d9e89dabff4eeb21a856994036bdfc8b07c2f0bba377b007cdaff86"
+    },
+    {
+      "bytes": 5542,
+      "path": "python/model_production_adapter/analysis/model-protocol.json",
+      "previous_sha256": null,
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+    },
+    {
+      "bytes": 9461,
+      "path": "python/model_production_adapter/auxiliary.py",
+      "previous_sha256": null,
+      "sha256": "e62bc6d736397b732b357c888d2a2ae2e25205bcf90683af3a495b172db9f066"
+    },
+    {
+      "bytes": 3221,
+      "path": "python/model_production_adapter/cli.py",
+      "previous_sha256": null,
+      "sha256": "7c9a4ed3a7be7c77a7fcf1d4c9e0ecbe129a58c864a793dbaa3075dd8a9dd8b0"
+    },
+    {
+      "bytes": 597,
+      "path": "python/model_production_adapter/controller_bridge.py",
+      "previous_sha256": null,
+      "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867"
+    },
+    {
+      "bytes": 6705,
+      "path": "python/model_production_adapter/excluded.py",
+      "previous_sha256": null,
+      "sha256": "dd8d9a48b8d93c686fd76db5dd582134eb30a3bd5c3a86ab09e5e74f1272aa05"
+    },
+    {
+      "bytes": 587,
+      "path": "python/model_production_adapter/issuer-pins.json",
+      "previous_sha256": null,
+      "sha256": "8155a4fe71fe6bc744a3407c8cbb7a577ec1afb8b45beaa6e39d2624feee2eaf"
+    },
+    {
+      "bytes": 10944,
+      "path": "python/model_production_adapter/native_issuer.py",
+      "previous_sha256": null,
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    {
+      "bytes": 2988,
+      "path": "python/model_production_adapter/operations_hook.py",
+      "previous_sha256": null,
+      "sha256": "a8f6850ebae739a5a54417e74b999a698cd87dc5a03c2d00d60f55c234272fa9"
+    },
+    {
+      "bytes": 26681,
+      "path": "python/model_production_adapter/pipeline.py",
+      "previous_sha256": null,
+      "sha256": "90efb4d1d4fba86543aefe3704e240333c79f179e5e6d9dc148a8291075442bb"
+    },
+    {
+      "bytes": 2149,
+      "path": "python/model_production_adapter/promotion.py",
+      "previous_sha256": null,
+      "sha256": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc"
+    },
+    {
+      "bytes": 2345,
+      "path": "python/model_production_adapter/refit.py",
+      "previous_sha256": null,
+      "sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a"
+    },
+    {
+      "bytes": 4625,
+      "path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "previous_sha256": null,
+      "sha256": "7fa215cc446237c96c7be821f9e30d35af6d517ea17dce4625221d3f9188169c"
+    },
+    {
+      "bytes": 19642,
+      "path": "python/model_production_adapter/runtime/core.py",
+      "previous_sha256": null,
+      "sha256": "711c11af4d1b13bea8b4f386e72694897ecbbc1e8e7db95b804cb70371effe0b"
+    },
+    {
+      "bytes": 14292,
+      "path": "python/model_production_adapter/runtime/foundation.py",
+      "previous_sha256": null,
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229"
+    },
+    {
+      "bytes": 9165,
+      "path": "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py",
+      "previous_sha256": null,
+      "sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626"
+    },
+    {
+      "bytes": 13514,
+      "path": "python/model_production_adapter/runtime/legacy/actions.py",
+      "previous_sha256": null,
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "bytes": 17578,
+      "path": "python/model_production_adapter/runtime/legacy/application_timing.py",
+      "previous_sha256": null,
+      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825"
+    },
+    {
+      "bytes": 3363,
+      "path": "python/model_production_adapter/runtime/legacy/closure.json",
+      "previous_sha256": null,
+      "sha256": "6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae"
+    },
+    {
+      "bytes": 11417,
+      "path": "python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py",
+      "previous_sha256": null,
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "bytes": 8098,
+      "path": "python/model_production_adapter/runtime/legacy/historical_transfer.py",
+      "previous_sha256": null,
+      "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c"
+    },
+    {
+      "bytes": 9729,
+      "path": "python/model_production_adapter/runtime/legacy/historical_v2_inference.py",
+      "previous_sha256": null,
+      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343"
+    },
+    {
+      "bytes": 76136,
+      "path": "python/model_production_adapter/runtime/legacy/legacy_science.py",
+      "previous_sha256": null,
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
+    },
+    {
+      "bytes": 10030,
+      "path": "python/model_production_adapter/runtime/legacy/plan_diff.py",
+      "previous_sha256": null,
+      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b"
+    },
+    {
+      "bytes": 21014,
+      "path": "python/model_production_adapter/runtime/legacy/reporting.py",
+      "previous_sha256": null,
+      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9"
+    },
+    {
+      "bytes": 9060,
+      "path": "python/model_production_adapter/runtime/legacy/rust_debug.py",
+      "previous_sha256": null,
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
+    },
+    {
+      "bytes": 11417,
+      "path": "python/model_production_adapter/runtime/legacy/static_descriptor_parser.py",
+      "previous_sha256": null,
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "bytes": 12128,
+      "path": "python/model_production_adapter/runtime/legacy/workloads.py",
+      "previous_sha256": null,
+      "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7"
+    },
+    {
+      "bytes": 24010,
+      "path": "python/model_production_adapter/runtime/schema4.py",
+      "previous_sha256": null,
+      "sha256": "48c6a59e5fcc925a74900d92da4d42cceb01a03a3a7723dc1e125475fabc5a70"
+    },
+    {
+      "bytes": 1774,
+      "path": "python/model_production_adapter/scientific_loader.py",
+      "previous_sha256": null,
+      "sha256": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735"
+    },
+    {
+      "bytes": 10637,
+      "path": "python/output_fixture_contract.py",
+      "previous_sha256": null,
+      "sha256": "fd69670bec395a331ea82ade577aea1c9313699deeb2f1e67ffbfadf2883beb2"
+    },
+    {
+      "bytes": 3646,
+      "path": "python/t_witness.py",
+      "previous_sha256": null,
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66"
+    },
+    {
+      "bytes": 23614,
+      "path": "python/worker_roles.py",
+      "previous_sha256": null,
+      "sha256": "daaf96a424ff1c98a1eaf1bf0ed32b58a86a1f240e31d70100a1398c2201f7ef"
+    }
+  ],
+  "worker_invocations": 0
+}

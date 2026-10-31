@@ -1,0 +1,14 @@
+--- evidence/qualification/epoch-rich-model-integration-v1/proposal-v1/candidate/python/controller.py
++++ candidate/python/controller.py
+@@ -674,6 +674,11 @@
+     root = Path(root).resolve()
+     current = resolve_generation(root, config, worker_package, layer_package)
+     if calibration_epoch_requested(root, purpose):
++        from calibration_epoch_runtime import load_context
++        runtime_context = load_context(root)
++        if runtime_context is not None:
++            bridge = runtime_context.verify_current(config)
++            return runtime_context.generation(), bridge
+         # Pre-create source/intent validation cannot require an already-created function.
+         from calibration_epoch_admission import validate_creation_source
+         validate_creation_source(root, config, current)

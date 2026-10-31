@@ -1,0 +1,74 @@
+--- a/python/model_production_adapter/runtime/legacy/closure.json
++++ b/python/model_production_adapter/runtime/legacy/closure.json
+@@ -0,0 +1,71 @@
++{
++  "legacy_science_sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30",
++  "modules": {
++    "actions": {
++      "original_path": "python/actions.py",
++      "path": "actions.py",
++      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
++    },
++    "application_timing": {
++      "original_path": "python/application_timing.py",
++      "path": "application_timing.py",
++      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825"
++    },
++    "historical_transfer": {
++      "original_path": "python/historical_transfer.py",
++      "path": "historical_transfer.py",
++      "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c"
++    },
++    "historical_v2_inference": {
++      "original_path": "python/historical_v2_inference.py",
++      "path": "historical_v2_inference.py",
++      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343"
++    },
++    "legacy_science": {
++      "original_path": "evidence/qualification/model-pipeline-gap-review-v1/candidate/models.py",
++      "path": "legacy_science.py",
++      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
++    },
++    "plan_diff": {
++      "original_path": "python/plan_diff.py",
++      "path": "plan_diff.py",
++      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b"
++    },
++    "reporting": {
++      "original_path": "python/reporting.py",
++      "path": "reporting.py",
++      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9"
++    },
++    "rust_debug": {
++      "original_path": "python/rust_debug.py",
++      "path": "rust_debug.py",
++      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
++    },
++    "workloads": {
++      "original_path": "python/workloads.py",
++      "path": "workloads.py",
++      "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7"
++    }
++  },
++  "provenance_only": {
++    "T_descriptor_selector.py": {
++      "execution": "Snapshot only; static output was produced in original rooted path semantics. Restore original paths from this manifest for parser replay.",
++      "original_path": "evidence/qualification/operator-auxiliary-static-descriptors-v1/auxiliary_descriptors.py",
++      "path": "T_descriptor_selector.py",
++      "sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626"
++    },
++    "frozen_parser/extract_descriptors.py": {
++      "execution": "Provenance snapshot, restore original relative path for selector replay.",
++      "original_path": "evidence/qualification/operator-auxiliary-static-descriptors-v1/frozen_parser/extract_descriptors.py",
++      "path": "frozen_parser/extract_descriptors.py",
++      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
++    },
++    "static_descriptor_parser.py": {
++      "execution": "Snapshot only; static output was produced in original rooted path semantics. Restore original paths from this manifest for parser replay.",
++      "original_path": "evidence/qualification/operator-static-descriptors-v2/extract_descriptors.py",
++      "path": "static_descriptor_parser.py",
++      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
++    }
++  },
++  "scope": "Pure imported scientific functions; original standalone schema3 CLI remains python/models.py."
++}

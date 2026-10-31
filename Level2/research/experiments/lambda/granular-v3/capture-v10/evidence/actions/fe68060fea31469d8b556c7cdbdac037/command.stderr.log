@@ -1,0 +1,9 @@
+test_actual_extension_is_finite_exact_candidate_set (test_contract.Contract.test_actual_extension_is_finite_exact_candidate_set) ... ok
+test_all_model_pin_entries_equal_final_composed_sources (test_contract.Contract.test_all_model_pin_entries_equal_final_composed_sources) ... ok
+test_dependency_union_reuses_exact_sets_and_refreshes_changed_sets (test_contract.Contract.test_dependency_union_reuses_exact_sets_and_refreshes_changed_sets) ... ok
+test_exact57_managed_positive_and_unknown_native_negative (test_contract.Contract.test_exact57_managed_positive_and_unknown_native_negative) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.034s
+
+OK

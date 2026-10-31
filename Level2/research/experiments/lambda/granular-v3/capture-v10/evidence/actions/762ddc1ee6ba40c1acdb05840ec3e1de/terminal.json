@@ -1,0 +1,22 @@
+{
+  "action_id": "762ddc1ee6ba40c1acdb05840ec3e1de",
+  "argv": [
+    "python",
+    "-B",
+    "evidence/qualification/calibration-completion-audit-v1/audit_completion.py",
+    "--root",
+    "."
+  ],
+  "completed_utc_ns": 1793444631621010000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 789087917,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793444630830313000,
+  "status": "SUCCEEDED",
+  "why": "Archive actual read-only calibration coverage before epoch admission; report missing/current eligibility separately and never infer success from terminal gate labels."
+}

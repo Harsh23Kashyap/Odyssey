@@ -1,0 +1,4 @@
+--- a/python/model_production_adapter/__init__.py
++++ b/python/model_production_adapter/__init__.py
+@@ -0,0 +1 @@
++"""Qualified offline modeling; no implicit cloud invocation."""

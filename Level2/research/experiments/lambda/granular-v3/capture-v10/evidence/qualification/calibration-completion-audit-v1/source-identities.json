@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 9445,
+      "path": "evidence/qualification/calibration-completion-audit-v1/audit_completion.py",
+      "sha256": "906bd4eaae84a5e239db95382f1ed3bef8b1e855819feda1ccb0b826ece8129d"
+    },
+    {
+      "bytes": 4619,
+      "path": "evidence/qualification/calibration-completion-audit-v1/test_completion.py",
+      "sha256": "9794b0ddf1422c868e7be9182163abae5bffb31817cd70f286b5f796a608663a"
+    },
+    {
+      "bytes": 3193,
+      "path": "evidence/qualification/calibration-completion-audit-v1/README.md",
+      "sha256": "3bf57228e7a279bf1d2483f94f16a298193c5a3caf3447545985a70aba844111"
+    }
+  ],
+  "status": "READ_ONLY_NOT_ADMISSION"
+}

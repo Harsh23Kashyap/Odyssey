@@ -1,0 +1,66 @@
+{
+  "cloud_admission": false,
+  "files": {
+    "README.md": {
+      "bytes": 3450,
+      "sha256": "6817372db4df38e775c527f79581d548f1cbfcd84c48b43fcdf994322f6544ca"
+    },
+    "actual-proposed-native-map.json": {
+      "bytes": 18434,
+      "sha256": "d467dba3d5475d29981e8f0b345d2f9c41f25d200eb507f372c2d2e2c60bb9c0"
+    },
+    "candidate/python/archive_auditor_session.py": {
+      "bytes": 92363,
+      "sha256": "449b119f89a106bfa9e835c37726a74212b9c18ab1adf801183876c09c4e6617"
+    },
+    "candidate/python/calibration_epoch_admission.py": {
+      "bytes": 22714,
+      "sha256": "b2d55a3353d012b595f1441cb7d6dfedb3fa88fd3e2c1060885f30c805c314e9"
+    },
+    "candidate/python/model_production_adapter/issuer-pins.json": {
+      "bytes": 587,
+      "sha256": "3d38b59ce33e58b42e09a67697ea6d4f92ac859504a0459fa9f263cf2201192c"
+    },
+    "candidate/python/model_production_adapter/runtime/adapter-pins.json": {
+      "bytes": 4625,
+      "sha256": "ea7434084580f269c4d4c38ec819a9d5c8a1b2b236221eb0e93f127045504c4e"
+    },
+    "exact-managed-paths.json": {
+      "bytes": 2840,
+      "sha256": "4c452ec77417a9db9bdd77e85106c4ee0ffb0cf9d923123f99ceae74e5ef3f1c"
+    },
+    "extension-paths.json": {
+      "bytes": 2091,
+      "sha256": "6edac8e26baadb50ae4d3da4a90995db686da309ec72beeb52889827c102e374"
+    },
+    "history/original-source-contract.json": {
+      "bytes": 3322,
+      "sha256": "5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5"
+    },
+    "history/original-source-review.json": {
+      "bytes": 2631,
+      "sha256": "45d9a66adb0991f3996c57c43007dd74a6e67526c4b0e1250350026dc03a7aab"
+    },
+    "preflight-execution.json": {
+      "bytes": 880,
+      "sha256": "214540c9601062ba6906af0721181ea06354a0205e822f234788d2575c044460"
+    },
+    "preflight.py": {
+      "bytes": 2911,
+      "sha256": "3e1c092fd52186784824c95772adca7bf785a98d928a54a44b729b75cddf9cc1"
+    },
+    "proposed-legacy-effective-delta.json": {
+      "bytes": 2040512,
+      "sha256": "bc808aeba2bbb5252fefb360b338d57568590d11d8e0c66c1b000f79f806fb35"
+    },
+    "source-contract.candidate.json": {
+      "bytes": 8520,
+      "sha256": "086b24abd388aeeb2ccb928df65c3109d1c16db481fa9662c7f771edbf657a31"
+    },
+    "test_contract.py": {
+      "bytes": 6214,
+      "sha256": "4db5b6d695314177e3c1c807719cb863f9d97fcc72d78c519a50d63acab02272"
+    }
+  },
+  "schema_version": 1
+}

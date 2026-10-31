@@ -1,0 +1,35 @@
+{
+  "active_installation_performed": false,
+  "candidate_recomputed_from_actual_current_and_staged_bytes": true,
+  "checks": [
+    "Legacy receipt canonical hash and declared delta preserved; default validator still rejects expanded scope.",
+    "Existing hard worker/query/native input identity comparisons and readiness evidence requirements remain unchanged.",
+    "Optional epoch_root route validates exact separately root-reviewed contract, frozen pointer/review bytes, exact static policy and finite managed-source plus historical dependency hashes.",
+    "Managed source set is required epoch seven plus exact original legacy paths; unknown extra source changes and native input drift are rejected.",
+    "Returned legacy controller_only_changed_paths remains unchanged; effective_controller_only_changed_paths and separate source_contract references identify the new authority.",
+    "Pointed review bytes are included in full source closure and classified by an exact finite reference, without a future-generation hash cycle.",
+    "prepare_contract recomputed candidate exactly matches frozen 3322-byte source-contract.candidate.json; no review or approval was fabricated by that builder."
+  ],
+  "cloud_admission": false,
+  "independent_focused_test_action": "9b8873d5db5243d6a0e35d33be31103a",
+  "independent_focused_tests_passed": 4,
+  "limits": [
+    "The canonical-path source_contract_ref identifies intended installed bytes; this review verified the staged candidate, not an already-installed canonical metadata file.",
+    "No actual root review pointer, active source/metadata, canonical gate, cloud or reserve state was installed or changed by the reviewer.",
+    "Root must independently authorize and execute exact promotion and rerun normal local/source/build/canonical renewal; no cloud admission is granted.",
+    "Projected native-map testing is an isolated metadata fixture, not a real review or new runtime qualification."
+  ],
+  "packet_inventory_sha256": "89ba5b70c589677d0be7b428b4661fe891b5672144679c174fe09c92d400b73f",
+  "reviewed_candidate_ref": {
+    "bytes": 3322,
+    "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/source-contract.candidate.json",
+    "sha256": "5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5"
+  },
+  "reviewer": "/root/epoch_adapter_review",
+  "source_contract_ref": {
+    "bytes": 3322,
+    "path": "python/calibration_epoch_auditor_contract.json",
+    "sha256": "5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5"
+  },
+  "status": "BOUNDED_GO_FOR_CALIBRATION_EPOCH_AUDITOR_SOURCE_COMPATIBILITY_NOT_CLOUD_ADMISSION"
+}

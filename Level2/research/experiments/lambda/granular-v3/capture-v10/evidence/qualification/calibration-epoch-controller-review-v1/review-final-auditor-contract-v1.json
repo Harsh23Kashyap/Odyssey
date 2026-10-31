@@ -1,0 +1,37 @@
+{
+  "active_source_changed": false,
+  "auditor_ref": {
+    "bytes": 92363,
+    "path": "evidence/qualification/calibration-epoch-final-auditor-contract-v1/candidate/python/archive_auditor_session.py",
+    "sha256": "449b119f89a106bfa9e835c37726a74212b9c18ab1adf801183876c09c4e6617"
+  },
+  "cloud_admission": false,
+  "contract_ref": {
+    "bytes": 8520,
+    "path": "evidence/qualification/calibration-epoch-final-auditor-contract-v1/source-contract.candidate.json",
+    "sha256": "e420e078f00d57eb48725eb520746a58546e8ab9ad53ba30d50952df3421f333"
+  },
+  "findings": [
+    {
+      "adapter_mismatches": [
+        "python/archive.py",
+        "python/archive_auditor_session.py",
+        "python/controller.py",
+        "python/platform_logs.py"
+      ],
+      "fix": "Create successor overlay renewing all existing pin entries from final override when present, otherwise actual currentroot; update their finite managed hashes, preserve prior packets and rerun tests/pin equality/native preflight",
+      "issuer_mismatches": [
+        "python/archive_auditor_session.py"
+      ],
+      "priority": "P1",
+      "problem": "Inherited model pin JSONs are stale against the final combined source bytes, blocking native issuer/model loading",
+      "scope": "Complete combined model/runtime/auditor source closure"
+    }
+  ],
+  "finite_contract_assessment": "57 managed paths = original20 plus exact37; no wildcard or native-source controller exclusion introduced; original contract/review retained as finite frozen refs",
+  "runtime_binding_approved": false,
+  "schema_version": 1,
+  "status": "REVISE_COMBINED_PIN_BINDINGS_BEFORE_PROMOTION",
+  "test_action_id": "1ef4b1c21b6d4536998cb2eb47840a05",
+  "tests_passed": 2
+}

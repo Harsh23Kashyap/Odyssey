@@ -1,0 +1,317 @@
+--- active/controller.py
++++ candidate/controller.py
+@@ -242,8 +242,30 @@
+         return 'conditioning' if self.conditioned < self.definition['conditioning'] else 'retained'
+ 
+ 
++def _output_role_bindings_for_cohort(root, config, order, generation, main_index):
++    """Load separate output bindings for ledger/report callers after qualification."""
++    path = Path(root) / 'evidence/qualification/output-only-deployment-v2/output-role.json'
++    if path.is_symlink():
++        raise ValueError('OUTPUT_ROLE_MANIFEST_SYMLINK')
++    workloads_path = Path(root) / 'config/workloads.json'
++    if not workloads_path.is_file():
++        return None
++    workloads = json.loads(workloads_path.read_text())
++    from worker_roles import load_output_role, select_worker_role
++    from auxiliary_roles import load_auxiliary_roles, role_bindings_for_order
++    main_identity = {'source_freeze_sha256': generation.source_freeze_sha256,
++                     'build_manifest_sha256': generation.build_manifest_sha256,
++                     'worker_package_sha256': generation.worker_package_sha256,
++                     'telemetry_layer_sha256': generation.telemetry_layer_sha256,
++                     'telemetry_layer_arn': (main_index.get('telemetry_layer') or {}).get('arn')}
++    main_by_memory = {row['memory_mb']: row for row in main_index['functions']}
++    output, t_role = load_auxiliary_roles(root, config, workloads, main_identity, main_by_memory, load_output_role, select_worker_role)
++    return role_bindings_for_order(order, workloads, main_by_memory, output, t_role, select_worker_role)
++
++
+ def deployment_generation_cohort(root, config, block, order, records, require_restart_review=False,
+-                                generation_override=None, generation_bridge=None):
++                                generation_override=None, generation_bridge=None,
++                                role_bindings=None):
+     """Return current-generation outcomes only after an explicit immutable-prefix review.
+ 
+     Dispatches remain in the state object and continue to count against every cap.
+@@ -276,25 +298,43 @@
+     else:
+         generation = generation_override
+     index = load_generation_index(generation, config)
++    if role_bindings is None and block == 'auxiliary':
++        role_bindings = _output_role_bindings_for_cohort(root, config, order, generation, index)
+     by_memory = {row['memory_mb']: row for row in index['functions']}
+     cell_memory = {row['cell_id']: row['memory_mb'] for row in order}
+     dispatches = {row['attempt_id']: row for row in records if row['record_type'] == 'DISPATCH'}
+     outcomes = {row['attempt_id']: row for row in records if row['record_type'] in ('OUTCOME', 'RESOLUTION')}
+ 
++    def expected_identity_for_cell(cell_id, memory):
++        role_binding = (role_bindings or {}).get(cell_id)
++        if role_binding is not None:
++            if isinstance(role_binding, dict) and role_binding.get('role') == 'pending':
++                return None
++            if not isinstance(role_binding, dict) or role_binding.get('role') not in ('output', 'auxiliary_t'):
++                raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_INVALID')
++            row = role_binding.get('deployment')
++            if not isinstance(row, dict) or row.get('memory_mb') != memory:
++                raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_INVALID')
++            return {'function_name': row.get('function_name'), 'version': row.get('version'),
++                    'package_sha256': row.get('package_sha256'), 'role': role_binding['role'],
++                    'role_manifest_sha256': role_binding.get('role_manifest_sha256')}
++        current = by_memory.get(memory)
++        if not isinstance(current, dict):
++            return None
++        return {'function_name': current.get('function_name'), 'version': current.get('version'),
++                'package_sha256': current.get('package_sha256')}
++
+     def is_current(attempt_id):
+         dispatch = dispatches.get(attempt_id)
+         if not dispatch:
+             return False
+-        memory = cell_memory.get(dispatch.get('cell_id'))
+-        current = by_memory.get(memory)
++        cell_id = dispatch.get('cell_id')
++        memory = cell_memory.get(cell_id)
+         observed = dispatch.get('deployment_identity')
+-        if not isinstance(current, dict) or not isinstance(observed, dict):
++        expected_dispatch = expected_identity_for_cell(cell_id, memory)
++        if expected_dispatch is None or not isinstance(observed, dict):
+             return False
+-        return observed == {
+-            'function_name': current.get('function_name'),
+-            'version': current.get('version'),
+-            'package_sha256': current.get('package_sha256'),
+-        }
++        return observed == expected_dispatch
+ 
+     current_ids = {attempt_id for attempt_id in outcomes if is_current(attempt_id)}
+     historical_ids = sorted(set(outcomes) - current_ids)
+@@ -305,6 +345,16 @@
+         'telemetry_layer_sha256': generation.telemetry_layer_sha256,
+         'function_prefix': generation.function_prefix,
+     }
++    if role_bindings:
++        identity['role_generations'] = {}
++        for role in sorted({row['role'] for row in role_bindings.values()}):
++            members = {key: row for key, row in role_bindings.items() if row['role'] == role}
++            manifests = {row.get('role_manifest_sha256') for row in members.values()}
++            if role not in ('output', 'auxiliary_t') or len(manifests) != 1 or not next(iter(manifests)):
++                raise ValueError('DEPLOYMENT_GENERATION_ROLE_BINDING_SET_INVALID')
++            identity['role_generations'][role] = {'status': 'QUALIFIED',
++                'role_manifest_sha256': next(iter(manifests)), ('output_cells' if role == 'output' else 'operator_cells'): sorted(members),
++                'package_sha256s': sorted({row['deployment']['package_sha256'] for row in members.values()})}
+     bridge_provenance = generation_bridge
+     receipt_path = root / 'evidence/reviews/deployment-generation-restarts' / (block + '.json')
+     receipt_sha = None
+@@ -351,9 +401,7 @@
+             if dispatch is None:
+                 raise RuntimeError('DEPLOYMENT_GENERATION_RESTART_PREFIX_ORPHAN:' + block)
+             memory = cell_memory.get(dispatch.get('cell_id'))
+-            current = by_memory.get(memory)
+-            expected_dispatch = ({'function_name': current.get('function_name'), 'version': current.get('version'),
+-                                  'package_sha256': current.get('package_sha256')} if current else None)
++            expected_dispatch = expected_identity_for_cell(dispatch.get('cell_id'), memory)
+             if dispatch.get('deployment_identity') != expected_dispatch:
+                 reviewed.append({
+                     'attempt_id': attempt_id,
+@@ -1356,7 +1404,12 @@
+     return contract
+ 
+ 
+-def build_request(root, config, block, cell, attempt_id):
++def build_request(root, config, block, cell, attempt_id, worker_selection=None):
++    if block == 'auxiliary':
++        if not isinstance(worker_selection, dict) or worker_selection.get('role') not in ('output', 'auxiliary_t'):
++            raise ValueError('AUXILIARY_ROLE_NOT_QUALIFIED')
++    elif worker_selection is not None:
++        raise ValueError('AUXILIARY_ROLE_OUTSIDE_AUXILIARY_BLOCK')
+     root = Path(root)
+     manifest_path = root / 'config/dataset-manifest.json'; manifest = json.loads(manifest_path.read_text())
+     workload = None
+@@ -1368,7 +1421,8 @@
+             sql_sha = workload['sql_sha256']
+         else:
+             workload = next(r for r in catalog['output_cells'] if r['cell_id'] == cell['cell_id'])
+-            tables = ['lineitem']
++            # Archived output fixtures replace source SQL collection completely.
++            tables = []
+             sql_sha = hashlib.sha256(workload['fixture_sql'].encode()).hexdigest()
+     else:
+         tables = manifest['query_tables'][cell['query']]
+@@ -1410,8 +1464,22 @@
+         config.get('telemetry_resource_contract', {}).get('request_reference_cap_bytes', MAX_REFERENCE_JSON_BYTES))
+     if reference.get('sql_sha256') != sql_sha:
+         raise ValueError('REFERENCE_SQL_MISMATCH')
+-    features = {'input_bytes': sum(x['size_bytes'] for x in inputs), 'input_rows': sum(x['rows'] for x in inputs),
+-                'object_count': len(inputs), 'memory_mb': cell['memory_mb'], 'target_partitions': cell['target_partitions']}
++    output_fixture = None
++    output_fixture_catalog_sha256 = None
++    if workload is not None and cell.get('auxiliary_kind') == 'output':
++        from output_fixture_contract import descriptor_for
++        output_fixture = descriptor_for(
++            root, config['aws']['bucket'], workload, sql_sha,
++            digest(manifest_path), digest(root / 'config/workloads.json'), reference_sha256)
++        output_fixture_catalog_sha256 = output_fixture['catalog_sha256']
++    if workload is not None and cell.get('auxiliary_kind') == 'output':
++        features = {'input_bytes': 0, 'input_rows': 0, 'object_count': 0,
++                    'fixture_arrow_bytes': output_fixture['bytes'],
++                    'fixture_rows': output_fixture['row_count'],
++                    'memory_mb': cell['memory_mb'], 'target_partitions': cell['target_partitions']}
++    else:
++        features = {'input_bytes': sum(x['size_bytes'] for x in inputs), 'input_rows': sum(x['rows'] for x in inputs),
++                    'object_count': len(inputs), 'memory_mb': cell['memory_mb'], 'target_partitions': cell['target_partitions']}
+     catalog_path = root / ('config/auxiliary-preinvoke-catalog.json' if workload else 'config/preinvoke-catalog.json')
+     snapshot_extra = {}
+     if catalog_path.exists():
+@@ -1423,16 +1491,25 @@
+                 raise ValueError('PREINVOKE_CATALOG_IDENTITY_MISMATCH')
+             if workload and expected.get('workloads') != digest(root / 'config/workloads.json'):
+                 raise ValueError('AUXILIARY_CATALOG_WORKLOAD_IDENTITY_MISMATCH')
+-            if any(catalog_cell['features'].get(k) != value for k,value in features.items()):
++            output_fixture_only = workload is not None and cell.get('auxiliary_kind') == 'output'
++            if not output_fixture_only and any(catalog_cell['features'].get(k) != value for k,value in features.items()):
+                 raise ValueError('PREINVOKE_CATALOG_FEATURE_MISMATCH')
+-            features.update(catalog_cell['features'])
+-            snapshot_extra = {k: catalog_cell[k] for k in ('nodes', 'plan_sha256', 'plan_fingerprint') if k in catalog_cell}
+-            snapshot_extra['catalog_source'] = {'path': str(catalog_path.relative_to(root)),
+-                'sha256': digest(catalog_path), 'cell_id': cell.get('base_cell_id', cell['cell_id'])}
++            if output_fixture_only:
++                snapshot_extra = {'plan_status':'NOT_APPLICABLE_PREBUILT_OUTPUT_FIXTURE',
++                                  'plan_fingerprint':None,
++                                  'feature_availability':'FIXTURE_AND_RESOURCE_FIELDS_ONLY'}
++            else:
++                features.update(catalog_cell['features'])
++                snapshot_extra = {k: catalog_cell[k] for k in ('nodes', 'plan_sha256', 'plan_fingerprint') if k in catalog_cell}
++                snapshot_extra['catalog_source'] = {'path': str(catalog_path.relative_to(root)),
++                    'sha256': digest(catalog_path), 'cell_id': cell.get('base_cell_id', cell['cell_id'])}
+         elif workload:
+             raise ValueError('AUXILIARY_PREINVOKE_CATALOG_CELL_MISSING')
+     elif workload:
+         raise ValueError('AUXILIARY_PREINVOKE_CATALOG_REQUIRED')
++    selected_build = (worker_selection['package_sha256'] if worker_selection
++                      and worker_selection.get('role') in ('output', 'auxiliary_t')
++                      else digest(build_artifact_path(root, 'worker_package_path', 'worker.zip')))
+     return {'schema_version': 3, 'campaign_id': config['campaign_id'], 'block': block,
+         'cell_id': cell['cell_id'], 'attempt_id': attempt_id, 'mode': 'auxiliary' if workload else 'fetch_only' if block == 'calibration' else 'capture_only',
+         'auxiliary_cell_id': cell['cell_id'] if workload else None, 'fault_case': cell.get('fault_case'),
+@@ -1441,12 +1518,18 @@
+         'spill_allowance_bytes': cell.get('spill_allowance_bytes', 64 * 1024 ** 2),
+         'trace_enabled': cell.get('treatment') != 'off', 'spec': spec, 'input_bucket': config['aws']['bucket'],
+         'inputs': inputs, 'artifact_bucket': config['aws']['bucket'],
++        **({'output_fixture': output_fixture} if output_fixture is not None else {}),
+         'artifact_prefix': config['aws']['artifact_prefix'] + '/' + ('sealed-reserve' if block == 'reserve' else block) + '/' + cell['cell_id'] + '/' + attempt_id,
+         'reference_json': reference_json,
+-        'expected_identities': {'build': digest(build_artifact_path(root, 'worker_package_path', 'worker.zip')), 'config': config['_config_sha256'],
++        'expected_identities': {'build': selected_build, 'config': config['_config_sha256'],
+                                 'telemetry': None if platform_capture_mode(config) == 'cloudwatch_only' else digest(build_artifact_path(root, 'worker_package_path', 'worker.zip') if platform_capture_mode(config) == 'telemetry_api_internal' else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')),
+-                                'sql': sql_sha, 'data': digest(manifest_path), 'reference': reference_sha256},
+-        'preinvoke_snapshot': {'available_at': 'PREINVOKE', 'availability': 'CONTROLLER_PREINVOKE', 'values': features, **snapshot_extra,
++                                'sql': sql_sha, 'data': digest(manifest_path), 'reference': reference_sha256,
++                                **({'workloads': output_fixture['workload_catalog_sha256'],
++                                    'output_fixture_manifest': output_fixture['manifest_sha256'],
++                                    'output_fixture_catalog': output_fixture_catalog_sha256,
++                                    'output_fixture_archive_receipt': output_fixture['archive_receipt_sha256']}
++                                   if output_fixture is not None else {})},
++        'preinvoke_snapshot': {'available_at': 'PREINVOKE', 'availability': ('OUTPUT_FIXTURE_ONLY_PREINVOKE' if output_fixture is not None else 'CONTROLLER_PREINVOKE'), 'values': features, **snapshot_extra,
+             'resource_guard': cell.get('resource_guard', {'spill_allowance_bytes': 64 * 1024 ** 2, 'source': 'DEFAULT_NO_PRIOR_SPILL_MEASUREMENT'}),
+             'snapshot_sha256': hashlib.sha256(json_bytes(features)).hexdigest(), 'prediction': None,
+             'prediction_status': 'CAPTURE_ONLY'}}
+@@ -2156,7 +2239,13 @@
+     return outcome
+ 
+ 
+-def execute_attempt(root, config, block, cell, state, client, s3, deployment, auditor=None):
++def execute_attempt(root, config, block, cell, state, client, s3, deployment, auditor=None,
++                    worker_selection=None):
++    if block == 'auxiliary':
++        if not isinstance(worker_selection, dict) or worker_selection.get('role') not in ('output', 'auxiliary_t'):
++            raise ValueError('AUXILIARY_ROLE_NOT_QUALIFIED')
++    elif worker_selection is not None:
++        raise ValueError('AUXILIARY_ROLE_OUTSIDE_AUXILIARY_BLOCK')
+     root = Path(root); attempt_id = str(uuid.uuid4())
+     from remote_archive import enforce_cache
+     timed_call('remote_cache_predispatch', enforce_cache, root, config)
+@@ -2166,7 +2255,8 @@
+     base = root / ('evidence/sealed-reserve/attempts' if block == 'reserve' else 'evidence/attempts') / block / cell['cell_id'] / attempt_id
+     timer = ControllerTimings(base, attempt_id)
+     with timer.activate():
+-        request = timed_call('request_prepare', build_request, root, config, block, cell, attempt_id)
++        request = timed_call('request_prepare', build_request, root, config, block, cell, attempt_id,
++                             worker_selection)
+         timed_call('request_persist', atomic_create_json, base / 'request.json', request)
+         if auditor is not None and request.get('trace_enabled') is True:
+             # The response-specific manifest is unavailable until query
+@@ -2184,10 +2274,13 @@
+                 prediction = receipt(model, snapshot)
+                 atomic_create_json(base / 'prediction.json', prediction)
+                 append_jsonl(root / 'evidence/predictions/confirmation.jsonl', prediction)
++        dispatch_identity = {key: deployment[key] for key in ('function_name', 'version', 'package_sha256')}
++        if worker_selection and worker_selection.get('role') in ('output', 'auxiliary_t'):
++            dispatch_identity.update(role=worker_selection['role'], role_manifest_sha256=worker_selection['role_manifest_sha256'])
+         dispatch = {'record_type': 'DISPATCH', 'schema_version': 3, 'block': block, 'cell_id': cell['cell_id'],
+                     'attempt_id': attempt_id, 'request_sha256': digest(base / 'request.json'),
+                     'request_path': str((base / 'request.json').relative_to(root)), 'dispatch_started_utc_ns': time.time_ns(),
+-                    'deployment_identity': {key: deployment[key] for key in ('function_name', 'version', 'package_sha256')},
++                    'deployment_identity': dispatch_identity,
+                     'prediction_receipt_sha256': prediction.get('receipt_sha256') if prediction else None,
+                     'controller_timing_directory': str(timer.directory.relative_to(root))}
+         path = ledger_path(root, block)
+@@ -2342,9 +2435,28 @@
+     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
+     generation, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package, purpose=block)
+     deployment = load_generation_index(generation, config)
++    role_selections = {}
++    role_bindings = None
++    output_role = None
++    if block == 'auxiliary':
++        from worker_roles import load_output_role, select_worker_role
++        workloads = json.loads((root / 'config/workloads.json').read_text())
++        main_identity = {'source_freeze_sha256': generation.source_freeze_sha256,
++                         'build_manifest_sha256': generation.build_manifest_sha256,
++                         'worker_package_sha256': generation.worker_package_sha256,
++                         'telemetry_layer_sha256': generation.telemetry_layer_sha256,
++                         'telemetry_layer_arn': (deployment.get('telemetry_layer') or {}).get('arn')}
++        from auxiliary_roles import load_auxiliary_roles, role_bindings_for_order
++        main_by_memory = {row['memory_mb']: row for row in deployment['functions']}
++        output_role, t_role = load_auxiliary_roles(root, config, workloads, main_identity,
++            main_by_memory, load_output_role, select_worker_role)
++        role_selections = role_bindings_for_order(order, workloads, main_by_memory,
++            output_role, t_role, select_worker_role)
++        role_bindings = role_selections
++
+     cohort = deployment_generation_cohort(root, config, block, order, records,
+         require_restart_review=True, generation_override=generation,
+-        generation_bridge=generation_bridge)
++        generation_bridge=generation_bridge, role_bindings=role_bindings)
+     current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
+     epoch = calibration_epoch_view(root, config, block, order, records, generation)
+     if current_attempt_ids is not None:
+@@ -2390,6 +2502,13 @@
+     for memory, row in by_memory.items():
+         actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
+         validate_function(actual, function_config(config, memory, row['package_sha256'], row['telemetry_layer_arn'], row['telemetry_layer_sha256'], generation.function_prefix), row['package_sha256'])
++    if output_role is not None:
++        from worker_roles import verify_output_runtime_configuration
++        for memory, row in output_role['functions'].items():
++            actual = client.get_function_configuration(FunctionName=row['function_name'], Qualifier=row['version'])
++            verify_output_runtime_configuration(actual, {
++                'role': 'output', 'deployment': row,
++                'package_sha256': output_role['manifest']['package_sha256']})
+     guards = storage_guard_catalog(root, block)
+     auditor = create_archive_auditor_client(root, config, session, block)
+     guard_path = root / 'evidence/orders' / (block + '-storage-guard.json')
+@@ -2418,11 +2537,15 @@
+                     'artifact_paths': [ledger_path(root, block)] if ledger_path(root, block).exists() else []}
+             budget = assert_dispatch_budget(root, config, block)
+             total_dispatch = budget['total_dispatches']
++            worker_selection = role_selections.get(cell['cell_id'])
++            if block == 'auxiliary' and worker_selection is None:
++                raise ValueError('AUXILIARY_ROLE_NOT_QUALIFIED')
+             previous_outcomes = set(state.outcomes)
+             settlement_error = None
+             try:
+                 outcome = execute_attempt(root, config, block, cell, state, client, s3,
+-                                          by_memory[cell['memory_mb']], auditor=auditor)
++                                          (worker_selection['deployment'] if worker_selection else by_memory[cell['memory_mb']]), auditor=auditor,
++                                          worker_selection=worker_selection)
+             except CacheHoldError:
+                 settled = [row for identity, row in state.outcomes.items() if identity not in previous_outcomes]
+                 if len(settled) > 1:
