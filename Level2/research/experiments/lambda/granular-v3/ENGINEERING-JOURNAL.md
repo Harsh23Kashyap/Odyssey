@@ -233507,3 +233507,10 @@ The reserve correction is now composed into a separately frozen V4 candidate: 66
 The author preserved an initial 54/55 test result whose sole failure expected the old managed count of 61. After correcting the fixture to 63, the targeted four tests passed. Independent runs passed four composition, two new composition, ten reserve and twenty cache tests. This does not claim a full corrected native Python/Rust qualification.
 
 Inventory SHA-256 `47a74d7b6cddb6b6babd257ee16bb7c0dc9586b411b109e9810afa8cbb059859`; [independent source review](capture-v10/evidence/qualification/granular-complete-controller-model-successor-independent-review-v4/review.json). Fresh parser, projected native proof, installer and actual qualification evidence remain dependencies. No active source or protected reserve data was changed or inspected.
+
+
+### Exact V4 installer: independent source review passed
+
+The successor binds the actual V4 inventory, finite-63 source review, staged pointer and independent dependency-parser review. It requires 66 source rows and exactly 21 operations (20 source changes plus pointer), including two new files. Independent review verified that the transaction core, context builder and installer remain byte-identical to V3, and the complete original-source recovery verifier remains AST-identical. All 17 isolated tests passed, covering interruption/recovery, rollback, foreign-byte preservation and changed-context/source/ledger refusal.
+
+[Independent review](capture-v10/evidence/qualification/granular-source-installation-independent-review-v4/review.json), SHA-256 `7ad0ca8973bc614e299936c581058d36e16da2b70ddfd288321ccc6e3146d7fb`. The production tool still requires a genuine fresh projected proof bound to a successful action, plus actual qualification gates and exact installation review. No context, installation or real gate was created.
