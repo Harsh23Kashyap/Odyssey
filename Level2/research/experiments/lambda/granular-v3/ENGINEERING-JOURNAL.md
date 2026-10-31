@@ -233769,3 +233769,14 @@ Exact root-reviewed recovery action `66949f7acb3e44459f0dfcf8418591e0` succeeded
 [Independent actual assessment](capture-v10/evidence/qualification/credential-presend-resolution-actual-independent-assessment-v1/assessment.json), SHA-256 `323cf26136696176e78aaf3bc2e8f3ca7807e970ba6cec3a4c5d8fbbc250ec42`, checked the exact ledger suffix, root review, source/tool/subject/provenance, successful action and native state. Accounting is 232 dispatches, 230 outcomes and two resolutions, with zero pending query attempts; all charges remain. It also ran the actual frozen but uninstalled V5 proof validator successfully against the real row and all 11 dependencies.
 
 This does not install the consumers, settle auditor session `ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d`, pass a platform gate or authorize a new query. Reviewed repair installation and all affected source/build/scientific admission still precede capture.
+
+
+### Controller throughput: implementation and authority boundaries
+
+The generic fresh-pass integration passed nine focused tests and independent source review. It remains opt-in and unactivated; eight current callers still use legacy behavior, and historical validation remains separate. It cannot yet be reported as an installed throughput improvement.
+
+The approved plan requires complete preserved source/build bytes and real per-attempt identities, fresh S3 verification, traces and correctness. It does not prescribe repeatedly reading every live Rust/vendor body for each invocation. The reviewed next design therefore separates full bounded-operation activation proof from live per-attempt stop, ledger, pending/fatal, budget, resource, request and outcome checks. This is an explicit authority change to frozen executed artifacts, not a cached successful result from the old mutable-source checker. It needs enforced controller/import/read isolation before operational use.
+
+The isolated authority primitive passed eleven tests but does not implement production admission. Independent review reproduced an undeclared ordinary-file read through an allowed stdlib module’s builtins. Restricted builtins are not an enforced read boundary or a Python security sandbox. A scoped read/import audit revision is required. Dynamic admission integration, SDK/schema handling, worker proof and complete source/read coverage remain outstanding.
+
+The static/dynamic source map identifies 868 AST read sites across 22 modules; that is a branch map, not a complete runtime read trace. Qualified AWS configuration is currently read once before the loop; the per-attempt generation comparison is local, not another live AWS readback. The proposed split must keep every necessary dynamic check and explicitly validate its real production call path. No new operation authority, source installation or capture gate has been issued.
