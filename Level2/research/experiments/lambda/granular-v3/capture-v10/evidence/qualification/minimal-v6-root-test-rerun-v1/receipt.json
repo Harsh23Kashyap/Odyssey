@@ -1,0 +1,99 @@
+{
+  "scope": "SOURCE_ONLY_TEST_RERUN_NOT_NATIVE_ADMISSION",
+  "packet": "evidence/qualification/granular-complete-controller-model-successor-v6",
+  "before": {
+    "inventory_sha256": "c63b21932a0371077b425561175b864691e5205ad87d6cdf85f68da67e2a512a",
+    "members": {
+      "evidence/qualification/granular-complete-controller-model-successor-v6/RUNBOOK.md": {
+        "bytes": 4944,
+        "sha256": "3089215c81180f672cb1fc49fc6088f64ded21788c0c943a3d26f075e5c34bcc"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/candidate/python/calibration_epoch_auditor_contract.json": {
+        "bytes": 9393,
+        "sha256": "b558249614733d62b2fc8075cf0ae5d13c82b572ff5f8b87ca0135909f466a56"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/candidate/python/campaign.py": {
+        "bytes": 86417,
+        "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/candidate/python/model_production_adapter/cli.py": {
+        "bytes": 12216,
+        "sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/candidate/python/model_production_adapter/issuer-pins.json": {
+        "bytes": 689,
+        "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/candidate/python/model_production_adapter/runtime/adapter-pins.json": {
+        "bytes": 4727,
+        "sha256": "49ca9d52a8a4a08e984db9875ea7ca8a570623989f6e7d0a6f43b0549bc7bf20"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/composition.json": {
+        "bytes": 73132,
+        "sha256": "f9d948c7aad03ac289dcd40142d49225406fe91332f8d2580fe6f97465eb6f67"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/diffs/python__calibration_epoch_auditor_contract.json.diff": {
+        "bytes": 3022,
+        "sha256": "9b7dc165baf88c68176e4a2991e681b033f5f09b102ae5ea3287cad4948ea115"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/diffs/python__campaign.py.diff": {
+        "bytes": 7179,
+        "sha256": "1556129d9a8acd9dc48e2559a67c49a1d41c754a95343195e0370d2409a25280"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/diffs/python__model_production_adapter__cli.py.diff": {
+        "bytes": 9445,
+        "sha256": "b5b375ba6bba3ff599d4aa9390f9a0dc8c73eb851cd7b783316690b44f14817f"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/diffs/python__model_production_adapter__runtime__adapter-pins.json.diff": {
+        "bytes": 951,
+        "sha256": "9bd4bba74b73382663f1e69a171d3212c45216ba2723a30667bf1ae24053431c"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/focused-tests.log": {
+        "bytes": 148,
+        "sha256": "3ab791a8d2b4633668ed80c43301cbed277627e7d1874935aa0215683bb8fdc1"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/local-test-results.json": {
+        "bytes": 633,
+        "sha256": "000809be8dd7218c1942a84b5999b00d3f4552ef86ee1b3246a03c10adcb894d"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/provenance.json": {
+        "bytes": 576,
+        "sha256": "dd40f009c084e1bf69161ab7c96522014efcdc439ab1298e1fca3a9001a92507"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/test_capacity.py": {
+        "bytes": 3637,
+        "sha256": "26a4abb26da57eca9af804a9761e4828d2d73f3987e60986bba86a85ba0b8aef"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/test_frontdoor.py": {
+        "bytes": 10719,
+        "sha256": "b640f5e63faaf9fae279040091b607d35a9e4bff00d869d1ce3e6ec037bba482"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/test_minimal.py": {
+        "bytes": 3192,
+        "sha256": "108a23c276cc5627fd89a42fae6aa2bd6f6cb74b4e21e39403d5a9a961e72f99"
+      },
+      "evidence/qualification/granular-complete-controller-model-successor-v6/v5-diff-refs.json": {
+        "bytes": 996,
+        "sha256": "e9fe93e06ef981a37c87f274aceaac5c1e8a9c871ac0495dd8267ecac4dcbc0c"
+      }
+    }
+  },
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/granular-complete-controller-model-successor-v6",
+    "-p",
+    "test_*.py"
+  ],
+  "start_ns": 1793483026151496000,
+  "end_ns": 1793483027234258000,
+  "exit_code": 0,
+  "stdout": "SYNTHETIC_MAIN_3840_ROWS_34592_REFS_BYTES 7532974\n",
+  "stderr": "...................\n----------------------------------------------------------------------\nRan 19 tests in 0.972s\n\nOK\n",
+  "members_stable_after": true,
+  "postcheck_error": null
+}

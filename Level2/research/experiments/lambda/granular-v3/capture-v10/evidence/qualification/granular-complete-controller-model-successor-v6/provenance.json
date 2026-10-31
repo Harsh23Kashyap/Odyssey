@@ -1,0 +1,16 @@
+{
+  "optional_operation_staging_excluded": true,
+  "refs": [
+    {
+      "bytes": 25372,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v5/inventory.json",
+      "sha256": "8471801d24b6b2ba8aea2ca4c179a29004733d0f86e02d7dbe5b4be02ef44581"
+    },
+    {
+      "bytes": 3177,
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/inventory.json",
+      "sha256": "9f572f8379ed7806fb415c2607f704789dbfc2bad4cf642d9019c8d322094a6e"
+    }
+  ],
+  "status": "SOURCE_ONLY_MINIMAL_SCIENTIFIC_COMPLETION_NOT_OPTIONAL_CAPSULE"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "path": "python/controller.py",
+    "bytes": 179339,
+    "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+  },
+  {
+    "path": "python/archive_auditor_session.py",
+    "bytes": 92423,
+    "sha256": "255a7622d7b406b6641cd6c6ebb3fcf7990afd2b33df472ef582cce719ae0a9d"
+  },
+  {
+    "path": "python/calibration_epoch_admission.py",
+    "bytes": 23969,
+    "sha256": "140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07"
+  },
+  {
+    "path": "python/model_production_adapter/controller_bridge.py",
+    "bytes": 597,
+    "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867"
+  },
+  {
+    "path": "python/model_production_adapter/pipeline.py",
+    "bytes": 26681,
+    "sha256": "90efb4d1d4fba86543aefe3704e240333c79f179e5e6d9dc148a8291075442bb"
+  },
+  {
+    "path": "python/model_production_adapter/scientific_loader.py",
+    "bytes": 1774,
+    "sha256": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735"
+  },
+  {
+    "path": "python/scenario_evidence.py",
+    "bytes": 18872,
+    "sha256": "8a78e0cd22560b0b10cdfc8398ea6200931177d0601a841d787f9f19f54aebbc"
+  },
+  {
+    "path": "python/helper_capture.py",
+    "bytes": 20914,
+    "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "bytes": 3022,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v6/diffs/python__calibration_epoch_auditor_contract.json.diff",
+    "sha256": "9b7dc165baf88c68176e4a2991e681b033f5f09b102ae5ea3287cad4948ea115"
+  },
+  {
+    "bytes": 7179,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v6/diffs/python__campaign.py.diff",
+    "sha256": "1556129d9a8acd9dc48e2559a67c49a1d41c754a95343195e0370d2409a25280"
+  },
+  {
+    "bytes": 9445,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v6/diffs/python__model_production_adapter__cli.py.diff",
+    "sha256": "b5b375ba6bba3ff599d4aa9390f9a0dc8c73eb851cd7b783316690b44f14817f"
+  },
+  {
+    "bytes": 951,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v6/diffs/python__model_production_adapter__runtime__adapter-pins.json.diff",
+    "sha256": "9bd4bba74b73382663f1e69a171d3212c45216ba2723a30667bf1ae24053431c"
+  }
+]

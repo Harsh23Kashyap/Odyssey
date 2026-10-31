@@ -1,0 +1,55 @@
+{
+  "assessment": [
+    "Exactly four V5 byte deltas: campaign main/frontdoor, model CLI, runtime adapter pins, canonical contract. All other source rows including controller, epoch admission, archive, auditor, presend consumer, model science, reserve publication and cache implementation retain exact V5 hashes.",
+    "Managed set remains64, contract hashes match every candidate managed subject, issuer and runtime pins match actual source bodies. No new native/source-classification exception or SDK payload modification.",
+    "Campaign/CLI are byte-exact frozen frontdoor V2; all campaign functions except main AST-identical to V5. No optional capsule/lease/epoch_static/source-byte-pass modules, imports or CLI activation flag are added.",
+    "Full charged-population manifest fixture exceeds old2MiB bound and passes without dropping references. Bounded reader pre-stat/cap+1/end-identity guards and strict structural/reference policy remain.",
+    "Actual source beforeimages were freshly verified; root finite64 review/pointer must bind this new contract and changed campaign/CLI/pins. V5 proof/review cannot be reused as V6 proof."
+  ],
+  "candidate_inventory_ref": {
+    "bytes": 4424,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v6/inventory.json",
+    "sha256": "c63b21932a0371077b425561175b864691e5205ad87d6cdf85f68da67e2a512a"
+  },
+  "findings": [],
+  "limitations": [
+    "Reviewer authored the earlier frontdoor V2 packet. This is an independent review of native-owner composition and renewed pin/contract closure; frontdoor correctness includes its existing author tests plus root independent rerun, not a second independent authorship claim.",
+    "Tests use synthetic manifests and parser/dispatch/action seams. They do not qualify native production capture, admission, role deployment, model fitting, reserve execution or archive completion.",
+    "192MiB/3840attempt/34592reference policy is an explicit supported envelope; larger or malformed input fails closed. Cooperative filesystem identity checks are not an atomic hostile-filesystem snapshot.",
+    "No active source/pointer installation, gate issuance, full source/native projection proof, SDK call, actual campaign lock, or protected-data inspection performed."
+  ],
+  "required_next_steps": [
+    "Root finite64 compatibility review and exact staged pointer for V6.",
+    "Fresh reviewed projection/repair tooling bindings and actual proof as required by the repair protocol; preserve existing successful pre-send resolution and unsettled auditor work.",
+    "Actual installation then complete normal qualification and admission renewals before cloud capture."
+  ],
+  "schema": "BOUNDED_SOURCE_COMPOSITION_REVIEW_V1",
+  "scope": {
+    "creates": 3,
+    "historical_dependencies": 11,
+    "logical_files": 78,
+    "managed_subjects": 64,
+    "operational_files": 67,
+    "replaces": 21,
+    "source_changes": 24,
+    "with_future_pointer_operations": 25
+  },
+  "source_contract_sha256": "b558249614733d62b2fc8075cf0ae5d13c82b572ff5f8b87ca0135909f466a56",
+  "status": "GO_SOURCE_ONLY",
+  "verification": [
+    {
+      "fixture_attempts": 3840,
+      "fixture_bytes": 7532974,
+      "fixture_references": 34592,
+      "result": "PASS",
+      "seconds": 0.973,
+      "tests": 19,
+      "tool_chunk": "532251"
+    },
+    {
+      "checks": "All18 inventory members; all78 candidate refs; exact actual beforeimages and preserved snapshots; unchanged11 historical dependencies; four actual V5 deltas; no authority parameters; final inventory unchanged",
+      "result": "PASS",
+      "tool_chunk": "b430d6"
+    }
+  ]
+}

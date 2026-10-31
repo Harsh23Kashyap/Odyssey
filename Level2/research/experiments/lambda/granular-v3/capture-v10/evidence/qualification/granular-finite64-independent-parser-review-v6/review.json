@@ -1,0 +1,34 @@
+{
+  "candidate_inventory_sha256": "c63b21932a0371077b425561175b864691e5205ad87d6cdf85f68da67e2a512a",
+  "contract_sha256": "b558249614733d62b2fc8075cf0ae5d13c82b572ff5f8b87ca0135909f466a56",
+  "findings": [],
+  "limitations": [
+    "Dependency parser and finite helper checks only; not full source proof/native projection/auditor replay/capture qualification.",
+    "Temporary projection uses actual candidate modules and exact reviewed metadata. No installed source edits, actual campaign lock, SDK, protected-data access or installation authority."
+  ],
+  "pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/granular-finite64-source-review-v6/review-pointer.staged.json",
+    "sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7"
+  },
+  "review_ref": {
+    "bytes": 14014,
+    "path": "evidence/qualification/granular-finite64-source-review-v6/source-compatibility-review.json",
+    "sha256": "2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f"
+  },
+  "schema": "FINITE_SOURCE_PARSER_REVIEW_V1",
+  "status": "GO_SOURCE_ONLY",
+  "test_result": {
+    "exit_code": 0,
+    "result": "PASS_ACTUAL_DEPENDENCY_PARSER_64HASHES_11REFS_METADATA_AND_HISTORICAL_TAMPER_REFUSAL",
+    "tool_chunk": "bf83e1"
+  },
+  "verified": [
+    "Exact64 managed hashes equal candidate canonical contract and fresh candidate bytes.",
+    "All11 dependency refs equal composition and pass helper source_paths byte checks.",
+    "Source inventory/contract/prior pointer/independent review refs all hash and size verified.",
+    "Actual candidate admission.review_dependency_paths accepts future canonical contract/pointer/root review in a temporary namespace.",
+    "Changed review body, contract body and pointer digest each refused; changed ordinary trace and archived original controller source bodies refused; extra dependency refused.",
+    "Current installed contract and prior pointer hashes unchanged before and after checks."
+  ]
+}

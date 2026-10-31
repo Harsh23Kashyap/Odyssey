@@ -1,0 +1,11 @@
+--- frozenV5/python/model_production_adapter/runtime/adapter-pins.json
++++ minimalV6/python/model_production_adapter/runtime/adapter-pins.json
+@@ -8,7 +8,7 @@
+   "python/audit_native_query.py": "a89aa87e9f4b31acf05ec700767f52351171eed542f3c91c02939085448022a8",
+   "python/auxiliary_schema.py": "9a4a961028100b8f9cb99214ccd33bf474ab326841a7a0fb5046e1aab873b280",
+   "python/budget_policy.py": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54",
+-  "python/campaign.py": "16c7409256d6ad94a668298252ef2ba70bbb8b41add26bd11120aa72f7658784",
++  "python/campaign.py": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33",
+   "python/controller.py": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15",
+   "python/dependency_closure.py": "62f671ecdcb5259ee39975fa5a3c74c1b7299c283efb140318422be66998052e",
+   "python/deployment_generation.py": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871",
