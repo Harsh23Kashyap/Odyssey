@@ -1,0 +1,64 @@
+{
+  "tests_passed": 14,
+  "records": [
+    {
+      "scope": "SYNTHETIC_SOURCE_TESTS_NOT_ACTUAL_NATIVE_PROOF",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "evidence/qualification/granular-successor-projected-native-equality-candidate-v4",
+        "-p",
+        "test_*.py"
+      ],
+      "started_utc_ns": 1793477429761123000,
+      "completed_utc_ns": 1793477430004542000,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.175s\n\nOK\n"
+    },
+    {
+      "scope": "SYNTHETIC_SOURCE_TESTS_NOT_ACTUAL_NATIVE_PROOF",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "evidence/qualification/granular-projection-native-action-adapter-v4",
+        "-p",
+        "test_*.py"
+      ],
+      "started_utc_ns": 1793477430004599000,
+      "completed_utc_ns": 1793477430645871000,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.542s\n\nOK\n"
+    },
+    {
+      "scope": "SYNTHETIC_SOURCE_TESTS_NOT_ACTUAL_NATIVE_PROOF",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "evidence/qualification/granular-projection-descriptor-verifier-v2",
+        "-p",
+        "test_*.py"
+      ],
+      "started_utc_ns": 1793477430645928000,
+      "completed_utc_ns": 1793477431178678000,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.434s\n\nOK\n"
+    }
+  ],
+  "actual_source_closure_or_campaign_lock": false,
+  "render_invoked": false
+}

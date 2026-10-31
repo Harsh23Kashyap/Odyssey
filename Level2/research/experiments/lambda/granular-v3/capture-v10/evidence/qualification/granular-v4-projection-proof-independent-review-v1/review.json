@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "Umbrella7 members and four referenced inventories/all10 members freshly checked by size/SHA",
+    "Historical actual V3 action18c386 terminal SUCCEEDED and3 original output refs still hash-match; no historical result copied as V4 proof",
+    "V4 guard byte-identical V3; genuine lock entry and SDK/write/protected-path boundary retained",
+    "Validator changes are exactV4 pins/paths/counts/results; unchanged fresh full archive.verify_sources before/after plus two complete current/runtime/projected maps and exact24413 dictionary equality",
+    "Worker/layer ZIP member hashes and wholeartifact refs rechecked; candidate/beforeimages/review/build/endfree/output32MiB checks retained",
+    "Finite66/20/63+pointer21 subject pins join genuine47a74/97bedd/d3b843/676856; no broad exclusion or digest cache",
+    "Action adapter uses genuine run_action/subprocess_checked and three action-bound outputs; descriptor freshderives raw/map/proof and exact subject joins",
+    "Strong verifier pins actual V4 adapter, validates started/terminal/child argv,cwd,operation,exit0,timeorder,logs and four source-input hashes; absolute recorded interpreter provenance independent of current verifier interpreter",
+    "Actual V4 installer consumer roundtrip exercised by synthetic receipt tests; immutable descriptor output namespace retained"
+  ],
+  "limits": [
+    "No actual V4 full proof, descriptor, installation context, approval, SDK, operational lock or protected data/metadata accessed",
+    "Fresh current/runtime source maps and ZIP checks were source-inspected, not executed against actual full closure",
+    "Use strong verifier route required in runbook; simpler adapter helper has fewer historical-execution checks",
+    "CurrentC21/retained4e equality scope only; does not establish generic8e role bridge or future installed/postfreeze qualification",
+    "Root must wait actual campaign lock release and retain failed/partial outputs honestly; old V3 proof remains history"
+  ],
+  "referenced_inventory_prefixes": [
+    "374d4238",
+    "72fee9dd",
+    "ad9593cc",
+    "d3665cbc"
+  ],
+  "status": "BOUNDED_SOURCE_ONLY_GO_FOR_FUTURE_ROOT_EXECUTION_NOT_ACTUAL_PROOF",
+  "tests": {
+    "action_adapter": 5,
+    "chunk": "1d17b4",
+    "projection_guard": 7,
+    "recorded_interpreter_verifier": 2,
+    "scope": "Real native action receipts and harmless synthetic child bodies, not actual native projection",
+    "status": "PASS"
+  },
+  "umbrella_inventory_sha256": "0ed343ab740f7a8a1f08cd80c32070cb30d014781b6fdc3cf66a403871be2ffb"
+}

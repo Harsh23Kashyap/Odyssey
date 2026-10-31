@@ -1,0 +1,16 @@
+{
+  "status": "SOURCE_ONLY_RECORDED_INTERPRETER_V4_PROOF_DESCRIPTOR_VERIFIER",
+  "files": [
+    {
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v2/test_descriptor.py",
+      "bytes": 4074,
+      "sha256": "d47770e1e1971ae3f5b98e1b747c57921bb2d1f59229dcd4bf016a66c7c186af"
+    },
+    {
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v2/verify_descriptor.py",
+      "bytes": 5755,
+      "sha256": "f322e728a08b4affe51a28a10a59846b4a334e0a84b44a8fd93c75c756267319"
+    }
+  ],
+  "actual_descriptor_created": false
+}

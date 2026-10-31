@@ -1,0 +1,13 @@
+--- granular-projection-descriptor-verifier-v1/verify_descriptor.py
++++ granular-projection-descriptor-verifier-v2/verify_descriptor.py
+@@ -2,8 +2,8 @@
+ import argparse,hashlib,importlib.util,json,sys
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+-BASE='evidence/qualification/granular-projection-native-action-adapter-v3'
+-BASE_INVENTORY_SHA='dbcc4ddefbe8ce4790d3d5aa43388fe2cfd0b4c12910bb55603167532b73efc7'
++BASE='evidence/qualification/granular-projection-native-action-adapter-v4'
++BASE_INVENTORY_SHA='ad9593ccb8cfe1182efc8951f540b40a38fdebba4501b37e510de7950791068a'
+ def need(ok,message):
+  if not ok:raise ValueError(message)
+ def load_base(root):

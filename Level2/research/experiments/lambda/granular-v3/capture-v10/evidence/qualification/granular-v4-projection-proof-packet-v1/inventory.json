@@ -1,0 +1,42 @@
+{
+  "status": "SOURCE_ONLY_V4_PROJECTED_PROOF_SUCCESSOR_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "evidence/qualification/granular-v4-projection-proof-packet-v1/RUNBOOK.md",
+      "bytes": 4151,
+      "sha256": "ea3276005bb908620a0c237adc9b1dee3e12435dc64c581bf60f864754a0d563"
+    },
+    {
+      "path": "evidence/qualification/granular-v4-projection-proof-packet-v1/granular-projection-descriptor-verifier-v2-verify_descriptor.py.diff",
+      "bytes": 695,
+      "sha256": "256250669f7fffc6c938bd3f2952fe69086bd23035859d5c0d4d7e98bcd4d3d0"
+    },
+    {
+      "path": "evidence/qualification/granular-v4-projection-proof-packet-v1/granular-projection-native-action-adapter-v4-adapter.py.diff",
+      "bytes": 5674,
+      "sha256": "37b89a0ca09bb165b05d98d0b575e006cdcfe6705e616b489e79b26e38edcb2f"
+    },
+    {
+      "path": "evidence/qualification/granular-v4-projection-proof-packet-v1/granular-successor-projected-native-equality-candidate-v4-projection.py.diff",
+      "bytes": 679,
+      "sha256": "71a19b5f9d3167e71e752dac6ef7715b2367866337186fce53b8485f02b45c37"
+    },
+    {
+      "path": "evidence/qualification/granular-v4-projection-proof-packet-v1/granular-successor-projected-native-equality-candidate-v4-validate.py.diff",
+      "bytes": 7551,
+      "sha256": "1d0f6c458eb6291df9f03fc02c9d2ea60531e47c44e7f953b614644aaaaff107"
+    },
+    {
+      "path": "evidence/qualification/granular-v4-projection-proof-packet-v1/source-packets.json",
+      "bytes": 1146,
+      "sha256": "9f7a95188ead07b6656a2ff02cd18de360d5c4c72d49670804a43ea55b38d0d5"
+    },
+    {
+      "path": "evidence/qualification/granular-v4-projection-proof-packet-v1/test-execution.json",
+      "bytes": 1977,
+      "sha256": "29c17e138809eaa30de71f79894a5e3eec44bf87f1087ba85ad72236c049ea9e"
+    }
+  ],
+  "actual_proof_or_descriptor_created": false,
+  "tests_passed": 14
+}

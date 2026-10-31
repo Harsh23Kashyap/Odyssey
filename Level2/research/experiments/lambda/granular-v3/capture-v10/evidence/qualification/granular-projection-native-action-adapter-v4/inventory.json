@@ -1,0 +1,16 @@
+{
+  "status": "SOURCE_ONLY_V4_NATIVE_ACTION_ADAPTER_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v4/adapter.py",
+      "bytes": 7445,
+      "sha256": "a48de1b8cb7e7f4ca9a331533bdba21844822ca383d7a36fcfcd707b334e9ca1"
+    },
+    {
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v4/test_adapter.py",
+      "bytes": 6849,
+      "sha256": "ed3b80f7ca465cea1e42074c007e47bdd506cdeed43fd5b7898d5986c35fb0a8"
+    }
+  ],
+  "actual_execution_performed": false
+}

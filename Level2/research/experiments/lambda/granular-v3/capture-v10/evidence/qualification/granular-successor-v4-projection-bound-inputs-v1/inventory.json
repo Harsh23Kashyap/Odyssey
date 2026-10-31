@@ -1,0 +1,11 @@
+{
+  "status": "BOUND_V4_PROJECTED_PROOF_INPUTS_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "evidence/qualification/granular-successor-v4-projection-bound-inputs-v1/bound-plan.json",
+      "bytes": 37319,
+      "sha256": "91a3ec8401df208a17b1073e79003c888a2940133159a2d92cc1421dd762545e"
+    }
+  ],
+  "actual_execution_performed": false
+}

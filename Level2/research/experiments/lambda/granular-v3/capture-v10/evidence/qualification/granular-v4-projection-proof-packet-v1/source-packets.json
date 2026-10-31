@@ -1,0 +1,29 @@
+{
+  "packet_inventory_refs": [
+    {
+      "path": "evidence/qualification/granular-successor-v4-projection-bound-inputs-v1/inventory.json",
+      "bytes": 342,
+      "sha256": "374d42380ba86e15c3ce4bb269180079aef7447453fb5121e3fd59cd1dd69961"
+    },
+    {
+      "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v4/inventory.json",
+      "bytes": 1272,
+      "sha256": "72fee9ddd07bca9fbc7e9656429d8bb0acb6e3906e9a77b42613b0563c02aae1"
+    },
+    {
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v4/inventory.json",
+      "bytes": 558,
+      "sha256": "ad9593ccb8cfe1182efc8951f540b40a38fdebba4501b37e510de7950791068a"
+    },
+    {
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v2/inventory.json",
+      "bytes": 575,
+      "sha256": "d3665cbcf489a60e0ca8bee291be25a5a5a36cb25ec74c8106fc7722db4e8e36"
+    }
+  ],
+  "original_actual_v3_action_terminal_ref": {
+    "path": "evidence/actions/18c386cb3540494db22e4067e137e9da/terminal.json",
+    "bytes": 2968,
+    "sha256": "1b9139c10b8a159fabf04a952465f6e32618996b1e664abe3aaee34bd30e83d8"
+  }
+}

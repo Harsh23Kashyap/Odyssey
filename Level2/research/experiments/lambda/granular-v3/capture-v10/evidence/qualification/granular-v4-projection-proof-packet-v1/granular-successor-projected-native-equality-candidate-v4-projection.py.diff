@@ -1,0 +1,11 @@
+--- granular-successor-projected-native-equality-candidate-v3/projection.py
++++ granular-successor-projected-native-equality-candidate-v4/projection.py
+@@ -2,7 +2,7 @@
+ def need(value,message):
+  if not value:raise ValueError(message)
+ def apply_overrides(current,rows,pointer_ref,review_ref,*,policy_path):
+- projected=dict(current);need(len(rows)==64,'ALL_64_CANDIDATE_ROWS_REQUIRED');seen=set()
++ projected=dict(current);need(len(rows)==66,'ALL_66_CANDIDATE_ROWS_REQUIRED');seen=set()
+  for row in rows:
+   name=row['expected_active_path'];need(name not in seen,'DUPLICATE_CANDIDATE_PATH');seen.add(name)
+   if name!=policy_path:projected[name]=row['candidate_ref']['sha256']
