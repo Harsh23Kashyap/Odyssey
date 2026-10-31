@@ -233491,3 +233491,19 @@ Evidence: [independent assessment](capture-v10/evidence/qualification/calibratio
 The revised copied-source candidate fixes equals/abbreviated known campaign options, restricts public results to closed enums and exact booleans, and verifies canonical private-directory containment with ancestor symlink refusal. All ten candidate tests passed; independent testing also repeated the three prior leakage reproductions. Root verified all ten inventory members by byte length and SHA-256. Explicit outer `--sealed-reserve` remains required for future reserve execution. The review assumes trusted operation names and one cooperating writer; it does not claim arbitrary callback or operating-system logger secrecy.
 
 Inventory SHA-256: `586ca4497084b003b076b3576873dabb1b7cf4142fb1e22901b0a65542f583af`. [Independent review](capture-v10/evidence/qualification/reserve-publication-independent-review-v2/review.json), SHA-256 `f223f82a4f401fc694a7bde1dd07f6fbc97b3ead643cd87f9108095f55a84921`. Active source remains unchanged; future bundle composition, native integration and qualification are outstanding. No actual reserve data or metadata was inspected.
+
+
+### Reserve receipt compatibility with native gates
+
+Five focused temporary-fixture tests passed using the actual native gate function bodies and the revised recorder. Public receipt sanitization preserves the hash-validated private receipt link, allowing native platform ledger joins to use the original binding. The tests rejected modified private receipts, inputs, outputs, configuration, false eligibility and stale or nonterminal ledger bindings. Configuration and ledger production were synthetic seams: this is integration evidence, not a real campaign gate or full qualification.
+
+[Assessment](capture-v10/evidence/qualification/reserve-publication-gate-integration-fixture-v1/assessment.json), SHA-256 `43c9f3a065d833b25a894cd881c4bf971c3a857faccf2a235ce291a9cd78f64e`. No actual reserve data or metadata was accessed.
+
+
+### V4 source composition and finite source review
+
+The reserve correction is now composed into a separately frozen V4 candidate: 66 files, 63 managed subjects and 20 source changes. Independent review verified the exact six differences from V3, preserved scientific legacy code and all renewed hash bindings. Root checked all 176 inventory members and managed hashes, then issued the finite source-only compatibility review and staged pointer. Neither is installed.
+
+The author preserved an initial 54/55 test result whose sole failure expected the old managed count of 61. After correcting the fixture to 63, the targeted four tests passed. Independent runs passed four composition, two new composition, ten reserve and twenty cache tests. This does not claim a full corrected native Python/Rust qualification.
+
+Inventory SHA-256 `47a74d7b6cddb6b6babd257ee16bb7c0dc9586b411b109e9810afa8cbb059859`; [independent source review](capture-v10/evidence/qualification/granular-complete-controller-model-successor-independent-review-v4/review.json). Fresh parser, projected native proof, installer and actual qualification evidence remain dependencies. No active source or protected reserve data was changed or inspected.
