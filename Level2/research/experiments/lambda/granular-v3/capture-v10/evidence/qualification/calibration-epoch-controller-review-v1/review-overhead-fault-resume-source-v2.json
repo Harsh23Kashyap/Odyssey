@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_EXACT_OVERHEAD_FAULT_RESUME_SOURCE_NOT_EXECUTION",
+  "scope": "SOURCE_ONLY_MECHANISM_REVIEW",
+  "inventory_ref": {
+    "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/inventory.json",
+    "bytes": 1764,
+    "sha256": "bb9fa4be14068c99a2ea91411138b0ca16eef5d25763ea90a85c9a1ec51adc80"
+  },
+  "tool_ref": {
+    "bytes": 13010,
+    "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/runner.py",
+    "sha256": "c2b5043e5bd9404b0e2f765d19d5c46b046c5b6a47f4d38c409ba7587f2e9541"
+  },
+  "test_action_id": "b90a3e0080834921bffe569ae678b272",
+  "tests_passed": 13,
+  "resolved_findings": [
+    "V1 prepare serialization TypeError fixed by sole executable change create(output,encoded(result)); V1 remains immutable.",
+    "Three subprocess tests execute actual __main__ parser/path/create/serialization and execute argument-routing branches with only native prepare/execute bodies mocked. Canonical JSON and exclusive output, invalid block and traversal refusal verified."
+  ],
+  "verified_properties": [
+    "Original10 transaction/prefix/scope tests retained and independently passed, including synthetic genuine lock and SIGKILL cleanup refusal.",
+    "Exact overhead/fault command and typed1..50 subject/review binding; per-block ledger and separate transaction namespace; one owned/borrowed native campaign lock and one ordinary campaign.main call.",
+    "Pinned native prefix preserves full source/generic8e generation/index/cohort/pending/fatal checks before session_clients; native main repeats all normal dispatch guards and stop loop.",
+    "Durable intent precedes scoped ACK; exact observed ACK archived then removed, original stop byte-preserved; exceptions/partial intent/leftover ACK fail closed.",
+    "Existing pinned reserve guard remains; no global/shared/cell cap, source, budget or gate relaxation."
+  ],
+  "limitations": [
+    "No actual subject or execution approval supplied. Root must separately review actual fresh subject/gate/context refs after calibration and platform-calibration complete.",
+    "CLI regression native bodies are synthetic seams, not actual native preflight/runtime or cloud proof.",
+    "No actual SDK, operational campaign lock, ACK, gate or active source operation performed.",
+    "Wrapper COMPLETED only denotes transaction cleanup, not block scientific completion; native outcome/platform review remains required."
+  ],
+  "cloud_admission": false,
+  "actual_execution_authorized": false,
+  "next_batch_authorized": false
+}

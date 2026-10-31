@@ -1,0 +1,31 @@
+{
+  "active_source_changed": false,
+  "actual_subject_created": false,
+  "refs": [
+    {
+      "bytes": 179339,
+      "path": "python/controller.py",
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "bytes": 83458,
+      "path": "python/campaign.py",
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "bytes": 21723,
+      "path": "evidence/qualification/calibration-bounded-batch-resume-v3/resume_batch.py",
+      "sha256": "cbc0967fd1c1c05d7c8bb49262997c36ba369cf68a507a938360f813d48ea78f"
+    },
+    {
+      "bytes": 12534,
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py",
+      "sha256": "fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24"
+    },
+    {
+      "bytes": 6836,
+      "path": "evidence/qualification/post-calibration-next-gates-runbook-v1/RUNBOOK.md",
+      "sha256": "deb517154ee7ffdd3d78866dd6a7614a8467435e8f3a3c0c8d52fb50095d1739"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "REVISE_BEFORE_OPERATIONAL_USE",
+  "scope": "INDEPENDENT_SOURCE_ONLY_REVIEW_NOT_DISPATCH_AUTHORIZATION",
+  "inventory_ref": {
+    "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v1/inventory.json",
+    "bytes": 1235,
+    "sha256": "8156eb500def7d0756d0238be8874dba40db9168ee5bff2efe2fc043f35c8933"
+  },
+  "tool_ref": {
+    "bytes": 13001,
+    "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v1/runner.py",
+    "sha256": "3d424591cbe6f5d8b9289f8a6510e59de037991cd9db06442dc78116c29cf3b2"
+  },
+  "test_action_id": "7052a16a5f124273a45a920f0c65f141",
+  "tests_passed": 10,
+  "findings": [
+    {
+      "priority": "P1",
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v1/runner.py",
+      "line": 151,
+      "issue": "Actual prepare CLI passes dict result directly to create(), whose out.write requires bytes. Preparation raises TypeError after exclusive empty output creation. Existing tests do not exercise __main__ prepare/execute branches.",
+      "required_fix": "Preserve V1; separate successor serializes encoded(result) and tests actual CLI branch routing/namespace and JSON output with synthetic prepare seam, plus execute branch routing."
+    }
+  ],
+  "verified_source_properties": [
+    "Exact overhead/fault command, typed1..50 review bound and per-block ledger; genuine native lock borrowed once by ordinary campaign.main.",
+    "Pinned native run_block AST prefix retains original source, generic generation/index, cohort, pending and existing recorder/correctness checks; all early returns become refusal before session_clients.",
+    "Native stop check is later in ordinary block loop; prefix does not bypass it. Scoped ACK permits exact single ordinary CLI under exclusive native lock; ordinary native checks repeat.",
+    "ACK observed bytes archived and exact stop preserved; exception cleanup and SIGKILL unfinished-intent/leftover ACK fail closed.",
+    "Pinned existing reserve guard remains in preparation and execution; no changed native caps, budgets, gates or controller code."
+  ],
+  "limitations": [
+    "No actual subject, approval, SDK, campaign lock or ACK operation performed outside synthetic tests.",
+    "Full operational context and exact root subject review remain required after CLI repair."
+  ],
+  "cloud_admission": false,
+  "next_batch_authorized": false
+}

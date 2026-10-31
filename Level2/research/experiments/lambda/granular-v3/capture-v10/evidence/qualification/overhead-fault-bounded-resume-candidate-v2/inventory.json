@@ -1,0 +1,43 @@
+{
+  "actual_subject_created": false,
+  "files": [
+    {
+      "bytes": 4084,
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/RUNBOOK.md",
+      "sha256": "6107a345a2934cb7586824e287c21a73dd933bfe0a3ae48399288f59df3b7e00"
+    },
+    {
+      "bytes": 13010,
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/runner.py",
+      "sha256": "c2b5043e5bd9404b0e2f765d19d5c46b046c5b6a47f4d38c409ba7587f2e9541"
+    },
+    {
+      "bytes": 1031,
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/source-references.json",
+      "sha256": "e9f81a6d9f853ed3e6f3afe5e38f70f3ee57a6e31c2a935094d717e5e6f53b64"
+    },
+    {
+      "bytes": 3231,
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/test_cli.py",
+      "sha256": "aa08766f35319c1d6f2c71d2f4bf4d2c0618540ed7ca7f0d782d6706d86d9c51"
+    },
+    {
+      "bytes": 3276,
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/test_scope.py",
+      "sha256": "5b474d35bd02aaf9ef380029a55e1c26b9ec4685d5073947c9c30179b1829dcc"
+    },
+    {
+      "bytes": 5803,
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/test_transaction.py",
+      "sha256": "49f81cef58112877804722f7b5515a6e7000acfa8cf6dce5cf6d29865edc83d6"
+    },
+    {
+      "bytes": 1229,
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/v1-to-v2.diff",
+      "sha256": "4a8ee249a56292c9fbdb6b2f426c28916a320edeb5cb2d3d138e04df4bf90257"
+    }
+  ],
+  "preserved_v1_inventory_sha256": "8156eb500def7d0756d0238be8874dba40db9168ee5bff2efe2fc043f35c8933",
+  "status": "SOURCE_ONLY_V2_GENERIC_RESUME_CLI_FIX_REVIEW_REQUIRED",
+  "synthetic_tests_passed": 13
+}
