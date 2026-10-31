@@ -1,0 +1,167 @@
+{
+  "action_id": "4bb0cb0d3b1a4d4ea4b31c05bd0f15a5",
+  "checks": [
+    "Exact successful nativeaction started/terminal/inputs/archivedsnapshots and3outputhashes verified",
+    "Recorded successful pinnedrunner code requires equality of fullsourcefreeze/nativeidentity/membership; no fullclosure replay by independentassessor",
+    "20beforeafter refs recorded stable by action; current originalprefixes/metadata hashes match independentassessment; futuremutable suffix not frozen",
+    "Pinned runner enforces reportonly/zero worker+auditor invocations, real reserveguard and network/subprocess/write barriers; no cloudexecution route in comparedbackend",
+    "Candidate primitive work included explicitly; nativecounter alone is incomplete; openevents increased rather than improved"
+  ],
+  "input_hashes_verified": 24,
+  "limits": [
+    "One fixed baseline\u2192candidate pair; filesystemcache not flushed, load differs and profiling overhead included; descriptive timings only, not statistical or production speedup",
+    "Currentclosure only; not historical/runtime/admission/perdispatch/wholecampaign parity",
+    "Passive native digest counts+primitive hashes are counted work, not all filesystemreads/syscalls; openevents not primitive opens sum",
+    "Raw completebindings notpersisted; independentassessment verifies action/sourceprovenance and recorded parity guard success, not rehash45954bodies",
+    "No actualsourceinstall/cacheactivation/gates/SDK/lock/fullproof/protecteddata access duringassessment",
+    "Prior failed62b action remains distinct historical failure, not overwritten or counted as successfulpair"
+  ],
+  "measurements": {
+    "baseline_elapsed_ns": 362378625000,
+    "baseline_native_digest_bytes": 5411356316,
+    "baseline_native_digest_calls": 137881,
+    "baseline_open_events": 271523,
+    "candidate_combined_counted_hash_bytes": 3816282699,
+    "candidate_combined_counted_hashes": 91965,
+    "candidate_elapsed_ns": 194867321084,
+    "candidate_native_digest_bytes": 2204615369,
+    "candidate_native_digest_calls": 45972,
+    "candidate_open_events": 291011,
+    "candidate_primitive_hash_bytes": 1611667330,
+    "candidate_primitive_hashes": 45993,
+    "descriptive_elapsed_ratio_baseline_over_candidate": 1.8596172153656905
+  },
+  "observed_utc": "2026-10-31T21:07:09.362913+00:00",
+  "references": [
+    {
+      "bytes": 7948,
+      "path": "evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/started.json",
+      "sha256": "596653de2d7c86d2b58a682b0c7c6815f02efbbd67a6b1f71fa4991b88fe74cd"
+    },
+    {
+      "bytes": 8772,
+      "path": "evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/terminal.json",
+      "sha256": "752bc33a6d774b546f42b7338e2ca7d4ba71a61b9afb81bb7209ded5b353c5f0"
+    },
+    {
+      "bytes": 9774,
+      "path": "evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/input-snapshots.json",
+      "sha256": "6db80bcf75b971ea4cd9a33bce2c3b5e6dca71b5850ecc768295a21e96b1f3bd"
+    },
+    {
+      "bytes": 4685,
+      "path": "evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/source-shadow-result.json",
+      "sha256": "cfbb88799baf3985f6ab7c71d67789bd6c0d8a9a613c61ad252a6c46cadbff0e"
+    },
+    {
+      "bytes": 594,
+      "path": "evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/baseline-observation.json",
+      "sha256": "580c5d0bf60deec4e6f9aa5680d884d640dab01bb5c5e92b461a97d20c91cefa"
+    },
+    {
+      "bytes": 616,
+      "path": "evidence/actions/4bb0cb0d3b1a4d4ea4b31c05bd0f15a5/candidate-observation.json",
+      "sha256": "2231a172960e030043eef89a1cea704eb007e08fcab63aa7bba351488baf69e0"
+    }
+  ],
+  "snapshot_hashes_verified": 22,
+  "source_members": 45954,
+  "stable_refs": [
+    {
+      "current_size": 11084,
+      "original_prefix_matches_at_assessment": true,
+      "path": "config/campaign.json"
+    },
+    {
+      "current_size": 2507,
+      "original_prefix_matches_at_assessment": true,
+      "path": "config/measurement-contract.json"
+    },
+    {
+      "current_size": 10989,
+      "original_prefix_matches_at_assessment": true,
+      "path": "config/model-protocol.json"
+    },
+    {
+      "current_size": 5098,
+      "original_prefix_matches_at_assessment": true,
+      "path": "config/telemetry-allocation-contract-v2.json"
+    },
+    {
+      "current_size": 7610,
+      "original_prefix_matches_at_assessment": true,
+      "path": "evidence/build/manifest.json"
+    },
+    {
+      "current_size": 398,
+      "original_prefix_matches_at_assessment": true,
+      "path": "evidence/control/stop-request.json"
+    },
+    {
+      "path": "evidence/control/stop-resumed.json",
+      "still_absent_at_assessment": true
+    },
+    {
+      "path": "evidence/raw/auxiliary.jsonl",
+      "still_absent_at_assessment": true
+    },
+    {
+      "current_size": 31338422,
+      "original_prefix_matches_at_assessment": true,
+      "path": "evidence/raw/calibration.jsonl"
+    },
+    {
+      "path": "evidence/raw/discovery.jsonl",
+      "still_absent_at_assessment": true
+    },
+    {
+      "path": "evidence/raw/faults.jsonl",
+      "still_absent_at_assessment": true
+    },
+    {
+      "path": "evidence/raw/overhead.jsonl",
+      "still_absent_at_assessment": true
+    },
+    {
+      "current_size": 27262026,
+      "original_prefix_matches_at_assessment": true,
+      "path": "evidence/raw/readiness.jsonl"
+    },
+    {
+      "current_size": 11739882,
+      "original_prefix_matches_at_assessment": true,
+      "path": "evidence/raw/stress.jsonl"
+    },
+    {
+      "current_size": 15129345,
+      "original_prefix_matches_at_assessment": true,
+      "path": "evidence/source/freeze.json"
+    },
+    {
+      "current_size": 7298681,
+      "original_prefix_matches_at_assessment": true,
+      "path": "python/archive_auditor_binding.json"
+    },
+    {
+      "current_size": 8641,
+      "original_prefix_matches_at_assessment": true,
+      "path": "python/calibration_epoch_auditor_contract.json"
+    },
+    {
+      "current_size": 244,
+      "original_prefix_matches_at_assessment": true,
+      "path": "python/calibration_epoch_auditor_review.json"
+    },
+    {
+      "current_size": 4721448,
+      "original_prefix_matches_at_assessment": true,
+      "path": "python/calibration_epoch_binding.json"
+    },
+    {
+      "current_size": 7218,
+      "original_prefix_matches_at_assessment": true,
+      "path": "python/calibration_epoch_runtime_binding.json"
+    }
+  ],
+  "status": "VERIFIED_RECORDED_ONE_PAIR_CURRENT_SOURCE_PARITY_NOT_ADMISSION"
+}
