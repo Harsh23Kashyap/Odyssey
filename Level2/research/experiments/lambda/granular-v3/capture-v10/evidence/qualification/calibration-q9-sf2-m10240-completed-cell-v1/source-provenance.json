@@ -1,0 +1,16 @@
+{
+  "candidate_sha256": "3c4037e52b996da2cbf7791328a11bfab56b0075fd1163db7bcb484ea4bee67c",
+  "only_substitutions": [
+    [
+      "Q6-sf10-m10240-n1",
+      "Q9-sf2-m10240-n1"
+    ],
+    [
+      "calibration-sf10-completed-cell-v1/original-cell-records.jsonl",
+      "calibration-q9-sf2-m10240-completed-cell-v1/original-cell-records.jsonl"
+    ]
+  ],
+  "source_path": "evidence/qualification/calibration-sf10-completed-cell-v1/assess_cell.py",
+  "source_sha256": "53ce327eb054e95ff7ce6316fe4682553e6765ceb73563697cf3ea5e39d74932",
+  "status": "PREPARED_NOT_EXECUTED"
+}

@@ -1,0 +1,55 @@
+{
+  "all_eight_native_flags": true,
+  "attempt_cap": 8,
+  "cell_id": "Q9-sf2-m10240-n1",
+  "charged_attempts": 5,
+  "conditioning": 2,
+  "ledger_prefix": {
+    "bytes": 31268063,
+    "path": "evidence/raw/calibration.jsonl",
+    "sha256": "e18fdafff752f561903eb945ea94773bb1554ee9cd20214e6c03daea48fd7c13"
+  },
+  "limits": [
+    "Exact existing ledger prefix only; future suffix remains mutable",
+    "No batch-completion, ACK-cleanup, platform-gate or next-batch authorization claim",
+    "Raw worker prefix remains AWAITING_OUTER_FUTURE_RETURN; separately joined application completion checked by local original-byte hash and exact attempt/request/process joins, not status relabeling",
+    "Local native flags are recorded evidence, not fresh remote platform/RUNTIME_DONE verification",
+    "Fetch-only timing; no SQL execution/decode measured",
+    "No SDK, campaign lock, full source closure or reserve access"
+  ],
+  "local_artifact_bodies_hashed": 60,
+  "observed_utc": "2026-10-31T20:20:49.156676+00:00",
+  "original_rows": 10,
+  "refs": [
+    {
+      "bytes": 4513,
+      "path": "evidence/qualification/calibration-q9-sf2-m10240-completed-cell-v1/assess_cell.py",
+      "sha256": "3c4037e52b996da2cbf7791328a11bfab56b0075fd1163db7bcb484ea4bee67c"
+    },
+    {
+      "bytes": 570,
+      "path": "evidence/qualification/calibration-q9-sf2-m10240-completed-cell-v1/source-provenance.json",
+      "sha256": "91e878e5e653000e921b256b2e96ecab7fee19f02b746c89452ca71afe9d3e66"
+    },
+    {
+      "bytes": 24993,
+      "path": "evidence/qualification/calibration-q9-sf2-m10240-completed-cell-v1/assessment.json",
+      "sha256": "f6f6bfe1032fc3332e5de3b407372a8b9f2fc8fe162d28fdec34878ea38233cf"
+    },
+    {
+      "bytes": 768339,
+      "path": "evidence/qualification/calibration-q9-sf2-m10240-completed-cell-v1/original-cell-records.jsonl",
+      "sha256": "bd393fe2fc4ccf77b1a852722e708dae401f4696f1b433287df6010004453cda"
+    },
+    {
+      "bytes": 698,
+      "path": "evidence/actions/1ab99abded6540b990f9fe778c1a0bc0/terminal.json",
+      "sha256": "e4faa0f6c548df83d2a68ac2c8629d8d09d2096d35e4dab6d72f648e8ebef44f"
+    }
+  ],
+  "request_and_index_pairs_hashed": 5,
+  "retained_warm": 3,
+  "runtime_function": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m10240:1",
+  "source_change": "Exactly two literal substitutions; verification logic identical",
+  "status": "PASS_LOCAL_COMPLETED_CELL_EVIDENCE"
+}
