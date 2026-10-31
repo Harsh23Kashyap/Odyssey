@@ -233586,3 +233586,14 @@ Native calibration action `b9575bdebd0d4dcdb0b26ee19d28b6c5` and outer command `
 The primary controller-error records `LoginRefreshRequired` because AWS credentials expired. The top-level `SESSION_OBJECT_GET_FAILED` occurred in auditor.close during final S3 access and masked the primary diagnostic. A direct STS check independently confirmed expired authentication. All charges and partial evidence remain; no blind retry or fabricated outcome is allowed. A fresh browser login was started, with user authentication requested separately.
 
 While authentication is pending, root started the already reviewed local source-only comparison, which uses no SDK calls and cannot dispatch Lambda. Reconciliation must positively establish the pending attempt and auditor state before calibration continuation. The 41 completed scientific cells remain complete; the broader campaign is not qualified or complete.
+
+
+### Recovery source reviews and actual local comparison outcome
+
+Independent review confirmed the exact pinned SDK trace failed before the first query HTTP send. The first recovery candidate was rejected because it did not refuse contradictory final evidence; V2 added an exact attempt namespace and repeated pre-intent/pre-append/resume checks and passed seven tests plus independent reproduction. Its truthful outcome remains `PROVEN_NONEXECUTION_BEFORE_SEND`, with no timing, refund or invented AWS response. No actual append has occurred.
+
+The typed consumer’s first version was rejected for receipt-leaf symlinks and mutable historical source references. V2 adds regular-file/symlink checks and exact immutable SDK/controller/campaign mappings; eight tests and independent review passed. It remains staged, not installed. The old remote-rejection label requires a genuine remote error response and cannot substitute for this category.
+
+Actual local source comparison action `62b33326d2b746d2851472d37db87ce0` ended FAILED with `DIRECTORY_IDENTITY_CHANGED:evidence/qualification`. Parallel packet preparation changed that directory while the candidate pass ran. The baseline completed in 384,438,031,708 ns including profiling/audit overhead (137,881 pinned digest calls, 5,411,356,316 bytes, 271,523 open events). The candidate did not complete, so there is no parity or speedup result. Preserve all partial records and repeat only with evidence writers quiescent.
+
+The V6 local restoration-only reclaim policy passed 22 tests and independent review. Root bound the exact eight-file archive, policy, current tool and review ancestry in a new review. Actual reclaim is live with durable intent and per-file progress; no completion or final headroom claim is made here. Worker dispatch floors remain unchanged.
