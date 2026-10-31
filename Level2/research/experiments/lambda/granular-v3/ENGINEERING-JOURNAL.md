@@ -8,8 +8,8 @@
 - **Cloud execution:** stopped after AWS authentication expired. Attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` remains charged and unresolved. Source review confirms a pre-send credential failure, but no resolution has been appended. Auditor session settlement remains separate.
 - **Active source:** unchanged c21/f001 controller with retained 4e/227b calibration worker. The V5 controller-repair candidate is staged and source-reviewed; it is not installed or capture-qualified.
 - **Disk recovery:** all eight selected old host executables were removed after lossless archival. Actual reclaim action `be1d96b89403494d818067d64d693e8c` succeeded with `EXACT_EIGHT_ABSENT_HEADROOM_RESTORED`; the archive is retained. Follow-up free space was 52,978,016,256 bytes (about 49.3 GiB). Independent full-stream archive, exact absence and protected-reference checks passed; this is not a space reservation or dispatch permission.
-- **Performance comparison:** first pair failed because evidence directories changed during candidate validation. Only the baseline completed; no parity or speedup is claimed. Repeat with writers quiescent after reclaim and verification.
-- **Next dependencies:** repeat the local comparison with quiet writers; complete local repair proofs; renew AWS authentication; positively reconcile query and auditor accounting; renew affected source/build/admission gates before capture.
+- **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
+- **Next dependencies:** review and integrate controller-throughput changes; complete local repair proofs; renew AWS authentication; positively reconcile query and auditor accounting; renew affected source/build/admission gates before capture.
 
 This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T20:55:57.115982+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
@@ -233683,3 +233683,19 @@ Action `be1d96b89403494d818067d64d693e8c` succeeded. The exact eight-file transa
 [Independent assessment](capture-v10/evidence/qualification/old-host-debug-reclaim-independent-assessment-v6/assessment.json), SHA-256 `37c0577ba17783974d7d6ddbe7951d19b2c3b48f96ae53483bcaf599a4509cb0`, freshly checked the compressed archive and every decoded payload, all eight removals/progress records and parent directories, and eight protected source/build/native artifact refs. The query ledger still matches the earlier failure snapshot; the original stop hash matches and ACK is absent at observation. The assessment does not claim an independently captured pre-action stop/ACK equality because the parent action had no input snapshots. No SDK call or extraction occurred.
 
 The separate repair installer and V5 proof chain also passed independent source review. The latter received seven extra tests against the actual repair protocol after an inherited fixture was found to target the older consumer. No actual V5 proof, append, install or new gate has been generated. All evidence writers are quiescent for repeating the actual source comparison.
+
+
+### Quiet local comparison completed with matching current-source bindings
+
+Actual action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded. [Independent assessment](capture-v10/evidence/qualification/current-source-shadow-actual-independent-assessment-v1/assessment.json), SHA-256 `7e43701662f36b485e39befea439bdf6aeda53aedb690132eaa4220f0e2fe263`, checked the source/action/input-snapshot/output provenance, recorded 45,954-member binding and 20 stable refs. The failed first pair remains preserved separately.
+
+| Counted quantity | Baseline | Candidate |
+|---|---:|---:|
+| Elapsed seconds, profiling included | 362.379 | 194.867 |
+| Counted content hashes | 137,881 | 45,972 native + 45,993 primitive = 91,965 |
+| Counted hash bytes | 5,411,356,316 | 2,204,615,369 native + 1,611,667,330 primitive = 3,816,282,699 |
+| Passive file-open events | 271,523 | 291,011 |
+
+This is one baseline-then-candidate pair with unflushed filesystem cache, varying system load and profiling/audit overhead. The observed elapsed ratio is 1.86, but it is not statistical or production speedup evidence. File-open events increased, and primitive work must be included rather than reporting only native digest counters. Scope is the current source closure; historical/runtime/per-dispatch admission parity is not established.
+
+Next work targets generic production integration and the authority boundary responsible for repeated per-attempt validation. Any change must preserve real source/build/config/input/trace identities, live controls and budgets, actual executed code identity, and full scientific admission. No new capture is authorized by this comparison.
