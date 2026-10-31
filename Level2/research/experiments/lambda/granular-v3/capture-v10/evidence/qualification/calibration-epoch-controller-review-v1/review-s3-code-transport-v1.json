@@ -1,0 +1,47 @@
+{
+  "apply_performed_by_reviewer": false,
+  "checks": [
+    "Transport derives function configuration, source/build/package/layer identities and tags from actual native generation and gates; it does not invent a deployment identity or change worker/runtime bytes.",
+    "S3 upload is content-addressed and conditional, includes expected SHA256 checksum/metadata, and is followed by full streamed GET SHA/byte/version verification before CreateFunction.",
+    "Native preconditions and local ZIP hash are rechecked immediately before atomic durable create intent. Lambda SDK retries must total one attempt.",
+    "Exactly one CreateFunction call is made per tool intent. Every create exception records unresolved outcome; an existing tool intent forbids another create and read-only reconciliation remains separate.",
+    "Lookup absence is explicitly not proof of nonexecution. Existing exact function may be reconciled only with owner tags, native config/code validation and one unambiguous immutable published version; foreign/paginated/ambiguous state stops.",
+    "An ordinary create response is not adoption or readiness. Normal native deployment must independently verify and adopt actual function/version/index before any gate or query admission.",
+    "Tool performs no Lambda Invoke, resource deletion, active-source change or gate issuance."
+  ],
+  "cloud_calls_by_reviewer": 0,
+  "conditions": [
+    "Root records and retains this exact recovery memo before use and remains sole executor under native campaign lock.",
+    "The residual uncertainty decision applies only to the memo-bound function/source/build/package identity. Do not change the name, region, account, code or tags to bypass ambiguity.",
+    "No automatic CreateFunction retry, query uncertainty waiver, new query invocation or attempt refund follows from this review.",
+    "Any ambiguous result requires separate read-only reconcile and normal native adoption; no hand-written gate or deployment index."
+  ],
+  "independent_mocked_tests_passed": 8,
+  "independent_test_action": "c23bdf6eed3a4451847714d5f47dfa31",
+  "inventory_ref": {
+    "bytes": 699,
+    "path": "evidence/qualification/deployment-s3-code-transport-v1/source-identities.json",
+    "sha256": "3d3626831ccf727bd5ea6f814978e82ee9fd968c50fd1021790bc56600c833aa"
+  },
+  "query_admission": false,
+  "recovery_context_ref": {
+    "bytes": 1808,
+    "path": "evidence/qualification/deployment-s3-code-transport-v1/root-control-plane-recovery-decision.json",
+    "sha256": "ccf2180b55b58abdd11f850473f34d27e6fe2b61bdab98b581908404c63d9467"
+  },
+  "reviewer": "/root/epoch_adapter_review",
+  "root_recovery_decision_review": {
+    "assessment": "Explicit root same-name control-plane recovery decision is sufficient for this scope. A delayed original CreateFunction can conflict with the same deterministic name; it cannot create a second logical function under another name. Conflict remains unresolved until read-only reconciliation. No proof of absence is inferred or required.",
+    "function_name": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769",
+    "lookup_absence_claimed_as_nonexecution": false,
+    "prior_outcome_preserved": "UNRESOLVED_TRANSPORT_FAILURE",
+    "references_hash_verified": true,
+    "status": "ROOT_ACCEPTS_SAME_NAME_CONTROL_PLANE_RECOVERY_UNCERTAINTY_ONLY"
+  },
+  "status": "BOUNDED_GO_FOR_S3_CODE_TRANSPORT_CONTROL_PLANE_RECOVERY_NOT_QUERY_ADMISSION",
+  "tool_ref": {
+    "bytes": 11546,
+    "path": "evidence/qualification/deployment-s3-code-transport-v1/s3_code_transport.py",
+    "sha256": "3fb39614bb25933d8a745ea7866004bba95c5d8e62ea6da0946d58186b197b18"
+  }
+}

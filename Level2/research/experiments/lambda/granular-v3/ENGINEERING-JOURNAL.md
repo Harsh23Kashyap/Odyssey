@@ -126135,8 +126135,16 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 71a84bb465e5475fbf3fec2f825da700 | deploy | FAILED | [receipt](capture-v10/evidence/actions/71a84bb465e5475fbf3fec2f825da700/terminal.json) |
 | 1f265b0e89d6471eb5b4f2e32ec88070 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1f265b0e89d6471eb5b4f2e32ec88070/terminal.json) |
 | ff1ca070688a40109668caa0fee8cbef | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ff1ca070688a40109668caa0fee8cbef/terminal.json) |
-| f4660fa8fffc459f977a6622e5c2a140 | deploy | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/f4660fa8fffc459f977a6622e5c2a140/started.json) |
+| f4660fa8fffc459f977a6622e5c2a140 | deploy | FAILED | [receipt](capture-v10/evidence/actions/f4660fa8fffc459f977a6622e5c2a140/terminal.json) |
 | bc10ca298b8a456393013e74456e4b04 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bc10ca298b8a456393013e74456e4b04/terminal.json) |
+| 5ec7589fc8f84736b19811f225c2a0fc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5ec7589fc8f84736b19811f225c2a0fc/terminal.json) |
+| 5a99983c0b99404787c197e00c2afef5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5a99983c0b99404787c197e00c2afef5/terminal.json) |
+| 83d9a6ab68324884b48e2593e277f9ed | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/83d9a6ab68324884b48e2593e277f9ed/terminal.json) |
+| c23bdf6eed3a4451847714d5f47dfa31 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c23bdf6eed3a4451847714d5f47dfa31/terminal.json) |
+| 1aedf957672a4b1cadb468f240ce0bd5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1aedf957672a4b1cadb468f240ce0bd5/terminal.json) |
+| 0e13ae079b1e4412b8b5685421d5fd81 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0e13ae079b1e4412b8b5685421d5fd81/terminal.json) |
+| 8f3301f922804030a55d0f5dddd8d1e8 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8f3301f922804030a55d0f5dddd8d1e8/started.json) |
+| 9283bc9c944f499192cd916c12798cb3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9283bc9c944f499192cd916c12798cb3/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -219425,7 +219433,7 @@ python3 -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v1/tes
 
 </details>
 
-<details><summary>deploy · STARTED / NO TERMINAL RECEIPT · f4660fa8fffc459f977a6622e5c2a140</summary>
+<details><summary>deploy · FAILED · f4660fa8fffc459f977a6622e5c2a140</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -219437,9 +219445,9 @@ python3 -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v1/tes
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-31T10:37:30.926532+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-31T10:37:30.926532+00:00 · **UTC completion:** 2026-10-31T10:40:34.951069+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** FAILED; **exit code:** None
 
 **Outcome:**
 
@@ -219447,8 +219455,10 @@ python3 -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v1/tes
 {}
 ```
 
+**Recorded failure:** {"message": "Connection was closed before we received a valid response from endpoint URL: \"https://lambda.us-west-1.amazonaws.com/2015-03-31/functions\".", "type": "ConnectionClosedError"}
 
-[Machine receipt](capture-v10/evidence/actions/f4660fa8fffc459f977a6622e5c2a140/started.json)
+
+[Machine receipt](capture-v10/evidence/actions/f4660fa8fffc459f977a6622e5c2a140/terminal.json)
 
 </details>
 
@@ -219476,6 +219486,224 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-zero
 
 
 [Machine receipt](capture-v10/evidence/actions/bc10ca298b8a456393013e74456e4b04/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5ec7589fc8f84736b19811f225c2a0fc</summary>
+
+**Why:** Independently test the staged S3 code transport recovery, exact identities and single-create/ambiguity behavior without AWS calls.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/deployment-s3-code-transport-v1/test_transport.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T10:42:28.920433+00:00 · **UTC completion:** 2026-10-31T10:42:29.027559+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5ec7589fc8f84736b19811f225c2a0fc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5a99983c0b99404787c197e00c2afef5</summary>
+
+**Why:** Run actual local launch/source/generation preconditions for the staged S3 transport helper without cloud calls; peer review remains required before creation.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/deployment-s3-code-transport-v1/s3_code_transport.py inspect --root . --memory 1769
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T10:43:03.597159+00:00 · **UTC completion:** 2026-10-31T10:45:48.140865+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5a99983c0b99404787c197e00c2afef5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 83d9a6ab68324884b48e2593e277f9ed</summary>
+
+**Why:** Read-only reconcile exact first epoch function after ambiguous CreateFunction upload; absence is only point-in-time and does not prove nonexecution.
+
+**Command:**
+
+~~~sh
+aws lambda get-function-configuration --function-name harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769 --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 5 --cli-read-timeout 15 --query '{Name:FunctionName,State:State,Code:CodeSha256,Version:Version}' --output json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T10:43:08.331451+00:00 · **UTC completion:** 2026-10-31T10:43:09.693766+00:00
+
+**Actual status:** FAILED; **exit code:** 254
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['aws', 'lambda', 'get-function-configuration', '--function-name', 'harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769', '--profile', 'edinburgh-shyam', '--region', 'us-west-1', '--cli-connect-timeout', '5', '--cli-read-timeout', '15', '--query', '{Name:FunctionName,State:State,Code:CodeSha256,Version:Version}', '--output', 'json']' returned non-zero exit status 254.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/83d9a6ab68324884b48e2593e277f9ed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c23bdf6eed3a4451847714d5f47dfa31</summary>
+
+**Why:** Independent mocked transport tests verify exact S3 full-GET code identity, one durable CreateFunction intent, no automatic create retry and immutable adoption guards; no cloud calls.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/deployment-s3-code-transport-v1 -p test_transport.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T10:43:23.434136+00:00 · **UTC completion:** 2026-10-31T10:43:23.542993+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c23bdf6eed3a4451847714d5f47dfa31/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1aedf957672a4b1cadb468f240ce0bd5</summary>
+
+**Why:** Independently validate reserve-guarded zero-dispatch successor: real native budget counts, existing/symlink/race/content-open refusal and dispatch-guard restoration, using disposable fixtures only.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T10:45:02.480303+00:00 · **UTC completion:** 2026-10-31T10:45:02.790656+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1aedf957672a4b1cadb468f240ce0bd5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0e13ae079b1e4412b8b5685421d5fd81</summary>
+
+**Why:** Verify only lstat absence metadata for the native configured reserve ledger paths; do not open or enumerate reserve contents or call AWS.
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import importlib.util,json;from pathlib import Path;p=Path("evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py");s=importlib.util.spec_from_file_location("review_zero_metadata",p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);cfg=m.configuration(m.ROOT);paths=m.reserve_candidates(cfg);facts=m.require_absent_reserve(paths);print(json.dumps({"status":"ACTUAL_NATIVE_RESERVE_PATHS_ABSENT_METADATA_ONLY","native_roots":len(paths),"absent_ledgers":len(facts),"reserve_content_opens":0,"aws_calls":0}))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T10:45:15.118307+00:00 · **UTC completion:** 2026-10-31T10:45:15.269195+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0e13ae079b1e4412b8b5685421d5fd81/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 8f3301f922804030a55d0f5dddd8d1e8</summary>
+
+**Why:** Execute exact independently reviewed S3 code transport for same-name m1769 recovery; review5bb255 and rootmemoccf218 retain prior ambiguity, single durable create, no Invoke, normal native adoption still required.
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/deployment-s3-code-transport-v1/s3_code_transport.py create --root . --memory 1769
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T10:45:55.202021+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8f3301f922804030a55d0f5dddd8d1e8/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9283bc9c944f499192cd916c12798cb3</summary>
+
+**Why:** Root regression of reserve-safe successor guard and zero-dispatch behavior without AWS calls or gate writes.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T10:46:05.262054+00:00 · **UTC completion:** 2026-10-31T10:46:05.576329+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9283bc9c944f499192cd916c12798cb3/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -223159,3 +223387,15 @@ Creation-intent issuance e2b391f59752484ab22a373c78cbd7ee succeeded and preserve
 Deployment retryf4660fa8fffc459f977a6622e5c2a140 failed after actual telemetry-layer publication, during direct ZIP upload in CreateFunction. The request connection closed without a valid response. No query invocation was attempted. A subsequent explicit GetFunctionConfiguration for harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769 returned ResourceNotFoundException (tool chunkd6e61e); this observation is retained as a point-in-time reconciliation, not proof of universal transport reliability. Existing telemetry-layer receipt is preserved for native reconciliation; no blind creation retry was issued.
 
 Independent review withheld the proposed zero-dispatch renewerv1 because native shared budget enumeration could read reserve ledgers if present. Review5fd650c7b16dd4d1719bd1a5a895dea4feb7f34eb56fc44a52e95d91b52daf21 requires a separately frozen successor that refuses reserve existence and guards reserve reads. The four guard tests passed but do not establish that missing invariant. No readiness/stress gate was renewed using the rejected proposal.
+
+
+### Verified recovery package pushed
+
+Commit ebce1071ee43feb6ee5e2cfb7f92daffa5892709 was pushed to origin/codex/lambda-granular-v3-r10; local and remote-tracking hashes were checked equal afterward. Only the explicit independently audited106-path allowlist was staged (101 changed files); unchanged selected files did not add changes. Credential-pattern scan of the allowlist found no matches. The commit preserves local source/build/canonical/input-gate evidence and real unsuccessful deployment receipts; it does not claim fresh deployment or measurement completion. Git whitespace checks flagged two frozen unified-patch blank context lines; those evidence bytes were preserved intentionally. Unrelated dirty work was left untouched.
+
+
+### Reviewed S3 control-plane recovery and protected reserve successor
+
+Staged transport3fb39614bb25933d8a745ea7866004bba95c5d8e62ea6da0946d58186b197b18 passed root8tests5ec7589fc8f84736b19811f225c2a0fc and independent8testsc23bdf6eed3a4451847714d5f47dfa31. Review5bb255406b864bccef2dc202b4594120d4c4332d15556487175ffb3c767ef4a4 binds exact inventory and root control-plane memo ccf2180b55b58abdd11f850473f34d27e6fe2b61bdab98b581908404c63d9467. Reconciliation83d9a6ab68324884b48e2593e277f9ed retained ResourceNotFound as an expected nonzero CLI result, never proof that the prior create did not run. Root accepts residual uncertainty only for creating/reconciling the same deterministic function name and unchanged bytes; no query uncertainty waiver or budget refund is implied. Actual local preflight5a99983c0b99404787c197e00c2afef5 passed before starting the separately recorded S3 create. A create response still requires normal native adoption.
+
+Zero-dispatch successorv2 fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24 resolves the reserve-access finding. Independent reviewe3cf912fb63465ca182847b4b87c6473c5fb82d6ce9aa591a7239fefbcb972ce binds the actual frozen packet; nine tests and metadata-only11-root check passed. Root regression9283bc9c944f499192cd916c12798cb3 also passed. The guards refuse existing reserve ledgers/symlinks and content opens while preserving genuine ordinary budget counts. No protected data was opened, and no readiness/stress gate has yet been renewed with this tool.

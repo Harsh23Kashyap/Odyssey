@@ -1,0 +1,40 @@
+{
+  "attempt_refund_allowed": false,
+  "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+  "created_utc_ns": 1793443410197893000,
+  "delayed_prior_create_policy": "Conflict is unresolved; perform read-only reconciliation; never automatically retry create.",
+  "function_name": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769",
+  "missing_lookup_is_proof_of_nonexecution": false,
+  "native_adoption_required": true,
+  "one_new_create_per_durable_intent": true,
+  "prior_create_outcome": "UNRESOLVED_TRANSPORT_FAILURE",
+  "query_invocation_allowed": false,
+  "references": [
+    {
+      "bytes": 13563,
+      "path": "evidence/actions/f4660fa8fffc459f977a6622e5c2a140/terminal.json",
+      "sha256": "a15e59cb64df6eb8ce435f0a7f519c7ea1893642de9dbb114404c53c41996be1"
+    },
+    {
+      "bytes": 1458,
+      "path": "evidence/actions/83d9a6ab68324884b48e2593e277f9ed/terminal.json",
+      "sha256": "b3985f557bd4eef2d8307bd6cb6b1ea451a41f0c6921a08fa0fdf863227adb0f"
+    },
+    {
+      "bytes": 277,
+      "path": "evidence/actions/83d9a6ab68324884b48e2593e277f9ed/command.stderr.log",
+      "sha256": "1d123f5ff0986bede03bbb961ae4c2e916b6e1c77d3daddbea15e7da71e36bba"
+    },
+    {
+      "bytes": 699,
+      "path": "evidence/qualification/deployment-s3-code-transport-v1/source-identities.json",
+      "sha256": "3d3626831ccf727bd5ea6f814978e82ee9fd968c50fd1021790bc56600c833aa"
+    }
+  ],
+  "reviewer": "/root",
+  "same_deterministic_function_name_required": true,
+  "schema_version": 1,
+  "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+  "status": "ROOT_ACCEPTS_SAME_NAME_CONTROL_PLANE_RECOVERY_UNCERTAINTY_ONLY",
+  "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+}

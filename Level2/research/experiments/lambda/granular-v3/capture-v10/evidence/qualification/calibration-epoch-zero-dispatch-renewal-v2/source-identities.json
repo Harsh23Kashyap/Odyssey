@@ -1,0 +1,26 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 7701,
+      "sha256": "f553267b248fae0fda1879186993be3518ab343c29f60967fc40da081e8e5ec5"
+    },
+    "pins.json": {
+      "bytes": 9435,
+      "sha256": "ab2babe0c5a31ac6c02eeb79b5a1f422eef9f9cad52e07db8e2b878100aa6c55"
+    },
+    "renew_zero.py": {
+      "bytes": 12534,
+      "sha256": "fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24"
+    },
+    "test_reserve_guard.py": {
+      "bytes": 3517,
+      "sha256": "71f14b8f0158da4619a094600777e98707b50e9cb612a98e9ef625887fd2aa7d"
+    },
+    "test_zero.py": {
+      "bytes": 3079,
+      "sha256": "2b451e8badc4eab2a9e9ba1b8ee594c50ae212de49fc472a61d69650cf0f20bf"
+    }
+  },
+  "schema_version": 1,
+  "status": "STAGED_RESERVE_GUARDED_ZERO_DISPATCH_RENEWAL_NOT_APPLIED"
+}

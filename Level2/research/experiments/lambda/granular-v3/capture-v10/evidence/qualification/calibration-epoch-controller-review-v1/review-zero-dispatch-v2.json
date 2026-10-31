@@ -1,0 +1,48 @@
+{
+  "apply_performed_by_reviewer": false,
+  "aws_calls_by_reviewer": 0,
+  "checks": [
+    "Reserve candidate paths come from the same native campaign_roots and ledger_path functions used by shared_budget_summary. All configured roots are covered.",
+    "Inspection and apply wrap native callbacks in metadata-only reserve absence/symlink refusal. Any existing ledger or symlink stops before content access.",
+    "Native _dispatch_count is preserved, with absence rechecked for reserve paths; ordinary ledgers retain actual native counts and absent reserve legitimately counts zero.",
+    "Process-local protected content-open guards cover builtins.open, io.open/Path.open and os.open; native assert_readable/access-audit reserve paths refuse, including a ledger appearing after preflight. Guards restore on context exit.",
+    "Original query/auditor-start/Lambda Invoke barriers remain in place. Native run_block executes unchanged under these guards, with before/after query and auditor ledger byte identities required to match.",
+    "Readiness requires all 40 native cells complete. Stress requires 14 complete plus 2 native proven resource-infeasible cells; pending/fatal/unknown state does not become success.",
+    "Apply requires actual fresh-generation deploy-index output, normal launch gates, exact tool review and campaign lock. It emits a real native action, preserves gate history and checks the resulting native gate; no copied success result is used."
+  ],
+  "independent_validation": {
+    "actual_absence_metadata_action": "0e13ae079b1e4412b8b5685421d5fd81",
+    "actual_absent_reserve_ledgers": 11,
+    "actual_native_roots_checked": 11,
+    "reserve_content_opens": 0,
+    "scope": "Disposable native-budget fixtures, guarded fake transport and restoration; no AWS or actual apply.",
+    "tests_action": "1aedf957672a4b1cadb468f240ce0bd5",
+    "tests_passed": 9
+  },
+  "inventory_ref": {
+    "bytes": 785,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/source-identities.json",
+    "sha256": "0aeb99de7a83396a8dbd0bb139de953dcaa565ef1f0f09a9808785badff2372a"
+  },
+  "limits": [
+    "Root alone may apply the pinned wrapper after actual fresh deployment succeeds and all normal preconditions pass.",
+    "Apply may perform native read-only AWS configuration/archive validation; Lambda invocation and auditor session creation remain prohibited.",
+    "This review grants zero-dispatch readiness/stress gate renewal only, not query, model, confirmation or reserve admission.",
+    "No source, gate, cloud or reserve-content writes/reads were performed by the reviewer. Synthetic reserve fixtures are explicitly test-only."
+  ],
+  "pins_ref": {
+    "bytes": 9435,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/pins.json",
+    "sha256": "ab2babe0c5a31ac6c02eeb79b5a1f422eef9f9cad52e07db8e2b878100aa6c55"
+  },
+  "query_admission": false,
+  "resolved_finding": "ZERO-RESERVE-1",
+  "resolves_review": "evidence/qualification/calibration-epoch-controller-review-v1/review-zero-dispatch-v1.json",
+  "reviewer": "/root/epoch_adapter_review",
+  "status": "BOUNDED_GO_FOR_NATIVE_ZERO_DISPATCH_GATE_RENEWAL_NOT_QUERY_ADMISSION",
+  "tool_ref": {
+    "bytes": 12534,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py",
+    "sha256": "fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24"
+  }
+}
