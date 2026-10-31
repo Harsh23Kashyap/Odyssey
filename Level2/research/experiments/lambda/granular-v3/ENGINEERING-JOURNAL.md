@@ -1,5 +1,19 @@
 # Granular v3 — engineering journal
 
+<!-- CURRENT ENGINEERING STATE BEGIN -->
+## Current state
+
+- **Full next-phase goal remains incomplete.** No discovery block, new fitted model, confirmation block or reserve capture has started.
+- **Calibration:** 41 of 48 cells complete; one cell exhausted its fixed cap; six cells remain. Completed-cell checks are linked in the chronological entries below.
+- **Cloud execution:** stopped after AWS authentication expired. Attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` remains charged and unresolved. Source review confirms a pre-send credential failure, but no resolution has been appended. Auditor session settlement remains separate.
+- **Active source:** unchanged c21/f001 controller with retained 4e/227b calibration worker. The V5 controller-repair candidate is staged and source-reviewed; it is not installed or capture-qualified.
+- **Local work running:** reviewed reclaim of exactly eight already archived old host executables. Per-file progress exists; final completion and space verification are pending. The lossless archive is retained.
+- **Performance comparison:** first pair failed because evidence directories changed during candidate validation. Only the baseline completed; no parity or speedup is claimed. Repeat with writers quiescent after reclaim and verification.
+- **Next dependencies:** finish and verify reclaim; complete local repair proofs; renew AWS authentication; positively reconcile query and auditor accounting; renew affected source/build/admission gates before capture.
+
+This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T20:52:25.263148+00:00.
+<!-- CURRENT ENGINEERING STATE END -->
+
 ## Read this first: the experiment in plain English
 
 We are trying to predict how long a SQL query will take on an AWS Lambda worker **before executing that query**. Shyam's requested setup puts Parquet data in S3, runs DataFusion on Lambda, keeps scale factors at or below 10, and changes Lambda memory as the resource control. This next phase adds detailed measurement so later model experiments can use saved evidence instead of repeatedly collecting the same workload.
