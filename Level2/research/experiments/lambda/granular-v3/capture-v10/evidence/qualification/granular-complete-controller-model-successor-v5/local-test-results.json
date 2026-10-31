@@ -1,0 +1,36 @@
+{
+  "actual_append": false,
+  "actual_locks": false,
+  "actual_protected_data": false,
+  "actual_sdk": false,
+  "command_protocol": {
+    "chunk": "f8ec4d",
+    "tests": 7
+  },
+  "composition": {
+    "chunk": "9b06f8",
+    "tests": 4
+  },
+  "finite_closure": {
+    "chunk": "617100",
+    "tests": 4
+  },
+  "free_bytes": 52132130816,
+  "fullqual": false,
+  "native_equality_proof": false,
+  "preserved_fixture_failure": {
+    "chunk": "c021e2",
+    "failure": "temp Path /var vs resolved /private/var, corrected fixture root.resolve only",
+    "targeted_pass": "ae1c8b/617100"
+  },
+  "rich_model": {
+    "chunk": "f8ec4d",
+    "seconds": 9.948,
+    "tests": 1
+  },
+  "status": "FOCUSED_COMPOSED_TESTS_PASS_NOT_FULL_QUALIFICATION",
+  "typed_consumers": {
+    "chunk": "9b06f8",
+    "tests": 8
+  }
+}

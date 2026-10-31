@@ -1,0 +1,51 @@
+--- current/python/model_production_adapter/runtime/core.py
++++ candidate/python/model_production_adapter/runtime/core.py
+@@ -168,4 +168,47 @@
+     model=tune(train,variant,store,old,old.filter_auxiliary(aux,held),objective,aux_store);pred.extend(predict(model,r,store,old)[objective]for r in held);actual.extend(r['targets'][objective]for r in held);audit.append({'training_cells':sorted(r['cell_id']for r in train),'held_cells':sorted(r['cell_id']for r in held),'selected_alpha':model['alpha'],'selected_lambda':model.get('lambda_aux',0),'inner_grid':model['grid_validation']})
+    final=tune(rows,variant,store,old,aux,objective,aux_store);models[variant]=final;results[variant]={'mape_percent':score(actual,pred),'complexity':complexity(final,old),'outer_folds':audit,'evaluation_cell_ids':sorted(r['cell_id']for r in rows)}
+   out[objective]={'selected':choose(results,objective=='query_collect_ns'),'results':results,'models':models}
+- scope=make_audit_scope(rows,aux);return {'schema':'STAGED_EXECUTABLE_DISCOVERY_CORE_V1','not_deployable':True,'static_identity':store.snapshot(),'static_registry_sha256':store.registry_sha,'audit_scope':scope,'audit_scope_sha256':digest(scope),'objectives':out,'discovery_cell_ids':sorted(r['cell_id']for r in rows)}
++ scope=make_audit_scope(rows,aux);diagnostics=dimension_holdouts(rows,store,old,{name:report['selected']for name,report in out.items()},aux,aux_store);return {'dimension_holdout_diagnostics':diagnostics,'schema':'STAGED_EXECUTABLE_DISCOVERY_CORE_V1','not_deployable':True,'static_identity':store.snapshot(),'static_registry_sha256':store.registry_sha,'audit_scope':scope,'audit_scope_sha256':digest(scope),'objectives':out,'discovery_cell_ids':sorted(r['cell_id']for r in rows)}
++
++
++def dimension_holdouts(rows, store, old, selections, aux=(), aux_store=None,
++                       dimensions=('query', 'scale_factor', 'memory_mb')):
++ """Discovery diagnostics only; never feed these scores into candidate selection."""
++ rows_contract(rows);store.assert_closure()
++ f.need(set(selections)=={'handler_ns','query_collect_ns'} and all(v in ORDER for v in selections.values()),'HOLDOUT_SELECTIONS')
++ f.need(set(dimensions)<= {'query','scale_factor','memory_mb'} and len(set(dimensions))==len(dimensions),'HOLDOUT_DIMENSIONS')
++ source_scope=make_audit_scope(rows,aux);output={}
++ for objective,variant in selections.items():
++  output[objective]={}
++  for dimension in dimensions:
++   groups=[]
++   for value in sorted({r[dimension] for r in rows}):
++    held=[r for r in rows if r[dimension]==value];train=[r for r in rows if r[dimension]!=value]
++    safe=old.filter_auxiliary(aux,held,dimension)
++    item={'held_out':value,'candidate':variant,'objective':objective,
++          'training_cell_ids':sorted(r['cell_id']for r in train),
++          'held_cell_ids':sorted(r['cell_id']for r in held),
++          'auxiliary_training_cell_ids':sorted(r['cell_id']for r in safe)}
++    # Ten training cells is the declared minimum for this diagnostic route;
++    # nested five-fold tuning/component fitting is never replaced by in-sample fit.
++    if len(train)<10:
++     item.update(status='UNAVAILABLE',reason='INSUFFICIENT_TRAINING_CELLS_FOR_NESTED_FIVE_FOLD',minimum_training_cells=10)
++    else:
++     try:
++      model=tune(train,variant,store,old,safe,objective,aux_store)
++      predictions=[predict(model,row,store,old)[objective]for row in held]
++      actual=[row['targets'][objective]for row in held]
++      positive=[(a,p)for a,p in zip(actual,predictions)if a>0]
++      item.update(status='EVALUATED',selected_alpha=model['alpha'],selected_lambda=model.get('lambda_aux',0),
++                  fitted_model_sha256=digest(model),training_targets_sha256=digest([{k:r[k]for k in ('cell_id','targets')}for r in sorted(train,key=lambda r:r['cell_id'])]),
++                  tuning_audit=model['grid_validation'],operator_crossfit=model.get('operator_crossfit',[]),
++                  predictions=[{'cell_id':row['cell_id'],'predicted_ns':pred,'actual_ns':target}for row,pred,target in zip(held,predictions,actual)],
++                  mape_percent=score([a for a,p in positive],[p for a,p in positive])if positive else None,percentage_denominator=len(positive),zero_actual_count=len(actual)-len(positive))
++     except old.Unavailable as error:
++      item.update(status='UNAVAILABLE',reason=str(error))
++     except ValueError as error:
++      if str(error)not in ('NO_SUPPORTED_PREDICTIONS','NO_MAIN_COMPONENT_CELLS'):raise
++      item.update(status='UNAVAILABLE',reason=str(error))
++    groups.append(item)
++   output[objective][dimension]={'status':'DISCOVERY_DIMENSION_HOLDOUT_NOT_CONFIRMATION_OR_SELECTION','folds':groups}
++ return {'schema_version':1,'status':'DISCOVERY_ONLY_DIAGNOSTICS_NOT_SELECTION','source_scope_sha256':digest(source_scope),'selected_candidates':dict(selections),'auxiliary_related_query_ids':{r['cell_id']:r.get('related_query_ids')for r in aux},'objectives':output}

@@ -1,0 +1,41 @@
+{
+  "checks": [
+    "Frozen inventory/allthin logicalcandidate and existingbefore refs exact size/SHA verified; no duplicated large bindings required",
+    "All64 contract hashes and both model pinmaps match final candidate overrides/currentunchangedbytes; bothmaps explicitly pinhelper",
+    "Platform/excluded exact reviewedtypedV2 bytes; helper all originalfunctions ASTidentical V2 with only exact11dependency_refs/source_paths/dependency_paths additions",
+    "All other V4 science/controller/model/reserve/cache bytes unchanged;8 existingfile deltas are intended closure/consumer/pin/contract paths plushelper and11existinghistoricalrows",
+    "Archive appends finite11 after originalepochapproval and archivedcatalog guards; guardprecedence refusal test passed",
+    "Admission pureunion cachekey includes exactpresendpathset; auditor exacthistoricalset adds11 and freshlychecks all11bodies; literalmanagedset addshelperonly",
+    "Historical refs are explicit exactsourcearchives/log/error/recovery subject+tool; no broad evidence/vendor/config exemption or runtimeartifactrelabelling",
+    "No actualintent/terminal/review/ledger dynamic values embedded as future source hashes; recoverystilloriginalsource and laterconsumers immutablehistoricalmapping"
+  ],
+  "contract_sha256": "9bf1476ab952f740fac2eee6199bd3e434d17dfb028ffa4a49efe8203bab76e9",
+  "counts": {
+    "create": 3,
+    "future_pointer_operations": 24,
+    "historical_dependencies": 11,
+    "logical_source_rows": 78,
+    "managed": 64,
+    "operational": 67,
+    "replace": 20,
+    "source_changes": 23
+  },
+  "findings": [],
+  "inventory_sha256": "8471801d24b6b2ba8aea2ca4c179a29004733d0f86e02d7dbe5b4be02ef44581",
+  "limits": [
+    "Thin manifest authority requires downstream builders/installers resolving candidate_ref rather than assuming physicalcandidate tree contains78files",
+    "Source-only expected native equality is not actual24413proof; newfinite64review/pointer/projection/24operation prequalificationrepair installer/rootcontext/fullqualification stillrequired",
+    "No actual capture qualification, sourceinstallation, gate, append, SDK, lock, fullproof or protecteddata access",
+    "Existing reserve/cache tests are preserved prior evidence, not rerun claimed V5 tests; no universal secrecy or nativeproductionfit claim"
+  ],
+  "status": "BOUNDED_SOURCE_ONLY_GO_NOT_CAPTURE_QUALIFICATION_OR_INSTALLATION",
+  "tests": {
+    "chunk": "c23217",
+    "command_protocol": 7,
+    "composition": 4,
+    "finite_dependencies": 4,
+    "scope": "Small source/temp fixtures, documented synthetic subject/IO seams; no fullclosure",
+    "status": "PASS",
+    "typed_consumers": 8
+  }
+}

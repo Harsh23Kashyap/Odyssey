@@ -1,0 +1,22 @@
+{
+  "preserved_v4": true,
+  "refs": [
+    {
+      "bytes": 44851,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/inventory.json",
+      "sha256": "47a74d7b6cddb6b6babd257ee16bb7c0dc9586b411b109e9810afa8cbb059859"
+    },
+    {
+      "bytes": 4286,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/inventory.json",
+      "sha256": "15932cf30ab248ffc2470236968e36d11398c5be547548adc3162167814f32ba"
+    },
+    {
+      "bytes": 2320,
+      "path": "evidence/qualification/typed-presend-consumer-independent-review-v2/review.json",
+      "sha256": "643e22a83b20580facfc046d57b77b0bac5942dd604392585ac7c866928e1d55"
+    }
+  ],
+  "status": "SOURCE_ONLY_COMPOSITION_HISTORY_NOT_NEW_APPROVAL",
+  "thin_reference_manifest": true
+}

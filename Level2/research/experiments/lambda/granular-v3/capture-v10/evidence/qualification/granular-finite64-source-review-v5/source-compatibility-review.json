@@ -1,0 +1,183 @@
+{
+  "active_source_changed": false,
+  "candidate_contract_ref": {
+    "bytes": 9393,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/calibration_epoch_auditor_contract.json",
+    "sha256": "9bf1476ab952f740fac2eee6199bd3e434d17dfb028ffa4a49efe8203bab76e9"
+  },
+  "cloud_admission": false,
+  "controller_only_dependency_refs": [
+    {
+      "bytes": 23297,
+      "path": "evidence/actions/d89b79c579c145d4846bdb959413fe5e/command.stderr.log",
+      "sha256": "19bd95c19285ec27a17ce46fce2008059896c16d4175218f973e9cb5c9b2a313"
+    },
+    {
+      "bytes": 326,
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/3af82a01-85e5-4f77-bb33-972a9ce63214/controller-error.json",
+      "sha256": "ba584209e77040eef97d26f2c72170b204a4a16949d8e261e6a65631c3cbe50d"
+    },
+    {
+      "bytes": 7199,
+      "path": "evidence/qualification/credential-presend-recovery-candidate-v2/recover.py",
+      "sha256": "7974ad0715d07f4174eac89f3db89613f8e3695ff62603374801582ee2929f8a"
+    },
+    {
+      "bytes": 4701,
+      "path": "evidence/qualification/credential-presend-recovery-candidate-v2/subject.json",
+      "sha256": "e3de2f2a0e6b38fb816e5b06c1ba8ffd65e1baf539f1a04d988de6ef9fe9c356"
+    },
+    {
+      "bytes": 179339,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-historical-source/2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da",
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "bytes": 83458,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-historical-source/bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf",
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "bytes": 17469,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/0ce924a118e3ad98a2c71293541508efc1b3e0f84fb1b80272394829ba656262",
+      "sha256": "0ce924a118e3ad98a2c71293541508efc1b3e0f84fb1b80272394829ba656262"
+    },
+    {
+      "bytes": 54779,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/0e7b790ccb6aa2ca34803c6878aaead7db9108eee4e3fba0aa66008b647967f9",
+      "sha256": "0e7b790ccb6aa2ca34803c6878aaead7db9108eee4e3fba0aa66008b647967f9"
+    },
+    {
+      "bytes": 34984,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/3340dfd41a217eea8a8418eabeab1a00c68a21057b75c3b094c0fc33d2e1f17e",
+      "sha256": "3340dfd41a217eea8a8418eabeab1a00c68a21057b75c3b094c0fc33d2e1f17e"
+    },
+    {
+      "bytes": 101908,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/38f95561c553c7e76d9da6d23d30a779dcfb0403a254cb98562e92e12cc0b0e8",
+      "sha256": "38f95561c553c7e76d9da6d23d30a779dcfb0403a254cb98562e92e12cc0b0e8"
+    },
+    {
+      "bytes": 5570,
+      "path": "evidence/qualification/typed-presend-consumer-candidate-v2/archived-sdk/ce0b1a834589d6d8a9860b3d299bc34f6538cfd63cd641abd56ac9e35805de57",
+      "sha256": "ce0b1a834589d6d8a9860b3d299bc34f6538cfd63cd641abd56ac9e35805de57"
+    }
+  ],
+  "findings": [],
+  "independent_review_refs": [
+    {
+      "bytes": 2667,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-independent-review-v5/review.json",
+      "sha256": "e754a94dcb108546c5f65e0ebbd924638807aee8bbdcd541c7a5198b3006446d"
+    },
+    {
+      "bytes": 2320,
+      "path": "evidence/qualification/typed-presend-consumer-independent-review-v2/review.json",
+      "sha256": "643e22a83b20580facfc046d57b77b0bac5942dd604392585ac7c866928e1d55"
+    },
+    {
+      "bytes": 2215,
+      "path": "evidence/qualification/credential-presend-recovery-independent-review-v2/review.json",
+      "sha256": "7aff31cc6cf4f0f37cd7674eb7a39738b764cd5b1fea041427e9a0b95f5b3d60"
+    }
+  ],
+  "installation_approved": false,
+  "limitations": [
+    "SOURCE_ONLY. No actual recovery append, installation, fullqualification, native equality or cloud admission established.",
+    "Use independently reviewed PRE_QUALIFICATION_CONTROLLER_REPAIR context only with exact settlement proof and stop/accounting invariants; do not mint or waive scientificgates.",
+    "Fresh projectednativeproof, exact24operationinstaller/context/rootreview and allaffected source/build/runtime/scientific admission remain required before capture."
+  ],
+  "managed_source_hashes": {
+    "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62",
+    "python/actions.py": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+    "python/archive.py": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1",
+    "python/archive_auditor_session.py": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858",
+    "python/auxiliary_roles.py": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40",
+    "python/calibration_epoch_admission.py": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37",
+    "python/calibration_epoch_platform.py": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd",
+    "python/calibration_epoch_reference_map.py": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f",
+    "python/calibration_epoch_runtime.py": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87",
+    "python/calibration_epoch_runtime_binding.json": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e",
+    "python/campaign.py": "16c7409256d6ad94a668298252ef2ba70bbb8b41add26bd11120aa72f7658784",
+    "python/controller.py": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15",
+    "python/helper_capture.py": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+    "python/layer_boundary.py": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472",
+    "python/model_production_adapter/__init__.py": "cce628792d9e89dabff4eeb21a856994036bdfc8b07c2f0bba377b007cdaff86",
+    "python/model_production_adapter/analysis/model-protocol.json": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486",
+    "python/model_production_adapter/auxiliary.py": "bf486898083bbe82eeb7547714ab7248b01bf81f99223c0a1b8bb10494955bce",
+    "python/model_production_adapter/cli.py": "7c9a4ed3a7be7c77a7fcf1d4c9e0ecbe129a58c864a793dbaa3075dd8a9dd8b0",
+    "python/model_production_adapter/controller_bridge.py": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867",
+    "python/model_production_adapter/excluded.py": "e683519c32e3b98ebd8d00378e9996199dec4beb344c23ace23a8ba9a2747713",
+    "python/model_production_adapter/issuer-pins.json": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b",
+    "python/model_production_adapter/native_issuer.py": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819",
+    "python/model_production_adapter/operations_hook.py": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd",
+    "python/model_production_adapter/pipeline.py": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419",
+    "python/model_production_adapter/population.py": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470",
+    "python/model_production_adapter/population_assembler.py": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+    "python/model_production_adapter/promotion.py": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc",
+    "python/model_production_adapter/refit.py": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a",
+    "python/model_production_adapter/runtime/adapter-pins.json": "0ed69a42fb41913d876a85de041957138e1f2e210914298efbcc5dc64d59ed58",
+    "python/model_production_adapter/runtime/core.py": "15377106ac1fb17e9b977dd0d369ee34656f890bb6a0c2038035189592a9de8e",
+    "python/model_production_adapter/runtime/foundation.py": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229",
+    "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626",
+    "python/model_production_adapter/runtime/legacy/actions.py": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+    "python/model_production_adapter/runtime/legacy/application_timing.py": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+    "python/model_production_adapter/runtime/legacy/closure.json": "6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae",
+    "python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+    "python/model_production_adapter/runtime/legacy/historical_transfer.py": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c",
+    "python/model_production_adapter/runtime/legacy/historical_v2_inference.py": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343",
+    "python/model_production_adapter/runtime/legacy/legacy_science.py": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30",
+    "python/model_production_adapter/runtime/legacy/plan_diff.py": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+    "python/model_production_adapter/runtime/legacy/reporting.py": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9",
+    "python/model_production_adapter/runtime/legacy/rust_debug.py": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22",
+    "python/model_production_adapter/runtime/legacy/static_descriptor_parser.py": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e",
+    "python/model_production_adapter/runtime/legacy/workloads.py": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7",
+    "python/model_production_adapter/runtime/schema4.py": "fbdd1e13c3b3a4644b2916a083bce5cd76a7dd4f950648ba12aa349d72f43bdb",
+    "python/model_production_adapter/scientific_loader.py": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735",
+    "python/output_fixture_contract.py": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d",
+    "python/platform_logs.py": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4",
+    "python/presend_resolution.py": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51",
+    "python/record_command.py": "c3c314086a920fbacd1a07d08faa826ef6816369fff82f3c552520c2a2ab1f31",
+    "python/remote_archive.py": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+    "python/t_witness.py": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+    "python/worker_roles.py": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567",
+    "tests/test_archive_auditor_session.py": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349",
+    "tests/test_controller_auditor_dispatch_gate.py": "c35d879f12d334aa660e8c17bc991b0c4907c6bc362c95e6de22d1c0363224d7",
+    "tests/test_controller_auditor_generation_bridge.py": "e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28",
+    "tests/test_controller_auditor_recovery.py": "abe055886c341678baa87ab7170b501ea266b7a73de73ee60a77fed6c9b64ca7",
+    "tests/test_controller_partial_audit.py": "fbc3dadfb442c7cbae534e495a94fe21aad4f4cebe6ae5cdc7b2e638097428e7",
+    "tests/test_operations.py": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5",
+    "tests/test_platform_logs.py": "4678bccd3b670df5e755a11b542d4553114ae6f781ef474b043f90f5a36bff81",
+    "tests/test_platform_scope.py": "ea758a3df23594e8463d91ecc887fd3b492aede031019eca914979e4fcedf79e",
+    "tests/test_recorder_fail_stop.py": "026c3a66219f75adc935e8774f25ee6dc36897db71b934bcd44a90e2252abb08",
+    "tests/test_remote_archive_partial_not_run.py": "4328a1ebae372cb87cbbb6ce5ccc480c8c9a8b3192a3a6723ba2204cc8256fa5",
+    "tests/test_session_rotation.py": "3147d95053a82cfc546fecae4f49f62e39e3f4a8d97c298aac0e1a67adbb2da5"
+  },
+  "managed_subject_count": 64,
+  "prior_review_pointer_ref": {
+    "bytes": 244,
+    "path": "python/calibration_epoch_auditor_review.json",
+    "sha256": "8fb000cfa54cbbcab4444f7da5332d71cbd3cb58ca04c8cc2fde4ed597c001ef"
+  },
+  "reviewed_utc_ns": 1793479871472030000,
+  "reviewer": "Codex root; exact thin V5 candidate, managed contract, dependency bytes and independent source review inspected",
+  "schema_version": 1,
+  "source_contract_ref": {
+    "bytes": 9393,
+    "path": "python/calibration_epoch_auditor_contract.json",
+    "sha256": "9bf1476ab952f740fac2eee6199bd3e434d17dfb028ffa4a49efe8203bab76e9"
+  },
+  "source_contract_ref_scope": "Expected canonical bytes only after separately reviewed installation; current contract unchanged",
+  "source_inventory_ref": {
+    "bytes": 25372,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v5/inventory.json",
+    "sha256": "8471801d24b6b2ba8aea2ca4c179a29004733d0f86e02d7dbe5b4be02ef44581"
+  },
+  "status": "BOUNDED_GO_FOR_CALIBRATION_EPOCH_AUDITOR_SOURCE_COMPATIBILITY_NOT_CLOUD_ADMISSION",
+  "verified": [
+    "All99packet members and78logical source refs checked;64managedhashes+11historicaldependencies matched.",
+    "67operational rows and11immutabledependency rows;23sourcechanges20replace3create plus stagedpointer24.",
+    "Typedconsumer proofchecks preserved, originalscientificcode unchanged, finitearchive/admission/auditor guards and modelpins independently reviewed.",
+    "Thinmanifest resolves exact existingrefs; no implied commonphysicalcandidate tree or performancechange."
+  ]
+}

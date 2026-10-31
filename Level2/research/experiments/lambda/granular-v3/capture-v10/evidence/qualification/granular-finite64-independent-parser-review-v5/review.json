@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "ActualV5 review_dependency_paths(refresh=True) accepts exact futurecanonical contract/review/pointer in temporaryroot",
+    "All64 managed hashes resolved via authoritative thincandidate_refs; eleven rootreview historicalrefs exactly equal composition refs and literalhelper set",
+    "All review/inventory/contract/independent/priorpointer/dependency refs freshly size/SHA verified",
+    "Actual helper.source_paths validates all11 temporarycopied small proofsource/log dependencies; changed originalcontroller archive/body and ordinaryfile refuse",
+    "Review bytes/canonicalcontract/pointerhash tamper refuse; added missingdependency refuses actualsourcevalidator",
+    "Active original contract and pointer bytes unchanged before/after"
+  ],
+  "contract_sha256": "9bf1476ab952f740fac2eee6199bd3e434d17dfb028ffa4a49efe8203bab76e9",
+  "execution": {
+    "chunk": "1b2eb0",
+    "kind": "direct local tempmetadata/dependencyfixture; no record_command",
+    "status": "PASS"
+  },
+  "limits": [
+    "This tests actual dependencyparser and finite source helper, not full auditor historical/native equality replay",
+    "Extra dependency refusal exercised missingref; full auditor exactset enforcement source-reviewed in e754a V5review, not full replayed here",
+    "No actualinstall/fullproof/SDK/operational lock/protectedmetadata/data; copied only eleven small ordinary dependencies in temporaryroot",
+    "No installation/capture/cloud admission authorization"
+  ],
+  "pointer_sha256": "426574c7d46710ca2d01fb25509d9ebb40305a929f4798be896e408ad167aabe",
+  "root_review_sha256": "fa57dbd6edcb1632628fb6189b3e878d83498602ae12c4ea4074c8166f120c24",
+  "status": "BOUNDED_SOURCE_ONLY_DEPENDENCY_PARSER_GO_NOT_INSTALL_AUTHORITY"
+}

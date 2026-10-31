@@ -1,0 +1,81 @@
+--- current/python/model_production_adapter/runtime/schema4.py
++++ candidate/python/model_production_adapter/runtime/schema4.py
+@@ -74,7 +74,7 @@
+     winner=validate_grid(fold['inner_grid'],fold['training_cells'],variant,rich_allowed=c.rich_auxiliary_ready(store),scope=scope,auxiliary=allowed_auxiliary(scope,list(scope['auxiliary']),fold['held_cells']));f.need(f.number(fold.get('selected_alpha'))and f.number(fold.get('selected_lambda'))and fold['selected_alpha']==winner['alpha']and fold['selected_lambda']==winner['lambda_aux'],'FOLD_TUNING_WINNER')
+    winner=validate_grid(model['grid_validation'],ids,variant,rich_allowed=c.rich_auxiliary_ready(store),scope=scope,auxiliary=list(scope['auxiliary']));f.need(model['alpha']==winner['alpha']and model.get('lambda_aux',0)==winner['lambda_aux'],'FINAL_TUNING_WINNER')
+   f.need(report['selected']==c.choose(report['results'],objective=='query_collect_ns'),'SELECTION_CHANGED')
+- f.need(set(bundle['objectives'])=={'handler_ns','query_collect_ns'},'MISSING_OBJECTIVE');return store
++ f.need(set(bundle['objectives'])=={'handler_ns','query_collect_ns'},'MISSING_OBJECTIVE');validate_dimension_holdouts(bundle,store,old);return store
+ 
+ def safe_legacy_ridge(stage,features,old):
+  import numpy as np
+@@ -126,13 +126,29 @@
+ def replay(bundle,receipt,old):
+  verify(receipt,'receipt_sha256');finite_tree(receipt);snapshot=receipt['original_snapshot'];f.need(receipt.get('record_type')=='PREDICTION_BEFORE_INVOKE'and receipt.get('schema_version')==4 and type(receipt.get('issued_utc_ns'))is int and receipt['issued_utc_ns']>0 and receipt.get('requires_plan_parity')is True,'RECEIPT_SCHEMA');f.need(all(receipt[k]==snapshot[k]==receipt['request'][k]for k in ('campaign_id','block','cell_id','attempt_id'))and receipt['preinvoke_identities']==snapshot['row']['identities']and receipt['identities']==snapshot.get('execution_identities',snapshot['row']['identities'])==receipt['request'].get('expected_identities',receipt['request'].get('identities'))and receipt['feature_sha256']==c.digest(snapshot['row']['features'])and receipt['target_boundary']==bundle['target_boundary'],'RECEIPT_ORIGINAL_CONTEXT');f.need(receipt['model_sha256']==bundle['model_sha256']and receipt['request_canonical_sha256']==c.digest(receipt['request'])and receipt['request_sha256']==hashlib.sha256((json.dumps(receipt['request'],indent=2,sort_keys=True,allow_nan=False)+'\n').encode()).hexdigest(),'REPLAY_IDENTITY');snapshot=static_snapshot(receipt['original_snapshot']);original_payload_binding(bundle,snapshot,receipt['request']);pred=predict(bundle,snapshot['row'],old);f.need(receipt.get('historical_v2_prediction')==historical_prediction(bundle,snapshot,old),'REPLAY_HISTORICAL_PREDICTION');f.need(pred['handler_ns']==receipt['predictions_ns']and pred['query_collect_ns']==receipt['secondary_predictions_ns'],'REPLAY_NUMERIC_MISMATCH');return {'status':'REPLAYED_ORIGINAL_PREDICTION','receipt_sha256':receipt['receipt_sha256'],'original_issued_utc_ns':receipt['issued_utc_ns'],'predictions':pred}
+ 
++def rich_ridge_arithmetic(ridge,features):
++ """Explain the frozen weighted wall ridge; never fit or change preprocessing."""
++ p=ridge['preprocessor'];z=f.transform(p,features);names=p['features'];terms=(z*ridge['coefficients']).tolist();score=ridge['intercept']+float(z@f.np.asarray(ridge['coefficients'],dtype=float));f.need(f.number(score),'NONFINITE_PREDICTION_SCORE');clipped=min(700,max(-20,score));inverse=math.expm1(clipped);details=[]
++ for i,name in enumerate(names):
++  raw=features[name];transformed=f._value(raw,name,set(p['log1p']),set(p['nullable']));imputed=transformed is None
++  details.append({'name':name,'raw':raw,'transform':'log1p'if name in p['log1p']else 'identity','transformed_before_imputation':transformed,'imputed':imputed,'training_imputation':p['imputation'][i],'transformed':p['imputation'][i]if imputed else transformed,'training_mean':p['mean'][i],'training_std':p['std'][i],'standardized':float(z[i]),'coefficient':ridge['coefficients'][i],'weighted_term':terms[i]})
++ prediction=f.predict(ridge,features)
++ return {'features':details,'intercept':ridge['intercept'],'log_duration_score':score,'score_clip_bounds':[-20,700],'clipped_score':clipped,'score_clip_applied':clipped!=score,'inverse_before_nonnegative_clamp_ns':inverse,'nonnegative_clamp_applied':inverse<0,'predicted_ns':prediction,'output_unit':'ns','target_transform':'log1p_ns','inverse':'max(0,expm1(clip(score,-20,700)))'}
++
++
+ def explanation(bundle,row,old):
+  store=validate(bundle,old);pred=predict(bundle,row,old);out={}
+  for objective,report in bundle['objectives'].items():
+   model=report['models'][report['selected']]
+   if model['candidate']in ('A','B','C'):
+    cell=store.lookup(row);original=dict(row,nodes=[{'node_id':n['node_id'],'name':n['name'],'family':n['family'],'partition_count':n['features']['partition_count'],'static_features':{k:n['features'][k]for k in old.NODE_FEATURES}}for n in cell['nodes']]);out[objective]=old.explain_prediction(model,original);continue
+-  features=c.summary(model['operators'],row,store,model['candidate'],old);ridge=model['weighted_query_wall'];z=f.transform(ridge['preprocessor'],features);out[objective]={'query_features':features,'standardized':z.tolist(),'coefficients':ridge['coefficients'],'intercept':ridge['intercept'],'weighted_terms':(z*ridge['coefficients']).tolist(),'query_prediction_ns':pred[objective]['query_collect_ns'],'note':'Predicted overlapping operator work summarizes inputs; not additive measured wall.'}
++  features=c.summary(model['operators'],row,store,model['candidate'],old);ridge=model['weighted_query_wall'];z=f.transform(ridge['preprocessor'],features);wall=rich_ridge_arithmetic(ridge,features)
++  outer=old.explain_prediction(dict(model,candidate='B'),row)['stages'];stages={}
++  for name,arithmetic in outer.items():
++   arithmetic=dict(arithmetic);inverse=math.expm1(arithmetic['clipped_score']);arithmetic.update(output_unit='ns',score_clip_bounds=[-20,700],score_clip_applied=arithmetic['clipped_score']!=arithmetic['log_duration_score'],inverse_before_nonnegative_clamp_ns=inverse,nonnegative_clamp_applied=inverse<0);stages[name]=arithmetic
++  f.need('query_collect_ns'not in stages,'RICH_OUTER_QUERY_STAGE_DUPLICATED');stages['query_collect_ns']=wall;handler=sum(stage['predicted_ns']for stage in stages.values())
++  f.need(handler==pred[objective]['handler_ns']and wall['predicted_ns']==pred[objective]['query_collect_ns']and all(stage['predicted_ns']==pred[objective][name]for name,stage in stages.items()),'WORKED_PREDICTION_NUMERIC_MISMATCH')
++  out[objective]={'query_features':features,'standardized':z.tolist(),'coefficients':ridge['coefficients'],'intercept':ridge['intercept'],'weighted_terms':(z*ridge['coefficients']).tolist(),'query_prediction_ns':pred[objective]['query_collect_ns'],'candidate':model['candidate'],'objective':objective,'output_unit':'ns','stages':stages,'handler_sum_terms_ns':{name:stage['predicted_ns']for name,stage in stages.items()},'predicted_handler_ns':handler,'objective_prediction_ns':pred[objective][objective],'note':'Only predicted disjoint outer stages plus query wall are added for handler time. Predicted overlapping operator work summarizes query inputs; it is not added as measured wall.'}
+  return out
+ 
+ def load(path,old):
+@@ -160,3 +176,38 @@
+ def issue_schema3(bundle,snapshot,path,old):
+  """Exact legacy numerical/receipt route; adds durable file publication only."""
+  f.need(bundle.get('schema_version')==3,'SCHEMA3_ROUTE_ONLY');old.validate_bundle(bundle);result=old.receipt(bundle,snapshot);write_immutable(path,result);return result
++
++
++def validate_dimension_holdouts(bundle,store,old):
++ diagnostics=bundle.get('dimension_holdout_diagnostics');scope=bundle['audit_scope']
++ f.need(isinstance(diagnostics,dict) and diagnostics.get('schema_version')==1 and diagnostics.get('status')=='DISCOVERY_ONLY_DIAGNOSTICS_NOT_SELECTION','DIMENSION_DIAGNOSTICS_REQUIRED')
++ f.need(diagnostics.get('source_scope_sha256')==c.digest(scope),'DIMENSION_SCOPE_CHANGED')
++ selected={name:report['selected']for name,report in bundle['objectives'].items()}
++ f.need(diagnostics.get('selected_candidates')==selected and set(diagnostics.get('objectives',{}))==set(selected),'DIMENSION_SELECTION_CHANGED')
++ related=diagnostics.get('auxiliary_related_query_ids');f.need(isinstance(related,dict)and set(related)==set(scope['auxiliary']),'DIMENSION_AUXILIARY_PROVENANCE')
++ for values in related.values():f.need(values is None or isinstance(values,list)and all(isinstance(q,str)for q in values),'DIMENSION_AUXILIARY_QUERIES')
++ for objective,dimensions in diagnostics['objectives'].items():
++  f.need(set(dimensions)=={'query','scale_factor','memory_mb'},'DIMENSION_SET')
++  for dimension,report in dimensions.items():
++   f.need(report.get('status')=='DISCOVERY_DIMENSION_HOLDOUT_NOT_CONFIRMATION_OR_SELECTION','DIMENSION_ROLE')
++   groups=report['folds'];values=sorted({r[dimension]for r in scope['main'].values()})
++   f.need([g.get('held_out')for g in groups]==values,'DIMENSION_GROUP_POPULATION')
++   for group in groups:
++    value=group['held_out'];held=sorted(cid for cid,r in scope['main'].items()if r[dimension]==value);train=sorted(set(scope['main'])-set(held))
++    if dimension=='query':safe=sorted(cid for cid in scope['auxiliary']if related[cid]is not None and value not in related[cid])
++    else:safe=sorted(cid for cid,r in scope['auxiliary'].items()if r[dimension]!=value)
++    f.need(group.get('candidate')==selected[objective]and group.get('objective')==objective and group.get('training_cell_ids')==train and group.get('held_cell_ids')==held and group.get('auxiliary_training_cell_ids')==safe,'DIMENSION_TRAIN_HELD_AUXILIARY_PARTITION')
++    if len(train)<10:f.need(group.get('status')=='UNAVAILABLE'and group.get('reason')=='INSUFFICIENT_TRAINING_CELLS_FOR_NESTED_FIVE_FOLD'and group.get('minimum_training_cells')==10,'DIMENSION_INSUFFICIENT_SUPPORT');continue
++    f.need(group.get('status')in ('EVALUATED','UNAVAILABLE'),'DIMENSION_STATUS')
++    if group['status']=='UNAVAILABLE':f.need(isinstance(group.get('reason'),str)and bool(group['reason']),'DIMENSION_UNAVAILABLE_REASON');continue
++    choice=validate_grid(group['tuning_audit'],train,selected[objective],rich_allowed=c.rich_auxiliary_ready(store),scope=scope,auxiliary=safe)
++    f.need(group.get('selected_alpha')==choice['alpha']and group.get('selected_lambda')==choice['lambda_aux'],'DIMENSION_TUNING_WINNER')
++    predictions=group['predictions'];f.need(sorted(p['cell_id']for p in predictions)==held and len(predictions)==len(held),'DIMENSION_PREDICTION_POPULATION')
++    f.need(all(f.number(p['actual_ns'])and p['actual_ns']>=0 and f.number(p['predicted_ns'])and p['predicted_ns']>=0 for p in predictions),'DIMENSION_PREDICTION_FINITE')
++    positive=[p for p in predictions if p['actual_ns']>0];expected_mape=c.score([p['actual_ns']for p in positive],[p['predicted_ns']for p in positive])if positive else None
++    f.need(group.get('mape_percent')==expected_mape and group.get('percentage_denominator')==len(positive)and group.get('zero_actual_count')==len(predictions)-len(positive),'DIMENSION_METRIC_CHANGED')
++    variant=selected[objective]
++    if variant=='C':audit_folds(group['operator_crossfit'],train,legacy_keys=True,scope=scope,auxiliary=safe)
++    elif variant in ('C_W','C_R'):audit_folds(group['operator_crossfit'],train,scope=scope,auxiliary=safe if group['selected_lambda']else [],component_boundary=True)
++    else:f.need(group['operator_crossfit']==[],'DIMENSION_UNEXPECTED_COMPONENTS')
++    for key in ('fitted_model_sha256','training_targets_sha256'):f.need(isinstance(group.get(key),str)and len(group[key])==64 and all(ch in '0123456789abcdef'for ch in group[key]),'DIMENSION_FIT_PROVENANCE')

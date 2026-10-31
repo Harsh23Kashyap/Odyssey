@@ -1,0 +1,20 @@
+--- current/python/model_production_adapter/pipeline.py
++++ candidate/python/model_production_adapter/pipeline.py
+@@ -59,7 +59,7 @@
+   if native.get('schema')in ('NATIVE_QUALIFICATION_SIDECAR_V2','EXCLUDED_NATIVE_RECORD_V2'):f.need(native['native_dispatch_sha256']==c.digest(dispatch_by_id[record['attempt_id']])and native['native_terminal_sha256']==c.digest(terminal_by_id[record['attempt_id']]),'NATIVE_FULL_LEDGER_SUBJECT_MATCH')
+   
+   if auxiliary_context is not None:
+-   deployed=qualification['native_issuer'].get('deployment_identity',{});f.need(deployed.get('role')==('output'if record['cell_id'].startswith('W')else 'auxiliary_t')and deployed.get('role_manifest_sha256')==(auxiliary_context['W_ref']['sha256']if record['cell_id'].startswith('W')and auxiliary_context.get('W_ref')else auxiliary_context['role_sha256'])and deployed.get('package_sha256')==auxiliary_context['role']['shared_worker_identity']['package_sha256'],'T_ACTUAL_DEPLOYMENT_ROLE')
++   deployed=qualification['native_issuer'].get('deployment_identity',{});f.need(deployed.get('role')==('output'if record['cell_id'].startswith('W')else 'auxiliary_t')and deployed.get('role_manifest_sha256')==(auxiliary_context['W_ref']['sha256']if record['cell_id'].startswith('W')and auxiliary_context.get('W_ref')else auxiliary_context['role_sha256'])and deployed.get('package_sha256')==(auxiliary_context['W_manifest']['package_sha256'] if record['cell_id'].startswith('W') else auxiliary_context['role']['shared_worker_identity']['package_sha256']),'T_ACTUAL_DEPLOYMENT_ROLE')
+   f.need(qualification['record_sha256']==c.digest(record)and qualification['request_sha256']==proof['request']['sha256']and qualification['source_freeze_sha256']==refs['source_freeze']['sha256'],'QUALIFICATION_SUBJECT');f.need(qualification['target_boundary']==manifest['target_boundary'],'QUALIFICATION_BOUNDARY');read_bound(root,proof['archive_index'],allow_confirmation)if proof.get('archive_index')else f.need(record.get('benchmark_eligible')is False,'ELIGIBLE_ARCHIVE_INDEX_REQUIRED')
+   # Qualification cannot erase failures: native cell_means retains exclusions.
+   for flag in ('query_success','correctness_success','trace_complete','archive_complete','benchmark_eligible'):f.need(qualification['flags'][flag]==record.get(flag),'QUALIFICATION_FLAG_JOIN')
+@@ -76,7 +76,7 @@
+  return (rows,excluded,projects)if return_projects else (rows,excluded)
+ 
+ def production_source_pins():
+- return {name:file_sha(H/name)for name in ('pipeline.py','scientific_loader.py','runtime/legacy/closure.json','controller_bridge.py','cli.py','promotion.py','operations_hook.py','refit.py','native_issuer.py','excluded.py','issuer-pins.json','auxiliary.py','analysis/model-protocol.json')}
++ return {name:file_sha(H/name)for name in ('pipeline.py','scientific_loader.py','runtime/legacy/closure.json','controller_bridge.py','cli.py','promotion.py','operations_hook.py','refit.py','native_issuer.py','excluded.py','population.py','population_assembler.py','issuer-pins.json','auxiliary.py','analysis/model-protocol.json')}
+ def validate_production(bundle,old):
+  if bundle.get('schema_version')==4:
+   f.need(bundle.get('input_evidence_mode')in ('NATIVE_CAPTURE','SYNTHETIC_ONLY')and bundle.get('production_input_manifest',{}).get('evidence_mode','NATIVE_CAPTURE')in ('NATIVE_CAPTURE','SYNTHETIC_ONLY'),'EVIDENCE_MODE_ENUM')

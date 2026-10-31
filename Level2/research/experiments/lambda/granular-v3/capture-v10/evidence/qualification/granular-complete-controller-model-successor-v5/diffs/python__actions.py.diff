@@ -1,0 +1,150 @@
+--- current/python/actions.py
++++ candidate/python/actions.py
+@@ -111,7 +111,63 @@
+             'sha256': digest(path)}
+ 
+ 
+-def run_action(root, operation, argv, function, inputs=(), why=''):
++SEALED_SCOPE_ENV = 'GRANULAR_EVIDENCE_SENSITIVITY'
++
++def reserve_scope(operation, argv, explicit=False):
++    inherited = os.environ.get(SEALED_SCOPE_ENV)
++    if inherited not in (None, 'SEALED_RESERVE'):
++        raise ValueError('INVALID_EVIDENCE_SENSITIVITY')
++    args = list(map(str, argv))
++    campaign_command = any(Path(x).name == 'campaign.py' for x in args)
++    known = operation == 'reserve' or campaign_command and 'reserve' in args
++    # Known entrypoints can use argparse equals or abbreviated options.
++    # Opaque wrappers must opt in; filenames merely containing reserve do not.
++    for i, arg in enumerate(args):
++        if arg.startswith('--'):
++            key, equal, value = arg.partition('=')
++            selected = value if equal else (args[i+1] if i+1 < len(args) else None)
++            relevant = key == '--block' or campaign_command and any(option.startswith(key) for option in ('--block', '--until'))
++            if relevant and selected == 'reserve': known = True
++    return bool(explicit or inherited == 'SEALED_RESERVE' or known)
++
++def private_directory(root, directory):
++    root = Path(root).resolve()
++    directory = Path(directory)
++    if not directory.is_absolute(): directory = root / directory
++    if '..' in directory.parts: raise ValueError('SEALED_DIRECTORY_TRAVERSAL')
++    private = root / 'evidence/sealed-reserve'
++    # A similarly named component in ordinary actions is never private.
++    selected = directory if directory.is_relative_to(private) else private / 'subprocess' / uuid.uuid4().hex
++    for path in (selected, *selected.parents):
++        if path.is_symlink(): raise ValueError('SEALED_DIRECTORY_SYMLINK')
++    return selected
++
++def public_reserve_result(result, status):
++    safe = {'integrity_only': True, 'status': status}
++    if not isinstance(result, dict): return safe
++    if result.get('block') == 'reserve': safe['block'] = 'reserve'
++    states = {'CAPTURE_COMPLETE', 'PARTIAL', 'STOP_REQUESTED', 'PAUSED_RECORDER_FAILURE',
++              'PAUSED_REMOTE_CACHE', 'PAUSED_CACHE_HOLD', 'EXPECTED_FAILURE_VALIDATION_INCOMPLETE'}
++    if isinstance(result.get('state'), str) and result['state'] in states: safe['state'] = result['state']
++    for name in ('collection_complete', 'platform_complete', 'platform_gate_eligible'):
++        if type(result.get(name)) is bool: safe[name] = result[name]
++    return safe
++
++@contextlib.contextmanager
++def inherited_reserve_scope(sensitive):
++    previous = os.environ.get(SEALED_SCOPE_ENV)
++    if sensitive: os.environ[SEALED_SCOPE_ENV] = 'SEALED_RESERVE'
++    try: yield
++    finally:
++        if previous is None: os.environ.pop(SEALED_SCOPE_ENV, None)
++        else: os.environ[SEALED_SCOPE_ENV] = previous
++
++def run_action(root, operation, argv, function, inputs=(), why='', *, sealed_reserve=False):
++    sensitive = reserve_scope(operation, argv, sealed_reserve)
++    with inherited_reserve_scope(sensitive):
++        return _run_action(root, operation, argv, function, inputs, why, sensitive=sensitive)
++
++def _run_action(root, operation, argv, function, inputs=(), why='', *, sensitive=False):
+     """Write STARTED first, then a separate immutable terminal receipt.
+ 
+     A crash leaves STARTED without terminal evidence. It never implies success.
+@@ -119,11 +175,14 @@
+     """
+     root = Path(root).resolve()
+     action_id = uuid.uuid4().hex
+-    directory = root / 'evidence' / 'actions' / action_id
++    public_directory = root / 'evidence' / 'actions' / action_id
++    directory = private_directory(root, root / 'evidence/sealed-reserve/actions' / action_id) if sensitive else public_directory
+     started = {'schema_version': 3, 'action_id': action_id, 'operation': operation,
+                'status': 'STARTED', 'started_utc_ns': time.time_ns(),
+                'argv': [str(arg) for arg in argv], 'cwd': str(root), 'why': why,
+                'inputs': [{'path': str(Path(p).resolve()), 'sha256': digest(p)} for p in inputs]}
++    if sensitive:
++        atomic_create_json(public_directory / 'started.json', {'schema_version': 3, 'action_id': action_id, 'operation': operation, 'status': 'STARTED', 'sensitivity': 'SEALED_RESERVE'})
+     atomic_create_json(directory / 'started.json', started)
+     snapshots = []
+     for item in started['inputs']:
+@@ -140,7 +199,6 @@
+             snapshots.append(dict(item, archived_path=str(snapshot.relative_to(root))))
+     atomic_create_json(directory / 'input-snapshots.json', snapshots)
+     begin = time.monotonic_ns()
+-    sensitive = operation == 'reserve' or '--block' in argv and 'reserve' in argv
+     def publish_terminal(receipt):
+         if not sensitive:
+             atomic_create_json(directory / 'terminal.json', receipt)
+@@ -148,12 +206,12 @@
+         sealed = root / 'evidence/sealed-reserve/actions' / action_id / 'terminal.json'
+         atomic_create_json(sealed, receipt)
+         # Ordinary action index exposes integrity/status only, including on failure.
+-        public = {k: v for k, v in receipt.items() if k not in ('completed_utc_ns', 'elapsed_ns', 'outputs', 'result', 'error')}
+-        safe_result = {k: v for k, v in receipt.get('result', {}).items() if k in ('block', 'state', 'collection_complete', 'platform_complete', 'platform_gate_eligible')}
+-        safe_result.update(integrity_only=True, status=receipt['status'])
++        public = {k: receipt[k] for k in ('schema_version', 'action_id', 'operation', 'status')}
++        public['sensitivity'] = 'SEALED_RESERVE'
++        safe_result = public_reserve_result(receipt.get('result', {}), receipt['status'])
+         public.update(outputs=[], result=safe_result,
+                       sealed_receipt={'path': str(sealed.relative_to(root)), 'sha256': digest(sealed)})
+-        atomic_create_json(directory / 'terminal.json', public)
++        atomic_create_json(public_directory / 'terminal.json', public)
+         return public
+     try:
+         result = function(directory) or {}
+@@ -167,6 +225,8 @@
+                        exit_code=getattr(error, 'returncode', None),
+                        error={'type': type(error).__name__, 'message': str(error)})
+         publish_terminal(receipt)
++        if sensitive:
++            raise RuntimeError('SEALED_RESERVE_ACTION_FAILED_DETAILS_SEALED') from None
+         raise
+     return publish_terminal(receipt)
+ 
+@@ -174,6 +234,14 @@
+ def subprocess_checked(argv, root, receipt_dir, name='command', env=None):
+     """Record actual argv and exit; never accept an output file as exit proof."""
+     directory = Path(receipt_dir)
++    if env is not None and env.get(SEALED_SCOPE_ENV) not in (None, 'SEALED_RESERVE'):
++        raise ValueError('INVALID_EVIDENCE_SENSITIVITY')
++    sensitive = reserve_scope('subprocess', argv, env is not None and env.get(SEALED_SCOPE_ENV) == 'SEALED_RESERVE')
++    root = Path(root).resolve()
++    if sensitive:
++        directory = private_directory(root, directory)
++    if sensitive:
++        env = dict(os.environ if env is None else env, **{SEALED_SCOPE_ENV: 'SEALED_RESERVE'})
+     atomic_create_json(directory / f'{name}-started.json', {
+         'argv': list(map(str, argv)), 'cwd': str(Path(root).resolve()),
+         'started_utc_ns': time.time_ns(), 'status': 'STARTED'})
+@@ -186,6 +254,8 @@
+         'stdout_sha256': digest(directory / f'{name}.stdout.log'),
+         'stderr_sha256': digest(directory / f'{name}.stderr.log')})
+     if completed.returncode:
++        if sensitive:
++            raise RuntimeError('SEALED_RESERVE_SUBPROCESS_FAILED_DETAILS_SEALED') from None
+         raise subprocess.CalledProcessError(completed.returncode, argv)
+     return completed
+ 
+@@ -225,7 +295,7 @@
+         operation = data.get('operation', data.get('action', 'legacy-action'))
+         action_id = data.get('action_id', 'unknown')
+         rows.append(f"| {action_id} | {operation} | {status} | [receipt]({link(target)}) |")
+-        sealed = bool(receipt.get('sealed_receipt')) or operation == 'reserve'
++        sealed = bool(receipt.get('sealed_receipt')) or receipt.get('sensitivity') == 'SEALED_RESERVE' or operation == 'reserve'
+         def timestamp(key):
+             value = receipt.get(key)
+             if isinstance(value, (int, float)):

@@ -1,0 +1,73 @@
+--- current/python/remote_archive.py
++++ candidate/python/remote_archive.py
+@@ -818,12 +818,54 @@
+     return terminal, removed
+ 
+ 
++ORIGINAL_PROOF_ALLOCATION_PATH='evidence/cache/original-proof-pool-allocation.json'
++ORIGINAL_PROOF_POOL='evidence/cache/original-proof-get-v1'
++ORIGINAL_PROOF_RESERVED_BYTES=536870912
++ORIGINAL_APPROVED_TOTAL_BYTES=17179869184
++ORIGINAL_MIN_FREE_BYTES=51539607552
++
++def original_proof_pool_usage(root):
++    """Count every owned body/partial/metadata byte; never evict proof objects."""
++    root=Path(root).resolve();pool=contained(root,ORIGINAL_PROOF_POOL)
++    allocation=contained(root,ORIGINAL_PROOF_ALLOCATION_PATH)
++    if allocation.is_symlink():raise CacheHoldError('PROOF_ALLOCATION_SYMLINK')
++    metadata_bytes=allocation.stat().st_size if allocation.exists() else 0
++    if not pool.exists():return metadata_bytes
++    if pool.is_symlink() or not pool.is_dir():raise CacheHoldError('PROOF_POOL_SYMLINK_OR_FORMAT')
++    total=metadata_bytes;count=0
++    for directory,names,files in os.walk(pool,followlinks=False):
++        if names:raise CacheHoldError('PROOF_POOL_UNEXPECTED_SUBDIRECTORY')
++        for name in names+files:
++            path=Path(directory)/name
++            if path.is_symlink():raise CacheHoldError('PROOF_POOL_SYMLINK')
++        for name in files:
++            path=Path(directory)/name;stat=path.stat();count+=1
++            if not path.is_file() or stat.st_nlink!=1:raise CacheHoldError('PROOF_POOL_NONREGULAR_OR_LINKED')
++            total+=stat.st_size
++            if count>10000 or total>ORIGINAL_PROOF_RESERVED_BYTES:raise CacheHoldError('PROOF_POOL_BOUND_EXCEEDED')
++    return total
++
++def original_proof_allocation(root,value):
++    root=Path(root).resolve();path=contained(root,ORIGINAL_PROOF_ALLOCATION_PATH);actual=original_proof_pool_usage(root)
++    if not path.exists():
++        if (root/ORIGINAL_PROOF_POOL).exists():raise CacheHoldError('PROOF_POOL_WITHOUT_RESERVATION')
++        return {'approved_total_bytes':value['max_bytes'],'trace_allowance_bytes':value['max_bytes'],'proof_reserved_bytes':0,'proof_actual_bytes':0}
++    if path.is_symlink():raise CacheHoldError('PROOF_ALLOCATION_SYMLINK')
++    document=json.loads(path.read_bytes())
++    expected={'schema_version':1,'status':'SAME_TOTAL_ORIGINAL_PROOF_POOL_RESERVED','approved_total_bytes':ORIGINAL_APPROVED_TOTAL_BYTES,'trace_allowance_bytes':ORIGINAL_APPROVED_TOTAL_BYTES-ORIGINAL_PROOF_RESERVED_BYTES,'proof_reserved_bytes':ORIGINAL_PROOF_RESERVED_BYTES,'min_free_bytes':ORIGINAL_MIN_FREE_BYTES,'proof_pool':ORIGINAL_PROOF_POOL,'unknown_eviction_authorized':False}
++    if document!=expected or value['max_bytes']!=ORIGINAL_APPROVED_TOTAL_BYTES or value['min_free_bytes']!=ORIGINAL_MIN_FREE_BYTES:raise CacheHoldError('PROOF_ALLOCATION_POLICY_MISMATCH')
++    return {'approved_total_bytes':value['max_bytes'],'trace_allowance_bytes':document['trace_allowance_bytes'],'proof_reserved_bytes':document['proof_reserved_bytes'],'proof_actual_bytes':actual}
++
++def original_proof_reservation_document():
++    return {'schema_version':1,'status':'SAME_TOTAL_ORIGINAL_PROOF_POOL_RESERVED','approved_total_bytes':ORIGINAL_APPROVED_TOTAL_BYTES,'trace_allowance_bytes':ORIGINAL_APPROVED_TOTAL_BYTES-ORIGINAL_PROOF_RESERVED_BYTES,'proof_reserved_bytes':ORIGINAL_PROOF_RESERVED_BYTES,'min_free_bytes':ORIGINAL_MIN_FREE_BYTES,'proof_pool':ORIGINAL_PROOF_POOL,'unknown_eviction_authorized':False}
++
+ def enforce_cache(root, config, s3=None):
+     """Evict registered complete traces oldest first; leave queries/ledgers unchanged."""
+     root = Path(root).resolve(); value = policy(root, config)
+     if value is None:
+         return {'status': 'DISABLED'}
+     with _lock(root):
++        allocation=original_proof_allocation(root,value);value=dict(value,max_bytes=allocation['trace_allowance_bytes'])
+         manifests = _manifests(root, True, active_only=True); receipts = []
+         # Recover incomplete transactions even when the current size is under cap.
+         for pointer, record in manifests:
+@@ -847,6 +889,7 @@
+             raise CacheHoldError('LOCAL_ARCHIVE_CACHE_HOLD: pinned/noncache storage or headroom prevents dispatch; original attempts remain settled')
+         return {'status': 'CACHE_WITHIN_POLICY', 'managed_local_bytes': total, 'pinned_trace_bytes': pinned,
+                 'free_bytes': free, 'max_bytes': value['max_bytes'], 'scope': 'MANAGED_TRACE_AND_DATASET_PAYLOADS',
++                'approved_total_max_bytes':allocation['approved_total_bytes'],'proof_reserved_bytes':allocation['proof_reserved_bytes'],'proof_actual_bytes':allocation['proof_actual_bytes'],'combined_actual_bytes':total+allocation['proof_actual_bytes'],
+                 'artifact_paths': receipts}
+ 
+ 
+@@ -856,6 +899,7 @@
+     if value is None:
+         raise ValueError('CACHE_REHYDRATION_PROFILE_DISABLED')
+     with _lock(root):
++        allocation=original_proof_allocation(root,value);value=dict(value,max_bytes=allocation['trace_allowance_bytes'])
+         manifests = _manifests(root, True)
+         selected = [(pointer, record) for pointer, record in manifests if attempt_id is None or record['attempt_id'] == attempt_id]
+         rows = [dict(row, manifest=pointer) for pointer, record in selected for row in record['local_files']
