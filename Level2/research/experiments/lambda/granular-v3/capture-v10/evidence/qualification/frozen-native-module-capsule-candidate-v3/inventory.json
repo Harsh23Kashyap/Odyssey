@@ -1,0 +1,99 @@
+{
+  "actual_root_activation": false,
+  "files": [
+    {
+      "bytes": 5642,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/DESIGN.md",
+      "sha256": "2f192cd8b662f6e8c66d35f196dfa9245e0f7585d7b94f330943f4e15a730672"
+    },
+    {
+      "bytes": 15304,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/candidate/python/frozen_native_capsule.py",
+      "sha256": "cb11830728883526b77ed157d7780fd8634af56553ba0793e6f1434b802c289d"
+    },
+    {
+      "bytes": 9448,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/candidate/python/frozen_operation_authority.py",
+      "sha256": "2d1b7889fa1927d4e0a4287f6b69130fc88d10aaab4a88f9e84d1fde12a89192"
+    },
+    {
+      "bytes": 3008,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/candidate/python/operation_native_lease.py",
+      "sha256": "6e2989aff0867e81d4d1d544ebaf668d514e51dac93de404d7dae6a48e3bf1ec"
+    },
+    {
+      "bytes": 282,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/capsule.py",
+      "sha256": "695d1c463c05e89db2d986d2fa3614c14d94eda922599d910b6dfa777b768c1b"
+    },
+    {
+      "bytes": 17402,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "bytes": 5285,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/auditor_operation_static.py",
+      "sha256": "c6988732208459be1c5452a3b24180879a8a9cd0d62765a64729bcdde53c7dfb"
+    },
+    {
+      "bytes": 25101,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/calibration_epoch_admission.py",
+      "sha256": "1d855c36b8ed72fe740ce1f72bb144ae204ddec77e79e395f3495900352b1bae"
+    },
+    {
+      "bytes": 87991,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/campaign.py",
+      "sha256": "35cf22cddcf401c7add3fe10409671a72033db0eef83faafadf9f695e178ad00"
+    },
+    {
+      "bytes": 183571,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/controller.py",
+      "sha256": "aa01b8f2e3a55bee91b517813d4baa2da2ac2ba478198ee19eaa1469654996a3"
+    },
+    {
+      "bytes": 11613,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/epoch_dynamic.py",
+      "sha256": "86658c241d5f39686f5566c3010d8249b879c29b9336fdb512d24e7058b0b228"
+    },
+    {
+      "bytes": 6579,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/epoch_static.py",
+      "sha256": "ba11b6959fa13f3e5a6b8c03f95a18334aeaf2346d88c1009b7a69fc9f743ee7"
+    },
+    {
+      "bytes": 5630,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/source-identities.json",
+      "sha256": "b17c81e5cb6d89728137455b261e0a18f871fb2f9aedbed5b48a40a37cee01e6"
+    },
+    {
+      "bytes": 395,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/test-execution.json",
+      "sha256": "22c6de9c1c22d99ea56b77460f356b444f067197fb7da513a15152d72257e055"
+    },
+    {
+      "bytes": 5720,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/test_capsule.py",
+      "sha256": "90b0151703787b51d7053f55d41f63d2b92b52b49971e8004be185867365fe6d"
+    },
+    {
+      "bytes": 5923,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/test_epoch_prepare.py",
+      "sha256": "2b0f7dc2999a64aae0b75487d32f97e0930d888235fac5383d11ba4e91d98cfa"
+    },
+    {
+      "bytes": 10561,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/v1-to-v2.diff",
+      "sha256": "f4e74c96199c644dcb49f69e1a304682872441bd8f30fe3b437530a1811217d8"
+    },
+    {
+      "bytes": 11820,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/v2-to-v3.diff",
+      "sha256": "4a5633b6f24ec969db5f0d41e78cbabe5db7fca338b9637acededfabbd2c8044"
+    }
+  ],
+  "production_sdk_or_write_providers": false,
+  "schema": 1,
+  "scope": "SOURCE_ONLY_REAL_EPOCH_PREPARE_PROJECT_CAPSULE_NOT_CAMPAIGN_ADMISSION",
+  "tests": 14
+}

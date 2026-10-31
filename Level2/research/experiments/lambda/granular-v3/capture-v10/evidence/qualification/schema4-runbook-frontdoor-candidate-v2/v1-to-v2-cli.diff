@@ -1,0 +1,82 @@
+--- frozenV1/cli.py
++++ V2/cli.py
+@@ -24,6 +24,51 @@
+ if __name__=='__main__':main()
+ 
+ 
++# Finite frontdoor input capacity, not attempt allocation or admission authority.
++MODEL_MANIFEST_CAP=192*1024**2
++MODEL_RUNBOOK_CAP=32*1024
++MODEL_ATTEMPT_ROWS=3840
++MODEL_REFERENCE_COUNT=34592
++
++def bounded_frontdoor_bytes(path, cap):
++ import os,stat
++ path=Path(path);before=path.stat(follow_symlinks=False)
++ if not stat.S_ISREG(before.st_mode)or before.st_size>cap:raise ValueError('MODEL_DOCUMENT_BYTE_CAP_OR_TYPE')
++ flags=os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)
++ fd=os.open(path,flags)
++ try:
++  opened=os.fstat(fd)
++  if (opened.st_dev,opened.st_ino)!=(before.st_dev,before.st_ino):raise ValueError('MODEL_DOCUMENT_CHANGED')
++  with os.fdopen(fd,'rb',closefd=False)as stream:raw=stream.read(cap+1)
++  after=os.fstat(fd)
++ finally:os.close(fd)
++ end=path.stat(follow_symlinks=False)
++ identity=lambda st:(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns,st.st_mode)
++ if len(raw)>cap or len(raw)!=before.st_size or identity(before)!=identity(after)or identity(before)!=identity(end):raise ValueError('MODEL_DOCUMENT_CHANGED_OR_CAP')
++ return raw
++
++def model_document_capacity(doc):
++ if not isinstance(doc,dict):raise ValueError('MODEL_DOCUMENT_OBJECT_REQUIRED')
++ for key in ('attempts','receipts'):
++  if key in doc and(not isinstance(doc[key],(dict,list))or len(doc[key])>MODEL_ATTEMPT_ROWS):raise ValueError('MODEL_DOCUMENT_ROW_CAP')
++ if 'artifacts'in doc and(not isinstance(doc['artifacts'],dict)or len(doc['artifacts'])>32):raise ValueError('MODEL_DOCUMENT_ARTIFACT_CAP')
++ stack=[(doc,0)];nodes=0;refs=0;metadata_bytes=0
++ while stack:
++  value,depth=stack.pop();nodes+=1
++  if nodes>500000 or depth>64:raise ValueError('MODEL_DOCUMENT_STRUCTURE_CAP')
++  if isinstance(value,dict):
++   if {'path','bytes','sha256'}<=set(value):
++    refs+=1
++    if set(value)!={'path','bytes','sha256'}or refs>MODEL_REFERENCE_COUNT or not isinstance(value['path'],str)or len(value['path'].encode())>512 or type(value['bytes'])is not int or not 0<=value['bytes']<2**63 or not isinstance(value['sha256'],str)or len(value['sha256'])!=64 or any(c not in '0123456789abcdef'for c in value['sha256'])or len(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode())>4096:raise ValueError('MODEL_DOCUMENT_REFERENCE_CAP_OR_SHAPE')
++   else:
++    metadata_bytes+=2+max(0,len(value)-1)+sum(len(json.dumps(k,ensure_ascii=True).encode())+1 for k in value)
++    stack.extend((v,depth+1)for v in value.values())
++  elif isinstance(value,list):
++   metadata_bytes+=2+max(0,len(value)-1);stack.extend((v,depth+1)for v in value)
++  else:metadata_bytes+=len(json.dumps(value,ensure_ascii=True).encode())
++  if metadata_bytes>16*1024**2:raise ValueError('MODEL_DOCUMENT_METADATA_CAP')
++ return {'metadata_bytes':metadata_bytes,'attempt_row_cap':MODEL_ATTEMPT_ROWS,'reference_count':refs,'reference_cap':MODEL_REFERENCE_COUNT}
++
+ # Pure planning plus exact small document validation; never dispatches work.
+ def frontdoor_document(root, path, expected_sha):
+  import hashlib
+@@ -37,20 +82,21 @@
+   if any(x in ('sealed-reserve','sealed-confirmation')for x in parts)or (len(parts)>2 and parts[:2]==('evidence','raw')and parts[2]in ('reserve.jsonl','confirmation.jsonl')):raise ValueError('MODEL_RUNBOOK_PROTECTED_DATA')
+   target=root/name
+   if any(x.is_symlink()for x in (target,*target.parents)):raise ValueError('MODEL_RUNBOOK_SYMLINK')
+-  raw=target.read_bytes()
+-  if len(raw)>2*1024**2 or type(ref['bytes'])is not int or len(raw)!=ref['bytes']or hashlib.sha256(raw).hexdigest()!=ref['sha256']:raise ValueError('MODEL_RUNBOOK_REFERENCE_CHANGED')
++  raw=bounded_frontdoor_bytes(target,MODEL_MANIFEST_CAP)
++  if len(raw)>MODEL_MANIFEST_CAP or type(ref['bytes'])is not int or len(raw)!=ref['bytes']or hashlib.sha256(raw).hexdigest()!=ref['sha256']:raise ValueError('MODEL_RUNBOOK_REFERENCE_CHANGED')
+   return raw
+  target=root/relative
+  if any(x.is_symlink()for x in(target,*target.parents)):raise ValueError('MODEL_RUNBOOK_SYMLINK')
+- raw=target.read_bytes()
+- if len(raw)>32768 or hashlib.sha256(raw).hexdigest()!=expected_sha:raise ValueError('MODEL_RUNBOOK_CHANGED')
++ raw=bounded_frontdoor_bytes(target,MODEL_RUNBOOK_CAP)
++ if len(raw)>MODEL_RUNBOOK_CAP or hashlib.sha256(raw).hexdigest()!=expected_sha:raise ValueError('MODEL_RUNBOOK_CHANGED')
+  doc=json.loads(raw);config_path=root/'config/campaign.json';contract=root/'python/calibration_epoch_auditor_contract.json'
+  if any(x.is_symlink()for target in (config_path,contract)for x in(target,*target.parents)):raise ValueError('MODEL_RUNBOOK_SYMLINK')
+- config=json.loads(config_path.read_bytes())
+- if doc.get('schema')!='EXPLICIT_SCHEMA4_RUNBOOK_V1'or doc.get('model_schema_version')!=4 or doc.get('campaign_id')!=config['campaign_id']or doc.get('source_contract_sha256')!=hashlib.sha256(contract.read_bytes()).hexdigest():raise ValueError('MODEL_RUNBOOK_IDENTITY')
++ config=json.loads(bounded_frontdoor_bytes(config_path,2*1024**2))
++ if doc.get('schema')!='EXPLICIT_SCHEMA4_RUNBOOK_V1'or doc.get('model_schema_version')!=4 or doc.get('campaign_id')!=config['campaign_id']or doc.get('source_contract_sha256')!=hashlib.sha256(bounded_frontdoor_bytes(contract,2*1024**2)).hexdigest():raise ValueError('MODEL_RUNBOOK_IDENTITY')
+  roles=doc.get('manifests');allowed={'discovery','qualified_T','evaluation','replay'}
+  if not isinstance(roles,dict)or not set(roles)<=allowed:raise ValueError('MODEL_RUNBOOK_ROLES')
+  values={k:json.loads(read(v))for k,v in roles.items()}
++ for value in values.values():model_document_capacity(value)
+  for value in values.values():
+   if value.get('campaign_id')!=doc['campaign_id']:raise ValueError('MODEL_RUNBOOK_CAMPAIGN_MISMATCH')
+  if 'discovery'in values and(values['discovery'].get('schema')!='STAGED_MODEL_INPUT_CLOSURE_V1'or values['discovery'].get('block')!='discovery'):raise ValueError('MODEL_RUNBOOK_DISCOVERY_ROLE')

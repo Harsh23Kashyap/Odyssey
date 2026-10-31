@@ -1,0 +1,11 @@
+{
+  "tests_passed_unique": 17,
+  "final_chunk": "d5cbf4",
+  "seconds": 0.906,
+  "synthetic_main_rows": 3840,
+  "synthetic_main_refs": 34592,
+  "synthetic_main_raw_bytes": 7532974,
+  "old_two_mib_bound_exceeded": true,
+  "initial_duplicate_test_collection": "8aa49d had30runs containing13duplicates; final17unique",
+  "no_actual_model_fit_SDK_or_protecteddata": true
+}

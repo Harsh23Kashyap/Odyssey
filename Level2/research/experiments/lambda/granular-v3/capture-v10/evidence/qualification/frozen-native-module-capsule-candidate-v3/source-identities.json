@@ -1,0 +1,135 @@
+{
+  "api_dependency": {
+    "bytes": 1290,
+    "path": "evidence/qualification/frozen-operation-authority-api-candidate-v1/inventory.json",
+    "sha256": "b08f470213903dd3cff3428a3d62280cbb7f3daf1595f6f48b42d625495df2c3"
+  },
+  "archived_module_inputs": [
+    {
+      "archived_ref": {
+        "bytes": 179339,
+        "path": "evidence/source/objects/2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da",
+        "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+      },
+      "logical_path": "python/controller.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 13514,
+        "path": "evidence/source/objects/256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
+        "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+      },
+      "logical_path": "python/actions.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 22368,
+        "path": "evidence/source/objects/e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4",
+        "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+      },
+      "logical_path": "python/archive.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 43141,
+        "path": "evidence/source/objects/2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+        "sha256": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a"
+      },
+      "logical_path": "python/qualification.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 25103,
+        "path": "evidence/source/objects/c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d",
+        "sha256": "c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d"
+      },
+      "logical_path": "python/operations.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 40117,
+        "path": "evidence/source/objects/0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54",
+        "sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54"
+      },
+      "logical_path": "python/budget_policy.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 23969,
+        "path": "evidence/source/objects/140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07",
+        "sha256": "140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07"
+      },
+      "logical_path": "python/calibration_epoch_admission.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 9982,
+        "path": "evidence/source/objects/0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87",
+        "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+      },
+      "logical_path": "python/calibration_epoch_runtime.py"
+    },
+    {
+      "archived_ref": {
+        "bytes": 2993,
+        "path": "evidence/source/objects/ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f",
+        "sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f"
+      },
+      "logical_path": "python/calibration_epoch_reference_map.py"
+    }
+  ],
+  "baseline_freeze_ref": {
+    "bytes": 15129345,
+    "path": "evidence/source/freeze.json",
+    "sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d"
+  },
+  "caller_inventory_ref": {
+    "bytes": 2804,
+    "path": "evidence/qualification/epoch-static-dispatch-callers-candidate-v1/inventory.json",
+    "sha256": "4a6b19825df79d12d7f3b9b1ad47680cf18502576b78c1f529b9ef0bed6e5b33"
+  },
+  "initial_full_native_proof_in_tests": "SYNTHETIC_INITIAL_VIEW_SEAM_NOT_ACTUAL_CAMPAIGN_ADMISSION",
+  "scope": "EXACT_C21_ARCHIVED_MODULE_BODIES_SYNTHETIC_DATA_NOT_FULL_SOURCE_PROOF",
+  "single_lock_inventory_ref": {
+    "bytes": 1510,
+    "path": "evidence/qualification/campaign-single-lock-activation-candidate-v1/inventory.json",
+    "sha256": "9126a5c5699f32673371736a3d25b481a1c96969a2e54d0b2afc846faf6783fc"
+  },
+  "staged_fixture_sources": [
+    {
+      "bytes": 17402,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "bytes": 5285,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/auditor_operation_static.py",
+      "sha256": "c6988732208459be1c5452a3b24180879a8a9cd0d62765a64729bcdde53c7dfb"
+    },
+    {
+      "bytes": 25101,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/calibration_epoch_admission.py",
+      "sha256": "1d855c36b8ed72fe740ce1f72bb144ae204ddec77e79e395f3495900352b1bae"
+    },
+    {
+      "bytes": 87991,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/campaign.py",
+      "sha256": "35cf22cddcf401c7add3fe10409671a72033db0eef83faafadf9f695e178ad00"
+    },
+    {
+      "bytes": 183571,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/controller.py",
+      "sha256": "aa01b8f2e3a55bee91b517813d4baa2da2ac2ba478198ee19eaa1469654996a3"
+    },
+    {
+      "bytes": 11613,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/epoch_dynamic.py",
+      "sha256": "86658c241d5f39686f5566c3010d8249b879c29b9336fdb512d24e7058b0b228"
+    },
+    {
+      "bytes": 6579,
+      "path": "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/epoch_static.py",
+      "sha256": "ba11b6959fa13f3e5a6b8c03f95a18334aeaf2346d88c1009b7a69fc9f743ee7"
+    }
+  ]
+}

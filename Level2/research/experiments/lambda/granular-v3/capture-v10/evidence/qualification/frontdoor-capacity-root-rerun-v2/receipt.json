@@ -1,0 +1,79 @@
+{
+  "scope": "SOURCE_ONLY_TEST_RERUN_NOT_NATIVE_ADMISSION",
+  "packet": "evidence/qualification/schema4-runbook-frontdoor-candidate-v2",
+  "before": {
+    "inventory_sha256": "9f572f8379ed7806fb415c2607f704789dbfc2bad4cf642d9019c8d322094a6e",
+    "members": {
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/CAPACITY.md": {
+        "bytes": 3504,
+        "sha256": "52d7fc144e81a7dc2bd03398fb208e45086b8adcac43425df6555f5a579a77d6"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/DESIGN.md": {
+        "bytes": 5900,
+        "sha256": "89e60d87616d34754c0caa989c78c6dfec4305aa4d7e25c5510385cd69e364a1"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/before/python/campaign.py": {
+        "bytes": 83747,
+        "sha256": "16c7409256d6ad94a668298252ef2ba70bbb8b41add26bd11120aa72f7658784"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/before/python/model_production_adapter/cli.py": {
+        "bytes": 3221,
+        "sha256": "7c9a4ed3a7be7c77a7fcf1d4c9e0ecbe129a58c864a793dbaa3075dd8a9dd8b0"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/candidate/python/campaign.py": {
+        "bytes": 86417,
+        "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/candidate/python/model_production_adapter/cli.py": {
+        "bytes": 12216,
+        "sha256": "c8723d835410903538286c440bf044a8eddb4bd78d3309d920c2a3201c0f1a10"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/python__campaign.py.diff": {
+        "bytes": 7179,
+        "sha256": "eb86d3f32a6a16315e149174bc0744156b55246713e5c61928aaf3b0a7ad1b65"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/python__model_production_adapter__cli.py.diff": {
+        "bytes": 9374,
+        "sha256": "ef32c2abd3a29077dd2df8e7f53b87685cb9535ac7e69b1ad0733df2678b8542"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/source-refs.json": {
+        "bytes": 476,
+        "sha256": "96e2570d4dda734e2eede4127215f44575e7457558c9ccf22886dfad25b85221"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/test-results.json": {
+        "bytes": 368,
+        "sha256": "d67f2db85de09c94c8dac84c5fdaa271f284ac8247d5f0558729c994894800a5"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/test_capacity.py": {
+        "bytes": 3637,
+        "sha256": "26a4abb26da57eca9af804a9761e4828d2d73f3987e60986bba86a85ba0b8aef"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/test_frontdoor.py": {
+        "bytes": 10719,
+        "sha256": "b640f5e63faaf9fae279040091b607d35a9e4bff00d869d1ce3e6ec037bba482"
+      },
+      "evidence/qualification/schema4-runbook-frontdoor-candidate-v2/v1-to-v2-cli.diff": {
+        "bytes": 5931,
+        "sha256": "03a7231788c879b06d96b1e3a69ac10a4ece1ed0c24e15992a74cdb59e0abd6e"
+      }
+    }
+  },
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/schema4-runbook-frontdoor-candidate-v2",
+    "-p",
+    "test_*.py"
+  ],
+  "start_ns": 1793482846451854000,
+  "end_ns": 1793482847463626000,
+  "exit_code": 0,
+  "stdout": "SYNTHETIC_MAIN_3840_ROWS_34592_REFS_BYTES 7532974\n",
+  "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.905s\n\nOK\n",
+  "members_stable_after": true,
+  "postcheck_error": null
+}

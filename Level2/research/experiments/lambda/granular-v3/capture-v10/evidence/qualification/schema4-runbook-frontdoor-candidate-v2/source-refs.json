@@ -1,0 +1,12 @@
+[
+  {
+    "source": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/campaign.py",
+    "bytes": 83747,
+    "sha256": "16c7409256d6ad94a668298252ef2ba70bbb8b41add26bd11120aa72f7658784"
+  },
+  {
+    "source": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/model_production_adapter/cli.py",
+    "bytes": 3221,
+    "sha256": "7c9a4ed3a7be7c77a7fcf1d4c9e0ecbe129a58c864a793dbaa3075dd8a9dd8b0"
+  }
+]

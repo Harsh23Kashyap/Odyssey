@@ -1,0 +1,19 @@
+{
+  "actual_full_native_proof": false,
+  "actual_root_activation": false,
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/frozen-native-module-capsule-candidate-v3",
+    "-p",
+    "test_*.py"
+  ],
+  "cloud_dispatch": false,
+  "exit_code": 0,
+  "kind": "LOCAL_TEST_EXECUTION_NOT_NATIVE_ACTION_RECEIPT_OR_GATE",
+  "tests": 14
+}

@@ -1,0 +1,99 @@
+{
+  "scope": "SOURCE_ONLY_TEST_RERUN_NOT_NATIVE_ADMISSION",
+  "packet": "evidence/qualification/frozen-native-module-capsule-candidate-v3",
+  "before": {
+    "inventory_sha256": "606ff37b87e73336946068beb125a4d96e7de653e32498a8a6763fff3a15ce18",
+    "members": {
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/DESIGN.md": {
+        "bytes": 5642,
+        "sha256": "2f192cd8b662f6e8c66d35f196dfa9245e0f7585d7b94f330943f4e15a730672"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/candidate/python/frozen_native_capsule.py": {
+        "bytes": 15304,
+        "sha256": "cb11830728883526b77ed157d7780fd8634af56553ba0793e6f1434b802c289d"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/candidate/python/frozen_operation_authority.py": {
+        "bytes": 9448,
+        "sha256": "2d1b7889fa1927d4e0a4287f6b69130fc88d10aaab4a88f9e84d1fde12a89192"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/candidate/python/operation_native_lease.py": {
+        "bytes": 3008,
+        "sha256": "6e2989aff0867e81d4d1d544ebaf668d514e51dac93de404d7dae6a48e3bf1ec"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/capsule.py": {
+        "bytes": 282,
+        "sha256": "695d1c463c05e89db2d986d2fa3614c14d94eda922599d910b6dfa777b768c1b"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/actions.py": {
+        "bytes": 17402,
+        "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/auditor_operation_static.py": {
+        "bytes": 5285,
+        "sha256": "c6988732208459be1c5452a3b24180879a8a9cd0d62765a64729bcdde53c7dfb"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/calibration_epoch_admission.py": {
+        "bytes": 25101,
+        "sha256": "1d855c36b8ed72fe740ce1f72bb144ae204ddec77e79e395f3495900352b1bae"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/campaign.py": {
+        "bytes": 87991,
+        "sha256": "35cf22cddcf401c7add3fe10409671a72033db0eef83faafadf9f695e178ad00"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/controller.py": {
+        "bytes": 183571,
+        "sha256": "aa01b8f2e3a55bee91b517813d4baa2da2ac2ba478198ee19eaa1469654996a3"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/epoch_dynamic.py": {
+        "bytes": 11613,
+        "sha256": "86658c241d5f39686f5566c3010d8249b879c29b9336fdb512d24e7058b0b228"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/fixture-source/python/epoch_static.py": {
+        "bytes": 6579,
+        "sha256": "ba11b6959fa13f3e5a6b8c03f95a18334aeaf2346d88c1009b7a69fc9f743ee7"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/source-identities.json": {
+        "bytes": 5630,
+        "sha256": "b17c81e5cb6d89728137455b261e0a18f871fb2f9aedbed5b48a40a37cee01e6"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/test-execution.json": {
+        "bytes": 395,
+        "sha256": "22c6de9c1c22d99ea56b77460f356b444f067197fb7da513a15152d72257e055"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/test_capsule.py": {
+        "bytes": 5720,
+        "sha256": "90b0151703787b51d7053f55d41f63d2b92b52b49971e8004be185867365fe6d"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/test_epoch_prepare.py": {
+        "bytes": 5923,
+        "sha256": "2b0f7dc2999a64aae0b75487d32f97e0930d888235fac5383d11ba4e91d98cfa"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/v1-to-v2.diff": {
+        "bytes": 10561,
+        "sha256": "f4e74c96199c644dcb49f69e1a304682872441bd8f30fe3b437530a1811217d8"
+      },
+      "evidence/qualification/frozen-native-module-capsule-candidate-v3/v2-to-v3.diff": {
+        "bytes": 11820,
+        "sha256": "4a5633b6f24ec969db5f0d41e78cbabe5db7fca338b9637acededfabbd2c8044"
+      }
+    }
+  },
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/frozen-native-module-capsule-candidate-v3",
+    "-p",
+    "test_*.py"
+  ],
+  "start_ns": 1793482739199164000,
+  "end_ns": 1793482744547456000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 5.208s\n\nOK\n",
+  "members_stable_after": true,
+  "postcheck_error": null
+}
