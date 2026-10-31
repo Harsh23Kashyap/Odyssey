@@ -126072,6 +126072,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 7c9bb9b1bd644572ac6230ec3cc1b115 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7c9bb9b1bd644572ac6230ec3cc1b115/terminal.json) |
 | 41821ef1512845cc9e9f6db2a90f48b1 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/41821ef1512845cc9e9f6db2a90f48b1/terminal.json) |
 | c4aaa4e011674b2ab0a0136ed3d94f53 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c4aaa4e011674b2ab0a0136ed3d94f53/terminal.json) |
+| fff6313e8d7741a48b21abb0993b7345 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fff6313e8d7741a48b21abb0993b7345/terminal.json) |
+| 637ba23a64254c3596f23a017318929b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/637ba23a64254c3596f23a017318929b/terminal.json) |
+| cfc3965479a146e68391a4f5f0c1dabd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cfc3965479a146e68391a4f5f0c1dabd/terminal.json) |
+| 933efed819f242b58200133c5616b55b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/933efed819f242b58200133c5616b55b/terminal.json) |
+| e5fb32170778405cad6ae46967817d32 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5fb32170778405cad6ae46967817d32/terminal.json) |
+| efa4dac8647f47cbadd136da62753bed | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/efa4dac8647f47cbadd136da62753bed/terminal.json) |
+| 4f60344390274488a67f8a154a952416 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4f60344390274488a67f8a154a952416/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -217470,6 +217477,195 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-cont
 [Machine receipt](capture-v10/evidence/actions/c4aaa4e011674b2ab0a0136ed3d94f53/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · fff6313e8d7741a48b21abb0993b7345</summary>
+
+**Why:** Independent actual native ActionReceipt and validated deployment-index round trips verify successor admission formats.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-review-v1 -p test_native_formats_v2.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:39:59.344942+00:00 · **UTC completion:** 2026-10-31T08:39:59.442348+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fff6313e8d7741a48b21abb0993b7345/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 637ba23a64254c3596f23a017318929b</summary>
+
+**Why:** Independently exercise actual native run_action receipt and archived deployment-index formats through successor validators, including tamper rejection.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-review-v1 -p test_native_formats_v2.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:40:20.382935+00:00 · **UTC completion:** 2026-10-31T08:40:20.480760+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/637ba23a64254c3596f23a017318929b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · cfc3965479a146e68391a4f5f0c1dabd</summary>
+
+**Why:** Independent native-format and exact historical classifier tests preserve canonical compiled inputs and configured build tools.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-review-v1 -p test_native_formats_v2.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:41:01.766759+00:00 · **UTC completion:** 2026-10-31T08:41:01.865008+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/cfc3965479a146e68391a4f5f0c1dabd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 933efed819f242b58200133c5616b55b</summary>
+
+**Why:** Independently verify frozen native-format successors, issuer producer-consumer contracts, and preserved calibration state semantics.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-issuer-v1 -p test_protocol.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:42:26.425832+00:00 · **UTC completion:** 2026-10-31T08:42:26.582017+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/933efed819f242b58200133c5616b55b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e5fb32170778405cad6ae46967817d32</summary>
+
+**Why:** Independently rerun frozen v4 adapter regressions using the actual native generation-index contract.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-controller-candidate-v4 -p test_candidate.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:42:40.278316+00:00 · **UTC completion:** 2026-10-31T08:42:40.599456+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e5fb32170778405cad6ae46967817d32/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · efa4dac8647f47cbadd136da62753bed</summary>
+
+**Why:** Independently verify native integration successor after real receipt, native-index and historical-input classification fixes.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-native-integration-v2 -p test_native_integration.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:42:41.270398+00:00 · **UTC completion:** 2026-10-31T08:42:42.385118+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/efa4dac8647f47cbadd136da62753bed/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4f60344390274488a67f8a154a952416</summary>
+
+**Why:** Verify actual historical source closure and unchanged 24413 native build inputs before installing the recovery controller.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-epoch-issuer-v1/preflight_actual.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:42:48.655199+00:00 · **UTC completion:** 2026-10-31T08:43:20.868527+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4f60344390274488a67f8a154a952416/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -221095,3 +221291,12 @@ The concrete package includes successor controller, campaign, platform, archive 
 The first native source-copy review supported integration, but constructing the real issuer exposed two additional blockers. Native deployment indexes put worker_package_sha256 inside generation, while the staged suffix verifier expected a top-level field. Native ActionReceipt inputs contain absolute path and SHA-256, while the staged admission validator expected relative references with byte lengths. These mismatches would reject genuine native artifacts, including an empty new suffix; the earlier unit checks did not cover this full producer-to-consumer contract.
 
 Promotion is deferred. Separate successors will use the actual native index and ActionReceipt formats, with positive producer-to-consumer round-trip checks and tampering negatives. Frozen earlier packets and their passing test evidence remain retained with these limitations. No synthetic success receipt or altered native index will be used to mask the mismatch.
+
+
+### Real native formats and source classification corrected and verified
+
+Root 637ba23a64254c3596f23a017318929b passed the independent native-format tests using actual actions.run_action output and an archived index accepted by native validate_generation_index. The frozen successors then passed root suites: v4 adapter 13 tests e5fb32170778405cad6ae46967817d32; native integration v2 seven tests efa4dac8647f47cbadd136da62753bed; issuer protocol six tests 933efed819f242b58200133c5616b55b.
+
+Actual read-only root preflight 4f60344390274488a67f8a154a952416 completed in 32.21 seconds. It checked 21118 historical references totaling 761977761 bytes; static policy metadata is 4721448 bytes. Original, current and proposed native worker maps all contain 24413 identical files. Archived controller references stay in the source closure while the finite classifier rejects canonical Rust/configuration/vendor/Cargo/build-tool paths. Actual source inventories matched all 4 adapter, 16 native integration and 4 issuer files.
+
+Independent final review b167aec1e2bc09f965355773baf1e8b458c0fa6fa14819685daa0bb9b1e20eba clears the exact reviewed sources and static policy for local promotion only. The issuer uses actual native ActionReceipt formats and the full admission validator before exclusive epoch publication. Normal source/local/build/deployment/qualification gates remain required, and no cloud invocation is authorized by this review. The original allocation fault is still not proved fixed.

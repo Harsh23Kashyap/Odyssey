@@ -12,6 +12,12 @@
       "issue": "Adapter verify_suffix_requests expects worker_package_sha256 at index top level, whereas native generation index nests it under generation. Even an empty suffix fails BUILD_DEPLOYMENT_JOIN against a real native index.",
       "priority": "high",
       "required_change": "Use actual nested native generation schema and exact runtime identity joins; add real native-index fixture roundtrip before promotion."
+    },
+    {
+      "id": "NATIVE-INPUT-CLASSIFICATION-3",
+      "issue": "Historical evidence dependencies added to source_paths enter native requires_worker_rebuild classification because it excludes only python/tests; unchanged native code then appears to have changed compiled inputs, breaking exact native-map equivalence and build reuse.",
+      "priority": "high",
+      "required_change": "Classify only an exact finite static-policy-bound controller dependency set as controller-only. Preserve its hash-checked source closure. Do not blanket-exclude evidence paths because native build tools also live there. Verify actual old/current native input maps remain equal at 24413 files while full source closure grows."
     }
   ],
   "lesson": "Prior bounded source review and mocked adapter tests did not exercise these native format boundaries. Its promotion GO is withdrawn pending successor correction and real-format roundtrip tests.",

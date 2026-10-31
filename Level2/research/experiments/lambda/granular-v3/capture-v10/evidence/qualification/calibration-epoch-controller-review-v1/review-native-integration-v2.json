@@ -1,0 +1,50 @@
+{
+  "actual_native_map_preflight": {
+    "action_id": "4f60344390274488a67f8a154a952416",
+    "active_policy_installed": false,
+    "invoke_allowed": false,
+    "old_current_proposed_worker_files": 24413,
+    "source_bytes": 761977761,
+    "source_refs": 21118,
+    "stdout_sha256": "1e576b9d6527e098340172734054e307b1346802bda06e90c0ccb47feda81514",
+    "terminal_sha256": "ac699e68d70ef860beeba6ad99b377a7bed4ffd9fe971c4050e3a8a65628c2e8"
+  },
+  "independent_tests": {
+    "action": "cfc3965479a146e68391a4f5f0c1dabd",
+    "file": "evidence/qualification/calibration-epoch-controller-review-v1/test_native_formats_v2.py",
+    "passed": 3
+  },
+  "inventories": {
+    "calibration-epoch-controller-candidate-v4": {
+      "files": 4,
+      "sha256": "458e83bb3b4a1c18aa7f82b0c7a92ea835cc9427d96532d968e0b0c4f49d9214"
+    },
+    "calibration-epoch-issuer-v1": {
+      "files": 4,
+      "sha256": "c5f881e9cba92420a98c5830f5e383ec0787e598cb6fa9e5b39e7deafa7f55ef"
+    },
+    "calibration-epoch-native-integration-v2": {
+      "files": 16,
+      "sha256": "0e998840fefa748deaa37e528ae6dc7d0488f55a6f45ec215293396a3578bbe5"
+    }
+  },
+  "issuer_prepublication_review": "epoch_manifest calls full validate_epoch_document on candidate before exclusive_json; persisted epoch is reloaded through same validation. No issuer shortcut substitutes literal success for real native equivalence action.",
+  "limits": [
+    "Promotion may install exact reviewed Python sources and finite static policy; it does not admit a cloud call.",
+    "Normal verify-local, source freeze/build reuse validation, actual generation deployment/equivalence/qualification and locked per-dispatch gates remain required.",
+    "Original AWS helper allocation failure is not proved fixed. All current fatal guards and original attempt charges remain enforced.",
+    "No reserve, confirmation, cloud or active source mutation occurred in this review."
+  ],
+  "resolved_findings": {
+    "NATIVE-FORMAT-1": "Actual native ActionReceipt input/output formats roundtrip; original receipt unchanged; changed input bytes rejected.",
+    "NATIVE-FORMAT-2": "Actual historical deployment index accepted by native validator then v4 suffix verifier using nested generation identity.",
+    "NATIVE-INPUT-CLASSIFICATION-3": "Finite static-policy-bound controller dependencies excluded from compiled inputs while hash-checked source closure grows. Canonical source/config/vendor/Cargo and configured current build tools remain compiled inputs."
+  },
+  "resolves": "review-native-integration-v1-correction.json",
+  "reviewed_exact_sources": {
+    "adapter_v4": "e60ea10eec2ae14857a672ef918b2d42b53de09c3efa6309315234d28e1960b1",
+    "admission_v2": "4a8be6951a9a4b265cf17cb4d6c5c49f73cb5c2ee0e99f7c16d455cca52dc8d4",
+    "issuer_v1": "6924929a224b0a45af6aac0285e7f61d3d67f5c06691b42f8c7336c72694d9dc"
+  },
+  "status": "BOUNDED_GO_FOR_REVIEWED_SOURCE_AND_STATIC_POLICY_PROMOTION_NOT_CLOUD_ADMISSION"
+}
