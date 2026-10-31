@@ -1,0 +1,47 @@
+{
+  "scope": "SOURCE_ONLY_TEMP_FIXTURES_NOT_FULL_NATIVE_PROOF_OR_PRODUCTION_ACTIVATION",
+  "results": [
+    {
+      "candidate": "frozen-operation-authority-api-candidate-v1",
+      "inventory_sha256": "b08f470213903dd3cff3428a3d62280cbb7f3daf1595f6f48b42d625495df2c3",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/frozen-operation-authority-api-candidate-v1",
+        "-p",
+        "test_*.py"
+      ],
+      "started_ns": 1793482262450191000,
+      "ended_ns": 1793482262541089000,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.009s\n\nOK\n"
+    },
+    {
+      "candidate": "epoch-static-dynamic-split-candidate-v1",
+      "inventory_sha256": "a43cf0dd7a54d6df6fc316725852f7d275f0e0218c4a5f8c0dc01efcd131064c",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/epoch-static-dynamic-split-candidate-v1",
+        "-p",
+        "test_*.py"
+      ],
+      "started_ns": 1793482262541179000,
+      "ended_ns": 1793482263903446000,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 1.231s\n\nOK\n"
+    }
+  ],
+  "cloud_calls": false,
+  "active_source_changed": false
+}

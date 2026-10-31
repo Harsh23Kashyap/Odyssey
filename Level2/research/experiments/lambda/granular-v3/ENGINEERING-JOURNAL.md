@@ -233787,3 +233787,15 @@ The static/dynamic source map identifies 868 AST read sites across 22 modules; t
 Continued the full next-phase objective. Independently executed the frozen authority V2 and schema4 runbook frontdoor suites using Python 3.14: 15 and 13 tests passed, respectively. Exact commands, timings, inventory hashes and captured outputs are preserved in [the independent rerun receipt](capture-v10/evidence/qualification/root-source-candidate-test-rerun-v1/receipt.json). These are source-only temporary-fixture checks; they do not establish production activation, source promotion, cloud admission, or campaign completion.
 
 The production authority API and actual controller/admission integration remain under implementation. Independent review of the authority and epoch split is continuing in parallel. Existing runtime, worker, budgets and scientific gates remain unchanged. No reserve was opened.
+
+
+### Full staged package import — 2026-10-31T21:30:38.068423+00:00
+
+The initial temporary-package probe failed because the thin V5 override set does not include unchanged baseline qualification.py. This was a test assembly limitation, preserved in capture-v10/evidence/qualification/schema4-frontdoor-full-import-probe-v1/result.json. The V2 probe first loaded exact size/SHA-verified archived Python files from source freeze c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d, then applied verified V5 overrides and the two schema4 frontdoor candidate files. The real campaign.py module successfully imported and rendered --help (exit 0); child network and subprocess audit boundaries were enabled. Exact script and output: [V2 probe](capture-v10/evidence/qualification/schema4-frontdoor-full-import-probe-v2/result.json). This proves package import/help only, not actual admission, dispatch, model computation, source installation or production capsule execution. Temporary package copies were removed automatically.
+
+
+### Authority API checks and learning notes — 2026-10-31T21:31:27.545382+00:00
+
+Independently reran six staged activation API tests and seven static/dynamic projection tests; all passed. Commands and outputs are retained at capture-v10/evidence/qualification/root-api-and-epoch-rerun-v1/receipt.json. Static native-proof seams remain mocked in these tests; they do not qualify a production activation. Code review identified that the dynamic provider checks file size before reading but needs a bounded read and post-read check to enforce the cap during concurrent growth; this requirement was sent to the integration author.
+
+Added a study-sheet explanation with a fixed-versus-changing checks table, a failed-attempt example, the meaning and limits of the archived-code capsule, and the current qualification boundary. HTMLParser completed successfully; this was a content edit, not a browser interaction test.
