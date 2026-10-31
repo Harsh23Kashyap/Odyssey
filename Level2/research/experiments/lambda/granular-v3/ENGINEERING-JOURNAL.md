@@ -50,20 +50,20 @@ The integer parts add exactly. The AWS REPORT for the same request recorded 7,53
 
 ## Current status and next action
 
-**Current checkpoint — 31 October:** the reviewed historical-replay/runtime correction and narrow fixture update are installed with real beforeimages. Complete ordinary local qualification passed: 593 Python tests plus Rust, fixed-heap, shared-ring and recorder checks. New source freeze and identical-worker build reuse passed. The Rust worker, helper, package and layer remain unchanged. Actual postfreeze proof, disposable validation and independent candidate review passed. Controlled canonical issuance succeeded with all 1,601 prior rows preserved and six context rows added. Input renewal, retained-runtime deployment, readiness/stress renewal and fresh readiness-platform reconciliation have passed. Fresh stress-platform reconciliation and operator validation have also passed. All three serial native gates are verified; bounded calibration-subject preparation is running, with no new capture yet.
+**Current checkpoint — 31 October:** the reviewed historical-replay/runtime correction and narrow fixture update are installed with real beforeimages. Complete ordinary local qualification passed: 593 Python tests plus Rust, fixed-heap, shared-ring and recorder checks. New source freeze and identical-worker build reuse passed. The Rust worker, helper, package and layer remain unchanged. Actual postfreeze proof, disposable validation and independent candidate review passed. Controlled canonical issuance succeeded with all 1,601 prior rows preserved and six context rows added. Input renewal, retained-runtime deployment, readiness/stress renewal and fresh readiness-platform reconciliation have passed. Fresh stress-platform reconciliation and operator validation have also passed. All three serial native gates are verified. The independently reviewed bounded calibration batch is running in session `69560` (transaction `121c47bac3774191865a5c2c550c30cb`), with a maximum of four new attempts. At the latest recorded check it was still in local validation and the ledger remained at 206 dispatches; a live process is not a new measurement.
 
 | Area | Verified state | What happens next |
 |---|---|---|
 | Controller and build | Installed actions `77008278…` and `d530452f…`; full local qualification `022672cd…`; new freeze `c21aaa135896…`; build `f001a0efd3f2…` with byte-identical native artifacts. | Postfreeze proof and canonical issuance are complete; retain their exact receipts while renewing operational gates. |
 | Retained Lambda runtime | Ordinary native deployment `78e406d8…` revalidated all four functions and deployed layer, linking runtime `4e8948db357c…` / `227b0c339735…` to controller `c21aaa135896…` / `f001a0efd3f2…`. All 24,413 native inputs matched. | Use the actual current deployment bridge in zero-dispatch renewal; no query was invoked. |
 | Canonical qualification | Controlled issuance `9df7cdfe…` published `90f8e7b1b156…`, retaining the exact `dc4f6dba…` predecessor in history. All 1,601 prior rows remain and six context rows give 1,607; the same 40 readiness IDs remain accepted. | Use this actual current context for reviewed input and admission renewal; it is not full campaign admission. |
-| Calibration | 206 settled charges: 206 dispatches, 205 outcomes and one resolution. 37/48 cells remain complete with 111 retained warm observations. Fresh call `84a40482…` passed as cold fetch-only conditioning. | Renew all actual gates, then prepare and review a bounded continuation subject. Preserve conditioning/reset rules and every old charge. |
+| Calibration | 206 settled charges: 206 dispatches, 205 outcomes and one resolution. 37/48 cells remain complete with 111 retained warm observations. Fresh call `84a40482…` passed as cold fetch-only conditioning. | The reviewed max-four batch is live; inspect its actual terminal, attempt delta and qualification before further continuation. Preserve conditioning/reset rules and every old charge. |
 | Inputs and spending | The current launch forecast refreshed (`f48fda74…`). Actual reviewed input renewal `12e3019f…` passed both archived validators: inputs `6cdba831…`, input-heads `eb067885…`, preserving 32 objects / 6,932,308,562 bytes. | Retain original remote-read provenance; neither gate claims a fresh GET/HEAD. Normal retained-runtime readback passed; no fresh input-download claim is made. |
-| Readiness and stress | Earlier zero-dispatch renewals accepted 40 readiness cells; stress preserves 14 complete and two confirmed infeasible cells. Earlier platform joins and operator mapping passed in their recorded context. | Actual v4 readiness81162932 and stress14f03ced renewals passed and their current gates are issued. Ordinary platform/operator renewal is running serially. Prior v3 failure and unknown returned state remain preserved. |
-| Auxiliary and models | Rich model and role-routing source is installed and locally tested. The 112 operator probes, 12 output cells, runtime role bindings and missing active output catalog still require their own admission work. | Complete auxiliary qualification and actual capture before fitting. There is no new fitted equation or accuracy result. |
+| Readiness and stress | Earlier zero-dispatch renewals accepted 40 readiness cells; stress preserves 14 complete and two confirmed infeasible cells. Earlier platform joins and operator mapping passed in their recorded context. | Actual v4 readiness81162932 and stress14f03ced renewals passed and their current gates are issued. Fresh platform readiness9aa12102, stress830d523e and operator28c3d8f3 passed and their native gates were verified. Prior v3 failure and unknown returned state remain preserved. |
+| Auxiliary and models | Rich model and role-routing source is installed and locally tested. The 112 operator probes, 12 output cells, runtime role bindings and missing active output catalog still require their own admission work. | Complete auxiliary qualification and actual capture before fitting. Separate source-only holdout/explanation and mixed-worker verifier candidates passed independent synthetic checks; they are not installed or native-qualified. There is no new fitted equation or accuracy result. |
 | Archive | Historical review/source bytes and current local evidence checks are retained. Full raw evidence authority is S3 with a bounded local cache, as approved. | Complete remote closure, replay and final archive audits after capture; local source checks are not full archive closure. |
 | Build storage | Verified Cargo development-cache cleanup and lossless isolated-clone recovery completed. Observed free space 51,929,751,552 bytes exceeded the unchanged minimum 51,539,607,552. Recovery archive and all results retained. | Recheck actual cache guard before dispatch; narrow headroom is not a permanent guarantee. |
-| Git | Qualified source snapshot `4384f0b97`; journal/study updates pushed through `138ff1cb4` on `codex/lambda-granular-v3-r10`. | Continue bounded pushes. A source commit is not the complete raw archive. |
+| Git | Qualified source snapshot `4384f0b97`; journal/study updates pushed through `21fffea3b` on `codex/lambda-granular-v3-r10`. | Continue bounded pushes. A source commit is not the complete raw archive. |
 
 The immediate path is:
 
@@ -126396,6 +126396,22 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 19480da77e044c34885f5813a2bda747 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/19480da77e044c34885f5813a2bda747/terminal.json) |
 | 3ba1257b4c014b218e8a26574e2f5291 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/3ba1257b4c014b218e8a26574e2f5291/terminal.json) |
 | 6b2bb181ca0f4517a14c55c26ebd19bf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6b2bb181ca0f4517a14c55c26ebd19bf/terminal.json) |
+| fee788d9b7574e3cb481cd2f3e292261 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/fee788d9b7574e3cb481cd2f3e292261/started.json) |
+| ef4e3c4c559646399b7feeb843b6c87c | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/ef4e3c4c559646399b7feeb843b6c87c/started.json) |
+| 0a6b7a176c364f649490f8561f1d3fd7 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0a6b7a176c364f649490f8561f1d3fd7/terminal.json) |
+| 48e88692042446248601990f2878185b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/48e88692042446248601990f2878185b/terminal.json) |
+| bf75cc6677eb47a797e775ce050f2a77 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bf75cc6677eb47a797e775ce050f2a77/terminal.json) |
+| 170ea8895e5e431983a4d02acd5257ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/170ea8895e5e431983a4d02acd5257ff/terminal.json) |
+| ee7e29153b3f4567bf7b97cbec321baf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ee7e29153b3f4567bf7b97cbec321baf/terminal.json) |
+| 1b4ff779c38d4ec8abb470f9c326b2cb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1b4ff779c38d4ec8abb470f9c326b2cb/terminal.json) |
+| afa97b95949c40d08a2acd9257e07011 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/afa97b95949c40d08a2acd9257e07011/terminal.json) |
+| c86c983e5d9c41a1b44a1ed15e435d6f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c86c983e5d9c41a1b44a1ed15e435d6f/terminal.json) |
+| f73f0d29736c44f0aba4b3b4b89fb525 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f73f0d29736c44f0aba4b3b4b89fb525/terminal.json) |
+| 66fb48731adc4c35853371136e98f92c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/66fb48731adc4c35853371136e98f92c/terminal.json) |
+| 19943017ada342c09ccd7df9ad85aa76 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/19943017ada342c09ccd7df9ad85aa76/terminal.json) |
+| 25ecf8b50b9e46e1b68af343ad8b66fc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/25ecf8b50b9e46e1b68af343ad8b66fc/terminal.json) |
+| 95a57e638d2a441ba12b98114104d027 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/95a57e638d2a441ba12b98114104d027/terminal.json) |
+| 24c4bf151f2b4475925f39ebcf3da76b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/24c4bf151f2b4475925f39ebcf3da76b/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -224857,6 +224873,442 @@ python3 -B -m unittest discover -s evidence/qualification/future-dev-intermediat
 [Machine receipt](capture-v10/evidence/actions/6b2bb181ca0f4517a14c55c26ebd19bf/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · fee788d9b7574e3cb481cd2f3e292261</summary>
+
+**Why:** Execute one exact independently reviewed calibration CLI batch, max4 new attempts within unchanged caps; fresh native gates/state and stopping remain mandatory
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/calibration-bounded-batch-resume-v2/resume_batch.py --root . --subject evidence/qualification/calibration-bounded-batch-subjects-v2/actual-c21-batch4-1.json --review evidence/qualification/calibration-bounded-batch-subjects-v2/actual-c21-batch4-1.execution-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T16:54:08.642859+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/fee788d9b7574e3cb481cd2f3e292261/started.json)
+
+</details>
+
+<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · ef4e3c4c559646399b7feeb843b6c87c</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmp7JVO1j/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' calibration --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --limit 4
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:00:41.185226+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ef4e3c4c559646399b7feeb843b6c87c/started.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 0a6b7a176c364f649490f8561f1d3fd7</summary>
+
+**Why:** Synthetic discovery dimension-holdout candidate actual nested fitting leakage and schema tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-dimension-holdouts-v1 -p test_holdouts.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:08:48.844724+00:00 · **UTC completion:** 2026-10-31T17:08:50.647165+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/model-dimension-holdouts-v1', '-p', 'test_holdouts.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/0a6b7a176c364f649490f8561f1d3fd7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 48e88692042446248601990f2878185b</summary>
+
+**Why:** Independently rerun four isolated rich worked-handler arithmetic tests; source-only candidate, no real model fit or cloud access
+
+**Command:**
+
+~~~sh
+python -B evidence/qualification/modeling-rich-worked-handler-v1/test_worked.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:09:02.112630+00:00 · **UTC completion:** 2026-10-31T17:09:02.333253+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/48e88692042446248601990f2878185b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · bf75cc6677eb47a797e775ce050f2a77</summary>
+
+**Why:** Rerun synthetic holdout tests after fixing inherited synthetic missing-estimate feature masks without changing candidate
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-dimension-holdouts-v1 -p test_holdouts.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:09:03.252898+00:00 · **UTC completion:** 2026-10-31T17:09:15.197192+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/bf75cc6677eb47a797e775ce050f2a77/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 170ea8895e5e431983a4d02acd5257ff</summary>
+
+**Why:** Complete synthetic rich dimension diagnostics including memory exclusions, zero percentage accounting and schema crossfit checks
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-dimension-holdouts-v1 -p test_holdouts.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:09:31.631670+00:00 · **UTC completion:** 2026-10-31T17:09:45.084904+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/170ea8895e5e431983a4d02acd5257ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ee7e29153b3f4567bf7b97cbec321baf</summary>
+
+**Why:** Complete six synthetic dimension holdout tests including qualified rich auxiliary target exclusion and full auxiliary weight grid
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-dimension-holdouts-v1 -p test_holdouts.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:10:01.442245+00:00 · **UTC completion:** 2026-10-31T17:10:18.678690+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ee7e29153b3f4567bf7b97cbec321baf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1b4ff779c38d4ec8abb470f9c326b2cb</summary>
+
+**Why:** Final seven synthetic holdout tests all candidate families rich auxiliary and explicit unsupported support versus corruption
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/model-dimension-holdouts-v1 -p test_holdouts.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:10:22.257914+00:00 · **UTC completion:** 2026-10-31T17:10:39.878410+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1b4ff779c38d4ec8abb470f9c326b2cb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · afa97b95949c40d08a2acd9257e07011</summary>
+
+**Why:** Independent source-only review of seven synthetic dimension holdout tests; no project observations or SDK execution
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/model-dimension-holdouts-v1 -p test_holdouts.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:11:47.723366+00:00 · **UTC completion:** 2026-10-31T17:12:05.057039+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/afa97b95949c40d08a2acd9257e07011/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · c86c983e5d9c41a1b44a1ed15e435d6f</summary>
+
+**Why:** Validate composed holdout and worked-handler source using synthetic discovery only; no real model or heldout evidence
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/model-holdouts-rich-composed-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:13:33.289845+00:00 · **UTC completion:** 2026-10-31T17:14:00.427604+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c86c983e5d9c41a1b44a1ed15e435d6f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f73f0d29736c44f0aba4b3b4b89fb525</summary>
+
+**Why:** Independently verify staged mixed W/T complete population through actual authority verifier and ingestion using explicit synthetic evidence only
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/native-model-population-mixed-integration-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:14:08.986544+00:00 · **UTC completion:** 2026-10-31T17:14:09.712095+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f73f0d29736c44f0aba4b3b4b89fb525/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 66fb48731adc4c35853371136e98f92c</summary>
+
+**Why:** Synthetic pre-SDK epoch local-view sharing control-flow and boundary refusal tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-view-sharing-v1 -p test_sharing.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:14:42.118775+00:00 · **UTC completion:** 2026-10-31T17:14:42.250896+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', '-m', 'unittest', 'discover', '-s', 'evidence/qualification/calibration-epoch-view-sharing-v1', '-p', 'test_sharing.py']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/66fb48731adc4c35853371136e98f92c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 19943017ada342c09ccd7df9ad85aa76</summary>
+
+**Why:** Independently run composed discovery holdout and rich worked-handler suites including synthetic freeze validation prediction and explanation
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/model-holdouts-rich-composed-v1 -p 'test_*.py' -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:14:49.039395+00:00 · **UTC completion:** 2026-10-31T17:15:15.916646+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/19943017ada342c09ccd7df9ad85aa76/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 25ecf8b50b9e46e1b68af343ad8b66fc</summary>
+
+**Why:** Rerun finite epoch sharing tests with explicit unchanged native support-module import path
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-view-sharing-v1 -p test_sharing.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:14:50.726023+00:00 · **UTC completion:** 2026-10-31T17:14:51.360057+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/25ecf8b50b9e46e1b68af343ad8b66fc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 95a57e638d2a441ba12b98114104d027</summary>
+
+**Why:** Final synthetic epoch-view sharing equivalence, fresh-byte finite-boundary and unchanged stop/fatal/cap tests
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-view-sharing-v1 -p test_sharing.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:15:26.812615+00:00 · **UTC completion:** 2026-10-31T17:15:27.475939+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/95a57e638d2a441ba12b98114104d027/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 24c4bf151f2b4475925f39ebcf3da76b</summary>
+
+**Why:** Independent finite source-only epoch view-sharing review; no native admission or SDK execution
+
+**Command:**
+
+~~~sh
+python -B -m unittest discover -s evidence/qualification/calibration-epoch-view-sharing-v1 -p test_sharing.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T17:16:48.689940+00:00 · **UTC completion:** 2026-10-31T17:16:49.373617+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/24c4bf151f2b4475925f39ebcf3da76b/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -229070,3 +229522,13 @@ Subject preparationbc51b7b7c43e4ac8b26a205a714982f2 SUCCEEDED; exact19,308-byte 
 ### Live bounded-batch preflight observation
 
 At 2026-10-31T17:05:09.902903+00:00, session69560 / PID11442 was confirmed live at approximately11minutes with CPU near100%. Ledger remained206DISPATCH/205OUTCOME/1RESOLUTION; transaction121c47bac3774191865a5c2c550c30cb had durable intent and temporary ACK, without a terminal. A one-second macOS sample was preserved at `evidence/qualification/controller-preflight-profile-20261031-v1/bounded-batch-11442-003ca9310bfa.sample.txt` (SHA-256 003ca9310bfa4317a9b5df831060c24342645a786752f03a0389167482a523d7). The sample contains filesystem lstat/stat frames; it establishes ongoing local work during that sampling interval, not a measured total-time attribution or a successful AWS dispatch. No restart, source change, gate bypass or new attempt was performed by this observation. Disk free was52,368,121,856 bytes, above the51,539,607,552-byte guard.
+
+
+### Modeling gaps addressed in parallel while calibration remains live
+
+Read-only modeling audit1cbb6a11092b6a37a7db12575d59bc63d25154389b350e5494f37e2e3d551ddf found existing A/B/C/C_W/C_R fitting, grouped nested cross-fitting, training-only preprocessing and frozen receipts, but missing schema-four dimension holdouts, a deterministic native population assembler, and rich worked-handler arithmetic. Isolated candidates are being prepared without changing active capture code. Rich explanation packet inventory322846d457b890b2d48eb2dca211793c6eded199acec78ddc0bce38a758ae41b was reviewed against actual core/legacy prediction arithmetic; independent action48e88692042446248601990f2878185b passed4synthetic tests. It shows disjoint outer stages plus query wall and final handler sum, separate objective coefficients, standardization and inversion. Root source review is saved in modeling-rich-worked-handler-v1/root-source-review.json. Signed-bundle validation and static descriptor loading are mocked test seams; no real model was fitted, no actual project coefficients/results claimed, and no installation/pins/gates approved. Native population audit1c106df0 separately found no complete current assembler and identified historical-success relabel and T/W parent-ledger accounting as fail-closed cases requiring explicit handling.
+
+
+### Independent mixed-role and composed-model checks
+
+Root independently reran actual staged synthetic verifier→auxiliary ingestion: actionf73f0d29736c44f0aba4b3b4b89fb525 passed3tests, including6identity/catalog mutations and omission refusal. Complete10-attempt parent population retainsW andT, produces3Toperatorcells and0Woperatorrows. SYNTHETIC_ONLY bypasses nativeFULLGET/session recomputation explicitly; this is not native admission. Root independently ran composedholdout+rich explanation suite: action19943017ada342c09ccd7df9ad85aa76 passed12tests, including actualsyntheticCW/CR fit→freeze→validate→prediction→explanation and signedtamper rejection. All files in both frozen inventories were hash/size checked. Active source/pins/runtime unchanged. Canonical integration and normal qualification remain required.
