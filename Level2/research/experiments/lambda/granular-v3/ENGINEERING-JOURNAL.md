@@ -126324,7 +126324,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 2a6f86fd3cef4fc1baf1d2da245eb785 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2a6f86fd3cef4fc1baf1d2da245eb785/terminal.json) |
 | ec49632d39964d7d87ca6ff3cb745285 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ec49632d39964d7d87ca6ff3cb745285/terminal.json) |
 | eab093e532ad4c7a9ed413d2beeed09f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/eab093e532ad4c7a9ed413d2beeed09f/terminal.json) |
-| 8b07bce4983a4495878a889ecc6fa977 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8b07bce4983a4495878a889ecc6fa977/started.json) |
+| 8b07bce4983a4495878a889ecc6fa977 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8b07bce4983a4495878a889ecc6fa977/terminal.json) |
 | 9abc158889b847ec8d802820949cdd39 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9abc158889b847ec8d802820949cdd39/terminal.json) |
 | 0c3ab24d19b54f62885c200b852a2d21 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0c3ab24d19b54f62885c200b852a2d21/terminal.json) |
 | 9d4f79d8c43749619c5352b1c625a831 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d4f79d8c43749619c5352b1c625a831/terminal.json) |
@@ -224083,7 +224083,7 @@ python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-zero
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 8b07bce4983a4495878a889ecc6fa977</summary>
+<details><summary>engineering-command · SUCCEEDED · 8b07bce4983a4495878a889ecc6fa977</summary>
 
 **Why:** Prepare current exact v4 zero-dispatch subject with durable native-result semantics; no query or gate issuance
 
@@ -224095,9 +224095,9 @@ python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/rene
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-31T15:12:24.935932+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-31T15:12:24.935932+00:00 · **UTC completion:** 2026-10-31T15:16:00.496666+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -224106,7 +224106,7 @@ python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/rene
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/8b07bce4983a4495878a889ecc6fa977/started.json)
+[Machine receipt](capture-v10/evidence/actions/8b07bce4983a4495878a889ecc6fa977/terminal.json)
 
 </details>
 
@@ -228266,3 +228266,13 @@ A completed isolated source-copy experiment is being retained losslessly as clon
 ### Verified isolated clone reclaimed
 
 Independent full archive/member audit a0eb3d0b and actual full restoration verified all 45,994 files. Initial reclaim action 0c3ab24d refused before intent because the tool received final ancestor-symlink hardening after the initial root review. The exact two-line strengthening was inspected; prior refusal remains visible. Refreshed exact review b631c3cc binds frozen tool b3c5c932. Actual reclaim action 9d4f79d8c43749619c5352b1c625a831 SUCCEEDED, removing only the redundant rootview clone and preserving its 488,829,173-byte lossless archive, manifest, restoration scripts and all experiment results. Post-cleanup headroom: {'free_bytes': 51929751552, 'required_free_bytes': 51539607552, 'clone_removed': True, 'archive_retained': True, 'cleanup_action': '9d4f79d8c43749619c5352b1c625a831', 'headroom_pass': True}
+
+
+### Current v4 zero-dispatch subject prepared
+
+Recorded preparation 8b07bce4983a4495878a889ecc6fa977 SUCCEEDED. Its exact stdout is retained as calibration-zero-renewal-subjects-v4/actual-c21-context-1.json, 11,852 bytes, SHA744f4b9502125404e8047398e73a7510e83384eda28531c6802f9b80693c6189. Root freshly checked all71 referenced bytes/hashes. Compared with v3, only tool_ref changed to the reviewed durable-result v4 tool; source/runtime bridge remains identical. Independent actual-subject review is pending. This preparation adds no attempt or gate.
+
+
+### Study sheet reconciled with current gate state
+
+The HTML engineering checkpoint now distinguishes successful retained-runtime deployment readback from pending current readiness/stress/platform/operator gates. It explains the unknown prior zero-work return, verified lossless storage recovery, and zero-dispatch renewal. Q6/SF1/3072/N1 budget wording now correctly shows4 charged/4 remaining, preserving206 total settled charges and111 retained observations. No model results or new measurements were added.
