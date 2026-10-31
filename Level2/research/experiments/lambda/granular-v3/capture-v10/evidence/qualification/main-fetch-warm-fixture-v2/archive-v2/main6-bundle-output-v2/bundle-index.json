@@ -1,0 +1,2859 @@
+{
+  "bundle": {
+    "bytes": 4540456,
+    "format": "DETERMINISTIC_TAR_GZIP_MTIME0_SORTED_PATHS",
+    "max_tar_stream_bytes": 125778053,
+    "member_count": 471,
+    "path": "main6-selected-output-v2.tar.gz",
+    "sha256": "df7bb8b32b6c6d4f2c31d22758a06b6e9666156ac5b056725e52968f14fb4a80",
+    "tar_stream_bytes": 59187200
+  },
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "members": [
+    {
+      "bytes": 3338,
+      "kind": "fixture_scope_document",
+      "path": "main-fetch-warm-fixture-v2/README.md",
+      "sha256": "b719d8653b10d0064348b3f26f676c6780304086d9e9995d00c36fdece776b77"
+    },
+    {
+      "bytes": 52718,
+      "kind": "output_manifest",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/artifact-hashes.tsv",
+      "sha256": "1882fe330e8aef0a13da32c87129e4d08078aba6012e402ebc06e482f214ddaa"
+    },
+    {
+      "bytes": 2,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/container-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 0,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/container.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/container.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1819,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/docker-image-inspect.json",
+      "sha256": "a813ee13174bab62157c8902473a27095f1c202bd3d3d209a73296ed8c05ee2f"
+    },
+    {
+      "bytes": 0,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/docker-load.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 89,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/docker-load.stdout.log",
+      "sha256": "a5c60c404a8a511f71ba6bfb6470b854d1928612dc721c1fcd1dd6ce59dd5ae8"
+    },
+    {
+      "bytes": 2,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/guest-exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 56,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/guest-run.log",
+      "sha256": "527ceaa91d074c026c13ee948a9658cb4e805488bbb7e66565df96f284ff1fc9"
+    },
+    {
+      "bytes": 1074,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/openssl-setup.json",
+      "sha256": "a6192fa51d7857f56425f4ea34e59fd09637e9b444455d4552a6b0c5fa157d79"
+    },
+    {
+      "bytes": 568,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/os-release.txt",
+      "sha256": "60a9c72f59aeaaae5ed51d4b030b2b5ac7b632859d8bc43b461d1337059dc844"
+    },
+    {
+      "bytes": 1043,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/outer-openssl-generation.stderr.log",
+      "sha256": "06f78aab66c533b3e445e94f3524a14fa4dea8ba461e89091093b46028abdc4c"
+    },
+    {
+      "bytes": 0,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/outer-openssl-generation.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 65,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/outer-openssl-version.txt",
+      "sha256": "54668ea977da3703d07ac46186e7c727c114a5243657f46b69a83c69ec005f34"
+    },
+    {
+      "bytes": 3206,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/public-certificate-inspection.txt",
+      "sha256": "f0e0d2a0971d782d6c9d01aad214dfe8a59acc752b19d881c7b4605e365a5be9"
+    },
+    {
+      "bytes": 1176,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/public-certificate.pem",
+      "sha256": "02fd38fc8c885b93b1557d66ab666200ba29d76535afeaca2cb5754221785b4e"
+    },
+    {
+      "bytes": 474,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/python-runtime-probe.json",
+      "sha256": "eae3ecb403edd596f78133da563b5322fb3445c70fdf98b234b5278704bc3eb8"
+    },
+    {
+      "bytes": 4391,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0000.maps",
+      "sha256": "e603ef1dbce95a479dd85c3cbc8737267da0e279876e06f508241b956bc08b2a"
+    },
+    {
+      "bytes": 1452,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0000.status",
+      "sha256": "5f383b81c7aa1b12994769413a7dc99757e7c45ac8b281a54769c7b8ca174edd"
+    },
+    {
+      "bytes": 4391,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0001.maps",
+      "sha256": "e603ef1dbce95a479dd85c3cbc8737267da0e279876e06f508241b956bc08b2a"
+    },
+    {
+      "bytes": 1452,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0001.status",
+      "sha256": "fe825fc36c8ead80efe9be02cc03172b35dce10f849333400954d5c825820966"
+    },
+    {
+      "bytes": 5643,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0002.maps",
+      "sha256": "631f4c978f42055a6fe941bce857b54b04b94b297661aee7c2bc2b7bdccc2a75"
+    },
+    {
+      "bytes": 1453,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0002.status",
+      "sha256": "e1fdafd4ef251aedd0ba9421ecf7b619325488f48cbd646f327e9be2faddc37f"
+    },
+    {
+      "bytes": 5359,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0003.maps",
+      "sha256": "e87bde2a2bb1e1b10023cf9b3ed2cccd86b21026a3e2884feac51c518b6a41f1"
+    },
+    {
+      "bytes": 1454,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0003.status",
+      "sha256": "fb95df6f7d96c625084aee1eaad11780baa85c03c6ebc482fdc7266f48f1538f"
+    },
+    {
+      "bytes": 5261,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0004.maps",
+      "sha256": "28e99e7dd05bb48a860aa98ca4ca779d36fcfac8f6a028cd5f676ac7afa43ba5"
+    },
+    {
+      "bytes": 1454,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0004.status",
+      "sha256": "919f3c4ec3a123ae815f3984dee0fe21b690cfebaa87d1b58b626e3d5c6fa5f3"
+    },
+    {
+      "bytes": 5643,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0005.maps",
+      "sha256": "a561d32cac5495c58fc7ca15f2bf8f81b546b39664f4e429898593d0de80610f"
+    },
+    {
+      "bytes": 1455,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0005.status",
+      "sha256": "2a20978200e5abbecb5283ff4169afe8304c29c633b280d4e822c1c1fad7989a"
+    },
+    {
+      "bytes": 5359,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0006.maps",
+      "sha256": "786ac71786283b61da0a1f912b7879393606e2c80896ab763deb3e6ec2e587c6"
+    },
+    {
+      "bytes": 1454,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0006.status",
+      "sha256": "16171cd79d45ed12ee4e874038dcb55860a5e46f77d1cacdc0784ca194a6ab97"
+    },
+    {
+      "bytes": 5261,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0007.maps",
+      "sha256": "dd9737532e20841c7dc34ab0d76bdf136a911492717cada06777f3528435aeec"
+    },
+    {
+      "bytes": 1454,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0007.status",
+      "sha256": "9464e5e279befe6cdb2f0b3e2b7cf78abbad12a5344ec3506ab699acb8855fa5"
+    },
+    {
+      "bytes": 5643,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0008.maps",
+      "sha256": "cd94ceae8a000f6c4f7020c6d551aadabec7461add6a3aaf871ece60732720e9"
+    },
+    {
+      "bytes": 1455,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0008.status",
+      "sha256": "6fc13a68f3220927feedf666061588f8c16062b97c0ad8e82310496eed079faa"
+    },
+    {
+      "bytes": 5359,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0009.maps",
+      "sha256": "aa0846f2adfe1804cefbd1f5f3cd5a80b4f431ad5cd6727c75699f66c7032c2b"
+    },
+    {
+      "bytes": 1454,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0009.status",
+      "sha256": "429c84b6dd0f606014bddc377f8dd3f37288ce6e7f932218f7ef421d8c811994"
+    },
+    {
+      "bytes": 5261,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0010.maps",
+      "sha256": "e0dcd8a2e2a4a97fc33365d56e855233ba4e52dd17026e808d16ee8cee76bac1"
+    },
+    {
+      "bytes": 1454,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0010.status",
+      "sha256": "3d5f8f8d5d5d7d09809ab8b9165e03207572bf8628d8f36404be8a4c50310a42"
+    },
+    {
+      "bytes": 5643,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0011.maps",
+      "sha256": "89ca2f311e5db86521270308bd724058588bc32273727d8d6b81a2cc25796649"
+    },
+    {
+      "bytes": 1455,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0011.status",
+      "sha256": "d1957444e46dbdbbc475dad7ad47515e8f6e81027fa8a2e592ec916e653dfb2c"
+    },
+    {
+      "bytes": 5359,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0012.maps",
+      "sha256": "ab0810cd3535c3509e97a0aff741bab2a1227dce5ec000cf7be1066ddf690ec0"
+    },
+    {
+      "bytes": 1454,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0012.status",
+      "sha256": "322bfb8c068e0bb9501eab27679332d82d7759363adacf9b260fb5b8735aa2d3"
+    },
+    {
+      "bytes": 5261,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0013.maps",
+      "sha256": "899e2b3c33d462c6dc6c3f9ef07320a90a2120263ec97e87532b42ebabd2f50b"
+    },
+    {
+      "bytes": 1454,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0013.status",
+      "sha256": "99e2b2c232d02e50b40d8a42397f17db47116c04bd1c2677357f28c3b4c0eaf4"
+    },
+    {
+      "bytes": 5643,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0014.maps",
+      "sha256": "25ab5df269eb4d7f7f3f02f0a899ec624e7f3c3fb96fec0db529fa66e0fbc14f"
+    },
+    {
+      "bytes": 1455,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0014.status",
+      "sha256": "b2af14a3f5c9c04209c4cf806ab81be013c5230038fe390851d3cb1ee6a4bb12"
+    },
+    {
+      "bytes": 5359,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0015.maps",
+      "sha256": "4f301698547e936ea7ff5ab53cbd8f2a1fa507b9dbb44e90ffb56736e5718650"
+    },
+    {
+      "bytes": 1455,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0015.status",
+      "sha256": "4986697ccfc9047dc0db5e5c519ef8c745833aeaf484c6591f933058d8f56a1e"
+    },
+    {
+      "bytes": 5261,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0016.maps",
+      "sha256": "c5c4c61bd09d12e3caaedfda34cb230475f358d697657b01c1dde206a4f587f5"
+    },
+    {
+      "bytes": 1455,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0016.status",
+      "sha256": "d32cd780835106b82e624cac8173a32ebe678820fb7740449f01171d7438b0f6"
+    },
+    {
+      "bytes": 5643,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0017.maps",
+      "sha256": "0069fab774d6bd251973a34fd3c7e8d709f264328a3439f9758d98e582295642"
+    },
+    {
+      "bytes": 1456,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0017.status",
+      "sha256": "e5fdb777cb0578c1fb7ea9e883d81779a8a6718ee14d8db03bece1d10392a50b"
+    },
+    {
+      "bytes": 5359,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0018.maps",
+      "sha256": "63deab6f5522ae5253acc6436f596b855cd2d10b1aeac8c31b36992ae7eab0f3"
+    },
+    {
+      "bytes": 1456,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/0018.status",
+      "sha256": "b52c7a98cde14a46da948fe96f52f5d4189bb4bcffa8fe484988b7eff078839d"
+    },
+    {
+      "bytes": 7992,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/checkpoints.jsonl",
+      "sha256": "80e94795a19c0ecb4ae874d824d4edd89ce02c3c48ee5cb947f6ba7177ab5560"
+    },
+    {
+      "bytes": 1995,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/helper.stderr.log",
+      "sha256": "f8cf1e965c21bec2c55c34a3e99aebd122b222a4e55181a6ea3382631a60d567"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.helper-receipt.json",
+      "sha256": "af8a5dd61b2094673d91032dcb97733773b9c4463cae957ceb85e2f0b173b320"
+    },
+    {
+      "bytes": 73343,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.observation.json",
+      "sha256": "69a1800f8830374aa14ada27a280fedd42564606b5f0cfa8d4f09573944ba383"
+    },
+    {
+      "bytes": 23405,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.response.json",
+      "sha256": "02ab56bf3de942db9b02de6b610b27a2354ab8f6d4b9bd4fed681486e0ba8128"
+    },
+    {
+      "bytes": 2120,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000000.gtrace",
+      "sha256": "181c074dc74a9fe6b9c1f6c304fe858c485dae418a3ad24f9095343c60ac40fe"
+    },
+    {
+      "bytes": 61608,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000001.gtrace",
+      "sha256": "41f30a1a8a559c7d32c703617c24ca9e425f487b61ee68d2ce532fb76c47ee08"
+    },
+    {
+      "bytes": 192024,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000002.gtrace",
+      "sha256": "dcf4eeaf112954f35007d7045f605bb68aca4bd7f43e0149dec61acd202de805"
+    },
+    {
+      "bytes": 160344,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000003.gtrace",
+      "sha256": "c3420877aa65a865402dac7b1735140854dc2be32303d28d37de418ed1f8794d"
+    },
+    {
+      "bytes": 192376,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000004.gtrace",
+      "sha256": "8a6065c1a9b75c27518287a5fdba2c5103d443087da31510cea8d7e6a529f19d"
+    },
+    {
+      "bytes": 195192,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000005.gtrace",
+      "sha256": "8a186a2ce0f6edd016fecabbe3db1c4ca2c2f86f593f14e628defa8071a40055"
+    },
+    {
+      "bytes": 188328,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000006.gtrace",
+      "sha256": "e64aff561ce8525c8381265d091be81bc94a0828deb88ffa6e69c90da8ffddc3"
+    },
+    {
+      "bytes": 202584,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000007.gtrace",
+      "sha256": "95d10879ee3b408fe656683441f1b4a8f5cc3a0e76955bb1fd0118d0bf120a3c"
+    },
+    {
+      "bytes": 204872,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000008.gtrace",
+      "sha256": "ba8edb78158c8af4c52bd727175ac7e4e17beb7210083225fe498a7fe22a368c"
+    },
+    {
+      "bytes": 200824,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000009.gtrace",
+      "sha256": "8dde54bd24c9b9b70745ebaf4b1d1de86541545401287edbb351040014b3b0c8"
+    },
+    {
+      "bytes": 185160,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000010.gtrace",
+      "sha256": "e84f848ce7663e80085a4a6b262c7808ffbe715a1119805dd038aaff0944373c"
+    },
+    {
+      "bytes": 198712,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000011.gtrace",
+      "sha256": "d5b9edfc36f6eed3a3c3c4b205078b536bcdd3ec9cd61cfee27e387302176fe9"
+    },
+    {
+      "bytes": 184808,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000012.gtrace",
+      "sha256": "5ecc1d10c81f750d1ac29a078f07accbd04ef660338f8f15e6987e37c1d261b5"
+    },
+    {
+      "bytes": 186040,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000013.gtrace",
+      "sha256": "c2d173e09a279453c903bd2319e27277f17ded5fb8d71bba0e8f3c274d0b76fd"
+    },
+    {
+      "bytes": 200648,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000014.gtrace",
+      "sha256": "6a4084919a4571238c756887e7a2dac980e08e5f728d3b7e21d8df1e55ba7d6c"
+    },
+    {
+      "bytes": 205048,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000015.gtrace",
+      "sha256": "9cc8c74097c5159a0a2b1fc4c84f58a2748902ea2728122eef5bfd827a2e3a9e"
+    },
+    {
+      "bytes": 210504,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000016.gtrace",
+      "sha256": "4556171289c2ba1d1d7e749e897e569f5d264376573a437cd046bcc27fcc3825"
+    },
+    {
+      "bytes": 203992,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000017.gtrace",
+      "sha256": "2998d636b39ffa75a82cf56b39cb8689c19b58d57fb299edfca3d5d23278dbf8"
+    },
+    {
+      "bytes": 199240,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000018.gtrace",
+      "sha256": "a97f216845f100b73f6306d6fae1061835c050681084dca45742616f1ead39ee"
+    },
+    {
+      "bytes": 205048,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000019.gtrace",
+      "sha256": "c096e013312cd6ac646bcaee7f53772b7298cf097f1755170cc80c32eb708fcc"
+    },
+    {
+      "bytes": 174072,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000020.gtrace",
+      "sha256": "af731ebdaeff57d8a146c1b33857c007228dd52539cfe8f33722f4cf067f19cb"
+    },
+    {
+      "bytes": 51224,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000021.gtrace",
+      "sha256": "9f5d09e87c653d2cbdd9ce7bbe987b20fa53a226cccd348ecce3cd8635bc43e8"
+    },
+    {
+      "bytes": 53864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000022.gtrace",
+      "sha256": "c82583e12de09495f849562448d7135c812054ed20d181fafcbad253c22d9507"
+    },
+    {
+      "bytes": 4760,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/chunk-00000023.gtrace",
+      "sha256": "8e374a832d575e2b38cda32fd56f888879fa9b3611136d63f44981bb24c3474d"
+    },
+    {
+      "bytes": 59963,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-reader-input/trace-index.json",
+      "sha256": "5807cb9cd8e8e9f81e5473244b800d6b91dc16ae92c7048df8b4b7755f34aab6"
+    },
+    {
+      "bytes": 2635,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-00.trace-validation.json",
+      "sha256": "25967fb3f7eca26ee1cad9a6051458bf25e158860453ccb22345651ac8674586"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.helper-receipt.json",
+      "sha256": "4bb752cfe45f4383648ac178f9fb2aa8e8b298e82fee84c89d1ffc2bd678d704"
+    },
+    {
+      "bytes": 69430,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.observation.json",
+      "sha256": "3f7776d34c0e914f9810ecb41c08a3d85a5765b16d4a568cb725513e5d258430"
+    },
+    {
+      "bytes": 23464,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.response.json",
+      "sha256": "9d4b555ff5fc1c73a68bcbab150ebdcea8fc8b5a03243f2e0162224910e57e4f"
+    },
+    {
+      "bytes": 2120,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000000.gtrace",
+      "sha256": "96ce501bdfe42406f4e281ab084c3bec2989054545941de9a39c75d3ba1eb8b4"
+    },
+    {
+      "bytes": 141864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000001.gtrace",
+      "sha256": "1f06588911f95a4b0b2774abf86dec73a177328d0f7dae9edd2693728d9d10c4"
+    },
+    {
+      "bytes": 134824,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000002.gtrace",
+      "sha256": "74273bd383a88b3cbfdd21082a36992062442d8b49a62c07cb4365800cf342c7"
+    },
+    {
+      "bytes": 132536,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000003.gtrace",
+      "sha256": "3abcf6041dcd03f78d4ab2fb0bdcbaf318aabd6b0573531ee65f49c0f2db476c"
+    },
+    {
+      "bytes": 139224,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000004.gtrace",
+      "sha256": "ad49fd848eaa22624a317cca3c736c70d1aa5a9bd70c4d65bc73a59fbf5e0b9b"
+    },
+    {
+      "bytes": 123912,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000005.gtrace",
+      "sha256": "394389ac062f27ac1d8852356c4a6002b2350ce88498ed90bbd93d03d312cad3"
+    },
+    {
+      "bytes": 123736,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000006.gtrace",
+      "sha256": "0382c2b0391d94775fb379709ad5009938fbcd53fe80f255851ad5e447fb2c8e"
+    },
+    {
+      "bytes": 118280,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000007.gtrace",
+      "sha256": "1d91160c4462df4a92e9cc1413a8eddf5601220e31ce008bad3e5c0671c14380"
+    },
+    {
+      "bytes": 119160,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000008.gtrace",
+      "sha256": "a9cf4adfad28f0404dfb65c2e7c50796bc45b5a5184a577997b44006bf9c669a"
+    },
+    {
+      "bytes": 119512,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000009.gtrace",
+      "sha256": "762acdcbf2d58cfdcec156a2aeacbc4b6f626c7d0c2f100f6b5e2e200ad2bc46"
+    },
+    {
+      "bytes": 124968,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000010.gtrace",
+      "sha256": "6b113b63e9b3b6a2e4e153a09e02333b3398c7b72df0492d9230548008fa1c1d"
+    },
+    {
+      "bytes": 136936,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000011.gtrace",
+      "sha256": "359c95937f8fe1bbb9f8e592833ff1c86c7ba3ea5eaf7891c307c37bae04dd14"
+    },
+    {
+      "bytes": 126552,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000012.gtrace",
+      "sha256": "31b70d31d8c29843552a5a5a3d2cfc5ed77462db5ec42fe504a9b1a694a6187b"
+    },
+    {
+      "bytes": 130776,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000013.gtrace",
+      "sha256": "88a65401f9b206fa3f051aff57cded7599bb9d3861e1b63354929ed1c36d5bbf"
+    },
+    {
+      "bytes": 132536,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000014.gtrace",
+      "sha256": "494824b3a728fda0cb7a393c1664fb4f1253295818ab3322b8e35afad8382d9a"
+    },
+    {
+      "bytes": 131128,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000015.gtrace",
+      "sha256": "18ad98ee5702d43ebfebffd8c3d99510890e97e0e331d455ebec79898ed34010"
+    },
+    {
+      "bytes": 125848,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000016.gtrace",
+      "sha256": "e508754359cc186d9fa867c3b894b267eb3014c83731b7608f4f8ef262ac86bd"
+    },
+    {
+      "bytes": 107896,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000017.gtrace",
+      "sha256": "ffda0ed17c1a671e532a1892b48476eba18f1bb82ea98cb230b17aaae150fc69"
+    },
+    {
+      "bytes": 56680,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000018.gtrace",
+      "sha256": "5fbb6b7124cf123a0963398b71c6016a81cce376a0c5acc416ec5aadc44c407c"
+    },
+    {
+      "bytes": 49288,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000019.gtrace",
+      "sha256": "b70882667720ea17241f7555416f3a941018c1bd6bad76f43faa1a5ad1da8e86"
+    },
+    {
+      "bytes": 184,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/chunk-00000020.gtrace",
+      "sha256": "e610ca6b2f7df6649aa95d6717f7e4a908b3db6e020a9497061b57b56c416a83"
+    },
+    {
+      "bytes": 54612,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-reader-input/trace-index.json",
+      "sha256": "c3c28d188898928adf77b85a3a4e1e1c7d089b3aeff3396b25e2527fbd6b1ec4"
+    },
+    {
+      "bytes": 2634,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-01.trace-validation.json",
+      "sha256": "1c64dbd79761fbba93083f8955dcf33eceb9f47b119512980cb67d09c0b9f7e5"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.helper-receipt.json",
+      "sha256": "f57bc99be51dc67962ba4a4a577c3ee9760b99e91716d7553138f983381fdef8"
+    },
+    {
+      "bytes": 72390,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.observation.json",
+      "sha256": "bf912b3cb41f49fceb8c82743e32bf0841789c02ac1088d918fc801afedfee53"
+    },
+    {
+      "bytes": 23476,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.response.json",
+      "sha256": "7f8d9baf60532c836b5bf5abd5fee4b463a3d7b915ddb27922d5c0d1cce7b48d"
+    },
+    {
+      "bytes": 1944,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000000.gtrace",
+      "sha256": "29bd2a30db9be0db3a476360035ba088f5d0e8b573017770dc6a6c4542b3dd8c"
+    },
+    {
+      "bytes": 39608,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000001.gtrace",
+      "sha256": "f0bf0728a9daa566ffddc19cf1bd7c897944f89a1fa47c31559fc8d979c49ab7"
+    },
+    {
+      "bytes": 198184,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000002.gtrace",
+      "sha256": "b2a0032aca91f0d118b4c1d682203ad4996ef00b6cbbfe670c80e71f2126654b"
+    },
+    {
+      "bytes": 212616,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000003.gtrace",
+      "sha256": "8a2f8705f64a599d0031e693c0fe2d4fd05d234f4c91a20a45a142a86c4800ab"
+    },
+    {
+      "bytes": 208920,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000004.gtrace",
+      "sha256": "40d989384eb7c2207dc8628300bd65712a44e47e1c883fb235b6e641f96ea603"
+    },
+    {
+      "bytes": 213848,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000005.gtrace",
+      "sha256": "b4788272be3a66ee09e84607aa5e5fa50c13c0873cbdbc7be5e5df7951437bc4"
+    },
+    {
+      "bytes": 188680,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000006.gtrace",
+      "sha256": "a3df11d6f668224ff95ddfef5b29f42682113214d8e9294a4a0b6551124cc94e"
+    },
+    {
+      "bytes": 211736,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000007.gtrace",
+      "sha256": "0ef8fefd1ea3ee17152e95f5e8b4a12fb363c7fc3ffe966fb849d301b1483ac5"
+    },
+    {
+      "bytes": 229688,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000008.gtrace",
+      "sha256": "62313617c1cb15b5bb10e6b8a4781abbb64c53969c7a42e613b9f5443dcaa1fb"
+    },
+    {
+      "bytes": 238488,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000009.gtrace",
+      "sha256": "6208149d2696cfb1c1b8f804b44e52f7040f41ea046c6b39ea8883d937581409"
+    },
+    {
+      "bytes": 213144,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000010.gtrace",
+      "sha256": "0838d5599b290ae54f05c987fc24a0b95b3e47cb1183a74e9540ea33d76b9ad2"
+    },
+    {
+      "bytes": 188328,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000011.gtrace",
+      "sha256": "04c85c2339929bd20c07e8fd399f39569641942760bea494135398ac65274aa6"
+    },
+    {
+      "bytes": 194840,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000012.gtrace",
+      "sha256": "f4d3d9f7c2ecfcf975607f25b3fbe3d67461879262eb58da95a3c88bedda296a"
+    },
+    {
+      "bytes": 217720,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000013.gtrace",
+      "sha256": "c9e55d1e73619aaf460d480e58af346e65449fefd9aec2881a7b29f48a017da0"
+    },
+    {
+      "bytes": 214904,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000014.gtrace",
+      "sha256": "92152cc69061119904a72aa0912544b6211c66a6f89d5723be3196a6f14cea46"
+    },
+    {
+      "bytes": 219480,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000015.gtrace",
+      "sha256": "00b7592438b01164bca5a009c40d342785797ffa1be8f5784290c5f86c34d2e2"
+    },
+    {
+      "bytes": 187272,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000016.gtrace",
+      "sha256": "1a2466d3a9e6facfcd425f11cd400c5f95a9f81bd56935567d48259d5a312720"
+    },
+    {
+      "bytes": 187096,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000017.gtrace",
+      "sha256": "0433c763209170c977738dadb8eee57bc70ed045a91f2e6a99a851d8fd0e259f"
+    },
+    {
+      "bytes": 200296,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000018.gtrace",
+      "sha256": "4e9d8659a2ed1e77f4d9e7bda5f3cb22a81fa7368fc1635186dffb70390925b0"
+    },
+    {
+      "bytes": 209272,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000019.gtrace",
+      "sha256": "fd82bb200e22ca6cf797374cf368255778f8653a2f53b2170cda61c240943fea"
+    },
+    {
+      "bytes": 83608,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000020.gtrace",
+      "sha256": "c7f52172af7152cd1e543718adae1309ced690b4a811404c4cce00b30b326d09"
+    },
+    {
+      "bytes": 57560,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000021.gtrace",
+      "sha256": "75a2ac9b686f87995c25ffbc1e17e297e313ace521177aa3d991a3e228e292f9"
+    },
+    {
+      "bytes": 14792,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/chunk-00000022.gtrace",
+      "sha256": "2194d5ea7caa289479460bfb61c967ec15aa7397b72ce1ebd1700eaa117c09ed"
+    },
+    {
+      "bytes": 58259,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-reader-input/trace-index.json",
+      "sha256": "83ef683a1bf98166b43c08724e2314c80fa0b4399220cfd58dcb34d86fa6128f"
+    },
+    {
+      "bytes": 2634,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-02.trace-validation.json",
+      "sha256": "2072c90c4626dcb74b8990fc95891916b76be64f8977e5f1e215d637660f66b1"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.helper-receipt.json",
+      "sha256": "65238b1ea15cb659efe8e7127e3b41484ebbde3d3d6f04bc64ed3c56d8cdbfef"
+    },
+    {
+      "bytes": 71023,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.observation.json",
+      "sha256": "eafa6c43cdb48499ce60de51156b31870b850c47f46dbc52cb37373b06f248b5"
+    },
+    {
+      "bytes": 23486,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.response.json",
+      "sha256": "0e44c9bbf368378d58ba8f384ad30f0523c439195372b6f866dd8bdac3eab624"
+    },
+    {
+      "bytes": 2120,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000000.gtrace",
+      "sha256": "e23d884490790f97ab43a3ffeccecea8df630fcd61351ef838b4fc8366b4e1d8"
+    },
+    {
+      "bytes": 86424,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000001.gtrace",
+      "sha256": "09d14cf1aea9414e2f080634f154442e50bf484cf35d1520132b0586b739e701"
+    },
+    {
+      "bytes": 130776,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000002.gtrace",
+      "sha256": "c19d688addbf46827aebbcefca5a8e1be6e508a58e7d34370e82cb2a53e3617e"
+    },
+    {
+      "bytes": 121096,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000003.gtrace",
+      "sha256": "d09fcc898d3a291cd2157480e352f869a7e98c7310d50eb6247c37e056623c74"
+    },
+    {
+      "bytes": 119864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000004.gtrace",
+      "sha256": "76f529060e9a249d6f376d93a58183f4ba8d6371e3321f50f5b652ee73c7c2d4"
+    },
+    {
+      "bytes": 126904,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000005.gtrace",
+      "sha256": "fdd956f6389d6a9a8281f420ab05ffe9cdd3d08af9dc1fc2bf6adf9039385c91"
+    },
+    {
+      "bytes": 121976,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000006.gtrace",
+      "sha256": "2b0930c36ff7ad7a35df88060240e138e7ce89d6f7fb0c8fa37688ff468b3ceb"
+    },
+    {
+      "bytes": 127608,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000007.gtrace",
+      "sha256": "62e51e63fd0b32f253ce7800bfe02517a6d7428fe019bb29400323ec8641ea09"
+    },
+    {
+      "bytes": 122856,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000008.gtrace",
+      "sha256": "7e122b7731da47a4b73d0f99766daa74f56b763d2a275a4fdb7ff17e3039cc80"
+    },
+    {
+      "bytes": 118456,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000009.gtrace",
+      "sha256": "9b6f81dd0463332ac49a262ca51b4ecfb1ce968bd7730735e30c5ee0bb8d5d01"
+    },
+    {
+      "bytes": 145032,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000010.gtrace",
+      "sha256": "0751943d9592881727ce246b3452cc7a6fa40623b4df11a1d43dbe34bb14850c"
+    },
+    {
+      "bytes": 189736,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000011.gtrace",
+      "sha256": "10a4d4b57bdfccf7b844d56da34b6cfd43faa14f0ed59ef176eb2a0d3cc0512d"
+    },
+    {
+      "bytes": 188328,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000012.gtrace",
+      "sha256": "deb9c7f9aa795ea3401f6b6a6522dc7522f958e62a9ffdbff28af26f44766d4d"
+    },
+    {
+      "bytes": 193784,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000013.gtrace",
+      "sha256": "2f433f059d2b5ab336bc875751f0d7d434d861be9c42a4609b3c7db6fb6db458"
+    },
+    {
+      "bytes": 214552,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000014.gtrace",
+      "sha256": "5033c691083ab08d414619824f9eb39e271532b1957dba91c8e7bc412e0dbd93"
+    },
+    {
+      "bytes": 212792,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000015.gtrace",
+      "sha256": "109908f0c4067c0471812944db7e547d1f9b56bb43efc278ea0e0edb647b4ff8"
+    },
+    {
+      "bytes": 198360,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000016.gtrace",
+      "sha256": "7a98f84161c9919a4a0e31c9b9d84f9a8781802c7dcf05e86b113db0c5afb91f"
+    },
+    {
+      "bytes": 195016,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000017.gtrace",
+      "sha256": "a492d080cee420b32d0469848917c4d02197dd0ce5a374f73119fc90b7f8fd1a"
+    },
+    {
+      "bytes": 185864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000018.gtrace",
+      "sha256": "89503b6c1b252163fbad6f7727f5513cd93121d7b9dac45587736fdefa0c0cc6"
+    },
+    {
+      "bytes": 143448,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000019.gtrace",
+      "sha256": "4f9a250166b4df59171acdf0fd959871a36bbbd9746a6cedc041102feedb32c2"
+    },
+    {
+      "bytes": 58088,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000020.gtrace",
+      "sha256": "0b03764b313df1b6ba2043918e5a17dd21d3f9151f83349d13ba3f3f2af85263"
+    },
+    {
+      "bytes": 46824,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/chunk-00000021.gtrace",
+      "sha256": "ffa91d273970cfbd2452eaf4b2a4c7488af97013cd5984978afef9305482bd55"
+    },
+    {
+      "bytes": 56475,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-reader-input/trace-index.json",
+      "sha256": "b6d4626c6b77157fcca7fd3288976864832249f528ef2b61486f7cfcc608798d"
+    },
+    {
+      "bytes": 2635,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-03.trace-validation.json",
+      "sha256": "9242a23265a9262e9180e7b11757bfd159df5ef3ac14687646db36f1db30d289"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.helper-receipt.json",
+      "sha256": "4244133595a92463c9dfecf21895790d183da879a9b3350c60d8a539de16c6bc"
+    },
+    {
+      "bytes": 71089,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.observation.json",
+      "sha256": "c38d1918c8b0997e8737c643f6aa7522204fa6df0831539480edc766d66b28bf"
+    },
+    {
+      "bytes": 23510,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.response.json",
+      "sha256": "588527fabcf443f0ccf5a6291dd0769d842533e81a1daf745f0b5799572864cd"
+    },
+    {
+      "bytes": 1944,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000000.gtrace",
+      "sha256": "c0427baf01a02de6a7587f728743620efdb4bcffc9cf32b77ff6aea7a3302e0a"
+    },
+    {
+      "bytes": 5112,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000001.gtrace",
+      "sha256": "835157fd3390d725b3c129a829340bae8737c668ca0d9e3489d59536430e8549"
+    },
+    {
+      "bytes": 231800,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000002.gtrace",
+      "sha256": "4c509ffc4fb75ff301151ac5f27a24ee01e79e276e39849bfb1679c2d2df8f59"
+    },
+    {
+      "bytes": 226520,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000003.gtrace",
+      "sha256": "5620ed61c7968c9bfcb58a96e43eca603f9af678f35aa0903ea75537330fcd89"
+    },
+    {
+      "bytes": 205928,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000004.gtrace",
+      "sha256": "2ea6a2683ddbde492f31e3701ac2dedc9552d9488782f917bd9412523671d972"
+    },
+    {
+      "bytes": 192200,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000005.gtrace",
+      "sha256": "018eaaafdfdfe5a766f480068ddc10ba341820d51b7fe8d96113bcae941061cd"
+    },
+    {
+      "bytes": 203288,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000006.gtrace",
+      "sha256": "75dd13f1602d38940e82c6a7449657c12a1e30f24addfbe986838b952d554a19"
+    },
+    {
+      "bytes": 234264,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000007.gtrace",
+      "sha256": "f23d028e91c83cb0d0b16d6e6f6fbaedaab6a6439a216c2bc8f42501bdc1a602"
+    },
+    {
+      "bytes": 230744,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000008.gtrace",
+      "sha256": "b06e8f9b3c213556b3f70436fe0aeb000c52bac9b0e3a3cfccf9a2d5effe2ea0"
+    },
+    {
+      "bytes": 252568,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000009.gtrace",
+      "sha256": "9691ff67c0db8fc037d4beeff443ef747074e0455c5a3165a2999d163565c87d"
+    },
+    {
+      "bytes": 190440,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000010.gtrace",
+      "sha256": "b1dc4b55ea7ac8cabeff4cbe01aae8b4ff6b96877613dc37fc62657966922738"
+    },
+    {
+      "bytes": 223528,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000011.gtrace",
+      "sha256": "8c903b6afe98368b909e172c0d1ba04372c964c0f63ee952b72ef8e229cc2906"
+    },
+    {
+      "bytes": 245880,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000012.gtrace",
+      "sha256": "abe625fbddb06240d74787e3e62714b86771176fefa1755e385e4d8b7a661c0f"
+    },
+    {
+      "bytes": 219832,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000013.gtrace",
+      "sha256": "7ba38d73135fd51342836a885fcc6f5bcba7bdfa75b8fd7c364f776647e452c8"
+    },
+    {
+      "bytes": 208744,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000014.gtrace",
+      "sha256": "5db953515e7c26adad99b107145c2807ca07c198a4a0d49b4446e567834a89cd"
+    },
+    {
+      "bytes": 178648,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000015.gtrace",
+      "sha256": "ac2c2073392b0645d31f4e7bdc0d044ec097ac2077aa27156113ec9598f725eb"
+    },
+    {
+      "bytes": 228984,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000016.gtrace",
+      "sha256": "e41056b9598748e5c8c57935c870142d0088d786b2fcb53b15bb357194fc3e7e"
+    },
+    {
+      "bytes": 216136,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000017.gtrace",
+      "sha256": "09f2e2ad030a556ef2bfe438a901192280db0efc75a2a47bb4c724c6c37cdaec"
+    },
+    {
+      "bytes": 223176,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000018.gtrace",
+      "sha256": "a01504e43cca226943f663859625296bd2dec6ea6c0946a486c3be782b516cc2"
+    },
+    {
+      "bytes": 141864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000019.gtrace",
+      "sha256": "d5a2d5681456eb8e51fcbd60e55c30990ff8097901f8334c726c68e2aeb466e7"
+    },
+    {
+      "bytes": 60200,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000020.gtrace",
+      "sha256": "3cc38a9ded53696283438463ff17d3870b86947dd78338c1bc1b98d637426f08"
+    },
+    {
+      "bytes": 29400,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/chunk-00000021.gtrace",
+      "sha256": "fb069e571f2854a010bcf19a87140d7e8802620b321174f6baf6947409025860"
+    },
+    {
+      "bytes": 56493,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-reader-input/trace-index.json",
+      "sha256": "4da157088e48e9d2cb4d3812dc9f75bbb51bee1fa51f46ca0d4a2aac638bbad3"
+    },
+    {
+      "bytes": 2635,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-04.trace-validation.json",
+      "sha256": "75c43d1cdd6beeb3ee9d9c1bbc7f3b31e63dd2d68a4ceb9bc5691ab724b29b98"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.helper-receipt.json",
+      "sha256": "16fcab31e50499011cc7a1ee2ef1d4c4cc9d84318467384d7860424c8531dc36"
+    },
+    {
+      "bytes": 72542,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.observation.json",
+      "sha256": "36a190af8634324bc71d73fda98b943d2523468494843a445f3b9d2191fec8a0"
+    },
+    {
+      "bytes": 23520,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.response.json",
+      "sha256": "fd907768fa0f6e5e74a340cd679e3415978b9c240d9d49356dcfba9b1a085718"
+    },
+    {
+      "bytes": 1944,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000000.gtrace",
+      "sha256": "2cd130960ad1b2b6092abcd467578e10c2c22b26c4d1beea67b346b4229aa8f8"
+    },
+    {
+      "bytes": 42248,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000001.gtrace",
+      "sha256": "cddfb4fa69af5795ef4ef49e5848aaca0d4331486aa5e83a24dbae819e4b3d3e"
+    },
+    {
+      "bytes": 171080,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000002.gtrace",
+      "sha256": "224a67c04b504969fced037eb11b84901dec30279dd3ecb7c06347c76caec37c"
+    },
+    {
+      "bytes": 203288,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000003.gtrace",
+      "sha256": "affcace2f5e5cc1fc8594eebac085c7d32cc466b43a0823c99c2b79dd42e8d3b"
+    },
+    {
+      "bytes": 189560,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000004.gtrace",
+      "sha256": "980c5d9920303544756a6cf0a095f0f3beceb7937dc49b86558636ad02139526"
+    },
+    {
+      "bytes": 193784,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000005.gtrace",
+      "sha256": "512ad4986f4b0374ec6d3dda1c20f641e99cc09bcb33e68814843611a41b9690"
+    },
+    {
+      "bytes": 199064,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000006.gtrace",
+      "sha256": "24a270f97c1eed5de058ce1295334e39ca3dc88ad45c82d9c2900c9bc9cb509b"
+    },
+    {
+      "bytes": 214552,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000007.gtrace",
+      "sha256": "3662af7ab8bf56a9efedc4978f887c49de9607474540c8118bdc90b3c242cad0"
+    },
+    {
+      "bytes": 216136,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000008.gtrace",
+      "sha256": "f295d618bae6dcff300ce8d4d1f9738e28af29f6df52c0e1db71d925e9aa85a2"
+    },
+    {
+      "bytes": 226168,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000009.gtrace",
+      "sha256": "68d94a290306827913d0ee83abf7e633f0821dbe50638330057d1a627589100b"
+    },
+    {
+      "bytes": 210856,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000010.gtrace",
+      "sha256": "45864b8a451e3d375759eec1bc94fbcf30dcc7d47d0641e581e68b99fdf8dd32"
+    },
+    {
+      "bytes": 221592,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000011.gtrace",
+      "sha256": "fc245eb8c83706447e665917170772d9cd085f352ab4d1793929486000fb3adb"
+    },
+    {
+      "bytes": 228632,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000012.gtrace",
+      "sha256": "86fc37ab5c5ab50bd47569c8741b68f48ed9f63d94ee20ba8d626e7ed2af0f31"
+    },
+    {
+      "bytes": 226168,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000013.gtrace",
+      "sha256": "c11c7d814bacffdea457b129ee7dc8ab62ad888ff69817e6429bb55afab33e79"
+    },
+    {
+      "bytes": 205400,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000014.gtrace",
+      "sha256": "d80b76b28f4828bf3d81d6e3e176c98d7c558977c21f8f7fca7dd55c1403a5f6"
+    },
+    {
+      "bytes": 182344,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000015.gtrace",
+      "sha256": "36464696628f45e8f39f2b3d5a4c986d6187613574691eca2df94559619fa2e9"
+    },
+    {
+      "bytes": 189208,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000016.gtrace",
+      "sha256": "b4ff337a915048ef59e73f91e946c111072fb164314562e20f0ffb5505a7b102"
+    },
+    {
+      "bytes": 211560,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000017.gtrace",
+      "sha256": "106cb4a1ecdbf1039cfa94cc2c61a9c9c76701efa393144861d5bce0d85b13f6"
+    },
+    {
+      "bytes": 209272,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000018.gtrace",
+      "sha256": "ef35672d28b04256795806829b58a58fdb6498879eedb33404cfc5bce033b3b9"
+    },
+    {
+      "bytes": 198712,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000019.gtrace",
+      "sha256": "65a6570737d866593dfe3341db188643a6e8683083666152ce34736240a30a43"
+    },
+    {
+      "bytes": 58616,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000020.gtrace",
+      "sha256": "436f8d80dbdb9785e2eb76b97cfa9452747cbb68c58429e782824da22e1c7c2e"
+    },
+    {
+      "bytes": 56680,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000021.gtrace",
+      "sha256": "7006cc426025160defc393142974d5197c2b485dcbc2c753640e41db49f70457"
+    },
+    {
+      "bytes": 360,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/chunk-00000022.gtrace",
+      "sha256": "f96109ffb0fca06db73315ff4c31811d1fe5ae1a6f636832ad81ce5f913d7ef1"
+    },
+    {
+      "bytes": 58266,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-reader-input/trace-index.json",
+      "sha256": "7aa9de5357cad36976b9be84f2acb0206bf08e180ae8bc44323e90cf63f9e06f"
+    },
+    {
+      "bytes": 2634,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/main-fetch-05.trace-validation.json",
+      "sha256": "8e6ed9312f3338fba5cc33b3c39f4597ada77ceedaaef68676dadaaf54c198cd"
+    },
+    {
+      "bytes": 4408,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/process-cgroup-samples.jsonl",
+      "sha256": "bd68788a80eb99c753ef4b85d71d5fa43fce23b0d17afede6b678052214334ff"
+    },
+    {
+      "bytes": 1993,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/run-plan-binding.json",
+      "sha256": "6159208208bf78883d82584b35e7ca4be498de8fdb43b6594ef84d443cbdba37"
+    },
+    {
+      "bytes": 163242,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-events.jsonl",
+      "sha256": "fa22d30317f000679cf93111ca993ce72b595058829de209a9ad1abfa40fe109"
+    },
+    {
+      "bytes": 735,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0001.bin",
+      "sha256": "bd45517134f85489396cef9519e6824f06e86e62c81a49fba974b968b1cfa7c5"
+    },
+    {
+      "bytes": 2120,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0002.bin",
+      "sha256": "181c074dc74a9fe6b9c1f6c304fe858c485dae418a3ad24f9095343c60ac40fe"
+    },
+    {
+      "bytes": 61608,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0003.bin",
+      "sha256": "41f30a1a8a559c7d32c703617c24ca9e425f487b61ee68d2ce532fb76c47ee08"
+    },
+    {
+      "bytes": 192024,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0004.bin",
+      "sha256": "dcf4eeaf112954f35007d7045f605bb68aca4bd7f43e0149dec61acd202de805"
+    },
+    {
+      "bytes": 160344,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0005.bin",
+      "sha256": "c3420877aa65a865402dac7b1735140854dc2be32303d28d37de418ed1f8794d"
+    },
+    {
+      "bytes": 192376,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0006.bin",
+      "sha256": "8a6065c1a9b75c27518287a5fdba2c5103d443087da31510cea8d7e6a529f19d"
+    },
+    {
+      "bytes": 195192,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0007.bin",
+      "sha256": "8a186a2ce0f6edd016fecabbe3db1c4ca2c2f86f593f14e628defa8071a40055"
+    },
+    {
+      "bytes": 188328,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0008.bin",
+      "sha256": "e64aff561ce8525c8381265d091be81bc94a0828deb88ffa6e69c90da8ffddc3"
+    },
+    {
+      "bytes": 202584,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0009.bin",
+      "sha256": "95d10879ee3b408fe656683441f1b4a8f5cc3a0e76955bb1fd0118d0bf120a3c"
+    },
+    {
+      "bytes": 204872,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0010.bin",
+      "sha256": "ba8edb78158c8af4c52bd727175ac7e4e17beb7210083225fe498a7fe22a368c"
+    },
+    {
+      "bytes": 200824,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0011.bin",
+      "sha256": "8dde54bd24c9b9b70745ebaf4b1d1de86541545401287edbb351040014b3b0c8"
+    },
+    {
+      "bytes": 185160,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0012.bin",
+      "sha256": "e84f848ce7663e80085a4a6b262c7808ffbe715a1119805dd038aaff0944373c"
+    },
+    {
+      "bytes": 198712,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0013.bin",
+      "sha256": "d5b9edfc36f6eed3a3c3c4b205078b536bcdd3ec9cd61cfee27e387302176fe9"
+    },
+    {
+      "bytes": 184808,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0014.bin",
+      "sha256": "5ecc1d10c81f750d1ac29a078f07accbd04ef660338f8f15e6987e37c1d261b5"
+    },
+    {
+      "bytes": 186040,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0015.bin",
+      "sha256": "c2d173e09a279453c903bd2319e27277f17ded5fb8d71bba0e8f3c274d0b76fd"
+    },
+    {
+      "bytes": 200648,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0016.bin",
+      "sha256": "6a4084919a4571238c756887e7a2dac980e08e5f728d3b7e21d8df1e55ba7d6c"
+    },
+    {
+      "bytes": 205048,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0017.bin",
+      "sha256": "9cc8c74097c5159a0a2b1fc4c84f58a2748902ea2728122eef5bfd827a2e3a9e"
+    },
+    {
+      "bytes": 210504,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0018.bin",
+      "sha256": "4556171289c2ba1d1d7e749e897e569f5d264376573a437cd046bcc27fcc3825"
+    },
+    {
+      "bytes": 203992,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0019.bin",
+      "sha256": "2998d636b39ffa75a82cf56b39cb8689c19b58d57fb299edfca3d5d23278dbf8"
+    },
+    {
+      "bytes": 199240,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0020.bin",
+      "sha256": "a97f216845f100b73f6306d6fae1061835c050681084dca45742616f1ead39ee"
+    },
+    {
+      "bytes": 205048,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0021.bin",
+      "sha256": "c096e013312cd6ac646bcaee7f53772b7298cf097f1755170cc80c32eb708fcc"
+    },
+    {
+      "bytes": 174072,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0022.bin",
+      "sha256": "af731ebdaeff57d8a146c1b33857c007228dd52539cfe8f33722f4cf067f19cb"
+    },
+    {
+      "bytes": 51224,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0023.bin",
+      "sha256": "9f5d09e87c653d2cbdd9ce7bbe987b20fa53a226cccd348ecce3cd8635bc43e8"
+    },
+    {
+      "bytes": 53864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0024.bin",
+      "sha256": "c82583e12de09495f849562448d7135c812054ed20d181fafcbad253c22d9507"
+    },
+    {
+      "bytes": 4760,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0025.bin",
+      "sha256": "8e374a832d575e2b38cda32fd56f888879fa9b3611136d63f44981bb24c3474d"
+    },
+    {
+      "bytes": 13876,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0026.bin",
+      "sha256": "d6fcc9173dda90c743811fb22bd7cb974a5331962e700309a74560b6fa5f2899"
+    },
+    {
+      "bytes": 59963,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0027.bin",
+      "sha256": "5807cb9cd8e8e9f81e5473244b800d6b91dc16ae92c7048df8b4b7755f34aab6"
+    },
+    {
+      "bytes": 4744,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0028.bin",
+      "sha256": "f9c1b87b3aa8d76827483f9c04260b4e60d2f28779a2d679cae355d2c717833c"
+    },
+    {
+      "bytes": 18799,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0029.bin",
+      "sha256": "fcebf4cfadcbef4fc9b4f4cae65544480c21ea13ccaab4a3111954ea29c5d556"
+    },
+    {
+      "bytes": 31347,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0030.bin",
+      "sha256": "c33a83a2fbaa770ebc6544eacb3f29bc8dccaeec5e88505697a955f13135050d"
+    },
+    {
+      "bytes": 19697,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0031.bin",
+      "sha256": "4e71189252f27848497a910161bbc8301bb84d08d7d9a32cf7ba45bb4f0da408"
+    },
+    {
+      "bytes": 4422,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0032.bin",
+      "sha256": "00041e117e388e857207fbfd005c5efa5aad0785ef0e39e1fc7c9179d4483a92"
+    },
+    {
+      "bytes": 4955,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0033.bin",
+      "sha256": "e95ecd84da8ad6e1e7d7c7c1f2313b6d616c5a27d5a587d86115c60f830f92b7"
+    },
+    {
+      "bytes": 73343,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0034.bin",
+      "sha256": "69a1800f8830374aa14ada27a280fedd42564606b5f0cfa8d4f09573944ba383"
+    },
+    {
+      "bytes": 10133,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0035.bin",
+      "sha256": "00ae2c8cc2f05fff5645d3cb51fc3f97e76d3ac858fc06fd45b40385c13a8ec0"
+    },
+    {
+      "bytes": 739,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0036.bin",
+      "sha256": "fdc57b301baeb7330952e786da942123b8fd6158b88f3c6440d11a7deb3c3ca1"
+    },
+    {
+      "bytes": 157,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0037.bin",
+      "sha256": "0c5407727dad7bca7e11c639dd2052a93e41656fabe48a9d5502c17aa10ec0c6"
+    },
+    {
+      "bytes": 540,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0038.bin",
+      "sha256": "914679d57d6cba6949d351b370d7063f8d246a85e465e23963e12230ce922447"
+    },
+    {
+      "bytes": 2444415,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0039.bin",
+      "sha256": "eea6b6d7e4a025b11005872566fdf3ed4a6bb298e3fe22391d596246a180d677"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0040.bin",
+      "sha256": "af8a5dd61b2094673d91032dcb97733773b9c4463cae957ceb85e2f0b173b320"
+    },
+    {
+      "bytes": 1078,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0041.bin",
+      "sha256": "9e52009f59fda0e6756bbb34e5aaf9e3180243aed753d722a174e22edaa9bc7a"
+    },
+    {
+      "bytes": 2120,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0042.bin",
+      "sha256": "96ce501bdfe42406f4e281ab084c3bec2989054545941de9a39c75d3ba1eb8b4"
+    },
+    {
+      "bytes": 141864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0043.bin",
+      "sha256": "1f06588911f95a4b0b2774abf86dec73a177328d0f7dae9edd2693728d9d10c4"
+    },
+    {
+      "bytes": 134824,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0044.bin",
+      "sha256": "74273bd383a88b3cbfdd21082a36992062442d8b49a62c07cb4365800cf342c7"
+    },
+    {
+      "bytes": 132536,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0045.bin",
+      "sha256": "3abcf6041dcd03f78d4ab2fb0bdcbaf318aabd6b0573531ee65f49c0f2db476c"
+    },
+    {
+      "bytes": 139224,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0046.bin",
+      "sha256": "ad49fd848eaa22624a317cca3c736c70d1aa5a9bd70c4d65bc73a59fbf5e0b9b"
+    },
+    {
+      "bytes": 123912,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0047.bin",
+      "sha256": "394389ac062f27ac1d8852356c4a6002b2350ce88498ed90bbd93d03d312cad3"
+    },
+    {
+      "bytes": 123736,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0048.bin",
+      "sha256": "0382c2b0391d94775fb379709ad5009938fbcd53fe80f255851ad5e447fb2c8e"
+    },
+    {
+      "bytes": 118280,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0049.bin",
+      "sha256": "1d91160c4462df4a92e9cc1413a8eddf5601220e31ce008bad3e5c0671c14380"
+    },
+    {
+      "bytes": 119160,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0050.bin",
+      "sha256": "a9cf4adfad28f0404dfb65c2e7c50796bc45b5a5184a577997b44006bf9c669a"
+    },
+    {
+      "bytes": 119512,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0051.bin",
+      "sha256": "762acdcbf2d58cfdcec156a2aeacbc4b6f626c7d0c2f100f6b5e2e200ad2bc46"
+    },
+    {
+      "bytes": 124968,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0052.bin",
+      "sha256": "6b113b63e9b3b6a2e4e153a09e02333b3398c7b72df0492d9230548008fa1c1d"
+    },
+    {
+      "bytes": 136936,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0053.bin",
+      "sha256": "359c95937f8fe1bbb9f8e592833ff1c86c7ba3ea5eaf7891c307c37bae04dd14"
+    },
+    {
+      "bytes": 126552,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0054.bin",
+      "sha256": "31b70d31d8c29843552a5a5a3d2cfc5ed77462db5ec42fe504a9b1a694a6187b"
+    },
+    {
+      "bytes": 130776,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0055.bin",
+      "sha256": "88a65401f9b206fa3f051aff57cded7599bb9d3861e1b63354929ed1c36d5bbf"
+    },
+    {
+      "bytes": 132536,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0056.bin",
+      "sha256": "494824b3a728fda0cb7a393c1664fb4f1253295818ab3322b8e35afad8382d9a"
+    },
+    {
+      "bytes": 131128,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0057.bin",
+      "sha256": "18ad98ee5702d43ebfebffd8c3d99510890e97e0e331d455ebec79898ed34010"
+    },
+    {
+      "bytes": 125848,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0058.bin",
+      "sha256": "e508754359cc186d9fa867c3b894b267eb3014c83731b7608f4f8ef262ac86bd"
+    },
+    {
+      "bytes": 107896,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0059.bin",
+      "sha256": "ffda0ed17c1a671e532a1892b48476eba18f1bb82ea98cb230b17aaae150fc69"
+    },
+    {
+      "bytes": 56680,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0060.bin",
+      "sha256": "5fbb6b7124cf123a0963398b71c6016a81cce376a0c5acc416ec5aadc44c407c"
+    },
+    {
+      "bytes": 49288,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0061.bin",
+      "sha256": "b70882667720ea17241f7555416f3a941018c1bd6bad76f43faa1a5ad1da8e86"
+    },
+    {
+      "bytes": 13892,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0062.bin",
+      "sha256": "f06f4ae605d5fc1a7459077a115057860da10ab17c195e8bbc312149ec293c50"
+    },
+    {
+      "bytes": 184,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0063.bin",
+      "sha256": "e610ca6b2f7df6649aa95d6717f7e4a908b3db6e020a9497061b57b56c416a83"
+    },
+    {
+      "bytes": 54612,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0064.bin",
+      "sha256": "c3c28d188898928adf77b85a3a4e1e1c7d089b3aeff3396b25e2527fbd6b1ec4"
+    },
+    {
+      "bytes": 4121,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0065.bin",
+      "sha256": "f986fa360ea045181bc70edd13b51c39bff9a3a63cf5da6ce6ab61e7f9c67d6f"
+    },
+    {
+      "bytes": 16442,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0066.bin",
+      "sha256": "4e72ec22d1631dbcc38ecdaf736fb2f4b81ae84256606f481dcd1a1033e6a4e0"
+    },
+    {
+      "bytes": 27413,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0067.bin",
+      "sha256": "6232a4add82d815f2731654d06ed58a687756b41b2566158b6f62de644cf7ed2"
+    },
+    {
+      "bytes": 17231,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0068.bin",
+      "sha256": "47d3363d2240b048488ed0cc0111d43a50e36c3d88879fab8321172b01fe80f5"
+    },
+    {
+      "bytes": 4422,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0069.bin",
+      "sha256": "94733e3cb1b6fef4bff863602c1cdc5a2192c2e404bcb959e9bec76a20f7f061"
+    },
+    {
+      "bytes": 4955,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0070.bin",
+      "sha256": "692ef2f288b8fb4b275b21037ebbe7f25bf6eaf4933bd63ddb32a8a24adeb46a"
+    },
+    {
+      "bytes": 69430,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0071.bin",
+      "sha256": "3f7776d34c0e914f9810ecb41c08a3d85a5765b16d4a568cb725513e5d258430"
+    },
+    {
+      "bytes": 10163,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0072.bin",
+      "sha256": "4a9c1be308f4b34857169ae7681b29ae1695f2e84ef00975c0b651fb3b2fd585"
+    },
+    {
+      "bytes": 1080,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0073.bin",
+      "sha256": "990b254c1468003a2c223e1a7705447585e7b6548dc94d9172a5389413b76cca"
+    },
+    {
+      "bytes": 157,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0074.bin",
+      "sha256": "d597403eb65573d15159cc4a1c6a9a580355a66f848c73de2c56f80b99d576c6"
+    },
+    {
+      "bytes": 540,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0075.bin",
+      "sha256": "279fe503b1ab929878e56d1bd3b6f675dc8d7285513be482de87666e40ca3089"
+    },
+    {
+      "bytes": 2251674,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0076.bin",
+      "sha256": "9d92a32ce5e6ed1a82c4f40547770724af1b21005d2cd8b3f2c85f75e80d8ddd"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0077.bin",
+      "sha256": "4bb752cfe45f4383648ac178f9fb2aa8e8b298e82fee84c89d1ffc2bd678d704"
+    },
+    {
+      "bytes": 1127,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0078.bin",
+      "sha256": "96a08e39bfc39137dbe56a5bdd3a9bdb10f117d386edc1b886b2cc72c58a75fb"
+    },
+    {
+      "bytes": 1944,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0079.bin",
+      "sha256": "29bd2a30db9be0db3a476360035ba088f5d0e8b573017770dc6a6c4542b3dd8c"
+    },
+    {
+      "bytes": 39608,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0080.bin",
+      "sha256": "f0bf0728a9daa566ffddc19cf1bd7c897944f89a1fa47c31559fc8d979c49ab7"
+    },
+    {
+      "bytes": 198184,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0081.bin",
+      "sha256": "b2a0032aca91f0d118b4c1d682203ad4996ef00b6cbbfe670c80e71f2126654b"
+    },
+    {
+      "bytes": 212616,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0082.bin",
+      "sha256": "8a2f8705f64a599d0031e693c0fe2d4fd05d234f4c91a20a45a142a86c4800ab"
+    },
+    {
+      "bytes": 208920,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0083.bin",
+      "sha256": "40d989384eb7c2207dc8628300bd65712a44e47e1c883fb235b6e641f96ea603"
+    },
+    {
+      "bytes": 213848,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0084.bin",
+      "sha256": "b4788272be3a66ee09e84607aa5e5fa50c13c0873cbdbc7be5e5df7951437bc4"
+    },
+    {
+      "bytes": 188680,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0085.bin",
+      "sha256": "a3df11d6f668224ff95ddfef5b29f42682113214d8e9294a4a0b6551124cc94e"
+    },
+    {
+      "bytes": 211736,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0086.bin",
+      "sha256": "0ef8fefd1ea3ee17152e95f5e8b4a12fb363c7fc3ffe966fb849d301b1483ac5"
+    },
+    {
+      "bytes": 229688,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0087.bin",
+      "sha256": "62313617c1cb15b5bb10e6b8a4781abbb64c53969c7a42e613b9f5443dcaa1fb"
+    },
+    {
+      "bytes": 238488,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0088.bin",
+      "sha256": "6208149d2696cfb1c1b8f804b44e52f7040f41ea046c6b39ea8883d937581409"
+    },
+    {
+      "bytes": 213144,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0089.bin",
+      "sha256": "0838d5599b290ae54f05c987fc24a0b95b3e47cb1183a74e9540ea33d76b9ad2"
+    },
+    {
+      "bytes": 188328,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0090.bin",
+      "sha256": "04c85c2339929bd20c07e8fd399f39569641942760bea494135398ac65274aa6"
+    },
+    {
+      "bytes": 194840,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0091.bin",
+      "sha256": "f4d3d9f7c2ecfcf975607f25b3fbe3d67461879262eb58da95a3c88bedda296a"
+    },
+    {
+      "bytes": 217720,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0092.bin",
+      "sha256": "c9e55d1e73619aaf460d480e58af346e65449fefd9aec2881a7b29f48a017da0"
+    },
+    {
+      "bytes": 214904,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0093.bin",
+      "sha256": "92152cc69061119904a72aa0912544b6211c66a6f89d5723be3196a6f14cea46"
+    },
+    {
+      "bytes": 219480,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0094.bin",
+      "sha256": "00b7592438b01164bca5a009c40d342785797ffa1be8f5784290c5f86c34d2e2"
+    },
+    {
+      "bytes": 187272,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0095.bin",
+      "sha256": "1a2466d3a9e6facfcd425f11cd400c5f95a9f81bd56935567d48259d5a312720"
+    },
+    {
+      "bytes": 187096,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0096.bin",
+      "sha256": "0433c763209170c977738dadb8eee57bc70ed045a91f2e6a99a851d8fd0e259f"
+    },
+    {
+      "bytes": 200296,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0097.bin",
+      "sha256": "4e9d8659a2ed1e77f4d9e7bda5f3cb22a81fa7368fc1635186dffb70390925b0"
+    },
+    {
+      "bytes": 209272,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0098.bin",
+      "sha256": "fd82bb200e22ca6cf797374cf368255778f8653a2f53b2170cda61c240943fea"
+    },
+    {
+      "bytes": 83608,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0099.bin",
+      "sha256": "c7f52172af7152cd1e543718adae1309ced690b4a811404c4cce00b30b326d09"
+    },
+    {
+      "bytes": 57560,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0100.bin",
+      "sha256": "75a2ac9b686f87995c25ffbc1e17e297e313ace521177aa3d991a3e228e292f9"
+    },
+    {
+      "bytes": 14792,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0101.bin",
+      "sha256": "2194d5ea7caa289479460bfb61c967ec15aa7397b72ce1ebd1700eaa117c09ed"
+    },
+    {
+      "bytes": 13895,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0102.bin",
+      "sha256": "5ab54ad920f4ba091bfdda6a65a8b7843f5ca89d74b019013e18c5554ed071d6"
+    },
+    {
+      "bytes": 58259,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0103.bin",
+      "sha256": "83ef683a1bf98166b43c08724e2314c80fa0b4399220cfd58dcb34d86fa6128f"
+    },
+    {
+      "bytes": 4547,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0104.bin",
+      "sha256": "e5b7e398ed849b1dd06f92049fb4676c5449f952a6d57a5a25de0bc3cf791b13"
+    },
+    {
+      "bytes": 18018,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0105.bin",
+      "sha256": "e98dca89fcdfce9a5932aa330758f0dfdbbc249b4130212d4042b27d7ae6b641"
+    },
+    {
+      "bytes": 30026,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0106.bin",
+      "sha256": "86395418e265935f83e5651d39f0013cba6c3e046a2e80d8db02f70e2d4970be"
+    },
+    {
+      "bytes": 18878,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0107.bin",
+      "sha256": "7385c4ce184a705f727260d59460c8b2c9de3b9caced1635daebe52978863b61"
+    },
+    {
+      "bytes": 4422,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0108.bin",
+      "sha256": "e323843999fa4b09d8be8e5d390625e6308e1ca4917d50f28eb9318d1be9a73b"
+    },
+    {
+      "bytes": 4955,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0109.bin",
+      "sha256": "949dff4d4e48e51dc60527395bf5a870cb51616b7a2140546756c9986a9bcf55"
+    },
+    {
+      "bytes": 72390,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0110.bin",
+      "sha256": "bf912b3cb41f49fceb8c82743e32bf0841789c02ac1088d918fc801afedfee53"
+    },
+    {
+      "bytes": 10169,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0111.bin",
+      "sha256": "f9dbb716e5afad368ee5be4055433b62ffa3a0d32c019f34110cbbcbfa5227ee"
+    },
+    {
+      "bytes": 1129,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0112.bin",
+      "sha256": "7009b215417015eedea4ac3fa2db4ac4d09c9768e571e02afbcaf80415b14211"
+    },
+    {
+      "bytes": 157,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0113.bin",
+      "sha256": "7cdac69a2acd1bceeecc94364b7ed1a3094bd3ab9ec707065a74fac6a87c12e8"
+    },
+    {
+      "bytes": 540,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0114.bin",
+      "sha256": "417c53659da35ceccbc1691dd1756d11fc61fc80301e429a1f79942f61bef7f1"
+    },
+    {
+      "bytes": 2275408,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0115.bin",
+      "sha256": "1b8e356b953c4c3b4939565033ce0daf069e4c08ced2a6c0ea0c13499f476155"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0116.bin",
+      "sha256": "f57bc99be51dc67962ba4a4a577c3ee9760b99e91716d7553138f983381fdef8"
+    },
+    {
+      "bytes": 1176,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0117.bin",
+      "sha256": "b4d52c82d266e674b260471bbca66a0ef162e5f471b682477eac0126215aadfa"
+    },
+    {
+      "bytes": 2120,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0118.bin",
+      "sha256": "e23d884490790f97ab43a3ffeccecea8df630fcd61351ef838b4fc8366b4e1d8"
+    },
+    {
+      "bytes": 86424,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0119.bin",
+      "sha256": "09d14cf1aea9414e2f080634f154442e50bf484cf35d1520132b0586b739e701"
+    },
+    {
+      "bytes": 130776,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0120.bin",
+      "sha256": "c19d688addbf46827aebbcefca5a8e1be6e508a58e7d34370e82cb2a53e3617e"
+    },
+    {
+      "bytes": 121096,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0121.bin",
+      "sha256": "d09fcc898d3a291cd2157480e352f869a7e98c7310d50eb6247c37e056623c74"
+    },
+    {
+      "bytes": 119864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0122.bin",
+      "sha256": "76f529060e9a249d6f376d93a58183f4ba8d6371e3321f50f5b652ee73c7c2d4"
+    },
+    {
+      "bytes": 126904,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0123.bin",
+      "sha256": "fdd956f6389d6a9a8281f420ab05ffe9cdd3d08af9dc1fc2bf6adf9039385c91"
+    },
+    {
+      "bytes": 121976,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0124.bin",
+      "sha256": "2b0930c36ff7ad7a35df88060240e138e7ce89d6f7fb0c8fa37688ff468b3ceb"
+    },
+    {
+      "bytes": 127608,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0125.bin",
+      "sha256": "62e51e63fd0b32f253ce7800bfe02517a6d7428fe019bb29400323ec8641ea09"
+    },
+    {
+      "bytes": 122856,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0126.bin",
+      "sha256": "7e122b7731da47a4b73d0f99766daa74f56b763d2a275a4fdb7ff17e3039cc80"
+    },
+    {
+      "bytes": 118456,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0127.bin",
+      "sha256": "9b6f81dd0463332ac49a262ca51b4ecfb1ce968bd7730735e30c5ee0bb8d5d01"
+    },
+    {
+      "bytes": 145032,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0128.bin",
+      "sha256": "0751943d9592881727ce246b3452cc7a6fa40623b4df11a1d43dbe34bb14850c"
+    },
+    {
+      "bytes": 189736,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0129.bin",
+      "sha256": "10a4d4b57bdfccf7b844d56da34b6cfd43faa14f0ed59ef176eb2a0d3cc0512d"
+    },
+    {
+      "bytes": 188328,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0130.bin",
+      "sha256": "deb9c7f9aa795ea3401f6b6a6522dc7522f958e62a9ffdbff28af26f44766d4d"
+    },
+    {
+      "bytes": 193784,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0131.bin",
+      "sha256": "2f433f059d2b5ab336bc875751f0d7d434d861be9c42a4609b3c7db6fb6db458"
+    },
+    {
+      "bytes": 214552,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0132.bin",
+      "sha256": "5033c691083ab08d414619824f9eb39e271532b1957dba91c8e7bc412e0dbd93"
+    },
+    {
+      "bytes": 212792,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0133.bin",
+      "sha256": "109908f0c4067c0471812944db7e547d1f9b56bb43efc278ea0e0edb647b4ff8"
+    },
+    {
+      "bytes": 198360,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0134.bin",
+      "sha256": "7a98f84161c9919a4a0e31c9b9d84f9a8781802c7dcf05e86b113db0c5afb91f"
+    },
+    {
+      "bytes": 195016,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0135.bin",
+      "sha256": "a492d080cee420b32d0469848917c4d02197dd0ce5a374f73119fc90b7f8fd1a"
+    },
+    {
+      "bytes": 185864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0136.bin",
+      "sha256": "89503b6c1b252163fbad6f7727f5513cd93121d7b9dac45587736fdefa0c0cc6"
+    },
+    {
+      "bytes": 143448,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0137.bin",
+      "sha256": "4f9a250166b4df59171acdf0fd959871a36bbbd9746a6cedc041102feedb32c2"
+    },
+    {
+      "bytes": 58088,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0138.bin",
+      "sha256": "0b03764b313df1b6ba2043918e5a17dd21d3f9151f83349d13ba3f3f2af85263"
+    },
+    {
+      "bytes": 46824,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0139.bin",
+      "sha256": "ffa91d273970cfbd2452eaf4b2a4c7488af97013cd5984978afef9305482bd55"
+    },
+    {
+      "bytes": 13907,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0140.bin",
+      "sha256": "eaa51e2072f9659d1b70c25ff00ae0815bbfc11e53e7aec5dd7b53832e9fb2ac"
+    },
+    {
+      "bytes": 56475,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0141.bin",
+      "sha256": "b6d4626c6b77157fcca7fd3288976864832249f528ef2b61486f7cfcc608798d"
+    },
+    {
+      "bytes": 4334,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0142.bin",
+      "sha256": "3e2ed3e3936fde4e9838353982970c42bebe3711ed0891b488fca95f7493f69c"
+    },
+    {
+      "bytes": 17232,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0143.bin",
+      "sha256": "9b08bcce46ef95182a59007077eeebc8bac3b8e40c4448826fb9b08d84f83ae0"
+    },
+    {
+      "bytes": 28715,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0144.bin",
+      "sha256": "26b355d6680434e44589ee331aa33f648157ed0796687873839a3039eb9cbbd2"
+    },
+    {
+      "bytes": 18059,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0145.bin",
+      "sha256": "8e4eca59db35ee123abf4481b1b63da1ffd688ff3216bc8baf764b5d418e3312"
+    },
+    {
+      "bytes": 4422,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0146.bin",
+      "sha256": "8db584774037570649ab3be32efe6965f5f193e08aaea99607aa896de1c0d7df"
+    },
+    {
+      "bytes": 4955,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0147.bin",
+      "sha256": "ce741ffb52dbc60214c840dd508d6cd7eefe29bc56017dd7985aa5c0740e0ea8"
+    },
+    {
+      "bytes": 71023,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0148.bin",
+      "sha256": "eafa6c43cdb48499ce60de51156b31870b850c47f46dbc52cb37373b06f248b5"
+    },
+    {
+      "bytes": 10174,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0149.bin",
+      "sha256": "afc143b4a87f4cd6182ddf90c3b34705b0eb03a66302d1e2186404ae560fb629"
+    },
+    {
+      "bytes": 1178,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0150.bin",
+      "sha256": "4265c5a562dfac65f85031b9b22d2712208abd2c98c009c5f0bec1e8f8e74488"
+    },
+    {
+      "bytes": 157,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0151.bin",
+      "sha256": "82ca4fc583a5415643d3513b575a833fa49351961e9457122848540442f4fc8c"
+    },
+    {
+      "bytes": 540,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0152.bin",
+      "sha256": "74277dbbd57bfc389f38f95471947e7db116a855d4edc835442c6dffebc2d461"
+    },
+    {
+      "bytes": 2305442,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0153.bin",
+      "sha256": "6239b1978aa912d5bf1ffb513a3cd8373bf9bf2da0d3018acf6285920c3a376a"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0154.bin",
+      "sha256": "65238b1ea15cb659efe8e7127e3b41484ebbde3d3d6f04bc64ed3c56d8cdbfef"
+    },
+    {
+      "bytes": 1224,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0155.bin",
+      "sha256": "827b5fdadac789b1dccb741df3daebe3a67058a3671bd0b81ce4632632549879"
+    },
+    {
+      "bytes": 1944,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0156.bin",
+      "sha256": "c0427baf01a02de6a7587f728743620efdb4bcffc9cf32b77ff6aea7a3302e0a"
+    },
+    {
+      "bytes": 5112,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0157.bin",
+      "sha256": "835157fd3390d725b3c129a829340bae8737c668ca0d9e3489d59536430e8549"
+    },
+    {
+      "bytes": 231800,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0158.bin",
+      "sha256": "4c509ffc4fb75ff301151ac5f27a24ee01e79e276e39849bfb1679c2d2df8f59"
+    },
+    {
+      "bytes": 226520,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0159.bin",
+      "sha256": "5620ed61c7968c9bfcb58a96e43eca603f9af678f35aa0903ea75537330fcd89"
+    },
+    {
+      "bytes": 205928,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0160.bin",
+      "sha256": "2ea6a2683ddbde492f31e3701ac2dedc9552d9488782f917bd9412523671d972"
+    },
+    {
+      "bytes": 192200,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0161.bin",
+      "sha256": "018eaaafdfdfe5a766f480068ddc10ba341820d51b7fe8d96113bcae941061cd"
+    },
+    {
+      "bytes": 203288,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0162.bin",
+      "sha256": "75dd13f1602d38940e82c6a7449657c12a1e30f24addfbe986838b952d554a19"
+    },
+    {
+      "bytes": 234264,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0163.bin",
+      "sha256": "f23d028e91c83cb0d0b16d6e6f6fbaedaab6a6439a216c2bc8f42501bdc1a602"
+    },
+    {
+      "bytes": 230744,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0164.bin",
+      "sha256": "b06e8f9b3c213556b3f70436fe0aeb000c52bac9b0e3a3cfccf9a2d5effe2ea0"
+    },
+    {
+      "bytes": 252568,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0165.bin",
+      "sha256": "9691ff67c0db8fc037d4beeff443ef747074e0455c5a3165a2999d163565c87d"
+    },
+    {
+      "bytes": 190440,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0166.bin",
+      "sha256": "b1dc4b55ea7ac8cabeff4cbe01aae8b4ff6b96877613dc37fc62657966922738"
+    },
+    {
+      "bytes": 223528,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0167.bin",
+      "sha256": "8c903b6afe98368b909e172c0d1ba04372c964c0f63ee952b72ef8e229cc2906"
+    },
+    {
+      "bytes": 245880,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0168.bin",
+      "sha256": "abe625fbddb06240d74787e3e62714b86771176fefa1755e385e4d8b7a661c0f"
+    },
+    {
+      "bytes": 219832,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0169.bin",
+      "sha256": "7ba38d73135fd51342836a885fcc6f5bcba7bdfa75b8fd7c364f776647e452c8"
+    },
+    {
+      "bytes": 208744,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0170.bin",
+      "sha256": "5db953515e7c26adad99b107145c2807ca07c198a4a0d49b4446e567834a89cd"
+    },
+    {
+      "bytes": 178648,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0171.bin",
+      "sha256": "ac2c2073392b0645d31f4e7bdc0d044ec097ac2077aa27156113ec9598f725eb"
+    },
+    {
+      "bytes": 228984,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0172.bin",
+      "sha256": "e41056b9598748e5c8c57935c870142d0088d786b2fcb53b15bb357194fc3e7e"
+    },
+    {
+      "bytes": 216136,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0173.bin",
+      "sha256": "09f2e2ad030a556ef2bfe438a901192280db0efc75a2a47bb4c724c6c37cdaec"
+    },
+    {
+      "bytes": 223176,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0174.bin",
+      "sha256": "a01504e43cca226943f663859625296bd2dec6ea6c0946a486c3be782b516cc2"
+    },
+    {
+      "bytes": 141864,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0175.bin",
+      "sha256": "d5a2d5681456eb8e51fcbd60e55c30990ff8097901f8334c726c68e2aeb466e7"
+    },
+    {
+      "bytes": 60200,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0176.bin",
+      "sha256": "3cc38a9ded53696283438463ff17d3870b86947dd78338c1bc1b98d637426f08"
+    },
+    {
+      "bytes": 29400,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0177.bin",
+      "sha256": "fb069e571f2854a010bcf19a87140d7e8802620b321174f6baf6947409025860"
+    },
+    {
+      "bytes": 13912,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0178.bin",
+      "sha256": "6569362501c3faeb689d91669b918625fdddfcf24aa6671ffe7648cdb064bab8"
+    },
+    {
+      "bytes": 56493,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0179.bin",
+      "sha256": "4da157088e48e9d2cb4d3812dc9f75bbb51bee1fa51f46ca0d4a2aac638bbad3"
+    },
+    {
+      "bytes": 4347,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0180.bin",
+      "sha256": "a8da272be805e8409b7e67c813a6bc3d72fd871f42e3e754c27413ec9b622d0d"
+    },
+    {
+      "bytes": 17231,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0181.bin",
+      "sha256": "e6a314e47a80115f5d388edcc9d16efd4e620b1c30ff7703e06e9902cd86ae9c"
+    },
+    {
+      "bytes": 28729,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0182.bin",
+      "sha256": "b4d828ebd176460fd69b478f489ed5968a0462ee8d6acc1464df66145f36b661"
+    },
+    {
+      "bytes": 18056,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0183.bin",
+      "sha256": "c5fe005d7a47b94f7ee6ed96486d976105824bf4990bafac7435eed3a1e0f737"
+    },
+    {
+      "bytes": 4422,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0184.bin",
+      "sha256": "7e86d4938f69d39c140da43da196fe28a2443d1c151842cf3f244427cd798d59"
+    },
+    {
+      "bytes": 4955,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0185.bin",
+      "sha256": "c7f2a26ed66aa9fd7de85950dad448a0b2dc29bd446dd26d8ae58577648c1584"
+    },
+    {
+      "bytes": 71089,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0186.bin",
+      "sha256": "c38d1918c8b0997e8737c643f6aa7522204fa6df0831539480edc766d66b28bf"
+    },
+    {
+      "bytes": 10186,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0187.bin",
+      "sha256": "629e80bdf97ac9bd842817e950bbf774775310bc3c504eac01cd1b21014abf16"
+    },
+    {
+      "bytes": 1226,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0188.bin",
+      "sha256": "1460f71ab4806c03cca3609db873ef9792488ae82681cb23c34d2a54b33a6a03"
+    },
+    {
+      "bytes": 157,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0189.bin",
+      "sha256": "dd3a6bb10ba367199333d0612e3ad7b8ff6ff706aa5143a1a415528809aa9ae3"
+    },
+    {
+      "bytes": 540,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0190.bin",
+      "sha256": "098e46ddacdfd9ac23c1dfc0652e60dfa83232bf8f544ca03b123dbed266ad21"
+    },
+    {
+      "bytes": 2346230,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0191.bin",
+      "sha256": "4165f85c588b675c7e6f44ff457fa536c740cfa01cae60e57dc4002516229983"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0192.bin",
+      "sha256": "4244133595a92463c9dfecf21895790d183da879a9b3350c60d8a539de16c6bc"
+    },
+    {
+      "bytes": 1272,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0193.bin",
+      "sha256": "5b22fa6d55875f9dd1d4bd3f3c7d5b62519433831aeabf7df78ed4c4940cea25"
+    },
+    {
+      "bytes": 1944,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0194.bin",
+      "sha256": "2cd130960ad1b2b6092abcd467578e10c2c22b26c4d1beea67b346b4229aa8f8"
+    },
+    {
+      "bytes": 42248,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0195.bin",
+      "sha256": "cddfb4fa69af5795ef4ef49e5848aaca0d4331486aa5e83a24dbae819e4b3d3e"
+    },
+    {
+      "bytes": 171080,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0196.bin",
+      "sha256": "224a67c04b504969fced037eb11b84901dec30279dd3ecb7c06347c76caec37c"
+    },
+    {
+      "bytes": 203288,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0197.bin",
+      "sha256": "affcace2f5e5cc1fc8594eebac085c7d32cc466b43a0823c99c2b79dd42e8d3b"
+    },
+    {
+      "bytes": 189560,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0198.bin",
+      "sha256": "980c5d9920303544756a6cf0a095f0f3beceb7937dc49b86558636ad02139526"
+    },
+    {
+      "bytes": 193784,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0199.bin",
+      "sha256": "512ad4986f4b0374ec6d3dda1c20f641e99cc09bcb33e68814843611a41b9690"
+    },
+    {
+      "bytes": 199064,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0200.bin",
+      "sha256": "24a270f97c1eed5de058ce1295334e39ca3dc88ad45c82d9c2900c9bc9cb509b"
+    },
+    {
+      "bytes": 214552,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0201.bin",
+      "sha256": "3662af7ab8bf56a9efedc4978f887c49de9607474540c8118bdc90b3c242cad0"
+    },
+    {
+      "bytes": 216136,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0202.bin",
+      "sha256": "f295d618bae6dcff300ce8d4d1f9738e28af29f6df52c0e1db71d925e9aa85a2"
+    },
+    {
+      "bytes": 226168,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0203.bin",
+      "sha256": "68d94a290306827913d0ee83abf7e633f0821dbe50638330057d1a627589100b"
+    },
+    {
+      "bytes": 210856,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0204.bin",
+      "sha256": "45864b8a451e3d375759eec1bc94fbcf30dcc7d47d0641e581e68b99fdf8dd32"
+    },
+    {
+      "bytes": 221592,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0205.bin",
+      "sha256": "fc245eb8c83706447e665917170772d9cd085f352ab4d1793929486000fb3adb"
+    },
+    {
+      "bytes": 228632,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0206.bin",
+      "sha256": "86fc37ab5c5ab50bd47569c8741b68f48ed9f63d94ee20ba8d626e7ed2af0f31"
+    },
+    {
+      "bytes": 226168,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0207.bin",
+      "sha256": "c11c7d814bacffdea457b129ee7dc8ab62ad888ff69817e6429bb55afab33e79"
+    },
+    {
+      "bytes": 205400,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0208.bin",
+      "sha256": "d80b76b28f4828bf3d81d6e3e176c98d7c558977c21f8f7fca7dd55c1403a5f6"
+    },
+    {
+      "bytes": 182344,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0209.bin",
+      "sha256": "36464696628f45e8f39f2b3d5a4c986d6187613574691eca2df94559619fa2e9"
+    },
+    {
+      "bytes": 189208,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0210.bin",
+      "sha256": "b4ff337a915048ef59e73f91e946c111072fb164314562e20f0ffb5505a7b102"
+    },
+    {
+      "bytes": 211560,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0211.bin",
+      "sha256": "106cb4a1ecdbf1039cfa94cc2c61a9c9c76701efa393144861d5bce0d85b13f6"
+    },
+    {
+      "bytes": 209272,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0212.bin",
+      "sha256": "ef35672d28b04256795806829b58a58fdb6498879eedb33404cfc5bce033b3b9"
+    },
+    {
+      "bytes": 198712,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0213.bin",
+      "sha256": "65a6570737d866593dfe3341db188643a6e8683083666152ce34736240a30a43"
+    },
+    {
+      "bytes": 58616,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0214.bin",
+      "sha256": "436f8d80dbdb9785e2eb76b97cfa9452747cbb68c58429e782824da22e1c7c2e"
+    },
+    {
+      "bytes": 56680,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0215.bin",
+      "sha256": "7006cc426025160defc393142974d5197c2b485dcbc2c753640e41db49f70457"
+    },
+    {
+      "bytes": 13918,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0216.bin",
+      "sha256": "be0aa62b9d35ff293972ef0697ec7530d5d8e9c67bdb7ce951a0690fa7463cdc"
+    },
+    {
+      "bytes": 360,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0217.bin",
+      "sha256": "f96109ffb0fca06db73315ff4c31811d1fe5ae1a6f636832ad81ce5f913d7ef1"
+    },
+    {
+      "bytes": 58266,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0218.bin",
+      "sha256": "7aa9de5357cad36976b9be84f2acb0206bf08e180ae8bc44323e90cf63f9e06f"
+    },
+    {
+      "bytes": 4543,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0219.bin",
+      "sha256": "8d4b42194edeceda9b9054056bb2ec3d64d3ba70bf28f0edc28fbbe037f1bf62"
+    },
+    {
+      "bytes": 18011,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0220.bin",
+      "sha256": "ee8256793d668a451ccf2a681e14d09c00493c4b55a780697c76c0b01fa571a8"
+    },
+    {
+      "bytes": 30027,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0221.bin",
+      "sha256": "e1816d97a74ddf9b696850bdb32d6661be5f7105cd217a51f2f746876b48c66a"
+    },
+    {
+      "bytes": 18872,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0222.bin",
+      "sha256": "cc6924dba7ae05fc0fa454ae78c0dda28cfc2719b776ff7cdeeb3a0e2c1b6cbf"
+    },
+    {
+      "bytes": 4422,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0223.bin",
+      "sha256": "f8fc028f04a62c3cb79a70068c2a5d75528ed6dce0f0ae727ac56091644f8a5d"
+    },
+    {
+      "bytes": 4955,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0224.bin",
+      "sha256": "8875164d189ac917cec40d0eeff37e2c67f1e548ca3805458c54426b84bda232"
+    },
+    {
+      "bytes": 72542,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0225.bin",
+      "sha256": "36a190af8634324bc71d73fda98b943d2523468494843a445f3b9d2191fec8a0"
+    },
+    {
+      "bytes": 10191,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0226.bin",
+      "sha256": "26419b08d96ef1bef69ed92c1d278d62722c9bd5cc04dbf770af02fce7bd878d"
+    },
+    {
+      "bytes": 1274,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0227.bin",
+      "sha256": "78bff9d2669b09ec9d69fbddc9d2f3b2aac9085d393aaa0e0cda28dce913577d"
+    },
+    {
+      "bytes": 157,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0228.bin",
+      "sha256": "590baab55a6e61d7c3f6c61a3a212aa0846b9bde4b259033f8dd281bacd14767"
+    },
+    {
+      "bytes": 540,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0229.bin",
+      "sha256": "d634a2f63abafd69ee17a358d58450e0d5c6181935e00400200d977b22c323f3"
+    },
+    {
+      "bytes": 2325297,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0230.bin",
+      "sha256": "3824671ad953beddf779c4e9dac66564b8092819ebbde323e6dfd4fc144212c5"
+    },
+    {
+      "bytes": 8775,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0231.bin",
+      "sha256": "16fcab31e50499011cc7a1ee2ef1d4c4cc9d84318467384d7860424c8531dc36"
+    },
+    {
+      "bytes": 1320,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0232.bin",
+      "sha256": "ef0e20c9e8bd67cef751ae2ff437df10d5d872afc5ecbc4dc33ad777b64beec2"
+    },
+    {
+      "bytes": 1319,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0233.bin",
+      "sha256": "b34631dd1988039be12de616fe5064e8b5819ab6d9b9120bfec2d0329bde8aea"
+    },
+    {
+      "bytes": 1318,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/s3-objects/s3-objects/object-0234.bin",
+      "sha256": "37127fbdc32a2081e8a235157b0a3096dd7434a050eee363fc4326a29e539ac8"
+    },
+    {
+      "bytes": 892,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/summary.json",
+      "sha256": "2f5721fd92e5f931b69bdb6d890b0f7291e10145899008db5bd5875f01c14e48"
+    },
+    {
+      "bytes": 0,
+      "kind": "guest_output_hash_member",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/result/worker.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 90,
+      "kind": "copy_status",
+      "path": "main-fetch-warm-fixture-v2/guest-output-r2/results-copy-status.json",
+      "sha256": "c7a61f71c03e5a3d90109e416270449bf2d868a007e541ed241bfef5cee26858"
+    },
+    {
+      "bytes": 643,
+      "kind": "floorwatch_started",
+      "path": "main-fetch-warm-fixture-v2/guest-run-r2/floorwatch-r1/started.json",
+      "sha256": "9147e2921eebd5da1e43e6d36a33a8396cb1b5fbc714612935852714da24dcf8"
+    },
+    {
+      "bytes": 577,
+      "kind": "floorwatch_terminal",
+      "path": "main-fetch-warm-fixture-v2/guest-run-r2/floorwatch-r1/terminal.json",
+      "sha256": "c636178f4360adcedb9019b9e5ada2101f4fd1cb71ad388681763772c7c4accb"
+    },
+    {
+      "bytes": 1549,
+      "kind": "host_guard",
+      "path": "main-fetch-warm-fixture-v2/guest-run-r2/host-guard-output-linux-fixture.json",
+      "sha256": "48cb9b05924c599b4247d2bafd382de37fd1838a3715b18fc22793fc220a2fbb"
+    },
+    {
+      "bytes": 6407,
+      "kind": "preparation_manifest",
+      "path": "main-fetch-warm-fixture-v2/guest-run-r2/preparation-manifest.json",
+      "sha256": "78c03b0bbb1c45089a6c792c4735129b24933d455888705f64b730843bfed7c7"
+    },
+    {
+      "bytes": 71,
+      "kind": "qmp_path_record",
+      "path": "main-fetch-warm-fixture-v2/guest-run-r2/qmp-path.txt",
+      "sha256": "a30f8428e82d99d6d403f010147ba71b9bb466ff3750006c0e2d50d0d78d8b31"
+    },
+    {
+      "bytes": 603,
+      "kind": "preparation_review",
+      "path": "main-fetch-warm-fixture-v2/guest-run-r2/root-generated-review.json",
+      "sha256": "e8f0b825615cb17dd4afd7f139f3b9b55b1c1d0bc730053dbc983cb0e69e91de"
+    },
+    {
+      "bytes": 19477,
+      "kind": "checkpoint_analysis",
+      "path": "main-fetch-warm-fixture-v2/root-main6-checkpoint-analysis.json",
+      "sha256": "16637b297096ba49f1c82f8384226d7ed670ac56b208415affd48545f1cbf3e8"
+    },
+    {
+      "bytes": 1804,
+      "kind": "source_identity_manifest",
+      "path": "main-fetch-warm-fixture-v2/source-identities.json",
+      "sha256": "46339cd7e3eda31dc2b17f2008d9c1b27488229243b04cb74793edb7f8890271"
+    }
+  ],
+  "schema_version": 1,
+  "selection": {
+    "member_count": 471,
+    "raw_manifest_rows": 460,
+    "raw_member_bytes": 58581912,
+    "support_member_bytes": 87277,
+    "support_member_count": 11,
+    "uncompressed_bytes": 58669189
+  },
+  "selection_sha256": "5c0796c5d05a5c9b149c72b4ca0994faba853a11b0c519b074143d54b704bfca",
+  "status": "LOCAL_BUNDLE_BUILT_NOT_UPLOADED",
+  "upload_proposal": {
+    "bundle_key_template": "campaigns/lambda-granular-v3-capture-r10/qualification/main-fetch-warm-fixture-v2/main6-bundle/bundles/<bundle-sha256>.tar.gz",
+    "delete": "NONE",
+    "index_key_template": "campaigns/lambda-granular-v3-capture-r10/qualification/main-fetch-warm-fixture-v2/main6-bundle/indexes/<index-sha256>.json",
+    "lambda_invocation": "NONE",
+    "put_condition": "IfNoneMatch='*'",
+    "verification": "FULL_GET_SHA_SIZE_AND_STREAM_EVERY_MEMBER_SHA_SIZE_NO_EXTRACT"
+  }
+}
