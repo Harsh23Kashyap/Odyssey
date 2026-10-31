@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 13082,
+      "path": "evidence/qualification/frozen-operation-admission-split-map-v2/ASSESSMENT.md",
+      "sha256": "5580bf13eebc63a572b43c01be566dc7543f41dc3cbd24b29c1b38c15c2327ce"
+    },
+    {
+      "bytes": 249024,
+      "path": "evidence/qualification/frozen-operation-admission-split-map-v2/read-callsite-map.json",
+      "sha256": "655596f20ad2e6ac6b969d534cda285da47c0caa3277b948d65a1d17448722d5"
+    },
+    {
+      "bytes": 331,
+      "path": "evidence/qualification/frozen-operation-admission-split-map-v2/v1-correction.json",
+      "sha256": "2e2ad11c9b6965503df4c2b9b64c6e71eaf0fe7ed60ce987c41e99287f59fe34"
+    }
+  ],
+  "status": "FROZEN_READ_ONLY_STATIC_DYNAMIC_SPLIT_MAP_NOT_RUNTIME_CAPSULE"
+}

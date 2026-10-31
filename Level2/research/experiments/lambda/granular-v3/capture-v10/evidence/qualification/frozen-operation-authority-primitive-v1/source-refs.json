@@ -1,0 +1,31 @@
+{
+  "scope": "EXPLICIT_SMALL_CODE_DEPENDENCIES_ONLY_NOT_FULL_ENVIRONMENT_ADMISSION",
+  "refs": [
+    {
+      "path": "python/actions.py",
+      "bytes": 13514,
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "path": "python/archive.py",
+      "bytes": 22368,
+      "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+    },
+    {
+      "path": "python/campaign.py",
+      "bytes": 83458,
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "path": "python/rust_debug.py",
+      "bytes": 9060,
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-throughput-design-v1/inventory.json",
+      "bytes": 560,
+      "sha256": "c1839e75955e446d6197b8fc10c25de457fcc51cca66b82a8c2c25bc3cbea708"
+    }
+  ],
+  "actualcampaign_activation_implemented": false
+}

@@ -1,0 +1,83 @@
+--- V5/archive.py
++++ generic-candidate/archive.py
+@@ -376,7 +376,7 @@
+     return output
+ 
+ 
+-def verify_sources(root):
++def _verify_sources_legacy(root):
+     root = Path(root).resolve()
+     from campaign import source_identity
+     source = root / 'evidence/source/freeze.json'
+@@ -393,3 +393,71 @@
+             if path.stat().st_size != row['bytes'] or digest(path) != row['sha256']:
+                 raise ValueError('FROZEN_SOURCE_CHANGED: ' + row[key])
+     return digest(source)
++
++
++SOURCE_BYTE_PASS_SHA256='41919694a2bd9e7792c09d1ac71353475b042a1ce15915aae65b20460d676b74'
++def _fresh_source_path(root, relative):
++    from source_byte_pass import canonical
++    canonical(relative)
++    parts=tuple(x.casefold()for x in Path(relative).parts)
++    for i,part in enumerate(parts):
++        if part!='evidence':continue
++        tail=parts[i+1:]
++        if tail and tail[0]in ('sealed-reserve','sealed-confirmation'):
++            raise ValueError('EXACT_PROTECTED_DATA_REFUSED')
++        if len(tail)>=2 and ((tail[0]=='raw'and tail[1]in ('reserve.jsonl','confirmation.jsonl','confirmation_current.jsonl'))or(tail[0]=='attempts'and tail[1]in ('reserve','confirmation','confirmation_current','sealed-reserve','sealed-confirmation'))):
++            raise ValueError('EXACT_PROTECTED_DATA_REFUSED')
++    return contained(root,relative)
++
++
++def _verify_sources_fresh_report(root, *, _test_hook=lambda stage,path:None):
++    # Each call bootstraps the closed helper anew; no prior digest/stat authorizes bytes.
++    root=Path(root).resolve()
++    import source_byte_pass
++    expected=Path(__file__).resolve().parent/'source_byte_pass.py'
++    if (Path(source_byte_pass.__file__).resolve()!=expected
++            or Path(source_byte_pass.verify_fresh.__code__.co_filename).resolve()!=expected
++            or hashlib.sha256(expected.read_bytes()).hexdigest()!=SOURCE_BYTE_PASS_SHA256):
++        raise ValueError('FRESH_SOURCE_HELPER_ORIGIN_OR_BYTES_CHANGED')
++    source=_fresh_source_path(root,'evidence/source/freeze.json');raw=source.read_bytes();record=json.loads(raw)
++    allow=bool(record.get('pending_approval_references'));requirements=[]
++    for number,row in enumerate(record['artifacts']):
++        for role in ('path','archived_path'):
++            _fresh_source_path(root,row[role])
++            requirements.append({'logical_id':f'frozen:{number}:{role}','path':row[role],'bytes':row['bytes'],'sha256':row['sha256']})
++    # Pre-read membership rejects unmatched/protected/symlink paths before native identity reads.
++    initial=source_paths(root,allow_pending_approvals=allow)
++    for path in initial:_fresh_source_path(root,str(path.relative_to(root)))
++    membership={str(path.relative_to(root))for path in initial}
++    if membership!={row['path']for row in record['artifacts']}:
++        raise ValueError('FROZEN_SOURCE_FILE_SET_CHANGED')
++    from campaign import source_identity
++    identity=source_identity(root,allow_pending_approvals=allow)
++    if identity.get('pending_approval_references',[])!=record.get('pending_approval_references',[]):
++        raise ValueError('FROZEN_APPROVAL_REFERENCE_STATE_CHANGED')
++    if {row['path']for row in identity['artifacts']}!=membership:
++        raise ValueError('FROZEN_SOURCE_FILE_SET_CHANGED')
++    for number,row in enumerate(identity['artifacts']):
++        _fresh_source_path(root,row['path'])
++        requirements.append({'logical_id':f'identity:{number}','path':row['path'],'bytes':row['bytes'],'sha256':row['sha256']})
++    frozen_sha=hashlib.sha256(raw).hexdigest()
++    requirements.append({'logical_id':'freeze-document','path':'evidence/source/freeze.json','bytes':len(raw),'sha256':frozen_sha})
++    def finalizer():
++        current=source_paths(root,allow_pending_approvals=allow)
++        for path in current:_fresh_source_path(root,str(path.relative_to(root)))
++        if {str(path.relative_to(root))for path in current}!=membership:
++            raise ValueError('FROZEN_SOURCE_FILE_SET_CHANGED_DURING_PASS')
++        if source.read_bytes()!=raw:raise ValueError('FROZEN_DOCUMENT_CHANGED_DURING_PASS')
++    result=source_byte_pass.verify_fresh(root,requirements,[],_test_hook=_test_hook,within_pass_finalizer=finalizer)
++    return {'source_freeze_sha256':frozen_sha,'native_source_identity':identity,
++            'native_source_membership':sorted(membership),'byte_pass':result,
++            'scope':'FULL_CURRENT_SOURCE_ONLY_NO_HISTORICAL_VALIDATION_SHARING'}
++
++
++def verify_sources_fresh(root):
++    return _verify_sources_fresh_report(root)['source_freeze_sha256']
++
++
++def verify_sources(root, *, use_fresh_byte_pass=False):
++    if type(use_fresh_byte_pass)is not bool:raise ValueError('FRESH_SOURCE_OPT_IN_BOOL_REQUIRED')
++    return verify_sources_fresh(root) if use_fresh_byte_pass else _verify_sources_legacy(root)

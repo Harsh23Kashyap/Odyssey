@@ -1,0 +1,21 @@
+{
+  "scope": "SYNTHETIC_TEMP_ROOT_NATIVE_LOCK_AND_SOURCE_VERIFIER_NOT_ACTUAL_CAMPAIGN",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/frozen-operation-authority-primitive-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "started_utc_ns": 1793481457498691000,
+  "completed_utc_ns": 1793481457969882000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.367s\n\nOK\n",
+  "actualSDK_or_lock_or_fullsource_or_protectedmetadata": false,
+  "realjournalrender": false
+}

@@ -1,0 +1,53 @@
+{
+  "approved_plan_ref": {
+    "path": "/Users/harshkashyap/.codex/plans/01a14ea6-1fc4-7452-9e4d-bdd891c5eca4/01a14f84-d743-7d91-bad3-b936890c23a3/PLAN.md",
+    "bytes": 54723,
+    "sha256": "74c02849fa49a316a184b29355712fe8584a78d362642ef9c5353d1c48a861a7"
+  },
+  "approved_plan_read_coverage": "Entire1179line text across explicit contiguous ranges, including fullinstrumentation/capture/models/acceptance/amendments",
+  "source_refs": [
+    {
+      "path": "python/controller.py",
+      "bytes": 179339,
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "path": "python/calibration_epoch_admission.py",
+      "bytes": 23969,
+      "sha256": "140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07"
+    },
+    {
+      "path": "python/calibration_epoch_runtime.py",
+      "bytes": 9982,
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "path": "python/deployment_generation.py",
+      "bytes": 9959,
+      "sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
+    },
+    {
+      "path": "python/archive.py",
+      "bytes": 22368,
+      "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+    },
+    {
+      "path": "python/campaign.py",
+      "bytes": 83458,
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "path": "python/archive_auditor_session.py",
+      "bytes": 92423,
+      "sha256": "255a7622d7b406b6641cd6c6ebb3fcf7990afd2b33df472ef582cce719ae0a9d"
+    }
+  ],
+  "official_sources": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-rollback.html",
+    "https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html"
+  ],
+  "actual_source_closure_pass": false,
+  "actualSDK_or_lock": false,
+  "protected_metadata_read": false
+}

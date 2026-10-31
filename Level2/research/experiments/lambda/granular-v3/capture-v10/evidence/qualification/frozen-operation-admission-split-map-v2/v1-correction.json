@@ -1,0 +1,5 @@
+{
+  "correction": "Human prose config/data-manifest.json corrected to actual controller1424 config/dataset-manifest.json; machine AST map was already exact.",
+  "preserved_v1_inventory_sha256": "e1d39f46874d7bc62f86668cde3830634692a14910c77bce0a22eb2ef3d7d3ef",
+  "status": "NARROW_DOCUMENT_PATH_CORRECTION_SOURCE_MAP_UNCHANGED"
+}

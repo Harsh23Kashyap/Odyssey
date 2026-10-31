@@ -1,0 +1,34 @@
+{
+  "status": "ISOLATED_SOURCE_ONLY_FROZEN_OPERATION_PRIMITIVE_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v1/DESIGN.md",
+      "bytes": 8010,
+      "sha256": "a8aeb6e95d39532266a60d6a84511541c44beb217bbbbe5e72b0f24484242383"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v1/authority.py",
+      "bytes": 10883,
+      "sha256": "8276ebdd3cb007d252e45a3f97e07c736e8d16964433d4e1229e01b3a31271cf"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v1/source-refs.json",
+      "bytes": 976,
+      "sha256": "91dc84e83220b0952e7b912d5aef046e2ab9537cd6f51126bb40d98e07287cde"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v1/test-execution.json",
+      "bytes": 660,
+      "sha256": "8677fc260006d25bbb72a83506c0971e39608a5544d45fe90f35a74c06bcee35"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v1/test_authority.py",
+      "bytes": 8415,
+      "sha256": "87edefa6aefab9f5b4c1abc45d52279f181f59bc65508f07998a5d2b804f1bb7"
+    }
+  ],
+  "tests_passed": 11,
+  "production_activation_implemented": false,
+  "actual_source_or_gate_changed": false,
+  "dynamic_admission_integrated": false
+}

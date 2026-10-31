@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 7119,
+      "path": "evidence/qualification/generic-current-source-fresh-pass-candidate-v1/DESIGN.md",
+      "sha256": "81499408b69808eb67c345be1d19a868fc81c18bde23fa081f48b22c346d421b"
+    },
+    {
+      "bytes": 4827,
+      "path": "evidence/qualification/generic-current-source-fresh-pass-candidate-v1/archive.py.diff",
+      "sha256": "a22646ff3559fa8bcf0e0239e7b2c473f8ea7b95dec340e9c4793a98fd2f7390"
+    },
+    {
+      "bytes": 26958,
+      "path": "evidence/qualification/generic-current-source-fresh-pass-candidate-v1/candidate/python/archive.py",
+      "sha256": "cdd4dad5d68426c2a2d23acf0b51bebd9a67fc20b425cabfdfd92d9179408baa"
+    },
+    {
+      "bytes": 8645,
+      "path": "evidence/qualification/generic-current-source-fresh-pass-candidate-v1/candidate/python/source_byte_pass.py",
+      "sha256": "41919694a2bd9e7792c09d1ac71353475b042a1ce15915aae65b20460d676b74"
+    },
+    {
+      "bytes": 6908,
+      "path": "evidence/qualification/generic-current-source-fresh-pass-candidate-v1/integration-subjects.json",
+      "sha256": "27e9492fe586ea6b146c148ce3aa72a80facf36711e7107a6adccee8a07cf7bf"
+    },
+    {
+      "bytes": 971,
+      "path": "evidence/qualification/generic-current-source-fresh-pass-candidate-v1/source-refs.json",
+      "sha256": "112297ff3097ded82eed4e4d9788bfe02f11e276db9e37d1153a6c61d2649a9c"
+    },
+    {
+      "bytes": 645,
+      "path": "evidence/qualification/generic-current-source-fresh-pass-candidate-v1/test-results.json",
+      "sha256": "6cca6838d76aaeef5a49c2e32d9b242d2e6abd175c971f02be31a9de6fb492aa"
+    },
+    {
+      "bytes": 6294,
+      "path": "evidence/qualification/generic-current-source-fresh-pass-candidate-v1/test_integration.py",
+      "sha256": "b53ae4703583c93b7e7298f542496416e6aae085c73843664eb0608f3470dadd"
+    },
+    {
+      "bytes": 1540,
+      "path": "evidence/qualification/generic-current-source-fresh-pass-candidate-v1/test_large_bound.py",
+      "sha256": "7af845625b026837da6069ff083beac403dedc349d66b0f2f92f0c508dc75eda"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_GENERIC_FRESH_PASS_EXPLICIT_OPT_IN_NOT_ACTIVATED"
+}

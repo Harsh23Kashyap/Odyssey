@@ -1,0 +1,16 @@
+{
+  "status": "READ_ONLY_FROZEN_OPERATION_AUTHORITY_DESIGN_NOT_EXECUTION_OR_GATE_WAIVER",
+  "files": [
+    {
+      "path": "evidence/qualification/frozen-operation-throughput-design-v1/DESIGN.md",
+      "bytes": 11735,
+      "sha256": "adcc80af9aa4bcc68bda33d53df0d155b3370cbf006176f6c70cd5a91d30ca31"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-throughput-design-v1/source-refs.json",
+      "bytes": 1954,
+      "sha256": "c7ae8407b25df390e22b9822fd8e844a542cc55c3e28a3103aa402d4d6d5d96a"
+    }
+  ],
+  "active_source_changed": false
+}

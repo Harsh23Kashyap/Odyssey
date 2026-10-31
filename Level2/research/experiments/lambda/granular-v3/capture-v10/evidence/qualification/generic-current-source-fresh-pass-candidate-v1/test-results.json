@@ -1,0 +1,19 @@
+{
+  "corrected_fixture_dependencies": "Exact V5 catalog helper loaded; genuine campaign.source_identity uses candidate source_paths only within temporary fixture seam",
+  "earlier_harness_failures": [
+    {
+      "chunk": "297675",
+      "error": "Missing fixture adapter sys.path before import"
+    },
+    {
+      "chunk": "61fefc",
+      "error": "Loaded installed C21 catalog helper rather than exact V5 helper"
+    }
+  ],
+  "free_bytes": 52982550528,
+  "no_production_regression_inferred": true,
+  "seconds": 6.071,
+  "status": "NINE_TEMP_FIXTURE_AND_LARGE_SYNTHETIC_TESTS_PASS_NO_ACTUAL_ROOT_PASS",
+  "tests": 9,
+  "tool_chunk": "241005"
+}

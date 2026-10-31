@@ -1,0 +1,25 @@
+{
+  "refs": [
+    {
+      "bytes": 22679,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/archive.py",
+      "sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1"
+    },
+    {
+      "bytes": 2506,
+      "path": "evidence/qualification/fresh-source-shadow-backend-candidate-v2/inventory.json",
+      "sha256": "4cf80d22fa36967086a331a182bef49d1574a36404534cd8a07e1b3e122a15a1"
+    },
+    {
+      "bytes": 8645,
+      "path": "evidence/qualification/fresh-source-shadow-backend-candidate-v2/fresh_pass_with_finalizer.py",
+      "sha256": "41919694a2bd9e7792c09d1ac71353475b042a1ce15915aae65b20460d676b74"
+    },
+    {
+      "bytes": 25372,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v5/inventory.json",
+      "sha256": "8471801d24b6b2ba8aea2ca4c179a29004733d0f86e02d7dbe5b4be02ef44581"
+    }
+  ],
+  "status": "SOURCE_ONLY_DEPENDENCIES_NOT_NEW_APPROVAL"
+}

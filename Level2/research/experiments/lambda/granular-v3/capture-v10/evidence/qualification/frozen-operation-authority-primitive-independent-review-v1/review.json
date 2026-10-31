@@ -1,0 +1,44 @@
+{
+  "checks": [
+    "Actualroot rejected beforelock/sourcecheck; productionpolicy/epoch/toolchain fixturesunsupported",
+    "Lease minted internally actualnativecontextmanager frame/fd/inode/PID; kernelmanualunlock refusal exercised, released/oldtoken/crossop/limit/currentownership guards retained",
+    "Genuine verify_sources onsyntheticfreeze notcallerbool; fullnewoperation proof and exact archivedlazycompile verified",
+    "Immutabledeclared maps/frozenbytes and freshsmallfullbody provider; no liveworkspace fallback; unknownimports/bodymutations refuse",
+    "Functioncode/defaults/closures/globalcontainers, ambientmodulealiases/sys.path/meta_path and selectedstdlibaliases checked; describe explicitlylistsallunimplementednativeadmission seams"
+  ],
+  "inventory_sha256": "87636f30efce143effd970b00953673fd3b1e74dfbf5c5fc19035987b98cc245",
+  "limits": [
+    "No actualrootoperationallock/fullproof/sourcechange/SDK/protecteddata; allwrites synthetic/staged",
+    "No measuredspeedup or productionassurance from11tests; boundedisolatedprototype only"
+  ],
+  "probes": [
+    {
+      "chunk": "c53289",
+      "result": "Known documented trusted-code limitation confirmed: archived app imports allowed json and reaches json.__builtins__.open to read undeclared ordinary temp file; call succeeds",
+      "scope": "Synthetic temporary ordinary file only, no protected/network activity",
+      "severity": "PRODUCTION_INTEGRATION_BLOCKER_IF_USED_AS_READ_OR_SECURITY_BARRIER"
+    },
+    {
+      "chunk": "7c40af",
+      "result": "Initial unclosed-file probe triggered incidental module warningregistry fingerprint refusal; closingfile yields successfulescape, so not a readbarrier"
+    },
+    {
+      "chunk": "439a61",
+      "result": "Initial harness missingmodulepath failedbeforefixture; corrected withoutproductionedit"
+    }
+  ],
+  "required_before_production": [
+    "Primitive restrictions are NOTsandbox; fixedtrustedcapsule source needs rigorous declaredread/import audit or external/audithook enforcement before claiming no undeclaredconsumption. Allowedstdlib exposes builtin/system capabilities. No protectedorSDKbarrier providedbythisprimitive",
+    "Complete interpreter/nativeextension/thirdparty/globaldep and runtime policies notattested; stdlibtrustedruntime only",
+    "Genuinehistorical/static/workeridentity gates and freshbudget/pending/fatal/stopACK/disk/auditor/S3FULLGET/trace/response integrations remain ALLunimplemented",
+    "Persistentactivationreceipt, exactproductioncallers and scopedsourceauthority contract+pins+fullqualification+nativeproof/install stillrequired",
+    "Cooperatinglock/currentcheckpoint not continuousownership guarantee againsthostilesameprocess fd/memory manipulation; no opaquePythonobject is cryptographiccapability"
+  ],
+  "status": "BOUNDED_GO_FOR_ISOLATED_TRUSTED_CODE_PRIMITIVE_NOT_PRODUCTION_INTEGRATION_APPROVAL",
+  "tests": {
+    "chunk": "8f5505",
+    "passed": 11,
+    "scope": "Isolated temp actualnative lock/verifier and fixturecapsules, not actualcampaign",
+    "seconds": 0.376
+  }
+}

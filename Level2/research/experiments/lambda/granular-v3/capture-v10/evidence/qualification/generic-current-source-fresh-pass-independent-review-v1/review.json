@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "All frozeninventorymembers verified; originalV5 verify_sources body ASTidentical under renamedlegacy function, publicdefaultFalse/exactbool preserved",
+    "Newprimitive exact reviewed41919694 bytes; eachcallfreshbootstrap origin/SHA, live/archive/identity/freezedoc requirements fullunion, no droppedlogicalrefs/conflictinghashescape",
+    "Genuine sourceidentity/pendingapproval and pre/postnative namespace checks retained; V5eleven finite dependencies included, exactprotecteddata path precheck",
+    "Fullbyte withinpass physicalpath coalescing only; nativeidentity stillhashes allsource; no crosscall/cache/gate/budget/outcome reuse",
+    "All8 actualcallsites explicitly remainlegacy in thispacket; no throughput activation claim"
+  ],
+  "inventory_sha256": "a0a4c2b4b5bb1770a306d4bbc472d7326e55398a439d9b0570d2a92394d89050",
+  "limits": [
+    "No actualsourceclosure/fullproof/activation/SDK/lock/protecteddata; no productionperformanceapproval"
+  ],
+  "risks_requirements": [
+    "No measured genericwrapper performance; extra thirdnamespace enumeration/pathvalidation may reduce gain; report native+primitive work separately",
+    "Futurefinite helper/sourcepins/contract/newsourcequalification/equality and actual8caller alias/frequency/origin integration required before activation",
+    "Retain genuine callerlocks/reserveguards and fresh pre/postSDK checks; this API alone doesnotattest lockownership or adversarialconcurrentwriter atomicity",
+    "Root.resolve/native legacy rules retained; FDprimitive protectedfilter is not replacementfor native reserveboundary",
+    "200000logical/100000dir-entry/depth/FD bounds failclosed; futurelargerclosure requiresnewqualification"
+  ],
+  "status": "BOUNDED_SOURCE_ONLY_GO_INACTIVE_OPT_IN_NOT_PRODUCTION_ROLLOUT",
+  "tests": {
+    "chunk": "525095",
+    "passed": 9,
+    "scope": "Tinyfixtures plus137863logicalsmallfile fanout; testprocess passed though following unrelated missingPLAN.md cat made orchestrationexit1",
+    "seconds": 6.021
+  }
+}
