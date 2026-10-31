@@ -1,0 +1,42 @@
+{
+  "active_source_changed": false,
+  "actual_future_review_approved": false,
+  "admission_ref": {
+    "bytes": 22839,
+    "path": "evidence/qualification/calibration-epoch-runtime-bridge-v2/candidate/python/calibration_epoch_admission.py",
+    "sha256": "9b73317f8fc7701e3fdaef5580023f435ad6bdd707a11f73cc45089126e527e5"
+  },
+  "cloud_admission": false,
+  "findings": [],
+  "independent_test_action_id": "ccceb50c2a7749829850bf6a5e2c6073",
+  "inventory_ref": {
+    "bytes": 8062,
+    "path": "evidence/qualification/calibration-epoch-runtime-bridge-v2/inventory.json",
+    "sha256": "c9881e62c5821ff3f641cd6619b24eff5299509a224a694438b28a7341eefea1"
+  },
+  "limits": [
+    "Tests classification declaration set is injected from checkedactualmetadata; this is NOT realfuture fullsource/nativeequivalence proof",
+    "Original57path contract has stale runtime/admission hashes for thissuccessor and cannotapprove it; actualbinding/realreviews require distinct finitecontract successor and actualfinalproof",
+    "No runtimebinding/actualfuture subject/review approved; actualreferenceproposal is not admission",
+    "No active source/config/gate/worker/realRustfile mutation, cloudcalls or reservecontents accessed"
+  ],
+  "runtime_binding_approved": false,
+  "runtime_ref": {
+    "bytes": 9982,
+    "path": "evidence/qualification/calibration-epoch-runtime-bridge-v2/candidate/python/calibration_epoch_runtime.py",
+    "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+  },
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_STAGED_ORIGINAL_REVIEW_CLASSIFIER_SUCCESSOR_NOT_BINDING_OR_CLOUD_ADMISSION",
+  "tests_passed": 3,
+  "verified": [
+    "Complete composed candidate differs from frozen bridgev1 plus finalauditor overlays in ONLY runtime/admission helpers; auxiliary/model/controller/auditor/pins preserved",
+    "Original canonicalreview path derived from archivedoriginalfreeze pointer, not future mutable pointer or callerpath list",
+    "Exactoriginalreview path/bytes/hash must be present in originalfreeze artifact map; originalreview status and originalarchivedcontract source_contract_ref checked",
+    "Originalreview path restricted to evidence/qualification and excluded if declared originalbuildtool; no generic qualification/native namespace exemption",
+    "Classifier admits only derived originalreview paths plus existing exactsnapshot namespaces; unrelatedRustsourcehash and workerbyte changes stillrefused",
+    "Actual4e metadata test derives exactcanonical45d9review; isolatedchangedfuturepointer regression reproduces24414 before and24413 after",
+    "Native source/build/config/gates/artifact verification remains separate from originalreference mapping and classifier membership"
+  ],
+  "verified_inventory_files": 45
+}

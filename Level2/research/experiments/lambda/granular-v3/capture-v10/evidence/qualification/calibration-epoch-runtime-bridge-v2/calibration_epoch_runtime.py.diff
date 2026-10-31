@@ -1,0 +1,68 @@
+--- evidence/qualification/calibration-epoch-runtime-bridge-v1/candidate/python/calibration_epoch_runtime.py
++++ candidate/python/calibration_epoch_runtime.py
+@@ -51,7 +51,7 @@
+         old_map=archived_source_map(self.root,json.loads(self.read(source_ref)))
+         current_map,_=_source_map_from_freeze(self.root,self.root/'evidence/source/freeze.json',previous=False)
+         old_inputs=_worker_input_map_from_source_map(self.root,old_map);new_inputs=_worker_input_map_from_source_map(self.root,current_map)
+-        need(bool(old_inputs) and old_inputs==new_inputs,'RUNTIME_NATIVE_INPUTS_CHANGED')
++        require_equal_native_maps(old_inputs,new_inputs)
+         old_build=json.loads(self.read(build_ref));new_build=json.loads((self.root/'evidence/build/manifest.json').read_bytes())
+         need(old_build.get('source_freeze_sha256')==source_ref['sha256']==self.identity['source_freeze_sha256'],'RUNTIME_BUILD_SOURCE_JOIN')
+         need(new_build.get('source_freeze_sha256')==current_source,'RUNTIME_CURRENT_BUILD_SOURCE_JOIN')
+@@ -71,7 +71,7 @@
+     """Finite stored runtime bytes become actual source-closure dependencies."""
+     ctx=load_context(root)
+     if ctx is None:return []
+-    refs=[ctx.document['review_ref']]+[r['snapshot'] for r in ctx.document['reference_map']]
++    refs=[ctx.document['review_ref']]+[r['snapshot'] for r in ctx.document['reference_map']]+original_runtime_review_refs(ctx)
+     # Native source snapshot bytes referenced by the original runtime freeze too.
+     original=json.loads(ctx.read(ctx.manifest['source_freeze_ref']))
+     for row in original['artifacts']:
+@@ -94,3 +94,47 @@
+         _read(root,ref)
+         if name!=ARCHIVE_AUDITOR_POLICY_PATH:result[name]=row['sha256']
+     return result
++
++
++def require_equal_native_maps(old_inputs,new_inputs):
++    need(bool(old_inputs) and old_inputs==new_inputs,'RUNTIME_NATIVE_INPUTS_CHANGED')
++
++
++def original_runtime_review_refs(context):
++    """Recover the exact original controller-only review from pinned source bytes.
++
++    A later current review pointer cannot turn this original canonical review
++    into a worker input. The original pointer, review and reviewed contract are
++    all checked against the original runtime source freeze, not caller lists.
++    """
++    freeze=json.loads(context.read(context.manifest['source_freeze_ref']))
++    by_name={}
++    for row in freeze['artifacts']:
++        name=relative(context.root,row['path'])
++        need(name not in by_name,'RUNTIME_ORIGINAL_SOURCE_DUPLICATE')
++        by_name[name]=row
++    def archived(name):
++        row=by_name.get(name);need(row is not None,'RUNTIME_ORIGINAL_CONTROLLER_METADATA_MISSING')
++        ref={'path':row['archived_path'],'bytes':row['bytes'],'sha256':row['sha256']}
++        need(Path(ref['path']).parent==Path('evidence/source/objects'),'RUNTIME_SOURCE_SNAPSHOT_NAMESPACE')
++        return json.loads(_read(context.root,ref)),row
++    pointer,_=archived('python/calibration_epoch_auditor_review.json')
++    contract,contract_row=archived('python/calibration_epoch_auditor_contract.json')
++    ref=pointer['review_ref'];name=relative(context.root,ref['path'])
++    need(Path(name).is_relative_to('evidence/qualification'),'RUNTIME_ORIGINAL_REVIEW_NAMESPACE')
++    need(set(ref)=={'path','bytes','sha256'},'RUNTIME_ORIGINAL_REVIEW_REFERENCE_FIELDS')
++    row=by_name.get(name)
++    need(row is not None and ref=={'path':name,'bytes':row['bytes'],'sha256':row['sha256']},'RUNTIME_ORIGINAL_REVIEW_NOT_FROZEN')
++    tools,_=archived('config/build-toolchain.json')
++    need(name not in {v.get('path') for v in tools.get('tools',{}).values()},'RUNTIME_ORIGINAL_REVIEW_IS_BUILD_TOOL')
++    review=json.loads(_read(context.root,ref))
++    expected_contract={'path':'python/calibration_epoch_auditor_contract.json','bytes':contract_row['bytes'],'sha256':contract_row['sha256']}
++    need(review.get('status')=='BOUNDED_GO_FOR_CALIBRATION_EPOCH_AUDITOR_SOURCE_COMPATIBILITY_NOT_CLOUD_ADMISSION' and review.get('source_contract_ref')==expected_contract,'RUNTIME_ORIGINAL_REVIEW_NOT_BOUND')
++    need(contract.get('kind')=='CALIBRATION_EPOCH_FINITE_AUDITOR_SOURCE_CONTRACT','RUNTIME_ORIGINAL_CONTRACT_KIND')
++    return [dict(ref)]
++
++
++def original_review_dependency_paths(root):
++    context=load_context(root)
++    if context is None:return frozenset()
++    return frozenset(ref['path'] for ref in original_runtime_review_refs(context))

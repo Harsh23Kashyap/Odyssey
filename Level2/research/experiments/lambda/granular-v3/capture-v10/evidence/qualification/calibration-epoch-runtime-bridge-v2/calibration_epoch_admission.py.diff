@@ -1,0 +1,24 @@
+--- evidence/qualification/calibration-epoch-final-auditor-contract-v1/candidate/python/calibration_epoch_admission.py
++++ candidate/python/calibration_epoch_admission.py
+@@ -275,7 +275,7 @@
+ 
+ _RUNTIME_DEPENDENCY_CACHE={}
+ def runtime_dependency_paths(root):
+-    from calibration_epoch_runtime import source_refs,BINDING
++    from calibration_epoch_runtime import source_refs,BINDING,original_review_dependency_paths
+     root=Path(root).resolve();path=root/BINDING
+     if not path.exists():return frozenset()
+     need(not path.is_symlink(),'EPOCH_RUNTIME_BINDING_SYMLINK')
+@@ -283,10 +283,11 @@
+     key=(str(root),hashlib.sha256(raw).hexdigest())
+     if key in _RUNTIME_DEPENDENCY_CACHE:return _RUNTIME_DEPENDENCY_CACHE[key]
+     refs=source_refs(root)
++    original_reviews=original_review_dependency_paths(root)
+     paths=set()
+     for ref in refs:
+         rel=Path(ref['path'])
+-        need(rel.is_relative_to('evidence/source/objects') or rel.is_relative_to('evidence/qualification/calibration-epoch-runtime-bridge-v1'),'EPOCH_RUNTIME_DEPENDENCY_NAMESPACE')
++        need(rel.is_relative_to('evidence/source/objects') or rel.is_relative_to('evidence/qualification/calibration-epoch-runtime-bridge-v1') or str(rel) in original_reviews,'EPOCH_RUNTIME_DEPENDENCY_NAMESPACE')
+         paths.add(str(rel))
+     result=frozenset(paths)
+     _RUNTIME_DEPENDENCY_CACHE[key]=result
