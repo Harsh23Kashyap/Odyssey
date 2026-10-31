@@ -1,0 +1,58 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_SCHEMA4_FRONTDOOR_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/DESIGN.md",
+      "bytes": 5531,
+      "sha256": "8deee0f4fe0670f3e41d4576893942ca0a244028c7fd97f48b52aae348ca7504"
+    },
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/before/python/campaign.py",
+      "bytes": 83747,
+      "sha256": "16c7409256d6ad94a668298252ef2ba70bbb8b41add26bd11120aa72f7658784"
+    },
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/before/python/model_production_adapter/cli.py",
+      "bytes": 3221,
+      "sha256": "7c9a4ed3a7be7c77a7fcf1d4c9e0ecbe129a58c864a793dbaa3075dd8a9dd8b0"
+    },
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/candidate/python/campaign.py",
+      "bytes": 86417,
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/candidate/python/model_production_adapter/cli.py",
+      "bytes": 9227,
+      "sha256": "c44740fce15b292f2ee1ff8039e2f3cd4f4cf59ee6bbd2faf5cf1d629db440d0"
+    },
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/python__campaign.py.diff",
+      "bytes": 7179,
+      "sha256": "eb86d3f32a6a16315e149174bc0744156b55246713e5c61928aaf3b0a7ad1b65"
+    },
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/python__model_production_adapter__cli.py.diff",
+      "bytes": 6409,
+      "sha256": "db69a46d91db00d8e50fb5dc6fd6a5bf150804459aa39abddee8055f2ff3acc4"
+    },
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/source-refs.json",
+      "bytes": 476,
+      "sha256": "96e2570d4dda734e2eede4127215f44575e7457558c9ccf22886dfad25b85221"
+    },
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/test-results.json",
+      "bytes": 428,
+      "sha256": "997b32173ca0a352733ac3b4dafff0359584f8fa027ac2aaa073970ae47f119d"
+    },
+    {
+      "path": "evidence/qualification/schema4-runbook-frontdoor-candidate-v1/test_frontdoor.py",
+      "bytes": 10581,
+      "sha256": "c09386b3bfcd5c604b1b8ab4d92bc4fa225cd71b359737d774c84ef87ae0f810"
+    }
+  ],
+  "tests_passed": 13,
+  "active_source_changed": false,
+  "actual_model_fit_or_commands": false
+}

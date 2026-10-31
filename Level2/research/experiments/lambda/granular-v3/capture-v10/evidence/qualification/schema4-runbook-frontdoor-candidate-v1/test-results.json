@@ -1,0 +1,9 @@
+{
+  "status": "SOURCE_ONLY_SYNTHETIC_PARSER_DISPATCH",
+  "tests_passed": 13,
+  "final_chunk": "52bd82",
+  "seconds": 0.19,
+  "actual_model_fit": false,
+  "actual_commands_or_SDK_or_locks": false,
+  "limits": "Actual staged main/dispatch and CLI planner bodies ASTloaded with harmless gate/action/qualification dispatch seams; full package import/native admission not exercised; earlier9/12test drafts recorded in toolhistory"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "bytes": 25372,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v5/inventory.json",
+    "sha256": "8471801d24b6b2ba8aea2ca4c179a29004733d0f86e02d7dbe5b4be02ef44581"
+  },
+  {
+    "bytes": 24281,
+    "path": "evidence/qualification/granular-complete-controller-model-successor-v5/candidate/python/calibration_epoch_admission.py",
+    "sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37"
+  },
+  {
+    "bytes": 17288,
+    "path": "evidence/qualification/calibration-epoch-controller-candidate-v5/epoch_candidate.py",
+    "sha256": "0afcf1fe63e80a46531128cba52e1800510d7993572c1e4863a0dbc5b42bd4b3"
+  },
+  {
+    "bytes": 746,
+    "path": "evidence/qualification/frozen-operation-admission-split-map-v2/inventory.json",
+    "sha256": "05eeda0291de8e961b648b3fb12a276c3e1feac03381b299cd0a3ac2261069cf"
+  }
+]

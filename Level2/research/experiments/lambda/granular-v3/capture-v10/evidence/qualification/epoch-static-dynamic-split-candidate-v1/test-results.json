@@ -1,0 +1,11 @@
+{
+  "actual_SDK": false,
+  "actual_authority": false,
+  "actual_fullstatic_proof": false,
+  "actual_lock": false,
+  "actual_source_change": false,
+  "seconds": 1.208,
+  "status": "SEVEN_SYNTHETIC_DYNAMIC_NATIVE_TESTS_PASS_STATIC_AUTHORITY_SEAMS_MOCKED",
+  "tests": 7,
+  "tool_chunk": "3e2d83"
+}

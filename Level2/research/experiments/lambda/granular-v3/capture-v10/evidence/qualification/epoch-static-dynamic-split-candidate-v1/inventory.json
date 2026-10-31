@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "bytes": 8702,
+      "path": "evidence/qualification/epoch-static-dynamic-split-candidate-v1/DESIGN.md",
+      "sha256": "540fb126e56f96e270f991ba68ad31f32886ab46a75b9c043ce2fe86e796e349"
+    },
+    {
+      "bytes": 11613,
+      "path": "evidence/qualification/epoch-static-dynamic-split-candidate-v1/candidate/python/epoch_dynamic.py",
+      "sha256": "86658c241d5f39686f5566c3010d8249b879c29b9336fdb512d24e7058b0b228"
+    },
+    {
+      "bytes": 6132,
+      "path": "evidence/qualification/epoch-static-dynamic-split-candidate-v1/candidate/python/epoch_static.py",
+      "sha256": "0d78bf8cbdd2e3b245bc722467dd57e49a7b425e06eccc3b2c04d45c5bf68462"
+    },
+    {
+      "bytes": 868,
+      "path": "evidence/qualification/epoch-static-dynamic-split-candidate-v1/source-refs.json",
+      "sha256": "01cf44762539f7cc7b0d263a3ad00e2cea90fde37848b304bdcea780f7ea49b3"
+    },
+    {
+      "bytes": 295,
+      "path": "evidence/qualification/epoch-static-dynamic-split-candidate-v1/test-results.json",
+      "sha256": "636fad859772a071c6f92e466d48a99648a17c73cb06a28f8fd60589ad339096"
+    },
+    {
+      "bytes": 12174,
+      "path": "evidence/qualification/epoch-static-dynamic-split-candidate-v1/test_split.py",
+      "sha256": "884da6dcb49302d2a43504626e571a0deeb1c714580e7141efc354d81e7d2460"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_EPOCH_SPLIT_NO_PRODUCTION_AUTHORITY_OR_ACTIVATION"
+}

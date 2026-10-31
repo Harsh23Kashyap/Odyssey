@@ -1,0 +1,21 @@
+{
+  "scope": "ISOLATED_SYNTHETIC_CAPSULE_AUDIT_NATIVE_TEMP_LOCK_TESTS_NOT_REAL_ACTIVATION",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/frozen-operation-authority-primitive-v2",
+    "-p",
+    "test_*.py"
+  ],
+  "started_utc_ns": 1793481894507882000,
+  "completed_utc_ns": 1793481895504461000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.891s\n\nOK\n",
+  "actualSDK_or_rootlock_or_fullproof_or_protecteddata": false,
+  "realjournalrender": false
+}

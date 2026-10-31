@@ -233780,3 +233780,10 @@ The approved plan requires complete preserved source/build bytes and real per-at
 The isolated authority primitive passed eleven tests but does not implement production admission. Independent review reproduced an undeclared ordinary-file read through an allowed stdlib module’s builtins. Restricted builtins are not an enforced read boundary or a Python security sandbox. A scoped read/import audit revision is required. Dynamic admission integration, SDK/schema handling, worker proof and complete source/read coverage remain outstanding.
 
 The static/dynamic source map identifies 868 AST read sites across 22 modules; that is a branch map, not a complete runtime read trace. Qualified AWS configuration is currently read once before the loop; the per-attempt generation comparison is local, not another live AWS readback. The proposed split must keep every necessary dynamic check and explicitly validate its real production call path. No new operation authority, source installation or capture gate has been issued.
+
+
+### Root independent candidate rerun — 2026-10-31T21:28:56.953673+00:00
+
+Continued the full next-phase objective. Independently executed the frozen authority V2 and schema4 runbook frontdoor suites using Python 3.14: 15 and 13 tests passed, respectively. Exact commands, timings, inventory hashes and captured outputs are preserved in [the independent rerun receipt](capture-v10/evidence/qualification/root-source-candidate-test-rerun-v1/receipt.json). These are source-only temporary-fixture checks; they do not establish production activation, source promotion, cloud admission, or campaign completion.
+
+The production authority API and actual controller/admission integration remain under implementation. Independent review of the authority and epoch split is continuing in parallel. Existing runtime, worker, budgets and scientific gates remain unchanged. No reserve was opened.

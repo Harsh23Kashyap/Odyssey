@@ -1,0 +1,45 @@
+{
+  "status": "ISOLATED_SOURCE_ONLY_V2_AUDITED_FROZEN_OPERATION_PRIMITIVE_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v2/DESIGN.md",
+      "bytes": 11840,
+      "sha256": "72dd16678cdfc42e71d5bffb3fcdce86c8bce22fb8b18e22060a2a4be9863536"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v2/authority.py",
+      "bytes": 16018,
+      "sha256": "90c225321ea197a4d7cbd76fb4d0a0421c8c71b88d7ea8115ad3c4f1ba8f8c25"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v2/source-refs.json",
+      "bytes": 976,
+      "sha256": "91dc84e83220b0952e7b912d5aef046e2ab9537cd6f51126bb40d98e07287cde"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v2/test-execution.json",
+      "bytes": 667,
+      "sha256": "56af69574bca9f9f2ffed5af392eb9969192ad5961f13a948e168ee618637671"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v2/test_authority.py",
+      "bytes": 8415,
+      "sha256": "87edefa6aefab9f5b4c1abc45d52279f181f59bc65508f07998a5d2b804f1bb7"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v2/test_io.py",
+      "bytes": 4232,
+      "sha256": "33f577c61879d55428ae904dae29298dae2123921624f9fbb762f1a65a7b464e"
+    },
+    {
+      "path": "evidence/qualification/frozen-operation-authority-primitive-v2/v1-to-v2.diff",
+      "bytes": 10366,
+      "sha256": "7474802b2415e8f88400db4c2b0ecc60ed0089644cf9a7b2d983655a04755f5c"
+    }
+  ],
+  "tests_passed": 15,
+  "preserved_v1_inventory_sha256": "87636f30efce143effd970b00953673fd3b1e74dfbf5c5fc19035987b98cc245",
+  "production_activation_implemented": false,
+  "dynamic_admission_integrated": false,
+  "active_source_or_gate_changed": false
+}

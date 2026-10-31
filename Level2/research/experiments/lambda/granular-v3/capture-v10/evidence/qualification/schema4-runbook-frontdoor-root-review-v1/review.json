@@ -1,0 +1,27 @@
+{
+  "status": "SOURCE_REVIEW_ACCEPTED_FOR_FINAL_COMPOSITION_NOT_PRODUCTION_ADMISSION",
+  "reviewed_utc": "2026-10-31T21:29:14.914384+00:00",
+  "inventory_sha256": "0492027ca81743b8be015c3c6c1a7c6ba678559804d18f8848f0aa238a1ecac0",
+  "verified_inventory_members": 10,
+  "review_scope": [
+    "Entire two-file patch",
+    "Entire DESIGN.md and 13-test fixture suite",
+    "Independent execution of actual staged parser/main/dispatch function tests with mocked boundaries"
+  ],
+  "verified_behaviors": [
+    "Explicit runbook SHA and campaign/contract identity",
+    "Selected manifest path and hash bindings rechecked under lock",
+    "Schema3 gate refusal for schema4 aliases",
+    "Explicit legacy mode and no silent manifest guessing",
+    "Reserve flag propagation across expanded chain"
+  ],
+  "evidence": "evidence/qualification/root-source-candidate-test-rerun-v1/receipt.json",
+  "limitations": [
+    "AST fixture execution is not full source package qualification",
+    "Full operations_hook and pipeline computation not executed",
+    "No native source proof, active installation, cloud admission, reserve access or model evaluation",
+    "Final composition must test outer sealed recorder and full package routes",
+    "Distinct immutable runbook files must be used when adding later evaluation authorities so earlier gate input bytes remain intact"
+  ],
+  "active_source_changed": false
+}
