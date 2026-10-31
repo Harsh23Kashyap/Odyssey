@@ -11,7 +11,7 @@
 | Canonical qualification | Controlled issuance `9df7cdfe…` published `90f8e7b1b156…`, retaining the exact `dc4f6dba…` predecessor in history. All 1,601 prior rows remain and six context rows give 1,607; the same 40 readiness IDs remain accepted. | Use this actual current context for reviewed input and admission renewal; it is not full campaign admission. |
 | Calibration | 206 settled charges: 206 dispatches, 205 outcomes and one resolution. 37/48 cells remain complete with 111 retained warm observations. Fresh call `84a40482…` passed as cold fetch-only conditioning. | Renew all actual gates, then prepare and review a bounded continuation subject. Preserve conditioning/reset rules and every old charge. |
 | Inputs and spending | The current launch forecast refreshed (`f48fda74…`). Actual reviewed input renewal `12e3019f…` passed both archived validators: inputs `6cdba831…`, input-heads `eb067885…`, preserving 32 objects / 6,932,308,562 bytes. | Retain original remote-read provenance; neither gate claims a fresh GET/HEAD. Normal retained-runtime readback passed; no fresh input-download claim is made. |
-| Readiness and stress | Earlier zero-dispatch renewals accepted 40 readiness cells; stress preserves 14 complete and two confirmed infeasible cells. Earlier platform joins and operator mapping passed in their recorded context. | Actual v4 zero-dispatch readiness renewal is running after reviewed subject preparation; prior v3 failure and unknown returned state remain preserved. Stress/platform/operator renewal follows only on success. |
+| Readiness and stress | Earlier zero-dispatch renewals accepted 40 readiness cells; stress preserves 14 complete and two confirmed infeasible cells. Earlier platform joins and operator mapping passed in their recorded context. | Actual v4 readiness renewal81162932 passed and its current gate is issued. Stress renewal is running with invocation disabled; platform/operator renewal remains. Prior v3 failure and unknown returned state remain preserved. |
 | Auxiliary and models | Rich model and role-routing source is installed and locally tested. The 112 operator probes, 12 output cells, runtime role bindings and missing active output catalog still require their own admission work. | Complete auxiliary qualification and actual capture before fitting. There is no new fitted equation or accuracy result. |
 | Archive | Historical review/source bytes and current local evidence checks are retained. Full raw evidence authority is S3 with a bounded local cache, as approved. | Complete remote closure, replay and final archive audits after capture; local source checks are not full archive closure. |
 | Build storage | Verified Cargo development-cache cleanup and lossless isolated-clone recovery completed. Observed free space 51,929,751,552 bytes exceeded the unchanged minimum 51,539,607,552. Recovery archive and all results retained. | Recheck actual cache guard before dispatch; narrow headroom is not a permanent guarantee. |
@@ -126328,8 +126328,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 9abc158889b847ec8d802820949cdd39 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9abc158889b847ec8d802820949cdd39/terminal.json) |
 | 0c3ab24d19b54f62885c200b852a2d21 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/0c3ab24d19b54f62885c200b852a2d21/terminal.json) |
 | 9d4f79d8c43749619c5352b1c625a831 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9d4f79d8c43749619c5352b1c625a831/terminal.json) |
-| 287654b5b17146508548a21bfdd66791 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/287654b5b17146508548a21bfdd66791/started.json) |
+| 287654b5b17146508548a21bfdd66791 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/287654b5b17146508548a21bfdd66791/terminal.json) |
 | cea41d9e3b8942e3b37068f1850f36a2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/cea41d9e3b8942e3b37068f1850f36a2/terminal.json) |
+| 811629329c62463b8210ed62a88da01b | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/811629329c62463b8210ed62a88da01b/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -224195,7 +224196,7 @@ python3 -B evidence/qualification/source-byte-pass-clone-recovery-v1/reclaim_clo
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 287654b5b17146508548a21bfdd66791</summary>
+<details><summary>engineering-command · SUCCEEDED · 287654b5b17146508548a21bfdd66791</summary>
 
 **Why:** Execute reviewed native zero-dispatch readiness renewal after verified storage recovery; no query or auditor invocation permitted
 
@@ -224207,9 +224208,9 @@ python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/rene
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-10-31T15:16:29.608069+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-10-31T15:16:29.608069+00:00 · **UTC completion:** 2026-10-31T15:40:07.879562+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -224218,7 +224219,7 @@ python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/rene
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/287654b5b17146508548a21bfdd66791/started.json)
+[Machine receipt](capture-v10/evidence/actions/287654b5b17146508548a21bfdd66791/terminal.json)
 
 </details>
 
@@ -224246,6 +224247,45 @@ python3 -B -m unittest discover -s evidence/qualification/auxiliary-archived-rol
 
 
 [Machine receipt](capture-v10/evidence/actions/cea41d9e3b8942e3b37068f1850f36a2/terminal.json)
+
+</details>
+
+<details><summary>readiness · SUCCEEDED · 811629329c62463b8210ed62a88da01b</summary>
+
+**Why:** Execute genuine native zero-work run_block with query/auditor dispatch entrypoints disabled and before/after ledger identities checked. No timing rows or attempts are added; live configuration/archive reads remain normal validation.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpoYPN6H/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py' --block readiness --apply --review evidence/qualification/calibration-zero-renewal-subjects-v4/review-actual-c21-context-1.json --pins '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-zero-renewal-subjects-v4/actual-c21-context-1.json' --pins-sha 744f4b9502125404e8047398e73a7510e83384eda28531c6802f9b80693c6189
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T15:26:26.879064+00:00 · **UTC completion:** 2026-10-31T15:40:07.757972+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "readiness",
+  "carried_complete_cells": 0,
+  "completed_cells": 40,
+  "exhausted_cells": 0,
+  "new_attempts": 0,
+  "state": "CAPTURE_COMPLETE"
+}
+```
+
+- [Artifact: evidence/raw/readiness.jsonl](capture-v10/evidence/raw/readiness.jsonl) · SHA-256 `df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8`
+- [Artifact: evidence/actions/811629329c62463b8210ed62a88da01b/ledger-before.json](capture-v10/evidence/actions/811629329c62463b8210ed62a88da01b/ledger-before.json) · SHA-256 `8fdacefb0f9e9b82d5f252ac39724264723c00e2dd479b9c22b52be6846fd408`
+- [Artifact: evidence/actions/811629329c62463b8210ed62a88da01b/ledger-after.json](capture-v10/evidence/actions/811629329c62463b8210ed62a88da01b/ledger-after.json) · SHA-256 `8fdacefb0f9e9b82d5f252ac39724264723c00e2dd479b9c22b52be6846fd408`
+- [Artifact: evidence/actions/811629329c62463b8210ed62a88da01b/native-preflight.json](capture-v10/evidence/actions/811629329c62463b8210ed62a88da01b/native-preflight.json) · SHA-256 `1d17585279eb1c91cdd21fa2e12351d5d729728919e580a921e420595e730aec`
+- [Artifact: evidence/actions/811629329c62463b8210ed62a88da01b/native-result.json](capture-v10/evidence/actions/811629329c62463b8210ed62a88da01b/native-result.json) · SHA-256 `507bba3a3f17ab7e783fbe24e69fad9b4f8841e98116fd900b5fb3905e0466e7`
+
+[Machine receipt](capture-v10/evidence/actions/811629329c62463b8210ed62a88da01b/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -228342,3 +228382,18 @@ Read-only checklist5fe90356 identified pending canonical W, missing canonical T,
 ### Genuine v4 readiness returned complete; final gate checks running
 
 Native action811629329c62463b8210ed62a88da01b saved native-result.json before eligibility checking: CAPTURE_COMPLETE,40 completed cells,0 exhausted,0 new attempts, archive audit CLOSED. Root checked ledger-before equals ledger-after exactly. The original v3 failure remains unchanged and its returned state remains unknown. Final split-context/deployment checks are still running; the renewed gate is not yet claimed.
+
+
+### Current readiness gate issued; stress renewal started
+
+Outer287654b5b17146508548a21bfdd66791 and native811629329c62463b8210ed62a88da01b SUCCEEDED. Current readiness gate binds terminal SHA1ac3e691b6de89fca0e1669ba07c4b7bdd1fc0e87ad33d8e97f9e9309433bf76; final split-context and deployment checks passed. Native result40 complete/0 exhausted/0 new attempts and unchanged seven ledger snapshots are preserved. Root started stress v4 with the same exact reviewed pins/tool, under no-query/no-auditor-invocation guards. Stress success is not yet claimed.
+
+
+### Read-only validation-cost diagnosis
+
+Diagnosis inventoryd30fb051 documents duplicate full RuntimeContext verification in split_context and its resolver. The successful wrapper path statically schedules8 full runtime validations,4 after the native result; each classifies91,609 old/current logical entries. These are call-graph counts, not measured elapsed time, physical reads or proven speedup. The saved one-second sample predates native-result creation and cannot attribute the later tail. No optimization was installed; stress v4 continues unchanged. Future work may remove repetition only with explicit fresh boundary-scoped proofs and all original guards retained.
+
+
+### Reviewed serial non-query continuation
+
+Root started post-stress-native-checks-v1/run.py while exact outerstress19125aff873343c6870621df66fa2cee remains live. It waits for that exact successful terminal plus genuine stress gate, then runs ordinary platform readiness, platform stress and operator-mapping serially through native locks and record_command. Every failure stops the sequence; it contains no invocation or gate fabrication path. Independent reviewfa48cf6e has no blocking findings. PID signal0 is liveness only; durable parent receipt and gate are decisive. No downstream check is claimed complete yet. Study-sheet checkpoint now records actual readiness gate success and pending stress/platform/operator renewal.
