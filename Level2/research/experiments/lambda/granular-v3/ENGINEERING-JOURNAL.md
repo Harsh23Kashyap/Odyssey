@@ -234959,3 +234959,8 @@ Actual pin preparation `0f3109512f9c4f2fa90791d9e4f83f1e` succeeded. Pins SHA `9
 ### Input gates renewed and forecast refreshed — 2026-10-31T22:42:51.278859+00:00
 
 Reviewed apply `c78f4f2ee3d54edfa8717dc5ab1deaf8` succeeded. Actual native input gate receipts are `c68d4eeb4b834a23aa48bdcf5eeb8c87` (full-read archive) and `d8c9a4fc46504721a7427b8e224dfef6` (HEAD archive); both are successful and report no fresh remote reads or invocation permission. Ordinary forecast renewal `5e73e65684c34db1afd7fc9ec7775e0c` succeeded using current public pricing checks. Cloud steps still require renewed Edinburgh authentication, deployment readback and the remaining admission gates. Exact installed controller source was committed separately from unrelated research changes.
+
+
+### Auditor settlement dependency audit — 2026-10-31T22:44:32.860942+00:00
+
+Read-only inspection of outstanding auditor session `ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d` found one charged DISPATCH and no terminal. Two assigned jobs have local START/job/result proofs, but no local END proof. These partial records do not establish complete session closure. The next minimum remote observation after renewed AWS authentication is a bounded full GET of the session END.json under the existing campaign auditor-session prefix, followed by exact START/job/result/END validation. Existing terminal-recovery scripts are hard-pinned to another session and must not be executed unchanged for this session. No terminal was fabricated, no retry query was sent, and all existing charges remain. An exact reviewed recovery adaptation is needed only after examining the actual remote END evidence.

@@ -1,0 +1,42 @@
+{
+  "existing_template": {
+    "cli": "python3 -B <reviewed exact-target successor>/reconcile_terminal_sessions.py --apply --review <actual exact ff8 review>",
+    "current_template_not_authorized_for_ff8": "Currentv1/v2 hardpin2f2e9de9 session and3jobs/otherpendingworker/observedEND. Cannot execute unchanged forff8. No existing approved ff8 command identified.",
+    "path": "evidence/qualification/calibration-pending-session-reconcile-v2/reconcile_terminal_sessions.py"
+  },
+  "local_findings": {
+    "analysis_ledger": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl",
+    "dispatch_rows": 1,
+    "job_budget_and_registry_assignments": 2,
+    "job_status_rows": 0,
+    "jobs": [
+      {
+        "attempt_id": "794bd655-3731-4f92-bea9-7d93ae233d17",
+        "job_number": 0,
+        "receipt_path": "evidence/attempts/calibration/Q9-sf2-m10240-n1/794bd655-3731-4f92-bea9-7d93ae233d17/trace-auditor-receipt.json"
+      },
+      {
+        "attempt_id": "b6ad9011-4b5e-4b25-8a2e-bcfaf317a516",
+        "job_number": 1,
+        "receipt_path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/b6ad9011-4b5e-4b25-8a2e-bcfaf317a516/trace-auditor-receipt.json"
+      }
+    ],
+    "per_query_receipts": "Both carry original START/job/result fullGET proofs and complete trace audit; neither carries END/session-end evidence.",
+    "terminal_rows": 0
+  },
+  "minimal_remote_read_after_auth": {
+    "body_cap_bytes": 65536,
+    "bucket": "harsh-lambda-full-v1-356764711652",
+    "key": "campaigns/lambda-granular-v3-capture-r10/auditor-sessions/v1/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/END.json",
+    "operation": "S3 GetObject only; no Invoke/PUT/CLOSE/queryretry",
+    "preserve": "Exact original bytes plus bucket/key/version/request/size/SHA fullGET receipt. Missing/failedGET is not closure."
+  },
+  "scope": "Read-only bounded source and ordinarylocalledger/2receipt inspection; no broadlogdump, SDK, resolve/close/apply/gatewrite/protecteddata access.",
+  "session_id": "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d",
+  "settlement_requirements": [
+    "Validate originalsession END schema/status/session source/code/auditrequest/jobs counts against exact2assignments; preserve actualCLOSED/EXPIRED/FAILED distinction.",
+    "Existing fullreconciliation template rereads START+2job requests+2results+END (6objects) with original perquery request/outcome/receipt/fullGET identity joins; allcharges remain.",
+    "Only reviewed exactff8 recovery may append corresponding truthfulsessionterminal; no new session/worker dispatch or timing row. Unknown/missingterminal remains pending."
+  ],
+  "status": "UNSETTLED_MISSING_ORIGINAL_REMOTE_TERMINAL_EVIDENCE"
+}
