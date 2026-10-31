@@ -126608,6 +126608,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e702061d1bfb40088e045d7b55453882 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e702061d1bfb40088e045d7b55453882/terminal.json) |
 | 1a71dc9adb014d0f8affeaa6d9b9fff2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1a71dc9adb014d0f8affeaa6d9b9fff2/terminal.json) |
 | d8c4f069be5d4dc1920af4b1912742b1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d8c4f069be5d4dc1920af4b1912742b1/terminal.json) |
+| 1ab99abded6540b990f9fe778c1a0bc0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ab99abded6540b990f9fe778c1a0bc0/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -229199,6 +229200,33 @@ python3 -B evidence/qualification/calibration-sf10-m6144-completed-cell-v1/asses
 [Machine receipt](capture-v10/evidence/actions/d8c4f069be5d4dc1920af4b1912742b1/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 1ab99abded6540b990f9fe778c1a0bc0</summary>
+
+**Why:** Validate the five settled Q9 SF2 10240 MB fetch-only calibration attempts without closing the live batch
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-q9-sf2-m10240-completed-cell-v1/assess_cell.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T20:20:23.115441+00:00 · **UTC completion:** 2026-10-31T20:20:23.362283+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1ab99abded6540b990f9fe778c1a0bc0/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -233535,3 +233563,13 @@ The source-only proof successor binds the actual V4 candidate, finite source rev
 ### Study-sheet explanation of controller versus worker timing
 
 Added a beginner-facing flow diagram and the measured dispatch-rate example to the study sheet. It distinguishes the worker application, SDK invocation and controller inter-dispatch boundary, and explicitly identifies these calls as fetch-only calibration. No residual is labeled SQL execution or attributed wholly to source validation. The example uses the frozen rate audit rather than invented substage times.
+
+
+### Q9/SF2/10,240 MB/N1: completed-cell assessment
+
+Actual action `1ab99abded6540b990f9fe778c1a0bc0` succeeded. The unchanged assessment checks, with exactly two documented literal substitutions, verified the five settled attempts: two conditioning then three retained warm observations in process `8e0c4f0d-379c-464a-9f72-16e5378db360`. All 60 local artifact bodies matched, all eight native qualification flags passed and integer stage sums agreed. Retained application totals were 11,897,460,455; 12,132,995,000; and 12,041,441,644 ns. These are fetch-only calibration measurements, not SQL execution/decode or fitted predictions.
+
+[Assessment](capture-v10/evidence/qualification/calibration-q9-sf2-m10240-completed-cell-v1/assessment.json). Independent assessment is pending. Calibration has 41 completed cells, one exhausted incomplete cell and six remaining. The live batch is not closed and no next-batch or fresh platform-gate claim follows.
+
+
+The Q9/SF2 cell’s independent local evidence assessment subsequently passed. It checked the exact 31,268,063-byte ledger prefix, all original records and artifact bodies, cohort order, actual settings/runtime identities and separately joined completion bytes. The raw worker prefix remains `AWAITING_OUTER_FUTURE_RETURN`; no raw status was rewritten. [Independent assessment](capture-v10/evidence/qualification/calibration-q9-sf2-m10240-independent-assessment-v1/assessment.json), SHA-256 `4d07775825a6839eb20ea2ab51021855444d17baf8f6c4cc000728f3eb6237f1`.
