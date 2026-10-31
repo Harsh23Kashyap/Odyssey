@@ -1,0 +1,18 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 3315,
+      "sha256": "8d2defde267669366087dc5bfaa3d3d67911eb5c231da20a8e52662df60facc7"
+    },
+    "promote.py": {
+      "bytes": 10208,
+      "sha256": "b207caec6b6c633df3f026d891cc010d2f7518ff06a1d776ebb20ffbf7ad1d04"
+    },
+    "test_promote.py": {
+      "bytes": 3174,
+      "sha256": "4f9940c71a1b3703c16575dac8c631ce1b2fd8a3c33aa43985d3128fc2d626ef"
+    }
+  },
+  "schema_version": 1,
+  "status": "ROOT_EXECUTABLE_LOCAL_PROMOTION_NOT_EXECUTED"
+}

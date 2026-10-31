@@ -279,6 +279,9 @@ def compress_lossless(path, expected_sha256, expected_bytes):
 def source_paths(root, allow_pending_approvals=False):
     root = Path(root).resolve()
     sources = []
+    if (root / 'python/calibration_epoch_binding.json').exists():
+        from calibration_epoch_admission import source_paths as epoch_source_paths
+        sources.extend(epoch_source_paths(root))
     for relative in ('.cargo', 'python', 'src', 'crates', 'tests', 'config', 'schemas', 'vendor'):
         directory = root / relative
         if directory.exists():

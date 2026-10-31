@@ -1,0 +1,152 @@
+{
+  "cloud_admission": false,
+  "inventories": {
+    "calibration-epoch-controller-candidate-v4": {
+      "bytes": 637,
+      "path": "evidence/qualification/calibration-epoch-controller-candidate-v4/source-identities.json",
+      "sha256": "458e83bb3b4a1c18aa7f82b0c7a92ea835cc9427d96532d968e0b0c4f49d9214"
+    },
+    "calibration-epoch-issuer-v1": {
+      "bytes": 622,
+      "path": "evidence/qualification/calibration-epoch-issuer-v1/source-identities.json",
+      "sha256": "c5f881e9cba92420a98c5830f5e383ec0787e598cb6fa9e5b39e7deafa7f55ef"
+    },
+    "calibration-epoch-native-integration-v2": {
+      "bytes": 2317,
+      "path": "evidence/qualification/calibration-epoch-native-integration-v2/source-identities.json",
+      "sha256": "0e998840fefa748deaa37e528ae6dc7d0488f55a6f45ec215293396a3578bbe5"
+    },
+    "calibration-epoch-platform-candidate-v1": {
+      "bytes": 709,
+      "path": "evidence/qualification/calibration-epoch-platform-candidate-v1/source-identities.json",
+      "sha256": "603424c73dcf9c4d2d0a3c53f010ebd7bb0c2b825ab359b0e7f41b9aca2518d5"
+    }
+  },
+  "policy": {
+    "bytes": 4721448,
+    "path": "evidence/qualification/calibration-epoch-promotion-v1/static-policy.candidate.json",
+    "sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078"
+  },
+  "review": {
+    "bytes": 2949,
+    "path": "evidence/qualification/calibration-epoch-controller-review-v1/review-native-integration-v2.json",
+    "sha256": "b167aec1e2bc09f965355773baf1e8b458c0fa6fa14819685daa0bb9b1e20eba"
+  },
+  "schema_version": 1,
+  "writes": [
+    {
+      "after": {
+        "bytes": 17337,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/calibration_epoch_admission.py",
+        "sha256": "4a8be6951a9a4b265cf17cb4d6c5c49f73cb5c2ee0e99f7c16d455cca52dc8d4"
+      },
+      "before": null,
+      "destination": "python/calibration_epoch_admission.py",
+      "source": {
+        "bytes": 17337,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/calibration_epoch_admission.py",
+        "sha256": "4a8be6951a9a4b265cf17cb4d6c5c49f73cb5c2ee0e99f7c16d455cca52dc8d4"
+      }
+    },
+    {
+      "after": {
+        "bytes": 7208,
+        "path": "evidence/qualification/calibration-epoch-platform-candidate-v1/platform_epoch.py",
+        "sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd"
+      },
+      "before": null,
+      "destination": "python/calibration_epoch_platform.py",
+      "source": {
+        "bytes": 7208,
+        "path": "evidence/qualification/calibration-epoch-platform-candidate-v1/platform_epoch.py",
+        "sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd"
+      }
+    },
+    {
+      "after": {
+        "bytes": 22368,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/archive.py",
+        "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+      },
+      "before": {
+        "bytes": 22170,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/original-archive.py",
+        "sha256": "9aba9ab42299ff3bcdf19af7ee779e461caba8fc9666fc9a6bbe43234394a02f"
+      },
+      "destination": "python/archive.py",
+      "source": {
+        "bytes": 22368,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/archive.py",
+        "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+      }
+    },
+    {
+      "after": {
+        "bytes": 82339,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/campaign.py",
+        "sha256": "315a0b6f1825e4099fa7ad636bcc204a3c920d36ac2aafcf176c78e35182321b"
+      },
+      "before": {
+        "bytes": 81855,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/original-campaign.py",
+        "sha256": "30ba3fcd299e83c31f0a5b86809ed56a48c3977bd0b456a872c0607bbd000252"
+      },
+      "destination": "python/campaign.py",
+      "source": {
+        "bytes": 82339,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/campaign.py",
+        "sha256": "315a0b6f1825e4099fa7ad636bcc204a3c920d36ac2aafcf176c78e35182321b"
+      }
+    },
+    {
+      "after": {
+        "bytes": 170505,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/controller.py",
+        "sha256": "d3f094fc0a28f616889374f21a3ac82af95efb1cb8ce2297e4ee1b1a230303e8"
+      },
+      "before": {
+        "bytes": 167027,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/original-controller.py",
+        "sha256": "848ed0823887cc01799d8091b61b404d24ac5d997205b966bd12d3025a4af912"
+      },
+      "destination": "python/controller.py",
+      "source": {
+        "bytes": 170505,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/controller.py",
+        "sha256": "d3f094fc0a28f616889374f21a3ac82af95efb1cb8ce2297e4ee1b1a230303e8"
+      }
+    },
+    {
+      "after": {
+        "bytes": 28393,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/platform_logs.py",
+        "sha256": "9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292"
+      },
+      "before": {
+        "bytes": 26866,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/original-platform_logs.py",
+        "sha256": "ded8f51030a548dc246b5afb79e5905bec41a356bd075c89f05f9ad40515404d"
+      },
+      "destination": "python/platform_logs.py",
+      "source": {
+        "bytes": 28393,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/platform_logs.py",
+        "sha256": "9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292"
+      }
+    },
+    {
+      "after": {
+        "bytes": 4721448,
+        "path": "evidence/qualification/calibration-epoch-promotion-v1/static-policy.candidate.json",
+        "sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078"
+      },
+      "before": null,
+      "destination": "python/calibration_epoch_binding.json",
+      "source": {
+        "bytes": 4721448,
+        "path": "evidence/qualification/calibration-epoch-promotion-v1/static-policy.candidate.json",
+        "sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078"
+      }
+    }
+  ]
+}

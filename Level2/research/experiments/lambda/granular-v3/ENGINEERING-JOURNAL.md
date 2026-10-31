@@ -126079,6 +126079,10 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e5fb32170778405cad6ae46967817d32 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5fb32170778405cad6ae46967817d32/terminal.json) |
 | efa4dac8647f47cbadd136da62753bed | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/efa4dac8647f47cbadd136da62753bed/terminal.json) |
 | 4f60344390274488a67f8a154a952416 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4f60344390274488a67f8a154a952416/terminal.json) |
+| 1ff9e85a73a045aca559b77aeef71225 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ff9e85a73a045aca559b77aeef71225/terminal.json) |
+| b0c46e83a9eb4978aca8024a64b0104e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b0c46e83a9eb4978aca8024a64b0104e/terminal.json) |
+| 32fc7b12bd484ac0af33e6e59599ad20 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/32fc7b12bd484ac0af33e6e59599ad20/terminal.json) |
+| ea9c70b31e64420f9b54482aa5755b14 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ea9c70b31e64420f9b54482aa5755b14/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -217666,6 +217670,114 @@ python3 -B evidence/qualification/calibration-epoch-issuer-v1/preflight_actual.p
 [Machine receipt](capture-v10/evidence/actions/4f60344390274488a67f8a154a952416/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 1ff9e85a73a045aca559b77aeef71225</summary>
+
+**Why:** Validate exact-byte promotion, interruption recovery and beforeimage preservation before changing active controller sources.
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-promotion-v1 -p test_promote.py -v
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:48:00.597577+00:00 · **UTC completion:** 2026-10-31T08:48:00.770130+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1ff9e85a73a045aca559b77aeef71225/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b0c46e83a9eb4978aca8024a64b0104e</summary>
+
+**Why:** Prepare the reviewed reproducible static calibration policy candidate without activating it.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-epoch-promotion-v1/promote.py --root . --prepare
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:48:01.447082+00:00 · **UTC completion:** 2026-10-31T08:48:05.310602+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b0c46e83a9eb4978aca8024a64b0104e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 32fc7b12bd484ac0af33e6e59599ad20</summary>
+
+**Why:** Confirm exact reviewed beforeimages, inventories and reproducible policy before local controller installation.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-epoch-promotion-v1/promote.py --root . --dry-run
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:48:39.820994+00:00 · **UTC completion:** 2026-10-31T08:48:43.463002+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/32fc7b12bd484ac0af33e6e59599ad20/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · ea9c70b31e64420f9b54482aa5755b14</summary>
+
+**Why:** Install exact independently reviewed calibration recovery sources and static policy with beforeimages, durable intent and atomic local writes; no cloud admission.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/calibration-epoch-promotion-v1/promote.py --root . --install
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-10-31T08:49:24.058867+00:00 · **UTC completion:** 2026-10-31T08:49:27.677330+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ea9c70b31e64420f9b54482aa5755b14/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -221300,3 +221412,10 @@ Root 637ba23a64254c3596f23a017318929b passed the independent native-format tests
 Actual read-only root preflight 4f60344390274488a67f8a154a952416 completed in 32.21 seconds. It checked 21118 historical references totaling 761977761 bytes; static policy metadata is 4721448 bytes. Original, current and proposed native worker maps all contain 24413 identical files. Archived controller references stay in the source closure while the finite classifier rejects canonical Rust/configuration/vendor/Cargo/build-tool paths. Actual source inventories matched all 4 adapter, 16 native integration and 4 issuer files.
 
 Independent final review b167aec1e2bc09f965355773baf1e8b458c0fa6fa14819685daa0bb9b1e20eba clears the exact reviewed sources and static policy for local promotion only. The issuer uses actual native ActionReceipt formats and the full admission validator before exclusive epoch publication. Normal source/local/build/deployment/qualification gates remain required, and no cloud invocation is authorized by this review. The original allocation fault is still not proved fixed.
+
+
+### Reviewed controller installed; normal local qualification running
+
+Root promotion transaction tests 1ff9e85a73a045aca559b77aeef71225 passed all four interruption/resume/beforeimage checks. Preparation b0c46e83a9eb4978aca8024a64b0104e produced the reproducible 4721448-byte static policy candidate, SHA b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078. Dry run 32fc7b12bd484ac0af33e6e59599ad20 verified exact original active bytes. Root installation ea9c70b31e64420f9b54482aa5755b14 then installed seven reviewed files with original beforeimages, durable intent, campaign lock and atomic/fsynced replacement. All seven installed hashes were independently checked afterward. The policy was installed last. No cloud action or admission gate was issued.
+
+The first normal verify-local attempt b5bdcbe4096642e58b7f3a87c07e5a44 correctly refused the old references gate because its controller-source inputs changed. That failed receipt remains visible. The normal prepare command bccb2c2d37934babaefd451c8d007b7a renewed preparation by validating identical existing workload/order artifacts. The normal references command ee2f6c836e174d25951b34331d55ae42 revalidated all 20 existing independent oracle artifacts and their execution provenance, without claiming new SQL executions. Full local qualification b14e44bd5bdf46dd934d932cb77b2b31 is now running under the pinned Python/control environment. It has not yet passed.

@@ -26,6 +26,22 @@ FAULT_CASES = ('checksum_mismatch', 'input_corruption', 'storage_guard', 'trace_
 MAX_REFERENCE_JSON_BYTES = 128 * 1024
 
 
+def calibration_epoch_requested(root, block='calibration'):
+    return block == 'calibration' and (Path(root) / 'python/calibration_epoch_binding.json').exists()
+
+
+def calibration_epoch_view(root, config, block, order, records, generation=None):
+    if not calibration_epoch_requested(root, block):
+        return None
+    # Admission is separate from both the reviewed historical proof and deployment creation.
+    from calibration_epoch_admission import load_admitted_epoch
+    return load_admitted_epoch(root, config, order, records, generation=generation)
+
+
+def scientific_attempt_ids(cohort):
+    return cohort.get('scientific_attempt_ids', cohort['current_attempt_ids']) if cohort else None
+
+
 def build_artifact_path(root, manifest_key, legacy_name):
     """Resolve the active immutable build artifact from the build manifest."""
     root = Path(root).resolve()
@@ -237,6 +253,15 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
     """
     if block == 'reserve':
         return None
+    epoch = calibration_epoch_view(root, config, block, order, records, generation_override)
+    if epoch is not None:
+        return {'identity': epoch.runtime_identity,
+                'current_attempt_ids': epoch.current_ids,
+                'scientific_attempt_ids': epoch.scientific_attempt_ids(),
+                'historical_attempt_ids': sorted(set(epoch.charged) - epoch.current_ids),
+                'restart_review_sha256': epoch.manifest_sha256,
+                'calibration_epoch_manifest_sha256': epoch.manifest_sha256,
+                'controller_generation_bridge': None}
     root = Path(root)
     manifest_path = root / 'evidence/build/manifest.json'
     if not manifest_path.is_file():
@@ -247,7 +272,7 @@ def deployment_generation_cohort(root, config, block, order, records, require_re
     layer = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(
         root, 'telemetry_layer_path', 'telemetry-layer.zip')
     if generation_override is None:
-        generation, generation_bridge = resolve_controller_generation(root, config, worker, layer)
+        generation, generation_bridge = resolve_controller_generation(root, config, worker, layer, purpose=block)
     else:
         generation = generation_override
     index = load_generation_index(generation, config)
@@ -400,11 +425,14 @@ def block_ledger_binding(root, config, block):
               for cell in expected}
     if any(len(state.dispatches) > state.definition['cap'] for state in states.values()):
         raise ValueError('PLATFORM_LEDGER_ATTEMPT_CAP_EXCEEDED')
-    terminal = all(not state.pending and (state.complete or len(state.dispatches) >= state.definition['cap'])
-                   for state in states.values())
+    epoch = calibration_epoch_view(root, config, block, order, records)
+    terminal = all(not state.pending and ((epoch.complete(cid) if epoch is not None else state.complete) or len(state.dispatches) >= state.definition['cap'])
+                   for cid, state in states.items())
     binding = {'block': block, 'ledger_path': str(path.relative_to(root)), 'ledger_sha256': before,
             'order_path': str(order_path.relative_to(root)), 'order_sha256': digest(order_path),
             'terminal_full_block': terminal}
+    if epoch is not None:
+        binding['calibration_epoch'] = {'manifest_sha256': epoch.manifest_sha256, 'carried_cell_ids': sorted(epoch.carried)}
     if cohort:
         binding['deployment_cohort'] = cohort['identity']
         binding['restart_review_sha256'] = cohort['restart_review_sha256']
@@ -586,7 +614,7 @@ def _assert_generation_identity_matches(label, supplied, generation, build, sour
             raise ValueError('ARCHIVE_AUDITOR_' + label + '_ACTUAL_IDENTITY_MISMATCH:' + key)
 
 
-def resolve_controller_generation(root, config, worker_package, layer_package=None):
+def resolve_controller_generation(root, config, worker_package, layer_package=None, *, purpose=None):
     """Use an old deployed generation only through a byte-checked Python-only bridge.
 
     The returned DeploymentGeneration is the generation that the Lambda functions
@@ -597,6 +625,11 @@ def resolve_controller_generation(root, config, worker_package, layer_package=No
         generation_index_path, load_generation_index)
     root = Path(root).resolve()
     current = resolve_generation(root, config, worker_package, layer_package)
+    if calibration_epoch_requested(root, purpose):
+        # Pre-create source/intent validation cannot require an already-created function.
+        from calibration_epoch_admission import validate_creation_source
+        validate_creation_source(root, config, current)
+        return current, None
     policy = load_archive_auditor_policy(root)
     if policy is None:
         return current, None
@@ -1142,13 +1175,13 @@ def deploy_layer(root, config, client, source_sha, generation=None):
     return record
 
 
-def deploy(root, config):
+def deploy(root, config, *, purpose=None):
     root = Path(root); source_sha = verify_sources(root)
     package = build_artifact_path(root, 'worker_package_path', 'worker.zip'); package_sha = digest(package)
     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
     from deployment_generation import (resolve_generation, generation_index_path,
         validate_generation_index, load_generation_index)
-    generation, generation_bridge = resolve_controller_generation(root, config, package, layer_package)
+    generation, generation_bridge = resolve_controller_generation(root, config, package, layer_package, purpose=purpose)
     if generation_bridge is None:
         if generation.source_freeze_sha256 != source_sha or generation.worker_package_sha256 != package_sha:
             raise ValueError('DEPLOYMENT_GENERATION_ACTIVE_IDENTITY_MISMATCH')
@@ -2158,6 +2191,9 @@ def execute_attempt(root, config, block, cell, state, client, s3, deployment, au
                     'controller_timing_directory': str(timer.directory.relative_to(root))}
         path = ledger_path(root, block)
         with shared_budget_lock(root, config):
+            if calibration_epoch_requested(root, block):
+                from calibration_epoch_admission import admit_dispatch
+                timed_call('calibration_epoch_dispatch_admission', admit_dispatch, root, config, cell, deployment)
             timed_call('shared_budget_validation', assert_dispatch_budget, root, config, block)
             timed_call('dispatch_ledger_fsync', append_jsonl, path, dispatch); state.consume(dispatch)
             if state.eligible_attempt_ids is not None:
@@ -2303,15 +2339,18 @@ def run_block(root, config, block, limit=None):
     from deployment_generation import resolve_generation, load_generation_index
     worker_package = build_artifact_path(root, 'worker_package_path', 'worker.zip')
     layer_package = None if platform_capture_mode(config) in ('cloudwatch_only', 'telemetry_api_internal') else build_artifact_path(root, 'telemetry_layer_path', 'telemetry-layer.zip')
-    generation, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package)
+    generation, generation_bridge = resolve_controller_generation(root, config, worker_package, layer_package, purpose=block)
     deployment = load_generation_index(generation, config)
     cohort = deployment_generation_cohort(root, config, block, order, records,
         require_restart_review=True, generation_override=generation,
         generation_bridge=generation_bridge)
     current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
+    epoch = calibration_epoch_view(root, config, block, order, records, generation)
     if current_attempt_ids is not None:
         states = {c['cell_id']: CellState(config['blocks'][block],
                     [r for r in records if r['cell_id'] == c['cell_id']], current_attempt_ids, cell_id=c['cell_id']) for c in order}
+    if epoch is not None:
+        states = epoch.states
     for record in records:
         if (current_attempt_ids is not None and record.get('attempt_id') not in current_attempt_ids):
             continue
@@ -2363,6 +2402,8 @@ def run_block(root, config, block, limit=None):
         cell['resource_guard'] = {'spill_allowance_bytes': cell['spill_allowance_bytes'], 'catalog_sha256': guard_sha,
             'catalog_path': str(guard_path.relative_to(root)), 'lookup': key, 'semantics': guards['semantics']}
         state = states[cell['cell_id']]
+        if epoch is not None and epoch.complete(cell['cell_id']):
+            continue
         while state.can_dispatch():
             if limit is not None and attempted >= limit:
                 break
@@ -2426,7 +2467,7 @@ def run_block(root, config, block, limit=None):
     close_status = close_auditor_after_partial_outcome(auditor, last_partial_audit_outcome)
     if close_status and close_status['state'] == 'CLOSE_FAILED_AFTER_DURABLE_INCOMPLETE_AUDIT_OUTCOME':
         return partial_audit_close_pause(root, block, attempted, close_status)
-    complete = all(s.complete or len(s.dispatches) >= s.definition['cap'] for s in states.values())
+    complete = all((epoch.complete(cid) if epoch is not None else s.complete) or len(s.dispatches) >= s.definition['cap'] for cid, s in states.items())
     if block == 'reserve':
         return {'block': block, 'state': 'CAPTURE_COMPLETE' if complete else 'PARTIAL', 'integrity_only': True,
                 'artifact_paths': [ledger_path(root, block)]}
@@ -2440,8 +2481,9 @@ def run_block(root, config, block, limit=None):
     return {'block': block, 'state': 'CAPTURE_COMPLETE' if complete else 'PARTIAL', 'new_attempts': attempted,
             'archive_audit_closure': close_status,
             'artifact_paths': [ledger_path(root, block)],
-            'completed_cells': sum(s.complete for s in states.values()),
-            'exhausted_cells': sum(not s.complete and len(s.dispatches) >= s.definition['cap'] for s in states.values())}
+            'completed_cells': sum(epoch.complete(cid) if epoch is not None else s.complete for cid,s in states.items()),
+            'carried_complete_cells': len(epoch.carried) if epoch is not None else 0,
+            'exhausted_cells': sum(not (epoch.complete(cid) if epoch is not None else s.complete) and len(s.dispatches) >= s.definition['cap'] for cid,s in states.items())}
 
 
 def validate_fault_outcome(case, observation):
@@ -2562,7 +2604,8 @@ def export_block(root, block, output, unseal=None):
     order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())
     cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
     current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
-    terminal = cell_terminal_states(config['blocks'][block], order, records, current_attempt_ids)
+    epoch = calibration_epoch_view(root, config, block, order, records)
+    terminal = cell_terminal_states(config['blocks'][block], order, records, current_attempt_ids, epoch_view=epoch)
     for record in records:
         if record['record_type'] not in ('OUTCOME', 'RESOLUTION'):
             continue
@@ -2594,6 +2637,9 @@ def export_block(root, block, output, unseal=None):
                    deployment_generation_identity=cohort['identity'] if cohort else None,
                    restart_review_sha256=cohort['restart_review_sha256'] if cohort else None,
                    **flags, **obs.get('spec', {}))
+        if epoch is not None:
+            row.update(epoch.export_flags(record))
+            row['scientific_benchmark_eligible'] = bool(flags.get('benchmark_eligible') and record['attempt_id'] in epoch.scientific_attempt_ids())
         if not is_current_generation:
             row['historical_benchmark_eligible'] = row.get('benchmark_eligible')
             row['benchmark_eligible'] = False
@@ -2619,7 +2665,7 @@ def export_block(root, block, output, unseal=None):
     return {'records': len(rows), 'artifact_paths': [output, terminal_path, provenance_path]}
 
 
-def cell_terminal_states(control, order, records, eligible_attempt_ids=None):
+def cell_terminal_states(control, order, records, eligible_attempt_ids=None, epoch_view=None):
     result = {}
     for cell in order:
         related = [r for r in records if r['cell_id'] == cell['cell_id']]
@@ -2652,4 +2698,12 @@ def cell_terminal_states(control, order, records, eligible_attempt_ids=None):
                                    'current_generation_attempts': len(current_final),
                                    'spec': cell,
                                    'limitation': 'Observed frozen settings only; missing data never implies infeasibility.'}
+    if epoch_view is not None:
+        for cid, row in result.items():
+            row['current_runtime_retained'] = row['retained']
+            row['scientific_carried_complete_cell'] = cid in epoch_view.carried
+            if cid in epoch_view.carried:
+                row['terminal_status'] = 'COMPLETE_CARRIED_ORIGINAL_PROOF'
+                row['feasibility_status'] = 'FEASIBLE_COMPLETE_ORIGINAL_RUNTIME'
+                row['historical_complete_cell_binding'] = epoch_view.carried[cid]
     return result

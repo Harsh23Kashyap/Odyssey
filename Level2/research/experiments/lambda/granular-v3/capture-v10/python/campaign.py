@@ -309,7 +309,11 @@ def requires_worker_rebuild(root, source):
     """
     root = Path(root).resolve()
     source = Path(source).resolve()
-    source.relative_to(root)
+    relative = source.relative_to(root)
+    if (root / 'python/calibration_epoch_binding.json').exists():
+        from calibration_epoch_admission import controller_only_historical_paths
+        if str(relative) in controller_only_historical_paths(root):
+            return False
     return not any(source.is_relative_to(root / name) for name in ('python', 'tests'))
 
 
@@ -815,7 +819,7 @@ def qualify_capture(root, config):
         require_gate(root, name)
         require_gate(root, 'platform-' + name)
     require_gate(root, 'operator-mapping')
-    from controller import deployment_generation_cohort
+    from controller import deployment_generation_cohort, scientific_attempt_ids
     records_by_block = {}
     generation_cohorts = {}
     for block in ('readiness', 'stress', 'calibration', 'overhead', 'faults'):
@@ -833,7 +837,7 @@ def qualify_capture(root, config):
     records = [r for block in ('readiness', 'stress', 'calibration', 'overhead')
                for r in records_by_block[block] if r['record_type'] == 'OUTCOME'
                and (generation_cohorts[block] is None
-                    or r.get('attempt_id') in generation_cohorts[block]['current_attempt_ids'])]
+                    or r.get('attempt_id') in scientific_attempt_ids(generation_cohorts[block]))]
     eligible = [r for r in records if r['qualification'].get('benchmark_eligible')]
     resource_contract = telemetry_resource_contract(config)
     from trace_reader import IDENTITY_CONTRACT
@@ -1060,7 +1064,7 @@ def dispatch(args, root, config, directory):
         from input_archive import verify_remote_inputs
         return verify_remote_inputs(root, config)
     if command == 'deploy':
-        launch_preconditions(root); return deploy(root, config)
+        launch_preconditions(root); return deploy(root, config, purpose=getattr(args,'deployment_purpose',None))
     if command in ('smoke', 'readiness', 'stress', 'calibration', 'overhead', 'auxiliary', 'faults', 'discovery', 'confirmation', 'reserve'):
         launch_preconditions(root); require_gate(root, 'deploy')
         block = 'readiness' if command == 'smoke' else command
@@ -1212,6 +1216,7 @@ def main(argv=None):
     parser.add_argument('command', choices=['prepare', 'historical', 'references', 'verify-local', 'freeze-source', 'verify-archive', 'build', 'forecast', 'usage', 'inputs', 'input-heads', 'deploy', 'smoke',
         'readiness', 'stress', 'calibration', 'overhead', 'qualification', 'operator-mapping', 'auxiliary', 'discovery', 'freeze', 'confirmation',
         'reserve', 'export', 'platform', 'replay', 'report', 'close', 'archive-upload', 'archive-rehydrate', 'cleanup', 'reconcile', 'faults', 'status', 'render-journal'])
+    parser.add_argument('--deployment-purpose', choices=['calibration'], help='Explicit fresh calibration epoch creation; ordinary deploy remains unchanged.')
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--source', type=Path); parser.add_argument('--output', type=Path)
     parser.add_argument('--manifest', type=Path); parser.add_argument('--block')

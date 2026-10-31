@@ -229,6 +229,7 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
             parsed = {'archive_parse_status': 'RAW_BYTES_PRESERVED_NOT_VALID_JSON'}
         return {'key': key, 'version_id': response.get('VersionId'), 'path': str(path.relative_to(root)),
                 'bytes': len(data), 'sha256': sha}, parsed
+    attempt_environments = {}
     for dispatch in dispatches:
         request = json.loads((root / dispatch['request_path']).read_text())
         prefix = request['artifact_prefix'] + '/platform/'
@@ -254,6 +255,7 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
                     raise ValueError('UNEXPECTED_TELEMETRY_SOURCE')
                 if parsed.get('environment_id'):
                     environments.add(parsed['environment_id'])
+                    attempt_environments.setdefault(dispatch['attempt_id'],set()).add(parsed['environment_id'])
                 raw = parsed.get('raw_batch')
                 if raw and raw['sha256'] not in raw_batches:
                     raw_meta, _ = mirror_platform_object(raw['key'], raw_directory / 'telemetry-raw-batches', raw['sha256'])
@@ -308,6 +310,7 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
                                 telemetry_by_attempt[attempt_id].append(event)
                             if parsed.get('environment_id'):
                                 environments.add(parsed['environment_id'])
+                                attempt_environments.setdefault(attempt_id,set()).add(parsed['environment_id'])
                 if kind == 'platform-status':
                     covered_runtime_requests.update(parsed.get('runtime_done_archived_requests', []))
                     environment = parsed.get('environment_id')
@@ -366,13 +369,28 @@ def collect(root, config, block, logs_client=None, max_pages_per_group=500, s3_c
         from controller import deployment_generation_cohort
         order = json.loads((root / 'evidence/orders' / (block + '.json')).read_text())
         cohort = deployment_generation_cohort(root, config, block, order, records, require_restart_review=True)
-    scope = platform_completeness_scope(result['joins'], telemetry_integrity, status_checks,
-        [row['attempt_id'] for row in attempts], binding, cohort)
+    if block == 'calibration' and binding.get('calibration_epoch'):
+        from controller import calibration_epoch_view
+        from calibration_epoch_platform import build_platform_scope
+        epoch = calibration_epoch_view(root, config, block, order, records)
+        current_environments = set().union(*(attempt_environments.get(a,set()) for a in epoch.current_ids))
+        if epoch.current_ids and any(not attempt_environments.get(a) for a in epoch.current_ids):
+            raise ValueError('EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING')
+        current_status = [r for r in status_checks if r['environment_id'] in current_environments]
+        if {r['environment_id'] for r in current_status} != current_environments:
+            raise ValueError('EPOCH_CURRENT_ENVIRONMENT_STATUS_MISSING')
+        scope = build_platform_scope(root, records, epoch.current_ids, result['joins'], telemetry_integrity,
+                                     current_status, platform_completeness_scope)
+        scope['platform_completeness_scope'] = scope['scientific_platform_evidence_scope']
+        scope['scientific_platform_complete'] = scope['current_runtime_platform_complete']
+    else:
+        scope = platform_completeness_scope(result['joins'], telemetry_integrity, status_checks,
+            [row['attempt_id'] for row in attempts], binding, cohort)
     result.update(scope)
     path = directory / 'index.json'; atomic_create_json(path, result)
     if not result['collection_complete']:
         raise ValueError('CLOUDWATCH_PAGE_CAP_REACHED; index preserves continuation token, no complete claim')
-    platform_complete = scope['current_cohort_platform_complete']
+    platform_complete = (scope['scientific_platform_complete'] if binding.get('calibration_epoch') else scope['current_cohort_platform_complete'])
     gate_eligible = platform_complete and ledger_stable and binding['terminal_full_block']
     if block == 'reserve':
         return {'block': block, 'collection_complete': True, 'platform_complete': platform_complete,
