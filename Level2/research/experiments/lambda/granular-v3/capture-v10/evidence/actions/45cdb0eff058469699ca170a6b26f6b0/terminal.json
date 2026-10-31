@@ -1,0 +1,23 @@
+{
+  "action_id": "45cdb0eff058469699ca170a6b26f6b0",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/calibration-epoch-auditor-promotion-v1/promote_contract.py",
+    "--root",
+    ".",
+    "--install"
+  ],
+  "completed_utc_ns": 1793437894484816000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 100630917,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793437894382650000,
+  "status": "SUCCEEDED",
+  "why": "Install only the three separately reviewed auditor/controller Python successors and two exact contract metadata files; preserve all beforeimages and grant no cloud admission."
+}

@@ -1,0 +1,46 @@
+{
+  "checks": [
+    "Pins bind final actual source/build/issued canonical qualification, current Python/config identities, original full-read and HEAD indexes, original successful terminals and 32 original full-read receipt identities.",
+    "Both archived input validators are actual native offline functions: full input verifies manifest/key/bucket/size/SHA/version population; HEAD replay verifies original raw HEAD locators/size/version/metadata. Neither creates an AWS client or a fresh transfer claim.",
+    "Original action input hashes remain unchanged. Five changed source inputs are recovered from exact original input snapshots and checked against original terminal SHA identities; old receipts are never edited or relabeled as current-source actions.",
+    "Actual prior input and input-head terminals each have 46 inputs, all project-contained. Snapshot lookup requires unique original path+SHA and actual saved-content hash.",
+    "Apply acquires campaign lock, repeats final-context validators, requires exact review pins/tool references, refuses active resume ACK and changed original gate pointers, then invokes real native validators inside fresh run_action callbacks.",
+    "mark_gate preserves pointer history and require_gate verifies each actual new action output/input identity. A stored old success result is never emitted as the new action result.",
+    "Apply is a one-shot pair: after a partial apply or pointer change, evidence remains and the exact changed state requires review; no blind retry or rollback/refund occurs.",
+    "Readiness/stress/operator diagnostic replays do not issue their gates. Actual native generation-cohort/platform/mapping validators remain required for those separate renewals."
+  ],
+  "independent_test_action": "8afa02cac5ef4bbf9dd5d28ef7476354",
+  "independent_tests_passed": 3,
+  "limits": [
+    "Reviewer did not run apply, AWS requests or active gate writes.",
+    "This review permits only root-executed actual offline input-gate rebinding by the pinned tool; it grants no cloud or main campaign admission.",
+    "Fresh calibration deployment must precede ordinary deploy-gate renewal to avoid the existing shared gate-cache ALREADY_COMPLETED hazard; runbook retains this ordering."
+  ],
+  "packet_inventory_ref": {
+    "bytes": 618,
+    "path": "evidence/qualification/calibration-epoch-gate-renewal-v1/source-identities.json",
+    "sha256": "633ff9546ac59d85dcd070c652c07039ba197bd7d331e30a1a72b7efbd34a7e3"
+  },
+  "pins_ref": {
+    "bytes": 34840,
+    "path": "evidence/qualification/calibration-epoch-gate-renewal-v1/pins.json",
+    "sha256": "b167a95f97ecde1b33aa6966f6638760c01b4209b6e6f5520d2947b8a4fb5bb8"
+  },
+  "reviewer": "/root/epoch_adapter_review",
+  "scope": {
+    "auditor_invocations": 0,
+    "canonical_mutation": false,
+    "fresh_get": false,
+    "fresh_head": false,
+    "input_objects": 32,
+    "original_full_read_bytes": 6932308562,
+    "reserve_access": false,
+    "worker_invocations": 0
+  },
+  "status": "BOUNDED_GO_FOR_CALIBRATION_EPOCH_INPUT_GATE_REBIND_NOT_CLOUD_ADMISSION",
+  "tool_ref": {
+    "bytes": 9242,
+    "path": "evidence/qualification/calibration-epoch-gate-renewal-v1/renew.py",
+    "sha256": "1287588650a4f9ff11a9664a7156a41d27ab634b07ad881f547a2a442ffe32c9"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "accepted_readiness_count": 40,
+  "action": "ISSUE_CANONICAL_LOCAL_QUALIFICATION",
+  "actual_disposable_action_ref": {
+    "bytes": 1236,
+    "path": "evidence/actions/60f2e4cf4d814577a5e960c97ca0ba3b/terminal.json",
+    "sha256": "0dc7cc44f988e45c71f4fa4ca1f3cd0805eeddab2333be80b0b87989ce235d19"
+  },
+  "added_evidence_rows": 6,
+  "allow_atomic_canonical_write": true,
+  "allow_rollback_on_validator_rejection": true,
+  "bridge_proof_sha256": "0deb310bffc39c1b846a53078ba5beeffda2f54c3ee05d58e89af261716625ec",
+  "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+  "candidate_path": "evidence/qualification/calibration-epoch-canonical-renewal-v1/qualification.candidate.json",
+  "candidate_sha256": "f0f42b1fad605b5c1db1c8abe4c18467c5045f5b7fc8bd040014f65ae2596904",
+  "canonical_precondition_sha256": "6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d",
+  "compatibility_sha256": "b8b42880d1b50914214a9474b8fd927c7375eba04a61683e1802874ba4050a03",
+  "disposable_validation": {
+    "aws_calls": 0,
+    "candidate_sha256": "f0f42b1fad605b5c1db1c8abe4c18467c5045f5b7fc8bd040014f65ae2596904",
+    "canonical_modified": false,
+    "reserve_access": false,
+    "scope": "DISPOSABLE_TEMP_ROOT_ONLY",
+    "status": "PASS",
+    "validators": [
+      "campaign.telemetry_resource_contract",
+      "campaign.require_telemetry_allocation_qualification"
+    ]
+  },
+  "fresh_runtime_qualification_claimed": false,
+  "issuer_source_sha256": "820afa7889ea7da3ce45533e1b54702490c806d6f05a6de02e0dc36b4bdff744",
+  "main_campaign_admitted": false,
+  "normal_campaign_qualification_guard": "PASSED_IN_DISPOSABLE_VIEW",
+  "preserved_evidence_rows": 1595,
+  "reviewer": "/root",
+  "root_review_basis": "Exact ten-subject installation chain and separate finite source review checked; 1595 original evidence rows and 40 readiness identities preserved; six actual post-freeze evidence additions and real production validators checked. No fresh-runtime or main-campaign admission.",
+  "sidecar_sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+  "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+  "status": "APPROVED",
+  "total_evidence_rows": 1601
+}

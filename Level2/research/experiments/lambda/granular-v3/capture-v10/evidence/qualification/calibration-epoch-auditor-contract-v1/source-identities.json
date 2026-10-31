@@ -1,0 +1,62 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4875,
+      "sha256": "dd54a086ed5aca1380d4715a87beda6fb94d9aa4a4269e177a25d8b50e32ab70"
+    },
+    "archive.py": {
+      "bytes": 22368,
+      "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+    },
+    "archive_auditor_session.py": {
+      "bytes": 89634,
+      "sha256": "7642098b9cb3bd36eed3b6f0115567b994c5e53be6026dceec7c4f18295185f0"
+    },
+    "archive_auditor_session.py.patch": {
+      "bytes": 7074,
+      "sha256": "ae614a8543b7be0893a8bece3ffc9dc12be9fb63af60ad1050cc1c93cf58cbb8"
+    },
+    "calibration_epoch_admission.py": {
+      "bytes": 19179,
+      "sha256": "e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052"
+    },
+    "calibration_epoch_admission.py.patch": {
+      "bytes": 3163,
+      "sha256": "c71e97e11fe66579f494091245fb0b3b1b87caba6425200b5884564fd03b5b92"
+    },
+    "controller.py": {
+      "bytes": 170601,
+      "sha256": "f43785f660e2b9ea2412e299b0c5d5e80808608e3523c86e824985b66a19a189"
+    },
+    "controller.py.patch": {
+      "bytes": 669,
+      "sha256": "8560882bed1e4a2cb9653b6b06a07aa95dcc9a8bcaf9b5439cd5c226d919df9b"
+    },
+    "original-archive.py": {
+      "bytes": 22368,
+      "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+    },
+    "original-archive_auditor_session.py": {
+      "bytes": 84233,
+      "sha256": "3612adbccdf01bc63dbd1555c477968d3414fc56d2973479c30b4a4083968a5f"
+    },
+    "preflight_actual.py": {
+      "bytes": 4504,
+      "sha256": "b6435f7a200a9e91cfd650e452c9e4ad54e7265efea1133c3306ae1b3d9ec7d9"
+    },
+    "prepare_contract.py": {
+      "bytes": 6023,
+      "sha256": "401c6b26e7c3c5fa89c996423a1ebc3630b3be8dec4fbfff2c8d9971ad70e2a8"
+    },
+    "source-contract.candidate.json": {
+      "bytes": 3322,
+      "sha256": "5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5"
+    },
+    "test_contract.py": {
+      "bytes": 5445,
+      "sha256": "1d91e118d58d0147a647afc862f39fcb9d3fc48b1dfcf3a5ace253cb1da2415b"
+    }
+  },
+  "schema_version": 1,
+  "status": "STAGED_SOURCE_CONTRACT_NOT_REVIEWED_OR_ADMITTED"
+}

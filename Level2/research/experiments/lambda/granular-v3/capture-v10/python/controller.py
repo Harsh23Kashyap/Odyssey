@@ -696,7 +696,8 @@ def resolve_controller_generation(root, config, worker_package, layer_package=No
         worker_inputs_current=actual_current_inputs,
         source_paths_previous=previous_source_paths,
         source_paths_current=current_source_paths,
-        policy_sidecar_path=ARCHIVE_AUDITOR_POLICY_PATH)
+        policy_sidecar_path=ARCHIVE_AUDITOR_POLICY_PATH,
+        epoch_root=root if (root / 'python/calibration_epoch_binding.json').exists() else None)
     _verify_source_map_refs(root, previous_source_paths, previous_source_refs, 'PREVIOUS')
     _verify_source_map_refs(root, current_source_paths, current_source_refs, 'CURRENT')
     base = config['aws']['function_prefix']

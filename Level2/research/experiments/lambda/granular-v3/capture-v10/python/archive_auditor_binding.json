@@ -48915,8 +48915,8 @@
       "vendor/tempfile-3.27.0/tests/tempfile.rs": "f3c3db1e577c3100d49c09d1f49567c04cb5992743441b4172cd15847444d5f1",
       "vendor/upstream-source-manifest.json": "db95fca02b22d87cf95db95d55df63baf22eda770f470aa329148678bf0dedbc"
     },
-    "receipt_path": "evidence/qualification/auditor-null-response-v1/v13-metadata/compatibility-v13-r1/compatibility-receipt.json",
-    "receipt_sha256": "004b45644a3f1e23749161d4f5edae0026daccc962388b88b5093d4e24a10203"
+    "receipt_path": "evidence/qualification/platform-context-v15/metadata/compatibility-v15-r2/compatibility-receipt.json",
+    "receipt_sha256": "b8b42880d1b50914214a9474b8fd927c7375eba04a61683e1802874ba4050a03"
   },
   "job_ledger_path": "evidence/qualification/in-region-archive-auditor/job-budget.jsonl",
   "job_registry_path": "evidence/qualification/in-region-archive-auditor/job-registry.jsonl",

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "RENEWAL-PLAN-BUILDER.md": {
+      "bytes": 2999,
+      "sha256": "f2dc680dbef817b3322db7b8b99596df31c99955e263ce46ebff4ae090e344d2"
+    },
+    "build_renewal_plan.py": {
+      "bytes": 11394,
+      "sha256": "90bd15c0949253d955af96d9241968ff86bf0a04b06b70f06336e4167c2d0a55"
+    },
+    "test_renewal_plan_builder.py": {
+      "bytes": 3173,
+      "sha256": "eb0daddaf70003f59acd238a72a53bb642c213ccd12d131955c0336ce8b7de1d"
+    }
+  },
+  "schema_version": 1,
+  "status": "ROOT_PLAN_BUILDER_STAGED_NO_ACTUAL_PLAN_WRITTEN"
+}

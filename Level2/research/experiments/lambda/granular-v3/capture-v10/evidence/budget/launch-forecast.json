@@ -1,0 +1,1438 @@
+{
+  "allocations": [
+    {
+      "block": "auxiliary",
+      "cap": 8,
+      "cells": 124,
+      "conditioning": 2,
+      "maximum_attempts": 992,
+      "memory_weighted_max_attempt_gb": 5816.859375,
+      "planned_attempts_if_no_failure": 620,
+      "retained": 3
+    },
+    {
+      "block": "calibration",
+      "cap": 8,
+      "cells": 48,
+      "conditioning": 2,
+      "maximum_attempts": 384,
+      "memory_weighted_max_attempt_gb": 1989.84375,
+      "planned_attempts_if_no_failure": 240,
+      "retained": 3
+    },
+    {
+      "block": "confirmation",
+      "cap": 24,
+      "cells": 160,
+      "conditioning": 2,
+      "maximum_attempts": 3840,
+      "memory_weighted_max_attempt_gb": 19898.4375,
+      "planned_attempts_if_no_failure": 1920,
+      "retained": 10
+    },
+    {
+      "block": "discovery",
+      "cap": 24,
+      "cells": 160,
+      "conditioning": 2,
+      "maximum_attempts": 3840,
+      "memory_weighted_max_attempt_gb": 19898.4375,
+      "planned_attempts_if_no_failure": 1920,
+      "retained": 10
+    },
+    {
+      "block": "faults",
+      "cap": 1,
+      "cells": 16,
+      "conditioning": 0,
+      "maximum_attempts": 16,
+      "memory_weighted_max_attempt_gb": 160.0,
+      "planned_attempts_if_no_failure": 16,
+      "retained": 1
+    },
+    {
+      "block": "overhead",
+      "cap": 8,
+      "cells": 320,
+      "conditioning": 2,
+      "maximum_attempts": 2560,
+      "memory_weighted_max_attempt_gb": 13265.625,
+      "planned_attempts_if_no_failure": 1600,
+      "retained": 3
+    },
+    {
+      "block": "readiness",
+      "cap": 2,
+      "cells": 40,
+      "conditioning": 0,
+      "maximum_attempts": 80,
+      "memory_weighted_max_attempt_gb": 800.0,
+      "planned_attempts_if_no_failure": 40,
+      "retained": 1
+    },
+    {
+      "block": "reserve",
+      "cap": 24,
+      "cells": 160,
+      "conditioning": 2,
+      "maximum_attempts": 3840,
+      "memory_weighted_max_attempt_gb": 19898.4375,
+      "planned_attempts_if_no_failure": 1920,
+      "retained": 10
+    },
+    {
+      "block": "stress",
+      "cap": 2,
+      "cells": 16,
+      "conditioning": 0,
+      "maximum_attempts": 32,
+      "memory_weighted_max_attempt_gb": 55.28125,
+      "planned_attempts_if_no_failure": 16,
+      "retained": 1
+    }
+  ],
+  "archive_storage_gb_upper_bound": 249587.5,
+  "assumptions_and_limits": [
+    "No free tier, discounts, credits or tax assumptions; first-tier rates conservatively ignore volume discounts.",
+    "Lambda 1802-second scenario includes 900 invoke + 900 retry-init + 2 shutdown; it is not a guaranteed platform bill bound.",
+    "Largest archive scenario assumes 16 GiB trace plus 16 MiB ancillary per attempt. Ancillary/platform files have no validated global size bound yet.",
+    "S3 request scenario assumes at most three attempts per logical operation and bounded timed/size trace flushes; additional manual reads or retries cost extra.",
+    "Initial full mirror downloads incur regional internet egress even when verified raw payloads are later evicted; local gzip does not reduce bytes already transferred.",
+    "Additional remote full-object validation, complete-archive audit and explicit rehydration cost extra GETs and internet egress beyond these illustrative initial-mirror scenarios.",
+    "Bounded cache authorization changes local retention, not remote full evidence, trace coverage or scientific gates; retained evidence and incomplete/pending captures can consume additional local space.",
+    "Full raw traces may exceed local disk; controller must guard free space before each invoke and preserve remote originals.",
+    "Storage charges continue until data are deleted; archive retention is open-ended and 1/12 month scenarios are illustrations.",
+    "Main capture preinvoke model inference is controller-side, not extra Lambda invocation. Build/local preparation time is excluded."
+  ],
+  "attempt_scenario_scope": "Scenarios conservatively use the full unchanged global ceiling, including already charged history; remaining_global and amended per-block limits govern actual future dispatch.",
+  "campaign_id": "lambda-granular-v3-capture-r10",
+  "cloudwatch_scenarios": [
+    {
+      "bytes_per_attempt": 65536,
+      "ingest_usd": 0.63728515625,
+      "storage_usd_per_month": 0.031388671875,
+      "total_gib": 0.951171875
+    },
+    {
+      "bytes_per_attempt": 1048576,
+      "ingest_usd": 10.1965625,
+      "storage_usd_per_month": 0.50221875,
+      "total_gib": 15.21875
+    }
+  ],
+  "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
+  "created_utc": "2026-10-31T10:24:06.375925+00:00",
+  "ephemeral_storage_usd_scenario": 9.870952352,
+  "hard_dollar_limit": null,
+  "historical_duration_scenario": {
+    "fallback_cells": [
+      {
+        "block": "auxiliary",
+        "cell_id": "T01-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wipc-100000-m10240",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T05-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T13-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T07-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T11-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wipc-10000-m10240",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T09-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T05-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wparquet-100000-m10240",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T01-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T09-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T05-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T06-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T11-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T02-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T12-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T01-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T06-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wipc-1000-m1769",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T03-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T02-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T05-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wipc-10000-m1769",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T03-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T01-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wparquet-100000-m1769",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T03-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T02-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T02-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T10-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T09-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T03-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T04-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T03-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wparquet-1000-m10240",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T13-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T10-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T04-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T06-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T06-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T14-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T11-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T07-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T08-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T04-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T12-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T07-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T02-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T07-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T01-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T07-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T01-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T07-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T05-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T08-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T08-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wipc-100000-m1769",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T11-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T04-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T14-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T12-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T02-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T14-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T13-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T06-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T06-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T08-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T01-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T04-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T12-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T09-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wipc-1000-m10240",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T02-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T11-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T03-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T09-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T09-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T12-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T04-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T14-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T04-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T13-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T08-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T11-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T14-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T11-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T07-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T05-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T09-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T12-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wparquet-10000-m1769",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T07-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wparquet-10000-m10240",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T03-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T12-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T10-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T05-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T14-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T09-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T13-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T10-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T10-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T13-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T13-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T08-sf1-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T13-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T10-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T06-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T06-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T10-sf1-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "Wparquet-1000-m1769",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T04-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T14-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T12-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T11-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T02-sf1-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T01-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T10-sf10-m10240-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T14-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T08-sf1-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T03-sf10-m1769-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T05-sf10-m10240-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "auxiliary",
+        "cell_id": "T08-sf10-m1769-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-input_corruption-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-trace_cap-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-checksum_mismatch-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-checksum_mismatch-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-missing_object-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-reference_hash_mismatch-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-storage_guard-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-collector_sink_failure-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-reference_hash_mismatch-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-incorrect_reference-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-collector_sink_failure-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-incorrect_reference-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-trace_cap-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-input_corruption-n2",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-missing_object-n1",
+        "fallback_seconds": 900
+      },
+      {
+        "block": "faults",
+        "cell_id": "FAULT-storage_guard-n1",
+        "fallback_seconds": 900
+      }
+    ],
+    "lambda_compute_usd": 74.83755433022931,
+    "limitation": "Old v2 timings are an estimate anchor only. New full tracing, auxiliary SQL, failures and setup can change duration; missing mappings use 900 seconds.",
+    "matched_old_cells": 160,
+    "old_billed_median_seconds": {
+      "Q1-sf1-m10240-n1": 4.1185,
+      "Q1-sf1-m10240-n2": 4.096,
+      "Q1-sf1-m1769-n1": 4.730499999999999,
+      "Q1-sf1-m1769-n2": 4.717499999999999,
+      "Q1-sf1-m3072-n1": 4.66,
+      "Q1-sf1-m3072-n2": 3.99,
+      "Q1-sf1-m6144-n1": 4.678,
+      "Q1-sf1-m6144-n2": 3.8485,
+      "Q1-sf10-m10240-n1": 57.1235,
+      "Q1-sf10-m10240-n2": 46.343,
+      "Q1-sf10-m1769-n1": 64.0205,
+      "Q1-sf10-m1769-n2": 68.96799999999999,
+      "Q1-sf10-m3072-n1": 55.968,
+      "Q1-sf10-m3072-n2": 51.4375,
+      "Q1-sf10-m6144-n1": 56.1055,
+      "Q1-sf10-m6144-n2": 45.9055,
+      "Q1-sf2-m10240-n1": 9.436,
+      "Q1-sf2-m10240-n2": 8.247,
+      "Q1-sf2-m1769-n1": 9.5885,
+      "Q1-sf2-m1769-n2": 9.5125,
+      "Q1-sf2-m3072-n1": 9.3705,
+      "Q1-sf2-m3072-n2": 8.386,
+      "Q1-sf2-m6144-n1": 9.413499999999999,
+      "Q1-sf2-m6144-n2": 7.432,
+      "Q1-sf5-m10240-n1": 27.4575,
+      "Q1-sf5-m10240-n2": 21.043,
+      "Q1-sf5-m1769-n1": 50.6275,
+      "Q1-sf5-m1769-n2": 26.529,
+      "Q1-sf5-m3072-n1": 25.794,
+      "Q1-sf5-m3072-n2": 24.2625,
+      "Q1-sf5-m6144-n1": 26.419,
+      "Q1-sf5-m6144-n2": 22.1645,
+      "Q18-sf1-m10240-n1": 5.0815,
+      "Q18-sf1-m10240-n2": 4.919499999999999,
+      "Q18-sf1-m1769-n1": 5.0329999999999995,
+      "Q18-sf1-m1769-n2": 6.5329999999999995,
+      "Q18-sf1-m3072-n1": 4.521,
+      "Q18-sf1-m3072-n2": 5.0760000000000005,
+      "Q18-sf1-m6144-n1": 5.172499999999999,
+      "Q18-sf1-m6144-n2": 4.879,
+      "Q18-sf10-m10240-n1": 78.60300000000001,
+      "Q18-sf10-m10240-n2": 73.3455,
+      "Q18-sf10-m1769-n1": 101.0015,
+      "Q18-sf10-m1769-n2": 90.733,
+      "Q18-sf10-m3072-n1": 85.6175,
+      "Q18-sf10-m3072-n2": 93.08000000000001,
+      "Q18-sf10-m6144-n1": 74.26249999999999,
+      "Q18-sf10-m6144-n2": 72.3095,
+      "Q18-sf2-m10240-n1": 10.915,
+      "Q18-sf2-m10240-n2": 10.201,
+      "Q18-sf2-m1769-n1": 12.413,
+      "Q18-sf2-m1769-n2": 13.6815,
+      "Q18-sf2-m3072-n1": 11.5125,
+      "Q18-sf2-m3072-n2": 12.186499999999999,
+      "Q18-sf2-m6144-n1": 12.36,
+      "Q18-sf2-m6144-n2": 10.4485,
+      "Q18-sf5-m10240-n1": 36.678,
+      "Q18-sf5-m10240-n2": 30.3065,
+      "Q18-sf5-m1769-n1": 40.563,
+      "Q18-sf5-m1769-n2": 49.902,
+      "Q18-sf5-m3072-n1": 36.141000000000005,
+      "Q18-sf5-m3072-n2": 34.854,
+      "Q18-sf5-m6144-n1": 36.3455,
+      "Q18-sf5-m6144-n2": 34.072500000000005,
+      "Q3-sf1-m10240-n1": 3.87,
+      "Q3-sf1-m10240-n2": 4.073,
+      "Q3-sf1-m1769-n1": 4.4145,
+      "Q3-sf1-m1769-n2": 4.3995,
+      "Q3-sf1-m3072-n1": 4.109500000000001,
+      "Q3-sf1-m3072-n2": 4.0024999999999995,
+      "Q3-sf1-m6144-n1": 4.26,
+      "Q3-sf1-m6144-n2": 3.7255000000000003,
+      "Q3-sf10-m10240-n1": 62.457,
+      "Q3-sf10-m10240-n2": 61.467,
+      "Q3-sf10-m1769-n1": 80.9015,
+      "Q3-sf10-m1769-n2": 80.1615,
+      "Q3-sf10-m3072-n1": 63.2855,
+      "Q3-sf10-m3072-n2": 72.0675,
+      "Q3-sf10-m6144-n1": 59.691,
+      "Q3-sf10-m6144-n2": 61.179500000000004,
+      "Q3-sf2-m10240-n1": 10.2045,
+      "Q3-sf2-m10240-n2": 10.01,
+      "Q3-sf2-m1769-n1": 10.302,
+      "Q3-sf2-m1769-n2": 10.417,
+      "Q3-sf2-m3072-n1": 9.878499999999999,
+      "Q3-sf2-m3072-n2": 10.1375,
+      "Q3-sf2-m6144-n1": 9.986,
+      "Q3-sf2-m6144-n2": 10.0765,
+      "Q3-sf5-m10240-n1": 29.140500000000003,
+      "Q3-sf5-m10240-n2": 28.8155,
+      "Q3-sf5-m1769-n1": 29.6075,
+      "Q3-sf5-m1769-n2": 32.1055,
+      "Q3-sf5-m3072-n1": 29.3705,
+      "Q3-sf5-m3072-n2": 29.239,
+      "Q3-sf5-m6144-n1": 28.6265,
+      "Q3-sf5-m6144-n2": 26.8105,
+      "Q6-sf1-m10240-n1": 3.713,
+      "Q6-sf1-m10240-n2": 3.578,
+      "Q6-sf1-m1769-n1": 3.7145,
+      "Q6-sf1-m1769-n2": 3.7184999999999997,
+      "Q6-sf1-m3072-n1": 3.6975,
+      "Q6-sf1-m3072-n2": 3.435,
+      "Q6-sf1-m6144-n1": 3.678,
+      "Q6-sf1-m6144-n2": 3.291,
+      "Q6-sf10-m10240-n1": 47.181,
+      "Q6-sf10-m10240-n2": 45.054500000000004,
+      "Q6-sf10-m1769-n1": 52.7745,
+      "Q6-sf10-m1769-n2": 59.6365,
+      "Q6-sf10-m3072-n1": 46.313,
+      "Q6-sf10-m3072-n2": 45.4465,
+      "Q6-sf10-m6144-n1": 46.215,
+      "Q6-sf10-m6144-n2": 45.09,
+      "Q6-sf2-m10240-n1": 6.830500000000001,
+      "Q6-sf2-m10240-n2": 7.2585,
+      "Q6-sf2-m1769-n1": 7.5195,
+      "Q6-sf2-m1769-n2": 7.5215,
+      "Q6-sf2-m3072-n1": 7.4135,
+      "Q6-sf2-m3072-n2": 7.2940000000000005,
+      "Q6-sf2-m6144-n1": 7.449999999999999,
+      "Q6-sf2-m6144-n2": 7.226,
+      "Q6-sf5-m10240-n1": 19.8095,
+      "Q6-sf5-m10240-n2": 19.9185,
+      "Q6-sf5-m1769-n1": 21.887999999999998,
+      "Q6-sf5-m1769-n2": 21.849,
+      "Q6-sf5-m3072-n1": 21.808,
+      "Q6-sf5-m3072-n2": 21.2165,
+      "Q6-sf5-m6144-n1": 21.668999999999997,
+      "Q6-sf5-m6144-n2": 19.681,
+      "Q9-sf1-m10240-n1": 5.4215,
+      "Q9-sf1-m10240-n2": 4.7935,
+      "Q9-sf1-m1769-n1": 5.428,
+      "Q9-sf1-m1769-n2": 5.4675,
+      "Q9-sf1-m3072-n1": 5.461,
+      "Q9-sf1-m3072-n2": 4.881,
+      "Q9-sf1-m6144-n1": 4.9990000000000006,
+      "Q9-sf1-m6144-n2": 4.843999999999999,
+      "Q9-sf10-m10240-n1": 77.35,
+      "Q9-sf10-m10240-n2": 68.15,
+      "Q9-sf10-m1769-n1": 116.279,
+      "Q9-sf10-m1769-n2": 137.5025,
+      "Q9-sf10-m3072-n1": 81.913,
+      "Q9-sf10-m3072-n2": 87.2425,
+      "Q9-sf10-m6144-n1": 78.1225,
+      "Q9-sf10-m6144-n2": 67.19749999999999,
+      "Q9-sf2-m10240-n1": 12.715,
+      "Q9-sf2-m10240-n2": 11.986,
+      "Q9-sf2-m1769-n1": 12.781500000000001,
+      "Q9-sf2-m1769-n2": 12.8715,
+      "Q9-sf2-m3072-n1": 12.391,
+      "Q9-sf2-m3072-n2": 12.059000000000001,
+      "Q9-sf2-m6144-n1": 12.7975,
+      "Q9-sf2-m6144-n2": 11.9825,
+      "Q9-sf5-m10240-n1": 36.789,
+      "Q9-sf5-m10240-n2": 35.5535,
+      "Q9-sf5-m1769-n1": 39.790499999999994,
+      "Q9-sf5-m1769-n2": 41.463499999999996,
+      "Q9-sf5-m3072-n1": 36.8075,
+      "Q9-sf5-m3072-n2": 35.7285,
+      "Q9-sf5-m6144-n1": 36.709,
+      "Q9-sf5-m6144-n2": 34.834999999999994
+    },
+    "planned_serial_invoke_hours": 219.6573018055562,
+    "source_path": "evidence/historical/v2/raw/confirmation.jsonl",
+    "source_sha256": "92c4f721fdcf60c615a8b0fc566bea5c1ac4c8c501f9d11506b9cc8c29ce477b"
+  },
+  "kind": "ASSUMPTION_BOUND_SCENARIO_FORECAST_NOT_ACTUAL_COST_OR_GUARANTEED_BILL_CEILING",
+  "lambda_compute_usd_upper_bound": 2456.218666073341,
+  "lambda_duration_scenario_seconds_per_attempt": 1802,
+  "lambda_requests_usd_upper_bound": 0.0031168,
+  "local_disk_free_bytes_at_forecast": 51601506304,
+  "local_trace_evidence": {
+    "bytes": 10945176,
+    "bytes_semantics": "SUM_OF_TRACE_INDEX_CHUNK_BYTE_COUNTS",
+    "chunk_payloads_present": false,
+    "chunk_payloads_sha256_verified": false,
+    "chunks": 11,
+    "events": 62188,
+    "invocation_id": "acae3264-967f-440b-841e-cbbac994a634",
+    "limitation": "Local trace-size illustration only; does not qualify R10 instrumentation or predict Lambda trace size.",
+    "path": "../capture-v9/evidence/qualification/local-Q6-SF1-N1-r2/trace/trace-index.json",
+    "predecessor_config_sha256": "4e8b09ba3af18895cc2cf80c6c66c1e88def0d3f3638b85a2eb3569a0aca3310",
+    "sha256": "4694f1a30b323a44dd22284d41d19c993d7b62633abac2e90b5556631da7a1c3",
+    "source_campaign_id": "lambda-granular-v3-capture-r9",
+    "source_scope": "PREDECESSOR_R9_LOCAL_TRACE_INDEX_ILLUSTRATION_NOT_R10_QUALIFICATION"
+  },
+  "planned_attempts_if_no_failure": 8292,
+  "price_currentness_check": {
+    "checked_at_utc": "2026-10-31T10:24:04.873676+00:00",
+    "path": "evidence/sources/pricing/current-head-check.json",
+    "sha256": "f363735e24c5cff2de5a0fd5359c8b665ab55b704ee53aca6d822c40557c8af0"
+  },
+  "price_sources": [
+    {
+      "path": "evidence/sources/pricing/refresh-20261031-r1/AWSLambda.json",
+      "publication_date": "2026-10-30T23:42:55Z",
+      "sha256": "294965f5edd04aaf8c21384ecd9a68982cb83f4b1ee17de67d6a8c154f7253f2",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/us-west-1/index.json"
+    },
+    {
+      "path": "evidence/sources/pricing/refresh-20261031-r1/AmazonCloudWatch.json",
+      "publication_date": "2026-10-07T11:55:40Z",
+      "sha256": "515e0f835c43fa2075a471449f8292af99916944fd33529b8effc2452c7d0cd0",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/us-west-1/index.json"
+    },
+    {
+      "path": "evidence/sources/pricing/refresh-20261031-r1/AmazonS3.json",
+      "publication_date": "2026-10-15T17:35:40Z",
+      "sha256": "43fd2b13f13218fb9ecb4f01bc9174f20b7f6ba7a51b9e8a5adcec767b0f25fc",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-west-1/index.json"
+    },
+    {
+      "path": "evidence/sources/pricing/refresh-20261031-r1/AWSDataTransfer.json",
+      "publication_date": "2026-09-16T13:22:08Z",
+      "sha256": "673031d42ad9aab26e9e9d76059747c5b1a59a349941319bab7302dda3c27fde",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-west-1/index.json"
+    }
+  ],
+  "rates_usd": {
+    "internet_egress_gb_first_tier": 0.09,
+    "lambda_gb_second": 1.66667e-05,
+    "lambda_request": 2e-07,
+    "lambda_tmp_gb_second": 3.7e-08,
+    "logs_ingest_gb": 0.67,
+    "logs_storage_gb_month": 0.033,
+    "s3_gb_month": 0.026,
+    "s3_get": 4.4e-07,
+    "s3_put_list": 5.5e-06
+  },
+  "request_count_upper_bound": 15584,
+  "s3_requests_usd_upper_bound": 1078.2226752,
+  "schema_version": 3,
+  "shared_attempt_accounting": {
+    "allocation_policy": {
+      "allocation_sum": 15685,
+      "approval": {
+        "path": "evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json",
+        "sha256": "3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"
+      },
+      "approval_semantics": "Procedurally recorded direct owner consent; not cryptographic author authentication.",
+      "derivation": {
+        "path": "evidence/receipts/approvals/phase-continuation-r9/derivation.json",
+        "sha256": "ed78af084cf8dbe711ed6a4f83ec4f7c29ecb2715ab51fc5675d68c87d42f935"
+      },
+      "dispatch_refunds": false,
+      "engineering_decision": {
+        "allocation_sum_after": 15685,
+        "allocation_sum_before": 15685,
+        "current_campaign_dispatches_at_adoption": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "current_campaign_dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 205,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 50,
+          "reserve": 0,
+          "stress": 18
+        },
+        "global_attempt_ceiling": 15584,
+        "historical_dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 250,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 348,
+          "readiness": 101,
+          "reserve": 0,
+          "stress": 19
+        },
+        "new_allocations": {
+          "auxiliary": 992,
+          "calibration": 634,
+          "confirmation": 3840,
+          "discovery": 3840,
+          "faults": 16,
+          "overhead": 2291,
+          "readiness": 181,
+          "reserve": 3840,
+          "stress": 51
+        },
+        "old_allocations": {
+          "auxiliary": 992,
+          "calibration": 384,
+          "confirmation": 3840,
+          "discovery": 3840,
+          "faults": 16,
+          "overhead": 2560,
+          "readiness": 181,
+          "reserve": 3840,
+          "stress": 32
+        },
+        "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+        "record_type": "ENGINEERING_DECISION_WITHIN_GLOBAL_ALLOCATION_REALLOCATION",
+        "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41",
+        "transfers": {
+          "calibration": 250,
+          "overhead": -269,
+          "stress": 19
+        }
+      },
+      "engineering_decision_authority": "Delegated routine discretion from direct user instruction; no explicit numeric owner approval is asserted.",
+      "global_ceiling_dominates": true,
+      "historical_readiness_dispatches": 101,
+      "local_cell_caps_unchanged": true,
+      "maximum_new_campaign_readiness_dispatches": 80,
+      "new_owner_consent": true,
+      "new_shared_readiness_ceiling": 181,
+      "old_shared_readiness_ceiling": 121,
+      "reallocation_explicit_numeric_owner_consent": false,
+      "semantics": "Per-block ceilings are subordinate to the unchanged global ceiling; their aggregate is not an independent spending authorization.",
+      "status": "ENGINEERING_DECISION_WITHIN_GLOBAL_REALLOCATION"
+    },
+    "attempt_ceiling": 15584,
+    "auditor_budget_root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "auditor_job_assignments": 255,
+    "auditor_session_dispatches": 63,
+    "blocks": {
+      "auxiliary": {
+        "allocation": 992,
+        "dispatches": 0,
+        "remaining": 992
+      },
+      "calibration": {
+        "allocation": 634,
+        "dispatches": 455,
+        "remaining": 179
+      },
+      "confirmation": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "discovery": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "faults": {
+        "allocation": 16,
+        "dispatches": 0,
+        "remaining": 16
+      },
+      "overhead": {
+        "allocation": 2291,
+        "dispatches": 348,
+        "remaining": 1943
+      },
+      "readiness": {
+        "allocation": 181,
+        "dispatches": 151,
+        "remaining": 30
+      },
+      "reserve": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "stress": {
+        "allocation": 51,
+        "dispatches": 37,
+        "remaining": 14
+      }
+    },
+    "campaigns": [
+      {
+        "campaign_id": "lambda-granular-v3",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 205,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 50,
+          "reserve": 0,
+          "stress": 18
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r3",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v3"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r4",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r5",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 6,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v5"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r6",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 10,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v6"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r7",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 4,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v7"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r8",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 19,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v8"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r9",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 250,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 348,
+          "readiness": 41,
+          "reserve": 0,
+          "stress": 19
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v9"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-cw-v1",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 5,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-cw-v2",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 16,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2"
+      }
+    ],
+    "query_dispatches": 991,
+    "remaining_global": 14530,
+    "schema_version": 4,
+    "semantics": "Combined dispatches count query DISPATCH rows plus auditor SESSION_DISPATCH rows across configured campaign roots. Job assignments are separately bounded and do not count as Lambda invocations. No dispatch charge is refunded. Reserve is count-only integrity access.",
+    "total_dispatches": 1054
+  },
+  "storage_arrangement": {
+    "contract": "complete-s3-raw-bounded-local-v1",
+    "durability_and_restore_costs": "Initial full mirror transfer still occurs. Additional remote integrity reads, audits and rehydration incur S3 GET and internet egress costs; no saving on already transferred bytes is assumed.",
+    "local_copy_scope": "Bound applies to eligible evictable raw payloads, not source, inputs, retained modeling evidence, pending attempts or total process/disk use.",
+    "local_payload_cache_max_bytes": 17179869184,
+    "local_pre_dispatch_free_guard_bytes": 51539607552,
+    "offline_scope": "Retained analysis closure; full raw inspection can require explicit networked rehydration and more disk.",
+    "raw_authority": "COMPLETE_S3_SHA256_SIZE_VERSION_VERIFIED"
+  },
+  "trace_archive_scenarios": [
+    {
+      "ancillary_bytes_per_attempt_assumed": 16777216,
+      "archive_bytes": 432025756928,
+      "archive_gib": 402.35534024238586,
+      "compression_policy": "Lossless gzip after independent audit; achieved ratio unknown, no promised disk reduction.",
+      "get_attempts_scenario": 86210688,
+      "internet_full_mirror_first_tier_usd": 36.211980621814725,
+      "name": "REPEATED_LOCAL_Q6_SIZE_ILLUSTRATION",
+      "put_list_attempts_scenario": 85836672,
+      "s3_requests_usd": 510.03439872,
+      "s3_storage_first_tier_usd_12_months": 125.5348661556244,
+      "s3_storage_first_tier_usd_per_month": 10.461238846302033,
+      "trace_bytes_per_attempt": 10945176,
+      "uncompressed_local_mirror_bytes": 432025756928
+    },
+    {
+      "ancillary_bytes_per_attempt_assumed": 16777216,
+      "archive_bytes": 16994648719360,
+      "archive_gib": 15827.5,
+      "compression_policy": "Lossless gzip after independent audit; achieved ratio unknown, no promised disk reduction.",
+      "get_attempts_scenario": 92101440,
+      "internet_full_mirror_first_tier_usd": 1424.475,
+      "name": "ONE_GIB_PER_ATTEMPT",
+      "put_list_attempts_scenario": 91727424,
+      "s3_requests_usd": 545.0254656,
+      "s3_storage_first_tier_usd_12_months": 4938.18,
+      "s3_storage_first_tier_usd_per_month": 411.515,
+      "trace_bytes_per_attempt": 1073741824,
+      "uncompressed_local_mirror_bytes": 16994648719360
+    },
+    {
+      "ancillary_bytes_per_attempt_assumed": 16777216,
+      "archive_bytes": 267992537497600,
+      "archive_gib": 249587.5,
+      "compression_policy": "Lossless gzip after independent audit; achieved ratio unknown, no promised disk reduction.",
+      "get_attempts_scenario": 181865280,
+      "internet_full_mirror_first_tier_usd": 22462.875,
+      "name": "SIXTEEN_GIB_TRACE_CAP_PER_ATTEMPT",
+      "put_list_attempts_scenario": 181491264,
+      "s3_requests_usd": 1078.2226752,
+      "s3_storage_first_tier_usd_12_months": 77871.29999999999,
+      "s3_storage_first_tier_usd_per_month": 6489.275,
+      "trace_bytes_per_attempt": 17179869184,
+      "uncompressed_local_mirror_bytes": 267992537497600
+    }
+  ]
+}

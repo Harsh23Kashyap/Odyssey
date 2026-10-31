@@ -1,0 +1,38 @@
+{
+  "installed": [
+    {
+      "bytes": 89634,
+      "path": "python/archive_auditor_session.py",
+      "sha256": "7642098b9cb3bd36eed3b6f0115567b994c5e53be6026dceec7c4f18295185f0"
+    },
+    {
+      "bytes": 19179,
+      "path": "python/calibration_epoch_admission.py",
+      "sha256": "e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052"
+    },
+    {
+      "bytes": 170601,
+      "path": "python/controller.py",
+      "sha256": "f43785f660e2b9ea2412e299b0c5d5e80808608e3523c86e824985b66a19a189"
+    },
+    {
+      "bytes": 3322,
+      "path": "python/calibration_epoch_auditor_contract.json",
+      "sha256": "5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5"
+    },
+    {
+      "bytes": 235,
+      "path": "python/calibration_epoch_auditor_review.json",
+      "sha256": "a3b35e8bc9f59866efb5966c7f38028beeb4edc2617282256ebdebdd3eabccb8"
+    }
+  ],
+  "intent_ref": {
+    "bytes": 4371,
+    "path": "evidence/qualification/calibration-epoch-auditor-promotion-v1/promotion-intent.json",
+    "sha256": "41928601f4c0d64ee5c302607d365f3066bd98638553bff90b1cec4cb790566a"
+  },
+  "invoke_allowed": false,
+  "review_sha256": "45d9a66adb0991f3996c57c43007dd74a6e67526c4b0e1250350026dc03a7aab",
+  "schema_version": 1,
+  "status": "EXACT_REVIEWED_LOCAL_SOURCES_INSTALLED_NOT_CLOUD_ADMISSION"
+}

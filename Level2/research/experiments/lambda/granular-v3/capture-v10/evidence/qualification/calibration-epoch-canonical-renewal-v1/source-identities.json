@@ -1,0 +1,28 @@
+{
+  "actual_canonical_precondition": "6225f3dd3f9066a927682b08216e500b807de5c880a4aeb44b3004e2d88b769d",
+  "files": {
+    "RUNBOOK.md": {
+      "bytes": 7971,
+      "sha256": "96fd14328881128eb14a4f4f02a8c00ce802a578e869cf97d34e2a0b923a235f"
+    },
+    "issue_epoch_qualification.py": {
+      "bytes": 20344,
+      "sha256": "820afa7889ea7da3ce45533e1b54702490c806d6f05a6de02e0dc36b4bdff744"
+    },
+    "prepare_epoch_renewal.py": {
+      "bytes": 20685,
+      "sha256": "86be4ea591fb390957771c77c3964330f8290b5e4c5a538ba457d5024928a078"
+    },
+    "renewal_contract.py": {
+      "bytes": 5749,
+      "sha256": "76213ca5aff57336dbbe00b648a83c0d9c182710ce1dca913229767b52483295"
+    },
+    "test_renewal.py": {
+      "bytes": 8489,
+      "sha256": "5126d41c45adbbe86baf95bfe2a6c8fe544d7f4194a161112b4b18aa3d0f509e"
+    }
+  },
+  "inherited_template": "platform-context-v15/qualification-issuer-v15-r2",
+  "schema_version": 1,
+  "status": "STAGED_NOT_ISSUED_NO_CLOUD_ADMISSION"
+}

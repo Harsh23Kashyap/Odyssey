@@ -1,6 +1,6 @@
 {
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
   "name": "freeze-source",
-  "receipt_path": "evidence/actions/2a84f7f0a5084cb2a13bc65c66247274/terminal.json",
-  "receipt_sha256": "2b6f5ce7c9a982fe0949e913d164dfc58c3ee2ebd203300331d8081bde0c1b71"
+  "receipt_path": "evidence/actions/ccf0dace6f594910b5e44ed0de06dd4a/terminal.json",
+  "receipt_sha256": "9dc6b6223b83ada03ca375e310a5a1da36444ca81e4c84c8fda25cc61ac6e810"
 }

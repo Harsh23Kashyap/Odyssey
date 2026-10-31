@@ -1,0 +1,22 @@
+{
+  "files": {
+    "RUNBOOK.md": {
+      "bytes": 5466,
+      "sha256": "3b2b509b799edc6549f3119fd07671cee02f95d20a427a53ddb2cf7564a61e21"
+    },
+    "pins.json": {
+      "bytes": 34840,
+      "sha256": "b167a95f97ecde1b33aa6966f6638760c01b4209b6e6f5520d2947b8a4fb5bb8"
+    },
+    "renew.py": {
+      "bytes": 9242,
+      "sha256": "1287588650a4f9ff11a9664a7156a41d27ab634b07ad881f547a2a442ffe32c9"
+    },
+    "test_renew.py": {
+      "bytes": 2059,
+      "sha256": "446dd847c19e63ac32519175e87d0db39fa8c6610c96d6f99d39e9d51d6f9dda"
+    }
+  },
+  "schema_version": 1,
+  "status": "CANDIDATE_GATE_RENEWAL_NOT_APPLIED"
+}

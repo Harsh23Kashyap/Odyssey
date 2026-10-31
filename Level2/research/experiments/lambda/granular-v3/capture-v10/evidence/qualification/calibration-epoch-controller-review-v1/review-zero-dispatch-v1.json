@@ -1,0 +1,30 @@
+{
+  "apply_performed": false,
+  "aws_calls": 0,
+  "finding": {
+    "id": "ZERO-RESERVE-1",
+    "issue": "Native run_block calls shared_dispatch_count/shared_budget_summary. That native function reaches current and related reserve ledgers and can read them if present. Excluding reserve from the wrappers snapshots does not prevent the underlying native access.",
+    "priority": "high",
+    "required_change": "Add explicit existence/symlink-only reserve refusal and a process-local guard that prevents protected reserve content access in native budget accounting before any read. Preserve accurate zero count only for genuinely absent ledgers. Add a focused negative test proving reserve read callbacks cannot run; restore all patched functions afterward."
+  },
+  "independent_test_action": "bc10ca298b8a456393013e74456e4b04",
+  "independent_tests_passed": 4,
+  "pins_ref": {
+    "bytes": 9435,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v1/pins.json",
+    "sha256": "ab2babe0c5a31ac6c02eeb79b5a1f422eef9f9cad52e07db8e2b878100aa6c55"
+  },
+  "reserve_contents_accessed": false,
+  "status": "REVISE_BEFORE_ZERO_DISPATCH_APPLY",
+  "tool_ref": {
+    "bytes": 9250,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v1/renew_zero.py",
+    "sha256": "c0b0530821762ac2daf652577f67a28059f9691ca626d5cb8b83ca53ba5e7d95"
+  },
+  "verified_positive_scope": [
+    "Actual native cohort/state/feasibility derivation rather than copied success flags.",
+    "Native execute_attempt, auditor start and Lambda Invoke guards precede effects; fake transport regression verifies normal configuration reads remain allowed.",
+    "Before/after query and auditor ledger identities must match and native result must report zero attempts and exact completed/exhausted counts.",
+    "Fresh deployment gate must contain actual new-generation index output; apply uses native action and gate validators."
+  ]
+}

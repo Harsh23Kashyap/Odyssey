@@ -1,0 +1,46 @@
+--- python/calibration_epoch_admission.py
++++ python/calibration_epoch_admission.py
+@@ -66,7 +66,7 @@
+             needed.update(recovery if isinstance(recovery,dict) else [r['path'] for r in recovery])
+     need(needed<=set(paths),'EPOCH_SOURCE_CLOSURE_MISSING')
+     for ref in refs:read(root,ref)
+-    return [root/path for path in paths]
++    return [root/path for path in paths]+[root/path for path in review_dependency_paths(root,refresh=True)]
+ 
+ def validate_creation_source(root,config,generation):
+     from archive import verify_sources
+@@ -208,7 +208,7 @@
+     need(not path.is_symlink(),'EPOCH_POLICY_SYMLINK')
+     stat=path.stat();stamp=(str(root),stat.st_dev,stat.st_ino,stat.st_mtime_ns,stat.st_size)
+     cached=_HISTORICAL_STAT_CACHE.get(stamp)
+-    if cached is not None:return _HISTORICAL_PATH_CACHE[cached]
++    if cached is not None:return _HISTORICAL_PATH_CACHE[cached]|review_dependency_paths(root)
+     need(stat.st_size<=32*1024*1024,'EPOCH_POLICY_METADATA_CAP')
+     raw=path.read_bytes();key=(str(root),hashlib.sha256(raw).hexdigest())
+     if key not in _HISTORICAL_PATH_CACHE:
+@@ -230,4 +230,24 @@
+         need(0<len(paths)<=100000 and len(paths)==len(set(paths)),'EPOCH_HISTORICAL_PATH_SET')
+         _HISTORICAL_PATH_CACHE[key]=frozenset(paths)
+     _HISTORICAL_STAT_CACHE[stamp]=key
+-    return _HISTORICAL_PATH_CACHE[key]
++    return _HISTORICAL_PATH_CACHE[key]|review_dependency_paths(root)
++
++
++_REVIEW_DEPENDENCY_CACHE={}
++def review_dependency_paths(root,refresh=False):
++    """Exactly one pointed review artifact is source-frozen and controller-only."""
++    root=Path(root).resolve();pointer=root/'python/calibration_epoch_auditor_review.json'
++    contract=root/'python/calibration_epoch_auditor_contract.json'
++    if not pointer.exists():return frozenset()
++    need(not pointer.is_symlink() and not contract.is_symlink(),'EPOCH_AUDITOR_METADATA_SYMLINK')
++    ps=pointer.stat();cs=contract.stat();key=(str(root),ps.st_ino,ps.st_mtime_ns,ps.st_size,cs.st_ino,cs.st_mtime_ns,cs.st_size)
++    if not refresh and key in _REVIEW_DEPENDENCY_CACHE:return _REVIEW_DEPENDENCY_CACHE[key]
++    need(ps.st_size<=32768 and cs.st_size<=1024*1024,'EPOCH_AUDITOR_METADATA_CAP')
++    value=json.loads(pointer.read_bytes());ref=value['review_ref'];relative=Path(ref['path'])
++    need(not relative.is_absolute() and '..' not in relative.parts and relative.is_relative_to('evidence/qualification'),'EPOCH_AUDITOR_REVIEW_SCOPE')
++    toolchain=root/'config/build-toolchain.json'
++    tools=json.loads(toolchain.read_bytes()).get('tools',{}) if toolchain.exists() else {}
++    need(ref['path'] not in {v.get('path') for v in tools.values()},'EPOCH_AUDITOR_REVIEW_IS_BUILD_TOOL')
++    review=json.loads(read(root,ref));raw=contract.read_bytes()
++    need(review.get('status')=='BOUNDED_GO_FOR_CALIBRATION_EPOCH_AUDITOR_SOURCE_COMPATIBILITY_NOT_CLOUD_ADMISSION' and review.get('source_contract_ref')=={'path':'python/calibration_epoch_auditor_contract.json','bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()},'EPOCH_AUDITOR_REVIEW_NOT_BOUND')
++    result=frozenset({ref['path']});_REVIEW_DEPENDENCY_CACHE[key]=result;return result

@@ -1,0 +1,103 @@
+--- python/archive_auditor_session.py
++++ python/archive_auditor_session.py
+@@ -1344,7 +1344,7 @@
+ def validate_worker_compatibility(receipt, *, previous, current,
+                                    worker_inputs_previous, worker_inputs_current,
+                                    source_paths_previous, source_paths_current,
+-                                   policy_sidecar_path=None):
++                                   policy_sidecar_path=None, epoch_root=None):
+     """Allow only a controller/archive-auditor generation bridge.
+ 
+     This does not qualify new runtime behavior. It proves byte-identical worker
+@@ -1416,7 +1416,16 @@
+                 or policy_sidecar_path not in delta):
+             raise SessionAuditError("COMPATIBILITY_POLICY_SIDECAR_DELTA_INVALID")
+         expected_delta.append(policy_sidecar_path)
+-    if sorted(expected_delta) != sorted(delta):
++    epoch_contract = None
++    effective_delta = list(delta)
++    if epoch_root is not None:
++        epoch_contract = validate_calibration_epoch_source_contract(epoch_root, receipt,
++            source_paths_previous, source_paths_current)
++        if (not set(delta) <= set(expected_delta)
++                or not (set(expected_delta) - set(delta)) <= set(epoch_contract['allowed_extra_paths'])):
++            raise SessionAuditError("COMPATIBILITY_EPOCH_SOURCE_DELTA_MISMATCH")
++        effective_delta = sorted(expected_delta)
++    elif sorted(expected_delta) != sorted(delta):
+         raise SessionAuditError("COMPATIBILITY_SOURCE_PATH_DELTA_MISMATCH")
+     current_generation_sha = receipt.get("current_generation_sha256")
+     if current_generation_sha is None:
+@@ -1431,6 +1440,73 @@
+             "build_manifests": {"previous": receipt["previous_build_manifest_sha256"],
+                                 "current": current.get("build_manifest_sha256")},
+             "controller_only_changed_paths": delta,
++            "effective_controller_only_changed_paths": effective_delta,
++            "calibration_epoch_source_contract": epoch_contract,
+             "policy_sidecar_path": policy_sidecar_path,
+             "accepted_readiness_attempt_ids": list(receipt["accepted_readiness_attempt_ids"]),
+             "worker_input_set_sha256": sha256_bytes(canonical_bytes(worker_inputs_current))}
++
++
++
++def validate_calibration_epoch_source_contract(root, receipt, previous_sources, current_sources):
++    """Authenticate a separately reviewed finite source delta without altering old receipt."""
++    from archive import contained
++    from calibration_epoch_admission import controller_only_historical_paths, policy, review_dependency_paths
++    root=Path(root).resolve()
++    contract_name='python/calibration_epoch_auditor_contract.json'
++    review_name='python/calibration_epoch_auditor_review.json'
++    def load_ref(ref):
++        relative=Path(ref['path'])
++        if relative.is_absolute() or '..' in relative.parts or any('reserve' in p.lower() or 'confirmation' in p.lower() for p in relative.parts):
++            raise SessionAuditError('EPOCH_AUDITOR_REFERENCE_SCOPE')
++        raw=contained(root,ref['path']).read_bytes()
++        if type(ref.get('bytes')) is not int or len(raw)!=ref['bytes'] or sha256_bytes(raw)!=ref['sha256']:
++            raise SessionAuditError('EPOCH_AUDITOR_REFERENCE_CHANGED')
++        return json.loads(raw)
++    def frozen_json(name):
++        raw=contained(root,name).read_bytes()
++        if current_sources.get(name)!=sha256_bytes(raw):
++            raise SessionAuditError('EPOCH_AUDITOR_METADATA_NOT_IN_CURRENT_FREEZE')
++        return json.loads(raw),{'path':name,'bytes':len(raw),'sha256':sha256_bytes(raw)}
++    contract,contract_ref=frozen_json(contract_name)
++    pointer,pointer_ref=frozen_json(review_name)
++    review=load_ref(pointer['review_ref'])
++    if current_sources.get(pointer['review_ref']['path'])!=pointer['review_ref']['sha256']:
++        raise SessionAuditError('EPOCH_AUDITOR_REVIEW_NOT_IN_CURRENT_FREEZE')
++    if (review.get('status')!='BOUNDED_GO_FOR_CALIBRATION_EPOCH_AUDITOR_SOURCE_COMPATIBILITY_NOT_CLOUD_ADMISSION'
++            or review.get('source_contract_ref')!=contract_ref):
++        raise SessionAuditError('EPOCH_AUDITOR_SEPARATE_REVIEW_REQUIRED')
++    if (contract.get('schema_version')!=1 or contract.get('kind')!='CALIBRATION_EPOCH_FINITE_AUDITOR_SOURCE_CONTRACT'
++            or contract.get('original_receipt_canonical_sha256')!=sha256_bytes(canonical_bytes(receipt))
++            or contract.get('original_declared_delta')!=receipt.get('controller_only_changed_paths')):
++        raise SessionAuditError('EPOCH_AUDITOR_ORIGINAL_RECEIPT_BINDING')
++    static_policy_name='python/calibration_epoch_binding.json'
++    static_raw=contained(root,static_policy_name).read_bytes();static_ref=contract['static_epoch_policy_ref']
++    if (static_ref!={'path':static_policy_name,'bytes':len(static_raw),'sha256':sha256_bytes(static_raw)}
++            or current_sources.get(static_policy_name)!=static_ref['sha256']):
++        raise SessionAuditError('EPOCH_AUDITOR_STATIC_POLICY_CHANGED')
++    p=policy(root)
++    historical=controller_only_historical_paths(root)
++    refs={r['path']:r for r in p['historical_source_refs']}
++    if historical!=set(refs)|set(review_dependency_paths(root)) or any(current_sources.get(name)!=ref['sha256'] for name,ref in refs.items()):
++        raise SessionAuditError('EPOCH_AUDITOR_HISTORICAL_SOURCE_MAP_CHANGED')
++    required={'python/archive.py','python/campaign.py','python/controller.py','python/platform_logs.py',
++       'python/archive_auditor_session.py','python/calibration_epoch_admission.py','python/calibration_epoch_platform.py'}
++    managed=contract.get('managed_source_hashes')
++    if not isinstance(managed,dict) or not required<=set(managed):
++        raise SessionAuditError('EPOCH_AUDITOR_MANAGED_SOURCE_SET')
++    legacy=set(receipt['controller_only_changed_paths'])-{'python/archive_auditor_binding.json'}
++    if set(managed)!=required|legacy:
++        raise SessionAuditError('EPOCH_AUDITOR_MANAGED_SOURCE_SET')
++    if any(current_sources.get(name)!=expected or not _sha(expected) for name,expected in managed.items()):
++        raise SessionAuditError('EPOCH_AUDITOR_MANAGED_SOURCE_BYTES_CHANGED')
++    # A different running validator cannot claim this reviewed source map.
++    if managed['python/archive_auditor_session.py']!=sha256_bytes(Path(__file__).read_bytes()):
++        raise SessionAuditError('EPOCH_AUDITOR_VALIDATOR_BYTES_CHANGED')
++    extras=set(managed)|historical|{static_policy_name,contract_name,review_name}
++    return {'status':'SEPARATELY_REVIEWED_FINITE_CALIBRATION_EPOCH_SOURCE_DELTA',
++       'contract_ref':contract_ref,'review_pointer_ref':pointer_ref,'review_ref':pointer['review_ref'],
++       'original_receipt_canonical_sha256':sha256_bytes(canonical_bytes(receipt)),
++       'original_receipt_declared_paths':list(receipt['controller_only_changed_paths']),
++       'allowed_extra_paths':sorted(extras),'historical_source_refs':len(refs),
++       'legacy_receipt_unchanged':True,'cloud_admission':False}

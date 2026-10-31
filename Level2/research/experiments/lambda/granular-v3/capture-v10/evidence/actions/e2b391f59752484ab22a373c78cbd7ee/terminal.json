@@ -1,0 +1,28 @@
+{
+  "action_id": "e2b391f59752484ab22a373c78cbd7ee",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/calibration-epoch-issuer-v1/issue_epoch.py",
+    "creation-intent",
+    "--root",
+    ".",
+    "--admission-source",
+    "python/calibration_epoch_admission.py",
+    "--admission-sha256",
+    "e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052",
+    "--write"
+  ],
+  "completed_utc_ns": 1793442572517793000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 196995426459,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793442375509956000,
+  "status": "SUCCEEDED",
+  "why": "Issue the creation intent after successful actual frozen-source preflight 53863f679be34179b1bd5d3188ab0424; this is local metadata only and grants no invocation admission."
+}

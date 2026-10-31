@@ -1,0 +1,104 @@
+{
+  "cloud_admission": false,
+  "review": {
+    "bytes": 2631,
+    "path": "evidence/qualification/calibration-epoch-controller-review-v1/review-auditor-contract-v1.json",
+    "sha256": "45d9a66adb0991f3996c57c43007dd74a6e67526c4b0e1250350026dc03a7aab"
+  },
+  "root_decision": "INSTALL_EXACT_REVIEWED_LOCAL_AUDITOR_SUCCESSOR",
+  "schema_version": 1,
+  "source_inventory": {
+    "bytes": 2119,
+    "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/source-identities.json",
+    "sha256": "89ba5b70c589677d0be7b428b4661fe891b5672144679c174fe09c92d400b73f"
+  },
+  "transaction_source": {
+    "bytes": 10208,
+    "path": "evidence/qualification/calibration-epoch-promotion-v1/promote.py",
+    "sha256": "b207caec6b6c633df3f026d891cc010d2f7518ff06a1d776ebb20ffbf7ad1d04"
+  },
+  "writes": [
+    {
+      "after": {
+        "bytes": 89634,
+        "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/archive_auditor_session.py",
+        "sha256": "7642098b9cb3bd36eed3b6f0115567b994c5e53be6026dceec7c4f18295185f0"
+      },
+      "before": {
+        "bytes": 84233,
+        "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/original-archive_auditor_session.py",
+        "sha256": "3612adbccdf01bc63dbd1555c477968d3414fc56d2973479c30b4a4083968a5f"
+      },
+      "destination": "python/archive_auditor_session.py",
+      "source": {
+        "bytes": 89634,
+        "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/archive_auditor_session.py",
+        "sha256": "7642098b9cb3bd36eed3b6f0115567b994c5e53be6026dceec7c4f18295185f0"
+      }
+    },
+    {
+      "after": {
+        "bytes": 19179,
+        "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/calibration_epoch_admission.py",
+        "sha256": "e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052"
+      },
+      "before": {
+        "bytes": 17337,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/calibration_epoch_admission.py",
+        "sha256": "4a8be6951a9a4b265cf17cb4d6c5c49f73cb5c2ee0e99f7c16d455cca52dc8d4"
+      },
+      "destination": "python/calibration_epoch_admission.py",
+      "source": {
+        "bytes": 19179,
+        "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/calibration_epoch_admission.py",
+        "sha256": "e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052"
+      }
+    },
+    {
+      "after": {
+        "bytes": 170601,
+        "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/controller.py",
+        "sha256": "f43785f660e2b9ea2412e299b0c5d5e80808608e3523c86e824985b66a19a189"
+      },
+      "before": {
+        "bytes": 170505,
+        "path": "evidence/qualification/calibration-epoch-native-integration-v2/controller.py",
+        "sha256": "d3f094fc0a28f616889374f21a3ac82af95efb1cb8ce2297e4ee1b1a230303e8"
+      },
+      "destination": "python/controller.py",
+      "source": {
+        "bytes": 170601,
+        "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/controller.py",
+        "sha256": "f43785f660e2b9ea2412e299b0c5d5e80808608e3523c86e824985b66a19a189"
+      }
+    },
+    {
+      "after": {
+        "bytes": 3322,
+        "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/source-contract.candidate.json",
+        "sha256": "5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5"
+      },
+      "before": null,
+      "destination": "python/calibration_epoch_auditor_contract.json",
+      "source": {
+        "bytes": 3322,
+        "path": "evidence/qualification/calibration-epoch-auditor-contract-v1/source-contract.candidate.json",
+        "sha256": "5c4a600ab4cb05fab20db20bb4344a8df5e30587c9834f4d2f76e1a06dc200e5"
+      }
+    },
+    {
+      "after": {
+        "bytes": 235,
+        "path": "evidence/qualification/calibration-epoch-auditor-promotion-v1/review-pointer.candidate.json",
+        "sha256": "a3b35e8bc9f59866efb5966c7f38028beeb4edc2617282256ebdebdd3eabccb8"
+      },
+      "before": null,
+      "destination": "python/calibration_epoch_auditor_review.json",
+      "source": {
+        "bytes": 235,
+        "path": "evidence/qualification/calibration-epoch-auditor-promotion-v1/review-pointer.candidate.json",
+        "sha256": "a3b35e8bc9f59866efb5966c7f38028beeb4edc2617282256ebdebdd3eabccb8"
+      }
+    }
+  ]
+}

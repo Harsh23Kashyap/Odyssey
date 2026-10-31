@@ -1,0 +1,52 @@
+{
+  "kind": "CALIBRATION_EPOCH_FINITE_AUDITOR_SOURCE_CONTRACT",
+  "managed_source_hashes": {
+    "python/archive.py": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4",
+    "python/archive_auditor_session.py": "7642098b9cb3bd36eed3b6f0115567b994c5e53be6026dceec7c4f18295185f0",
+    "python/calibration_epoch_admission.py": "e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052",
+    "python/calibration_epoch_platform.py": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd",
+    "python/campaign.py": "315a0b6f1825e4099fa7ad636bcc204a3c920d36ac2aafcf176c78e35182321b",
+    "python/controller.py": "f43785f660e2b9ea2412e299b0c5d5e80808608e3523c86e824985b66a19a189",
+    "python/helper_capture.py": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208",
+    "python/platform_logs.py": "9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292",
+    "python/remote_archive.py": "b16659fa8def2faccf58c8a4fc039b7cca24f96de4921e66a7aed92494c3a66a",
+    "tests/test_archive_auditor_session.py": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349",
+    "tests/test_controller_auditor_dispatch_gate.py": "c35d879f12d334aa660e8c17bc991b0c4907c6bc362c95e6de22d1c0363224d7",
+    "tests/test_controller_auditor_generation_bridge.py": "e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28",
+    "tests/test_controller_auditor_recovery.py": "abe055886c341678baa87ab7170b501ea266b7a73de73ee60a77fed6c9b64ca7",
+    "tests/test_controller_partial_audit.py": "fbc3dadfb442c7cbae534e495a94fe21aad4f4cebe6ae5cdc7b2e638097428e7",
+    "tests/test_operations.py": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5",
+    "tests/test_platform_logs.py": "4678bccd3b670df5e755a11b542d4553114ae6f781ef474b043f90f5a36bff81",
+    "tests/test_platform_scope.py": "ea758a3df23594e8463d91ecc887fd3b492aede031019eca914979e4fcedf79e",
+    "tests/test_recorder_fail_stop.py": "ef89c424590fb0d8580065f747db0502f42615a494828f3a17999a45ddf87043",
+    "tests/test_remote_archive_partial_not_run.py": "4328a1ebae372cb87cbbb6ce5ccc480c8c9a8b3192a3a6723ba2204cc8256fa5",
+    "tests/test_session_rotation.py": "3147d95053a82cfc546fecae4f49f62e39e3f4a8d97c298aac0e1a67adbb2da5"
+  },
+  "original_declared_delta": [
+    "python/archive_auditor_binding.json",
+    "python/archive_auditor_session.py",
+    "python/campaign.py",
+    "python/controller.py",
+    "python/helper_capture.py",
+    "python/platform_logs.py",
+    "python/remote_archive.py",
+    "tests/test_archive_auditor_session.py",
+    "tests/test_controller_auditor_dispatch_gate.py",
+    "tests/test_controller_auditor_generation_bridge.py",
+    "tests/test_controller_auditor_recovery.py",
+    "tests/test_controller_partial_audit.py",
+    "tests/test_operations.py",
+    "tests/test_platform_logs.py",
+    "tests/test_platform_scope.py",
+    "tests/test_recorder_fail_stop.py",
+    "tests/test_remote_archive_partial_not_run.py",
+    "tests/test_session_rotation.py"
+  ],
+  "original_receipt_canonical_sha256": "9ace4b0bca3adb389dae3ae51db049c3dde6a291976d851a8da04e4931515125",
+  "schema_version": 1,
+  "static_epoch_policy_ref": {
+    "bytes": 4721448,
+    "path": "python/calibration_epoch_binding.json",
+    "sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078"
+  }
+}

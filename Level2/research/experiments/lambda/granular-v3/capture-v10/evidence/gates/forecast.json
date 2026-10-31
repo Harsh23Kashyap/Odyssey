@@ -1,6 +1,6 @@
 {
   "config_sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da",
   "name": "forecast",
-  "receipt_path": "evidence/actions/9cf78ec8c55547adb2fca8118c6d9168/terminal.json",
-  "receipt_sha256": "527da0e42616c06a97f21a2e903f238eb2fc7104904660b07476c75aebe404c3"
+  "receipt_path": "evidence/actions/ee061d10d4054f378d0d7d464616d7b1/terminal.json",
+  "receipt_sha256": "7cc367dd9004fb12969957779305a1f3871395503f7c47c10c5d8a129a9a9278"
 }

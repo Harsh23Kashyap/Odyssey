@@ -1,0 +1,22 @@
+{
+  "action_id": "53863f679be34179b1bd5d3188ab0424",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/calibration-epoch-issuer-v1/issue_epoch.py",
+    "creation-intent",
+    "--root",
+    ".",
+    "--admission-source",
+    "python/calibration_epoch_admission.py",
+    "--admission-sha256",
+    "e25e4a7c8bb0cefee817e899fe733df1beb12afeecb9176f532effe62f371052"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793442259751829000,
+  "status": "STARTED",
+  "why": "Validate creation intent against actual frozen source, build, local gates and unchanged native bytes before any new cloud deployment."
+}
