@@ -1,0 +1,11 @@
+--- frozen-v4/install.py
++++ repair/install.py
+@@ -8,7 +8,7 @@
+   context,rows,paths,context_ref=validate_context(root,path,context_sha,resume)
+   for field in ('builder_ref','installer_ref','transaction_core_ref','protocol_ref'):core.checked(root,context[field])
+   review_path=core.safe(root,str(Path(review_path).relative_to(root)) if Path(review_path).is_absolute() else review_path);need(sha(review_path.read_bytes())==review_sha,'ROOT_INSTALL_REVIEW_CHANGED');review=json.loads(review_path.read_bytes());expected={'context_ref':context_ref,'installer_ref':core.reference(root,Path(__file__).resolve()),'builder_ref':context['builder_ref'],'transaction_core_ref':context['transaction_core_ref'],'protocol_ref':context['protocol_ref'],**context['source_authority']}
+-  need(review.get('status')=='ROOT_APPROVED_EXACT_GRANULAR_SOURCE_INSTALL_CONTEXT' and all(review.get(k)==v for k,v in expected.items()),'EXACT_FUTURE_ROOT_INSTALL_REVIEW_REQUIRED')
++  need(review.get('status')=='ROOT_APPROVED_EXACT_PRE_QUALIFICATION_CONTROLLER_REPAIR_CONTEXT' and all(review.get(k)==v for k,v in expected.items()),'EXACT_FUTURE_ROOT_INSTALL_REVIEW_REQUIRED')
+   if not resume:
+    import archive
+    need(archive.verify_sources(root)==context['source_freeze_sha256'],'ACTUAL_SOURCE_BEFORE_INSTALL_CHANGED')

@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 3540,
+      "path": "evidence/qualification/granular-v5-projection-proof-packet-v1/RUNBOOK.md",
+      "sha256": "0ce81c5a568c53ab2410068b5589cb89128bc006b6a651a1c1918208cd5558aa"
+    },
+    {
+      "bytes": 843,
+      "path": "evidence/qualification/granular-v5-projection-proof-packet-v1/source-packets.json",
+      "sha256": "b1ebce8f2df8b000c824bd90fdbf621550eecab04345878d9e2cd270183b7694"
+    },
+    {
+      "bytes": 271,
+      "path": "evidence/qualification/granular-v5-projection-proof-packet-v1/test-execution.json",
+      "sha256": "f22b676503d513ec4034c9e430160a4cfa2f50981fd51a4747aef914bea87c4f"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_V5_PROJECTION_CHAIN_NOT_EXECUTED"
+}

@@ -1,0 +1,43 @@
+{
+  "purpose": "PRE_QUALIFICATION_CONTROLLER_REPAIR",
+  "logical_source_rows": 78,
+  "operational_rows": 67,
+  "immutable_historical_dependency_rows": 11,
+  "managed_contract_subjects": 64,
+  "source_changes": 23,
+  "operations": 24,
+  "source_operation_targets": [
+    "python/actions.py",
+    "python/archive.py",
+    "python/archive_auditor_session.py",
+    "python/calibration_epoch_admission.py",
+    "python/calibration_epoch_auditor_contract.json",
+    "python/campaign.py",
+    "python/controller.py",
+    "python/model_production_adapter/auxiliary.py",
+    "python/model_production_adapter/excluded.py",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/operations_hook.py",
+    "python/model_production_adapter/pipeline.py",
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py",
+    "python/model_production_adapter/runtime/adapter-pins.json",
+    "python/model_production_adapter/runtime/core.py",
+    "python/model_production_adapter/runtime/schema4.py",
+    "python/output_fixture_contract.py",
+    "python/platform_logs.py",
+    "python/presend_resolution.py",
+    "python/record_command.py",
+    "python/remote_archive.py",
+    "python/worker_roles.py",
+    "python/calibration_epoch_auditor_review.json"
+  ],
+  "new_paths": [
+    "python/model_production_adapter/population.py",
+    "python/model_production_adapter/population_assembler.py",
+    "python/presend_resolution.py"
+  ],
+  "actualcontext_created": false,
+  "actualresolution_appended": false,
+  "actualprojectedproof_created": false
+}

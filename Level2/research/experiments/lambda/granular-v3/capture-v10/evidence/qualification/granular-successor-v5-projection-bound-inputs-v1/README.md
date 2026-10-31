@@ -1,0 +1,1 @@
+Source-only bound inputs for final V5 thin78rows/64managed/23changes3new+futurepointer24. Actual fa57db source review and staged426574 pointer bound; no proof or install authority. All candidate_ref bytes are original authoritative locations, including prior V4 large unchanged files and11existing finite proof dependencies. No wholeclone, no heavyproof executed.

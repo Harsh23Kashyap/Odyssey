@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 166,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v3/SOURCE-TESTS.json",
+      "sha256": "96f055bff7fffd0f20529a7ff45a781b800598ebc7dc2987d59a10041b57dbf4"
+    },
+    {
+      "bytes": 4074,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v3/test_descriptor.py",
+      "sha256": "4e9deafd05974dddfba13f270cf137cfbacf80a1c9b0375c90ab24bc96a1c2d5"
+    },
+    {
+      "bytes": 5755,
+      "path": "evidence/qualification/granular-projection-descriptor-verifier-v3/verify_descriptor.py",
+      "sha256": "f466a6bb851fbfd5af44a262c2091e2566098d34f836a3b9bfebfb18d6867a83"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_V5_STRONG_DESCRIPTOR_VERIFIER_NOT_ACTUAL_DESCRIPTOR"
+}

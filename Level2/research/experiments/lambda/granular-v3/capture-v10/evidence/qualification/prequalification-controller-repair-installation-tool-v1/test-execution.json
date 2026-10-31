@@ -1,0 +1,21 @@
+{
+  "scope": "SYNTHETIC_SOURCE_TESTS_NOT_ACTUAL_CONTEXT_INSTALL_OR_NATIVE_GATE",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/prequalification-controller-repair-installation-tool-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "started_utc_ns": 1793479981228312000,
+  "completed_utc_ns": 1793479982472533000,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "...................\n----------------------------------------------------------------------\nRan 19 tests in 1.131s\n\nOK\n",
+  "actualresolution_or_context_or_install": false,
+  "realjournalrender": false
+}

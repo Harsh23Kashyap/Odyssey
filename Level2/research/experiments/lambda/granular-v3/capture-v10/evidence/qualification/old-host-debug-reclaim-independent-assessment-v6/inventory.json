@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "bytes": 6972,
+      "path": "evidence/qualification/old-host-debug-reclaim-independent-assessment-v6/assessment.json",
+      "sha256": "37c0577ba17783974d7d6ddbe7951d19b2c3b48f96ae53483bcaf599a4509cb0"
+    },
+    {
+      "bytes": 7227,
+      "path": "evidence/qualification/old-host-debug-reclaim-independent-assessment-v6/verify.py",
+      "sha256": "4aead147aec85b4c7165b5e1601731c8903256640971be40ceab0b596d7db9a3"
+    }
+  ],
+  "status": "FROZEN_INDEPENDENT_ACTUAL_RECLAIM_VERIFICATION_NO_DISPATCH_ADMISSION"
+}

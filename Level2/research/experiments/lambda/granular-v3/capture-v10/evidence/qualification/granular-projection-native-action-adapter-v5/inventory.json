@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 585,
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v5/README.md",
+      "sha256": "e5b31f416f76576a4a9d8eaf7f7bc505e41fa567f21218cb799374fd0a1095d6"
+    },
+    {
+      "bytes": 135,
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v5/SOURCE-TESTS.json",
+      "sha256": "9e5fc14096db731913b09b58404c43862025a40ab7065e7c4f0d50418d7baea1"
+    },
+    {
+      "bytes": 7445,
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v5/adapter.py",
+      "sha256": "3fe3780f0182cd763d88d769822b21bbd2351e9b49b4ce12a8db291e54d23687"
+    },
+    {
+      "bytes": 6849,
+      "path": "evidence/qualification/granular-projection-native-action-adapter-v5/test_adapter.py",
+      "sha256": "68b46ec1ea18d20499b56ef3674ad5f90d9cf75d6d4de0a20be661d2f4fed78e"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_V5_ACTION_ADAPTER_NOT_EXECUTED"
+}

@@ -1,0 +1,10 @@
+{
+  "action_adapter_tests": 5,
+  "actual_lock": false,
+  "actual_native_source_map_proof": false,
+  "actual_sdk": false,
+  "old_success_reused": false,
+  "proof_guard_projection_tests": 9,
+  "status": "SOURCE_ONLY_TESTS_NO_ACTUAL_PROOF",
+  "strong_descriptor_tests": 2
+}

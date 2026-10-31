@@ -1,0 +1,22 @@
+[
+  {
+    "bytes": 509,
+    "path": "evidence/qualification/granular-successor-v5-projection-bound-inputs-v1/inventory.json",
+    "sha256": "ca24b36e3da8eb1dd2f80208aaeb4ba6f7368b75a774996d601b288c6eaa3db5"
+  },
+  {
+    "bytes": 1693,
+    "path": "evidence/qualification/granular-successor-projected-native-equality-candidate-v5/inventory.json",
+    "sha256": "41d5d094d9de27c23feaaa61f015e5e60c1112f86a8826b2166740169e04f136"
+  },
+  {
+    "bytes": 946,
+    "path": "evidence/qualification/granular-projection-native-action-adapter-v5/inventory.json",
+    "sha256": "08e0e1e5a6b957e43c3b3b195274c0cf097d421a48a980e7d6d4dfcd4f13a991"
+  },
+  {
+    "bytes": 763,
+    "path": "evidence/qualification/granular-projection-descriptor-verifier-v3/inventory.json",
+    "sha256": "0317ecab7268ff46c4ef439c942b908fd825de263def16ca77e512b459844d9b"
+  }
+]

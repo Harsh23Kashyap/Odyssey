@@ -1,0 +1,24 @@
+{
+  "actual_free_before_terminal_bytes": 52977991680,
+  "archive_ref": {
+    "bytes": 312294868,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/archive.tar.gz",
+    "sha256": "394f85ca8e9fd77051c4269a68bff33e3d507aac747396788b23aae6d618cb90"
+  },
+  "directories_removed": 0,
+  "dispatch_authorized": false,
+  "headroom_measurement_scope": "BEFORE_TERMINAL_WRITE_NOT_A_SPACE_RESERVATION",
+  "required_floor_plus_margin_bytes": 51673825280,
+  "restore_headroom_policy_sha256": "dbb5c46fa953d9eb6c4d0c7f0ed54e521eedf6b0c287fc8e04d86ee85e0339d9",
+  "selected_paths": [
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/bootstrap",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-ac53f6c5e4812c93",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-0b3171af88d3854a",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/local-run",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-d77d03c989543cb5",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-037dffbb9e1b48d4",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-0278f1a7d5ef7d8e",
+    "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/rust_instrumentation_fixture-bc4edaa9b900954f"
+  ],
+  "status": "EXACT_EIGHT_ABSENT_HEADROOM_RESTORED"
+}

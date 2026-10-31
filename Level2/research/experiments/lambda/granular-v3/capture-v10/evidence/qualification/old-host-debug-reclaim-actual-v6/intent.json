@@ -1,0 +1,322 @@
+{
+  "archive_receipt_ref": {
+    "bytes": 1615,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/archive-receipt.json",
+    "sha256": "c883ffb9855455a83df6074aa669c89f53ac1ab0af5a43495674d620f839ff39"
+  },
+  "inspection": {
+    "compiler_or_linker_live": false,
+    "git_tracked_selected_files": 0,
+    "reference_hits": [
+      {
+        "bytes": 56096,
+        "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-headroom-plan-v1/files.json",
+        "sha256": "61d5d3d27880ef65daac7873a0ea17a3a3f9e0b857f94fdcb3f4fd285ee22ee7"
+      }
+    ],
+    "selected_open_files": 0
+  },
+  "protected_refs": [
+    {
+      "bytes": 15129345,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d"
+    },
+    {
+      "bytes": 7610,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "f001a0efd3f26f2b9cfd346b09b08385699ce224dc22d6f48c8e0a02c1957c07"
+    },
+    {
+      "bytes": 965441,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "90f8e7b1b1561cc70328054d12ed8b21a6fc9fcdab35926b46cea62647f1dfbf"
+    },
+    {
+      "bytes": 7218,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_runtime_binding.json",
+      "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e"
+    },
+    {
+      "bytes": 8641,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_auditor_contract.json",
+      "sha256": "c99f0bf34d4e94cad297443f07bb7fffbb2a4981eece9a06275f23257fa4a444"
+    },
+    {
+      "bytes": 244,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_auditor_review.json",
+      "sha256": "8fb000cfa54cbbcab4444f7da5332d71cbd3cb58ca04c8cc2fde4ed597c001ef"
+    },
+    {
+      "bytes": 29785729,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d/worker.zip",
+      "sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+    },
+    {
+      "bytes": 5840594,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d/telemetry-layer.zip",
+      "sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7"
+    }
+  ],
+  "restore_headroom_only": true,
+  "restore_headroom_policy_sha256": "dbb5c46fa953d9eb6c4d0c7f0ed54e521eedf6b0c287fc8e04d86ee85e0339d9",
+  "review_ref": {
+    "bytes": 3578,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/root-reclaim-review-v6.json",
+    "sha256": "25024f8f0520e9707b3211fe069fad078415b2b4f109021abe8251804d8fa1b5"
+  },
+  "rows": [
+    {
+      "cargo_fingerprint_refs": [],
+      "classification": "OBSERVED_OLD_CARGO_HOST_DEV_OUTPUT_NOT_GLOBAL_PROOF_OF_NO_HISTORICAL_EVIDENCE_REFERENCE",
+      "deletion_approved": false,
+      "evidence_ownership_review_required": true,
+      "exclusions": [],
+      "header_hex": "cffaedfe0c000001000000000200000015000000c00900008500a00000000000",
+      "mach_o_64_executable": true,
+      "old_debug_relative": "bootstrap",
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/bootstrap",
+      "proposed_pack_selection": true,
+      "sha256": "48f8f1bd855b9812b0b80adc0495e386419b09addf91aa782771d3020d0e38b5",
+      "stat": {
+        "blocks": 512000,
+        "bytes": 262142952,
+        "ctime_ns": 1792392370985005883,
+        "dev": 16777230,
+        "gid": 20,
+        "inode": 112356061,
+        "mode": 33261,
+        "mtime_ns": 1792392370913950405,
+        "nlink": 1,
+        "uid": 501
+      },
+      "test_harness_string_observed": false,
+      "tracked": false
+    },
+    {
+      "cargo_fingerprint_refs": [
+        {
+          "bytes": 1550,
+          "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/.fingerprint/edinburgh-granular-v3-ac53f6c5e4812c93/bin-bootstrap.json",
+          "sha256": "96cfff2c10f611b75d94667a9d82deb0c1cf2f984198cbebfb1468a676261cb5"
+        }
+      ],
+      "classification": "OBSERVED_OLD_CARGO_HOST_DEV_OUTPUT_NOT_GLOBAL_PROOF_OF_NO_HISTORICAL_EVIDENCE_REFERENCE",
+      "deletion_approved": false,
+      "evidence_ownership_review_required": true,
+      "exclusions": [],
+      "header_hex": "cffaedfe0c000001000000000200000015000000c00900008500a00000000000",
+      "mach_o_64_executable": true,
+      "old_debug_relative": "deps/bootstrap-ac53f6c5e4812c93",
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-ac53f6c5e4812c93",
+      "proposed_pack_selection": true,
+      "sha256": "48f8f1bd855b9812b0b80adc0495e386419b09addf91aa782771d3020d0e38b5",
+      "stat": {
+        "blocks": 512000,
+        "bytes": 262142952,
+        "ctime_ns": 1792392370913950405,
+        "dev": 16777230,
+        "gid": 20,
+        "inode": 112356059,
+        "mode": 33261,
+        "mtime_ns": 1792392370913950405,
+        "nlink": 1,
+        "uid": 501
+      },
+      "test_harness_string_observed": false,
+      "tracked": false
+    },
+    {
+      "cargo_fingerprint_refs": [
+        {
+          "bytes": 1551,
+          "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/.fingerprint/edinburgh-granular-v3-0b3171af88d3854a/bin-bootstrap.json",
+          "sha256": "7e60d5bfde6d0f4a998444912365bbd54c7a53059ca0a62bfd7eed50ea25b50e"
+        }
+      ],
+      "classification": "OBSERVED_OLD_CARGO_HOST_DEV_OUTPUT_NOT_GLOBAL_PROOF_OF_NO_HISTORICAL_EVIDENCE_REFERENCE",
+      "deletion_approved": false,
+      "evidence_ownership_review_required": true,
+      "exclusions": [],
+      "header_hex": "cffaedfe0c000001000000000200000015000000c00900008500a00000000000",
+      "mach_o_64_executable": true,
+      "old_debug_relative": "deps/bootstrap-0b3171af88d3854a",
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-0b3171af88d3854a",
+      "proposed_pack_selection": true,
+      "sha256": "d395a716ce1bc32909dda880c067e22f669d37976e2585360b1dfef88951fea7",
+      "stat": {
+        "blocks": 504008,
+        "bytes": 258050616,
+        "ctime_ns": 1792354799670410101,
+        "dev": 16777230,
+        "gid": 20,
+        "inode": 111156038,
+        "mode": 33261,
+        "mtime_ns": 1792354799670410101,
+        "nlink": 1,
+        "uid": 501
+      },
+      "test_harness_string_observed": false,
+      "tracked": false
+    },
+    {
+      "cargo_fingerprint_refs": [],
+      "classification": "OBSERVED_OLD_CARGO_HOST_DEV_OUTPUT_NOT_GLOBAL_PROOF_OF_NO_HISTORICAL_EVIDENCE_REFERENCE",
+      "deletion_approved": false,
+      "evidence_ownership_review_required": true,
+      "exclusions": [],
+      "header_hex": "cffaedfe0c000001000000000200000015000000c00900008500a00000000000",
+      "mach_o_64_executable": true,
+      "old_debug_relative": "local-run",
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/local-run",
+      "proposed_pack_selection": true,
+      "sha256": "b5d8794ad7d6081e7d1f0e39f2dfb82f16f8109cfac00ca9de18b17897ee4a27",
+      "stat": {
+        "blocks": 422832,
+        "bytes": 216486008,
+        "ctime_ns": 1792392370524718765,
+        "dev": 16777230,
+        "gid": 20,
+        "inode": 112356058,
+        "mode": 33261,
+        "mtime_ns": 1792392370480121825,
+        "nlink": 1,
+        "uid": 501
+      },
+      "test_harness_string_observed": false,
+      "tracked": false
+    },
+    {
+      "cargo_fingerprint_refs": [
+        {
+          "bytes": 1549,
+          "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/.fingerprint/edinburgh-granular-v3-d77d03c989543cb5/bin-local-run.json",
+          "sha256": "8123b5fa9a4feb04dd0993af7760e3fd47877ad0a608b98c55258accab1b1805"
+        }
+      ],
+      "classification": "OBSERVED_OLD_CARGO_HOST_DEV_OUTPUT_NOT_GLOBAL_PROOF_OF_NO_HISTORICAL_EVIDENCE_REFERENCE",
+      "deletion_approved": false,
+      "evidence_ownership_review_required": true,
+      "exclusions": [],
+      "header_hex": "cffaedfe0c000001000000000200000015000000c00900008500a00000000000",
+      "mach_o_64_executable": true,
+      "old_debug_relative": "deps/local_run-d77d03c989543cb5",
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-d77d03c989543cb5",
+      "proposed_pack_selection": true,
+      "sha256": "b5d8794ad7d6081e7d1f0e39f2dfb82f16f8109cfac00ca9de18b17897ee4a27",
+      "stat": {
+        "blocks": 422832,
+        "bytes": 216486008,
+        "ctime_ns": 1792392370480121825,
+        "dev": 16777230,
+        "gid": 20,
+        "inode": 112356056,
+        "mode": 33261,
+        "mtime_ns": 1792392370480121825,
+        "nlink": 1,
+        "uid": 501
+      },
+      "test_harness_string_observed": false,
+      "tracked": false
+    },
+    {
+      "cargo_fingerprint_refs": [
+        {
+          "bytes": 1550,
+          "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/.fingerprint/edinburgh-granular-v3-037dffbb9e1b48d4/bin-local-run.json",
+          "sha256": "68aef8cf18ac78e0b8ee22b0ae9ab97b7aefbc37a3db8877dc4b2ebf291901d5"
+        }
+      ],
+      "classification": "OBSERVED_OLD_CARGO_HOST_DEV_OUTPUT_NOT_GLOBAL_PROOF_OF_NO_HISTORICAL_EVIDENCE_REFERENCE",
+      "deletion_approved": false,
+      "evidence_ownership_review_required": true,
+      "exclusions": [],
+      "header_hex": "cffaedfe0c000001000000000200000015000000c00900008500a00000000000",
+      "mach_o_64_executable": true,
+      "old_debug_relative": "deps/local_run-037dffbb9e1b48d4",
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-037dffbb9e1b48d4",
+      "proposed_pack_selection": true,
+      "sha256": "ef5981ff15c0e7285abdee08c4feffe11d5464e8e20d7187d2324126e81f6164",
+      "stat": {
+        "blocks": 420824,
+        "bytes": 215461576,
+        "ctime_ns": 1792354798481954636,
+        "dev": 16777230,
+        "gid": 20,
+        "inode": 111154987,
+        "mode": 33261,
+        "mtime_ns": 1792354798481954636,
+        "nlink": 1,
+        "uid": 501
+      },
+      "test_harness_string_observed": false,
+      "tracked": false
+    },
+    {
+      "cargo_fingerprint_refs": [
+        {
+          "bytes": 1292,
+          "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/.fingerprint/edinburgh-granular-v3-0278f1a7d5ef7d8e/bin-local-run.json",
+          "sha256": "6a077900d26dfbc335e91cd346458e7a52bc803bd0f1d617ae3386858fd44706"
+        }
+      ],
+      "classification": "OBSERVED_OLD_CARGO_HOST_DEV_OUTPUT_NOT_GLOBAL_PROOF_OF_NO_HISTORICAL_EVIDENCE_REFERENCE",
+      "deletion_approved": false,
+      "evidence_ownership_review_required": true,
+      "exclusions": [],
+      "header_hex": "cffaedfe0c000001000000000200000014000000100900008500a00000000000",
+      "mach_o_64_executable": true,
+      "old_debug_relative": "deps/local_run-0278f1a7d5ef7d8e",
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-0278f1a7d5ef7d8e",
+      "proposed_pack_selection": true,
+      "sha256": "e89ba5e6532d83c3c13e0e0a5a719d0f5e2f305ab0b73acfef45a82dae1cc81f",
+      "stat": {
+        "blocks": 418664,
+        "bytes": 214355928,
+        "ctime_ns": 1792357086998244912,
+        "dev": 16777230,
+        "gid": 20,
+        "inode": 111263466,
+        "mode": 33261,
+        "mtime_ns": 1792357086998244912,
+        "nlink": 1,
+        "uid": 501
+      },
+      "test_harness_string_observed": false,
+      "tracked": false
+    },
+    {
+      "cargo_fingerprint_refs": [
+        {
+          "bytes": 1587,
+          "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/.fingerprint/edinburgh-granular-v3-bc4edaa9b900954f/test-integration-test-rust_instrumentation_fixture.json",
+          "sha256": "04eab0ad9366b15600626be72c5b8688c1cf0a78c02932bf06a2681cb5b0a436"
+        }
+      ],
+      "classification": "OBSERVED_OLD_CARGO_HOST_DEV_OUTPUT_NOT_GLOBAL_PROOF_OF_NO_HISTORICAL_EVIDENCE_REFERENCE",
+      "deletion_approved": false,
+      "evidence_ownership_review_required": true,
+      "exclusions": [],
+      "header_hex": "cffaedfe0c000001000000000200000015000000c00900008500a00000000000",
+      "mach_o_64_executable": true,
+      "old_debug_relative": "deps/rust_instrumentation_fixture-bc4edaa9b900954f",
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/rust_instrumentation_fixture-bc4edaa9b900954f",
+      "proposed_pack_selection": true,
+      "sha256": "aabaae967a66356c401ac72c31ddb9da06f54696614f1cd440346bd35eff6b33",
+      "stat": {
+        "blocks": 418528,
+        "bytes": 214284416,
+        "ctime_ns": 1792392368850688528,
+        "dev": 16777230,
+        "gid": 20,
+        "inode": 112354426,
+        "mode": 33261,
+        "mtime_ns": 1792392368850688528,
+        "nlink": 1,
+        "uid": 501
+      },
+      "test_harness_string_observed": true,
+      "tracked": false
+    }
+  ]
+}

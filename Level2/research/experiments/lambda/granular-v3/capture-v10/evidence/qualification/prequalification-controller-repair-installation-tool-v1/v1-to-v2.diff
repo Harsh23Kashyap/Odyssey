@@ -1,0 +1,101 @@
+--- v1/protocol.py
++++ v2/protocol.py
+@@ -90,6 +90,47 @@
+    path=Path(related)/'evidence/raw'/(block+'.jsonl');need(not path.exists()and not path.is_symlink(),'PROTECTED_LEDGER_MUST_REMAIN_ABSENT')
+  return controller.shared_budget_summary(root,config)
+ 
++SOURCE_DIRS=('.cargo','python','src','crates','tests','config','schemas','vendor')
++SOURCE_ROOT_FILES=('Cargo.toml','Cargo.lock','requirements.txt','requirements-control.txt')
++def automatic_source_names(root):
++ names=set()
++ for relative in SOURCE_DIRS:
++  directory=core.safe(root,relative)
++  if not directory.exists():continue
++  need(directory.is_dir(),'SOURCE_NAMESPACE_NOT_DIRECTORY')
++  for path in directory.rglob('*'):
++   rel=path.relative_to(root)
++   if '__pycache__'in rel.parts or 'target'in rel.parts or path.name.endswith('.pyc'):continue
++   need(not path.is_symlink(),'TRANSACTION_SOURCE_NAMESPACE_SYMLINK')
++   if path.is_file():core.safe(root,str(rel));names.add(str(rel))
++ for relative in SOURCE_ROOT_FILES:
++  path=core.safe(root,relative)
++  if path.exists():need(path.is_file(),'SOURCE_ROOT_NOT_FILE');names.add(relative)
++ return names
++
++def validate_original_source_transaction(root,context,rows):
++ """Fresh original byte proof with exact transaction exceptions, no active imports."""
++ freeze_ref=context['original_freeze_ref'];need(freeze_ref['path']=='evidence/source/freeze.json'and freeze_ref['sha256']==context['source_freeze_sha256'],'ORIGINAL_FREEZE_IDENTITY')
++ freeze=json.loads(core.checked(root,freeze_ref));artifacts=freeze['artifacts'];original={x['path']:x for x in artifacts};need(len(original)==len(artifacts),'DUPLICATE_FROZEN_SOURCE')
++ targets={x['target']:x for x in rows};need(len(targets)==len(rows),'DUPLICATE_TRANSACTION_TARGET')
++ for target,row in targets.items():
++  if row['before_expected']is None:need(target not in original,'CREATE_WAS_ORIGINAL_SOURCE')
++  else:
++   need(target in original,'TARGET_NOT_ORIGINAL_SOURCE');old=original[target];need(row['before_expected']=={'path':target,'bytes':old['bytes'],'sha256':old['sha256']},'TARGET_ORIGINAL_FREEZE_MISMATCH')
++  core.state(root,row);core.checked(root,row['after_candidate_ref'])
++  live=core.safe(root,target)
++  if live.exists():need(core.reference(root,live)in (row['before_expected'],dict(row['after_candidate_ref'],path=target)),'TRANSACTION_TARGET_SIZE_OR_BYTES_CHANGED')
++ for name,item in original.items():
++  # Archive snapshots are immutable even when the corresponding live target changes.
++  core.checked(root,{'path':item['archived_path'],'bytes':item['bytes'],'sha256':item['sha256']})
++  if name not in targets:core.checked(root,{'path':name,'bytes':item['bytes'],'sha256':item['sha256']})
++ original_auto={name for name in original if Path(name).parts[0]in SOURCE_DIRS or name in SOURCE_ROOT_FILES}
++ expected=set(original_auto)
++ for target,row in targets.items():
++  if row['before_expected']is None and core.safe(root,target).exists():expected.add(target)
++ need(automatic_source_names(root)==expected,'TRANSACTION_SOURCE_NAMESPACE_CHANGED')
++ return {'original_source_files':len(original),'transaction_targets':len(rows),'proof':'FRESH_FULL_BYTES_WITH_EXACT_BEFORE_AFTER_EXCEPTIONS'}
++
+ def validate_context(root,path,expected_sha,resume=None):
+  root=Path(root).resolve();path=core.safe(root,str(Path(path).relative_to(root)) if Path(path).is_absolute() else path);raw=path.read_bytes();need(sha(raw)==expected_sha,'INSTALL_CONTEXT_CHANGED');context=json.loads(raw)
+  need(context.get('status')=='CAPTURED_FUTURE_GRANULAR_SOURCE_INSTALL_CONTEXT_NOT_INSTALL_AUTHORIZATION','CONTEXT_SCOPE')
+@@ -98,7 +139,7 @@
+  need(fresh_budget(root)==context['budget_snapshot'],'FRESH_BUDGET_CHANGED');plan,authority=source_authority(root,context['source_authority']['projected_native_proof_ref']);need(context['source_authority']==authority,'CONTEXT_AUTHORITY_CHANGED')
+  for field,name in (('builder_ref','build_context.py'),('installer_ref','install.py'),('transaction_core_ref','transaction_core.py'),('protocol_ref','protocol.py')):
+   need(context.get(field)==core.reference(root,HERE/name),'EXACT_TOOL_CONTEXT_CHANGED:'+field)
+- rows=context['operations'];expected_names=plan['changed_paths']+['python/calibration_epoch_auditor_review.json'];need([r['target'] for r in rows]==expected_names and len(rows)==18,'EXACT_EIGHTEEN_SOURCE_OPERATIONS_REQUIRED')
++ rows=context['operations'];validate_original_source_transaction(root,context,rows);expected_names=plan['changed_paths']+['python/calibration_epoch_auditor_review.json'];need([r['target'] for r in rows]==expected_names and len(rows)==18,'EXACT_EIGHTEEN_SOURCE_OPERATIONS_REQUIRED')
+  source_rows={r['active_path']:r for r in plan['source_files']}
+  pointer_before=core.reference(root,root/'evidence/qualification/granular-complete-controller-model-successor-v1/history/calibration_epoch_auditor_review.json');pointer_before=dict(pointer_before,path='python/calibration_epoch_auditor_review.json')
+  for row in rows:
+--- v1/build_context.py
++++ v2/build_context.py
+@@ -18,7 +18,7 @@
+    else:unchanged.append(item['before_ref'])
+   pointer_target='python/calibration_epoch_auditor_review.json';operations.append({'target':pointer_target,'before_expected':core.reference(root,core.safe(root,pointer_target)),'after_candidate_ref':authority['staged_pointer_ref'],'operation':'REPLACE'})
+   need(all(core.state(root,row)in ('BEFORE','UNCHANGED')for row in operations),'SOURCE_BASELINE_CHANGED');need([r['target'] for r in operations]==plan['changed_paths']+[pointer_target],'OPERATION_ORDER_CHANGED');need(capture_state(root,paths)==before,'STATE_CHANGED_DURING_CONTEXT_CAPTURE')
+-  value={'schema_version':1,'status':'CAPTURED_FUTURE_GRANULAR_SOURCE_INSTALL_CONTEXT_NOT_INSTALL_AUTHORIZATION','source_authority':authority,'operations':operations,'unchanged_before_refs':unchanged,'protected_paths':{k:str(p.relative_to(root)) for k,p in paths.items()},'captured_state':before,'budget_snapshot':budget,'source_freeze_sha256':current_source,'builder_ref':core.reference(root,Path(__file__).resolve()),'installer_ref':core.reference(root,HERE/'install.py'),'transaction_core_ref':core.reference(root,HERE/'transaction_core.py'),'protocol_ref':core.reference(root,HERE/'protocol.py'),'captured_after_actual_calibration_complete':True,'new_source_freeze_or_gates_issued':False,'W_T_role_promotion_included':False}
++  value={'schema_version':1,'status':'CAPTURED_FUTURE_GRANULAR_SOURCE_INSTALL_CONTEXT_NOT_INSTALL_AUTHORIZATION','source_authority':authority,'operations':operations,'unchanged_before_refs':unchanged,'protected_paths':{k:str(p.relative_to(root)) for k,p in paths.items()},'captured_state':before,'budget_snapshot':budget,'source_freeze_sha256':current_source,'original_freeze_ref':core.reference(root,core.safe(root,'evidence/source/freeze.json')),'builder_ref':core.reference(root,Path(__file__).resolve()),'installer_ref':core.reference(root,HERE/'install.py'),'transaction_core_ref':core.reference(root,HERE/'transaction_core.py'),'protocol_ref':core.reference(root,HERE/'protocol.py'),'captured_after_actual_calibration_complete':True,'new_source_freeze_or_gates_issued':False,'W_T_role_promotion_included':False}
+   need(free(root)>=MIN_FREE,'APPROVED_DISK_HEADROOM_REQUIRED');core.create(output,encoded(value));return core.reference(root,output)
+ if __name__=='__main__':
+  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--output',required=True);p.add_argument('--projected-proof',required=True);p.add_argument('--projected-proof-sha256',required=True);a=p.parse_args();deny_external_and_reserve(a.root);print(json.dumps(build(a.root,a.output,dict(core.reference(a.root,core.safe(a.root,a.projected_proof)),sha256=a.projected_proof_sha256)),sort_keys=True,indent=2))
+--- v1/test_transaction.py
++++ v2/test_transaction.py
+@@ -28,7 +28,7 @@
+  if c['phase']=='backup' and path.name=='0.bin':(r/'ready').write_text('yes');time.sleep(60)
+ def apply(root,target,raw,mode):
+  m.atomic_replace(root,target,raw,mode)
+- if c['phase']=='apply' and target=='python/a.py':(r/'ready').write_text('yes');time.sleep(60)
++ if c['phase']=='apply' and target==c['rows'][0]['target']:(r/'ready').write_text('yes');time.sleep(60)
+ m.create=create
+ with m.campaign_lock(r):m.transaction(r,c['rows'],{k:Path(v) for k,v in c['paths'].items()},c['authorization'],apply_step=apply)
+ """
+@@ -99,7 +99,7 @@
+     root=Path(d).resolve();rows,paths,auth=fixture(root)
+     def mutate(root,target,raw,mode):
+      tool.atomic_replace(root,target,raw,mode)
+-     if target=='python/a.py':
++     if target==rows[0]['target']:
+       if kind=='ledger':paths['calibration'].write_bytes(b'external-change')
+       else:
+        p=root/'evidence/control/stop-resumed.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text('external-ack')
+--- v1/test_context.py
++++ v2/test_context.py
+@@ -16,7 +16,7 @@
+   target=r/'python/calibration_epoch_auditor_review.json';target.write_text('oldpointer');after=packet/'pointer';after.write_text('newpointer');authority={'staged_pointer_ref':p.core.reference(r,after),'projected_native_proof_ref':{'synthetic_fixture_only':True}}
+   history=r/'evidence/qualification/granular-complete-controller-model-successor-v1/history/calibration_epoch_auditor_review.json';history.parent.mkdir(parents=True);history.write_bytes(target.read_bytes())
+   paths={name:r/'evidence/raw'/(name+'.jsonl')for name in p.BLOCKS};paths['original_stop']=r/'evidence/control/stop-request.json';paths['calibration'].parent.mkdir(parents=True);paths['calibration'].write_text('{"record_type":"DISPATCH","attempt_id":"a"}\n{"record_type":"OUTCOME","attempt_id":"a"}\n');paths['original_stop'].parent.mkdir();paths['original_stop'].write_text('stop')
+-  receipt=r/'receipt.json';receipt.write_text(json.dumps({'result':{'state':'CAPTURE_COMPLETE'}}));campaign=types.SimpleNamespace(require_gate=lambda root,name:{'receipt_path':'receipt.json'});archive=types.SimpleNamespace(verify_sources=lambda root:'source');plan={'source_files':rows,'changed_paths':[x['active_path']for x in rows]}
++  freeze=r/'evidence/source/freeze.json';freeze.parent.mkdir(parents=True,exist_ok=True);freeze.write_text('{}');receipt=r/'receipt.json';receipt.write_text(json.dumps({'result':{'state':'CAPTURE_COMPLETE'}}));campaign=types.SimpleNamespace(require_gate=lambda root,name:{'receipt_path':'receipt.json'});archive=types.SimpleNamespace(verify_sources=lambda root:'source');plan={'source_files':rows,'changed_paths':[x['active_path']for x in rows]}
+   return packet,plan,authority,paths,campaign,archive
+  def test_builder18operations_two_creates_and_stale_source_refused(self):
+   with tempfile.TemporaryDirectory()as t:

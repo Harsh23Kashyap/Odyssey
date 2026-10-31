@@ -1,0 +1,157 @@
+{
+  "SDK": false,
+  "above_floor_plus_margin": true,
+  "absence": [
+    {
+      "absent": true,
+      "original_bytes": 262142952,
+      "original_mode": 493,
+      "parent_directory_present": true,
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/bootstrap"
+    },
+    {
+      "absent": true,
+      "original_bytes": 262142952,
+      "original_mode": 493,
+      "parent_directory_present": true,
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-ac53f6c5e4812c93"
+    },
+    {
+      "absent": true,
+      "original_bytes": 258050616,
+      "original_mode": 493,
+      "parent_directory_present": true,
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/bootstrap-0b3171af88d3854a"
+    },
+    {
+      "absent": true,
+      "original_bytes": 216486008,
+      "original_mode": 493,
+      "parent_directory_present": true,
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/local-run"
+    },
+    {
+      "absent": true,
+      "original_bytes": 216486008,
+      "original_mode": 493,
+      "parent_directory_present": true,
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-d77d03c989543cb5"
+    },
+    {
+      "absent": true,
+      "original_bytes": 215461576,
+      "original_mode": 493,
+      "parent_directory_present": true,
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-037dffbb9e1b48d4"
+    },
+    {
+      "absent": true,
+      "original_bytes": 214355928,
+      "original_mode": 493,
+      "parent_directory_present": true,
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/local_run-0278f1a7d5ef7d8e"
+    },
+    {
+      "absent": true,
+      "original_bytes": 214284416,
+      "original_mode": 493,
+      "parent_directory_present": true,
+      "path": "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug/deps/rust_instrumentation_fixture-bc4edaa9b900954f"
+    }
+  ],
+  "action_id": "be1d96b89403494d818067d64d693e8c",
+  "action_stdout_exit_join": true,
+  "all_selected_parent_dirs_present": true,
+  "archive_ref": {
+    "bytes": 312294868,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/archive.tar.gz",
+    "sha256": "394f85ca8e9fd77051c4269a68bff33e3d507aac747396788b23aae6d618cb90"
+  },
+  "decoded": {
+    "index_byte_equal": true,
+    "payload_bytes": 1380781496,
+    "stream_only_no_extraction": true,
+    "unexpected_members": 0,
+    "unique_payloads": 6
+  },
+  "floor_bytes": 51539607552,
+  "free_after_audit_bytes": 52979314688,
+  "index_ref": {
+    "bytes": 4601,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/index.json",
+    "sha256": "41fea933b5fb9e17370296993a7a523d9940de85bc34ee99948d6f492a508274"
+  },
+  "initial_harness_refusal": {
+    "reason": "Compared original index rows directly to richer plan rows; corrected exact normalized path/SHA/full-original-stat equality before any fullstream verification. No mutation or cleanup occurred.",
+    "tool_chunk": "109b74"
+  },
+  "locks": false,
+  "margin_bytes": 134217728,
+  "mutation_or_unlink": false,
+  "no_directory_removal_claim_scope": "Exact reviewed tool+terminal/progress prove selected-file-only operation; no independent whole-filesystem before/after inventory.",
+  "ordinary_controls": {
+    "ack_absent": true,
+    "action_inputs_prove_stop_ack_unchanged": false,
+    "limitation": "Native action inputs empty; current stop/ACK checked, no independent pre-action stop/ACK snapshot. Ledger equality only against cited earlier failure snapshot.",
+    "prior_failure_snapshot_observed_utc": "2026-10-31T20:30:14.669651+00:00",
+    "query_ledger_equal_prior_failure_snapshot": true,
+    "reclaim_action_started_utc_ns": 1793479232119207000,
+    "stop_matches_known_sha256": true
+  },
+  "progress_count": 8,
+  "protected_data_access": false,
+  "protected_refs_verified": [
+    {
+      "bytes": 15129345,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d"
+    },
+    {
+      "bytes": 7610,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "f001a0efd3f26f2b9cfd346b09b08385699ce224dc22d6f48c8e0a02c1957c07"
+    },
+    {
+      "bytes": 965441,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "90f8e7b1b1561cc70328054d12ed8b21a6fc9fcdab35926b46cea62647f1dfbf"
+    },
+    {
+      "bytes": 7218,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_runtime_binding.json",
+      "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e"
+    },
+    {
+      "bytes": 8641,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_auditor_contract.json",
+      "sha256": "c99f0bf34d4e94cad297443f07bb7fffbb2a4981eece9a06275f23257fa4a444"
+    },
+    {
+      "bytes": 244,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_auditor_review.json",
+      "sha256": "8fb000cfa54cbbcab4444f7da5332d71cbd3cb58ca04c8cc2fde4ed597c001ef"
+    },
+    {
+      "bytes": 29785729,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d/worker.zip",
+      "sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+    },
+    {
+      "bytes": 5840594,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/artifacts/c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d/telemetry-layer.zip",
+      "sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7"
+    }
+  ],
+  "restoration_policy_file_verified": {
+    "bytes": 345,
+    "path": "evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/restore-policy.json",
+    "sha256": "dbb5c46fa953d9eb6c4d0c7f0ed54e521eedf6b0c287fc8e04d86ee85e0339d9"
+  },
+  "restoration_policy_sha256": "dbb5c46fa953d9eb6c4d0c7f0ed54e521eedf6b0c287fc8e04d86ee85e0339d9",
+  "root_review_ref": {
+    "bytes": 3578,
+    "path": "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/old-host-debug-preservation-actual-v1/root-reclaim-review-v6.json",
+    "sha256": "25024f8f0520e9707b3211fe069fad078415b2b4f109021abe8251804d8fa1b5"
+  },
+  "status": "INDEPENDENTLY_VERIFIED_LOSSLESS_ARCHIVE_AND_EXACT_EIGHT_RECLAIM_NOT_DISPATCH_ADMISSION"
+}
