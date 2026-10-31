@@ -1,0 +1,51 @@
+{
+  "fresh_bridge_validation_performed": false,
+  "raw_ledger_content_read": false,
+  "refs": [
+    {
+      "bytes": 179339,
+      "path": "python/controller.py",
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "bytes": 83458,
+      "path": "python/campaign.py",
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "bytes": 92423,
+      "path": "python/archive_auditor_session.py",
+      "sha256": "255a7622d7b406b6641cd6c6ebb3fcf7990afd2b33df472ef582cce719ae0a9d"
+    },
+    {
+      "bytes": 7298681,
+      "path": "python/archive_auditor_binding.json",
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+    },
+    {
+      "bytes": 8741,
+      "path": "evidence/qualification/platform-context-v15/metadata/compatibility-v15-r2/compatibility-receipt.json",
+      "sha256": "b8b42880d1b50914214a9474b8fd927c7375eba04a61683e1802874ba4050a03"
+    },
+    {
+      "bytes": 4578,
+      "path": "evidence/actions/811629329c62463b8210ed62a88da01b/native-preflight.json",
+      "sha256": "1d17585279eb1c91cdd21fa2e12351d5d729728919e580a921e420595e730aec"
+    },
+    {
+      "bytes": 5600,
+      "path": "evidence/actions/811629329c62463b8210ed62a88da01b/terminal.json",
+      "sha256": "1ac3e691b6de89fca0e1669ba07c4b7bdd1fc0e87ad33d8e97f9e9309433bf76"
+    },
+    {
+      "bytes": 3455,
+      "path": "evidence/actions/14f03cedeebc4f36b4b0b36755a669c5/native-preflight.json",
+      "sha256": "1b59d6812346882f3377a3ab1d722d5d20766e5216b8f4815092f140f7111b58"
+    },
+    {
+      "bytes": 5585,
+      "path": "evidence/actions/14f03cedeebc4f36b4b0b36755a669c5/terminal.json",
+      "sha256": "edfa2b889c1ef404d5e7a6066f3b8ae3c8935b8f228638d274f8cce791ef2f04"
+    }
+  ]
+}

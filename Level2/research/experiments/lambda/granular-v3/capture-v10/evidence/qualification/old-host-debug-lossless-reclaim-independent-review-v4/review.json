@@ -1,0 +1,32 @@
+{
+  "status": "SOURCE_ONLY_SCOPED_GO_EXACT_VERIFIED_PACK_INTENT_REF_NOT_ACTUAL_RECLAIM_APPROVAL",
+  "inventory_sha256": "705df176fc0d0c7cfbb9e09f84e8bc21819cbebe6c5d05c69ebb6e8744575f8c",
+  "blocking_findings": [],
+  "tests": [
+    {
+      "action_id": "f5dbbf0e4ac547a8a603dc3348b95039",
+      "tests": 14,
+      "result": "PASS",
+      "scope": "Synthetic archive/reclaim/native temp campaignlock +realrg selfmetadata CLI roundtrip and tamper guards; no real host deletion."
+    },
+    {
+      "action_id": "a88c18e9780540ec9bba5b36c3c02288",
+      "result": "PASS",
+      "scope": "Read-only actual verified_pack_intent helper joins genuine receipt/index/plan and matches independent actual preservation assessment pack_intent_ref. No archive/source body hash, lock or reclaim."
+    }
+  ],
+  "verified": [
+    "All frozen inventory members verified. ASTdelta versusV3 only new verified_pack_intent and narrow _reclaim selfref addition; pack/census/lock/liveness/headroom/metadata/source/progress/recovery unchanged.",
+    "Only canonical siblingpack-intent.json allowed after exact archive-receipt.json/archive.tar.gz/index.json same-parent constraints, original current pinnedplan canonical indexbytes/all8metadata match, strict PACK_STARTED status/inspection shape and zero/false liveness fields.",
+    "Every declared historical inspection ref must equal exactknownplanprotected/historical refs and its currentbytes; one exact derived packintentref added to census, no directory or arbitrarymetadata wildcard.",
+    "Same packintentbytes checked beforeeachunlink, included explicitly in everyfreshcensus alongside exactreceipt/index/review/intent/progress refs. Any changedpackintent or siblingindex refuses beforeunlink.",
+    "Actual V3 failure503a08a120fc450bb6eea820ef56da38 preserved. New actual metadata check identifies exactly the previously fullstream-assessed packintent, not new archival proof or changedoriginals.",
+    "NewV4 rootreview must bind V4toolhash; V3review cannot authorize successor. Actual archive/index/originalbyte provenance remains original8fa+60434 independentassessment, no overwrite or relabel."
+  ],
+  "limits": [
+    "Rootcalibration active11444 remains exclusive owner; reviewer acquired no real campaignlock and made no actualretry/unlink.",
+    "Source/tests do not replace separately reviewed exactrootV4 removal scope or fresh fullsource/archive/liveness/census/headroom checks at actualoperation.",
+    "ActualCLI test replaces onlysyntheticplan/root/ps/lsof/git host probes; actualpack/decode/rg/reclaim/native temporarylock exercised. No claim realprocess absence or actualunlinkedfiles.",
+    "Root remainssoleexecutor. No cloud/Cargo/heavyoldpayloadhash/source/gate mutation."
+  ]
+}

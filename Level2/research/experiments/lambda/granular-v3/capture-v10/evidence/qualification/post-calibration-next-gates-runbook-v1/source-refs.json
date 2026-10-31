@@ -1,0 +1,45 @@
+{
+  "scope": "READ_ONLY_NEXT_GATE_RUNBOOK_NOT_EXECUTION_APPROVAL",
+  "refs": [
+    {
+      "path": "python/controller.py",
+      "bytes": 179339,
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "path": "python/campaign.py",
+      "bytes": 83458,
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "path": "python/platform_logs.py",
+      "bytes": 28393,
+      "sha256": "9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292"
+    },
+    {
+      "path": "python/calibration_epoch_platform.py",
+      "bytes": 7208,
+      "sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v3/protocol.py",
+      "bytes": 14498,
+      "sha256": "63541d47438b7d4dd9ee5201649275a6f30efa4c43c4bc8a16fff6f3dfa58ac9"
+    },
+    {
+      "path": "evidence/qualification/granular-source-installation-tool-v3/build_context.py",
+      "bytes": 3573,
+      "sha256": "fc987b1e349b5e4e6b6b415b1f51cc93c76eaf7fc389a528d9b0cb96012ecde4"
+    },
+    {
+      "path": "evidence/qualification/c21-generic-runtime-bridge-audit-v1/inventory.json",
+      "bytes": 709,
+      "sha256": "6f0fe49f6aa0422f4bc6749c0a33fbaa50139d1962b305d1d9b3f7a86fc3f879"
+    },
+    {
+      "path": "evidence/qualification/c21-generic-runtime-bridge-audit-v1/source-refs.json",
+      "bytes": 1797,
+      "sha256": "60484ae65ac5d0bc0227bb2f935831d32db24a75f913e19bd4e66200349c444f"
+    }
+  ]
+}
