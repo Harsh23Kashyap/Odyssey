@@ -233523,3 +233523,10 @@ The ordinary-ledger rate audit covered 12 new dispatches/outcomes in the current
 The earlier provisional 5–8 day whole-project estimate is not supported at this unoptimized rate. If all 38 remaining permitted calls in this batch are needed, the observed dispatch spacing alone projects 2.83–3.49 hours, plus closure; native completion may occur earlier. This is a conditional batch estimate, not a whole-project ETA. The existing reviewed shadow comparison is the next performance evidence to collect after the live lock is released; full scientific and integrity checks remain required.
 
 [Rate assessment](capture-v10/evidence/qualification/current-max50-throughput-audit-v1/ASSESSMENT.md), inventory SHA-256 `c0391f3160964114947b406faac320d696b0b816e38e46431c3fc2ea238ba19c`. No protected block data was inspected.
+
+
+### Fresh V4 proof runner: prepared and independently reviewed
+
+The source-only proof successor binds the actual V4 candidate, finite source review and staged pointer. Independent review verified the unchanged guard, fresh complete source checks before and after, two independent full native-map comparisons, all 24,413 native inputs, package/ZIP checks and output limits. Fourteen synthetic tests passed. The strong descriptor verifier checks the real action/subprocess provenance and uses the recorded interpreter as historical provenance without recreating a vanished executable.
+
+[Independent review](capture-v10/evidence/qualification/granular-v4-projection-proof-independent-review-v1/review.json), SHA-256 `ffe861637893d922ceaee0877aeb8ff203a0ab69bfb8b6e76d84caff6296fb26`. No actual V4 proof has run. After the current batch settles and releases its lock, check ACK cleanup and headroom, perform the separately reviewed disk reclaim if its guards pass, then the source-throughput comparison and fresh V4 proof as applicable. These operations cannot bypass the actual capture-qualification gates.
