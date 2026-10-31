@@ -1,0 +1,11 @@
+--- before/python/archive.py
++++ candidate/python/archive.py
+@@ -347,6 +347,8 @@
+                 from budget_policy import _safe_engineering_decision_path
+                 decision, _ = _safe_engineering_decision_path(root, decision_reference)
+                 sources.append(decision)
++    from output_fixture_contract import archived_catalog_source_paths
++    sources.extend(archived_catalog_source_paths(root))
+     return sorted(set(sources))
+ 
+ 

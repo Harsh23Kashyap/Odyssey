@@ -1,0 +1,9 @@
+# Future composed source V4: reserve publication
+
+SOURCE ONLY. V3 preserved unchanged. No future review/pointer, projection, full qualification, freeze/build, installation, SDK, lock or real protected metadata access.
+
+The finite tree has66candidatefiles/63managedsubjects. Actual20sourcechanges comprise18replacements+2existingnewpopulationmodules; a separately reviewed future pointer would make21installation operations. Only6candidatefiles differ V3: actions.py, record_command.py, archive_auditor_session.py, the finite contract, issuer-pins and adapter-pins. Both operational sourcefiles exactly equal reviewed reserve-publication-source-candidate-v2; auditor adds only those2literal managedpaths; all existing pin entries recomputed against final overrides/current unchanged sources. Frozen scientific runtime/legacy/actions remains unchanged.
+
+composition.json records exact current beforeimages, independent copied beforeimages, final candidate refs, preservedV3inventory and reserveV2inventory. diffs/ records full before/final source deltas. compose.py records construction, not an execution/promotion entrypoint (new destination must not exist). Original inherited V3 source-reference records remain historical provenance, not new V4 approval.
+
+Next: independent final finite63 source review/parser + genuine future pointer; new exact bound projection/descriptor; narrow21-operation installer successor retaining core8fe and full resume body/namespace checks; normal actual local qualification/freeze/build/canonical/gate renewal. Existing19-operation installer and V3 review/projection are inapplicable to this new subject. No worker-byte equality claim is made. Future reserve root wrapper must explicitly opt in --sealed-reserve at the top recorded boundary, retain child scope, and verify redacted terminal/gate joins before real use. Ordinary receipt compatibility is covered synthetically but full production regression remains pending.

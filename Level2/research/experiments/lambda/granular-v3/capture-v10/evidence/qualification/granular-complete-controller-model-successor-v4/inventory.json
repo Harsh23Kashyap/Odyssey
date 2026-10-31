@@ -1,0 +1,885 @@
+{
+  "files": [
+    {
+      "bytes": 1955,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/RUNBOOK.md",
+      "sha256": "2cdd097b24c88baa187b1f0dc1bf415414c20cf83902d79d9e154e4186a473da"
+    },
+    {
+      "bytes": 7577,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+      "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+    },
+    {
+      "bytes": 13514,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "bytes": 22368,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/archive.py",
+      "sha256": "e33870ea6735048e4393ff9a2e3ae7530452b5ee0983787f9b4c16e3f177f2e4"
+    },
+    {
+      "bytes": 7298681,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/archive_auditor_binding.json",
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+    },
+    {
+      "bytes": 92423,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/archive_auditor_session.py",
+      "sha256": "255a7622d7b406b6641cd6c6ebb3fcf7990afd2b33df472ef582cce719ae0a9d"
+    },
+    {
+      "bytes": 11066,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/auxiliary_roles.py",
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+    },
+    {
+      "bytes": 23969,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/calibration_epoch_admission.py",
+      "sha256": "140081b03e9faa1e4fc0e2bc11de5e1aa1933664d5b54281a4b48d61c20cea07"
+    },
+    {
+      "bytes": 8641,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/calibration_epoch_auditor_contract.json",
+      "sha256": "c99f0bf34d4e94cad297443f07bb7fffbb2a4981eece9a06275f23257fa4a444"
+    },
+    {
+      "bytes": 4721448,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/calibration_epoch_binding.json",
+      "sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078"
+    },
+    {
+      "bytes": 7208,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/calibration_epoch_platform.py",
+      "sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd"
+    },
+    {
+      "bytes": 2993,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/calibration_epoch_reference_map.py",
+      "sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f"
+    },
+    {
+      "bytes": 9982,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/calibration_epoch_runtime.py",
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "bytes": 7218,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/calibration_epoch_runtime_binding.json",
+      "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e"
+    },
+    {
+      "bytes": 83458,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/campaign.py",
+      "sha256": "bfff85373da71ea868c7145bc2e8a77c2d8261b3c010f980f773d36528cd7bbf"
+    },
+    {
+      "bytes": 179339,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/controller.py",
+      "sha256": "2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da"
+    },
+    {
+      "bytes": 20914,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/helper_capture.py",
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "bytes": 1267,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/layer_boundary.py",
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472"
+    },
+    {
+      "bytes": 64,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/__init__.py",
+      "sha256": "cce628792d9e89dabff4eeb21a856994036bdfc8b07c2f0bba377b007cdaff86"
+    },
+    {
+      "bytes": 5542,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/analysis/model-protocol.json",
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+    },
+    {
+      "bytes": 9461,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/auxiliary.py",
+      "sha256": "e62bc6d736397b732b357c888d2a2ae2e25205bcf90683af3a495b172db9f066"
+    },
+    {
+      "bytes": 3221,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/cli.py",
+      "sha256": "7c9a4ed3a7be7c77a7fcf1d4c9e0ecbe129a58c864a793dbaa3075dd8a9dd8b0"
+    },
+    {
+      "bytes": 597,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/controller_bridge.py",
+      "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867"
+    },
+    {
+      "bytes": 6705,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/excluded.py",
+      "sha256": "dd8d9a48b8d93c686fd76db5dd582134eb30a3bd5c3a86ab09e5e74f1272aa05"
+    },
+    {
+      "bytes": 587,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/issuer-pins.json",
+      "sha256": "e2a2b5379b5bc8fcf66e7d12c4998d534c9118fd858726561b6285bc3eb71ae4"
+    },
+    {
+      "bytes": 10944,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    {
+      "bytes": 2988,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/operations_hook.py",
+      "sha256": "a8f6850ebae739a5a54417e74b999a698cd87dc5a03c2d00d60f55c234272fa9"
+    },
+    {
+      "bytes": 26681,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/pipeline.py",
+      "sha256": "90efb4d1d4fba86543aefe3704e240333c79f179e5e6d9dc148a8291075442bb"
+    },
+    {
+      "bytes": 2149,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/promotion.py",
+      "sha256": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc"
+    },
+    {
+      "bytes": 2345,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/refit.py",
+      "sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a"
+    },
+    {
+      "bytes": 4625,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/adapter-pins.json",
+      "sha256": "3952876c3d04e9cfe5f1047ecfff7106dcc983f49f8dca750785f922860b8a38"
+    },
+    {
+      "bytes": 19642,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/core.py",
+      "sha256": "711c11af4d1b13bea8b4f386e72694897ecbbc1e8e7db95b804cb70371effe0b"
+    },
+    {
+      "bytes": 14292,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/foundation.py",
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229"
+    },
+    {
+      "bytes": 9165,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/T_descriptor_selector.py",
+      "sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626"
+    },
+    {
+      "bytes": 13514,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "bytes": 17578,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/application_timing.py",
+      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825"
+    },
+    {
+      "bytes": 3363,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/closure.json",
+      "sha256": "6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae"
+    },
+    {
+      "bytes": 11417,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "bytes": 8098,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/historical_transfer.py",
+      "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c"
+    },
+    {
+      "bytes": 9729,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/historical_v2_inference.py",
+      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343"
+    },
+    {
+      "bytes": 76136,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/legacy_science.py",
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
+    },
+    {
+      "bytes": 10030,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/plan_diff.py",
+      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b"
+    },
+    {
+      "bytes": 21014,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/reporting.py",
+      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9"
+    },
+    {
+      "bytes": 9060,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/rust_debug.py",
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
+    },
+    {
+      "bytes": 11417,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/static_descriptor_parser.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "bytes": 12128,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/legacy/workloads.py",
+      "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7"
+    },
+    {
+      "bytes": 24010,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/runtime/schema4.py",
+      "sha256": "48c6a59e5fcc925a74900d92da4d42cceb01a03a3a7723dc1e125475fabc5a70"
+    },
+    {
+      "bytes": 1774,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/model_production_adapter/scientific_loader.py",
+      "sha256": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735"
+    },
+    {
+      "bytes": 10637,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/output_fixture_contract.py",
+      "sha256": "fd69670bec395a331ea82ade577aea1c9313699deeb2f1e67ffbfadf2883beb2"
+    },
+    {
+      "bytes": 28393,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/platform_logs.py",
+      "sha256": "9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292"
+    },
+    {
+      "bytes": 852,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/record_command.py",
+      "sha256": "6bf9dedcf41e74869891331d8a394f54c4cd732d3b94ca9dbce5c47cb73373b9"
+    },
+    {
+      "bytes": 53942,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/remote_archive.py",
+      "sha256": "b16659fa8def2faccf58c8a4fc039b7cca24f96de4921e66a7aed92494c3a66a"
+    },
+    {
+      "bytes": 3646,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/t_witness.py",
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66"
+    },
+    {
+      "bytes": 23614,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/python/worker_roles.py",
+      "sha256": "daaf96a424ff1c98a1eaf1bf0ed32b58a86a1f240e31d70100a1398c2201f7ef"
+    },
+    {
+      "bytes": 42673,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_archive_auditor_session.py",
+      "sha256": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349"
+    },
+    {
+      "bytes": 4719,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_controller_auditor_dispatch_gate.py",
+      "sha256": "c35d879f12d334aa660e8c17bc991b0c4907c6bc362c95e6de22d1c0363224d7"
+    },
+    {
+      "bytes": 28340,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_controller_auditor_generation_bridge.py",
+      "sha256": "e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28"
+    },
+    {
+      "bytes": 8405,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_controller_auditor_recovery.py",
+      "sha256": "abe055886c341678baa87ab7170b501ea266b7a73de73ee60a77fed6c9b64ca7"
+    },
+    {
+      "bytes": 33493,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_controller_partial_audit.py",
+      "sha256": "fbc3dadfb442c7cbae534e495a94fe21aad4f4cebe6ae5cdc7b2e638097428e7"
+    },
+    {
+      "bytes": 23700,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_operations.py",
+      "sha256": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5"
+    },
+    {
+      "bytes": 17063,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_platform_logs.py",
+      "sha256": "4678bccd3b670df5e755a11b542d4553114ae6f781ef474b043f90f5a36bff81"
+    },
+    {
+      "bytes": 4537,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_platform_scope.py",
+      "sha256": "ea758a3df23594e8463d91ecc887fd3b492aede031019eca914979e4fcedf79e"
+    },
+    {
+      "bytes": 18233,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_recorder_fail_stop.py",
+      "sha256": "026c3a66219f75adc935e8774f25ee6dc36897db71b934bcd44a90e2252abb08"
+    },
+    {
+      "bytes": 9196,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_remote_archive_partial_not_run.py",
+      "sha256": "4328a1ebae372cb87cbbb6ce5ccc480c8c9a8b3192a3a6723ba2204cc8256fa5"
+    },
+    {
+      "bytes": 26731,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/before/tests/test_session_rotation.py",
+      "sha256": "3147d95053a82cfc546fecae4f49f62e39e3f4a8d97c298aac0e1a67adbb2da5"
+    },
+    {
+      "bytes": 3464,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/cache-test-output.txt",
+      "sha256": "186a27b2b09d218f1c023cd9da5defb65cbf83b161754a0c7745854dfdc9b14a"
+    },
+    {
+      "bytes": 7577,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+      "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+    },
+    {
+      "bytes": 17402,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/actions.py",
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "bytes": 22494,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/archive.py",
+      "sha256": "e04b7d4991debb1d17ac9fb5318e56e2444baffb0bdd2289d8d1ed2726c539b4"
+    },
+    {
+      "bytes": 7298681,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/archive_auditor_binding.json",
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+    },
+    {
+      "bytes": 92991,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/archive_auditor_session.py",
+      "sha256": "07f76a6420a01812a955fd61934071c5a4b4a0beb4897bcafc2c870e560f8e86"
+    },
+    {
+      "bytes": 11066,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/auxiliary_roles.py",
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+    },
+    {
+      "bytes": 24178,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/calibration_epoch_admission.py",
+      "sha256": "7aac967dd0e1c772cae74655dfd0a9e2e1674fc9f0faefbb92c3c69b374f9bf7"
+    },
+    {
+      "bytes": 9289,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/calibration_epoch_auditor_contract.json",
+      "sha256": "676856002d54fb22c42d12498e5418bb70247a3024249a8775d50534d5b27623"
+    },
+    {
+      "bytes": 4721448,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/calibration_epoch_binding.json",
+      "sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078"
+    },
+    {
+      "bytes": 7208,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/calibration_epoch_platform.py",
+      "sha256": "d5f427b425a54a67773f972e890f823b067b429a7ee2b65e790ccb3c7bbba8dd"
+    },
+    {
+      "bytes": 2993,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/calibration_epoch_reference_map.py",
+      "sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f"
+    },
+    {
+      "bytes": 9982,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/calibration_epoch_runtime.py",
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "bytes": 7218,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/calibration_epoch_runtime_binding.json",
+      "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e"
+    },
+    {
+      "bytes": 83747,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/campaign.py",
+      "sha256": "16c7409256d6ad94a668298252ef2ba70bbb8b41add26bd11120aa72f7658784"
+    },
+    {
+      "bytes": 179855,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/controller.py",
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "bytes": 20914,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/helper_capture.py",
+      "sha256": "31b9f0528d1a81b28f44dc154844f592bba27d3fe3d24c04f8d9667af2789208"
+    },
+    {
+      "bytes": 1267,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/layer_boundary.py",
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472"
+    },
+    {
+      "bytes": 64,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/__init__.py",
+      "sha256": "cce628792d9e89dabff4eeb21a856994036bdfc8b07c2f0bba377b007cdaff86"
+    },
+    {
+      "bytes": 5542,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/analysis/model-protocol.json",
+      "sha256": "96a71ee14297ce2522480d452f616a04aed507415631b9633efce68504a13486"
+    },
+    {
+      "bytes": 9489,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/auxiliary.py",
+      "sha256": "bf486898083bbe82eeb7547714ab7248b01bf81f99223c0a1b8bb10494955bce"
+    },
+    {
+      "bytes": 3221,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/cli.py",
+      "sha256": "7c9a4ed3a7be7c77a7fcf1d4c9e0ecbe129a58c864a793dbaa3075dd8a9dd8b0"
+    },
+    {
+      "bytes": 597,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/controller_bridge.py",
+      "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867"
+    },
+    {
+      "bytes": 6705,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/excluded.py",
+      "sha256": "dd8d9a48b8d93c686fd76db5dd582134eb30a3bd5c3a86ab09e5e74f1272aa05"
+    },
+    {
+      "bytes": 587,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/issuer-pins.json",
+      "sha256": "521aaeb33217851304dc8d13bc70fd373a37e0d74d220072b49eb977385346db"
+    },
+    {
+      "bytes": 10944,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/native_issuer.py",
+      "sha256": "77aa22bd4b8c856bd5c1251ad80b1d84cb2533e21ddf5874fe8a49532b339819"
+    },
+    {
+      "bytes": 3616,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/operations_hook.py",
+      "sha256": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd"
+    },
+    {
+      "bytes": 26817,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/pipeline.py",
+      "sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419"
+    },
+    {
+      "bytes": 4249,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/population.py",
+      "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+    },
+    {
+      "bytes": 6851,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/population_assembler.py",
+      "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+    },
+    {
+      "bytes": 2149,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/promotion.py",
+      "sha256": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc"
+    },
+    {
+      "bytes": 2345,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/refit.py",
+      "sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a"
+    },
+    {
+      "bytes": 4625,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/adapter-pins.json",
+      "sha256": "519c33d4b89f97e623aa2f21c20eaa9d2a1d84ee4a2462d791daca00fb23657f"
+    },
+    {
+      "bytes": 22981,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/core.py",
+      "sha256": "15377106ac1fb17e9b977dd0d369ee34656f890bb6a0c2038035189592a9de8e"
+    },
+    {
+      "bytes": 14292,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/foundation.py",
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229"
+    },
+    {
+      "bytes": 9165,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/T_descriptor_selector.py",
+      "sha256": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626"
+    },
+    {
+      "bytes": 13514,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/actions.py",
+      "sha256": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b"
+    },
+    {
+      "bytes": 17578,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/application_timing.py",
+      "sha256": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825"
+    },
+    {
+      "bytes": 3363,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/closure.json",
+      "sha256": "6a502d785926bdfe2781308fe36a58c0602158ecad4504a11dbb8eeaaa113fae"
+    },
+    {
+      "bytes": 11417,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/frozen_parser/extract_descriptors.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "bytes": 8098,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/historical_transfer.py",
+      "sha256": "5cdb18c08d7e4eefde7f82f4b26f5d0d260ed85a0213f90160b3e17cbcb8ed7c"
+    },
+    {
+      "bytes": 9729,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/historical_v2_inference.py",
+      "sha256": "14aec48587a3e5eb649fec6d4c709190a638877a3dcf97b8fbafb4b7feb11343"
+    },
+    {
+      "bytes": 76136,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/legacy_science.py",
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
+    },
+    {
+      "bytes": 10030,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/plan_diff.py",
+      "sha256": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b"
+    },
+    {
+      "bytes": 21014,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/reporting.py",
+      "sha256": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9"
+    },
+    {
+      "bytes": 9060,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/rust_debug.py",
+      "sha256": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"
+    },
+    {
+      "bytes": 11417,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/static_descriptor_parser.py",
+      "sha256": "bfadd3664082a3838dd5f666006c41c5dda6200c975fe06fd0fbe47fc03f915e"
+    },
+    {
+      "bytes": 12128,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/legacy/workloads.py",
+      "sha256": "2fadf193609d5072314c953d84aa9f2a6153f6e7a46cc8608422306b8954bec7"
+    },
+    {
+      "bytes": 30840,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/runtime/schema4.py",
+      "sha256": "fbdd1e13c3b3a4644b2916a083bce5cd76a7dd4f950648ba12aa349d72f43bdb"
+    },
+    {
+      "bytes": 1774,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/model_production_adapter/scientific_loader.py",
+      "sha256": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735"
+    },
+    {
+      "bytes": 13258,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/output_fixture_contract.py",
+      "sha256": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d"
+    },
+    {
+      "bytes": 28393,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/platform_logs.py",
+      "sha256": "9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292"
+    },
+    {
+      "bytes": 1020,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/record_command.py",
+      "sha256": "c3c314086a920fbacd1a07d08faa826ef6816369fff82f3c552520c2a2ab1f31"
+    },
+    {
+      "bytes": 57700,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/remote_archive.py",
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    },
+    {
+      "bytes": 3646,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/t_witness.py",
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66"
+    },
+    {
+      "bytes": 23713,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/python/worker_roles.py",
+      "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
+    },
+    {
+      "bytes": 42673,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_archive_auditor_session.py",
+      "sha256": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349"
+    },
+    {
+      "bytes": 4719,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_controller_auditor_dispatch_gate.py",
+      "sha256": "c35d879f12d334aa660e8c17bc991b0c4907c6bc362c95e6de22d1c0363224d7"
+    },
+    {
+      "bytes": 28340,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_controller_auditor_generation_bridge.py",
+      "sha256": "e7c453c863bd7d042c9b69e45045e84b1ea308aabbb4c6fe3feaf68a4b939e28"
+    },
+    {
+      "bytes": 8405,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_controller_auditor_recovery.py",
+      "sha256": "abe055886c341678baa87ab7170b501ea266b7a73de73ee60a77fed6c9b64ca7"
+    },
+    {
+      "bytes": 33493,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_controller_partial_audit.py",
+      "sha256": "fbc3dadfb442c7cbae534e495a94fe21aad4f4cebe6ae5cdc7b2e638097428e7"
+    },
+    {
+      "bytes": 23700,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_operations.py",
+      "sha256": "ce162b61bf63bb59b6141fe64f31099074a10cfcc1d5c175f7a7bd8d4dafc8d5"
+    },
+    {
+      "bytes": 17063,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_platform_logs.py",
+      "sha256": "4678bccd3b670df5e755a11b542d4553114ae6f781ef474b043f90f5a36bff81"
+    },
+    {
+      "bytes": 4537,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_platform_scope.py",
+      "sha256": "ea758a3df23594e8463d91ecc887fd3b492aede031019eca914979e4fcedf79e"
+    },
+    {
+      "bytes": 18233,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_recorder_fail_stop.py",
+      "sha256": "026c3a66219f75adc935e8774f25ee6dc36897db71b934bcd44a90e2252abb08"
+    },
+    {
+      "bytes": 9196,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_remote_archive_partial_not_run.py",
+      "sha256": "4328a1ebae372cb87cbbb6ce5ccc480c8c9a8b3192a3a6723ba2204cc8256fa5"
+    },
+    {
+      "bytes": 26731,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/candidate/tests/test_session_rotation.py",
+      "sha256": "3147d95053a82cfc546fecae4f49f62e39e3f4a8d97c298aac0e1a67adbb2da5"
+    },
+    {
+      "bytes": 3507,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/compose.py",
+      "sha256": "23f951404bb3e4a5f0f68adfedea3899679727cc0d1c57b328c5f876c7213c61"
+    },
+    {
+      "bytes": 58150,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/composition.json",
+      "sha256": "28c567472af3e234421908bce2e3fa98aa0a0c5bfc0231755e871d2107d7540a"
+    },
+    {
+      "bytes": 2190,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python/calibration_epoch_auditor_contract.json.diff",
+      "sha256": "7f01ec0eb91d84cb97f587679abf4fb40f4d1cbd0ce57f3466bb0a322afb0554"
+    },
+    {
+      "bytes": 1111,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python/model_production_adapter/runtime/adapter-pins.json.diff",
+      "sha256": "e4b9eed099965e38493e885e0a34cded7ee7539aa6a9ce718fe94044d8062342"
+    },
+    {
+      "bytes": 5428,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python/remote_archive.py.diff",
+      "sha256": "8399dfb34248ccc4a102f8b70fc8ab6fec18166cb64f3244c5fa3b70bd188fb9"
+    },
+    {
+      "bytes": 8410,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__actions.py.diff",
+      "sha256": "eed0e344ef8c3f055a21b5b6bc88096e2bece8a4d15a9012b79b921d0337e129"
+    },
+    {
+      "bytes": 452,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__archive.py.diff",
+      "sha256": "7474cebfdccd49c29d20940083fcb5792fff3f312f52df8d16d827958605c67e"
+    },
+    {
+      "bytes": 5518,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__archive_auditor_session.py.diff",
+      "sha256": "adfa0b29334c137aac55389161c4b537b34aae6faaeafecd52614d6806ee8839"
+    },
+    {
+      "bytes": 1497,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__calibration_epoch_admission.py.diff",
+      "sha256": "3ae006cacd6908cbf1872d0bbb08c8aee42941265f6428afd0b0c53b208fa50d"
+    },
+    {
+      "bytes": 7580,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__calibration_epoch_auditor_contract.json.diff",
+      "sha256": "bc95ad45ca3a2e27ba7a2cefee7f97130406acf81defc22fdb4d59a87b8e3cb5"
+    },
+    {
+      "bytes": 2360,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__campaign.py.diff",
+      "sha256": "b653960a9033b878f9974cd0f90214c4b1024613e313c25ad0106ff7ddea0f8c"
+    },
+    {
+      "bytes": 3853,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__controller.py.diff",
+      "sha256": "bc465fed172679a48ba7e25cdd76f57eb97c2e01f4d301d4eaa31c9271be7335"
+    },
+    {
+      "bytes": 3047,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__model_production_adapter__auxiliary.py.diff",
+      "sha256": "594b7681732c9d072648ef4d411d4f7e0b2e3508595067b043417387fab8aa85"
+    },
+    {
+      "bytes": 931,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__model_production_adapter__issuer-pins.json.diff",
+      "sha256": "91478d9aa15c794935bc94e9e90dcf07dfcf3866462e45fb21978efb47ee4b15"
+    },
+    {
+      "bytes": 1757,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__model_production_adapter__operations_hook.py.diff",
+      "sha256": "e71fb86539fa110e338675180193b1785321dcb937e74c23336237c5d8003241"
+    },
+    {
+      "bytes": 3355,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__model_production_adapter__pipeline.py.diff",
+      "sha256": "23bfe000dfe35c75df2134c5774c9318ce853b1fe868e2dd1a8d8a0eda51bc2c"
+    },
+    {
+      "bytes": 4440,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__model_production_adapter__population.py.diff",
+      "sha256": "f807ecc54a4b4169d98eca263310eb77644a36e201b9a0714a4cc547dc71e7c7"
+    },
+    {
+      "bytes": 7067,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__model_production_adapter__population_assembler.py.diff",
+      "sha256": "3b4a48d6ea8afce3fb2c1f28bdcb1610b53ac0b722814c89b1de3c23424f9689"
+    },
+    {
+      "bytes": 3203,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__model_production_adapter__runtime__adapter-pins.json.diff",
+      "sha256": "28a02bfcc23e72e0edf348b7f60da415717b42d9ddfd0e8a84786d42f7f17d76"
+    },
+    {
+      "bytes": 4959,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__model_production_adapter__runtime__core.py.diff",
+      "sha256": "39b2cbdc2eefd6dcf57690337ecfd238d4f807a483f41cb94d6e7f56336596ed"
+    },
+    {
+      "bytes": 11766,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__model_production_adapter__runtime__schema4.py.diff",
+      "sha256": "15c83551c92d40af7a8c72ddf4f0b987317dc3a2375223f8cd82a97ddfaec6df"
+    },
+    {
+      "bytes": 3335,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__output_fixture_contract.py.diff",
+      "sha256": "e18569acfcae4a84acdf1a42be19f5e1f3b1646e72f2427c94496a9bf710b257"
+    },
+    {
+      "bytes": 980,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__record_command.py.diff",
+      "sha256": "664b7bd1914b2cf855975aa669594b9dc15d3102a50ca842e7def86ba80cefb7"
+    },
+    {
+      "bytes": 5283,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__remote_archive.py.diff",
+      "sha256": "1fb614c1bcd3a3d0619517078130e82583143b4ca5ab3197983fb0b7790e4aef"
+    },
+    {
+      "bytes": 809,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/diffs/python__worker_roles.py.diff",
+      "sha256": "c68f48882f8e6fae5c737d4378ae8a02518b75428024fe19d0a62073f4f8f164"
+    },
+    {
+      "bytes": 285,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/initial-test-failure.txt",
+      "sha256": "c81e29562dae5a90b05465054b8c8165bd26ce47372187c82a4ed6ee6c68592c"
+    },
+    {
+      "bytes": 872,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/local-test-results.json",
+      "sha256": "f9ccc8234f78fe10f80ec0cddbdf3c7a538b02deab7e73ea982e43941f652acb"
+    },
+    {
+      "bytes": 2017,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/run_cache_tests.py",
+      "sha256": "fe3e8bff7f5fbd63a8d6ae52d2ad5edd21b2b2b34c8ff57fc7e48b33a7b3574d"
+    },
+    {
+      "bytes": 730,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/source-references.json",
+      "sha256": "2d062a7a29903772a22a478e6e77cd7838218dee1814a04fac702057909c0c92"
+    },
+    {
+      "bytes": 5848,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_assembler.py",
+      "sha256": "be547a59d86ba395fefdf728b6152c26a94cc331583be501292335c9f6e1d788"
+    },
+    {
+      "bytes": 5578,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_command.py",
+      "sha256": "9201b6fa7eb130b9b008f6675e2d91b4c21eb860c2d561986ee88436f47a240b"
+    },
+    {
+      "bytes": 1598,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_composed.py",
+      "sha256": "1c4867e57f54c2f7d38c6e2c21de2711663a838c111768e31e931baf19eeb1a9"
+    },
+    {
+      "bytes": 4322,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_composition.py",
+      "sha256": "d64db6a53f6cecb523193f9c9d72b1b83f7dfa443140572d3135f30f7de6a145"
+    },
+    {
+      "bytes": 8824,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_epoch_sharing.py",
+      "sha256": "cc1225fe3c82058c911ea2791821ae1a4bc6350c62110c8bfc668a76aa2b44de"
+    },
+    {
+      "bytes": 8464,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_holdouts.py",
+      "sha256": "4931b71f2182ba71f3951da41d7f9cf3b9185f488996ddf7e47dbb015937335e"
+    },
+    {
+      "bytes": 3654,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_mixed.py",
+      "sha256": "025683f105016429895ff0c3aa114b020c8a21db846d5b0bca9da5e710c6f768"
+    },
+    {
+      "bytes": 8382,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_population_integration.py",
+      "sha256": "06300aaa34e2f8270578770d0cd1fd3ae61843ff09cb9263b9e76b716800fafb"
+    },
+    {
+      "bytes": 4357,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_prior_review.py",
+      "sha256": "757456921c9ff11bd11a3cffdcdbc1aba467785e4ff795b81420e51ea01b092e"
+    },
+    {
+      "bytes": 1592,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_reserve_composition.py",
+      "sha256": "b4decf71d3a4e2b478068e49ffdd16a5fe1e9b46423bd0527d7c0d808c0fc629"
+    },
+    {
+      "bytes": 3407,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_routing.py",
+      "sha256": "5902e2eb5c10d6369e15af17a44b929f9a464d98b8ab661f5a56c29a2978852b"
+    },
+    {
+      "bytes": 3205,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_scope.py",
+      "sha256": "ef4962019426de9133825589085809fc0e97e29e3aa74837f09cbd8fd43cce59"
+    },
+    {
+      "bytes": 7465,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_sealing.py",
+      "sha256": "f3afc35aa09e5b95ea64418fd49c51241a0def8847b8caaaaaeea965619c563f"
+    },
+    {
+      "bytes": 5980,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/test_worked.py",
+      "sha256": "46c10d716be0ee752c26f83dda3d183fb490e18d5d23fd0562feb5241406d494"
+    },
+    {
+      "bytes": 723,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v4/v4-provenance.json",
+      "sha256": "aa2cfb724941ec0b2ce3473ba0a03ef64fb1eaac153bd5f51bbf4841f3fca937"
+    }
+  ],
+  "status": "FROZEN_SOURCE_ONLY_V4_RESERVE_PUBLICATION_COMPOSITION_NO_FUTURE_REVIEW_OR_INSTALL"
+}

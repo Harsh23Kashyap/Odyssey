@@ -1,0 +1,60 @@
+{
+  "author_test_evidence": {
+    "cache": 20,
+    "corrected_targeted": 4,
+    "full_corrected55_rerun": false,
+    "initial_original55": "54 pass, one stale test fixture expected61 versus63 failed; failure retained",
+    "new_composition": 2,
+    "reserve": 10
+  },
+  "changed_from_v3": [
+    "python/actions.py",
+    "python/archive_auditor_session.py",
+    "python/calibration_epoch_auditor_contract.json",
+    "python/model_production_adapter/issuer-pins.json",
+    "python/model_production_adapter/runtime/adapter-pins.json",
+    "python/record_command.py"
+  ],
+  "checks": [
+    "All frozen inventory members verified by exact size/SHA; all existing beforeimages equal current active bytes",
+    "Exactly six V3 deltas: two exact reviewed reserveV2 sources, auditor finite two-literal extension, contract and two pin maps",
+    "Every managed63 hash resolves to candidate; issuer6 and adapter46 pins resolve candidate override or exact current source",
+    "Auditor only adds actions.py and record_command.py literals to existing finite extension; no broad namespace exemption",
+    "Frozen scientific runtime/legacy/actions byte-identical V3; controller/scientific/model/cache features retained by exact unchanged bytes and composition tests"
+  ],
+  "contract_sha256": "676856002d54fb22c42d12498e5418bb70247a3024249a8775d50534d5b27623",
+  "counts": {
+    "candidate_files": 66,
+    "changed_from_active": 20,
+    "future_pointer_additional_operations": 1,
+    "managed_subjects": 63
+  },
+  "findings": [],
+  "future_qualification": [
+    "This is not full existing Python/Rust qualification; run existing native Python suite and all required local qualification against final installed source under approved disk controls",
+    "New exact finite63 source review/pointer and projected native proof, new21-operation installer, freeze/build/canonical/gate renewal required; V3 proof/review/19-op installer inapplicable",
+    "Reserve gate-body synthetic compatibility passed separately, but full native gate/export/report and explicit root --sealed-reserve wrapper propagation still needed",
+    "No installed, deployed, gate-admitted or real reserve execution claim"
+  ],
+  "inventory_sha256": "47a74d7b6cddb6b6babd257ee16bb7c0dc9586b411b109e9810afa8cbb059859",
+  "limits": [
+    "Only small source/temp fixture tests; no full source closure, actual protected metadata/data, SDK or locks",
+    "Native cache tests contain fixture SDK replacements; no real GET/reservation issued",
+    "No heavy copies or builds; active source unchanged"
+  ],
+  "own_tests": [
+    {
+      "chunk": "d88e8c",
+      "composition": 4,
+      "reserve": 10,
+      "reserve_composition": 2,
+      "status": "PASS"
+    },
+    {
+      "cache": 20,
+      "chunk": "28f57e",
+      "status": "PASS"
+    }
+  ],
+  "status": "BOUNDED_SOURCE_ONLY_GO"
+}

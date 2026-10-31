@@ -1,0 +1,20 @@
+--- evidence/qualification/granular-complete-controller-model-successor-v2/candidate/python/calibration_epoch_auditor_contract.json
++++ evidence/qualification/granular-complete-controller-model-successor-v3/candidate/python/calibration_epoch_auditor_contract.json
+@@ -28,7 +28,7 @@
+     "python/model_production_adapter/population_assembler.py": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2",
+     "python/model_production_adapter/promotion.py": "4bd5453514cdbe5923234ca8d3c34288e950119967ec795e2bd40170d33e5bbc",
+     "python/model_production_adapter/refit.py": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a",
+-    "python/model_production_adapter/runtime/adapter-pins.json": "916f156780806ef9b2dce3b809376e173d29ecd94ce3be1d68866e124cc38cd8",
++    "python/model_production_adapter/runtime/adapter-pins.json": "f457310586f264362dd2b1371d6d9b05d21fe523af888669941afb2d1b28b1e6",
+     "python/model_production_adapter/runtime/core.py": "15377106ac1fb17e9b977dd0d369ee34656f890bb6a0c2038035189592a9de8e",
+     "python/model_production_adapter/runtime/foundation.py": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229",
+     "python/model_production_adapter/runtime/legacy/T_descriptor_selector.py": "1cd3e91c96cca1349af57f7b115c21a0dc6824b4c9ed83beb68559f5bc8cd626",
+@@ -48,7 +48,7 @@
+     "python/model_production_adapter/scientific_loader.py": "0127ad8683ca773e1bb482d1a51853af84c8423c71f3b2699f06e11ad528a735",
+     "python/output_fixture_contract.py": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d",
+     "python/platform_logs.py": "9cdcd7ae38236face9ccbbfed8fc65ab781f3819d173bbb11c2646c5d2c4f292",
+-    "python/remote_archive.py": "b16659fa8def2faccf58c8a4fc039b7cca24f96de4921e66a7aed92494c3a66a",
++    "python/remote_archive.py": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+     "python/t_witness.py": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66",
+     "python/worker_roles.py": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567",
+     "tests/test_archive_auditor_session.py": "28d26d0c5f0a2cf156e09d47ceb1a4ec19c151f5508ad07abad8ef24feab1349",

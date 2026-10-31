@@ -1,0 +1,11 @@
+--- evidence/qualification/granular-complete-controller-model-successor-v2/candidate/python/model_production_adapter/runtime/adapter-pins.json
++++ evidence/qualification/granular-complete-controller-model-successor-v3/candidate/python/model_production_adapter/runtime/adapter-pins.json
+@@ -32,7 +32,7 @@
+   "python/qualification.py": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+   "python/record_command.py": "6bf9dedcf41e74869891331d8a394f54c4cd732d3b94ca9dbce5c47cb73373b9",
+   "python/references.py": "a077ff3a47d38cfc5080d9394fcbba69a648a2d18583fc384230014b62a06df8",
+-  "python/remote_archive.py": "b16659fa8def2faccf58c8a4fc039b7cca24f96de4921e66a7aed92494c3a66a",
++  "python/remote_archive.py": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190",
+   "python/remote_trace_protocol_fixture.py": "5c299d831e156265c071efd4ff74d1a67623668a057a2bca1e8ec28143cdb107",
+   "python/reporting.py": "2c070d91bc9b8c7b9fcd16d00af8c584eba6fda17c73c156697be78f53992ca9",
+   "python/runtime_response_fixture.py": "396eca501e6e6172c73da841641e7351e942b3148e1cff723f8baf3be06c8462",

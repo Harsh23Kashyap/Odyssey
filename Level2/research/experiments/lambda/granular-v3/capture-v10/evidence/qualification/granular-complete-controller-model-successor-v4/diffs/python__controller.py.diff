@@ -1,0 +1,66 @@
+--- before/python/controller.py
++++ candidate/python/controller.py
+@@ -263,6 +263,17 @@
+     return role_bindings_for_order(order, workloads, main_by_memory, output, t_role, select_worker_role)
+ 
+ 
++def _cohort_from_validated_calibration_epoch(epoch):
++    """Pure projection of the operation-local validated view; no I/O or admission."""
++    return {'identity': epoch.runtime_identity,
++            'current_attempt_ids': epoch.current_ids,
++            'scientific_attempt_ids': epoch.scientific_attempt_ids(),
++            'historical_attempt_ids': sorted(set(epoch.charged) - epoch.current_ids),
++            'restart_review_sha256': epoch.manifest_sha256,
++            'calibration_epoch_manifest_sha256': epoch.manifest_sha256,
++            'controller_generation_bridge': None}
++
++
+ def deployment_generation_cohort(root, config, block, order, records, require_restart_review=False,
+                                 generation_override=None, generation_bridge=None,
+                                 role_bindings=None):
+@@ -277,13 +288,7 @@
+         return None
+     epoch = calibration_epoch_view(root, config, block, order, records, generation_override)
+     if epoch is not None:
+-        return {'identity': epoch.runtime_identity,
+-                'current_attempt_ids': epoch.current_ids,
+-                'scientific_attempt_ids': epoch.scientific_attempt_ids(),
+-                'historical_attempt_ids': sorted(set(epoch.charged) - epoch.current_ids),
+-                'restart_review_sha256': epoch.manifest_sha256,
+-                'calibration_epoch_manifest_sha256': epoch.manifest_sha256,
+-                'controller_generation_bridge': None}
++        return _cohort_from_validated_calibration_epoch(epoch)
+     root = Path(root)
+     manifest_path = root / 'evidence/build/manifest.json'
+     if not manifest_path.is_file():
+@@ -1475,7 +1480,8 @@
+         from output_fixture_contract import descriptor_for
+         output_fixture = descriptor_for(
+             root, config['aws']['bucket'], workload, sql_sha,
+-            digest(manifest_path), digest(root / 'config/workloads.json'), reference_sha256)
++            digest(manifest_path), digest(root / 'config/workloads.json'), reference_sha256,
++            role_manifest_sha256=worker_selection['role_manifest_sha256'])
+         output_fixture_catalog_sha256 = output_fixture['catalog_sha256']
+     if workload is not None and cell.get('auxiliary_kind') == 'output':
+         features = {'input_bytes': 0, 'input_rows': 0, 'object_count': 0,
+@@ -2457,11 +2463,16 @@
+             output_role, t_role, select_worker_role)
+         role_bindings = role_selections
+ 
+-    cohort = deployment_generation_cohort(root, config, block, order, records,
+-        require_restart_review=True, generation_override=generation,
+-        generation_bridge=generation_bridge, role_bindings=role_bindings)
++    # Keep one fully validated epoch local to this operation. Projection and
++    # state selection below perform no I/O, mutation or external boundary.
++    epoch = calibration_epoch_view(root, config, block, order, records, generation)
++    if epoch is not None:
++        cohort = _cohort_from_validated_calibration_epoch(epoch)
++    else:
++        cohort = deployment_generation_cohort(root, config, block, order, records,
++            require_restart_review=True, generation_override=generation,
++            generation_bridge=generation_bridge, role_bindings=role_bindings)
+     current_attempt_ids = cohort['current_attempt_ids'] if cohort else None
+-    epoch = calibration_epoch_view(root, config, block, order, records, generation)
+     if current_attempt_ids is not None:
+         states = {c['cell_id']: CellState(config['blocks'][block],
+                     [r for r in records if r['cell_id'] == c['cell_id']], current_attempt_ids, cell_id=c['cell_id']) for c in order}

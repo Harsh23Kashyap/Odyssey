@@ -1,0 +1,20 @@
+{
+  "refs": [
+    {
+      "bytes": 501,
+      "path": "evidence/qualification/reserve-v4-finite-composition-plan-v1/inventory.json",
+      "sha256": "0254cb46d8e5d2f00307d8e6bf5d2b2340b749b657eb4221c71220cd2225c46d"
+    },
+    {
+      "bytes": 2530,
+      "path": "evidence/qualification/reserve-publication-source-candidate-v2/inventory.json",
+      "sha256": "586ca4497084b003b076b3576873dabb1b7cf4142fb1e22901b0a65542f583af"
+    },
+    {
+      "bytes": 1888,
+      "path": "evidence/qualification/reserve-publication-gate-integration-fixture-v1/assessment.json",
+      "sha256": "43c9f3a065d833b25a894cd881c4bf971c3a857faccf2a235ce291a9cd78f64e"
+    }
+  ],
+  "status": "SOURCE_ONLY_EXTERNAL_EVIDENCE_NOT_NEW_APPROVAL"
+}

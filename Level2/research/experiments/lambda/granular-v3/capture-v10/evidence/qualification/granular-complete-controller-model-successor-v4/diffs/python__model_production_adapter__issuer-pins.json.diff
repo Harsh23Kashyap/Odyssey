@@ -1,0 +1,12 @@
+--- before/python/model_production_adapter/issuer-pins.json
++++ candidate/python/model_production_adapter/issuer-pins.json
+@@ -1,7 +1,7 @@
+ {
+-  "python/actions.py": "256d959947b9c82ca0d4e314879b98b7b452cfff6a61b8bf72060fe3733e084b",
++  "python/actions.py": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575",
+   "python/application_timing.py": "17293306b6723ba959c5016be81aed758744ae41548c199d84668ab79fefc825",
+-  "python/archive_auditor_session.py": "255a7622d7b406b6641cd6c6ebb3fcf7990afd2b33df472ef582cce719ae0a9d",
++  "python/archive_auditor_session.py": "07f76a6420a01812a955fd61934071c5a4b4a0beb4897bcafc2c870e560f8e86",
+   "python/plan_diff.py": "36064522cd5efef37721c9ed4b3c7732ed9a03db8d28e015f34e0286979c750b",
+   "python/qualification.py": "2843e1d757db068da9acf55aaa53dd9bf2003809f97374e38721f667c571f64a",
+   "python/rust_debug.py": "1eb0b60f78aab0a11f00070f83603d29d19eb822e3558cc311b9c452cd06ab22"

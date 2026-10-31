@@ -1,0 +1,37 @@
+{
+  "SDK": false,
+  "active_edits": false,
+  "actual_protected_metadata_access": false,
+  "all_original55_cases_passed_across_initial_plus_targeted": true,
+  "cache_tests": {
+    "output_ref": "cache-test-output.txt",
+    "passed": 20,
+    "tests": 20
+  },
+  "corrected_targeted_composition": {
+    "chunk": "bf37ad",
+    "passed": 4,
+    "tests": 4
+  },
+  "free_bytes_final": 51676471296,
+  "full_suite_after_fixture_correction_rerun": false,
+  "initial_composed": {
+    "chunk": "e6972e",
+    "failed": 1,
+    "failure": "Inherited fixture expected managed61, actual63",
+    "passed": 54,
+    "seconds": 49.721,
+    "tests": 55
+  },
+  "new_composition_tests": {
+    "chunk": "2b3a30",
+    "passed": 2,
+    "tests": 2
+  },
+  "reserve_tests": {
+    "chunk": "5b6c0b",
+    "passed": 10,
+    "tests": 10
+  },
+  "status": "FOCUSED_SOURCE_ONLY_TESTS_NOT_FULL_QUALIFICATION"
+}

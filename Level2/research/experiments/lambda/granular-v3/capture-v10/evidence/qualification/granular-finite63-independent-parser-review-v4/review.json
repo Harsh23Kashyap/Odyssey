@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "Actual candidate calibration_epoch_admission.review_dependency_paths(refresh=True) accepts exact root review/pointer/contract in temporary future canonical namespace",
+    "Review raw-byte tamper, canonical contract raw-byte tamper and pointer expected-review-hash tamper all refused",
+    "All63 managed candidate hashes match root review and contract; inventory/contract/independent-review/prior-pointer refs freshly verified",
+    "20sourcechanges plus pointer21;66candidate count and finite parser two-literal extension preserved",
+    "Active original contract/review pointer/historical443 checked unchanged before/after",
+    "Issuer/adapter pins and beforeimages verified by preceding independent finalV4 review f5eed696502631a2e609a38dc71bede1bbccf868bc1353d2fb6d418d1c06362b"
+  ],
+  "contract_sha256": "676856002d54fb22c42d12498e5418bb70247a3024249a8775d50534d5b27623",
+  "execution": {
+    "chunk": "318bc4",
+    "kind": "direct local temporary metadata fixture; no record_command",
+    "status": "PASS"
+  },
+  "limits": [
+    "This exercises actual dependency parser, not complete validate_calibration_epoch_source_contract historical/native replay or projected equality",
+    "source_contract_ref is expected future canonical path; actual active contract remains oldc99",
+    "No real source install, full source closure, protected data/metadata, SDK, locks, gate or cloud admission"
+  ],
+  "pointer_sha256": "d3b8438035b4369636161b267f4f5f014db81c67c97b6d58f1fd81b36f5963c0",
+  "root_review_sha256": "97beddaf3e5e196df52af6d1c14119ba60396142454d0850b851a6b3078cb61c",
+  "status": "BOUNDED_SOURCE_ONLY_PARSER_GO_NOT_INSTALLATION_APPROVAL"
+}

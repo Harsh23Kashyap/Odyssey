@@ -1,0 +1,1 @@
+Initial composed55 run e6972e:54PASS/1FAIL,49.721s. Sole failure inherited fixture expected managed61 at test_composition.py14, actual63. Other66/20 assertions already updated. Preserved failure; corrected only fixture count, targeted rerun follows. No production failure established.

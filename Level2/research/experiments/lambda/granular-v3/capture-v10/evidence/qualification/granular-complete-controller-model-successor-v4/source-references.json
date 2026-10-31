@@ -1,0 +1,20 @@
+{
+  "no_new_source_review_or_pointer_issued": true,
+  "refs": [
+    {
+      "bytes": 20602,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-v2/inventory.json",
+      "sha256": "726def068bfcfa6bf2a23a91f1cf48436ed795d2c01b550c5915ea570de7d834"
+    },
+    {
+      "bytes": 2765,
+      "path": "evidence/qualification/same-total-original-proof-reservation-candidate-v2/inventory.json",
+      "sha256": "b819f5551a46146b5465f70ec54222040447a0196a90df87b1c458ac170acea1"
+    },
+    {
+      "bytes": 2692,
+      "path": "evidence/qualification/same-total-original-proof-independent-review-v2/review.json",
+      "sha256": "5983a529de3955a7f0694808d2776804f55f7aa14d7313840da9b3b1dfd89759"
+    }
+  ]
+}
