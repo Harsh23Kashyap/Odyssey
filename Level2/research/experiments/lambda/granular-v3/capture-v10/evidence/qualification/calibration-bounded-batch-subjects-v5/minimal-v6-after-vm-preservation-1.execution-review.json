@@ -1,0 +1,28 @@
+{
+  "created_utc_ns": 1793525895408874000,
+  "first_call_assessment_ref": {
+    "bytes": 12926,
+    "path": "evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json",
+    "sha256": "06266f3503962c6b5cfdd4f49a22177bc3ba0b1a8d24ea014cd2c36ad7e16fd7"
+  },
+  "independent_review_ref": {
+    "bytes": 9316,
+    "path": "evidence/qualification/calibration-v5-after-vm-preservation1-actual-subject-independent-review-v1/review.json",
+    "sha256": "d393cd0abeb2444b2ed871cbe0a736bbfd118f6bcb5e71b5baf3465774658e3d"
+  },
+  "max_new_attempts": 20,
+  "previous_batch_assessment_ref": {
+    "bytes": 10903,
+    "path": "evidence/qualification/calibration-v5-cache-pause-independent-assessment-v1/episode-assessment.json",
+    "sha256": "3cddaa75c0e0f5ee3313ac0103a39d811385c4d4c778c5a8475a5ed882492132"
+  },
+  "previous_batch_independent_ref": {
+    "bytes": 2966,
+    "path": "evidence/qualification/calibration-v5-cache-pause-independent-assessment-v1/episode-independent-review.json",
+    "sha256": "7575d5d92b643e272192284224d51b654f8eddbdafaa28df310bcf0e452360ab"
+  },
+  "rationale": "Existing user authorization covers bounded calibration. Genuine fresh producer9a0baa and independent exact-subject review bind all13 gates, unchanged source/runtime,248settled current attempts, actual positive16attempt predecessor, budget/caps and restored cache/headroom after verifiedb59reclamation. Execution must freshly repeat full locked checks before ACK/SDK. Maximum20 newattempts, no exhausted-cell expansion, refund, source/gate change, blind retry, model/main-capture admission or reserve access.",
+  "root_execution_only": true,
+  "status": "ROOT_APPROVED_EXACT_BOUNDED_CALIBRATION_CLI_BATCH",
+  "subject_sha256": "3afe4b6fe1e2500d083adacd7bef4e626d33709db45cfc8f9589791a8bed5792"
+}

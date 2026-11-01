@@ -1,0 +1,15 @@
+# Awaiting actual successful V5 subject producer
+
+Source-only review preparation. No subject review/GO yet, no actual producer completion assumed. No SDK, native preflight, cache traversal, lock, ledger write or protected-data read by reviewer.
+
+Use actual successful subject-builder stdout native_state, exact written subject and native action STARTED/child/exit/terminal/log hashes. Match explicit --max-new-attempts20, new ownV5 namespace/runID, no ACK or authorization. Producer subject hash must equal canonical encoded actualsubject; native_state hash must exactly equal subject.native_state_sha256.
+
+Fresh-check every bounded context_ref path/size/SHA and no symlink;13actual gates: verify-local,freeze-source,build,forecast,inputs,input-heads,references,deploy,readiness,stress,platform-readiness,platform-stress,operator-mapping. Each actual gate hash+receipt ref, successful immutable artifacts/current identities; reviewer compares saved refs and does not call require_gate/validator. Verify actual current68bf source/628build/controller9b75, separate runtime4e/227b identity, runtime binding/review/epoch+all original→snapshot references exactsize/SHA. Do not repin generic runtime.
+
+Check exact runnerV5 SHA316abdd09ba1271079a8a95f75620c3ad9fc745450ae8ae833c7ab43c795d28a and conditionsSHA; current frozen source refs; command calibration --root exactcapture --limit20. STOP059 unchanged; ACK absent metadata; predecessor chain retains firstcall genuineassessment+review, successful16 latestoutcomes and independent assessment, exact percell cap8/exceptions, old typedpre-send+ff8 settlement and exact emptyV4cachepause branch. No generic failed/empty acceptance, refunds or lost attempts.
+
+Expected latest public state supplied by root:248charged/settled,44targetcomplete,3incomplete,1exhausted,37carried. Actual producer/native_state must confirm exact charged/current/carried IDs and budgets; no counts invented from successful process. Preserve exhaustedQ6sf1m3072 cap/retained shortfall; do not call48sciencecomplete. Shared634/global15584/session1536/job46752 unchanged. Nativepreflight must preserve current correctness/identity/recorderfatal/pending guards.
+
+Current analysis sessions81 include one standalonepreservation session, with no query increase. Compare actual producer budget/ledger-state refs to saved settled preservation receipt79ce53 and independentproofreview7b3433; do not rerun budget scans. Cache/headroom is actualproducer require_restored_cache bothbefore/after; reviewer relies on recorded successful producer invocation, not owncache traversal. Actualreclaimb59/independent9e8e3 evidence supplied by root can be hashjoined when exactpaths known; root54.15GB report not substituted for native guard.
+
+Final review only after root signals genuine subject creation and producerterminal success. Root execution review remains separate; runner repeats all real native preflight/cache/budget checks under campaign lock before durableintent/ACK and preserves exact cleanup. This checklist is not admission or approval.

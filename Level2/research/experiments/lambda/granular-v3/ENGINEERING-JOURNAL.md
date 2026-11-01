@@ -10,7 +10,7 @@
 - **Fixed-cap limitation:** Q6/SF1/3072 MB/N1 exhausted eight attempts with two retained observations. Feasibility remains UNKNOWN. No extra attempt, zero-time sample, fabricated third repetition or infeasibility claim is authorized by this panel. Native block accounting reports exhausted cells separately from completed cells.
 - **Installed source:** minimal V6 remains unchanged: source freeze `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`, build `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`, canonical `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398` (1,613 entries). The 593-test local verification and existing worker/layer reuse retain their original scope.
 - **Qualification:** current readiness, stress, both platform joins and operator-mapping renewals passed with their recorded scopes. Calibration/platform-calibration settlement, overhead/fault capture and full native capture qualification are still pending. None of the source-only reviews below replaces these gates.
-- **Disk and archive recovery completed:** actual full in-region archive verification79ce53f41faf4a8fa674d31348aca593 and independent7b343 review passed. Exact reclaim actionb59d08a1cb7a4ee8934eb4b2519f4087 SUCCEEDED:3original VM bodies and3current derived spools removed with durable per-file progress and fresh source/protected/accounting guards. S3 preserves the complete archive and failed-artifact reconstruction metadata. Physical free space at settlement54,159,011,840 bytes exceeds the unchanged51,539,607,552-byte dispatch floor. Original archive/GET/range failures remain historical failures; no refund. A fresh V5 calibration subject is now being prepared with at most20new attempts; no query or ACK yet. Calibration admission remains separate from successful reclamation.
+- **Disk and archive recovery completed:** actual full in-region archive verification79ce53f41faf4a8fa674d31348aca593 and independent7b343 review passed. Exact reclaim actionb59d08a1cb7a4ee8934eb4b2519f4087 SUCCEEDED:3original VM bodies and3current derived spools removed with durable per-file progress and fresh source/protected/accounting guards. S3 preserves the complete archive and failed-artifact reconstruction metadata. Physical free space at settlement54,159,011,840 bytes exceeds the unchanged51,539,607,552-byte dispatch floor. Original archive/GET/range failures remain historical failures; no refund. Fresh subject3afe4b6f and native-state0a4df844 passed producer9a0baa and independent reviewd393cd0a. Root authorized at most20new attempts under unchanged caps and started the existing V5 runner; fresh locked preflight is active, with no new dispatch observed yet. Calibration admission remains separate from successful reclamation.
 - **Queued source repair:** the W/T loader's two-key-versus-eight-field source-pin comparison has a narrow reviewed correction. Actual source review, parser check and bound plan exist; native proof and installation have not run. The active pointer is unchanged. These operations follow measurement qualification; future source/gate renewal remains mandatory.
 - **Model readiness:** the current source audit maps A/B/C, richer candidates, training-only preprocessing, grouped nested cross-fitting, deterministic selection and exact refit/replay to installed code. No new mathematical blocker was found in the inspected paths. Actual qualified populations, discovery fit, exact refit and once-only confirmation are still required.
 
@@ -126728,6 +126728,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 79ce53f41faf4a8fa674d31348aca593 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/79ce53f41faf4a8fa674d31348aca593/terminal.json) |
 | 9602ffc8a35447b5859c42c237e910fd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9602ffc8a35447b5859c42c237e910fd/terminal.json) |
 | b59d08a1cb7a4ee8934eb4b2519f4087 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b59d08a1cb7a4ee8934eb4b2519f4087/terminal.json) |
+| 9a0baa5a41d2451587c859c9f292bf97 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9a0baa5a41d2451587c859c9f292bf97/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232521,6 +232522,33 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/b59d08a1cb7a4ee8934eb4b2519f4087/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 9a0baa5a41d2451587c859c9f292bf97</summary>
+
+**Why:** Prepare fresh bounded calibration continuation subject only after verified exact six-file archive reclamation and restored headroom; no query or ACK
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py --root . --max-new-attempts 20 --first-call-assessment evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json --previous-assessment evidence/qualification/calibration-v5-cache-pause-independent-assessment-v1/episode-assessment.json --previous-independent evidence/qualification/calibration-v5-cache-pause-independent-assessment-v1/episode-independent-review.json --output evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-vm-preservation-1.json --write
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:31:03.236269+00:00 · **UTC completion:** 2026-11-01T09:37:22.059344+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9a0baa5a41d2451587c859c9f292bf97/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -237555,3 +237583,27 @@ Fresh subject preparation for minimal-v6-after-vm-preservation-1 is now running 
 ## Independent actual reclaim audit complete — 2026-11-01T09:31:56.138653+00:00
 
 Actual post-reclaim review capture-v10/evidence/qualification/vm-three-body-in-region-reclaim-actual-independent-review-v1/review.json (6,648 bytes, SHA9e8e3b6b461c051c69eb6bf9bf137655ee2d16a4b425de88ca3f29cd4babbe3a) found no blocker. It independently joined b59action/command/logs/root review/source pins, original-plan/spool intent, all12per-file STARTED/DONE receipts and absence of the exact6paths using metadata checks. The four accounting files still match the post79ce prefixes; observed free54,155,063,296bytes exceeds the same floor. No additional body/source-validator/SDK operation was performed by this reviewer, and no query permission is inferred from the audit. Study-guide recovery explanation updated to the measured result and parsed as HTML.
+
+
+## Reclaim package pushed; fresh calibration producer still live — 2026-11-01T09:35:19.337562+00:00
+
+Commit42b513bbe was successfully pushed to codex/lambda-granular-v3-r10, retaining frozen reclaim source/tests, both source/actual independent reviews, exact root approval, actual b59progress/action evidence, journal and study-guide changes. The fresh calibration subject producer remains live (observed process2450, handle51799) in CPU-active native preflight. No subject output, ACK, terminal or invocation is inferred before it is observed; the same handle will be polled rather than restarting the producer.
+
+
+## Fresh calibration preflight liveness sampled — 2026-11-01T09:37:15.006004+00:00
+
+The same subject-preparation process2450 remained CPU-active after six minutes. A one-second macOS sample (`/usr/bin/sample 2450 1 -file /tmp/codex-calibration-preflight-2450.sample.txt`) completed successfully, with the observed main thread dominated by lstat/metadata operations. This is a local preflight diagnostic, not a benchmark timing, proof of a particular Python source line, or evidence of a cloud invocation. Raw sample copied to capture-v10/evidence/qualification/calibration-preflight-observations-v1/after-vm-preservation-1/process-sample.txt; SHA24e41596c9a09e87a2a6c8c8e5db9e204bb8f120bab794a3265dd6e30b0b2147. No kill, restart, altered guard or new dispatch.
+
+
+## Fresh calibration subject preparation passed — 2026-11-01T09:37:48.807701+00:00
+
+Actual producer9a0baa5a41d2451587c859c9f292bf97 SUCCEEDED/exit0. It produced capture-v10/evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-vm-preservation-1.json (24,005 bytes, SHA3afe4b6fe1e2500d083adacd7bef4e626d33709db45cfc8f9589791a8bed5792), limit20,83bound context references and native-state SHA0a4df844d25daffea2cda178a005d4ab8a8624be22eb06ed2429c0fc65b887bc. The returned state hash independently matches the saved subject. Current controller68bf/628c and the separately bound calibration runtime are preserved.
+
+The native producer performed the actual current preflight and cache/floor predicates before and after proposal creation. It reports subject_written=true, resume_authorized=false, ack_created=false, cloud_calls=0. It binds248charged current calibration IDs,37carried cells,43current-generation attempt IDs;81analysis sessions/298jobs are charged. Shared calibration accounting is498of634 including historical campaigns, leaving136; this differs from248current-ledger dispatches and is not a progress percentage. The predecessor references are the genuine16-positive-attempt V5 episode and independent schema projection, not the consumed older empty-pause episode. Exact independent subject review remains pending before root execution authorization.
+
+
+## Exact bounded calibration continuation launched through normal checks — 2026-11-01T09:38:41.412141+00:00
+
+Independent actual-subject reviewd393cd0abeb2444b2ed871cbe0a736bbfd118f6bcb5e71b5baf3465774658e3d found no blocking finding after joining producer9a0baa,83context references,13gate/receipt pairs, current controller/runtime bridge, original STOP/absent ACK,248settled attempts and the positive16attempt predecessor. Root created the exact minimal-v6-after-vm-preservation-1.execution-review.json, matching subjectSHA3afe4b6f, limit20 and all three prior assessment references.
+
+The existing frozen V5 runner is now live in recorded command handle85157, initially repeating normal locked native admission. This is a launch of the controlled runner, not a claim that a Lambda dispatch already happened. No source/gate or cap change was made. A separate read-only performance diagnosis is tracing the observed metadata overhead for a possible future controller improvement; it is expressly prohibited from editing the active source or relaxing guards/capture detail.
