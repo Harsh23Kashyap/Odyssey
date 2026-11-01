@@ -1,0 +1,131 @@
+{
+  "request": {
+    "endTime": 1793503699285,
+    "limit": 10000,
+    "logGroupName": "/aws/lambda/harsh-lambda-granular-v3-r10-g8e9c080bdedb-223b10ea-m10240",
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCrqR5rrIkRJ3I1DcVftOzw_WqLGrpqGBMMfR_8NowU9qD60e7qAPsZSTZqCV4zkn3Hgg1BAIsv9P1lU9ZmYpU3Qmngd9Ij689M3YYpbVJpRT95IgxG0H-_5ydbYnvhiBgyH_RJFqkANXNSz_x-QkA9N5JeE_MmCX0CBIu9yz29M-peZmITtyacG4atSTkY70NZ37zCMbt2M_lsQh4qXOgAA0o8Q68_sOSHIYfe_b7Hy0I1d6rULGTUWGL3LTImpLyNWFJYJtUaKFDbThfU8ouzIvLC79dlF-iUQfJLszbKuZRknky_f6e2BU428CuTWjMk",
+    "startTime": 1792864957773
+  },
+  "response": {
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-length": "6599",
+        "content-type": "application/x-amz-json-1.1",
+        "date": "Sun, 01 Nov 2026 03:28:29 GMT",
+        "x-amzn-requestid": "694d19da-60ff-4370-9e1a-9e0731d58137"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "694d19da-60ff-4370-9e1a-9e0731d58137",
+      "RetryAttempts": 0
+    },
+    "events": [
+      {
+        "eventId": "39987544068033470038418200718267125783047904234505043968",
+        "ingestionTime": 1793103494121,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "INIT_START Runtime Version: provided:al2023.AmazonLinux2023.v193\tRuntime Version ARN: arn:aws:lambda:us-west-1::runtime:0357f9ae662308d906a4bb6d3b9036ad1c7c35a6d8a974c63ff67ed5b2f2b741\n",
+        "timestamp": 1793103491029
+      },
+      {
+        "eventId": "39987544068100372274013792587691732937865849319022985217",
+        "ingestionTime": 1793103494121,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "GRANULAR_TELEMETRY_LAUNCHER_RLIMIT_AS requested_bytes=41943040 effective_bytes=41943040 hard_bytes=41943040 vm_size_before_bytes=192512\n",
+        "timestamp": 1793103491032
+      },
+      {
+        "eventId": "39987544068903199101160895020787018795681190333238280194",
+        "ingestionTime": 1793103494121,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "GRANULAR_TELEMETRY_RLIMIT_AS scope=external_exporter_only requested_bytes=41943040 effective_bytes=41943040 readback_bytes=41943040 hard_bytes=41943040 process_vm_size_bytes=18169856\n",
+        "timestamp": 1793103491068
+      },
+      {
+        "eventId": "39987544068947800591557956267070090232226487056250241027",
+        "ingestionTime": 1793103494121,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=startup cap_bytes=32505856 live_bytes=548 high_water_bytes=548 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793103491070
+      },
+      {
+        "eventId": "39987544071690792250977222913478983579762235521485832196",
+        "ingestionTime": 1793103494121,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "TELEMETRY\tName: granular-telemetry\tState: Subscribed\tTypes: [Platform]\n",
+        "timestamp": 1793103491193
+      },
+      {
+        "eventId": "39987544077109873334220164336872163120015787367439073285",
+        "ingestionTime": 1793103494121,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "EXTENSION\tName: granular-telemetry\tState: Ready\tEvents: [SHUTDOWN, INVOKE]\n",
+        "timestamp": 1793103491436
+      },
+      {
+        "eventId": "39987544077199076315014286829438305993106380813462994950",
+        "ingestionTime": 1793103494121,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "START RequestId: 9fe760a9-a77b-4ab9-94f0-3f5ae8aa4a97 Version: 1\n",
+        "timestamp": 1793103491440
+      },
+      {
+        "eventId": "39987544448573386106144754033218698557223506158022230016",
+        "ingestionTime": 1793103517105,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "END RequestId: 9fe760a9-a77b-4ab9-94f0-3f5ae8aa4a97\n",
+        "timestamp": 1793103508093
+      },
+      {
+        "eventId": "39987544448573386106144754033218698557223506158022230017",
+        "ingestionTime": 1793103517105,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "REPORT RequestId: 9fe760a9-a77b-4ab9-94f0-3f5ae8aa4a97\tDuration: 16652.24 ms\tBilled Duration: 17059 ms\tMemory Size: 10240 MB\tMax Memory Used: 821 MB\tInit Duration: 406.60 ms\t\n",
+        "timestamp": 1793103508093
+      },
+      {
+        "eventId": "39987546215773638618505454356948730255854004106156244992",
+        "ingestionTime": 1793103596410,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "START RequestId: e2fc9afe-6386-4e34-b564-11aa42bf4d4c Version: 1\n",
+        "timestamp": 1793103587337
+      },
+      {
+        "eventId": "39987547090364263814479432769037164952814729722263633920",
+        "ingestionTime": 1793103635569,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "END RequestId: e2fc9afe-6386-4e34-b564-11aa42bf4d4c\n",
+        "timestamp": 1793103626555
+      },
+      {
+        "eventId": "39987547090364263814479432769037164952814729722263633921",
+        "ingestionTime": 1793103635569,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "REPORT RequestId: e2fc9afe-6386-4e34-b564-11aa42bf4d4c\tDuration: 39216.62 ms\tBilled Duration: 39217 ms\tMemory Size: 10240 MB\tMax Memory Used: 1889 MB\t\n",
+        "timestamp": 1793103626555
+      },
+      {
+        "eventId": "39987554651967141261051944261264190308776543950185627648",
+        "ingestionTime": 1793103965734,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "GRANULAR_TELEMETRY_STATUS_RETRY export interrupted for finite shutdown\n",
+        "timestamp": 1793103965629
+      },
+      {
+        "eventId": "39987554653907306093324108474577797798496951401205923841",
+        "ingestionTime": 1793103965734,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "GRANULAR_TELEMETRY_FINAL_STATUS {\"schema_version\":4,\"environment_id\":\"51ee7ad3-59f5-4afe-a390-a38377a81944\",\"updated_unix_ms\":1793103965691,\"revision\":18,\"status_write_errors\":0,\"accepted_batches\":6,\"exported_batches\":6,\"remote_status_errors\":1,\"last_exported_raw_batch\":{\"bucket\":\"harsh-lambda-full-v1-356764711652\",\"bytes\":343,\"key\":\"campaigns/lambda-granular-v3-capture-r10/platform-raw/51ee7ad3-59f5-4afe-a390-a38377a81944/da7c7e66-ded6-4863-a56b-72c524061da7.json\",\"sha256\":\"87c6146f7ad6cc338ae015138c434347ff4a29ff9784e125060423825cbfbc42\",\"version_id\":null},\"runtime_done_archived_requests\":[\"9fe760a9-a77b-4ab9-94f0-3f5ae8aa4a97\",\"e2fc9afe-6386-4e34-b564-11aa42bf4d4c\"],\"helper_capture_archived_requests\":[\"9fe760a9-a77b-4ab9-94f0-3f5ae8aa4a97\",\"e2fc9afe-6386-4e34-b564-11aa42bf4d4c\"],\"helper_capture_incomplete_requests\":[],\"helper_capture_complete_requests\":[\"9fe760a9-a77b-4ab9-94f0-3f5ae8aa4a97\",\"e2fc9afe-6386-4e34-b564-11aa42bf4d4c\"],\"invocation_drain_failures\":0,\"pending_files\":0,\"pending_bytes\":0,\"spool_high_water_bytes\":1384,\"orphan_files\":0,\"archived_orphan_files\":0,\"receive_errors\":0,\"export_errors\":0,\"malformed_batches\":0,\"unjoined_events\":5,\"aws_drop_notifications\":0,\"upload_elapsed_ns\":344709293,\"last_errors\":[],\"shutdown_requested\":true,\"shutdown_flush_complete\":true}\n",
+        "timestamp": 1793103965716
+      },
+      {
+        "eventId": "39987554653996509074118230967143940671587544847229845506",
+        "ingestionTime": 1793103965734,
+        "logStreamName": "2026/10/27/[1]b36f296f59d64a218704b763c6820574",
+        "message": "GRANULAR_TELEMETRY_RUST_ALLOCATOR boundary=shutdown cap_bytes=32505856 live_bytes=407490 high_water_bytes=10607354 denied_allocations=0 coverage=rust_global_alloc_only\n",
+        "timestamp": 1793103965720
+      }
+    ],
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCoHHyQWNzhFeeoaWl_1bF32O_n1jRAKgXrOjsMZM1HZwnyZ3pbM0v1QMLow4sovh9J3hNDArTiAfjIAStpRBphhWWvfmgq1JY9KD2wax85RGt2YBMLsdFtT26cTJX64YJqLX0YcIo6vpI05QH25A7ODwrwRrJ-Ci3PmlGjzkHXIVJoWoM5LeZINj1fyhkIbqvglU3EzKnx6-7MbxPkCvvpghSMV0E-i7TjRoqqFeMlcFUGsVIjTY7_u3rrMIEhzJ5dXKON5R3ssF6fHnzLdbkcnc88R3dhMzMu6W_xfFSUZXh29YTTf1_WALFrkeqHYzrU",
+    "searchedLogStreams": []
+  }
+}

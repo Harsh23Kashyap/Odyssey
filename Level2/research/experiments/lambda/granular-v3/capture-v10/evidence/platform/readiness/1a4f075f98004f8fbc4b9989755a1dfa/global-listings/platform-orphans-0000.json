@@ -1,0 +1,30 @@
+{
+  "request": {
+    "Bucket": "harsh-lambda-full-v1-356764711652",
+    "MaxKeys": 1000,
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/platform-orphans/"
+  },
+  "response": {
+    "EncodingType": "url",
+    "IsTruncated": false,
+    "KeyCount": 0,
+    "MaxKeys": 1000,
+    "Name": "harsh-lambda-full-v1-356764711652",
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/platform-orphans/",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-type": "application/xml",
+        "date": "Sun, 01 Nov 2026 03:40:59 GMT",
+        "server": "AmazonS3",
+        "transfer-encoding": "chunked",
+        "x-amz-bucket-region": "us-west-1",
+        "x-amz-id-2": "TN0d8oX4v9SHSP028vHlT5gKNNxowPc6h8g8sdtbXYNCk9yyIeME9UaSNUBx+FUdrYy6V0pwoVbJA3HF6dzVNE7bU3kriJKD",
+        "x-amz-request-id": "PF4AKGY3SX67MCW3"
+      },
+      "HTTPStatusCode": 200,
+      "HostId": "TN0d8oX4v9SHSP028vHlT5gKNNxowPc6h8g8sdtbXYNCk9yyIeME9UaSNUBx+FUdrYy6V0pwoVbJA3HF6dzVNE7bU3kriJKD",
+      "RequestId": "PF4AKGY3SX67MCW3",
+      "RetryAttempts": 0
+    }
+  }
+}

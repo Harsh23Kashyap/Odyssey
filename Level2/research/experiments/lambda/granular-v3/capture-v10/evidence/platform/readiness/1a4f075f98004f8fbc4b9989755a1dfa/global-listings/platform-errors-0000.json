@@ -1,0 +1,30 @@
+{
+  "request": {
+    "Bucket": "harsh-lambda-full-v1-356764711652",
+    "MaxKeys": 1000,
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/platform-errors/"
+  },
+  "response": {
+    "EncodingType": "url",
+    "IsTruncated": false,
+    "KeyCount": 0,
+    "MaxKeys": 1000,
+    "Name": "harsh-lambda-full-v1-356764711652",
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/platform-errors/",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-type": "application/xml",
+        "date": "Sun, 01 Nov 2026 03:40:59 GMT",
+        "server": "AmazonS3",
+        "transfer-encoding": "chunked",
+        "x-amz-bucket-region": "us-west-1",
+        "x-amz-id-2": "AJJxWSvjhCphO/xWd/2OlJ/Lw7ZBdmT6ri/NzbI7h1dEzV46u0AB1WTwiOI7AA60B0+pXAc/t1jwB4SizNOCTKzlIbbtl5FW",
+        "x-amz-request-id": "PF41CPZ9CCQBTT3H"
+      },
+      "HTTPStatusCode": 200,
+      "HostId": "AJJxWSvjhCphO/xWd/2OlJ/Lw7ZBdmT6ri/NzbI7h1dEzV46u0AB1WTwiOI7AA60B0+pXAc/t1jwB4SizNOCTKzlIbbtl5FW",
+      "RequestId": "PF41CPZ9CCQBTT3H",
+      "RetryAttempts": 0
+    }
+  }
+}

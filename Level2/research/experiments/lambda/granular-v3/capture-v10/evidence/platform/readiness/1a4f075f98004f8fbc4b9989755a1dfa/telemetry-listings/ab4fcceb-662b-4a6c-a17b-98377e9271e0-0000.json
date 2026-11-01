@@ -1,0 +1,54 @@
+{
+  "request": {
+    "Bucket": "harsh-lambda-full-v1-356764711652",
+    "MaxKeys": 1000,
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/readiness/Q1-sf5-m10240-n1/ab4fcceb-662b-4a6c-a17b-98377e9271e0/platform/"
+  },
+  "response": {
+    "Contents": [
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"bb95df41891451b622552db068a8dd01\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q1-sf5-m10240-n1/ab4fcceb-662b-4a6c-a17b-98377e9271e0/platform/596c9ffc-5f12-4aa9-ae3d-bd6774988b30-0b211010-8f03-44ee-8c29-fa52e404c3c2.json",
+        "LastModified": "2026-10-25T18:49:05+00:00",
+        "Size": 876,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"e58cd56860e15975871bf7d0effdca6e\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/readiness/Q1-sf5-m10240-n1/ab4fcceb-662b-4a6c-a17b-98377e9271e0/platform/fa1f8f58-668a-4fea-82b0-b4e3975db16d-0b211010-8f03-44ee-8c29-fa52e404c3c2.json",
+        "LastModified": "2026-10-25T18:49:05+00:00",
+        "Size": 644,
+        "StorageClass": "STANDARD"
+      }
+    ],
+    "EncodingType": "url",
+    "IsTruncated": false,
+    "KeyCount": 2,
+    "MaxKeys": 1000,
+    "Name": "harsh-lambda-full-v1-356764711652",
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/readiness/Q1-sf5-m10240-n1/ab4fcceb-662b-4a6c-a17b-98377e9271e0/platform/",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-type": "application/xml",
+        "date": "Sun, 01 Nov 2026 03:28:42 GMT",
+        "server": "AmazonS3",
+        "transfer-encoding": "chunked",
+        "x-amz-bucket-region": "us-west-1",
+        "x-amz-id-2": "WKYDc2CdOhOMlW26C65hhYn/UWwNfLpiMNPyTXjdIXoYyMuy4Q/dcVsT/vUpBW3izrjelhsVACk=",
+        "x-amz-request-id": "E8R68NHETVVKKZCA"
+      },
+      "HTTPStatusCode": 200,
+      "HostId": "WKYDc2CdOhOMlW26C65hhYn/UWwNfLpiMNPyTXjdIXoYyMuy4Q/dcVsT/vUpBW3izrjelhsVACk=",
+      "RequestId": "E8R68NHETVVKKZCA",
+      "RetryAttempts": 0
+    }
+  }
+}

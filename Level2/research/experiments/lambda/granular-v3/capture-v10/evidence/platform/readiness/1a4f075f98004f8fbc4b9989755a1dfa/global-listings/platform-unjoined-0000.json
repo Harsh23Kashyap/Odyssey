@@ -1,0 +1,1066 @@
+{
+  "request": {
+    "Bucket": "harsh-lambda-full-v1-356764711652",
+    "MaxKeys": 1000,
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/"
+  },
+  "response": {
+    "Contents": [
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"d34e37c6c4f385796d32a5ea44f46016\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/0336b7bc-db9e-4e79-a591-0e1382accf0a/platform/f782c847-4c2b-4a45-9a88-ce4da8263852-unattributed.json",
+        "LastModified": "2026-10-26T17:01:05+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"2a463145679ed78423d2fd962f7c72c8\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/035080b7-d714-4352-b0cc-cdf3b1765a96/platform/1be85824-0d72-4f40-8684-7042cf107ea4-unattributed.json",
+        "LastModified": "2026-10-25T18:21:59+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"aef7b719a70b90f968d2363d07c6b09f\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/0980c983-551f-4b0e-a14d-a7ffd70fd671/platform/56ef055f-8041-4e82-a0cb-a4347baba39f-unattributed.json",
+        "LastModified": "2026-10-30T22:05:48+00:00",
+        "Size": 1504,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"6d3bfdf7f778a7f074cb35d826832b56\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/0ce154f5-fb94-48b8-9a9f-87142c7c1a8e/platform/84611c40-6cb4-4d76-a742-16b8514dc2b2-unattributed.json",
+        "LastModified": "2026-10-28T21:13:06+00:00",
+        "Size": 1504,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"ae2834208e6492a64b5ffe1e9ef78d87\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/10033a50-ede9-4883-be85-e862f28560ed/platform/90e3e7a5-1129-4159-ba51-15b510e648ec-unattributed.json",
+        "LastModified": "2026-10-29T20:30:05+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"f5071c530051b56c834154eb8c9d31bf\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/10b947c7-ceb3-4e32-9c38-5344707375ff/platform/7354886f-0808-4471-92bc-4f9a47d32aaf-unattributed.json",
+        "LastModified": "2026-10-27T11:32:09+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"c9ab97df0b314aa4e7e841a6c275df6f\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/1b7b497d-9468-4069-8c5d-8d23b7bd9177/platform/57df73bd-0f15-42cf-8af4-a895b5888172-unattributed.json",
+        "LastModified": "2026-10-27T18:39:05+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"a07f5cd3812a49a1125d5b3e7fe04def\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/20a29ebf-2e8e-45b9-a253-b410cad98c34/platform/464f0ccd-882f-445e-8049-c6eff7eeb0d9-unattributed.json",
+        "LastModified": "2026-10-28T16:06:30+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"e23cee7e99dcb9ed3e418fecb8fd6fa4\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/2204dc13-43c0-4b0c-b912-c1676aced636/platform/921bd05a-1b0a-4aab-bf53-7a59ce6e6a8f-unattributed.json",
+        "LastModified": "2026-10-28T14:51:01+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"7c400babc2dc0c953ab2d2a7b7f758f7\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/268f5b95-0692-4691-ae25-d714613ac994/platform/725b9ae2-aa57-4ef9-863c-fcf9ab40b67b-unattributed.json",
+        "LastModified": "2026-10-28T17:08:06+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"58cce4af7fad08550c4fc38acf9a4485\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/291bbe42-7914-4d5f-bedc-d56ee3e52a24/platform/180859c3-df7d-4560-a34d-ca964108d1b3-unattributed.json",
+        "LastModified": "2026-10-30T21:21:54+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"13c108f8f32235e9282345eddefc7215\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/2af4b0b0-7942-4851-bc45-548da0f145e3/platform/d12011ad-50cb-44cd-b04d-be6e2c49cbf7-unattributed.json",
+        "LastModified": "2026-10-30T19:50:13+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"961897f70567de34ea321b470655dd4d\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/2d7d5705-ccdb-4b6f-a5eb-1aa6f3abc1c7/platform/2271bccb-a8e9-4977-a166-3311a82f3012-unattributed.json",
+        "LastModified": "2026-10-25T14:30:39+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"8f56dfcc365f326add097b7c26008122\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/2f7c5a56-8839-4fb9-9614-8ea0b35ad4e2/platform/844a03ff-cb46-498d-b1b5-f5680738c71c-unattributed.json",
+        "LastModified": "2026-10-30T21:57:47+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"e654db122941dc1652b16cb4ed587504\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/3302f48b-8948-4b9e-8b9f-cd866c6e8548/platform/3f12f468-ecc7-4312-ac5e-9248d1565c60-unattributed.json",
+        "LastModified": "2026-10-27T11:30:29+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"117af4b503d928a8f6eed1c8cb277162\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/356ff417-2ba3-48f5-91c6-080d5b2134e7/platform/2ac12609-5ce2-44cd-88d1-22323c142cf2-unattributed.json",
+        "LastModified": "2026-10-26T18:56:03+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"652ddba89a9a133f0a1ffeba3c09b7d3\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/380d81c1-3336-4e9d-afa2-bb576dc8a1e8/platform/bc0b32b8-96d8-462c-b714-a5a1fde6ed89-unattributed.json",
+        "LastModified": "2026-10-30T17:20:00+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"e15370ec959aed2482f0c5dba82545cc\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/386871d3-e1da-4cdd-bac1-4d66387231b0/platform/82467a2e-41fa-4d02-8992-368b12ad3adf-unattributed.json",
+        "LastModified": "2026-10-27T12:57:17+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"673e0645b54e392a1d0dbcffd30b7c74\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/3a4c243c-b480-41f5-9f5f-cc737c45afd1/platform/a6b9ee16-5972-4c08-92c4-693dbb7379c5-unattributed.json",
+        "LastModified": "2026-10-28T16:48:48+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"a79936f12c5011f92e597f71a7a23657\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/3ac9e955-bb7c-44d1-b6fe-d2221817335a/platform/abe3efef-ca58-49cd-ad32-357da141086e-unattributed.json",
+        "LastModified": "2026-10-30T21:51:53+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"19c7c4d36fa686cfc7416877746b3f54\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/3d11ea31-71af-4a8c-ad28-fe1ab2be80a3/platform/5a9a00af-2b7e-4980-9905-6b0651666d94-unattributed.json",
+        "LastModified": "2026-10-31T19:34:44+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"75e1aa5ba52adc0421da665b241e583a\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/427b5800-02d5-4296-b809-e48ce2795455/platform/46acba9e-7e6a-4175-a49f-828ba921700a-unattributed.json",
+        "LastModified": "2026-10-29T04:31:59+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"633e3d6e1a7ae557ab172a56d6aba602\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/430b4db5-d884-43f0-bcda-e22b4b32c779/platform/ca7a8fa3-583a-4f87-b847-95b2cc3015ed-unattributed.json",
+        "LastModified": "2026-10-28T17:32:15+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"f10aa80f618a75c4af5d882ed24c3866\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/440e1fb8-788c-4f04-b339-dca4e3770187/platform/60af730d-5f1e-49bc-a797-9f9179c9b558-unattributed.json",
+        "LastModified": "2026-10-30T22:14:25+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"36bdac6f329d73a558159c13c9eff2aa\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/446615d9-f23d-408d-b630-5157494ee024/platform/601208f6-bec0-4d0c-a580-e8b7c588a00f-unattributed.json",
+        "LastModified": "2026-10-30T15:22:11+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"aa436a03b9b131d554b78e68f4ca1c58\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/4ca15228-a69f-4c05-b868-701b4d548080/platform/db7af085-2d73-4cde-9976-57299494e64c-unattributed.json",
+        "LastModified": "2026-10-27T01:01:33+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"ca976503d1a609b8b17744d90f5a7b6f\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/4e187787-a456-4003-901f-58d9478111d5/platform/5ea0b00c-c09f-44de-8965-3a541b7a389b-unattributed.json",
+        "LastModified": "2026-10-31T20:24:19+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"8b5c93562e7926a01013e55b8a740f51\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/5142996c-31bb-4098-9179-427b44f38063/platform/83179edf-67cd-421d-9276-cbe29d0fbeab-unattributed.json",
+        "LastModified": "2026-10-26T22:27:04+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"817ab1bda94aab7421148776eeb02b8b\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/51ee7ad3-59f5-4afe-a390-a38377a81944/platform/396000dc-eb07-4cf4-8d77-b1d6c1ba81bf-unattributed.json",
+        "LastModified": "2026-10-27T12:18:13+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"033cc537c381c6a91dbc9a044c342b7a\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/52b223cd-12ea-4f8a-83ec-2ea4be5380c1/platform/48b3d84d-b202-449e-a93f-c6c54722437a-unattributed.json",
+        "LastModified": "2026-10-26T15:11:44+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"aa38cd2262dd84fa6aa0c0e71c40df60\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/53466020-0c05-428d-965c-4fe9abca1863/platform/637c21c8-3d7b-452e-b405-82bf527ebeaf-unattributed.json",
+        "LastModified": "2026-10-30T15:17:57+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"385f74f3a51e5c6d333e0596b2eb74bb\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/54fc621c-a395-4589-868b-b70c316e607d/platform/8ae44cd4-90e3-4034-bf26-8158ceb5b9d5-unattributed.json",
+        "LastModified": "2026-10-28T18:00:45+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"5c4cef44e7d6008b85a657a762d302ec\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/5a8efc44-a926-442d-aecd-a8717db5fb4d/platform/2ffef015-5d9a-430f-9696-56469b2398b9-unattributed.json",
+        "LastModified": "2026-10-30T18:24:09+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"9e18c573fa8729c00a4582d01d970b21\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/5d704063-32eb-48ba-8c13-0ec3f9a7f2af/platform/67acb79a-0c4c-4e32-8bb8-e6479374ea82-unattributed.json",
+        "LastModified": "2026-10-27T13:22:50+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"cc79b7cee66a14b41f276b220a114380\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/689c7caf-f637-4bde-a32c-dad170b76d6a/platform/25397e2f-b3d1-465a-9acd-06c63c02eae0-unattributed.json",
+        "LastModified": "2026-10-31T18:02:22+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"9fe9abfa99f7d1e74f9d6a0ba6afb26e\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/6a076f9e-300e-4673-8563-04da3ff3ec54/platform/0dcf3db2-e5de-454a-ae8b-ea15d070af2b-unattributed.json",
+        "LastModified": "2026-10-27T00:07:59+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"8fe39f5118e7f9f3de8a4a92f0a5db38\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/6a0d0a97-3be1-4b40-b47b-05e9165c3f02/platform/383bf4a9-3734-461b-b9e2-57a417a69344-unattributed.json",
+        "LastModified": "2026-10-30T19:30:28+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"3755d0eec0da88a335c441858d41d1b3\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/6a7cfbb1-5a3b-40ec-be37-109d079f9cb0/platform/0fd1df6c-c365-4d97-b730-18c1e712708b-unattributed.json",
+        "LastModified": "2026-10-30T20:11:19+00:00",
+        "Size": 1506,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"c410bdae0aa0997a0a0d3b1b7c7a34c3\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/6c2cd9d7-594e-4fec-90c8-4fae9dafe8be/platform/39c6606e-88a1-45cc-bd6b-07633f3105e5-unattributed.json",
+        "LastModified": "2026-10-30T18:51:46+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"4f407eea80baaeac4628058f1291c7a6\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/6cac26dc-57b3-42fd-925c-dfc2f2fd1e6d/platform/ebb82dee-4b97-4bf2-9b6a-411ea63328b1-unattributed.json",
+        "LastModified": "2026-10-31T17:18:00+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"9cf1ba5de8ca3c7ec3ae903cab75c279\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/6d65f653-c671-434b-bca8-0a2ef8f28c22/platform/1fa945f0-eb03-4b1c-b3d5-9dba2b899eca-unattributed.json",
+        "LastModified": "2026-10-29T04:49:59+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"82bd174d4cacb68b7719a9e3cdbab8b6\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/723e7c35-4874-4dea-a60c-e1edf0f5c47a/platform/17a54694-a6ac-4d3e-9d06-acea3f9b0b49-unattributed.json",
+        "LastModified": "2026-10-28T14:59:55+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"8d0e592c75f9cfd7dbd56f34ba9ac894\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/756e789a-54f1-49ad-b3ad-279abc00a177/platform/d1d553ed-4614-4ca9-8892-a1dd262121b2-unattributed.json",
+        "LastModified": "2026-10-27T14:35:18+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"5ea7567446d5e3d7db237344b9b0b7e0\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/767b03d6-67a4-4519-8b5a-1a9b0911f025/platform/fc453df9-7ac5-447c-9f16-de07ac42a1c4-unattributed.json",
+        "LastModified": "2026-10-24T18:08:01+00:00",
+        "Size": 1484,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"57098ade77da6be8ada01a6092b9e1c9\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/7a41a195-b796-42b0-8dcc-1eff13c15292/platform/9dd07b04-e5f3-4112-867f-e61523bb3753-unattributed.json",
+        "LastModified": "2026-10-27T10:16:09+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"9f05acfca1f171bddc585d905ef6b49e\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/8101899e-34d5-421c-960e-2e258a9bafec/platform/7fa74cd9-2235-4fba-9b31-88f967edacc4-unattributed.json",
+        "LastModified": "2026-10-30T17:08:24+00:00",
+        "Size": 1504,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"ad60275b5044f73fe815692cbde13732\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/818f693d-c925-4dad-8005-35c99605db8c/platform/0dc7be65-220f-4549-b005-c2f6465d1013-unattributed.json",
+        "LastModified": "2026-10-26T23:49:07+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"4ac3e71d62066f7c5a370de4d92a0e54\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/83a0401a-b0ac-4df6-aafb-28f558a56212/platform/7804b23c-81a7-4f18-a15c-a65553948162-unattributed.json",
+        "LastModified": "2026-10-27T13:21:11+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"dd1a3428d48dd4a914312619da212f9a\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/85ff7a1a-8a08-401b-88db-74837be4c15e/platform/6e4d57a0-52a5-4e22-b77a-e00502eeb527-unattributed.json",
+        "LastModified": "2026-10-30T18:37:46+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"4ee800214784be8570f30adf4a067a03\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/8f132e1e-df8b-4b2e-a054-2424310b10d8/platform/dab3bb51-d809-4c84-8af5-6b116305ab74-unattributed.json",
+        "LastModified": "2026-10-28T18:26:51+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"ad087a8c2fdd740919f82f3090a41f98\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/9166ad2c-e3fa-4bea-aa68-5437e45ea397/platform/a03da739-2360-4ebb-8b3a-56d90e8b6376-unattributed.json",
+        "LastModified": "2026-10-30T20:59:32+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"b7ffc647374a22cc7e2c0f2ace637e46\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/95e21dde-6f7d-4590-987d-1afd2e697c1e/platform/ee9900da-4849-4e1c-8fc8-7c20c84ae8bf-unattributed.json",
+        "LastModified": "2026-10-28T16:34:51+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"0f7a14231f3a17cd3a411d4ed0e9be53\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/97ab24d5-a622-47a8-9765-c3568f0a7516/platform/7c92e5c3-0594-405a-a12c-47373ea525d2-unattributed.json",
+        "LastModified": "2026-10-30T19:33:35+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"7b9425bf05f37d59c333b7dc03ad8f98\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/9af450f5-ea98-4474-b226-9eebf6a7b17c/platform/7828624a-aa94-4176-ad71-ad4836c4e8e1-unattributed.json",
+        "LastModified": "2026-10-27T14:32:49+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"beb432c03d09d7b21e528c79902dbebb\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/9dca20d3-b5b6-4607-904b-aed367e29f78/platform/6b07e33e-a57d-4af8-8162-883954fc04b9-unattributed.json",
+        "LastModified": "2026-10-26T18:38:01+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"bd42da685629f0f4d6e50776480afec0\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/9ddfe794-cfba-44db-a0c6-b154148bbdaf/platform/f2d2799b-3a3f-4cbd-b893-1060ba5a8b64-unattributed.json",
+        "LastModified": "2026-10-30T20:54:56+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"4a87538028f9c1ae7745560ba111e8f6\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/a2c827e4-c462-4d23-8a4b-7a44e4ab0dd0/platform/dc3322f9-6471-4d5f-95f6-b2e026f46909-unattributed.json",
+        "LastModified": "2026-10-30T15:26:10+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"783d70e4d5c3520e97378af91b6cc87b\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/a4396062-6920-42ef-9415-f1c8ec146969/platform/a8e2f959-d041-4e52-b318-d6423fddc9f4-unattributed.json",
+        "LastModified": "2026-10-30T21:04:24+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"7015bb8b5a6aecf05012a5f52046cd35\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/a7dd3673-3b29-4477-b503-a54fcdf740a5/platform/b4c17880-9b21-49a5-9a25-201092bd9a59-unattributed.json",
+        "LastModified": "2026-10-27T00:07:09+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"d474f5fb4b847ab79a44bf72a8a7cb7e\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/ac856117-ba16-4afe-a6a6-355a97b042d4/platform/aacb259e-4293-4a62-98ca-615aef754e19-unattributed.json",
+        "LastModified": "2026-10-30T15:28:47+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"eb17d20368059e11315c236b154e61b7\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/ad4e3405-0b04-4df8-9747-284bc42fccfe/platform/2905948e-2017-4db3-b2ee-c6f4d4086676-unattributed.json",
+        "LastModified": "2026-10-27T18:55:25+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"a1c11c199ef14526565e2cc15f3dd064\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/ad75cf82-9f6d-42f3-a317-b5f0e22b5b6e/platform/860d5ff8-5dc3-4925-bd82-0f43e3bef9ff-unattributed.json",
+        "LastModified": "2026-10-26T21:40:41+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"e9ac27f1431073ed3d2fb58eaffa7864\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/b3dffaeb-211b-4e27-a6f4-beaab61cd245/platform/1f65b5fa-77ec-4c2f-ab63-df1dffc0c21d-unattributed.json",
+        "LastModified": "2026-10-27T11:50:34+00:00",
+        "Size": 1506,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"aa2e5c4e01581f1ca34c6dd3db96c75f\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/b4682430-e80e-43c6-83c1-6b58e18bf62c/platform/64691558-2dcd-4c6a-83c7-47ecd1bf3d0f-unattributed.json",
+        "LastModified": "2026-10-26T22:43:26+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"f0e7dbcdf4b20bbef6d7065a9e549cfc\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/b7bb60c1-365a-4849-9109-f08a8f778156/platform/1611c3f1-e1fd-414c-931e-2253c7edcc5e-unattributed.json",
+        "LastModified": "2026-10-30T20:52:44+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"29bcfbcf2056ecc4e97c1436b9159d37\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/b95ca7b4-e214-4012-b2dd-8c1948fd9807/platform/8b7b50d2-dfa2-4bff-8c2f-26ad9e983211-unattributed.json",
+        "LastModified": "2026-10-30T22:06:30+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"a17e5d249d0636ac27c18ec7c08e7ce3\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/c018e8b3-eb99-46b8-9ec6-d325faf22f4b/platform/e876503e-91cc-43a3-9def-4fe0af5a8ddf-unattributed.json",
+        "LastModified": "2026-10-30T20:43:06+00:00",
+        "Size": 1506,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"1d8880d185084e18ad80540ec974ca38\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/c5fb7783-2790-4580-b421-e99cf24f6e0c/platform/596c9ffc-5f12-4aa9-ae3d-bd6774988b30-unattributed.json",
+        "LastModified": "2026-10-25T18:49:05+00:00",
+        "Size": 1043,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"575641787bb666fbc740ba7d22530cbf\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/c5fb7783-2790-4580-b421-e99cf24f6e0c/platform/951bc69f-dbef-4d9f-9471-ed0ce0e5ada7-unattributed.json",
+        "LastModified": "2026-10-25T18:49:06+00:00",
+        "Size": 861,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"98358f40b6123e0b4f2beed4237e3524\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/c8f3984a-27b0-498b-b5ba-1b272c445f91/platform/c67ac569-706a-4108-8581-b1346d4b3d60-unattributed.json",
+        "LastModified": "2026-10-28T15:41:24+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"180ea42363e38b279c74191a4fb7bfaf\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/cdc2353d-0f47-4c5a-a115-457c1a58c55e/platform/2f8bcdb1-c72f-4ad5-bb21-600f5ec03eaa-unattributed.json",
+        "LastModified": "2026-10-30T15:19:36+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"59b8cfa96feba1246a60c7eba3bebf63\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/ce24014c-9427-40f8-a4d5-f8532226747f/platform/84925a4e-7f27-4c88-8cf9-5b82de982c78-unattributed.json",
+        "LastModified": "2026-10-30T21:45:52+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"fd4630c094ebca6184b0217ab2e2f800\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/d0f972ad-08ed-429b-964f-c7492ac537ec/platform/d0157bd8-5515-4173-a94b-2c936d4cdfc0-unattributed.json",
+        "LastModified": "2026-10-27T13:00:08+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"3d826600ffbe259a58a1ae24aadea242\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/d1b12a45-33dd-4397-bf6a-3ba9974ca4bc/platform/9142fe49-c1bf-44b4-828b-cc6c8ac8190b-unattributed.json",
+        "LastModified": "2026-10-28T19:07:52+00:00",
+        "Size": 1504,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"0883cb9d772562ae58fa33cdb82e5fde\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/d543d499-b8d5-40a6-99d8-e217ee29ae8b/platform/70186d33-3d85-479e-b76d-fd36a55cdc5c-unattributed.json",
+        "LastModified": "2026-10-27T18:19:27+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"8f01f38d2c9d5104fa031387cf55ea45\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/da21abe3-13d4-49e3-8943-0cb6d74a1a48/platform/a66f2b11-1ccf-4d19-b588-5abcc8a441d5-unattributed.json",
+        "LastModified": "2026-10-30T17:28:45+00:00",
+        "Size": 1504,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"41b3ddd791adc2dabdf2769764c0929d\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/e2ea12d6-ce10-43b1-986b-e5d8bd2aaa81/platform/4041bf4f-6013-4e75-8e1f-f7340c81f3cb-unattributed.json",
+        "LastModified": "2026-10-30T19:39:53+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"f892467c45dc30e623001e044da4b71d\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/e3f686ea-6c63-496d-901f-774656086511/platform/aebcbf1c-f3ef-413f-85c0-4a6b02b0857f-unattributed.json",
+        "LastModified": "2026-10-31T19:07:43+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"8bf5d06a58788919393b63a547913d10\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/e45f97f7-6f01-4de9-be32-1b7edde0c0ee/platform/38ddc897-e546-42cf-814a-cccb7faf3e88-unattributed.json",
+        "LastModified": "2026-10-29T04:47:42+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"92e3ee9edcf629fecec00b6b8b2ac45c\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/e5a2d399-2d01-4bba-88cf-883e698b2952/platform/d6a40765-d084-4364-abb7-33be95a1dcf9-unattributed.json",
+        "LastModified": "2026-10-28T16:18:33+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"dfc59e741ce7a24263ea505a74c0173f\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/e717363c-377d-41d7-9ced-241bca828fd5/platform/f60e34e7-619e-45f5-a32e-d6aad99e7191-unattributed.json",
+        "LastModified": "2026-10-27T13:30:50+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"be5115366a138c1115716bb6efcee9e0\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/e7e47d09-d809-4dd8-97f7-5c6e1b95aeb1/platform/f4e1658e-079c-4365-a099-419615753e0b-unattributed.json",
+        "LastModified": "2026-10-26T17:14:24+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"72430e99ddfc445d4f63e47bfc4b382c\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/e9ad5f48-55db-47c1-9b5e-90dbe741667b/platform/c05a7929-8422-4a9f-a2ad-230416ec8c86-unattributed.json",
+        "LastModified": "2026-10-27T00:41:54+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"b3e8a3c6e530e69eb68737a516cc9dc0\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/ee1ef4bf-6473-4ef8-9f31-b1fcb642cc23/platform/8c586d95-c028-42a9-94cc-97c425c45173-unattributed.json",
+        "LastModified": "2026-10-31T13:31:20+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"ad8960bf022a39ba2faf5c6749ea56d5\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/eef71a72-55a8-4db6-a3ae-a1cb2a699d20/platform/2ccbb915-0633-431d-9a66-0e99d2ab6e2e-unattributed.json",
+        "LastModified": "2026-10-31T20:00:46+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"6bfb16b0520b062f6fa49ff0224453e8\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/f030b0a9-0abb-4711-beb0-1832c839042e/platform/ede2395e-fd16-481b-8032-a7faf0c9f34c-unattributed.json",
+        "LastModified": "2026-10-28T14:17:00+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"7f248ccfb47d6a984b5f79cafd001f41\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/f3f37b85-e0dd-47f2-a7bf-ff825a2e2175/platform/161ffa5e-cc1f-415d-89bb-054cc10cafb8-unattributed.json",
+        "LastModified": "2026-10-25T18:43:44+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"59bbb259573925a3f50f6cae5a90afd3\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/f5231b75-f40f-4735-8bef-c4a4b687d6b2/platform/4e09665b-dd2b-4747-bc8d-9530ca36259b-unattributed.json",
+        "LastModified": "2026-10-28T14:32:55+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"745c3c43fdb638d63c473364aa050786\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/f774b89c-bca2-4132-b16f-37f4e558035f/platform/a6fc5140-1905-4ef0-b6ef-226dde995a38-unattributed.json",
+        "LastModified": "2026-10-30T18:49:11+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"074d0d1976b30da14282aeefbc17581e\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/f904c18c-27fa-4cfb-8b72-b80a9b304815/platform/3497fdd6-7e6c-4be8-b735-18b007140673-unattributed.json",
+        "LastModified": "2026-10-29T05:04:31+00:00",
+        "Size": 1507,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"4d735b49bd51e4032cb5c37c264b5c86\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/f9361960-aa9a-42ff-b4c7-e300e8e802cc/platform/8edbe01b-45e8-49f1-8430-87c13888ac46-unattributed.json",
+        "LastModified": "2026-10-30T19:59:52+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"d3d4c9374d6acdb4a7c9659b40efe40c\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/f962d504-1cf9-4a58-871e-4f1a715fb340/platform/a1a11e9f-600e-4dc0-a870-53d591ea6bc1-unattributed.json",
+        "LastModified": "2026-10-30T21:14:01+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"95a03a4f655446f23e2f0545ad97aaed\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/f9f599e2-e7e3-4fa0-b33d-742877bacc38/platform/dd73a6de-4c32-4e77-bef2-40fb2c921a71-unattributed.json",
+        "LastModified": "2026-10-30T17:01:16+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      },
+      {
+        "ChecksumAlgorithm": [
+          "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "ETag": "\"bd8ae6c8a7989980ab2d26476e5e1a91\"",
+        "Key": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/fcf38ed9-543c-4a43-8fd6-d61e3538c3a3/platform/13b5770d-690f-4408-9467-22567e86d9a3-unattributed.json",
+        "LastModified": "2026-10-29T04:34:22+00:00",
+        "Size": 1505,
+        "StorageClass": "STANDARD"
+      }
+    ],
+    "EncodingType": "url",
+    "IsTruncated": false,
+    "KeyCount": 94,
+    "MaxKeys": 1000,
+    "Name": "harsh-lambda-full-v1-356764711652",
+    "Prefix": "campaigns/lambda-granular-v3-capture-r10/platform-unjoined/",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "content-type": "application/xml",
+        "date": "Sun, 01 Nov 2026 03:40:59 GMT",
+        "server": "AmazonS3",
+        "transfer-encoding": "chunked",
+        "x-amz-bucket-region": "us-west-1",
+        "x-amz-id-2": "t+n7/63gSGOTdvvDtBkA7LZ80iD9xAHkI9VrNge2N8JhzdsivkXrekBZPnSTnJrV4akr0qCwg8Ty/1ljZ2mCnpF1b09j3kpZ",
+        "x-amz-request-id": "PF4CF7DCGA9H88W7"
+      },
+      "HTTPStatusCode": 200,
+      "HostId": "t+n7/63gSGOTdvvDtBkA7LZ80iD9xAHkI9VrNge2N8JhzdsivkXrekBZPnSTnJrV4akr0qCwg8Ty/1ljZ2mCnpF1b09j3kpZ",
+      "RequestId": "PF4CF7DCGA9H88W7",
+      "RetryAttempts": 0
+    }
+  }
+}

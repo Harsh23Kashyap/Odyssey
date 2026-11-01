@@ -11,7 +11,7 @@
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
 - **Local repair verification:** the genuine two-pass proof matched 24,413 native inputs; strong descriptor, context and installed 25-file transaction passed independent verification. Ordinary prepare/reference checks and all 593 Python plus offline Rust/recorder suites passed. Four unreferenced reproducible host-test debug caches were removed after testing; all qualification outputs and native artifacts were preserved and free space recovered above 48 GiB.
 - **Qualification renewal:** actual canonical issuance `9c249e6ee55d4f74a56ec67007a07525` passed; current canonical SHA is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`, preserving 1,607 original evidence entries and adding six. Input and input-head gates renewed through actual archived-evidence validators, preserving 32 full-GET proofs without fresh downloads. Current forecast action `5e73e65684c34db1afd7fc9ec7775e0c` passed. No cloud admission is implied.
-- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform collection is running; platform and remaining gates must still pass before measurements. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
+- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform collection is running; operator mapping and remaining gates must still pass before measurements. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
 
 This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T22:43:33.256273+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
@@ -126673,6 +126673,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | ef3ae902368344498382a7e56e0864c5 | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/ef3ae902368344498382a7e56e0864c5/terminal.json) |
 | 118518ed7ff344429b5f2167a10b1d74 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/118518ed7ff344429b5f2167a10b1d74/terminal.json) |
 | 67f282a0a4554b2e8f79c33ff5b8039c | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/terminal.json) |
+| 735a6f9016fe44a39190c95622884e5d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/735a6f9016fe44a39190c95622884e5d/terminal.json) |
+| e6be378abf4343b8bee778364c1c42ca | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/e6be378abf4343b8bee778364c1c42ca/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -230753,6 +230755,74 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 735a6f9016fe44a39190c95622884e5d</summary>
+
+**Why:** Renew readiness platform evidence through ordinary request-id joins after genuine readiness/stress zero-dispatch renewal; existing AWS records only and no invocation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B python/campaign.py platform --block readiness
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T03:26:36.614611+00:00 · **UTC completion:** 2026-11-01T03:46:31.670241+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/735a6f9016fe44a39190c95622884e5d/terminal.json)
+
+</details>
+
+<details><summary>platform · SUCCEEDED · e6be378abf4343b8bee778364c1c42ca</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpMLE7sq/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' platform --block readiness
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T03:26:36.873751+00:00 · **UTC completion:** 2026-11-01T03:44:56.349205+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "all_recorded_platform_complete": false,
+  "all_recorded_runtime_done_complete": false,
+  "block": "readiness",
+  "current_cohort_platform_complete": true,
+  "current_cohort_runtime_done_complete": true,
+  "joined": 50,
+  "joins": 50,
+  "missing": 0,
+  "platform_complete": true,
+  "platform_completeness_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS",
+  "platform_gate_eligible": true,
+  "qualification_scope": "CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS"
+}
+```
+
+- [Artifact: evidence/platform/readiness/1a4f075f98004f8fbc4b9989755a1dfa/index.json](capture-v10/evidence/platform/readiness/1a4f075f98004f8fbc4b9989755a1dfa/index.json) · SHA-256 `53c0d3d57ff56ef9653f497847460089e66e44c7efad3c9c9824ce6e035629fa`
+
+[Machine receipt](capture-v10/evidence/actions/e6be378abf4343b8bee778364c1c42ca/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -235388,3 +235458,28 @@ Native action `67f282a0a4554b2e8f79c33ff5b8039c` has durably saved CAPTURE_COMPL
 ### Stress gate renewed and platform joins started — 2026-11-01T03:26:42.716763+00:00
 
 Stress outer action `118518ed7ff344429b5f2167a10b1d74` and native `67f282a0a4554b2e8f79c33ff5b8039c` succeeded. The actual stress gate now binds the successful native terminal: CAPTURE_COMPLETE, 14 completed cells, two exhausted confirmed-infeasible cells and zero new attempts. Guard evidence confirms unchanged query/auditor ledgers and prohibited query/auditor/Lambda invocation entry points. All final context checks passed. Ordinary readiness platform collection has started to rejoin existing AWS records; no platform gate or new measurement is yet claimed.
+
+
+### Historical saved readiness platform join scope (not the current renewal result) — 2026-11-01T03:28:57.767385+00:00
+
+Previously saved platform-readiness receipt `9aa12102fe234913b8544c0a94a06278` predates the current renewal. It is successful and reports 50 joined records, zero missing joins, and platform_gate_eligible true. Its completeness claim is explicitly CURRENT_DEPLOYMENT_COHORT_ALL_TERMINAL_ATTEMPTS: current platform and runtime-done completeness are true, while all-recorded historical completeness flags remain false. This does not turn old incomplete records into complete records. The 50 joined terminal records and 40 completed readiness cells are different denominators. The current renewal action is separate from that historical receipt; its terminal result is not yet claimed.
+
+
+### Corrected platform receipt attribution — 2026-11-01T03:32:44.948241+00:00
+
+Root inspected actual started/terminal timestamps and corrected the previous join-summary attribution. Receipt `9aa12102fe234913b8544c0a94a06278` belongs to a prior saved run, not the current renewal. Current outer action is `735a6f9016fe44a39190c95622884e5d`; current native platform action is `e6be378abf4343b8bee778364c1c42ca`, still live with no terminal. The old 50-record summary is historical evidence only and cannot prove this renewal. No gate admission or query dispatch was based on that summary. The original current process is preserved; its own result is required.
+
+
+### Current platform collection progress verified — 2026-11-01T03:34:06.471748+00:00
+
+Fresh unauthenticated TLS/HTTP connectivity checks to the regional Logs and S3 endpoints returned HTTP responses (404 and 405 respectively; these are connectivity checks, not authorized API validation). The current readiness capture is `1a4f075f98004f8fbc4b9989755a1dfa`. At inspection it had saved 22 CloudWatch pages and 1,103 evidence files totaling 1,802,908 bytes, with no final index yet. These are current-run partial artifacts, separate from the historical9aa receipt. The original e6be native action remains live; no completeness or gate-renewal claim follows from partial file counts.
+
+
+### Actual current readiness platform native result passed — 2026-11-01T03:45:42.811300+00:00
+
+Current native action `e6be378abf4343b8bee778364c1c42ca` is now SUCCEEDED, SHA-256 `e99c05f0aed259a32e983f8f5ac4365da8df40e398f0916855c24fcbe2c1698f`. Its current capture index is `capture-v10/evidence/platform/readiness/1a4f075f98004f8fbc4b9989755a1dfa/index.json`, SHA-256 `53c0d3d57ff56ef9653f497847460089e66e44c7efad3c9c9824ce6e035629fa`. It reports 50 joins, zero missing joins, platform_gate_eligible true and complete platform/runtime-done coverage for the 41-attempt current deployment cohort. Historical all-recorded completeness flags remain false, preserving older gaps. This is the actual new result, separate from prior9aa. The enclosing ordinary command is still live, and the platform gate pointer had not yet moved at inspection, so full gate renewal is not yet claimed. No Lambda invocation occurred.
+
+
+### Actual readiness platform gate renewed; stress collection started — 2026-11-01T03:46:44.163217+00:00
+
+Outer action `735a6f9016fe44a39190c95622884e5d` completed SUCCEEDED. Root verified that the actual platform-readiness gate now points exactly to current native `e6be378abf4343b8bee778364c1c42ca`, whose eligible result covers current-cohort platform and runtime-done evidence, 50 joins and zero missing joins. The historical9aa receipt is not used as proof of this renewal. Ordinary stress platform collection has started as a separate current action. No Lambda invocation occurred. Remaining operator mapping and admission checks are still required before resuming calibration.
