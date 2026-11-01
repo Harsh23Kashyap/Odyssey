@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/review_subject.py",
+    "--root",
+    ".",
+    "--inventory-sha256",
+    "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/composition-review.ref.json",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/platform-review.ref.json",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/canonical-review.ref.json",
+    "--independent-ref",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/orchestration-review.ref.json",
+    "--output",
+    "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/subject.json"
+  ],
+  "completed_utc_ns": 1793535190348580000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "326c18f34ad477848d51b634f3c530f2cd6d76e2af394a7019500c02038abb00"
+}

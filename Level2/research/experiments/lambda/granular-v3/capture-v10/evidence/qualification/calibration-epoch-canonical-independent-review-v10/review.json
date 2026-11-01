@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "Exact composition source rows unchanged V2,78logical64managed11historical and6/7metadata; every beforeimage and candidate reference freshly checked.",
+    "validate.main now requires actual6changed rows; prior stale3 executable blocker fixed.",
+    "Existing output_fixture_contract admitted only if exact active native module origin and hash-bound beforeimage match; candidate distinct alias scoped during projected campaign import/classification and restored with finally.",
+    "Actual main fixture exercises strict shared resolver, real temp native campaign lock and audit guard, tiny ZIP members, two full map loops, output result/native map, postchecks and restored helper alias.",
+    "Fixture explicitly mocks expensive source maps/checkers/moduleloads with24413synthetic entries; source verifies this does not run SDK or actual native proof.",
+    "All sharedresolver/bind/derive/descriptor/install/canonical executable cardinality checks audited; commandlen7 is argv, sixpayload+pointer7 is source count.",
+    "Guard/projection/native transaction/recovery kernels unchanged; descriptor and canonical consumers retain genuine recorded action/output/complete source authority joins.",
+    "CanonicalV10 pins exactV3 pipeline; six canonical additions remain separate from seven install operations."
+  ],
+  "findings": [],
+  "independent_tests_passed": 17,
+  "inventory_ref": {
+    "bytes": 2931,
+    "path": "evidence/qualification/calibration-epoch-canonical-renewal-v10/inventory.json",
+    "sha256": "644887c95a0c7a4f712e89658fa4620e4fa0416588fbe4eccf29c45a3780ec16"
+  },
+  "limitations": [
+    "Source/fixture GO only; all future finite64 review/pointer/parser/projected native proof/context/install and postfreeze admission must be genuine.",
+    "Actual main orchestration fixture calls actual main via genuine guard/locked_entry in temp root; it does not execute the argparse __main__ wrapper, actual source maps, runtime validator or cloud paths.",
+    "Readiness does not imply successful actual native proof; preceding failed actions remain failed.",
+    "No SDK, operational lock, actual source validator, protecteddata read or live source/gate changes."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_SOURCE_ONLY_FOR_FRESH_ACTUAL_REVIEW_SUBJECT_NOT_ACTUAL_PROOF_OR_INSTALL",
+  "superseded_executable_revise_ref": {
+    "bytes": 2092,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-executable-review-v2/review.json",
+    "sha256": "1d87a6e4b9dad408798cba1ef62df5c4dcd1e7d05850d138b0a5f41ce781655d"
+  },
+  "test_action_ref": {
+    "bytes": 726,
+    "path": "evidence/actions/e5585647699d4474b68e8a7c43acd4d7/terminal.json",
+    "sha256": "3e73effd70cec3599457b8f2e248c6edc47cca907967013fc0ccfcb65d12e0f3"
+  }
+}

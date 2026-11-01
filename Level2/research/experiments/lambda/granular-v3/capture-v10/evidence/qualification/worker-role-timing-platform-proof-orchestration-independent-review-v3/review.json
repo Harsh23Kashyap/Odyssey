@@ -1,0 +1,49 @@
+{
+  "actual_proof_executed": false,
+  "candidate_inventory_ref": {
+    "bytes": 6826,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/inventory.json",
+    "sha256": "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d"
+  },
+  "findings": [],
+  "install_authorized": false,
+  "isolation_checks": [
+    "Baseline current_map/retained old_map/native_map calls occur before candidate sys.modules selection on EACH pass",
+    "Projected classifier scope sets candidate admission and helper together, restores both in finally even on prior-contract/native-map errors",
+    "Proposed campaign load restores active helper in finally before baseline passes",
+    "Source/ZIP/member/map/cardinality/namespace/endbody checks unchanged outside narrow main orchestration edit",
+    "No digest/file-reader override or crosspass cache; both24413passes remain mandatory; descriptor still requires actual successful child+raw/map/derived output bindings",
+    "Presend canonical-module load is unchanged; candidate/before presend source bytes identical, no new baseline classifier semantics"
+  ],
+  "limits": [
+    "No new actual native equality or output from V3 exists; old failedV2 proof preserved",
+    "Synthetic24413entries exercise orchestration/cardinality only, not realfoundation equality or native validator coverage",
+    "Fresh root64review/pointer/parser/boundplan must bind newf65inventory/toolbytes; priorV2 authorities cannot be silently reused",
+    "Actual root execution still requires freshfull current/retained/projected bytes, ZIPmembers, output/endguards and genuine native receipts",
+    "NoSDK,actualrootlock,cachetraversal,source/bodyvalidator,protecteddata or installedsource mutation by reviewer"
+  ],
+  "prior_guard_audit_ref": {
+    "bytes": 3497,
+    "path": "evidence/qualification/projected-proof-path-inherited-guard-audit-v1/audit.json",
+    "sha256": "a57774f912f442e8a576c789c92ee5b822d387a8eff2911f6f3c6540e7ba7cca"
+  },
+  "resolved_blockers": [
+    "main exact changed_source_rows count now6,78row strict composition unchanged",
+    "Legitimate output_fixture_contract imported by native archive.verify_sources positively checked exact active origin and before-image SHA; not rejected merely for existing",
+    "Candidate catalog helper loaded under distinct alias; canonical selection only during proposed campaign load and projected native-map scope, finally restores active helper"
+  ],
+  "schema_version": 1,
+  "status": "GO_SOURCE_ONLY_NOT_ACTUAL_PROOF_OR_INSTALL",
+  "tests": {
+    "passed": 34,
+    "scope": "actual main/strictboundresolver/auditguard/temporary native lock/tiny ZIPs/two loops/output, with explicitly synthetic expensive source/map/runtime boundaries; no actual root proof",
+    "seconds": 3.284,
+    "tool_chunk": "d7e154",
+    "warnings_as_errors": true
+  },
+  "validate_ref": {
+    "bytes": 11713,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/validate.py",
+    "sha256": "cd7878ec8fa353e26a8427ba27d9bbd854f4fb7ccf3ff98a404976b0fd6d45b5"
+  }
+}

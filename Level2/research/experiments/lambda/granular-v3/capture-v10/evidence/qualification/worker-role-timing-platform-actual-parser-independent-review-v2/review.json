@@ -1,0 +1,59 @@
+{
+  "actual_subject_producer_ref": {
+    "bytes": 1599,
+    "path": "evidence/actions/637e8a25789646d288d70d8372cb137f/terminal.json",
+    "sha256": "315a0e0e8e32378fe08009cdeb95b51bac8158fcb01cb5929c6f3b407a6e57b0"
+  },
+  "actual_subject_ref": {
+    "bytes": 13532,
+    "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/subject.json",
+    "sha256": "060a3fdbe8fec40e174e5eb4d3eb5d5512391536f21093e40741377e0a6ba7a2"
+  },
+  "candidate_inventory_ref": {
+    "bytes": 6826,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/inventory.json",
+    "sha256": "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d"
+  },
+  "candidate_inventory_sha256": "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d",
+  "cloud_admission": false,
+  "contract_sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c",
+  "findings": [],
+  "limits": [
+    "Actual finiteparser/context/source-byte join only; semantic inheritance remains explicitlybounded by genuine rootV8review",
+    "V3orchestration blockers source-reviewed separately; actual twofreshpass nativeequality has not run successfully yet",
+    "PriorV2failedproof remains failed; no nativeproof/admission/install/gate fabricated",
+    "No SDK/locks/cache/nativevalidator/body/reserve access or active source change"
+  ],
+  "native_equality_proven": false,
+  "operations_with_pointer": 7,
+  "orchestration_source_review_ref": {
+    "bytes": 3092,
+    "path": "evidence/qualification/worker-role-timing-platform-proof-orchestration-independent-review-v3/review.json",
+    "sha256": "221a8f2948a9df10b19994ddd0b3ed8df685a3b9ca49e4cc4e4068ecad78f84c"
+  },
+  "pointer_ref": {
+    "bytes": 233,
+    "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review-pointer.json",
+    "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+  },
+  "review_ref": {
+    "bytes": 17381,
+    "path": "evidence/qualification/granular-finite64-source-review-v8/source-compatibility-review.json",
+    "sha256": "4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7"
+  },
+  "schema": "FINITE_SOURCE_PARSER_REVIEW_V1",
+  "source_payload_operations": 6,
+  "status": "GO_SOURCE_ONLY",
+  "test_result": {
+    "actual_native_action_ref": {
+      "bytes": 1236,
+      "path": "evidence/actions/1fa9c2dc0d354cee87c8054a4b20a608/terminal.json",
+      "sha256": "680543e4706fcddb5a28a3007cace07a1d408a2ea97c06097bea13fe9beb9960"
+    },
+    "exit_code": 0,
+    "scope": "Actual candidate parser/tamper/dependency checks; independent saved action/context/all78before-candidate/64managed/11dependency joins; no operationalvalidator"
+  },
+  "verified_controller_only_dependency_refs": 11,
+  "verified_managed_subjects": 64,
+  "verified_source_rows_before_and_candidate": 78
+}

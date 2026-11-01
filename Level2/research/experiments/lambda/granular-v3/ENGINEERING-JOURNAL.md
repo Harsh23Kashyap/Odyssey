@@ -10,6 +10,7 @@
 - **The exhausted cell stays capped.** Q6/SF1/3,072 MB/N1 used eight attempts and has two retained observations. Feasibility is UNKNOWN. No extra attempt, invented third repetition or zero-time sample is authorized.
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Scientific source is unchanged.** Minimal V6 source freeze is `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`; build is `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`; canonical manifest is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`. Calibration runtime has its separate admitted identity. Existing readiness, stress, platform and operator-mapping gates retain their recorded scope.
+- **Current local work:** actual V3 native proof is running in handle27279/PID35053, native action6a0c0ee498d34829afc0381f863a998a and outere1fceeec894d4d709f1fdf6530152eb9. Fresh subject, root finite64 review, actual parser, independent parser review and binding passed. No native-equality success, source installation, platform gate or cloud admission is claimed.
 - **Next dependencies:** platform collection terminated FAILED (outerfa8d215e96104266b2b813ec140db4ea/native3f6a854d39ca46228e858c978a87ab74), with EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING and no index/gate. Its one current missing environment is positively proven pre-send nonexecution3af82…, not an unexplained Lambda execution. A minimal source-only correction passed independent tests and actual saved-proof witness. Prepare one early combined seven-operation source window for this fix plus the queued W/T and timing repairs, under the existing13prior-gate prequalification protocol; then genuine proof/install/freeze/build and affected gate renewal. Calibration/platform and overhead/fault/full qualification must pass after repair before main capture. No false gate or environment will be created. Existing six-op/V7 packets remain historical and cannot authorize the new composition.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
@@ -126745,6 +126746,11 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | fbf1f0dd1c08450d91f638956c6053eb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fbf1f0dd1c08450d91f638956c6053eb/terminal.json) |
 | bceceb2ffea944afb176209652b92354 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/bceceb2ffea944afb176209652b92354/terminal.json) |
 | 78c1671cd25d4878a6f3ebf3fd5ad66d | worker-role-projected-native-equality | FAILED | [receipt](capture-v10/evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/terminal.json) |
+| f9630bfd70a4479b87ef02fb42c15230 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f9630bfd70a4479b87ef02fb42c15230/terminal.json) |
+| e5585647699d4474b68e8a7c43acd4d7 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e5585647699d4474b68e8a7c43acd4d7/terminal.json) |
+| 637e8a25789646d288d70d8372cb137f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/637e8a25789646d288d70d8372cb137f/terminal.json) |
+| 1fa9c2dc0d354cee87c8054a4b20a608 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1fa9c2dc0d354cee87c8054a4b20a608/terminal.json) |
+| 9c8c9d26190140849b870ba478f913e0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9c8c9d26190140849b870ba478f913e0/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -233040,6 +233046,141 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/78c1671cd25d4878a6f3ebf3fd5ad66d/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · f9630bfd70a4479b87ef02fb42c15230</summary>
+
+**Why:** Independent V3 actual main orchestration and finite composition source tests with labeled tiny native fixtures; no operational proof
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/worker-role-timing-platform-composition-candidate-v3 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:12:03.286950+00:00 · **UTC completion:** 2026-11-01T12:12:06.714629+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f9630bfd70a4479b87ef02fb42c15230/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e5585647699d4474b68e8a7c43acd4d7</summary>
+
+**Why:** Independent canonical V10 finite source tests, no actual issuance or SDK
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-canonical-renewal-v10 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:12:08.895506+00:00 · **UTC completion:** 2026-11-01T12:12:09.122326+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e5585647699d4474b68e8a7c43acd4d7/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 637e8a25789646d288d70d8372cb137f</summary>
+
+**Why:** Prepare fresh actual finite64 subject binding corrected V3 proof orchestration and independent source reviews; preserve failed V2 context and grant no installation or cloud admission
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/worker-role-timing-platform-composition-candidate-v3/review_subject.py --root . --inventory-sha256 f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d --independent-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/composition-review.ref.json --independent-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/platform-review.ref.json --independent-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/canonical-review.ref.json --independent-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/orchestration-review.ref.json --output evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/subject.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:13:10.235902+00:00 · **UTC completion:** 2026-11-01T12:13:10.349569+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/637e8a25789646d288d70d8372cb137f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 1fa9c2dc0d354cee87c8054a4b20a608</summary>
+
+**Why:** Run actual V3 parser on fresh root finite64 review and staged pointer after orchestration fixes; no native proof or installation admission
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-timing-platform-composition-candidate-v3/check_parser.py --root . --review-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review.ref.json --pointer-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/pointer.ref.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:13:31.061165+00:00 · **UTC completion:** 2026-11-01T12:13:31.324368+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/1fa9c2dc0d354cee87c8054a4b20a608/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9c8c9d26190140849b870ba478f913e0</summary>
+
+**Why:** Bind fresh independently verified V3 finite64 review/parser context to a new proof plan; preserve failed V2 bound context unchanged
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-timing-platform-composition-candidate-v3/bind.py --root . --review-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review.ref.json --pointer-ref evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/pointer.ref.json --parser-ref evidence/qualification/worker-role-timing-platform-actual-parser-independent-review-v2/review-ref.json --output evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/bound-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:14:01.778062+00:00 · **UTC completion:** 2026-11-01T12:14:01.935201+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9c8c9d26190140849b870ba478f913e0/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -238280,3 +238421,12 @@ Actual subjectproducer08c6212f592c42bb9646d6c0177e4806SUCCEEDED, producing13,292
 Actualparser action0a8be2d922e64ea288fc25b93c0004b0SUCCEEDED; independentactualparser review39d87c44c56d73f8d702c32321ff1b502f08c6f5c765428f4a795cc57a681ba8verified realreceipts/logs/metadata joins. Actualbinderfbf1f0dd1c08450d91f638956c6053ebSUCCEEDED, producing36,127byteboundplanSHA8f844f26aaab8e49b69cbbb6e7d521c32989dba26ed5d6725ac33202d16d9a5f. These are actualsource/parserfacts, not completednativeproof.
 
 Firstnativeproof outerbceceb2ffea944afb176209652b92354/native78c1671cd25d4878a6f3ebf3fd5ad66dFAILED atvalidate.py41beforethefullproof: inheritedguard required3changedrows instead of6 (EXACT_MINIMAL_COMPOSITION_REQUIRED). No successful map/result/proofdescriptor/install exists. Executable review1d87a6e4b9dad408798cba1ef62df5c4dcd1e7d05850d138b0a5f41ce781655d supersedes V2orchestrationreadiness; sourceonlytests hadnotexercisedactualmain. Separateaudit a57774f912f442e8a576c789c92ee5b822d387a8eff2911f6f3c6540e7ba7cca found a second deterministicambient-helper absence assertion after archive.verify_sources, which legitimately imports thathelper. SuccessorV3mustpositivelycheck activeorigin/sourcehash and scope candidate module selection/restoration, preservingfullnativevalidators/digestreaders. Actualmainpositive orchestrationcoverage requested. OldV2/review/parser/bound/failedactions remainimmutable; futuretoolidentity needs freshsubject/review/parser/bind, not changed oldapproval. All64candidate scientific/controllerbytes remain unchanged; no installedsource/SDK/querybudget changes.
+
+
+## Fresh V3 actual context and genuine proof started — 2026-11-01T12:15:14.989048+00:00
+
+CorrectedV3inventoryf65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d andcanonicalV10inventory644887c95a0c7a4f712e89658fa4620e4fa0416588fbe4eccf29c45a3780ec16 preserve all64candidate sourcebytes. Independent source/composition reviewe1e02b3a46e144a1b87ab0bdb841d9169a2164b07dbfa64aab07337b89fe59d7 and deeporchestrationreview221a8f2948a9df10b19994ddd0b3ed8df685a3b9ca49e4cc4e4068ecad78f84c passed34tests; canonicalreview81db793c93fedc39cfde7fc06ddb542ca59d00b925c3fe8dc3a5f36659b39bd2 passed17. Actualmainfixture now covers strictboundresolver/tempguard+lease/tinyZIP/twomaploops/output/endchecks, with expensive source/maps explicitseams. V3requires6changedrows, positivelyattests legitimateactivehelperorigin/hash and scopes/restorescandidatehelper+admission; the realnativevalidators/digestreaders/namespace/ZIP/twopass24413guards remain. This is source/orchestration evidence, not actualnativeproof.
+
+Freshsubjectproducer637e8a25789646d288d70d8372cb137fSUCCEEDED:13,532bytesSHA060a3fdbe8fec40e174e5eb4d3eb5d5512391536f21093e40741377e0a6ba7a2. Rootreviewv8SHA4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7 freshlyjoins all78before/candidate refs,64managedhashes and11deps, with priorreviewsemanticinheritance clearlyscoped. Actualparser1fa9c2dc0d354cee87c8054a4b20a608SUCCEEDED; independentactualparserreview20a07e4684a26228d2c81994b7af4ba13a2a4d7662ad085d0f00091fc8cb2aafverifiedreceipt/log/context. Actualbinder9c8c9d26190140849b870ba478f913e0SUCCEEDED:36,127byteboundplanSHAb9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34.
+
+Rootstarted the genuine V3nativeproof via pinneduv+record_command, handle27279/native6a0c0ee498d34829afc0381f863a998a/outere1fceeec894d4d709f1fdf6530152eb9. ChildPID35053was freshlyobserved live/CPUactive, no terminalyet. It must finish two fresh current/retained/projected24413maps, actualZIPmember checks andfinalbody/source-stability checks before anydescriptor/installcontext. V2failedproof andalloldcontexts remainimmutable. Currentinstalled68bf/628/9b75source, allquerybudgets, STOP and noACK remainunchanged. NoSDK/deployment/query started bythisproof.

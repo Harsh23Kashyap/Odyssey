@@ -1,0 +1,23 @@
+{
+  "references": [
+    {
+      "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/protocol.py",
+      "bytes": 17278,
+      "sha256": "d1ce7fdb23df83d165606cf2f111f57e09a71b75ab1b4bd88593253ec98334d4"
+    },
+    {
+      "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/transaction_core.py",
+      "bytes": 15133,
+      "sha256": "8fe7521665c940ccabbd9e9778cebdddc4c20ad9bbf537becea7dc663f1eff2e"
+    },
+    {
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/inventory.json",
+      "bytes": 2306,
+      "sha256": "fdbed16d7f45f50b29cd9d802da923730971e3718eb5ca92b719cf08ce7c3680"
+    }
+  ],
+  "core_8fe_unchanged": true,
+  "guard_from_v7_unchanged": true,
+  "projection_from_v7_unchanged": true,
+  "actual_proof_executed": false
+}

@@ -1,0 +1,7 @@
+{
+  "actual_proof_or_install": false,
+  "command": "python3 -B -m unittest discover -s evidence/qualification/worker-role-timing-platform-composition-candidate-v3 -p 'test_*.py'",
+  "passed": 34,
+  "scope": "Realmain/strictboundresolver/nativeguard/tempnativecampaignlock/tinyZIP/sourcehashes; expensivearchive/maps/moduleloads explicitlysynthetic; noactualproof",
+  "status": "SOURCE_ONLY"
+}
