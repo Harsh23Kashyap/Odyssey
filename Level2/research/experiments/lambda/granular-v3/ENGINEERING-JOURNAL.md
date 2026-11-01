@@ -236664,3 +236664,16 @@ Predicate preparation has an actual local pushdown-enabled plain/Snappy fixture 
 Evidence: [corrected finite capability matrix](capture-v10/evidence/qualification/plan4-finite-capability-matrix-v2/AUDIT.md), SHA-256 64ac7909e088031bd3d3f8024b8c7fc9738e8611235bb799d770148da9f10ced; [catalog provenance bridge](capture-v10/evidence/qualification/worker-catalog-current-provenance-bridge-v1/BRIDGE.md), SHA-256 ca2e8d1669a9cb16d0d49f18fd8582ce35d89eb8906976ac53ccd3c50bd68bb2. Supporting predicate/config joins are linked from those documents.
 
 Decision: retain the frozen worker. Reuse genuine conditional-path qualification evidence and report merged or uninstrumented limits honestly; do not add a rebuild based on a catalog-row count or an incomplete source search. All ordinary correctness, trace, resource, platform, overhead and fault gates still apply before full capture. Discovery, new model fitting, confirmation and sealed reserve remain pending.
+
+
+## Existing conditional-fixture evidence join — 2026-11-01T07:50:08.435582+00:00
+
+Status: completed read-only review, no test rerun or new admission. I read the conditional-path audit to EOF. It freshly joins 19 small saved evidence files to genuine successful local action c35b1af9c68f4f9a9d311c1c2bb9955c and matches the executed Rust fixture source identity.
+
+The existing bounded SQL spill fixture asserts positive spill count, sorted-result correctness, spill write/read/decode/merge and tempfile unlink. The shared Top-K fixture asserts key evaluation/heap selection and cancellation with stream-identity checks. Predicate fixtures explicitly assert codec and decoder paths. These are genuine local fixture assertions with saved checks/indexes; this review did not parse all raw frames or establish AWS coverage.
+
+Precision correction to the earlier finite matrix: projection has an inclusive parent but also direct child hooks for cast kernels, binary dispatch, CASE evaluation and scalar-function invocation. Those child labels are asserted by the executed fixture and present in its enabled trace dictionary. They overlap the parent and do not form additive wall stages. This does not imply every arithmetic variant has its own timer. The original matrix remains immutable; the correction is linked separately.
+
+Remaining limits: dictionary names alone do not prove positive page/Bloom pruning; actual values and input metadata or evidence of non-applicability are needed. The scenario matrix still marks checksum failure, storage pressure and upload failure pending. The planned actual fault qualification remains necessary. No source change is justified simply because an existing evidence join had not yet been written.
+
+Evidence: [conditional local coverage join](capture-v10/evidence/qualification/conditional-path-existing-local-coverage-join-v1/AUDIT.md), 14,245 bytes, SHA-256 c9d28beab97bfc86133e531fd18b0b2eba270118fb500be4168f4ed0019d1e02.
