@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "bytes": 1989,
+      "path": "evidence/qualification/calibration-platform-executed-environment-candidate-v1/README.md",
+      "sha256": "123fa518fe744d23e1952db8866101218557ba5ae231759f8f323046f061a3cc"
+    },
+    {
+      "bytes": 299,
+      "path": "evidence/qualification/calibration-platform-executed-environment-candidate-v1/before-pins.json",
+      "sha256": "3b82e685b887db8efc7a63a63b9ba27a9ef7cfb7b2d9eca3dda1155131ede45b"
+    },
+    {
+      "bytes": 30925,
+      "path": "evidence/qualification/calibration-platform-executed-environment-candidate-v1/platform_logs.py",
+      "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+    },
+    {
+      "bytes": 3268,
+      "path": "evidence/qualification/calibration-platform-executed-environment-candidate-v1/platform_logs.py.diff",
+      "sha256": "18f7ce2746e50c0145d22ebd13a1385e0cdb9c8454d03af818f34327c215246a"
+    },
+    {
+      "bytes": 3135,
+      "path": "evidence/qualification/calibration-platform-executed-environment-candidate-v1/test_scope.py",
+      "sha256": "f7f9be3ca3545b4acf9213c7916f28accae5ddf68036771cd91fe24d264a05cb"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_COLLECTOR_OR_GATE_ADMISSION",
+  "tests": {
+    "passed": 6,
+    "receipt": "direct local unittest observation 2b0e28",
+    "scope": "actual function AST with labeled presend validator seam; no SDK/collector run"
+  }
+}

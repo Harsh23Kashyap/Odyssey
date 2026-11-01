@@ -1,0 +1,13 @@
+--- V8/renewal_contract.py
++++ V9/renewal_contract.py
+@@ -116,8 +116,8 @@
+     return delta
+ 
+ 
+-PIPELINE='evidence/qualification/worker-role-timing-platform-composition-candidate-v1'
+-PIPELINE_INVENTORY_SHA='fc0b171e1629e21ee2493282583cdfde20d7e4d40a463361c39f3f17c6b8e165'
++PIPELINE='evidence/qualification/worker-role-timing-platform-composition-candidate-v2'
++PIPELINE_INVENTORY_SHA='4fa60128897074cdaf517e55bbe3f44ae4f13e642c40722434b00c99ec41359a'
+ 
+ def verify_four_source_plan(root,context):
+     """Validate historical context's exact proof/install vectors, not stale live gates."""

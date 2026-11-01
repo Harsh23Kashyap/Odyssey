@@ -1,0 +1,20 @@
+--- six-op/test_projection.py
++++ seven-op/test_projection.py
+@@ -11,7 +11,7 @@
+    ref=row['candidate_ref'];raw=(ROOT/ref['path']).read_bytes();self.assertEqual(hashlib.sha256(raw).hexdigest(),ref['sha256']);self.assertEqual(len(raw),ref['bytes'])
+   result=apply_overrides(current,plan['candidate_source_rows'],plan['genuine_pointer_ref'],plan['genuine_source_review_ref'],policy_path='python/archive_auditor_binding.json');self.assertEqual(result['src/lib.rs'],'rust');self.assertEqual(result['vendor/x'],'vendor')
+   for name in plan['new_paths']:self.assertIn(name,result)
+-  self.assertEqual(len(plan['new_paths']),0);self.assertEqual(len(plan['changed_source_rows']),5)
++  self.assertEqual(len(plan['new_paths']),0);self.assertEqual(len(plan['changed_source_rows']),6)
+  def test_exact_future_review_only_not_blanket_evidence_exception(self):
+   future={'path':'evidence/qualification/exact.json','sha256':'bound'};source={future['path']:'bound','evidence/qualification/unrelated.rs':'changed','src/lib.rs':'rust'};out=native_map(ROOT,source,lambda root,path:True,future_review=future);self.assertEqual(out,{'evidence/qualification/unrelated.rs':'changed','src/lib.rs':'rust'})
+   source[future['path']]='tampered'
+@@ -26,7 +26,7 @@
+ if __name__=='__main__':unittest.main()
+ class ThinV5(unittest.TestCase):
+  def test_all78_refs_three_changes_and_eleven_finite_dependencies(self):
+-  comp=json.loads(PLAN.read_bytes());self.assertEqual(len(comp['source_files']),78);self.assertEqual(len(comp['changed_paths']),5);self.assertEqual(comp['managed_count'],64);self.assertEqual(len(comp['controller_only_dependency_refs']),11)
++  comp=json.loads(PLAN.read_bytes());self.assertEqual(len(comp['source_files']),78);self.assertEqual(len(comp['changed_paths']),6);self.assertEqual(comp['managed_count'],64);self.assertEqual(len(comp['controller_only_dependency_refs']),11)
+   rows={x['active_path']:x['candidate_ref']for x in comp['source_files']};deps={x['path']:x['sha256']for x in comp['controller_only_dependency_refs']};self.assertTrue(set(deps)<=set(rows))
+   for r in comp['source_files']:
+    if r['active_path']not in comp['changed_paths']:self.assertEqual(r['before_ref'],r['candidate_ref'])

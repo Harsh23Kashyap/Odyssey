@@ -3,17 +3,17 @@
 <!-- CURRENT ENGINEERING STATE BEGIN -->
 ## Current state
 
-- **Full goal remains incomplete.** Discovery, new model fitting, current confirmation and reserve capture have not started. The reserve is unopened. Overall completion percentage has no documented milestone weighting. The owner-requested **4–7 day working range** is conditional on stable AWS access, no further major repair, and lower main-run controller overhead; it is not a validated end-to-end ETA. The timeframe entry below records the 7,980-invocation target arithmetic and limitations.
+- **Full goal remains incomplete.** Discovery, new model fitting, current confirmation and reserve capture have not started. The reserve is unopened. Overall completion percentage has no documented milestone weighting. The earlier **4–7 day working range** remains provisional: platform collection has now exposed a managed-source consumer correction that must be qualified before continuing. Refresh the finish estimate after that repair and real overhead cadence; no validated end-to-end ETA is claimed. The timeframe entry below records the 7,980-invocation target arithmetic and limitations.
 - **Calibration capture reached native CAPTURE_COMPLETE.** Existing runner85157 exited0; outer action `2e65cc55630a41bc80e7078d5811c77d` and native action `8e1a79a034084ac6b6b0e262ad5f9876` succeeded. Transaction `35bc6551fc38495fbd20ec366ac01bd9` closed after17of20maximum new attempts, ACK removed and originalSTOPunchanged. SF5 reached3retained observations in7of8attempts after correct conditioning of a replacement process. Archive-audit closure isCLOSED. No limit was expanded.
 - **Last verified measurement coverage:** 47 of 48 transfer-calibration cells are at their retained target: 37 reviewed carryforwards and ten current-runtime completed cells. One separate SF1 cell is cap-exhausted. These are fetch-only measurements, separate from SQL/decode and model results. The actual terminal assessment is `capture-v10/evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/actual-1/episode-assessment.json`; independent actual-result review passed (c2de7ede1706627de5408af8d72d5582bd4207ba2f0e1ae339aba9300e2d2966).
 - **Last verified accounting:** the terminal calibration prefix has265dispatches,263outcomes and2resolutions, all settled. Shared calibration usage is515of634including250historical charges. All17new outcomes passed the eight saved native eligibility flags. Native archive-audit closure isCLOSED; this panel does not guess updated analysis job/session totals. Counts are not completion percentages.
 - **The exhausted cell stays capped.** Q6/SF1/3,072 MB/N1 used eight attempts and has two retained observations. Feasibility is UNKNOWN. No extra attempt, invented third repetition or zero-time sample is authorized.
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Scientific source is unchanged.** Minimal V6 source freeze is `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`; build is `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`; canonical manifest is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`. Calibration runtime has its separate admitted identity. Existing readiness, stress, platform and operator-mapping gates retain their recorded scope.
-- **Next dependencies:** calibration platform reconciliation is running in handle29725 after independent actual-result review passed. Batch terminal, originalSTOP, ACKcleanup and V2 actual execution are verified. Current-source overhead/fault capture and full native qualification follow. The combined W/T loader and pre-cache timing repair remains source-only and requires the reviewed six-operation source window, genuine native proof, freeze/build and affected gate renewal. Canonical V7 and auxiliary-promotion V4 are prepared successors, not executed admissions.
+- **Next dependencies:** platform collection terminated FAILED (outerfa8d215e96104266b2b813ec140db4ea/native3f6a854d39ca46228e858c978a87ab74), with EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING and no index/gate. Its one current missing environment is positively proven pre-send nonexecution3af82…, not an unexplained Lambda execution. A minimal source-only correction passed independent tests and actual saved-proof witness. Prepare one early combined seven-operation source window for this fix plus the queued W/T and timing repairs, under the existing13prior-gate prequalification protocol; then genuine proof/install/freeze/build and affected gate renewal. Calibration/platform and overhead/fault/full qualification must pass after repair before main capture. No false gate or environment will be created. Existing six-op/V7 packets remain historical and cannot authorize the new composition.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
-Updated from current evidence at 2026-11-01T11:24:54.197232+00:00. This panel summarizes checkpoints; it grants no new admission.
+Updated from current evidence at 2026-11-01T12:04:09.055203+00:00. This panel summarizes checkpoints; it grants no new admission.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -126734,6 +126734,12 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 422261f68b854581954cb140ef99cfde | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/422261f68b854581954cb140ef99cfde/terminal.json) |
 | dca01f09b7c64d2387ab4d2b51f7381a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dca01f09b7c64d2387ab4d2b51f7381a/terminal.json) |
 | 8ef4b02c98984e9aaecc9716c07f92de | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8ef4b02c98984e9aaecc9716c07f92de/terminal.json) |
+| fa8d215e96104266b2b813ec140db4ea | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/fa8d215e96104266b2b813ec140db4ea/terminal.json) |
+| 3f6a854d39ca46228e858c978a87ab74 | platform | FAILED | [receipt](capture-v10/evidence/actions/3f6a854d39ca46228e858c978a87ab74/terminal.json) |
+| 0b61e4c0fb9e45d0a6aacf8231cd30d2 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0b61e4c0fb9e45d0a6aacf8231cd30d2/terminal.json) |
+| 686ce92f4e2143e9854042ca4ec87c8f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/686ce92f4e2143e9854042ca4ec87c8f/terminal.json) |
+| 14797bf8fd5b4682ab3b8e8ebdc0f99b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/14797bf8fd5b4682ab3b8e8ebdc0f99b/terminal.json) |
+| f51191bbde7c445697c0a4099e4dfbdd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f51191bbde7c445697c0a4099e4dfbdd/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232724,6 +232730,172 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/8ef4b02c98984e9aaecc9716c07f92de/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · fa8d215e96104266b2b813ec140db4ea</summary>
+
+**Why:** Collect and reconcile calibration AWS platform evidence after genuine native capture completion and independently verified17-attempt terminal episode; preserve exhausted cell and all original budgets
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B python/campaign.py platform --block calibration
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T11:25:10.002512+00:00 · **UTC completion:** 2026-11-01T11:59:43.916657+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'python/campaign.py', 'platform', '--block', 'calibration']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/fa8d215e96104266b2b813ec140db4ea/terminal.json)
+
+</details>
+
+<details><summary>platform · FAILED · 3f6a854d39ca46228e858c978a87ab74</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpWIylXo/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' platform --block calibration
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T11:25:10.340541+00:00 · **UTC completion:** 2026-11-01T11:59:43.766186+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING", "type": "ValueError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/3f6a854d39ca46228e858c978a87ab74/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 0b61e4c0fb9e45d0a6aacf8231cd30d2</summary>
+
+**Why:** Independent source-only combined seven-operation repair tests, isolated fixtures; no SDK or campaign activation
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/worker-role-timing-platform-composition-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:04:39.242478+00:00 · **UTC completion:** 2026-11-01T12:04:40.415349+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/0b61e4c0fb9e45d0a6aacf8231cd30d2/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 686ce92f4e2143e9854042ca4ec87c8f</summary>
+
+**Why:** Independent source-only canonical V8 seventeen finite tests; no actual canonical issuance or SDK
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-canonical-renewal-v8 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:04:42.391236+00:00 · **UTC completion:** 2026-11-01T12:04:42.614803+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/686ce92f4e2143e9854042ca4ec87c8f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 14797bf8fd5b4682ab3b8e8ebdc0f99b</summary>
+
+**Why:** Independent corrected composition V2 finite source tests only, no operational activation
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/worker-role-timing-platform-composition-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:06:02.401421+00:00 · **UTC completion:** 2026-11-01T12:06:03.634081+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/14797bf8fd5b4682ab3b8e8ebdc0f99b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f51191bbde7c445697c0a4099e4dfbdd</summary>
+
+**Why:** Independent canonical V9 finite source tests only, no issuance or SDK
+
+**Command:**
+
+~~~sh
+python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-canonical-renewal-v9 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:06:05.234842+00:00 · **UTC completion:** 2026-11-01T12:06:05.458659+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f51191bbde7c445697c0a4099e4dfbdd/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -237939,3 +238111,19 @@ Study-sheet checkpoint updated to actual calibrationCAPTURE_COMPLETE,47target ce
 Independent preliminary review `calibration-platform-capture-independent-review-v1/preliminary-review.json`, SHAdc059e0016975c4f19925a5a4a068be8bcf978684649e6af798498ee922af06b, read/hash-checked and JSON-parsed3,847local files/5,977,890bytes; all3,545content-addressed filenames matched fullSHA. Saved listings cover all265dispatch identities,787request objects,983globalrawkeys,1,675statuskeys and100unjoinedkeys;errors/orphans listings empty. ActualsavedCloudWatchREPORT/runtimeDonecorrelation has263unique requestIDs and2records without requestIDs; no unavailable record is invented as N/A.
 
 Pure pinned current-ID/environment projection in `current-environment-applicability.json`, SHAd9b225acfe3d0c6c817082b8abe4e5a134efab8c66243fcc21df9aecf46d1eda, maps60currentattempts to13environments. All13currentlateststatuses are present and have no nativeintegrityviolations. Environment440e…withinvocation_drain_failures1maps only to3historicalattempts and no currentattempt;3globalpending-file environments map to no current or recordedcalibration attempt. This does not claim allglobalstatusgreen. One currentrecord has no requestID and remains explicitly unclassified in this preliminaryreview pending nativeproof/index interpretation. Nativeplatform handle29725/PID24950remainslive in finalvalidation; no final index/gate or overhead dispatch is claimed.
+
+
+## Platform collection failed on a proven nonexecution environment requirement — 2026-11-01T12:04:09.055203+00:00
+
+Actual native platform action3f6a854d39ca46228e858c978a87ab74 and outerfa8d215e96104266b2b813ec140db4ea terminatedFAILED. The exact ValueError isEPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING atplatform_logs.py390; no index/platform gate exists. All saved collection bytes remain preserved undercapture d932274943e349b78003ec257ab08b38. This is a consumer validation bug, not a failed new benchmark query; the17new calibration outcomes and successful calibration gate remain unchanged.
+
+Independent forensic review b200b4b3e24af33d8c96ef1969bf8dbcf1fecbb7de0435bb1d0e19fe6d1504b3 identifies exactlyonecurrentmissingENV:3af82a01-85e5-4f77-bb33-972a9ce63214, a genuinely root-reviewed RESOLUTION/PROVEN_NONEXECUTION_BEFORE_SEND. The exact managed pure validator revalidated its source/request/dispatch/prefix/namespace/review/terminal receipts and reportsLOCAL_CREDENTIAL_PROVIDER,lambda_http_response_observed=false,attempt_charged=true. The separate historical unknown9a538fe3-9ff1-4a94-9c04-08c21a48120c remains unknown/unexempted.59other current attempts have actualENV/REPORT/runtimeDone and13currentenvironments have no nativeintegrityviolations. Earlier joins already correctly validate presend as not applicable; the late all-currentENVrequirement contradicts that typed result.
+
+Minimal platform-only candidate19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d exempts only complete positively validated nonexecution with matching report/telemetry statuses, noRequestID and equalnonempty presendproof. Allcurrent IDs and charges remain in accounting/integrity; executed/unknown/missing cases still requireENV. Independent source review f13943dda892155155b734e9408dab96afac7a2c643d393e764e2c9a01b49137 passed6focusedtests and the actual3afproof→candidatejoin_reports→ENVselector witness. No installed source/gate changed.
+
+Compatibility audit be977caa8fe0c12545b5199bb71f620853e3835fe5e0e130173ee9a821267ed0 recommendsONEEARLYcombined7-operation successor, avoiding a platform-only renewal then another W/T/timing renewal. The existing protocol explicitly requires13genuine prior gates and labels calibration/platform-calibration/qualification as post-repair validation. That permits repairing the broken consumer before its platform gate; it does not waive any scientific gate. Maintain64managed/78source/11historicaldependencies, exactsource beforeimages, normalnativeequivalence/controlledinstall/freeze/build and affectedgaterenewals. Actualcanonicaldelta must be derived, not inferred from7installoperations. The old6op/V7/overheadV3 authorities remain immutable and cannot authorize changed bytes. Rerunning a corrected native platform collector may refetch platform evidence, but does not rerun benchmarkSQL. No extra query attempt, cap change, refund, fabricatedENV, index or gate is authorized. Fullscope unchanged.
+
+
+## Combined repair package metadata corrected before actual authority
+
+The first early7op source packet and canonicalV8 remained source-only. Independent review746e4f6eda7298fadfa46fa1dba925f6dbfc6e41865c3ab9289c99a660eda7d5 found inherited composition counters3/4despite6payloads/7operations. Strict operational vectors were already7, but the inconsistent metadata was correctly REVISE, not accepted. No actual subject, pointer, proof or install was produced. CorrectedV2 inventory4fa60128897074cdaf517e55bbe3f44ae4f13e642c40722434b00c99ec41359a and canonicalV9inventory9053d259c9aa1385947b68766d7fa528b47272805625aff317da8deb85688ac7 preserve every64managed candidate byte and originalnativeproof/transaction/recovery bodies. Explicit6/7metadata and rehashed-stale-counter refusal tests were added. Author31+17tests passed; independent successor review remains pending. Exactsourcehashes are candidatebytes only, not future installedfreeze/build identities.

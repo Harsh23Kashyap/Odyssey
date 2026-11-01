@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1300, in <module>
+    main()
+    ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1281, in main
+    receipt = run_action(root, args.command, [sys.executable, str(Path(__file__).resolve()), *raw],
+        lambda directory: dispatch(args, root, config, directory), inputs=[root / 'config/campaign.json', *sorted((root / 'python').glob('*.py')), *frontdoor_inputs],
+        why='Execute the approved granular capture plan with durable, independently checkable evidence.', sealed_reserve=args.sealed_reserve)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 168, in run_action
+    return _run_action(root, operation, argv, function, inputs, why, sensitive=sensitive)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/actions.py", line 217, in _run_action
+    result = function(directory) or {}
+             ~~~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1282, in <lambda>
+    lambda directory: dispatch(args, root, config, directory), inputs=[root / 'config/campaign.json', *sorted((root / 'python').glob('*.py')), *frontdoor_inputs],
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py", line 1133, in dispatch
+    return collect(root, config, args.block)
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/platform_logs.py", line 390, in collect
+    raise ValueError('EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING')
+ValueError: EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING

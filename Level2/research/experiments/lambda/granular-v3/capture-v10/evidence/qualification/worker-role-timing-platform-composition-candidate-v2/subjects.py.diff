@@ -1,0 +1,19 @@
+--- evidence/qualification/worker-role-timing-platform-composition-candidate-v1/subjects.py
++++ evidence/qualification/worker-role-timing-platform-composition-candidate-v2/subjects.py
+@@ -2,7 +2,7 @@
+ import hashlib,json
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent
+-COMPOSITION_SHA='d7239754662266c8a382821a9453e498ed906287268633d72b81605f7acc0f03'
++COMPOSITION_SHA='4043e5f263fd1c437b74a7d021124605917f426ca0d318850464d32931854090'
+ TOOLS=('validate.py','subjects.py','guard.py','projection.py','bind.py','run_proof.py','check_parser.py','install_context.py','review_subject.py')
+ BOUND=None
+ BOUND_SHA=None
+@@ -41,6 +41,7 @@
+  comp_name=str((HERE/'composition.json').relative_to(root));matches=[r for r in inventory['files']if r['path']==comp_name];need(len(matches)==1,'FROZEN_COMPOSITION_REF_REQUIRED')
+  raw=checked(root,matches[0]);need(hashlib.sha256(raw).hexdigest()==COMPOSITION_SHA,'EXACT_FROZEN_COMPOSITION_REQUIRED');composition=json.loads(raw);rows=composition['source_files']
+  need(len(rows)==78 and len({r['active_path']for r in rows})==78,'EXACT_78_FROZEN_ROWS')
++ need(composition.get('source_operation_count')==6 and composition.get('with_pointer_operations')==7,'EXACT_OPERATION_METADATA_COUNTERS')
+  candidates=[{'expected_active_path':r['active_path'],'candidate_ref':r['candidate_ref']}for r in rows]
+  changed=[{'target':r['active_path'],'before_ref':r['before_ref'],'after_ref':r['candidate_ref']}for r in rows if (r['candidate_ref']['sha256'],r['candidate_ref']['bytes'])!=(r['before_ref']['sha256'],r['before_ref']['bytes'])]
+  need(len(changed)==6 and {r['target']for r in changed}=={'python/worker_roles.py','python/calibration_epoch_admission.py','python/calibration_epoch_auditor_contract.json','python/controller.py','python/model_production_adapter/runtime/adapter-pins.json','python/platform_logs.py'},'EXACT_SIX_FROZEN_CHANGES')

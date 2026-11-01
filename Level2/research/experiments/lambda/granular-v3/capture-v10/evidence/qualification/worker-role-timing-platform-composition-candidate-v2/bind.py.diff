@@ -1,0 +1,8 @@
+--- evidence/qualification/worker-role-timing-platform-composition-candidate-v1/bind.py
++++ evidence/qualification/worker-role-timing-platform-composition-candidate-v2/bind.py
+@@ -1,4 +1,4 @@
+-"""Bind genuine future finite64 review/pointer/parser to current3+1 source plan."""
++"""Bind genuine future finite64 review/pointer/parser to current6+1 source plan."""
+ import argparse,hashlib,json,os
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]

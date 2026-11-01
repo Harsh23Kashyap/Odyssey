@@ -1,0 +1,40 @@
+{
+  "candidate_contract_ref": {
+    "bytes": 9393,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/calibration_epoch_auditor_contract.json",
+    "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c"
+  },
+  "candidate_controller_ref": {
+    "bytes": 179922,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/controller.py",
+    "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+  },
+  "future_authority_issued": false,
+  "historical_dependencies": 11,
+  "logical_rows": 78,
+  "managed_count": 64,
+  "operations_with_future_pointer": 7,
+  "parent_inventory_ref": {
+    "bytes": 7439,
+    "path": "evidence/qualification/worker-role-timing-composition-candidate-v1/inventory.json",
+    "sha256": "5bf8784d6c51708d8ffe3678e79f907cff840832b67cab3ab1c7300417ff537d"
+  },
+  "payload_changes": 6,
+  "platform_candidate_ref": {
+    "bytes": 30925,
+    "path": "evidence/qualification/calibration-platform-executed-environment-candidate-v1/platform_logs.py",
+    "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+  },
+  "platform_inventory_ref": {
+    "bytes": 1429,
+    "path": "evidence/qualification/calibration-platform-executed-environment-candidate-v1/inventory.json",
+    "sha256": "28880e99e8cbdb138b20e8b3a978aa1f6ac88b5665e39a7fc2ebaa948e5d14c5"
+  },
+  "status": "SOURCE_ONLY_NOT_ACTUAL_ADMISSION",
+  "superseded_v1_inventory_ref": {
+    "bytes": 8456,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/inventory.json",
+    "sha256": "fc0b171e1629e21ee2493282583cdfde20d7e4d40a463361c39f3f17c6b8e165"
+  },
+  "v2_correction": "metadata6/7 andstrictresolverconsistency only; candidatebytesunchanged"
+}

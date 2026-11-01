@@ -1,0 +1,50 @@
+--- installed/python/platform_logs.py
++++ candidate/platform_logs.py
+@@ -45,6 +45,33 @@
+             result['request_id'] = record.get('requestId') if isinstance(record, dict) else None
+             result['structured'] = structured
+     return result
++
++
++def epoch_current_environment_status(current_ids, attempt_environments, status_checks, telemetry_integrity, joins):
++    """Require ENV only for executions; typed N/A rows were validated upstream."""
++    telemetry = {r['attempt_id']: r for r in telemetry_integrity}
++    reports = {r['attempt_id']: r for r in joins}
++    if len(telemetry) != len(telemetry_integrity) or len(reports) != len(joins):
++        raise ValueError('EPOCH_DUPLICATE_INTEGRITY_IDENTITY')
++    exempt = set()
++    for aid in current_ids:
++        row = telemetry.get(aid, {})
++        status = row.get('status')
++        if status in ('NOT_APPLICABLE_PROVEN_PRESEND', 'NOT_APPLICABLE_DEFINITE_REJECTION'):
++            report = reports.get(aid, {})
++            if row.get('complete') is not True or report.get('status') != status or row.get('request_id') is not None or report.get('request_id') is not None:
++                raise ValueError('EPOCH_NONEXECUTION_INTEGRITY_CONFLICT')
++            if status == 'NOT_APPLICABLE_PROVEN_PRESEND' and (not row.get('nonexecution_proof') or row.get('nonexecution_proof') != report.get('nonexecution_proof')):
++                raise ValueError('EPOCH_NONEXECUTION_PROOF_CONFLICT')
++            exempt.add(aid)
++    executed = set(current_ids) - exempt
++    if any(not attempt_environments.get(aid) for aid in executed):
++        raise ValueError('EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING')
++    environments = set().union(*(attempt_environments.get(aid, set()) for aid in executed))
++    current_status = [r for r in status_checks if r['environment_id'] in environments]
++    if {r['environment_id'] for r in current_status} != environments:
++        raise ValueError('EPOCH_CURRENT_ENVIRONMENT_STATUS_MISSING')
++    return current_status
+ 
+ 
+ def join_reports(attempts, events, root=None):
+@@ -385,12 +412,7 @@
+         from controller import calibration_epoch_view
+         from calibration_epoch_platform import build_platform_scope
+         epoch = calibration_epoch_view(root, config, block, order, records)
+-        current_environments = set().union(*(attempt_environments.get(a,set()) for a in epoch.current_ids))
+-        if epoch.current_ids and any(not attempt_environments.get(a) for a in epoch.current_ids):
+-            raise ValueError('EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING')
+-        current_status = [r for r in status_checks if r['environment_id'] in current_environments]
+-        if {r['environment_id'] for r in current_status} != current_environments:
+-            raise ValueError('EPOCH_CURRENT_ENVIRONMENT_STATUS_MISSING')
++        current_status = epoch_current_environment_status(epoch.current_ids, attempt_environments, status_checks, telemetry_integrity, result['joins'])
+         scope = build_platform_scope(root, records, epoch.current_ids, result['joins'], telemetry_integrity,
+                                      current_status, platform_completeness_scope)
+         scope['platform_completeness_scope'] = scope['scientific_platform_evidence_scope']

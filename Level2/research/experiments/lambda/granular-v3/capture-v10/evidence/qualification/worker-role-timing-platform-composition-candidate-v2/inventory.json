@@ -1,0 +1,161 @@
+{
+  "files": [
+    {
+      "bytes": 6099,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/README.md",
+      "sha256": "08f0e5473f27914c936333a09200e10df4a338d994c780e7ed2ef8899bac39f6"
+    },
+    {
+      "bytes": 372,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/TESTS.json",
+      "sha256": "a05aa92050f171e631ccbc110327ab7b3bfab4016580e2783abc6741134d3339"
+    },
+    {
+      "bytes": 6039,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/bind.py",
+      "sha256": "8c43b7d83cda5891ed5387c6fe7910db5daba4bb3d62780a4d1b198f7536a580"
+    },
+    {
+      "bytes": 480,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/bind.py.diff",
+      "sha256": "e2c4a8a16f2f6394576e6d172ba399b926c003e8b271f98e0e13c6fb63700411"
+    },
+    {
+      "bytes": 9393,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/candidate/python/calibration_epoch_auditor_contract.json",
+      "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c"
+    },
+    {
+      "bytes": 179922,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/candidate/python/controller.py",
+      "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+    },
+    {
+      "bytes": 4727,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/candidate/python/model_production_adapter/runtime/adapter-pins.json",
+      "sha256": "b2b48a3e258625e6f93490d52afadbd3d56006d54fdde059edb29b4068d54873"
+    },
+    {
+      "bytes": 30925,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/candidate/python/platform_logs.py",
+      "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+    },
+    {
+      "bytes": 3978,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/check_parser.py",
+      "sha256": "c696d43e4aec1f5406160bbc145e6a115c805680b7b5bb684a9790ae9ba77978"
+    },
+    {
+      "bytes": 45669,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/composition.json",
+      "sha256": "4043e5f263fd1c437b74a7d021124605917f426ca0d318850464d32931854090"
+    },
+    {
+      "bytes": 850,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/external-dependencies.json",
+      "sha256": "98d48aef57aa8fe706bbe5bb8f50cae17ec8a25e8b7bebdc0018dccc4e86652c"
+    },
+    {
+      "bytes": 1859,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/guard.py",
+      "sha256": "3752e1bba5fd088d5ef456da4b0450b05c93b1d7e8dd0dceaafa72e11394be85"
+    },
+    {
+      "bytes": 7297,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/install_context.py",
+      "sha256": "15674b1d750497e0dcf5edb8312ffbf189a810c28af6001a6e095084080c930a"
+    },
+    {
+      "bytes": 1139,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/projection.py",
+      "sha256": "1432006a6fceb459a5cc2bb7257b5992077cd1eb26d8de28faf46ba2eea5b2e9"
+    },
+    {
+      "bytes": 2836,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/review_subject.py",
+      "sha256": "f13843d8fd0a8ca6be2e778cdb038260645265ad20b8b42971aa2960b17905ff"
+    },
+    {
+      "bytes": 7094,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/run_proof.py",
+      "sha256": "45c14ec0378826728e47b07f731a3f99c5342b6d45e75ac3edeb75ded9b8e3e1"
+    },
+    {
+      "bytes": 1830,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/source-identities.json",
+      "sha256": "e6679c5da551e305d14c2e2f908f14697507f7d6c3695f7724d959c0c25dd989"
+    },
+    {
+      "bytes": 6831,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/subjects.py",
+      "sha256": "82c360cda8e17269f9b87826c743c62fd3a50d36c23c61d22336feb887a1164f"
+    },
+    {
+      "bytes": 1884,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/subjects.py.diff",
+      "sha256": "63f06f1f87063ff1d6e245f0cd7b5f505bf43c6385362b9dbf5efc66eaf12a04"
+    },
+    {
+      "bytes": 6911,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_authority_join.py",
+      "sha256": "82e22860b0fe12b0a0c8105977922174d9157223092fca3ef4b4a4884e9f740d"
+    },
+    {
+      "bytes": 4544,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_authority_join.py.diff",
+      "sha256": "9439cfed6226b2806d0a040f71acee1493a7cf874da68639fcd4bbf503894a4d"
+    },
+    {
+      "bytes": 1998,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_bind.py",
+      "sha256": "034038b899fd561cb0b7de3b207cdb1906bced1db7fe43575b6939a5b4ca5353"
+    },
+    {
+      "bytes": 2823,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_guard.py",
+      "sha256": "2cc8c6e6e47154b358d13390d166c134f44222a7df4c8cb7efc8db80703d16cf"
+    },
+    {
+      "bytes": 3148,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_platform_scope.py",
+      "sha256": "2adc02afedf5f8a6d2c7b4ee49af2f40e93c3f33b0015adafc0508c35e9d985f"
+    },
+    {
+      "bytes": 4360,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_projection.py",
+      "sha256": "8abefc54c6180dc72749d87b9b85a04496e26d9f722a745e69f19b24ad30d061"
+    },
+    {
+      "bytes": 5039,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_proof_action.py",
+      "sha256": "d4f82378f837d5bc48328eb5e7ccd7dca88556d0c393d1a56966cabe64c1dd73"
+    },
+    {
+      "bytes": 3280,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_source_context.py",
+      "sha256": "7949b6c0bdf986fbf7f8a9fb7702497e8df7fda23d5a9c213ac9e5c2a325d59a"
+    },
+    {
+      "bytes": 2405,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_subjects.py",
+      "sha256": "4e38ba8a7d8fad6b03a46bdc126f4976c829500df2b38d62bb5cd81974983b49"
+    },
+    {
+      "bytes": 3578,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_timing_composition.py",
+      "sha256": "ce125c99e470bb03f0ce325b7761fd5f5eb22b1aa860dd903df2d28662a1cfbe"
+    },
+    {
+      "bytes": 1415,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/test_timing_composition.py.diff",
+      "sha256": "b7179c63c4dbd022c3c2fd6c3d301116c20f4c83c5f6ddec87cf9d9c8259622b"
+    },
+    {
+      "bytes": 10961,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v2/validate.py",
+      "sha256": "2ae922762073e497468becd3dfab656f139610eb2536cdcd84dae1b7e8a79236"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_APPROVED_FOR_PROOF_INSTALL_OR_CLOUD"
+}

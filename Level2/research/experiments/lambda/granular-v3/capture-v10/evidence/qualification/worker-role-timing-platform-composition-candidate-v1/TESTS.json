@@ -1,0 +1,7 @@
+{
+  "actual_proof_or_install": false,
+  "command": "python3 -B -m unittest discover -s evidence/qualification/worker-role-timing-platform-composition-candidate-v1 -p 'test_*.py'",
+  "passed": 30,
+  "scope": "realcandidate AST/pins, temporarystrictresolver/actionfixtures; typedproof/native/SDK seams explicit",
+  "status": "SOURCE_ONLY"
+}

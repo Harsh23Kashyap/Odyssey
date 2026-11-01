@@ -1,0 +1,12 @@
+[
+  {
+    "path": "python/platform_logs.py",
+    "bytes": 29572,
+    "sha256": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4"
+  },
+  {
+    "path": "python/controller.py",
+    "bytes": 179855,
+    "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+  }
+]

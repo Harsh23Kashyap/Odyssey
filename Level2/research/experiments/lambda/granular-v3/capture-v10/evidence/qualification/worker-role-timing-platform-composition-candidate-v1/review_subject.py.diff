@@ -1,0 +1,13 @@
+--- six-op/review_subject.py
++++ seven-op/review_subject.py
+@@ -11,8 +11,8 @@
+  for row in composition['source_files']:checked(root,row['before_ref']);checked(root,row['candidate_ref'])
+  need(isinstance(independent_refs,list)and bool(independent_refs),'ACTUAL_SOURCE_REVIEW_REFS_REQUIRED')
+  for reference in independent_refs:checked(root,reference)
+- value={'status':'PROPOSED_FINITE64_SOURCE_REVIEW_SUBJECT_NOT_APPROVED','source_contract_ref':dict(contract_ref,path='python/calibration_epoch_auditor_contract.json'),'source_inventory_ref':inventory_ref,'candidate_contract_ref':contract_ref,'managed_source_hashes':contract['managed_source_hashes'],'controller_only_dependency_refs':composition['controller_only_dependency_refs'],'prior_review_pointer_ref':composition['baseline_pointer_ref'],'prior_review_ref':composition['historical_review_ref'],'independent_review_refs':independent_refs,'source_payload_changes':composition['changed_paths'],'source_payload_operations':5,'operations_with_future_pointer':6,'baseline_source_freeze_ref':composition['baseline_source_freeze_ref'],'baseline_build_ref':composition['baseline_build_ref'],'native_equality_proven':False,'cloud_admission':False}
+- target=path(root,output);need(Path(output).is_relative_to('evidence/qualification/worker-role-timing-review-subjects')and not target.exists(),'EXCLUSIVE_REVIEW_SUBJECT_NAMESPACE');target.parent.mkdir(parents=True,exist_ok=True)
++ value={'status':'PROPOSED_FINITE64_SOURCE_REVIEW_SUBJECT_NOT_APPROVED','source_contract_ref':dict(contract_ref,path='python/calibration_epoch_auditor_contract.json'),'source_inventory_ref':inventory_ref,'candidate_contract_ref':contract_ref,'managed_source_hashes':contract['managed_source_hashes'],'controller_only_dependency_refs':composition['controller_only_dependency_refs'],'prior_review_pointer_ref':composition['baseline_pointer_ref'],'prior_review_ref':composition['historical_review_ref'],'independent_review_refs':independent_refs,'source_payload_changes':composition['changed_paths'],'source_payload_operations':6,'operations_with_future_pointer':7,'baseline_source_freeze_ref':composition['baseline_source_freeze_ref'],'baseline_build_ref':composition['baseline_build_ref'],'native_equality_proven':False,'cloud_admission':False}
++ target=path(root,output);need(Path(output).is_relative_to('evidence/qualification/worker-role-timing-platform-review-subjects')and not target.exists(),'EXCLUSIVE_REVIEW_SUBJECT_NAMESPACE');target.parent.mkdir(parents=True,exist_ok=True)
+  with target.open('xb')as f:f.write(canonical(value));f.flush();os.fsync(f.fileno())
+  return ref(root,output)
+ if __name__=='__main__':

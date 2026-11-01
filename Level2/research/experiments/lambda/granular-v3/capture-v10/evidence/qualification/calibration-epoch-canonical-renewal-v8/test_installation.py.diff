@@ -1,0 +1,21 @@
+--- V7/test_installation.py
++++ V8/test_installation.py
+@@ -8,14 +8,14 @@
+    p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value));return {'path':name,'bytes':p.stat().st_size,'sha256':c.sha(p)}
+   tools={k:put('evidence/qualification/prequalification-controller-repair-installation-tool-v2/'+n,{'synthetic':n}) for k,n in [('installer_ref','install.py'),('builder_ref','build_context.py'),('protocol_ref','protocol.py'),('transaction_core_ref','transaction_core.py')]}
+   rows=[]
+-  for i in range(6):
++  for i in range(7):
+    r=put('python/fixture'+str(i)+'.py',{'i':i});rows.append({'target':r['path'],'after_candidate_ref':r,'before_expected':None})
+   tool=put(c.PIPELINE+'/install_context.py',{'synthetic_tool':True})
+-  context={'status':'CAPTURED_EXACT_SIX_SOURCE_REPAIR_CONTEXT_NOT_APPROVAL','scientific_gates_waived':False,'context_tool_ref':tool,'source_authority':{'fixture':True},'operations':rows}
+-  cr=put('evidence/qualification/context.json',context);rr=put('evidence/qualification/review.json',{'status':'ROOT_APPROVED_EXACT_SIX_SOURCE_REPAIR_CONTEXT','context_ref':cr,'tool_ref':tool,'source_authority':context['source_authority']})
++  context={'status':'CAPTURED_EXACT_SEVEN_SOURCE_REPAIR_CONTEXT_NOT_APPROVAL','scientific_gates_waived':False,'context_tool_ref':tool,'source_authority':{'fixture':True},'operations':rows}
++  cr=put('evidence/qualification/context.json',context);rr=put('evidence/qualification/review.json',{'status':'ROOT_APPROVED_EXACT_SEVEN_SOURCE_REPAIR_CONTEXT','context_ref':cr,'tool_ref':tool,'source_authority':context['source_authority']})
+   cd=put('evidence/qualification/context-ref.json',cr);rd=put('evidence/qualification/review-ref.json',rr)
+   auth={'actual_review_ref':rr,'context_ref':cr,'source_authority':context['source_authority']};tx='evidence/qualification/calibration-source-installations/'+'b'*32
+-  final={'status':'INSTALLED_SOURCE_BYTES_ONLY_NOT_GATE_ADMISSION','operations':6,'invariants_unchanged':True,'authorization':auth}
++  final={'status':'INSTALLED_SOURCE_BYTES_ONLY_NOT_GATE_ADMISSION','operations':7,'invariants_unchanged':True,'authorization':auth}
+   put(tx+'/intent.json',{'authorization':auth,'operations':rows});put(tx+'/terminal.json',final);base='evidence/actions/'+'a'*32
+   out=put(base+'/command.stdout.log',dict(final,transaction=tx));err=put(base+'/command.stderr.log',{})
+   argv=['python',c.PIPELINE+'/install_context.py','--apply','--context-ref',cd['path'],'--root-review-ref',rd['path']]

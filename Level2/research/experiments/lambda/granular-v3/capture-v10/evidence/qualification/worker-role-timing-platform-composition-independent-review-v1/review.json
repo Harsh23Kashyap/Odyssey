@@ -1,0 +1,39 @@
+{
+  "checks_passed": [
+    "all78 beforeimages match current exact refs and prior composition",
+    "all78 candidate refs fresh size/SHA",
+    "64managed and11historical closure",
+    "platform candidate exact19e8daa and prior controller e97 preserved",
+    "all64contract hashes and controller/platform adapterpins match",
+    "guard/projection and external8fe/fullsource protocol unchanged",
+    "strict6payload+pointer7 operational checks reject older arities"
+  ],
+  "composition_ref": {
+    "bytes": 45669,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/composition.json",
+    "sha256": "d7239754662266c8a382821a9453e498ed906287268633d72b81605f7acc0f03"
+  },
+  "findings": [
+    {
+      "finding": "Frozen machine-readable composition declares 3 payload operations and4 with pointer; actual changed_paths has6 and strict resolver/install requires7. source-identities correctly6/7.",
+      "impact": "No operational consumer of stale fields found; strict generated changed vectors/7-operation gate remains. Nevertheless actual source subject must not contain contradictory operation scope.",
+      "location": "composition.json source_operation_count / with_pointer_operations",
+      "priority": "P2",
+      "remedy": "Preserve frozen V1; separately version corrected composition6/7 and dependent composition/inventory/pipeline pins; add regression asserting counts agree with actual changed rows."
+    }
+  ],
+  "inventory_ref": {
+    "bytes": 8456,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/inventory.json",
+    "sha256": "fc0b171e1629e21ee2493282583cdfde20d7e4d40a463361c39f3f17c6b8e165"
+  },
+  "no_sdk_lock_validator_or_active_change": true,
+  "schema_version": 1,
+  "status": "REVISE_FINITE_FROZEN_METADATA_BEFORE_ACTUAL_SUBJECT_NOT_OPERATIONAL_BYPASS",
+  "test_action_ref": {
+    "bytes": 779,
+    "path": "evidence/actions/0b61e4c0fb9e45d0a6aacf8231cd30d2/terminal.json",
+    "sha256": "51b09fadd358b12260f77d334682ba354859cb2a808d47b6c6a91b8e4bf846ab"
+  },
+  "tests_passed": 30
+}

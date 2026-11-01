@@ -1,0 +1,11 @@
+--- V7/test_prepare_plan.py
++++ V8/test_prepare_plan.py
+@@ -6,7 +6,7 @@
+   for ids in ([],['../escape'],['a'*32,'a'*32],['A'*32]):
+    with self.assertRaises(ValueError):m.propose(Path('/not-created'),ids)
+  def test_exact_v6_and_current90_pins(self):
+-  self.assertEqual(m.CONTRACT,'2069884d4e1ca73bd6c6ef7f5928a0a113d0c63c5276060ea65688d17824c329')
++  self.assertEqual(m.CONTRACT,'cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c')
+   self.assertEqual(m.PRIOR,'c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398')
+  def test_scope(self):
+   with tempfile.TemporaryDirectory() as t:

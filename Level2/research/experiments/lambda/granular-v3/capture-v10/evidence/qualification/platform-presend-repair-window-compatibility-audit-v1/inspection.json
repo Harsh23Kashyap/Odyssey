@@ -1,0 +1,36 @@
+{
+  "status": "SOURCE_ONLY_ORDERING_RECOMMENDATION_NOT_AUTHORITY",
+  "refs": [
+    {
+      "path": "python/platform_logs.py",
+      "bytes": 29572,
+      "sha256": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4"
+    },
+    {
+      "path": "python/controller.py",
+      "bytes": 179855,
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "path": "python/model_production_adapter/runtime/adapter-pins.json",
+      "bytes": 4727,
+      "sha256": "49ca9d52a8a4a08e984db9875ea7ca8a570623989f6e7d0a6f43b0549bc7bf20"
+    },
+    {
+      "path": "evidence/qualification/worker-role-timing-composition-candidate-v1/subjects.py",
+      "bytes": 6659,
+      "sha256": "9b39e92b7b6b9fee99b3a4191782fc1e2f617762f0adf1458ea6b31b7c1b0b68"
+    },
+    {
+      "path": "evidence/qualification/worker-role-timing-composition-candidate-v1/install_context.py",
+      "bytes": 7251,
+      "sha256": "d06569f75165a3e0c8cf22953db666f01c53a1d8afc3e8dfc86c52c1bb9a6537"
+    },
+    {
+      "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/protocol.py",
+      "bytes": 17278,
+      "sha256": "d1ce7fdb23df83d165606cf2f111f57e09a71b75ab1b4bd88593253ec98334d4"
+    }
+  ],
+  "actual_operations": false
+}

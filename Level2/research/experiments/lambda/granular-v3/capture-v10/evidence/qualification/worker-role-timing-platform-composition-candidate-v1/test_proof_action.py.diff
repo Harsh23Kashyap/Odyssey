@@ -1,0 +1,11 @@
+--- six-op/test_proof_action.py
++++ seven-op/test_proof_action.py
+@@ -8,7 +8,7 @@
+  def fixture(self,root):
+   def put(name,value):
+    p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((json.dumps(value,sort_keys=True)+'\n').encode());return {'path':name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+-  bound='evidence/qualification/worker-role-timing-bound-contexts/synthetic/bound-plan.json';put(bound,{})
++  bound='evidence/qualification/worker-role-timing-platform-bound-contexts/synthetic/bound-plan.json';put(bound,{})
+   plan={'output_directory':str(Path(bound).parent/'proof'),'bound_plan_sha256':'a'*64,'bundle_inventory_ref':put('packet/inventory.json',{}),'genuine_pointer_ref':put('packet/pointer.json',{}),'genuine_source_review_ref':put('packet/review.json',{}),'independent_parser_ref':put('packet/parser.json',{}),'baseline_source_freeze_ref':put('evidence/source/freeze.json',{}),'baseline_build_ref':put('evidence/build/manifest.json',{}),'tool_refs':{},'candidate_source_rows':[],'changed_source_rows':[],'runtime_identity':{'synthetic_runtime':True},'controller_only_dependency_refs':[]}
+   (root/plan['output_directory']).mkdir();return put,bound,plan
+  def test_action_outputs_descriptor_original_interpreter_and_tamper(self):

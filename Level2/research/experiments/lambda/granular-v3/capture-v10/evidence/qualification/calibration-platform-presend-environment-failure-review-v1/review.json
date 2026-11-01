@@ -1,0 +1,63 @@
+{
+  "attempt_cap_refunded": false,
+  "cloud_admission": false,
+  "current_attempts": 60,
+  "current_attempts_with_environment_and_actual_report_runtime_done": 59,
+  "failed_outer_action_ref": {
+    "bytes": 1352,
+    "path": "evidence/actions/fa8d215e96104266b2b813ec140db4ea/terminal.json",
+    "sha256": "45876def42312500547a10d0fe74e9bc6e3c496699b5997d93755cf674a917dc"
+  },
+  "failed_stderr_ref": {
+    "bytes": 2231,
+    "path": "evidence/actions/fa8d215e96104266b2b813ec140db4ea/command.stderr.log",
+    "sha256": "dffeae2097754fe7ba8db89630cdaf1aa699341d0f91fe8c6f1dca7e232f0bbc"
+  },
+  "findings": [
+    "Current epoch environment requirement includes all current charged IDs, including exact root-reviewed proven-before-send nonexecution. Native earlier join_reports/telemetry_integrity already validates and labels this same typed case N/A, but late environment requirement contradicts it.",
+    "No LambdaHTTPrequest/execution was observed for validated pre-send failure; a true Lambda environment cannot be required or fabricated. Charge/currentID must remain counted."
+  ],
+  "historical_no_environment_attempt": "9a538fe3-9ff1-4a94-9c04-08c21a48120c",
+  "historical_unknown_not_exempted": true,
+  "index_exists": false,
+  "ledger_writes": 0,
+  "locks_acquired": 0,
+  "minimal_repair_constraints": [
+    "Separately staged managed platform_logs source successor; derive only validated nonexecution exemption using exact presend_resolution.validate(root,row,dispatch) (and existing genuine definite-rejection semantics if explicitly supported)",
+    "Require actual environment/status for every remaining current executed/unknown attempt. Bare label/no-requestID/missingtelemetry never sufficient. Preserve historical unknown exclusions and all original/current scientific scope distinctions",
+    "Do not remove currentIDs/charges, create environment, edit output/gate or mark failed collection successful",
+    "Compose finite managed hashes/pins/source-contract/history, independent review, actual native equality and controlled source installation/qualification/gate renewal; active source not edited by this assessment",
+    "After proper repair, genuine native collector/gate validation must produce actual successful index/action; possible reuse of complete captured bytes requires separately reviewed native equivalence route, never blind gate copying"
+  ],
+  "missing_current_attempt_count": 1,
+  "missing_current_attempt_ids": [
+    "3af82a01-85e5-4f77-bb33-972a9ce63214"
+  ],
+  "missing_record_cohort": "excluded",
+  "missing_record_outcome": "PROVEN_NONEXECUTION_BEFORE_SEND",
+  "missing_record_type": "RESOLUTION",
+  "platform_gate_exists": false,
+  "platform_source_ref": {
+    "bytes": 29572,
+    "path": "python/platform_logs.py",
+    "sha256": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4"
+  },
+  "pure_presend_validator_ref": {
+    "bytes": 10405,
+    "path": "python/presend_resolution.py",
+    "sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51"
+  },
+  "pure_validator_result": {
+    "attempt_charged": true,
+    "kind": "PROVEN_NONEXECUTION_BEFORE_SEND",
+    "lambda_http_response_observed": false,
+    "origin": "LOCAL_CREDENTIAL_PROVIDER",
+    "subject_sha256": "8ee80a4f1420ba1265df11d9ae1586f17b0711fcca67a43745c1d2181673168e"
+  },
+  "request_sha256": "cf8caefe734bcd06f093834b44b0da73fdcb6849153c30a557528c0654fcd926",
+  "resolution_canonical_sha256": "8819023aa04e4aaff82618c02eea7031d9495322832af8d797daf6c2f26318fe",
+  "schema_version": 1,
+  "sdk_calls": 0,
+  "status": "EXACT_FAILURE_CAUSE_VERIFIED_SOURCE_REPAIR_REQUIRED_NO_GATE",
+  "validator_matches_current_managed_contract": true
+}

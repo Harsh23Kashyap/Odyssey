@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "exact combined pipeline/contract pins and strict seven-operation recorded installation joins",
+    "original ancestry c806/1613 preserved",
+    "five postfreeze snapshots plus proof equals six additions/1619; installation seven is separate",
+    "existing proof/kernel/recovery/actual installation action/context/rootreview/target validation retained",
+    "no new native exclusions or actual future freeze/build/review invented"
+  ],
+  "dependent_composition_review_ref": {
+    "bytes": 2081,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-independent-review-v1/review.json",
+    "sha256": "746e4f6eda7298fadfa46fa1dba925f6dbfc6e41865c3ab9289c99a660eda7d5"
+  },
+  "findings": [],
+  "inventory_ref": {
+    "bytes": 3578,
+    "path": "evidence/qualification/calibration-epoch-canonical-renewal-v8/inventory.json",
+    "sha256": "d770bec8badda56ec452176bbea06d171d17778c6255bc49a3e3f84c195c95f3"
+  },
+  "limits": [
+    "V8 must follow corrected frozen composition/pipeline pin successor before actual proposed plan.",
+    "No actual canonical plan/proof/install/issuance or native validator/SDK/lock performed."
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_LOGIC_BOUNDED_GO_DEPENDENT_COMPOSITION_METADATA_REVISE_NOT_ACTUAL_ISSUANCE",
+  "test_action_ref": {
+    "bytes": 749,
+    "path": "evidence/actions/686ce92f4e2143e9854042ca4ec87c8f/terminal.json",
+    "sha256": "71a36761c02fd3e4ab5ec4f086e8ddd8e7a9370fc5b235fd6321a3bdfdc2237e"
+  },
+  "tests_passed": 17
+}

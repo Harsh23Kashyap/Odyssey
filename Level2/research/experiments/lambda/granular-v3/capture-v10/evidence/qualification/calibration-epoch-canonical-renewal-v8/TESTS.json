@@ -1,0 +1,9 @@
+{
+  "actual_canonical_issued": false,
+  "canonical_additions": 6,
+  "canonical_prior_rows": 1613,
+  "command": "python3 -B -m unittest discover -s evidence/qualification/calibration-epoch-canonical-renewal-v8 -p 'test_*.py'",
+  "install_operations": 7,
+  "passed": 17,
+  "status": "SOURCE_ONLY"
+}

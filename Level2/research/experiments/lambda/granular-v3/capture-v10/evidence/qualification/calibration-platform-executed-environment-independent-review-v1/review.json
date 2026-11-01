@@ -1,0 +1,57 @@
+{
+  "actual_failure_review_ref": {
+    "bytes": 3675,
+    "path": "evidence/qualification/calibration-platform-presend-environment-failure-review-v1/review.json",
+    "sha256": "b200b4b3e24af33d8c96ef1969bf8dbcf1fecbb7de0435bb1d0e19fe6d1504b3"
+  },
+  "actual_presend_witness": {
+    "attempt_charged": true,
+    "kind": "PROVEN_NONEXECUTION_BEFORE_SEND",
+    "lambda_http_response_observed": false,
+    "origin": "LOCAL_CREDENTIAL_PROVIDER",
+    "subject_sha256": "8ee80a4f1420ba1265df11d9ae1586f17b0711fcca67a43745c1d2181673168e"
+  },
+  "candidate_inventory_ref": {
+    "bytes": 1429,
+    "path": "evidence/qualification/calibration-platform-executed-environment-candidate-v1/inventory.json",
+    "sha256": "28880e99e8cbdb138b20e8b3a978aa1f6ac88b5665e39a7fc2ebaa948e5d14c5"
+  },
+  "candidate_source_ref": {
+    "bytes": 30925,
+    "path": "evidence/qualification/calibration-platform-executed-environment-candidate-v1/platform_logs.py",
+    "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+  },
+  "checks": [
+    "Only new helper and exact late collect ENV-selection replacement; other native function ASTs unchanged",
+    "All epoch.current_ids still passed unchanged to build_platform_scope; only ENV obligation subset changes, no charge/identity/integrity removal",
+    "Existing upstream genuine presend validators remain mandatory twice, exact same nonempty proof and matchingcompleteN/A/noRequestID checked",
+    "Unknown/missing/executed attempts still require ENV and current status; no generic noRequestID exemption",
+    "Existing definite-rejection upstream semantics unchanged; no new remote-rejection classification",
+    "Actual root-reviewed3af resolution validated by exact currentmanaged pure source and fed through actualcandidate join_reports/helper; succeeds without invented ENV"
+  ],
+  "findings": [],
+  "install_authorized": false,
+  "limits": [
+    "Source-only GO, no installedsource/currentcontroller mutation, gate,index,SDK,lock or new attempt",
+    "Helper is internal collector consumer, not standalone proof authority: arbitrary matching dictionaries do not replace genuine upstream validate calls",
+    "Actual source contract/adapterpins/history/nativeproof/install/fullqualification and currentgaterenewal remain required",
+    "No savedraw replay-to-gate supplied; failed collection remains failed and rawbytes retained"
+  ],
+  "original_source_ref": {
+    "bytes": 29572,
+    "path": "python/platform_logs.py",
+    "sha256": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4"
+  },
+  "platform_gate_issued": false,
+  "schema_version": 1,
+  "status": "GO_SOURCE_ONLY_NOT_INSTALL_OR_PLATFORM_GATE",
+  "tests": {
+    "actual_pure_saved_proof_witness": true,
+    "candidate_tiny_tests_passed": 6,
+    "harness_note": "First independent witness omitted defaultdict in ASTglobals; corrected fixture env, no candidate mutation",
+    "scope": "actualhelper/join_reports AST plus seamed synthetictests; actual saved3af proof validated offline; collector/SDK/fullscope unexecuted",
+    "test_tool_chunk": "2993bd",
+    "warnings_as_errors": true,
+    "witness_tool_chunk": "currentcall"
+  }
+}
