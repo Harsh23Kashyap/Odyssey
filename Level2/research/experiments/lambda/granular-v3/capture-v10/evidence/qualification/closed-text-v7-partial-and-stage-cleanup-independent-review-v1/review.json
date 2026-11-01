@@ -1,0 +1,73 @@
+{
+  "checks": [
+    "Genuinebothactionstart/commandexit/logSHA/stdout joins verified",
+    "ReconsourceexactV7pin/full217payloadhash+metadata/protected111verify recorded; actualresult matches sourcecommand output",
+    "All217currentoriginal/replacement metadata rechecked withoutpayloadrehash;215done replacement identities preserved, failedoriginal215 andunstarted216 unchanged",
+    "Oldtransactionterminal remainsFAILED; errorCOPY_NOT_COMPRESSED neverrelabeledsuccess",
+    "Cleanupremoveexact215.compressed only, STARTED/proofSHA/retainedsource/index/SHA/bytes aliases joined; stageabsent/sourceinodectimeflagsmtime unchanged",
+    "Sourcecleanupfullstage+sourceSHA andxattr preservation performed in genuine recordedcommand; noblanketcachedeletion",
+    "Allocationgaugedrift remains separatehistoricalobservation, no receipt rewriting"
+  ],
+  "cleanup_action_ref": {
+    "bytes": 757,
+    "path": "evidence/actions/8a6c45ab1f1347539c1fd344c2f79000/terminal.json",
+    "sha256": "da1673ebab64ebbf8522d81125adfa02f39eea5e436c0c6aea4f22e2f9273b41"
+  },
+  "cleanup_done_ref": {
+    "bytes": 578,
+    "path": "evidence/qualification/closed-text-v7-redundant-stage-cleanup-v1/DONE.json",
+    "sha256": "b2a37a1f4276a6e570965ee097eeb66b23568e112027e71ccb7ca3aee9a7997d"
+  },
+  "cleanup_source_ref": {
+    "bytes": 3872,
+    "path": "evidence/qualification/closed-text-v7-redundant-stage-cleanup-v1/cleanup.py",
+    "sha256": "a6c40c91a9daad4b9c23708eeb9d396118e13d9061a1474ce98dc6037ab90c10"
+  },
+  "cleanup_started_ref": {
+    "bytes": 977,
+    "path": "evidence/qualification/closed-text-v7-redundant-stage-cleanup-v1/STARTED.json",
+    "sha256": "203be4b8567dc9d9785e1f97264403e35fca0c5d138b56935eec65cdc0584c8d"
+  },
+  "counts": {
+    "done": 215,
+    "failed": 1,
+    "plan_rows": 217,
+    "removed_redundant_stages": 1,
+    "started": 216,
+    "unstarted_originals": 1
+  },
+  "findings": [],
+  "limits": [
+    "NoGBpayloadrehash byindependentreviewer; fullhashcommandsources/receipt evidence joins checked, selectedfilesstatonly.",
+    "NoSDK/operationalrootlock/reserve/sourcevalidator/compression/unlink byreviewer.",
+    "This confirmspartialreconciliation andoneexacttemporarycopyremoval, not whole217compression success, floorrestoration, resume orqueryadmission."
+  ],
+  "observed_utc": "2026-11-01T15:29:32.299772+00:00",
+  "old_failed_terminal_ref": {
+    "bytes": 60,
+    "path": "evidence/qualification/transparent-host-compression-transactions/closed-text-reviewed-v7-1/TERMINAL.json",
+    "sha256": "366b50fabe5dfd78912a7a482095cc3f10d0cb80f87cfeb04d76ff62d4711349"
+  },
+  "payload_alias_ref": {
+    "bytes": 466,
+    "path": "evidence/qualification/closed-text-v7-redundant-stage-cleanup-v1/payload-alias.json",
+    "sha256": "60f2627f76e0ed5a111266e96619a4b0269048547824bd97451c6fcde8c00a73"
+  },
+  "reconciliation_action_ref": {
+    "bytes": 734,
+    "path": "evidence/actions/456eba41abe440419aff4704821a71a1/terminal.json",
+    "sha256": "2ce5dd51e383be56feb7f794469b889696aa0bf0d2df50b1f4112581db465425"
+  },
+  "reconciliation_result_ref": {
+    "bytes": 1083,
+    "path": "evidence/qualification/closed-text-v7-partial-reconciliation-v1/result.json",
+    "sha256": "932545b33cf625972a24a096fa5595f439eab1319ed8002e633bc353ce126700"
+  },
+  "reconciliation_source_ref": {
+    "bytes": 3499,
+    "path": "evidence/qualification/closed-text-v7-partial-reconciliation-v1/verify.py",
+    "sha256": "bc1d48fa9b0f943af7159bb1aa22e7ab1a63959b880eefb69caf47b9e6dcf38d"
+  },
+  "schema_version": 1,
+  "status": "INDEPENDENTLY_VERIFIED_PARTIAL_RECONCILIATION_AND_EXACT_REDUNDANT_STAGE_CLEANUP_NOT_BLANKET_SUCCESS_OR_ADMISSION"
+}
