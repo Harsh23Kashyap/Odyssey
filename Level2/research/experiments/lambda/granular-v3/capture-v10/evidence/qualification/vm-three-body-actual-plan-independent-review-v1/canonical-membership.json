@@ -1,0 +1,11 @@
+{
+  "canonical_ref": {
+    "bytes": 1002953,
+    "path": "evidence/qualification/telemetry-allocation-x86.json",
+    "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+  },
+  "exact_relative_and_absolute_path_string_matches": 0,
+  "scope": "Recursive exact string membership in actual canonical JSON; no universal lexical alias claim and no native validation rerun.",
+  "selected_path_count": 3,
+  "status": "CURRENT_CANONICAL_EXACT_SELECTED_PATH_MEMBERSHIP_EXCLUDED_NOT_ADMISSION"
+}

@@ -1,0 +1,20 @@
+{
+  "candidate_inventory_ref": {
+    "bytes": 5612,
+    "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/inventory.json",
+    "sha256": "8901ea7aa1828d225a6017a2848a191b9ec3afe8a91ddc4c89243600842db644"
+  },
+  "contract_sha256": "87ac82756bb5196ca208930edc95b5cd30e389565ca3ecebc7e33a7e40960c5b",
+  "native_proof_or_admission": false,
+  "pointer_ref": {
+    "bytes": 224,
+    "path": "evidence/qualification/worker-role-projection-actual-source-review-v1/staged-pointer.json",
+    "sha256": "f69d26515a5b8324abcbfb9e1af829c00fd06851f71aa20b229296c7236a7f7d"
+  },
+  "review_ref": {
+    "bytes": 14074,
+    "path": "evidence/qualification/worker-role-projection-actual-source-review-v1/review.json",
+    "sha256": "e60b3a20f8c8680401eaf2069680458810124eba2d52971518f52c92959cb84a"
+  },
+  "status": "PARSER_CHECKS_PASSED_NOT_REVIEW"
+}

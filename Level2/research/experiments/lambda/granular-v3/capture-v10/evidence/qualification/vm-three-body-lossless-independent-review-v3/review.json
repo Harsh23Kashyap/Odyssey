@@ -1,0 +1,51 @@
+{
+  "actual_prerequisites": [
+    "Preserve actualV2capfailure/partialspool evidence; V3must use NEWactualpreparedplan and separate exactrootstageapproval, not reuseold1GiBplan or overridecap at runtime.",
+    "Actualstablequiescentcontext/genuinecampaignlock/liveness/full3bodyhash/header/reference checks before archival; temporarytwo-spool belowworkerfloor onlyperexplicitreview.",
+    "Actualfullstreamarchive/fullGETdecode/independentrestore proof required before anyoriginalunlink. Compressionfit under2GiB remainsunknown untilactualexecution.",
+    "No actualpreparation/archive/offload/reclaim/dispatch permission fromthisreview."
+  ],
+  "actual_stage_approved": false,
+  "blocking_source_findings": [],
+  "cloud_admission": false,
+  "inventory_ref": {
+    "bytes": 2658,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/inventory.json",
+    "sha256": "55872140a23f5d44c293d7aa8ac860f419d99de80977ab682d2fc4f878b8fdca"
+  },
+  "limits": [
+    "No actualVMbodyopen/stat/hash/SDK/campaignlock/unlink/source/gate operation byreviewer.",
+    "Originalboundedreferencecensus coverage limits and non-hostilePython/runtime assumptions persist.",
+    "Workerfloor notrelaxed; anysuccesslocalreclaim mustactuallyrestore48GiB and returnsnodispatchadmission."
+  ],
+  "operations_tool_ref": {
+    "bytes": 20071,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+    "sha256": "c2d17593bc4c3144d9cd3c82b41ea746d1fe37ef5c18b57885c8af03cbeb9f56"
+  },
+  "preserve_tool_ref": {
+    "bytes": 10155,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py",
+    "sha256": "cb179c1f9b000cddb000da3a08043916467b3e71932885872ea4b4ebf8e0825d"
+  },
+  "prior_review_ref": {
+    "bytes": 4019,
+    "path": "evidence/qualification/vm-three-body-lossless-independent-review-v2/review.json",
+    "sha256": "b4f8cdb8c454b8a2a378b0081ed9d2cebab4d77ab0f09154d3f7ba16ef58b25a"
+  },
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_VM_V3_FRESH_TWO_GIB_PLAN_SOURCE_NOT_ACTUAL_STAGE_APPROVAL",
+  "tests": {
+    "exit_code": 0,
+    "passed": 13,
+    "scope": "tiny synthetic fixtures; capedge tested with onebyte and pre-set counter, no large allocation/VMbodyaccess",
+    "seconds": 0.3
+  },
+  "unlink_approved": false,
+  "verified": [
+    "Preserve entirecode delta exactly SPOOL_CAP1GiB\u21922GiB, no other primitive edits. Operations existingfunction delta only reviewed() freshplan limits equality; preserve sourcepin renewed exact.",
+    "Old1GiB/missinglimit plans rejected before stage review. Newplan and explicit rootreview must BOTH bind2GiBcap/160MiBmetadatareserve/unchanged48GiBworkerfloor and exactcurrenttools.",
+    "Spool accepts exact2GiBcounter boundary then refuses nextbyte withoutwrite. Same cap governs fullGETspool, fullbodySHA/decodedmembers remainunchanged.",
+    "All V2fixed3pathcensus/context/drift controls, singleconditionalPUT+fullGET/version/hash/decode, strictperstageauthority/protectedsource/ledger/ACK/lock/body/unlink/manualpartial safeguards unchanged."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "actual_preparation_terminal_ref": {
+    "bytes": 1136,
+    "path": "evidence/actions/a3e99b3eb9e1416886be050c69a06d15/terminal.json",
+    "sha256": "b9f84216ecfe7bad55dc9feb1214a5758707fbdd2bcaf152c03985fe89e4d71a"
+  },
+  "compressed_spool_cap": 1073741824,
+  "independent_actual_plan_ref": {
+    "bytes": 4126,
+    "path": "evidence/qualification/vm-three-body-actual-plan-independent-review-v1/review.json",
+    "sha256": "a67b863f0805f3509c2d3db05fa58b1f2afc77e686cc593ff62f0d44183efb6a"
+  },
+  "independent_source_review_ref": {
+    "bytes": 4019,
+    "path": "evidence/qualification/vm-three-body-lossless-independent-review-v2/review.json",
+    "sha256": "b4f8cdb8c454b8a2a378b0081ed9d2cebab4d77ab0f09154d3f7ba16ef58b25a"
+  },
+  "issued_at": "2026-11-01T06:37:15.680767+00:00",
+  "metadata_reserve_bytes": 167772160,
+  "operations_tool_ref": {
+    "bytes": 19878,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/operations.py",
+    "sha256": "8d5a2fad593d274ca358da0249dc4ceb0afe056f86da10f6335bf545bd594ba2"
+  },
+  "plan_ref": {
+    "bytes": 50058,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/plan.json",
+    "sha256": "bb0fd4bbee578b12bc6b223fb1ee75427f4da2a7cb9391b961869a88111c8578"
+  },
+  "preserve_tool_ref": {
+    "bytes": 10153,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py",
+    "sha256": "3d27ebd8956c9fa471929dc012862fea0cec20a2cb7610d1a23651e6909a379d"
+  },
+  "query_dispatch_authorized": false,
+  "rationale": "Existing user authorization covers lossless preservation of retained research evidence with S3 primary and bounded local cache. Actual preparation, original identities/backing chain, native-input exclusion, protected state and all ten historical reference bytes were checked; independent actual plan review supports archive only. Preserve original chain and all historical references. Permit bounded temporary local spool below invocation floor while no query runs; physical metadata reserve and exact compressed cap remain enforced. Later remote full-GET/decode and independent restore assessment plus separate exact review are mandatory before any unlink.",
+  "reclaim_authorized_by_this_review": false,
+  "remote_upload_authorized_by_this_review": false,
+  "root_execution_only": true,
+  "schema_version": 1,
+  "status": "ROOT_APPROVED_EXACT_THREE_VM_ARCHIVE_ONLY",
+  "temporary_spool_below_worker_floor": true,
+  "worker_floor_bytes": 51539607552
+}

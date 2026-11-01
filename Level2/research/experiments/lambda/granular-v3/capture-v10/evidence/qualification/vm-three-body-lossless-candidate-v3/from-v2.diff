@@ -1,0 +1,45 @@
+--- v2/preserve.py
++++ v3/preserve.py
+@@ -5,7 +5,7 @@
+ PREFIX='evidence/qualification/memory-probe/full-system-x86-v1/'
+ PATHS=(PREFIX+'run-002/guest.qcow2',PREFIX+'run-003/guest.qcow2',PREFIX+'downloads-001/noble-server-cloudimg-amd64.img')
+ BUCKET='harsh-lambda-full-v1-356764711652';REMOTE='campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1'
+-WORKER_MIN=51539607552;SPOOL_CAP=1024**3;META_RESERVE=160*1024**2;JSON_CAP=4*1024**2
++WORKER_MIN=51539607552;SPOOL_CAP=2*1024**3;META_RESERVE=160*1024**2;JSON_CAP=4*1024**2
+ OLD='evidence/qualification/old-host-debug-lossless-reclaim-tool-v6/tool.py'
+ OLD_SHA='8337039acdf9fa3a524132ae470f735aa9348da052c222b10f411dedaddc4b03'
+ def need(ok,why):
+--- v2/operations.py
++++ v3/operations.py
+@@ -3,7 +3,7 @@
+ import argparse,hashlib,importlib.util,json,os,shutil,subprocess,sys,uuid
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+-PRESERVE_SHA='3d27ebd8956c9fa471929dc012862fea0cec20a2cb7610d1a23651e6909a379d'
++PRESERVE_SHA='cb179c1f9b000cddb000da3a08043916467b3e71932885872ea4b4ebf8e0825d'
+ s=importlib.util.spec_from_file_location('finite_vm_preservation',HERE/'preserve.py');p=importlib.util.module_from_spec(s);s.loader.exec_module(p)
+ def need(ok,why):p.need(ok,why)
+ def json_ref(v):return json.loads(p.checked(ROOT,v).read_bytes())
+@@ -89,7 +89,7 @@
+   plan={'schema_version':1,'status':'PROPOSED_THREE_VM_ORIGINAL_PRESERVATION_NOT_APPROVED','files':files,'qemu_headers':headers(),'protected_before':before,'protected_refs':[{'path':n,'bytes':v['bytes'],'sha256':v['sha256']}for n,v in before.items()if v['exists']],'source_freeze_sha256':source,'native_input_files':len(native),'native_input_map_sha256':hashlib.sha256(p.encoded(native)).hexdigest(),'historical_reference_refs':[],'worker_floor_bytes':p.WORKER_MIN,'compressed_spool_cap':p.SPOOL_CAP,'metadata_reserve_bytes':p.META_RESERVE};p.backing(ROOT,plan);plan['historical_reference_refs']=references(plan);need(snapshot()==before,'PREPARATION_CONTEXT_CHANGED');p.publish(out,plan);return {'status':plan['status'],'plan_ref':p.ref(ROOT,out)}
+ 
+ def reviewed(plan_path,plan_sha,review_path,status):
+- tools();path=p.safe(ROOT,plan_path);need(p.digest(path)==plan_sha,'PLAN_CHANGED');plan=json.loads(path.read_bytes());review=json.loads(p.safe(ROOT,review_path).read_bytes());need(review.get('status')==status and review.get('plan_ref')==p.ref(ROOT,path)and review.get('preserve_tool_ref')==p.ref(ROOT,HERE/'preserve.py')and review.get('operations_tool_ref')==p.ref(ROOT,Path(__file__).resolve())and review.get('temporary_spool_below_worker_floor')is True and review.get('compressed_spool_cap')==p.SPOOL_CAP and review.get('metadata_reserve_bytes')==p.META_RESERVE and review.get('worker_floor_bytes')==p.WORKER_MIN,'EXACT_ROOT_REVIEW_REQUIRED');return plan,review,p.ref(ROOT,path),p.ref(ROOT,p.safe(ROOT,review_path))
++ tools();path=p.safe(ROOT,plan_path);need(p.digest(path)==plan_sha,'PLAN_CHANGED');plan=json.loads(path.read_bytes());need(plan.get('compressed_spool_cap')==p.SPOOL_CAP and plan.get('metadata_reserve_bytes')==p.META_RESERVE and plan.get('worker_floor_bytes')==p.WORKER_MIN,'FRESH_PLAN_STORAGE_LIMITS_REQUIRED');review=json.loads(p.safe(ROOT,review_path).read_bytes());need(review.get('status')==status and review.get('plan_ref')==p.ref(ROOT,path)and review.get('preserve_tool_ref')==p.ref(ROOT,HERE/'preserve.py')and review.get('operations_tool_ref')==p.ref(ROOT,Path(__file__).resolve())and review.get('temporary_spool_below_worker_floor')is True and review.get('compressed_spool_cap')==p.SPOOL_CAP and review.get('metadata_reserve_bytes')==p.META_RESERVE and review.get('worker_floor_bytes')==p.WORKER_MIN,'EXACT_ROOT_REVIEW_REQUIRED');return plan,review,p.ref(ROOT,path),p.ref(ROOT,p.safe(ROOT,review_path))
+ 
+ def archive(plan_path,plan_sha,review_path,output):
+  plan,review,plan_ref,review_ref=reviewed(plan_path,plan_sha,review_path,'ROOT_APPROVED_EXACT_THREE_VM_ARCHIVE_ONLY');lock,*_=tools();out=p.safe(ROOT,output);need(Path(output).is_relative_to('evidence/qualification/vm-three-body-preservation'),'ARCHIVE_OUTPUT_SCOPE')
+--- v2/test_operations.py
++++ v3/test_operations.py
+@@ -6,9 +6,9 @@
+ class Operations(unittest.TestCase):
+  def test_exact_plan_review_ref_and_tamper(self):
+   with tempfile.TemporaryDirectory()as t:
+-   root=Path(t).resolve();here=root/'tool';here.mkdir();(here/'preserve.py').write_bytes((H/'preserve.py').read_bytes());(here/'operations.py').write_bytes((H/'operations.py').read_bytes());plan=root/'plan.json';plan.write_text('{}');review={'status':'ROOT_APPROVED_EXACT_THREE_VM_ARCHIVE_ONLY','plan_ref':o.p.ref(root,plan),'preserve_tool_ref':o.p.ref(root,here/'preserve.py'),'operations_tool_ref':o.p.ref(root,here/'operations.py'),'temporary_spool_below_worker_floor':True,'compressed_spool_cap':o.p.SPOOL_CAP,'metadata_reserve_bytes':o.p.META_RESERVE,'worker_floor_bytes':o.p.WORKER_MIN};rp=root/'review.json'
++   root=Path(t).resolve();here=root/'tool';here.mkdir();(here/'preserve.py').write_bytes((H/'preserve.py').read_bytes());(here/'operations.py').write_bytes((H/'operations.py').read_bytes());plan=root/'plan.json';plan.write_text(json.dumps({'compressed_spool_cap':o.p.SPOOL_CAP,'metadata_reserve_bytes':o.p.META_RESERVE,'worker_floor_bytes':o.p.WORKER_MIN}));review={'status':'ROOT_APPROVED_EXACT_THREE_VM_ARCHIVE_ONLY','plan_ref':o.p.ref(root,plan),'preserve_tool_ref':o.p.ref(root,here/'preserve.py'),'operations_tool_ref':o.p.ref(root,here/'operations.py'),'temporary_spool_below_worker_floor':True,'compressed_spool_cap':o.p.SPOOL_CAP,'metadata_reserve_bytes':o.p.META_RESERVE,'worker_floor_bytes':o.p.WORKER_MIN};rp=root/'review.json'
+    with patch.object(o,'ROOT',root),patch.object(o,'HERE',here),patch.object(o,'__file__',str(here/'operations.py')),patch.object(o,'tools',return_value=()):
+-    rp.write_text(json.dumps(review));self.assertEqual(o.reviewed('plan.json',o.p.digest(plan),'review.json',review['status'])[0],{})
++    rp.write_text(json.dumps(review));self.assertEqual(o.reviewed('plan.json',o.p.digest(plan),'review.json',review['status'])[0],json.loads(plan.read_bytes()))
+     for key in ['status','plan_ref','preserve_tool_ref','operations_tool_ref','temporary_spool_below_worker_floor','compressed_spool_cap','metadata_reserve_bytes','worker_floor_bytes']:
+      bad=dict(review);bad[key]=None;rp.write_text(json.dumps(bad))
+      with self.assertRaises(ValueError):o.reviewed('plan.json',o.p.digest(plan),'review.json',review['status'])

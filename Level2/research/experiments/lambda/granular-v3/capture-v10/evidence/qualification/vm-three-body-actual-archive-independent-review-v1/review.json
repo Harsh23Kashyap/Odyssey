@@ -1,0 +1,91 @@
+{
+  "actual_producer_refs": [
+    {
+      "bytes": 1270,
+      "path": "evidence/actions/9fee207026984cbfbe6f7df52ccf9ef0/started.json",
+      "sha256": "1f7857a56c36e60b97d02fb384e30520c7c15668032be0f84586a5fc2084e79d"
+    },
+    {
+      "bytes": 1396,
+      "path": "evidence/actions/9fee207026984cbfbe6f7df52ccf9ef0/terminal.json",
+      "sha256": "0023bc7338243cf2141346d1fada2d702e8324dfcf31ca06cb753afa8cd3e04c"
+    },
+    {
+      "bytes": 961,
+      "path": "evidence/actions/9fee207026984cbfbe6f7df52ccf9ef0/command-started.json",
+      "sha256": "6656bb172dd0f35d64f4a01ca639b3752db4f52f667ce320da5938560a849011"
+    },
+    {
+      "bytes": 999,
+      "path": "evidence/actions/9fee207026984cbfbe6f7df52ccf9ef0/command-exit.json",
+      "sha256": "3396df6215e2d26556110e8304242f070440ee63086fdbf820d8bc3dc5f65951"
+    },
+    {
+      "bytes": 2051,
+      "path": "evidence/actions/9fee207026984cbfbe6f7df52ccf9ef0/command.stdout.log",
+      "sha256": "7e0e246e5428d0a7631e27b096a5ceefe452687814adc81c86697fd6d94d0003"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/9fee207026984cbfbe6f7df52ccf9ef0/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "archive_receipt_ref": {
+    "bytes": 2051,
+    "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/archive-receipt.json",
+    "sha256": "7e0e246e5428d0a7631e27b096a5ceefe452687814adc81c86697fd6d94d0003"
+  },
+  "archive_ref": {
+    "bytes": 1481913275,
+    "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/archive.tar.gz",
+    "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db"
+  },
+  "checks": {
+    "ack_absent": true,
+    "compressed_bytes": 1481913275,
+    "decoded_original_bytes": 2799504384,
+    "exact_index_join": true,
+    "full_compressed_archive_size_sha": true,
+    "full_stream_decode_all_original_payload_size_sha_modes_members": true,
+    "genuine_action_stdout_authorization_join": true,
+    "original_metadata_current": true,
+    "protected_references_fresh_size_sha": 112,
+    "selected_originals": 3,
+    "unchanged_inherited_verifier_source_pin": true
+  },
+  "index_ref": {
+    "bytes": 2171,
+    "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/index.json",
+    "sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472"
+  },
+  "limits": [
+    "Generated archive fully read and decoded; original large bodies not rehashed by reviewer.",
+    "No upload/fullGET/version/independent remote restoration proof or unlink authorization established. Supports root offload-only review.",
+    "No SDK/native campaign lock/source/gate/ACK/unlink/reserve operation.",
+    "Original filenames/body digests/index contents deliberately referenced through immutable plan/index instead of duplicated into new census metadata."
+  ],
+  "observed_at_utc": "2026-11-01T06:54:12.119645+00:00",
+  "pack_intent_ref": {
+    "bytes": 81514,
+    "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/pack-intent.json",
+    "sha256": "d9220515133ae145aaff6bbab30153020d23ffbe3fe400534dfa518ad775ce49"
+  },
+  "plan_ref": {
+    "bytes": 50496,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json",
+    "sha256": "92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59"
+  },
+  "root_archive_review_ref": {
+    "bytes": 2697,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/archive-root-review.json",
+    "sha256": "8c7c40c5d6fbf3f6f3611040ffd00c81c1f4f610b9bb43e76593ac7f16f03dd5"
+  },
+  "schema_version": 1,
+  "status": "INDEPENDENTLY_VERIFIED_ACTUAL_THREE_BODY_ARCHIVE_FOR_ROOT_OFFLOAD_ONLY_REVIEW_NOT_UNLINK",
+  "tool_inventory_ref": {
+    "bytes": 2658,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/inventory.json",
+    "sha256": "55872140a23f5d44c293d7aa8ac860f419d99de80977ab682d2fc4f878b8fdca"
+  }
+}

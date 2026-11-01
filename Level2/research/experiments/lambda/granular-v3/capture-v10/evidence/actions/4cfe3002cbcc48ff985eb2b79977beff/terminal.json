@@ -1,0 +1,20 @@
+{
+  "action_id": "4cfe3002cbcc48ff985eb2b79977beff",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/calibration-v5-settled-prefix-v1/snapshot.py"
+  ],
+  "completed_utc_ns": 1793516455010831000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 864372458,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793516454144622000,
+  "status": "SUCCEEDED",
+  "why": "Losslessly snapshot and byte-verify the settled V5 raw ledger prefix for durable branch backup while the separate S3 preservation upload runs; no query, lock or active state mutation"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/vm-failed-spool-cleanup-v1/cleanup.py",
+    "--expected-sha256",
+    "7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793515457575163000,
+  "status": "STARTED"
+}

@@ -1,0 +1,23 @@
+{
+  "action_id": "83d52a90dedd438ab1af0be75b16f2bc",
+  "argv": [
+    "/usr/bin/sample",
+    "59112",
+    "1",
+    "10",
+    "-file",
+    "evidence/qualification/calibration-v5-live-host-diagnostic-v1/process-sample.txt"
+  ],
+  "completed_utc_ns": 1793510768064676000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1340539584,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793510766722655000,
+  "status": "SUCCEEDED",
+  "why": "Read-only one-second native stack sample of live pre-dispatch calibration controller after long validation interval; no injected code, worker timing or Lambda invocation"
+}

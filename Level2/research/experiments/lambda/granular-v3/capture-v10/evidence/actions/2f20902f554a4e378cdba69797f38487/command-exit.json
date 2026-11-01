@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/worker-role-projection-pipeline-candidate-v2/bind.py",
+    "--root",
+    ".",
+    "--review-ref",
+    "evidence/qualification/worker-role-projection-actual-source-review-v1/review-ref.json",
+    "--pointer-ref",
+    "evidence/qualification/worker-role-projection-actual-source-review-v1/pointer-ref.json",
+    "--parser-ref",
+    "evidence/qualification/worker-role-projection-actual-source-review-v1/parser-ref.json",
+    "--output",
+    "evidence/qualification/worker-role-projection-bound-contexts/current-v6-1/bound-plan.json"
+  ],
+  "completed_utc_ns": 1793510932534243000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "adb7187f80ff82f79fb0f8fda81e35408a07d9c6ab8052f464faf0d7f50e4912"
+}

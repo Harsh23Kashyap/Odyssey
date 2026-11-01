@@ -1,0 +1,47 @@
+{
+  "archive_ref": {
+    "bytes": 1481913275,
+    "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/archive.tar.gz",
+    "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db"
+  },
+  "authorization": {
+    "operations_tool_ref": {
+      "bytes": 20071,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+      "sha256": "c2d17593bc4c3144d9cd3c82b41ea746d1fe37ef5c18b57885c8af03cbeb9f56"
+    },
+    "plan_ref": {
+      "bytes": 50496,
+      "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json",
+      "sha256": "92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59"
+    },
+    "preserve_tool_ref": {
+      "bytes": 10155,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py",
+      "sha256": "cb179c1f9b000cddb000da3a08043916467b3e71932885872ea4b4ebf8e0825d"
+    },
+    "root_review_ref": {
+      "bytes": 2697,
+      "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/archive-root-review.json",
+      "sha256": "8c7c40c5d6fbf3f6f3611040ffd00c81c1f4f610b9bb43e76593ac7f16f03dd5"
+    }
+  },
+  "decoded_bytes": 2799504384,
+  "dispatch_admitted": false,
+  "index_ref": {
+    "bytes": 2171,
+    "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/index.json",
+    "sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472"
+  },
+  "pack_intent_ref": {
+    "bytes": 81514,
+    "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/pack-intent.json",
+    "sha256": "d9220515133ae145aaff6bbab30153020d23ffbe3fe400534dfa518ad775ce49"
+  },
+  "selected_paths": [
+    "evidence/qualification/memory-probe/full-system-x86-v1/run-002/guest.qcow2",
+    "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+    "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img"
+  ],
+  "status": "LOSSLESS_FULL_DECODE_VERIFIED_ORIGINALS_UNTOUCHED"
+}

@@ -1,0 +1,9 @@
+{
+  "failure_metadata_retained": true,
+  "ledger_unchanged": true,
+  "original_metadata_unchanged": true,
+  "query_dispatch_authorized": false,
+  "removed_bytes": 1073546935,
+  "removed_sha256": "7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a",
+  "status": "GENERATED_FAILED_PARTIAL_REMOVED_ORIGINALS_PRESERVED"
+}

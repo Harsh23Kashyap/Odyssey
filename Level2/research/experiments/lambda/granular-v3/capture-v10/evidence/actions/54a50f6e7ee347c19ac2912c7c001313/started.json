@@ -1,0 +1,17 @@
+{
+  "action_id": "54a50f6e7ee347c19ac2912c7c001313",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/vm-failed-spool-cleanup-v1/cleanup.py",
+    "--expected-sha256",
+    "7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793515457572913000,
+  "status": "STARTED",
+  "why": "Remove only the exact generated failed gzip temporary spool after logging its SHA and terminal cap failure; preserve original VM files, failure metadata, source and calibration ledger"
+}

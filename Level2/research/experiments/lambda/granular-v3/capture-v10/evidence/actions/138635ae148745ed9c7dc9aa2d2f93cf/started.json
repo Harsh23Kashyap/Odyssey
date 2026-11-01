@@ -1,0 +1,30 @@
+{
+  "action_id": "138635ae148745ed9c7dc9aa2d2f93cf",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+    "prepare",
+    "--output",
+    "evidence/qualification/vm-three-body-subjects-v2/after-v5-cap2-1/plan.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793515490763266000,
+  "status": "STARTED",
+  "why": "Prepare fresh exact VM preservation plan for independently reviewed 2 GiB host spool cap after recorded 1 GiB failure; recheck original hashes, references, source and protected ledgers, no SDK or unlink"
+}

@@ -1,0 +1,95 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py", line 72, in pack
+    with safe(root,row['path']).open('rb')as body:archive.addfile(member,body)
+                                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tarfile.py", line 2423, in addfile
+    copyfileobj(fileobj, self.fileobj, tarinfo.size, bufsize=bufsize)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tarfile.py", line 252, in copyfileobj
+    dst.write(buf)
+    ~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tarfile.py", line 477, in write
+    self.__write(s)
+    ~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tarfile.py", line 485, in __write
+    self.fileobj.write(self.buf[:self.bufsize])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 323, in write
+    return self._buffer.write(data)
+           ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 138, in write
+    return gzip_file._write_raw(data)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 335, in _write_raw
+    self.fileobj.write(self.compress.compress(data))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py", line 58, in write
+    need(self.total+len(b)<=SPOOL_CAP,'BOUNDED_COMPRESSED_SPOOL_EXCEEDED');need(self.free()>=META_RESERVE+len(b),'PHYSICAL_METADATA_RESERVE');n=self.f.write(b);self.total+=n;return n
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py", line 12, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: BOUNDED_COMPRESSED_SPOOL_EXCEEDED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py", line 66, in pack
+    with tarfile.open(fileobj=zipped,mode='w|')as archive:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tarfile.py", line 3075, in __exit__
+    self.fileobj.close()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tarfile.py", line 501, in close
+    self.fileobj.write(self.buf)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 323, in write
+    return self._buffer.write(data)
+           ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 138, in write
+    return gzip_file._write_raw(data)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 335, in _write_raw
+    self.fileobj.write(self.compress.compress(data))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py", line 58, in write
+    need(self.total+len(b)<=SPOOL_CAP,'BOUNDED_COMPRESSED_SPOOL_EXCEEDED');need(self.free()>=META_RESERVE+len(b),'PHYSICAL_METADATA_RESERVE');n=self.f.write(b);self.total+=n;return n
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py", line 12, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: BOUNDED_COMPRESSED_SPOOL_EXCEEDED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/operations.py", line 153, in <module>
+    if v.stage=='archive':need(v.output,'OUTPUT_REQUIRED');result=archive(v.plan,v.plan_sha256,v.review,v.output)
+                                                                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/operations.py", line 105, in archive
+    return p.pack(ROOT,plan,out,lambda:shutil.disk_usage(ROOT).free,inspect=inspect,authorization=authorization)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py", line 65, in pack
+    with gzip.GzipFile(fileobj=writer,mode='wb',mtime=0,filename='')as zipped:
+         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 391, in close
+    self._buffer.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 138, in write
+    return gzip_file._write_raw(data)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 335, in _write_raw
+    self.fileobj.write(self.compress.compress(data))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py", line 58, in write
+    need(self.total+len(b)<=SPOOL_CAP,'BOUNDED_COMPRESSED_SPOOL_EXCEEDED');need(self.free()>=META_RESERVE+len(b),'PHYSICAL_METADATA_RESERVE');n=self.f.write(b);self.total+=n;return n
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py", line 12, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: BOUNDED_COMPRESSED_SPOOL_EXCEEDED
+Exception ignored while finalizing file <_io.BufferedWriter>:
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/gzip.py", line 137, in write
+    raise RuntimeError("lost gzip_file")
+RuntimeError: lost gzip_file

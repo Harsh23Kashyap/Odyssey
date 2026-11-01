@@ -1,0 +1,44 @@
+{
+  "actual_preparation_terminal_ref": {
+    "bytes": 1108,
+    "path": "evidence/actions/121c88ab877546c89fe2de8b93f03afd/terminal.json",
+    "sha256": "e404ba385a7231351c57306ad6fec15e0e0fd2edd4b274293d84a86f8ee0cf29"
+  },
+  "compressed_spool_cap": 2147483648,
+  "independent_actual_plan_ref": {
+    "bytes": 4671,
+    "path": "evidence/qualification/vm-three-body-actual-plan-independent-review-v2/review.json",
+    "sha256": "7c470ae4f02d5f02c3f02d0ee44d8096778247983cb4fda660d41ffdf0e25039"
+  },
+  "independent_source_review_ref": {
+    "bytes": 3062,
+    "path": "evidence/qualification/vm-three-body-lossless-independent-review-v3/review.json",
+    "sha256": "7239963be6dd7026ecf0eda654f0505561e7f50741f4dfae1bb573a331249f78"
+  },
+  "issued_at": "2026-11-01T06:47:07.971046+00:00",
+  "metadata_reserve_bytes": 167772160,
+  "operations_tool_ref": {
+    "bytes": 20071,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+    "sha256": "c2d17593bc4c3144d9cd3c82b41ea746d1fe37ef5c18b57885c8af03cbeb9f56"
+  },
+  "plan_ref": {
+    "bytes": 50496,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json",
+    "sha256": "92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59"
+  },
+  "preserve_tool_ref": {
+    "bytes": 10155,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py",
+    "sha256": "cb179c1f9b000cddb000da3a08043916467b3e71932885872ea4b4ebf8e0825d"
+  },
+  "query_dispatch_authorized": false,
+  "rationale": "Existing user authorization covers lossless preservation of retained research evidence with S3 primary and bounded local cache. Fresh actual preparation and independent delta review bind unchanged original identities/backing chain, all112 protected records and12 preserved historical references including prior failure history. The first 1GiB archive failed safely; its own generated temporary spool was hash-recorded and removed, originals and failure metadata retained. Approve only new bounded2GiB host archive generation, with160MiB physical metadata reserve and unchanged48GiB invocation floor. Temporary spool work below that invocation floor is allowed while no query runs. No upload, reclaim, scientific qualification or query authority is granted. Separate genuine remote full-GET/decode assessment and exact review remain mandatory before any original unlink.",
+  "reclaim_authorized_by_this_review": false,
+  "remote_upload_authorized_by_this_review": false,
+  "root_execution_only": true,
+  "schema_version": 1,
+  "status": "ROOT_APPROVED_EXACT_THREE_VM_ARCHIVE_ONLY",
+  "temporary_spool_below_worker_floor": true,
+  "worker_floor_bytes": 51539607552
+}

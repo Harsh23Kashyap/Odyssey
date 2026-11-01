@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/sample",
+    "59112",
+    "1",
+    "10",
+    "-file",
+    "evidence/qualification/calibration-v5-live-host-diagnostic-v1/process-sample.txt"
+  ],
+  "completed_utc_ns": 1793510768063798000,
+  "exit_code": 0,
+  "stderr_sha256": "134430e5fd6511d00d08d833c3ac376171e4e41f87dc11e0d4581e66fa6be6db",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -4,14 +4,14 @@
 ## Current state
 
 - **Full goal remains incomplete.** Discovery, new model fitting, current confirmation and reserve capture have not started. The reserve remains unopened. No defensible overall completion weighting or whole-project ETA is established.
-- **Live calibration:** the existing V5 batch is running in controller process 59112/session 54893, outer action `ab71dc4768434b8facc56fe9c7d3a3a3`, native action `dca58f2ea7d24eda97b1cb03d44b0a10`. It has not been restarted. The fresh AWS identity check succeeded for account 356764711652/user harsh.
+- **Calibration pause:** the V5 batch ended normally at PAUSED_LOCAL_ARCHIVE_CACHE after 16 new settled attempts; former process 59112/session 54893 is terminal. Outer action `ab71dc4768434b8facc56fe9c7d3a3a3`, native action `dca58f2ea7d24eda97b1cb03d44b0a10`. The resume ACK was removed and the original stop request is unchanged. No query is pending and no new batch has started. The fresh AWS identity check succeeded for account 356764711652/user harsh.
 - **Coverage:** independent immutable checkpoint `capture-v10/evidence/qualification/calibration-live-coverage-checkpoint-v1/checkpoint.json` verifies 42 of 48 cells at target: 37 reviewed original-proof carryforwards and five current-runtime complete cells. Five were incomplete and one cap-exhausted at that prefix. Q6/SF2/6144 MB/N1 reached three retained observations. Q3/SF2/1769 MB/N1 has now reached three accepted retained warm observations after two successful conditioning runs in one process. Combined with the immutable checkpoint, observed coverage is now 44 cells at target, three incomplete and one cap-exhausted; Q9/SF1/6144 MB/N1 has also reached its three-retained target. These are fetch-only calibration measurements, not SQL/decode measurements.
-- **Latest accounting:** 247 dispatch records, 245 outcomes and 2 resolutions in the observed ordinary calibration ledger. The live ledger can append after this panel is written. Counts are not a percent-complete estimate. Earlier failed and resolved attempts remain charged.
+- **Latest accounting:** 248 dispatch records, 246 outcomes and 2 resolutions in the observed ordinary calibration ledger. This matches the settled V5 ledger output; the latest Q3/SF1/10240 MB/N1 outcome is conditioning. Counts are not a percent-complete estimate. Earlier failed and resolved attempts remain charged.
 - **Fixed-cap limitation:** Q6/SF1/3072 MB/N1 exhausted eight attempts with two retained observations. Feasibility remains UNKNOWN. No extra attempt, zero-time sample, fabricated third repetition or infeasibility claim is authorized by this panel. Native block accounting reports exhausted cells separately from completed cells.
 - **Installed source:** minimal V6 remains unchanged: source freeze `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`, build `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`, canonical `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398` (1,613 entries). The 593-test local verification and existing worker/layer reuse retain their original scope.
 - **Qualification:** current readiness, stress, both platform joins and operator-mapping renewals passed with their recorded scopes. Calibration/platform-calibration settlement, overhead/fault capture and full native capture qualification are still pending. None of the source-only reviews below replaces these gates.
-- **Disk:** the earlier exact eight-executable lossless reclaim, partial 486-file compiler cleanup and independently reconciled fresh 350-file cleanup remain preserved in the chronological entries. Current free space is 51,625,082,880 bytes at this check; it is not a reservation. The approved dispatch floor remains 51,539,607,552 bytes. A corrected exact-three VM preservation helper passed independent source review, but no actual VM archive/upload/full-GET/restoration proof or original-image deletion has occurred.
-- **Queued source repair:** the W/T loader's two-key-versus-eight-field source-pin comparison has a narrow reviewed correction. Actual source review, parser check and bound plan exist; native proof and installation have not run. The active pointer is unchanged. These operations wait for the live batch lock; future source/gate renewal remains mandatory.
+- **Disk:** the earlier exact eight-executable lossless reclaim, partial 486-file compiler cleanup and independently reconciled fresh 350-file cleanup remain preserved in the chronological entries. Current free space is 51,625,082,880 bytes at this check; it is not a reservation. The approved dispatch floor remains 51,539,607,552 bytes. The fresh 2 GiB host archive completed: 1,481,913,275 compressed bytes, independently full-decoded to 2,799,504,384 original bytes. Conditional S3 upload/full-GET verification is now running; remote proof and original-image removal are not yet established. The first 1 GiB archive cap failure and exact generated-temporary-spool cleanup are preserved separately.
+- **Queued source repair:** the W/T loader's two-key-versus-eight-field source-pin comparison has a narrow reviewed correction. Actual source review, parser check and bound plan exist; native proof and installation have not run. The active pointer is unchanged. These operations follow measurement qualification; future source/gate renewal remains mandatory.
 - **Model readiness:** the current source audit maps A/B/C, richer candidates, training-only preprocessing, grouped nested cross-fitting, deterministic selection and exact refit/replay to installed code. No new mathematical blocker was found in the inspected paths. Actual qualified populations, discovery fit, exact refit and once-only confirmation are still required.
 
 Updated from current local evidence at 2026-11-01T06:03:59.530318+00:00. This panel is a guide to the raw receipts, not a scientific admission or completion claim.
@@ -126692,12 +126692,21 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 7918aeec00194817ae436fdd9aa16aac | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7918aeec00194817ae436fdd9aa16aac/terminal.json) |
 | e78c8aab7b0e4c0ba99d98df5183078d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e78c8aab7b0e4c0ba99d98df5183078d/terminal.json) |
 | ab5962a08dc84047b81bc77a589bd7de | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ab5962a08dc84047b81bc77a589bd7de/terminal.json) |
-| ab71dc4768434b8facc56fe9c7d3a3a3 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/ab71dc4768434b8facc56fe9c7d3a3a3/started.json) |
-| dca58f2ea7d24eda97b1cb03d44b0a10 | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/dca58f2ea7d24eda97b1cb03d44b0a10/started.json) |
+| ab71dc4768434b8facc56fe9c7d3a3a3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ab71dc4768434b8facc56fe9c7d3a3a3/terminal.json) |
+| dca58f2ea7d24eda97b1cb03d44b0a10 | calibration | SUCCEEDED | [receipt](capture-v10/evidence/actions/dca58f2ea7d24eda97b1cb03d44b0a10/terminal.json) |
 | 25e87e04da6d4e908cce16c92c7f996f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/25e87e04da6d4e908cce16c92c7f996f/terminal.json) |
 | f7b6a4e57170496fb6ee2247e9850490 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f7b6a4e57170496fb6ee2247e9850490/terminal.json) |
 | 83d52a90dedd438ab1af0be75b16f2bc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/83d52a90dedd438ab1af0be75b16f2bc/terminal.json) |
 | 2f20902f554a4e378cdba69797f38487 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2f20902f554a4e378cdba69797f38487/terminal.json) |
+| a3e99b3eb9e1416886be050c69a06d15 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a3e99b3eb9e1416886be050c69a06d15/terminal.json) |
+| 02557bca5b9c47e28df960b03713cefc | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/02557bca5b9c47e28df960b03713cefc/terminal.json) |
+| 54a50f6e7ee347c19ac2912c7c001313 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/54a50f6e7ee347c19ac2912c7c001313/terminal.json) |
+| 138635ae148745ed9c7dc9aa2d2f93cf | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/138635ae148745ed9c7dc9aa2d2f93cf/terminal.json) |
+| 121c88ab877546c89fe2de8b93f03afd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/121c88ab877546c89fe2de8b93f03afd/terminal.json) |
+| 9fee207026984cbfbe6f7df52ccf9ef0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9fee207026984cbfbe6f7df52ccf9ef0/terminal.json) |
+| 9fe47ffa41d7418f8ddb70a2980b155d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9fe47ffa41d7418f8ddb70a2980b155d/terminal.json) |
+| 6183f0f31c544eb8baa8528178825fc4 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/6183f0f31c544eb8baa8528178825fc4/started.json) |
+| 4cfe3002cbcc48ff985eb2b79977beff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cfe3002cbcc48ff985eb2b79977beff/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -231311,7 +231320,7 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · ab71dc4768434b8facc56fe9c7d3a3a3</summary>
+<details><summary>engineering-command · SUCCEEDED · ab71dc4768434b8facc56fe9c7d3a3a3</summary>
 
 **Why:** Execute exact independently reviewed V5 calibration continuation after completed cache recovery; max50 ceiling, unchanged caps and source/runtime/gates, transactional ACK and no blind retries
 
@@ -231323,9 +231332,9 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-01T05:04:11.738788+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-01T05:04:11.738788+00:00 · **UTC completion:** 2026-11-01T06:33:40.697104+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -231334,11 +231343,11 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/ab71dc4768434b8facc56fe9c7d3a3a3/started.json)
+[Machine receipt](capture-v10/evidence/actions/ab71dc4768434b8facc56fe9c7d3a3a3/terminal.json)
 
 </details>
 
-<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · dca58f2ea7d24eda97b1cb03d44b0a10</summary>
+<details><summary>calibration · SUCCEEDED · dca58f2ea7d24eda97b1cb03d44b0a10</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -231350,18 +231359,25 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-01T05:10:26.542938+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-01T05:10:26.542938+00:00 · **UTC completion:** 2026-11-01T06:33:40.380069+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "block": "calibration",
+  "new_attempts": 16,
+  "reason": "VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY",
+  "retry_allowed": false,
+  "state": "PAUSED_LOCAL_ARCHIVE_CACHE"
+}
 ```
 
+- [Artifact: evidence/raw/calibration.jsonl](capture-v10/evidence/raw/calibration.jsonl) · SHA-256 `e4b5691cf1c81552149d01bd76b5b6e0a665cd7b25e1cef2be6c495bf39d0aab`
 
-[Machine receipt](capture-v10/evidence/actions/dca58f2ea7d24eda97b1cb03d44b0a10/started.json)
+[Machine receipt](capture-v10/evidence/actions/dca58f2ea7d24eda97b1cb03d44b0a10/terminal.json)
 
 </details>
 
@@ -231470,6 +231486,253 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 
 [Machine receipt](capture-v10/evidence/actions/2f20902f554a4e378cdba69797f38487/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a3e99b3eb9e1416886be050c69a06d15</summary>
+
+**Why:** Prepare exact three historical VM originals for reviewed lossless preservation after native V5 disk-guard pause; source and ledger checks, image hashes and reference census only, no upload or unlink
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-three-body-lossless-candidate-v2/operations.py prepare --output evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T06:34:14.127767+00:00 · **UTC completion:** 2026-11-01T06:35:36.049609+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a3e99b3eb9e1416886be050c69a06d15/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 02557bca5b9c47e28df960b03713cefc</summary>
+
+**Why:** Create exact root-reviewed bounded lossless archive of three historical VM originals; preserve originals and references, no remote upload or unlink, no query execution
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-three-body-lossless-candidate-v2/operations.py archive --plan evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/plan.json --plan-sha256 bb0fd4bbee578b12bc6b223fb1ee75427f4da2a7cb9391b961869a88111c8578 --review evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/archive-root-review.json --output evidence/qualification/vm-three-body-preservation/after-v5-archive-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T06:37:15.802269+00:00 · **UTC completion:** 2026-11-01T06:42:32.486722+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/vm-three-body-lossless-candidate-v2/operations.py', 'archive', '--plan', 'evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/plan.json', '--plan-sha256', 'bb0fd4bbee578b12bc6b223fb1ee75427f4da2a7cb9391b961869a88111c8578', '--review', 'evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/archive-root-review.json', '--output', 'evidence/qualification/vm-three-body-preservation/after-v5-archive-1']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/02557bca5b9c47e28df960b03713cefc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 54a50f6e7ee347c19ac2912c7c001313</summary>
+
+**Why:** Remove only the exact generated failed gzip temporary spool after logging its SHA and terminal cap failure; preserve original VM files, failure metadata, source and calibration ledger
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/vm-failed-spool-cleanup-v1/cleanup.py --expected-sha256 7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T06:44:17.572913+00:00 · **UTC completion:** 2026-11-01T06:44:18.696950+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/54a50f6e7ee347c19ac2912c7c001313/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 138635ae148745ed9c7dc9aa2d2f93cf</summary>
+
+**Why:** Prepare fresh exact VM preservation plan for independently reviewed 2 GiB host spool cap after recorded 1 GiB failure; recheck original hashes, references, source and protected ledgers, no SDK or unlink
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py prepare --output evidence/qualification/vm-three-body-subjects-v2/after-v5-cap2-1/plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T06:44:50.763266+00:00 · **UTC completion:** 2026-11-01T06:44:50.912653+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py', 'prepare', '--output', 'evidence/qualification/vm-three-body-subjects-v2/after-v5-cap2-1/plan.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/138635ae148745ed9c7dc9aa2d2f93cf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 121c88ab877546c89fe2de8b93f03afd</summary>
+
+**Why:** Prepare fresh 2 GiB VM preservation plan in the required existing subject namespace; correct rejected output path only, preserve failed command receipt and all original evidence
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py prepare --output evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T06:45:01.238605+00:00 · **UTC completion:** 2026-11-01T06:46:22.844580+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/121c88ab877546c89fe2de8b93f03afd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9fee207026984cbfbe6f7df52ccf9ef0</summary>
+
+**Why:** Create fresh exact root-reviewed 2 GiB lossless VM archive after safely recorded smaller-cap failure; preserve originals and all historical references, no SDK or unlink
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py archive --plan evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json --plan-sha256 92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59 --review evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/archive-root-review.json --output evidence/qualification/vm-three-body-preservation/after-v5-archive-2
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T06:47:08.096371+00:00 · **UTC completion:** 2026-11-01T06:53:35.238876+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9fee207026984cbfbe6f7df52ccf9ef0/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9fe47ffa41d7418f8ddb70a2980b155d</summary>
+
+**Why:** Verify named Edinburgh AWS identity before authorized conditional S3 preservation upload; read-only STS, no Lambda invocation
+
+**Command:**
+
+~~~sh
+aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 5 --cli-read-timeout 10
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T06:53:57.990705+00:00 · **UTC completion:** 2026-11-01T06:54:00.679531+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9fe47ffa41d7418f8ddb70a2980b155d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 6183f0f31c544eb8baa8528178825fc4</summary>
+
+**Why:** Conditionally preserve exact independently verified VM archive on authorized S3 and perform full GET/hash/decode; original images remain intact and no query or unlink is authorized
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py offload --plan evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json --plan-sha256 92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59 --review evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/offload-root-review.json --archive-receipt-ref evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/archive-receipt-ref.json --output evidence/qualification/vm-three-body-preservation/after-v5-offload-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T06:54:48.444185+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6183f0f31c544eb8baa8528178825fc4/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4cfe3002cbcc48ff985eb2b79977beff</summary>
+
+**Why:** Losslessly snapshot and byte-verify the settled V5 raw ledger prefix for durable branch backup while the separate S3 preservation upload runs; no query, lock or active state mutation
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/calibration-v5-settled-prefix-v1/snapshot.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T07:00:54.144622+00:00 · **UTC completion:** 2026-11-01T07:00:55.010831+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4cfe3002cbcc48ff985eb2b79977beff/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -236304,3 +236567,37 @@ A later idle-window command may use single-thread incremental repack with a 32 M
 ### Third fresh calibration cell completed — 2026-11-01T06:29:28.166043+00:00
 
 Q9/SF1/6144 MB/N1 reached its third retained warm observation in attempt 43063b02-257e-4d1b-8735-ab42533b6cd9. All five cell outcomes share one process, with two successful conditioning runs followed by three accepted warm retained observations. Correctness, trace/archive/collector/platform/identity completeness, cleanup and benchmark eligibility are true with no qualification errors. Observed calibration coverage is 44 cells at target, three incomplete and one cap-exhausted. This is fetch-only calibration, not a Q9 SQL/decode execution claim. The live ledger prefix contains 247 dispatches, 245 outcomes and two resolutions. The same V5 batch remains live; no platform-calibration gate or full qualification is claimed.
+
+
+### V5 stopped normally for physical headroom recovery — 2026-11-01T06:36:36.950994+00:00
+
+Outer ab71dc4768434b8facc56fe9c7d3a3a3 and native dca58f2ea7d24eda97b1cb03d44b0a10 settled successfully as actions, with native result PAUSED_LOCAL_ARCHIVE_CACHE, new_attempts=16 and retry_allowed=false. Wrapper transaction 4861cdbcdecd4d8b97785eef7fe986bd completed cleanup, removed its ACK and preserved STOP. It is not a completed calibration block. All 16 new attempt IDs have genuine eligible OUTCOMEs; the settled ledger is 248 DISPATCH, 246 OUTCOME and two RESOLUTION records, SHA-256 e4b5691cf1c81552149d01bd76b5b6e0a665cd7b25e1cef2be6c495bf39d0aab. Independent assessment c9880c845ffcdea2db2fc94aea33870cbd279776d2ff8e98a3ab7c8c00314309 verifies these joins and no pending invocation. Coverage is 44 at target, three incomplete, one exhausted. A sudden physical-free-space decrease was observed; its external cause is not established. No limit was lowered.
+
+Actual VM preservation preparation a3e99b3eb9e1416886be050c69a06d15 succeeded. Proposed plan `capture-v10/evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/plan.json` is 50,058 bytes, SHA-256 bb0fd4bbee578b12bc6b223fb1ee75427f4da2a7cb9391b961869a88111c8578. It records three actual original-image hashes, 24,413 native inputs excluding the selected originals, 112 protected records and ten historical references. This is preparation only; independent actual-plan review, exact archive review, archive generation, remote upload/full-GET/decode proof and separate reclaim review remain. No image has been deleted or uploaded.
+
+The exact V5 predecessor predicate already supports a settled nonempty cache pause with genuine new assessment references. Reuse audit 083854e2827711ef0d43aa7d2959ee23d8a9dc41168b6460d48361b559591f02 found no need for a V6 runner. Actual cache/headroom recovery and a fresh subject/independent review/execution review are still required; old empty-pause references cannot stand in for this episode.
+
+
+### Archive cap failure preserved and bounded host limit revised — 2026-11-01T06:45:32.251845+00:00
+
+Archive action 02557bca5b9c47e28df960b03713cefc failed as designed with BOUNDED_COMPRESSED_SPOOL_EXCEEDED before any original unlink. The generated partial was 1,073,546,935 bytes, SHA-256 7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a. Failure and intent metadata remain. Exact temporary cleanup action 54a50f6e7ee347c19ac2912c7c001313 removed only that root-generated failed spool after hashing it and checking original metadata, the terminal failure, absent ACK and unchanged ledger under the native campaign lock. No original image, raw measurement, source or failure metadata was deleted. The cleanup did not rehash original bodies; the fresh preparation below does.
+
+Source-only VM preservation V3 increases only the host compressed spool cap to 2 GiB, updates its source pin and refuses old plans whose storage limits do not match. It retains the 160 MiB metadata reserve, unchanged 48 GiB invocation floor and all identity/reference/upload/full-GET/unlink guards. Its initial two-spool requirement is 4 GiB plus the metadata reserve. Inventory 55872140a23f5d44c293d7aa8ac860f419d99de80977ab682d2fc4f878b8fdca and independent review 7239963be6dd7026ecf0eda654f0505561e7f50741f4dfae1bb573a331249f78 record 13 passing focused tests. No Lambda resource or attempt limit changed.
+
+Preparation command 138635ae148745ed9c7dc9aa2d2f93cf rejected my proposed subject-directory version before producing a plan. The allowed namespace remains vm-three-body-subjects-v1. I corrected only the output path; fresh preparation 121c88ab877546c89fe2de8b93f03afd is now running for `capture-v10/evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json`. No old plan or archive approval is being reused for the larger host cap.
+
+
+### Fresh 2 GiB archive completed; authorized remote preservation started — 2026-11-01T06:58:05.049265+00:00
+
+Fresh preparation 121c88ab877546c89fe2de8b93f03afd succeeded. Plan `capture-v10/evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json` is 50,496 bytes, SHA-256 92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59. Compared with the earlier plan, original file/hash/header records and all 112 protected records are identical; the host spool cap is 2 GiB and the historical list grows from ten to twelve, retaining the first plan and failed archive intent. Independent actual-plan review 7c470ae4f02d5f02c3f02d0ee44d8096778247983cb4fda660d41ffdf0e25039 passed. Exact archive-only root review is 8c7c40c5d6fbf3f6f3611040ffd00c81c1f4f610b9bb43e76593ac7f16f03dd5.
+
+Actual archive action 9fee207026984cbfbe6f7df52ccf9ef0 succeeded. The compressed archive is 1,481,913,275 bytes, SHA-256 89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db. Its receipt is 7e0e246e5428d0a7631e27b096a5ceefe452687814adc81c86697fd6d94d0003. Independent archive verification 80afadbe94ccff241156137daeb9fe92f2f4470e7f1e91a2ecc64b1f6cd7f2a0 separately hashed the generated archive and fully decoded all three original payloads, 2,799,504,384 bytes, against the exact path/mode/member/hash index. Current original metadata, protected records and absent ACK still match. These are local archive facts, not remote preservation or dispatch admission.
+
+Read-only named-profile STS action 9fe47ffa41d7418f8ddb70a2980b155d succeeded for account 356764711652/user harsh. Exact offload-only root review f9fd54fcafd35686f40408fac7d5b70d26f1a80ee9885954d29077b3db0bc167 authorizes only the source-fixed conditional S3 write followed by full GET/hash/decode. That operation is running with output under `capture-v10/evidence/qualification/vm-three-body-preservation/after-v5-offload-1`; its upload intent is durable. No remote receipt or original unlink has occurred yet. No blind upload retry or query execution is authorized.
+
+
+### Settled raw prefix backup while remote preservation remains pending — 2026-11-01T07:03:21.238040+00:00
+
+Actual snapshot action 4cfe3002cbcc48ff985eb2b79977beff succeeded. `capture-v10/evidence/qualification/calibration-v5-settled-prefix-v1/calibration-prefix.jsonl.gz` is 5,607,070 bytes, SHA-256 5561ca62e9757a87913c2a3eb11799bbd445af1d201f7ebebf65376b045f742a. Decompression was byte-compared with the unchanged 33,093,685-byte raw ledger prefix e4b5691cf1c81552149d01bd76b5b6e0a665cd7b25e1cef2be6c495bf39d0aab; all 248 dispatches, 246 outcomes and two resolutions are retained. A secret-pattern scan of that raw prefix found no matches before branch backup. This is an additional backup, not a substitute for final S3 archive closure or next-batch admission.
+
+The Git checkpoint includes completed source reviews, successful/failed preparation and archive receipts, temporary cleanup, the settled V5 transaction and the raw-prefix snapshot. It excludes the large archive body and the still-running offload action/output. S3 remains the approved primary raw archive; remote VM preservation has not yet been claimed successful.

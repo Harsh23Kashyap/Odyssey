@@ -1,0 +1,82 @@
+{
+  "actual_producer_refs": [
+    {
+      "bytes": 1011,
+      "path": "evidence/actions/a3e99b3eb9e1416886be050c69a06d15/started.json",
+      "sha256": "3337cbbccac1c579c66d5635fafa68c430ec472a049f8b32b89ca3a8fdf74dad"
+    },
+    {
+      "bytes": 1136,
+      "path": "evidence/actions/a3e99b3eb9e1416886be050c69a06d15/terminal.json",
+      "sha256": "b9f84216ecfe7bad55dc9feb1214a5758707fbdd2bcaf152c03985fe89e4d71a"
+    },
+    {
+      "bytes": 672,
+      "path": "evidence/actions/a3e99b3eb9e1416886be050c69a06d15/command-started.json",
+      "sha256": "3d5050052e4a5152208f9f37b2be537843fd4d38f899d74e44172510f9fa02b8"
+    },
+    {
+      "bytes": 710,
+      "path": "evidence/actions/a3e99b3eb9e1416886be050c69a06d15/command-exit.json",
+      "sha256": "3ce958ce5018bb0fbad1265367d8e2469a0efbb6abe4e274f9d35ac4de0e5672"
+    },
+    {
+      "bytes": 290,
+      "path": "evidence/actions/a3e99b3eb9e1416886be050c69a06d15/command.stdout.log",
+      "sha256": "8d2a3ab1a2ccf4a3e10dad30da77141bfaa647c82547a7b783b18a8929fe0bac"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/a3e99b3eb9e1416886be050c69a06d15/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "checks": {
+    "ack_absent_at_observation": true,
+    "base_self_contained": true,
+    "current_gate_direct_fields_exclusion": true,
+    "current_regular_single_link_full_stat_unchanged": true,
+    "current_source_freeze_membership_exclusion": true,
+    "exact_backing_headers_unchanged": true,
+    "exact_three_ordered_scope": true,
+    "genuine_successful_command_stdout_plan_ref_join": true,
+    "historical_refs_fresh_size_sha": 10,
+    "producer_native_input_exclusion_count": 24413,
+    "producer_recorded_three_full_body_hashes": true,
+    "protected_refs_fresh_size_sha": 112,
+    "two_historical_parent_seal_body_identity_joins": true
+  },
+  "limits": [
+    "Reviewer did not reopen/hash large selected bodies; actual producer hashes are action-bound and two overlay seals independently join. Fresh metadata/header checks were read-only.",
+    "No full native validator or source-map reconstruction was rerun; native exclusion count/map digest are genuine reviewed-producer observations. Current source/gate direct membership checked separately.",
+    "Ten recorded historical refs verified unchanged; bounded JSON census does not prove universal absence of action/text/external consumers.",
+    "This supports root archive-only review. No archive/upload/fullGET/decode proof, independent actual restoration assessment, reclaim authorization or dispatch admission exists here.",
+    "No source/gates/SDK/native campaign lock/unlink/reserve operation by reviewer."
+  ],
+  "observed_at_utc": "2026-11-01T06:36:33.951808+00:00",
+  "plan_ref": {
+    "bytes": 50058,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/plan.json",
+    "sha256": "bb0fd4bbee578b12bc6b223fb1ee75427f4da2a7cb9391b961869a88111c8578"
+  },
+  "restoration_dependencies": "Historical parent seals, prior leaf-overlay preservation manifests, original download receipt and diagnostic/pruning notes remain immutable. Existing dependent overlays require the original chain to be restored at original locations before historical reuse. This is historical original preservation, not trash deletion.",
+  "schema_version": 1,
+  "status": "INDEPENDENTLY_VERIFIED_ACTUAL_THREE_BODY_PLAN_FOR_ROOT_ARCHIVE_ONLY_REVIEW_NOT_UNLINK",
+  "tool_inventory_ref": {
+    "bytes": 1824,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/inventory.json",
+    "sha256": "d7988ee698e56408df2ad7bab87224911ba333b7f5f2b6d4b4c7f930d8be2f1b"
+  },
+  "tool_refs": [
+    {
+      "bytes": 19878,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/operations.py",
+      "sha256": "8d5a2fad593d274ca358da0249dc4ceb0afe056f86da10f6335bf545bd594ba2"
+    },
+    {
+      "bytes": 10153,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py",
+      "sha256": "3d27ebd8956c9fa471929dc012862fea0cec20a2cb7610d1a23651e6909a379d"
+    }
+  ]
+}

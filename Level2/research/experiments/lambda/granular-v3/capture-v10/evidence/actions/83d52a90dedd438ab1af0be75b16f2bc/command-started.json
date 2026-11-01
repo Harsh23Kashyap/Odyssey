@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/bin/sample",
+    "59112",
+    "1",
+    "10",
+    "-file",
+    "evidence/qualification/calibration-v5-live-host-diagnostic-v1/process-sample.txt"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793510766724233000,
+  "status": "STARTED"
+}

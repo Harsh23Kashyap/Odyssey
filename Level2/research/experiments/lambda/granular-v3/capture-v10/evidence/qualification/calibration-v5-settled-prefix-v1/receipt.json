@@ -1,0 +1,18 @@
+{
+  "compressed_ref": {
+    "bytes": 5607070,
+    "path": "evidence/qualification/calibration-v5-settled-prefix-v1/calibration-prefix.jsonl.gz",
+    "sha256": "5561ca62e9757a87913c2a3eb11799bbd445af1d201f7ebebf65376b045f742a"
+  },
+  "counts": {
+    "DISPATCH": 248,
+    "OUTCOME": 246,
+    "RESOLUTION": 2
+  },
+  "query_dispatch_authorized": false,
+  "source_bytes": 33093685,
+  "source_path": "evidence/raw/calibration.jsonl",
+  "source_sha256": "e4b5691cf1c81552149d01bd76b5b6e0a665cd7b25e1cef2be6c495bf39d0aab",
+  "source_unchanged": true,
+  "status": "LOSSLESS_SETTLED_CALIBRATION_PREFIX_VERIFIED_NOT_ADMISSION"
+}

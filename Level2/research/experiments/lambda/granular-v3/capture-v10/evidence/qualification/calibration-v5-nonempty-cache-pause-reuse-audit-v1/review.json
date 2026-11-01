@@ -1,0 +1,65 @@
+{
+  "actual_resume_approved": false,
+  "builder_ref": {
+    "bytes": 12434,
+    "path": "evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py",
+    "sha256": "450ffc523d68805e63307594222bf7f352549926674e4df9e71fabe381d7c9e4"
+  },
+  "conclusion": "A COMPLETED latest V5 transaction with16genuinelyeligible settled outcomes follows existing ordinary nonempty branch. PAUSED_LOCAL_ARCHIVE_CACHE does not require a new source exception; actualcache restoration is independently required before continuation.",
+  "existing_required_assessment_schema": {
+    "each_outcome": [
+      "qualification.benchmark_eligible=true",
+      "qualification.query_correct=true",
+      "qualification.qualification_errors=[]"
+    ],
+    "independent": [
+      "statusprefixINDEPENDENTLY_VERIFIED_BOUNDED_BATCH_",
+      "counts andcell_charged_attempts equal rootassessment",
+      "evidence_refs include exactterminalref and allrefschecked",
+      "ack_removed=true",
+      "original_stop_preserved=true",
+      "next_batch_authorized=false"
+    ],
+    "root_assessment": [
+      "terminal_path",
+      "terminal_sha256",
+      "counts",
+      "cell_charged_attempts",
+      "outcomes exactlyall16terminal.new_attempt_ids",
+      "next_batch_authorized=false"
+    ]
+  },
+  "limits": [
+    "Actual16-outcome episode and ledger integrity assessment delegated separately; this source audit does not certify actualoutcomes or authorize retry.",
+    "If actualepisode contains any ineligible/pending/fatal/mismatched outcome, ordinaryroute refuses and no genericwaiver is proposed.",
+    "No actualSDK/campaignlock/source/gate/ACK/ledger change or image data/reference-census access."
+  ],
+  "new_runner_created": false,
+  "preserved": [
+    "No stateCAPTURE_COMPLETE predicate imposed on previous ordinary batch; successfultransaction/eligibleoutcomes/cleanup/latestset are actualcontract.",
+    "V5conditions still carry old5974/presend/ff8/emptyhistory refs incontext; no source/cap/refund/budget/STOP/ACK/SDKchange needed.",
+    "Syntheticactualpredicate16successpositive and ineligibleoutcome negative passed; no actualepisodeassessment/subject/preflight created."
+  ],
+  "probe_ref": {
+    "bytes": 2351,
+    "path": "evidence/qualification/calibration-v5-nonempty-cache-pause-reuse-audit-v1/probe.py",
+    "sha256": "b338235ff7f5f68e16602ad84ec859f120128208acc0a3becb6808d32d5f49eb"
+  },
+  "probe_result_ref": {
+    "bytes": 172,
+    "path": "evidence/qualification/calibration-v5-nonempty-cache-pause-reuse-audit-v1/probe-result.json",
+    "sha256": "bc6be0816a0783483dbc4f398c66edccf6344f042886cf2bba65d368d2331a14"
+  },
+  "route": [
+    "Wait for independently verified actualepisodeassessment; pass its NEW rootassessment and independent refs to existingV5builder. Do not reuse38a8empty-specialbranch or priorfailedbatchrefs.",
+    "Existingbuilder checks actualpolicy/usage/free/pendingcache before andafter genuine fullnativepreflight/context collection; generates actual248ledger budget/fatal/pending/state identity fromcurrentevidence.",
+    "Separatelyreview exactnewsubject and issue rootexecutionreview onlyif actualrestoration/gates/stopping/caps pass; runner rechecks cache after nativepreflight before intent/ACK."
+  ],
+  "runner_ref": {
+    "bytes": 31411,
+    "path": "evidence/qualification/calibration-bounded-batch-resume-v5/resume_batch.py",
+    "sha256": "316abdd09ba1271079a8a95f75620c3ad9fc745450ae8ae833c7ab43c795d28a"
+  },
+  "schema_version": 1,
+  "status": "EXISTING_V5_NORMAL_NONEMPTY_PREDECESSOR_ROUTE_SUFFICIENT_NO_SOURCE_SUCCESSOR_REQUIRED"
+}

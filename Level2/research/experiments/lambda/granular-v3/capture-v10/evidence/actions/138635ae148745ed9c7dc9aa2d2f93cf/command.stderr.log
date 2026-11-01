@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py", line 150, in <module>
+    if v.stage=='prepare':need(v.output and not any([v.plan,v.plan_sha256,v.review,v.archive_receipt_ref]),'PREPARE_ONLY');result=prepare(v.output)
+                                                                                                                                  ~~~~~~~^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py", line 85, in prepare
+    out=p.safe(ROOT,output);need(Path(output).is_relative_to('evidence/qualification/vm-three-body-subjects-v1')and not out.exists(),'NEW_SUBJECT_NAMESPACE');p.live(ROOT);git_untracked();before=snapshot();source=verify(ROOT);mapping,_=source_map(ROOT,ROOT/'evidence/source/freeze.json',previous=False);native=native_map(ROOT,mapping);need(len(native)==24413 and not set(p.PATHS)&set(native),'NATIVE_INPUT_SCOPE_CHANGED')
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py", line 8, in need
+    def need(ok,why):p.need(ok,why)
+                     ~~~~~~^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py", line 12, in need
+    if not ok:raise ValueError(why)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: NEW_SUBJECT_NAMESPACE

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "aws",
+    "sts",
+    "get-caller-identity",
+    "--profile",
+    "edinburgh-shyam",
+    "--region",
+    "us-west-1",
+    "--cli-connect-timeout",
+    "5",
+    "--cli-read-timeout",
+    "10"
+  ],
+  "completed_utc_ns": 1793516040678485000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "63d1185a89e5c618c63a542cb0974174c788295a9d496e2bd8ee21bb117506f2"
+}

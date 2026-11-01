@@ -1,0 +1,11 @@
+{
+  "bytes": 1073546935,
+  "original_body_rehashed": false,
+  "original_count": 3,
+  "original_metadata_unchanged": true,
+  "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-1/archive.partial.tar.gz",
+  "query_dispatch_authorized": false,
+  "sha256": "7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a",
+  "status": "EXACT_GENERATED_FAILED_SPOOL_CLEANUP_STARTED",
+  "tool_sha256": "309db713f4cb71391c610539cc84cd0413a9337f082086f91048644f30d53da8"
+}

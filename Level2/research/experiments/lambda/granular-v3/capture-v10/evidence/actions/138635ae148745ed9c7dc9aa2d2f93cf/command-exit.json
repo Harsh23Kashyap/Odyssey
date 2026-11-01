@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+    "prepare",
+    "--output",
+    "evidence/qualification/vm-three-body-subjects-v2/after-v5-cap2-1/plan.json"
+  ],
+  "completed_utc_ns": 1793515490911563000,
+  "exit_code": 1,
+  "stderr_sha256": "f0ea7cb2a244b23288328fa8b4feca769c2e5acf2c15d0b306e7b30133943356",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

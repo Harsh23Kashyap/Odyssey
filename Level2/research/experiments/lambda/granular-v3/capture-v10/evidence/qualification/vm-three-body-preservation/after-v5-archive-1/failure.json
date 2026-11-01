@@ -1,0 +1,5 @@
+{
+  "message": "BOUNDED_COMPRESSED_SPOOL_EXCEEDED",
+  "status": "FAILED_NO_ORIGINAL_UNLINK",
+  "type": "ValueError"
+}

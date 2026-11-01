@@ -1,0 +1,96 @@
+{
+  "actual_producer_refs": [
+    {
+      "bytes": 983,
+      "path": "evidence/actions/121c88ab877546c89fe2de8b93f03afd/started.json",
+      "sha256": "3220dc6bd4e12d3fa492dbff570dff45372bee43bf9e52efccd6031d27ab6d13"
+    },
+    {
+      "bytes": 1108,
+      "path": "evidence/actions/121c88ab877546c89fe2de8b93f03afd/terminal.json",
+      "sha256": "e404ba385a7231351c57306ad6fec15e0e0fd2edd4b274293d84a86f8ee0cf29"
+    },
+    {
+      "bytes": 665,
+      "path": "evidence/actions/121c88ab877546c89fe2de8b93f03afd/command-started.json",
+      "sha256": "fac1c847a6ceffa58ad7da30ceaa603b81022cf8472c71a09cea298cbb424290"
+    },
+    {
+      "bytes": 703,
+      "path": "evidence/actions/121c88ab877546c89fe2de8b93f03afd/command-exit.json",
+      "sha256": "9220ff8db304b45c63cf520a3c06202f0dc87fd85b90f187034f6254443f920f"
+    },
+    {
+      "bytes": 283,
+      "path": "evidence/actions/121c88ab877546c89fe2de8b93f03afd/command.stdout.log",
+      "sha256": "1464329e4511fb87e55943c518dbf6e14e3cb5fa2b1a6f7727b1b37325655659"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/121c88ab877546c89fe2de8b93f03afd/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "checks": {
+    "ack_absent_at_observation": true,
+    "base_self_contained": true,
+    "current_gate_direct_fields_exclusion": true,
+    "current_regular_single_link_full_stat_unchanged": true,
+    "current_source_freeze_membership_exclusion": true,
+    "exact_backing_headers_unchanged": true,
+    "exact_three_ordered_scope": true,
+    "genuine_successful_command_stdout_plan_ref_join": true,
+    "historical_refs_fresh_size_sha": 12,
+    "producer_native_input_exclusion_count": 24413,
+    "producer_recorded_three_full_body_hashes": true,
+    "protected_refs_fresh_size_sha": 112,
+    "two_historical_parent_seal_body_identity_joins": true
+  },
+  "delta_keys_only": [
+    "compressed_spool_cap",
+    "historical_reference_refs"
+  ],
+  "limits": [
+    "Reviewer did not reopen/hash large selected bodies; actual producer hashes are action-bound and two overlay seals independently join. Fresh metadata/header checks were read-only.",
+    "No full native validator or source-map reconstruction was rerun; native exclusion count/map digest are genuine reviewed-producer observations. Current source/gate direct membership checked separately.",
+    "Twelve recorded historical refs verified unchanged; bounded JSON census does not prove universal absence of action/text/external consumers.",
+    "This supports root archive-only review. No archive/upload/fullGET/decode proof, independent actual restoration assessment, reclaim authorization or dispatch admission exists here.",
+    "No source/gates/SDK/native campaign lock/unlink/reserve operation by reviewer."
+  ],
+  "observed_at_utc": "2026-11-01T06:46:46.327898+00:00",
+  "plan_ref": {
+    "bytes": 50496,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json",
+    "sha256": "92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59"
+  },
+  "prior_plan_ref": {
+    "bytes": 50058,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/plan.json",
+    "sha256": "bb0fd4bbee578b12bc6b223fb1ee75427f4da2a7cb9391b961869a88111c8578"
+  },
+  "restoration_dependencies": "Historical parent seals, prior leaf-overlay preservation manifests, original download receipt and diagnostic/pruning notes remain immutable. Existing dependent overlays require the original chain to be restored at original locations before historical reuse. This is historical original preservation, not trash deletion.",
+  "schema_version": 1,
+  "source_independent_review_ref": {
+    "bytes": 3062,
+    "path": "evidence/qualification/vm-three-body-lossless-independent-review-v3/review.json",
+    "sha256": "7239963be6dd7026ecf0eda654f0505561e7f50741f4dfae1bb573a331249f78"
+  },
+  "status": "INDEPENDENTLY_VERIFIED_ACTUAL_THREE_BODY_PLAN_FOR_ROOT_ARCHIVE_ONLY_REVIEW_NOT_UNLINK",
+  "tool_inventory_ref": {
+    "bytes": 2658,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/inventory.json",
+    "sha256": "55872140a23f5d44c293d7aa8ac860f419d99de80977ab682d2fc4f878b8fdca"
+  },
+  "tool_refs": [
+    {
+      "bytes": 20071,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+      "sha256": "c2d17593bc4c3144d9cd3c82b41ea746d1fe37ef5c18b57885c8af03cbeb9f56"
+    },
+    {
+      "bytes": 10155,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py",
+      "sha256": "cb179c1f9b000cddb000da3a08043916467b3e71932885872ea4b4ebf8e0825d"
+    }
+  ]
+}

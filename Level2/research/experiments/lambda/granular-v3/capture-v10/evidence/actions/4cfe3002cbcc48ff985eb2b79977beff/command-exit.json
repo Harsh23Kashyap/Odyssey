@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/calibration-v5-settled-prefix-v1/snapshot.py"
+  ],
+  "completed_utc_ns": 1793516455009735000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "633f681f4e136b3192d41f8b51f6eda3a9a8a6b7a110eb1575964a04533bdf1e"
+}

@@ -1,0 +1,90 @@
+{
+  "ack_removed": true,
+  "cell_charged_attempts": {
+    "Q3-sf1-m10240-n1": 1,
+    "Q3-sf1-m1769-n1": 5,
+    "Q3-sf1-m3072-n1": 8,
+    "Q3-sf1-m6144-n1": 6,
+    "Q3-sf10-m10240-n1": 5,
+    "Q3-sf10-m1769-n1": 5,
+    "Q3-sf10-m3072-n1": 7,
+    "Q3-sf10-m6144-n1": 5,
+    "Q3-sf2-m10240-n1": 5,
+    "Q3-sf2-m1769-n1": 5,
+    "Q3-sf2-m3072-n1": 5,
+    "Q3-sf2-m6144-n1": 6,
+    "Q3-sf5-m10240-n1": 5,
+    "Q3-sf5-m1769-n1": 5,
+    "Q3-sf5-m3072-n1": 5,
+    "Q3-sf5-m6144-n1": 5,
+    "Q6-sf1-m10240-n1": 5,
+    "Q6-sf1-m1769-n1": 5,
+    "Q6-sf1-m3072-n1": 8,
+    "Q6-sf1-m6144-n1": 5,
+    "Q6-sf10-m10240-n1": 5,
+    "Q6-sf10-m1769-n1": 5,
+    "Q6-sf10-m3072-n1": 5,
+    "Q6-sf10-m6144-n1": 5,
+    "Q6-sf2-m10240-n1": 0,
+    "Q6-sf2-m1769-n1": 5,
+    "Q6-sf2-m3072-n1": 5,
+    "Q6-sf2-m6144-n1": 7,
+    "Q6-sf5-m10240-n1": 0,
+    "Q6-sf5-m1769-n1": 5,
+    "Q6-sf5-m3072-n1": 5,
+    "Q6-sf5-m6144-n1": 5,
+    "Q9-sf1-m10240-n1": 7,
+    "Q9-sf1-m1769-n1": 5,
+    "Q9-sf1-m3072-n1": 7,
+    "Q9-sf1-m6144-n1": 5,
+    "Q9-sf10-m10240-n1": 7,
+    "Q9-sf10-m1769-n1": 5,
+    "Q9-sf10-m3072-n1": 5,
+    "Q9-sf10-m6144-n1": 5,
+    "Q9-sf2-m10240-n1": 5,
+    "Q9-sf2-m1769-n1": 7,
+    "Q9-sf2-m3072-n1": 5,
+    "Q9-sf2-m6144-n1": 5,
+    "Q9-sf5-m10240-n1": 5,
+    "Q9-sf5-m1769-n1": 5,
+    "Q9-sf5-m3072-n1": 5,
+    "Q9-sf5-m6144-n1": 7
+  },
+  "counts": {
+    "DISPATCH": 248,
+    "OUTCOME": 246,
+    "RESOLUTION": 2
+  },
+  "evidence_refs": [
+    {
+      "bytes": 1120,
+      "path": "evidence/control/calibration-bounded-batch-v5/4861cdbcdecd4d8b97785eef7fe986bd/terminal.json",
+      "sha256": "afd1946deb21c1f374a6b731e78d7f46f09021ef7914c8c4a423cc1e8ef685a3"
+    },
+    {
+      "bytes": 6095,
+      "path": "evidence/qualification/calibration-v5-cache-pause-independent-assessment-v1/assessment.json",
+      "sha256": "c9880c845ffcdea2db2fc94aea33870cbd279776d2ff8e98a3ab7c8c00314309"
+    },
+    {
+      "bytes": 51902,
+      "path": "evidence/qualification/calibration-v5-cache-pause-independent-assessment-v1/checkpoint.json",
+      "sha256": "e08b04ce056af834af5dc1a113de0ad5a0968f6dba2ba8977e4e95b59396f057"
+    },
+    {
+      "bytes": 5607070,
+      "path": "evidence/qualification/calibration-v5-cache-pause-independent-assessment-v1/calibration-prefix.jsonl.gz",
+      "sha256": "5561ca62e9757a87913c2a3eb11799bbd445af1d201f7ebebf65376b045f742a"
+    }
+  ],
+  "limits": [
+    "Schema projection of existing independent actual assessment, not a new batch authorization.",
+    "Cache/floor and all ordinary preflight checks remain required at preparation/execution."
+  ],
+  "next_batch_authorized": false,
+  "original_stop_preserved": true,
+  "retry_allowed": false,
+  "status": "INDEPENDENTLY_VERIFIED_BOUNDED_BATCH_V5_POSITIVE_SETTLED_LOCAL_ARCHIVE_CACHE_PAUSE",
+  "terminal_path": "evidence/control/calibration-bounded-batch-v5/4861cdbcdecd4d8b97785eef7fe986bd/terminal.json",
+  "terminal_sha256": "afd1946deb21c1f374a6b731e78d7f46f09021ef7914c8c4a423cc1e8ef685a3"
+}

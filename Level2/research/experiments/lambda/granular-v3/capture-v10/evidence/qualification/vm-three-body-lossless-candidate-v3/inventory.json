@@ -1,0 +1,66 @@
+{
+  "actual_VM_body_accessed": false,
+  "actual_operation_approved": false,
+  "changes": [
+    "Host compressed spool cap1GiB to2GiB; two-spool initial reserve automatically4GiB+160MiB.",
+    "Exact core SHA pin updated.",
+    "Additional fail-closed check requires fresh actual plan storage limits; rejects1GiB/missing plan despite possible new review."
+  ],
+  "files": [
+    {
+      "bytes": 8294,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/README.md",
+      "sha256": "6940426e53dbae47fdc16c2c07fdc02c432472ccafa8319e3039ee5106b90dc5"
+    },
+    {
+      "bytes": 6536,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/from-v2.diff",
+      "sha256": "cd5e650be7bef4a738c647b9ef60b0fa0177b9215ce0c6499ec0ca2cc19d3741"
+    },
+    {
+      "bytes": 20071,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+      "sha256": "c2d17593bc4c3144d9cd3c82b41ea746d1fe37ef5c18b57885c8af03cbeb9f56"
+    },
+    {
+      "bytes": 10155,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py",
+      "sha256": "cb179c1f9b000cddb000da3a08043916467b3e71932885872ea4b4ebf8e0825d"
+    },
+    {
+      "bytes": 1792,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/test_cap_v3.py",
+      "sha256": "6c99972bde845f576bea46d49778303a9c5d619e1fa813cd15c093d5fc25e9e5"
+    },
+    {
+      "bytes": 3576,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/test_operations.py",
+      "sha256": "63a13655666dbfdb74592e8f71baec5ac8a3cfeaa679d01c7a0c70a8f6659cd4"
+    },
+    {
+      "bytes": 3593,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/test_preserve.py",
+      "sha256": "f6e37a4c3b509b772b3c69a8ff559d16a7921324feabef7b1644408b42dbac51"
+    },
+    {
+      "bytes": 2913,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/test_vm_references.py",
+      "sha256": "6f35d3c025d2a1ef1f92df2babf7a6fa2894c9faa514092080568c9c071c85fd"
+    }
+  ],
+  "prior_inventory_ref": {
+    "bytes": 1824,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/inventory.json",
+    "sha256": "d7988ee698e56408df2ad7bab87224911ba333b7f5f2b6d4b4c7f930d8be2f1b"
+  },
+  "schema_version": 1,
+  "status": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "tests": {
+    "passed": 13,
+    "scope": "tiny fixtures/real rg synthetic census only; cap edge tested with counter and1byte write, no large allocation",
+    "seconds": 0.297,
+    "tool_chunk": "b0cea0"
+  },
+  "unchanged_metadata_reserve_bytes": 167772160,
+  "unchanged_worker_floor_bytes": 51539607552
+}

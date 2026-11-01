@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/vm-failed-spool-cleanup-v1/cleanup.py",
+    "--expected-sha256",
+    "7cacc5cde8a070d37792f4105d8cb7b928194b26903823839dc5f1c9b2475b5a"
+  ],
+  "completed_utc_ns": 1793515458695788000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "8b21df786b4dc5a1a7c9495287cddd355d55ee24d9a59c11c31cf3063227408d"
+}

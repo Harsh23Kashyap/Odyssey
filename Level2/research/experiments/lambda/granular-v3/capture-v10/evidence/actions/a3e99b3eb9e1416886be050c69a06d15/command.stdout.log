@@ -1,0 +1,8 @@
+{
+  "plan_ref": {
+    "bytes": 50058,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cache-pause-1/plan.json",
+    "sha256": "bb0fd4bbee578b12bc6b223fb1ee75427f4da2a7cb9391b961869a88111c8578"
+  },
+  "status": "PROPOSED_THREE_VM_ORIGINAL_PRESERVATION_NOT_APPROVED"
+}
