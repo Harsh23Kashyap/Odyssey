@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py",
+    "--apply",
+    "--restore-headroom-only",
+    "--review",
+    "evidence/qualification/future-dev-intermediate-reclaim-v3/root-execution-review.json"
+  ],
+  "completed_utc_ns": 1793507890200996000,
+  "exit_code": 1,
+  "stderr_sha256": "fefde8fa53cb0165e5d5d4a2d454596641ceda7826570c259b5ea1449d31637a",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

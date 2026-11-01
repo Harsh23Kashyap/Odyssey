@@ -1,0 +1,40 @@
+--- v1/diagnose.py
++++ v2/diagnose.py
+@@ -7,6 +7,8 @@
+ CANDIDATE_SHA='b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5'
+ DRIVER_SHA='bb601dd1ee9ec0b006c3e58eefdeedc6f26317b955da4d25530e304bfc9c1e0d'
+ DRIVER='evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/promote.py'
++CLASSIFIER='evidence/qualification/model-input-binding-generator-candidate-v2/prepare_binding.py'
++CLASSIFIER_SHA='49833fc421d24d432edb333dd441af08e14132ee4168ce50149d1a6a0ccfa135'
+ STATUS='DIAGNOSTIC_UNINSTALLED_CANDIDATE_NOT_QUALIFICATION'
+ def need(v,c):
+  if not v:raise ValueError(c)
+@@ -18,15 +20,24 @@
+  s=importlib.util.spec_from_file_location(label,root/name);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+ @contextlib.contextmanager
+ def readonly_barrier():
++ classifier_path=ROOT/CLASSIFIER;need(hashlib.sha256(classifier_path.read_bytes()).hexdigest()==CLASSIFIER_SHA,'EXACT_PROTECTED_CLASSIFIER_CHANGED')
++ classifier=load(ROOT,CLASSIFIER,'exact_readonly_protected_data_classifier')
+  active={'on':True}
+  def guard(event,args):
+   if not active['on']:return
+-  if event in ('socket.connect','socket.bind','subprocess.Popen','os.system','os.posix_spawn','os.exec'):raise RuntimeError('DIAGNOSTIC_NETWORK_PROCESS_DENIED')
+-  if event in ('os.remove','os.rename','os.mkdir','os.rmdir','os.link','os.symlink','os.chmod','os.truncate'):raise RuntimeError('DIAGNOSTIC_WRITE_DENIED')
++  if event in ('socket.connect','socket.bind','subprocess.Popen','os.system','os.posix_spawn','os.exec','os.fork','os.forkpty','socket.sendto','socket.sendmsg'):raise RuntimeError('DIAGNOSTIC_NETWORK_PROCESS_DENIED')
++  if event in ('os.remove','os.rename','os.mkdir','os.rmdir','os.link','os.symlink','os.chmod','os.truncate','os.utime','os.chown','os.lchown','os.fchown','os.fchmod','os.ftruncate','os.setxattr','os.removexattr','os.chflags','os.chdir'):raise RuntimeError('DIAGNOSTIC_WRITE_DENIED')
+   if event=='open':
+    path,mode,flags=args;name=os.fsdecode(path)if isinstance(path,(str,bytes,os.PathLike))else''
+-   parts=Path(name).parts
+-   if 'sealed-reserve'in parts or name.endswith('/raw/confirmation.jsonl')or name.endswith('/raw/reserve.jsonl'):raise RuntimeError('DIAGNOSTIC_PROTECTED_DATA_DENIED')
++   if not name:raise RuntimeError('DIAGNOSTIC_UNSCOPED_FD_OPEN_DENIED')
++   lexical=Path(name);parts=lexical.parts
++   if '..'in parts:raise RuntimeError('DIAGNOSTIC_TRAVERSAL_DENIED')
++   absolute=lexical if lexical.is_absolute()else Path.cwd()/lexical
++   if classifier.protected_data_path(absolute):raise RuntimeError('DIAGNOSTIC_PROTECTED_DATA_DENIED')
++   current=Path(absolute.anchor)
++   for part in absolute.parts[1:]:
++    current/=part
++    if current.is_symlink():raise RuntimeError('DIAGNOSTIC_SYMLINK_ANCESTOR_DENIED')
+    if isinstance(mode,str)and any(c in mode for c in 'wax+')or isinstance(flags,int)and flags&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND):raise RuntimeError('DIAGNOSTIC_WRITE_DENIED')
+  sys.addaudithook(guard)
+  try:yield

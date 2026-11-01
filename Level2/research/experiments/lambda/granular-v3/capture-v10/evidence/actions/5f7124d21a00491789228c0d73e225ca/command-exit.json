@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/dev-intermediate-partial-reconciliation-v1/check.py"
+  ],
+  "completed_utc_ns": 1793508146647000000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "6757502a17cef544ad0a96066e95d3bce1439db301bffa22628953bf331bcd1d"
+}

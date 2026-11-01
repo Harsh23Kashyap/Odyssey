@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "bytes": 3008,
+      "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2/RUNBOOK.md",
+      "sha256": "32feeb038dc7a74e61932c5d94f932f69677b7bd4729743fce15f737f917438a"
+    },
+    {
+      "bytes": 271,
+      "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2/classifier-reference.json",
+      "sha256": "6b70cb2296988cb5d40f5f014fab414980b7af36cbb7fc188a0703f056674553"
+    },
+    {
+      "bytes": 5257,
+      "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2/diagnose.py",
+      "sha256": "ccc6a03edf2f103c56b566f96a40aa99a514126654eff56748cef654be5b8c5b"
+    },
+    {
+      "bytes": 3008,
+      "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2/from-v1.diff",
+      "sha256": "34075a11958968da4264ed57e232b92095e26488038ac636f316904272c2db3b"
+    },
+    {
+      "bytes": 3208,
+      "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2/test_diagnose.py",
+      "sha256": "3ac51b256587e61a73f4bc9f5c261601221af94c09c7b6cdb23c9f7d10efa84e"
+    },
+    {
+      "bytes": 2852,
+      "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2/test_protected.py",
+      "sha256": "e6e8888fda1f9d514f916e3cf2c233ed29a288d796c2c85729113bf9a54aef2a"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_DIAGNOSTIC_NOT_RUN"
+}

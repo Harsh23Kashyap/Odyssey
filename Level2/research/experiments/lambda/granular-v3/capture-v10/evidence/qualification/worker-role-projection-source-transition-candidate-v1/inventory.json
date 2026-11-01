@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 6125,
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/RUNBOOK.md",
+      "sha256": "1a89a850b9701200da7a644c9f0f8a330256c536295e3b3d3f73eb7c786e0a88"
+    },
+    {
+      "bytes": 1226,
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/calibration_epoch_admission.py.diff",
+      "sha256": "9592d844a67478d56820f0fd9e6ed429b709b87fc1f71e4406c968c538633ec9"
+    },
+    {
+      "bytes": 1879,
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/calibration_epoch_auditor_contract.json.diff",
+      "sha256": "4e93ff77ba03d7ca92b99fcef6320e2c153a87f94b43f13d2a5ba3138fb8c2ae"
+    },
+    {
+      "bytes": 24495,
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/calibration_epoch_admission.py",
+      "sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528"
+    },
+    {
+      "bytes": 9393,
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/calibration_epoch_auditor_contract.json",
+      "sha256": "87ac82756bb5196ca208930edc95b5cd30e389565ca3ecebc7e33a7e40960c5b"
+    },
+    {
+      "bytes": 24037,
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/worker_roles.py",
+      "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+    },
+    {
+      "bytes": 3330,
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/test_transition.py",
+      "sha256": "ad2cd4da337d53a7ad908dde58ba4aa81ff0e3e2d30bd8467ee149a14746e38c"
+    },
+    {
+      "bytes": 4498,
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/transition.json",
+      "sha256": "01fd58c008b7574b44a4dac3be7857fc8d5eb7fc866172322e77028eeb427a0b"
+    },
+    {
+      "bytes": 1047,
+      "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/worker_roles.py.diff",
+      "sha256": "c083db4146c7f588088e7d34ef84d3bb0183c3efde0df91351628ba2d1436c09"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_INSTALLABLE_WITHOUT_GENUINE_REVIEW_AND_PROOF"
+}

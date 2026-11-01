@@ -1,0 +1,111 @@
+{
+  "actual_native_equality_claimed": false,
+  "baseline_build_ref": {
+    "bytes": 7610,
+    "path": "evidence/build/manifest.json",
+    "sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a"
+  },
+  "baseline_pointer_ref": {
+    "bytes": 233,
+    "path": "python/calibration_epoch_auditor_review.json",
+    "sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7"
+  },
+  "baseline_source_freeze_ref": {
+    "bytes": 15135004,
+    "path": "evidence/source/freeze.json",
+    "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+  },
+  "cloud_calls": 0,
+  "future_operation_count": 4,
+  "future_required_operation": {
+    "before_ref": {
+      "bytes": 233,
+      "path": "python/calibration_epoch_auditor_review.json",
+      "sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7"
+    },
+    "candidate_ref": null,
+    "reason": "Genuine separately reviewed contract + canonical shapedpointer not yet issued",
+    "target": "python/calibration_epoch_auditor_review.json"
+  },
+  "historical_review_frozen_source_row": {
+    "archived_path": "evidence/source/objects/2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f",
+    "bytes": 14014,
+    "path": "evidence/qualification/granular-finite64-source-review-v6/source-compatibility-review.json",
+    "sha256": "2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f"
+  },
+  "historical_review_ref": {
+    "bytes": 14014,
+    "path": "evidence/qualification/granular-finite64-source-review-v6/source-compatibility-review.json",
+    "sha256": "2aad8c5dc27f73226761c19c0ae929d2f572c96f424df18f89dfead8fc83458f"
+  },
+  "managed_count": 64,
+  "missing": [
+    "independent source review of thistransition",
+    "genuine rootfinite64contractreview andpointer",
+    "freshactualprojectednativeproof current68bf/runtime4e andgeneric8e scope separately",
+    "rootreviewed4operationinstallationcontext",
+    "actualinstalledlocalqualification/sourcefreeze/buildreuse/canonical/gates"
+  ],
+  "pin_maps": {
+    "python/model_production_adapter/issuer-pins.json": {
+      "affected_entries": [],
+      "ref": {
+        "bytes": 689,
+        "path": "python/model_production_adapter/issuer-pins.json",
+        "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+      },
+      "unchanged_required": true
+    },
+    "python/model_production_adapter/runtime/adapter-pins.json": {
+      "affected_entries": [],
+      "ref": {
+        "bytes": 4727,
+        "path": "python/model_production_adapter/runtime/adapter-pins.json",
+        "sha256": "49ca9d52a8a4a08e984db9875ea7ca8a570623989f6e7d0a6f43b0549bc7bf20"
+      },
+      "unchanged_required": true
+    }
+  },
+  "proposed_existing_source_operations": [
+    {
+      "before_ref": {
+        "bytes": 23713,
+        "path": "python/worker_roles.py",
+        "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
+      },
+      "candidate_ref": {
+        "bytes": 24037,
+        "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/worker_roles.py",
+        "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+      },
+      "target": "python/worker_roles.py"
+    },
+    {
+      "before_ref": {
+        "bytes": 24281,
+        "path": "python/calibration_epoch_admission.py",
+        "sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37"
+      },
+      "candidate_ref": {
+        "bytes": 24495,
+        "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/calibration_epoch_admission.py",
+        "sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528"
+      },
+      "target": "python/calibration_epoch_admission.py"
+    },
+    {
+      "before_ref": {
+        "bytes": 9393,
+        "path": "python/calibration_epoch_auditor_contract.json",
+        "sha256": "b558249614733d62b2fc8075cf0ae5d13c82b572ff5f8b87ca0135909f466a56"
+      },
+      "candidate_ref": {
+        "bytes": 9393,
+        "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/calibration_epoch_auditor_contract.json",
+        "sha256": "87ac82756bb5196ca208930edc95b5cd30e389565ca3ecebc7e33a7e40960c5b"
+      },
+      "target": "python/calibration_epoch_auditor_contract.json"
+    }
+  ],
+  "status": "SOURCE_ONLY_TRANSITION_NOT_INSTALLABLE_WITHOUT_REAL_REVIEW_PROOF"
+}

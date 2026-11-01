@@ -1,0 +1,59 @@
+{
+  "actual_subject_issued": false,
+  "blocking_findings": [],
+  "builder_ref": {
+    "bytes": 12434,
+    "path": "evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py",
+    "sha256": "450ffc523d68805e63307594222bf7f352549926674e4df9e71fabe381d7c9e4"
+  },
+  "cloud_admission": false,
+  "execution_approved": false,
+  "inventory_refs": [
+    {
+      "bytes": 1971,
+      "path": "evidence/qualification/calibration-bounded-batch-resume-v5/inventory.json",
+      "sha256": "6b6b47f28be0dcd37a5b10489223c7575692b9a816c80552596bc4dbba81b3c9"
+    },
+    {
+      "bytes": 1186,
+      "path": "evidence/qualification/calibration-bounded-batch-subject-builder-v5/inventory.json",
+      "sha256": "dfceae2a808983ff965103e3051901b9e129ded2db3753c6fc291c757f04dcd0"
+    }
+  ],
+  "limits": [
+    "No actual restoration state is claimed from synthetic tests. Cache check acquires native cache lock; readonly means no payload eviction/publication, not zero lock-file metadata effects.",
+    "24tests do not prove actual13gates/budgets pass; no percell cap/global cap/refund changes. Exhausted Q6sf1m3072 remains exhausted.",
+    "Conditions prerequisite prose still refers to historical five-attempt batch; executable finite zero-pause branch is authoritative and separately scoped."
+  ],
+  "normal_actual_prerequisites": [
+    "Root completes genuine cache/headroom recovery then prepares NEW V5 subject with actual full native preflight/gates/budget and exact previous38a8 assessment in both predecessor fields.",
+    "Independent actual subject assessment and separate root execution review must bind future exact bytes; source review grants no permission or ACK.",
+    "Execution rechecks full native state/context and cache recovery under existing lock. Any subsequent pause/failure requires truthful assessment, not reuse of this finite historical exception."
+  ],
+  "runner_ref": {
+    "bytes": 31411,
+    "path": "evidence/qualification/calibration-bounded-batch-resume-v5/resume_batch.py",
+    "sha256": "316abdd09ba1271079a8a95f75620c3ad9fc745450ae8ae833c7ab43c795d28a"
+  },
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_FINITE_V5_ZERO_CACHE_PAUSE_SOURCE_NOT_ACTUAL_RESUME_APPROVAL",
+  "tests": {
+    "builder_passed": 7,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "runner_passed": 17,
+    "scope": "synthetic/temp fixtures only; no actual native preflight/cache validation/SDK",
+    "seconds": [
+      0.169,
+      0.151
+    ]
+  },
+  "verified": [
+    "Finite new branch selected ONLY by exact hash-bound independent38a8 assessment; conditions bind e2fb intent/terminal and native889269 action. Requires exact native PAUSED_LOCAL_ARCHIVE_CACHE/typedzero/retryfalse, empty new IDs/outcomes, clean COMPLETED transaction and identical232 ordered IDs/raw checkpoint.",
+    "Other failures/nonempty/retrytrue/typedfalse/newIDs/raw drift/fakeoutcomes/cleanup mismatch refuse in tests. Historical5974 sixteen eligible+specific3af82 no-refund resolution and ff8 PARTIAL remain pinned and revalidated.",
+    "Native preflight, RuntimeContext selection, subject validation, limits and recovered-record scientific predicates AST unchanged. V5 namespace added to prior transaction/crash/latest checks; original stop/ACKfinally/borrow-once lock unchanged.",
+    "Cache restoration check uses actual installed remote_archive policy/originalproofallocation/_manifests/_local_usage/diskfree APIs; rejects overallowance, lowfree, disabledpolicy or manifest-owned pending cache transaction. Called before/after subject preparation and inside execution validation before intent/ACK. No cache eviction or forced retry implemented."
+  ]
+}

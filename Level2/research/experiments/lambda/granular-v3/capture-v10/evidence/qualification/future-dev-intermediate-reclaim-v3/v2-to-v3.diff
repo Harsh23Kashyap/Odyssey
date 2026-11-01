@@ -1,0 +1,10 @@
+--- v2/reclaim.py
++++ v3/reclaim.py
+@@ -62,7 +62,6 @@
+  result=subprocess.run(command,capture_output=True,text=True);need(result.returncode in (0,1),'PROOF_SCAN_FAILED')
+  for name in result.stdout.splitlines():
+   file=Path(name)
+-  if file.is_relative_to(HERE):continue
+   # Preserve immutable original selection metadata; permit only these exact bytes.
+   original=ROOT/FIXED_INVENTORY_REL
+   if file.resolve()==original.resolve():

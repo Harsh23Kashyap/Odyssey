@@ -1,0 +1,46 @@
+{
+  "actual_run_approved": false,
+  "admission": false,
+  "findings": [
+    {
+      "code": "PROTECTED_ATTEMPT_DATA_NOT_DENIED",
+      "location": "diagnose.py:readonly_barrier open guard",
+      "priority": 1,
+      "reproduction": "A temporary evidence/attempts/reserve/cell/artifact.json containing synthetic sentinel can be read successfully inside readonly_barrier. Only raw reserve/confirmation exact suffixes and sealed-reserve component are denied. Lexical aliases via symlinks also lack target/ancestor checks.",
+      "required_change": "Use finite protected DATA namespaces for reserve/confirmation raw ledgers and attempt trees, sealed-reserve, and sibling campaign roots; reject symlink traversal for reads without blanket source filename substring rules. Test source sealed.rs remains permissible."
+    },
+    {
+      "code": "READONLY_METADATA_WRITE_GAP",
+      "location": "diagnose.py:readonly_barrier event denylist",
+      "priority": 2,
+      "reproduction": "os.utime on an ordinary temporary source.py succeeds inside barrier, changing mtime to 1ns. Hash-only input equality remains true because bytes unchanged.",
+      "required_change": "Deny relevant filesystem metadata mutation audit events, including os.utime; test source bytes/stat unchanged. Do not claim readonly enforcement from body hashes alone."
+    }
+  ],
+  "inventory_ref": {
+    "bytes": 741,
+    "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v1/inventory.json",
+    "sha256": "3159b0a5de875ffa7f7114303377aa4974cd9aacc8dad2435200ea60107db4ba"
+  },
+  "nonblocking_observations": [
+    "Exact candidate and real driver SHA are checked. Temporary function patch preserves installed module origin and restores in finally; diagnostic status/admission=false is independent of loader completion.",
+    "Actual other loaders/context remain native; before/after fourteen refs detect body changes, but are not an atomic snapshot or full source proof. Barrier is enabled only around load_pair, not bootstrap imports/reference reads; document trusted bootstrap scope precisely."
+  ],
+  "schema_version": 1,
+  "scope": [
+    "No actual root diagnostic, source installation, role qualification, SDK/network, gate/ACK/ledger write or protected data inspection performed. All hostile probes used synthetic temporary files.",
+    "Candidate source installation and managed-contract/pin/qualification renewals remain mandatory even if a later exploratory diagnostic completes."
+  ],
+  "status": "REVISE_BEFORE_ACTUAL_ROOT_DIAGNOSTIC",
+  "tests": {
+    "exit_code": 0,
+    "passed": 3,
+    "scope": "synthetic roots only",
+    "seconds": 0.012
+  },
+  "tool_ref": {
+    "bytes": 4337,
+    "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v1/diagnose.py",
+    "sha256": "9fed503207647531eac337a02972e23ed317926c43fa603768d17b630c2825c2"
+  }
+}

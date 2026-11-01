@@ -1,0 +1,30 @@
+{
+  "active_source_changed": false,
+  "cloud_calls": 0,
+  "deletions": 0,
+  "eligible_count": 5379,
+  "excluded_hash_bound_reference_count": 115,
+  "files": {
+    "README.md": {
+      "bytes": 3623,
+      "sha256": "b0e008f6f25c5c32c57cac3133dee4d6aaf7fb810016e5d5c9b780fa38c5ba51"
+    },
+    "eligible-files.json": {
+      "bytes": 1954275,
+      "sha256": "2aa1fb0c3f9adf0395b739a8f0f3bc6643111305c10d13194f4eb4e11f0bf2dc"
+    },
+    "reclaim.py": {
+      "bytes": 8351,
+      "sha256": "989fac14f5cdb77148b30c93558b26ce9cab51f615d4895501f49d863c257b64"
+    },
+    "test_reclaim.py": {
+      "bytes": 4160,
+      "sha256": "04453873ccf1bd3dbf9b1721af216928039dab21d499d6d923d81c025a60bf70"
+    }
+  },
+  "logical_bytes": 583390227,
+  "schema_version": 1,
+  "status": "FROZEN_PROPOSAL_NO_APPLY_NO_APPROVAL",
+  "tests": 6,
+  "tests_status": "PASS"
+}

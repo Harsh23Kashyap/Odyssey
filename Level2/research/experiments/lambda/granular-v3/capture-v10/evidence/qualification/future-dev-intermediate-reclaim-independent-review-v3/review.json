@@ -1,0 +1,43 @@
+{
+  "actual_operations_by_reviewer": {
+    "SDK": false,
+    "deletion": false,
+    "root_lock": false,
+    "selected_payload_hashing": false,
+    "source_or_gate_change": false
+  },
+  "blocking_source_findings": [],
+  "inventory_ref": {
+    "bytes": 1732,
+    "path": "evidence/qualification/future-dev-intermediate-reclaim-v3/inventory.json",
+    "sha256": "272d9bd4b11f5d7db2687ebcd51ace434987b11320d96e87a09a86a6d3ee6d4f"
+  },
+  "required_actual_root_conditions": [
+    "Separate exact root review binding V3 tool plus fixed inventory and restore policy if used.",
+    "Actual complete validation of all5379 metadata/body hashes/liveness/tracked status/current proof census under genuine campaign lock; source review does not establish current eligibility.",
+    "Actual protected source/build/managed/ordinaryledger/auditor/stop/noACK before/after identities must match; unexpected references/drift must refuse without exemptions.",
+    "Root must explicitly retain bounded census limits: JSON<=32MiB in declared scopes, excluded candidate/rootview/rollback/source snapshots/protected namespaces; actions/text/extensionless sourceobjects not fully surveyed. No global historical-reference absence claim.",
+    "Partial deletion/failure is manual reconciliation, not blind retry. Regenerable objects have no lossless backup guarantee; final physical free check remains necessary."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_EXACT_RECLAIM_V3_SOURCE_AND_ROOT_OPERATIONAL_PREFLIGHT_NOT_UNCONDITIONAL_UNLINK",
+  "tests": {
+    "exit_code": 0,
+    "passed": 13,
+    "scope": "source and small temporary files/native temporary lock/real rg; no actual5379 validation",
+    "seconds": 0.077
+  },
+  "tool_ref": {
+    "bytes": 10097,
+    "path": "evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py",
+    "sha256": "e1e66143f0fcf80fcd89e329ea93fc3dc43062420310749c71a8424e3bbbb5f3"
+  },
+  "unconditional_unlink_approved": false,
+  "verified": [
+    "Only executable delta versus V2 removes broad HERE exemption. All other selection/liveness/stat/hash/transaction/protection/restore controls byte-identical.",
+    "New real-rg tests reject unrelated hash-bound proof inside tool namespace and reject changed original selection metadata. Sole explicit self metadata exemption is exact original selection path with fixed SHA2aa1fb0c.",
+    "Fixed5379 inventory, exact six dev roots/nonexec types/gituntracked/ancestor symlinks/stat/body validation retained; missing or drifted member refuses before deletion.",
+    "Default48GiB floor unchanged; explicit restore review binds tool/inventory/policy and 160MiB metadata reserve. Final actual floor restoration required; no worker dispatch admitted."
+  ],
+  "worker_dispatch_admitted": false
+}

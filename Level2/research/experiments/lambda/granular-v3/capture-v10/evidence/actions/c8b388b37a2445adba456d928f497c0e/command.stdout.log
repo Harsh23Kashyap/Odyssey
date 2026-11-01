@@ -1,0 +1,89 @@
+{
+  "actual_runtime_index_ref": {
+    "bytes": 17441,
+    "path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/index.json",
+    "sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d"
+  },
+  "admission": false,
+  "candidate_loader_completed": true,
+  "diagnostic_counts": {
+    "T": 112,
+    "W": 12
+  },
+  "input_refs": [
+    {
+      "bytes": 24037,
+      "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/worker_roles.py",
+      "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+    },
+    {
+      "bytes": 11136,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/promote.py",
+      "sha256": "bb601dd1ee9ec0b006c3e58eefdeedc6f26317b955da4d25530e304bfc9c1e0d"
+    },
+    {
+      "bytes": 23713,
+      "path": "python/worker_roles.py",
+      "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
+    },
+    {
+      "bytes": 11066,
+      "path": "python/auxiliary_roles.py",
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+    },
+    {
+      "bytes": 13258,
+      "path": "python/output_fixture_contract.py",
+      "sha256": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d"
+    },
+    {
+      "bytes": 179855,
+      "path": "python/controller.py",
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "bytes": 86417,
+      "path": "python/campaign.py",
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 29695,
+      "path": "config/workloads.json",
+      "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+    },
+    {
+      "bytes": 22282,
+      "path": "config/dataset-manifest.json",
+      "sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b"
+    },
+    {
+      "bytes": 15135004,
+      "path": "evidence/source/freeze.json",
+      "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+    },
+    {
+      "bytes": 7610,
+      "path": "evidence/build/manifest.json",
+      "sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a"
+    },
+    {
+      "bytes": 3199,
+      "path": "evidence/qualification/auxiliary-archived-role-pair-v1/output-role.candidate.json",
+      "sha256": "f541510611f6593ec7189268c34bc9dd17cc571a232dc3e6fa6e824e0fffd0a0"
+    },
+    {
+      "bytes": 133116,
+      "path": "evidence/qualification/auxiliary-archived-role-pair-v1/auxiliary-t-role.candidate.json",
+      "sha256": "0557f62b97e8d51ea928e7e6b7b2ab23f2c61d074830025b92f6aa0b2ae1d54d"
+    }
+  ],
+  "inputs_unchanged": true,
+  "installed_source_changed": false,
+  "sdk_calls": 0,
+  "status": "DIAGNOSTIC_UNINSTALLED_CANDIDATE_NOT_QUALIFICATION"
+}

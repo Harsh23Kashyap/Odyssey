@@ -1,0 +1,46 @@
+{
+  "actual_prerequisites": [
+    "Resolve exemption blocker and independently review successor.",
+    "Root must accept finite census coverage explicitly, run actual complete eligibility/liveness/proof scan under genuine lock with exact root review; missing/drift must remain refusal.",
+    "Do not imply full receipt/history preservation from bounded census alone."
+  ],
+  "actual_unlink_approved": false,
+  "findings": [
+    {
+      "code": "BROAD_SELF_NAMESPACE_PROOF_EXEMPTION",
+      "condition": "if file.is_relative_to(HERE): continue",
+      "function": "refuse_current_proof_references",
+      "priority": 1,
+      "reproduction": "Synthetic unrelated-real-proof.json under temporary HERE naming selected target/debug/deps/x.rmeta with sha256 is silently ignored. Same proof outside HERE refuses in inherited test.",
+      "required_change": "Replace directory exemption with finite exact path+SHA+bytes self-reference metadata exemptions, with changed/unlisted proof negative tests. Preserve original fixed inventory exact-SHA exemption. README claim of no wildcard metadata exemption is currently false."
+    }
+  ],
+  "inventory_ref": {
+    "bytes": 1525,
+    "path": "evidence/qualification/future-dev-intermediate-reclaim-v2/inventory.json",
+    "sha256": "9cffda81d15f308f177b7ac853efb426a91c051590f9da2def48ca56e1652c22"
+  },
+  "no_actual_operations": [
+    "No actual5379 payload hashing/inspection/deletion, SDK, root lock, source/gate/protected-data changes performed."
+  ],
+  "schema_version": 1,
+  "status": "REVISE_BEFORE_ACTUAL_UNLINK",
+  "tests": {
+    "exit_code": 0,
+    "passed": 11,
+    "scope": "source and small temporary files/native temporary lock; no actual selected-file census",
+    "seconds": 0.053
+  },
+  "tool_ref": {
+    "bytes": 10137,
+    "path": "evidence/qualification/future-dev-intermediate-reclaim-v2/reclaim.py",
+    "sha256": "18d989374b06640035c6c89923b26ccf07895ec8efe2a7d98b240c05bd51fe47"
+  },
+  "verified_limits": [
+    "Fixed original inventory path/SHA/count5379 enforced; missing selected file or stat/hash/symlink/type/tracked drift refuses before any unlink. No automatic resumption of failed partial deletion; unfinished transaction requires manual reconciliation.",
+    "Restoration mode retains explicit exact root review and 160MiB metadata reserve; ordinary dispatch floor unchanged. Final actual free>=floor required for COMPLETE; no dispatch admission returned.",
+    "Reference census remains bounded JSON<=32MiB in declared scopes with candidate/rootview/rollback/source snapshots/protected namespace exclusions. It does not establish global historical-reference absence: actions, text, extensionless source objects and excluded snapshots can contain references.",
+    "No lossless archive/rollback body restoration is promised for these regenerable compiler objects. Hardlink count is identity-bound, but physical free increase is not guaranteed; final free check matters.",
+    "Protected-source/build/managed/ordinaryledger/auditor/stop snapshots remain exact before/after, but current_protected does not prove all historical receipt/source-object references safe."
+  ]
+}

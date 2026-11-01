@@ -5,13 +5,13 @@
 
 - **Full next-phase goal remains incomplete.** No discovery block, new fitted model, confirmation block or reserve capture has started.
 - **Calibration:** 41 of 48 cells complete; one cell exhausted its fixed cap; six cells remain. Completed-cell checks are linked in the chronological entries below.
-- **Cloud execution:** stopped after AWS authentication expired. Attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` is now independently verified as `PROVEN_NONEXECUTION_BEFORE_SEND`. All 232 calibration dispatch charges remain; accounting has 230 outcomes, two resolutions and no pending query attempts. No timing sample was created. AWS authentication was freshly verified after sign-in. The outstanding auditor session was reconciled as charged OUTCOME/PARTIAL with both original jobs verified; no new invocation occurred.
+- **Cloud execution:** currently held for renewed native cache/admission checks, with no new query dispatch. The earlier AWS authentication interruption remains preserved as history. Attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` is now independently verified as `PROVEN_NONEXECUTION_BEFORE_SEND`. All 232 calibration dispatch charges remain; accounting has 230 outcomes, two resolutions and no pending query attempts. No timing sample was created. AWS authentication was freshly verified after sign-in. The outstanding auditor session was reconciled as charged OUTCOME/PARTIAL with both original jobs verified; no new invocation occurred.
 - **Active controller source:** minimal V6 is installed by action `185c9f61aa3f4a2886b639c701a3fe52`, transaction `9d22962764bc400786e9cc9456eaf364`. Full local verification passed and the new source freeze is `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69` (45,970 artifacts). Explicit identical-worker build reuse passed; the new build manifest is `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`. Worker/layer package hashes remain unchanged; this is not capture admission.
 - **Disk recovery:** all eight selected old host executables were removed after lossless archival. Actual reclaim action `be1d96b89403494d818067d64d693e8c` succeeded with `EXACT_EIGHT_ABSENT_HEADROOM_RESTORED`; the archive is retained. Follow-up free space was 52,978,016,256 bytes (about 49.3 GiB). Independent full-stream archive, exact absence and protected-reference checks passed; this is not a space reservation or dispatch permission.
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
 - **Local repair verification:** the genuine two-pass proof matched 24,413 native inputs; strong descriptor, context and installed 25-file transaction passed independent verification. Ordinary prepare/reference checks and all 593 Python plus offline Rust/recorder suites passed. Four unreferenced reproducible host-test debug caches were removed after testing; all qualification outputs and native artifacts were preserved and free space recovered above 48 GiB.
 - **Qualification renewal:** actual canonical issuance `9c249e6ee55d4f74a56ec67007a07525` passed; current canonical SHA is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`, preserving 1,607 original evidence entries and adding six. Input and input-head gates renewed through actual archived-evidence validators, preserving 32 full-GET proofs without fresh downloads. Current forecast action `5e73e65684c34db1afd7fc9ec7775e0c` passed. No cloud admission is implied.
-- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform renewal also passed and its gate points to current1ae. Operator mapping passed through current native action `3c7048c6ce89487abafe14be840e6fc2`; exact bounded-resume subject preparation and independent review passed. Actual continuation `848503b0b434489bb2baf11b2bda7d8f` ended with native `PAUSED_LOCAL_ARCHIVE_CACHE`, zero new attempts, unchanged 232-dispatch ledger, ACK removed, and original stop unchanged. Disk headroom recovery is required before another dispatch. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
+- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform renewal also passed and its gate points to current1ae. Operator mapping passed through current native action `3c7048c6ce89487abafe14be840e6fc2`; exact bounded-resume subject preparation and independent review passed. Actual continuation `848503b0b434489bb2baf11b2bda7d8f` ended with native `PAUSED_LOCAL_ARCHIVE_CACHE`, zero new attempts, unchanged 232-dispatch ledger, ACK removed, and original stop unchanged. Exact partial cleanup reconciliation passed, and a separate 350-file single-link cleanup completed with protected source/accounting unchanged. Fresh native cache/admission checks still precede any dispatch. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
 
 This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T22:43:33.256273+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
@@ -126683,6 +126683,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 848503b0b434489bb2baf11b2bda7d8f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/848503b0b434489bb2baf11b2bda7d8f/terminal.json) |
 | 889269e64bcb41e19fff388b5a161421 | calibration | SUCCEEDED | [receipt](capture-v10/evidence/actions/889269e64bcb41e19fff388b5a161421/terminal.json) |
 | 6ae6df5f5a5a46949ed33fc685650730 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6ae6df5f5a5a46949ed33fc685650730/terminal.json) |
+| c8b388b37a2445adba456d928f497c0e | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/c8b388b37a2445adba456d928f497c0e/terminal.json) |
+| 69b1599b4a20496bab0df45c3a55d951 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/69b1599b4a20496bab0df45c3a55d951/terminal.json) |
+| 5f7124d21a00491789228c0d73e225ca | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5f7124d21a00491789228c0d73e225ca/terminal.json) |
+| f98eb8193f294b40863d940bdedfb7d5 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/f98eb8193f294b40863d940bdedfb7d5/terminal.json) |
+| 96e738de778447c5a50fe79f2953c043 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/96e738de778447c5a50fe79f2953c043/terminal.json) |
+| 7918aeec00194817ae436fdd9aa16aac | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7918aeec00194817ae436fdd9aa16aac/terminal.json) |
+| e78c8aab7b0e4c0ba99d98df5183078d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e78c8aab7b0e4c0ba99d98df5183078d/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -231075,6 +231082,199 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/6ae6df5f5a5a46949ed33fc685650730/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · c8b388b37a2445adba456d928f497c0e</summary>
+
+**Why:** Run independently reviewed read-only exploratory projection diagnostic against real staged auxiliary inputs; uninstalled candidate only, never qualification/admission, no SDK or active source mutation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2/diagnose.py --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:36:13.452868+00:00 · **UTC completion:** 2026-11-01T04:39:25.832012+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/c8b388b37a2445adba456d928f497c0e/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 69b1599b4a20496bab0df45c3a55d951</summary>
+
+**Why:** Restore unchanged 48 GiB headroom by exact root-reviewed V3 fixed compiler-intermediate preflight and conditional unlink; no source/raw/native executable/VM changes, no query dispatch
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py --apply --restore-headroom-only --review evidence/qualification/future-dev-intermediate-reclaim-v3/root-execution-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:37:30.777494+00:00 · **UTC completion:** 2026-11-01T04:38:10.202047+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', 'evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py', '--apply', '--restore-headroom-only', '--review', 'evidence/qualification/future-dev-intermediate-reclaim-v3/root-execution-review.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/69b1599b4a20496bab0df45c3a55d951/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 5f7124d21a00491789228c0d73e225ca</summary>
+
+**Why:** Run independently reviewed exact read-only reconciliation of partial 486-file compiler cleanup; verify all remaining bodies and recorded hardlink effects, never resume/unlink/dispatch
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/dev-intermediate-partial-reconciliation-v1/check.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:42:19.192527+00:00 · **UTC completion:** 2026-11-01T04:42:26.648118+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5f7124d21a00491789228c0d73e225ca/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · f98eb8193f294b40863d940bdedfb7d5</summary>
+
+**Why:** Prepare exact V5 calibration subject after independently assessed zero-dispatch cache pause and accepted exact partial-cleanup reconciliation; require fresh native cache policy before and after preflight, no ACK or invocation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py --root . --max-new-attempts 50 --first-call-assessment evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json --previous-assessment evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json --previous-independent evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json --output evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-cache-1.json --write
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:44:07.250230+00:00 · **UTC completion:** 2026-11-01T04:50:25.194907+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', 'evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py', '--root', '.', '--max-new-attempts', '50', '--first-call-assessment', 'evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json', '--previous-assessment', 'evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json', '--previous-independent', 'evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json', '--output', 'evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-cache-1.json', '--write']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/f98eb8193f294b40863d940bdedfb7d5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 96e738de778447c5a50fe79f2953c043</summary>
+
+**Why:** Prepare unapproved fresh untouched single-link compiler subset after exact partial reconciliation; excludes every prior-unlink inode group, read-only eligibility/census, no unlink or dispatch
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/dev-intermediate-fresh-subset-v1/subset.py --prepare --output evidence/qualification/dev-intermediate-fresh-subset-subjects-v1/after-partial-1/pins.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:50:34.856894+00:00 · **UTC completion:** 2026-11-01T04:50:47.241505+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/96e738de778447c5a50fe79f2953c043/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 7918aeec00194817ae436fdd9aa16aac</summary>
+
+**Why:** Apply exact newly reviewed 350 untouched single-link compiler intermediate subset; preserve original partial failure, all protected bytes and unchanged dispatch floor, no query invocation
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/dev-intermediate-fresh-subset-v1/subset.py --apply --selection evidence/qualification/dev-intermediate-fresh-subset-subjects-v1/after-partial-1/pins.json --selection-sha256 d9b647e672d2db121ca9cdcf3f8b84f79a4a535ce92a80b6c2e413c1126eb3c8 --review evidence/qualification/dev-intermediate-fresh-subset-subjects-v1/after-partial-1/root-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:52:29.805593+00:00 · **UTC completion:** 2026-11-01T04:52:58.647009+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7918aeec00194817ae436fdd9aa16aac/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e78c8aab7b0e4c0ba99d98df5183078d</summary>
+
+**Why:** Verify current Edinburgh AWS account authentication before any resumed calibration dispatch; read-only STS identity, no Lambda invocation or attempt charge
+
+**Command:**
+
+~~~sh
+aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 5 --cli-read-timeout 10 --no-cli-pager
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:54:06.497929+00:00 · **UTC completion:** 2026-11-01T04:54:10.330623+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e78c8aab7b0e4c0ba99d98df5183078d/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -235800,3 +236000,31 @@ Root started read-only action `6ae6df5f5a5a46949ed33fc685650730` to call the rev
 Outer action `848503b0b434489bb2baf11b2bda7d8f` exited 0 because the ordinary controller returned an explicit pause result, not because calibration finished. Native `889269e64bcb41e19fff388b5a161421` reports `PAUSED_LOCAL_ARCHIVE_CACHE`, reason `VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY`, retry_allowed false, zero new attempts. Transaction `e2fb142fe93b4fd8a670d7d3cbb65613` completed cleanup: before/after dispatch counts 232, empty new-attempt list, temporary ACK removed and original stop bytes unchanged. Ledger stays 31,372,133 bytes, SHA `51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb`. No timing sample or refund was produced. The native cache manager exhausted its eligible managed-cache recovery and could not establish the unchanged 48 GiB free-space floor. Subsequent df observed 50,312,264 KiB available, slightly below that floor. Read-only phase-owned cache/reclamation audit is underway; no unrelated file deletion or floor reduction is authorized or performed.
 
 Read-only actual auxiliary loader command `6ae6df5f5a5a46949ed33fc685650730` failed before any API call with `OUTPUT_ROLE_FIXTURE_SOURCE_PINS_MISMATCH`. Diagnosis found the catalog intentionally has two source hash keys while the preserved original manifest has eight provenance fields; the current whole-dictionary comparison rejects matching shared hash values. Original manifest SHA and current dataset/workload hashes match. A source-only single-predicate correction is prepared, awaiting independent review and normal managed installation/qualification. Historical debug binary absence affects the obsolete original preparation-verifier rerun, not the current role loader path. No original fixture manifest, publisher proof or canonical role was rewritten.
+
+
+### Partial compiler cleanup requires reconciliation
+
+Actual cleanup action `69b1599b4a20496bab0df45c3a55d951` stopped in transaction `f60611f27c89460087c9e74c853bc385` with 486 durable STARTED/DONE pairs, then `FILE_METADATA_CHANGED` at row 486. A previously removed alias shares that next row's device/inode 16777230/111243533. Unlinking one hard link changed the remaining alias's ctime/nlink; the tests had not covered this case. The original FAILED record remains. No blind retry, rollback, successful terminal or further deletion is claimed. Exact read-only reconciliation is being prepared to check recorded absences, remaining hashes, known alias effects and protected-before/current identities.
+
+V3 source review had passed 13 tests, after V2's blanket reference-census directory exemption was removed. Root authorized only the fixed 5,379 untracked nonexecutable compiler intermediates, conditional on all fresh checks, and acknowledged the bounded historical-reference census. Native packages, executables, source, raw data and VM images were outside its scope. The dispatch floor remains 48 GiB. Subsequent df showed 50,369,428 KiB available, about 37 MiB above the floor; this is not an operating cushion or admission.
+
+The zero-dispatch calibration pause has an independent exact assessment at `calibration-v4-cache-pause-independent-assessment-v1/assessment.json`, SHA `38a8a41fac11a00bd6371e5112ad12f16daa65aed35ee6475c64ae73640d4778`. A source-only V5 continuation handles only that exact empty outcome set, with native cache checks before preparation and before ACK. Its 24 tests and independent source review passed; actual recovery and fresh execution review remain required.
+
+Recorded 2026-11-01T04:40:16.855387+00:00
+
+
+### Partial reconciliation and separate single-link cleanup completed
+
+The actual read-only reconciliation action `5f7124d21a00491789228c0d73e225ca` succeeded. It accounted for all 486 recorded removals, validated all 4,893 remaining bodies, and identified 372 remaining aliases whose metadata changes matched recorded unlink intervals. Protected source and accounting matched. Root accepted this exact consistency assessment without authorizing a retry or changing the original FAILED record. A hard link is another filename for the same file body: removing one name changes link-count metadata seen through the others, even when the bytes do not change.
+
+Fresh preparation `96e738de778447c5a50fe79f2953c043` then selected 350 untouched files, all with a single link and none in any inode group touched by the partial cleanup. Selection SHA is `d9b647e672d2db121ca9cdcf3f8b84f79a4a535ce92a80b6c2e413c1126eb3c8`; logical size is 265,149,551 bytes. Root reviewed that exact new selection and source-reviewed tool, with all fresh guards required again. Actual cleanup `7918aeec00194817ae436fdd9aa16aac`, new transaction `41fd00dff2864609be4d46ce2134ea53`, completed all 350 STARTED/DONE pairs, verified protected identities unchanged and reported 51,749,904,384 free bytes. This is local cache recovery, not worker admission. The first partial failure remains separate and visible.
+
+The earlier V5 preparation `f98eb8193f294b40863d940bdedfb7d5` failed its final `ACTUAL_CACHE_OR_HEADROOM_NOT_RESTORED` check after the smaller partial recovery; it created no subject, ACK or invocation. After the second cleanup, actual STS identity action `e78c8aab7b0e4c0ba99d98df5183078d` succeeded for the expected Edinburgh account and user. A new V5 subject preparation is running; its actual result remains pending.
+
+### Actual exploratory auxiliary result, with limits
+
+Read-only diagnostic action `c8b388b37a2445adba456d928f497c0e` succeeded with `DIAGNOSTIC_UNINSTALLED_CANDIDATE_NOT_QUALIFICATION`: the proposed predicate reached 12 W output cells and 112 T auxiliary cells, with inputs unchanged, installed source unchanged and zero SDK calls. Only the proposed function was temporarily substituted in that diagnostic process. This is evidence about the next correction, not installed-code qualification, AWS capture or promotion. The original fixture manifest's eight provenance fields remain intact; the correction compares the catalog's two intended identity hashes and retains full original-manifest validation. The reviewed finite source transition still needs genuine native equality proofs, review pointer, managed installation and normal gate renewals.
+
+Recorded 2026-11-01T04:57:31.304577+00:00
+
+Checkpoint validation: the staged credential-pattern scan covered 1,810 explicit artifact/document files and found no hits. Git whitespace checking reported context whitespace inside frozen diff snapshots and one inherited transaction-test trailing space. Those reviewed snapshot bytes were preserved; this is a formatting warning, not a runtime-test or admission result. Live preparation action `ab5962a08dc84047b81bc77a589bd7de` is excluded from this checkpoint until terminal.

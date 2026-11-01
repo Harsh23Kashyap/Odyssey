@@ -1,0 +1,18 @@
+{
+  "action_id": "96e738de778447c5a50fe79f2953c043",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/dev-intermediate-fresh-subset-v1/subset.py",
+    "--prepare",
+    "--output",
+    "evidence/qualification/dev-intermediate-fresh-subset-subjects-v1/after-partial-1/pins.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793508634856894000,
+  "status": "STARTED",
+  "why": "Prepare unapproved fresh untouched single-link compiler subset after exact partial reconciliation; excludes every prior-unlink inode group, read-only eligibility/census, no unlink or dispatch"
+}

@@ -1,0 +1,9 @@
+{
+  "chunk": "ac0280",
+  "tests": 6,
+  "seconds": 0.008,
+  "result": "PASS",
+  "actual_prepare_or_selection": false,
+  "actual_unlink": false,
+  "sdk": 0
+}

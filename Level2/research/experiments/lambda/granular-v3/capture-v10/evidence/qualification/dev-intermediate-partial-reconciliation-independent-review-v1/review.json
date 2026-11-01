@@ -1,0 +1,42 @@
+{
+  "actual_run_by_reviewer": false,
+  "actual_run_conditions": [
+    "Root alone runs python -B checker in controlled quiescent context, captures actual stdout/stderr/native engineering receipt. This review is no actual reconciliation result.",
+    "Preserve original failure and transaction; no automatic continuation/deletion permission follows from a consistent result. Any continuation needs separate source/root review and exact fresh context."
+  ],
+  "blocking_source_findings": [],
+  "dispatch_admitted": false,
+  "inventory_ref": {
+    "bytes": 929,
+    "path": "evidence/qualification/dev-intermediate-partial-reconciliation-v1/inventory.json",
+    "sha256": "3a44afba2300d2c2ef2d219fa8d7a9d6e9d6cffee3881602920880044988a464"
+  },
+  "limits": [
+    "Knownalias ctime interval is consistency evidence, not proof against adversarial concurrent filesystem interference; tool explicitly states this.",
+    "Original bounded census coverage limits remain; no universal historical-reference absence claim.",
+    "No campaign lock acquired by checker itself; root must ensure stable operations during read-only examination. Use -B to avoid incidental import bytecode writes.",
+    "Five unit tests exercise reconcile_files; actual top-level action/protection/census context remains for genuine root execution."
+  ],
+  "new_unlinks": 0,
+  "resume_approved": false,
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_EXACT_READONLY_PARTIAL_RECONCILIATION_NOT_RESUME_OR_UNLINK",
+  "tests": {
+    "exit_code": 0,
+    "passed": 5,
+    "scope": "small temp real-hardlink fixtures only",
+    "seconds": 0.016
+  },
+  "tool_ref": {
+    "bytes": 7290,
+    "path": "evidence/qualification/dev-intermediate-partial-reconciliation-v1/check.py",
+    "sha256": "9399fbd38ceb7887a7c63bde508069d8813253161856a3f9cceb9886aae258f7"
+  },
+  "verified": [
+    "Exact failedf606 transaction/intent/failure/review/tool/original5379selection and actual69bFAILED command/log chain required. Complete expected972progress files plusintent/failure namespace; unknown progress refuses.",
+    "486done entries require exact STARTED/DONE content and target absence; remaining4893 require same dev/inode/size/mtime/mode, fullSHA, regularnonexec compiler suffix and stable posthash stat.",
+    "nlink decrement derived only from exact deleted same-device/inode rows; changedctime allowed only within one actual recorded STARTED/DONE unlink interval for those known aliases. Unknownlink/bodychange/latectime/progress/reappearance negatives pass.",
+    "Pinned original census implementation reused with finite exact hash-bound intent and972known progress metadata exceptions; no whole namespace exclusion. Current tracked/root/liveness/protected identities checked before/after.",
+    "Source checker has no unlink/transaction terminal creation/resume path and returns dispatch_admittedfalse/new_unlinks0."
+  ]
+}

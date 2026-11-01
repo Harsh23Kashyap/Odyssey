@@ -1,0 +1,26 @@
+{
+  "action_id": "69b1599b4a20496bab0df45c3a55d951",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py",
+    "--apply",
+    "--restore-headroom-only",
+    "--review",
+    "evidence/qualification/future-dev-intermediate-reclaim-v3/root-execution-review.json"
+  ],
+  "completed_utc_ns": 1793507890202047000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 39422565584,
+  "error": {
+    "message": "Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', 'evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py', '--apply', '--restore-headroom-only', '--review', 'evidence/qualification/future-dev-intermediate-reclaim-v3/root-execution-review.json']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793507850777494000,
+  "status": "FAILED",
+  "why": "Restore unchanged 48 GiB headroom by exact root-reviewed V3 fixed compiler-intermediate preflight and conditional unlink; no source/raw/native executable/VM changes, no query dispatch"
+}

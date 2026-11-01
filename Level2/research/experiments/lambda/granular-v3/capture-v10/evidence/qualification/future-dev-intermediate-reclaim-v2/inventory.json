@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 3611,
+      "path": "evidence/qualification/future-dev-intermediate-reclaim-v2/README.md",
+      "sha256": "adf7b626f83236742342ab57e6a1a759dbe25a2f13298528aba7b406c6240292"
+    },
+    {
+      "bytes": 7328,
+      "path": "evidence/qualification/future-dev-intermediate-reclaim-v2/from-v1.diff",
+      "sha256": "774c8259cf62eb327ad514ebba58ea0710fd24fafd37f3bc4f8e04e61346c89e"
+    },
+    {
+      "bytes": 10137,
+      "path": "evidence/qualification/future-dev-intermediate-reclaim-v2/reclaim.py",
+      "sha256": "18d989374b06640035c6c89923b26ccf07895ec8efe2a7d98b240c05bd51fe47"
+    },
+    {
+      "bytes": 171,
+      "path": "evidence/qualification/future-dev-intermediate-reclaim-v2/test-execution.json",
+      "sha256": "d0be6cb6bc67a853325bc7a10c3403f91b021583fcf67c419c16b947a5875c7c"
+    },
+    {
+      "bytes": 4160,
+      "path": "evidence/qualification/future-dev-intermediate-reclaim-v2/test_reclaim.py",
+      "sha256": "04453873ccf1bd3dbf9b1721af216928039dab21d499d6d923d81c025a60bf70"
+    },
+    {
+      "bytes": 3877,
+      "path": "evidence/qualification/future-dev-intermediate-reclaim-v2/test_restore.py",
+      "sha256": "079953590f47bb883cf5c83e4b80a3d14ea8c38b7b954f3babfec17dbbdf62f5"
+    }
+  ],
+  "fixed_selection_ref": {
+    "bytes": 1954275,
+    "path": "evidence/qualification/future-dev-intermediate-reclaim-v1/eligible-files.json",
+    "sha256": "2aa1fb0c3f9adf0395b739a8f0f3bc6643111305c10d13194f4eb4e11f0bf2dc"
+  },
+  "status": "SOURCE_ONLY_NOT_APPLIED"
+}

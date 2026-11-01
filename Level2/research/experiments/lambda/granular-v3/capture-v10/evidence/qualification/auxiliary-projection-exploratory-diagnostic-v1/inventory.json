@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "bytes": 2535,
+      "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v1/RUNBOOK.md",
+      "sha256": "ce6612903873f454a243c3031bbd9df2eba1e91d16a65beb508ef997a2f3ffeb"
+    },
+    {
+      "bytes": 4337,
+      "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v1/diagnose.py",
+      "sha256": "9fed503207647531eac337a02972e23ed317926c43fa603768d17b630c2825c2"
+    },
+    {
+      "bytes": 3198,
+      "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v1/test_diagnose.py",
+      "sha256": "72d626c81be758d476f109cef3d09714073409ce4d2171293530f3bd10f11ee9"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_DIAGNOSTIC_NOT_RUN"
+}

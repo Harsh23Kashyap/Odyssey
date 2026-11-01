@@ -1,0 +1,3 @@
+# V5 subject builder
+
+Exactcompanion tocalibration-bounded-batch-resume-v5. See runnerREADME for finitee2fbemptycachepausehistory/currentcacheguard/commands/reviewrequirements. New5namespace, runnerSHA/conditions refs andpauseevidencerefs; actualrestoredcachepredicate before/afterpreflightcapture. Existingstrictcontainment/currentruntime/13gates/nativefatal/pending/budget/statechecks retained.7syntheticbuildertestsPASSef4bd8 .147s. Noactualsubjectorapprovalcreated. No futurecontrollerfreeze guessed.

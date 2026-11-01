@@ -1,0 +1,164 @@
+{
+  "batch4_assessment_ref": {
+    "bytes": 3257,
+    "path": "evidence/qualification/calibration-bounded-batch4-completed-assessment-v1/assessment.json",
+    "sha256": "ba276cfb623b90cf50d208c6c1670c4be34258c74add45cb340a2869d1a7eec4"
+  },
+  "batch4_independent_ref": {
+    "bytes": 11968,
+    "path": "evidence/qualification/calibration-bounded-batch4-independent-assessment-v1/assessment.json",
+    "sha256": "72a9291937778ab5aee84bbcefbaf7f6cde3da10ed04349e2289e6ad778c5734"
+  },
+  "cloud_admission": false,
+  "controller_ref": {
+    "bytes": 179855,
+    "path": "python/controller.py",
+    "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+  },
+  "empty_cache_pause_predecessor": {
+    "assessment_ref": {
+      "bytes": 5143,
+      "path": "evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json",
+      "sha256": "38a8a41fac11a00bd6371e5112ad12f16daa65aed35ee6475c64ae73640d4778"
+    },
+    "checkpoint_ref": {
+      "bytes": 31372133,
+      "path": "evidence/raw/calibration.jsonl",
+      "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb"
+    },
+    "evidence_refs": [
+      {
+        "bytes": 34568,
+        "path": "evidence/control/calibration-bounded-batch-v4/e2fb142fe93b4fd8a670d7d3cbb65613/intent.json",
+        "sha256": "e72a25b2c28793b24b465680d36874ba021339d74efc9387632a54ade6837175"
+      },
+      {
+        "bytes": 414,
+        "path": "evidence/control/calibration-bounded-batch-v4/e2fb142fe93b4fd8a670d7d3cbb65613/terminal.json",
+        "sha256": "cb68611705fa08a57dc9bea0134eee96e39f8184714fde381d07e0e33a96e65e"
+      },
+      {
+        "bytes": 1497,
+        "path": "evidence/control/calibration-bounded-batch-v4/e2fb142fe93b4fd8a670d7d3cbb65613/ack-observed.json",
+        "sha256": "fa758cddf8d835e4b595aa9799f2be9ed012efdf8a58191b3280a1f5abe8944d"
+      },
+      {
+        "bytes": 1136,
+        "path": "evidence/actions/848503b0b434489bb2baf11b2bda7d8f/started.json",
+        "sha256": "93cec6114a022db722d00069bde86bab8d26f704db5d1b41d1481ab374ce0d84"
+      },
+      {
+        "bytes": 1262,
+        "path": "evidence/actions/848503b0b434489bb2baf11b2bda7d8f/terminal.json",
+        "sha256": "1e0ff2e647260deb00ed6f09430c50f8e2800ca4a2681f44cd6f3f06655cda9e"
+      },
+      {
+        "bytes": 849,
+        "path": "evidence/actions/848503b0b434489bb2baf11b2bda7d8f/command-exit.json",
+        "sha256": "aa54686ce633651138833682e39f5d6b33fb44845937f92cdf9022074042e3a6"
+      },
+      {
+        "bytes": 649,
+        "path": "evidence/actions/848503b0b434489bb2baf11b2bda7d8f/command.stdout.log",
+        "sha256": "62cd550bbc7532320e0f8047f5536940fec89a69f7e22df1557fb07a3b5bc8bd"
+      },
+      {
+        "bytes": 15470,
+        "path": "evidence/actions/889269e64bcb41e19fff388b5a161421/started.json",
+        "sha256": "615036b48b5a0e37118a434a5d6bcf810d55a660d782659433a0c422bce82017"
+      },
+      {
+        "bytes": 15961,
+        "path": "evidence/actions/889269e64bcb41e19fff388b5a161421/terminal.json",
+        "sha256": "66fc7e89180619e205e39e590bc265fc039515d3cc3dc9f97a489934b46140eb"
+      },
+      {
+        "bytes": 26480,
+        "path": "evidence/qualification/calibration-bounded-batch-resume-v4/resume_batch.py",
+        "sha256": "6c5901173e955a0f1af9e9493085f635498c98ea66c70710bcea3e6fb1f73cca"
+      }
+    ],
+    "native_action_terminal_ref": {
+      "bytes": 15961,
+      "path": "evidence/actions/889269e64bcb41e19fff388b5a161421/terminal.json",
+      "sha256": "66fc7e89180619e205e39e590bc265fc039515d3cc3dc9f97a489934b46140eb"
+    },
+    "transaction_intent_ref": {
+      "bytes": 34568,
+      "path": "evidence/control/calibration-bounded-batch-v4/e2fb142fe93b4fd8a670d7d3cbb65613/intent.json",
+      "sha256": "e72a25b2c28793b24b465680d36874ba021339d74efc9387632a54ade6837175"
+    },
+    "transaction_terminal_ref": {
+      "bytes": 414,
+      "path": "evidence/control/calibration-bounded-batch-v4/e2fb142fe93b4fd8a670d7d3cbb65613/terminal.json",
+      "sha256": "cb68611705fa08a57dc9bea0134eee96e39f8184714fde381d07e0e33a96e65e"
+    }
+  },
+  "first_call_assessment_ref": {
+    "bytes": 12926,
+    "path": "evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json",
+    "sha256": "06266f3503962c6b5cfdd4f49a22177bc3ba0b1a8d24ea014cd2c36ad7e16fd7"
+  },
+  "maximum_new_attempts": 50,
+  "minimum_new_attempts": 1,
+  "prerequisites": [
+    "Actual first original one-call transaction and independent assessment permit bounded continuation",
+    "Actual full source/native epoch/gates/budgets/current fatal/pending checks pass",
+    "Separate root review binds actual subject, exactcommand, limit and assessment",
+    "Latest closed actual batch and substantive independent outcome assessment are exact subject references; current five-attempt batch must finish and be assessed before use"
+  ],
+  "recovered_predecessor": {
+    "attempt_id": "3af82a01-85e5-4f77-bb33-972a9ce63214",
+    "auditor_assessment_ref": {
+      "bytes": 5802,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/assessment.json",
+      "sha256": "bb86831d1b519773c9772d1b1eed033e7cad39ec79602549497650e9ebc8413b"
+    },
+    "auditor_row_ref": {
+      "bytes": 769,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/appended-original-session-terminal.jsonl",
+      "sha256": "a042cebff50cd2f7ef5a69d37b4ee367d92b69c28c258a6c1beca2e65db3b69e"
+    },
+    "failed_terminal_ref": {
+      "bytes": 1238,
+      "path": "evidence/control/calibration-bounded-batch-v3/5974f206a16b4560abc7b991954b16a4/terminal.json",
+      "sha256": "2a833913ade88568ac0535ab79872dc7ea2387333490fa55422615366e0ec2c5"
+    },
+    "failure_assessment_ref": {
+      "bytes": 7287,
+      "path": "evidence/qualification/calibration-expired-session-failure-independent-assessment-v1/assessment.json",
+      "sha256": "93d46b34db68bc1ad092b68ba6c5d2c343d6754412ef08e4e5acf3338af4aab8"
+    },
+    "resolution_assessment_ref": {
+      "bytes": 3734,
+      "path": "evidence/qualification/credential-presend-resolution-actual-independent-assessment-v1/assessment.json",
+      "sha256": "323cf26136696176e78aaf3bc2e8f3ca7807e970ba6cec3a4c5d8fbbc250ec42"
+    },
+    "resolution_terminal_ref": {
+      "bytes": 369,
+      "path": "evidence/qualification/credential-presend-recovery-actual-v2/terminal.json",
+      "sha256": "aef9172e9f8a6db061ba4dea3c7fecfb94527f7391b84a6bf2c8cdce2e7a6a3f"
+    },
+    "settled_query_checkpoint": {
+      "bytes": 31372133,
+      "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb"
+    }
+  },
+  "resume_authorized": false,
+  "schema_version": 1,
+  "semantics": [
+    "One ordinary campaign.main calibration invocation, limit1..50",
+    "Unchanged cell/shared/global/auditor caps and all native stopping/fatal rules",
+    "No actual subject, acknowledgement or approval is included",
+    "Original stop unchanged; ACK archived/removed in finally; SIGKILL leftover fails closed",
+    "Controller source/build identity is distinct from the pinned historical runtime identity",
+    "Original firstcall assessment/transaction is historical evidence only; its old native preflight is never rerun",
+    "Only actual native RuntimeContext mapping selects oldruntime snapshots; no fallback to current freeze/build epoch directory"
+  ],
+  "status": "CONDITIONAL_CONTROLLER_RUNTIME_BOUND_BOUNDED_BATCH_NOT_EXECUTION_APPROVAL",
+  "stop_request_ref": {
+    "bytes": 398,
+    "path": "evidence/control/stop-request.json",
+    "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+  }
+}

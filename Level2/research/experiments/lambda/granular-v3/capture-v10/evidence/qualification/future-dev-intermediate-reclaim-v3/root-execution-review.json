@@ -1,0 +1,20 @@
+{
+  "acknowledged_limits": [
+    "Bounded declared JSON reference census is not global historical absence proof; actions/text/extensionless objects and excluded staging views are not globally scanned. These are reproducible build intermediates, not retained native executable or measurement evidence.",
+    "No physical reclaim guarantee for hardlinked/cache objects. No lossless rollback; any interrupted deletion requires manual reconciliation.",
+    "This authorizes exact restoration preflight and conditional cleanup only. All 48 GiB dispatch and scientific admission gates remain mandatory."
+  ],
+  "created_utc_ns": 1793507845069941000,
+  "independent_review_ref": {
+    "bytes": 2762,
+    "path": "evidence/qualification/future-dev-intermediate-reclaim-independent-review-v3/review.json",
+    "sha256": "2835f598fc40f69e143abed729c9353d128df11b8a285e9f994c11876c44b71d"
+  },
+  "inventory_sha256": "2aa1fb0c3f9adf0395b739a8f0f3bc6643111305c10d13194f4eb4e11f0bf2dc",
+  "metadata_reserve_bytes": 167772160,
+  "restore_headroom_only": true,
+  "scope": "Exact immutable 5379 untracked nonexecutable compiler intermediate paths only, subject to complete live stat/hash/git/liveness/current-census/protected checks before unlink. User-authorized routine phase-owned reproducible cache recovery; no source, native package, executable, input, raw measurement, or VM removal. No directories removed.",
+  "status": "ROOT_APPROVED_EXACT_DEV_INTERMEDIATE_UNLINK",
+  "tool_sha256": "e1e66143f0fcf80fcd89e329ea93fc3dc43062420310749c71a8424e3bbbb5f3",
+  "worker_dispatch_floor_bytes": 51539607552
+}

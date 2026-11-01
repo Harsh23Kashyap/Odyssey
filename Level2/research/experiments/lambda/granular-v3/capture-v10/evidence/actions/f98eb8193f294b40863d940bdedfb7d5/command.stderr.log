@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py", line 152, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py", line 151, in main
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',required=True,type=Path);p.add_argument('--max-new-attempts',type=int,required=True);p.add_argument('--previous-assessment',required=True,type=Path);p.add_argument('--previous-independent',required=True,type=Path);p.add_argument('--first-call-assessment',type=Path,required=True);p.add_argument('--output',type=Path);p.add_argument('--write',action='store_true');p.add_argument('--run-id');args=p.parse_args();need(not args.write or args.output is not None,'SUBJECT_OUTPUT_REQUIRED');print(json.dumps(prepare(args.root,args.max_new_attempts,args.first_call_assessment,args.previous_assessment,args.previous_independent,args.output,args.write,args.run_id),sort_keys=True,indent=2))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py", line 143, in prepare
+    subject,state=propose(root,runner,campaign,controller,identifier,max_new_attempts,assessment_ref,previous_assessment_ref,previous_independent_ref)
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py", line 110, in propose
+    runner.checked(root,subject['stop_request_ref']);runner.require_clean(root);runner.require_restored_cache(root,campaign.configuration(root))
+                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-bounded-batch-resume-v5/resume_batch.py", line 340, in require_restored_cache
+    need(total<=allocation['trace_allowance_bytes']and free>=value['min_free_bytes'],'ACTUAL_CACHE_OR_HEADROOM_NOT_RESTORED')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-bounded-batch-resume-v5/resume_batch.py", line 14, in need
+    if not ok:raise ValueError(code)
+              ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ACTUAL_CACHE_OR_HEADROOM_NOT_RESTORED

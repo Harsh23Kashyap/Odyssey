@@ -1,0 +1,2988 @@
+{
+  "ctime_semantics": "Consistent with exact recorded self-unlinks, not proof against arbitrary same-process or adversarial filesystem interference.",
+  "dispatch_admitted": false,
+  "done_count": 486,
+  "new_unlinks": 0,
+  "original_failure_preserved": true,
+  "remaining_count": 4893,
+  "remaining_known_self_aliases": [
+    {
+      "ctime_ns": 1793507857813468896,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/018y791j1lmnw9kp0xbdl7im2.o",
+      "row": 486
+    },
+    {
+      "ctime_ns": 1793507857880769948,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/01nft0iax5e0gpar7gcy1di4o.o",
+      "row": 487
+    },
+    {
+      "ctime_ns": 1793507857947961832,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/09wk9dhismryjd85nd0pmv5oq.o",
+      "row": 488
+    },
+    {
+      "ctime_ns": 1793507858015022175,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/09z27scg295nmhs35iv5bvvdm.o",
+      "row": 489
+    },
+    {
+      "ctime_ns": 1793507858081569180,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/0bxxnl1qyuyywe0834qf0iycc.o",
+      "row": 490
+    },
+    {
+      "ctime_ns": 1793507858147622516,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/0jxm4lpkislysdt3zt82s2wzq.o",
+      "row": 491
+    },
+    {
+      "ctime_ns": 1793507858214064021,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/0ku1utjwxzxsykzbscqgp79on.o",
+      "row": 492
+    },
+    {
+      "ctime_ns": 1793507858281648533,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/0xkqg2vmtpbo93sjrfppc7va2.o",
+      "row": 493
+    },
+    {
+      "ctime_ns": 1793507858348753876,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/0xmjcaqnqme9x1lacehfw4aee.o",
+      "row": 494
+    },
+    {
+      "ctime_ns": 1793507858415392048,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/0yfwffalml8rtpbh69lufywvh.o",
+      "row": 495
+    },
+    {
+      "ctime_ns": 1793507858482663350,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/10jz8ciifk5g42nijnfx47slu.o",
+      "row": 496
+    },
+    {
+      "ctime_ns": 1793507858548160891,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/11gasvlztw768yn55m5s8puua.o",
+      "row": 497
+    },
+    {
+      "ctime_ns": 1793507858614899689,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/11xmnzi9peupxy07piylcz1k0.o",
+      "row": 498
+    },
+    {
+      "ctime_ns": 1793507858681908864,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1472b19ehysl6vo5z2l0z5vb6.o",
+      "row": 499
+    },
+    {
+      "ctime_ns": 1793507858761465035,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/14fxz3b7ybr9237hzpjr43fki.o",
+      "row": 500
+    },
+    {
+      "ctime_ns": 1793507858828241708,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/15g6ammhvcbaukf22zo8wk2h9.o",
+      "row": 501
+    },
+    {
+      "ctime_ns": 1793507858895536968,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/16947x4il8m7ewi3lwphfcdtj.o",
+      "row": 502
+    },
+    {
+      "ctime_ns": 1793507858964061486,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/16fmt4vxwt23aq29nzu38ec2y.o",
+      "row": 503
+    },
+    {
+      "ctime_ns": 1793507859030718283,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/19i46yjkvdaco5az4tsfd8i19.o",
+      "row": 504
+    },
+    {
+      "ctime_ns": 1793507859097466998,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1al6ovqxs9i901j5isbqm3sw2.o",
+      "row": 505
+    },
+    {
+      "ctime_ns": 1793507859164337130,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1ctly3ao7qq3ecc5xrngtaxe2.o",
+      "row": 506
+    },
+    {
+      "ctime_ns": 1793507859231024720,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1e8oqps72fqce1wl6pcn4e6lm.o",
+      "row": 507
+    },
+    {
+      "ctime_ns": 1793507859297583141,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1efrbtx8628ubk93lsqomu4bc.o",
+      "row": 508
+    },
+    {
+      "ctime_ns": 1793507859385347989,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1ev8dz337nbwlk0ejjuna9pxx.o",
+      "row": 509
+    },
+    {
+      "ctime_ns": 1793507859453020377,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1i5bixm1gu6h523azhz0vf489.o",
+      "row": 510
+    },
+    {
+      "ctime_ns": 1793507859520507304,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1niy3tia2rbsvpwpbhujghp4c.o",
+      "row": 511
+    },
+    {
+      "ctime_ns": 1793507859587102101,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1pvhpp4ymv669dck1oveonzt6.o",
+      "row": 512
+    },
+    {
+      "ctime_ns": 1793507859673424481,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1px4gf3bcdoimjo987bhbbsxg.o",
+      "row": 513
+    },
+    {
+      "ctime_ns": 1793507859762636921,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1s37ew35o6y2qpge1o83w47i4.o",
+      "row": 514
+    },
+    {
+      "ctime_ns": 1793507859830080390,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/1ssp0yg7wqo5js3lavcwm6qu0.o",
+      "row": 515
+    },
+    {
+      "ctime_ns": 1793507859897458900,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/20i7srskxkqmwdsfscr5tjgld.o",
+      "row": 516
+    },
+    {
+      "ctime_ns": 1793507859966706547,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/25fzy9vrfmi3rm9exzadwl3xm.o",
+      "row": 517
+    },
+    {
+      "ctime_ns": 1793507860033280052,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2735esc5n5h3djr70gwb56qo6.o",
+      "row": 518
+    },
+    {
+      "ctime_ns": 1793507860099863556,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2esajbg0q7oqpsck1la7916ut.o",
+      "row": 519
+    },
+    {
+      "ctime_ns": 1793507860167241316,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2ewm90utytmutvka21t5i8syh.o",
+      "row": 520
+    },
+    {
+      "ctime_ns": 1793507860235072579,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2ge4q7fl8jpvzf86c2q6ea0lr.o",
+      "row": 521
+    },
+    {
+      "ctime_ns": 1793507860302181004,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2iptoxtxsara6r3kfxpoevk76.o",
+      "row": 522
+    },
+    {
+      "ctime_ns": 1793507860369250012,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2layrz0rrlj99x8d0uxekj8hj.o",
+      "row": 523
+    },
+    {
+      "ctime_ns": 1793507860436737689,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2lc22ym06sowsawbe6k329zwd.o",
+      "row": 524
+    },
+    {
+      "ctime_ns": 1793507860504733203,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2oymkh5omuomvypobz79k8xhe.o",
+      "row": 525
+    },
+    {
+      "ctime_ns": 1793507860572934426,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2rxx9x9rf6k70t4dejv9pk580.o",
+      "row": 526
+    },
+    {
+      "ctime_ns": 1793507860639754766,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2vejoziexiqm1sie4pnx4pirt.o",
+      "row": 527
+    },
+    {
+      "ctime_ns": 1793507860707425569,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2wahtz4bfv9yj05vgo9j54mb8.o",
+      "row": 528
+    },
+    {
+      "ctime_ns": 1793507860774669619,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/2x4k1rhbumvxz0hftozyqoeu1.o",
+      "row": 529
+    },
+    {
+      "ctime_ns": 1793507860842147879,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/31o93dbm23zyrja9w1i02sqyd.o",
+      "row": 530
+    },
+    {
+      "ctime_ns": 1793507860909896516,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/32e0m7rn9sdze39l4knonako5.o",
+      "row": 531
+    },
+    {
+      "ctime_ns": 1793507860977575486,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/3376zy0ycoubax8fh9fnc74y6.o",
+      "row": 532
+    },
+    {
+      "ctime_ns": 1793507861044491409,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/35cs6k9ujc24y4tmvyvdi1pnh.o",
+      "row": 533
+    },
+    {
+      "ctime_ns": 1793507861111722917,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/36916hvj08vdwqcj0j5028m9b.o",
+      "row": 534
+    },
+    {
+      "ctime_ns": 1793507861178356714,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/37kpvwwqqw5lhwdsqwjnj02gd.o",
+      "row": 535
+    },
+    {
+      "ctime_ns": 1793507861245842308,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/38ba80ttqtye6j23xpilmia1h.o",
+      "row": 536
+    },
+    {
+      "ctime_ns": 1793507861313199567,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/3biivcizolzumtckasc1lqjp1.o",
+      "row": 537
+    },
+    {
+      "ctime_ns": 1793507861380767286,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/3lrr8o6iq5x9szw8a75luhv48.o",
+      "row": 538
+    },
+    {
+      "ctime_ns": 1793507861448329088,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/3pfn0pkmsm2aotso8848iqpc0.o",
+      "row": 539
+    },
+    {
+      "ctime_ns": 1793507861515872307,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/3pxxzwha9jxvoi4k3gepiaqvp.o",
+      "row": 540
+    },
+    {
+      "ctime_ns": 1793507861582986606,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/3ql22f3anj0ni2kafgxfvyxyr.o",
+      "row": 541
+    },
+    {
+      "ctime_ns": 1793507861651044161,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/3v9n09qij88ap7bzd2nhk6suo.o",
+      "row": 542
+    },
+    {
+      "ctime_ns": 1793507861718447295,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/3wb6h76t33jlob24yv9czz900.o",
+      "row": 543
+    },
+    {
+      "ctime_ns": 1793507861785493135,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/3x68t2anyx33k5ylbmr78fe01.o",
+      "row": 544
+    },
+    {
+      "ctime_ns": 1793507861851817263,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/40xq85t7yoooprwx1ncz9iylh.o",
+      "row": 545
+    },
+    {
+      "ctime_ns": 1793507861917911764,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/43dlx7fntflfyf68lttuwz4pu.o",
+      "row": 546
+    },
+    {
+      "ctime_ns": 1793507861984610393,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/478v275gb94sayohwt3gu9bi1.o",
+      "row": 547
+    },
+    {
+      "ctime_ns": 1793507862053116118,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/47lvr6aks64a9u0h9ts13atsc.o",
+      "row": 548
+    },
+    {
+      "ctime_ns": 1793507862120459585,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4acwq12bcet0my63r9yuuyyn9.o",
+      "row": 549
+    },
+    {
+      "ctime_ns": 1793507862187181923,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4b4otahs5ath76xx2hepctj1q.o",
+      "row": 550
+    },
+    {
+      "ctime_ns": 1793507862253907095,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4ch2i215za5w5w36memogq4dg.o",
+      "row": 551
+    },
+    {
+      "ctime_ns": 1793507862319796303,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4ep16mwrlclhr8zjg6zo0724g.o",
+      "row": 552
+    },
+    {
+      "ctime_ns": 1793507862386669517,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4fiukcputeukaiwbxkprss7m4.o",
+      "row": 553
+    },
+    {
+      "ctime_ns": 1793507862453968984,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4j45ckp5spjmkrroqo2epdwzt.o",
+      "row": 554
+    },
+    {
+      "ctime_ns": 1793507862520240111,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4j8h9o601kvxid10nyyyp48si.o",
+      "row": 555
+    },
+    {
+      "ctime_ns": 1793507862586900199,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4kvwjs2p440b5f58yfnzku3o9.o",
+      "row": 556
+    },
+    {
+      "ctime_ns": 1793507862652729447,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4o6l1c4hdiwdihuqv8n866cec.o",
+      "row": 557
+    },
+    {
+      "ctime_ns": 1793507862718932907,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4ri4rnwx3njzuwn2n82unigi2.o",
+      "row": 558
+    },
+    {
+      "ctime_ns": 1793507862785854704,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4s0oshac24mvurehdql990j7u.o",
+      "row": 559
+    },
+    {
+      "ctime_ns": 1793507862851965996,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4u9nvx2p8f9wjohdd3hkv06nm.o",
+      "row": 560
+    },
+    {
+      "ctime_ns": 1793507862918179414,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4v649bzzc0zgzlsxok6cpeyxi.o",
+      "row": 561
+    },
+    {
+      "ctime_ns": 1793507862984657251,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4vkqtb736kma2a9ddueq7t26p.o",
+      "row": 562
+    },
+    {
+      "ctime_ns": 1793507863051805175,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/4zb4ezhw6ouwihw0lzc8gan5q.o",
+      "row": 563
+    },
+    {
+      "ctime_ns": 1793507863119010099,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/50f16v53q0egjtm1m2asgcvwm.o",
+      "row": 564
+    },
+    {
+      "ctime_ns": 1793507863186459483,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/51wetyod6ivj8nuywmsd6uwc1.o",
+      "row": 565
+    },
+    {
+      "ctime_ns": 1793507863253285947,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/54ppqt906ou44v88cjcuvqu4j.o",
+      "row": 566
+    },
+    {
+      "ctime_ns": 1793507863319103529,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/55isiv7unjj2c9pvtubr7uq9c.o",
+      "row": 567
+    },
+    {
+      "ctime_ns": 1793507863385384989,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/55xgl6rboxyuzn2x8786tn6h9.o",
+      "row": 568
+    },
+    {
+      "ctime_ns": 1793507863453350209,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5bo4yun5349y3x76q8urd2425.o",
+      "row": 569
+    },
+    {
+      "ctime_ns": 1793507863520665593,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5brpvz4lnjdbllvf8rwqn1s40.o",
+      "row": 570
+    },
+    {
+      "ctime_ns": 1793507863587562848,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5d4q553oniaml2ec1km7jowqe.o",
+      "row": 571
+    },
+    {
+      "ctime_ns": 1793507863655355943,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5dw3j1jcq8efogii93ik2o87w.o",
+      "row": 572
+    },
+    {
+      "ctime_ns": 1793507863722813160,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5fm238eiy6ttb5f8m7a8q4vw1.o",
+      "row": 573
+    },
+    {
+      "ctime_ns": 1793507863789722624,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5g92oofqipdvwd7pxzug6f7fc.o",
+      "row": 574
+    },
+    {
+      "ctime_ns": 1793507863857509384,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5hci9t5x2sei0ifjjhxovkj4m.o",
+      "row": 575
+    },
+    {
+      "ctime_ns": 1793507863925204978,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5hkltny8a2r5okwiof17edq3d.o",
+      "row": 576
+    },
+    {
+      "ctime_ns": 1793507863991778940,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5iiluv35rdn7tkx3fsuklsrdu.o",
+      "row": 577
+    },
+    {
+      "ctime_ns": 1793507864059507284,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5ltg460m2sku8pa396efh11wf.o",
+      "row": 578
+    },
+    {
+      "ctime_ns": 1793507864126545123,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5r6ip19872elct3kvf810xj62.o",
+      "row": 579
+    },
+    {
+      "ctime_ns": 1793507864193120668,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/5z2bc9v0ym128fs5fpkt7thrb.o",
+      "row": 580
+    },
+    {
+      "ctime_ns": 1793507864259528629,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/61gsrl6h7jiq69zvpaddi34j7.o",
+      "row": 581
+    },
+    {
+      "ctime_ns": 1793507864326481468,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/62u6w85n0x3gmbrwk8q7a8x4e.o",
+      "row": 582
+    },
+    {
+      "ctime_ns": 1793507864393249097,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/661kuiq5dmsisn5jomzqs5sfy.o",
+      "row": 583
+    },
+    {
+      "ctime_ns": 1793507864460800231,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/67r9pv5ylldex6f01qfh8u6fo.o",
+      "row": 584
+    },
+    {
+      "ctime_ns": 1793507864532057264,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/6c3r69tao8otg03udjiwziann.o",
+      "row": 585
+    },
+    {
+      "ctime_ns": 1793507864600596738,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/6cljuq7s9oxy43tcp3lavocs4.o",
+      "row": 586
+    },
+    {
+      "ctime_ns": 1793507864667999163,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/6fj25r7spvx8qbogtutc9ufqm.o",
+      "row": 587
+    },
+    {
+      "ctime_ns": 1793507864735541005,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/6j2grqy9luw2hgy2ajl5bc0up.o",
+      "row": 588
+    },
+    {
+      "ctime_ns": 1793507864801343128,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/6jzj4h362wpo63eshyvijrwel.o",
+      "row": 589
+    },
+    {
+      "ctime_ns": 1793507864868548385,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/6l2y77h0bmvijrfhlett1rxzi.o",
+      "row": 590
+    },
+    {
+      "ctime_ns": 1793507864936666398,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/6l9780jjp9rcil41y2b06qflb.o",
+      "row": 591
+    },
+    {
+      "ctime_ns": 1793507865004469909,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/6vqlu5qiikl99483b3j9n2inv.o",
+      "row": 592
+    },
+    {
+      "ctime_ns": 1793507865074250765,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/76f8zjijcn2izhn3lxh3yfros.o",
+      "row": 593
+    },
+    {
+      "ctime_ns": 1793507865144911793,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/7ez87xwnrhab9hstkih80sj90.o",
+      "row": 594
+    },
+    {
+      "ctime_ns": 1793507865224464795,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/7fuhlgmg2ceqge5puzdf4rij4.o",
+      "row": 595
+    },
+    {
+      "ctime_ns": 1793507865292746017,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/7hxbq94l9s22eqqckaamocyww.o",
+      "row": 596
+    },
+    {
+      "ctime_ns": 1793507865362264038,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/7igkpexxiq8uu43t0e0txnhx4.o",
+      "row": 597
+    },
+    {
+      "ctime_ns": 1793507865432457814,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/7nwvoq77dd7imhnr63jazxtl6.o",
+      "row": 598
+    },
+    {
+      "ctime_ns": 1793507865500831078,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/7sc4lrq0cevzdpoxkvyde8sn9.o",
+      "row": 599
+    },
+    {
+      "ctime_ns": 1793507865568696673,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/7v46emuznjl1g5u18bxrck5j0.o",
+      "row": 600
+    },
+    {
+      "ctime_ns": 1793507865637271855,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/7vq2yakew9j5trbr1kkg5f9r4.o",
+      "row": 601
+    },
+    {
+      "ctime_ns": 1793507865705946245,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/843en202z2pcc3o8twfmfqqr8.o",
+      "row": 602
+    },
+    {
+      "ctime_ns": 1793507865775649060,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/88orly6m2c9bq0e4585ntolol.o",
+      "row": 603
+    },
+    {
+      "ctime_ns": 1793507865844450659,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/8hdpvyzlithvrpllg6liprs4o.o",
+      "row": 604
+    },
+    {
+      "ctime_ns": 1793507865913511928,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/8jvzl44nd2xupktptj5vrejcc.o",
+      "row": 605
+    },
+    {
+      "ctime_ns": 1793507865981192396,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/8p7fh15ca2km4nkxzbwzvvv5x.o",
+      "row": 606
+    },
+    {
+      "ctime_ns": 1793507866060370603,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/91fnavnztum0zyx5z7f3a8sbk.o",
+      "row": 607
+    },
+    {
+      "ctime_ns": 1793507866128318530,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/93731vjo708ywcde3uaksznr4.o",
+      "row": 608
+    },
+    {
+      "ctime_ns": 1793507866196266542,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/95zcskr70zetbzup00v120qc5.o",
+      "row": 609
+    },
+    {
+      "ctime_ns": 1793507866263782967,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/98v6uwan5eh50tnlzer4hnubc.o",
+      "row": 610
+    },
+    {
+      "ctime_ns": 1793507866331269184,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9bizitkhg3pk89twrjr7h93gx.o",
+      "row": 611
+    },
+    {
+      "ctime_ns": 1793507866399563489,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9ghjiut9n3emckx8rlu8o6fxq.o",
+      "row": 612
+    },
+    {
+      "ctime_ns": 1793507866467491333,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9h6yg0vg7f22pfxqypar05ed3.o",
+      "row": 613
+    },
+    {
+      "ctime_ns": 1793507866535312344,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9kpbtz2ngyd6kry39th9g95tc.o",
+      "row": 614
+    },
+    {
+      "ctime_ns": 1793507866604180485,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9l1wpusfax7fcbmz6s7t3pchm.o",
+      "row": 615
+    },
+    {
+      "ctime_ns": 1793507866671829744,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9mg6nf61ze0ynshhwjy2s0c1m.o",
+      "row": 616
+    },
+    {
+      "ctime_ns": 1793507866741489557,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9s7txfbsrybd1z732b9wgfom0.o",
+      "row": 617
+    },
+    {
+      "ctime_ns": 1793507866810442908,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9sgt8cinjk9g8vthpumy4p92i.o",
+      "row": 618
+    },
+    {
+      "ctime_ns": 1793507866879189132,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9sjmed64n22js5ks3wmg55i2d.o",
+      "row": 619
+    },
+    {
+      "ctime_ns": 1793507866947790730,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9u8bk0xrpclgjgt45iiixo0oc.o",
+      "row": 620
+    },
+    {
+      "ctime_ns": 1793507867016940499,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9vr87kai3weknearq9euwv70p.o",
+      "row": 621
+    },
+    {
+      "ctime_ns": 1793507867086633479,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9w67mz1fz3ad5i12g4e3dbucj.o",
+      "row": 622
+    },
+    {
+      "ctime_ns": 1793507867154651199,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9xyzbgggvwyy9hhz41yk8mcie.o",
+      "row": 623
+    },
+    {
+      "ctime_ns": 1793507867223675008,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/9ydz91c2zf80gsibx32di21ff.o",
+      "row": 624
+    },
+    {
+      "ctime_ns": 1793507867292453733,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/a1swomwmddggqvnqc63gg2rt2.o",
+      "row": 625
+    },
+    {
+      "ctime_ns": 1793507867360907747,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/a3ii3tpt85aqmaxmjgcqufbtk.o",
+      "row": 626
+    },
+    {
+      "ctime_ns": 1793507867430641144,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/a4933mizi7upill5zms6or90e.o",
+      "row": 627
+    },
+    {
+      "ctime_ns": 1793507867501407464,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/a59y2a2nnp01o98881wmi3v6u.o",
+      "row": 628
+    },
+    {
+      "ctime_ns": 1793507867570214064,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/a6kc062ybo7n3586aa5vabx61.o",
+      "row": 629
+    },
+    {
+      "ctime_ns": 1793507867638424701,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/a99fg3fr5dbt1npvmjrz5e1bv.o",
+      "row": 630
+    },
+    {
+      "ctime_ns": 1793507867706339795,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/a9psagtvd4619r77oe7p55yfa.o",
+      "row": 631
+    },
+    {
+      "ctime_ns": 1793507867774620225,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ac43dkdd5xd53jf00ud9bxw44.o",
+      "row": 632
+    },
+    {
+      "ctime_ns": 1793507867843551991,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ad4yg7tf0gk173vqlkpqwg4na.o",
+      "row": 633
+    },
+    {
+      "ctime_ns": 1793507867913681641,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ad7xk9m95j950buf3725zh4iy.o",
+      "row": 634
+    },
+    {
+      "ctime_ns": 1793507867982445157,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/aer0w562bftxnlfm1o4j6ozkm.o",
+      "row": 635
+    },
+    {
+      "ctime_ns": 1793507868050808837,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/agk5y51ee5evrirl46eli33of.o",
+      "row": 636
+    },
+    {
+      "ctime_ns": 1793507868119575644,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ahrewiok8mkxvaksv9006l0mh.o",
+      "row": 637
+    },
+    {
+      "ctime_ns": 1793507868189139332,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ak48kdp50tjjct7dckxzuzalf.o",
+      "row": 638
+    },
+    {
+      "ctime_ns": 1793507868257134718,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/alk4xz8d0353s85100k2e22cq.o",
+      "row": 639
+    },
+    {
+      "ctime_ns": 1793507868325795858,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/aofo3jq5lac3o0qi4rx7t22hd.o",
+      "row": 640
+    },
+    {
+      "ctime_ns": 1793507868395330962,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/apogy03f5xikgfnxg4gx2jh3m.o",
+      "row": 641
+    },
+    {
+      "ctime_ns": 1793507868464189811,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/avl2ye9mhlzgiul42x59su5y0.o",
+      "row": 642
+    },
+    {
+      "ctime_ns": 1793507868534340711,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/b1n2vagf7lno8widv8agt5ct9.o",
+      "row": 643
+    },
+    {
+      "ctime_ns": 1793507868603433562,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/b6wyvgz3mscdg33qihguvve7r.o",
+      "row": 644
+    },
+    {
+      "ctime_ns": 1793507868672642580,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/b8i2j5e9qaxem3eiieerpogg2.o",
+      "row": 645
+    },
+    {
+      "ctime_ns": 1793507868741206511,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/b9odpn232ednvc8fxyn63auwi.o",
+      "row": 646
+    },
+    {
+      "ctime_ns": 1793507868809346981,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ba6xj0gifx1thv5wy5gcamus0.o",
+      "row": 647
+    },
+    {
+      "ctime_ns": 1793507868877908162,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/batqpu4z36mhrfkfe554swii1.o",
+      "row": 648
+    },
+    {
+      "ctime_ns": 1793507868947202389,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bayrvu5k6aejwnglr4nk4m0dt.o",
+      "row": 649
+    },
+    {
+      "ctime_ns": 1793507869016584284,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bcuvijgoz8g2g0r9u9l2s5rky.o",
+      "row": 650
+    },
+    {
+      "ctime_ns": 1793507869084884630,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bdicm5ncmp4uvr98bgfoa310c.o",
+      "row": 651
+    },
+    {
+      "ctime_ns": 1793507869153607937,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/be59z86k9zno5zqyrea59z39a.o",
+      "row": 652
+    },
+    {
+      "ctime_ns": 1793507869222553203,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bguolyrb3142fl34kuxc9ecyh.o",
+      "row": 653
+    },
+    {
+      "ctime_ns": 1793507869291722055,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bguyqa1lx76njpnbh1zjylh1b.o",
+      "row": 654
+    },
+    {
+      "ctime_ns": 1793507869359185604,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bhk6meujd69srkgoup7003vd5.o",
+      "row": 655
+    },
+    {
+      "ctime_ns": 1793507869428498539,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bhpvnsku720d5vgjxqw3dox7f.o",
+      "row": 656
+    },
+    {
+      "ctime_ns": 1793507869498506563,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bhvo90amj04tedfa19vdeohnq.o",
+      "row": 657
+    },
+    {
+      "ctime_ns": 1793507869565769110,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bsykp2ch780bnqz2xtfgmp0za.o",
+      "row": 658
+    },
+    {
+      "ctime_ns": 1793507869634105165,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bty1trkn69ai21twbyd6ilyc5.o",
+      "row": 659
+    },
+    {
+      "ctime_ns": 1793507869701748548,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/btzqd58ayq8zyst72zd5ce6u2.o",
+      "row": 660
+    },
+    {
+      "ctime_ns": 1793507869770033394,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/buqhlrj1kcltpdqcdo9kxiw54.o",
+      "row": 661
+    },
+    {
+      "ctime_ns": 1793507869838069029,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/byztc09c37fui9c0qq20j838r.o",
+      "row": 662
+    },
+    {
+      "ctime_ns": 1793507869909704813,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/bz1s0yvft7i4a7g2xf7dizrw7.o",
+      "row": 663
+    },
+    {
+      "ctime_ns": 1793507869979681710,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/c4cjnfewt75u537jbj7yqa1i4.o",
+      "row": 664
+    },
+    {
+      "ctime_ns": 1793507870048199766,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/c62jtzz31bzr82ptvuf0g560y.o",
+      "row": 665
+    },
+    {
+      "ctime_ns": 1793507870117942287,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/c8bz0q47h7bfd4xbqq70g5y0j.o",
+      "row": 666
+    },
+    {
+      "ctime_ns": 1793507870187478641,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/c8cm3v9fejdo4fo1gjkrqiui2.o",
+      "row": 667
+    },
+    {
+      "ctime_ns": 1793507870256521158,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/c9g7bkpkac6ar1a8cpema9jpa.o",
+      "row": 668
+    },
+    {
+      "ctime_ns": 1793507870326447055,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/cadhyb9qp7bb0xm00r9u98mmt.o",
+      "row": 669
+    },
+    {
+      "ctime_ns": 1793507870395838158,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/caidg4br8o2rtd8za6ew6aeaq.o",
+      "row": 670
+    },
+    {
+      "ctime_ns": 1793507870465094676,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/cdz542v8nv8aqaoiz47keh8jh.o",
+      "row": 671
+    },
+    {
+      "ctime_ns": 1793507870532913852,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/cgv2bdmqu4vpx4z8103vjfou7.o",
+      "row": 672
+    },
+    {
+      "ctime_ns": 1793507870601950410,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ci6bpda2uzlwe69w2prs5g9lx.o",
+      "row": 673
+    },
+    {
+      "ctime_ns": 1793507870671230428,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ckk7w8hckun034582lgj2mxrt.o",
+      "row": 674
+    },
+    {
+      "ctime_ns": 1793507870740628864,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/cn19x67z7488hdx9sk9fmowzu.o",
+      "row": 675
+    },
+    {
+      "ctime_ns": 1793507870811266141,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/cwqo11xoz0he1xzjisub972ug.o",
+      "row": 676
+    },
+    {
+      "ctime_ns": 1793507870880130073,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/cy52wrg5i7841s0ekausiwgg0.o",
+      "row": 677
+    },
+    {
+      "ctime_ns": 1793507870948784671,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/d2lnbcvza13g9vypceyaq8zse.o",
+      "row": 678
+    },
+    {
+      "ctime_ns": 1793507871018106273,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/d3wv7rkmj798xqqnl1to03h1t.o",
+      "row": 679
+    },
+    {
+      "ctime_ns": 1793507871086752662,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/d4cjhykf41yr7ajkt4lwh2dtp.o",
+      "row": 680
+    },
+    {
+      "ctime_ns": 1793507871155932180,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/d7t5a3hhndf1nc5scklrb6p8x.o",
+      "row": 681
+    },
+    {
+      "ctime_ns": 1793507871226105912,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/d85yamegx1ensbfo338tr4z37.o",
+      "row": 682
+    },
+    {
+      "ctime_ns": 1793507871296436187,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/d900r7l8h888p7zuk1t3j6jx8.o",
+      "row": 683
+    },
+    {
+      "ctime_ns": 1793507871365242535,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/d95n7hllsie5fcppe7f1fhz1e.o",
+      "row": 684
+    },
+    {
+      "ctime_ns": 1793507871434894306,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dhavlof7316j48pvc0fi7yn6a.o",
+      "row": 685
+    },
+    {
+      "ctime_ns": 1793507871504288825,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dhc7qjctys5a79mizw8pw1bg0.o",
+      "row": 686
+    },
+    {
+      "ctime_ns": 1793507871573758136,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dhzzl5e7w6nu1nuwx51c60rbk.o",
+      "row": 687
+    },
+    {
+      "ctime_ns": 1793507871645242043,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dig3qzyedv8ohlipvhcrppa53.o",
+      "row": 688
+    },
+    {
+      "ctime_ns": 1793507871717489371,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dj7smeyuh4xhlfmfmloeh5joj.o",
+      "row": 689
+    },
+    {
+      "ctime_ns": 1793507871794171519,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dlbwdxvi2p7jamlver4w8x0r0.o",
+      "row": 690
+    },
+    {
+      "ctime_ns": 1793507871865220007,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dldellv337q7xj1rx8cecscub.o",
+      "row": 691
+    },
+    {
+      "ctime_ns": 1793507871943860833,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dmt79beajav4d63m22rrpqmbe.o",
+      "row": 692
+    },
+    {
+      "ctime_ns": 1793507872014256608,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dr1bqq3hziohsyt6qs0lddl2s.o",
+      "row": 693
+    },
+    {
+      "ctime_ns": 1793507872085376013,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ds4h2uuuqtxmrdfz8cuww1jo2.o",
+      "row": 694
+    },
+    {
+      "ctime_ns": 1793507872156096915,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dsvx78rqhpegy70g1euqr2m45.o",
+      "row": 695
+    },
+    {
+      "ctime_ns": 1793507872226367898,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/dulzbie8bm0tiayqesxzvph2b.o",
+      "row": 696
+    },
+    {
+      "ctime_ns": 1793507872296479213,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/e0em19wcbafokwgi281zpzhnw.o",
+      "row": 697
+    },
+    {
+      "ctime_ns": 1793507872367463825,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/e10fbijfu59h23dgxuy56979x.o",
+      "row": 698
+    },
+    {
+      "ctime_ns": 1793507872441430997,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/e1iqkwgntv634hcspll2m8ww3.o",
+      "row": 699
+    },
+    {
+      "ctime_ns": 1793507872516052840,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/e3b56qartxiz4vm2776uj032z.o",
+      "row": 700
+    },
+    {
+      "ctime_ns": 1793507872585371942,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/e3ec7n0uctnl94qwneoqyct9g.o",
+      "row": 701
+    },
+    {
+      "ctime_ns": 1793507872653671536,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/e6n83sa6m6jbfoej5vwhqtyhv.o",
+      "row": 702
+    },
+    {
+      "ctime_ns": 1793507872722350384,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/eaaqvkogky16tevamnhj5ahnh.o",
+      "row": 703
+    },
+    {
+      "ctime_ns": 1793507872790289185,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/eci5q5jwsjujonpl6azoqntzi.o",
+      "row": 704
+    },
+    {
+      "ctime_ns": 1793507872857603149,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ehlic4bzxipx1i4z4xusuevbw.o",
+      "row": 705
+    },
+    {
+      "ctime_ns": 1793507872925767201,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/ekolyd4hsgbkinu4ipyzimnos.o",
+      "row": 706
+    },
+    {
+      "ctime_ns": 1793507872993559001,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/elrq6qqiymcfsiu6uwxjjbdai.o",
+      "row": 707
+    },
+    {
+      "ctime_ns": 1793507873061519969,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/epxuu8a3eeon6147bxcr4ky49.o",
+      "row": 708
+    },
+    {
+      "ctime_ns": 1793507873129774605,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/eq043bd4r0q2z41v1prxdpzib.o",
+      "row": 709
+    },
+    {
+      "ctime_ns": 1793507873198741663,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/eu3o7i7t0ckthaamrbyw9wnn2.o",
+      "row": 710
+    },
+    {
+      "ctime_ns": 1793507873267085967,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/f0opj7o63n2czjkskg27fglm8.o",
+      "row": 711
+    },
+    {
+      "ctime_ns": 1793507873334282263,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/f1hd3e4vecfnh0a54m8b3iu1b.o",
+      "row": 712
+    },
+    {
+      "ctime_ns": 1793507873402249106,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-1hm1z00tbqa6w/s-hnc5bkux7h-1ijcp9c-2qp07pzx1vljdrmgpnupxz21s/f55wxqrplv6ty5w999aae55up.o",
+      "row": 713
+    },
+    {
+      "ctime_ns": 1793507873470224782,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/007seh14rjvgu91ggz10k50iu.o",
+      "row": 714
+    },
+    {
+      "ctime_ns": 1793507873549253820,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/0596fupfuygnqtpie43mcbjjg.o",
+      "row": 715
+    },
+    {
+      "ctime_ns": 1793507873635258942,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/0jmqggof4hec7ivtmr3aopqnn.o",
+      "row": 716
+    },
+    {
+      "ctime_ns": 1793507873703135326,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/0l0f9rii5int4ynwptkpb9pun.o",
+      "row": 717
+    },
+    {
+      "ctime_ns": 1793507873771070210,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/0mc01yeb4d54olqmn1yrmv44r.o",
+      "row": 718
+    },
+    {
+      "ctime_ns": 1793507873839437181,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/0poh0dygvof7w2adyjg8ob7gl.o",
+      "row": 719
+    },
+    {
+      "ctime_ns": 1793507873910099874,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/0qqn40ahvhqrt64kx18kruubw.o",
+      "row": 720
+    },
+    {
+      "ctime_ns": 1793507873977812590,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/0tzrq6mmsw51xm018s9l567ai.o",
+      "row": 721
+    },
+    {
+      "ctime_ns": 1793507874046015267,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/0yguo63wzsgnko0ldj312ahz5.o",
+      "row": 722
+    },
+    {
+      "ctime_ns": 1793507874115289285,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/0zpu5xaige3i5jzo0t7u7anfy.o",
+      "row": 723
+    },
+    {
+      "ctime_ns": 1793507874183503296,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/10e92ua5m4its8hidgtvbxhyn.o",
+      "row": 724
+    },
+    {
+      "ctime_ns": 1793507874251038094,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/12i0igivlp5fbs3hm1zjbhqxt.o",
+      "row": 725
+    },
+    {
+      "ctime_ns": 1793507874318001764,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/162vv8k5jwf8tr9see6uh9vm4.o",
+      "row": 726
+    },
+    {
+      "ctime_ns": 1793507874386672736,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1aht2uzsu9lqrhpcnmh8do1vx.o",
+      "row": 727
+    },
+    {
+      "ctime_ns": 1793507874455483001,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1bgvj6lcit7k2etq0d5vfve4q.o",
+      "row": 728
+    },
+    {
+      "ctime_ns": 1793507874522887757,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1fvj4fe30t3kp3djbhqwlb3qd.o",
+      "row": 729
+    },
+    {
+      "ctime_ns": 1793507874590888183,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1hywvuw2m9i3mjv6uuk13eabj.o",
+      "row": 730
+    },
+    {
+      "ctime_ns": 1793507874659055485,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1mcouatgtjt8621bhvinio76j.o",
+      "row": 731
+    },
+    {
+      "ctime_ns": 1793507874726734659,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1nu53sd7t9s9ssbtied74n54f.o",
+      "row": 732
+    },
+    {
+      "ctime_ns": 1793507874794165957,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1ovdy1ocuwp5axjag9wk4dzz9.o",
+      "row": 733
+    },
+    {
+      "ctime_ns": 1793507874862547927,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1ow2eo0hled2om6p96qyjts27.o",
+      "row": 734
+    },
+    {
+      "ctime_ns": 1793507874938756571,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1tb71lucievvk9cobr2y24odg.o",
+      "row": 735
+    },
+    {
+      "ctime_ns": 1793507875013409664,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/1wyw2alrl4nt7d3mdpa0mhum4.o",
+      "row": 736
+    },
+    {
+      "ctime_ns": 1793507875084045940,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/26kefo5obp99jki0doad649yf.o",
+      "row": 737
+    },
+    {
+      "ctime_ns": 1793507875153274915,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2asuvq8stlambq5l5auemsu3a.o",
+      "row": 738
+    },
+    {
+      "ctime_ns": 1793507875221855387,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2ayz1rzyu8fmprhpizi3sm5w8.o",
+      "row": 739
+    },
+    {
+      "ctime_ns": 1793507875289343810,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2cdnyuzadfrb7cgphpkv8h2ef.o",
+      "row": 740
+    },
+    {
+      "ctime_ns": 1793507875357181443,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2ehwc5pfvbo3m6o08jyuebfvf.o",
+      "row": 741
+    },
+    {
+      "ctime_ns": 1793507875427179507,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2ejuwfjdnwiykvt39kpqdv06g.o",
+      "row": 742
+    },
+    {
+      "ctime_ns": 1793507875494859889,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2feyudlk9n28koz5958j1jjdg.o",
+      "row": 743
+    },
+    {
+      "ctime_ns": 1793507875562527605,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2g5fs9m25pjt4vg7y0838y462.o",
+      "row": 744
+    },
+    {
+      "ctime_ns": 1793507875629697568,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2pruhk2ooxmva35muk6p4lfyf.o",
+      "row": 745
+    },
+    {
+      "ctime_ns": 1793507875697387450,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2zox61vnifi81b8n44ncohred.o",
+      "row": 746
+    },
+    {
+      "ctime_ns": 1793507875765119832,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/2zs5p64f9pl3n8nnnzb47y0eu.o",
+      "row": 747
+    },
+    {
+      "ctime_ns": 1793507875833878847,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/35oc5acblz8bghg6nln406aox.o",
+      "row": 748
+    },
+    {
+      "ctime_ns": 1793507875903161530,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/37uyk6u8stn0y62rcfzwtm5zu.o",
+      "row": 749
+    },
+    {
+      "ctime_ns": 1793507875971492708,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/3eip9zwtzjtc972b021hivnby.o",
+      "row": 750
+    },
+    {
+      "ctime_ns": 1793507876040384140,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/3gdxoxj2r8gaxnmww3jv2wmj1.o",
+      "row": 751
+    },
+    {
+      "ctime_ns": 1793507876108414233,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/3lujvhta09jy12noyjm768e7h.o",
+      "row": 752
+    },
+    {
+      "ctime_ns": 1793507876176381992,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/3ot9xpvcg12dwi2zgxfbjjwx3.o",
+      "row": 753
+    },
+    {
+      "ctime_ns": 1793507876244081999,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4015ufnq118k4dgsx3s0vnfip.o",
+      "row": 754
+    },
+    {
+      "ctime_ns": 1793507876313213349,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/43ngym94o6k8bxyfx09aufd0i.o",
+      "row": 755
+    },
+    {
+      "ctime_ns": 1793507876381866987,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4681vl46f9lwnr08bcemeew0h.o",
+      "row": 756
+    },
+    {
+      "ctime_ns": 1793507876450693335,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4747m939fqirum8nam4h8o8z6.o",
+      "row": 757
+    },
+    {
+      "ctime_ns": 1793507876519287973,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4c2vv8nhjuiupt0zootkejeor.o",
+      "row": 758
+    },
+    {
+      "ctime_ns": 1793507876588559324,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4ck2r3vsipo35y69484sy7pxu.o",
+      "row": 759
+    },
+    {
+      "ctime_ns": 1793507876657724048,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4ic1ht3gfbv6wgaa77qtwi0x3.o",
+      "row": 760
+    },
+    {
+      "ctime_ns": 1793507876727321441,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4lb5dnrkum1ykrsdwstvk7zn7.o",
+      "row": 761
+    },
+    {
+      "ctime_ns": 1793507876797621423,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4ngdpvxiif21gel7gzaig8ujm.o",
+      "row": 762
+    },
+    {
+      "ctime_ns": 1793507876866339354,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4pwdeth655vab6mwqoe81apvd.o",
+      "row": 763
+    },
+    {
+      "ctime_ns": 1793507876936430542,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4sp90mzf9kmv997s4gm2dc49x.o",
+      "row": 764
+    },
+    {
+      "ctime_ns": 1793507877006740233,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/4y3eo77ev605959a0qllxny7j.o",
+      "row": 765
+    },
+    {
+      "ctime_ns": 1793507877076606545,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/513rzi9il0q0lgfl9dez81ios.o",
+      "row": 766
+    },
+    {
+      "ctime_ns": 1793507877147484656,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/577eisygz2qdag7plkc0j4mj8.o",
+      "row": 767
+    },
+    {
+      "ctime_ns": 1793507877215725541,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/57s1x98ejmsrlfiqegmdav8jk.o",
+      "row": 768
+    },
+    {
+      "ctime_ns": 1793507877283519216,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/59tzp9tkxiepmm0s8iv1b5b7x.o",
+      "row": 769
+    },
+    {
+      "ctime_ns": 1793507877350417135,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/5a8p2rtrhskgf4pp0xb4vvmv5.o",
+      "row": 770
+    },
+    {
+      "ctime_ns": 1793507877418457852,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/5jkokm1gcw215azadtbiwl4oc.o",
+      "row": 771
+    },
+    {
+      "ctime_ns": 1793507877486523904,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/5sg03av5e5hfszulr3jpta44m.o",
+      "row": 772
+    },
+    {
+      "ctime_ns": 1793507877555498377,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/5zcyj3a4g0zzszddiana07e81.o",
+      "row": 773
+    },
+    {
+      "ctime_ns": 1793507877624363432,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6agmztybnws75e6kx0qdh8efs.o",
+      "row": 774
+    },
+    {
+      "ctime_ns": 1793507877693021404,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6d88p4n0qh7ocueio72nbtozc.o",
+      "row": 775
+    },
+    {
+      "ctime_ns": 1793507877760732536,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6fg1xt2ewk0v95m7m1kr1naz6.o",
+      "row": 776
+    },
+    {
+      "ctime_ns": 1793507877828029624,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6id4uraay3myryv646a8rc5ms.o",
+      "row": 777
+    },
+    {
+      "ctime_ns": 1793507877917930936,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6mr05uqmhn6uye27p2122i3ci.o",
+      "row": 778
+    },
+    {
+      "ctime_ns": 1793507877992676946,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6muusdhclzdb5h2nuupyyj5no.o",
+      "row": 779
+    },
+    {
+      "ctime_ns": 1793507878061659669,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6qpe0t6vob2lnaoq2jcv5h03m.o",
+      "row": 780
+    },
+    {
+      "ctime_ns": 1793507878130403641,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6spquvjcfe3c4nrna588kcuzj.o",
+      "row": 781
+    },
+    {
+      "ctime_ns": 1793507878199261239,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6uvf7jks3vzu3k543j74011wx.o",
+      "row": 782
+    },
+    {
+      "ctime_ns": 1793507878267208789,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/6y6pltidx10t4lswd3236cleb.o",
+      "row": 783
+    },
+    {
+      "ctime_ns": 1793507878334289168,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/70xtphouklw0oxsxtlptalyja.o",
+      "row": 784
+    },
+    {
+      "ctime_ns": 1793507878401892091,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/77suy7x4vrfd22ufnaevyt5r6.o",
+      "row": 785
+    },
+    {
+      "ctime_ns": 1793507878469029844,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/7f515pdwp9e6hksmzcj9c23yj.o",
+      "row": 786
+    },
+    {
+      "ctime_ns": 1793507878536252724,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/7hx7bqy2ps0irphoewkvro3n8.o",
+      "row": 787
+    },
+    {
+      "ctime_ns": 1793507878605222988,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/7yrwxb9lk7euhqhgqcr4skipt.o",
+      "row": 788
+    },
+    {
+      "ctime_ns": 1793507878675188384,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/811g7zxn0i4sjyc50oior2u98.o",
+      "row": 789
+    },
+    {
+      "ctime_ns": 1793507878746510414,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/83n1f7gvwlm95idswlz5kjg2t.o",
+      "row": 790
+    },
+    {
+      "ctime_ns": 1793507878816468060,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/83n8gsj3psb9z7anaupo6dohl.o",
+      "row": 791
+    },
+    {
+      "ctime_ns": 1793507878887908715,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/891a6s6op2hbgoy9ac22u3tit.o",
+      "row": 792
+    },
+    {
+      "ctime_ns": 1793507878971670990,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/8cws284ab7mrycr58k0bi5zg2.o",
+      "row": 793
+    },
+    {
+      "ctime_ns": 1793507879040310336,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/8jkg8dp4eahhh3erfdt6jtpno.o",
+      "row": 794
+    },
+    {
+      "ctime_ns": 1793507879110013647,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/8o84yny052egn0d0ub38narae.o",
+      "row": 795
+    },
+    {
+      "ctime_ns": 1793507879177404110,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/8owsd3javgtoxu1g1f1v8sq07.o",
+      "row": 796
+    },
+    {
+      "ctime_ns": 1793507879244603114,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/8vja3avsh7wtmbuzqca1ik67a.o",
+      "row": 797
+    },
+    {
+      "ctime_ns": 1793507879312615581,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/91y9k347ye1q0qetukjbqngf9.o",
+      "row": 798
+    },
+    {
+      "ctime_ns": 1793507879380501048,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/95fwzae38pzuuwdprsemie0s0.o",
+      "row": 799
+    },
+    {
+      "ctime_ns": 1793507879449439604,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/983iys7f1sovks7add278dtgt.o",
+      "row": 800
+    },
+    {
+      "ctime_ns": 1793507879517651864,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/98k971rwtlei7padawznw4cg2.o",
+      "row": 801
+    },
+    {
+      "ctime_ns": 1793507879584365532,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/98w2dw8nyduvdulz7q3d16f3k.o",
+      "row": 802
+    },
+    {
+      "ctime_ns": 1793507879651374868,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/9ago8yh8fxsh8vbog3iqi4ky8.o",
+      "row": 803
+    },
+    {
+      "ctime_ns": 1793507879718073618,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/9b1yrz3219gteweiu2id0lax3.o",
+      "row": 804
+    },
+    {
+      "ctime_ns": 1793507879786264962,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/9b42btd8v3pd08no732bk5rvx.o",
+      "row": 805
+    },
+    {
+      "ctime_ns": 1793507879856777236,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/9jxrtprjp525l0d7jqghf0k9k.o",
+      "row": 806
+    },
+    {
+      "ctime_ns": 1793507879926575422,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/9vsj0qolb3ensfzc8vzotplqa.o",
+      "row": 807
+    },
+    {
+      "ctime_ns": 1793507879996081107,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/9zwzn5nts0xkvd7om3ldc3yrl.o",
+      "row": 808
+    },
+    {
+      "ctime_ns": 1793507880065461375,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/a23r8e90f1vp9r37gvexdjayk.o",
+      "row": 809
+    },
+    {
+      "ctime_ns": 1793507880133984262,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/a7jy4rhbtikcov064l4yt3l4q.o",
+      "row": 810
+    },
+    {
+      "ctime_ns": 1793507880204407786,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/a8q4o571bjg87f1vtgi5rlwhs.o",
+      "row": 811
+    },
+    {
+      "ctime_ns": 1793507880272795171,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/aan8lvk8uf0ess92wk1n4qfw2.o",
+      "row": 812
+    },
+    {
+      "ctime_ns": 1793507880341061973,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/adoizlbkm712g24uae8d33mg6.o",
+      "row": 813
+    },
+    {
+      "ctime_ns": 1793507880409339526,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/aobz3mdlny6pmrj5q2ui6mv3z.o",
+      "row": 814
+    },
+    {
+      "ctime_ns": 1793507880477012366,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/asi8y8ejx7d79suhvhy7huyfn.o",
+      "row": 815
+    },
+    {
+      "ctime_ns": 1793507880546583717,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/atja7pzjbtuhamsqfhi1h40z9.o",
+      "row": 816
+    },
+    {
+      "ctime_ns": 1793507880614101931,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/b7c7o13a39o7topzaqyj5f2us.o",
+      "row": 817
+    },
+    {
+      "ctime_ns": 1793507880683231781,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/b7rpc8p9nclt0hrhailbworq9.o",
+      "row": 818
+    },
+    {
+      "ctime_ns": 1793507880751230997,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/b8brs2w9fgq7ylfcfzrxnbx6m.o",
+      "row": 819
+    },
+    {
+      "ctime_ns": 1793507880818660669,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/b9400c2dkfy7vjh0ucaixv8ev.o",
+      "row": 820
+    },
+    {
+      "ctime_ns": 1793507880886959513,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/b9fqp4nq92oeu22ebeiado0ur.o",
+      "row": 821
+    },
+    {
+      "ctime_ns": 1793507880955283482,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/bbbpq4vp0tvp08umybtsl1fr3.o",
+      "row": 822
+    },
+    {
+      "ctime_ns": 1793507881023889244,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/bhsr6k0qiavwpuk06u1x2jxq4.o",
+      "row": 823
+    },
+    {
+      "ctime_ns": 1793507881092607466,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/bihkx0j25z9bl1tg728k67vwb.o",
+      "row": 824
+    },
+    {
+      "ctime_ns": 1793507881160815684,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/bqqm9fgc6tt9yxb8452pbwh1o.o",
+      "row": 825
+    },
+    {
+      "ctime_ns": 1793507881229163944,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/bs6b77x0o0bwuplcz2wmg65lq.o",
+      "row": 826
+    },
+    {
+      "ctime_ns": 1793507881296910368,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/bvufd0wy16t7980jl410e521d.o",
+      "row": 827
+    },
+    {
+      "ctime_ns": 1793507881364525874,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/bx8y62fdpfbinmkcz01fw9ozi.o",
+      "row": 828
+    },
+    {
+      "ctime_ns": 1793507881431980379,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/bxgyyzzrdt3tgbdm384bje6z3.o",
+      "row": 829
+    },
+    {
+      "ctime_ns": 1793507881500476849,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/bxrk157l4ga0xbu0ygfwcqn69.o",
+      "row": 830
+    },
+    {
+      "ctime_ns": 1793507881568762943,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/c8d7t4lcxxkmsj4b56aqedbir.o",
+      "row": 831
+    },
+    {
+      "ctime_ns": 1793507881635991779,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/cavmaq2tgyaci5higlb5jbo8k.o",
+      "row": 832
+    },
+    {
+      "ctime_ns": 1793507881708035021,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/ccujm7jsoxt5iban1xbadfsxr.o",
+      "row": 833
+    },
+    {
+      "ctime_ns": 1793507881775567402,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/cf6ixt7sbiyoe3m5012w1bwzc.o",
+      "row": 834
+    },
+    {
+      "ctime_ns": 1793507881845445839,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/clwt6uy8vxcrhcre08u2eu7y3.o",
+      "row": 835
+    },
+    {
+      "ctime_ns": 1793507881914195352,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/cnjevv8m0vyoelbzye5qtbju4.o",
+      "row": 836
+    },
+    {
+      "ctime_ns": 1793507881982297986,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/cnklhwfxbojtbv6t1it5jcbbx.o",
+      "row": 837
+    },
+    {
+      "ctime_ns": 1793507882049213571,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/cnoo79v5ch8ye7lq6vw264bwi.o",
+      "row": 838
+    },
+    {
+      "ctime_ns": 1793507882116171614,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/co0zj1q5bpv637ex8jme8fbnr.o",
+      "row": 839
+    },
+    {
+      "ctime_ns": 1793507882184480792,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/cpvcbpj8w6cf78a4wi8mqf3hn.o",
+      "row": 840
+    },
+    {
+      "ctime_ns": 1793507882253817100,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/cvj64sguc4cminloinnreeqop.o",
+      "row": 841
+    },
+    {
+      "ctime_ns": 1793507882325883467,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/d2ynyqle0w8b8n3m6mkab80ys.o",
+      "row": 842
+    },
+    {
+      "ctime_ns": 1793507882395036233,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/dc2ypdh3pnmpyqty04ann919f.o",
+      "row": 843
+    },
+    {
+      "ctime_ns": 1793507882463321243,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/ddfiq6vfue1phe3w10azqjeg1.o",
+      "row": 844
+    },
+    {
+      "ctime_ns": 1793507882529917409,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/dh4clhd9tlgj4ui2ojn16pbye.o",
+      "row": 845
+    },
+    {
+      "ctime_ns": 1793507882596358908,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/dpfqgdul392sfv5b44drfrv0g.o",
+      "row": 846
+    },
+    {
+      "ctime_ns": 1793507882663687870,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/du9xr4yhlzzo67t811kafejph.o",
+      "row": 847
+    },
+    {
+      "ctime_ns": 1793507882731573961,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/dzyfynuxv9lcggm0iuzh32b8k.o",
+      "row": 848
+    },
+    {
+      "ctime_ns": 1793507882799972722,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/e21fmim8dpt0p4qllwbayr6yw.o",
+      "row": 849
+    },
+    {
+      "ctime_ns": 1793507882868781235,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/efkc99y6rdwhmnv1ofk5ilj0r.o",
+      "row": 850
+    },
+    {
+      "ctime_ns": 1793507882949109404,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/egk1j6y0tez9irkwucmwy28oh.o",
+      "row": 851
+    },
+    {
+      "ctime_ns": 1793507883019246425,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/ei8k77a5stw061f1r5snhd75f.o",
+      "row": 852
+    },
+    {
+      "ctime_ns": 1793507883088086439,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/eqsdzf0z779vt7432hpv25r48.o",
+      "row": 853
+    },
+    {
+      "ctime_ns": 1793507883156054989,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/ew0ljp3o08wx8m72xjlc79e2n.o",
+      "row": 854
+    },
+    {
+      "ctime_ns": 1793507883225114004,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/exhwctxtj8cwdmsxjbrzwywsh.o",
+      "row": 855
+    },
+    {
+      "ctime_ns": 1793507883295354901,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/ez1698nkppx25qyj15fd0hpen.o",
+      "row": 856
+    },
+    {
+      "ctime_ns": 1793507885506349133,
+      "current_nlink": 1,
+      "known_deleted_aliases": 1,
+      "old_nlink": 2,
+      "path": "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug/incremental/granular_trace-2zwyni4jw2gxa/s-hnc5bkj5rv-0p502am-7q7st07rkj2909x2rljnf8msa/metadata.rmeta",
+      "row": 857
+    }
+  ],
+  "removed_logical_bytes": 106583104,
+  "status": "READ_ONLY_PARTIAL_RECONCILIATION_CONSISTENT_NOT_RESUMED"
+}

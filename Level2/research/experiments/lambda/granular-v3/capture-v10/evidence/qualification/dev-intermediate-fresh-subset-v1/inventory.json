@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 3607,
+      "path": "evidence/qualification/dev-intermediate-fresh-subset-v1/README.md",
+      "sha256": "2b4a8f536f9722c89c23d271e6bf14fadb17c6ca84e5131af15783da17664788"
+    },
+    {
+      "bytes": 9105,
+      "path": "evidence/qualification/dev-intermediate-fresh-subset-v1/subset.py",
+      "sha256": "5bee17fdfff4a79eff97e930ae1493b5ff981b5f4d19b6e84c09efa10916762e"
+    },
+    {
+      "bytes": 156,
+      "path": "evidence/qualification/dev-intermediate-fresh-subset-v1/test-execution.json",
+      "sha256": "e7c223b9923ca7465434d24d1c0e183799fe69e7879bb0d2518c5276133c5f51"
+    },
+    {
+      "bytes": 2980,
+      "path": "evidence/qualification/dev-intermediate-fresh-subset-v1/test_subset.py",
+      "sha256": "c7c3f89567e53109a4ffc823d6b610a192ae759b8eb57b459d046d7c7c541140"
+    }
+  ],
+  "status": "SOURCE_ONLY_NOT_PREPARED_OR_APPLIED"
+}

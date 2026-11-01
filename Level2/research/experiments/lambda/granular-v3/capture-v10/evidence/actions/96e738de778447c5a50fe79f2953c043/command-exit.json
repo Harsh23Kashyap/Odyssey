@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/dev-intermediate-fresh-subset-v1/subset.py",
+    "--prepare",
+    "--output",
+    "evidence/qualification/dev-intermediate-fresh-subset-subjects-v1/after-partial-1/pins.json"
+  ],
+  "completed_utc_ns": 1793508647240428000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "9f0161dbf5774ef202f134469f9a7c4ff4ec2a888b57394276af87d71b4104d7"
+}

@@ -1,0 +1,47 @@
+{
+  "actual_diagnostic_run_by_reviewer": false,
+  "actual_source_install_approved": false,
+  "admission": false,
+  "blocking_findings": [],
+  "classifier_ref": {
+    "bytes": 17257,
+    "path": "evidence/qualification/model-input-binding-generator-candidate-v2/prepare_binding.py",
+    "sha256": "49833fc421d24d432edb333dd441af08e14132ee4168ce50149d1a6a0ccfa135"
+  },
+  "inventory_ref": {
+    "bytes": 1409,
+    "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2/inventory.json",
+    "sha256": "001db57548960709bfc1a03f1ae8b02d645a837d8fffcca6a37d55e7fb2b0a78"
+  },
+  "limits": [
+    "Trusted bootstrap imports/reference reads/classifier loading precede barrier; barrier applies to load_pair, not arbitrary hostile Python or ctypes/direct syscall sandboxing. Standard-library sys.audit coverage is the stated boundary.",
+    "Classifier internally resolves paths for alias classification; no actual protected namespace is intentionally probed by this review or diagnostic route.",
+    "SDK denial is controller session_clients plus network audit refusal; sdk_calls:0 is intended no-cloud-operation scope, not general hostile-library instrumentation.",
+    "Body equality does not provide an atomic filesystem snapshot; no sourceproof/rolequalification/gate/permission is issued."
+  ],
+  "required_actual_conditions": [
+    "Root separately schedules controlled diagnostic against stable input context; no active mutation or body-check atomicity claim.",
+    "Use pinned dependency environment, Python -B; preserve stdout/stderr and record this as diagnostic only.",
+    "Full managed-source installation/localqualification/freeze/build/nativeproof/canonical/gate renewal and actual strict installed-role qualification remain required; exploratory completion cannot supply admission."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_TRUSTED_READONLY_EXPLORATORY_DIAGNOSTIC_NOT_QUALIFICATION",
+  "tests": {
+    "command": "python3 -B -m unittest discover -s evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2 -p 'test_*.py'",
+    "exit_code": 0,
+    "passed": 6,
+    "scope": "synthetic roots only; actual root loader not executed",
+    "seconds": 0.05
+  },
+  "tool_ref": {
+    "bytes": 5257,
+    "path": "evidence/qualification/auxiliary-projection-exploratory-diagnostic-v2/diagnose.py",
+    "sha256": "ccc6a03edf2f103c56b566f96a40aa99a514126654eff56748cef654be5b8c5b"
+  },
+  "verified": [
+    "Both V1 findings fixed: exact protected-data classifier denies raw/attempt reserve and confirmation namespaces across sibling roots; symlink leaf/ancestor and unscoped FD open refusals added.",
+    "Metadata mutation events including utime/chmod/chown/xattrs/truncate/chflags/cwd changes denied; synthetic mtime remains unchanged. Normal source sealed.rs and ordinary reserve-named qualification metadata remain readable.",
+    "Exact candidate and real driver identities retained; only temporary load_output_role function replacement, real installed module origin preserved, restoration in finally. No proof/sourcepin edits or fake __file__.",
+    "Diagnostic status and admission=false retained for loader success/failure; fourteen exact input body refs freshly compared before/after. Writes/network/process starts denied during actual load_pair."
+  ]
+}

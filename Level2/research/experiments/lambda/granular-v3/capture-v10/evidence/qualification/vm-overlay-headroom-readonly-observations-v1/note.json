@@ -1,0 +1,25 @@
+{
+  "status": "READ_ONLY_NOT_RECLAIM_ADMISSION",
+  "tool_chunks": [
+    "c72ff9",
+    "99e3a3"
+  ],
+  "selected": [
+    {
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/guest.qcow2",
+      "logical_allocated": 1092026368,
+      "nlink": 1,
+      "mode": "0600"
+    },
+    {
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+      "logical_allocated": 1086193664,
+      "nlink": 1,
+      "mode": "0600"
+    }
+  ],
+  "header_only": "qemu-img info reports dirtyfalse/corruptfalse,16GiBvirtual and exact sharednoblebase; no hugehash performed.",
+  "active_direct_ref_hits": 0,
+  "scope_gap": "Directfreeze/canonical/gate refabsence is notglobalproof; historicalparentseal/VMbackingchain exists. PreviousS3uploads listguestresults/logs/tools,notguest.qcow2 body. No upload/fullGET/restoreproof forselectedoverlays established.",
+  "decision": "Preserve overlays/base/archiveproofs. Prioritize exactrebuildablecompilerintermediates; noimageoffload/delete."
+}

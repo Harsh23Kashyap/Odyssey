@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json",
+      "bytes": 5143,
+      "sha256": "38a8a41fac11a00bd6371e5112ad12f16daa65aed35ee6475c64ae73640d4778"
+    }
+  ]
+}

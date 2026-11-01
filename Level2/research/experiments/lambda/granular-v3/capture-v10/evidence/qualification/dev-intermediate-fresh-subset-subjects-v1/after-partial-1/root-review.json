@@ -1,0 +1,28 @@
+{
+  "created_utc_ns": 1793508742804610000,
+  "independent_source_review_ref": {
+    "bytes": 3510,
+    "path": "evidence/qualification/dev-intermediate-fresh-subset-independent-review-v1/review.json",
+    "sha256": "33e7cbe538001f17515d2479f0dedab6034ef0bd019eeea7e0a17fba0e3358c6"
+  },
+  "metadata_reserve_bytes": 167772160,
+  "preparation_terminal_ref": {
+    "bytes": 939,
+    "path": "evidence/actions/96e738de778447c5a50fe79f2953c043/terminal.json",
+    "sha256": "7cb42f454b878af9d15cbb6b41c288ba744017a9c2b98c7eea9576523718909f"
+  },
+  "restore_headroom_only": true,
+  "scope": "Only these 350 untouched, unique nlink-1 compiler intermediates; original fixed scope and all fresh body/stat/reference/protected guards retained. Excludes every inode group affected by the first partial cleanup. New transaction only; original failure remains preserved. No dispatch admission.",
+  "selection_ref": {
+    "bytes": 131140,
+    "path": "evidence/qualification/dev-intermediate-fresh-subset-subjects-v1/after-partial-1/pins.json",
+    "sha256": "d9b647e672d2db121ca9cdcf3f8b84f79a4a535ce92a80b6c2e413c1126eb3c8"
+  },
+  "status": "ROOT_APPROVED_EXACT_DEV_INTERMEDIATE_FRESH_SUBSET_UNLINK",
+  "tool_ref": {
+    "bytes": 9105,
+    "path": "evidence/qualification/dev-intermediate-fresh-subset-v1/subset.py",
+    "sha256": "5bee17fdfff4a79eff97e930ae1493b5ff981b5f4d19b6e84c09efa10916762e"
+  },
+  "worker_dispatch_floor_bytes": 51539607552
+}

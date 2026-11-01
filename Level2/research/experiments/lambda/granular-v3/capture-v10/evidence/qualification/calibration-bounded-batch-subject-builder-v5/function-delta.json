@@ -1,0 +1,18 @@
+{
+  "changed": [
+    "propose",
+    "validate_output"
+  ],
+  "added": [],
+  "unchanged": [
+    "need",
+    "sha",
+    "reference",
+    "load_runner",
+    "capture_preflight",
+    "collect_context",
+    "verify_independent_assessment",
+    "prepare",
+    "main"
+  ]
+}

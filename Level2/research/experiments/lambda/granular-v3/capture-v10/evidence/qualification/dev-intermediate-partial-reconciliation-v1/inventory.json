@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 2817,
+      "path": "evidence/qualification/dev-intermediate-partial-reconciliation-v1/README.md",
+      "sha256": "964fee7564c0c0c6a156ffd5dacc61e31e25c30c72f6fc4bf581a0b8600fc5ac"
+    },
+    {
+      "bytes": 7290,
+      "path": "evidence/qualification/dev-intermediate-partial-reconciliation-v1/check.py",
+      "sha256": "9399fbd38ceb7887a7c63bde508069d8813253161856a3f9cceb9886aae258f7"
+    },
+    {
+      "bytes": 149,
+      "path": "evidence/qualification/dev-intermediate-partial-reconciliation-v1/test-execution.json",
+      "sha256": "5d225c4f8947f4d9d61b99dfaeb3ddb553485e118f956778b2c52e0c4ae81e57"
+    },
+    {
+      "bytes": 2423,
+      "path": "evidence/qualification/dev-intermediate-partial-reconciliation-v1/test_check.py",
+      "sha256": "92a7800b76714128d27d72263058352fe5bea41b53d3efdda9611a607a99eb1f"
+    }
+  ],
+  "status": "SOURCE_ONLY_READONLY_CHECKER_NOT_EXECUTED"
+}

@@ -1,0 +1,9 @@
+{
+  "tool_chunk": "8efa31",
+  "tests": 13,
+  "seconds": 0.073,
+  "result": "PASS",
+  "actual_rg_in_temp_negatives": true,
+  "actual_unlink": false,
+  "actual_sdk": false
+}

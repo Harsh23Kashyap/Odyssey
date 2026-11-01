@@ -1,0 +1,32 @@
+{
+  "changed": [
+    "require_clean",
+    "transaction",
+    "check_previous_batch",
+    "execute",
+    "main",
+    "check_recovered_predecessor"
+  ],
+  "added": [
+    "validate_empty_pause",
+    "require_restored_cache",
+    "check_empty_cache_pause"
+  ],
+  "unchanged": [
+    "need",
+    "digest",
+    "encoded",
+    "contained",
+    "checked",
+    "fsync_dir",
+    "create",
+    "snapshot",
+    "reviewed_limit",
+    "check_first_assessment",
+    "validate_subject",
+    "local_reference",
+    "runtime_metadata",
+    "native_preflight",
+    "validate_recovered_records"
+  ]
+}

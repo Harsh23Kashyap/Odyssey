@@ -1,0 +1,50 @@
+{
+  "actual_operations_by_reviewer": {
+    "SDK": false,
+    "deletion": false,
+    "prepare": false,
+    "root_lock": false,
+    "selected_payload_hashing": false,
+    "source_or_gate_change": false
+  },
+  "actual_root_prerequisites": [
+    "Prepare actual fresh subject only after stable operational context and released campaign lock; actual preparation still performs full remaining reconciliation/hash/census.",
+    "Read exact prepared document/count/bytes/protected identities and obtain separate root execution review before any apply. This source review creates no selection or approval.",
+    "If any unknown reference, source/protected drift or remaining identity mismatch appears, refuse; no additional self metadata exception without separate finite review."
+  ],
+  "actual_unlink_approved": false,
+  "blocking_source_findings": [],
+  "dispatch_admitted": false,
+  "inventory_ref": {
+    "bytes": 885,
+    "path": "evidence/qualification/dev-intermediate-fresh-subset-v1/inventory.json",
+    "sha256": "e7c4d406d78a303c5f294f4e161ed166c1cd3d3db89860212917fa49ca041269"
+  },
+  "limits": [
+    "Six tests do not execute actual apply transaction or top-level full reconciliation context; those exact helper checks remain actual root prerequisites.",
+    "Original bounded JSON census limitations remain, including excluded snapshots/candidates/actions/text/extensionless history; no universal reference absence claim.",
+    "Regenerable compiler objects are not losslessly backed up; selected single-link eligibility does not promise exact physical free gain. Final floor check is mandatory.",
+    "Readonly reconciliation is consistency evidence, not proof against hostile concurrent same-process/filesystem interference."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_FRESH_UNTOUCHED_SUBSET_SOURCE_PREPARATION_NOT_ACTUAL_UNLINK_APPROVAL",
+  "tests": {
+    "exit_code": 0,
+    "passed": 6,
+    "scope": "small synthetic selection/provenance fixtures and exact helper identity only",
+    "seconds": 0.008
+  },
+  "tool_ref": {
+    "bytes": 9105,
+    "path": "evidence/qualification/dev-intermediate-fresh-subset-v1/subset.py",
+    "sha256": "5bee17fdfff4a79eff97e930ae1493b5ff981b5f4d19b6e84c09efa10916762e"
+  },
+  "verified": [
+    "Genuine5f712 reconciliation terminal exactSHA and STARTED/exit argv/log hashes required; full exact pinned readonly checker rerun before preparation/application, not receipt alone.",
+    "Entire dev/inode groups touched by first486 rows excluded, including all surviving aliases. Remaining candidate rows fullstat/body checked against original inventory; only nlink1 eligible. No derivedctime exception is used for new deletion candidates.",
+    "Fresh subject restricted to new namespace, statusNOT_APPROVED; apply requires separate exact root review binding selection/tool/restorepolicy. Recomputes exact same document and protected context before any intent. No old transaction resume.",
+    "Census retains original scope and exact oldselection exemption, adds exact oldintent/972progress hashes and at most one verified selection document; no namespace exemption.",
+    "Genuine campaign lock, noACK/protectedsource/build/ledgers/stop, compiler/git/symlink/nonexec/root checks retained; each unlink repeats fullstat/body/nlink1 validation and durable progress/fsync.",
+    "160MiB metadata reserve required before metadata publication/each unlink, final48GiB floor measured; failure leaves manual reconciliation state, never dispatch admission."
+  ]
+}

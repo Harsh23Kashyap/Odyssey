@@ -1,0 +1,7 @@
+{
+  "path": "evidence/qualification/model-input-binding-generator-candidate-v2/prepare_binding.py",
+  "bytes": 17257,
+  "sha256": "49833fc421d24d432edb333dd441af08e14132ee4168ce50149d1a6a0ccfa135",
+  "entry": "protected_data_path",
+  "module_import_only_no_main": true
+}

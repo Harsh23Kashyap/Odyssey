@@ -1,0 +1,45 @@
+{
+  "actual_operations": {
+    "SDK": false,
+    "full_native_proof": false,
+    "gates_or_source_changed": false,
+    "install": false,
+    "root_lock": false
+  },
+  "blocking_source_findings": [],
+  "cloud_admission": false,
+  "installation_approved": false,
+  "inventory_ref": {
+    "bytes": 2306,
+    "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/inventory.json",
+    "sha256": "fdbed16d7f45f50b29cd9d802da923730971e3718eb5ca92b719cf08ce7c3680"
+  },
+  "missing_actual_authorities": [
+    "Genuine new finite64 review and canonical-shaped pointer plus independent actual parser check.",
+    "Fresh current68bf/628-to-projected native proof with full24413 maps/ZIP/runtime checks and separately valid generic8e scope. Prior731/c21 proof is not applicable.",
+    "New exact four-operation transaction/context/provenance wrapper with current before-images and full partial-resume source validation; do not run stale25-operation/c21 wrappers or merely change count constants.",
+    "Actual installation/localqualification/sourcefreeze/buildreuse/canonical lineage/currentgates/operational identities must be renewed normally.",
+    "Exploratory role diagnostic may expose additional strict-loader blockers; source-only candidate is not sole-fix or actual W/T qualification proof."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_FINITE_SOURCE_TRANSITION_CANDIDATE_NOT_INSTALLABLE_YET",
+  "tests": {
+    "exit_code": 0,
+    "passed": 3,
+    "scope": "finite structural/pure native classifier fixture only",
+    "seconds": 0.016
+  },
+  "transition_ref": {
+    "bytes": 4498,
+    "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/transition.json",
+    "sha256": "01fd58c008b7574b44a4dac3be7857fc8d5eb7fc866172322e77028eeb427a0b"
+  },
+  "verified": [
+    "Worker-role candidate exact previously reviewed b063 projection bytes.",
+    "Admission entire source differs only by exact one historical2aad reference append; existing three refs and read/hash validation remain unchanged. No generic path/code exclusion added.",
+    "Actual current68bf freeze contains exactly matching2aad row, archived snapshot and live review bytes/hash/size checked. This is retained source compatibility review metadata, not arbitrary executable code.",
+    "Finite64 managed set preserved; only worker_roles/admission managed hashes renewed; original declared/history/policy identities unchanged.",
+    "Actual issuer/runtime pin-map bytes unchanged and neither changed source path appears in their entries; no gratuitous pin renewal needed.",
+    "Pure actual native classifier excludes exact declared review path and retains Rust/vendor/config/Cargo/toolchain/unrelated-review classification; no full24413 native map proof claimed."
+  ]
+}

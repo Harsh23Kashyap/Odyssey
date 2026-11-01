@@ -1,0 +1,111 @@
+{
+  "ack_removed": true,
+  "continuation_blocker": {
+    "condition": "check_previous_batch requires truthy outcomes list even when latest terminal.new_attempt_ids is empty.",
+    "line": 137,
+    "path": "evidence/qualification/calibration-bounded-batch-resume-v4/resume_batch.py",
+    "required_successor": "Finite independently reviewed exact zero-set native-cache-pause predecessor branch binding actual COMPLETED transaction, native PAUSED_LOCAL_ARCHIVE_CACHE result, identical ledger checkpoint, zero new IDs, cleanup and recovered local-cache/headroom proof before fresh subject/root approval. No generic failure waiver or blind retry."
+  },
+  "counts": {
+    "after_dispatches": 232,
+    "before_dispatches": 232,
+    "existing_ledger_record_counts": {
+      "DISPATCH": 232,
+      "OUTCOME": 230,
+      "RESOLUTION": 2
+    },
+    "new_dispatches": 0,
+    "new_outcomes": 0,
+    "new_resolutions": 0
+  },
+  "evidence_refs": [
+    {
+      "bytes": 34568,
+      "path": "evidence/control/calibration-bounded-batch-v4/e2fb142fe93b4fd8a670d7d3cbb65613/intent.json",
+      "sha256": "e72a25b2c28793b24b465680d36874ba021339d74efc9387632a54ade6837175"
+    },
+    {
+      "bytes": 414,
+      "path": "evidence/control/calibration-bounded-batch-v4/e2fb142fe93b4fd8a670d7d3cbb65613/terminal.json",
+      "sha256": "cb68611705fa08a57dc9bea0134eee96e39f8184714fde381d07e0e33a96e65e"
+    },
+    {
+      "bytes": 1497,
+      "path": "evidence/control/calibration-bounded-batch-v4/e2fb142fe93b4fd8a670d7d3cbb65613/ack-observed.json",
+      "sha256": "fa758cddf8d835e4b595aa9799f2be9ed012efdf8a58191b3280a1f5abe8944d"
+    },
+    {
+      "bytes": 1136,
+      "path": "evidence/actions/848503b0b434489bb2baf11b2bda7d8f/started.json",
+      "sha256": "93cec6114a022db722d00069bde86bab8d26f704db5d1b41d1481ab374ce0d84"
+    },
+    {
+      "bytes": 1262,
+      "path": "evidence/actions/848503b0b434489bb2baf11b2bda7d8f/terminal.json",
+      "sha256": "1e0ff2e647260deb00ed6f09430c50f8e2800ca4a2681f44cd6f3f06655cda9e"
+    },
+    {
+      "bytes": 849,
+      "path": "evidence/actions/848503b0b434489bb2baf11b2bda7d8f/command-exit.json",
+      "sha256": "aa54686ce633651138833682e39f5d6b33fb44845937f92cdf9022074042e3a6"
+    },
+    {
+      "bytes": 649,
+      "path": "evidence/actions/848503b0b434489bb2baf11b2bda7d8f/command.stdout.log",
+      "sha256": "62cd550bbc7532320e0f8047f5536940fec89a69f7e22df1557fb07a3b5bc8bd"
+    },
+    {
+      "bytes": 15470,
+      "path": "evidence/actions/889269e64bcb41e19fff388b5a161421/started.json",
+      "sha256": "615036b48b5a0e37118a434a5d6bcf810d55a660d782659433a0c422bce82017"
+    },
+    {
+      "bytes": 15961,
+      "path": "evidence/actions/889269e64bcb41e19fff388b5a161421/terminal.json",
+      "sha256": "66fc7e89180619e205e39e590bc265fc039515d3cc3dc9f97a489934b46140eb"
+    },
+    {
+      "bytes": 26480,
+      "path": "evidence/qualification/calibration-bounded-batch-resume-v4/resume_batch.py",
+      "sha256": "6c5901173e955a0f1af9e9493085f635498c98ea66c70710bcea3e6fb1f73cca"
+    }
+  ],
+  "ledger_checkpoint_ref": {
+    "bytes": 31372133,
+    "path": "evidence/raw/calibration.jsonl",
+    "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb"
+  },
+  "limits": [
+    "No actual SDK/full native preflight/multi-root budget recount/remote proof performed. No conclusion that cache/disk recovery is complete.",
+    "Ledger is bound by current immutable SHA/size checkpoint without copying its 31MB body. Future append does not rewrite this assessment.",
+    "No execution approval, gate/ACK/source/ledger changes or protected data access."
+  ],
+  "native_result": {
+    "block": "calibration",
+    "new_attempts": 0,
+    "reason": "VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY",
+    "retry_allowed": false,
+    "state": "PAUSED_LOCAL_ARCHIVE_CACHE"
+  },
+  "new_attempt_ids": [],
+  "next_batch_authorized": false,
+  "observations": [
+    "Live ledger SHA/size equals both transaction before and after SHA and native action output; ordered 232 DISPATCH IDs equal intent.before_dispatches exactly. No new outcome or resolution was fabricated.",
+    "Outer engineering command and native calibration action SUCCEEDED; transaction COMPLETED reflects clean CLI termination, not successful capture. Native result explicitly PAUSED_LOCAL_ARCHIVE_CACHE with zero attempts.",
+    "Original stop exact subject-bound bytes unchanged; ACK absent and terminal cleanup flags true."
+  ],
+  "original_stop_preserved": true,
+  "outcomes": [],
+  "retry_allowed": false,
+  "run_id": "e2fb142fe93b4fd8a670d7d3cbb65613",
+  "schema_version": 1,
+  "status": "INDEPENDENTLY_VERIFIED_BOUNDED_BATCH_ZERO_DISPATCH_LOCAL_ARCHIVE_CACHE_PAUSE",
+  "stop_ref": {
+    "bytes": 398,
+    "path": "evidence/control/stop-request.json",
+    "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+  },
+  "subject_sha256": "ada79e488963c4e6e55ee05c6edd2f5dc20a5c12cd7943a21d17147e74f1c437",
+  "terminal_path": "evidence/control/calibration-bounded-batch-v4/e2fb142fe93b4fd8a670d7d3cbb65613/terminal.json",
+  "terminal_sha256": "cb68611705fa08a57dc9bea0134eee96e39f8184714fde381d07e0e33a96e65e"
+}

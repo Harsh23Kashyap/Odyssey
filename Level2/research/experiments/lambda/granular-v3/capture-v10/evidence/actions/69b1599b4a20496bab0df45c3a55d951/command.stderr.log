@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py", line 106, in <module>
+    if a.apply:need(a.review is not None,'ROOT_REVIEW_REQUIRED');r=apply(REPO,ROOT,a.inventory,a.review,restore=a.restore_headroom_only)
+                                                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py", line 95, in apply
+    restore_space_guard(shutil.disk_usage(repo).free,restore);live_compile();p=validate_row(repo,row,names);live_compile();need(identity(p)==row['stat'],'FINAL_FILE_METADATA_CHANGED')
+                                                                               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py", line 34, in validate_row
+    p=clean_path(repo,row['path']);g=repo/'Level2/research/experiments/lambda/granular-v3';need(any(p.is_relative_to(g/x) for x in ROOTS),'OUTSIDE_EXACT_DEV_ROOTS');need(row['path'] not in tracked_names,'TRACKED_FILE_REFUSED');need(identity(p)==row['stat'],'FILE_METADATA_CHANGED');need(sha(p)==row['sha256'] and identity(p)==row['stat'],'FILE_BYTES_CHANGED');return p
+                                                                                                                                                                                                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/future-dev-intermediate-reclaim-v3/reclaim.py", line 16, in need
+    if not ok:raise ValueError(code)
+              ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: FILE_METADATA_CHANGED

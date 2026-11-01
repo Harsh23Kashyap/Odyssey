@@ -1,0 +1,10 @@
+{
+  "files": 350,
+  "logical_bytes": 265149551,
+  "selection_ref": {
+    "bytes": 131140,
+    "path": "evidence/qualification/dev-intermediate-fresh-subset-subjects-v1/after-partial-1/pins.json",
+    "sha256": "d9b647e672d2db121ca9cdcf3f8b84f79a4a535ce92a80b6c2e413c1126eb3c8"
+  },
+  "status": "FRESH_SUBSET_PREPARED_NOT_APPLIED"
+}

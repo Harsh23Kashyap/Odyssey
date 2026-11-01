@@ -1,0 +1,9 @@
+{
+  "chunk": "39d7ef",
+  "tests": 5,
+  "seconds": 0.015,
+  "result": "PASS",
+  "actual_checker_executed": false,
+  "actual_unlinks": 0,
+  "sdk": 0
+}

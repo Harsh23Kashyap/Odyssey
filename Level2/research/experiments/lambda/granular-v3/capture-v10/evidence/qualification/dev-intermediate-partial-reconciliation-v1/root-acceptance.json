@@ -1,0 +1,19 @@
+{
+  "assessment_output_ref": {
+    "bytes": 140669,
+    "path": "evidence/actions/5f7124d21a00491789228c0d73e225ca/command.stdout.log",
+    "sha256": "6757502a17cef544ad0a96066e95d3bce1439db301bffa22628953bf331bcd1d"
+  },
+  "blind_resume_authorized": false,
+  "created_utc_ns": 1793508231278251000,
+  "new_unlinks_authorized": false,
+  "original_failed_cleanup_preserved": true,
+  "reason": "Actual reviewed checker accounted for all 486 removed paths, all 4893 remaining bodies, exact known hard-link effects and unchanged protected source/accounting. This closes root uncertainty about the partial action only. Future cleanup needs a fresh exact selection/review. Query dispatch still requires genuine native cache/headroom and all scientific gates.",
+  "reconciliation_terminal_ref": {
+    "bytes": 808,
+    "path": "evidence/actions/5f7124d21a00491789228c0d73e225ca/terminal.json",
+    "sha256": "8a668457d21bd61561f077b5de14405106a831e7e24db9589e34f03b04caab09"
+  },
+  "status": "ROOT_ACCEPTED_EXACT_PARTIAL_RECONCILIATION_NO_FURTHER_UNLINK_AUTHORITY",
+  "worker_dispatch_admitted": false
+}

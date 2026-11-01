@@ -1,0 +1,133 @@
+--- v4/resume_batch.py
++++ v5/resume_batch.py
+@@ -2,8 +2,8 @@
+ import argparse,contextlib,hashlib,importlib.util,json,os,sys,time
+ from pathlib import Path
+ from unittest.mock import patch
+-CONDITIONS='evidence/qualification/calibration-bounded-batch-resume-v4/conditions.json'
+-CONDITIONS_SHA='1b6c3a052d0d209bc92d9ca7435d89a4fe383d69397b1ece2bb9d3638fe97e41'
++CONDITIONS='evidence/qualification/calibration-bounded-batch-resume-v5/conditions.json'
++CONDITIONS_SHA='5d902f4f58ca9431b1c690f70da0e9b4f41e6b50e129d714c788c1e850ae3e7a'
+ GUARD='evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py'
+ GUARD_SHA='fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24'
+ REVIEW_STATUS='ROOT_APPROVED_EXACT_BOUNDED_CALIBRATION_CLI_BATCH'
+@@ -45,7 +45,7 @@
+ def require_clean(root):
+  ack=root/'evidence/control/stop-resumed.json'
+  need(not ack.exists() and not ack.is_symlink(),'ONE_CALL_LEFTOVER_ACK_REQUIRES_RECOVERY')
+- for name in ('calibration-one-call','calibration-bounded-batch','calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4'):
++ for name in ('calibration-one-call','calibration-bounded-batch','calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4','calibration-bounded-batch-v5'):
+   folder=root/'evidence/control'/name
+   if folder.exists():
+    need(not folder.is_symlink(),'ONE_CALL_TRANSACTION_SYMLINK')
+@@ -59,7 +59,7 @@
+  with lock(root):
+   require_clean(root);validate()
+   stop=root/'evidence/control/stop-request.json';stop_raw=checked(root,subject['stop_request_ref'])
+-  before,ids=snapshot(root);directory=root/'evidence/control/calibration-bounded-batch-v4'/run_id
++  before,ids=snapshot(root);directory=root/'evidence/control/calibration-bounded-batch-v5'/run_id
+   need(not directory.exists(),'ONE_CALL_INTENT_ALREADY_EXISTS')
+   intent={'status':'STARTED','started_utc_ns':time.time_ns(),'subject_sha256':digest(encoded(subject)),'subject':subject,'actual_review':approval,'before_ledger_sha256':digest(before),'before_dispatches':ids}
+   create(directory/'intent.json',encoded(intent))
+@@ -123,6 +123,9 @@
+ 
+ def check_previous_batch(root,subject):
+  conditions=json.loads(checked(root,{'path':CONDITIONS,'bytes':contained(root,CONDITIONS).stat().st_size,'sha256':CONDITIONS_SHA}))
++ pause=conditions.get('empty_cache_pause_predecessor',{})
++ if subject['previous_batch_assessment_ref']==pause.get('assessment_ref'):
++  return check_empty_cache_pause(root,subject,pause)
+  recovery=conditions.get('recovered_predecessor',{})
+  if subject['previous_batch_assessment_ref']==recovery.get('failure_assessment_ref'):
+   return check_recovered_predecessor(root,subject,recovery)
+@@ -140,7 +143,7 @@
+  for outcome in outcomes:
+   qualification=outcome.get('qualification',{});need(qualification.get('benchmark_eligible')is True and qualification.get('qualification_errors')==[] and qualification.get('query_correct')is True,'PREVIOUS_OUTCOME_REQUIRES_NATIVE_REVIEW')
+  terminals=[]
+- for name in ('calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4'):
++ for name in ('calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4','calibration-bounded-batch-v5'):
+   folder=root/'evidence/control'/name
+   if folder.exists():
+    for directory in folder.iterdir():
+@@ -253,7 +256,7 @@
+  def invoke():
+   with patch.object(campaign,'campaign_lock',borrow_lock):campaign.main(subject['command'])
+  def validate():
+-  validate_subject(root,subject,review);native_preflight(root,subject,campaign,controller)
++  validate_subject(root,subject,review);native_preflight(root,subject,campaign,controller);require_restored_cache(root,campaign.configuration(root))
+  with guard.reserve_guards(campaign.configuration(root)):
+   result=transaction(root,subject,invoke,validate,own_lock,approval=review)
+  need(borrowed['calls']==1,'ONE_CALL_NATIVE_LOCK_NOT_USED')
+@@ -266,7 +269,7 @@
+   value=Path(value);value=value if value.is_absolute() else root/value
+   need(value.is_relative_to(root),'BATCH_INPUT_OUTSIDE_ROOT');relative=value.relative_to(root)
+   need(relative.is_relative_to(prefix),'BATCH_INPUT_NAMESPACE');return contained(root,str(relative))
+- subject=json.loads(input_path(args.subject,'evidence/qualification/calibration-bounded-batch-subjects-v4').read_bytes());review=json.loads(input_path(args.review,'evidence/qualification').read_bytes());print(json.dumps(execute(root,subject,review),sort_keys=True))
++ subject=json.loads(input_path(args.subject,'evidence/qualification/calibration-bounded-batch-subjects-v5').read_bytes());review=json.loads(input_path(args.review,'evidence/qualification').read_bytes());print(json.dumps(execute(root,subject,review),sort_keys=True))
+ 
+ 
+ def validate_recovered_records(rows,terminal,resolution_terminal,auditor_row,attempt):
+@@ -300,7 +303,7 @@
+     analysis=auditor['analysis_ledger'];analysis_raw=contained(root,analysis['path']).read_bytes()
+     need(len(analysis_raw)>=analysis['after_prefix_bytes'] and digest(analysis_raw[:analysis['after_prefix_bytes']])==analysis['after_prefix_sha256'] and analysis_raw[analysis['before_prefix_bytes']:analysis['after_prefix_bytes']]==auditor_raw,'RECOVERED_AUDITOR_LEDGER_PREFIX_CHANGED')
+     allterminals=[]
+-    for name in ('calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4'):
++    for name in ('calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4','calibration-bounded-batch-v5'):
+       folder=root/'evidence/control'/name
+       if folder.exists():
+        for directory in folder.iterdir():
+@@ -308,4 +311,55 @@
+     need(allterminals and max(allterminals)[1]==recovery['failed_terminal_ref']['path'],'RECOVERED_PREDECESSOR_NOT_LATEST')
+     return docs['failure_assessment_ref'],docs['resolution_assessment_ref']
+ 
++
++
++
++def validate_empty_pause(assessment,terminal,intent,native,raw,ids):
++ need(assessment.get('status')=='INDEPENDENTLY_VERIFIED_BOUNDED_BATCH_ZERO_DISPATCH_LOCAL_ARCHIVE_CACHE_PAUSE' and assessment.get('next_batch_authorized')is False and assessment.get('retry_allowed')is False,'EXACT_ZERO_CACHE_PAUSE_ASSESSMENT')
++ need(terminal.get('status')=='COMPLETED' and terminal.get('ack_removed')is True and terminal.get('stop_request_unchanged')is True and terminal.get('error')is None and terminal.get('new_attempt_ids')==[],'EXACT_EMPTY_CLEAN_TRANSACTION')
++ need(native.get('schema_version')==3 and native.get('status')=='SUCCEEDED'and native.get('operation')=='calibration' and native.get('exit_code')==0,'EXACT_NATIVE_CACHE_PAUSE_ACTION')
++ expected={'block':'calibration','new_attempts':0,'reason':'VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY','retry_allowed':False,'state':'PAUSED_LOCAL_ARCHIVE_CACHE'}
++ need(type(native.get('result',{}).get('new_attempts'))is int and native.get('result')==expected==assessment.get('native_result'),'EXACT_NATIVE_ZERO_CACHE_PAUSE')
++ need(assessment.get('outcomes')==[]and assessment.get('new_attempt_ids')==[],'NO_FAKE_EMPTY_OUTCOMES')
++ need(len(ids)==232 and ids==intent.get('before_dispatches') and terminal.get('before_dispatch_count')==terminal.get('after_dispatch_count')==232,'CACHE_PAUSE_DISPATCH_IDS_CHANGED')
++ need(digest(raw)==intent.get('before_ledger_sha256')==terminal.get('after_ledger_sha256')==assessment['ledger_checkpoint_ref']['sha256']and len(raw)==assessment['ledger_checkpoint_ref']['bytes'],'CACHE_PAUSE_LEDGER_CHANGED')
++ need(terminal.get('subject_sha256')==intent.get('subject_sha256')==assessment.get('subject_sha256'),'CACHE_PAUSE_SUBJECT_JOIN')
++ return True
++
++def require_restored_cache(root,cfg):
++ import remote_archive
++ value=remote_archive.policy(root,cfg);need(value is not None,'ACTUAL_CACHE_POLICY_REQUIRED')
++ allocation=remote_archive.original_proof_allocation(root,value)
++ with remote_archive._lock(root):
++  manifests=remote_archive._manifests(root,True,active_only=True)
++  for pointer,record in manifests:
++   folder=contained(root,pointer['path']).parent/'transactions'
++   need(not any(not (p.parent/'terminal.json').exists()for p in folder.glob('*/intent.json')),'CACHE_RESTORE_TRANSACTION_PENDING')
++  total,pinned=remote_archive._local_usage(root,manifests)
++  free=remote_archive.shutil.disk_usage(root).free
++  need(total<=allocation['trace_allowance_bytes']and free>=value['min_free_bytes'],'ACTUAL_CACHE_OR_HEADROOM_NOT_RESTORED')
++ return {'cache_policy':True,'combined_cap_preserved':allocation['approved_total_bytes']}
++
++def check_empty_cache_pause(root,subject,pause):
++ need(subject['previous_batch_independent_ref']==pause['assessment_ref'],'EXACT_EMPTY_PAUSE_INDEPENDENT_REQUIRED')
++ assessment=json.loads(checked(root,pause['assessment_ref']))
++ for reference in pause['evidence_refs']:checked(root,reference)
++ terminal=json.loads(checked(root,pause['transaction_terminal_ref']));intent=json.loads(checked(root,pause['transaction_intent_ref']));native=json.loads(checked(root,pause['native_action_terminal_ref']))
++ raw,ids=snapshot(root);validate_empty_pause(assessment,terminal,intent,native,raw,ids)
++ conditions=json.loads(checked(root,{'path':CONDITIONS,'bytes':contained(root,CONDITIONS).stat().st_size,'sha256':CONDITIONS_SHA}));history=conditions['recovered_predecessor']
++ for key,reference in history.items():
++  if key.endswith('_ref'):checked(root,reference)
++ validate_recovered_records([json.loads(line)for line in raw.splitlines()],json.loads(checked(root,history['failed_terminal_ref'])),json.loads(checked(root,history['resolution_terminal_ref'])),json.loads(checked(root,history['auditor_row_ref'])),history['attempt_id'])
++ # Same original STOP and complete context inputs; historical 5974/ff8 chain remains bound in conditions.
++ checked(root,assessment['stop_ref'])
++ need(not (root/'evidence/control/stop-resumed.json').exists()and not (root/'evidence/control/stop-resumed.json').is_symlink(),'CACHE_PAUSE_ACK_LEFTOVER')
++ terminals=[]
++ for name in ('calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4','calibration-bounded-batch-v5'):
++  folder=root/'evidence/control'/name
++  if folder.exists():
++   for directory in folder.iterdir():
++    path=directory/'terminal.json';value=json.loads(contained(root,str(path.relative_to(root))).read_bytes());terminals.append((value['completed_utc_ns'],str(path.relative_to(root))))
++ need(terminals and max(terminals)[1]==pause['transaction_terminal_ref']['path'],'EMPTY_PAUSE_NOT_LATEST')
++ return assessment,assessment
++
+ if __name__=='__main__':main()
