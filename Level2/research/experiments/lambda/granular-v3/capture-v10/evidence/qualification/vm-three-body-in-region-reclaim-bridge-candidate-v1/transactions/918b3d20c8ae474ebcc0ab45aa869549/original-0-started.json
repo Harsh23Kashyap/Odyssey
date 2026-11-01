@@ -1,0 +1,16 @@
+{
+  "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/guest.qcow2",
+  "sha256": "e402423b3f2cdbd97d582d3a4e750bc36e4b8d61129f58df921c6d5e3d73da79",
+  "stat": {
+    "allocated_bytes": 1092026368,
+    "bytes": 1092026368,
+    "ctime_ns": 1792522744589302761,
+    "dev": 16777230,
+    "gid": 20,
+    "ino": 115576770,
+    "mode": 33152,
+    "mtime_ns": 1792522744589302761,
+    "nlink": 1,
+    "uid": 501
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "command": "python3 -B -m unittest discover -s evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1 -p 'test_*.py'",
+  "passed": 7,
+  "exit_code": 0,
+  "scope": "Tiny metadata/tempfiles/real temp campaignlock; native proof/source/large-body/SDK context explicitly seamed. No actual root validators/body hashes/unlinks.",
+  "initial_fixture_errors": "2 missing original_plan_ref in tiny transaction state, corrected without operational rule changes.",
+  "actual_source_or_gate_change": false
+}

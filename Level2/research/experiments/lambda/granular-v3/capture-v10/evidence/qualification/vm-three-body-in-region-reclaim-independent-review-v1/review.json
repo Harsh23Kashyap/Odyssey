@@ -1,0 +1,56 @@
+{
+  "findings": [],
+  "fixed_counts": {
+    "current_derived_spools": 3,
+    "originals": 3,
+    "protected_accounting_transitions": 4,
+    "virtual_restoration_plans": 3
+  },
+  "independent_tests": {
+    "command": "python3 -B -m unittest discover -s evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1 -p 'test_*.py'",
+    "elapsed_seconds": 0.169,
+    "exit_code": 0,
+    "receipt_kind": "direct_local_exec_observation_not_native_action",
+    "scope": "tiny synthetic fixtures; genuine temp campaign lock; production validation and expensive guards are explicit seams",
+    "tests": 7,
+    "tool_chunk": "5fab46"
+  },
+  "inventory_ref": {
+    "bytes": 975,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/inventory.json",
+    "sha256": "aa4c4c98d4c716c8944a0fdf15553c6b62ff3266c53ec9647f5b77537ef57f8e"
+  },
+  "limitations": [
+    "This review does not execute actual validate or execute, rehash large bodies, run a full native source proof, use SDK, or acquire the actual campaign lock.",
+    "Actual root approval must bind current exact settlement, proof assessment, source tool and spool metadata; this document is not that approval.",
+    "Local spool hash/decode and original body checks remain mandatory at actual execution. Tests do not substitute for those checks.",
+    "Irreversible partial failure requires manual reconciliation; no automatic resume or retry.",
+    "CLI review-ref is a trusted root-supplied local ref-document argument; this tool is not a sandbox against an adversarial root CLI argument."
+  ],
+  "no_actual_reclaim_performed": true,
+  "no_gate_or_source_change": true,
+  "no_sdk_performed": true,
+  "reviewed_at_utc": "2026-11-01T09:28:42.437310+00:00",
+  "schema_version": 1,
+  "source_checks": {
+    "all_four_inventory_members_fresh_size_sha_verified": true,
+    "complete_bridge_and_tests_read": true,
+    "durable_started_done_and_failure_manual_reconciliation": true,
+    "exact_reference_census_rechecked_with_only_durable_known_metadata_refs": true,
+    "failed_ranged_action_not_accepted_as_success": true,
+    "fresh_source_validation_after_originals_before_any_derived_spool_unlink": true,
+    "hard_pinned_actual_independent_small_proof_assessment_required": true,
+    "minimum_final_48_gib_and_metadata_reserve_unchanged": true,
+    "native_accounting_rows_no_refund_and_four_exact_append_transitions_required": true,
+    "original_identity_hash_liveness_git_untracked_checks_before_each_unlink": true,
+    "qualified_function_code_configuration_and_full_get_decode_virtual_three_proof_required": true,
+    "remaining_static_protected_identities_rechecked": true,
+    "strict_genuine_operator_action_started_terminal_command_exit_log_and_stdout_receipt_join": true
+  },
+  "status": "BOUNDED_GO_SOURCE_ONLY_NOT_ACTUAL_RECLAIM_AUTHORIZATION",
+  "tool_ref": {
+    "bytes": 20066,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/reclaim.py",
+    "sha256": "11b6cfb5da5b62d2dd8c7792510be1ed3fe1f3bbc614b2768549122823685a57"
+  }
+}

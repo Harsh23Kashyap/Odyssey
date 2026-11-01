@@ -1,0 +1,16 @@
+{
+  "path": "evidence/qualification/vm-three-body-preservation/after-v5-offload-1/remote-fullget.tar.gz",
+  "sha256": "c4cf781081cfac4d34a2fd735f996f718bf7c7c4a82f645b6e55a77fedb1a976",
+  "stat": {
+    "allocated_bytes": 1326448640,
+    "bytes": 1311878320,
+    "ctime_ns": 1793522157053143501,
+    "dev": 16777230,
+    "gid": 20,
+    "ino": 130304015,
+    "mode": 33188,
+    "mtime_ns": 1793522157053143501,
+    "nlink": 1,
+    "uid": 501
+  }
+}

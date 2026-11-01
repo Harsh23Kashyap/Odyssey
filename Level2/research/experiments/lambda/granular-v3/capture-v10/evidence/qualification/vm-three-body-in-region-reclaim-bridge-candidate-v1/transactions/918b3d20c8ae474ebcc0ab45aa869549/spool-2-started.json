@@ -1,0 +1,16 @@
+{
+  "path": "evidence/qualification/vm-three-body-preservation/after-v5-fresh-ranges-1/fresh-object.tar.gz",
+  "sha256": "8a11745aff1139bf7436d1952d0a20620f4997a5541da576e3527f6c9cf4bdf1",
+  "stat": {
+    "allocated_bytes": 70320128,
+    "bytes": 1481913275,
+    "ctime_ns": 1793522986413316125,
+    "dev": 16777230,
+    "gid": 20,
+    "ino": 130316752,
+    "mode": 33152,
+    "mtime_ns": 1793522986413316125,
+    "nlink": 1,
+    "uid": 501
+  }
+}

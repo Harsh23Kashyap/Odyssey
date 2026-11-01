@@ -1,0 +1,23 @@
+{
+  "action_id": "9602ffc8a35447b5859c42c237e910fd",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-W",
+    "error",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793525172543540000,
+  "status": "STARTED",
+  "why": "Root verify frozen finite in-region reclaim packet hashes and seven bounded negative/transaction tests before any real deletion"
+}

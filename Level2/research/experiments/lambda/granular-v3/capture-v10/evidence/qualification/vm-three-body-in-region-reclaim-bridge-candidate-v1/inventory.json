@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "bytes": 5496,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/README.md",
+      "sha256": "474f8b1c96b6cfe3ed2f5b13f19abdaa428386167d095f1cee31deb1ac156d41"
+    },
+    {
+      "bytes": 542,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/TESTS.json",
+      "sha256": "2093609e770c1a66a1c17be8f699914f2a81d56fb550a05d97cbe6519c925b1d"
+    },
+    {
+      "bytes": 20066,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/reclaim.py",
+      "sha256": "11b6cfb5da5b62d2dd8c7792510be1ed3fe1f3bbc614b2768549122823685a57"
+    },
+    {
+      "bytes": 9482,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/test_reclaim.py",
+      "sha256": "4883710105f72e2311a21ecfafe894e75682122c78911f6f0f5b514e2c16ca36"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_RECLAIM_APPROVAL"
+}

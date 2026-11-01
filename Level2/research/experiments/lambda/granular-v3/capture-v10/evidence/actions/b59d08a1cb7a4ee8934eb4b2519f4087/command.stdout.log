@@ -1,0 +1,16 @@
+{
+  "derived_spools_removed": 3,
+  "dispatch_admitted": false,
+  "four_ledger_prefix_transition_preserved": true,
+  "free_after": 54159011840,
+  "original112_unchanged_claimed": false,
+  "originals_removed": 3,
+  "root_review_ref": {
+    "bytes": 4339,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-approvals-v1/actual-1/root-review.json",
+    "sha256": "6fe8aad0c10bcd8b3a8d183d1fcbeb03f9cabb2cb4af67c0f17af76dc3758e81"
+  },
+  "status": "IN_REGION_PROOF_PRESERVED_THREE_ORIGINALS_THREE_SPOOLS_REMOVED",
+  "transaction": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549",
+  "worker_floor_bytes": 51539607552
+}

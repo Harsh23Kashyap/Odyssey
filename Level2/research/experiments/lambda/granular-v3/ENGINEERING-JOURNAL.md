@@ -10,7 +10,7 @@
 - **Fixed-cap limitation:** Q6/SF1/3072 MB/N1 exhausted eight attempts with two retained observations. Feasibility remains UNKNOWN. No extra attempt, zero-time sample, fabricated third repetition or infeasibility claim is authorized by this panel. Native block accounting reports exhausted cells separately from completed cells.
 - **Installed source:** minimal V6 remains unchanged: source freeze `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`, build `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`, canonical `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398` (1,613 entries). The 593-test local verification and existing worker/layer reuse retain their original scope.
 - **Qualification:** current readiness, stress, both platform joins and operator-mapping renewals passed with their recorded scopes. Calibration/platform-calibration settlement, overhead/fault capture and full native capture qualification are still pending. None of the source-only reviews below replaces these gates.
-- **Disk and archive recovery:** free space is 48,635,457,536 bytes at this check, below the unchanged 51,539,607,552-byte dispatch floor. The complete local archive is 1,481,913,275 bytes and has independent local full-decode proof. Offload action `6183f0f31c544eb8baa8528178825fc4` FAILED: its GET stream broke after 1,311,878,320 bytes, 170,034,955 short. No original image or archive was removed. Read-only STS/HEAD action `4849ab91312d4a409075ad098f91683b` confirms the exact object exists, but HEAD is not full-body proof. Local prefix action `a2aaa4e456db430698112fa06bd60530` verifies the retained failed prefix matches the complete archive. Fresh-range action `d6627a337b5442a2b85000de3fac7eb4` is terminal FAILED after another ResponseStreamingError. One range (32MiB) completed; all originals and partial outputs remain preserved. No rePUT, reclaim or new query occurred. Actual EC2 discovery was denied by IAM. The separately reviewed preservation-only helper is now published as version1: deployment82aa8ca12cd9403bad27ca102a89e19f and qualified readback d93d3f635846466f9925f71c8fa72661 SUCCEEDED. Independent actual preinvoke review290faeec5719f4eaba6da60b388810839b6b19ad025159ced0531c148a17d121 found no mismatch. Actual single-invocation action79ce53f41faf4a8fa674d31348aca593 SUCCEEDED: full remote archive SHA, all3original decode identities and all3virtual restoration hashes passed, with one charged analysis session/job settled. Its receipt preserves108static protected identities and separately verifies the4legitimate accounting-prefix appends. Independent actual-proof review7b3433609814a848bbc5401f58401173cdcec7e63a83a0d7b555d37414aa537a passed. Exact reclaim admission remains pending; no original or spool has been unlinked. Earlier archive-cap failure and temporary cleanup remain retained.
+- **Disk and archive recovery completed:** actual full in-region archive verification79ce53f41faf4a8fa674d31348aca593 and independent7b343 review passed. Exact reclaim actionb59d08a1cb7a4ee8934eb4b2519f4087 SUCCEEDED:3original VM bodies and3current derived spools removed with durable per-file progress and fresh source/protected/accounting guards. S3 preserves the complete archive and failed-artifact reconstruction metadata. Physical free space at settlement54,159,011,840 bytes exceeds the unchanged51,539,607,552-byte dispatch floor. Original archive/GET/range failures remain historical failures; no refund. A fresh V5 calibration subject is now being prepared with at most20new attempts; no query or ACK yet. Calibration admission remains separate from successful reclamation.
 - **Queued source repair:** the W/T loader's two-key-versus-eight-field source-pin comparison has a narrow reviewed correction. Actual source review, parser check and bound plan exist; native proof and installation have not run. The active pointer is unchanged. These operations follow measurement qualification; future source/gate renewal remains mandatory.
 - **Model readiness:** the current source audit maps A/B/C, richer candidates, training-only preprocessing, grouped nested cross-fitting, deterministic selection and exact refit/replay to installed code. No new mathematical blocker was found in the inspected paths. Actual qualified populations, discovery fit, exact refit and once-only confirmation are still required.
 
@@ -126726,6 +126726,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 82aa8ca12cd9403bad27ca102a89e19f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/82aa8ca12cd9403bad27ca102a89e19f/terminal.json) |
 | d93d3f635846466f9925f71c8fa72661 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d93d3f635846466f9925f71c8fa72661/terminal.json) |
 | 79ce53f41faf4a8fa674d31348aca593 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/79ce53f41faf4a8fa674d31348aca593/terminal.json) |
+| 9602ffc8a35447b5859c42c237e910fd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9602ffc8a35447b5859c42c237e910fd/terminal.json) |
+| b59d08a1cb7a4ee8934eb4b2519f4087 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b59d08a1cb7a4ee8934eb4b2519f4087/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232465,6 +232467,60 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/79ce53f41faf4a8fa674d31348aca593/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 9602ffc8a35447b5859c42c237e910fd</summary>
+
+**Why:** Root verify frozen finite in-region reclaim packet hashes and seven bounded negative/transaction tests before any real deletion
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B -W error -m unittest discover -s evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:26:12.543540+00:00 · **UTC completion:** 2026-11-01T09:26:12.839007+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9602ffc8a35447b5859c42c237e910fd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b59d08a1cb7a4ee8934eb4b2519f4087</summary>
+
+**Why:** Reclaim exactly three VM originals and three derived spools after genuine remote full-byte/decode/restoration proof, independent reviews and fresh preservation checks; no query admission
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/reclaim.py --review-ref evidence/qualification/vm-three-body-in-region-reclaim-approvals-v1/actual-1/review-ref.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:28:58.106008+00:00 · **UTC completion:** 2026-11-01T09:30:57.629866+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b59d08a1cb7a4ee8934eb4b2519f4087/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -237485,3 +237541,17 @@ No new query or unlink authority follows from this preservation result. Independ
 ## Independent actual preservation and accounting review complete — 2026-11-01T09:23:49.679215+00:00
 
 The final independent small-evidence review is capture-v10/evidence/qualification/vm-archive-in-region-actual-proof-independent-review-v1/review.json, SHA7b3433609814a848bbc5401f58401173cdcec7e63a83a0d7b555d37414aa537a. It joins actual79ce53action receipts/argv/logs/stdout to the successful settlement, full-body proof, all three original decode identities and three virtual restoration hashes. It independently checked actual four ledger prefixes and only the exact owned suffixes: sessionDISPATCH+COMPLETEDOUTCOME, jobbudget1, registry1, status1. No findings. Its earlier pending observation stays retained. This establishes preservation and settlement, with no second SDK execution by the reviewer and no unlink/query permission. The finite reclaimer source is being completed and independently reviewed next.
+
+
+## Exact six-file reclamation succeeded and calibration subject preparation began — 2026-11-01T09:31:18.001200+00:00
+
+Frozen reclaim inventoryaa4c4c98d4c716c8944a0fdf15553c6b62ff3266c53ec9647f5b77537ef57f8e passed root seven-test action9602ffc8a35447b5859c42c237e910fd and independent source reviewa0e8006a3b417fac3dee27ba3a8c3bd5b99d915aea16582c7486a6f93f7c0876. Root exact review6fe8aad0c10bcd8b3a8d183d1fcbeb03f9cabb2cb4af67c0f17af76dc3758e81 bound actual79ce proof/settlement,7b343independent assessment, current three spool identities and unchanged floor.
+
+Actual reclaim actionb59d08a1cb7a4ee8934eb4b2519f4087 SUCCEEDED/exit0. Transaction918b3d20c8ae474ebcc0ab45aa869549 retains intent plus six STARTED and six DONE receipts and final terminal. Three archived originals were removed in reviewed order; native source verification passed before the three derived spools were removed. Four accounting-prefix transitions stayed intact, with108static protected identities unchanged. Free bytes54,159,011,840 exceed51,539,607,552; no dispatch admission was claimed by cleanup. A small independent post-reclaim audit is underway.
+
+Fresh subject preparation for minimal-v6-after-vm-preservation-1 is now running under the native command recorder, limit20, binding the actual positive16-attempt V5 predecessor episode and its independent review. It must pass current cache/floor, source/runtime/gates/pending/budget checks before producing a proposed subject. No ACK or new query has been created by preparation. The one exhausted calibration cell remains capped at8; no expansion or fabricated repetition.
+
+
+## Independent actual reclaim audit complete — 2026-11-01T09:31:56.138653+00:00
+
+Actual post-reclaim review capture-v10/evidence/qualification/vm-three-body-in-region-reclaim-actual-independent-review-v1/review.json (6,648 bytes, SHA9e8e3b6b461c051c69eb6bf9bf137655ee2d16a4b425de88ca3f29cd4babbe3a) found no blocker. It independently joined b59action/command/logs/root review/source pins, original-plan/spool intent, all12per-file STARTED/DONE receipts and absence of the exact6paths using metadata checks. The four accounting files still match the post79ce prefixes; observed free54,155,063,296bytes exceeds the same floor. No additional body/source-validator/SDK operation was performed by this reviewer, and no query permission is inferred from the audit. Study-guide recovery explanation updated to the measured result and parsed as HTML.

@@ -1,0 +1,108 @@
+{
+  "archive_receipt_ref": {
+    "bytes": 2051,
+    "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/archive-receipt.json",
+    "sha256": "7e0e246e5428d0a7631e27b096a5ceefe452687814adc81c86697fd6d94d0003"
+  },
+  "independent_assessment_ref": {
+    "bytes": 3378,
+    "path": "evidence/qualification/vm-archive-in-region-actual-proof-independent-review-v1/review.json",
+    "sha256": "7b3433609814a848bbc5401f58401173cdcec7e63a83a0d7b555d37414aa537a"
+  },
+  "issued_utc": "2026-11-01T09:28:57.992590+00:00",
+  "operator_action_terminal_ref": {
+    "bytes": 1599,
+    "path": "evidence/actions/79ce53f41faf4a8fa674d31348aca593/terminal.json",
+    "sha256": "77ca31527d5c0ea73a945d92da8152705b3bb0fc9f71a165aa339c247eed26bb"
+  },
+  "operator_inventory_ref": {
+    "bytes": 1387,
+    "path": "evidence/qualification/vm-archive-in-region-operator-candidate-v1/inventory.json",
+    "sha256": "ede0ea8ecaf55980137096f21cc51eabebbc045beeb9a18a92755eefc1dd83c7"
+  },
+  "operator_settlement_ref": {
+    "bytes": 7420,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/receipt.json",
+    "sha256": "af169e3496e07c5b6363d0a39dbc48f85dfc55b0436753f188a9955e9f84db57"
+  },
+  "original_count": 3,
+  "root_tests_action_terminal_ref": {
+    "bytes": 853,
+    "path": "evidence/actions/9602ffc8a35447b5859c42c237e910fd/terminal.json",
+    "sha256": "1a51597a11024ea51a9600fe1d5611121b4007c66eaaa5466bad92dfb9523f8e"
+  },
+  "scope": "Exactly three archived original VM files and three current derived spools; actual full-body/decode/restoration proof and fresh native guards required. No query dispatch, budget refund, source/gate change, reserve access or automatic retry.",
+  "source_inventory_ref": {
+    "bytes": 975,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/inventory.json",
+    "sha256": "aa4c4c98d4c716c8944a0fdf15553c6b62ff3266c53ec9647f5b77537ef57f8e"
+  },
+  "source_review_ref": {
+    "bytes": 3075,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-independent-review-v1/review.json",
+    "sha256": "a0e8006a3b417fac3dee27ba3a8c3bd5b99d915aea16582c7486a6f93f7c0876"
+  },
+  "spool_count": 3,
+  "spool_rows": [
+    {
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/archive.tar.gz",
+      "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+      "stat": {
+        "allocated_bytes": 1481916416,
+        "bytes": 1481913275,
+        "ctime_ns": 1793516014263654856,
+        "dev": 16777230,
+        "gid": 20,
+        "ino": 130302083,
+        "mode": 33188,
+        "mtime_ns": 1793515956589332364,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-offload-1/remote-fullget.tar.gz",
+      "sha256": "c4cf781081cfac4d34a2fd735f996f718bf7c7c4a82f645b6e55a77fedb1a976",
+      "stat": {
+        "allocated_bytes": 1326448640,
+        "bytes": 1311878320,
+        "ctime_ns": 1793522157053143501,
+        "dev": 16777230,
+        "gid": 20,
+        "ino": 130304015,
+        "mode": 33188,
+        "mtime_ns": 1793522157053143501,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-fresh-ranges-1/fresh-object.tar.gz",
+      "sha256": "8a11745aff1139bf7436d1952d0a20620f4997a5541da576e3527f6c9cf4bdf1",
+      "stat": {
+        "allocated_bytes": 70320128,
+        "bytes": 1481913275,
+        "ctime_ns": 1793522986413316125,
+        "dev": 16777230,
+        "gid": 20,
+        "ino": 130316752,
+        "mode": 33152,
+        "mtime_ns": 1793522986413316125,
+        "nlink": 1,
+        "uid": 501
+      }
+    }
+  ],
+  "status": "ROOT_APPROVED_EXACT_IN_REGION_PRESERVATION_RECLAIM_NO_QUERY_ADMISSION",
+  "subject_ref": {
+    "bytes": 21657,
+    "path": "evidence/qualification/vm-archive-operator-subjects-v1/qualification-1/subject.json",
+    "sha256": "49b07a32da4968c6327149bd8055e1d3207deb6d7cef7591b02598d75d13659e"
+  },
+  "tool_ref": {
+    "bytes": 20066,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/reclaim.py",
+    "sha256": "11b6cfb5da5b62d2dd8c7792510be1ed3fe1f3bbc614b2768549122823685a57"
+  },
+  "worker_floor_bytes": 51539607552
+}

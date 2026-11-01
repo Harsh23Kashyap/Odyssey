@@ -1,0 +1,29 @@
+{
+  "action_id": "b59d08a1cb7a4ee8934eb4b2519f4087",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/reclaim.py",
+    "--review-ref",
+    "evidence/qualification/vm-three-body-in-region-reclaim-approvals-v1/actual-1/review-ref.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793525338106008000,
+  "status": "STARTED",
+  "why": "Reclaim exactly three VM originals and three derived spools after genuine remote full-byte/decode/restoration proof, independent reviews and fresh preservation checks; no query admission"
+}

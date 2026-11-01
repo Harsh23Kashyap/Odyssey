@@ -1,0 +1,139 @@
+{
+  "four_ledger_transition": {
+    "accounting_prefix_transitions": {
+      "job_ledger_path": {
+        "bytes": 91099,
+        "exists": true,
+        "sha256": "2ae68637470d53714def429fb796335f443c6411b8b3cb3f6b59e56769214ebb"
+      },
+      "job_registry_path": {
+        "bytes": 91099,
+        "exists": true,
+        "sha256": "2ae68637470d53714def429fb796335f443c6411b8b3cb3f6b59e56769214ebb"
+      },
+      "job_status_path": {
+        "bytes": 188618,
+        "exists": true,
+        "sha256": "c5f439cba8d187cae0c73ef23636519dc789dc2ecf712890c3cb892ea24d9423"
+      },
+      "session_ledger_path": {
+        "bytes": 117649,
+        "exists": true,
+        "sha256": "48f70dbb8f8a91bc2422957b4d6694e32b585885f68d847efc8f6ca12ed3fe80"
+      }
+    },
+    "non_accounting_protected_unchanged": true,
+    "original_112_protected_unchanged_claimed": false
+  },
+  "original_plan_ref": {
+    "bytes": 50496,
+    "path": "evidence/qualification/vm-three-body-subjects-v1/after-v5-cap2-1/plan.json",
+    "sha256": "92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59"
+  },
+  "originals": [
+    {
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/guest.qcow2",
+      "sha256": "e402423b3f2cdbd97d582d3a4e750bc36e4b8d61129f58df921c6d5e3d73da79",
+      "stat": {
+        "allocated_bytes": 1092026368,
+        "bytes": 1092026368,
+        "ctime_ns": 1792522744589302761,
+        "dev": 16777230,
+        "gid": 20,
+        "ino": 115576770,
+        "mode": 33152,
+        "mtime_ns": 1792522744589302761,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-003/guest.qcow2",
+      "sha256": "db9f11e98c04e0ed17066de0f43b59c5a0bc801122cac985d508f88cd875bfbb",
+      "stat": {
+        "allocated_bytes": 1086193664,
+        "bytes": 1086193664,
+        "ctime_ns": 1792523602020050547,
+        "dev": 16777230,
+        "gid": 20,
+        "ino": 115580095,
+        "mode": 33152,
+        "mtime_ns": 1792523602020050547,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "stat": {
+        "allocated_bytes": 621285376,
+        "bytes": 621284352,
+        "ctime_ns": 1792521670849489749,
+        "dev": 16777230,
+        "gid": 20,
+        "ino": 115489456,
+        "mode": 33188,
+        "mtime_ns": 1792521670848611082,
+        "nlink": 1,
+        "uid": 501
+      }
+    }
+  ],
+  "root_review_ref": {
+    "bytes": 4339,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-approvals-v1/actual-1/root-review.json",
+    "sha256": "6fe8aad0c10bcd8b3a8d183d1fcbeb03f9cabb2cb4af67c0f17af76dc3758e81"
+  },
+  "spools": [
+    {
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-archive-2/archive.tar.gz",
+      "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db",
+      "stat": {
+        "allocated_bytes": 1481916416,
+        "bytes": 1481913275,
+        "ctime_ns": 1793516014263654856,
+        "dev": 16777230,
+        "gid": 20,
+        "ino": 130302083,
+        "mode": 33188,
+        "mtime_ns": 1793515956589332364,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-offload-1/remote-fullget.tar.gz",
+      "sha256": "c4cf781081cfac4d34a2fd735f996f718bf7c7c4a82f645b6e55a77fedb1a976",
+      "stat": {
+        "allocated_bytes": 1326448640,
+        "bytes": 1311878320,
+        "ctime_ns": 1793522157053143501,
+        "dev": 16777230,
+        "gid": 20,
+        "ino": 130304015,
+        "mode": 33188,
+        "mtime_ns": 1793522157053143501,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/qualification/vm-three-body-preservation/after-v5-fresh-ranges-1/fresh-object.tar.gz",
+      "sha256": "8a11745aff1139bf7436d1952d0a20620f4997a5541da576e3527f6c9cf4bdf1",
+      "stat": {
+        "allocated_bytes": 70320128,
+        "bytes": 1481913275,
+        "ctime_ns": 1793522986413316125,
+        "dev": 16777230,
+        "gid": 20,
+        "ino": 130316752,
+        "mode": 33152,
+        "mtime_ns": 1793522986413316125,
+        "nlink": 1,
+        "uid": 501
+      }
+    }
+  ],
+  "status": "THREE_ORIGINALS_THREE_SPOOLS_RECLAIM_INTENT"
+}

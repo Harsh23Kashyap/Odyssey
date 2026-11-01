@@ -1,0 +1,16 @@
+{
+  "path": "evidence/qualification/memory-probe/full-system-x86-v1/downloads-001/noble-server-cloudimg-amd64.img",
+  "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+  "stat": {
+    "allocated_bytes": 621285376,
+    "bytes": 621284352,
+    "ctime_ns": 1792521670849489749,
+    "dev": 16777230,
+    "gid": 20,
+    "ino": 115489456,
+    "mode": 33188,
+    "mtime_ns": 1792521670848611082,
+    "nlink": 1,
+    "uid": 501
+  }
+}

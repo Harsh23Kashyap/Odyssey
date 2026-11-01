@@ -1,0 +1,128 @@
+{
+  "action_terminal_ref": {
+    "bytes": 1138,
+    "path": "evidence/actions/b59d08a1cb7a4ee8934eb4b2519f4087/terminal.json",
+    "sha256": "3e47e6b45592caecd8dea81c2b6f55b33f21e2b1535e9e10254ed96e355cf1f7"
+  },
+  "checks": {
+    "actual_successful_terminal_and_recorded_worker_floor_satisfied": true,
+    "all_root_review_small_reference_hashes_and_source_inventory_members_fresh": true,
+    "exact_review_argument_document_and_root_authorization_join": true,
+    "four_current_accounting_files_equal_recorded_post_helper_transition": true,
+    "genuine_action_start_command_exit_terminal_argv_and_logs_join": true,
+    "intent_originals_equal_exact_plan_and_spools_equal_exact_root_review": true,
+    "no_original112_unchanged_claim": true,
+    "six_started_done_pairs_exact_and_all_six_paths_absent_lstat_only": true
+  },
+  "command_exit_ref": {
+    "bytes": 723,
+    "path": "evidence/actions/b59d08a1cb7a4ee8934eb4b2519f4087/command-exit.json",
+    "sha256": "e0dbac14f8be8da15dfc12200d2d038bfd6538eb859f5fa4451761a1f80cc134"
+  },
+  "counts": {
+    "accounting_files_verified": 4,
+    "derived_spools_removed": 3,
+    "originals_removed": 3,
+    "progress_receipts": 12
+  },
+  "findings": [],
+  "observed_at_utc": "2026-11-01T09:31:30.627755+00:00",
+  "observed_current_free_bytes": 54155063296,
+  "progress_refs": [
+    {
+      "bytes": 430,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/original-0-started.json",
+      "sha256": "f71e191ab580d8f1607cef25b3205281bd04cb8432011107069b1b323814d9e4"
+    },
+    {
+      "bytes": 171,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/original-0-done.json",
+      "sha256": "8f1e11496839d433fc4841bbf779aedbf266e0951864f830a9cc67f2c6fcf815"
+    },
+    {
+      "bytes": 430,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/original-1-started.json",
+      "sha256": "2547a02ddc98e08a7844dcc667775fd25836b81f9d5cf25fdb5ca07788b8890a"
+    },
+    {
+      "bytes": 171,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/original-1-done.json",
+      "sha256": "8613bad47333bc52f3dd067e02bf6d2b1ea8f6a4aec87c1f14d8df2da389e921"
+    },
+    {
+      "bytes": 454,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/original-2-started.json",
+      "sha256": "ac674510de8cfad69138077a10bd68ada1ee0e097576e32365b3942a6b73c03a"
+    },
+    {
+      "bytes": 197,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/original-2-done.json",
+      "sha256": "9a69baa918784d1be5b282465fbef607a211a73bcff9873fce06605d0b54063d"
+    },
+    {
+      "bytes": 439,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/spool-0-started.json",
+      "sha256": "9e9c81b6d137dafa27ffac560d41999bcc1c6fcb9f4570a450960bcb67cb47f9"
+    },
+    {
+      "bytes": 180,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/spool-0-done.json",
+      "sha256": "8bd8967fbbad78e6870b63e12896fc71b3440253b9f1dde2c50f4c2f9e2c6c1e"
+    },
+    {
+      "bytes": 446,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/spool-1-started.json",
+      "sha256": "29cdf7b67ce67933af7bf1ed1f9f0f9761fc2db769d905d7d65ee157dc4a8839"
+    },
+    {
+      "bytes": 187,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/spool-1-done.json",
+      "sha256": "c9f5914e53a35ef9a8c7806ed16521d66673b80650fb9324919aac8446d4ddc9"
+    },
+    {
+      "bytes": 447,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/spool-2-started.json",
+      "sha256": "f3ceada7e3be0e52e4352fe706f72e345c86b7be82cf7cfbb2d05e649d89bf7b"
+    },
+    {
+      "bytes": 190,
+      "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/spool-2-done.json",
+      "sha256": "0efe8de6f9f34c5d95dffdff278e64eaa9ff74f498c09fb2d9c7e4402b4c4916"
+    }
+  ],
+  "recorded_free_after_bytes": 54159011840,
+  "root_review_ref": {
+    "bytes": 4339,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-approvals-v1/actual-1/root-review.json",
+    "sha256": "6fe8aad0c10bcd8b3a8d183d1fcbeb03f9cabb2cb4af67c0f17af76dc3758e81"
+  },
+  "schema_version": 1,
+  "scope_limits": [
+    "Small actual receipts, metadata and ordinary analysis accounting files only; no large-body read, source validator, SDK or operational lock.",
+    "Full body/source/census/liveness execution checks are evidenced by the pinned successful producer; this audit does not repeat those expensive checks.",
+    "Fresh calibration subject preparation may run concurrently; this audit does not modify or authorize campaign state.",
+    "No query admission, gate renewal, automatic retry or broad deletion authority."
+  ],
+  "source_inventory_ref": {
+    "bytes": 975,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/inventory.json",
+    "sha256": "aa4c4c98d4c716c8944a0fdf15553c6b62ff3266c53ec9647f5b77537ef57f8e"
+  },
+  "source_review_ref": {
+    "bytes": 3075,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-independent-review-v1/review.json",
+    "sha256": "a0e8006a3b417fac3dee27ba3a8c3bd5b99d915aea16582c7486a6f93f7c0876"
+  },
+  "status": "INDEPENDENTLY_VERIFIED_ACTUAL_EXACT_IN_REGION_PRESERVATION_RECLAIM_NOT_QUERY_ADMISSION",
+  "transaction_intent_ref": {
+    "bytes": 4461,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/intent.json",
+    "sha256": "138ab8ced896a9786e51d28d71338d3242dcd77fb5e0889f18adddc33c27a9fa"
+  },
+  "transaction_terminal_ref": {
+    "bytes": 564,
+    "path": "evidence/qualification/vm-three-body-in-region-reclaim-bridge-candidate-v1/transactions/918b3d20c8ae474ebcc0ab45aa869549/terminal.json",
+    "sha256": "3e8f288e35c81946d601c35e64715787ecca8ed060ada8a809ed6909437862ac"
+  },
+  "worker_floor_bytes": 51539607552
+}
