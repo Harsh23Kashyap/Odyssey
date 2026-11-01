@@ -1,0 +1,50 @@
+{
+  "canonical_ref": {
+    "bytes": 1002953,
+    "path": "evidence/qualification/telemetry-allocation-x86.json",
+    "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+  },
+  "checks": [
+    "Actualpins90cf/tool8f6a and72refs freshsize/SHA checked. Currentcontroller68bf/build628/issuedcanonical1613 distinct from retainedruntime4e/227b; allruntime snapshot refs preserved.",
+    "Genuine b10e preparepins command/exit/loghashes and exact parsedstdout match actualsavedpins.",
+    "Currentsuccessful ccd8deploy receipt binds exactsame currentcontrollerbridge/native24413/runtimeidentity and actualhashboundruntimeindex; gateconfigSHA matches currentconfig.",
+    "Review binds exactpins/tool for existing readiness+stress zero-workwrapper only; every apply must freshly inspect native cohort/currentrefs, launch/deploy, noACK, unchangedledger and denyquery/auditor invokes."
+  ],
+  "deployment_gate_ref": {
+    "bytes": 283,
+    "path": "evidence/gates/deploy.json",
+    "sha256": "a41068974d18f92dc0b6ab1ae87c946e4f4c9be152d1b47fd3aecf533140f15e"
+  },
+  "deployment_terminal_ref": {
+    "bytes": 16735,
+    "path": "evidence/actions/ccd8ac55e0fb490c88801f6e169c5e6c/terminal.json",
+    "sha256": "09e0d11c941a471442d326fc5be9dc1e7625a218e1f0c9cc32c60c1e454b7972"
+  },
+  "findings": [],
+  "generation_index_ref": {
+    "bytes": 57003,
+    "path": "evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/index.json",
+    "sha256": "92205dedef61205332cb570acd2370b990d5b1f3a18c350bfb66330c030ef366"
+  },
+  "limits": [
+    "No actual readiness/stress inspection or apply by reviewer, no SDK/native lock/reserve/data reads. Root running separateactualinspect; fullguard validation not duplicated here.",
+    "Native-result pause/failure must remain failure/no gate. Scientific percell/global caps, settled/fatal/pending/infeasible semantics unchanged.",
+    "No authorization for query invocation, new runtime, source changes, cloud admission or campaign completion."
+  ],
+  "pins_ref": {
+    "bytes": 14128,
+    "path": "evidence/qualification/calibration-zero-renewal-subjects-v4/actual-minimal-v6-1/pins.json",
+    "sha256": "90cf8887ec31a66d7ca7386d671937e2fa4e0177b2277f67d498837be52d5716"
+  },
+  "producer_terminal_ref": {
+    "bytes": 991,
+    "path": "evidence/actions/b10e3e7bc2c04c8bafc41ee68387c225/terminal.json",
+    "sha256": "d56fc142772156644aef4a2ee49e3a7a27d5495be24b3a231048852837c5c46b"
+  },
+  "status": "BOUNDED_GO_FOR_NATIVE_ZERO_DISPATCH_GATE_RENEWAL_NOT_QUERY_ADMISSION",
+  "tool_ref": {
+    "bytes": 15929,
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py",
+    "sha256": "8f6ad6d9117983bba752650074dff2dc24b603d031dac4851e239aa3327ea2b5"
+  }
+}

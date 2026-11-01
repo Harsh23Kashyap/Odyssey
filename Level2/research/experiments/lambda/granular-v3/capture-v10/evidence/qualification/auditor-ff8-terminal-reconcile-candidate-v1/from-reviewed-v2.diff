@@ -1,0 +1,123 @@
+--- Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-pending-session-reconcile-v2/reconcile_terminal_sessions.py
++++ candidate/reconcile_terminal_sessions.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Reconcile one original expired auditor session and its three verified jobs.
++"""Reconcile one original expired auditor session and its two verified jobs.
+ 
+ Default: full-source offline preflight. Explicit root-reviewed apply: bounded
+ S3 full GETs plus only the original analysis session OUTCOME/PARTIAL record.
+@@ -34,18 +34,18 @@
+ MAX_TOTAL_BYTES = 8 * 1024**3
+ MIN_FREE_BYTES = 2 * 1024**3
+ MAX_JOBS_PER_SESSION = 64
+-ALLOWED_PENDING_ATTEMPT = '9a538fe3-9ff1-4a94-9c04-08c21a48120c'
+-TARGET_SESSION_ID = '2f2e9de9-9d58-4b16-97eb-7a575bc85241'
+-TARGET_JOBS = [(0, '85ad469a-9f4e-4918-a935-c83afe77d035', '8ed55544334bed7d5a8358b0c2b2e202428141dfd35c2a34ef0b370b11a06480'), (1, 'b0d6b53a-aec2-47ad-8609-35c4d02f8025', '8c1f62b3a0acd382c83eb6fdd8177bc3fe51cc70fc9f6388fe2fa5f85b8fcc73'), (2, 'df98acfd-eb3d-4818-b4db-fb69c5630c87', '0f5aa9f0a5f5ca82ae6df7f23818b404d818f7340df9907afbd9eb37a4e124e8')]
+-ALLOWED_REQUEST_REL = 'evidence/attempts/calibration/Q3-sf1-m3072-n1/9a538fe3-9ff1-4a94-9c04-08c21a48120c/request.json'
+-ALLOWED_REQUEST_SHA256 = 'a5635abbd3721da346b1db4018b5fd83fac6a0e8fe79b1acab48fbd1f637c508'
+-ALLOWED_ERROR_REL = 'evidence/attempts/calibration/Q3-sf1-m3072-n1/9a538fe3-9ff1-4a94-9c04-08c21a48120c/controller-error.json'
+-ALLOWED_ERROR_SHA256 = '35a78e0b77e99d8aae3dfa5e64841907ab2876ee79d4ce86f6a3c5b21336cc40'
+-
+-
+-OBSERVED_END_REL = 'evidence/qualification/calibration-r4-recovery-v1/original-session-END.json'
+-OBSERVED_END_SHA256 = 'd9d50722db8f5c32cc8b4713ef252ced3d9401cfd71d12107b0b53fdfd9e796c'
+-JOB_INPUTS_SHA256 = '7b80a04156ad91a0226db58d1061452f0948a12675b308ef8e9d2c8a727f1348'
++ALLOWED_PENDING_ATTEMPT = None
++TARGET_SESSION_ID = 'ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d'
++TARGET_JOBS = [(0, '794bd655-3731-4f92-bea9-7d93ae233d17', 'd3f1a15110f9dd4a6618a705a425bd21efed19005be09f9ff06906f4bd12da7a'), (1, 'b6ad9011-4b5e-4b25-8a2e-bcfaf317a516', '27dfbfcfeea4329e430a77855dd0c058ee918aef34a9006d7dc2685ad1483f83')]
++ALLOWED_REQUEST_REL = None
++ALLOWED_REQUEST_SHA256 = None
++ALLOWED_ERROR_REL = None
++ALLOWED_ERROR_SHA256 = None
++
++
++OBSERVED_END_REL = 'evidence/qualification/auditor-ff8-end-read-v1/END.json'
++OBSERVED_END_SHA256 = 'c3cf9fdc94628d6d7a21b1246dcbfbb9a49b16b31d2fa82830bb421da3f09073'
++JOB_INPUTS_SHA256 = 'bfc9a8c0608e4ff8a23f536bd26a5f409dcd49b23b9ace2960e0283a43906146'
+ 
+ class ReconciliationError(RuntimeError):
+     pass
+@@ -179,34 +179,11 @@
+ 
+ 
+ def validate_allowed_pending_worker(root: Path, config: dict, pending: list[str]) -> dict:
+-    if pending != ["calibration:" + ALLOWED_PENDING_ATTEMPT]:
+-        raise ReconciliationError("ONLY_EXACT_CALIBRATION_PENDING_WORKER_ALLOWED")
+-    rows = read_jsonl(root / "evidence/raw/calibration.jsonl")
+-    dispatches = [r for r in rows if r.get("record_type") == "DISPATCH" and r.get("attempt_id") == ALLOWED_PENDING_ATTEMPT]
+-    terminals = [r for r in rows if r.get("record_type") in ("OUTCOME", "RESOLUTION") and r.get("attempt_id") == ALLOWED_PENDING_ATTEMPT]
+-    if len(dispatches) != 1 or terminals:
+-        raise ReconciliationError("ALLOWED_PENDING_DISPATCH_NOT_UNIQUE_OR_ALREADY_SETTLED")
+-    dispatch = dispatches[0]
+-    if dispatch.get("block") != "calibration" or dispatch.get("cell_id") != "Q3-sf1-m3072-n1" or dispatch.get("request_path") != ALLOWED_REQUEST_REL or dispatch.get("request_sha256") != ALLOWED_REQUEST_SHA256:
+-        raise ReconciliationError("ALLOWED_PENDING_DISPATCH_IDENTITY_CHANGED")
+-    request_path, raw, request_sha = safe_source(root, ALLOWED_REQUEST_REL, ALLOWED_REQUEST_SHA256)
+-    _, error_raw, error_sha = safe_source(root, ALLOWED_ERROR_REL, ALLOWED_ERROR_SHA256)
+-    request, error = json.loads(raw), json.loads(error_raw)
+-    identity = {"campaign_id": CAMPAIGN_ID, "block": "calibration", "cell_id": "Q3-sf1-m3072-n1", "attempt_id": ALLOWED_PENDING_ATTEMPT}
+-    if any(request.get(k) != v for k, v in identity.items()) or request.get("mode") != "fetch_only":
+-        raise ReconciliationError("ALLOWED_PENDING_REQUEST_CHANGED")
+-    if error.get("attempt_id") != ALLOWED_PENDING_ATTEMPT or error.get("pending") is not True or error.get("type") != "ConnectionClosedError":
+-        raise ReconciliationError("EXACT_TRANSPORT_ERROR_REQUIRED")
+-    for name in ("invoke-metadata.json", "invoke-response.bin"):
+-        p = request_path.with_name(name)
+-        if p.exists() or p.is_symlink():
+-            raise ReconciliationError("SAVED_HTTP_EVIDENCE_APPEARED_REVIEW_NEW_RECOVERY_PATH")
+-    return {"attempt_id": ALLOWED_PENDING_ATTEMPT, "block": "calibration", "cell_id": identity["cell_id"],
+-            "request_path": ALLOWED_REQUEST_REL, "request_sha256": request_sha,
+-            "controller_error_path": ALLOWED_ERROR_REL, "controller_error_sha256": error_sha,
+-            "classification": "TRANSPORT_AMBIGUITY_PENDING_NOT_TERMINAL", "saved_worker_response_present": False,
+-            "execution_or_nonexecution_proven": False, "worker_retry_forbidden": True,
+-            "worker_invocations_performed": 0, "outcome_created_for_pending_worker": False}
++    if pending:
++        raise ReconciliationError("ALL_QUERY_ATTEMPTS_MUST_ALREADY_BE_SETTLED")
++    return {"classification": "ALL_QUERY_ATTEMPTS_SETTLED_NO_WORKER_RECOVERY", "pending_worker_dispatch_count": 0,
++            "worker_retry_forbidden": True, "worker_invocations_performed": 0,
++            "outcome_created_for_pending_worker": False}
+ 
+ 
+ def validate_target_session_jobs(session_ids: list[str], session_jobs: dict) -> None:
+@@ -215,7 +192,7 @@
+     jobs = session_jobs[TARGET_SESSION_ID]
+     actual = [(v.get("job_number"),v.get("attempt_id"),v.get("manifest_sha256")) for v in jobs]
+     if actual != TARGET_JOBS or any(v.get("attempt_id") == ALLOWED_PENDING_ATTEMPT for v in jobs):
+-        raise ReconciliationError("EXACT_THREE_SETTLED_CALIBRATION_JOBS_REQUIRED")
++        raise ReconciliationError("EXACT_TWO_SETTLED_CALIBRATION_JOBS_REQUIRED")
+ 
+ def collect_plan(root: Path, config: dict, *, campaign_lock_held: bool = False) -> dict:
+     """Read-only candidate list and hashes; deliberately never opens reserve ledger."""
+@@ -225,13 +202,13 @@
+     allowed_pending = validate_allowed_pending_worker(root, config, pending_workers)
+     _, saved_end, end_sha = safe_source(root, OBSERVED_END_REL, OBSERVED_END_SHA256)
+     end = json.loads(saved_end)
+-    if end.get("session_id") != TARGET_SESSION_ID or end.get("status") != "EXPIRED_INSUFFICIENT_JOB_HEADROOM" or end.get("next_job_number") != 3 or end.get("jobs_succeeded") != 3 or end.get("jobs_failed") != 0:
++    if end.get("session_id") != TARGET_SESSION_ID or end.get("status") != "EXPIRED_INSUFFICIENT_JOB_HEADROOM" or end.get("next_job_number") != 2 or end.get("jobs_succeeded") != 2 or end.get("jobs_failed") != 0:
+         raise ReconciliationError("ORIGINAL_EXPIRED_END_SCOPE_MISMATCH")
+     inputs_path = HERE / "settled-job-inputs.json"
+     if inputs_path.is_symlink() or sha_file(inputs_path) != JOB_INPUTS_SHA256:
+         raise ReconciliationError("SETTLED_JOB_INPUT_MANIFEST_CHANGED")
+     inputs = json.loads(inputs_path.read_bytes())
+-    if inputs.get("session_id") != TARGET_SESSION_ID or inputs.get("pending_worker") != ALLOWED_PENDING_ATTEMPT or len(inputs.get("jobs",[])) != 3:
++    if inputs.get("session_id") != TARGET_SESSION_ID or inputs.get("pending_worker") != ALLOWED_PENDING_ATTEMPT or len(inputs.get("jobs",[])) != 2:
+         raise ReconciliationError("SETTLED_JOB_INPUT_MANIFEST_SCOPE")
+     current_rows = read_jsonl(root / "evidence/raw/calibration.jsonl")
+     for job in inputs["jobs"]:
+@@ -515,7 +492,7 @@
+         raise ReconciliationError("SESSION_AUDIT_REQUEST_ID_MISMATCH")
+     return {"session_id": sid, "terminal_status": "PARTIAL",
+         "session_end_status": end["status"], "session_end_closed": False,
+-        "job_integrity_status": "ALL_THREE_ORIGINAL_JOBS_VERIFIED_COMPLETE", "jobs_succeeded": count,
++        "job_integrity_status": "ALL_TWO_ORIGINAL_JOBS_VERIFIED_COMPLETE", "jobs_succeeded": count,
+         "jobs_failed": 0, "audit_request_id": end["audit_request_id"],
+         "session_source_sha256": binding["session_runtime_source_sha256"],
+         "auditor_code_sha256": binding["code_sha256"],
+@@ -656,7 +633,7 @@
+         results = []
+         for row, path in zip(evidence_rows, terminal_paths):
+             results.append(admission._record_terminal(row["session_id"], "OUTCOME", "PARTIAL", path))
+-        print(json.dumps({"status": "ORIGINAL_EXPIRED_SESSION_TERMINAL_PARTIAL_WITH_THREE_VERIFIED_JOBS",
++        print(json.dumps({"status": "ORIGINAL_EXPIRED_SESSION_TERMINAL_PARTIAL_WITH_TWO_VERIFIED_JOBS",
+             "session_count": len(results), "sessions": results,
+             "evidence_directory": str(run_dir.relative_to(ROOT)),
+             "total_full_get_bytes": budget["bytes"], "worker_invocations": 0,

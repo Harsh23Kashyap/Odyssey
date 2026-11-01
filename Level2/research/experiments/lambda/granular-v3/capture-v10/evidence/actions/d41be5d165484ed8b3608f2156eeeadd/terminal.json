@@ -1,0 +1,32 @@
+{
+  "action_id": "d41be5d165484ed8b3608f2156eeeadd",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/auditor-ff8-end-read-v1/read_end.py"
+  ],
+  "completed_utc_ns": 1793499604626679000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 1478921458,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793499603145016000,
+  "status": "SUCCEEDED",
+  "why": "Retrieve exact existing unresolved auditor END object with bounded full GET after verified renewed AWS authentication; no invocation or settlement write"
+}

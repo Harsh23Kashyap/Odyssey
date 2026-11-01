@@ -1,0 +1,32 @@
+{
+  "action_id": "213ae2f2eb3845de8e874fe190f1b904",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/reconcile_terminal_sessions.py"
+  ],
+  "completed_utc_ns": 1793499776877750000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 55431025917,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793499721444666000,
+  "status": "SUCCEEDED",
+  "why": "Run read-only preflight of exact two-job original expired auditor-session reconciliation; no SDK or ledger append"
+}

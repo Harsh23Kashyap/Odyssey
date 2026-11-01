@@ -1,0 +1,16 @@
+{
+  "actual_network_or_lock_calls": 0,
+  "body_inspection_not_repeated_for_persistence": true,
+  "exit_code": 0,
+  "kind": "READ_ONLY_ACTUAL_EVIDENCE_INSPECTION_NOT_NATIVE_ACTION_RECEIPT_OR_GATE",
+  "native_pure_validate_audit_result_replays": 2,
+  "old_scratch_error": {
+    "cause": "Compared canonical row without LF to native record SHA",
+    "correction": "Native admission hashes canonical(row)+LF; exact raw suffix and original dispatch hash now checked using the native encoding.",
+    "tool_chunk": "fbdcdb"
+  },
+  "reserve_or_confirmation_data_or_metadata_opened": false,
+  "script_sha256": "0178f4df3b516ad851269c8313258f562381278998252b701d340b1cfe2fe1c9",
+  "source_or_ledgers_modified_by_reviewer": false,
+  "successful_inspection_tool_chunk": "b17a86"
+}

@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "bytes": 769,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/appended-original-session-terminal.jsonl",
+      "sha256": "a042cebff50cd2f7ef5a69d37b4ee367d92b69c28c258a6c1beca2e65db3b69e"
+    },
+    {
+      "bytes": 5802,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/assessment.json",
+      "sha256": "bb86831d1b519773c9772d1b1eed033e7cad39ec79602549497650e9ebc8413b"
+    },
+    {
+      "bytes": 769,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/inspection-receipt.json",
+      "sha256": "9dd679c3eb1fb78dd0a338b87b6e1075d4dde0b428c2d3c794e2c055c869f949"
+    },
+    {
+      "bytes": 5709,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/source-refs.json",
+      "sha256": "2e1a47d3a8c3e8f339042dfbc2d5b84e9e3ea709930b93f35c5ee014e883c9f1"
+    }
+  ],
+  "status": "FROZEN_INDEPENDENT_ACTUAL_RECONCILIATION_ASSESSMENT_NOT_GATE"
+}

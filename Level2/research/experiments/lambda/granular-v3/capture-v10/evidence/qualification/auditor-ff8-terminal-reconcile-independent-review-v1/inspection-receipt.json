@@ -1,0 +1,20 @@
+{
+  "actual_apply": false,
+  "actual_preflight": false,
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "exit_code": 0,
+  "kind": "LOCAL_SOURCE_REVIEW_AND_SYNTHETIC_TESTS_NOT_NATIVE_ACTION_RECEIPT_OR_GATE",
+  "source_candidate_modified": false,
+  "tests": 6,
+  "tool_output_chunk": "310260"
+}

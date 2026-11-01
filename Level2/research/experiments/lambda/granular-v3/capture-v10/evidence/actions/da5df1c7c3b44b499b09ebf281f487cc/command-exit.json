@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/reconcile_terminal_sessions.py",
+    "--apply",
+    "--review",
+    "evidence/qualification/auditor-ff8-end-read-v1/session-reconciliation-review.approved.json"
+  ],
+  "completed_utc_ns": 1793499850176036000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1cd420b5fd34a279720f0188ee2200738ccf23e9c24b3dc44a104cf3b9a5af26"
+}

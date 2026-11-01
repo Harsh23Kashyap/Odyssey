@@ -1,0 +1,20 @@
+{
+  "tool_chunk": "f6dbfd",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "exit_code": 0,
+  "tests": 6,
+  "seconds": 0.026,
+  "actual_sdk_calls": 0,
+  "actual_lock_acquired": false,
+  "actual_ledger_append": false
+}

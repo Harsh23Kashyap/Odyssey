@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "python/campaign.py",
+    "deploy",
+    "--deployment-purpose",
+    "calibration"
+  ],
+  "completed_utc_ns": 1793500077051882000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b07d411c4cedaaf292b99ec6aa6c5a03e5cafe189efd6f6d53fdb0d455cd3665"
+}

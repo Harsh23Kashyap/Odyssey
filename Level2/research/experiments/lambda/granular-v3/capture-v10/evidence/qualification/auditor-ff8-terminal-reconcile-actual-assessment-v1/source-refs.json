@@ -1,0 +1,116 @@
+{
+  "mutable_ledger_identity_is_prefix_scoped": true,
+  "refs": [
+    {
+      "bytes": 1027,
+      "path": "evidence/actions/da5df1c7c3b44b499b09ebf281f487cc/started.json",
+      "sha256": "813b40d322aea4625b5de2e77dd0114bb5f0e7ee09ccc6277291c5df313e04ba"
+    },
+    {
+      "bytes": 1152,
+      "path": "evidence/actions/da5df1c7c3b44b499b09ebf281f487cc/terminal.json",
+      "sha256": "73fb33198c04a876a9a02748e446fbcedba0b8b2e0f9c86a5ed0031b40f26fed"
+    },
+    {
+      "bytes": 706,
+      "path": "evidence/actions/da5df1c7c3b44b499b09ebf281f487cc/command-started.json",
+      "sha256": "aa22b70c72b479d8c3038fec54412b8bfd23874ab982ad7b450b423728e6d3f7"
+    },
+    {
+      "bytes": 744,
+      "path": "evidence/actions/da5df1c7c3b44b499b09ebf281f487cc/command-exit.json",
+      "sha256": "566a8a385fbb25b2fa5a0720e6eb2db74b0ee68aacb82acfe70b0314c1871496"
+    },
+    {
+      "bytes": 1576,
+      "path": "evidence/actions/da5df1c7c3b44b499b09ebf281f487cc/command.stdout.log",
+      "sha256": "1cd420b5fd34a279720f0188ee2200738ccf23e9c24b3dc44a104cf3b9a5af26"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/da5df1c7c3b44b499b09ebf281f487cc/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 956,
+      "path": "evidence/actions/213ae2f2eb3845de8e874fe190f1b904/terminal.json",
+      "sha256": "ab68ba5081b37e9b467348c980c4a66b79ec9b1433e5e49c96a3c817ca8d6275"
+    },
+    {
+      "bytes": 2234,
+      "path": "evidence/actions/213ae2f2eb3845de8e874fe190f1b904/command.stdout.log",
+      "sha256": "840904fda7ea8cf61b6b115f2141c2b0d89406b139652e6a78119030284cb043"
+    },
+    {
+      "bytes": 24425,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/terminal-evidence.json",
+      "sha256": "b9c630b493330651635b4caa556a36c30c18b349767037d9feca55a9395b18f2"
+    },
+    {
+      "bytes": 410,
+      "path": "evidence/qualification/auditor-ff8-end-read-v1/END.json",
+      "sha256": "c3cf9fdc94628d6d7a21b1246dcbfbb9a49b16b31d2fa82830bb421da3f09073"
+    },
+    {
+      "bytes": 2672,
+      "path": "evidence/qualification/auditor-ff8-end-read-v1/session-reconciliation-review.approved.json",
+      "sha256": "35d4f8471c793e84069f25cb4bd7faec1f220558bb116b7a6be14e65105c432e"
+    },
+    {
+      "bytes": 4951,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-independent-review-v1/review.json",
+      "sha256": "0ad0d9122b786f83668f39b31b875db6ede7320dc2dfa7c5da666fbd52775895"
+    },
+    {
+      "bytes": 441,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/START.json",
+      "sha256": "433b27efb62828bb964107cfcb64d226dff30ef1742c984f63bba0dd1c954a9c"
+    },
+    {
+      "bytes": 5946,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/jobs/job-00000000.json",
+      "sha256": "23f9391dcc5d6b24d22f8dce140e7bbf443c90ed9166bce24c744d031409be95"
+    },
+    {
+      "bytes": 12273,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/results/job-00000000.json",
+      "sha256": "7ad54fd9e936fbbeeb1e7a1cf31254bd7484abcedbf281f2e27d8ab016751214"
+    },
+    {
+      "bytes": 5259,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/jobs/job-00000001.json",
+      "sha256": "138068735cf75d8577dbcea1ce67f8881e54adeeb2ba06cf8a73f6199dc62624"
+    },
+    {
+      "bytes": 10964,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/results/job-00000001.json",
+      "sha256": "2ad9322ecb2c40f21ab5e816ee7cda1e94416e37b50ed948573010707f5ac554"
+    },
+    {
+      "bytes": 410,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/END.json",
+      "sha256": "c3cf9fdc94628d6d7a21b1246dcbfbb9a49b16b31d2fa82830bb421da3f09073"
+    },
+    {
+      "path": "evidence/attempts/calibration/Q9-sf2-m10240-n1/794bd655-3731-4f92-bea9-7d93ae233d17/request.json",
+      "role": "ORIGINAL_REQUEST_HASH_BOUND_BY_TERMINAL_EVIDENCE",
+      "sha256": "9ad3cf8ec1b860d7c80e2a7b3cd4c5063636440361efa886d5612bb544fa1a32"
+    },
+    {
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/b6ad9011-4b5e-4b25-8a2e-bcfaf317a516/request.json",
+      "role": "ORIGINAL_REQUEST_HASH_BOUND_BY_TERMINAL_EVIDENCE",
+      "sha256": "257c34b25d617e4bd665df7122acfa38d404c6f34c618263df7fbf20d73e9c94"
+    },
+    {
+      "path": "evidence/attempts/calibration/Q9-sf2-m10240-n1/794bd655-3731-4f92-bea9-7d93ae233d17/trace-auditor-receipt.json",
+      "role": "ORIGINAL_LOCAL_AUDIT_RECEIPT_HASH_BOUND_BY_TERMINAL_EVIDENCE",
+      "sha256": "82394a9b7ebe3673ad0eeff56ef652bd6ad2d1865a0d48a3259d36fd9c21682f"
+    },
+    {
+      "path": "evidence/attempts/calibration/Q6-sf2-m6144-n1/b6ad9011-4b5e-4b25-8a2e-bcfaf317a516/trace-auditor-receipt.json",
+      "role": "ORIGINAL_LOCAL_AUDIT_RECEIPT_HASH_BOUND_BY_TERMINAL_EVIDENCE",
+      "sha256": "200ccaf07ba019d45a902fea4664a28dc529f43ab9280fa76dd4eb8e912d3276"
+    }
+  ],
+  "remote_GETs_repeated_by_reviewer": false
+}

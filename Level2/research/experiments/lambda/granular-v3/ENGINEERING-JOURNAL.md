@@ -5,13 +5,13 @@
 
 - **Full next-phase goal remains incomplete.** No discovery block, new fitted model, confirmation block or reserve capture has started.
 - **Calibration:** 41 of 48 cells complete; one cell exhausted its fixed cap; six cells remain. Completed-cell checks are linked in the chronological entries below.
-- **Cloud execution:** stopped after AWS authentication expired. Attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` is now independently verified as `PROVEN_NONEXECUTION_BEFORE_SEND`. All 232 calibration dispatch charges remain; accounting has 230 outcomes, two resolutions and no pending query attempts. No timing sample was created. Auditor session settlement and authentication remain outstanding.
+- **Cloud execution:** stopped after AWS authentication expired. Attempt `3af82a01-85e5-4f77-bb33-972a9ce63214` is now independently verified as `PROVEN_NONEXECUTION_BEFORE_SEND`. All 232 calibration dispatch charges remain; accounting has 230 outcomes, two resolutions and no pending query attempts. No timing sample was created. AWS authentication was freshly verified after sign-in. The outstanding auditor session was reconciled as charged OUTCOME/PARTIAL with both original jobs verified; no new invocation occurred.
 - **Active controller source:** minimal V6 is installed by action `185c9f61aa3f4a2886b639c701a3fe52`, transaction `9d22962764bc400786e9cc9456eaf364`. Full local verification passed and the new source freeze is `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69` (45,970 artifacts). Explicit identical-worker build reuse passed; the new build manifest is `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`. Worker/layer package hashes remain unchanged; this is not capture admission.
 - **Disk recovery:** all eight selected old host executables were removed after lossless archival. Actual reclaim action `be1d96b89403494d818067d64d693e8c` succeeded with `EXACT_EIGHT_ABSENT_HEADROOM_RESTORED`; the archive is retained. Follow-up free space was 52,978,016,256 bytes (about 49.3 GiB). Independent full-stream archive, exact absence and protected-reference checks passed; this is not a space reservation or dispatch permission.
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
 - **Local repair verification:** the genuine two-pass proof matched 24,413 native inputs; strong descriptor, context and installed 25-file transaction passed independent verification. Ordinary prepare/reference checks and all 593 Python plus offline Rust/recorder suites passed. Four unreferenced reproducible host-test debug caches were removed after testing; all qualification outputs and native artifacts were preserved and free space recovered above 48 GiB.
 - **Qualification renewal:** actual canonical issuance `9c249e6ee55d4f74a56ec67007a07525` passed; current canonical SHA is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`, preserving 1,607 original evidence entries and adding six. Input and input-head gates renewed through actual archived-evidence validators, preserving 32 full-GET proofs without fresh downloads. Current forecast action `5e73e65684c34db1afd7fc9ec7775e0c` passed. No cloud admission is implied.
-- **Primary next dependencies:** renew AWS authentication, obtain current retained-runtime deployment readback, renew readiness/stress/platform and remaining gates, and settle the outstanding auditor session before measurements. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
+- **Primary next dependencies:** finish current retained-runtime deployment readback, renew readiness/stress/platform and remaining gates, and settle the outstanding auditor session before measurements. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
 
 This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T22:43:33.256273+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
@@ -126661,6 +126661,12 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | d8c9a4fc46504721a7427b8e224dfef6 | input-heads | SUCCEEDED | [receipt](capture-v10/evidence/actions/d8c9a4fc46504721a7427b8e224dfef6/terminal.json) |
 | 5e73e65684c34db1afd7fc9ec7775e0c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5e73e65684c34db1afd7fc9ec7775e0c/terminal.json) |
 | 686eb200bc124941b78f36749a37fcef | forecast | SUCCEEDED | [receipt](capture-v10/evidence/actions/686eb200bc124941b78f36749a37fcef/terminal.json) |
+| d41be5d165484ed8b3608f2156eeeadd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d41be5d165484ed8b3608f2156eeeadd/terminal.json) |
+| 213ae2f2eb3845de8e874fe190f1b904 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/213ae2f2eb3845de8e874fe190f1b904/terminal.json) |
+| da5df1c7c3b44b499b09ebf281f487cc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/da5df1c7c3b44b499b09ebf281f487cc/terminal.json) |
+| 8515098633e340b69ddcad318d6909bf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8515098633e340b69ddcad318d6909bf/terminal.json) |
+| ccd8ac55e0fb490c88801f6e169c5e6c | deploy | SUCCEEDED | [receipt](capture-v10/evidence/actions/ccd8ac55e0fb490c88801f6e169c5e6c/terminal.json) |
+| b10e3e7bc2c04c8bafc41ee68387c225 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b10e3e7bc2c04c8bafc41ee68387c225/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -230389,6 +230395,172 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/686eb200bc124941b78f36749a37fcef/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · d41be5d165484ed8b3608f2156eeeadd</summary>
+
+**Why:** Retrieve exact existing unresolved auditor END object with bounded full GET after verified renewed AWS authentication; no invocation or settlement write
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/auditor-ff8-end-read-v1/read_end.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T02:20:03.145016+00:00 · **UTC completion:** 2026-11-01T02:20:04.626679+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/d41be5d165484ed8b3608f2156eeeadd/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 213ae2f2eb3845de8e874fe190f1b904</summary>
+
+**Why:** Run read-only preflight of exact two-job original expired auditor-session reconciliation; no SDK or ledger append
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/reconcile_terminal_sessions.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T02:22:01.444666+00:00 · **UTC completion:** 2026-11-01T02:22:56.877750+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/213ae2f2eb3845de8e874fe190f1b904/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · da5df1c7c3b44b499b09ebf281f487cc</summary>
+
+**Why:** Reconcile exact original expired ff8 auditor session from six existing full-GET records after actual preflight and independent review; append charged PARTIAL only and no invocation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/reconcile_terminal_sessions.py --apply --review evidence/qualification/auditor-ff8-end-read-v1/session-reconciliation-review.approved.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T02:23:14.787311+00:00 · **UTC completion:** 2026-11-01T02:24:10.177381+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/da5df1c7c3b44b499b09ebf281f487cc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8515098633e340b69ddcad318d6909bf</summary>
+
+**Why:** Renew actual retained calibration runtime deployment readback after original auditor settlement; qualified controller bridge must reuse existing function/layer identities
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B python/campaign.py deploy --deployment-purpose calibration
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T02:24:32.604285+00:00 · **UTC completion:** 2026-11-01T02:27:57.053874+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8515098633e340b69ddcad318d6909bf/terminal.json)
+
+</details>
+
+<details><summary>deploy · SUCCEEDED · ccd8ac55e0fb490c88801f6e169c5e6c</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpr1Ow4K/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' deploy --deployment-purpose calibration
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T02:24:32.988570+00:00 · **UTC completion:** 2026-11-01T02:27:56.967416+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "functions": 4,
+  "telemetry_extension_status": "DEPLOYED"
+}
+```
+
+- [Artifact: evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/index.json](capture-v10/evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/index.json) · SHA-256 `92205dedef61205332cb570acd2370b990d5b1f3a18c350bfb66330c030ef366`
+
+[Machine receipt](capture-v10/evidence/actions/ccd8ac55e0fb490c88801f6e169c5e6c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b10e3e7bc2c04c8bafc41ee68387c225</summary>
+
+**Why:** Prepare exact split controller and retained runtime pins after successful actual deployment readback for zero-dispatch readiness/stress renewal
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py --prepare-pins
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T02:28:02.394835+00:00 · **UTC completion:** 2026-11-01T02:31:39.744452+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b10e3e7bc2c04c8bafc41ee68387c225/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -234964,3 +235136,23 @@ Reviewed apply `c78f4f2ee3d54edfa8717dc5ab1deaf8` succeeded. Actual native input
 ### Auditor settlement dependency audit — 2026-10-31T22:44:32.860942+00:00
 
 Read-only inspection of outstanding auditor session `ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d` found one charged DISPATCH and no terminal. Two assigned jobs have local START/job/result proofs, but no local END proof. These partial records do not establish complete session closure. The next minimum remote observation after renewed AWS authentication is a bounded full GET of the session END.json under the existing campaign auditor-session prefix, followed by exact START/job/result/END validation. Existing terminal-recovery scripts are hard-pinned to another session and must not be executed unchanged for this session. No terminal was fabricated, no retry query was sent, and all existing charges remain. An exact reviewed recovery adaptation is needed only after examining the actual remote END evidence.
+
+
+### Authentication recovered and actual auditor terminal retrieved — 2026-11-01T02:20:30.717710+00:00
+
+The user completed sign-in. A fresh named-profile STS call succeeded for the expected account. Bounded full-GET action `d41be5d165484ed8b3608f2156eeeadd` then retrieved the exact unresolved session END.json, 410 bytes, SHA-256 `c3cf9fdc94628d6d7a21b1246dcbfbb9a49b16b31d2fa82830bb421da3f09073`. Original bytes and S3 response identity are preserved under `capture-v10/evidence/qualification/auditor-ff8-end-read-v1/`. The record reports two successful jobs, zero failed jobs and `EXPIRED_INSUFFICIENT_JOB_HEADROOM`. This terminal must still be joined to START, both requests, both results and charged accounting before settlement. No session terminal was synthesized and no Lambda invocation occurred. A source-only exact two-job reconciliation adaptation is being prepared for review; the older other-session script is not used unchanged.
+
+
+### Exact auditor reconciliation preflight passed — 2026-11-01T02:23:29.117216+00:00
+
+Read-only preflight action `213ae2f2eb3845de8e874fe190f1b904` succeeded for exactly the original ff8 session, two assigned jobs and zero pending query attempts. Independent source review `auditor-ff8-terminal-reconcile-independent-review-v1/review.json` passed with six tests. Root approved a separate execution review bound to the actual preflight ledger hashes, observed END and exact source. The reviewed apply is running and has not yet been claimed complete. Its permitted mutation is the original charged auditor session OUTCOME/PARTIAL after six full-object reads and native integrity checks; no new invocation, refund, query timing or scientific gate is authorized.
+
+
+### Original auditor session settled — 2026-11-01T02:24:42.787550+00:00
+
+Reconciliation action `da5df1c7c3b44b499b09ebf281f487cc` succeeded. Six existing S3 records (35,293 bytes total) passed full-GET and native job/session validation. Native admission appended exactly the original ff8 session OUTCOME/PARTIAL, preserving the expired status and charge. Both original jobs were verified; zero pending worker dispatches remained, no pending worker outcome was invented and zero Lambda invocations occurred. Terminal evidence SHA is `b9c630b493330651635b4caa556a36c30c18b349767037d9feca55a9395b18f2`. Retained-runtime deployment readback is now running; no refreshed deployment success or query admission is claimed until its actual result.
+
+
+### Retained runtime deployment readback passed — 2026-11-01T02:28:20.101095+00:00
+
+Ordinary deployment readback outer action `8515098633e340b69ddcad318d6909bf`, native action `ccd8ac55e0fb490c88801f6e169c5e6c`, succeeded. It verified four existing functions and retained layer/configuration/ownership through the controller-only bridge. Runtime generation remains source `4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74`, build `227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e`; current controller remains source68bf/build628. The bridge reports 24,413 identical native inputs and cloud_admission false. No new function/layer creation or Lambda invocation occurred. Exact split-context zero-dispatch pins are being prepared for separate readiness/stress review; those gates are not yet claimed current.

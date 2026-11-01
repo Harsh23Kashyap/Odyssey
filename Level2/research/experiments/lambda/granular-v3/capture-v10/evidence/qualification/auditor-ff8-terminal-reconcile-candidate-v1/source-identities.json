@@ -1,0 +1,27 @@
+[
+  {
+    "path": "evidence/qualification/calibration-pending-session-reconcile-v2/reconcile_terminal_sessions.py",
+    "bytes": 38020,
+    "sha256": "5be4662671da94fba5e52c1b896db295ca2efac7497c5cb25acbea9f4b4fb5e5"
+  },
+  {
+    "path": "python/archive_auditor_session.py",
+    "bytes": 93199,
+    "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+  },
+  {
+    "path": "python/archive_auditor_binding.json",
+    "bytes": 7298681,
+    "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+  },
+  {
+    "path": "evidence/qualification/auditor-ff8-end-read-v1/END.json",
+    "bytes": 410,
+    "sha256": "c3cf9fdc94628d6d7a21b1246dcbfbb9a49b16b31d2fa82830bb421da3f09073"
+  },
+  {
+    "path": "evidence/qualification/auditor-ff8-end-read-v1/full-get-receipt.json",
+    "bytes": 505,
+    "sha256": "16674470b7e06a4c4aa8a8fd2f587222867fe3ad034900c353953d39a304207c"
+  }
+]

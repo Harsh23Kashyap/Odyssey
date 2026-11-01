@@ -1,0 +1,33 @@
+{
+  "action_id": "b10e3e7bc2c04c8bafc41ee68387c225",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py",
+    "--prepare-pins"
+  ],
+  "completed_utc_ns": 1793500299744452000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 217339418791,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793500082394835000,
+  "status": "SUCCEEDED",
+  "why": "Prepare exact split controller and retained runtime pins after successful actual deployment readback for zero-dispatch readiness/stress renewal"
+}

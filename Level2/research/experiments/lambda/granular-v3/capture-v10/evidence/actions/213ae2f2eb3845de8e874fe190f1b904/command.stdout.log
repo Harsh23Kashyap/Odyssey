@@ -1,0 +1,42 @@
+{
+  "status": "PREFLIGHT_ONLY_NO_NETWORK_NO_LEDGER_WRITES",
+  "plan": {
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "session_ids": [
+      "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d"
+    ],
+    "observed_end_sha256": "c3cf9fdc94628d6d7a21b1246dcbfbb9a49b16b31d2fa82830bb421da3f09073",
+    "observed_end_status": "EXPIRED_INSUFFICIENT_JOB_HEADROOM",
+    "settled_job_inputs_sha256": "bfc9a8c0608e4ff8a23f536bd26a5f409dcd49b23b9ace2960e0283a43906146",
+    "job_counts": {
+      "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d": 2
+    },
+    "analysis_ledger_sha256": "7de9f880f645c082055ffe2e1c5139770477646c8a0d053d611909d883ec93ac",
+    "job_registry_sha256": "3c06d53f67bca854c7f5ea46de6088ec5a2913dbfa45e1769beaeb81dd5bd178",
+    "job_budget_sha256": "3c06d53f67bca854c7f5ea46de6088ec5a2913dbfa45e1769beaeb81dd5bd178",
+    "worker_ledger_sha256": {
+      "auxiliary": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calibration": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb",
+      "confirmation": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "discovery": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "faults": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "overhead": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readiness": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8",
+      "stress": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b"
+    },
+    "binding_path": "python/archive_auditor_binding.json",
+    "binding_sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5",
+    "reserve_ledger_opened": false,
+    "pending_worker_dispatch_count": 0,
+    "pending_worker_dispatch_ids": [],
+    "allowed_pending_worker": {
+      "classification": "ALL_QUERY_ATTEMPTS_SETTLED_NO_WORKER_RECOVERY",
+      "pending_worker_dispatch_count": 0,
+      "worker_retry_forbidden": true,
+      "worker_invocations_performed": 0,
+      "outcome_created_for_pending_worker": false
+    },
+    "calibration_ledger_sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb",
+    "max_jobs_per_session": 64
+  }
+}

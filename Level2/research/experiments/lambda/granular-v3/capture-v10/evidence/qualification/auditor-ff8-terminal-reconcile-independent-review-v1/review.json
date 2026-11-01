@@ -1,0 +1,93 @@
+{
+  "apply_conditions": [
+    "Root must first inspect a genuine successful current offline preflight plan; this review is not that plan.",
+    "A separate exact ROOT_REVIEWED_AUDITOR_SESSION_RECONCILIATION document must bind every field checked by _validate_review and this frozen tool/inventory scope.",
+    "Under the actual campaign lock, current plan must equal reviewed plan before network access and after all GET validation.",
+    "Apply may perform only STS identity verification and bounded full S3 GETs for original START, two jobs, two results and exact END. Native result/trace/local receipt/ETag/version/hash/count/source joins remain mandatory.",
+    "Only native admission._record_terminal for original ff8 OUTCOME/PARTIAL is eligible after every check passes. No query result, new DISPATCH, Lambda invoke, refund, gate or campaign admission is authorized."
+  ],
+  "blocking_findings": [],
+  "current_auditor_binding_ref": {
+    "bytes": 7298681,
+    "path": "python/archive_auditor_binding.json",
+    "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+  },
+  "inventory_ref": {
+    "bytes": 1665,
+    "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/inventory.json",
+    "sha256": "980c61e81a79ab7d1d40528f99c27dc2fb70c5edb195271bd9b3e50f0e39f96c"
+  },
+  "nonblocking_document_errata": [
+    "The top module docstring retains the old sentence about leaving an exact transport-ambiguous worker pending. Executable V1 requires zero pending queries, and its runbook correctly describes that stricter scope. Do not edit the frozen candidate for this wording alone."
+  ],
+  "observed_original_END_ref": {
+    "bytes": 410,
+    "path": "evidence/qualification/auditor-ff8-end-read-v1/END.json",
+    "sha256": "c3cf9fdc94628d6d7a21b1246dcbfbb9a49b16b31d2fa82830bb421da3f09073"
+  },
+  "original_reviewed_template_ref": {
+    "bytes": 38020,
+    "path": "evidence/qualification/calibration-pending-session-reconcile-v2/reconcile_terminal_sessions.py",
+    "sha256": "5be4662671da94fba5e52c1b896db295ca2efac7497c5cb25acbea9f4b4fb5e5"
+  },
+  "runtime_preflight_eligibility": {
+    "eligible_for_root_offline_preflight": true,
+    "no_preflight_success_or_apply_permission_inferred_from_source_review": true,
+    "preflight_command": "python3 -B evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/reconcile_terminal_sessions.py",
+    "requires_actual_current_full_source_verification": true,
+    "requires_actual_zero_pending_query_set": true,
+    "requires_campaign_and_shared_admission_lock_availability": true,
+    "requires_only_exact_nonterminal_ff8_session_and_two_budget_registry_assignments": true,
+    "requires_unchanged_END_jobfiles_outcomes_binding_and_ledger_hashes": true
+  },
+  "schema_version": 1,
+  "scope": {
+    "allowed_ledger_terminal_record_type": "OUTCOME",
+    "allowed_terminal_status": "PARTIAL",
+    "any_query_pending_refused": true,
+    "attempt_refund_allowed": false,
+    "closed_or_fresh_success_claimed": false,
+    "exact_jobs": [
+      {
+        "attempt_id": "794bd655-3731-4f92-bea9-7d93ae233d17",
+        "job_number": 0,
+        "manifest_sha256": "d3f1a15110f9dd4a6618a705a425bd21efed19005be09f9ff06906f4bd12da7a"
+      },
+      {
+        "attempt_id": "b6ad9011-4b5e-4b25-8a2e-bcfaf317a516",
+        "job_number": 1,
+        "manifest_sha256": "27dfbfcfeea4329e430a77855dd0c058ee918aef34a9006d7dc2685ad1483f83"
+      }
+    ],
+    "main_campaign_admitted": false,
+    "new_worker_or_auditor_invocations": 0,
+    "original_end_status_preserved": "EXPIRED_INSUFFICIENT_JOB_HEADROOM",
+    "query_pending_required": false,
+    "session_id": "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d"
+  },
+  "settled_job_inputs_ref": {
+    "bytes": 2217,
+    "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/settled-job-inputs.json",
+    "sha256": "bfc9a8c0608e4ff8a23f536bd26a5f409dcd49b23b9ace2960e0283a43906146"
+  },
+  "status": "BOUNDED_GO_FOR_EXACT_FF8_RECONCILIATION_SOURCE_NOT_APPLY_AUTHORIZATION",
+  "tool_ref": {
+    "bytes": 35368,
+    "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/reconcile_terminal_sessions.py",
+    "sha256": "cc532eabc6b0e1354d9187291681778c2ff290984d055980b3abda4bc15f9f75"
+  },
+  "verification": {
+    "END_source_and_auditor_code_identity_match_active_binding": true,
+    "all_unaffected_validator_AST_equal_original_template": true,
+    "campaign_or_admission_lock_acquired_by_reviewer": false,
+    "fullGET_successful_session_and_main_AST_equal_except_two_job_labels": true,
+    "ledgers_inspected_or_changed_by_reviewer": false,
+    "original_END_410B_SHA_verified": true,
+    "packet_all_inventory_refs_verified": true,
+    "remote_six_object_proof_executed_by_reviewer": false,
+    "runtime_preflight_executed_by_reviewer": false,
+    "sdk_calls_by_reviewer": 0,
+    "six_local_tests_pass": true,
+    "six_original_local_job_file_size_SHA_refs_verified": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "bytes": 2739,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/RUNBOOK.md",
+      "sha256": "f7359a94ef5e25d31d567e53d551203d2956f55fae80d28587eb3a4fa2f3116a"
+    },
+    {
+      "bytes": 9047,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/from-reviewed-v2.diff",
+      "sha256": "17358c53cc38bbdaa839b3f5c1ab110159ce1842851e5740bc474f3ee7ccc05b"
+    },
+    {
+      "bytes": 35368,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/reconcile_terminal_sessions.py",
+      "sha256": "cc532eabc6b0e1354d9187291681778c2ff290984d055980b3abda4bc15f9f75"
+    },
+    {
+      "bytes": 2217,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/settled-job-inputs.json",
+      "sha256": "bfc9a8c0608e4ff8a23f536bd26a5f409dcd49b23b9ace2960e0283a43906146"
+    },
+    {
+      "bytes": 916,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/source-identities.json",
+      "sha256": "98eec4e982a8a80d653fa5e4f83262ed8821311571ac1bbd01dccf906c478d3c"
+    },
+    {
+      "bytes": 428,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/test-execution.json",
+      "sha256": "43af2fcdd08c77bf94fe5a9cde061e7cc62455da464cbcb57c69786594db1317"
+    },
+    {
+      "bytes": 3830,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/test_reconcile.py",
+      "sha256": "bc503eecba50815c2523021b3bb8ea740f3513d7a06fcbbc89a468cd376a9134"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_EXACT_FF8_TWO_JOB_CANDIDATE_NOT_APPLIED"
+}

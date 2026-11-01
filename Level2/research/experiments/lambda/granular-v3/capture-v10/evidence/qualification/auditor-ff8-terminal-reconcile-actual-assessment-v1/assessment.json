@@ -1,0 +1,116 @@
+{
+  "actual_action_id": "da5df1c7c3b44b499b09ebf281f487cc",
+  "actual_preflight_action_id": "213ae2f2eb3845de8e874fe190f1b904",
+  "analysis_ledger": {
+    "after_prefix_bytes": 107601,
+    "after_prefix_sha256": "9d4dc12f9df2fe204b08c833ff2a4f12ed3876b9b962e9998d4f9c62aa47b9ce",
+    "appended_row_ref": {
+      "bytes": 769,
+      "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/appended-original-session-terminal.jsonl",
+      "sha256": "a042cebff50cd2f7ef5a69d37b4ee367d92b69c28c258a6c1beca2e65db3b69e"
+    },
+    "appended_terminal_rows": 1,
+    "before_prefix_bytes": 106832,
+    "before_prefix_sha256": "7de9f880f645c082055ffe2e1c5139770477646c8a0d053d611909d883ec93ac",
+    "new_DISPATCH_rows": 0,
+    "original_dispatch_rows_preserved": true,
+    "path": "evidence/qualification/in-region-archive-auditor-v1/deploy-stage-v1/analysis-ledger.jsonl"
+  },
+  "campaign_gate_or_cloud_admission_created": false,
+  "fullGET_body_size_SHA_HTTP200_and_original_ETag_version_proof_joins_pass": true,
+  "full_GET_bytes": 35293,
+  "full_GET_object_count": 6,
+  "inspection_receipt_ref": {
+    "bytes": 769,
+    "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/inspection-receipt.json",
+    "sha256": "9dd679c3eb1fb78dd0a338b87b6e1075d4dde0b428c2d3c794e2c055c869f949"
+  },
+  "jobs_verified": 2,
+  "native_result_strict_validations_passed": 2,
+  "next_query_or_batch_authorized": false,
+  "original_END_status": "EXPIRED_INSUFFICIENT_JOB_HEADROOM",
+  "original_END_unchanged": true,
+  "original_job_request_and_outcome_row_hash_joins_pass": true,
+  "original_local_requests_audit_receipts_artifactindexes_unchanged": true,
+  "pending_query_count_at_unchanged_preflight": 0,
+  "query_and_job_ledger_prefixes": {
+    "evidence/qualification/in-region-archive-auditor/job-budget.jsonl": {
+      "bytes": 85897,
+      "scope": "OBSERVED_PREFIX_NOT_FUTURE_WHOLE_LEDGER_FREEZE",
+      "sha256": "3c06d53f67bca854c7f5ea46de6088ec5a2913dbfa45e1769beaeb81dd5bd178",
+      "unchanged_from_actual_preflight": true
+    },
+    "evidence/qualification/in-region-archive-auditor/job-registry.jsonl": {
+      "bytes": 85897,
+      "scope": "OBSERVED_PREFIX_NOT_FUTURE_WHOLE_LEDGER_FREEZE",
+      "sha256": "3c06d53f67bca854c7f5ea46de6088ec5a2913dbfa45e1769beaeb81dd5bd178",
+      "unchanged_from_actual_preflight": true
+    },
+    "evidence/raw/auxiliary.jsonl": {
+      "bytes": 0,
+      "scope": "OBSERVED_PREFIX_NOT_FUTURE_WHOLE_LEDGER_FREEZE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_from_actual_preflight": true
+    },
+    "evidence/raw/calibration.jsonl": {
+      "bytes": 31372133,
+      "scope": "OBSERVED_PREFIX_NOT_FUTURE_WHOLE_LEDGER_FREEZE",
+      "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb",
+      "unchanged_from_actual_preflight": true
+    },
+    "evidence/raw/discovery.jsonl": {
+      "bytes": 0,
+      "scope": "OBSERVED_PREFIX_NOT_FUTURE_WHOLE_LEDGER_FREEZE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_from_actual_preflight": true
+    },
+    "evidence/raw/faults.jsonl": {
+      "bytes": 0,
+      "scope": "OBSERVED_PREFIX_NOT_FUTURE_WHOLE_LEDGER_FREEZE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_from_actual_preflight": true
+    },
+    "evidence/raw/overhead.jsonl": {
+      "bytes": 0,
+      "scope": "OBSERVED_PREFIX_NOT_FUTURE_WHOLE_LEDGER_FREEZE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_from_actual_preflight": true
+    },
+    "evidence/raw/readiness.jsonl": {
+      "bytes": 27262026,
+      "scope": "OBSERVED_PREFIX_NOT_FUTURE_WHOLE_LEDGER_FREEZE",
+      "sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8",
+      "unchanged_from_actual_preflight": true
+    },
+    "evidence/raw/stress.jsonl": {
+      "bytes": 11739882,
+      "scope": "OBSERVED_PREFIX_NOT_FUTURE_WHOLE_LEDGER_FREEZE",
+      "sha256": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b",
+      "unchanged_from_actual_preflight": true
+    }
+  },
+  "refunds_or_caps_changed": false,
+  "schema_version": 1,
+  "scope_limits": [
+    "Reviewer read saved genuine GET bodies/metadata and replayed pure native result validators; no network request was made by reviewer.",
+    "This establishes original ff8 analysis-session reconciliation only. It is not CLOSED, a fresh successful Lambda invocation, whole calibration completion, a new trace re-audit or full Telemetry runtimeDone proof.",
+    "Ledger identities are finite observed prefixes; future legitimate appends do not rewrite this assessment into a whole-ledger freeze.",
+    "No reserve or confirmation data or metadata was accessed. No active source, gate, ledger, lock or cloud state was changed by reviewer."
+  ],
+  "session_closed": false,
+  "session_id": "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d",
+  "source_refs_ref": {
+    "bytes": 5709,
+    "path": "evidence/qualification/auditor-ff8-terminal-reconcile-actual-assessment-v1/source-refs.json",
+    "sha256": "2e1a47d3a8c3e8f339042dfbc2d5b84e9e3ea709930b93f35c5ee014e883c9f1"
+  },
+  "status": "INDEPENDENTLY_VERIFIED_ACTUAL_FF8_ORIGINAL_SESSION_PARTIAL_NOT_CAMPAIGN_ADMISSION",
+  "terminal_evidence_ref": {
+    "bytes": 24425,
+    "path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/terminal-evidence.json",
+    "sha256": "b9c630b493330651635b4caa556a36c30c18b349767037d9feca55a9395b18f2"
+  },
+  "terminal_status": "PARTIAL",
+  "worker_or_auditor_new_invocations_reported": 0,
+  "worker_query_dispatches_unchanged": true
+}

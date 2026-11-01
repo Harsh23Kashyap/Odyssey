@@ -1,0 +1,33 @@
+{
+  "status": "ORIGINAL_EXPIRED_SESSION_TERMINAL_PARTIAL_WITH_TWO_VERIFIED_JOBS",
+  "session_count": 1,
+  "sessions": [
+    {
+      "status": "TERMINAL_RECORDED",
+      "record": {
+        "record_type": "OUTCOME",
+        "schema_version": 1,
+        "block": "analysis",
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "attempt_id": "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d",
+        "session_id": "ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d",
+        "terminal_status": "PARTIAL",
+        "terminal_utc_ns": 1793499850102444000,
+        "evidence_path": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6/ff8fa07b-fff4-4d53-b9ba-6d715c7fef7d/terminal-evidence.json",
+        "evidence_sha256": "b9c630b493330651635b4caa556a36c30c18b349767037d9feca55a9395b18f2",
+        "dispatch_sha256": "84804cf33e17f85c8ccc3121f2ddc657d5e0d568cde5e09ce6a17548e17bf35b",
+        "package_sha256": "d4565f00e98f95e80cab5c7cbe627030cdeaed3bf60ebbc579bfa2a0958c0639",
+        "published_function_version": "1"
+      },
+      "record_sha256": "a042cebff50cd2f7ef5a69d37b4ee367d92b69c28c258a6c1beca2e65db3b69e",
+      "invoke_performed": false
+    }
+  ],
+  "evidence_directory": "evidence/qualification/auditor-ff8-terminal-reconcile-candidate-v1/session-reconciliation/b92774abe335452a82084b7924ebfdc6",
+  "total_full_get_bytes": 35293,
+  "worker_invocations": 0,
+  "lambda_invocations": 0,
+  "pending_worker_dispatch_count": 0,
+  "pending_worker_dispatch_ids": [],
+  "pending_worker_outcome_created": false
+}
