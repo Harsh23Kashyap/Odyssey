@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "tests": 9,
+  "scope": "tiny synthetic fixtures; source/lease/liveness/manifest seams explicitly mocked; no actual SDK or cleanup",
+  "prior_failed_run": "temporary /var alias fixture root not canonical; corrected via resolve, operational code unchanged"
+}

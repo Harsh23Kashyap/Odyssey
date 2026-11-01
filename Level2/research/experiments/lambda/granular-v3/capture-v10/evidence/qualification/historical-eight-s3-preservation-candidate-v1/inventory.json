@@ -1,0 +1,25 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_NOT_EXECUTION_APPROVAL",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4002,
+      "sha256": "74e50487a3458da23204a64d7c55211bcd03cd715ef8d6bfc958f2c261e69ef7"
+    },
+    {
+      "path": "eight.py",
+      "bytes": 15029,
+      "sha256": "4296f94cd3d6b95dfffd5a922587ced4cab5775cfb240944d0d11ce7358a08a0"
+    },
+    {
+      "path": "test-result.json",
+      "bytes": 281,
+      "sha256": "500b7835019f9c93e02bcc0cc3e685c132c362ba68d31371922f641dd8cba6f4"
+    },
+    {
+      "path": "test_eight.py",
+      "bytes": 3983,
+      "sha256": "9a831259b9ba41cc2afa081a26e018a3ad31b22f49cecae9d1b1a3a7b5641670"
+    }
+  ]
+}

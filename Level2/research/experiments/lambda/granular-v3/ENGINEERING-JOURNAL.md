@@ -11,7 +11,7 @@
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
 - **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; zero-dispatch readiness/stress, platform and full qualification renewals remain pending.
-- **Next dependencies:** retained-calibration deployment adoption passed. Offline readiness inspection passed40of40cells with zero work. Its guarded zero-dispatch gate renewal returned PAUSED_LOCAL_ARCHIVE_CACHE with zero attempts and remains failed. Stress offline inspection also passed14completed plus2separately infeasible cells. The readiness-first queued recovery order was incorrect because the disk guard applies even to zero work; both dependent queues stopped before mutation. The combined compression transaction completed and its full reconciliation passed. The subsequent closed-text transaction stopped after 215 replacements; full partial reconciliation passed and only its verified redundant temporary stage was removed. Actual available space remains below the dispatch floor. Read-only compiler-cache S3 preservation plan action `734dba4ccc7f47328d9e292e9e61630b` is now running, with no SDK upload or cache deletion yet. Its reviewed scope excludes executable, qualified-source, dataset and measurement files. Separately verified S3 preservation and exact reclaim must precede any renewal retry. Their platform gates, operator mapping, zero-query calibration renewal and corrected platform-calibration collection follow. Overhead/fault capture and full qualification still precede auxiliary/main capture. Disk recovery must restore the unchanged dispatch floor before any benchmark invocation. The generic and calibration worker identities remain distinct.
+- **Next dependencies:** retained-calibration deployment adoption passed. Offline readiness inspection passed40of40cells with zero work. Its guarded zero-dispatch gate renewal returned PAUSED_LOCAL_ARCHIVE_CACHE with zero attempts and remains failed. Stress offline inspection also passed14completed plus2separately infeasible cells. The readiness-first queued recovery order was incorrect because the disk guard applies even to zero work; both dependent queues stopped before mutation. The combined compression transaction completed and its full reconciliation passed. The subsequent closed-text transaction stopped after 215 replacements; full partial reconciliation passed and only its verified redundant temporary stage was removed. Actual available space remains below the dispatch floor. Read-only compiler-cache plan action `734dba4ccc7f47328d9e292e9e61630b` succeeded. Actual preservation action `80ca612f37774be1b4a664f0dd37770a` then failed on expired AWS authentication before any object upload or local cache deletion. A fresh login is pending. Its reviewed scope excludes executable, qualified-source, dataset and measurement files. Separately verified S3 preservation and exact reclaim must precede any renewal retry. Their platform gates, operator mapping, zero-query calibration renewal and corrected platform-calibration collection follow. Overhead/fault capture and full qualification still precede auxiliary/main capture. Disk recovery must restore the unchanged dispatch floor before any benchmark invocation. The generic and calibration worker identities remain distinct.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
 Updated from current evidence at 2026-11-01T15:29:08.876229+00:00. This panel summarizes checkpoints; it grants no new admission.
@@ -126822,6 +126822,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 8a6c45ab1f1347539c1fd344c2f79000 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8a6c45ab1f1347539c1fd344c2f79000/terminal.json) |
 | 734dba4ccc7f47328d9e292e9e61630b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/734dba4ccc7f47328d9e292e9e61630b/terminal.json) |
 | 4f467817957d4247acd5e4e1b60010fb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4f467817957d4247acd5e4e1b60010fb/terminal.json) |
+| 80ca612f37774be1b4a664f0dd37770a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/80ca612f37774be1b4a664f0dd37770a/terminal.json) |
+| 41302e961933444faf67fd095d21867f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/41302e961933444faf67fd095d21867f/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -235362,6 +235364,62 @@ python3 -B evidence/qualification/historical-eight-intermediate-eligibility-v1.p
 [Machine receipt](capture-v10/evidence/actions/4f467817957d4247acd5e4e1b60010fb/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · FAILED · 80ca612f37774be1b4a664f0dd37770a</summary>
+
+**Why:** Exact compiler-cache S3 preservation or separately root-reviewed reclaim; no scientific query/raw/source changes.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpUHuxiY/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --plan-ref '{"bytes":1985474,"path":"evidence/qualification/compiler-cache-s3-actual-plan-v1/plan.json","sha256":"90f4e78ab9f49e3cd211e175c1f18197a02356408d78f3764b1fc2aec539e07e"}' --execute-preserve --transaction-relative evidence/qualification/compiler-cache-s3-transactions/actual-preserve-v3-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T15:35:33.346145+00:00 · **UTC completion:** 2026-11-01T15:40:12.239232+00:00
+
+**Actual status:** FAILED; **exit code:** None
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Your session has expired or credentials have changed. Please reauthenticate using 'aws login'.", "type": "LoginRefreshRequired"}
+
+
+[Machine receipt](capture-v10/evidence/actions/80ca612f37774be1b4a664f0dd37770a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 41302e961933444faf67fd095d21867f</summary>
+
+**Why:** Read-only exact-eight plan preparation; existing pinned eligibility and source/protected references, no SDK, lease or reclamation.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/historical-eight-s3-preservation-candidate-v1/eight.py --prepare-plan evidence/qualification/historical-eight-s3-preservation-candidate-v1/actual-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T15:40:42.117286+00:00 · **UTC completion:** 2026-11-01T15:40:43.766310+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/41302e961933444faf67fd095d21867f/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -240793,3 +240851,10 @@ Read-only plan action `734dba4ccc7f47328d9e292e9e61630b` succeeded. Its exact pl
 Actual native preservation action `80ca612f37774be1b4a664f0dd37770a` is STARTED in transaction `actual-preserve-v3-1`, execution handle83084. The unchanged reviewed V3 tool performs source/file revalidation, S3 PUT or verified existing-object handling, complete GET and SHA checks. Its preservation callback cannot unlink files. No successful remote copy or terminal is claimed yet. A separate root reclaim review is still required after actual full preservation and independent proof review. This is host-cache maintenance, not a Lambda query.
 
 Parallel exact-eight historical compiler-intermediate eligibility action `4f467817957d4247acd5e4e1b60010fb` succeeded; manifest SHA `a6468f13a3a0f6179549feeeacf6945deb4f5c51f813057a9a66c70c846088a1`. The eight files total238,366,720 allocated bytes and have fresh full hashes/stat/liveness checks with no selected overlap in current/retained source and build identities,111 protected references or direct active-gate input/output identities. Eligibility does not grant reclaim. A finite helper is being prepared for their separate full S3 preservation and later reviewed reclaim. No old historical receipt is rewritten and no broad release-directory scope is granted.
+
+
+### Preservation stopped on expired AWS authentication; no object started
+
+Native preservation action `80ca612f37774be1b4a664f0dd37770a` terminated FAILED with `LoginRefreshRequired`. AWS rejected native token refresh because the refresh token expired. Transaction `actual-preserve-v3-1` contains its INTENT and FAILED records, zero object STARTED records and zero DONE proofs. It made no S3 upload and removed no local file. The failed action and transaction remain immutable; no blind retry or success relabel is permitted. A fresh native AWS browser login was opened. Authentication URLs and credentials are not stored in this journal. After authentication, an independently supervised new transaction must revalidate the exact plan and actual current files.
+
+The separate read-only exact-eight plan succeeded as action `41302e961933444faf67fd095d21867f`. Its actual plan is `historical-eight-s3-preservation-candidate-v1/actual-plan.json`,25,129bytes,SHA `8ee19921e9ff6b20964e6a897c3eb39dca7c0d3d02ba736de1f04dbb37ed4568`. This is preparation only, with no SDK, lease or reclamation. Independent source review and a conditional ETA worksheet continue locally.
