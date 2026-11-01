@@ -236730,3 +236730,14 @@ Evidence: [conditional local coverage join](capture-v10/evidence/qualification/c
 Recorded action 4ee413ef942e4a6e89c53dd6187f3965 completed successfully. Its exact command and stdout are retained under capture-v10/evidence/actions/4ee413ef942e4a6e89c53dd6187f3965. The action used the existing integer-exact trace reader to consume every record in the saved plain/Snappy pushdown-enabled local fixtures, checking chunk SHA-256, byte length and record count at EOF. No query, SDK, source change or admission operation ran.
 
 Actual results: plain 15,908 events; Snappy 16,510 events. Each contained 16 statistics decisions with value 1 (keep), 64 page decisions with value 1 (keep), and 16 Bloom decisions with value 2 (no Bloom metadata at those evaluations). Thus these saved fixtures exercise decision recording but do not demonstrate positive page/row-group/Bloom pruning. This resolves the dictionary-only ambiguity without turning an absent positive case into a zero-time sample. Applicability to production inputs remains a separate metadata/configuration join.
+
+
+## Recovered main-input metadata provenance — 2026-11-01T07:56:11.854809+00:00
+
+Status: existing evidence recovered and reviewed; no query or original-input read. The earlier small-summary lookup did not cover the parent granular-v3 metadata archive. The successor audit found its genuine successful producer d982b8806b0d4c73bb2bee409eaa9855 and joined the catalog plus all 32 per-input JSON hashes to the current exact input manifest. This corrects the bounded lookup's “not located” result without changing that historical note.
+
+Across 19,909 column chunks, the saved DuckDB 1.5.5 metadata reports null Bloom-filter offsets and lengths. This supports no reported Bloom location in these exact preserved metadata outputs; it is not a fresh raw-footer reparse or positive Bloom-pruning measurement. Modern column-index/offset-index structures were not exposed by this API. Legacy index_page_offset null does not prove modern indexes absent. Original serialized footer references remain available for future inspection.
+
+Practical effect: existing measurements and metadata already answer more of the intended questions than the small manifest alone. We do not need to rerun the historical metadata command merely to recover these fields; that command hashes whole input files and is not a footer-only probe. The frozen worker and all admission gates remain unchanged.
+
+Evidence: [existing metadata producer and per-input join](capture-v10/evidence/qualification/main-input-existing-metadata-provenance-v1/AUDIT.md), 10,005 bytes, SHA-256 a2ebb8b3dec3133a0e8fc87ce922df07da951428549725997924a92a16dcf1f0. The [earlier bounded lookup](capture-v10/evidence/qualification/main-input-pruning-applicability-readonly-v1/AUDIT.md) remains retained.
