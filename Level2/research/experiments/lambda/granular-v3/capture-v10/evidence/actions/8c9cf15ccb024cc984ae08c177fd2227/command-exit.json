@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-Werror",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/confirmation-population-bridge-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "completed_utc_ns": 1793559542294660000,
+  "exit_code": 0,
+  "stderr_sha256": "bf4ab6e51ff31d68afa6805e966138563e118a5ef74788d1dded3f9b0b292bbc",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

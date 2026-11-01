@@ -126839,6 +126839,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 4f9391be8b194bcfbf6069952c398929 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4f9391be8b194bcfbf6069952c398929/terminal.json) |
 | aab347938b934c599445115efa3f0868 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aab347938b934c599445115efa3f0868/terminal.json) |
 | 05cb86a44aeb4c4bae8cb5dc2c279f9f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/05cb86a44aeb4c4bae8cb5dc2c279f9f/terminal.json) |
+| 8c9cf15ccb024cc984ae08c177fd2227 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c9cf15ccb024cc984ae08c177fd2227/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -235885,6 +235886,33 @@ python3 -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2
 [Machine receipt](capture-v10/evidence/actions/05cb86a44aeb4c4bae8cb5dc2c279f9f/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 8c9cf15ccb024cc984ae08c177fd2227</summary>
+
+**Why:** Independent synthetic-only confirmation bridge checks; no native publication, heldout reads, SDK or installed-source changes.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-population-bridge-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:59:02.167087+00:00 · **UTC completion:** 2026-11-01T18:59:02.295797+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8c9cf15ccb024cc984ae08c177fd2227/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -241435,3 +241463,10 @@ The additional147 independent reviewer prepared [the pre-execution procedure](ca
 ### Terminal-dependent backup review prepared
 
 2026-11-01T18:55:26.453370+00:00: The independent reviewer prepared `capture-v10/evidence/qualification/compiler-cache-gzip-preservation-review-tool-v1/` (inventory SHA-256 `4daddcd5637b829a8690a3d24d7378fc6e52df26485cda0277c7bb29708af0a6`). Root read its full script and README. A direct negative check, `PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/compiler-cache-gzip-preservation-review-tool-v1/review.py`, from capture-v10 exited 1 with `AWAIT_GENUINE_NATIVE_TERMINAL`, before operational imports, as expected while MAIN38ca is live. This proves premature-review refusal only, not the full successful review path. The latest observed transaction had 645 DONE records and no FAILED or terminal record. Session91604 remains live. No duplicate S3 GET, cache deletion, or Lambda dispatch was performed.
+
+
+### Confirmation assembly gap: external candidate, not promoted
+
+2026-11-01T19:00:28.987455+00:00: Source inspection found that installed population assembly and the staged admission/binding generators accept discovery and auxiliary, while the installed schema-4 evaluator requires a complete confirmation_current closure. Existing prediction persistence, individual sidecar issuers and evaluate-once logic already exist. The bounded audit is linked at `capture-v10/evidence/qualification/confirmation-population-bridge-audit-v1/AUDIT.md`. No actual confirmation or reserve data were opened.
+
+The separate external `confirmation-population-bridge-candidate-v1` implements closure assembly and a native publication endpoint; the endpoint has not run. Independent root action `8c9cf15ccb024cc984ae08c177fd2227` ran `python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-population-bridge-candidate-v1 -p test_*.py`: all 10 synthetic tests passed. Those fixtures seam native model/sidecar/replay validation and do not establish native admission or end-to-end publication. Root review found that arbitrary sealed path components and bounded reference generation need tightening; the actual freeze gate spelling also needs confirmation. V1 still requires a supplied genuine confirmation-specific admission, so it is not a complete production route. A separately scoped successor is being prepared for genuine admission derivation and automatic bindings. Installed/frozen source remains unchanged.

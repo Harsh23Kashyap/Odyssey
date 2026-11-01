@@ -1,0 +1,25 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_NOT_APPROVAL",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4891,
+      "sha256": "47a6e07e1d7351594dbbf039b6fccab2cf3a5ac2033427b89d0a55d1115b0455"
+    },
+    {
+      "path": "bridge.py",
+      "bytes": 10219,
+      "sha256": "35aa1cec3271b710e7329d801894b856ee5b8e06c0d3747988b278a7c84d2ba4"
+    },
+    {
+      "path": "test-receipt.json",
+      "bytes": 440,
+      "sha256": "aeca7c7fa67834d2be07660a7214c1083d3da605a6d91d4111d00f3454c99946"
+    },
+    {
+      "path": "test_bridge.py",
+      "bytes": 6632,
+      "sha256": "bb433447247a40305d9cac926c4501d1f28955945c8de52a76454e543f1ae2d8"
+    }
+  ]
+}

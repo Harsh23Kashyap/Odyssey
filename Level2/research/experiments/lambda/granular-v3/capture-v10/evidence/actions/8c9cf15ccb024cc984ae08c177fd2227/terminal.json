@@ -1,0 +1,27 @@
+{
+  "action_id": "8c9cf15ccb024cc984ae08c177fd2227",
+  "argv": [
+    "python3",
+    "-B",
+    "-Werror",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/confirmation-population-bridge-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "completed_utc_ns": 1793559542295797000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 127133708,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793559542167087000,
+  "status": "SUCCEEDED",
+  "why": "Independent synthetic-only confirmation bridge checks; no native publication, heldout reads, SDK or installed-source changes."
+}

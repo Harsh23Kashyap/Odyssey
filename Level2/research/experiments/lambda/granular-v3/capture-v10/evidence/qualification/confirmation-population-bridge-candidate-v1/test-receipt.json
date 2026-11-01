@@ -1,0 +1,15 @@
+{
+  "status": "SYNTHETIC_TESTS_PASSED_NOT_NATIVE_ADMISSION",
+  "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-population-bridge-candidate-v1 -p 'test_*.py'",
+  "tests": 10,
+  "exit_code": 0,
+  "observed_seconds": 0.05,
+  "earlier_test_run": {
+    "tests": 9,
+    "exit_code": 0,
+    "observed_seconds": 0.054
+  },
+  "actual_heldout_reads": 0,
+  "sdk_calls": 0,
+  "native_publish_tested": false
+}
