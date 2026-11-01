@@ -1,0 +1,16 @@
+{
+  "status": "READ_ONLY_ONE_SECOND_STACK_SAMPLE_NOT_WHOLE_RUN_ATTRIBUTION",
+  "action_id": "dca01f09b7c64d2387ab4d2b51f7381a",
+  "pid": 3543,
+  "sample": {
+    "path": "evidence/qualification/calibration-preflight-observations-v1/live-after-ten-settled-process-sample.txt",
+    "bytes": 95302,
+    "sha256": "ad23647b2aad2ff555c8201d78e0db9669388db7a7b9a9df83a75af0186a7860"
+  },
+  "observations": [
+    "90 samples in the main-thread call tree; one 47-sample branch ends in buffered file read/read syscall; 14 samples in one open branch and 5 in one SHA256 update branch.",
+    "Native call stacks do not identify Python source caller or file path. Do not assign these counts to a specific validator or whole-run percentage.",
+    "Sampled controller physical footprint 1.0G, peak1.1G; this is the local macOS controller, not the Lambda telemetry/helper memory limit."
+  ],
+  "effect": "No runner restart, source/config/gate/budget change or SDK invocation by this sample."
+}

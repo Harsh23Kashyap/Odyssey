@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/sample",
+    "3543",
+    "1",
+    "10",
+    "-file",
+    "evidence/qualification/calibration-preflight-observations-v1/live-after-ten-settled-process-sample.txt"
+  ],
+  "completed_utc_ns": 1793529942129850000,
+  "exit_code": 0,
+  "stderr_sha256": "44b89ad15038b0f890f8e36536812cd83fd67095eaed7d32b857ff104d49f6b3",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

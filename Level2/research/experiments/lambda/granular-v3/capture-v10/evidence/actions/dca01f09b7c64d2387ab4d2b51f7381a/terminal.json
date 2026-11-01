@@ -1,0 +1,23 @@
+{
+  "action_id": "dca01f09b7c64d2387ab4d2b51f7381a",
+  "argv": [
+    "/usr/bin/sample",
+    "3543",
+    "1",
+    "10",
+    "-file",
+    "evidence/qualification/calibration-preflight-observations-v1/live-after-ten-settled-process-sample.txt"
+  ],
+  "completed_utc_ns": 1793529942130838000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 3513559000,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793529938615289000,
+  "status": "SUCCEEDED",
+  "why": "Capture a one-second read-only stack sample of the existing live calibration controller to identify between-invocation overhead without changing its execution"
+}

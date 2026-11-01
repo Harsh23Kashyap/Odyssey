@@ -126732,6 +126732,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 8e1a79a034084ac6b6b0e262ad5f9876 | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8e1a79a034084ac6b6b0e262ad5f9876/started.json) |
 | 03321deeb21a4c5d94059f810c398994 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/03321deeb21a4c5d94059f810c398994/terminal.json) |
 | 422261f68b854581954cb140ef99cfde | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/422261f68b854581954cb140ef99cfde/terminal.json) |
+| dca01f09b7c64d2387ab4d2b51f7381a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dca01f09b7c64d2387ab4d2b51f7381a/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232660,6 +232661,33 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/422261f68b854581954cb140ef99cfde/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · dca01f09b7c64d2387ab4d2b51f7381a</summary>
+
+**Why:** Capture a one-second read-only stack sample of the existing live calibration controller to identify between-invocation overhead without changing its execution
+
+**Command:**
+
+~~~sh
+/usr/bin/sample 3543 1 10 -file evidence/qualification/calibration-preflight-observations-v1/live-after-ten-settled-process-sample.txt
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T10:45:38.615289+00:00 · **UTC completion:** 2026-11-01T10:45:42.130838+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dca01f09b7c64d2387ab4d2b51f7381a/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -237839,3 +237867,8 @@ Q6/SF2/10,240 MB/N1 completed its two conditioning and three retained observatio
 ## Terminal-assessment utility revised before use
 
 Independent source review rejected the V1 assessor full-cell projection because it omitted historical carried completion. V1 and the REVISE review remain preserved. V2 inventory c49f9392c6920c477cd6ea0818b9b6502761a443f6e76762ab6b3bf0bd36c40c separates current-runtime-only states from a proof-bound historical overlay. The overlay verifies original prefix, proof references, charged/eligible identities, retained-count and epoch-status joins. Independent review b8a9dea489cc98807c1537203b9fc4515c1468d0b691dfb153758b0a6e469f2d passed five small tests and exact inventory checks. The full successful assess path and actual terminal use remain pending. This utility checks per-cell charges/caps and recorded flags; native dispatch remains global/shared budget authority. No admission follows from the utility alone. The study-sheet checkpoint was refreshed and parsed with unique IDs; no fresh browser render was performed.
+
+
+## Live controller bottleneck sample after ten settled attempts
+
+Actual engineering action dca01f09b7c64d2387ab4d2b51f7381a succeeded, sampling the existingPID3543for one second at10msintervals. The preserved sample and interpretation sidecar are in `calibration-preflight-observations-v1/live-after-ten-settled-process-sample.*`. In90main-thread samples, one47samplebranch ends in buffered local read,14in an open branch and5in SHA256 updating. Native stack symbols do not identify the Python caller or file; these are neither whole-run percentages nor proof that a particular validator dominates. The sampled1.0GiBcontroller footprint is local macOS controller memory, not Lambda telemetry memory. No live controller source, configuration, gate or limit changed. The existing runner remained active afterward.
