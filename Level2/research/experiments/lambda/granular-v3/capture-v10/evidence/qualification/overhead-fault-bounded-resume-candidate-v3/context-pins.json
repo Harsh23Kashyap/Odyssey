@@ -1,0 +1,41 @@
+{
+  "cloud_admission": false,
+  "references": [
+    {
+      "bytes": 179855,
+      "path": "python/controller.py",
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "bytes": 86417,
+      "path": "python/campaign.py",
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "bytes": 15135004,
+      "path": "evidence/source/freeze.json",
+      "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+    },
+    {
+      "bytes": 7610,
+      "path": "evidence/build/manifest.json",
+      "sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a"
+    },
+    {
+      "bytes": 1002953,
+      "path": "evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+    },
+    {
+      "bytes": 398,
+      "path": "evidence/control/stop-request.json",
+      "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+    }
+  ],
+  "retained_generic_runtime": {
+    "build_manifest_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "source_freeze_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f"
+  },
+  "schema_version": 1,
+  "status": "EXACT_INSTALLED_V6_CONTEXT_NOT_EXECUTION_APPROVAL"
+}

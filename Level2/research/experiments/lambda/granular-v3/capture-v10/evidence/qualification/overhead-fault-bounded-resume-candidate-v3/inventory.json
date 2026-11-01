@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/RUNBOOK.md",
+      "bytes": 4502,
+      "sha256": "1d016fcf3d019b5bbcaa7595062c521d57594992c8d33df680d5d189745be845"
+    },
+    {
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/context-pins.json",
+      "bytes": 1368,
+      "sha256": "4bbeae367364de9969c01becf624e95c661ffee446532bcdd37a6f9784cc8cd1"
+    },
+    {
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/function-delta.json",
+      "bytes": 409,
+      "sha256": "5dbdab4b47c5a3aeae304df048c5031c2094e4d6a62f1ff17a911d908e42852a"
+    },
+    {
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/runner.py",
+      "bytes": 14064,
+      "sha256": "601b32925f51247d750c40f6cfea1e7afedd524129ceeee23bf6283c64207426"
+    },
+    {
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/test_cli.py",
+      "bytes": 3231,
+      "sha256": "aa08766f35319c1d6f2c71d2f4bf4d2c0618540ed7ca7f0d782d6706d86d9c51"
+    },
+    {
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/test_current_context.py",
+      "bytes": 2042,
+      "sha256": "14386dfbd4630a1616b8a907b4762af4071d94186b46f4e7420fe527f4aedec0"
+    },
+    {
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/test_scope.py",
+      "bytes": 3276,
+      "sha256": "5b474d35bd02aaf9ef380029a55e1c26b9ec4685d5073947c9c30179b1829dcc"
+    },
+    {
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/test_transaction.py",
+      "bytes": 5803,
+      "sha256": "16aad708ea80be9ff5cc5d7bff3249329bf0146efea8303b6cf85126ba4ac3d7"
+    },
+    {
+      "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/v2-to-v3.diff",
+      "bytes": 8666,
+      "sha256": "05b3d9395ab94e78aeb5b61027ba85e928d7627b115e0ca796618ebb07449f3d"
+    }
+  ]
+}

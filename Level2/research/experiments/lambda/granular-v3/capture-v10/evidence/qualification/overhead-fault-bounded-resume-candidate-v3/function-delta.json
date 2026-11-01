@@ -1,0 +1,27 @@
+{
+  "changed": [
+    "require_clean",
+    "transaction",
+    "preflight",
+    "prepare"
+  ],
+  "added": [
+    "verify_generic_generation",
+    "verify_context_pins"
+  ],
+  "unchanged": [
+    "need",
+    "digest",
+    "encoded",
+    "contained",
+    "checked",
+    "fsync_dir",
+    "create",
+    "snapshot",
+    "reviewed_limit",
+    "source_ref",
+    "native_prefix",
+    "reserve_guard",
+    "execute"
+  ]
+}

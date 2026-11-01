@@ -1,0 +1,115 @@
+{
+  "actual_execution_requirements": [
+    "A genuine future prepare must pass all15 current native gates, including completed calibration/platform-calibration, full actual source verification, exactgeneric8e runtime/deployment/cohort, fresh budgets and pending/fatal checks.",
+    "This review asserts no calibration or platform-calibration gate is currently passed and does not provide a subject, ACK, execution approval or admission.",
+    "A distinct ROOT_APPROVED_EXACT_GENERIC_OVERHEAD_FAULT_BATCH review must bind the actual subjectSHA, exactblock/command and integerlimit.",
+    "Ordinary controller safeguards remain active; normal auditor session/job accounting is separate from the worker-attempt limit and cannot be refunded or bypassed.",
+    "Scope is current pinned68bf/628c only. Any later source/build/qualification/pin change requires a separately reviewed successor or exactnewsubject supported by this frozen contract; do not edit frozen pins."
+  ],
+  "blocking_findings": [],
+  "context_pins_ref": {
+    "bytes": 1368,
+    "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/context-pins.json",
+    "sha256": "4bbeae367364de9969c01becf624e95c661ffee446532bcdd37a6f9784cc8cd1"
+  },
+  "current_pin_refs": [
+    {
+      "bytes": 179855,
+      "path": "python/controller.py",
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "bytes": 86417,
+      "path": "python/campaign.py",
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "bytes": 15135004,
+      "path": "evidence/source/freeze.json",
+      "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+    },
+    {
+      "bytes": 7610,
+      "path": "evidence/build/manifest.json",
+      "sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a"
+    },
+    {
+      "bytes": 1002953,
+      "path": "evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+    },
+    {
+      "bytes": 398,
+      "path": "evidence/control/stop-request.json",
+      "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+    }
+  ],
+  "inventory_ref": {
+    "bytes": 2026,
+    "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/inventory.json",
+    "sha256": "ded64893d8ab9e4f630f9e55c24cc5c40136dfedfde977a11864d7fe3ba1919a"
+  },
+  "limitations": [
+    "No full actual native preflight, gate validation, budget evaluation or runtime configuration/SDK check was executed by the reviewer.",
+    "Generic8e/223b identity is intentionally distinct from calibration4e/227b; identical worker bytes do not merge runtime provenance.",
+    "Passing source/synthetic tests does not establish future capture completion, warm-fault repair or gate eligibility."
+  ],
+  "local_tests": {
+    "actual_SDK_or_campaign_lock_calls": false,
+    "actual_subject_or_preflight_created": false,
+    "exit_code": 0,
+    "scope": "Source and synthetic/temp CLI/kernel-lock/crash fixtures only",
+    "tests": 16,
+    "tool_chunk": "9a6cd8"
+  },
+  "prior_reviewed_runner_ref": {
+    "bytes": 13010,
+    "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/runner.py",
+    "sha256": "c2b5043e5bd9404b0e2f765d19d5c46b046c5b6a47f4d38c409ba7587f2e9541"
+  },
+  "reviewed_scope": {
+    "blocks": [
+      "overhead",
+      "faults"
+    ],
+    "calibration4e_runtime_refused": true,
+    "current_build_sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a",
+    "current_controller_sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15",
+    "current_source_sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69",
+    "no_cell_global_shared_auditor_cap_change": true,
+    "required_retained_generic_build_sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+    "required_retained_generic_source_sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+    "strict_worker_attempt_limit": "integer1..50",
+    "transaction_namespace": "evidence/control/overhead-fault-bounded-batch-v3"
+  },
+  "reviewer_actions": {
+    "active_code_or_gate_changed": false,
+    "actual_ACK_or_approval_created": false,
+    "cloud_called": false,
+    "reserve_or_confirmation_data_or_metadata_accessed": false
+  },
+  "runner_ref": {
+    "bytes": 14064,
+    "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v3/runner.py",
+    "sha256": "601b32925f51247d750c40f6cfea1e7afedd524129ceeee23bf6283c64207426"
+  },
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_CURRENT_GENERIC_OVERHEAD_FAULT_RESUME_SOURCE_NOT_EXECUTION_APPROVAL",
+  "verified": {
+    "ACK_durable_intent_first_then_archive_remove_fsync_finally_retained": true,
+    "actual_prepare_execute_CLI_namespace_serialization_exclusivity_tests_pass": true,
+    "all15_real_native_gates_retained_including_calibration_and_platform_calibration": true,
+    "all_frozen_packet_members_size_SHA_match": true,
+    "all_prior_calibration_V1_to_V4_and_overhead_V1_to_V3_unfinished_intents_refuse": true,
+    "all_six_current_context_pin_bytes_match": true,
+    "execute_repeats_native_preflight_and_exact_state_equality_before_ACK": true,
+    "generation_index_and_current_context_and_gate_receipts_bound_to_subject_state": true,
+    "native_prefix_AST_equal_prior_v2": true,
+    "native_prefix_includes_source_generic_cohort_pending_and_fatal_checks_before_session_clients": true,
+    "native_recorder_pause_return_refuses_preparation": true,
+    "one_ordinary_native_CLI_call_borrows_genuine_owned_lock_once": true,
+    "original_stop_exact_pin_checked_in_prepare_and_in_context": true,
+    "reserve_fe7_guard_unchanged": true,
+    "unchanged_source_prefix_and_charged_attempt_delta_bound": true
+  }
+}

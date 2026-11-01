@@ -1,0 +1,80 @@
+--- v2/runner.py
++++ v3/runner.py
+@@ -3,10 +3,12 @@
+ from pathlib import Path
+ from unittest.mock import patch
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+-CONTROLLER_SHA='2f3ae991ee6c82f23073ce62632ad502aa3b7fea2025e845c887266255bfa1da'
++CONTROLLER_SHA='9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15'
+ GUARD='evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py'
+ GUARD_SHA='fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24'
+-C21='c21aaa1358968f7fb157b80b29542f6ea0eba583986fa99032870df3710e464d'
++CURRENT_SOURCE='68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69'
++PINS='evidence/qualification/overhead-fault-bounded-resume-candidate-v3/context-pins.json'
++PINS_SHA='4bbeae367364de9969c01becf624e95c661ffee446532bcdd37a6f9784cc8cd1'
+ GENERIC='8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f'
+ GATES=('verify-local','freeze-source','build','references','forecast','inputs','input-heads','deploy','readiness','stress','platform-readiness','platform-stress','operator-mapping','calibration','platform-calibration')
+ def need(ok,code):
+@@ -47,7 +49,7 @@
+ def require_clean(root):
+  ack=root/'evidence/control/stop-resumed.json'
+  need(not ack.exists() and not ack.is_symlink(),'ONE_CALL_LEFTOVER_ACK_REQUIRES_RECOVERY')
+- for name in ('calibration-one-call','calibration-bounded-batch','calibration-bounded-batch-v2','calibration-bounded-batch-v3','overhead-fault-bounded-batch-v1'):
++ for name in ('calibration-one-call','calibration-bounded-batch','calibration-bounded-batch-v2','calibration-bounded-batch-v3','calibration-bounded-batch-v4','overhead-fault-bounded-batch-v1','overhead-fault-bounded-batch-v2','overhead-fault-bounded-batch-v3'):
+   folder=root/'evidence/control'/name
+   if folder.exists():
+    need(not folder.is_symlink(),'ONE_CALL_TRANSACTION_SYMLINK')
+@@ -61,7 +63,7 @@
+  with lock(root):
+   require_clean(root);validate()
+   stop=root/'evidence/control/stop-request.json';stop_raw=checked(root,subject['stop_request_ref'])
+-  before,ids=snapshot(root,subject['block']);directory=root/'evidence/control/overhead-fault-bounded-batch-v1'/run_id
++  before,ids=snapshot(root,subject['block']);directory=root/'evidence/control/overhead-fault-bounded-batch-v3'/run_id
+   need(not directory.exists(),'ONE_CALL_INTENT_ALREADY_EXISTS')
+   intent={'status':'STARTED','started_utc_ns':time.time_ns(),'subject_sha256':digest(encoded(subject)),'subject':subject,'actual_review':approval,'before_ledger_sha256':digest(before),'before_dispatches':ids}
+   create(directory/'intent.json',encoded(intent))
+@@ -106,14 +108,17 @@
+  node=ReadonlyReturns().visit(node);node.body+=ast.parse('return generation,cohort,states,records').body;env=dict(controller.__dict__);exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),'exact_native_prefix_before_session_clients','exec'),env);return env['run_block']
+ def preflight(root,block,limit):
+  import campaign,controller
+- need(block in ('overhead','faults'),'EXACT_BLOCK_SCOPE');need(digest((root/'python/controller.py').read_bytes())==CONTROLLER_SHA,'PINNED_CURRENT_CONTROLLER_REQUIRED');need(digest((root/'evidence/source/freeze.json').read_bytes())==C21,'CURRENT_C21_SOURCE_REQUIRED')
++ need(block in ('overhead','faults'),'EXACT_BLOCK_SCOPE');need(digest((root/'python/controller.py').read_bytes())==CONTROLLER_SHA,'PINNED_CURRENT_CONTROLLER_REQUIRED');need(digest((root/'evidence/source/freeze.json').read_bytes())==CURRENT_SOURCE,'EXACT_CURRENT_SOURCE_REQUIRED')
++ verify_context_pins(root)
+  campaign.launch_preconditions(root)
+  for name in GATES:campaign.require_gate(root,name)
+  generation,cohort,states,records=native_prefix(controller,(root/'python/controller.py').read_text())(root,campaign.configuration(root),block,limit=limit)
+- need(generation.source_freeze_sha256==GENERIC and generation.build_manifest_sha256=='223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8','EXACT_GENERIC8E_RUNTIME_REQUIRED');budget=controller.shared_budget_summary(root,campaign.configuration(root));raw,ids=snapshot(root,block)
+- context=[]
++ verify_generic_generation(generation);budget=controller.shared_budget_summary(root,campaign.configuration(root));raw,ids=snapshot(root,block)
++ from deployment_generation import generation_index_path
++ context=[source_ref(root,PINS),source_ref(root,generation_index_path(generation))]
+  for name in GATES:
+   gate=campaign.gate_path(root,name);context.append(source_ref(root,gate));receipt=json.loads(gate.read_bytes())['receipt_path'];context.append(source_ref(root,receipt))
++ for reference in json.loads(checked(root,{'path':PINS,'bytes':contained(root,PINS).stat().st_size,'sha256':PINS_SHA}))['references']:context.append(reference)
+  for name in ('python/controller.py','python/campaign.py','python/archive_auditor_binding.json','python/calibration_epoch_auditor_contract.json','python/calibration_epoch_auditor_review.json','evidence/source/freeze.json','evidence/build/manifest.json','config/campaign.json','evidence/orders/'+block+'.json'):
+   context.append(source_ref(root,name))
+  return {'block':block,'limit':limit,'generation':{k:getattr(generation,k)for k in ('source_freeze_sha256','build_manifest_sha256','worker_package_sha256','telemetry_layer_sha256','function_prefix')},'ledger_sha256':digest(raw),'dispatch_ids':ids,'budget':budget,'context_refs':context}
+@@ -124,7 +129,7 @@
+  root=Path(root).resolve();sys.path.insert(0,str(root/'python'));import campaign
+  reviewed_limit({'max_new_attempts':limit});need(block in ('overhead','faults'),'EXACT_BLOCK_SCOPE');guard=reserve_guard(root)
+  with campaign.campaign_lock(root),guard.reserve_guards(campaign.configuration(root)):
+-  require_clean(root);state=preflight(root,block,limit);stop=source_ref(root,'evidence/control/stop-request.json');return {'schema_version':1,'run_id':uuid.uuid4().hex,'block':block,'max_new_attempts':limit,'runner_ref':source_ref(root,Path(__file__)),'stop_request_ref':stop,'generation':state['generation'],'command':[block,'--root',str(root),'--limit',str(limit)],'state':state,'state_sha256':digest(encoded(state))}
++  require_clean(root);state=preflight(root,block,limit);stop=source_ref(root,'evidence/control/stop-request.json');need(stop==next(x for x in verify_context_pins(root)['references'] if x['path']=='evidence/control/stop-request.json'),'EXACT_ORIGINAL_STOP_REQUIRED');return {'schema_version':1,'run_id':uuid.uuid4().hex,'block':block,'max_new_attempts':limit,'runner_ref':source_ref(root,Path(__file__)),'stop_request_ref':stop,'generation':state['generation'],'command':[block,'--root',str(root),'--limit',str(limit)],'state':state,'state_sha256':digest(encoded(state))}
+ def execute(root,subject,review):
+  root=Path(root).resolve();sys.path.insert(0,str(root/'python'));import campaign
+  block=subject['block'];limit=reviewed_limit(subject);need(block in ('overhead','faults')and subject['command']==[block,'--root',str(root),'--limit',str(limit)],'EXACT_COMMAND_SCOPE');need(subject['runner_ref']==source_ref(root,Path(__file__)),'RUNNER_CHANGED');need(review.get('status')=='ROOT_APPROVED_EXACT_GENERIC_OVERHEAD_FAULT_BATCH'and review.get('subject_sha256')==digest(encoded(subject))and review.get('command')==subject['command']and review.get('block')==block and review.get('max_new_attempts')==limit and type(review.get('max_new_attempts'))is int,'EXACT_ROOT_SUBJECT_REVIEW_REQUIRED')
+@@ -145,6 +150,14 @@
+   with patch.object(campaign,'campaign_lock',borrow):campaign.main(subject['command'])
+  with guard.reserve_guards(campaign.configuration(root)):result=transaction(root,subject,invoke,validate,own,approval=review)
+  need(held['borrowed']==1,'NATIVE_LOCK_NOT_USED');return result
++def verify_generic_generation(generation):
++ need(generation.source_freeze_sha256==GENERIC and generation.build_manifest_sha256=='223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8','EXACT_GENERIC8E_RUNTIME_REQUIRED')
++
++def verify_context_pins(root):
++ pins=json.loads(checked(root,{'path':PINS,'bytes':contained(root,PINS).stat().st_size,'sha256':PINS_SHA}))
++ for reference in pins['references']:checked(root,reference)
++ return pins
++
+ if __name__=='__main__':
+  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('mode',choices=['prepare','execute']);parser.add_argument('--root',type=Path,default=ROOT);parser.add_argument('--block',choices=['overhead','faults']);parser.add_argument('--limit',type=int);parser.add_argument('--subject',type=Path);parser.add_argument('--review',type=Path);parser.add_argument('--output',type=Path);args=parser.parse_args()
+  if args.mode=='prepare':

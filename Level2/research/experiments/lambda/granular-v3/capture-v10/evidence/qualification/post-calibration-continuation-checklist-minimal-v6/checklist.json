@@ -1,0 +1,71 @@
+{
+  "actual_gates_or_source_changed": false,
+  "actual_sdk_calls": 0,
+  "existing_runner": {
+    "execute": "execute --subject ACTUAL_SUBJECT --review ACTUAL_REVIEW",
+    "path": "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/runner.py",
+    "prepare": "prepare --block overhead|faults --limit N --output <new exactnamespace subject>",
+    "review_status": "ROOT_APPROVED_EXACT_GENERIC_OVERHEAD_FAULT_BATCH",
+    "stale_pins": "c21 current source/2f controller; preserve candidate, noblindrepin. Fullbound15gates/currentstate/ACKcleanup/caps remain necessary."
+  },
+  "observed_role_blockers": {
+    "T": "evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json absent",
+    "W": "evidence/qualification/output-only-deployment-v2/output-role.json exists statusPENDING_OUTPUT_ROLE_QUALIFICATION"
+  },
+  "scope_notes": [
+    "InstalledminimalV6 includes archivedcatalogrouting and reviewedsource/nativefoundation; earlierCHECKLIST.md claimsrouting/sourcecompositionpending are historical. W/Tactualpromotion/runtimeadmission stillpending.",
+    "Source/catalogworkerhashequality is notfullgenerationequality. Existinggeneric8e bridge/admittedparent mustbe validated bynormalroute;4e-only deployreceiptcannot be relabelled asgenericindex for latermodel-inputadmission.",
+    "Qualification/roleloader success and model-inputadmission are distinct. No model fit/selection/evaluation authority arises from this checklist."
+  ],
+  "sequence": [
+    {
+      "commands": [
+        "python3 -B python/campaign.py platform --block calibration"
+      ],
+      "requires": "Genuine terminal capture gate plus exact completed/carried/exhausted/infeasible/charged evidence. CAPTURE_COMPLETE alone is not48scientificallycomplete.",
+      "stage": "calibration"
+    },
+    {
+      "commands": [
+        "python3 -B python/campaign.py overhead --limit POSITIVE_REVIEWED_BOUND",
+        "python3 -B python/campaign.py faults --limit POSITIVE_REVIEWED_BOUND",
+        "python3 -B python/campaign.py platform --block overhead",
+        "python3 -B python/campaign.py platform --block faults"
+      ],
+      "requires": "Separate block-specific reviewed resume subject/transaction, actualgeneric8e generation/native/source/launch/currentfatal/pending/budget/worker/auditor/cache guards. Existing runnerV2 is oldc21/2f pinned and cannot run unchanged under68bf.",
+      "stage": "overhead_faults"
+    },
+    {
+      "commands": [
+        "python3 -B python/campaign.py qualification"
+      ],
+      "requires": "All five readiness/stress/calibration/overhead/faults gates and correspondingplatform gates plusoperator-mapping; actualidentity/resource/timing/fault coverage checks in qualify_capture, nottelemetrycanonical alone.",
+      "stage": "instrumentation_qualification"
+    },
+    {
+      "commands": [
+        "python3 -B python/campaign.py qualification --auxiliary-role-manifest evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json"
+      ],
+      "requires": "SeparatelyreviewedexactW+Tcanonicalpromotions and strictroles/archivedcatalog/package/layer/witness/resource evidence; T aliasesactualWbytes andgeneric8eparent. Keep AWSflagsfalse absentactualproof. CurrentWpending/Tabsent.",
+      "stage": "auxiliary_role_admission"
+    },
+    {
+      "commands": [
+        "python3 -B python/campaign.py auxiliary --limit POSITIVE_REVIEWED_BOUND",
+        "python3 -B python/campaign.py platform --block auxiliary"
+      ],
+      "requires": "GenuinequalifiedTbinding,all124cells strictrolebindings and separatelyreviewedSTOPresume scope; rootfirstboundedcall and auditedcontinuation within unchangedcaps. Generic8e runtime notcal4e relabelled.",
+      "stage": "auxiliary_capture"
+    }
+  ],
+  "source_refs": [
+    "python/campaign.py:820 qualify_capture",
+    "python/campaign.py:1074 dispatch block prerequisites",
+    "python/campaign.py:1084 qualification role artifact binding",
+    "python/controller.py:2448 auxiliary role selection",
+    "evidence/qualification/overhead-fault-bounded-resume-candidate-v2/RUNBOOK.md",
+    "evidence/qualification/auxiliary-next-integration-checklist-v1/CHECKLIST.md",
+    "evidence/qualification/auxiliary-t-role-issuance-v1/README.md"
+  ],
+  "status": "READ_ONLY_CONTINUATION_CHECKLIST_NOT_EXECUTION_APPROVAL"
+}
