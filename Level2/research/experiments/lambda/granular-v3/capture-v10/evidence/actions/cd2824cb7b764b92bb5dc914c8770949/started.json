@@ -1,0 +1,30 @@
+{
+  "action_id": "cd2824cb7b764b92bb5dc914c8770949",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "python/campaign.py",
+    "freeze-source",
+    "--root",
+    "."
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793537339734420000,
+  "status": "STARTED",
+  "why": "Freeze actual installed source after successful native local qualification9719bcb75a4943fcb2aca8b0a20ec4a4; no cloud admission"
+}

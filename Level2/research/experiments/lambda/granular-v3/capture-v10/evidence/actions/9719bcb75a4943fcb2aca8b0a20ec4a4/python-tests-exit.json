@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpC7MTp8/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "completed_utc_ns": 1793537080957900000,
+  "exit_code": 0,
+  "stderr_sha256": "d854892fd7fe261b15cd5f0900640a2cce2845cabeb8fd62c1d6ac95dfe6ad10",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

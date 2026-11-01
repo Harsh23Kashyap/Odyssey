@@ -1,0 +1,1457 @@
+{
+  "native_after_stream_drop": [
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Exact(1)",
+        "total_byte_size": "Exact(8)"
+      },
+      "family": "projection",
+      "metrics": [
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.276399 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288276399000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288276399000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284620 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284620000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284620000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "18.333µs",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "18333",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "18333",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "1",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "1",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "1",
+          "variant": "OutputRows"
+        }
+      ],
+      "name": "ProjectionExec",
+      "node_id": 0,
+      "parent_ids": [],
+      "partition_count": 1,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {Column { name: \"total\", index: 0 }: 0}, classes: [EquivalenceClass { exprs: {Column { name: \"total\", index: 0 }}, constant: Some(Heterogeneous) }] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [Unique([]), Unique([])] }, schema: Schema { fields: [Field { name: \"total\", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"total\", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 8,
+        "estimated_rows": 1,
+        "partition_count": 1
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    },
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Exact(1)",
+        "total_byte_size": "Absent"
+      },
+      "family": "aggregate",
+      "metrics": [
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.276166 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288276166000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288276166000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284618 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284618000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284618000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "46.624µs",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "46624",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "46624",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "1",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "1",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "1",
+          "variant": "OutputRows"
+        }
+      ],
+      "name": "AggregateExec",
+      "node_id": 1,
+      "parent_ids": [
+        0
+      ],
+      "partition_count": 1,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {Column { name: \"sum(p.v * Float64(2.5))\", index: 0 }: 0}, classes: [EquivalenceClass { exprs: {Column { name: \"sum(p.v * Float64(2.5))\", index: 0 }}, constant: Some(Heterogeneous) }] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [Unique([]), Unique([])] }, schema: Schema { fields: [Field { name: \"sum(p.v * Float64(2.5))\", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"sum(p.v * Float64(2.5))\", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": null,
+        "estimated_rows": 1,
+        "partition_count": 1
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    },
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Inexact(205)",
+        "total_byte_size": "Absent"
+      },
+      "family": "other",
+      "metrics": [
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.276335 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288276335000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288276335000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284584 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284584000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284584000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "37.333µs",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "37333",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "37333",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "2",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "2",
+          "variant": "OutputRows"
+        }
+      ],
+      "name": "CoalescePartitionsExec",
+      "node_id": 2,
+      "parent_ids": [
+        1
+      ],
+      "partition_count": 1,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [Unique([])] }, schema: Schema { fields: [Field { name: \"sum(p.v * Float64(2.5))[sum]\", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Final, boundedness: Bounded, evaluation_type: Eager, scheduling_type: Cooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"sum(p.v * Float64(2.5))[sum]\", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": null,
+        "estimated_rows": 205,
+        "partition_count": 1
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    },
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Absent, max_value: Absent, min_value: Absent, sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Inexact(205)",
+        "total_byte_size": "Absent"
+      },
+      "family": "aggregate",
+      "metrics": [
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.276647 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288276647000",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288276647000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284557 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284557000",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284557000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "292.708µs",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "292708",
+          "partition_id": 1,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "292708",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "1",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "1",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "1",
+          "variant": "OutputRows"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.276729 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288276729000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288276729000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284455 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284455000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284455000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "210.875µs",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "210875",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "210875",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "1",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "1",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "1",
+          "variant": "OutputRows"
+        }
+      ],
+      "name": "AggregateExec",
+      "node_id": 3,
+      "parent_ids": [
+        2
+      ],
+      "partition_count": 2,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {Column { name: \"sum(p.v * Float64(2.5))\", index: 0 }: 0}, classes: [EquivalenceClass { exprs: {Column { name: \"sum(p.v * Float64(2.5))\", index: 0 }}, constant: Some(Heterogeneous) }] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [Unique([])] }, schema: Schema { fields: [Field { name: \"sum(p.v * Float64(2.5))[sum]\", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: RoundRobinBatch(2), emission_type: Final, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"sum(p.v * Float64(2.5))[sum]\", data_type: Float64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": null,
+        "estimated_rows": 205,
+        "partition_count": 2
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    },
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Inexact(54), max_value: Inexact(Int64(12)), min_value: Inexact(Int64(0)), sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Inexact(205)",
+        "total_byte_size": "Inexact(2626)"
+      },
+      "family": "other",
+      "metrics": [
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.277838 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288277838000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288277838000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284422 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284422000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284422000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "120.043µs",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "120043",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "120043",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "341",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "341",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "341",
+          "variant": "OutputRows"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.277952 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288277952000",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288277952000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284538 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284538000",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284538000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "87.626µs",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "87626",
+          "partition_id": 1,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "87626",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "341",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "341",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "341",
+          "variant": "OutputRows"
+        }
+      ],
+      "name": "CoalesceBatchesExec",
+      "node_id": 4,
+      "parent_ids": [
+        3
+      ],
+      "partition_count": 2,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"v\", data_type: Int64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: RoundRobinBatch(2), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"v\", data_type: Int64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 2626,
+        "estimated_rows": 205,
+        "partition_count": 2
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    },
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Inexact(54), max_value: Inexact(Int64(12)), min_value: Inexact(Int64(0)), sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Inexact(205)",
+        "total_byte_size": "Inexact(2626)"
+      },
+      "family": "filter",
+      "metrics": [
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.277229 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288277229000",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288277229000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284536 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284536000",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284536000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "309.165µs",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "309165",
+          "partition_id": 1,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "309165",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "341",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "341",
+          "partition_id": 1,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "341",
+          "variant": "OutputRows"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.277406 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288277406000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288277406000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284421 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284421000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284421000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "404.209µs",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "404209",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "404209",
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "341",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "341",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "341",
+          "variant": "OutputRows"
+        }
+      ],
+      "name": "FilterExec",
+      "node_id": 5,
+      "parent_ids": [
+        4
+      ],
+      "partition_count": 2,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"v\", data_type: Int64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: RoundRobinBatch(2), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: NonCooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"v\", data_type: Int64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 2626,
+        "estimated_rows": 205,
+        "partition_count": 2
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    },
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(1023)), min_value: Inexact(Int64(0)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(54), max_value: Inexact(Int64(12)), min_value: Inexact(Int64(0)), sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Inexact(1024)",
+        "total_byte_size": "Inexact(13126)"
+      },
+      "family": "repartition",
+      "metrics": [
+        {
+          "availability": "MEASURED",
+          "display": "5.959712ms",
+          "labels": [],
+          "name": "fetch_time",
+          "native_name": "fetch_time",
+          "native_value": "5959712",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "5959712",
+          "variant": "Time"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [],
+          "name": "repartition_time",
+          "native_name": "repartition_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "41.833µs",
+          "labels": [
+            {
+              "name": "outputPartition",
+              "value": "0"
+            }
+          ],
+          "name": "send_time",
+          "native_name": "send_time",
+          "native_value": "41833",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "41833",
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "49.876µs",
+          "labels": [
+            {
+              "name": "outputPartition",
+              "value": "1"
+            }
+          ],
+          "name": "send_time",
+          "native_name": "send_time",
+          "native_value": "49876",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "49876",
+          "variant": "Time"
+        }
+      ],
+      "name": "RepartitionExec",
+      "node_id": 6,
+      "parent_ids": [
+        5
+      ],
+      "partition_count": 2,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"id\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"v\", data_type: Int64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: RoundRobinBatch(2), emission_type: Incremental, boundedness: Bounded, evaluation_type: Eager, scheduling_type: Cooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"id\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"v\", data_type: Int64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 13126,
+        "estimated_rows": 1024,
+        "partition_count": 2
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    },
+    {
+      "estimates": {
+        "columns": "[ColumnStatistics { null_count: Inexact(0), max_value: Inexact(Int64(1023)), min_value: Inexact(Int64(0)), sum_value: Absent, distinct_count: Absent }, ColumnStatistics { null_count: Inexact(54), max_value: Inexact(Int64(12)), min_value: Inexact(Int64(0)), sum_value: Absent, distinct_count: Absent }]",
+        "num_rows": "Inexact(1024)",
+        "total_byte_size": "Inexact(13126)"
+      },
+      "family": "scan",
+      "metrics": [
+        {
+          "availability": "MEASURED",
+          "display": "355.125µs",
+          "labels": [],
+          "name": "time_elapsed_opening",
+          "native_name": "time_elapsed_opening",
+          "native_value": "355125",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "355125",
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "715.292µs",
+          "labels": [],
+          "name": "time_elapsed_scanning_until_data",
+          "native_name": "time_elapsed_scanning_until_data",
+          "native_value": "715292",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "715292",
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "5.963624ms",
+          "labels": [],
+          "name": "time_elapsed_scanning_total",
+          "native_name": "time_elapsed_scanning_total",
+          "native_value": "5963624",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "5963624",
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "4.937457ms",
+          "labels": [],
+          "name": "time_elapsed_processing",
+          "native_name": "time_elapsed_processing",
+          "native_value": "4937457",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "4937457",
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [],
+          "name": "file_open_errors",
+          "native_name": "file_open_errors",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [],
+          "name": "file_scan_errors",
+          "native_name": "file_scan_errors",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.277938 UTC",
+          "labels": [],
+          "name": "start_timestamp",
+          "native_name": "start_timestamp",
+          "native_value": "1793537288277938000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288277938000",
+          "variant": "StartTimestamp"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "2026-11-01 12:48:08.284360 UTC",
+          "labels": [],
+          "name": "end_timestamp",
+          "native_name": "end_timestamp",
+          "native_value": "1793537288284360000",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "unix_ns",
+          "value": "1793537288284360000",
+          "variant": "EndTimestamp"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [],
+          "name": "elapsed_compute",
+          "native_name": "elapsed_compute",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "ElapsedCompute"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "1024",
+          "labels": [],
+          "name": "output_rows",
+          "native_name": "output_rows",
+          "native_value": "1024",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "rows",
+          "value": "1024",
+          "variant": "OutputRows"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [],
+          "name": "batches_split",
+          "native_name": "batches_split",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "predicate_evaluation_errors",
+          "native_name": "predicate_evaluation_errors",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_groups_matched_bloom_filter",
+          "native_name": "row_groups_matched_bloom_filter",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_groups_pruned_bloom_filter",
+          "native_name": "row_groups_pruned_bloom_filter",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_groups_matched_statistics",
+          "native_name": "row_groups_matched_statistics",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_groups_pruned_statistics",
+          "native_name": "row_groups_pruned_statistics",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "bytes_scanned",
+          "native_name": "bytes_scanned",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "pushdown_rows_pruned",
+          "native_name": "pushdown_rows_pruned",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "pushdown_rows_matched",
+          "native_name": "pushdown_rows_matched",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_pushdown_eval_time",
+          "native_name": "row_pushdown_eval_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "statistics_eval_time",
+          "native_name": "statistics_eval_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "bloom_filter_eval_time",
+          "native_name": "bloom_filter_eval_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "page_index_rows_pruned",
+          "native_name": "page_index_rows_pruned",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "page_index_rows_matched",
+          "native_name": "page_index_rows_matched",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "167ns",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "page_index_eval_time",
+          "native_name": "page_index_eval_time",
+          "native_value": "167",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "167",
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "131.584µs",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "metadata_load_time",
+          "native_name": "metadata_load_time",
+          "native_value": "131584",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": "131584",
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [],
+          "name": "files_ranges_pruned_statistics",
+          "native_name": "files_ranges_pruned_statistics",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "predicate_evaluation_errors",
+          "native_name": "predicate_evaluation_errors",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_groups_matched_bloom_filter",
+          "native_name": "row_groups_matched_bloom_filter",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_groups_pruned_bloom_filter",
+          "native_name": "row_groups_pruned_bloom_filter",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_groups_matched_statistics",
+          "native_name": "row_groups_matched_statistics",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_groups_pruned_statistics",
+          "native_name": "row_groups_pruned_statistics",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "12158",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "bytes_scanned",
+          "native_name": "bytes_scanned",
+          "native_value": "12158",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "12158",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "pushdown_rows_pruned",
+          "native_name": "pushdown_rows_pruned",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "pushdown_rows_matched",
+          "native_name": "pushdown_rows_matched",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "row_pushdown_eval_time",
+          "native_name": "row_pushdown_eval_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "statistics_eval_time",
+          "native_name": "statistics_eval_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "bloom_filter_eval_time",
+          "native_name": "bloom_filter_eval_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "page_index_rows_pruned",
+          "native_name": "page_index_rows_pruned",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "page_index_rows_matched",
+          "native_name": "page_index_rows_matched",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "page_index_eval_time",
+          "native_name": "page_index_eval_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        },
+        {
+          "availability": "NOT_MEASURED",
+          "display": "NOT RECORDED",
+          "labels": [
+            {
+              "name": "filename",
+              "value": "Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet"
+            }
+          ],
+          "name": "metadata_load_time",
+          "native_name": "metadata_load_time",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "overlapping_elapsed_work",
+          "unit": "ns",
+          "value": null,
+          "variant": "Time"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [],
+          "name": "files_ranges_pruned_statistics",
+          "native_name": "files_ranges_pruned_statistics",
+          "native_value": "0",
+          "partition_id": 0,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        },
+        {
+          "availability": "MEASURED",
+          "display": "0",
+          "labels": [],
+          "name": "num_predicate_creation_errors",
+          "native_name": "num_predicate_creation_errors",
+          "native_value": "0",
+          "partition_id": null,
+          "semantics": "native",
+          "unit": "native_count",
+          "value": "0",
+          "variant": "Count"
+        }
+      ],
+      "name": "DataSourceExec",
+      "node_id": 7,
+      "parent_ids": [
+        6
+      ],
+      "partition_count": 1,
+      "properties": "PlanProperties { eq_properties: EquivalenceProperties { eq_group: EquivalenceGroup { map: {}, classes: [] }, oeq_class: OrderingEquivalenceClass { orderings: [] }, oeq_cache: OrderingEquivalenceCache { normal_cls: OrderingEquivalenceClass { orderings: [] }, leading_map: {} }, constraints: Constraints { inner: [] }, schema: Schema { fields: [Field { name: \"id\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"v\", data_type: Int64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} } }, partitioning: UnknownPartitioning(1), emission_type: Incremental, boundedness: Bounded, evaluation_type: Lazy, scheduling_type: Cooperative, output_ordering: None }",
+      "schema": "Schema { fields: [Field { name: \"id\", data_type: Int64, nullable: false, dict_id: 0, dict_is_ordered: false, metadata: {} }, Field { name: \"v\", data_type: Int64, nullable: true, dict_id: 0, dict_is_ordered: false, metadata: {} }], metadata: {} }",
+      "static_feature_availability": "WORKER_PRECOLLECTION",
+      "static_features": {
+        "estimated_bytes": 13126,
+        "estimated_rows": 1024,
+        "partition_count": 1
+      },
+      "target_status": "NATIVE_OVERLAPPING_METRICS_REQUIRE_DECLARED_MAPPING"
+    }
+  ],
+  "plan": "ProjectionExec: expr=[sum(p.v * Float64(2.5))@0 as total]\n  AggregateExec: mode=Final, gby=[], aggr=[sum(p.v * Float64(2.5))]\n    CoalescePartitionsExec\n      AggregateExec: mode=Partial, gby=[], aggr=[sum(p.v * Float64(2.5))]\n        CoalesceBatchesExec: target_batch_size=64\n          FilterExec: id@0 % 3 > 0, projection=[v@1]\n            RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1\n              DataSourceExec: file_groups={1 group: [[Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/fixtures/granular-source-qualification-49235-162d12ca-4e1a-49bf-9317-3bb115a40933/plain.parquet]]}, projection=[id, v], file_type=parquet, predicate=id@0 % 3 > 0\n",
+  "result": "+--------+\n| total  |\n+--------+\n| 9667.5 |\n+--------+",
+  "sql": "SELECT SUM(CAST(v AS DOUBLE)*2.5) AS total FROM p WHERE id % 3 > 0"
+}

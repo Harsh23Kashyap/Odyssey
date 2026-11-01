@@ -1,0 +1,10 @@
+{
+  "early_limit_or_cancellation": true,
+  "expression_cast_binary_case_function": true,
+  "filter_projection": true,
+  "native_metrics_on_stream_drop": true,
+  "on_off_result_and_plan_parity": true,
+  "scalar_aggregation": true,
+  "stream_instance_links": true,
+  "topk": true
+}

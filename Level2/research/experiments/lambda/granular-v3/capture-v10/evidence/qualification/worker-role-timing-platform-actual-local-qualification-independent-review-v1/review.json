@@ -1,0 +1,178 @@
+{
+  "all57outputs_full_bytes_sha_length_verified": true,
+  "current64managed_source_hashes_match_recorded_source_identity": true,
+  "current_contract_pointer_match_recorded_source_identity": true,
+  "findings": [],
+  "independent_reference_count": 20,
+  "limits": [
+    "Localqualification actual receipts/logs/outputs confirmed; no AWSreadiness/platform/overhead/fault/model admission",
+    "Finite64managed+contractpointer bodyhashes checked against recordedfullsourceidentity; no second45969body scan or nativevalidator rerun",
+    "Freeze-source running separately; no assumption of completed newfreeze/build/canonical/gaterenewal",
+    "Test counts describe suites, not campaigncompletion or scientificsamplecoverage"
+  ],
+  "local_checks_ref": {
+    "bytes": 3056,
+    "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/local-checks.json",
+    "sha256": "0e332acc3927698fa7c9903d5a3090c3d39b1c9d80a58be2f8d6556233015bfd"
+  },
+  "locks_acquired": 0,
+  "log_and_subprocess_refs": [
+    {
+      "bytes": 360,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/python-tests-started.json",
+      "sha256": "fc2dc51001e5897cf4ebd8dd85f02310ce8ac30765801570e1c28a1d40c9fa8d"
+    },
+    {
+      "bytes": 398,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/python-tests-exit.json",
+      "sha256": "f3acc074852a3f37023b3838fd16a1d98a7a498f895ee4b5cf8ec89eb19a1b9d"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/python-tests.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 96884,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/python-tests.stderr.log",
+      "sha256": "d854892fd7fe261b15cd5f0900640a2cce2845cabeb8fd62c1d6ac95dfe6ad10"
+    },
+    {
+      "bytes": 344,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/rust-tests-started.json",
+      "sha256": "c566cb7492331880208be01c9e15878c7b3522b8ed58bd9c5e56d4c3cb70f862"
+    },
+    {
+      "bytes": 382,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/rust-tests-exit.json",
+      "sha256": "f143bfe01d872c0719fb9335306c68041ad0ae06ef218e245d817b72a4c8a60c"
+    },
+    {
+      "bytes": 36511,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/rust-tests.stdout.log",
+      "sha256": "e500410ce678e0ddc62ea310d1a23da40ae9de612872b7bfc6932815ca0555b8"
+    },
+    {
+      "bytes": 54333,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/rust-tests.stderr.log",
+      "sha256": "0ce9155f7565d6ff0334854932d3aa58d651484ac7a0f4ef2b86a5513f378dfe"
+    },
+    {
+      "bytes": 343,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/telemetry-fixed-heap-tests-started.json",
+      "sha256": "4cbfe7ab5d6e453d09523a8e24417fb47317f1613310a4c353fcec6fabc05f06"
+    },
+    {
+      "bytes": 381,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/telemetry-fixed-heap-tests-exit.json",
+      "sha256": "22071966f86403de6512f93cd1abc20677526bbfd0887e674748d9f18c79e541"
+    },
+    {
+      "bytes": 1069,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/telemetry-fixed-heap-tests.stdout.log",
+      "sha256": "d320176803823b891dbc55a1fcd1fc109e44fb2dea9076a43affe4ae9be6d7db"
+    },
+    {
+      "bytes": 571,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/telemetry-fixed-heap-tests.stderr.log",
+      "sha256": "d52d542fd4c73c65943fea6baf32aafb626a51f594401dbe96d4f98c358b922c"
+    },
+    {
+      "bytes": 344,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/telemetry-shared-ring-tests-started.json",
+      "sha256": "d43913594f4c958effd6d06e72b989753aba64be89cecec2aadb90f1ab5eef56"
+    },
+    {
+      "bytes": 382,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/telemetry-shared-ring-tests-exit.json",
+      "sha256": "1cd3e4de66afeb34fd4a0c5c6e4c8c98e4ba761c7801d9ca133e9cc642bbc277"
+    },
+    {
+      "bytes": 1698,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/telemetry-shared-ring-tests.stdout.log",
+      "sha256": "0aea510f102fb2e7c955ffc9a6a7e4e7b4507790937a7485b478ad4b5afb4bd8"
+    },
+    {
+      "bytes": 577,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/telemetry-shared-ring-tests.stderr.log",
+      "sha256": "6719bced2e33ca999fcee6ebf821eb6671c979a7f2b50d6f893e2ce6975d4b7b"
+    },
+    {
+      "bytes": 337,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/recorder-tests-started.json",
+      "sha256": "c844629240e963afa722fca0d4da10c9d2ddb88b50c7ae539e15a9524339d147"
+    },
+    {
+      "bytes": 375,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/recorder-tests-exit.json",
+      "sha256": "e59661499a5ab62312caacc72ba2aac3d74cab6888149652059de8e69e9e3a84"
+    },
+    {
+      "bytes": 7045,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/recorder-tests.stdout.log",
+      "sha256": "5ec6950a74a205e1f41ae52605dd7633d7810845b946357df49f13597d67a40b"
+    },
+    {
+      "bytes": 3498,
+      "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/recorder-tests.stderr.log",
+      "sha256": "d4c04643d5383bc1bcbb1ab4813a608cdcb0d847f10b0ac63c6e0fc566fef0a0"
+    }
+  ],
+  "native_terminal_ref": {
+    "bytes": 29329,
+    "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/terminal.json",
+    "sha256": "47b308b3a9e98f8b0829f03fd9ebbcab05bdfdf0e536b9a9c83a1b988020bc2e"
+  },
+  "outer_terminal_ref": {
+    "bytes": 928,
+    "path": "evidence/actions/1c5263ba4545478d9734e2bde1c49807/terminal.json",
+    "sha256": "59ecdc75c140968a87dbfb55bcb5542b8f31f44b2add309f6b17bda3e513cca5"
+  },
+  "schema_version": 1,
+  "sdk_calls": 0,
+  "source_modified": false,
+  "status": "ACTUAL_VERIFIED_LOCAL_ONLY_EVIDENCE_CONFIRMED_NOT_CLOUD_ADMISSION",
+  "suite_results": {
+    "python-tests": {
+      "exit_code": 0,
+      "passed": 593
+    },
+    "recorder-tests": {
+      "exit_code": 0,
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 84
+    },
+    "rust-tests": {
+      "exit_code": 0,
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 360
+    },
+    "telemetry-fixed-heap-tests": {
+      "exit_code": 0,
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 10
+    },
+    "telemetry-shared-ring-tests": {
+      "exit_code": 0,
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 19
+    }
+  },
+  "verified_source_identity_ref": {
+    "bytes": 9848621,
+    "path": "evidence/actions/9719bcb75a4943fcb2aca8b0a20ec4a4/verified-source-identity.json",
+    "sha256": "d20cba32d40424b4ce51504d9c50019986cb063c98fbe5077ce886de3a918f8c"
+  }
+}
