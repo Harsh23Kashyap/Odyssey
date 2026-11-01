@@ -1,0 +1,11 @@
+{
+  "attempt_id": "00d5ae92-62be-4b21-bfd2-14bf5ec11619",
+  "clock": "time.monotonic_ns",
+  "clock_domain": "controller-6b9e67d6478841e7bc6c262fc9fae1d7",
+  "operation": "invoke",
+  "pid": 59112,
+  "schema_version": 3,
+  "semantics": "Controller process intervals only. Nested scopes overlap. Neither worker wall time nor AWS billing.",
+  "unit": "ns",
+  "utc_anchor_ns": 1793514536223264000
+}

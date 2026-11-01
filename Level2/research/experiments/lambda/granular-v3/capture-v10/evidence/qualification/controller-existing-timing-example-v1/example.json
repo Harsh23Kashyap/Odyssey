@@ -1,0 +1,518 @@
+{
+  "all_span_pairs_and_durations_verified": true,
+  "analysis_source": {
+    "bytes": 3931,
+    "path": "evidence/qualification/controller-existing-timing-example-v1/analyze.py",
+    "sha256": "b2fd8ee11dd8411d377688e8f5e12d0ded4acd251b3d8d5941d026fba90bf691"
+  },
+  "attempt_id": "00d5ae92-62be-4b21-bfd2-14bf5ec11619",
+  "clock_domain": "controller-6b9e67d6478841e7bc6c262fc9fae1d7",
+  "controller_error": {
+    "attempt_id": "00d5ae92-62be-4b21-bfd2-14bf5ec11619",
+    "message": "LOCAL_ARCHIVE_CACHE_MAINTENANCE_HOLD; query remains settled; CacheHoldError",
+    "pending": false,
+    "recovery": "Positive final evidence or definite pre-execution rejection required; no blind retry.",
+    "type": "CacheHoldError"
+  },
+  "episode_outcome": {
+    "attempt_id": "00d5ae92-62be-4b21-bfd2-14bf5ec11619",
+    "cell_id": "Q3-sf1-m10240-n1",
+    "cohort": "conditioning",
+    "qualification": {
+      "archive_complete": true,
+      "benchmark_eligible": true,
+      "cleanup_success": true,
+      "collector_s3_capture_complete": true,
+      "identity_complete": true,
+      "platform_join_complete": true,
+      "qualification_errors": [],
+      "query_correct": true,
+      "trace_complete": true
+    }
+  },
+  "event_count": 100,
+  "inputs": [
+    {
+      "bytes": 22911,
+      "path": "evidence/attempts/calibration/Q3-sf1-m10240-n1/00d5ae92-62be-4b21-bfd2-14bf5ec11619/controller-timings/54b4f6b81f274fd687f3c40d3fae0ff5/events.jsonl",
+      "sha256": "4a904f2991a19cfe8b0f43c074fa5db29a598c6bbd80c3477a63ca21dc751c92"
+    },
+    {
+      "bytes": 394,
+      "path": "evidence/attempts/calibration/Q3-sf1-m10240-n1/00d5ae92-62be-4b21-bfd2-14bf5ec11619/controller-timings/54b4f6b81f274fd687f3c40d3fae0ff5/started.json",
+      "sha256": "2670e93a73399b5a6fb7cdb5b90681bc8b245b3486dd99ed81c69a5a3c4fe336"
+    },
+    {
+      "bytes": 242,
+      "path": "evidence/attempts/calibration/Q3-sf1-m10240-n1/00d5ae92-62be-4b21-bfd2-14bf5ec11619/controller-timings/54b4f6b81f274fd687f3c40d3fae0ff5/sealed.json",
+      "sha256": "3a1c1484dc126cc23907e28da87f7ecfff8b6bdaa76d7f13b2f078e42038f731"
+    },
+    {
+      "bytes": 10903,
+      "path": "evidence/qualification/calibration-v5-cache-pause-independent-assessment-v1/episode-assessment.json",
+      "sha256": "3cddaa75c0e0f5ee3313ac0103a39d811385c4d4c778c5a8475a5ed882492132"
+    },
+    {
+      "bytes": 302,
+      "path": "evidence/attempts/calibration/Q3-sf1-m10240-n1/00d5ae92-62be-4b21-bfd2-14bf5ec11619/controller-error.json",
+      "sha256": "8d8fc528c0cdef8b1f6a136da443e7040269b1c71a2e453d7f366b0609d720d5"
+    }
+  ],
+  "semantics": "Inclusive controller-only intervals can overlap. Never sum all spans. This conditioning fetch-only observation is not SQL, decoder or model data.",
+  "span_count": 50,
+  "spans": [
+    {
+      "duration_ns": 282689170500,
+      "end_offset_ns": 282690942708,
+      "id": "7ad236221f4948b4b6ed92828c0de05b",
+      "name": "controller_operation_total",
+      "parent_id": null,
+      "start_offset_ns": 1772208,
+      "status": "FAILED"
+    },
+    {
+      "duration_ns": 51206916,
+      "end_offset_ns": 53215166,
+      "id": "2246182f876a425a8a2bf89906c835b5",
+      "name": "request_prepare",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 2008250,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 1378416,
+      "end_offset_ns": 54861291,
+      "id": "ec53771f2a06434c9d2c17159bd0df39",
+      "name": "request_persist",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 53482875,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 178655875,
+      "end_offset_ns": 233670500,
+      "id": "61a489294b5d4629ac9763df6bda92b9",
+      "name": "combined_budget_capacity_preflight",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 55014625,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 5396917,
+      "end_offset_ns": 239545000,
+      "id": "59c5f8d6945e44f98394865e06604131",
+      "name": "auditor_capacity_preflight",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 234148083,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 257093336500,
+      "end_offset_ns": 257333610541,
+      "id": "d38ded62d2db416ea68999722d82b10e",
+      "name": "calibration_epoch_dispatch_admission",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 240274041,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 176468167,
+      "end_offset_ns": 257510780708,
+      "id": "29c1aa764d7c4ecaa5436129409b354a",
+      "name": "shared_budget_validation",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 257334312541,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 287959,
+      "end_offset_ns": 257511373250,
+      "id": "50542407c30447cda5025519b8137204",
+      "name": "dispatch_ledger_fsync",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 257511085291,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 302584,
+      "end_offset_ns": 257511825375,
+      "id": "b46228ec08ce4406869aa6f09363244b",
+      "name": "request_json_encode",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 257511522791,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 10765843125,
+      "end_offset_ns": 268277777416,
+      "id": "38de398dd9bf48eabb420057c63fce18",
+      "name": "invocation_and_payload_drain",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 257511934291,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 10764930292,
+      "end_offset_ns": 268276978250,
+      "id": "bfae89929361450da9d33a8ce562d7f2",
+      "name": "sdk_invoke",
+      "parent_id": "38de398dd9bf48eabb420057c63fce18",
+      "start_offset_ns": 257512047958,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 220292,
+      "end_offset_ns": 268277659458,
+      "id": "9eb3ea786b4048ec847dbb323b99e3f7",
+      "name": "response_payload_drain",
+      "parent_id": "38de398dd9bf48eabb420057c63fce18",
+      "start_offset_ns": 268277439166,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 1823250,
+      "end_offset_ns": 268279710791,
+      "id": "aaeeae4ffe9441239047d081ecc07b29",
+      "name": "invoke_response_persist",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 268277887541,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 14410151000,
+      "end_offset_ns": 282689980958,
+      "id": "742c485aba6d42d787506155848162be",
+      "name": "response_settlement",
+      "parent_id": "7ad236221f4948b4b6ed92828c0de05b",
+      "start_offset_ns": 268279829958,
+      "status": "FAILED"
+    },
+    {
+      "duration_ns": 204708,
+      "end_offset_ns": 268280738291,
+      "id": "6801c1a65bf54ca88ade550e53611f31",
+      "name": "response_json_decode",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 268280533583,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 1468053208,
+      "end_offset_ns": 269748891791,
+      "id": "f10466fd0b694493bb3fddf98d27f3c0",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 268280838583,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 1467673291,
+      "end_offset_ns": 269748617541,
+      "id": "2afaf554b16d467288aaa5b502236103",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "f10466fd0b694493bb3fddf98d27f3c0",
+      "start_offset_ns": 268280944250,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 570250,
+      "end_offset_ns": 269749608291,
+      "id": "2ffe0da9444d48ec94aa34ab38e169c9",
+      "name": "observation_json_decode",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 269749038041,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 503614291,
+      "end_offset_ns": 270253346791,
+      "id": "1c478434db0e4ac0ac618d16ea173161",
+      "name": "application_completion_join_and_archive",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 269749732500,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 501472917,
+      "end_offset_ns": 270252210875,
+      "id": "003ce734868f414cb423eca987cc2a72",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "1c478434db0e4ac0ac618d16ea173161",
+      "start_offset_ns": 269750737958,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 501140166,
+      "end_offset_ns": 270252005791,
+      "id": "38e4c9d626c44d89992ca27d5bdd7d45",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "003ce734868f414cb423eca987cc2a72",
+      "start_offset_ns": 269750865625,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 523642417,
+      "end_offset_ns": 270777250833,
+      "id": "edd8208873544b75953b6daeeeed9e66",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 270253608416,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 523227500,
+      "end_offset_ns": 270777035125,
+      "id": "da918694ea8e4c20a7af8de69d9ac3a4",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "edd8208873544b75953b6daeeeed9e66",
+      "start_offset_ns": 270253807625,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 199250,
+      "end_offset_ns": 270777644791,
+      "id": "6fa30ccce10d46ac9b51319089e42127",
+      "name": "platform_report_reconciliation",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 270777445541,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 6320072625,
+      "end_offset_ns": 277097848250,
+      "id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "name": "post_runtime_helper_join_and_archive",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 270777775625,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 517084500,
+      "end_offset_ns": 271552075875,
+      "id": "d7694f074644409c8604524fccfe05fb",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "start_offset_ns": 271034991375,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 516492084,
+      "end_offset_ns": 271551846500,
+      "id": "8022aea39db44c34921adf8f41002d5a",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "d7694f074644409c8604524fccfe05fb",
+      "start_offset_ns": 271035354416,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 520175458,
+      "end_offset_ns": 272072401083,
+      "id": "99b9e87fdc8f4468a965eade3dd3ff1c",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "start_offset_ns": 271552225625,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 519788208,
+      "end_offset_ns": 272072165333,
+      "id": "40fbe34432754e01ab4f27b6d97908b9",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "99b9e87fdc8f4468a965eade3dd3ff1c",
+      "start_offset_ns": 271552377125,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 523749833,
+      "end_offset_ns": 272596321541,
+      "id": "f803dd7fd2b54791bc0b18e5c7b4133c",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "start_offset_ns": 272072571708,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 523388250,
+      "end_offset_ns": 272596088291,
+      "id": "67513d0560c04899b03c3ec142b5c95c",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "f803dd7fd2b54791bc0b18e5c7b4133c",
+      "start_offset_ns": 272072700041,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 525641875,
+      "end_offset_ns": 273122136791,
+      "id": "076452cb10cb4e8a99ef4008cb0edaf5",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "start_offset_ns": 272596494916,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 525295916,
+      "end_offset_ns": 273121929916,
+      "id": "9de4ba31ed824350a8b0018d285d98eb",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "076452cb10cb4e8a99ef4008cb0edaf5",
+      "start_offset_ns": 272596634000,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 525259917,
+      "end_offset_ns": 273647522208,
+      "id": "5c23e9144f994e71a3e7604f72b972ae",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "start_offset_ns": 273122262291,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 524722750,
+      "end_offset_ns": 273647119458,
+      "id": "59942efbf0d04a35959ebd28182a6926",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "5c23e9144f994e71a3e7604f72b972ae",
+      "start_offset_ns": 273122396708,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 520488375,
+      "end_offset_ns": 274168136875,
+      "id": "99ac8a98693e4243a20d6ed8424ffc50",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "start_offset_ns": 273647648500,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 520140291,
+      "end_offset_ns": 274167914916,
+      "id": "f85d5896a3a24b60b4fe82374970dfbc",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "99ac8a98693e4243a20d6ed8424ffc50",
+      "start_offset_ns": 273647774625,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 525188209,
+      "end_offset_ns": 274693500875,
+      "id": "5d0bab70a8164d51ba6832c4107f699e",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "start_offset_ns": 274168312666,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 524807875,
+      "end_offset_ns": 274693297500,
+      "id": "0c5398f9724d428ea88f8f0ea47aa3a5",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "5d0bab70a8164d51ba6832c4107f699e",
+      "start_offset_ns": 274168489625,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 540999708,
+      "end_offset_ns": 275234622083,
+      "id": "f28b40bc9e6649cf98f84d9862889ab7",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "start_offset_ns": 274693622375,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 540670917,
+      "end_offset_ns": 275234409333,
+      "id": "7d8f5768ad804e0b9599446ed9595585",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "f28b40bc9e6649cf98f84d9862889ab7",
+      "start_offset_ns": 274693738416,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 1860321375,
+      "end_offset_ns": 277095061416,
+      "id": "ac277786ba5347f08a4832cbd3e8bf87",
+      "name": "artifact_get_hash_persist",
+      "parent_id": "09eea345c7ab48b0bf77c6fbd7e23d48",
+      "start_offset_ns": 275234740041,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 1859974541,
+      "end_offset_ns": 277094829791,
+      "id": "9bfff04cac304f4baba40239cad2a633",
+      "name": "artifact_stream_hash_verify_persist",
+      "parent_id": "ac277786ba5347f08a4832cbd3e8bf87",
+      "start_offset_ns": 275234855250,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 4485993833,
+      "end_offset_ns": 281583966583,
+      "id": "d4a24ae3f06c443ea9f8997401dab0dc",
+      "name": "in_region_full_trace_audit_session",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 277097972750,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 832666,
+      "end_offset_ns": 281585976041,
+      "id": "e570492aa6984939b71398ba071309e0",
+      "name": "collector_s3_journal_audit",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 281585143375,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 200125,
+      "end_offset_ns": 281588233916,
+      "id": "8fa07e8b57eb4367a85e260f1993bcdf",
+      "name": "observation_qualification",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 281588033791,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 5506833,
+      "end_offset_ns": 281624608083,
+      "id": "b3653615471d41dd879eba01e6c9fe45",
+      "name": "original_to_worker_plan_diagnostic",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 281619101250,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 725167,
+      "end_offset_ns": 281626683750,
+      "id": "75ab1e26eb084fd69633f1e7850b9f7e",
+      "name": "outcome_ledger_fsync",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 281625958583,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 550852083,
+      "end_offset_ns": 282177658458,
+      "id": "cd44721823d84cfa87cf185d80263167",
+      "name": "remote_cache_register_settled",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 281626806375,
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ns": 511999542,
+      "end_offset_ns": 282689792125,
+      "id": "a5b18147fb564879a1b1cfd279d62a60",
+      "name": "remote_cache_enforcement",
+      "parent_id": "742c485aba6d42d787506155848162be",
+      "start_offset_ns": 282177792583,
+      "status": "FAILED"
+    }
+  ],
+  "status": "SAVED_CONTROLLER_TIMING_EXAMPLE_VERIFIED_NOT_NEW_MEASUREMENT",
+  "unit": "ns",
+  "unknown_events_preserved": []
+}

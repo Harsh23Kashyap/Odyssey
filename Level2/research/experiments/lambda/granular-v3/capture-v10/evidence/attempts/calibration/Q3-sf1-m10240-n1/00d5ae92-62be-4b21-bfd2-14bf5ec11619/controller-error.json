@@ -1,0 +1,7 @@
+{
+  "attempt_id": "00d5ae92-62be-4b21-bfd2-14bf5ec11619",
+  "message": "LOCAL_ARCHIVE_CACHE_MAINTENANCE_HOLD; query remains settled; CacheHoldError",
+  "pending": false,
+  "recovery": "Positive final evidence or definite pre-execution rejection required; no blind retry.",
+  "type": "CacheHoldError"
+}

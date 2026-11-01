@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/controller-existing-timing-example-v1/analyze.py"
+  ],
+  "completed_utc_ns": 1793526854462955000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "5a54218778b4f9ef115adfd7952ad22620b4838e512b4871564043309c289785"
+}

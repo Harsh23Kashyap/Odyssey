@@ -126728,6 +126728,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 9602ffc8a35447b5859c42c237e910fd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9602ffc8a35447b5859c42c237e910fd/terminal.json) |
 | b59d08a1cb7a4ee8934eb4b2519f4087 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b59d08a1cb7a4ee8934eb4b2519f4087/terminal.json) |
 | 9a0baa5a41d2451587c859c9f292bf97 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9a0baa5a41d2451587c859c9f292bf97/terminal.json) |
+| 2e65cc55630a41bc80e7078d5811c77d | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/2e65cc55630a41bc80e7078d5811c77d/started.json) |
+| 8e1a79a034084ac6b6b0e262ad5f9876 | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8e1a79a034084ac6b6b0e262ad5f9876/started.json) |
+| 03321deeb21a4c5d94059f810c398994 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/03321deeb21a4c5d94059f810c398994/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232548,6 +232551,87 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/9a0baa5a41d2451587c859c9f292bf97/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 2e65cc55630a41bc80e7078d5811c77d</summary>
+
+**Why:** Resume at most20 calibration attempts from the actual reviewed positive V5 predecessor after genuine archive reclamation; fresh locked gates and all existing caps remain mandatory
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-bounded-batch-resume-v5/resume_batch.py --root . --subject evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-vm-preservation-1.json --review evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-vm-preservation-1.execution-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:38:15.527206+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2e65cc55630a41bc80e7078d5811c77d/started.json)
+
+</details>
+
+<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · 8e1a79a034084ac6b6b0e262ad5f9876</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpHfRnmW/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' calibration --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --limit 20
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:44:52.572872+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8e1a79a034084ac6b6b0e262ad5f9876/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 03321deeb21a4c5d94059f810c398994</summary>
+
+**Why:** Validate saved controller timing pairs and exact nanosecond durations for one already-settled conditioning attempt; demonstrate reusable granular evidence without a new query
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/controller-existing-timing-example-v1/analyze.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:54:14.420399+00:00 · **UTC completion:** 2026-11-01T09:54:14.463959+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/03321deeb21a4c5d94059f810c398994/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -237618,3 +237702,20 @@ A possible future optimization would freshly verify a complete logical reference
 ## Fresh bounded runner passed preflight and created durable intent/ACK — 2026-11-01T09:45:48.364531+00:00
 
 The same live runner handle85157/process3543 progressed from preflight to the normal native calibration CLI. The exact transaction capture-v10/evidence/control/calibration-bounded-batch-v5/35bc6551fc38495fbd20ec366ac01bd9/intent.json is now present and the resume ACK exists, after the fresh locked source/runtime/gate/cache/budget/state checks. The original STOP remains governed by the frozen runner; ACK removal must be recorded on termination. At this checkpoint the ordinary calibration ledger still has248charged dispatches with246outcomes+2resolutions; first new invocation and its success remain unproven. No second controller or query path was started.
+
+
+## A saved broad-and-granular controller timing example — 2026-11-01T09:55:03.538138+00:00
+
+We can answer one orchestration question directly from existing evidence without another Lambda call. Actual analysis action `03321deeb21a4c5d94059f810c398994` succeeded. Its reproducible script and full 50-span result are in `capture-v10/evidence/qualification/controller-existing-timing-example-v1/`. It read the complete 100-event controller trace for conditioning attempt `00d5ae92-62be-4b21-bfd2-14bf5ec11619` (Q3/SF1/10,240 MB/N1), checked its exact sealed bytes/hash, every start/end pair and duration, shared clock domain and parent containment. All native names and all 50 span values remain in `example.json`; nested values are never summed as additional wall time.
+
+| Recorded interval | Integer nanoseconds | Approximate seconds |
+|---|---:|---:|
+| Entire controller operation | 282,689,170,500 | 282.689 |
+| Calibration epoch dispatch admission | 257,093,336,500 | 257.093 |
+| Invocation and payload drain | 10,765,843,125 | 10.766 |
+| SDK invoke, nested inside invocation/drain | 10,764,930,292 | 10.765 |
+| Response settlement, containing nested archive work | 14,410,151,000 | 14.410 |
+
+This is direct monotonic controller timing, not process CPU time, worker handler time, SQL execution or Parquet decoding. The broad parent and individual steps are both saved. The SDK row is already included in the invocation/drain row. This one example supports the conclusion that calibration admission dominated that controller operation; it does not establish a general speedup or performance distribution.
+
+The root and settlement timing spans have status FAILED. The saved `controller-error.json` explains `LOCAL_ARCHIVE_CACHE_MAINTENANCE_HOLD; query remains settled; CacheHoldError`, with pending=false. Separately, the original independent episode assessment marks this fetch-only conditioning observation correct, trace/archive/platform complete and eligible. The controller hold therefore must not be converted into a failed query, an invented zero-time sample or a retry. This distinction remains in the derived example. An initial inline inspection command had a syntax typo and did not execute; it was corrected before the recorded reproducible analysis. No source/gate, ledger, current batch or measurement was changed.
