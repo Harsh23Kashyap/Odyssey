@@ -1,0 +1,8 @@
+{
+  "status": "UNAPPROVED_EXACT_FRESH_RANGE_READ_RECOVERY",
+  "subject_ref": {
+    "bytes": 31209,
+    "path": "evidence/qualification/vm-three-body-range-subjects-v1/recovery-1/subject.json",
+    "sha256": "6013acf0023a3d0fbf8afc70880c6d3c4778dba426f03948fee3280378d47d73"
+  }
+}

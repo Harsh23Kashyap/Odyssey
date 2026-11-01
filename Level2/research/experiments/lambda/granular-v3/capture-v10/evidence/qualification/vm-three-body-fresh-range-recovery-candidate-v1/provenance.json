@@ -1,0 +1,39 @@
+{
+  "actual_subject_or_authorization_created": false,
+  "external_source_refs": [
+    {
+      "bytes": 2658,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/inventory.json",
+      "sha256": "55872140a23f5d44c293d7aa8ac860f419d99de80977ab682d2fc4f878b8fdca"
+    },
+    {
+      "bytes": 10155,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/preserve.py",
+      "sha256": "cb179c1f9b000cddb000da3a08043916467b3e71932885872ea4b4ebf8e0825d"
+    },
+    {
+      "bytes": 20071,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v3/operations.py",
+      "sha256": "c2d17593bc4c3144d9cd3c82b41ea746d1fe37ef5c18b57885c8af03cbeb9f56"
+    },
+    {
+      "bytes": 6705,
+      "path": "evidence/qualification/parallel-range-verifier-v1/verify_ranges.py",
+      "sha256": "6eb5788b14e4fee3ddfe977f5e458f1dfcb3091e07eeef49d7969f95c7547ba5"
+    },
+    {
+      "bytes": 17508,
+      "path": "evidence/qualification/platform-group-allocation-v1/finished-overlay-preservation-v1/backup_compressed_finished_overlay_leaves_v2.py",
+      "sha256": "556d211cd776eba2f6664430c190e0a51adb6f1b1759b03da7351710231fc1eb"
+    }
+  ],
+  "historical_failure_preserved": true,
+  "new_permission_or_worker_budget_change": false,
+  "status": "SOURCE_ONLY_EXACT_FAILED_READ_RECOVERY_NOT_UPLOAD_OR_RECLAIM",
+  "test_receipt": {
+    "passed": 8,
+    "scope": "tiny fakeS3 core/source-order/pin/CLI tests; no operational native context or real SDK/largebodyhash/root lock",
+    "seconds": 0.115,
+    "tool_chunk": "ca9b72"
+  }
+}

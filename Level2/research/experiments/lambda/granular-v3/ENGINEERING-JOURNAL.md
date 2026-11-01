@@ -10,7 +10,7 @@
 - **Fixed-cap limitation:** Q6/SF1/3072 MB/N1 exhausted eight attempts with two retained observations. Feasibility remains UNKNOWN. No extra attempt, zero-time sample, fabricated third repetition or infeasibility claim is authorized by this panel. Native block accounting reports exhausted cells separately from completed cells.
 - **Installed source:** minimal V6 remains unchanged: source freeze `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`, build `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`, canonical `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398` (1,613 entries). The 593-test local verification and existing worker/layer reuse retain their original scope.
 - **Qualification:** current readiness, stress, both platform joins and operator-mapping renewals passed with their recorded scopes. Calibration/platform-calibration settlement, overhead/fault capture and full native capture qualification are still pending. None of the source-only reviews below replaces these gates.
-- **Disk and archive recovery:** free space is 48,635,457,536 bytes at this check, below the unchanged 51,539,607,552-byte dispatch floor. The complete local archive is 1,481,913,275 bytes and has independent local full-decode proof. Offload action `6183f0f31c544eb8baa8528178825fc4` FAILED: its GET stream broke after 1,311,878,320 bytes, 170,034,955 short. No original image or archive was removed. Read-only STS/HEAD action `4849ab91312d4a409075ad098f91683b` confirms the exact object exists, but HEAD is not full-body proof. Local prefix action `a2aaa4e456db430698112fa06bd60530` verifies the retained failed prefix matches the complete archive. A separately reviewed fresh conditional-range retrieval is being prepared; no rePUT, recovery GET, reclaim or new query has started. Earlier archive-cap failure and temporary cleanup remain retained.
+- **Disk and archive recovery:** free space is 48,635,457,536 bytes at this check, below the unchanged 51,539,607,552-byte dispatch floor. The complete local archive is 1,481,913,275 bytes and has independent local full-decode proof. Offload action `6183f0f31c544eb8baa8528178825fc4` FAILED: its GET stream broke after 1,311,878,320 bytes, 170,034,955 short. No original image or archive was removed. Read-only STS/HEAD action `4849ab91312d4a409075ad098f91683b` confirms the exact object exists, but HEAD is not full-body proof. Local prefix action `a2aaa4e456db430698112fa06bd60530` verifies the retained failed prefix matches the complete archive. Independently reviewed fresh-range recovery action `d6627a337b5442a2b85000de3fac7eb4` is now live (session8430), with four conditional requests started. Completed range receipts, not sparse file size, measure progress. No rePUT, reclaim or new query has started. Earlier archive-cap failure and temporary cleanup remain retained.
 - **Queued source repair:** the W/T loader's two-key-versus-eight-field source-pin comparison has a narrow reviewed correction. Actual source review, parser check and bound plan exist; native proof and installation have not run. The active pointer is unchanged. These operations follow measurement qualification; future source/gate renewal remains mandatory.
 - **Model readiness:** the current source audit maps A/B/C, richer candidates, training-only preprocessing, grouped nested cross-fitting, deterministic selection and exact refit/replay to installed code. No new mathematical blocker was found in the inspected paths. Actual qualified populations, discovery fit, exact refit and once-only confirmation are still required.
 
@@ -126713,6 +126713,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 4849ab91312d4a409075ad098f91683b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4849ab91312d4a409075ad098f91683b/terminal.json) |
 | caad4899971c47ee9237347f5dac59fd | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/caad4899971c47ee9237347f5dac59fd/terminal.json) |
 | a2aaa4e456db430698112fa06bd60530 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a2aaa4e456db430698112fa06bd60530/terminal.json) |
+| 5c0c5bf8d0a247b28169f2406dbdf7f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5c0c5bf8d0a247b28169f2406dbdf7f1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232001,6 +232002,33 @@ print(json.dumps({"status":"FAILED_GET_PREFIX_EXACTLY_MATCHES_LOCAL_VERIFIED_ARC
 [Machine receipt](capture-v10/evidence/actions/a2aaa4e456db430698112fa06bd60530/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 5c0c5bf8d0a247b28169f2406dbdf7f1</summary>
+
+**Why:** Prepare exact fresh-range recovery subject after independent source review; validate original archive and failed prefix under native lock, no SDK
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/recover.py --prepare-subject --output evidence/qualification/vm-three-body-range-subjects-v1/recovery-1/subject.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T08:43:37.265288+00:00 · **UTC completion:** 2026-11-01T08:44:34.407644+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5c0c5bf8d0a247b28169f2406dbdf7f1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -236954,3 +236982,12 @@ Recorded read-only action 4849ab91312d4a409075ad098f91683b checked AWS account 3
 Local prefix action a2aaa4e456db430698112fa06bd60530 succeeded: the entire retained failed prefix matches the same-length prefix of the complete verified local archive, SHA-256 c4cf781081cfac4d34a2fd735f996f718bf7c7c4a82f645b6e55a77fedb1a976. The earlier prefix-check action caad4899971c47ee9237347f5dac59fd failed because its whole stat_result equality included access time changed by its own read. The corrected check compares stable device/inode/size/mtime/ctime. Both records remain retained; this local check does not certify the remote body.
 
 Recovery design: use one new exclusive file, fetch every byte fresh through bounded conditional ranges, preserve failed evidence, require complete coverage/exact response identities, whole-object SHA and full archive/index decoding, then all original source/protected-state checks. No prefix reuse as remote proof, upload retry, original unlink or scientific admission. Source and independent review are pending before any recovery SDK operation. AWS documents Range and If-Match semantics at https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html (checked this turn). The worker, budgets, source freeze and reserve remain unchanged.
+
+
+## Exact fresh-range recovery admitted for read only — 2026-11-01T08:46:12.875189+00:00
+
+The frozen source packet inventory c4091c5f01e9766309cef6ec6e48070650fba8267cdea9f3e7b61c1c23a03404 passed independent review53fbb96b36bea7137c05b9f587ab99c10dc998b7b886d68a30039e750319e2b9 and eight isolated tests. Actual local preparation5c0c5bf8d0a247b28169f2406dbdf7f1 SUCCEEDED under native guards, preserving112 protected entries and12 historical references. It produced subject6013acf0023a3d0fbf8afc70880c6d3c4778dba426f03948fee3280378d47d73. Root verified original archive action9fee207026984cbfbe6f7df52ccf9ef0 command/exit/log hashes and stdout equality to the unchanged2051-byte archive receipt7e0e246e5428d0a7631e27b096a5ceefe452687814adc81c86697fd6d94d0003.
+
+Exact read-only root review9a9d63cde30c2d35db2142275ff78cbfc01e8fbc96199e93d9ff3ba390ef6472 authorizes one fresh complete ranged retrieval into after-v5-fresh-ranges-1. Four workers use32MiB ranges and1MiB buffers with exact conditional headers and durable per-range receipts, zero automatic retries and one exclusive output. All existing files remain preserved. Three compressed spools total4,275,704,870 bytes, below the reviewed4GiB bound;160MiB physical metadata reserve and the unchanged48GiB query floor remain separate. The command is running in the pinned environment, currently preflight; no successful fresh proof, unlink or query admission is claimed. The old single-GET action remains FAILED.
+
+A separately reviewed reclamation bridge is being prepared in parallel to avoid idle work after download. It must require the genuine future ranged success, independent full-byte/decode/restoration assessment and exact root approval; no future success or approval is manufactured.

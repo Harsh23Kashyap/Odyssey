@@ -1,0 +1,108 @@
+{
+  "actual_SDK_execution_approved": false,
+  "actual_metadata_provenance_verified": [
+    {
+      "action_id": "6183f0f31c544eb8baa8528178825fc4",
+      "command_exit_ref": {
+        "bytes": 1125,
+        "path": "evidence/actions/6183f0f31c544eb8baa8528178825fc4/command-exit.json",
+        "sha256": "fa2bdb2ae225b0ab4303341e573c265bc7908ff19a4bc7225baa682f5a213fd7"
+      },
+      "status": "FAILED",
+      "terminal_ref": {
+        "bytes": 2379,
+        "path": "evidence/actions/6183f0f31c544eb8baa8528178825fc4/terminal.json",
+        "sha256": "1203889ab0ed2dde0feb21cbb2149ab2bc100a41428eeb4e0e0e4bce4301fa19"
+      }
+    },
+    {
+      "action_id": "4849ab91312d4a409075ad098f91683b",
+      "command_exit_ref": {
+        "bytes": 1495,
+        "path": "evidence/actions/4849ab91312d4a409075ad098f91683b/command-exit.json",
+        "sha256": "ae64917c1c99d8fc3655fc808d6662a759282fa2ff3c1868157d98a3cae444f7"
+      },
+      "status": "SUCCEEDED",
+      "terminal_ref": {
+        "bytes": 1842,
+        "path": "evidence/actions/4849ab91312d4a409075ad098f91683b/terminal.json",
+        "sha256": "eefa5dcdffbfeee8ff7088c091d6a75993825eba8b379b716a4b9cec95323dde"
+      }
+    },
+    {
+      "action_id": "a2aaa4e456db430698112fa06bd60530",
+      "command_exit_ref": {
+        "bytes": 1577,
+        "path": "evidence/actions/a2aaa4e456db430698112fa06bd60530/command-exit.json",
+        "sha256": "da4444e96da93c19497d1d8ceeaf5b0f38760fe8c77441e567db571487ab2a16"
+      },
+      "status": "SUCCEEDED",
+      "terminal_ref": {
+        "bytes": 1950,
+        "path": "evidence/actions/a2aaa4e456db430698112fa06bd60530/terminal.json",
+        "sha256": "6b9e0baa609bdbc88d221908b4614246e91748edc42fc9c63888e63b328b16ac"
+      }
+    },
+    {
+      "action_id": "caad4899971c47ee9237347f5dac59fd",
+      "command_exit_ref": {
+        "bytes": 1385,
+        "path": "evidence/actions/caad4899971c47ee9237347f5dac59fd/command-exit.json",
+        "sha256": "d28f66b88714bb6eddbae22c953ae28859bdf8bede6670aa1995e7bc287c488a"
+      },
+      "status": "FAILED",
+      "terminal_ref": {
+        "bytes": 2965,
+        "path": "evidence/actions/caad4899971c47ee9237347f5dac59fd/terminal.json",
+        "sha256": "0aacf8bbda635635c4ef61716aa385a2ff25fd7bb2075f9d3f630d734605622d"
+      }
+    }
+  ],
+  "actual_recovery_subject_issued": false,
+  "blocking_source_findings": [],
+  "dispatch_admitted": false,
+  "inventory_ref": {
+    "bytes": 1482,
+    "path": "evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/inventory.json",
+    "sha256": "c4091c5f01e9766309cef6ec6e48070650fba8267cdea9f3e7b61c1c23a03404"
+  },
+  "limits": [
+    "Eight tests are meaningful kernel/header/failure tests but wrapper nativefullcontext/realSDK end-to-end remains unexecuted. Actual original/hash/referencechecks may still refuse safely.",
+    "Unversioned identity protected by IfMatch/HEAD and decisivewholeSHA; no permanentremoteimmutability orfuture-retention guarantee asserted.",
+    "No actualSDK/nativevalidator/rootlock/originalbodyopenhash/stat/archive/unlink/source/gate operation performed by reviewer. Only source and explicit actionmetadata/loghashes inspected."
+  ],
+  "ranges_tool_ref": {
+    "bytes": 7553,
+    "path": "evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/ranges.py",
+    "sha256": "6c133ed1595cf724159ce8cfba4b6134659fd3925e9af00c09476b2e868a2114"
+  },
+  "recover_tool_ref": {
+    "bytes": 11244,
+    "path": "evidence/qualification/vm-three-body-fresh-range-recovery-candidate-v1/recover.py",
+    "sha256": "d12b1e7b29fa0437c59518c2d60194fbfd68427392928a2a27998957a850572f"
+  },
+  "required_actual_root_steps": [
+    "Root separatelyprepares actualsubject under native lock with all original/archive/partial/context validators; inspect exactfuture subject and issue exact rootreview binding tools/spoolpolicy. Source review does not issue that approval.",
+    "Root verifies exact original archival action/receipt provenance in executionreview; wrapper context binds current archive receipt but source tests do not recreate actualarchive action.",
+    "Only then execute fresh conditionalREAD path; preserve allpriorfailure/partial evidence. Anyfailure leaves originals intact andrequires review; no blindretry.",
+    "After realfullrangedSHA/decode result, independentactualrestoration assessment and separatelyreviewed future reclaimer would still be necessary; thispacket hasnone."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_FINITE_FRESH_RANGED_READ_RECOVERY_SOURCE_NOT_ACTUAL_SDK_APPROVAL",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 8,
+    "scope": "tiny synthetic range bodies/fakeclient/tempfiles and wrapper source-order/CLI tests; actual wrapper native end-to-end NOTtested",
+    "seconds": 0.11
+  },
+  "unlink_authorized": false,
+  "verified": [
+    "No upload/invoke/delete/reclaim path. Fresh exclusive full-size output; failed partial never used as assembly input and remains separately hash/stat protected by actual wrapper.",
+    "Fixed4workers/32MiBranges/1MiBread; each request conditionalIfMatch and exact206/ContentRange/length/ETag/version/RequestId/noSDKretry checks; short/extra/wrongSHA/header/version/retry/postHEAD negatives refuse. Everybyte freshlydownloaded; ordered fullcoverage andwholeSHA then stableHEADidentity required.",
+    "Space checks include2GiB/file and4GiB combinedthree spool bytes, initialfullfilespace+metadatareserve; metadata and pwrite checks serialized under one lock;160MiBreserve+4MiBreceiptcap retained. No partfile or retry outputs.",
+    "All workerfutures joined/bodiesclosed before failure return. Durable perrange start/response/finished/failure; no successproof after any range error.",
+    "Wrapper pins V3operations/core andrangesource, exact previousfailed/read-onlyHEAD/prefix actions/logs/context, plan/archive/index/upload bindings, nativeaccount/region/bucket and actualrootreview/subject/tool refs.",
+    "Genuine nativecampaignlock precedes actualcontext/nativeguard+SDK. FreshrangewholeSHA precedes inheritedfulldecode,original/protected/source/oldpartial postchecks andsuccessreceipt. Newreceipt clearlyrangedproof, notsingleGET/admission/unlink.",
+    "Final JSONreceipt publication deferred until original/source/referencepostchecks; no decodedoriginalpaths orbodySHAs copied into thisreview."
+  ]
+}
