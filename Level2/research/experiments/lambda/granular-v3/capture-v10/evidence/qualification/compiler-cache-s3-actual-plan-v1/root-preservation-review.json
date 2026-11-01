@@ -1,0 +1,38 @@
+{
+  "status": "ROOT_APPROVED_EXACT_COMPILER_CACHE_S3_PRESERVATION_ONLY_NO_RECLAIM",
+  "observed_utc": "2026-11-01T15:35:26.808917+00:00",
+  "plan_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v1/plan.json",
+    "bytes": 1985474,
+    "sha256": "90f4e78ab9f49e3cd211e175c1f18197a02356408d78f3764b1fc2aec539e07e"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+    "bytes": 23294,
+    "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+  },
+  "independent_review_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-independent-review-v1/review.json",
+    "bytes": 2709,
+    "sha256": "f4dd2133ad94b740e2382b83dbd7bcd4cb49f8881c5b52dedcb6296c4e028bef"
+  },
+  "root_verification_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v1/root-verification.json",
+    "bytes": 939,
+    "sha256": "89f08eb789b80ad504e50f34bf4d7e3e4a874cd887c302c2175bc598918ba136"
+  },
+  "limits": {
+    "files": 1643,
+    "logical_bytes": 4839490950,
+    "no_unlink": true,
+    "no_lambda": true,
+    "no_automatic_retry": true,
+    "no_reserve_access": true
+  },
+  "required_before_reclaim": [
+    "all object full GET SHA verification",
+    "actual preservation native receipt",
+    "independent actual proof review",
+    "distinct exact root reclaim review"
+  ]
+}

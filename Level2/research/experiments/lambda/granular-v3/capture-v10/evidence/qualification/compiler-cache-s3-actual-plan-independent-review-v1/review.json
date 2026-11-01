@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_ACTUAL_FINITE_COMPILER_S3_PLAN_RECOMMENDATION_NOT_ROOT_APPROVAL",
+  "findings": [],
+  "plan_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v1/plan.json",
+    "bytes": 1985474,
+    "sha256": "90f4e78ab9f49e3cd211e175c1f18197a02356408d78f3764b1fc2aec539e07e"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/734dba4ccc7f47328d9e292e9e61630b/terminal.json",
+    "bytes": 771,
+    "sha256": "4a24b17dccf1852cff913707a710554757f7768ff6a5e8d7c5b7a7e6dc9e9667"
+  },
+  "producer_source_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v1/prepare.py",
+    "bytes": 2337,
+    "sha256": "c8534a6d57080f2ed119c98a9d3fa11c551f36bda5f464edc432ea5ea0f5d43d"
+  },
+  "source_tool_ref": {
+    "bytes": 23294,
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+    "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+  },
+  "source_review_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-preservation-independent-review-v3/review.json",
+    "bytes": 2144,
+    "sha256": "66271ccee79af0f171ac4adb28649138682a673d6cacefc41abf68327f5b4415"
+  },
+  "files": 1643,
+  "logical_preservation_bytes": 4839490950,
+  "allocated_reclaim_upper_gross_bytes": 1625059328,
+  "protected_refs_fresh_hash_checked": 135,
+  "all_current_selected_stat_and_done_identity_checked": true,
+  "selection_disjoint_qualified_sources_protected_paths_and_inodes": true,
+  "all_remote_refs_exact_config_prefix_contentSHA": true,
+  "genuine_original_V4_and4065_reconciliation_provenance_joined": true,
+  "producer_command_logs_stdout_planref_joined": true,
+  "source_freeze_sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+  "recommendation": "Root mayseparatelybindexactactualplan/tool/protectedstate andperformPRESERVATIONONLY viareviewedV3CLI. ReclaimrequiresACTUALsuccessfulfullPUT/GETproof+independentactualproofreview+distinctrootunlinkreview. No earlierpermissionorfictionalremoteproof implied.",
+  "limits": [
+    "NO4.8GBselectedbodyhashredo. GenuineproducerfullSHA/stat/lsof/sourceproof supportedbySUCCEEDEDnativeaction; reviewerchecksmetadata/DONE/nativeprovenance andfreshprotectedhashes.",
+    "OnlycurrentfourdebugnonexeccompressedDONEintermediates selected, noexe/dylib/release/source/data/workspace.",
+    "1.625GBallocatedgrossisnotphysicalreclaimorfloorrestorationpromise. ExplicitlaterCargo/buildcanregrowcache; ordinarypublishedLambdaInvokecannot.",
+    "NoSDK/lease/preservation/reclaim/mutation orqueryadmission byreviewer."
+  ],
+  "actual_preservation_or_unlink_approval": false,
+  "sdk_calls": 0,
+  "locks": 0
+}

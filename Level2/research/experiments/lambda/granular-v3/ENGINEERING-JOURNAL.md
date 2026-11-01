@@ -126820,6 +126820,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 33f41058bfdb4a50aa75bf1d8f3cb251 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/33f41058bfdb4a50aa75bf1d8f3cb251/terminal.json) |
 | 456eba41abe440419aff4704821a71a1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/456eba41abe440419aff4704821a71a1/terminal.json) |
 | 8a6c45ab1f1347539c1fd344c2f79000 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8a6c45ab1f1347539c1fd344c2f79000/terminal.json) |
+| 734dba4ccc7f47328d9e292e9e61630b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/734dba4ccc7f47328d9e292e9e61630b/terminal.json) |
+| 4f467817957d4247acd5e4e1b60010fb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4f467817957d4247acd5e4e1b60010fb/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -235306,6 +235308,60 @@ python3 -B evidence/qualification/closed-text-v7-redundant-stage-cleanup-v1/clea
 [Machine receipt](capture-v10/evidence/actions/8a6c45ab1f1347539c1fd344c2f79000/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 734dba4ccc7f47328d9e292e9e61630b</summary>
+
+**Why:** Read-only actual S3 compiler-cache preservation plan using reviewed V3 exact V4 DONE/full-reconciliation/protected provenance; full source/body/stat/lsof checks, no SDK/upload/delete/lease.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-s3-actual-plan-v1/prepare.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T15:28:25.049253+00:00 · **UTC completion:** 2026-11-01T15:34:09.653989+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/734dba4ccc7f47328d9e292e9e61630b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4f467817957d4247acd5e4e1b60010fb</summary>
+
+**Why:** Root-authorized exact8 historical Cargo nonexec intermediate read-only fullSHA/stat/lsof and current/retained4e8e source/build/gate/protected111 nonoverlap; preserveallbodies noSDK/deletion
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/historical-eight-intermediate-eligibility-v1.prepare.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T15:33:35.859297+00:00 · **UTC completion:** 2026-11-01T15:33:37.538041+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4f467817957d4247acd5e4e1b60010fb/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -240723,3 +240779,17 @@ Readiness renewal remains failed with PAUSED_LOCAL_ARCHIVE_CACHE and zero new at
 Independent actual review `closed-text-v7-partial-and-stage-cleanup-independent-review-v1/review.json` SHA `51ce4b12866e78adab7845daab455a9a8c0ea0bdb1277c8d8f67eddd131abba2` verified the genuine reconciliation and exact cleanup command/log joins, all 217 current file metadata observations, the retained failed/unstarted originals and unchanged FAILED terminal. It did not duplicate gigabyte payload hashing or claim full transaction success.
 
 Reviewed S3 source V3 independently passed namespace-only review SHA `66271ccee79af0f171ac4adb28649138682a673d6cacefc41abf68327f5b4415`. Its destination is the actual configured campaign artifact prefix. Actual read-only planning action `734dba4ccc7f47328d9e292e9e61630b` remains live, performing per-file liveness and full-byte checks. No SDK call or reclaim has occurred. The branch push of `e97cfb950` succeeded after the earlier `9b1a5f479` push; the latter was independently matched by git ls-remote. Neither commit changes qualification admission.
+
+
+### Capacity observation while the same read-only plan runs
+
+A metadata-only observation found 1,646 possible compiler-intermediate paths in the four allowed capture debug roots, totaling 4,845,571,146 logical bytes and 1,631,141,888 allocated bytes before protected-path exclusions. Observed free space was 49,796,902,912 bytes, leaving 1,742,704,640 bytes below the unchanged dispatch floor. These are observations, not a selected plan or reclaim authority; they show that this cache alone may fall about112MB short. A parallel read-only search is checking other project-owned temporary capacity. Four older retained duplicate compression stages total only 4,390,912 allocated bytes, so those alone cannot close the gap. The running plan action734dba4ccc7f47328d9e292e9e61630b is not being restarted or weakened.
+
+
+### Actual compiler-cache preservation plan passed; preservation action started
+
+Read-only plan action `734dba4ccc7f47328d9e292e9e61630b` succeeded. Its exact plan SHA is `90f4e78ab9f49e3cd211e175c1f18197a02356408d78f3764b1fc2aec539e07e`:1,643 selected files,4,839,490,950 logical bytes,1,625,059,328 allocated bytes and135 protected references. It performed full local body hashes and liveness checks, source authority and V4 DONE/reconciliation joins. Independent actual review SHA `f4dd2133ad94b740e2382b83dbd7bcd4cb49f8881c5b52dedcb6296c4e028bef` passed. Root independently verified receipt/command/log/ref joins, all current selected metadata and all protected hashes; root did not claim a second full-body hash pass. Root preservation-only review SHA `ba836284813cc435dd849d30972678c9103fcd3ab0926cb96ef8417c3f8e7a70` binds those exact artifacts.
+
+Actual native preservation action `80ca612f37774be1b4a664f0dd37770a` is STARTED in transaction `actual-preserve-v3-1`, execution handle83084. The unchanged reviewed V3 tool performs source/file revalidation, S3 PUT or verified existing-object handling, complete GET and SHA checks. Its preservation callback cannot unlink files. No successful remote copy or terminal is claimed yet. A separate root reclaim review is still required after actual full preservation and independent proof review. This is host-cache maintenance, not a Lambda query.
+
+Parallel exact-eight historical compiler-intermediate eligibility action `4f467817957d4247acd5e4e1b60010fb` succeeded; manifest SHA `a6468f13a3a0f6179549feeeacf6945deb4f5c51f813057a9a66c70c846088a1`. The eight files total238,366,720 allocated bytes and have fresh full hashes/stat/liveness checks with no selected overlap in current/retained source and build identities,111 protected references or direct active-gate input/output identities. Eligibility does not grant reclaim. A finite helper is being prepared for their separate full S3 preservation and later reviewed reclaim. No old historical receipt is rewritten and no broad release-directory scope is granted.

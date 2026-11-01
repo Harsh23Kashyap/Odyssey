@@ -1,0 +1,26 @@
+{
+  "status": "ROOT_ACTUAL_PLAN_METADATA_PROVENANCE_CHECK_PASSED_NOT_RECLAIM_AUTHORITY",
+  "observed_utc": "2026-11-01T15:34:50.104458+00:00",
+  "plan_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v1/plan.json",
+    "bytes": 1985474,
+    "sha256": "90f4e78ab9f49e3cd211e175c1f18197a02356408d78f3764b1fc2aec539e07e"
+  },
+  "tool_sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01",
+  "native_producer_action": "734dba4ccc7f47328d9e292e9e61630b",
+  "checked_rows": 1643,
+  "checked_protected_refs": 135,
+  "checks": [
+    "genuine STARTED/terminal/child argv and exit join",
+    "actual stdout SHA and printed plan reference",
+    "all current row metadata",
+    "all protected reference bodies",
+    "ACK absent"
+  ],
+  "not_claimed": [
+    "independent new payload rehash by root",
+    "S3 upload or permission proof",
+    "reclaim authorization",
+    "dispatch floor restoration"
+  ]
+}
