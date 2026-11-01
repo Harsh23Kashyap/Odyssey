@@ -1,0 +1,40 @@
+{
+  "authorization": {
+    "actual_review_ref": {
+      "bytes": 7266,
+      "path": "evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/root-review.json",
+      "sha256": "153f8c23e879afa92abcd559c822791fd083490ab95b2150a0d36ea18b0007c3"
+    },
+    "context_ref": {
+      "bytes": 25548,
+      "path": "evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/context.json",
+      "sha256": "c0058cbe2f7ab02a56f8dbc0d9a8fcd7f4a57126151d1815a51d4ab77c65e1c3"
+    },
+    "source_authority": {
+      "inventory_ref": {
+        "bytes": 6826,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/inventory.json",
+        "sha256": "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d"
+      },
+      "parser_ref": {
+        "bytes": 2868,
+        "path": "evidence/qualification/worker-role-timing-platform-actual-parser-independent-review-v2/review.json",
+        "sha256": "20a07e4684a26228d2c81994b7af4ba13a2a4d7662ad085d0f00091fc8cb2aaf"
+      },
+      "pointer_ref": {
+        "bytes": 233,
+        "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review-pointer.json",
+        "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+      },
+      "review_ref": {
+        "bytes": 17381,
+        "path": "evidence/qualification/granular-finite64-source-review-v8/source-compatibility-review.json",
+        "sha256": "4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7"
+      }
+    }
+  },
+  "completed_utc_ns": 1793536732658183000,
+  "invariants_unchanged": true,
+  "operations": 7,
+  "status": "INSTALLED_SOURCE_BYTES_ONLY_NOT_GATE_ADMISSION"
+}

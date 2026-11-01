@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/install_context.py",
+    "--root",
+    ".",
+    "--apply",
+    "--context-ref",
+    "evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/context.ref.json",
+    "--root-review-ref",
+    "evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/root-review.ref.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793536633213203000,
+  "status": "STARTED"
+}

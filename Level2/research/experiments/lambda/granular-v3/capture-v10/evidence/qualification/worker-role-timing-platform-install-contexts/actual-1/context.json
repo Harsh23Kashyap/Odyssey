@@ -1,0 +1,749 @@
+{
+  "bound_plan": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/bound-plan.json",
+  "bound_plan_sha256": "b9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34",
+  "budget_snapshot": {
+    "allocation_policy": {
+      "allocation_sum": 15685,
+      "approval": {
+        "path": "evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json",
+        "sha256": "3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"
+      },
+      "approval_semantics": "Procedurally recorded direct owner consent; not cryptographic author authentication.",
+      "derivation": {
+        "path": "evidence/receipts/approvals/phase-continuation-r9/derivation.json",
+        "sha256": "ed78af084cf8dbe711ed6a4f83ec4f7c29ecb2715ab51fc5675d68c87d42f935"
+      },
+      "dispatch_refunds": false,
+      "engineering_decision": {
+        "allocation_sum_after": 15685,
+        "allocation_sum_before": 15685,
+        "current_campaign_dispatches_at_adoption": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "current_campaign_dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 265,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 50,
+          "reserve": 0,
+          "stress": 18
+        },
+        "global_attempt_ceiling": 15584,
+        "historical_dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 250,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 348,
+          "readiness": 101,
+          "reserve": 0,
+          "stress": 19
+        },
+        "new_allocations": {
+          "auxiliary": 992,
+          "calibration": 634,
+          "confirmation": 3840,
+          "discovery": 3840,
+          "faults": 16,
+          "overhead": 2291,
+          "readiness": 181,
+          "reserve": 3840,
+          "stress": 51
+        },
+        "old_allocations": {
+          "auxiliary": 992,
+          "calibration": 384,
+          "confirmation": 3840,
+          "discovery": 3840,
+          "faults": 16,
+          "overhead": 2560,
+          "readiness": 181,
+          "reserve": 3840,
+          "stress": 32
+        },
+        "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+        "record_type": "ENGINEERING_DECISION_WITHIN_GLOBAL_ALLOCATION_REALLOCATION",
+        "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41",
+        "transfers": {
+          "calibration": 250,
+          "overhead": -269,
+          "stress": 19
+        }
+      },
+      "engineering_decision_authority": "Delegated routine discretion from direct user instruction; no explicit numeric owner approval is asserted.",
+      "global_ceiling_dominates": true,
+      "historical_readiness_dispatches": 101,
+      "local_cell_caps_unchanged": true,
+      "maximum_new_campaign_readiness_dispatches": 80,
+      "new_owner_consent": true,
+      "new_shared_readiness_ceiling": 181,
+      "old_shared_readiness_ceiling": 121,
+      "reallocation_explicit_numeric_owner_consent": false,
+      "semantics": "Per-block ceilings are subordinate to the unchanged global ceiling; their aggregate is not an independent spending authorization.",
+      "status": "ENGINEERING_DECISION_WITHIN_GLOBAL_REALLOCATION"
+    },
+    "attempt_ceiling": 15584,
+    "auditor_budget_root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "auditor_job_assignments": 315,
+    "auditor_session_dispatches": 87,
+    "blocks": {
+      "auxiliary": {
+        "allocation": 992,
+        "dispatches": 0,
+        "remaining": 992
+      },
+      "calibration": {
+        "allocation": 634,
+        "dispatches": 515,
+        "remaining": 119
+      },
+      "confirmation": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "discovery": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "faults": {
+        "allocation": 16,
+        "dispatches": 0,
+        "remaining": 16
+      },
+      "overhead": {
+        "allocation": 2291,
+        "dispatches": 348,
+        "remaining": 1943
+      },
+      "readiness": {
+        "allocation": 181,
+        "dispatches": 151,
+        "remaining": 30
+      },
+      "reserve": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "stress": {
+        "allocation": 51,
+        "dispatches": 37,
+        "remaining": 14
+      }
+    },
+    "campaigns": [
+      {
+        "campaign_id": "lambda-granular-v3",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 265,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 50,
+          "reserve": 0,
+          "stress": 18
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r3",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v3"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r4",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r5",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 6,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v5"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r6",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 10,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v6"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r7",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 4,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v7"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r8",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 19,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v8"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r9",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 250,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 348,
+          "readiness": 41,
+          "reserve": 0,
+          "stress": 19
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v9"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-cw-v1",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 5,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-cw-v2",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 16,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2"
+      }
+    ],
+    "query_dispatches": 1051,
+    "remaining_global": 14446,
+    "schema_version": 4,
+    "semantics": "Combined dispatches count query DISPATCH rows plus auditor SESSION_DISPATCH rows across configured campaign roots. Job assignments are separately bounded and do not count as Lambda invocations. No dispatch charge is refunded. Reserve is count-only integrity access.",
+    "total_dispatches": 1138
+  },
+  "captured_state": {
+    "ack_absent": true,
+    "ledger_counts": {
+      "auxiliary": {
+        "DISPATCH": 0,
+        "OUTCOME": 0,
+        "RESOLUTION": 0
+      },
+      "calibration": {
+        "DISPATCH": 265,
+        "OUTCOME": 263,
+        "RESOLUTION": 2
+      },
+      "discovery": {
+        "DISPATCH": 0,
+        "OUTCOME": 0,
+        "RESOLUTION": 0
+      },
+      "faults": {
+        "DISPATCH": 0,
+        "OUTCOME": 0,
+        "RESOLUTION": 0
+      },
+      "overhead": {
+        "DISPATCH": 0,
+        "OUTCOME": 0,
+        "RESOLUTION": 0
+      },
+      "readiness": {
+        "DISPATCH": 50,
+        "OUTCOME": 50,
+        "RESOLUTION": 0
+      },
+      "stress": {
+        "DISPATCH": 18,
+        "OUTCOME": 18,
+        "RESOLUTION": 0
+      }
+    },
+    "protected_snapshot": {
+      "auxiliary": {
+        "bytes": 0,
+        "exists": false,
+        "sha256": null
+      },
+      "calibration": {
+        "bytes": 34558087,
+        "exists": true,
+        "sha256": "414dc7b2f8dfc6d2cf5a0150bed8f7fb3d36f1aa836496b173404eaa6ee6c16a"
+      },
+      "discovery": {
+        "bytes": 0,
+        "exists": false,
+        "sha256": null
+      },
+      "faults": {
+        "bytes": 0,
+        "exists": false,
+        "sha256": null
+      },
+      "gate-receipt:build": {
+        "bytes": 16304,
+        "exists": true,
+        "sha256": "41fd4a3a5d96f6556d65aeaef2a38f4e52dd1e53ae7288faa6fb094e7aeba57e"
+      },
+      "gate-receipt:calibration": {
+        "bytes": 16004,
+        "exists": true,
+        "sha256": "592c938f0fa3f2826461a4320465f54339fe95d753e9a478980a4d4e1409a842"
+      },
+      "gate-receipt:deploy": {
+        "bytes": 16735,
+        "exists": true,
+        "sha256": "09e0d11c941a471442d326fc5be9dc1e7625a218e1f0c9cc32c60c1e454b7972"
+      },
+      "gate-receipt:forecast": {
+        "bytes": 15909,
+        "exists": true,
+        "sha256": "54dc6be2768e0d6ae763d76d9249a376fb448ec1635fea2d275149c54d90d1bf"
+      },
+      "gate-receipt:freeze-source": {
+        "bytes": 15685,
+        "exists": true,
+        "sha256": "ff087cdc327e2893d578f0d5eeeaba9b03900c5fc0db9178d68aae321b038a76"
+      },
+      "gate-receipt:input-heads": {
+        "bytes": 32255,
+        "exists": true,
+        "sha256": "1967a3248dd3710ce830abae834f1091790cfa2bfb57e062f66b03381a155e57"
+      },
+      "gate-receipt:inputs": {
+        "bytes": 32115,
+        "exists": true,
+        "sha256": "3b1bd7f20e215936938c102a3b18849872086549fecb2227dae3daff10a9fcee"
+      },
+      "gate-receipt:operator-mapping": {
+        "bytes": 16456,
+        "exists": true,
+        "sha256": "03fd5b16f4292eaf3f6f513a4b521baae476a0664e9a6fdd7e3cd59670ddae37"
+      },
+      "gate-receipt:platform-readiness": {
+        "bytes": 19804,
+        "exists": true,
+        "sha256": "e99c05f0aed259a32e983f8f5ac4365da8df40e398f0916855c24fcbe2c1698f"
+      },
+      "gate-receipt:platform-stress": {
+        "bytes": 18104,
+        "exists": true,
+        "sha256": "e15eeaf7e81bec6e7d45312347865ccf21b7a72138b09b6d26a66b12b53360bd"
+      },
+      "gate-receipt:readiness": {
+        "bytes": 5594,
+        "exists": true,
+        "sha256": "8e180ce92c0f2cf9498caf5ce50303d7d194e17a998badb73402ef8fc50ca001"
+      },
+      "gate-receipt:references": {
+        "bytes": 25607,
+        "exists": true,
+        "sha256": "6e74b6e35edc9ed0ce03ce9a30b7db6daccade3e2226ca74bc2eb15c78766da0"
+      },
+      "gate-receipt:stress": {
+        "bytes": 5579,
+        "exists": true,
+        "sha256": "94d4c17a2be71b7ec82e6759caad495c6f5b55a6df7f5e57d4a18b345a018503"
+      },
+      "gate-receipt:verify-local": {
+        "bytes": 29306,
+        "exists": true,
+        "sha256": "59b8a9dc57bce98eb00d48369f85b59960e3915b982e0c0ff7421a0805d956a8"
+      },
+      "gate:build": {
+        "bytes": 282,
+        "exists": true,
+        "sha256": "d4116df5864bc5ae6cf347bfd6b8bb0dc1fa8094ac068eba1a47e3a82a2f24f8"
+      },
+      "gate:calibration": {
+        "bytes": 288,
+        "exists": true,
+        "sha256": "57113415c47072fb581e659770582b1218ca0228b7713c88c0029f5c698f44d0"
+      },
+      "gate:deploy": {
+        "bytes": 283,
+        "exists": true,
+        "sha256": "a41068974d18f92dc0b6ab1ae87c946e4f4c9be152d1b47fd3aecf533140f15e"
+      },
+      "gate:forecast": {
+        "bytes": 285,
+        "exists": true,
+        "sha256": "a56ca7de15d973d62762c30bba5c7ac01caed82064a1374886a6a9dfd6b2f978"
+      },
+      "gate:freeze-source": {
+        "bytes": 290,
+        "exists": true,
+        "sha256": "b8c31061d2742090ce336e4e17a1848bdf8e3868c1a189ad17ad8de5f9b96ab4"
+      },
+      "gate:input-heads": {
+        "bytes": 288,
+        "exists": true,
+        "sha256": "04dd48145187f8e3785dbd0704a65229b9a612a37fe37a35cb289c80d335f12d"
+      },
+      "gate:inputs": {
+        "bytes": 283,
+        "exists": true,
+        "sha256": "91906b98e42a1c2a1845f432b64713a38988e2c3c85a0956218f190c42a9301a"
+      },
+      "gate:operator-mapping": {
+        "bytes": 293,
+        "exists": true,
+        "sha256": "2e7d1d4d01ee66141e66e6870c0d37c230a12e706feed3386657aeb5306490f1"
+      },
+      "gate:platform-calibration": {
+        "bytes": 0,
+        "exists": false,
+        "sha256": null
+      },
+      "gate:platform-readiness": {
+        "bytes": 1266,
+        "exists": true,
+        "sha256": "7e5110490b431ca3ec90e808d781a01d9e4c30b6027d5a0323455c872c1f5657"
+      },
+      "gate:platform-stress": {
+        "bytes": 1192,
+        "exists": true,
+        "sha256": "287bd8d81d73fa6af07b983b0967e0c1a5f6e3497ac30eac762a3f4363edfd44"
+      },
+      "gate:qualification": {
+        "bytes": 0,
+        "exists": false,
+        "sha256": null
+      },
+      "gate:readiness": {
+        "bytes": 286,
+        "exists": true,
+        "sha256": "d52c8ccf66dbccb559b5559d8031b56906b8f71dee703ec6374662422e2d0747"
+      },
+      "gate:references": {
+        "bytes": 287,
+        "exists": true,
+        "sha256": "862e4cbd5183b71bbc163576b751396cd39eb485f7c7c5911050e15fe2437898"
+      },
+      "gate:stress": {
+        "bytes": 283,
+        "exists": true,
+        "sha256": "426e97be156759e9245129afef39f949e09d6d43236adc168c241acef8df818f"
+      },
+      "gate:verify-local": {
+        "bytes": 289,
+        "exists": true,
+        "sha256": "757b0b33f01d7854314fd366f88bd6290e0e74772f1773828b7e228b6ed4c440"
+      },
+      "job_ledger_path": {
+        "bytes": 96301,
+        "exists": true,
+        "sha256": "eebd60475099e4e96c520762a05539332f2913002307f30a994155eb256d7610"
+      },
+      "job_registry_path": {
+        "bytes": 96301,
+        "exists": true,
+        "sha256": "eebd60475099e4e96c520762a05539332f2913002307f30a994155eb256d7610"
+      },
+      "job_status_path": {
+        "bytes": 199403,
+        "exists": true,
+        "sha256": "037c206b03f7a637e3a1edf011c60fe281ad1e2f50252fa4f405850d691f03f5"
+      },
+      "original_stop": {
+        "bytes": 398,
+        "exists": true,
+        "sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33"
+      },
+      "overhead": {
+        "bytes": 0,
+        "exists": false,
+        "sha256": null
+      },
+      "readiness": {
+        "bytes": 27262026,
+        "exists": true,
+        "sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+      },
+      "repair-resolution:intent.json": {
+        "bytes": 35467,
+        "exists": true,
+        "sha256": "3645800ba24ca043dfec43062f94284e200883cae3073de41cf04afd44db986a"
+      },
+      "repair-resolution:terminal.json": {
+        "bytes": 369,
+        "exists": true,
+        "sha256": "aef9172e9f8a6db061ba4dea3c7fecfb94527f7391b84a6bf2c8cdce2e7a6a3f"
+      },
+      "session_ledger_path": {
+        "bytes": 126189,
+        "exists": true,
+        "sha256": "7316ac697a77b8cc740422e2f7914856819e75c3085f4a86717a699454e13866"
+      },
+      "static:config/campaign.json": {
+        "bytes": 11084,
+        "exists": true,
+        "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+      },
+      "static:evidence/build/manifest.json": {
+        "bytes": 7610,
+        "exists": true,
+        "sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a"
+      },
+      "static:evidence/qualification/telemetry-allocation-x86.json": {
+        "bytes": 1002953,
+        "exists": true,
+        "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+      },
+      "static:evidence/source/freeze.json": {
+        "bytes": 15135004,
+        "exists": true,
+        "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+      },
+      "stress": {
+        "bytes": 11739882,
+        "exists": true,
+        "sha256": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b"
+      }
+    },
+    "reserve_or_confirmation_ledger_read": false
+  },
+  "context_tool_ref": {
+    "bytes": 7297,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/install_context.py",
+    "sha256": "15674b1d750497e0dcf5edb8312ffbf189a810c28af6001a6e095084080c930a"
+  },
+  "descriptor_ref": {
+    "bytes": 948,
+    "path": "evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/installer-descriptor.json",
+    "sha256": "e73761685b7204bf02585f19da38164ace7aaedb56c3bf6986faa9c5eb5d6beb"
+  },
+  "guard_protocol_ref": {
+    "bytes": 17278,
+    "path": "evidence/qualification/prequalification-controller-repair-installation-tool-v2/protocol.py",
+    "sha256": "d1ce7fdb23df83d165606cf2f111f57e09a71b75ab1b4bd88593253ec98334d4"
+  },
+  "operations": [
+    {
+      "after_candidate_ref": {
+        "bytes": 24495,
+        "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/calibration_epoch_admission.py",
+        "sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528"
+      },
+      "before_expected": {
+        "bytes": 24281,
+        "path": "python/calibration_epoch_admission.py",
+        "sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37"
+      },
+      "operation": "REPLACE",
+      "target": "python/calibration_epoch_admission.py"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 9393,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/calibration_epoch_auditor_contract.json",
+        "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c"
+      },
+      "before_expected": {
+        "bytes": 9393,
+        "path": "python/calibration_epoch_auditor_contract.json",
+        "sha256": "b558249614733d62b2fc8075cf0ae5d13c82b572ff5f8b87ca0135909f466a56"
+      },
+      "operation": "REPLACE",
+      "target": "python/calibration_epoch_auditor_contract.json"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 179922,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/controller.py",
+        "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+      },
+      "before_expected": {
+        "bytes": 179855,
+        "path": "python/controller.py",
+        "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+      },
+      "operation": "REPLACE",
+      "target": "python/controller.py"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 4727,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/model_production_adapter/runtime/adapter-pins.json",
+        "sha256": "b2b48a3e258625e6f93490d52afadbd3d56006d54fdde059edb29b4068d54873"
+      },
+      "before_expected": {
+        "bytes": 4727,
+        "path": "python/model_production_adapter/runtime/adapter-pins.json",
+        "sha256": "49ca9d52a8a4a08e984db9875ea7ca8a570623989f6e7d0a6f43b0549bc7bf20"
+      },
+      "operation": "REPLACE",
+      "target": "python/model_production_adapter/runtime/adapter-pins.json"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 30925,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/platform_logs.py",
+        "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+      },
+      "before_expected": {
+        "bytes": 29572,
+        "path": "python/platform_logs.py",
+        "sha256": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4"
+      },
+      "operation": "REPLACE",
+      "target": "python/platform_logs.py"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 24037,
+        "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/worker_roles.py",
+        "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+      },
+      "before_expected": {
+        "bytes": 23713,
+        "path": "python/worker_roles.py",
+        "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
+      },
+      "operation": "REPLACE",
+      "target": "python/worker_roles.py"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 233,
+        "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review-pointer.json",
+        "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+      },
+      "before_expected": {
+        "bytes": 233,
+        "path": "python/calibration_epoch_auditor_review.json",
+        "sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7"
+      },
+      "operation": "REPLACE",
+      "target": "python/calibration_epoch_auditor_review.json"
+    }
+  ],
+  "original_freeze_ref": {
+    "bytes": 15135004,
+    "path": "evidence/source/freeze.json",
+    "sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+  },
+  "scientific_gates_waived": false,
+  "source_authority": {
+    "inventory_ref": {
+      "bytes": 6826,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/inventory.json",
+      "sha256": "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d"
+    },
+    "parser_ref": {
+      "bytes": 2868,
+      "path": "evidence/qualification/worker-role-timing-platform-actual-parser-independent-review-v2/review.json",
+      "sha256": "20a07e4684a26228d2c81994b7af4ba13a2a4d7662ad085d0f00091fc8cb2aaf"
+    },
+    "pointer_ref": {
+      "bytes": 233,
+      "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review-pointer.json",
+      "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+    },
+    "review_ref": {
+      "bytes": 17381,
+      "path": "evidence/qualification/granular-finite64-source-review-v8/source-compatibility-review.json",
+      "sha256": "4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7"
+    }
+  },
+  "source_freeze_sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69",
+  "status": "CAPTURED_EXACT_SEVEN_SOURCE_REPAIR_CONTEXT_NOT_APPROVAL"
+}

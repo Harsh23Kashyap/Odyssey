@@ -1,0 +1,192 @@
+{
+  "ack_absent": true,
+  "action_terminal_ref": {
+    "bytes": 1336,
+    "path": "evidence/actions/a54c867f670a4620941579a7ba4c3c20/terminal.json",
+    "sha256": "fd799d47089f7c8e25d4cf7553e13cbfd2f16715eeaf68ffc6e9ec26e415dc38"
+  },
+  "all7bytes_modes_beforeimages_authority_verified": true,
+  "authorization": {
+    "actual_review_ref": {
+      "bytes": 7266,
+      "path": "evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/root-review.json",
+      "sha256": "153f8c23e879afa92abcd559c822791fd083490ab95b2150a0d36ea18b0007c3"
+    },
+    "context_ref": {
+      "bytes": 25548,
+      "path": "evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/context.json",
+      "sha256": "c0058cbe2f7ab02a56f8dbc0d9a8fcd7f4a57126151d1815a51d4ab77c65e1c3"
+    },
+    "source_authority": {
+      "inventory_ref": {
+        "bytes": 6826,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/inventory.json",
+        "sha256": "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d"
+      },
+      "parser_ref": {
+        "bytes": 2868,
+        "path": "evidence/qualification/worker-role-timing-platform-actual-parser-independent-review-v2/review.json",
+        "sha256": "20a07e4684a26228d2c81994b7af4ba13a2a4d7662ad085d0f00091fc8cb2aaf"
+      },
+      "pointer_ref": {
+        "bytes": 233,
+        "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review-pointer.json",
+        "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+      },
+      "review_ref": {
+        "bytes": 17381,
+        "path": "evidence/qualification/granular-finite64-source-review-v8/source-compatibility-review.json",
+        "sha256": "4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7"
+      }
+    }
+  },
+  "backup_manifest_ref": {
+    "bytes": 2447,
+    "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/beforeimages.json",
+    "sha256": "09c2c022ad70d3ce82b8e76f6f4203887116a3c94a6f8b5f655e44040f7c2f4d"
+  },
+  "backup_seal_ref": {
+    "bytes": 490,
+    "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/beforeimages-ready.json",
+    "sha256": "088d8db88811e000b873f8e8babca361369e1a022af77dc724e62d24a11a83e3"
+  },
+  "findings": [],
+  "installed_operations": [
+    {
+      "backup_ref": {
+        "bytes": 24281,
+        "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/beforeimages/0.bin",
+        "sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37"
+      },
+      "before_sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37",
+      "installed_sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528",
+      "mode": 420,
+      "target": "python/calibration_epoch_admission.py"
+    },
+    {
+      "backup_ref": {
+        "bytes": 9393,
+        "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/beforeimages/1.bin",
+        "sha256": "b558249614733d62b2fc8075cf0ae5d13c82b572ff5f8b87ca0135909f466a56"
+      },
+      "before_sha256": "b558249614733d62b2fc8075cf0ae5d13c82b572ff5f8b87ca0135909f466a56",
+      "installed_sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c",
+      "mode": 420,
+      "target": "python/calibration_epoch_auditor_contract.json"
+    },
+    {
+      "backup_ref": {
+        "bytes": 179855,
+        "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/beforeimages/2.bin",
+        "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+      },
+      "before_sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15",
+      "installed_sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a",
+      "mode": 420,
+      "target": "python/controller.py"
+    },
+    {
+      "backup_ref": {
+        "bytes": 4727,
+        "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/beforeimages/3.bin",
+        "sha256": "49ca9d52a8a4a08e984db9875ea7ca8a570623989f6e7d0a6f43b0549bc7bf20"
+      },
+      "before_sha256": "49ca9d52a8a4a08e984db9875ea7ca8a570623989f6e7d0a6f43b0549bc7bf20",
+      "installed_sha256": "b2b48a3e258625e6f93490d52afadbd3d56006d54fdde059edb29b4068d54873",
+      "mode": 420,
+      "target": "python/model_production_adapter/runtime/adapter-pins.json"
+    },
+    {
+      "backup_ref": {
+        "bytes": 29572,
+        "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/beforeimages/4.bin",
+        "sha256": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4"
+      },
+      "before_sha256": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4",
+      "installed_sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d",
+      "mode": 420,
+      "target": "python/platform_logs.py"
+    },
+    {
+      "backup_ref": {
+        "bytes": 23713,
+        "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/beforeimages/5.bin",
+        "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
+      },
+      "before_sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567",
+      "installed_sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5",
+      "mode": 420,
+      "target": "python/worker_roles.py"
+    },
+    {
+      "backup_ref": {
+        "bytes": 233,
+        "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/beforeimages/6.bin",
+        "sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7"
+      },
+      "before_sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7",
+      "installed_sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df",
+      "mode": 420,
+      "target": "python/calibration_epoch_auditor_review.json"
+    }
+  ],
+  "limits": [
+    "Actualsourceinstallation only; existingfreeze/build/sourcegates stilldescribe prior source until normalrenewal",
+    "No postinstallfullqualification/nativeequality/gaterenewal implied",
+    "All48finiteprotected hashes and7sourcepayloads independentlyverified; no recursiveheavybodykernel/budget recomputation",
+    "Failedplatformcapture remainsfailed and absentplatform-calibration/qualification gates remain absent",
+    "NoSDK,lock,reserve/confirmationledger read orsourcechange by reviewer"
+  ],
+  "ordinary_ledger_counts_preserved": {
+    "auxiliary": {
+      "DISPATCH": 0,
+      "OUTCOME": 0,
+      "RESOLUTION": 0
+    },
+    "calibration": {
+      "DISPATCH": 265,
+      "OUTCOME": 263,
+      "RESOLUTION": 2
+    },
+    "discovery": {
+      "DISPATCH": 0,
+      "OUTCOME": 0,
+      "RESOLUTION": 0
+    },
+    "faults": {
+      "DISPATCH": 0,
+      "OUTCOME": 0,
+      "RESOLUTION": 0
+    },
+    "overhead": {
+      "DISPATCH": 0,
+      "OUTCOME": 0,
+      "RESOLUTION": 0
+    },
+    "readiness": {
+      "DISPATCH": 50,
+      "OUTCOME": 50,
+      "RESOLUTION": 0
+    },
+    "stress": {
+      "DISPATCH": 18,
+      "OUTCOME": 18,
+      "RESOLUTION": 0
+    }
+  },
+  "postinstall_qualification_complete": false,
+  "protected_hashes_freshly_verified": 48,
+  "schema_version": 1,
+  "scientific_gates_waived": false,
+  "status": "ACTUAL_SEVEN_SOURCE_BYTES_INSTALLATION_VERIFIED_NOT_GATE_ADMISSION",
+  "transaction_intent_ref": {
+    "bytes": 13326,
+    "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/intent.json",
+    "sha256": "23e5d3f4dabd9775aa89d6a3c23825621cd15128ea8e7dbe6517c7046d0cc5a9"
+  },
+  "transaction_terminal_ref": {
+    "bytes": 1718,
+    "path": "evidence/qualification/calibration-source-installations/91d3b1ad15f64d10b936c97fab9d106d/terminal.json",
+    "sha256": "9670ff1e6e82fd39bba44639adf4234c73e93e0e61738c0d3c34bb6340009418"
+  }
+}

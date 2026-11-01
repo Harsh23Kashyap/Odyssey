@@ -1,0 +1,166 @@
+{
+  "actual_context_capture_action_ref": {
+    "bytes": 1554,
+    "path": "evidence/actions/7877f0a45c234601b5f4f82af26b6d18/terminal.json",
+    "sha256": "3a5b0530a88154b6881b7f62a287d73dd5106ce209973c4663152ddec4e9a450"
+  },
+  "additional_operations_approved": false,
+  "approved_utc_ns": 1793536633137400000,
+  "budgets_changed": false,
+  "cloud_admission": false,
+  "context_ref": {
+    "bytes": 25548,
+    "path": "evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/context.json",
+    "sha256": "c0058cbe2f7ab02a56f8dbc0d9a8fcd7f4a57126151d1815a51d4ab77c65e1c3"
+  },
+  "independent_context_review_ref": {
+    "bytes": 4128,
+    "path": "evidence/qualification/worker-role-timing-platform-actual-install-context-independent-review-v1/review.json",
+    "sha256": "ee1dae302605432c8ba89eb812d8aec4c977b634e00536b055d7e1df41b6db4a"
+  },
+  "operations": [
+    {
+      "after_candidate_ref": {
+        "bytes": 24495,
+        "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/calibration_epoch_admission.py",
+        "sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528"
+      },
+      "before_expected": {
+        "bytes": 24281,
+        "path": "python/calibration_epoch_admission.py",
+        "sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37"
+      },
+      "operation": "REPLACE",
+      "target": "python/calibration_epoch_admission.py"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 9393,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/calibration_epoch_auditor_contract.json",
+        "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c"
+      },
+      "before_expected": {
+        "bytes": 9393,
+        "path": "python/calibration_epoch_auditor_contract.json",
+        "sha256": "b558249614733d62b2fc8075cf0ae5d13c82b572ff5f8b87ca0135909f466a56"
+      },
+      "operation": "REPLACE",
+      "target": "python/calibration_epoch_auditor_contract.json"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 179922,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/controller.py",
+        "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+      },
+      "before_expected": {
+        "bytes": 179855,
+        "path": "python/controller.py",
+        "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+      },
+      "operation": "REPLACE",
+      "target": "python/controller.py"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 4727,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/model_production_adapter/runtime/adapter-pins.json",
+        "sha256": "b2b48a3e258625e6f93490d52afadbd3d56006d54fdde059edb29b4068d54873"
+      },
+      "before_expected": {
+        "bytes": 4727,
+        "path": "python/model_production_adapter/runtime/adapter-pins.json",
+        "sha256": "49ca9d52a8a4a08e984db9875ea7ca8a570623989f6e7d0a6f43b0549bc7bf20"
+      },
+      "operation": "REPLACE",
+      "target": "python/model_production_adapter/runtime/adapter-pins.json"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 30925,
+        "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v1/candidate/python/platform_logs.py",
+        "sha256": "19e8daa790373a31bf85caec72743e8b58e407fc6a4e18e2404f4538f4a12f5d"
+      },
+      "before_expected": {
+        "bytes": 29572,
+        "path": "python/platform_logs.py",
+        "sha256": "59c1c992917477e48ed4ff3521829bbfd2966229a5c943ff5ee93bba9ac0acc4"
+      },
+      "operation": "REPLACE",
+      "target": "python/platform_logs.py"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 24037,
+        "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/worker_roles.py",
+        "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+      },
+      "before_expected": {
+        "bytes": 23713,
+        "path": "python/worker_roles.py",
+        "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
+      },
+      "operation": "REPLACE",
+      "target": "python/worker_roles.py"
+    },
+    {
+      "after_candidate_ref": {
+        "bytes": 233,
+        "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review-pointer.json",
+        "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+      },
+      "before_expected": {
+        "bytes": 233,
+        "path": "python/calibration_epoch_auditor_review.json",
+        "sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7"
+      },
+      "operation": "REPLACE",
+      "target": "python/calibration_epoch_auditor_review.json"
+    }
+  ],
+  "post_install_requirements": [
+    "Normal local verification, actual source freeze/build and canonical renewal.",
+    "Renew every affected prerequisite gate and re-run corrected platform collection.",
+    "Complete overhead/fault qualification before auxiliary and main capture.",
+    "Preserve every failed action, raw record, cap and unknown/exhausted observation."
+  ],
+  "root_checks": {
+    "actual_two_fresh_native_passes_and_descriptor_verified": true,
+    "all_48_protected_file_hashes_and_existence": true,
+    "all_ordinary_attempts_settled": true,
+    "all_seven_actual_before_and_candidate_bytes": true,
+    "original_stop_preserved_ack_absent": true
+  },
+  "schema_version": 1,
+  "scientific_gates_waived": false,
+  "scope": "Exactly seven local source replacements under the reviewed transaction and full-source guards. No cloud, budget expansion, gate waiver or installed qualification.",
+  "source_authority": {
+    "inventory_ref": {
+      "bytes": 6826,
+      "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/inventory.json",
+      "sha256": "f65a4d517d6103319b18be8e06ab96ace6e3a8c3ed6aa6f34c8344faa939d03d"
+    },
+    "parser_ref": {
+      "bytes": 2868,
+      "path": "evidence/qualification/worker-role-timing-platform-actual-parser-independent-review-v2/review.json",
+      "sha256": "20a07e4684a26228d2c81994b7af4ba13a2a4d7662ad085d0f00091fc8cb2aaf"
+    },
+    "pointer_ref": {
+      "bytes": 233,
+      "path": "evidence/qualification/worker-role-timing-platform-review-subjects/actual-2/review-pointer.json",
+      "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+    },
+    "review_ref": {
+      "bytes": 17381,
+      "path": "evidence/qualification/granular-finite64-source-review-v8/source-compatibility-review.json",
+      "sha256": "4b122980675a586cdd802f75b1c362073556cb71ce9e556542c702fbde122fb7"
+    }
+  },
+  "source_freeze_before": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69",
+  "status": "ROOT_APPROVED_EXACT_SEVEN_SOURCE_REPAIR_CONTEXT",
+  "tool_ref": {
+    "bytes": 7297,
+    "path": "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/install_context.py",
+    "sha256": "15674b1d750497e0dcf5edb8312ffbf189a810c28af6001a6e095084080c930a"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/worker-role-timing-platform-composition-candidate-v3/install_context.py",
+    "--root",
+    ".",
+    "--apply",
+    "--context-ref",
+    "evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/context.ref.json",
+    "--root-review-ref",
+    "evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/root-review.ref.json"
+  ],
+  "completed_utc_ns": 1793536732689931000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "79b5ae43789a33632f4f088c01bc46e8cfaf174382111921b9bb360340f6029c"
+}
