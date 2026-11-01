@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "bytes": 10097,
+      "path": "evidence/qualification/model-plan12-13-current-v6-source-audit-v1/AUDIT.md",
+      "sha256": "f4c450ac095cf734ed5b776de27d58c5dd83a3ca16cf5593a91a536f0cb33f83"
+    },
+    {
+      "bytes": 4267,
+      "path": "evidence/qualification/model-plan12-13-current-v6-source-audit-v1/evidence.json",
+      "sha256": "dee7b1fef8e7415347f1d52652efc9d899a6daa4c2a3f85f5e43e3b3f18cb0ad"
+    }
+  ],
+  "schema_version": 1,
+  "status": "READ_ONLY_SOURCE_AUDIT"
+}

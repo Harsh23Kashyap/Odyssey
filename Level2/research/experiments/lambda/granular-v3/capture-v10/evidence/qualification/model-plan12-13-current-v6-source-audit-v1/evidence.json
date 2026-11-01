@@ -1,0 +1,111 @@
+{
+  "active_changes": false,
+  "actual_model_fit_or_results_read": false,
+  "approved_plan": {
+    "absolute_path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/evidence/sources/approved-plan-f72af31df61a26f592724455aedfc366c8519bb0bd650e15928d2875f8e264ae.md",
+    "bytes": 54462,
+    "sections_read": "12 and13,lines878-1008",
+    "sha256": "f72af31df61a26f592724455aedfc366c8519bb0bd650e15928d2875f8e264ae"
+  },
+  "new_tests_run": false,
+  "references": [
+    {
+      "bytes": 74558,
+      "path": "python/models.py",
+      "sha256": "d45d3316e49512686e73259291a577300cbc727c5680eb40b88217b0df9bdd83"
+    },
+    {
+      "bytes": 179855,
+      "path": "python/controller.py",
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "bytes": 22981,
+      "path": "python/model_production_adapter/runtime/core.py",
+      "sha256": "15377106ac1fb17e9b977dd0d369ee34656f890bb6a0c2038035189592a9de8e"
+    },
+    {
+      "bytes": 14292,
+      "path": "python/model_production_adapter/runtime/foundation.py",
+      "sha256": "fd4292bcd58e347766d6c0d08c3645bb61c375da23a9c18eef90bd5596765229"
+    },
+    {
+      "bytes": 30840,
+      "path": "python/model_production_adapter/runtime/schema4.py",
+      "sha256": "fbdd1e13c3b3a4644b2916a083bce5cd76a7dd4f950648ba12aa349d72f43bdb"
+    },
+    {
+      "bytes": 26817,
+      "path": "python/model_production_adapter/pipeline.py",
+      "sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419"
+    },
+    {
+      "bytes": 597,
+      "path": "python/model_production_adapter/controller_bridge.py",
+      "sha256": "b5132b9577a3dc7a4306e5d520fb41a3047993b06180b1d76c48f1ee63acf867"
+    },
+    {
+      "bytes": 3616,
+      "path": "python/model_production_adapter/operations_hook.py",
+      "sha256": "276b2aacf4e5c675ce8b42e3e696e340014ed9b0edb7a137aeed5837cdf8d5fd"
+    },
+    {
+      "bytes": 2345,
+      "path": "python/model_production_adapter/refit.py",
+      "sha256": "c13396d2e0976a264122d67cbd70059de557f5751c9e0566f0183900fb33155a"
+    },
+    {
+      "bytes": 6851,
+      "path": "python/model_production_adapter/population_assembler.py",
+      "sha256": "057e307c0dbaf26fb443a7c497aaecf69cc993cd79ec263091c27b8d125d2af2"
+    },
+    {
+      "bytes": 4249,
+      "path": "python/model_production_adapter/population.py",
+      "sha256": "4e1674d1f20f7cd1847ec71f2f6d7500c321057b2e9a5006509bb521ce716470"
+    },
+    {
+      "bytes": 76136,
+      "path": "evidence/qualification/model-pipeline-gap-review-v1/candidate/models.py",
+      "sha256": "af55f7bc9cc9c9d5ff7e9a265dc98f2c637a02a50639023e64ba1e898b08db30"
+    },
+    {
+      "bytes": 28752,
+      "path": "tests/test_models.py",
+      "sha256": "51f12a10cbb21202328a53e81b52bdc22968a296007c40cf4b4cfeb80fe8c7a3"
+    },
+    {
+      "bytes": 3526,
+      "path": "evidence/qualification/model-dimension-holdouts-independent-review-v1/review.json",
+      "sha256": "acd9c72bab3d25ac797381867dd2e92d547c6cee1d5d548d3025a4977dbf1c24"
+    },
+    {
+      "bytes": 13069,
+      "path": "evidence/qualification/modeling-readiness-audit-v1/AUDIT.md",
+      "sha256": "1cbb6a11092b6a37a7db12575d59bc63d25154389b350e5494f37e2e3d551ddf"
+    },
+    {
+      "bytes": 5931,
+      "path": "evidence/qualification/modeling-rich-worked-handler-v1/test_worked.py",
+      "sha256": "4a980c97d1de560838114f4f0fd96910b4e36b8874143ce39901d33e89f995ca"
+    },
+    {
+      "bytes": 8405,
+      "path": "evidence/qualification/model-dimension-holdouts-v1/test_holdouts.py",
+      "sha256": "0234248c33c92f99dd01a50fd3dbd2b3026fdb975f2cd33940cb8235512feb0a"
+    },
+    {
+      "bytes": 3948,
+      "path": "evidence/qualification/epoch-rich-model-integration-v1/test_integration.py",
+      "sha256": "1688fed2bdc73fecd4370b4a2b1cbd49149b4a75284be4d9686b1eeb17f19e06"
+    },
+    {
+      "bytes": 3631,
+      "path": "evidence/qualification/granular-complete-controller-model-successor-independent-review-v6/review.json",
+      "sha256": "aa12e24765e259f073a0b86c080fc7beac1da981e7194b6bdb7f7c3d782efd33"
+    }
+  ],
+  "reserve_or_confirmation_content_read": false,
+  "sdk_calls": 0,
+  "status": "READ_ONLY_MODEL_SOURCE_AND_EXISTING_COVERAGE_AUDIT_NOT_FIT_ADMISSION"
+}
