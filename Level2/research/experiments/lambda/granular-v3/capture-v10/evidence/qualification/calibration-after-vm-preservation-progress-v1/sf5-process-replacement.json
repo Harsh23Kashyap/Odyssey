@@ -1,0 +1,29 @@
+{
+  "status": "LIVE_PROGRESS_COLD_CONDITIONING_NOT_RETAINED",
+  "observed_utc": "2026-11-01T11:14:48.445592+00:00",
+  "prefix": {
+    "path": "evidence/raw/calibration.jsonl",
+    "bytes": 34389735,
+    "sha256": "b1e691fd96affddce7be33865f8338e05b9e0992211ca06d0d92eb22b87ab4ed"
+  },
+  "attempt_id": "3d002a02-db76-4f36-a678-dae752d499ce",
+  "qualification": {
+    "query_correct": true,
+    "trace_complete": true,
+    "archive_complete": true,
+    "collector_s3_capture_complete": true,
+    "platform_join_complete": true,
+    "identity_complete": true,
+    "cleanup_success": true,
+    "benchmark_eligible": true,
+    "qualification_errors": []
+  },
+  "cohort": "conditioning",
+  "lifecycle": "cold",
+  "process_uuid": "de5ccaf5-c278-4a0f-921d-baa645600dab",
+  "prior_process_uuid": "4180cf1e-f47d-4ea6-a183-9bfe6c46813b",
+  "cell_charged_attempts": 5,
+  "cell_cap": 8,
+  "retained_so_far": 2,
+  "note": "Native CellState resets conditioned on process change, preserves prior valid retained count. One more conditioning success and one retained success are needed if process remains stable; no limit increase or direct retry."
+}
