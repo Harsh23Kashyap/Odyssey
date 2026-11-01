@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "evidence": [
+        "python/campaign.py:1282",
+        "issuer.py:Reader.path",
+        "issuer.py:derive receipt inputs loop"
+      ],
+      "file": "issuer.py",
+      "finding": "Every gate input is reopened through Reader. Native campaign.main records all top-level python files as inputs, including python/sealed_reserve.py. These receipt input paths are logical live paths, unlike content-addressed archived source-freeze rows; current Reader rejects them with SEALED_DENIED.",
+      "function": "derive gate receipt input traversal / Reader.path",
+      "observed_scope": "Current readiness/stress/calibration gate receipt headers ef3ae902368344498382a7e56e0864c5,67f282a0a4554b2e8f79c33ff5b8039c,8e1a79a034084ac6b6b0e262ad5f9876 have no sealed_reserve.py input. Finding is deterministic future ordinary campaign.main receipt incompatibility from its explicit glob, not a claim these existing three headers already fail.",
+      "priority": "P1",
+      "required": "Validate exact source inputs against already verified freeze row identities; distinguish declared source bytes from protected data without a blanket source fallback. Add actual-format campaign input receipt fixture."
+    },
+    {
+      "file": "issuer.py / automatic.py",
+      "finding": "Only DEFINITE_REJECTION_NO_EXECUTION RESOLUTION accepted; truthful supported PROVEN_NONEXECUTION_BEFORE_SEND resolution fails full population closure. automatic.bind additionally requires aws-error-response, which local pre-send failure must not fabricate.",
+      "function": "Native.validate_terminal / bind",
+      "priority": "P1",
+      "required": "Use installed exact presend proof validator for typed local nonexecution; retain unknown resolution refusal/all charges and records."
+    },
+    {
+      "file": "issuer.py / automatic.py / bridge.py",
+      "finding": "Context/resolver/spec are in-memory API arguments, not hash-bound native action inputs. API_PUBLISH/API_PREPARE argv cannot replay the actual supplied documents. Bridge publish lacks its own native run_action receipt. Source API is not a complete root-reviewed executable provenance boundary.",
+      "function": "publish / prepare execution boundary",
+      "priority": "P1",
+      "required": "Before actual execution, supply a real bound CLI/wrapper with exact document hashes, source refs, request/outputs and genuine action provenance; do not invent future IDs or admissions."
+    }
+  ],
+  "limits": [
+    "No heldout/reserve data read, SDK, locks, native validators, source edits or approvals.",
+    "Findings are source-level; no fabricated admission or actual campaign qualification claim."
+  ],
+  "positive_scope": [
+    "Complete dispatch-terminal/prediction ID sets checked by issuer; bridge retains every exported attempt and recomputes native sidecars.",
+    "Native adapter signatures inspected against installed export_block, pipeline validate/replay/verify_authority, native_issuer and excluded.",
+    "Archived source-freeze object paths do not by themselves trigger logical sealed-name refusal.",
+    "No fitting/evaluation/SDK performed by review; native full producer/export/consumer roundtrip remains UNRUN."
+  ],
+  "reviewed_inventories": [
+    {
+      "bytes": 1112,
+      "path": "evidence/qualification/confirmation-admission-issuer-candidate-v1/inventory.json",
+      "sha256": "27b573d11d9991e62a989ca27a7d9b4787c759f5669974cfa7a43d8d7f5d3671"
+    },
+    {
+      "bytes": 656,
+      "path": "evidence/qualification/confirmation-population-bridge-candidate-v2/inventory.json",
+      "sha256": "b67f4adc69abfbf8bee6b7ee0d526cccd6d05f4d447efeb06c8cdf12e543f133"
+    }
+  ],
+  "schema": "BOUNDED_SOURCE_REVIEW_V1",
+  "status": "REVISE_NOT_OPERATIONALLY_QUALIFIED",
+  "testing": {
+    "basis": "Source/API comparison; root reports 12+11 synthetic tests. No actual native chain coverage inferred.",
+    "own_test_execution": false
+  }
+}
