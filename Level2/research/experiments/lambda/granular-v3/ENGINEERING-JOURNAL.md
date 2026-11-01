@@ -4,16 +4,16 @@
 ## Current state
 
 - **Full goal remains incomplete.** Discovery, new model fitting, current confirmation and reserve capture have not started. The reserve is unopened. Overall completion percentage has no documented milestone weighting. The owner-requested **4–7 day working range** is conditional on stable AWS access, no further major repair, and lower main-run controller overhead; it is not a validated end-to-end ETA. The timeframe entry below records the 7,980-invocation target arithmetic and limitations.
-- **Calibration continuation is active.** The fresh 20-attempt V5 subject passed native preparation, independent review and locked execution preflight. The same runner is active in handle `85157`, process `3543`, outer action `2e65cc55630a41bc80e7078d5811c77d`; durable transaction `35bc6551fc38495fbd20ec366ac01bd9` and its resume ACK exist. Q3/SF1 and Q6/SF2 at 10,240 MB/N1 each completed their two conditioning and three retained observations. Q6/SF5 has two retained observations. Its fifth attempt passed eligibility but was cold in a replacement process, so it is conditioning. If that process stays stable, one conditioning success and one retained success remain. Five of eight SF5 attempts and 15 of 20 new batch attempts are charged. No limit was expanded.
-- **Last verified measurement coverage:** 46 of 48 transfer-calibration cells are at their retained target: 37 reviewed carryforwards and nine current-runtime completed cells. SF5 is unfinished and one separate SF1 cell is cap-exhausted. These are fetch-only measurements, separate from SQL/decode and model results. The exact live-prefix checkpoint for the replacement is `capture-v10/evidence/qualification/calibration-after-vm-preservation-progress-v1/sf5-process-replacement.json`.
-- **Last verified accounting:** the observed calibration prefix has 263 dispatches, 261 outcomes and two resolutions, all settled at that checkpoint. Shared calibration usage is 513 of 634 including 250 historical charges. Every one of the 15 new outcomes passed the eight saved native eligibility flags. Auditor sessions may still be active; this panel does not guess updated analysis job/session totals. Counts are not completion percentages.
+- **Calibration capture reached native CAPTURE_COMPLETE.** Existing runner85157 exited0; outer action `2e65cc55630a41bc80e7078d5811c77d` and native action `8e1a79a034084ac6b6b0e262ad5f9876` succeeded. Transaction `35bc6551fc38495fbd20ec366ac01bd9` closed after17of20maximum new attempts, ACK removed and originalSTOPunchanged. SF5 reached3retained observations in7of8attempts after correct conditioning of a replacement process. Archive-audit closure isCLOSED. No limit was expanded.
+- **Last verified measurement coverage:** 47 of 48 transfer-calibration cells are at their retained target: 37 reviewed carryforwards and ten current-runtime completed cells. One separate SF1 cell is cap-exhausted. These are fetch-only measurements, separate from SQL/decode and model results. The actual terminal assessment is `capture-v10/evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/actual-1/episode-assessment.json`; independent actual-result review passed (c2de7ede1706627de5408af8d72d5582bd4207ba2f0e1ae339aba9300e2d2966).
+- **Last verified accounting:** the terminal calibration prefix has265dispatches,263outcomes and2resolutions, all settled. Shared calibration usage is515of634including250historical charges. All17new outcomes passed the eight saved native eligibility flags. Native archive-audit closure isCLOSED; this panel does not guess updated analysis job/session totals. Counts are not completion percentages.
 - **The exhausted cell stays capped.** Q6/SF1/3,072 MB/N1 used eight attempts and has two retained observations. Feasibility is UNKNOWN. No extra attempt, invented third repetition or zero-time sample is authorized.
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Scientific source is unchanged.** Minimal V6 source freeze is `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`; build is `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`; canonical manifest is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`. Calibration runtime has its separate admitted identity. Existing readiness, stress, platform and operator-mapping gates retain their recorded scope.
-- **Next dependencies:** verify batch terminal, original STOP and ACK cleanup; run the independently source-reviewed V2 episode assessor and independently review its actual result; collect calibration platform evidence. Current-source overhead/fault capture and full native qualification follow. The combined W/T loader and pre-cache timing repair remains source-only and requires the reviewed six-operation source window, genuine native proof, freeze/build and affected gate renewal. Canonical V7 and auxiliary-promotion V4 are prepared successors, not executed admissions.
+- **Next dependencies:** calibration platform reconciliation is running in handle29725 after independent actual-result review passed. Batch terminal, originalSTOP, ACKcleanup and V2 actual execution are verified. Current-source overhead/fault capture and full native qualification follow. The combined W/T loader and pre-cache timing repair remains source-only and requires the reviewed six-operation source window, genuine native proof, freeze/build and affected gate renewal. Canonical V7 and auxiliary-promotion V4 are prepared successors, not executed admissions.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
-Updated from current evidence at 2026-11-01T11:16:38.108804+00:00. This panel summarizes checkpoints; it grants no new admission.
+Updated from current evidence at 2026-11-01T11:24:54.197232+00:00. This panel summarizes checkpoints; it grants no new admission.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -126728,11 +126728,12 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 9602ffc8a35447b5859c42c237e910fd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9602ffc8a35447b5859c42c237e910fd/terminal.json) |
 | b59d08a1cb7a4ee8934eb4b2519f4087 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b59d08a1cb7a4ee8934eb4b2519f4087/terminal.json) |
 | 9a0baa5a41d2451587c859c9f292bf97 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9a0baa5a41d2451587c859c9f292bf97/terminal.json) |
-| 2e65cc55630a41bc80e7078d5811c77d | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/2e65cc55630a41bc80e7078d5811c77d/started.json) |
-| 8e1a79a034084ac6b6b0e262ad5f9876 | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/8e1a79a034084ac6b6b0e262ad5f9876/started.json) |
+| 2e65cc55630a41bc80e7078d5811c77d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2e65cc55630a41bc80e7078d5811c77d/terminal.json) |
+| 8e1a79a034084ac6b6b0e262ad5f9876 | calibration | SUCCEEDED | [receipt](capture-v10/evidence/actions/8e1a79a034084ac6b6b0e262ad5f9876/terminal.json) |
 | 03321deeb21a4c5d94059f810c398994 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/03321deeb21a4c5d94059f810c398994/terminal.json) |
 | 422261f68b854581954cb140ef99cfde | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/422261f68b854581954cb140ef99cfde/terminal.json) |
 | dca01f09b7c64d2387ab4d2b51f7381a | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/dca01f09b7c64d2387ab4d2b51f7381a/terminal.json) |
+| 8ef4b02c98984e9aaecc9716c07f92de | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8ef4b02c98984e9aaecc9716c07f92de/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232554,7 +232555,7 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 </details>
 
-<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 2e65cc55630a41bc80e7078d5811c77d</summary>
+<details><summary>engineering-command · SUCCEEDED · 2e65cc55630a41bc80e7078d5811c77d</summary>
 
 **Why:** Resume at most20 calibration attempts from the actual reviewed positive V5 predecessor after genuine archive reclamation; fresh locked gates and all existing caps remain mandatory
 
@@ -232566,9 +232567,9 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-01T09:38:15.527206+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-01T09:38:15.527206+00:00 · **UTC completion:** 2026-11-01T11:23:33.339655+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
@@ -232577,11 +232578,11 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 ```
 
 
-[Machine receipt](capture-v10/evidence/actions/2e65cc55630a41bc80e7078d5811c77d/started.json)
+[Machine receipt](capture-v10/evidence/actions/2e65cc55630a41bc80e7078d5811c77d/terminal.json)
 
 </details>
 
-<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · 8e1a79a034084ac6b6b0e262ad5f9876</summary>
+<details><summary>calibration · SUCCEEDED · 8e1a79a034084ac6b6b0e262ad5f9876</summary>
 
 **Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
 
@@ -232593,18 +232594,26 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 **Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
 
-**UTC start:** 2026-11-01T09:44:52.572872+00:00 · **UTC completion:** not recorded
+**UTC start:** 2026-11-01T09:44:52.572872+00:00 · **UTC completion:** 2026-11-01T11:23:32.995642+00:00
 
-**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+**Actual status:** SUCCEEDED; **exit code:** 0
 
 **Outcome:**
 
 ```json
-{}
+{
+  "block": "calibration",
+  "carried_complete_cells": 37,
+  "completed_cells": 47,
+  "exhausted_cells": 1,
+  "new_attempts": 17,
+  "state": "CAPTURE_COMPLETE"
+}
 ```
 
+- [Artifact: evidence/raw/calibration.jsonl](capture-v10/evidence/raw/calibration.jsonl) · SHA-256 `414dc7b2f8dfc6d2cf5a0150bed8f7fb3d36f1aa836496b173404eaa6ee6c16a`
 
-[Machine receipt](capture-v10/evidence/actions/8e1a79a034084ac6b6b0e262ad5f9876/started.json)
+[Machine receipt](capture-v10/evidence/actions/8e1a79a034084ac6b6b0e262ad5f9876/terminal.json)
 
 </details>
 
@@ -232686,6 +232695,33 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 
 
 [Machine receipt](capture-v10/evidence/actions/dca01f09b7c64d2387ab4d2b51f7381a/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 8ef4b02c98984e9aaecc9716c07f92de</summary>
+
+**Why:** Assess the genuinely terminal17-attempt calibration V5 episode with exact native and outer receipts, historical carry proof, cohort/cap accounting and STOP/ACK checks; assessment grants no admission
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/assess.py --outer-action 2e65cc55630a41bc80e7078d5811c77d --native-action 8e1a79a034084ac6b6b0e262ad5f9876 --output evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/actual-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T11:24:18.810954+00:00 · **UTC completion:** 2026-11-01T11:24:19.865453+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/8ef4b02c98984e9aaecc9716c07f92de/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
@@ -237882,3 +237918,15 @@ Owner asked for a timeframe. Working planning range for the full remaining appro
 ## SF5 environment replacement preserved as conditioning — 2026-11-01T11:14:48.445592+00:00
 
 Attempt3d002a02-db76-4f36-a678-dae752d499ce passed all eight eligibility checks but was cold in processde5ccaf5-c278-4a0f-921d-baa645600dab, replacing4180cf1e-f47d-4ea6-a183-9bfe6c46813b. It is correctly conditioning, not the anticipated third retained result. The progress commentary calling the dispatch the final required repetition was premature and corrected after the actual outcome. Native CellState resets conditioning on replacement while retaining prior valid retained observations. SF5 has5charged attempts of8and2retained; if stable, one conditioning success plus one retained success remain. The bounded batch used15new attempts so far out of20. No limit expansion, reclassification, blind retry or source change. Exact prefix and outcome metadata are preserved in `calibration-after-vm-preservation-progress-v1/sf5-process-replacement.json`.
+
+
+## Calibration batch terminal and actual assessment — 2026-11-01T11:24:54.197232+00:00
+
+Existing runner85157 exited0 with outer action2e65cc55630a41bc80e7078d5811c77d SUCCEEDED. Native action8e1a79a034084ac6b6b0e262ad5f9876 reportsCAPTURE_COMPLETE,17new attempts,47completed cells including37carried,1exhausted, and archive-audit closureCLOSED. Exact terminal prefix SHA414dc7b2f8dfc6d2cf5a0150bed8f7fb3d36f1aa836496b173404eaa6ee6c16a has265DISPATCH/263OUTCOME/2RESOLUTION. All17new outcomes have eight true eligibility flags and no qualification errors. SF5lastretained45254438-adb9-4325-9a37-895a203caaee reachedtarget within7of8charged attempts. No cap expansion.
+
+Root actual assessor action8ef4b02c98984e9aaecc9716c07f92de succeeded using the exact outer/native IDs. OutputSHA bbb680147cf95f524d19ec964023f51077fdf932bc3f1c6a010ce9adc6e6cf7e separates10currentCOMPLETE,37COMPLETE_CARRIED_ORIGINAL_PROOF and1CAP_EXHAUSTED. Native projected failure_counts may label successful outcomesUNKNOWN; those preserved diagnostics are not a count of failed queries. Actual flags and outcomes establish success. Independent actual assessment review is underway; platform-calibration and later phases remain pending. This is calibration operational completion, not48successfulscientificcells or fullprojectcompletion.
+
+
+## Actual calibration episode independently reviewed; platform collection started
+
+Independent actual review `calibration-v5-completed-episode-independent-review-v1/review.json`, SHAc2de7ede1706627de5408af8d72d5582bd4207ba2f0e1ae339aba9300e2d2966, verifies the34,558,087byte terminal prefix,265D/263O/2Rallsettled,17new outcomes (8conditioning/9retained), all8flags/querysuccess,37carried proof joins,47complete/1exhausted, actual outer/native/assessor chains,13prior gates, STOPpreserved/ACKabsent. It does not claim a new fullraw or platformbody audit. Root then started the normal pinned native `python/campaign.py platform --block calibration` through engineering recorder, handle29725. This is an actual started operation; platform completion/gate is not yet claimed.

@@ -1,0 +1,27 @@
+{
+  "actual_review_sha256": "3c5a4174ce44b7aecdd7f0774156f4f1d78395bf7cf2ae3d2c4402d7c5437ba5",
+  "block": "calibration",
+  "controller_identity": {
+    "build_manifest_sha256": "628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a",
+    "source_freeze_sha256": "68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69"
+  },
+  "documentary_fields_not_native_enforcement": true,
+  "epoch_manifest_ref": {
+    "bytes": 1981,
+    "path": "evidence/source/objects/1dab384de171b27db2923ed3b67009b451e9aa30f8f99824387cc91a6a3e4be4",
+    "sha256": "1dab384de171b27db2923ed3b67009b451e9aa30f8f99824387cc91a6a3e4be4"
+  },
+  "max_new_attempts": 20,
+  "operation": "RESUME_AFTER_REVIEW",
+  "run_id": "35bc6551fc38495fbd20ec366ac01bd9",
+  "scope": "ONE_ORDINARY_CONTROLLER_RUNTIME_BOUND_CALIBRATION_CLI_BATCH",
+  "source_generation": {
+    "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33",
+    "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "stop_request_sha256": "05952a787ddab1725009b7151061d1daa1e18d3c41f631e8cf1cd362d333cb33",
+  "subject_sha256": "3afe4b6fe1e2500d083adacd7bef4e626d33709db45cfc8f9589791a8bed5792"
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/assess.py",
+    "--outer-action",
+    "2e65cc55630a41bc80e7078d5811c77d",
+    "--native-action",
+    "8e1a79a034084ac6b6b0e262ad5f9876",
+    "--output",
+    "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/actual-1"
+  ],
+  "completed_utc_ns": 1793532259864247000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "5b299dfdfca4b0756a7ee27076d1b4f854050411c795e1f34dbb39ed708b2555"
+}

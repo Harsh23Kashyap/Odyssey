@@ -1,0 +1,21 @@
+{
+  "action_id": "8ef4b02c98984e9aaecc9716c07f92de",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/assess.py",
+    "--outer-action",
+    "2e65cc55630a41bc80e7078d5811c77d",
+    "--native-action",
+    "8e1a79a034084ac6b6b0e262ad5f9876",
+    "--output",
+    "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/actual-1"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793532258810954000,
+  "status": "STARTED",
+  "why": "Assess the genuinely terminal17-attempt calibration V5 episode with exact native and outer receipts, historical carry proof, cohort/cap accounting and STOP/ACK checks; assessment grants no admission"
+}

@@ -1,0 +1,33 @@
+{
+  "action_id": "2e65cc55630a41bc80e7078d5811c77d",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/calibration-bounded-batch-resume-v5/resume_batch.py",
+    "--root",
+    ".",
+    "--subject",
+    "evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-vm-preservation-1.json",
+    "--review",
+    "evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-vm-preservation-1.execution-review.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793525895527206000,
+  "status": "STARTED",
+  "why": "Resume at most20 calibration attempts from the actual reviewed positive V5 predecessor after genuine archive reclamation; fresh locked gates and all existing caps remain mandatory"
+}

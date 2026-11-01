@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/calibration-bounded-batch-resume-v5/resume_batch.py",
+    "--root",
+    ".",
+    "--subject",
+    "evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-vm-preservation-1.json",
+    "--review",
+    "evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-vm-preservation-1.execution-review.json"
+  ],
+  "completed_utc_ns": 1793532213337688000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "431e32cc30aac54929161f8e42b923747321e9aaa06971ef83327db41bffd8a7"
+}
