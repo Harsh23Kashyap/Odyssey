@@ -1,0 +1,30 @@
+{
+  "action_id": "41a4b7aabc7743c880c967c97376ce7e",
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpUwGfKN/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/additional.py",
+    "--root",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "--plan-ref",
+    "{\"bytes\":1246,\"path\":\"evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/actual-outer-plan.json\",\"sha256\":\"e3f8e40249a7ec0b8d9c928b4bff0962838e51c13394c9f99136478ca2869af6\"}",
+    "--execute-preserve",
+    "--transaction-relative",
+    "evidence/qualification/additional-147-gzip-s3-transactions/actual-preserve-v2-1"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/additional.py",
+      "sha256": "de0cc37e9f86c9fe2d4769cdb014bed9bc67490fc048f5ac3026954085172f02"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/actual-outer-plan.json",
+      "sha256": "e3f8e40249a7ec0b8d9c928b4bff0962838e51c13394c9f99136478ca2869af6"
+    }
+  ],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793560771350812000,
+  "status": "STARTED",
+  "why": "Exact additional147 historical compiler gzip preservation or separately root-reviewed reclaim; host maintenance only."
+}

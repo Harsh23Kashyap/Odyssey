@@ -1,0 +1,87 @@
+{
+  "checks": [
+    "Exact de0cc producer/current outer/eligibility/nativeSTARTED+SUCCESS/argv/toolplaninputs/all outputbyte references independently checked by frozen read-only validator.",
+    "All147 encoded and decoded GET SHA/length/EOF-CRC/requestID records join native output proofs and original rows, encoding and conditionalPUT records.",
+    "All147 local original full stat identities still match; protected111 bodies/current+retained source/gate metadata checks pass; ACKabsent.",
+    "Root actual validator command/STARTED/exit0/logSHAs/output summary joins genuine action."
+  ],
+  "findings": [],
+  "independent_validator": {
+    "actual_result": {
+      "duplicate_get": false,
+      "files": 147,
+      "protected_refs": 111,
+      "selected_body_rehash": false,
+      "source_full_kernel_repeated": false,
+      "status": "BOUNDED147_LOCAL_PROOF_REVIEW_PASS_NOT_RECLAIM_APPROVAL"
+    },
+    "exit_code": 0
+  },
+  "limits": [
+    "No fresh duplicate GET or selected original body hash/fullsource kernel performed. Producer native success attests original body/source validation.",
+    "Recorded remote proofs establish actual performed fullGET, not future object permanence; unversioned refs do not imply ObjectLock.",
+    "All original147 remain present currently. Separate exact root reclaim review/consumer/preunlink fullguards still mandatory.",
+    "No SDK/lease/deletion/queryadmission/headroom floor restoration claim by reviewer."
+  ],
+  "proof_summary": {
+    "aws_identity": {
+      "account": "356764711652",
+      "arn": "arn:aws:iam::356764711652:user/harsh",
+      "request_id": "7974c715-02c1-4146-97a7-00cafc8f6ae8"
+    },
+    "done": 147,
+    "encoded_bytes": 392601451,
+    "failed_marker": false,
+    "files": 147,
+    "get_version_values": [
+      "None"
+    ],
+    "original_bytes": 1074306310,
+    "puts": {
+      "CONDITIONAL_PUT_HTTP200": 147
+    },
+    "remaining_spools": 0,
+    "spool_removed": 147,
+    "started": 147
+  },
+  "refs": [
+    {
+      "bytes": 104774,
+      "path": "evidence/actions/41a4b7aabc7743c880c967c97376ce7e/terminal.json",
+      "sha256": "4263bad686b19271f0b7dadb5aa31aea10aed120ce71b15b8c898bcdf1836788"
+    },
+    {
+      "bytes": 1923,
+      "path": "evidence/actions/41a4b7aabc7743c880c967c97376ce7e/started.json",
+      "sha256": "23ffdb6f18f1ec032bdb53fa214ed8a190d3cb95c121462b48c0fa914b144bfe"
+    },
+    {
+      "bytes": 387768,
+      "path": "evidence/qualification/additional-147-gzip-s3-transactions/actual-preserve-v2-1/TERMINAL.json",
+      "sha256": "cf8e3be7fc663ed1dfb21d0ae1d0b140d42c018e7ea3c636879680e9e24a46fa"
+    },
+    {
+      "bytes": 727,
+      "path": "evidence/actions/022e96d91d2a47519fc3c152b27c4bee/terminal.json",
+      "sha256": "a613ca65bcb7f69104c50a9569393f31c5f0797f83a24cb086437a9e6fcbe879"
+    },
+    {
+      "bytes": 362,
+      "path": "evidence/actions/022e96d91d2a47519fc3c152b27c4bee/command-exit.json",
+      "sha256": "797dbb93b183b81c931b54f3d6f4275e6811c01867678ef0ef812ff065949a28"
+    },
+    {
+      "bytes": 200,
+      "path": "evidence/actions/022e96d91d2a47519fc3c152b27c4bee/command.stdout.log",
+      "sha256": "cb5b105852788b08e56bf1b26901137e03ed4e7176580561fb01a0f3730a3361"
+    },
+    {
+      "bytes": 3803,
+      "path": "evidence/qualification/additional-147-preservation-review-tool-v1/review.py",
+      "sha256": "7f889af76fccdf775013d620f0ce203d6fce16f183ee98165692625d4be62041"
+    }
+  ],
+  "root_validator_action": "022e96d91d2a47519fc3c152b27c4bee",
+  "schema": "BOUNDED_ACTUAL_PRESERVATION_REVIEW_V1",
+  "status": "GO_ALL147_ACTUALLY_PRESERVED_NOT_RECLAIM_APPROVAL"
+}

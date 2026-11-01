@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "complete_preservation_and_root_review_consumer_join": true,
+    "done": 147,
+    "failed_marker": false,
+    "main1643_paths_present": 1643,
+    "native_started_success_argv_inputs_outputs": true,
+    "old_main_spool_present_bytes": 443974,
+    "protected_refs_current_pass": 111,
+    "reclaimed_paths_absent": 147,
+    "started": 147
+  },
+  "findings": [],
+  "limits": [
+    "No selectedbodyhash/fullsourcekernel/SDK/GET/lease performed.",
+    "Old main spool presence,size,no-symlink verified only; immutable declared SHA remains bound to main continuation plan. No fresh body SHA/unchanged-bytes assertion made.",
+    "Actual root post-free49,957,240,832B below51,539,607,552B dispatchfloor. No netfree/sum-of-allocation equality or queryadmission claimed.",
+    "Preservation proof consumer invoked with GENUINE actualrootreviewf29f, no approval fabricated."
+  ],
+  "refs": [
+    {
+      "bytes": 106687,
+      "path": "evidence/actions/9f550dcd1b8e43119610078d004bd502/terminal.json",
+      "sha256": "d471de21f3ca8465acc9d642c3f64aa7923f54b6502996f7f3ff083e30dc8e68"
+    },
+    {
+      "bytes": 3105,
+      "path": "evidence/actions/9f550dcd1b8e43119610078d004bd502/started.json",
+      "sha256": "a2b41982aac4dfa421e4bd2703850d85743fb5a2727fc6cc85916b87804d6df3"
+    },
+    {
+      "bytes": 91,
+      "path": "evidence/qualification/additional-147-gzip-s3-transactions/actual-reclaim-v2-1/TERMINAL.json",
+      "sha256": "4d5619ce152a2696741fb610b0af111e743e41178dfad45e03273d540e23d2f5"
+    },
+    {
+      "bytes": 1488,
+      "path": "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/root-reclaim-review-after-actual-preservation.json",
+      "sha256": "f29f25f845fa66590b7e3db0cc070f4207edd6eed4c6d32bd90779885391610a"
+    },
+    {
+      "bytes": 387768,
+      "path": "evidence/qualification/additional-147-gzip-s3-transactions/actual-preserve-v2-1/TERMINAL.json",
+      "sha256": "cf8e3be7fc663ed1dfb21d0ae1d0b140d42c018e7ea3c636879680e9e24a46fa"
+    }
+  ],
+  "schema": "BOUNDED_ACTUAL_RECLAIM_REVIEW_V1",
+  "status": "GO_EXACT147_RECLAIMED_REMOTE_PROOFS_RETAINED_NOT_QUERY_ADMISSION"
+}

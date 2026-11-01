@@ -1,0 +1,44 @@
+{
+  "action_id": "ed318fa068e946a18b868c20b83ba723",
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpjdjJX6/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/continue_cache.py",
+    "--root",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "--plan-ref",
+    "{\"bytes\":606229,\"path\":\"evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/actual-outer-plan.json\",\"sha256\":\"ba02bc2c6bbec849219b543aa46e141bf7bbff23d86273e191cdd6dd211601b6\"}",
+    "--review-ref",
+    "{\"bytes\":350,\"path\":\"evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/root-preserve-review.json\",\"sha256\":\"6c96b6eef82dccb95accfc2aaa4bbced26d4c45b19dce43208d57269773e8076\"}",
+    "--preserve",
+    "--transaction-relative",
+    "evidence/qualification/compiler-cache-gzip-continuation-transactions/actual-preserve-v1-1"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/continue_cache.py",
+      "sha256": "c206647c5b8dad5f1a59ab34119523e535a668509d31f9bc73d05942875dade9"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/actual-outer-plan.json",
+      "sha256": "ba02bc2c6bbec849219b543aa46e141bf7bbff23d86273e191cdd6dd211601b6"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/root-preserve-review.json",
+      "sha256": "6c96b6eef82dccb95accfc2aaa4bbced26d4c45b19dce43208d57269773e8076"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-s3-actual-plan-v2/plan.json",
+      "sha256": "22d491b681e6db738b108faade57fb15ded3672de9378e246bbd3e27c834f281"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/actions/38ca657f7112491593afa7d4948e2d67/terminal.json",
+      "sha256": "71bef4614bf0a172148dd8aba20b258a9ff2658bc4535102488a53350ed1a6e4"
+    }
+  ],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793563420649257000,
+  "status": "STARTED",
+  "why": "Exact failed MAIN38ca continuation with928 historical provenance+715 fresh transfers, or separately reviewed full1643 reclaim. No query retry."
+}

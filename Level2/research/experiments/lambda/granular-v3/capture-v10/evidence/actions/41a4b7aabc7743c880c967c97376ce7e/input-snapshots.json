@@ -1,0 +1,12 @@
+[
+  {
+    "archived_path": "evidence/actions/41a4b7aabc7743c880c967c97376ce7e/input-snapshots/de0cc37e9f86c9fe2d4769cdb014bed9bc67490fc048f5ac3026954085172f02",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/additional.py",
+    "sha256": "de0cc37e9f86c9fe2d4769cdb014bed9bc67490fc048f5ac3026954085172f02"
+  },
+  {
+    "archived_path": "evidence/actions/41a4b7aabc7743c880c967c97376ce7e/input-snapshots/e3f8e40249a7ec0b8d9c928b4bff0962838e51c13394c9f99136478ca2869af6",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/actual-outer-plan.json",
+    "sha256": "e3f8e40249a7ec0b8d9c928b4bff0962838e51c13394c9f99136478ca2869af6"
+  }
+]
