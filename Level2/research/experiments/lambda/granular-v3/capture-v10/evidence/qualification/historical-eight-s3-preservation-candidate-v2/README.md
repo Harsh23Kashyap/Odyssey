@@ -1,0 +1,21 @@
+Source-only exact eight historical compiler-intermediate preservation candidate. No actual S3 operation or reclaim has been performed by this packet. It does not change runtime instrumentation, source admission, invocation budgets, or the 48 GiB dispatch floor.
+
+Scope derives ONLY from the frozen eligibility manifest a6468f13a3a0f6179549feeeacf6945deb4f5c51f813057a9a66c70c846088a1 and its actual successful producer. Every row must exactly equal that manifest, including original body SHA and stat identity. Original single links/nonexec flags0, current+4e+8e source/build exclusions, 15 active gate IO exclusions, original protected111, STOP/ACK absence, and lsof/compiler liveness checks remain mandatory. This is not a general release-directory cleanup tool. Any changed eligibility identity fails closed and needs a separately reviewed successor.
+
+The pinned existing V3 cache tool supplies canonical path guards, byte hashes, protected checks, genuine native campaign lease, real AWS clients with retries disabled, conditional immutable S3 PUT and complete streamed GET/SHA verification. Preservation never unlinks. All eight durable full-GET proofs must exist under one successful genuine native action before a distinct root-reviewed reclaim can proceed. Reclaim rehashes ALL eight and rechecks stat/lsof/protected/source under the lease, then writes per-file STARTED before unlink and DONE after directory fsync. Any failure requires manual reconciliation; there is no automatic retry or resume.
+
+Future root-only usage, from capture-v10 (JSON references are exact path/bytes/SHA triples):
+
+```
+python3 -B evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py --prepare-plan evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json
+python3 -B evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py --plan-ref '<PLAN_REF_JSON>' --execute-preserve --transaction-relative evidence/qualification/historical-eight-s3-transactions/<NEW_PRESERVE_ID>
+python3 -B evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py --plan-ref '<PLAN_REF_JSON>' --execute-reclaim --preservation-ref '<PRESERVE_TERMINAL_REF_JSON>' --review-ref '<DISTINCT_ROOT_REVIEW_REF_JSON>' --transaction-relative evidence/qualification/historical-eight-s3-transactions/<NEW_RECLAIM_ID>
+```
+
+Reclaim root review fields: status ROOT_APPROVED_EXACT_EIGHT_S3_PRESERVED_INTERMEDIATE_RECLAIM, plan_ref, plan_sha256 (canonical compact sorted JSON LF), tool_ref, preservation_terminal_ref, preservation_action_terminal_ref. The genuine preservation action must bind exact tool/plan inputs, argv, successful STARTED/terminal identity and all per-file proof outputs. No review is manufactured here.
+
+Restore: use each proof's immutable bucket/key and VersionId when present, ExpectedBucketOwner, download to a NEW staging file, verify complete byte count and SHA against the original eligibility row, restore its permission mode/owner/group/mtime (ownership only if permitted), fsync payload, then atomically rename to the exact original path and fsync directory. Refuse foreign existing bytes; never overwrite them. New inode/ctime are unavoidable restoration facts and do not recreate the old stat seal. Any future eligibility/source authority must explicitly acknowledge restoration identities. S3 objects/proofs remain retained after reclaim.
+
+Tests use eight tiny temporary regular files, the actual pinned base metadata/PUT reader/full-GET implementation, fake S3 responses and explicitly mocked source validator/lease/liveness/manifest-validation seams. Nine cases cover normalization of native full-mode+nlink stat, all-eight complete preservation without unlink, truncated/hash-mismatched GET, wrong owner, source drift, altered manifest/base and missing root approval. They are not a real source-preflight, SDK, or end-to-end genuine receipt qualification; independent review and actual root plan/command checks remain required.
+
+V2 changes only header/log path handling: every action STARTED and eligibility command header/stdout/stderr leaf passes pinned base.safe before opening or hashing. V1 and its actual plan remain historical; V2 requires a fresh actual plan/tool reference.

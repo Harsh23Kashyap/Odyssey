@@ -1,0 +1,1715 @@
+{
+  "schema_version": 1,
+  "status": "KNOWN_COMPONENT_SCENARIOS_ONLY_TOTAL_ETA_PENDING",
+  "no_failure_remaining_matrix": [
+    {
+      "block": "overhead",
+      "cells": 320,
+      "conditioning_per_cell": 2,
+      "retained_per_cell": 3,
+      "no_failure_calls": 1600,
+      "per_cell_cap": 8,
+      "configured_max_calls": 2560
+    },
+    {
+      "block": "faults",
+      "cells": 16,
+      "conditioning_per_cell": 0,
+      "retained_per_cell": 1,
+      "no_failure_calls": 16,
+      "per_cell_cap": 1,
+      "configured_max_calls": 16
+    },
+    {
+      "block": "auxiliary",
+      "cells": 124,
+      "conditioning_per_cell": 2,
+      "retained_per_cell": 3,
+      "no_failure_calls": 620,
+      "per_cell_cap": 8,
+      "configured_max_calls": 992
+    },
+    {
+      "block": "discovery",
+      "cells": 160,
+      "conditioning_per_cell": 2,
+      "retained_per_cell": 10,
+      "no_failure_calls": 1920,
+      "per_cell_cap": 24,
+      "configured_max_calls": 3840
+    },
+    {
+      "block": "confirmation",
+      "cells": 160,
+      "conditioning_per_cell": 2,
+      "retained_per_cell": 10,
+      "no_failure_calls": 1920,
+      "per_cell_cap": 24,
+      "configured_max_calls": 3840
+    },
+    {
+      "block": "reserve",
+      "cells": 160,
+      "conditioning_per_cell": 2,
+      "retained_per_cell": 10,
+      "no_failure_calls": 1920,
+      "per_cell_cap": 24,
+      "configured_max_calls": 3840
+    }
+  ],
+  "no_failure_remaining_calls": 7996,
+  "configured_maxima_not_admission": 15088,
+  "observed_current_worker_summaries": {
+    "readiness": {
+      "ledger_rows": {
+        "dispatch": 50,
+        "outcome": 50,
+        "resolution": 0
+      },
+      "recorded_modes": {
+        "capture_only": 50
+      },
+      "recorded_worker_builds": {
+        "445ff6bb6ca1698178039d1d83ce439657a3d5bb168ef2fd901df63d73dbe078": 1,
+        "360f1aab8c5c88406e13edb7bd87c86c6355a971fa72f96fef401cfff9c2f687": 1,
+        "e3883e1c0d8346499d926bef1ea6d68ea6e01594ef136f3ec0402565a0454595": 1,
+        "eef900621130f138f19a8b3c45730bb2320ea5c2cff59d380671e12b5e0ed304": 1,
+        "efcca9faedefc7f2a4bcb160d6330157ca3d5278347ad346a8bc98412ff11402": 4,
+        "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea": 42
+      },
+      "current_worker_eligible_count": 41,
+      "current_worker_eligible_unique_cells": 40,
+      "sampled_memory_mb": [
+        10240
+      ],
+      "metrics": {
+        "prefix_seconds": {
+          "n": 41,
+          "min_seconds": 4.935167823,
+          "median_seconds": 23.627825477,
+          "p90_nearest_rank_seconds": 67.757505018,
+          "max_seconds": 83.237338546,
+          "sum_hours": 0.32386484172083335
+        },
+        "application_seconds": {
+          "n": 41,
+          "min_seconds": 6.746375942,
+          "median_seconds": 29.097847694,
+          "p90_nearest_rank_seconds": 77.22112195,
+          "max_seconds": 92.119107018,
+          "sum_hours": 0.3872004641066667
+        },
+        "controller_roundtrip_seconds": {
+          "n": 41,
+          "min_seconds": 10.563437125,
+          "median_seconds": 33.565768542,
+          "p90_nearest_rank_seconds": 82.77128725,
+          "max_seconds": 95.81180775,
+          "sum_hours": 0.4364857877769444
+        },
+        "fetch_seconds": {
+          "n": 41,
+          "min_seconds": 2.506267928,
+          "median_seconds": 14.690082191,
+          "p90_nearest_rank_seconds": 42.539243199,
+          "max_seconds": 49.457501032,
+          "sum_hours": 0.19487432194138887
+        },
+        "input_verify_seconds": {
+          "n": 41,
+          "min_seconds": 0.950850413,
+          "median_seconds": 4.464123757,
+          "p90_nearest_rank_seconds": 11.59400604,
+          "max_seconds": 16.147007758,
+          "sum_hours": 0.060330676525
+        },
+        "finalization_suffix_seconds": {
+          "n": 41,
+          "min_seconds": 1.659388436,
+          "median_seconds": 4.333293732,
+          "p90_nearest_rank_seconds": 10.865639715,
+          "max_seconds": 19.453341143,
+          "sum_hours": 0.06333562238583333
+        }
+      },
+      "ineligible_current_worker_outcomes": [
+        {
+          "attempt_id": "5d194823-9474-4143-89a7-26ce06b2f57a",
+          "cell_id": "Q3-sf10-m10240-n2",
+          "query_success": true,
+          "failure": null,
+          "controller_roundtrip_seconds": 77.284043833
+        }
+      ],
+      "cell_medians": [
+        {
+          "cell_id": "Q1-sf1-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q1",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 8.035023787,
+          "controller_roundtrip_seconds": 12.179474708
+        },
+        {
+          "cell_id": "Q1-sf1-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q1",
+            "scale_factor": 1,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 7.379866437,
+          "controller_roundtrip_seconds": 11.191561167
+        },
+        {
+          "cell_id": "Q1-sf10-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q1",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 62.566128477,
+          "controller_roundtrip_seconds": 65.971457625
+        },
+        {
+          "cell_id": "Q1-sf10-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q1",
+            "scale_factor": 10,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 67.424533347,
+          "controller_roundtrip_seconds": 70.200067083
+        },
+        {
+          "cell_id": "Q1-sf2-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q1",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 13.831942668,
+          "controller_roundtrip_seconds": 18.218294291
+        },
+        {
+          "cell_id": "Q1-sf2-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q1",
+            "scale_factor": 2,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 13.293124799,
+          "controller_roundtrip_seconds": 16.445445125
+        },
+        {
+          "cell_id": "Q1-sf5-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q1",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 32.476022249,
+          "controller_roundtrip_seconds": 35.796206541
+        },
+        {
+          "cell_id": "Q1-sf5-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q1",
+            "scale_factor": 5,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 33.213234572,
+          "controller_roundtrip_seconds": 36.227234458
+        },
+        {
+          "cell_id": "Q18-sf1-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q18",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 7.627237173,
+          "controller_roundtrip_seconds": 10.906487959
+        },
+        {
+          "cell_id": "Q18-sf1-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q18",
+            "scale_factor": 1,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 9.88217831,
+          "controller_roundtrip_seconds": 18.813114667
+        },
+        {
+          "cell_id": "Q18-sf10-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q18",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 77.22112195,
+          "controller_roundtrip_seconds": 79.986500666
+        },
+        {
+          "cell_id": "Q18-sf10-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q18",
+            "scale_factor": 10,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 92.119107018,
+          "controller_roundtrip_seconds": 95.04474625
+        },
+        {
+          "cell_id": "Q18-sf2-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q18",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 16.503309691,
+          "controller_roundtrip_seconds": 20.173785958
+        },
+        {
+          "cell_id": "Q18-sf2-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q18",
+            "scale_factor": 2,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 17.327504127,
+          "controller_roundtrip_seconds": 24.738297458
+        },
+        {
+          "cell_id": "Q18-sf5-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q18",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 40.784994145,
+          "controller_roundtrip_seconds": 45.747868333
+        },
+        {
+          "cell_id": "Q18-sf5-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q18",
+            "scale_factor": 5,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 43.032878613,
+          "controller_roundtrip_seconds": 46.159675625
+        },
+        {
+          "cell_id": "Q3-sf1-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 8.654352224,
+          "controller_roundtrip_seconds": 13.769912125
+        },
+        {
+          "cell_id": "Q3-sf1-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 1,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 7.69923095,
+          "controller_roundtrip_seconds": 11.516489166
+        },
+        {
+          "cell_id": "Q3-sf10-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 75.479360043,
+          "controller_roundtrip_seconds": 83.375234292
+        },
+        {
+          "cell_id": "Q3-sf10-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 10,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 78.623144733,
+          "controller_roundtrip_seconds": 82.77128725
+        },
+        {
+          "cell_id": "Q3-sf2-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 14.105006196,
+          "controller_roundtrip_seconds": 18.9278165
+        },
+        {
+          "cell_id": "Q3-sf2-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 2,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 14.390215159,
+          "controller_roundtrip_seconds": 19.42829225
+        },
+        {
+          "cell_id": "Q3-sf5-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 37.03294568,
+          "controller_roundtrip_seconds": 40.256162875
+        },
+        {
+          "cell_id": "Q3-sf5-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 5,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 38.839519985,
+          "controller_roundtrip_seconds": 50.099535834
+        },
+        {
+          "cell_id": "Q6-sf1-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 6.746375942,
+          "controller_roundtrip_seconds": 10.563437125
+        },
+        {
+          "cell_id": "Q6-sf1-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 1,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 6.998299833,
+          "controller_roundtrip_seconds": 11.020400083
+        },
+        {
+          "cell_id": "Q6-sf10-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 56.489111414,
+          "controller_roundtrip_seconds": 60.775174708
+        },
+        {
+          "cell_id": "Q6-sf10-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 10,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 62.449207267,
+          "controller_roundtrip_seconds": 67.83495525
+        },
+        {
+          "cell_id": "Q6-sf2-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 11.8477695,
+          "controller_roundtrip_seconds": 16.421604916
+        },
+        {
+          "cell_id": "Q6-sf2-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 2,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 12.045476236,
+          "controller_roundtrip_seconds": 14.876391833
+        },
+        {
+          "cell_id": "Q6-sf5-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 29.805756611,
+          "controller_roundtrip_seconds": 33.565768542
+        },
+        {
+          "cell_id": "Q6-sf5-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 5,
+            "target_partitions": 2
+          },
+          "n": 2,
+          "mode": "capture_only",
+          "application_seconds": 31.298471800999998,
+          "controller_roundtrip_seconds": 35.475619375
+        },
+        {
+          "cell_id": "Q9-sf1-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 8.053909451,
+          "controller_roundtrip_seconds": 10.950559334
+        },
+        {
+          "cell_id": "Q9-sf1-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 1,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 8.792179253,
+          "controller_roundtrip_seconds": 11.947015125
+        },
+        {
+          "cell_id": "Q9-sf10-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 91.346756601,
+          "controller_roundtrip_seconds": 95.758515417
+        },
+        {
+          "cell_id": "Q9-sf10-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 10,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 91.629192572,
+          "controller_roundtrip_seconds": 95.81180775
+        },
+        {
+          "cell_id": "Q9-sf2-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 16.260130398,
+          "controller_roundtrip_seconds": 20.72354675
+        },
+        {
+          "cell_id": "Q9-sf2-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 2,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 15.608172004,
+          "controller_roundtrip_seconds": 18.975186958
+        },
+        {
+          "cell_id": "Q9-sf5-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 44.153902895,
+          "controller_roundtrip_seconds": 48.62719675
+        },
+        {
+          "cell_id": "Q9-sf5-m10240-n2",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 5,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 51.556504872,
+          "controller_roundtrip_seconds": 54.6010885
+        }
+      ]
+    },
+    "stress": {
+      "ledger_rows": {
+        "dispatch": 18,
+        "outcome": 18,
+        "resolution": 0
+      },
+      "recorded_modes": {
+        "capture_only": 18
+      },
+      "recorded_worker_builds": {
+        "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea": 18
+      },
+      "current_worker_eligible_count": 14,
+      "current_worker_eligible_unique_cells": 14,
+      "sampled_memory_mb": [
+        1769
+      ],
+      "metrics": {
+        "prefix_seconds": {
+          "n": 14,
+          "min_seconds": 5.59543505,
+          "median_seconds": 9.516134213,
+          "p90_nearest_rank_seconds": 108.975082191,
+          "max_seconds": 117.171166309,
+          "sum_hours": 0.15953926456444445
+        },
+        "application_seconds": {
+          "n": 14,
+          "min_seconds": 7.30374771,
+          "median_seconds": 11.2682500685,
+          "p90_nearest_rank_seconds": 110.859927679,
+          "max_seconds": 122.530001467,
+          "sum_hours": 0.16954612684055556
+        },
+        "controller_roundtrip_seconds": {
+          "n": 14,
+          "min_seconds": 13.166522459,
+          "median_seconds": 20.390481854,
+          "p90_nearest_rank_seconds": 115.946449166,
+          "max_seconds": 130.631761167,
+          "sum_hours": 0.19502849547416667
+        },
+        "fetch_seconds": {
+          "n": 14,
+          "min_seconds": 2.715177716,
+          "median_seconds": 3.3555134115,
+          "p90_nearest_rank_seconds": 48.223856149,
+          "max_seconds": 48.413425406,
+          "sum_hours": 0.06949769200361111
+        },
+        "input_verify_seconds": {
+          "n": 14,
+          "min_seconds": 1.070919112,
+          "median_seconds": 1.62354697,
+          "p90_nearest_rank_seconds": 23.274658951,
+          "max_seconds": 28.528227659,
+          "sum_hours": 0.032225153117499995
+        },
+        "finalization_suffix_seconds": {
+          "n": 14,
+          "min_seconds": 1.198315577,
+          "median_seconds": 1.7899406525,
+          "p90_nearest_rank_seconds": 5.665597895,
+          "max_seconds": 6.326032479,
+          "sum_hours": 0.010006862276111111
+        }
+      },
+      "ineligible_current_worker_outcomes": [
+        {
+          "attempt_id": "bec72845-778f-4ca0-9b5b-fb66e8130b27",
+          "cell_id": "Q18-sf10-m1769-n2",
+          "query_success": false,
+          "failure": {
+            "category": "ENGINE_MEMORY_EXHAUSTED",
+            "message": "Resources exhausted: Failed to allocate additional 272.0 MB for HashJoinInput[0] with 561.1 MB already allocated for this reservation - 109.5 MB remain available for the total pool"
+          },
+          "controller_roundtrip_seconds": 107.4224055
+        },
+        {
+          "attempt_id": "5be5f8ef-3aaa-45cd-b977-51dbdb4e8c29",
+          "cell_id": "Q18-sf10-m1769-n2",
+          "query_success": false,
+          "failure": {
+            "category": "ENGINE_MEMORY_EXHAUSTED",
+            "message": "Resources exhausted: Failed to allocate additional 272.0 MB for HashJoinInput[0] with 564.2 MB already allocated for this reservation - 108.1 MB remain available for the total pool"
+          },
+          "controller_roundtrip_seconds": 103.902740625
+        },
+        {
+          "attempt_id": "90c6f2cf-4aca-45d9-845c-d9113a9b32b8",
+          "cell_id": "Q18-sf10-m1769-n1",
+          "query_success": false,
+          "failure": {
+            "category": "ENGINE_MEMORY_EXHAUSTED",
+            "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+          },
+          "controller_roundtrip_seconds": 88.498366375
+        },
+        {
+          "attempt_id": "d38fc52c-4232-45bc-96a4-3d424f627780",
+          "cell_id": "Q18-sf10-m1769-n1",
+          "query_success": false,
+          "failure": {
+            "category": "ENGINE_MEMORY_EXHAUSTED",
+            "message": "Resources exhausted: Failed to allocate additional 560.0 KB for HashJoinInput with 980.8 MB already allocated for this reservation - 251.0 KB remain available for the total pool"
+          },
+          "controller_roundtrip_seconds": 110.193159708
+        }
+      ],
+      "cell_medians": [
+        {
+          "cell_id": "Q1-sf1-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q1",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 8.744014913,
+          "controller_roundtrip_seconds": 18.167580542
+        },
+        {
+          "cell_id": "Q1-sf1-m1769-n2",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q1",
+            "scale_factor": 1,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 9.458838819,
+          "controller_roundtrip_seconds": 22.613383166
+        },
+        {
+          "cell_id": "Q1-sf10-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q1",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 77.833549778,
+          "controller_roundtrip_seconds": 82.75548775
+        },
+        {
+          "cell_id": "Q1-sf10-m1769-n2",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q1",
+            "scale_factor": 10,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 86.956027514,
+          "controller_roundtrip_seconds": 96.724680375
+        },
+        {
+          "cell_id": "Q18-sf1-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q18",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 9.959515135,
+          "controller_roundtrip_seconds": 14.541786708
+        },
+        {
+          "cell_id": "Q18-sf1-m1769-n2",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q18",
+            "scale_factor": 1,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 12.287861718,
+          "controller_roundtrip_seconds": 17.003023166
+        },
+        {
+          "cell_id": "Q6-sf1-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q6",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 8.082344288,
+          "controller_roundtrip_seconds": 13.409043916
+        },
+        {
+          "cell_id": "Q6-sf1-m1769-n2",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q6",
+            "scale_factor": 1,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 7.30374771,
+          "controller_roundtrip_seconds": 13.166522459
+        },
+        {
+          "cell_id": "Q6-sf10-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q6",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 65.636145853,
+          "controller_roundtrip_seconds": 70.9998855
+        },
+        {
+          "cell_id": "Q6-sf10-m1769-n2",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q6",
+            "scale_factor": 10,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 71.07147712,
+          "controller_roundtrip_seconds": 75.728166583
+        },
+        {
+          "cell_id": "Q9-sf1-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q9",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 9.393966213,
+          "controller_roundtrip_seconds": 14.982977667
+        },
+        {
+          "cell_id": "Q9-sf1-m1769-n2",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q9",
+            "scale_factor": 1,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 10.248638419,
+          "controller_roundtrip_seconds": 15.431835542
+        },
+        {
+          "cell_id": "Q9-sf10-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q9",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 110.859927679,
+          "controller_roundtrip_seconds": 115.946449166
+        },
+        {
+          "cell_id": "Q9-sf10-m1769-n2",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q9",
+            "scale_factor": 10,
+            "target_partitions": 2
+          },
+          "n": 1,
+          "mode": "capture_only",
+          "application_seconds": 122.530001467,
+          "controller_roundtrip_seconds": 130.631761167
+        }
+      ]
+    },
+    "calibration": {
+      "ledger_rows": {
+        "dispatch": 265,
+        "outcome": 263,
+        "resolution": 2
+      },
+      "recorded_modes": {
+        "fetch_only": 263
+      },
+      "recorded_worker_builds": {
+        "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea": 263
+      },
+      "current_worker_eligible_count": 262,
+      "current_worker_eligible_unique_cells": 48,
+      "sampled_memory_mb": [
+        1769,
+        3072,
+        6144,
+        10240
+      ],
+      "metrics": {
+        "prefix_seconds": {
+          "n": 262,
+          "min_seconds": 3.193105629,
+          "median_seconds": 11.286585992500001,
+          "p90_nearest_rank_seconds": 60.821559054,
+          "max_seconds": 75.78361122,
+          "sum_hours": 1.7190916969841668
+        },
+        "application_seconds": {
+          "n": 262,
+          "min_seconds": 4.337380155,
+          "median_seconds": 12.4819534315,
+          "p90_nearest_rank_seconds": 62.137439256,
+          "max_seconds": 76.910353947,
+          "sum_hours": 1.8049646240608332
+        },
+        "controller_roundtrip_seconds": {
+          "n": 262,
+          "min_seconds": 6.8481225,
+          "median_seconds": 16.6718466875,
+          "p90_nearest_rank_seconds": 67.410616625,
+          "max_seconds": 319.837047459,
+          "sum_hours": 2.177041975671111
+        },
+        "fetch_seconds": {
+          "n": 262,
+          "min_seconds": 2.445326177,
+          "median_seconds": 7.8600409925,
+          "p90_nearest_rank_seconds": 44.185952009,
+          "max_seconds": 51.113987891,
+          "sum_hours": 1.2676316732686113
+        },
+        "input_verify_seconds": {
+          "n": 262,
+          "min_seconds": 0.711086563,
+          "median_seconds": 3.3213221505000003,
+          "p90_nearest_rank_seconds": 14.662202998,
+          "max_seconds": 26.4027071,
+          "sum_hours": 0.43859558488833333
+        },
+        "finalization_suffix_seconds": {
+          "n": 262,
+          "min_seconds": 1.075514445,
+          "median_seconds": 1.1697654725,
+          "p90_nearest_rank_seconds": 1.269360088,
+          "max_seconds": 1.487832419,
+          "sum_hours": 0.08587292707666666
+        }
+      },
+      "ineligible_current_worker_outcomes": [
+        {
+          "attempt_id": "348e84ec-63e7-46cd-b4b0-039d7002a4a2",
+          "cell_id": "Q6-sf1-m3072-n1",
+          "query_success": false,
+          "failure": {
+            "category": "RUNTIME_FAILURE_UNCLASSIFIED",
+            "stage": "PLATFORM_TERMINAL_NO_WORKER_RECORD",
+            "raw_lambda_payload": {
+              "errorType": "&alloc::boxed::Box<dyn core::error::Error + core::marker::Send + core::marker::Sync>",
+              "errorMessage": "TRACE_WRITER_START_FAILED: TRACE_WRITER_START_FAILED: remote helper arena allocation failed"
+            },
+            "classification_basis": "Explicit final Lambda payload/REPORT only; generic exit is not proof of OOM."
+          },
+          "controller_roundtrip_seconds": 10.634635208
+        }
+      ],
+      "cell_medians": [
+        {
+          "cell_id": "Q3-sf1-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 6,
+          "mode": "fetch_only",
+          "application_seconds": 5.613344741,
+          "controller_roundtrip_seconds": 8.9513989585
+        },
+        {
+          "cell_id": "Q3-sf1-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q3",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 5.711668652,
+          "controller_roundtrip_seconds": 9.591902334
+        },
+        {
+          "cell_id": "Q3-sf1-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q3",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 7,
+          "mode": "fetch_only",
+          "application_seconds": 5.636174224,
+          "controller_roundtrip_seconds": 8.446124542
+        },
+        {
+          "cell_id": "Q3-sf1-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q3",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 6,
+          "mode": "fetch_only",
+          "application_seconds": 5.3903946860000005,
+          "controller_roundtrip_seconds": 9.3403839375
+        },
+        {
+          "cell_id": "Q3-sf10-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 59.502961852,
+          "controller_roundtrip_seconds": 63.317611125
+        },
+        {
+          "cell_id": "Q3-sf10-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q3",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 65.619886711,
+          "controller_roundtrip_seconds": 69.16715175
+        },
+        {
+          "cell_id": "Q3-sf10-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q3",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 7,
+          "mode": "fetch_only",
+          "application_seconds": 59.867920578,
+          "controller_roundtrip_seconds": 64.296924292
+        },
+        {
+          "cell_id": "Q3-sf10-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q3",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 55.42319193,
+          "controller_roundtrip_seconds": 58.369493917
+        },
+        {
+          "cell_id": "Q3-sf2-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 9.972093002,
+          "controller_roundtrip_seconds": 14.197774458
+        },
+        {
+          "cell_id": "Q3-sf2-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q3",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 10.852468442,
+          "controller_roundtrip_seconds": 14.557452
+        },
+        {
+          "cell_id": "Q3-sf2-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q3",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 10.672923082,
+          "controller_roundtrip_seconds": 13.271670375
+        },
+        {
+          "cell_id": "Q3-sf2-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q3",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 6,
+          "mode": "fetch_only",
+          "application_seconds": 10.065399907,
+          "controller_roundtrip_seconds": 12.656343958
+        },
+        {
+          "cell_id": "Q3-sf5-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q3",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 25.925961846,
+          "controller_roundtrip_seconds": 29.177264166
+        },
+        {
+          "cell_id": "Q3-sf5-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q3",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 30.434428403,
+          "controller_roundtrip_seconds": 34.81453975
+        },
+        {
+          "cell_id": "Q3-sf5-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q3",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 28.652452617,
+          "controller_roundtrip_seconds": 31.449479584
+        },
+        {
+          "cell_id": "Q3-sf5-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q3",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 26.306070359,
+          "controller_roundtrip_seconds": 29.028044375
+        },
+        {
+          "cell_id": "Q6-sf1-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 4.456847717,
+          "controller_roundtrip_seconds": 6.959110084
+        },
+        {
+          "cell_id": "Q6-sf1-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q6",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 5.060134917,
+          "controller_roundtrip_seconds": 7.647247792
+        },
+        {
+          "cell_id": "Q6-sf1-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q6",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 7,
+          "mode": "fetch_only",
+          "application_seconds": 5.025834373,
+          "controller_roundtrip_seconds": 8.477450042
+        },
+        {
+          "cell_id": "Q6-sf1-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q6",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 4.603171418,
+          "controller_roundtrip_seconds": 8.265194083
+        },
+        {
+          "cell_id": "Q6-sf10-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 45.092689551,
+          "controller_roundtrip_seconds": 48.905819625
+        },
+        {
+          "cell_id": "Q6-sf10-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q6",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 46.195332127,
+          "controller_roundtrip_seconds": 48.9257035
+        },
+        {
+          "cell_id": "Q6-sf10-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q6",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 45.0237787,
+          "controller_roundtrip_seconds": 48.653563875
+        },
+        {
+          "cell_id": "Q6-sf10-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q6",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 44.924407289,
+          "controller_roundtrip_seconds": 48.335946125
+        },
+        {
+          "cell_id": "Q6-sf2-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 8.343701579,
+          "controller_roundtrip_seconds": 12.136724125
+        },
+        {
+          "cell_id": "Q6-sf2-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q6",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 9.418046107,
+          "controller_roundtrip_seconds": 12.712409625
+        },
+        {
+          "cell_id": "Q6-sf2-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q6",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 8.383398295,
+          "controller_roundtrip_seconds": 12.585115084
+        },
+        {
+          "cell_id": "Q6-sf2-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q6",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 6,
+          "mode": "fetch_only",
+          "application_seconds": 9.052682883500001,
+          "controller_roundtrip_seconds": 12.693078167
+        },
+        {
+          "cell_id": "Q6-sf5-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q6",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 7,
+          "mode": "fetch_only",
+          "application_seconds": 21.460905447,
+          "controller_roundtrip_seconds": 24.366056792
+        },
+        {
+          "cell_id": "Q6-sf5-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q6",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 23.738812867,
+          "controller_roundtrip_seconds": 26.783078041
+        },
+        {
+          "cell_id": "Q6-sf5-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q6",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 22.157425268,
+          "controller_roundtrip_seconds": 25.507535625
+        },
+        {
+          "cell_id": "Q6-sf5-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q6",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 21.491723673,
+          "controller_roundtrip_seconds": 26.648478708
+        },
+        {
+          "cell_id": "Q9-sf1-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 7,
+          "mode": "fetch_only",
+          "application_seconds": 5.635189368,
+          "controller_roundtrip_seconds": 8.423277875
+        },
+        {
+          "cell_id": "Q9-sf1-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q9",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 6.409502579,
+          "controller_roundtrip_seconds": 12.648947834
+        },
+        {
+          "cell_id": "Q9-sf1-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q9",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 7,
+          "mode": "fetch_only",
+          "application_seconds": 5.737507775,
+          "controller_roundtrip_seconds": 8.831491375
+        },
+        {
+          "cell_id": "Q9-sf1-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q9",
+            "scale_factor": 1,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 5.603199875,
+          "controller_roundtrip_seconds": 9.655992583
+        },
+        {
+          "cell_id": "Q9-sf10-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 7,
+          "mode": "fetch_only",
+          "application_seconds": 63.779603127,
+          "controller_roundtrip_seconds": 68.427162083
+        },
+        {
+          "cell_id": "Q9-sf10-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q9",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 72.553551023,
+          "controller_roundtrip_seconds": 77.558777375
+        },
+        {
+          "cell_id": "Q9-sf10-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q9",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 67.672520871,
+          "controller_roundtrip_seconds": 73.196678958
+        },
+        {
+          "cell_id": "Q9-sf10-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q9",
+            "scale_factor": 10,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 66.563384495,
+          "controller_roundtrip_seconds": 70.46803125
+        },
+        {
+          "cell_id": "Q9-sf2-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 11.897460455,
+          "controller_roundtrip_seconds": 15.606458292
+        },
+        {
+          "cell_id": "Q9-sf2-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q9",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 7,
+          "mode": "fetch_only",
+          "application_seconds": 12.413626857,
+          "controller_roundtrip_seconds": 15.105733375
+        },
+        {
+          "cell_id": "Q9-sf2-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q9",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 11.751414834,
+          "controller_roundtrip_seconds": 14.663358666
+        },
+        {
+          "cell_id": "Q9-sf2-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q9",
+            "scale_factor": 2,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 12.110367536,
+          "controller_roundtrip_seconds": 14.92844725
+        },
+        {
+          "cell_id": "Q9-sf5-m10240-n1",
+          "spec": {
+            "memory_mb": 10240,
+            "query": "Q9",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 31.180781507,
+          "controller_roundtrip_seconds": 34.032698959
+        },
+        {
+          "cell_id": "Q9-sf5-m1769-n1",
+          "spec": {
+            "memory_mb": 1769,
+            "query": "Q9",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 33.303146279,
+          "controller_roundtrip_seconds": 37.778148042
+        },
+        {
+          "cell_id": "Q9-sf5-m3072-n1",
+          "spec": {
+            "memory_mb": 3072,
+            "query": "Q9",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 5,
+          "mode": "fetch_only",
+          "application_seconds": 31.142931823,
+          "controller_roundtrip_seconds": 35.740157542
+        },
+        {
+          "cell_id": "Q9-sf5-m6144-n1",
+          "spec": {
+            "memory_mb": 6144,
+            "query": "Q9",
+            "scale_factor": 5,
+            "target_partitions": 1
+          },
+          "n": 7,
+          "mode": "fetch_only",
+          "application_seconds": 31.378742853,
+          "controller_roundtrip_seconds": 35.371782209
+        }
+      ]
+    }
+  },
+  "matched_main_projection": {
+    "observed_cells": 54,
+    "unmeasured_main_cells": 106,
+    "calls_per_cell_per_main_phase": 12,
+    "main_phases": 3,
+    "main_no_failure_calls": 5760,
+    "matched_application_hours": 19.729892556089997,
+    "matched_roundtrip_hours": 22.37975800329,
+    "limits": "Cell means approximated by available eligible medians; matched timings are conditional reuse, not measuredfuturephase outcomes. Lowmemoryinfeasibilities/missing106cells remainunmodeled.",
+    "matched_future_calls": 1944,
+    "unmeasured_future_main_calls": 3816
+  },
+  "historical_forecast": {
+    "planned_serial_invoke_hours": 219.6573018055562,
+    "matched_old_cells": 160,
+    "limitation": "Old v2 timings are an estimate anchor only. New full tracing, auxiliary SQL, failures and setup can change duration; missing mappings use 900 seconds.",
+    "scope": "Existingapprovedforecastmetadataonly, notnewR10timings; underlyinghistoricalconfirmationledgerNOTread",
+    "forecast_ref": "evidence/budget/launch-forecast-r10-review.json",
+    "fallback_cell_count": 140
+  },
+  "illustrative_upload_seconds_per_attempt_sensitivity": {
+    "10": 22.211111111111112,
+    "60": 133.26666666666668,
+    "300": 666.3333333333334
+  },
+  "limits": [
+    "Read ONLYreadiness/stress/calibration ledgers+theirrequestmetadata; no discovery/confirmation/reserve outcomes read.",
+    "Forecast/config mainphase counts are publicplannedmatrixmetadata, not protectedresults.",
+    "Missinglowmemory/main106cells, auxiliaryT/Wruntimes, overheadinstrumentationeffect, failures/extra conditioning, fullpostresponse/auditor/archive/controllercadence, phasequalification and human/auth/diskpauses prevent defensibletotalETA.",
+    "Onlypositiveknownscalar samples; absent/failedapplicationdurations notzero-filled. Calibrationfetch_only cannotreplace queryruntime.",
+    "No completionpercentage or cloud/source/gate action."
+  ],
+  "conditional_formula": "22.379758h matchedSDKroundtrip +3816*u_main_seconds/3600 +2236*u_overhead_fault_aux_seconds/3600 +B*s_setup_seconds/3600 +sum(postSDK_archive_audit_seconds)/3600 +retries_failures_qualification_modeling_pauses",
+  "illustrative_setup_minutes_sensitivity_per160_operations": {
+    "5": 13.333333333333334,
+    "15": 40.0,
+    "30": 80.0
+  },
+  "total_eta": "Estimate pending qualification and representative low-memory/auxiliary/post-SDK cadence"
+}

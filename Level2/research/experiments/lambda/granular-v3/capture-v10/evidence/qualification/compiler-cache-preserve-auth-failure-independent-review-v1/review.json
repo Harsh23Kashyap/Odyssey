@@ -1,0 +1,42 @@
+{
+  "status": "INDEPENDENTLY_VERIFIED_PRESERVATION_AUTH_FAILURE_BEFORE_S3_NO_RETRY_OR_RECLAIM",
+  "action_terminal_ref": {
+    "path": "evidence/actions/80ca612f37774be1b4a664f0dd37770a/terminal.json",
+    "bytes": 2104,
+    "sha256": "abfc686599961b1114a16e170f669d7fee07c35cb33c4f7ce2f67162cf2306bb"
+  },
+  "action_started_ref": {
+    "path": "evidence/actions/80ca612f37774be1b4a664f0dd37770a/started.json",
+    "bytes": 1845,
+    "sha256": "114a76a475bf6287bc9a27225a8e668a99ae239ffa0a5aeeda418a42565f3f71"
+  },
+  "intent_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-transactions/actual-preserve-v3-1/INTENT.json",
+    "bytes": 1985522,
+    "sha256": "ec73813d677605ef866260f0966fa6cf0824420599b5602921a49dcea3b13352"
+  },
+  "failure_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-transactions/actual-preserve-v3-1/FAILED.json",
+    "bytes": 196,
+    "sha256": "b7f1aa94bca4f73458ffe2f631943a405ece3c77d8d5749044b8237d5f9f78ea"
+  },
+  "plan_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v1/plan.json",
+    "bytes": 1985474,
+    "sha256": "90f4e78ab9f49e3cd211e175c1f18197a02356408d78f3764b1fc2aec539e07e"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+    "bytes": 23294,
+    "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+  },
+  "rows_stat_checked": 1643,
+  "row_stat_changes": 0,
+  "body_hashes_repeated": false,
+  "no_aws_identity": true,
+  "no_object_started_or_done": true,
+  "no_success_proof": true,
+  "source_order": "clients() resolves STS identity before constructing/returning S3 client; AWS_IDENTITY creation and every object STARTED/PUT/GET occur only after clients returns. LoginRefreshRequired escaped clients; no S3 operation was reached.",
+  "native_action_kind": "in-process run_action; no native subprocess command logs/traceback artifacts are generated",
+  "recovery": "Old failed transaction/action immutable. After authentication, only a separately supervised NEW transaction namespace with fresh unchanged source/plan/stat/body/protected/liveness validation may proceed; no automatic retry, no reuse as preservation proof, no reclaim authorization."
+}

@@ -14,7 +14,7 @@
 - **Next dependencies:** retained-calibration deployment adoption passed. Offline readiness inspection passed40of40cells with zero work. Its guarded zero-dispatch gate renewal returned PAUSED_LOCAL_ARCHIVE_CACHE with zero attempts and remains failed. Stress offline inspection also passed14completed plus2separately infeasible cells. The readiness-first queued recovery order was incorrect because the disk guard applies even to zero work; both dependent queues stopped before mutation. The combined compression transaction completed and its full reconciliation passed. The subsequent closed-text transaction stopped after 215 replacements; full partial reconciliation passed and only its verified redundant temporary stage was removed. Actual available space remains below the dispatch floor. Read-only compiler-cache plan action `734dba4ccc7f47328d9e292e9e61630b` succeeded. Actual preservation action `80ca612f37774be1b4a664f0dd37770a` then failed on expired AWS authentication before any object upload or local cache deletion. A fresh login is pending. Its reviewed scope excludes executable, qualified-source, dataset and measurement files. Separately verified S3 preservation and exact reclaim must precede any renewal retry. Their platform gates, operator mapping, zero-query calibration renewal and corrected platform-calibration collection follow. Overhead/fault capture and full qualification still precede auxiliary/main capture. Disk recovery must restore the unchanged dispatch floor before any benchmark invocation. The generic and calibration worker identities remain distinct.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
-Updated from current evidence at 2026-11-01T15:29:08.876229+00:00. This panel summarizes checkpoints; it grants no new admission.
+Updated from current evidence at 2026-11-01T15:49:16.755645+00:00. This panel summarizes checkpoints; it grants no new admission.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -126824,6 +126824,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 4f467817957d4247acd5e4e1b60010fb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4f467817957d4247acd5e4e1b60010fb/terminal.json) |
 | 80ca612f37774be1b4a664f0dd37770a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/80ca612f37774be1b4a664f0dd37770a/terminal.json) |
 | 41302e961933444faf67fd095d21867f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/41302e961933444faf67fd095d21867f/terminal.json) |
+| 5983008d142f491494c662bd03501b29 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5983008d142f491494c662bd03501b29/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -235420,6 +235421,33 @@ python3 -B evidence/qualification/historical-eight-s3-preservation-candidate-v1/
 [Machine receipt](capture-v10/evidence/actions/41302e961933444faf67fd095d21867f/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 5983008d142f491494c662bd03501b29</summary>
+
+**Why:** Fresh reviewed V2 exact-eight read-only plan with symlink-before-open guards; no SDK, operational lease, preservation or reclaim.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py --prepare-plan evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T15:43:14.768982+00:00 · **UTC completion:** 2026-11-01T15:43:16.628530+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/5983008d142f491494c662bd03501b29/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -240858,3 +240886,29 @@ Parallel exact-eight historical compiler-intermediate eligibility action `4f4678
 Native preservation action `80ca612f37774be1b4a664f0dd37770a` terminated FAILED with `LoginRefreshRequired`. AWS rejected native token refresh because the refresh token expired. Transaction `actual-preserve-v3-1` contains its INTENT and FAILED records, zero object STARTED records and zero DONE proofs. It made no S3 upload and removed no local file. The failed action and transaction remain immutable; no blind retry or success relabel is permitted. A fresh native AWS browser login was opened. Authentication URLs and credentials are not stored in this journal. After authentication, an independently supervised new transaction must revalidate the exact plan and actual current files.
 
 The separate read-only exact-eight plan succeeded as action `41302e961933444faf67fd095d21867f`. Its actual plan is `historical-eight-s3-preservation-candidate-v1/actual-plan.json`,25,129bytes,SHA `8ee19921e9ff6b20964e6a897c3eb39dca7c0d3d02ba736de1f04dbb37ed4568`. This is preparation only, with no SDK, lease or reclamation. Independent source review and a conditional ETA worksheet continue locally.
+
+
+### Exact-eight source review and fresh V2 plan
+
+Independent review found a narrow V1 guard gap: native action headers and command logs were opened directly, before the existing safe-path resolver could reject a leaf symlink. This was a synthetic refusal-test finding, not an observed disclosure or corrupt actual file. V1 and its successful read-only plan remain historical. V2 routes those reads through the same safe-path guard first; no selection, AWS destination, preservation or reclaim policy changed. All11 focused tests passed, including before-open sentinel checks. Independent V2 source review SHA is `e1dba6c6bbf674387dc19e766e223a61c5e53bd0e073c9fa1035b51da9dec9bf`; helper SHA is `5e6d34ab4f8211069e9c95a59349233b59a3c41351996a6958de539cb8886195`.
+
+Fresh actual V2 plan action `5983008d142f491494c662bd03501b29` succeeded. Its plan is25,129bytes, SHA `a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7`. Independent actual-plan review is underway. This is read-only preparation; there is no S3 or reclaim approval yet.
+
+Independent failure review SHA `83223b3326846a6be1d49e5e056bca28bda7fbcfa2dbc0a4a379a6f6bff1394b` verified the failed main preservation action, its exact snapshotted tool/plan inputs, zero object records, and unchanged metadata for all1,643 selected files. It explicitly distinguishes the in-process native error receipt from a nonexistent durable subprocess traceback. Authentication must succeed before a supervised new transaction can perform fresh self-validation; the old FAILED transaction remains untouched.
+
+### Remaining-time worksheet based on saved measurements
+
+The worksheet at `remaining-campaign-runtime-worksheet-v1/AUDIT.md` records the public no-failure remaining matrix:7,996 calls including conditioning (1,600 overhead,16 controlled faults,620 auxiliary and5,760 across the three main blocks). These counts do not promise successful completion and are not a completion percentage. They exclude additional engineering, qualification, model fitting, archive replay and pauses. Confirmation and reserve contents were not opened.
+
+Saved full-query measurements from the current worker cover54 of160 main configurations:40 high-memory readiness cells and14 low-memory stress cells. Reusing each measured cell's median for its future main repetitions gives a conditional22.38 SDK round-trip hours for1,944 future calls. This is an illustration, not a lower bound or a total ETA. The other106 main configurations, auxiliary runtime, tracing overhead and controller/archive/auditor cadence are not sufficiently measured. Transfer calibration is fetch-only and cannot substitute for query time. An assumed extra10 seconds outside the SDK boundary for each of7,996 calls would itself add22.21 hours;60 seconds would add133.27 hours. Those are sensitivities, not measured upload delays. A defensible full finish date therefore remains pending qualification and observed end-to-end throughput. The old approximately220-hour forecast is retained as an old scenario, not a new promise.
+
+
+### Reviewed V2 recovery and owner authentication boundary
+
+Independent actual V2 eight-file plan review SHA `d2abc5fb8f095708506a4ba0e869d84c663635f48b6f62979e24935b0d1368a4` passed. Root independently checked its actual producer/log/ref joins, eight metadata observations, source/build exclusions,111 protected hashes and15 active gate bindings. Preservation-only root review SHA is `85f1fe86cdbf96a05c3542abe2d40ab535e510cf0690564d09dc5d374feac5db`. It is not a reclaim review and does not claim an uploaded object.
+
+Root's supervised main preservation recovery review SHA `4a8e86443cec7b9b45e6d2a32482e81d4fabd6d9551839a6fda707c3405d55ee` binds the exact original plan/tool and independently reviewed failed action. It permits only a new `actual-preserve-v3-2` namespace after native login completes, account identity is verified and the unchanged tool freshly revalidates source, every selected body/stat/liveness and protected state. It does not restart or relabel the failed namespace and contains no query or unlink authorization. No new preservation execution has started.
+
+The browser was inspected through the computer-use API. The offered active AWS session matched the expected account and user, but continuation redirected to IAM sign-in because that session was also expired. The account and username were filled; client-side validation reports that the password is required. No password was read, supplied or stored. The sign-in page remains open for the owner; authentication addresses, challenge values, unrelated browser/password-list entries and credentials are not archived here. The native CLI login process is still waiting, not successful. No security setting was weakened.
+
+The study sheet's current checkpoint now distinguishes completed canonical/deployment readback from pending gate renewals, describes the actual storage/authentication blocker, labels transfer calibration as fetch-only, and links the measured-runtime worksheet. Its HTML parsed with unique IDs and balanced details elements. This is structural validation, not a visual-rendering claim. The single journal remains the canonical engineering account.

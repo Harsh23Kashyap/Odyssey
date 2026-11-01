@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_ACTUAL_EXACT_EIGHT_V2_PLAN_RECOMMENDATION_NOT_ROOT_APPROVAL",
+  "findings": [],
+  "plan_ref": {
+    "path": "evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json",
+    "bytes": 25129,
+    "sha256": "a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/5983008d142f491494c662bd03501b29/terminal.json",
+    "bytes": 835,
+    "sha256": "784fbf6ed5be272d966f10b0c7bce0669efb84246da169fd3963c98eccb10c68"
+  },
+  "tool_ref": {
+    "bytes": 15224,
+    "path": "evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py",
+    "sha256": "5e6d34ab4f8211069e9c95a59349233b59a3c41351996a6958de539cb8886195"
+  },
+  "base_tool_ref": {
+    "bytes": 23294,
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+    "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+  },
+  "eligibility_ref": {
+    "bytes": 16209,
+    "path": "evidence/qualification/historical-eight-intermediate-eligibility-v1/manifest.json",
+    "sha256": "a6468f13a3a0f6179549feeeacf6945deb4f5c51f813057a9a66c70c846088a1"
+  },
+  "source_review_ref": {
+    "path": "evidence/qualification/historical-eight-s3-source-independent-review-v2/review.json",
+    "bytes": 2879,
+    "sha256": "e1dba6c6bbf674387dc19e766e223a61c5e53bd0e073c9fa1035b51da9dec9bf"
+  },
+  "files": 8,
+  "protected_refs_checked": 111,
+  "active_gate_checks": 15,
+  "literal_manifest_rows_and_remote_refs_exact": true,
+  "all_current_stat_singlelink_mode_owner_flags_and_unique_inodes_verified": true,
+  "current_and_retained_source_build_gate_protected_path_inode_exclusions_revalidated": true,
+  "native_eligibility_and_actualproducer_header_command_exit_log_stdoutref_joins": true,
+  "logical_bytes": 238355272,
+  "allocated_bytes_before": 238366720,
+  "recommendation": "Root mayseparatelyreviewactualV2plan/protectedstate andperformPRESERVATIONONLYaftermain1643attemptsettles/authworks. LocalreclaimrequiresactualALL8fullPUT/GETproof+independentactualproofreview+distinctrootunlinkreview.",
+  "limits": [
+    "Realmetadata-onlyvalidate(bodies=False) rechecksmanifest/header/log/source-build/gate/111protectedSHAs+8currentstats; NOeightselectedbodyhashredo andNOsource_authority45970bodyvalidator rerun.",
+    "Producerperformedfullreadonly8bodyproof; recommendationdoesnotclaimactualS3permission/remoteexistence/authsuccess.",
+    "NoactualSDK/operational lease/preservation/delete/reserve access byreviewer; no oldV1approvalreuse."
+  ],
+  "actual_preserve_or_reclaim_approval": false,
+  "sdk_calls": 0,
+  "locks": 0
+}

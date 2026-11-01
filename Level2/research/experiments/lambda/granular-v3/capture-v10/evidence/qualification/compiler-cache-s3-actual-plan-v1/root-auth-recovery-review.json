@@ -1,0 +1,33 @@
+{
+  "status": "ROOT_APPROVED_SUPERVISED_NEW_PRESERVATION_AFTER_AUTH_NO_RECLAIM",
+  "observed_utc": "2026-11-01T15:48:53.356476+00:00",
+  "plan_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v1/plan.json",
+    "bytes": 1985474,
+    "sha256": "90f4e78ab9f49e3cd211e175c1f18197a02356408d78f3764b1fc2aec539e07e"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+    "bytes": 23294,
+    "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+  },
+  "old_failed_action_ref": {
+    "path": "evidence/actions/80ca612f37774be1b4a664f0dd37770a/terminal.json",
+    "bytes": 2104,
+    "sha256": "abfc686599961b1114a16e170f669d7fee07c35cb33c4f7ce2f67162cf2306bb"
+  },
+  "failure_review_ref": {
+    "path": "evidence/qualification/compiler-cache-preserve-auth-failure-independent-review-v1/review.json",
+    "bytes": 2237,
+    "sha256": "83223b3326846a6be1d49e5e056bca28bda7fbcfa2dbc0a4a379a6f6bff1394b"
+  },
+  "new_transaction_relative": "evidence/qualification/compiler-cache-s3-transactions/actual-preserve-v3-2",
+  "conditions": [
+    "native AWS login completes and current AWS account verified as356764711652",
+    "fresh native source/body/stat/liveness/protected validation",
+    "new namespace only; retain failed old action/transaction",
+    "single-attempt SDK operations and no automatic retry",
+    "zero local deletion; no query or reserve access"
+  ],
+  "not_executed": true
+}

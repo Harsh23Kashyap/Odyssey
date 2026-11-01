@@ -1,0 +1,37 @@
+[
+  {
+    "path": "config/campaign.json",
+    "bytes": 11084,
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  {
+    "path": "../SHYAM-NEXT-PHASE-PLAN.md",
+    "bytes": 4516,
+    "sha256": "8ff51dc16fbd65d4d8500c02bd604f9689a4c23e3f1bc647f0cd86802ecd445e"
+  },
+  {
+    "path": "evidence/budget/launch-forecast-r10-review.json",
+    "bytes": 41852,
+    "sha256": "f49792e3ac53cd42d4473bb4dadf78ac7efb63d7c41010a93dc7a460818326a5"
+  },
+  {
+    "path": "evidence/raw/readiness.jsonl",
+    "bytes": 27262026,
+    "sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+  },
+  {
+    "path": "evidence/raw/stress.jsonl",
+    "bytes": 11739882,
+    "sha256": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b"
+  },
+  {
+    "path": "evidence/raw/calibration.jsonl",
+    "bytes": 34558087,
+    "sha256": "414dc7b2f8dfc6d2cf5a0150bed8f7fb3d36f1aa836496b173404eaa6ee6c16a"
+  },
+  {
+    "path": "evidence/actions/80ca612f37774be1b4a664f0dd37770a/terminal.json",
+    "bytes": 2104,
+    "sha256": "abfc686599961b1114a16e170f669d7fee07c35cb33c4f7ce2f67162cf2306bb"
+  }
+]

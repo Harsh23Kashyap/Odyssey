@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_EXACT_EIGHT_PRESERVE_SOURCE_NOT_ACTUAL_APPLY_APPROVAL",
+  "findings": [],
+  "inventory_ref": {
+    "path": "evidence/qualification/historical-eight-s3-preservation-candidate-v2/inventory.json",
+    "bytes": 663,
+    "sha256": "126dde77a2449abc3a436d3e201fb7352bdf0cefc880459c74a5e70ea5a9bb51"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py",
+    "bytes": 15224,
+    "sha256": "5e6d34ab4f8211069e9c95a59349233b59a3c41351996a6958de539cb8886195"
+  },
+  "prior_v1_review_ref": {
+    "path": "evidence/qualification/historical-eight-s3-source-independent-review-v1/review.json",
+    "bytes": 768,
+    "sha256": "bb1abac08dfa9762e4cb5f3ed01a2efbe70e8781efa0683bcd992dad69a6f6bf"
+  },
+  "test_result": {
+    "exit_code": 0,
+    "passed": 11,
+    "warnings_as_errors": true,
+    "scope": "temporaryfakeSDK/nativeproof/livenessseams, positivegenuinenativeaction/tempflockV1consumerroundtripandperfiletamperrefusal independentlyobserved; V2onlysafeheaderpathdelta"
+  },
+  "verified_controls": [
+    "Exacteighta646manifest plusgenuine4feligibilityaction+started/child/exit/logSHA/printedmanifestref; exact111protected/current+retained4e8esource/build/gateinput-outputexclusions; fullfreshsourceauthoritybefore/afteractualpreserve/reclaim.",
+    "SourceV2differenceONLYaction_file=m.safe appliedBEFOREallnativeheaders/logreads/digests. Ordinarysentinelnegativefixturesproveleafsymlinkrefusesbeforeopen; V1preserved.",
+    "All8actualPUTor412existingobjectproofs+freshfullGETSHA/len/requestID aremandatorybeforeseparaterootreclaimreview. PreserveNEVERunlinks.",
+    "Reclaimtool/physicalplanSHA/nativeactionSTARTED/argv/currenttoolinputs/outputproofmembership/INTENT/ALL16STARTED+DONEoutputsandbodyjoins required; missing/perfiletamperrefuses beforeunlink.",
+    "Immediatepreunlinkfullbody/stat/lsof/source/protected/STOPACK/nativelease/durableSTARTED-DONE andpartialmanualNORESUME retained. Fixedaccount/profile/bucket/prefix frompinnedf208base, noLambdaquery."
+  ],
+  "actual_gate_header_freshness_observation": "Read-only15a646activegatepointerSHAs matchedcurrentmetadata duringreview; notactualfullnativevalidation orfuturefreezeofmutablegates.",
+  "limits": [
+    "NoactualSDK/rootlease/selectedeightbodyhash/deletion/reserve access.",
+    "FreshV2actualplanmustbindV2toolhash/HERE; V1actual-plan8ee ishistoricalandcannotapproveV2as-is. Rootcanpreparefreshreadonlyplan aftersourceGO; actualpreservationsequentialaftermain1643attemptsettles.",
+    "Actualall8remoteproofs/independentactualevidencereview/distinctrootunlinkreviewstillrequired; no source-onlyapprovalminted.",
+    "Futuregate/protected/sourcechangefailsclosed; do notweakenfixedmanifestconstraints toforcefreshness."
+  ],
+  "actual_preserve_or_reclaim_approval": false,
+  "sdk_calls": 0,
+  "locks": 0
+}

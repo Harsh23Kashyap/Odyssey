@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "tests": 11,
+  "scope": "nine inherited tiny fake-S3 tests plus STARTED/header/log leaf-symlink refusal with before-open sentinel spy; no actual SDK/lease/bodyhash/reclaim",
+  "initial_development_failure": "two log cases caught replacement typo before freeze; corrected and all tests rerun"
+}

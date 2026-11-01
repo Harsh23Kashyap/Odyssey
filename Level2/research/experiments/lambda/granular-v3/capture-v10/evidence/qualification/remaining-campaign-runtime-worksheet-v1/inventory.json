@@ -1,0 +1,25 @@
+{
+  "scope": "ALLOWED_SAVED_DURATION_SCENARIOS_ONLY_TOTAL_ETA_PENDING",
+  "files": [
+    {
+      "path": "AUDIT.md",
+      "bytes": 5588,
+      "sha256": "3d64e8bf3b23bd569adb40d1e37a616d971804e814eb6f0d8b75631f6fee94ad"
+    },
+    {
+      "path": "allowed-attempt-duration-extract.json",
+      "bytes": 219343,
+      "sha256": "c50f1c228372a1ad8cf54eeb7f724dfcc37a9d06b8a22781f43738090abf556f"
+    },
+    {
+      "path": "source-refs.json",
+      "bytes": 1132,
+      "sha256": "e15d3a79bef3d069c61367b6465a6b5ec69f26cc0a45f11a1b02f47dc76b73bd"
+    },
+    {
+      "path": "worksheet.json",
+      "bytes": 52115,
+      "sha256": "09bc454380da78a4b3f66dc731a5b9119b3a78fd7dbb8d6c16d767346248c33b"
+    }
+  ]
+}
