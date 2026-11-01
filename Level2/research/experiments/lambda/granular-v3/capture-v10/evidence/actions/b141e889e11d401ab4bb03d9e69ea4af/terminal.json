@@ -1,0 +1,20 @@
+{
+  "action_id": "b141e889e11d401ab4bb03d9e69ea4af",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/transparent-host-compression-workspace-plan-v1.prepare.py"
+  ],
+  "completed_utc_ns": 1793542072938497000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 80502539917,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793541992433470000,
+  "status": "SUCCEEDED",
+  "why": "Prepare read-only exact seven typed workspace host-cache compression plan with reviewed V4 source, fresh SHA/stat/lsof and protected/source-path exclusion; no compression, SDK or campaign lock"
+}

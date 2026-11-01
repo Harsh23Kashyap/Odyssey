@@ -1,0 +1,15 @@
+{
+  "action_id": "b1186a37735e4cf28f5f333889fc0a90",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/transparent-host-compression-reconciliation-v1/reconcile.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793541716575154000,
+  "status": "STARTED",
+  "why": "Reconcile every actual partial compression outcome and unchanged failed file; preserve failed terminal and staging, no blind resume or mutation"
+}

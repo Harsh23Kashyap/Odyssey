@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_ACTUAL_COMBINED_COMPRESSION_PLAN_RECOMMENDATION_NOT_ROOT_APPROVAL",
+  "findings": [],
+  "actual_plan_ref": {
+    "path": "evidence/qualification/transparent-host-compression-combined-plan-v1/plan.json",
+    "bytes": 897732,
+    "sha256": "87799b144986867fda43385b3a869a02a049900ded315322b9f3c52d00b75067"
+  },
+  "verification_ref": {
+    "path": "evidence/qualification/transparent-host-compression-combined-plan-v1/verification.json",
+    "bytes": 451,
+    "sha256": "a409b3ecaa70a159ca7ab384c9bc4cda7629701230ddeb3abd3cc921d0c3ec51"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/48e06364c0a04b929b9c08bcad64ab52/terminal.json",
+    "bytes": 769,
+    "sha256": "dfde82407571b7339281d7b487a3537801ffa7ed786b61de818619cab7553a00"
+  },
+  "producer_source_ref": {
+    "path": "evidence/qualification/transparent-host-compression-combined-plan-v1/prepare.py",
+    "bytes": 2330,
+    "sha256": "4511d4782605353fe7d8c242293dd8e44a6f56a9971cdbe26c3be59bab8fa342"
+  },
+  "planning_input_refs": [
+    {
+      "bytes": 627573,
+      "path": "evidence/qualification/transparent-host-compression-actual-plan-v2/plan.json",
+      "sha256": "1da2049243014560b641e3485b3beedf900f322701f95c9893e6e8e2d2733f70"
+    },
+    {
+      "bytes": 270627,
+      "path": "evidence/qualification/transparent-host-compression-workspace-plan-v1/plan.json",
+      "sha256": "49f0c7bd2c07a5d96b97971e43501fe1488b68dd1892e5217f3acd88c9245e95"
+    }
+  ],
+  "proposed_execution_tool_ref": {
+    "bytes": 13169,
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v4/compress.py",
+    "sha256": "8ab9e15ed02495fb8b62369d9259db30d9986b6e143e1fbad6a6c5dbcbd3ab9a"
+  },
+  "planning_tools": [
+    {
+      "bytes": 10456,
+      "path": "evidence/qualification/transparent-host-cache-compression-candidate-v2/compress.py",
+      "sha256": "33e6ccdee337a51f70338abb14d15a56f4be161b8eb060895c6dd7a4e53c946a"
+    },
+    {
+      "bytes": 13169,
+      "path": "evidence/qualification/transparent-host-cache-compression-candidate-v4/compress.py",
+      "sha256": "8ab9e15ed02495fb8b62369d9259db30d9986b6e143e1fbad6a6c5dbcbd3ab9a"
+    }
+  ],
+  "source_v4_review_ref": {
+    "path": "evidence/qualification/transparent-host-compression-v4-independent-review-v1/review.json",
+    "bytes": 2794,
+    "sha256": "d1cc9573016b0b37e8b3da2aa493eeab5ed0398e41d51cf656deb56417da338a"
+  },
+  "workspace616_peer_review_ref": {
+    "path": "evidence/qualification/transparent-host-compression-workspace-plan-independent-review-v1/review.json",
+    "bytes": 7003,
+    "sha256": "7898b1b38ac828f613d144398857634b2198a9d688daf8fddd57db1089e5dfde"
+  },
+  "protected_reference_review_ref": {
+    "path": "evidence/qualification/transparent-host-compression-actual-plan-v1/root-review.json",
+    "bytes": 19677,
+    "sha256": "5c4bfb303a5e4410860169dd860e48347b4b8008218ea6f072682125f4ad7442"
+  },
+  "counts": {
+    "capture_remaining": 1813,
+    "typed_workspace": 616,
+    "combined": 2429,
+    "protected_refs": 94
+  },
+  "exact_sorted_union_rows_preserved": true,
+  "all_current_metadata_and_unique_physical_paths_inodes_checked": true,
+  "protected_path_inode_collisions": 0,
+  "producer_full_sha_snapshot_all_rows_recorded": true,
+  "logical_bytes": 13434798684,
+  "allocated_bytes_before": 13439856640,
+  "recommendation": "Root may separatelyreviewexactcombinedplan/V4tool/protectedcontext/spacepolicyanduseNEWcombinedtransaction. Do notrewritethe1813/V3planorresumeoldfailedtransaction.",
+  "limits": [
+    "No2429bodyhashredo byreviewer: genuineproducerperformedfreshV4snapshotfullSHA/stat; thisreviewchecksrows/metadataphysicaljoins/receiptstdout/logSHA.",
+    "RecordedV2read-onlyplanningtool for1813, V4for616 andproposedV4executorareSEPARATEprovenance, notrelabelled.",
+    "616peerreviewestablishesfinitecurrent/reusedfreeze/buildpathdisjointness; notexhaustivehistoricalstatsealpreservation. Compressionchangesinode/ctime/flags/allocation; historicalstatseals/deleteproposalsmustrefreshorreconcile.",
+    "NoSDK/operational lock/actualcompression/applyapproval. No48GiBrestorationpromiseorqueryadmission."
+  ],
+  "root_approval": false,
+  "actual_apply_approval": false,
+  "sdk_calls": 0,
+  "locks": 0
+}

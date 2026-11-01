@@ -1,0 +1,15 @@
+{
+  "scope": "METADATA_ONLY_NOT_APPLY_PLAN",
+  "files": [
+    {
+      "path": "AUDIT.md",
+      "bytes": 2377,
+      "sha256": "87a954c98b8e809bd90be877d8b790be51329b789173d8c0cc1816c7dfccdea0"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 336638,
+      "sha256": "0d3043e982a5b209614629180b3c822c5ff1b2363f1e398d1429dee16a8ff85b"
+    }
+  ]
+}

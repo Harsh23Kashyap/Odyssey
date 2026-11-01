@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_REVIEWED_COMPRESSION_SOURCE_NOT_ACTUAL_APPLY_APPROVAL",
+  "findings": [],
+  "source_inventory_ref": {
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v3/inventory.json",
+    "bytes": 756,
+    "sha256": "b3848edf2c87757964d1732530893cc32a4eded1917713247264304d571b5eea"
+  },
+  "source_tool_ref": {
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v3/compress.py",
+    "bytes": 11039,
+    "sha256": "73cd04971951d2819fbf5e26a5f5ec38ff046d5784113c0720da436147c04890"
+  },
+  "test_result": {
+    "exit_code": 0,
+    "collected_cases_passed": 19,
+    "warnings_as_errors": true,
+    "scope": "tinyfakecompression/tempnativeguardfixtures; noactualcompression"
+  },
+  "source_delta_verified": "Onlyfullverifiedsamebytes/metadata+compressedstage-withoutallocatedreduction nowdurablySKIPPED_NO_REDUCTION; originalnotreplaced, stagepreserved, continue. Existingfailure/byte/stat/flags/liveness/space/scopes/protected/review/transactionguardsunchanged. Aggregatecountsderiveactualreturnstatuses, notassumedcompressed.",
+  "actual_reconciliation_assessment": {
+    "status": "SAVED_NATIVE_RECONCILIATION_PROVENANCE_AND_JOURNALS_VERIFIED_NOT_BODY_REHASH",
+    "producer_terminal_ref": {
+      "path": "evidence/actions/b1186a37735e4cf28f5f333889fc0a90/terminal.json",
+      "bytes": 738,
+      "sha256": "d87b6ee7306698f4a0023adba44de1023a95fcb5824e4c3320977382b656936e"
+    },
+    "result_ref": {
+      "path": "evidence/qualification/transparent-host-compression-reconciliation-v1/result.json",
+      "bytes": 534,
+      "sha256": "83acfde523c5b63bbbcb0caf466ceb7b0855629f525aa7ab4f9281a2b792c9a1"
+    },
+    "checker_source_ref": {
+      "path": "evidence/qualification/transparent-host-compression-reconciliation-v1/reconcile.py",
+      "bytes": 2098,
+      "sha256": "147a988f04af1d0022e337bcc6ed4b9acd9578a4b6195268bc82601005ddd75f"
+    },
+    "started_records": 80,
+    "done_records": 79,
+    "failed_records": 1,
+    "recorded_allocated_bytes_saved": 87425024,
+    "failed_original_reported_unchanged": true,
+    "failed_staging_hash_matches_original": true,
+    "old_terminal_still_failed": true,
+    "all_journal_before_sha_and_savings_joins_checked": true,
+    "actual_body_reverification": "PerformedbyactualSUCCEEDEDrootchecker; reviewerreadssavedmetadata/source/receiptsonly, didnotrerun80bodyhash/statchecks."
+  },
+  "limits": [
+    "Noactualcompression/apply/SDK/operational lock orhostcachebodyreads byreviewer.",
+    "SourceGOdoesnotapprovefutureplan/rootreview/protectedcontext orresumeoldfailedtransaction. Freshactualselection/context/rootreviewrequired.",
+    "SKIPPEDmeanspreservedoriginal+stage,nospacebenefit; COMPLETEdoesnotclaimallfilescompressedor48GiBrestored. Actualquerydispatchfloorunchanged.",
+    "Current1900approxmetadataorprior1892plan countdoesnotreplacefutureactualrows/fullhash/liveness/contextproof."
+  ],
+  "actual_apply_approved": false,
+  "root_approval": false
+}

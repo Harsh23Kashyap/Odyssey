@@ -1,0 +1,15 @@
+{
+  "action_id": "f0b002d6bcf345468813ee60943146bc",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/transparent-host-compression-actual-plan-v2/prepare.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793541778006670000,
+  "status": "STARTED",
+  "why": "Fresh read-only remaining five-scope compression plan after separately reconciled V2 failure; unchanged V2 full SHA/stat/lsof planner, flags32 excluded naturally; no blind resume or apply authority."
+}

@@ -1,0 +1,168 @@
+{
+  "action_id": "9cdd8266e7bb477f8cd9f8f740c4dbdc",
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpYWkLon/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py",
+    "--execute",
+    "--subject-ref",
+    "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/actual-subject-current-v3.json",
+    "--review-ref",
+    "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/root-review-current-v3.json"
+  ],
+  "completed_utc_ns": 1793541602242456000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 151090857834,
+  "exit_code": 0,
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py",
+      "sha256": "1370f2790301894913198e89bdc0a037c4c820dfab005808e799627a9fad71d2"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/actual-subject-current-v3.json",
+      "sha256": "d9e06d36019008a8812915c81752f6370e6d225198181ab52fb344f506cef617"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/root-review-current-v3.json",
+      "sha256": "fbb66d4fcb59b1aa14f75d45386ba14a305e14ef77e6cd569a16fa99989d0722"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/source/freeze.json",
+      "sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/build/manifest.json",
+      "sha256": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/telemetry-allocation-x86.json",
+      "sha256": "797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/controller.py",
+      "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_runtime_binding.json",
+      "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_binding.json",
+      "sha256": "b6c5896ebf96cb981668b3a45d14f59f3e17babbbba921a89c213d1b5ada8078"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/archive_auditor_binding.json",
+      "sha256": "057df2335ec98307ef470281dc6482d1c59e1f163b72d6ed2b993e1f569165c5"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_auditor_contract.json",
+      "sha256": "cfe8290a23e97f2f9354affa48e0a4ec5b88e9f73283e8886771cece7b6f634c"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/calibration_epoch_auditor_review.json",
+      "sha256": "d7dab64545f32fc9df6c8f40e14bf371665b09a54c7c08d6fa2e900f2ffc73df"
+    }
+  ],
+  "operation": "deploy",
+  "outputs": [
+    {
+      "bytes": 57003,
+      "path": "evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/index.json",
+      "sha256": "92205dedef61205332cb570acd2370b990d5b1f3a18c350bfb66330c030ef366"
+    },
+    {
+      "bytes": 4456551,
+      "path": "evidence/actions/be7a35ca2b2c4e5ba15f649c4bf33198/terminal.json",
+      "sha256": "bdadb7c3cea0234120f819c3ca9b17d60bcf80486d13a7e17f7053b06dc0dfb3"
+    },
+    {
+      "bytes": 17441,
+      "path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/index.json",
+      "sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d"
+    },
+    {
+      "bytes": 697,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-00.json",
+      "sha256": "2c69bc48f683846c5356a81fd38bc66da891652ab2482846dfbb9a034d659f4e"
+    },
+    {
+      "bytes": 1610,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-01.json",
+      "sha256": "b34e8bdee4c6df7affc7ac80db6e771002c4c10d5ce8c413e1dbd1a9ec422ef6"
+    },
+    {
+      "bytes": 2686,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-02.json",
+      "sha256": "b9b1a5d8ceef808ddd0cc46d70fe4a1c410c98126b329062d809a971403df77a"
+    },
+    {
+      "bytes": 806,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-03.json",
+      "sha256": "3f0f2372470ea96793d61b63f1b2351f258442b4e351286cc64d48ae7be4c180"
+    },
+    {
+      "bytes": 2686,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-04.json",
+      "sha256": "a3393840fe161e4f0744b6c78c8469ab4f8b23b1aa82c5125ec1e78dd45c7598"
+    },
+    {
+      "bytes": 806,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-05.json",
+      "sha256": "9547b743ddb95a17b7a68f73487cde4214dfacce3a9b51d83d97a629c6be8796"
+    },
+    {
+      "bytes": 2686,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-06.json",
+      "sha256": "965cb875510c9f331a4fb116a08f960817a7d69db8766f8a5270a440a9dc4d6c"
+    },
+    {
+      "bytes": 806,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-07.json",
+      "sha256": "e4642d0cbf3c13d3101bbc2eb84bceb2a681bff1a36787406fae6789ce0064e4"
+    },
+    {
+      "bytes": 2691,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-08.json",
+      "sha256": "842d81e96ea88fc30a667f0a80988dc94ec774458a336f16b861e48c4fa414df"
+    },
+    {
+      "bytes": 807,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/read-api-09.json",
+      "sha256": "3a3da1f9e32744b48903f5ec5d985e1b67081b395e39200045ccec738bac1e42"
+    },
+    {
+      "bytes": 484,
+      "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/auth-refresh.json",
+      "sha256": "b91c1b85216961a4894a3443bc86e2c05851c980786b8fad60b89c1862155942"
+    }
+  ],
+  "result": {
+    "controller_generation_bridge": {
+      "cloud_admission": false,
+      "controller_build_manifest_sha256": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5",
+      "controller_source_freeze_sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+      "identical_native_inputs": true,
+      "native_input_files": 24413,
+      "runtime_identity": {
+        "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+        "function_prefix": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33",
+        "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+        "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+        "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+      }
+    },
+    "functions": 4,
+    "native_auth_refresh_count": 1,
+    "query_invocations": 0,
+    "retained_calibration_read_api_count": 10,
+    "telemetry_extension_status": "DEPLOYED"
+  },
+  "schema_version": 3,
+  "started_utc_ns": 1793541451066234000,
+  "status": "SUCCEEDED",
+  "why": "Read-only native adoption of existing qualified4e calibration functions, exactcurrentcontrollerbridge; no invoke/create/update."
+}

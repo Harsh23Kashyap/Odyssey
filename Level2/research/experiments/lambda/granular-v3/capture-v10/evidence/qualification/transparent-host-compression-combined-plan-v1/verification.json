@@ -1,0 +1,13 @@
+{
+  "files": 2429,
+  "plan_ref": {
+    "bytes": 897732,
+    "path": "evidence/qualification/transparent-host-compression-combined-plan-v1/plan.json",
+    "sha256": "87799b144986867fda43385b3a869a02a049900ded315322b9f3c52d00b75067"
+  },
+  "protected_path_inode_collisions": 0,
+  "protected_refs_verified": 94,
+  "query_calls": 0,
+  "source_plan_rows_preserved": true,
+  "status": "COMBINED_ACTUAL_PLAN_FRESH_BYTES_AND_METADATA_VERIFIED_NOT_APPROVAL"
+}

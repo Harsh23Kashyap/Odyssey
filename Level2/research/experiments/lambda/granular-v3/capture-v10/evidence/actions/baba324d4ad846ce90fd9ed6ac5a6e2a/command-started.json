@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/transparent-host-cache-compression-candidate-v2/compress.py",
+    "--root",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "--plan",
+    "evidence/qualification/transparent-host-compression-actual-plan-v1/plan.json",
+    "--plan-sha256",
+    "825b62c47ba68d4bf4b07a044ab348a89b15a96182d5396e331ec251e2cb2068",
+    "--execute-reviewed-compression",
+    "--review",
+    "evidence/qualification/transparent-host-compression-actual-plan-v1/root-review.json",
+    "--review-sha256",
+    "5c4bfb303a5e4410860169dd860e48347b4b8008218ea6f072682125f4ad7442",
+    "--transaction-relative",
+    "evidence/qualification/transparent-host-compression-transactions/actual-reviewed-v2-1"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793541637336453000,
+  "status": "STARTED"
+}

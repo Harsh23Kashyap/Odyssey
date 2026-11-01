@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_ACTUAL_REMAINING_COMPRESSION_PLAN_RECOMMENDATION_NOT_ROOT_APPROVAL",
+  "findings": [],
+  "actual_plan_ref": {
+    "path": "evidence/qualification/transparent-host-compression-actual-plan-v2/plan.json",
+    "bytes": 627573,
+    "sha256": "1da2049243014560b641e3485b3beedf900f322701f95c9893e6e8e2d2733f70"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/f0b002d6bcf345468813ee60943146bc/terminal.json",
+    "bytes": 791,
+    "sha256": "e5c94b0591672695985c67d2bc45e54dd50330f8ce11229b20b9bb3a2319b302"
+  },
+  "prior_plan_ref": {
+    "path": "evidence/qualification/transparent-host-compression-actual-plan-v1/plan.json",
+    "bytes": 655518,
+    "sha256": "825b62c47ba68d4bf4b07a044ab348a89b15a96182d5396e331ec251e2cb2068"
+  },
+  "protected_context_ref": {
+    "path": "evidence/qualification/transparent-host-compression-protected-context-v1/context.proposed.json",
+    "bytes": 40399,
+    "sha256": "4b8bd00d8df38cdd2ba55f4fcf3ec1562d9fe3c3e95fdeaa7bca1146628cfbad"
+  },
+  "recorded_readonly_planning_tool_ref": {
+    "bytes": 10456,
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v2/compress.py",
+    "sha256": "33e6ccdee337a51f70338abb14d15a56f4be161b8eb060895c6dd7a4e53c946a"
+  },
+  "proposed_v3_execution_tool_ref": {
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v3/compress.py",
+    "bytes": 11039,
+    "sha256": "73cd04971951d2819fbf5e26a5f5ec38ff046d5784113c0720da436147c04890"
+  },
+  "old_plan_rows": 1892,
+  "prior_done_excluded": 79,
+  "fresh_remaining_rows": 1813,
+  "exact_old_minus_done_vector_verified": true,
+  "remaining_rows_identical_original_before_identity": true,
+  "failed_unreplaced_row_included": true,
+  "all_current_selected_stat_flags_allocation_ancestor_symlink_checks_passed": true,
+  "all_selected_nlink1_unique_inodes_protected_disjoint": true,
+  "protected_current_stat_identity_absence_and_ack_checked": true,
+  "logical_bytes": 7259807884,
+  "allocated_bytes": 7263551488,
+  "provenance_note": "Actualfreshplan honestlyrecordsV2readonlyplanner33e6; futureV3executor73cd isSEPARATEexactrootreviewtoolbinding. Do not rewritetheplan orrelabelembeddedV2toolref. Plan/snapshot schema andfive scopes unchanged.",
+  "recommendation": "Afterrootfresh1813bodyhashchecks andexactprotectedcontext/toolreview, useNEWV3transactionnotresumeoldfailedV2. Preserve79DONEexclusion/failedunreplacedroweligibility; sourceGOaloneisnotapplyauthority.",
+  "limits": [
+    "Reviewercheckedcompletevector/currentstat/inode/symlinks/protectedmetadataandnativeproducercommand/logSHA; NO1813bodyhashredo.",
+    "Protectedcontextmatchedcurrentknownhash-associatedinode/size/mode/ctime/mtime identities, notnewfullprotectedbodyhashpass.",
+    "Noactualapply/SDK/operational lock ormutation; noqueryadmission/floorrestorationpromise."
+  ],
+  "actual_apply_approval": false,
+  "sdk_calls": 0,
+  "locks": 0
+}

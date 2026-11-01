@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_METADATA_PLAN_AND_PROTECTED_DISJOINTNESS_NOT_APPLY_AUTHORITY",
+  "findings": [],
+  "plan_ref": {
+    "path": "evidence/qualification/transparent-host-compression-workspace-plan-v1/plan.json",
+    "bytes": 270627,
+    "sha256": "49f0c7bd2c07a5d96b97971e43501fe1488b68dd1892e5217f3acd88c9245e95"
+  },
+  "context_ref": {
+    "path": "evidence/qualification/transparent-host-compression-workspace-plan-v1/context.json",
+    "bytes": 1586,
+    "sha256": "6c3915dbc2e64745bfc94bbfbe6e77f82e9224031225458ba9fbd6a75773b8ba"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v4/compress.py",
+    "bytes": 13169,
+    "sha256": "8ab9e15ed02495fb8b62369d9259db30d9986b6e143e1fbad6a6c5dbcbd3ab9a"
+  },
+  "source_independent_review_ref": {
+    "path": "evidence/qualification/transparent-host-compression-v4-independent-review-v1/review.json",
+    "bytes": 2794,
+    "sha256": "d1cc9573016b0b37e8b3da2aa493eeab5ed0398e41d51cf656deb56417da338a"
+  },
+  "producer_refs": [
+    {
+      "path": "evidence/actions/b141e889e11d401ab4bb03d9e69ea4af/started.json",
+      "bytes": 662,
+      "sha256": "4eb08492eb623a5a062f7a1c91aad9116959b1071303e8537432fa7accb64971"
+    },
+    {
+      "path": "evidence/actions/b141e889e11d401ab4bb03d9e69ea4af/terminal.json",
+      "bytes": 787,
+      "sha256": "3359f9ee29e6ad2c7e3fdc532502ec26a99f0bceec3f56e12f1a9489f638252d"
+    },
+    {
+      "path": "evidence/actions/b141e889e11d401ab4bb03d9e69ea4af/command-started.json",
+      "bytes": 329,
+      "sha256": "0a8cae552be5edd8f1a316ca93221cd7706197246c52f5b3cf9a95fd6ec0d473"
+    },
+    {
+      "path": "evidence/actions/b141e889e11d401ab4bb03d9e69ea4af/command-exit.json",
+      "bytes": 367,
+      "sha256": "5b424f1e247d4cddfadeb12e6cca2b89393e85cbef8b80dda456d3fd1659b849"
+    },
+    {
+      "path": "evidence/actions/b141e889e11d401ab4bb03d9e69ea4af/command.stdout.log",
+      "bytes": 443,
+      "sha256": "6029a7ad9b1973a6321a94d8bc399fedf5f0c0b6ebaf90017766d2e108c8e9ec"
+    },
+    {
+      "path": "evidence/actions/b141e889e11d401ab4bb03d9e69ea4af/command.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "verified": {
+    "selected_files": 616,
+    "scope_count": 7,
+    "allocated_bytes": 6176305152,
+    "logical_bytes": 6174990800,
+    "fresh_metadata_matches_all_rows": true,
+    "selected_symlink_hardlink_flag_or_foreign_device_count": 0,
+    "physical_path_and_inode_duplicates": 0,
+    "protected_paths_and_inodes_checked": 97,
+    "protected_overlap_count": 0,
+    "source_path_closure_metadata": [
+      {
+        "metadata_ref": {
+          "path": "evidence/source/freeze.json",
+          "bytes": 15135345,
+          "sha256": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25"
+        },
+        "artifact_rows": 45971,
+        "live_and_archived_path_count": 46031,
+        "selected_path_overlaps": 0
+      },
+      {
+        "metadata_ref": {
+          "path": "evidence/source/objects/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f",
+          "bytes": 7877068,
+          "sha256": "8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f"
+        },
+        "artifact_rows": 24523,
+        "live_and_archived_path_count": 45418,
+        "selected_path_overlaps": 0
+      },
+      {
+        "metadata_ref": {
+          "path": "evidence/source/objects/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+          "bytes": 15030096,
+          "sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74"
+        },
+        "artifact_rows": 45657,
+        "live_and_archived_path_count": 45903,
+        "selected_path_overlaps": 0
+      }
+    ],
+    "qualified_build_metadata_refs": [
+      {
+        "path": "evidence/build/manifest.json",
+        "bytes": 7610,
+        "sha256": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5"
+      },
+      {
+        "path": "evidence/source/objects/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+        "bytes": 7610,
+        "sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e"
+      },
+      {
+        "path": "evidence/source/objects/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8",
+        "bytes": 7610,
+        "sha256": "223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8"
+      }
+    ],
+    "per_scope": {
+      "Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug": {
+        "files": 36,
+        "allocated_bytes": 56008704
+      },
+      "Level2/research/experiments/lambda/granular-v3/capture-v9/crates/granular-trace/target/debug": {
+        "files": 24,
+        "allocated_bytes": 52604928
+      },
+      "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/crates/granular-trace/target/debug": {
+        "files": 24,
+        "allocated_bytes": 43208704
+      },
+      "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug": {
+        "files": 194,
+        "allocated_bytes": 1392504832
+      },
+      "Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2/crates/granular-trace/target/debug": {
+        "files": 26,
+        "allocated_bytes": 63201280
+      },
+      "Level2/research/experiments/lambda/granular-v3/crates/granular-trace/target/debug": {
+        "files": 78,
+        "allocated_bytes": 143704064
+      },
+      "Level2/tpch-benchmark/target/debug": {
+        "files": 234,
+        "allocated_bytes": 4425072640
+      }
+    }
+  },
+  "historical_stat_seal_conclusion": {
+    "current_and_reused_qualified_source_build_package_paths_selected": false,
+    "historical_stat_observations": "Remain truthful historical observations at their original timestamps; compression changes inode/ctime/flags, so they must never be relabelled as current or silently reused for future metadata qualification.",
+    "future_requirement": "Fresh plan/per-file final checks and exact root acknowledgement of stale historical/delete metadata; no history rewritten.",
+    "exhaustive_all_workspace_historical_stat_reference_census_performed": false
+  },
+  "limits": [
+    "No existing selected body hash/read redo; root separately fresh-hashes all616. Recorded producer performed original fullSHA/lsof; this review checks recorded plan/action joins and freshmetadata only.",
+    "Current03ce and mapped4e/8e freeze path closure plus current/reused build locator disjointness checked; no full worker/native verification rerun.",
+    "No reserve/confirmation body reads, SDK, locks, compression, deletion or apply approval.",
+    "Generic record_command outputs empty; stdout/child-exit hash chain supplies plan/context linkage. Standalone producer source was not an explicit action.inputs snapshot; current source/tool hash and native argv corroborate limited engineering provenance, not scientific admission."
+  ]
+}

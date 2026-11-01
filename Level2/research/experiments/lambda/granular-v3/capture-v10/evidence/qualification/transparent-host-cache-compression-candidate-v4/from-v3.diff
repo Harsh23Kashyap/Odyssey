@@ -1,0 +1,74 @@
+--- v3/compress.py
++++ v4/compress.py
+@@ -22,8 +22,33 @@
+ def scoped(rel):
+  p=Path(rel)
+  return 'release' not in p.parts and any(p!=Path(s) and p.is_relative_to(Path(s)) for s in SCOPES)
++CAPTURE_SUFFIX=('Level2','research','experiments','lambda','granular-v3','capture-v10')
++WORKSPACE_DEBUG_SCOPES=(
++ 'Level2/research/experiments/lambda/granular-v3/capture-v3/crates/granular-trace/target/debug',
++ 'Level2/research/experiments/lambda/granular-v3/capture-v9/crates/granular-trace/target/debug',
++ 'Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/crates/granular-trace/target/debug',
++ 'Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1/target/debug',
++ 'Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2/crates/granular-trace/target/debug',
++ 'Level2/research/experiments/lambda/granular-v3/crates/granular-trace/target/debug',
++ 'Level2/tpch-benchmark/target/debug')
++def selected_path(root,locator):
++ """Typed finite workspace cache paths never widen ordinary evidence safe()."""
++ root=Path(root)
++ if isinstance(locator,str):
++  need(scoped(locator),'FOREIGN_SCOPE');p=safe(root,locator)
++ else:
++  need(isinstance(locator,dict)and set(locator)=={'kind','relative_path'}and locator['kind']=='WORKSPACE_DEBUG_CACHE_V1','BAD_WORKSPACE_LOCATOR')
++  need(not root.is_symlink()and root==root.resolve()and tuple(root.parts[-6:])==CAPTURE_SUFFIX,'EXACT_CAPTURE_ROOT_REQUIRED')
++  anchor=root.parents[5];need(anchor/root.relative_to(anchor)==root,'WORKSPACE_ANCHOR')
++  rel=locator['relative_path'];need(isinstance(rel,str),'BAD_WORKSPACE_LOCATOR');r=Path(rel)
++  need(not r.is_absolute()and '..'not in r.parts and 'release'not in r.parts and any(r!=Path(s)and r.is_relative_to(Path(s))for s in WORKSPACE_DEBUG_SCOPES),'FOREIGN_WORKSPACE_SCOPE')
++  p=safe(anchor,rel)
++ # Copy staging must be on same filesystem as target and operational root.
++ need(p.lstat().st_dev==root.stat().st_dev,'SELECTED_FILESYSTEM_MISMATCH')
++ return p
++
+ def snapshot(root,rel):
+- need(scoped(rel),'FOREIGN_SCOPE');p=safe(root,rel);s=p.lstat()
++ p=selected_path(root,rel);s=p.lstat()
+  need(stat.S_ISREG(s.st_mode) and s.st_uid==os.getuid() and s.st_nlink==1,'NOT_OWN_REGULAR_SINGLE_LINK')
+  need(getattr(s,'st_flags',0)==0,'FLAGS_NOT_ZERO')
+  need(256*1024<=s.st_size<=256*1024**2,'SIZE_BOUND')
+@@ -71,18 +96,19 @@
+  try:os.fsync(fd)
+  finally:os.close(fd)
+ def plan(root,paths):
+- need(0<len(paths)<=MAX_FILES and len(set(paths))==len(paths),'PLAN_BOUND')
++ need(0<len(paths)<=MAX_FILES and len({encoded(x)for x in paths})==len(paths),'PLAN_BOUND')
+  no_writers(root)
+  rows=[]
+- for rel in sorted(paths):
+-  row=snapshot(root,rel);closed(safe(root,rel));rows.append(row)
++ for rel in sorted(paths,key=encoded):
++  row=snapshot(root,rel);closed(selected_path(root,rel));rows.append(row)
+  return {'schema':'FINITE_HOST_COMPRESSION_PLAN_V1','rows':rows,'source_only_not_approval':True,'pending_delete_proposals_become_stale_after_apply':True}
+ 
+ def one(root,row,tx,number,policy=None):
+  """Called only by locked reviewed transaction. Never blind-resume STARTED files."""
+- rel=row['path'];p=safe(root,rel);no_writers(root);closed(p)
++ rel=row['path'];p=selected_path(root,rel);no_writers(root);closed(p)
+  need(snapshot(root,rel)==row,'SOURCE_DRIFT');space(root,row['bytes']*2,policy)
+  stage=tx/(str(number)+'.compressed');start=tx/(str(number)+'.STARTED.json')
++ need(tx.stat().st_dev==p.stat().st_dev,'STAGING_FILESYSTEM_MISMATCH')
+  need(not stage.exists() and not stage.is_symlink(),'STAGING_EXISTS')
+  create(start,{'row':row,'staging':stage.name,'policy':'NO_BLIND_RESUME_RECONCILE_START_AND_DONE'})
+  try:
+@@ -115,8 +141,10 @@
+  need(review.get('census_v4_terminal_ref') and review.get('ack_relative'),'CENSUS_TERMINAL_AND_ACK_REQUIRED')
+  census_terminal(root,review)
+  policy=review.get('restoration_space_policy');need(policy is not None,'RESTORATION_ALLOWANCE_REQUIRED');space(root,0,policy)
+- rows=document['rows'];need(document.get('schema')=='FINITE_HOST_COMPRESSION_PLAN_V1' and 0<len(rows)<=MAX_FILES and len({x['path'] for x in rows})==len(rows),'BAD_PLAN')
+- need(not {r['path'] for r in rows} & {r['path'] for r in protected},'SELECTED_PROTECTED_OVERLAP')
++ rows=document['rows'];need(document.get('schema')=='FINITE_HOST_COMPRESSION_PLAN_V1' and 0<len(rows)<=MAX_FILES and len({encoded(x['path'])for x in rows})==len(rows),'BAD_PLAN')
++ selected={selected_path(root,r['path']).resolve()for r in rows};protected_paths={safe(root,r['path']).resolve()for r in protected}
++ need(not selected & protected_paths,'SELECTED_PROTECTED_OVERLAP')
++ need(not {(p.stat().st_dev,p.stat().st_ino)for p in selected}&{(p.stat().st_dev,p.stat().st_ino)for p in protected_paths},'SELECTED_PROTECTED_INODE_OVERLAP')
+  # Existing unchanged native lock; no caller-supplied lock boolean.
+  import sys
+  sys.path.insert(0,str(root/'python'))

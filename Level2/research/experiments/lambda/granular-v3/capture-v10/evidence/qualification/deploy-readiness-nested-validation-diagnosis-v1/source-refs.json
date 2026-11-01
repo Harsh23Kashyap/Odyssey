@@ -1,0 +1,42 @@
+[
+  {
+    "path": "python/controller.py",
+    "bytes": 179922,
+    "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+  },
+  {
+    "path": "python/campaign.py",
+    "bytes": 86417,
+    "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+  },
+  {
+    "path": "python/archive.py",
+    "bytes": 22679,
+    "sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1"
+  },
+  {
+    "path": "python/calibration_epoch_runtime.py",
+    "bytes": 9982,
+    "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+  },
+  {
+    "path": "python/calibration_epoch_admission.py",
+    "bytes": 24495,
+    "sha256": "db2aa79ad6f8e2b42d27e90bc83b34b9c45440a243fe51b5dbfc17fcbfa71528"
+  },
+  {
+    "path": "python/presend_resolution.py",
+    "bytes": 10405,
+    "sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51"
+  },
+  {
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py",
+    "bytes": 12573,
+    "sha256": "1370f2790301894913198e89bdc0a037c4c820dfab005808e799627a9fad71d2"
+  },
+  {
+    "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py",
+    "bytes": 15929,
+    "sha256": "8f6ad6d9117983bba752650074dff2dc24b603d031dac4851e239aa3327ea2b5"
+  }
+]

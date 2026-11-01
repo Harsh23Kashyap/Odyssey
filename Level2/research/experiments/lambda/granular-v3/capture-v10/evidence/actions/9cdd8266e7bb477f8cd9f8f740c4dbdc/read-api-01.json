@@ -1,0 +1,44 @@
+{
+  "operation": "GetLayerVersion",
+  "redactions": [
+    {
+      "field": "response.Content.Location",
+      "reason": "TEMPORARY_AUTHENTICATED_DOWNLOAD_URL_NOT_NEEDED_FOR_NATIVE_CONFIG_VALIDATION"
+    }
+  ],
+  "request": {
+    "LayerName": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-telemetry",
+    "VersionNumber": 1
+  },
+  "response": {
+    "CompatibleArchitectures": [
+      "x86_64"
+    ],
+    "CompatibleRuntimes": [
+      "provided.al2023"
+    ],
+    "Content": {
+      "CodeSha256": "YT2C6ZUHXlcSNjJp0/VqV3kIo0+g7m7beo275/qinbc=",
+      "CodeSize": 5840594,
+      "Location": "REDACTED_PRESIGNED_DOWNLOAD_LOCATOR"
+    },
+    "CreatedDate": "2026-10-31T10:40:24.344+0000",
+    "Description": "campaign=lambda-granular-v3-capture-r10;source=4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74;sha256=613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "LayerArn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-telemetry",
+    "LayerVersionArn": "arn:aws:lambda:us-west-1:356764711652:layer:harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-telemetry:1",
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "connection": "keep-alive",
+        "content-length": "2751",
+        "content-type": "application/json",
+        "date": "Sun, 01 Nov 2026 13:59:59 GMT",
+        "x-amzn-requestid": "a3800468-3ab7-4b9c-9688-8ddb69e2dcb4"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "a3800468-3ab7-4b9c-9688-8ddb69e2dcb4",
+      "RetryAttempts": 0
+    },
+    "Version": 1
+  },
+  "service": "lambda"
+}

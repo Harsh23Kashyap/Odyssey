@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_TYPED_WORKSPACE_COMPRESSION_SOURCE_NOT_ACTUAL_APPLY_APPROVAL",
+  "findings": [],
+  "inventory_ref": {
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v4/inventory.json",
+    "bytes": 766,
+    "sha256": "83dadfa79977dd09f6ce9cee819ca0f0d3d925ff08f054a4bf4613ed1db640b1"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v4/compress.py",
+    "bytes": 13169,
+    "sha256": "8ab9e15ed02495fb8b62369d9259db30d9986b6e143e1fbad6a6c5dbcbd3ab9a"
+  },
+  "test_result": {
+    "collected_cases_passed": 24,
+    "warnings_as_errors": true,
+    "scope": "tinytemporaryfixture/fakecompressioncontrols; noactualselectedcachemutation"
+  },
+  "verified_delta": [
+    "Ordinarysafe/evidence/protected/transactionpathresolver remainsrootcontained. Typedselected_path isseparateandacceptsEXACTkind+relative_path schema, canonicalcapture-v10suffix/rootresolvedanchor andonly7literalworkspaceDebugsubtrees. Old5stringscope remainsunchanged.",
+    "Planrowkeys canonicalJSONencoded supportsdictlocators; plan/snapshot/one/applyallroute selectedfilesvia selected_path. No JSONdict convertedintoordinarysafe() path bymistake.",
+    "Absolute/parent/release/foreign/wrongkind/symlink/device/hardlinkrefusals; selectedfileregularownednlink1/zero_flags/size/fullSHA/stat checks unchanged. Stageandtargetandoperationalrootmustsharedevice.",
+    "Protectedoverlap nowcomparesresolvedphysicalpathsand(dev,ino); ordinarynativeROOTlock/STOPACK/census/protectedbeforeafter/txmetadata namespace unchanged.",
+    "Stagingpreservation/skipNO_REDUCTION andallotherfailureabort behavior retained; typedworkspaceisnotretroactiveexpansionofcurrentlyrunningV3plan."
+  ],
+  "limits": [
+    "SourceGOonly, notanyactual7directoryfileplan/rootreview/context/apply. Genuinefreshplan/fullhash/stat/lsof/source/protectedchecksrequired.",
+    "Byte-preservingcompressionchangesinode/ctime/flags/allocatedbytes; oldstat-boundseals/deleteproposalscanbecomestale andmustbereconciledexplicitly. No reuseofhistoricalstatsealsascurrent.",
+    "Existingcampaignlockserializesnativecaptureonly; freshglobalcompiler/lsof/perfiledriftguards remainrequiredforworkspacecaches. Notatomicproofofabsenceofeveryexternalwriter.",
+    "CanonicalJSONuniqueness islocator-vectoruniqueness, notuniversalfilesystemaliasproof. Actualplanreviewshoulddeduplicatecanonicalphysicaltargets; hardlinksrefuse andduplicatecompressedtargetwouldfailclosedonsecondfreshsnapshot.",
+    "No universalreferenceabsence/reclaimfloor/productionqueryadmissionclaim. All7workspaceprefixesarefinitehostcache scopes, releaseexcluded."
+  ],
+  "actual_scope_or_plan_approved": false,
+  "sdk_calls": 0,
+  "locks": 0,
+  "existing_files_modified": false
+}

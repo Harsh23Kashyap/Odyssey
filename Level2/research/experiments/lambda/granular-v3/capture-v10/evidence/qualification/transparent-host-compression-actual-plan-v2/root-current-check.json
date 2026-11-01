@@ -1,0 +1,10 @@
+{
+  "logical_bytes": 7259807884,
+  "old_failed_transaction_resumed": false,
+  "plan_sha256": "1da2049243014560b641e3485b3beedf900f322701f95c9893e6e8e2d2733f70",
+  "protected_collision_count": 0,
+  "protected_refs_verified": 94,
+  "status": "ACTUAL_REMAINING_PLAN_ROOT_BYTES_AND_METADATA_VERIFIED_NOT_APPLY",
+  "tool_sha256": "73cd04971951d2819fbf5e26a5f5ec38ff046d5784113c0720da436147c04890",
+  "verified_files": 1813
+}

@@ -1,0 +1,15 @@
+{
+  "action_id": "48e06364c0a04b929b9c08bcad64ab52",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/transparent-host-compression-combined-plan-v1/prepare.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793542159173388000,
+  "status": "STARTED",
+  "why": "Derive exact union of separately recorded remaining and workspace compression plans, freshhash all2429selectedbodies/protectedrefs and rejectphysicalaliases; no apply or query"
+}

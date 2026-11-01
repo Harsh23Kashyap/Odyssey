@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_ACTUAL_READONLY_CALIBRATION_DEPLOY_ADOPTION_VERIFIED_NOT_QUERY_ADMISSION",
+  "findings": [],
+  "subject_ref": {
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/actual-subject-current-v3.json",
+    "bytes": 67215,
+    "sha256": "d9e06d36019008a8812915c81752f6370e6d225198181ab52fb344f506cef617"
+  },
+  "native_terminal_ref": {
+    "path": "evidence/actions/9cdd8266e7bb477f8cd9f8f740c4dbdc/terminal.json",
+    "bytes": 8937,
+    "sha256": "0eca40d6b28a8d27c85ddbac25126affa3dd2b2d036fba4b6912f5d93ae96054"
+  },
+  "outer_terminal_ref": {
+    "path": "evidence/actions/387d5d03e85541098772ecb33721f200/terminal.json",
+    "bytes": 1247,
+    "sha256": "c0b681b7ac8bfc40f7fe741730fdfa1c7064a201a1bb3e7c42de0a535171f717"
+  },
+  "deploy_gate_ref": {
+    "path": "evidence/gates/deploy.json",
+    "bytes": 283,
+    "sha256": "7939d98d430f8ea17d5d5b4ee5f01ff5223cb72dd6cc9ec3707189b0a12db52d"
+  },
+  "verified_read_api_count": 10,
+  "native_auth_refresh_count": 1,
+  "query_invocations": 0,
+  "protected_entries_unchanged": 14,
+  "ordinary_ledgers": 7,
+  "audit_ledgers": 4,
+  "stop_and_both_indexes_unchanged": true,
+  "ack_absent": true,
+  "returned_calibration_index_matches_subject": true,
+  "returned_controller_bridge_matches_subject": true,
+  "prior_generic_receipt_and_index_preserved_as_outputs": true,
+  "redaction_checks": {
+    "layer_presigned_location_replaced_before_persist": true,
+    "all_other_native_layer_identity_fields_checked": true,
+    "proofs_no_signed_url_query_parameters": true,
+    "auth_closed_metadata_keys_only": true,
+    "auth_request_token_response_or_credential_values_not_stored_in_proof": true,
+    "actual_secret_values_read_or_compared": false
+  },
+  "current_controller_source": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+  "current_controller_build": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5",
+  "retained_calibration_runtime": {
+    "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33",
+    "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "limits": [
+    "Read-onlysavedresponse/metadata/fullprotectedledgerbytehashreview; no SDK/nativevalidator rerun/rootlock/gatewrite.",
+    "Originalnativecontroller performedcompletequalifiedconfig/layer/tagvalidation; independentreviewjoins savedexplicitidentityfields withoutnewAWSread.",
+    "Credentialsnotinspected; redactionverifiedbyclosedproofschemaandabsenceofpresignedquerypatterns, notbyreadingsecretcache.",
+    "Nativeadoptiondoesnotinvokequeries oradmitmain; zero-nativegatechecks remainseparate."
+  ],
+  "sdk_calls": 0,
+  "locks": 0,
+  "gates_written": false
+}

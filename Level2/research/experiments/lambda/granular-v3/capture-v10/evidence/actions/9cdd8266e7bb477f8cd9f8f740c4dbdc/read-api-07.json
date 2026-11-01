@@ -1,0 +1,26 @@
+{
+  "operation": "ListTags",
+  "redactions": [],
+  "request": {
+    "Resource": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m6144"
+  },
+  "response": {
+    "ResponseMetadata": {
+      "HTTPHeaders": {
+        "connection": "keep-alive",
+        "content-length": "137",
+        "content-type": "application/json",
+        "date": "Sun, 01 Nov 2026 14:00:01 GMT",
+        "x-amzn-requestid": "45dd6500-f152-4ac4-aebc-cb84b5e0ac54"
+      },
+      "HTTPStatusCode": 200,
+      "RequestId": "45dd6500-f152-4ac4-aebc-cb84b5e0ac54",
+      "RetryAttempts": 0
+    },
+    "Tags": {
+      "campaign": "lambda-granular-v3-capture-r10",
+      "source_freeze": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74"
+    }
+  },
+  "service": "lambda"
+}

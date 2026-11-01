@@ -1,0 +1,28 @@
+--- v2/compress.py
++++ v3/compress.py
+@@ -92,9 +92,12 @@
+   need((s.st_size,stat.S_IMODE(s.st_mode),s.st_uid,s.st_gid,s.st_mtime_ns)==(row['bytes'],row['mode'],row['uid'],row['gid'],row['mtime_ns']),'COPY_METADATA_MISMATCH')
+   need(getattr(s,'st_flags',0)==32,'COPY_NOT_COMPRESSED')
+   need(digest(stage)==row['sha256'],'COPY_HASH_MISMATCH')
+-  need(s.st_blocks*512<row['allocated_bytes'],'NO_ALLOCATED_REDUCTION')
+   with stage.open('rb') as f:os.fsync(f.fileno())
+   no_writers(root);closed(p);need(snapshot(root,rel)==row,'SOURCE_DRIFT_BEFORE_REPLACE');space(root,0,policy)
++  if s.st_blocks*512>=row['allocated_bytes']:
++   skipped={'path':rel,'sha256':row['sha256'],'bytes':row['bytes'],'before':row,'staging':stage.name,'staging_sha256':digest(stage),'staging_allocated_bytes':s.st_blocks*512,'status':'SKIPPED_NO_REDUCTION','original_replaced':False,'staging_preserved':True}
++   need(skipped['staging_sha256']==row['sha256'],'COPY_HASH_CHANGED_BEFORE_SKIP')
++   create(tx/(str(number)+'.SKIPPED.json'),skipped);return skipped
+   os.replace(stage,p);fsync(p.parent)
+   a=p.lstat();need(digest(p)==row['sha256'] and a.st_size==row['bytes'],'POST_REPLACE_BYTES_MISMATCH')
+   done={'path':rel,'sha256':row['sha256'],'bytes':row['bytes'],'before':row,'after':{'inode':a.st_ino,'ctime_ns':a.st_ctime_ns,'flags':getattr(a,'st_flags',0),'allocated_bytes':a.st_blocks*512},'status':'SAME_BYTES_PATH_COMPRESSED','delete_proposals_stale':True}
+@@ -127,8 +130,9 @@
+   tx=safe(root,tx_relative);need(tx_relative.startswith('evidence/qualification/transparent-host-compression-transactions/'),'BAD_TX_NAMESPACE');tx.mkdir(parents=True,exist_ok=False);fsync(tx.parent)
+   create(tx/'INTENT.json',{'plan':document,'review':review,'protected_refs':protected})
+   try:
+-   for i,row in enumerate(rows):invariant();one(root,row,tx,i,policy)
+-   invariant();space(root,0,policy);create(tx/'TERMINAL.json',{'status':'COMPLETE_SAME_BYTES_AND_PATHS','files':len(rows),'pending_delete_proposals_stale':True})
++   outcomes=[]
++   for i,row in enumerate(rows):invariant();outcomes.append(one(root,row,tx,i,policy))
++   invariant();space(root,0,policy);create(tx/'TERMINAL.json',{'status':'COMPLETE_SAME_BYTES_AND_PATHS','files':len(rows),'compressed_files':sum(x['status']=='SAME_BYTES_PATH_COMPRESSED'for x in outcomes),'skipped_no_reduction_files':sum(x['status']=='SKIPPED_NO_REDUCTION'for x in outcomes),'pending_delete_proposals_stale':True})
+   except BaseException:
+    create(tx/'TERMINAL.json',{'status':'FAILED_REQUIRES_EXACT_RECONCILIATION_NO_RESUME'});raise
+ 

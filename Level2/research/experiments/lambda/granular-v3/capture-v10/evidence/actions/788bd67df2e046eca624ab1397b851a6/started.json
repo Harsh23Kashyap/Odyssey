@@ -1,0 +1,15 @@
+{
+  "action_id": "788bd67df2e046eca624ab1397b851a6",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/transparent-host-compression-actual-plan-v2/verify_current.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793542042231654000,
+  "status": "STARTED",
+  "why": "Root fresh full-byte and metadata validation of exact remaining compression plan and94 protectedrefs; no mutation/apply"
+}

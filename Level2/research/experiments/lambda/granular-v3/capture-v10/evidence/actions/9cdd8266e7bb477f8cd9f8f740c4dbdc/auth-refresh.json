@@ -1,0 +1,17 @@
+{
+  "http_status": 200,
+  "operation": "CreateOAuth2Token",
+  "redacted_fields": [
+    "tokenInput.clientId",
+    "tokenInput.refreshToken",
+    "tokenInput.grantType",
+    "tokenOutput",
+    "DPoP",
+    "access_keys",
+    "credentials"
+  ],
+  "request_id": "X-Amzn-Trace-Id=Root=1-6ae745de-37ac42d144ae4e8e39a0d613;RequestId=40894a24-e1ab-46d1-89bc-e54033453c12",
+  "retry_attempts": 0,
+  "scope": "NATIVE_CREDENTIAL_REFRESH_ONLY_NOT_RESOURCE_OR_QUERY_READ",
+  "service": "signin"
+}

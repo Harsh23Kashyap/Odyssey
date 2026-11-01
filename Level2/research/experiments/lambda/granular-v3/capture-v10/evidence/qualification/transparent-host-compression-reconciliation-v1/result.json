@@ -1,0 +1,10 @@
+{
+  "allocated_bytes_saved": 87425024,
+  "failed_file_original_unchanged": true,
+  "failed_unreplaced_file": "crates/granular-trace/target/debug/incremental/telemetry_shared_ring-32g09i4pdz6o1/s-hnr7nq8l2r-0lua158-ce9b9tl0flv2rsg4k03yzcb9y/dep-graph.bin",
+  "old_transaction_terminal_remains_failed": true,
+  "query_admission": false,
+  "retained_staging_sha256": "8a97189c4a258d34ba4832f4c5bdc25e1ee6a5096d5f078aa5336bf60a8ab3ff",
+  "status": "PARTIAL_TRANSACTION_FULLY_RECONCILED_NO_BLIND_RESUME",
+  "verified_replaced_files": 79
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/transparent-host-compression-actual-plan-v2/verify_current.py"
+  ],
+  "completed_utc_ns": 1793542048493989000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "40b706679d081c0fdd8ae8a040a338a82516d32bc33711daa9e536c2301909ec"
+}

@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "bytes": 1200,
+      "path": "README.md",
+      "sha256": "4baf944610a037a8f013061b99e797d1e4ea2c5a281d700b0e778d01bdcb9230"
+    },
+    {
+      "bytes": 13169,
+      "path": "compress.py",
+      "sha256": "8ab9e15ed02495fb8b62369d9259db30d9986b6e143e1fbad6a6c5dbcbd3ab9a"
+    },
+    {
+      "bytes": 4873,
+      "path": "from-v3.diff",
+      "sha256": "946c8a3059a3f35fca9d254e86bb6ed51b695e182f6e904a44c41a7f97e9eb28"
+    },
+    {
+      "bytes": 12626,
+      "path": "test_compress.py",
+      "sha256": "8fb7801d8f583988056262ddbd017c0915d7aae27c5caf703e02259b0b0acedc"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_WORKSPACE_SELECTION_OR_APPLY_AUTHORITY",
+  "tests_collected_passed": 24,
+  "unique_test_behaviors": 19
+}

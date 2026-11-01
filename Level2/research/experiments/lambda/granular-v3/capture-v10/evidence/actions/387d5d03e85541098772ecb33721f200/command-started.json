@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py",
+    "--execute",
+    "--subject-ref",
+    "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/actual-subject-current-v3.ref.json",
+    "--review-ref",
+    "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/root-review-current-v3.ref.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793541130703918000,
+  "status": "STARTED"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/transparent-host-compression-reconciliation-v1/reconcile.py"
+  ],
+  "completed_utc_ns": 1793541716759187000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d007a0cafc4fd3496fc174b35b9b70d4e0c590d80be0c7406f6c7cb152fa7bf6"
+}
