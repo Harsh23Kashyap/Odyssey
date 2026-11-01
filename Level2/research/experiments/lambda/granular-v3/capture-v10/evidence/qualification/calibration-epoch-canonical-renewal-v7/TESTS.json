@@ -1,0 +1,6 @@
+{
+  "initial_fixture_errors": "2 copied oldcontract/four-op fixtures corrected toactualcombinedcontract/six-op; production guards unchanged",
+  "native_proof_run": false,
+  "passed": 17,
+  "status": "SOURCE_ONLY"
+}

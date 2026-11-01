@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "bytes": 849,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/README.md",
+      "sha256": "f1e794b21bbd51c7a80177f18f007bf577527411e180c7955971a16dfa32aaad"
+    },
+    {
+      "bytes": 215,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/TESTS.json",
+      "sha256": "125df7ebbf679ca9d1cc57092aaa469cc80ccd401a55fed8b78463b3e78398f1"
+    },
+    {
+      "bytes": 20344,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/issue_epoch_qualification.py",
+      "sha256": "df506026eb8e75691ef3278554c41c668ef174637607e050638e8e3fd3029ef2"
+    },
+    {
+      "bytes": 20685,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/prepare_epoch_renewal.py",
+      "sha256": "dd469c9ba7eb78b56e0c2100c6e43758a6195a5f938d484dd3063462aa9e331d"
+    },
+    {
+      "bytes": 7719,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/prepare_plan.py",
+      "sha256": "85731b9604679d27d8e032e5c900b0f11236f15a8d12e3ecedc6fe02943dd44d"
+    },
+    {
+      "bytes": 3793,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/prepare_plan.py.diff",
+      "sha256": "82850e1c611228554bbdbedc9cdb9e0cf79ac9d10c1c43301981fe41e9b91885"
+    },
+    {
+      "bytes": 15830,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/renewal_contract.py",
+      "sha256": "500e75db497ff7694923075f9fe8055e1c5fc1177e57b71870ab21371ad48ba9"
+    },
+    {
+      "bytes": 8787,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/renewal_contract.py.diff",
+      "sha256": "5353661544a4f51f9a8a668a85ebf16a501a2f5c8b04ff3e437058c358e5717b"
+    },
+    {
+      "bytes": 1708,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/test_catalog.py",
+      "sha256": "ab826221b5f17279494bd275f2914ab879a1981c7ce5f7557804b966853ec32f"
+    },
+    {
+      "bytes": 1517,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/test_catalog.py.diff",
+      "sha256": "32624c652423050a91923eafa7b23aed60dd19a53d9dc928c682380de8beeb79"
+    },
+    {
+      "bytes": 3859,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/test_installation.py",
+      "sha256": "68aa37ce7365898394199841a7aaae4ee230c7e88b8d0d126e45c05a89ba4941"
+    },
+    {
+      "bytes": 2632,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/test_installation.py.diff",
+      "sha256": "ed2f3dfa0d52c8f0073a192fdd928360864573fea7c8516f91968219889b81be"
+    },
+    {
+      "bytes": 1785,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/test_prepare_plan.py",
+      "sha256": "ac3d371eff0e5c08d1700de1ea69a70aa0e968298a86cc6909a438490cfca0c6"
+    },
+    {
+      "bytes": 732,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/test_prepare_plan.py.diff",
+      "sha256": "74a9b6095faf4d59c7c254a90cb70b0b3741eab7a6fa1d642897a992e6139076"
+    },
+    {
+      "bytes": 3870,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/test_projection_metadata.py",
+      "sha256": "299e3f4e80547bb48a8c05b7eab54406fb8543ead9cc08ef7183b911b35d3f80"
+    },
+    {
+      "bytes": 8591,
+      "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/test_renewal.py",
+      "sha256": "65e5cba790487fff6cd3fae7c899067ab7d5d5f8eb0c93c82e28ff82b66b90c3"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_APPROVED_FOR_PROOF_INSTALL_OR_CLOUD"
+}

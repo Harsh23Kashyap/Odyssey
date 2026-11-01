@@ -1,0 +1,11 @@
+--- evidence/qualification/calibration-epoch-canonical-renewal-v6/test_prepare_plan.py
++++ evidence/qualification/calibration-epoch-canonical-renewal-v7/test_prepare_plan.py
+@@ -6,7 +6,7 @@
+   for ids in ([],['../escape'],['a'*32,'a'*32],['A'*32]):
+    with self.assertRaises(ValueError):m.propose(Path('/not-created'),ids)
+  def test_exact_v6_and_current90_pins(self):
+-  self.assertEqual(m.CONTRACT,'87ac82756bb5196ca208930edc95b5cd30e389565ca3ecebc7e33a7e40960c5b')
++  self.assertEqual(m.CONTRACT,'2069884d4e1ca73bd6c6ef7f5928a0a113d0c63c5276060ea65688d17824c329')
+   self.assertEqual(m.PRIOR,'c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398')
+  def test_scope(self):
+   with tempfile.TemporaryDirectory() as t:

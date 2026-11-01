@@ -1,0 +1,10 @@
+--- v2/test_bind.py
++++ combined/test_bind.py
+@@ -16,6 +16,6 @@
+     wrong=dict(parser);wrong[key]=value;bad=put('evidence/qualification/badparser.json',wrong)
+     with self.assertRaises(ValueError):bind.validate_review(root,comp,rr,pr,bad,ir)
+  def test_bound_namespace_requires_rootcontained_no_traversal(self):
+-  for path in ('/tmp/bound','evidence/qualification/worker-role-projection-bound-contexts/../escape','python/active.json'):
++  for path in ('/tmp/bound','evidence/qualification/worker-role-timing-bound-contexts/../escape','python/active.json'):
+    with self.assertRaises(ValueError):subjects.configure_bound(path,'a'*64)
+ if __name__=='__main__':unittest.main()

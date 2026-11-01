@@ -1,0 +1,38 @@
+{
+  "baseline_controller_ref": {
+    "bytes": 179855,
+    "path": "python/controller.py",
+    "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+  },
+  "baseline_pipeline_inventory_ref": {
+    "bytes": 5612,
+    "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/inventory.json",
+    "sha256": "8901ea7aa1828d225a6017a2848a191b9ec3afe8a91ddc4c89243600842db644"
+  },
+  "candidate_controller_ref": {
+    "bytes": 179922,
+    "path": "evidence/qualification/worker-role-timing-composition-candidate-v1/candidate/python/controller.py",
+    "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+  },
+  "future_review_pointer_proof_install_issued": false,
+  "logical_rows": 78,
+  "managed_count": 64,
+  "operations_with_future_pointer": 6,
+  "payload_changes": 5,
+  "status": "SOURCE_ONLY",
+  "timing_patch_ref": {
+    "bytes": 1522,
+    "path": "evidence/qualification/controller-precache-timing-candidate-v2/EXACT-DIFF.patch",
+    "sha256": "a293e8c6d9b14b82b454497383bd933b2439eceeb1db177ceba9242f923916ca"
+  },
+  "timing_source_inventory_ref": {
+    "bytes": 1155,
+    "path": "evidence/qualification/controller-precache-timing-candidate-v2/INVENTORY.md",
+    "sha256": "2c7664055c231f43ae5f725321586e4d569955f22924c784b518f72be7b721e2"
+  },
+  "unchanged_issuer_pins_ref": {
+    "bytes": 689,
+    "path": "python/model_production_adapter/issuer-pins.json",
+    "sha256": "11b564074492a5b958616f3f7f413fae5deb546f2369727df26605a5c6fff68b"
+  }
+}

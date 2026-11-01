@@ -1,0 +1,72 @@
+--- evidence/qualification/calibration-epoch-canonical-renewal-v6/renewal_contract.py
++++ evidence/qualification/calibration-epoch-canonical-renewal-v7/renewal_contract.py
+@@ -116,25 +116,25 @@
+     return delta
+ 
+ 
+-PIPELINE='evidence/qualification/worker-role-projection-pipeline-candidate-v2'
+-PIPELINE_INVENTORY_SHA='8901ea7aa1828d225a6017a2848a191b9ec3afe8a91ddc4c89243600842db644'
++PIPELINE='evidence/qualification/worker-role-timing-composition-candidate-v1'
++PIPELINE_INVENTORY_SHA='5bf8784d6c51708d8ffe3678e79f907cff840832b67cab3ab1c7300417ff537d'
+ 
+ def verify_four_source_plan(root,context):
+     """Validate historical context's exact proof/install vectors, not stale live gates."""
+     import importlib.util
+-    inventory_path=regular(root,PIPELINE+'/inventory.json');need(sha(inventory_path)==PIPELINE_INVENTORY_SHA,'EXACT_FOUR_SOURCE_PIPELINE_CHANGED')
++    inventory_path=regular(root,PIPELINE+'/inventory.json');need(sha(inventory_path)==PIPELINE_INVENTORY_SHA,'EXACT_SIX_SOURCE_PIPELINE_CHANGED')
+     inventory=json.loads(inventory_path.read_bytes());tool_path=regular(root,PIPELINE+'/subjects.py')
+     toolref=next(r for r in inventory['files']if r['path']==PIPELINE+'/subjects.py');bound(root,toolref)
+     spec=importlib.util.spec_from_file_location('canonical_exact_four_subjects',tool_path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+     plan_path=regular(root,context['bound_plan']);need(sha(plan_path)==context['bound_plan_sha256'],'HISTORICAL_INSTALL_BOUND_PLAN_CHANGED');plan=json.loads(plan_path.read_bytes());module.resolve_composition(root,plan)
+     rows=[{'target':r['target'],'before_expected':r['before_ref'],'after_candidate_ref':r['after_ref'],'operation':'REPLACE'}for r in plan['changed_source_rows']]
+     rows.append({'target':'python/calibration_epoch_auditor_review.json','before_expected':plan['baseline_pointer_ref'],'after_candidate_ref':plan['genuine_pointer_ref'],'operation':'REPLACE'})
+-    need(len(rows)==4 and context['operations']==rows,'HISTORICAL_EXACT_FOUR_OPERATION_JOIN')
++    need(len(rows)==6 and context['operations']==rows,'HISTORICAL_EXACT_SIX_OPERATION_JOIN')
+     expected={'inventory_ref':plan['bundle_inventory_ref'],'review_ref':plan['genuine_source_review_ref'],'pointer_ref':plan['genuine_pointer_ref'],'parser_ref':plan['independent_parser_ref']}
+     need(context.get('source_authority')==expected,'HISTORICAL_INSTALL_SOURCE_AUTHORITY_CHANGED')
+     for name in ('install_context.py','guard.py','subjects.py','run_proof.py'):
+         reference=next(r for r in inventory['files']if r['path']==PIPELINE+'/'+name);bound(root,reference)
+-    need(context['context_tool_ref']==next(r for r in inventory['files']if r['path']==PIPELINE+'/install_context.py'),'EXACT_FOUR_CONTEXT_TOOL_REQUIRED')
++    need(context['context_tool_ref']==next(r for r in inventory['files']if r['path']==PIPELINE+'/install_context.py'),'EXACT_SIX_CONTEXT_TOOL_REQUIRED')
+     bound(root,context['guard_protocol_ref']);need(context['guard_protocol_ref']['path']=='evidence/qualification/prequalification-controller-repair-installation-tool-v2/protocol.py'and context['guard_protocol_ref']['sha256']=='d1ce7fdb23df83d165606cf2f111f57e09a71b75ab1b4bd88593253ec98334d4','EXACT_FULL_SOURCE_GUARD_REQUIRED')
+     verify_historical_projection(root,context,plan)
+     return rows
+@@ -154,23 +154,23 @@
+     return artifact
+ 
+ def verify_installation(root, action_ref):
+-    """Join actual native recorded four-op apply to rootreview/context/8fe terminal."""
++    """Join actual native recorded six-op apply to rootreview/context/8fe terminal."""
+     root=Path(root).resolve();terminal_path=bound(root,action_ref);action=json.loads(terminal_path.read_bytes());directory=terminal_path.parent
+     need(action.get('schema_version')==3 and action.get('operation')=='engineering-command'and action.get('status')=='SUCCEEDED'and action.get('exit_code')==0,'EPOCH_INSTALL_ACTION_FAILED')
+     def read(name):return json.loads(regular(root,str((directory/name).relative_to(root))).read_bytes())
+     started=read('started.json');child=read('command-started.json');exited=read('command-exit.json');argv=action.get('argv')
+     need(isinstance(argv,list)and argv==started.get('argv')==child.get('argv')==exited.get('argv')and exited.get('exit_code')==0 and started.get('schema_version')==3 and started.get('operation')==action['operation'] and started.get('action_id')==action.get('action_id')==directory.name,'EPOCH_INSTALL_COMMAND_JOIN')
+-    tool=PIPELINE+'/install_context.py';need(tool in argv and '--apply'in argv and '--context-ref'in argv and '--root-review-ref'in argv and '--output'not in argv,'EXACT_FOUR_SOURCE_APPLY_REQUIRED')
++    tool=PIPELINE+'/install_context.py';need(tool in argv and '--apply'in argv and '--context-ref'in argv and '--root-review-ref'in argv and '--output'not in argv,'EXACT_SIX_SOURCE_APPLY_REQUIRED')
+     def arg(flag):need(argv.count(flag)==1 and argv.index(flag)+1<len(argv),'EPOCH_INSTALL_ARG');return argv[argv.index(flag)+1]
+     cr= json.loads(regular(root,arg('--context-ref')).read_bytes());rr=json.loads(regular(root,arg('--root-review-ref')).read_bytes());context=json.loads(bound(root,cr).read_bytes());review=json.loads(bound(root,rr).read_bytes())
+-    need(context.get('status')=='CAPTURED_EXACT_FOUR_SOURCE_REPAIR_CONTEXT_NOT_APPROVAL'and context.get('scientific_gates_waived')is False,'EXACT_REPAIR_CONTEXT_SCOPE')
++    need(context.get('status')=='CAPTURED_EXACT_SIX_SOURCE_REPAIR_CONTEXT_NOT_APPROVAL'and context.get('scientific_gates_waived')is False,'EXACT_REPAIR_CONTEXT_SCOPE')
+     rows=verify_four_source_plan(root,context)
+-    need(review.get('status')=='ROOT_APPROVED_EXACT_FOUR_SOURCE_REPAIR_CONTEXT'and review.get('context_ref')==cr and review.get('tool_ref')==context['context_tool_ref']and review.get('source_authority')==context['source_authority'],'EXACT_FOUR_ROOT_REVIEW_JOIN')
++    need(review.get('status')=='ROOT_APPROVED_EXACT_SIX_SOURCE_REPAIR_CONTEXT'and review.get('context_ref')==cr and review.get('tool_ref')==context['context_tool_ref']and review.get('source_authority')==context['source_authority'],'EXACT_SIX_ROOT_REVIEW_JOIN')
+     stdout=regular(root,str((directory/'command.stdout.log').relative_to(root)));stderr=regular(root,str((directory/'command.stderr.log').relative_to(root)));need(sha(stdout)==exited.get('stdout_sha256')and sha(stderr)==exited.get('stderr_sha256'),'EPOCH_INSTALL_LOG_CHANGED')
+     result=json.loads(stdout.read_bytes());transaction=result.get('transaction','');path=Path(transaction);need(path.parent==Path('evidence/qualification/calibration-source-installations')and len(path.name)==32 and all(c in '0123456789abcdef'for c in path.name),'EPOCH_INSTALL_TRANSACTION_PATH')
+     final=json.loads(regular(root,transaction+'/terminal.json').read_bytes());intent=json.loads(regular(root,transaction+'/intent.json').read_bytes());expected={'actual_review_ref':rr,'context_ref':cr,'source_authority':context['source_authority']}
+-    need(result==dict(final,transaction=transaction)and final.get('status')=='INSTALLED_SOURCE_BYTES_ONLY_NOT_GATE_ADMISSION'and final.get('operations')==4 and final.get('invariants_unchanged')is True,'EXACT_FOUR_INSTALLED_TERMINAL')
+-    need(final.get('authorization')==intent.get('authorization')==expected and intent.get('operations')==rows,'EXACT_FOUR_TRANSACTION_AUTHORITY')
++    need(result==dict(final,transaction=transaction)and final.get('status')=='INSTALLED_SOURCE_BYTES_ONLY_NOT_GATE_ADMISSION'and final.get('operations')==6 and final.get('invariants_unchanged')is True,'EXACT_SIX_INSTALLED_TERMINAL')
++    need(final.get('authorization')==intent.get('authorization')==expected and intent.get('operations')==rows,'EXACT_SIX_TRANSACTION_AUTHORITY')
+     for row in rows:
+         after=row['after_candidate_ref'];bound(root,after);active=regular(root,row['target']);need(sha(active)==after['sha256']and active.stat().st_size==after['bytes'],'EPOCH_INSTALL_TARGET_CHANGED')
+     return {'action_ref':action_ref,'context_ref':cr,'review_ref':rr,'transaction_terminal_ref':{'path':transaction+'/terminal.json','bytes':regular(root,transaction+'/terminal.json').stat().st_size,'sha256':sha(regular(root,transaction+'/terminal.json'))}}
+@@ -178,7 +178,7 @@
+ 
+ CATALOG_PATH='evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json'
+ CATALOG_SHA='a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62'
+-CONTRACT_SHA='87ac82756bb5196ca208930edc95b5cd30e389565ca3ecebc7e33a7e40960c5b'
++CONTRACT_SHA='2069884d4e1ca73bd6c6ef7f5928a0a113d0c63c5276060ea65688d17824c329'
+ def verify_subject_namespace(root, plan, row):
+     name=row['active_path']
+     if name.startswith(('python/','tests/')):return

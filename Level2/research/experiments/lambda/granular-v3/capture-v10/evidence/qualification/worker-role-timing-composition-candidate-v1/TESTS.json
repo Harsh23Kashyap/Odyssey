@@ -1,0 +1,7 @@
+{
+  "command": "python3 -B -m unittest discover -s evidence/qualification/worker-role-timing-composition-candidate-v1 -p 'test_*.py'",
+  "initial_fixture_failures": "2 inherited3-change count expectations; updated to5; no guard relaxed.",
+  "passed": 24,
+  "scope": "temp resolver/authority/proof-action fixtures and real candidate source pin/AST parity; no actual proof or installation",
+  "status": "SOURCE_ONLY_TESTS"
+}

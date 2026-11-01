@@ -1,0 +1,7 @@
+{
+  "actual_qualification": false,
+  "initial_fixture_errors": "InheritedV2\u2192V3 worker-pin delta expectations wereupdated toV3\u2192V4controller-pin expectation; exactnewcandidate bytes installed onlyin temporaryfixture.",
+  "passed": 15,
+  "sdk_calls": 0,
+  "status": "SOURCE_ONLY"
+}

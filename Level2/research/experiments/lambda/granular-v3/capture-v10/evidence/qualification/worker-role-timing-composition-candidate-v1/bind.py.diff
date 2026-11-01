@@ -1,0 +1,20 @@
+--- v2/bind.py
++++ combined/bind.py
+@@ -25,7 +25,7 @@
+  need(parser.get('candidate_inventory_sha256')==inventory_ref['sha256']and parser.get('contract_sha256')==contract['sha256']and parser.get('review_ref')==review_ref and parser.get('pointer_ref')==pointer_ref,'PARSER_ACTUAL_CONTEXT_JOIN')
+  return True
+ def bind(root,review_ref,pointer_ref,parser_ref,output):
+- root=Path(root).resolve();relative=Path(output);need(relative.is_relative_to('evidence/qualification/worker-role-projection-bound-contexts')and relative.name=='bound-plan.json','BOUND_OUTPUT_NAMESPACE');out=path(root,output);need(not out.parent.exists(),'EXCLUSIVE_NEW_CONTEXT_DIRECTORY')
++ root=Path(root).resolve();relative=Path(output);need(relative.is_relative_to('evidence/qualification/worker-role-timing-bound-contexts')and relative.name=='bound-plan.json','BOUND_OUTPUT_NAMESPACE');out=path(root,output);need(not out.parent.exists(),'EXCLUSIVE_NEW_CONTEXT_DIRECTORY')
+  composition=json.loads((HERE/'composition.json').read_bytes());inventory_ref=ref(root,str((HERE/'inventory.json').relative_to(root)))
+  validate_review(root,composition,review_ref,pointer_ref,parser_ref,inventory_ref)
+  for name in ('baseline_source_freeze_ref','baseline_build_ref','historical_review_ref','transition_inventory_ref'):checked(root,composition[name])
+@@ -33,7 +33,7 @@
+  for row in composition['source_files']:
+   checked(root,row['before_ref']);checked(root,row['candidate_ref']);rows.append({'expected_active_path':row['active_path'],'candidate_ref':row['candidate_ref']})
+   if row['candidate_ref']['sha256']!=row['before_ref']['sha256']:changed.append({'target':row['active_path'],'before_ref':row['before_ref'],'after_ref':row['candidate_ref']})
+- need(len(rows)==78 and len(changed)==3 and {r['target']for r in changed}=={'python/worker_roles.py','python/calibration_epoch_admission.py','python/calibration_epoch_auditor_contract.json'},'EXACT_MINIMAL_THREE_SOURCE_CHANGES')
++ need(len(rows)==78 and len(changed)==5 and {r['target']for r in changed}=={'python/worker_roles.py','python/calibration_epoch_admission.py','python/calibration_epoch_auditor_contract.json','python/controller.py','python/model_production_adapter/runtime/adapter-pins.json'},'EXACT_MINIMAL_FIVE_SOURCE_CHANGES')
+  contract=json.loads(checked(root,next(r['candidate_ref']for r in composition['source_files']if r['active_path']=='python/calibration_epoch_auditor_contract.json')));need(len(contract['managed_source_hashes'])==64,'EXACT_64_MANAGED')
+  by_name={r['expected_active_path']:r['candidate_ref']for r in rows}
+  for name,h in contract['managed_source_hashes'].items():need(by_name[name]['sha256']==h,'MANAGED_CANDIDATE_CHANGED')

@@ -1,0 +1,3 @@
+# Auxiliary promotion V4 source-only pin successor
+
+Exact V3 algorithms/readback.py/transaction_core.py preserved. Only source-pins.json controller ref renews to actual combined full timedcontroller bytes; promote.py PINS_SHA follows actual bytes. Worker-role b063 and exact W/T pair unchanged.15temp/source tests pass with explicit strictloader/SDK seams; no actual strict root role qualification/GetConfig/promotion. New actual independent source review, full managed qualification, strictload_pair and genuine native action-backed qualified configuration readbacks remain mandatory. Existing V3 approvals/readbacks do not approve V4. See combined packet README future dependency sequence. Default help is inert; operational CLI is inherited and root only.

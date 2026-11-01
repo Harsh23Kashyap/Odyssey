@@ -1,0 +1,59 @@
+{
+  "canonical_inventory_ref": {
+    "bytes": 3578,
+    "path": "evidence/qualification/calibration-epoch-canonical-renewal-v7/inventory.json",
+    "sha256": "6ca100b46aeb0510abc48e559a06be03728f2cbe9a861f7a341e86a5e8ca14db"
+  },
+  "checks": {
+    "adapter_pin_all_entries_match_composed_or_unchanged_real_sources": true,
+    "all_78_candidate_and_before_refs_verified": true,
+    "all_both_inventory_files_fresh_bytes_verified": true,
+    "canonical_c806_1613_ancestry_and_actual_install_projection_postfreeze_requirements_retained": true,
+    "canonical_preparer_issuer_bytes_unchanged_from_v6": true,
+    "changed_payload_paths": [
+      "python/calibration_epoch_admission.py",
+      "python/calibration_epoch_auditor_contract.json",
+      "python/controller.py",
+      "python/model_production_adapter/runtime/adapter-pins.json",
+      "python/worker_roles.py"
+    ],
+    "exact_64_contract_matches_full_candidate_vectors": true,
+    "exact_6operation_no4op_fallback": true,
+    "guard_projection_validate_runproof_parser_bytes_unchanged_from_projection_v2": true,
+    "immutable_dependencies": 11,
+    "managed_hashes": 64,
+    "new_controller_is_exact_9b75_plus_reviewed_a293_patch": true,
+    "operations_with_genuine_future_pointer": 6,
+    "same_beforeimages_as_original_projection_v2": true,
+    "shared_full_78row_resolver_proof_install_join_preserved": true
+  },
+  "cloud_admission": false,
+  "composition_inventory_ref": {
+    "bytes": 7439,
+    "path": "evidence/qualification/worker-role-timing-composition-candidate-v1/inventory.json",
+    "sha256": "5bf8784d6c51708d8ffe3678e79f907cff840832b67cab3ab1c7300417ff537d"
+  },
+  "findings": [],
+  "install_authorized": false,
+  "limits": [
+    "SOURCE-ONLY; no actual future finite64 source review/pointer/parser, native equality proof, install context, installation, freeze/build/canonical/gates created",
+    "Native24413 equality/ZIP/source-namespace/end checks retained in unchanged kernel but not executed by reviewer",
+    "8fe core/recovery protocol external references retained, not replaced by fixture success",
+    "Active controller9b75 and live batch must remain unchanged; this future composition requires genuine reviewed source window and all normal qualification/renewal",
+    "No SDK, operational lock, validator, cache traversal, large body or protected-data read"
+  ],
+  "prior_timing_review_ref": {
+    "bytes": 2838,
+    "path": "evidence/qualification/controller-precache-timing-independent-review-v2/review.json",
+    "sha256": "2c60fe9d4569c1f8d744ac475cf7026dcf7f8698b23bd225733397f4afff8a7e"
+  },
+  "schema_version": 1,
+  "status": "GO_SOURCE_ONLY_NOT_INSTALL_OR_NATIVE_EQUALITY",
+  "tests": {
+    "canonical_passed": 17,
+    "composition_passed": 24,
+    "scope": "small fixtures/source byte checks/explicit proof-budget-approval seams; no actual future proof or context authority",
+    "tool_chunk": "597f91",
+    "warnings_as_errors": true
+  }
+}

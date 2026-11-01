@@ -1,0 +1,47 @@
+--- v2/install_context.py
++++ combined/install_context.py
+@@ -16,24 +16,24 @@
+  need(descriptor==run_proof.descriptor(bound,expected,descriptor['action_terminal_ref']),'GENUINE_ACTUAL_PROOF_DESCRIPTOR_REQUIRED')
+  rows=[{'target':r['target'],'before_expected':r['before_ref'],'after_candidate_ref':r['after_ref'],'operation':'REPLACE'}for r in plan['changed_source_rows']]
+  rows.append({'target':'python/calibration_epoch_auditor_review.json','before_expected':plan['baseline_pointer_ref'],'after_candidate_ref':plan['genuine_pointer_ref'],'operation':'REPLACE'})
+- need(len(rows)==4 and {r['target']for r in rows}=={'python/worker_roles.py','python/calibration_epoch_admission.py','python/calibration_epoch_auditor_contract.json','python/calibration_epoch_auditor_review.json'},'EXACT_FOUR_SOURCE_OPERATIONS_REQUIRED')
++ need(len(rows)==6 and {r['target']for r in rows}=={'python/worker_roles.py','python/calibration_epoch_admission.py','python/calibration_epoch_auditor_contract.json','python/calibration_epoch_auditor_review.json','python/controller.py','python/model_production_adapter/runtime/adapter-pins.json'},'EXACT_SIX_SOURCE_OPERATIONS_REQUIRED')
+  return plan,rows
+ def capture(root,bound,expected,descriptor_ref,output):
+  root=Path(root).resolve();p=protocol(root);sys.path.insert(0,str(root/'python'))
+  import campaign,archive
+- relative=Path(output);need(relative.is_relative_to('evidence/qualification/worker-role-projection-install-contexts')and relative.name=='context.json','INSTALL_CONTEXT_NAMESPACE');dest=path(root,output);need(not dest.parent.exists(),'EXCLUSIVE_NEW_INSTALL_CONTEXT')
++ relative=Path(output);need(relative.is_relative_to('evidence/qualification/worker-role-timing-install-contexts')and relative.name=='context.json','INSTALL_CONTEXT_NAMESPACE');dest=path(root,output);need(not dest.parent.exists(),'EXCLUSIVE_NEW_INSTALL_CONTEXT')
+  with p.core.campaign_lock(root):
+   plan,rows=authority(root,bound,expected,descriptor_ref)
+   for name in p.GATES:campaign.require_gate(root,name)
+   need(archive.verify_sources(root)==plan['baseline_source_freeze_ref']['sha256'],'ACTUAL_CURRENT_SOURCE_REQUIRED')
+   for row in rows:need(p.core.reference(root,path(root,row['target']))==row['before_expected'],'INSTALL_FRESH_BEFOREIMAGE_REQUIRED')
+   paths=p.protected_paths(root);state=p.capture_state(root,paths);budget=p.fresh_budget(root)
+-  context={'status':'CAPTURED_EXACT_FOUR_SOURCE_REPAIR_CONTEXT_NOT_APPROVAL','bound_plan':bound,'bound_plan_sha256':expected,'descriptor_ref':descriptor_ref,'original_freeze_ref':plan['baseline_source_freeze_ref'],'source_freeze_sha256':plan['baseline_source_freeze_ref']['sha256'],'operations':rows,'captured_state':state,'budget_snapshot':budget,'guard_protocol_ref':ref(root,PROTOCOL),'context_tool_ref':ref(root,str(Path(__file__).resolve().relative_to(root))),'source_authority':{'inventory_ref':plan['bundle_inventory_ref'],'review_ref':plan['genuine_source_review_ref'],'pointer_ref':plan['genuine_pointer_ref'],'parser_ref':plan['independent_parser_ref']},'scientific_gates_waived':False}
++  context={'status':'CAPTURED_EXACT_SIX_SOURCE_REPAIR_CONTEXT_NOT_APPROVAL','bound_plan':bound,'bound_plan_sha256':expected,'descriptor_ref':descriptor_ref,'original_freeze_ref':plan['baseline_source_freeze_ref'],'source_freeze_sha256':plan['baseline_source_freeze_ref']['sha256'],'operations':rows,'captured_state':state,'budget_snapshot':budget,'guard_protocol_ref':ref(root,PROTOCOL),'context_tool_ref':ref(root,str(Path(__file__).resolve().relative_to(root))),'source_authority':{'inventory_ref':plan['bundle_inventory_ref'],'review_ref':plan['genuine_source_review_ref'],'pointer_ref':plan['genuine_pointer_ref'],'parser_ref':plan['independent_parser_ref']},'scientific_gates_waived':False}
+   p.validate_original_source_transaction(root,context,rows)
+   need(p.capture_state(root,paths)==state and p.fresh_budget(root)==budget,'STATE_CHANGED_DURING_CONTEXT_CAPTURE')
+   p.core.create(dest,canonical(context));return ref(root,output)
+ def validate_context(root,context_ref,resume=None):
+- p=protocol(root);context=json.loads(checked(root,context_ref));need(context.get('status')=='CAPTURED_EXACT_FOUR_SOURCE_REPAIR_CONTEXT_NOT_APPROVAL'and context.get('scientific_gates_waived')is False,'EXACT_CONTEXT_SCOPE')
++ p=protocol(root);context=json.loads(checked(root,context_ref));need(context.get('status')=='CAPTURED_EXACT_SIX_SOURCE_REPAIR_CONTEXT_NOT_APPROVAL'and context.get('scientific_gates_waived')is False,'EXACT_CONTEXT_SCOPE')
+  need(context['guard_protocol_ref']==ref(root,PROTOCOL)and context['context_tool_ref']==ref(root,str(Path(__file__).resolve().relative_to(root))),'EXACT_CONTEXT_TOOLS_CHANGED')
+  plan,rows=authority(root,context['bound_plan'],context['bound_plan_sha256'],context['descriptor_ref']);need(rows==context['operations'],'INSTALL_OPERATION_CHANGED')
+  p.validate_original_source_transaction(root,context,rows) # FULL current+archived bodies and exact BEFORE/AFTER/namespace even during partial resume.
+@@ -45,7 +45,7 @@
+  root=Path(root).resolve();p=protocol(root)
+  with p.core.campaign_lock(root):
+   context,rows,p=validate_context(root,context_ref,resume);review=json.loads(checked(root,review_ref))
+-  need(review.get('status')=='ROOT_APPROVED_EXACT_FOUR_SOURCE_REPAIR_CONTEXT'and review.get('context_ref')==context_ref and review.get('tool_ref')==context['context_tool_ref']and review.get('source_authority')==context['source_authority'],'ACTUAL_EXACT_ROOT_INSTALL_REVIEW_REQUIRED')
++  need(review.get('status')=='ROOT_APPROVED_EXACT_SIX_SOURCE_REPAIR_CONTEXT'and review.get('context_ref')==context_ref and review.get('tool_ref')==context['context_tool_ref']and review.get('source_authority')==context['source_authority'],'ACTUAL_EXACT_ROOT_INSTALL_REVIEW_REQUIRED')
+   original_snapshot=p.core.snapshot
+   def full_body_snapshot(selected,paths):
+    p.validate_original_source_transaction(selected,context,rows)
+@@ -64,5 +64,5 @@
+  else:
+   need(a.context_ref,'CONTEXT_INSPECT_REQUIRED');p=protocol(root)
+   with p.core.campaign_lock(root):context,rows,_=validate_context(root,doc(a.context_ref),a.resume)
+-  result={'status':'READ_ONLY_EXACT_FOUR_SOURCE_CONTEXT_VALIDATED_NOT_INSTALLED','operations':len(rows)}
++  result={'status':'READ_ONLY_EXACT_SIX_SOURCE_CONTEXT_VALIDATED_NOT_INSTALLED','operations':len(rows)}
+  print(json.dumps(result,sort_keys=True,indent=2))

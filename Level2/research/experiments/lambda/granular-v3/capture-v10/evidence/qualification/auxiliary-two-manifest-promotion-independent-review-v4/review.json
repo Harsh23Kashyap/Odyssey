@@ -1,0 +1,65 @@
+{
+  "checks": {
+    "all_inventory_members_size_sha_verified": true,
+    "exact_root_review_plan_and_current_qualification_required_before_two_manifest_transaction": true,
+    "future_readbacks_bind_source_pins_tool_current_freeze_build_configuration_and_qualification": true,
+    "new_controller_pin_matches_full_composed_candidate_actual_bytes": true,
+    "old_v3_controller_currently_installed_and_v4_not_active": true,
+    "one_exact_controller_pin_changed_and_size_updated": true,
+    "promote_ast_identical_except_pins_sha_literal": true,
+    "qualified_arn_numeric_version_account_region_requests_and_native_receipt_checks_retained": true,
+    "readback_and_transaction_bodies_byte_identical_v3": true,
+    "strict_generic_parent_8e_223b_identity_not_relabelled": true,
+    "w12_t112_original_pair_and_worker_role_b063_pins_unchanged": true
+  },
+  "composition_inventory_ref": {
+    "bytes": 7439,
+    "path": "evidence/qualification/worker-role-timing-composition-candidate-v1/inventory.json",
+    "sha256": "5bf8784d6c51708d8ffe3678e79f907cff840832b67cab3ab1c7300417ff537d"
+  },
+  "current_controller_ref": {
+    "bytes": 179855,
+    "path": "python/controller.py",
+    "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+  },
+  "findings": [],
+  "future_controller_ref": {
+    "bytes": 179922,
+    "path": "evidence/qualification/worker-role-timing-composition-candidate-v1/candidate/python/controller.py",
+    "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+  },
+  "inventory_ref": {
+    "bytes": 2974,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v4/inventory.json",
+    "sha256": "1cbab2e30e9da115de919ba1c2b6b98db41aaa0019de07324f4c3b16e4c1d6c8"
+  },
+  "limitations": [
+    "No actual managed-source qualification, future freeze/build/gate issuance, role strict qualification, qualified AWS readback, or promotion was executed.",
+    "Tests use explicit native-loader/SDK fixture seams; accepting the new pin boundary is not full production load_pair acceptance.",
+    "Existing V3 reviews and readbacks cannot approve V4: producer context includes changed source pins and tool path, action inputs and strict current qualification are checked again.",
+    "Full source composition/projection/install and its admission are reviewed separately. This pin-only successor supplies no future source/build/runtime identity."
+  ],
+  "no_active_source_gate_manifest_change": true,
+  "no_sdk_or_operational_lock": true,
+  "observed_at_utc": "2026-11-01T10:21:00.207332+00:00",
+  "pins_ref": {
+    "bytes": 1832,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v4/source-pins.json",
+    "sha256": "03548f05df4209847576b5e8724d2c422e502602b9a7aefcf323782506b978e3"
+  },
+  "schema_version": 1,
+  "status": "BOUNDED_GO_SOURCE_ONLY_NOT_ROLE_QUALIFICATION_OR_PROMOTION_APPROVAL",
+  "tests": {
+    "command": "python3 -B -m unittest discover -s evidence/qualification/auxiliary-two-manifest-promotion-candidate-v4 -p 'test_*.py'",
+    "elapsed_seconds": 0.408,
+    "exit_code": 0,
+    "passed": 15,
+    "receipt_kind": "direct_local_tool_observation",
+    "tool_chunk": "67d7fd"
+  },
+  "tool_ref": {
+    "bytes": 11136,
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v4/promote.py",
+    "sha256": "ec5621cad4a0475105d32fe9d2e0cf4b7188fa2487c34f98bcfe50895ac05719"
+  }
+}

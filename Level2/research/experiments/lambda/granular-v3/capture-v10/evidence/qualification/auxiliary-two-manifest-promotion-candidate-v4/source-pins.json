@@ -1,0 +1,55 @@
+{
+  "references": [
+    {
+      "bytes": 24037,
+      "path": "python/worker_roles.py",
+      "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+    },
+    {
+      "bytes": 11066,
+      "path": "python/auxiliary_roles.py",
+      "sha256": "26b157b07f6370224621ea02d5dd82ad9bf8734f4cc3ad637e7089d49f38ea40"
+    },
+    {
+      "bytes": 13258,
+      "path": "python/output_fixture_contract.py",
+      "sha256": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d"
+    },
+    {
+      "bytes": 3646,
+      "path": "python/t_witness.py",
+      "sha256": "b1e3e994f7e813b3afd9d6799230806918504ce40228982ec8174a31e7f16c66"
+    },
+    {
+      "bytes": 179922,
+      "path": "python/controller.py",
+      "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+    },
+    {
+      "bytes": 86417,
+      "path": "python/campaign.py",
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "bytes": 1267,
+      "path": "python/layer_boundary.py",
+      "sha256": "3cf50a3d1e822f626a74ba83729dfe61daf9a317a1d5840b7a8aa3ade2e14472"
+    },
+    {
+      "bytes": 3199,
+      "path": "evidence/qualification/auxiliary-archived-role-pair-v1/output-role.candidate.json",
+      "sha256": "f541510611f6593ec7189268c34bc9dd17cc571a232dc3e6fa6e824e0fffd0a0"
+    },
+    {
+      "bytes": 133116,
+      "path": "evidence/qualification/auxiliary-archived-role-pair-v1/auxiliary-t-role.candidate.json",
+      "sha256": "0557f62b97e8d51ea928e7e6b7b2ab23f2c61d074830025b92f6aa0b2ae1d54d"
+    },
+    {
+      "bytes": 2327,
+      "path": "evidence/qualification/auxiliary-archived-role-pair-v1/validate_pair.py",
+      "sha256": "8351070c6d933ff6159dfad74bf1b33f37cbc85bf0a459953ce6cac77c0a5288"
+    }
+  ],
+  "status": "SOURCE_ONLY_NOT_ROLE_QUALIFICATION"
+}

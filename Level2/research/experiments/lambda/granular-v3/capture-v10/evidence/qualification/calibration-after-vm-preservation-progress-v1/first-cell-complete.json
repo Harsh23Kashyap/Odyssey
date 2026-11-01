@@ -1,0 +1,115 @@
+{
+  "all_current_counts": {
+    "DISPATCH": 254,
+    "OUTCOME": 252,
+    "RESOLUTION": 2
+  },
+  "basis": "Previously independently verified44target cells plus this previously incomplete cell reaching its unchanged2conditioning/3retained policy; no native epoch validator rerun, no gate or next-batch admission.",
+  "conditioning": 2,
+  "exhausted_cell": "Q6-sf1-m3072-n1",
+  "incomplete_cells": [
+    "Q6-sf2-m10240-n1",
+    "Q6-sf5-m10240-n1"
+  ],
+  "ledger_prefix": {
+    "bytes": 33676124,
+    "path": "evidence/raw/calibration.jsonl",
+    "semantics": "Exact captured prefix of a growing ledger, not a sealed whole-file reference",
+    "sha256": "135d7840dd9a2f540d03f60bab2b208df62cfdb14aeca3e8a51c9e23e3ff3379"
+  },
+  "new_attempt_ids": [
+    "c99c3059-b775-46e7-bfd9-19090dafa2a0",
+    "d81dcb18-ee23-4cf3-8bd5-5d53ebdd6dd3",
+    "1e12d740-3e11-4ece-89cb-7a4da23b7ce7",
+    "cb960a61-04f0-4108-a2d4-244930453b9d",
+    "4b4b6586-a60b-4e96-ab5f-a3f2a904ba58"
+  ],
+  "observed_utc": "2026-11-01T10:25:07.320223+00:00",
+  "qualifications": [
+    {
+      "attempt_id": "c99c3059-b775-46e7-bfd9-19090dafa2a0",
+      "cohort": "conditioning",
+      "lifecycle": "cold",
+      "qualification": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "collector_s3_capture_complete": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "qualification_errors": [],
+        "query_correct": true,
+        "trace_complete": true
+      }
+    },
+    {
+      "attempt_id": "d81dcb18-ee23-4cf3-8bd5-5d53ebdd6dd3",
+      "cohort": "conditioning",
+      "lifecycle": "warm",
+      "qualification": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "collector_s3_capture_complete": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "qualification_errors": [],
+        "query_correct": true,
+        "trace_complete": true
+      }
+    },
+    {
+      "attempt_id": "1e12d740-3e11-4ece-89cb-7a4da23b7ce7",
+      "cohort": "retained",
+      "lifecycle": "warm",
+      "qualification": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "collector_s3_capture_complete": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "qualification_errors": [],
+        "query_correct": true,
+        "trace_complete": true
+      }
+    },
+    {
+      "attempt_id": "cb960a61-04f0-4108-a2d4-244930453b9d",
+      "cohort": "retained",
+      "lifecycle": "warm",
+      "qualification": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "collector_s3_capture_complete": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "qualification_errors": [],
+        "query_correct": true,
+        "trace_complete": true
+      }
+    },
+    {
+      "attempt_id": "4b4b6586-a60b-4e96-ab5f-a3f2a904ba58",
+      "cohort": "retained",
+      "lifecycle": "warm",
+      "qualification": {
+        "archive_complete": true,
+        "benchmark_eligible": true,
+        "cleanup_success": true,
+        "collector_s3_capture_complete": true,
+        "identity_complete": true,
+        "platform_join_complete": true,
+        "qualification_errors": [],
+        "query_correct": true,
+        "trace_complete": true
+      }
+    }
+  ],
+  "retained_warm": 3,
+  "status": "READ_ONLY_FIRST_CELL_PROGRESS_NOT_BATCH_TERMINAL_OR_GATE",
+  "target_cell": "Q3-sf1-m10240-n1",
+  "target_complete_cells": 45,
+  "worker_process": "4180cf1e-f47d-4ea6-a183-9bfe6c46813b"
+}

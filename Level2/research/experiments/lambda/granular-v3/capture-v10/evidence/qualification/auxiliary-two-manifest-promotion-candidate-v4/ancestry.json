@@ -1,0 +1,9 @@
+{
+  "status": "SOURCE_ONLY_V4_PIN_SUCCESSOR",
+  "parent_inventory_ref": {
+    "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v3/inventory.json",
+    "bytes": 2565,
+    "sha256": "e1171d7abf80b33a6d691681f68903a3d3c21f8b0e88ddd0107e5ba817c45d84"
+  },
+  "real_qualification_executed": false
+}

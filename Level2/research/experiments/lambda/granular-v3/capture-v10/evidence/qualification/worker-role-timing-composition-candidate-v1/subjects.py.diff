@@ -1,0 +1,29 @@
+--- v2/subjects.py
++++ combined/subjects.py
+@@ -2,7 +2,7 @@
+ import hashlib,json
+ from pathlib import Path
+ HERE=Path(__file__).resolve().parent
+-COMPOSITION_SHA='bd8c4fb80a60d248f82efcfec1a4b11dfc220861a20fb34a7972454bdda003e0'
++COMPOSITION_SHA='71db58094d31a0f420a7dc8bac452def68eb5a934b27347f4dbeea54a9e0f231'
+ TOOLS=('validate.py','subjects.py','guard.py','projection.py','bind.py','run_proof.py','check_parser.py','install_context.py','review_subject.py')
+ BOUND=None
+ BOUND_SHA=None
+@@ -18,7 +18,7 @@
+ 
+ def configure_bound(name,expected):
+  global BOUND,BOUND_SHA
+- need(isinstance(expected,str)and len(expected)==64,'EXACT_BOUND_SHA_REQUIRED');p=Path(name);need(not p.is_absolute()and '..'not in p.parts and p.is_relative_to('evidence/qualification/worker-role-projection-bound-contexts'),'EXACT_BOUND_NAMESPACE');BOUND=name;BOUND_SHA=expected
++ need(isinstance(expected,str)and len(expected)==64,'EXACT_BOUND_SHA_REQUIRED');p=Path(name);need(not p.is_absolute()and '..'not in p.parts and p.is_relative_to('evidence/qualification/worker-role-timing-bound-contexts'),'EXACT_BOUND_NAMESPACE');BOUND=name;BOUND_SHA=expected
+ 
+ def load_bound(root):
+  need(BOUND is not None,'EXACT_BOUND_REQUIRED')
+@@ -43,7 +43,7 @@
+  need(len(rows)==78 and len({r['active_path']for r in rows})==78,'EXACT_78_FROZEN_ROWS')
+  candidates=[{'expected_active_path':r['active_path'],'candidate_ref':r['candidate_ref']}for r in rows]
+  changed=[{'target':r['active_path'],'before_ref':r['before_ref'],'after_ref':r['candidate_ref']}for r in rows if (r['candidate_ref']['sha256'],r['candidate_ref']['bytes'])!=(r['before_ref']['sha256'],r['before_ref']['bytes'])]
+- need(len(changed)==3 and {r['target']for r in changed}=={'python/worker_roles.py','python/calibration_epoch_admission.py','python/calibration_epoch_auditor_contract.json'},'EXACT_THREE_FROZEN_CHANGES')
++ need(len(changed)==5 and {r['target']for r in changed}=={'python/worker_roles.py','python/calibration_epoch_admission.py','python/calibration_epoch_auditor_contract.json','python/controller.py','python/model_production_adapter/runtime/adapter-pins.json'},'EXACT_FIVE_FROZEN_CHANGES')
+  need(plan.get('candidate_source_rows')==candidates and plan.get('changed_source_rows')==changed,'PROOF_INSTALL_FULL_VECTOR_MISMATCH')
+  for row in rows:checked(root,row['candidate_ref'])
+  for key in ('baseline_source_freeze_ref','baseline_build_ref','baseline_pointer_ref','historical_review_ref','controller_only_dependency_refs'):
