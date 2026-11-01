@@ -1,0 +1,11 @@
+{
+  "status": "SYNTHETIC_TESTS_NOT_STANDBY_APPROVAL",
+  "tests": 11,
+  "exit_code": 0,
+  "observed_seconds": 0.15,
+  "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/standby-compiler-gzip-preservation-candidate-v2 -p 'test_*.py'",
+  "actual_plan_prepared": false,
+  "actual_payload_hashes": 0,
+  "actual_sdk_calls": 0,
+  "native_integration_tested": false
+}

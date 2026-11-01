@@ -1,0 +1,35 @@
+{
+  "checks": [
+    "Exact two pinned metadata manifests provide finite union; no arbitrary directory selector. Main1643/147/8 populations excluded, source/current+mappedfreeze/build/gate/protected paths and inodes excluded through unchanged native helper.",
+    "Fresh owned regular singlelink metadata/flags source guards via base metadata; fullSHA/liveness/current fullsource under native lease before SDK.",
+    "Largest allocated-first minimum prefix bounded to recorded union/cap selects estimated deficit+explicitmargin. Allocation explicitly not net-free; no restoration promise.",
+    "Native plan-preparation action actual tool/lib/two metadata inputs/argv/output membership binds future selected hashes; root review must bind genuine plan native terminal.",
+    "Pinned V4 bounded operations reused,3PUT+3GET perobject/global6N, actual observedHTTP/retry/requestID, honest unknownPUT completeGET reconciliation.",
+    "Everyfullproof/nativeaction/peroperation/perfile/output vector required; separate real root preserve/reclaim reviews and current fullbody/liveness before unlink; failures preserve originals/spools and no blindresume."
+  ],
+  "findings": [],
+  "inventory_ref": {
+    "bytes": 815,
+    "path": "evidence/qualification/standby-compiler-gzip-preservation-candidate-v1/inventory.json",
+    "sha256": "430f66fabf2b6136178db680005b1648646f61ba7b9ff2095781f7423d236bea"
+  },
+  "limits": [
+    "No actualstandbyplan/hash/SDK/lease/deletion/bodyread by reviewer.",
+    "Full production plan\u2192preserve\u2192reclaim integration UNRUN; nine tests do not prove actualcloud/rootauthority.",
+    "SourceGO grants no operation, query permission or unchangedfutureavailability."
+  ],
+  "operational_notes": [
+    "Parent-authorized use is ONLY if actual free remains below48GiB after main reclaim. This is a separate actual-need/root sequencing condition, not established by source review.",
+    "choose targets floor+margin and therefore can select even if free>=floor but belowfloor+margin; root must apply stricter belowfloor use condition before any actualprepare. No need/admission inferred.",
+    "Metadata stale stat/body/source/lsof refusal is intentional; no automatic scope expansion or metadata rewrite."
+  ],
+  "schema": "BOUNDED_SOURCE_REVIEW_V1",
+  "status": "GO_SOURCE_ONLY_ACTUAL_NEED_AND_PLAN_UNDETERMINED",
+  "tests": {
+    "count": 9,
+    "exit_code": 0,
+    "independent": true,
+    "scope": "Explicit synthetic source/exclusion/liveness/proof fixtures; no actual SDK or plan",
+    "warnings": "error"
+  }
+}

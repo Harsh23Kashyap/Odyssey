@@ -1,0 +1,10 @@
+{
+  "finding": {
+    "description": "Second fixed metadata manifest2076rows omits gid; first1362 includesgid. V1 normal preserves omission while native metadata alwaysincludesgid; identity_equal fullkey comparison deterministically refuses projectrows. Earlier9fixturetests missed actual mixedshape.",
+    "origin": "Root actual metadata shape audit, independently confirmed by read-only keysets",
+    "priority": "P2",
+    "required": "Keep originalgid NOT_RECORDED, compare only exact originally recorded fields for exactsecondmanifest, observe freshfullgid in futureplan and enforce exactnative fullrow identity later."
+  },
+  "status": "REVISE_SUPERSEDES_PRIOR_GO",
+  "supersedes_review_sha256": "5820e90307cc8b1e4b747666ed1eedac1ef537750bbc92356447b2c13fd113be"
+}

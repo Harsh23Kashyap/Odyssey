@@ -1,0 +1,15 @@
+{
+  "status": "METADATA_ONLY_READINESS_CHECK_NOT_PLAN_OR_APPROVAL",
+  "candidates_checked": 3438,
+  "historical_gid_not_recorded": 2076,
+  "mismatches": [],
+  "captured_context_metadata_refs_hash_checked": 44,
+  "protected_refs_collected_not_body_rehashed": 141,
+  "elapsed_seconds": 0.522,
+  "selected_payloads_opened_or_hashed": 0,
+  "native_source_validator": false,
+  "liveness_check": false,
+  "lease": false,
+  "sdk_calls": 0,
+  "plan_created": false
+}

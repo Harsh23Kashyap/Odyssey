@@ -126859,6 +126859,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | bada4bea84cf43e8a9c60aeb5f506f6b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bada4bea84cf43e8a9c60aeb5f506f6b/terminal.json) |
 | 320d64309df042f198873228762ec6a9 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/320d64309df042f198873228762ec6a9/started.json) |
 | e8c94690af584dd2bcbb259f017f03c0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e8c94690af584dd2bcbb259f017f03c0/terminal.json) |
+| 657f79d7aaf545e5954538402bf39d5d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/657f79d7aaf545e5954538402bf39d5d/terminal.json) |
+| 605458b525534de4bed715299065d3f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/605458b525534de4bed715299065d3f1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -237342,6 +237344,60 @@ python3 -B -Werror -m unittest discover -s evidence/qualification/main-bounded-p
 [Machine receipt](capture-v10/evidence/actions/e8c94690af584dd2bcbb259f017f03c0/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 657f79d7aaf545e5954538402bf39d5d</summary>
+
+**Why:** Validate source-only standby subset selection, scope and refusal fixtures while main preservation remains live; no standby execution approval
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/standby-compiler-gzip-preservation-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T22:07:21.263475+00:00 · **UTC completion:** 2026-11-01T22:07:21.479871+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/657f79d7aaf545e5954538402bf39d5d/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 605458b525534de4bed715299065d3f1</summary>
+
+**Why:** Validate narrow standby V2 missing historical gid handling without actual standby preparation or source/body hashing
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/standby-compiler-gzip-preservation-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T22:11:15.179934+00:00 · **UTC completion:** 2026-11-01T22:11:15.441851+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/605458b525534de4bed715299065d3f1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -242996,3 +243052,8 @@ Root assigned a robust finite S3-object maintenance successor, retaining all1049
 ### Standby metadata census completed, not reclaim authority
 
 2026-11-01T21:21:06.665880+00:00: The exact old a796 target yielded1362metadata-eligible intermediates totaling520,511,488allocated bytes (candidate SHA4cac0aaa49d96294e5190074f7c1ccbd0e04c425b40dfd4ab4b4fbc5a43321a6). Other historical evidence/build target roots yielded0eligible files (candidate SHAaf04349609a9b9365d192a7b30fd7d059322d9acccfb774b66b545df19f321b9). The bounded capture target/crate-target census yielded2076additional metadata-eligible intermediates totaling196,780,032allocated bytes (candidate SHA05ede589854c5a508874cd577dc1daeed0d20c3632d08695e983fa16ce9d211e), excluding main/prior/standby/protected/source/build/gate path and inode identities. Combined metadata allocation717,291,520B does not guarantee net reclaimed space. Payload hashes, liveness, original exact-source role, archival proof and distinct approvals remain unverified. No standby SDK or deletion occurred. Current preservation320d remains live with182fresh completed proofs observed and no failure/terminal.
+
+
+### Standby single-link recovery source prepared, not executed
+
+2026-11-01T22:13:00.788298+00:00: Standby V1 native9-fixture action657f79d7aaf545e5954538402bf39d5d succeeded, but root found an actual metadata-shape mismatch missed by its initial source review:2076project-target rows lack historical gid, while1362old-target rows record it. The prior GO is superseded by correction3cf4f9f86eb1d15ca26684c05ad1cbf7cdf51deb0c989c4973cd0ed1d45728c5. V2 inventory33e37e8bc241461df1ba0302d80b86e7ad4bd350b4287f778704db9f0a483080 permits that exact recorded absence only for the second fixed manifest, labels NOT_RECORDED, and captures full current gid in future preparation. Root11-fixture native action605458b525534de4bed715299065d3f1 succeeded; independent source-only review051f5df46181380fc10d9811515b6ad35f68124c80eb6e66290bbfbc58a5b208 passed. Metadata-only readiness matched3438recorded identities, checked44context metadata references and collected141protected refs without rehashing their payloads. No actual standby plan, selected-body hash, source validator, SDK, lease or deletion occurred. Use remains conditional on a fresh post-main-reclaim reading below48GiB and new exact-plan/preservation/reclaim reviews. The fixed single-link scope excludes the separately observed hard-link and compressed-flag pools; those diagnostics authorize no scope expansion. Main320d remains live with541fresh proofs at this checkpoint, no terminal/failure.

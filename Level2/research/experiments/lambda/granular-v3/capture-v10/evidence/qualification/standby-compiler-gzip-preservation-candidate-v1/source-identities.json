@@ -1,0 +1,30 @@
+{
+  "status": "SOURCE_AND_METADATA_REFERENCES_NOT_ACTUAL_PLAN",
+  "sources": [
+    {
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/continue_cache.py",
+      "bytes": 23628,
+      "sha256": "cc736c847db24c2abec551d4beb84768587f182c0f22feaa289c40e36a3c9b80"
+    },
+    {
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/operations.py",
+      "bytes": 6915,
+      "sha256": "563d32c60d73471e52caba53250252de9c836d87c13a0ee127b8968df520c099"
+    },
+    {
+      "path": "evidence/qualification/standby-historical-target-metadata-scan-v1/candidates.json",
+      "bytes": 767971,
+      "sha256": "4cac0aaa49d96294e5190074f7c1ccbd0e04c425b40dfd4ab4b4fbc5a43321a6"
+    },
+    {
+      "path": "evidence/qualification/standby-historical-target-metadata-scan-v1/scan_metadata.py",
+      "bytes": 10004,
+      "sha256": "f718e919ddd64009b9a12b025a7dc5b6f5dd923e6b27d8767df292028ddbdde0"
+    },
+    {
+      "path": "evidence/qualification/standby-project-target-metadata-v1/candidates.json",
+      "bytes": 874188,
+      "sha256": "05ede589854c5a508874cd577dc1daeed0d20c3632d08695e983fa16ce9d211e"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "actual_metadata_shape": {
+    "first_gid_recorded": 1362,
+    "first_rows": 1362,
+    "second_gid_not_recorded": 2076,
+    "second_rows": 2076
+  },
+  "findings": [],
+  "inventory_ref": {
+    "bytes": 1120,
+    "path": "evidence/qualification/standby-compiler-gzip-preservation-candidate-v2/inventory.json",
+    "sha256": "33e37e8bc241461df1ba0302d80b86e7ad4bd350b4287f778704db9f0a483080"
+  },
+  "limits": [
+    "No actualstandbyplan/selectedbodyhash/sourcevalidator/SDK/lease/deletion by reviewer.",
+    "Readinessreport is metadata readiness, not plan/preservation/admission.",
+    "UseONLYIF actual postmainreclaimfree<48GiB remains separate rootneeddecision; selector itself targets floor+margin.",
+    "Fullproduction native chain UNRUN."
+  ],
+  "readiness_report": {
+    "candidates_checked": 3438,
+    "captured_context_metadata_refs_hash_checked": 44,
+    "elapsed_seconds": 0.522,
+    "historical_gid_not_recorded": 2076,
+    "lease": false,
+    "liveness_check": false,
+    "mismatches": [],
+    "native_source_validator": false,
+    "plan_created": false,
+    "protected_refs_collected_not_body_rehashed": 141,
+    "sdk_calls": 0,
+    "selected_payloads_opened_or_hashed": 0,
+    "status": "METADATA_ONLY_READINESS_CHECK_NOT_PLAN_OR_APPROVAL"
+  },
+  "resolved_finding": "Exactsecondmanifest permits only absent historicalgid; noothermissing/extra nativefields accepted. Originalmetadata bytes preserved, NOT_RECORDED flag explicit; freshfullgid observed duringfutureprepare and selectedrow native metadata equality retainsgid at preserve/reclaim.",
+  "scope_review": [
+    "Executabledelta vsV1 limited recordedfield matcher/exactorigin provenance and futureobservation/fullrow handling.",
+    "Retained existing source/protected/exclusion/preflight/boundedtransport/nativeplan+proof/separatereclaim logic.",
+    "Plan observation metadata_manifest_ref/historical_gid_status joined exactcandidates and selectedfullstat; alteredfreshgid refused by actualnative selectedidentity."
+  ],
+  "status": "GO_SOURCE_ONLY_ACTUAL_NEED_AND_PLAN_UNDETERMINED",
+  "tests": {
+    "count": 11,
+    "exit_code": 0,
+    "independent": true,
+    "warnings": "error"
+  }
+}
