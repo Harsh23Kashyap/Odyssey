@@ -1,0 +1,57 @@
+{
+  "Architectures": [
+    "x86_64"
+  ],
+  "CodeSha256": "8xWmfi7LIMekFzohXrq7EKN1xJmdxaMnea4lQbKTaL0=",
+  "CodeSize": 5703,
+  "Description": "",
+  "Environment": {
+    "Variables": {
+      "VM_ARCHIVE_VERIFIER_CONFIG": "{\n  \"archive\": {\n    \"bucket\": \"harsh-lambda-full-v1-356764711652\",\n    \"bytes\": 1481913275,\n    \"etag\": \"\\\"8199ce0d9588786e84e4c8537bd42f0c\\\"\",\n    \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/archive.tar.gz\",\n    \"sha256\": \"89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db\",\n    \"version_id\": null\n  },\n  \"index\": {\n    \"bucket\": \"harsh-lambda-full-v1-356764711652\",\n    \"bytes\": 2171,\n    \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/index.json\",\n    \"sha256\": \"215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472\"\n  },\n  \"proof_prefix\": \"campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/jobs/232efc34-d59d-4a2b-a56d-575d7aeb6534\",\n  \"restore_manifest_ref\": {\n    \"bucket\": \"harsh-lambda-full-v1-356764711652\",\n    \"bytes\": 2707,\n    \"key\": \"campaigns/lambda-granular-v3-capture-r10/qualification-host/full-system-x86-v1/vm-originals-preservation-v1/92d2b4ee0548bc1df0a32800ac07796ee1d41d30de20521b330ee1ffa23a5c59/89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db/failed-artifact-restoration.json\",\n    \"sha256\": \"f112436f16321486d49eca8e9c847af8b198ab6ca85a9cbe09ce34348bab9ccf\"\n  },\n  \"schema_version\": 1\n}\n",
+      "VM_ARCHIVE_VERIFIER_CONFIG_SHA256": "2fc8c6a9c0fb731eddf905e788be88f92ee732b62ed4ab6da3cdbdaba6dafa2e",
+      "VM_VERIFIER_PACKAGE_SHA256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd"
+    }
+  },
+  "EphemeralStorage": {
+    "Size": 3072
+  },
+  "FunctionArn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb:1",
+  "FunctionName": "harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb",
+  "Handler": "handler.lambda_handler",
+  "LastModified": "2026-11-01T09:14:12.464+0000",
+  "LastUpdateStatus": "Successful",
+  "LoggingConfig": {
+    "LogFormat": "Text",
+    "LogGroup": "/aws/lambda/harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb"
+  },
+  "MemorySize": 1024,
+  "PackageType": "Zip",
+  "ResponseMetadata": {
+    "HTTPHeaders": {
+      "connection": "keep-alive",
+      "content-length": "3445",
+      "content-type": "application/json",
+      "date": "Sun, 01 Nov 2026 09:18:12 GMT",
+      "x-amzn-requestid": "bc919379-d82a-400b-974f-b214ec21c6ae"
+    },
+    "HTTPStatusCode": 200,
+    "RequestId": "bc919379-d82a-400b-974f-b214ec21c6ae",
+    "RetryAttempts": 0
+  },
+  "RevisionId": "117c844a-4f93-424b-9abb-2b43335fb201",
+  "Role": "arn:aws:iam::356764711652:role/LambdaBasicExecutionRole-harsh",
+  "Runtime": "python3.13",
+  "RuntimeVersionConfig": {
+    "RuntimeVersionArn": "arn:aws:lambda:us-west-1::runtime:a57ada4e55c073ec92cc8770cbeb247827d22095fbfa8de3509923cb9ce48bd1"
+  },
+  "SnapStart": {
+    "ApplyOn": "None",
+    "OptimizationStatus": "Off"
+  },
+  "State": "Active",
+  "Timeout": 900,
+  "TracingConfig": {
+    "Mode": "PassThrough"
+  },
+  "Version": "1"
+}

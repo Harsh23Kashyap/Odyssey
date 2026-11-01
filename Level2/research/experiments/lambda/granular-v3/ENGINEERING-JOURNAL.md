@@ -10,7 +10,7 @@
 - **Fixed-cap limitation:** Q6/SF1/3072 MB/N1 exhausted eight attempts with two retained observations. Feasibility remains UNKNOWN. No extra attempt, zero-time sample, fabricated third repetition or infeasibility claim is authorized by this panel. Native block accounting reports exhausted cells separately from completed cells.
 - **Installed source:** minimal V6 remains unchanged: source freeze `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`, build `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`, canonical `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398` (1,613 entries). The 593-test local verification and existing worker/layer reuse retain their original scope.
 - **Qualification:** current readiness, stress, both platform joins and operator-mapping renewals passed with their recorded scopes. Calibration/platform-calibration settlement, overhead/fault capture and full native capture qualification are still pending. None of the source-only reviews below replaces these gates.
-- **Disk and archive recovery:** free space is 48,635,457,536 bytes at this check, below the unchanged 51,539,607,552-byte dispatch floor. The complete local archive is 1,481,913,275 bytes and has independent local full-decode proof. Offload action `6183f0f31c544eb8baa8528178825fc4` FAILED: its GET stream broke after 1,311,878,320 bytes, 170,034,955 short. No original image or archive was removed. Read-only STS/HEAD action `4849ab91312d4a409075ad098f91683b` confirms the exact object exists, but HEAD is not full-body proof. Local prefix action `a2aaa4e456db430698112fa06bd60530` verifies the retained failed prefix matches the complete archive. Fresh-range action `d6627a337b5442a2b85000de3fac7eb4` is terminal FAILED after another ResponseStreamingError. One range (32MiB) completed; all originals and partial outputs remain preserved. No rePUT, reclaim or new query occurred. Actual EC2 discovery was denied by IAM; a source-qualified in-region archive-verification alternative is being investigated, with no deployment or invocation yet. Earlier archive-cap failure and temporary cleanup remain retained.
+- **Disk and archive recovery:** free space is 48,635,457,536 bytes at this check, below the unchanged 51,539,607,552-byte dispatch floor. The complete local archive is 1,481,913,275 bytes and has independent local full-decode proof. Offload action `6183f0f31c544eb8baa8528178825fc4` FAILED: its GET stream broke after 1,311,878,320 bytes, 170,034,955 short. No original image or archive was removed. Read-only STS/HEAD action `4849ab91312d4a409075ad098f91683b` confirms the exact object exists, but HEAD is not full-body proof. Local prefix action `a2aaa4e456db430698112fa06bd60530` verifies the retained failed prefix matches the complete archive. Fresh-range action `d6627a337b5442a2b85000de3fac7eb4` is terminal FAILED after another ResponseStreamingError. One range (32MiB) completed; all originals and partial outputs remain preserved. No rePUT, reclaim or new query occurred. Actual EC2 discovery was denied by IAM. The separately reviewed preservation-only helper is now published as version1: deployment82aa8ca12cd9403bad27ca102a89e19f and qualified readback d93d3f635846466f9925f71c8fa72661 SUCCEEDED. Independent actual preinvoke review290faeec5719f4eaba6da60b388810839b6b19ad025159ced0531c148a17d121 found no mismatch. Actual single-invocation action79ce53f41faf4a8fa674d31348aca593 SUCCEEDED: full remote archive SHA, all3original decode identities and all3virtual restoration hashes passed, with one charged analysis session/job settled. Its receipt preserves108static protected identities and separately verifies the4legitimate accounting-prefix appends. Independent finalproof review and exact reclaim admission remain pending; no original or spool has been unlinked. Earlier archive-cap failure and temporary cleanup remain retained.
 - **Queued source repair:** the W/T loader's two-key-versus-eight-field source-pin comparison has a narrow reviewed correction. Actual source review, parser check and bound plan exist; native proof and installation have not run. The active pointer is unchanged. These operations follow measurement qualification; future source/gate renewal remains mandatory.
 - **Model readiness:** the current source audit maps A/B/C, richer candidates, training-only preprocessing, grouped nested cross-fitting, deterministic selection and exact refit/replay to installed code. No new mathematical blocker was found in the inspected paths. Actual qualified populations, discovery fit, exact refit and once-only confirmation are still required.
 
@@ -126725,6 +126725,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | edfdbe2b60144022ab089f18b85c98b4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/edfdbe2b60144022ab089f18b85c98b4/terminal.json) |
 | 82aa8ca12cd9403bad27ca102a89e19f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/82aa8ca12cd9403bad27ca102a89e19f/terminal.json) |
 | d93d3f635846466f9925f71c8fa72661 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d93d3f635846466f9925f71c8fa72661/terminal.json) |
+| 79ce53f41faf4a8fa674d31348aca593 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/79ce53f41faf4a8fa674d31348aca593/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -232437,6 +232438,33 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/d93d3f635846466f9925f71c8fa72661/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 79ce53f41faf4a8fa674d31348aca593</summary>
+
+**Why:** Perform exactly one independently reviewed in-region full archive and three failed-artifact restoration verification; charge analysis budgets before Invoke and preserve ambiguity without retry
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/vm-archive-in-region-operator-candidate-v1/operator.py invoke-once --subject-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/subject-ref.json --deployment-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/deployment-ref.json --readback-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/readback-ref.json --review-ref evidence/qualification/vm-archive-operator-refs-v1/qualification-1/invoke-review-ref.json --output evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T09:17:14.761582+00:00 · **UTC completion:** 2026-11-01T09:22:21.313234+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/79ce53f41faf4a8fa674d31348aca593/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -237428,3 +237456,27 @@ The proposed helper must charge before invocation under the existing15,584 globa
 Actual deployment action82aa8ca12cd9403bad27ca102a89e19f SUCCEEDED. It created the separately reviewed preservation-only function harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb, published version1, from the deterministic5703-byte package SHA f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd. Existing benchmark worker, trace auditor and IAM policies were not edited. This is creation evidence, not invocation or successful archive-body verification.
 
 The exact read-only review and deployment reference are saved under capture-v10/evidence/qualification/vm-archive-operator-refs-v1/qualification-1/. Qualified readback is running under the native action recorder, checking code/configuration/environment and the small index before any separately admitted invocation. Originals and failed retrieval artifacts remain retained. No new query, cleanup, model fitting or reserve access occurred.
+
+
+## Qualified preservation helper admitted for one verification — 2026-11-01T09:17:34.496292+00:00
+
+Readback action d93d3f635846466f9925f71c8fa72661 SUCCEEDED, verifying exact published version1/code/configuration/environment and original small-index bytes. Independent saved-evidence review290faeec5719f4eaba6da60b388810839b6b19ad025159ced0531c148a17d121 joined build/deploy/readback command receipts and reported no mismatch. Root issued exact INVOKE_ONCE review under vm-archive-operator-refs-v1/qualification-1, binding these actual references and unchanged15,584 global/1,536 analysis ceilings plus one analysis job. The recorded command is running through native preflight; charges must precede the single Invoke, with no automatic retry on ambiguity. No proof or cleanup is claimed yet.
+
+Reviewed helper source, build, mapping and actual creation/readback evidence were committed and pushed as74af41bd7. This is a Git preservation result, not completion of the research phase.
+
+
+## Preservation verification dispatched; live result pending — 2026-11-01T09:20:27.708978+00:00
+
+The exact invoke-intent and charge records now exist under capture-v10/evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/. One analysis session and one job were charged through the genuine shared admission path before the single invocation. The observed operator process remains live and waiting after native preflight. No response, remote full-body proof, terminal settlement or unlink is claimed. No second invocation is allowed merely because observation takes time. The study guide now explains this archive recovery and the distinction between44 transfer-calibration targets and the not-yet-started SQL/model campaign; its HTML parsed and IDs were unique, without a new browser-render claim.
+
+
+## Actual in-region full archive proof returned — 2026-11-01T09:21:37.727619+00:00
+
+The single Lambda response and independently full-GET-checked small remote proof are now saved under qualification-1-invoke. The helper reports one complete1,481,913,275-byte S3 GET, exact archive SHA89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db, unchanged before/after object identity, three correctly indexed/hashed original bodies totalling2,799,504,384 bytes, complete gzip EOF, and all three virtual failed-artifact restoration hashes (3,867,338,530 logical bytes). AWS requesta2a12310-8786-4667-b967-5c190c221bee, qualified helper version1. Runtime reports Python3.13.17/boto3+botocore1.42.97; these actual AWS-managed versions are preserved rather than replaced with controller SDK versions. The response has no query or unlink authority. Controller postchecks/accounting settlement and independent actual-proof review remain pending while the process is live; no original or spool deletion has occurred.
+
+
+## Preservation verification settled — 2026-11-01T09:23:07.394539+00:00
+
+Actual command action79ce53f41faf4a8fa674d31348aca593 completed SUCCEEDED/exit0. The7420-byte receipt records the remote5286-byte proof SHA3b359fa8ec096837116b8d801fa143a8f651be83728c51a4475ea5867b79983b, one charged analysis dispatch/job, observed successful qualified response, and native COMPLETED session outcome. Fresh final preservation checks passed:108nonaccounting protected identities unchanged, four exact existing ledger prefixes plus only this attempt's declared appended rows. The receipt correctly does not claim all original112protected files stayed byte-identical. The terminal helper's invoke_performed=false describes that accounting finalizer itself making no Invoke; the actual Lambda response/request/proof prove the earlier single invocation.
+
+No new query or unlink authority follows from this preservation result. Independent final proof review and a new exactly reviewed reclamation bridge must precede deletion; the old failed-ranged-GET reclaimer remains unusable. Scientific worker/source/build/gates and reserve remain untouched.

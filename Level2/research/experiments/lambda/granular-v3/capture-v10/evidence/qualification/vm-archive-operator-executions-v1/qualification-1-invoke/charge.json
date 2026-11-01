@@ -1,0 +1,348 @@
+{
+  "job_assignment": {
+    "attempt_id": "aea944f0-4bdb-4879-8a1d-613fefd1c81e",
+    "charge": "CONSUMED_NO_REFUND",
+    "job_number": 0,
+    "manifest_sha256": "0eb2bbd8d13195c52c8e1c3321602a74c541d29741dcb6c61cf69192559f31eb",
+    "ordinal": 297,
+    "record_type": "AUDIT_JOB_ASSIGNMENT",
+    "schema_version": 1,
+    "session_id": "3e991c36-d1c5-4c70-bbb6-3b1fc7243f81"
+  },
+  "pre_dispatch_budget": {
+    "allocation_policy": {
+      "allocation_sum": 15685,
+      "approval": {
+        "path": "evidence/receipts/approvals/r10-readiness-plus-60-2026-10-20.json",
+        "sha256": "3894fade5a70fcb57cf6c97570ab7dadcbe23da33e1711bc431476e846a677d3"
+      },
+      "approval_semantics": "Procedurally recorded direct owner consent; not cryptographic author authentication.",
+      "derivation": {
+        "path": "evidence/receipts/approvals/phase-continuation-r9/derivation.json",
+        "sha256": "ed78af084cf8dbe711ed6a4f83ec4f7c29ecb2715ab51fc5675d68c87d42f935"
+      },
+      "dispatch_refunds": false,
+      "engineering_decision": {
+        "allocation_sum_after": 15685,
+        "allocation_sum_before": 15685,
+        "current_campaign_dispatches_at_adoption": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "current_campaign_dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 248,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 50,
+          "reserve": 0,
+          "stress": 18
+        },
+        "global_attempt_ceiling": 15584,
+        "historical_dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 250,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 348,
+          "readiness": 101,
+          "reserve": 0,
+          "stress": 19
+        },
+        "new_allocations": {
+          "auxiliary": 992,
+          "calibration": 634,
+          "confirmation": 3840,
+          "discovery": 3840,
+          "faults": 16,
+          "overhead": 2291,
+          "readiness": 181,
+          "reserve": 3840,
+          "stress": 51
+        },
+        "old_allocations": {
+          "auxiliary": 992,
+          "calibration": 384,
+          "confirmation": 3840,
+          "discovery": 3840,
+          "faults": 16,
+          "overhead": 2560,
+          "readiness": 181,
+          "reserve": 3840,
+          "stress": 32
+        },
+        "path": "evidence/decisions/r10-within-global-reallocation-proposed.json",
+        "record_type": "ENGINEERING_DECISION_WITHIN_GLOBAL_ALLOCATION_REALLOCATION",
+        "sha256": "075ee4fa0727bb19540b8e02f809181829dfedc629cba3384afa58b8712aaa41",
+        "transfers": {
+          "calibration": 250,
+          "overhead": -269,
+          "stress": 19
+        }
+      },
+      "engineering_decision_authority": "Delegated routine discretion from direct user instruction; no explicit numeric owner approval is asserted.",
+      "global_ceiling_dominates": true,
+      "historical_readiness_dispatches": 101,
+      "local_cell_caps_unchanged": true,
+      "maximum_new_campaign_readiness_dispatches": 80,
+      "new_owner_consent": true,
+      "new_shared_readiness_ceiling": 181,
+      "old_shared_readiness_ceiling": 121,
+      "reallocation_explicit_numeric_owner_consent": false,
+      "semantics": "Per-block ceilings are subordinate to the unchanged global ceiling; their aggregate is not an independent spending authorization.",
+      "status": "ENGINEERING_DECISION_WITHIN_GLOBAL_REALLOCATION"
+    },
+    "attempt_ceiling": 15584,
+    "auditor_budget_root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "auditor_job_assignments": 297,
+    "auditor_session_dispatches": 80,
+    "blocks": {
+      "auxiliary": {
+        "allocation": 992,
+        "dispatches": 0,
+        "remaining": 992
+      },
+      "calibration": {
+        "allocation": 634,
+        "dispatches": 498,
+        "remaining": 136
+      },
+      "confirmation": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "discovery": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "faults": {
+        "allocation": 16,
+        "dispatches": 0,
+        "remaining": 16
+      },
+      "overhead": {
+        "allocation": 2291,
+        "dispatches": 348,
+        "remaining": 1943
+      },
+      "readiness": {
+        "allocation": 181,
+        "dispatches": 151,
+        "remaining": 30
+      },
+      "reserve": {
+        "allocation": 3840,
+        "dispatches": 0,
+        "remaining": 3840
+      },
+      "stress": {
+        "allocation": 51,
+        "dispatches": 37,
+        "remaining": 14
+      }
+    },
+    "campaigns": [
+      {
+        "campaign_id": "lambda-granular-v3",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r10",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 248,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 50,
+          "reserve": 0,
+          "stress": 18
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r3",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v3"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r4",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 0,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v4"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r5",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 6,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v5"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r6",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 10,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v6"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r7",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 4,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v7"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r8",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 19,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v8"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-capture-r9",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 250,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 348,
+          "readiness": 41,
+          "reserve": 0,
+          "stress": 19
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v9"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-cw-v1",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 5,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v1"
+      },
+      {
+        "campaign_id": "lambda-granular-v3-cw-v2",
+        "dispatches_by_block": {
+          "auxiliary": 0,
+          "calibration": 0,
+          "confirmation": 0,
+          "discovery": 0,
+          "faults": 0,
+          "overhead": 0,
+          "readiness": 16,
+          "reserve": 0,
+          "stress": 0
+        },
+        "root": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/cloudwatch-only-v2"
+      }
+    ],
+    "query_dispatches": 1034,
+    "remaining_global": 14470,
+    "schema_version": 4,
+    "semantics": "Combined dispatches count query DISPATCH rows plus auditor SESSION_DISPATCH rows across configured campaign roots. Job assignments are separately bounded and do not count as Lambda invocations. No dispatch charge is refunded. Reserve is count-only integrity access.",
+    "total_dispatches": 1114
+  },
+  "session_dispatch": {
+    "analysis_session_ceiling": 1536,
+    "attempt_id": "3e991c36-d1c5-4c70-bbb6-3b1fc7243f81",
+    "block": "analysis",
+    "campaign_id": "lambda-granular-v3-capture-r10",
+    "charge": "CONSUMED_NO_REFUND",
+    "dispatch_kind": "STANDALONE_ARCHIVE_PRESERVATION_QUALIFICATION",
+    "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb:1",
+    "global_attempt_ceiling": 15584,
+    "package_sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd",
+    "pre_dispatch_analysis_count": 80,
+    "pre_dispatch_combined_count": 1114,
+    "pre_dispatch_query_count": 1034,
+    "published_function_version": "1",
+    "qualification_purpose": "ARCHIVE_RESTORE_ONLY_NOT_TRACE_QUERY_OR_MODEL",
+    "record_type": "DISPATCH",
+    "schema_version": 1,
+    "source_manifest_sha256": "f0ba2f8a24136e3c5b8f925fc856ca3b37d199117c9e47b2ebe9f3f6cbb77d69"
+  }
+}

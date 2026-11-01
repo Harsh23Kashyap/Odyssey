@@ -1,0 +1,79 @@
+{
+  "build_action_ref": {
+    "bytes": 827,
+    "path": "evidence/actions/39da176ddcc343f49de2c3dc1c6172b8/terminal.json",
+    "sha256": "89ed3b01bedeb38c5d2767b8cc8e3e7a8abef7cfb07f7f1dd55707d165cccccd"
+  },
+  "checks": {
+    "existing_build_zip_exact_handler_bytes": true,
+    "native_started_child_exit_terminal_argv_logs_join": true,
+    "perstage_root_review_subject_operator_output_join": true,
+    "qualified_version_code_resources_role_environment_exact": true,
+    "saved_index_fullget_bytes_sha_matches_fixed_handler": true,
+    "three_plan_restoration_manifest_exact_ref": true
+  },
+  "deployment_action_ref": {
+    "bytes": 1452,
+    "path": "evidence/actions/82aa8ca12cd9403bad27ca102a89e19f/terminal.json",
+    "sha256": "7f8e620d1266333bc84f49888166b63860cc0a067df42897e8c17862e77453e7"
+  },
+  "deployment_ref": {
+    "bytes": 836,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-deploy/deployment.json",
+    "sha256": "bcade18e740614c436312e1a2cfd46d0a4a83b4a3e4e1fc61452eb1a86459de7"
+  },
+  "findings": [],
+  "index_local_ref": {
+    "bytes": 2171,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-readback/index-full-get.bin",
+    "sha256": "215d4adcab2c428a63af0c6964a2fea03546462bdb1b10f4d26871f4e67db472"
+  },
+  "invoke_approved": false,
+  "ledger_appends": 0,
+  "limits": [
+    "Read-only saved-evidence review, not a fresh AWS readback or admission",
+    "Root exact INVOKE_ONCE review and normal locked source/reference/native budget admission remain mandatory",
+    "No current ledger/source/body validator executed; no source freshness beyond explicitly read small refs asserted",
+    "No large archive body read or remote preservation proof yet; old failed GETs remain failed"
+  ],
+  "package_ref": {
+    "bytes": 5703,
+    "path": "evidence/qualification/vm-archive-in-region-verifier-build-v2/bundle.zip",
+    "sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd"
+  },
+  "qualified_config_ref": {
+    "bytes": 3584,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-readback/qualified-config.bin",
+    "sha256": "10779a8bddf8543afefd4f6cfa13f52cf2688811bb407f20051ddcdf177fb6a7"
+  },
+  "qualified_function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb:1",
+  "readback_action_ref": {
+    "bytes": 1399,
+    "path": "evidence/actions/d93d3f635846466f9925f71c8fa72661/terminal.json",
+    "sha256": "aaa80f5605f440b41d292bf07d9e9b00e81335a2e4d61b40f9379b6d5743ef85"
+  },
+  "readback_ref": {
+    "bytes": 1260,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-readback/readback.json",
+    "sha256": "3be3596b319614a4ff1c783abaac51ae3b71239f4e45d305d7d773965212c5ed"
+  },
+  "restoration_manifest_ref": {
+    "bytes": 2707,
+    "path": "evidence/qualification/vm-failed-range-restoration-maps/actual-1/remote-restoration-manifest.json",
+    "sha256": "f112436f16321486d49eca8e9c847af8b198ab6ca85a9cbe09ce34348bab9ccf"
+  },
+  "schema_version": 1,
+  "sdk_calls": 0,
+  "source_review_ref": {
+    "bytes": 3486,
+    "path": "evidence/qualification/vm-archive-in-region-operator-independent-review-v1/review.json",
+    "sha256": "1aa155910a270abe524e29d18353a66d3121165bc62c70c94e11f6754a1408f3"
+  },
+  "status": "ACTUAL_SAVED_PREINVOKE_EVIDENCE_GO_ROOT_INVOKE_REVIEW_STILL_REQUIRED",
+  "subject_ref": {
+    "bytes": 21657,
+    "path": "evidence/qualification/vm-archive-operator-subjects-v1/qualification-1/subject.json",
+    "sha256": "49b07a32da4968c6327149bd8055e1d3207deb6d7cef7591b02598d75d13659e"
+  },
+  "unlink_authorized": false
+}

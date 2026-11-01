@@ -1,0 +1,19 @@
+{
+  "ExecutedVersion": "1",
+  "ResponseMetadata": {
+    "HTTPHeaders": {
+      "connection": "keep-alive",
+      "content-length": "2185",
+      "content-type": "application/json",
+      "date": "Sun, 01 Nov 2026 09:20:35 GMT",
+      "x-amz-executed-version": "1",
+      "x-amzn-remapped-content-length": "0",
+      "x-amzn-requestid": "a2a12310-8786-4667-b967-5c190c221bee",
+      "x-amzn-trace-id": "Root=1-6ae7040a-08d9dcbd7c841f406fe0a158;Parent=7720f87a47f40ce9;Sampled=0;Lineage=1:afd82898:0"
+    },
+    "HTTPStatusCode": 200,
+    "RequestId": "a2a12310-8786-4667-b967-5c190c221bee",
+    "RetryAttempts": 0
+  },
+  "StatusCode": 200
+}

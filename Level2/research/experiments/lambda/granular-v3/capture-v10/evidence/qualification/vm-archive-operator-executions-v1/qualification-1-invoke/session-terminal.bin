@@ -1,0 +1,22 @@
+{
+  "archive_byte_verification_complete": true,
+  "function_arn": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-preserve-f315a67e2ecb:1",
+  "invocation_response_observed": true,
+  "invocation_response_ref": {
+    "bytes": 2185,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/invoke-response.bin",
+    "sha256": "ccf24cea69496c4c94e4f981828c4112def1f67523a98a3692fd50370b72273f"
+  },
+  "model_or_query_admission": false,
+  "package_sha256": "f315a67e2ecb20c7a4173a215ebabb10a375c4999dc5a32779ae2541b29368bd",
+  "qualification_purpose": "STANDALONE_ARCHIVE_RESTORE_QUALIFICATION_NOT_QUERY_OR_MODEL",
+  "qualified_version": "1",
+  "schema_version": 1,
+  "session_id": "3e991c36-d1c5-4c70-bbb6-3b1fc7243f81",
+  "small_remote_proof_ref": {
+    "bytes": 5286,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/remote-proof.bin",
+    "sha256": "3b359fa8ec096837116b8d801fa143a8f651be83728c51a4475ea5867b79983b"
+  },
+  "terminal_status": "COMPLETED"
+}
