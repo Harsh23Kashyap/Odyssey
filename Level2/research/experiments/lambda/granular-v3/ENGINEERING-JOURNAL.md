@@ -236741,3 +236741,8 @@ Across 19,909 column chunks, the saved DuckDB 1.5.5 metadata reports null Bloom-
 Practical effect: existing measurements and metadata already answer more of the intended questions than the small manifest alone. We do not need to rerun the historical metadata command merely to recover these fields; that command hashes whole input files and is not a footer-only probe. The frozen worker and all admission gates remain unchanged.
 
 Evidence: [existing metadata producer and per-input join](capture-v10/evidence/qualification/main-input-existing-metadata-provenance-v1/AUDIT.md), 10,005 bytes, SHA-256 a2ebb8b3dec3133a0e8fc87ce922df07da951428549725997924a92a16dcf1f0. The [earlier bounded lookup](capture-v10/evidence/qualification/main-input-pruning-applicability-readonly-v1/AUDIT.md) remains retained.
+
+
+## Study guide evidence update — 2026-11-01T08:07:05.305886+00:00
+
+Updated the existing HTML study guide with a collapsible explanation of the recovered local fixture evidence, actual pruning decision values, 32-input metadata provenance, overlapping expression spans, task-construction versus queue timing, and unlink versus descriptor-close limits. Source/local/AWS distinctions and pending discovery/confirmation/reserve remain explicit. The new section ID is unique and the complete HTML parses with the standard-library HTMLParser; no browser-render or new runtime claim is made. Updated HTML SHA-256: 6a8eb85ac208cbe4beef788124304c1464b047d2691c91c91f406504ea328f79.
