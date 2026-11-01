@@ -1,0 +1,85 @@
+{
+  "actual_action_terminal_ref": {
+    "bytes": 1599,
+    "path": "evidence/actions/79ce53f41faf4a8fa674d31348aca593/terminal.json",
+    "sha256": "77ca31527d5c0ea73a945d92da8152705b3bb0fc9f71a165aa339c247eed26bb"
+  },
+  "actual_invoke_request_id": "a2a12310-8786-4667-b967-5c190c221bee",
+  "analysis_dispatches_added": 1,
+  "analysis_jobs_added": 1,
+  "charge_refunded": false,
+  "decoded_original_count": 3,
+  "findings": [],
+  "four_ledger_transition": {
+    "job_ledger_path": {
+      "exact_own_suffix": true,
+      "new_bytes": 91099,
+      "old_bytes": 90793,
+      "own_rows_added": 1,
+      "prefix_preserved": true
+    },
+    "job_registry_path": {
+      "exact_own_suffix": true,
+      "new_bytes": 91099,
+      "old_bytes": 90793,
+      "own_rows_added": 1,
+      "prefix_preserved": true
+    },
+    "job_status_path": {
+      "exact_own_suffix": true,
+      "new_bytes": 188618,
+      "old_bytes": 187933,
+      "own_rows_added": 1,
+      "prefix_preserved": true
+    },
+    "session_ledger_path": {
+      "exact_own_suffix": true,
+      "new_bytes": 117649,
+      "old_bytes": 116141,
+      "own_rows_added": 2,
+      "prefix_preserved": true
+    }
+  },
+  "fresh_full_remote_get_proof": {
+    "bytes": 1481913275,
+    "request_id": "Z65XSFY4DSZ748CF",
+    "sha256": "89e69e7f5ed623e13468c075d33aa056d15e68995f9de922817ae491e7aa37db"
+  },
+  "large_body_reads": 0,
+  "ledger_writes": 0,
+  "limits": [
+    "Saved actual response/proof and settled native action/accounting verified; no fresh body read or remote reexecution",
+    "Nonaccounting protected-source/body identities asserted by completed native operator guards, not independently rerun by reviewer",
+    "Old failed GET and range attempts remain failed; restoration proves reconstructibility without retry/refund",
+    "No unlink, query/model admission or permission for another invocation"
+  ],
+  "locks_acquired": 0,
+  "native_session_terminal": "OUTCOME_COMPLETED",
+  "operator_receipt_ref": {
+    "bytes": 7420,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/receipt.json",
+    "sha256": "af169e3496e07c5b6363d0a39dbc48f85dfc55b0436753f188a9955e9f84db57"
+  },
+  "pending_observation_ref": {
+    "bytes": 1993,
+    "path": "evidence/qualification/vm-archive-in-region-actual-proof-independent-review-v1/pending-observation.json",
+    "sha256": "2a19b58c224f1bfe954017266bcc2b5560adab19445ac5b94ce930611a716c03"
+  },
+  "remote_proof_local_ref": {
+    "bytes": 5286,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/remote-proof.bin",
+    "sha256": "3b359fa8ec096837116b8d801fa143a8f651be83728c51a4475ea5867b79983b"
+  },
+  "schema_version": 1,
+  "sdk_calls": 0,
+  "session_evidence_ref": {
+    "bytes": 1064,
+    "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/session-terminal.bin",
+    "sha256": "9bcc59530d5bd6fdc3040f95e39f4cf6213345a543125c7f4b66ba55ce0ad0dd"
+  },
+  "status": "ACTUAL_SMALL_PROOF_AND_NATIVE_SETTLEMENT_VERIFIED_NOT_UNLINK_OR_QUERY_ADMISSION",
+  "total_virtual_bytes_verified": 3867338530,
+  "unlink_authorized": false,
+  "verification_note": "Initial reviewer record-hash comparison omitted native newline; corrected against actual admission.py400-414, canonical record plus newline matches. No evidence mutation.",
+  "virtual_restoration_plans": 3
+}

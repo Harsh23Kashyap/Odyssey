@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "actual_invoke_request_id_equals_handler_request_id": true,
+    "all_three_virtual_plan_hashes_exact_manifest": true,
+    "fixed_archive_index_manifest_bindings": true,
+    "full_fresh_archive_sha_and_three_original_decode": true,
+    "one_session_one_job_charge_identity": true,
+    "qualified_package_config_job_identity": true
+  },
+  "native_terminal_and_four_ledger_final_transition_verified": false,
+  "no_large_body_or_sdk_read": true,
+  "refs": [
+    {
+      "bytes": 2044,
+      "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/invoke-intent.json",
+      "sha256": "db08c39b17d537b3d4be414619be179e1cbf1056b3a939a2f8d294f5fd977bf3"
+    },
+    {
+      "bytes": 11683,
+      "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/charge.json",
+      "sha256": "1453165af0613b8b334a865976c98eeed1806f2b8e9e387068bf5cfcfc9a6a20"
+    },
+    {
+      "bytes": 165,
+      "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/request.bin",
+      "sha256": "0eb2bbd8d13195c52c8e1c3321602a74c541d29741dcb6c61cf69192559f31eb"
+    },
+    {
+      "bytes": 2185,
+      "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/invoke-response.bin",
+      "sha256": "ccf24cea69496c4c94e4f981828c4112def1f67523a98a3692fd50370b72273f"
+    },
+    {
+      "bytes": 640,
+      "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/invoke-metadata.bin",
+      "sha256": "ffcaf116ec68ab5981c6fe20c034506e3dc3bff010584ebe2935e8a7d164fa66"
+    },
+    {
+      "bytes": 5286,
+      "path": "evidence/qualification/vm-archive-operator-executions-v1/qualification-1-invoke/remote-proof.bin",
+      "sha256": "3b359fa8ec096837116b8d801fa143a8f651be83728c51a4475ea5867b79983b"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SMALL_ACTUAL_RESPONSE_PROOF_JOINS_PASS_NATIVE_TERMINAL_PENDING",
+  "unlink_authorized": false
+}
