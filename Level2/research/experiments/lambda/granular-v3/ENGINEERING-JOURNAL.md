@@ -126709,6 +126709,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 4cfe3002cbcc48ff985eb2b79977beff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cfe3002cbcc48ff985eb2b79977beff/terminal.json) |
 | 45b3a07e2028439182569217520ed5f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/45b3a07e2028439182569217520ed5f1/terminal.json) |
 | 4ee413ef942e4a6e89c53dd6187f3965 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4ee413ef942e4a6e89c53dd6187f3965/terminal.json) |
+| 6e131c0f60cb42aab17d69d64fef88b0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/6e131c0f60cb42aab17d69d64fef88b0/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -231809,6 +231810,62 @@ print(json.dumps({"results":result},sort_keys=True))
 [Machine receipt](capture-v10/evidence/actions/4ee413ef942e4a6e89c53dd6187f3965/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 6e131c0f60cb42aab17d69d64fef88b0</summary>
+
+**Why:** Verify all32 retained serialized Parquet footer bytes against genuine producer outputs and exact input metadata; no workload or SDK
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B -c 'from pathlib import Path
+import json,hashlib
+parent=Path("..").resolve()
+catalog_path=parent/"evidence/metadata/parquet/catalog.json"
+catalog=json.loads(catalog_path.read_bytes())
+terminal=json.loads((parent/"evidence/actions/d982b8806b0d4c73bb2bee409eaa9855/terminal.json").read_bytes())
+assert terminal["status"]=="SUCCEEDED"
+outputs={x["path"]:x for x in terminal["outputs"]}
+manifest_path=Path("config/dataset-manifest.json")
+manifest=json.loads(manifest_path.read_bytes())
+assert hashlib.sha256(manifest_path.read_bytes()).hexdigest()==catalog["input_manifest_sha256"]
+assert catalog["count"]==len(catalog["entries"])==len(manifest["files"])==32
+inputs={(x["table"],x["scale_factor"]):x for x in manifest["files"]}
+rows=[]
+for entry in catalog["entries"]:
+ metadata_path=Path(entry["path"]); raw=metadata_path.read_bytes()
+ assert hashlib.sha256(raw).hexdigest()==entry["sha256"]
+ metadata=json.loads(raw)
+ assert metadata["input"]==inputs[(entry["table"],entry["scale_factor"])]
+ footer=Path(entry["footer_path"])
+ assert footer.is_relative_to(parent/"evidence/metadata/parquet") and not footer.is_symlink()
+ raw=footer.read_bytes(); sha=hashlib.sha256(raw).hexdigest()
+ expected=metadata["serialized_footer"]
+ original=outputs[str(footer.relative_to(parent))]
+ assert sha==entry["footer_sha256"]==expected["sha256"]==original["sha256"]
+ assert len(raw)==expected["length_bytes"]==original["bytes"]
+ assert expected["path"]==str(footer)
+ rows.append({"table":entry["table"],"scale_factor":entry["scale_factor"],"footer_bytes":len(raw),"footer_sha256":sha})
+print(json.dumps({"status":"EXISTING_32_SERIALIZED_FOOTERS_HASH_VERIFIED","scope":"local retained footer bytes and original producer output joins only; no original input body, footer decode, SDK or remote archive verification","count":len(rows),"total_footer_bytes":sum(x["footer_bytes"] for x in rows),"entries":rows},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T08:13:53.308762+00:00 · **UTC completion:** 2026-11-01T08:13:53.491970+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/6e131c0f60cb42aab17d69d64fef88b0/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -236746,3 +236803,8 @@ Evidence: [existing metadata producer and per-input join](capture-v10/evidence/q
 ## Study guide evidence update — 2026-11-01T08:07:05.305886+00:00
 
 Updated the existing HTML study guide with a collapsible explanation of the recovered local fixture evidence, actual pruning decision values, 32-input metadata provenance, overlapping expression spans, task-construction versus queue timing, and unlink versus descriptor-close limits. Source/local/AWS distinctions and pending discovery/confirmation/reserve remain explicit. The new section ID is unique and the complete HTML parses with the standard-library HTMLParser; no browser-render or new runtime claim is made. Updated HTML SHA-256: 6a8eb85ac208cbe4beef788124304c1464b047d2691c91c91f406504ea328f79.
+
+
+## Actual retained-footer byte verification — 2026-11-01T08:14:09.743885+00:00
+
+Recorded action 6e131c0f60cb42aab17d69d64fef88b0 SUCCEEDED. It read all 32 saved serialized footer files (2,583,464 bytes total), verified their full SHA-256 and length against each original metadata record, catalog entry and genuine producer terminal output, and joined each metadata input identity to the current 32-input manifest. No original input body, new query, SDK call, footer decode or remote-closure audit ran. This establishes the local retained bytes for future offline metadata inspection; modern index availability is still not decoded or inferred. Exact command, per-footer results and stdout hash are retained under capture-v10/evidence/actions/6e131c0f60cb42aab17d69d64fef88b0.

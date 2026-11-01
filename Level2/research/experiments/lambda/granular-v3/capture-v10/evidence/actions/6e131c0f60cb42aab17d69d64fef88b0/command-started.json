@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib\nparent=Path(\"..\").resolve()\ncatalog_path=parent/\"evidence/metadata/parquet/catalog.json\"\ncatalog=json.loads(catalog_path.read_bytes())\nterminal=json.loads((parent/\"evidence/actions/d982b8806b0d4c73bb2bee409eaa9855/terminal.json\").read_bytes())\nassert terminal[\"status\"]==\"SUCCEEDED\"\noutputs={x[\"path\"]:x for x in terminal[\"outputs\"]}\nmanifest_path=Path(\"config/dataset-manifest.json\")\nmanifest=json.loads(manifest_path.read_bytes())\nassert hashlib.sha256(manifest_path.read_bytes()).hexdigest()==catalog[\"input_manifest_sha256\"]\nassert catalog[\"count\"]==len(catalog[\"entries\"])==len(manifest[\"files\"])==32\ninputs={(x[\"table\"],x[\"scale_factor\"]):x for x in manifest[\"files\"]}\nrows=[]\nfor entry in catalog[\"entries\"]:\n metadata_path=Path(entry[\"path\"]); raw=metadata_path.read_bytes()\n assert hashlib.sha256(raw).hexdigest()==entry[\"sha256\"]\n metadata=json.loads(raw)\n assert metadata[\"input\"]==inputs[(entry[\"table\"],entry[\"scale_factor\"])]\n footer=Path(entry[\"footer_path\"])\n assert footer.is_relative_to(parent/\"evidence/metadata/parquet\") and not footer.is_symlink()\n raw=footer.read_bytes(); sha=hashlib.sha256(raw).hexdigest()\n expected=metadata[\"serialized_footer\"]\n original=outputs[str(footer.relative_to(parent))]\n assert sha==entry[\"footer_sha256\"]==expected[\"sha256\"]==original[\"sha256\"]\n assert len(raw)==expected[\"length_bytes\"]==original[\"bytes\"]\n assert expected[\"path\"]==str(footer)\n rows.append({\"table\":entry[\"table\"],\"scale_factor\":entry[\"scale_factor\"],\"footer_bytes\":len(raw),\"footer_sha256\":sha})\nprint(json.dumps({\"status\":\"EXISTING_32_SERIALIZED_FOOTERS_HASH_VERIFIED\",\"scope\":\"local retained footer bytes and original producer output joins only; no original input body, footer decode, SDK or remote archive verification\",\"count\":len(rows),\"total_footer_bytes\":sum(x[\"footer_bytes\"] for x in rows),\"entries\":rows},sort_keys=True))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793520833311295000,
+  "status": "STARTED"
+}
