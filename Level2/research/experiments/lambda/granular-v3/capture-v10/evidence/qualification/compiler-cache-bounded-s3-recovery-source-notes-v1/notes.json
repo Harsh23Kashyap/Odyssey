@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-11-01T20:38:12.199723+00:00",
+  "engineering_inference": "A lost PUT response does not prove whether that call executed. Repeating only a conditional write for the same content-addressed target avoids blind overwrites. A new complete GET can independently verify the stored encoded and decoded bytes; that proves the object available for restoration at that read, not the earlier PUT execution.",
+  "limits": [
+    "Official semantics are not proof of an actual request, successful backup, ObjectLock or future object permanence.",
+    "Only source design was checked here; the new native implementation still needs tests/review/actual operation."
+  ],
+  "required_local_guards": [
+    "Exact original/encoded SHA and byte lengths, expected account/bucket/key, bounded decompression/EOF/CRC.",
+    "Every explicit SDK call retains STARTED/outcome and request-ID availability; no fabricated PUT ID or successful timing on failure.",
+    "Bounded3PUT plus3GET per object, SDK internal retry disabled; integrity/nontransient errors fail closed.",
+    "No DeleteObject, bucket policy/versioning changes, Lambda query retry or changed research attempt allocation."
+  ],
+  "schema": "OFFICIAL_SOURCE_DESIGN_NOTE_V1",
+  "sources": [
+    {
+      "scope": "IfNoneMatch current-key existence check: 200 on creation,412 when present; concurrent conditional writers cannot blindly overwrite; 409 conflict can occur with concurrent deletion.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html"
+    },
+    {
+      "scope": "AWS describes strong read-after-write after successful PUT responses and atomic single-key updates.",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel"
+    }
+  ]
+}

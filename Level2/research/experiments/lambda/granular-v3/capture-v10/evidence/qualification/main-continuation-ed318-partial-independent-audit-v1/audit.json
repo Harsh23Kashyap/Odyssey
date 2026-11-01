@@ -1,0 +1,79 @@
+{
+  "checks": {
+    "all121fresh_proof_and_cleanup_joins": true,
+    "all928historicalorigins_exact": true,
+    "current_all1643_original_stat_identity_match": true,
+    "native_failed_started_command_exactinputs_join": true,
+    "native_outputs_absent_no_membership_claim": true,
+    "no_complete_terminal": true,
+    "old443974Bspool_sha_pass": true,
+    "protected135_source_build_gate_refs_pass": true
+  },
+  "counts": {
+    "combined_verified_prefix": 1049,
+    "ed318_new_complete": 121,
+    "ed318_started": 122,
+    "historical38ca_carried": 928,
+    "remaining_including_unresolved": 594,
+    "unresolved_index": 1049
+  },
+  "failure": {
+    "message": "ConnectionClosedError",
+    "type": "ContinuationFailure"
+  },
+  "findings": [],
+  "limits": [
+    "Unresolved1049 PUT/GET outcome not inferred from exception; old producer has no per-SDK operation journal.",
+    "No selected original body rehash/fullsourcekernel; current stats and protected/reference hashes only.",
+    "Combined1049 is recorded proof prefix, not fresh remote availability.",
+    "Only12.5MBnew and443974B oldspool hashed; no SDK/GET/lease/deletion.",
+    "Native failed outputs absent; durable files observed directly, not claimed native output members."
+  ],
+  "refs": [
+    {
+      "bytes": 3292,
+      "path": "evidence/actions/ed318fa068e946a18b868c20b83ba723/terminal.json",
+      "sha256": "faa4d8a1d654c495794720f378c107d3e658228bb5fa541e0e1ebb6569e07837"
+    },
+    {
+      "bytes": 3106,
+      "path": "evidence/actions/ed318fa068e946a18b868c20b83ba723/started.json",
+      "sha256": "53f2f0b21efc85820fd9f8ebf28b64426014c550954020761577895815289afc"
+    },
+    {
+      "bytes": 606650,
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-transactions/actual-preserve-v1-1/INTENT.json",
+      "sha256": "e934e5a59fdd7d9b5f2a44b1498319cd5ca084d057207558b45b2a8aac989b2f"
+    },
+    {
+      "bytes": 104,
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-transactions/actual-preserve-v1-1/FAILED.json",
+      "sha256": "ac23866415f02611b78b31f0add74ca97e466828ae9bfb8f1866d150d3b73504"
+    },
+    {
+      "bytes": 606229,
+      "path": "evidence/qualification/compiler-cache-gzip-continuation-candidate-v1/actual-outer-plan.json",
+      "sha256": "ba02bc2c6bbec849219b543aa46e141bf7bbff23d86273e191cdd6dd211601b6"
+    }
+  ],
+  "review_harness_initial_error": "Expected outputs key; actual failure omits key. Corrected to explicit absent/no membership, no actualdata modified.",
+  "schema": "BOUNDED_FAILED_PRESERVATION_AUDIT_V1",
+  "spool": {
+    "bytes": 12503174,
+    "path": "evidence/qualification/compiler-cache-gzip-continuation-transactions/actual-preserve-v1-1/1049.gz",
+    "sha256": "06fc38968fc3403419b6a78011d3180fbefbbcfd1d1e44f349b63b69a6d007d9",
+    "stat": {
+      "allocated_bytes": 12505088,
+      "bytes": 12503174,
+      "ctime_ns": 1793565143196258704,
+      "dev": 16777230,
+      "flags": 0,
+      "gid": 20,
+      "inode": 130729735,
+      "mode": 420,
+      "mtime_ns": 1793565143196258704,
+      "uid": 501
+    }
+  },
+  "status": "FAILED_CONTIGUOUS_PREFIX_VERIFIED_ALL_ORIGINALS_RETAINED_NOT_COMPLETE"
+}
