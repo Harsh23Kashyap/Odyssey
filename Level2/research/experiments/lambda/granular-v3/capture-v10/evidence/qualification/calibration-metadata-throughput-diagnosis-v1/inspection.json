@@ -1,0 +1,49 @@
+{
+  "status": "READ_ONLY_SOURCE_DIAGNOSIS_NOT_OPTIMIZATION_APPROVAL",
+  "source_refs": [
+    {
+      "path": "python/archive.py",
+      "bytes": 22679,
+      "sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1"
+    },
+    {
+      "path": "python/campaign.py",
+      "bytes": 86417,
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "path": "python/calibration_epoch_runtime.py",
+      "bytes": 9982,
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "path": "python/calibration_epoch_admission.py",
+      "bytes": 24281,
+      "sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37"
+    },
+    {
+      "path": "python/controller.py",
+      "bytes": 179855,
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "path": "evidence/qualification/calibration-bounded-batch-resume-v5/resume_batch.py",
+      "bytes": 31411,
+      "sha256": "316abdd09ba1271079a8a95f75620c3ad9fc745450ae8ae833c7ab43c795d28a"
+    },
+    {
+      "path": "evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py",
+      "bytes": 12434,
+      "sha256": "450ffc523d68805e63307594222bf7f352549926674e4df9e71fabe381d7c9e4"
+    },
+    {
+      "path": "evidence/qualification/calibration-preflight-observations-v1/after-vm-preservation-1/process-sample.txt",
+      "bytes": 155640,
+      "sha256": "24e41596c9a09e87a2a6c8c8e5db9e204bb8f120bab794a3265dd6e30b0b2147"
+    }
+  ],
+  "validators_run": 0,
+  "sdk_calls": 0,
+  "locks": 0,
+  "active_changes": false
+}
