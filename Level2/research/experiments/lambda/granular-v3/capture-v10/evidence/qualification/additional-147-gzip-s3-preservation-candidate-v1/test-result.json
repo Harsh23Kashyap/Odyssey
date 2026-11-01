@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "tests": 8,
+  "elapsed_seconds": 1.522,
+  "command": "python3 -B -W error -m unittest discover -s <packet> -p test_*.py",
+  "scope": "Tiny synthetic147 fixtures and actual native action/temp kernel flock/fakeS3+full147consumer positive; eligibility/source/protected-context/liveness explicit fixture seams. No actual SDK/rootlease/originalbodyhash/reclaim."
+}

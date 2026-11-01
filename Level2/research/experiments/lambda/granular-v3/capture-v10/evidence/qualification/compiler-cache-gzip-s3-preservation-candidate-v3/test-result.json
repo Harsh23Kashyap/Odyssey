@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "tests": 20,
+  "scope": "16 inherited tests plus real owned temporary lsof open first/middle/last/allclosed, mocked CLI/compilerfail, exact batch coverage and normalized AST parity. No actual source body/SDK/operational lease."
+}

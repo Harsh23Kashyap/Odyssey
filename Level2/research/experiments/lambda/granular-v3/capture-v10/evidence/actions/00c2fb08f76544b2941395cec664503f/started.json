@@ -1,0 +1,42 @@
+{
+  "action_id": "00c2fb08f76544b2941395cec664503f",
+  "argv": [
+    "/Users/harshkashyap/.cache/uv/builds-v0/.tmpvvQ2Gu/bin/python",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py",
+    "--root",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+    "--plan-ref",
+    "{\"path\":\"evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json\",\"bytes\":25129,\"sha256\":\"a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7\"}",
+    "--execute-reclaim",
+    "--transaction-relative",
+    "evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1",
+    "--preservation-ref",
+    "{\"path\":\"evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/TERMINAL.json\",\"bytes\":13343,\"sha256\":\"fc7c8927a03e17bce9de286538c89c8274d95d771339125b8129f738f1771924\"}",
+    "--review-ref",
+    "{\"path\":\"evidence/qualification/historical-eight-s3-preservation-candidate-v2/root-reclaim-review.json\",\"bytes\":1634,\"sha256\":\"ef1d777dcfdccf9dabe5713265aa87c7c1bdf0033ebb26a5a4f8783077dcbdc7\"}"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py",
+      "sha256": "5e6d34ab4f8211069e9c95a59349233b59a3c41351996a6958de539cb8886195"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json",
+      "sha256": "a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/TERMINAL.json",
+      "sha256": "fc7c8927a03e17bce9de286538c89c8274d95d771339125b8129f738f1771924"
+    },
+    {
+      "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-eight-s3-preservation-candidate-v2/root-reclaim-review.json",
+      "sha256": "ef1d777dcfdccf9dabe5713265aa87c7c1bdf0033ebb26a5a4f8783077dcbdc7"
+    }
+  ],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793557266970565000,
+  "status": "STARTED",
+  "why": "Exact8 historical compiler intermediates preserve originals onS3 or separately root-reviewed reclaim; no query/source changes."
+}

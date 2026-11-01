@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_RECORDED_READ_ONLY_AGGREGATE_BENCHMARK_COMPLETED_NOT_S3_PROOF",
+  "native_terminal_ref": {
+    "path": "evidence/actions/f665d6f79b944e09951a62ad055a0b76/terminal.json",
+    "bytes": 713,
+    "sha256": "5251e47daf06929a86053b91d0584ce4c5bd6aa4a3e63fdbb8e81947533ec4c6"
+  },
+  "command_exit_ref": {
+    "path": "evidence/actions/f665d6f79b944e09951a62ad055a0b76/command-exit.json",
+    "bytes": 363,
+    "sha256": "5a2cf452301858fa4ab75cbd22856a6f9e89f5d2c2d604b5545fa7349d077e5d"
+  },
+  "outputs": [
+    {
+      "path": "evidence/qualification/main-compiler-gzip-transfer-benchmark-v1/benchmark.py",
+      "bytes": 5150,
+      "sha256": "69f5f20300600c72c35ac54a0aabff4f9d1837efeaecd0d929c2122942553826"
+    },
+    {
+      "path": "evidence/qualification/main-compiler-gzip-transfer-benchmark-v1/versions.json",
+      "bytes": 571,
+      "sha256": "f0e6354292c34f662d147424c3d51234560387da584a08e0954383d8d3d7157a"
+    },
+    {
+      "path": "evidence/qualification/main-compiler-gzip-transfer-benchmark-v1/files.jsonl",
+      "bytes": 1137761,
+      "sha256": "734431a0303c6cbea99bd4d1bd6069abe12c0acb1e6e3eb097dc88191a8c78cb"
+    },
+    {
+      "path": "evidence/qualification/main-compiler-gzip-transfer-benchmark-v1/summary.json",
+      "bytes": 822,
+      "sha256": "8e6d407dd4cf5c7f0ffbe114c6a3fc3a92d64e94474de6964346df734cc5eca4"
+    }
+  ],
+  "all_originals_read_only": true,
+  "sdk_or_operational_lease_used": false
+}

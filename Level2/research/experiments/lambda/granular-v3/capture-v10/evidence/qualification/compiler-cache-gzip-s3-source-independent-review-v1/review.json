@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_EXACT_MAIN_GZIP_PRESERVATION_SOURCE_NOT_ACTUAL_EXECUTION_APPROVAL",
+  "findings": [],
+  "inventory_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v1/inventory.json",
+    "bytes": 673,
+    "sha256": "4cc0efd0582f168bac2b905580a0e0de3af6216d928168bfbacb25decc5ca1e5"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v1/gzip_cache.py",
+    "bytes": 15352,
+    "sha256": "aaf028c88c62b0c544ffe8361cb425e76897d06aa49a8ff28b4ba4c9db3a2385"
+  },
+  "test_result": {
+    "exit_code": 0,
+    "passed": 13,
+    "warnings_as_errors": true,
+    "scope": "temporarynativeactions/flock/fakeS3; source/selection/protected/liveness explicitseams; notactual1643remoteproof"
+  },
+  "verified_controls": [
+    "Outerplan exactsource22d491/basef208/currenttool/format bindings; no arbitraryfilepopulation. Sourceall1643sameV3qualifieddebugDONEeligibility/protected/source checks retained viafullbasevalidate_plan.",
+    "gziplevel1/wbits31 yieldsmtime0 singlemember/nooriginalfilename. Oneexclusiveownspool atmostMAX_OBJECT+1MiB; initialreserveMAX_OBJECT+1MiB+160MiB andperwrite160MiB guard; streamingbuffers1MiB. Nooriginalunlinkduringpreserve.",
+    "Distinctgzip-v1/sourceSHA/encodedSHA.gz key; conditionalPUT ExpectedOwner/checksum/application-gzip; NOContentEncoding. Retry/ambiguousfailure abort,412onlywithactualfreshfullGET.",
+    "GETchecksHTTP200/zeroRetryAttempts/requestID/encodedContentLength/fullencodedSHA; boundeddecodechecksoriginalSHA/len/eof/gzipCRC, rejectsencoded/decodedoverrun,truncation,wrongCRC,trailing/concatenatedmembers.",
+    "OriginalSHA/statstillverifiedafterGET; ownspoolSHA/size checked; durableDONEbeforeonlyownspoolcleanup. FailedcurrentstageandALLoriginalskept; noautoresume.",
+    "SeparateactualnativeSUCCEEDEDpreservation/tool+outerplaninputs/STARTED/canonicalargv/INTENT/ALL1643STARTED-DONEoutputmembership proofs requiredbyreclaimconsumer, exactrootreview mandatory. Freshfulloriginal/source/protected/liveness/nativelease/immediatepreunlinkmetadata anddurablepartialmanualrecovery retained."
+  ],
+  "allocation_assessment": "Boundedtemporaryspool+160MiBreserve ishostmaintenancepolicy, NOTrelaxed51.54GBqueryfloor. Compressionratio/walltime/uploadspeed/reclaimbenefitnotguaranteed.",
+  "limits": [
+    "NoactualSDK/lease/selectedbodyhash/compression/reclaim orreserve accessbyreviewer.",
+    "Freshouterplan/rootreview/genuineactual1643encoded-and-originalGETproof/independentactualreview/distinctunlinkreview stillrequired.",
+    "13tinytestsincludepreserveproducerpositivewithnativeaction/fakeSDK butnotfullactual1643consumerexecution; entireconsumercheckedbysourceandfutureactualproofreviewremainsrequired.",
+    "ExplicitfutureCargo/buildmayregrowcache; ordinarypublishedLambdaquerydoesnotbuild. No scientificmetric/timing/modeluseofhostbackupelapsedfields.",
+    "S3fullreadproof isread-timecontentavailability, notforeverObjectLock orpermissiontowritenewscientificdata."
+  ],
+  "actual_execution_approval": false,
+  "sdk_calls": 0,
+  "locks": 0
+}

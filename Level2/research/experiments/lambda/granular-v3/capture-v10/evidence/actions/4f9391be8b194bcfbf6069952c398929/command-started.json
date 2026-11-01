@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/additional.py",
+    "--prepare-plan",
+    "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/actual-outer-plan.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "started_utc_ns": 1793557916255201000,
+  "status": "STARTED"
+}

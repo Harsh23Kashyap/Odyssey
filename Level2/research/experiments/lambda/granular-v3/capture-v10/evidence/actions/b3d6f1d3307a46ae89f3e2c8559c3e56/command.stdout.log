@@ -1,0 +1,2 @@
+{"status": "STARTING_READ_ONLY_PLAN", "tool_sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01", "source_prefix": "campaigns/lambda-granular-v3-capture-r10/qualification/host-compiler-cache/sha256/", "done_refs": 2426}
+{"logical_bytes": 4839490950, "plan_ref": {"bytes": 1985474, "path": "evidence/qualification/compiler-cache-s3-actual-plan-v2/plan.json", "sha256": "22d491b681e6db738b108faade57fb15ded3672de9378e246bbd3e27c834f281"}, "selected_allocated_bytes": 1614925824, "selected_files": 1643, "status": "ACTUAL_READ_ONLY_PLAN_CREATED_NO_SDK"}

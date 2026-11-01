@@ -1,0 +1,20 @@
+{
+  "action_id": "44eef29ec0734915950722f776feb7f5",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/historical-additional-intermediate-eligibility-v1/prepare.py"
+  ],
+  "completed_utc_ns": 1793557559771036000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 10941779917,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793557548827796000,
+  "status": "SUCCEEDED",
+  "why": "Authorized exact historical a796 nonexec compiler metadata sizing and minimal >=1GiB subset fullSHA/stat/batchedlsof/source-build-gate-protected eligibility; noSDK/lease/deletion"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/compiler-cache-s3-actual-plan-v2/prepare.py"
+  ],
+  "completed_utc_ns": 1793556275276715000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d56eb3ca0ab08b47fc0ded23b6e17b398cf657f026e2616f0a2eb6f3bb1b4fb2"
+}

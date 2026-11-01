@@ -1,0 +1,8 @@
+{
+  "status": "ACTUAL_PUBLIC_ELIGIBILITY_PRODUCER_JOIN_VALIDATED_READ_ONLY_NO_SDK",
+  "files": 147,
+  "producer_action": "44eef29ec0734915950722f776feb7f5",
+  "manifest_sha256": "1a51e88fd817c8ef3787289c5c741a7d8f527e10160d95a64f0fdbb7edcd95ae",
+  "tool_sha256": "de0cc37e9f86c9fe2d4769cdb014bed9bc67490fc048f5ac3026954085172f02",
+  "scope": "Actual small public metadata/producer source/header/log joins only, no selected original body reads, no SDK or lease, no outer plan minted."
+}

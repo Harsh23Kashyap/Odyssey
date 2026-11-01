@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "tests": 10,
+  "elapsed_seconds": 1.394,
+  "scope": "8 inherited tiny tests plus producer relative/absolute and cwd/path/traversal/symlink/hash tests. Actual public eligibility join checked separately, no selected original bodies/SDK/lease."
+}

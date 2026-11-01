@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/exact-eight-file-zero-compressibility-benchmark-v1/benchmark.py"
+  ],
+  "completed_utc_ns": 1793556259170822000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "6e4d18921b9ff710099046c2c5bacbe5db99cb74e64767ee3ca6d2c3a76607d0"
+}

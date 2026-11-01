@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/host-compiler-backup-eta-v2/compute.py"
+  ],
+  "completed_utc_ns": 1793558606456001000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "49e6b8eb8298966ab11e01d031d07d46aae91c90b3d370b1df892069225bc90d"
+}

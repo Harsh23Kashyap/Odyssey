@@ -1,0 +1,27 @@
+{
+  "status": "NOT_FOUND_WITHIN_BOUNDED_PUBLIC_SEARCH_NOT_GLOBAL_ABSENCE",
+  "historical_probe_ref": {
+    "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/filesystem-compression-probe-r1.json",
+    "bytes": 505,
+    "sha256": "835ab06a66e00d1e083d2db0f71887389e318f36ca54b5ba66ff66ab66e9a877"
+  },
+  "historical_body_sha256": "ef598ef8ed3214564dc75054ec7651aa1059ae0d3a2a4fee25bd85e722e4665a",
+  "historical_body_bytes": 23802724,
+  "found_exact_copies": [],
+  "candidate_hash_checks": [],
+  "candidate_count": 0,
+  "elapsed_seconds": 1.6435549589950824,
+  "time_cap_seconds": 30,
+  "time_cap_reached": false,
+  "search_scopes": [
+    "exactevidence/source/objects/SHA",
+    "closedordinarypublicactions/input-snapshots/SHA",
+    "evidence/source/objects metadata-size candidates",
+    "exacthistoricala796attempt1 outside target/cargo-target metadata-size candidates"
+  ],
+  "limits": [
+    "No main1643target reads, reserve/confirmation/discovery bodies, SDK, lease, mutation or restore.",
+    "Source objects and closedpublic snapshot candidates only; no global absence or reclaim causality claim.",
+    "Candidate originalpath withinhistoricalcargo-target intentionally nothashed; current111protectedcontext remainsseparatePASS."
+  ]
+}

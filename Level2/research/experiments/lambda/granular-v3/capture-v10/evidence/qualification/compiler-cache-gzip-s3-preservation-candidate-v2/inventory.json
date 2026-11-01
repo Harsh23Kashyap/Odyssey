@@ -1,0 +1,25 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_NOT_EXECUTION_APPROVAL",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6794,
+      "sha256": "a1a1678c30ffe2248a4c9e699d8004fd90b4f27fd630c2f018c7978038707a77"
+    },
+    {
+      "path": "gzip_cache.py",
+      "bytes": 18283,
+      "sha256": "f7a9e3de2383c98d0459cd623484fcaf8fd653a88ca469b6d448979fe7ddff7a"
+    },
+    {
+      "path": "test-result.json",
+      "bytes": 381,
+      "sha256": "8a9dc641575c8536a8a689dd6c59e3326ae926b5e81852caa1cd8918c8f7bcdb"
+    },
+    {
+      "path": "test_gzip_cache.py",
+      "bytes": 9464,
+      "sha256": "148d7fb9f0385596098dca2ad2e2cb1877d7e298c8284556629d5aed4f23dca8"
+    }
+  ]
+}

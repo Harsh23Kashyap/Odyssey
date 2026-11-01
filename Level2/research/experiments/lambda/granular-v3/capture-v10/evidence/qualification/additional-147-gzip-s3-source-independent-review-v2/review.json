@@ -1,0 +1,35 @@
+{
+  "schema": "BOUNDED_SOURCE_INDEPENDENT_REVIEW_V1",
+  "status": "BOUNDED_GO_FOR_EXACT_ADDITIONAL147_GZIP_RELATIVE_PRODUCER_JOIN_SOURCE_NOT_EXECUTION_APPROVAL",
+  "findings": [],
+  "inventory_ref": {
+    "path": "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/inventory.json",
+    "bytes": 845,
+    "sha256": "ca5ed7253d1f8969d191ba6b98593d51c3d936d663d885b33bbaf753f2628214"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/additional.py",
+    "bytes": 19160,
+    "sha256": "de0cc37e9f86c9fe2d4769cdb014bed9bc67490fc048f5ac3026954085172f02"
+  },
+  "test_result": {
+    "tests": 10,
+    "exit_code": 0,
+    "observed_seconds": 1.378,
+    "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2 -p 'test_*.py'"
+  },
+  "verified": [
+    "Full executable diff limited to producer_script_matches plus replacing absolute-only script comparison; all three raw argv vectors still must match.",
+    "Relative script resolves against genuine recorded ROOT cwd; absolute script must remain under ROOT. Both script and expected tool paths pass pinned base.safe; expected exact bytes/SHA checked. Wrong cwd, escape, dotdot, symlink, samebytes foreign path and changed tool refuse.",
+    "Independently invoked actual eligibility() against only pinned small public manifest/provenance/tool/native headers/logs: actual44ee relative argv joins successfully and files147. No actual selected compiler body accessed.",
+    "All five inventory member hashes/sizes verified; inherited147 full fakeS3 native action/proof-consumer test and tamper refusal still pass.",
+    "Population/context/source/protected/gate checks, codec/remote proof protocol, native preservation action binding, distinct root reclaim authority and per-file guards unchanged from V1."
+  ],
+  "limits": [
+    "V1 source approval did not catch real producer relative-path incompatibility; actual V1 failed outer preparation remains preserved and is not execution authority. V2 fixes that exact compatibility issue.",
+    "No actual outer plan, SDK, operational lease, payload hash, preservation or deletion performed. Fresh V2 actual plan/root review and genuine full context/source/liveness/body checks remain required.",
+    "Actual all147 remote restoration proofs and separate root reclaim review remain mandatory; synthetic consumer success is not actual preservation or floor-restoration proof."
+  ],
+  "execution_approved": false,
+  "reclaim_approved": false
+}

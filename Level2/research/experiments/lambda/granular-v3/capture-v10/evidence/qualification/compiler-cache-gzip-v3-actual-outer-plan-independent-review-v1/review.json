@@ -1,0 +1,43 @@
+{
+  "schema": "BOUNDED_ACTUAL_OUTER_PLAN_REVIEW_V1",
+  "status": "INDEPENDENTLY_VERIFIED_EXACT_GZIP_V3_OUTER_PLAN_FOR_ROOT_PRESERVATION_REVIEW_ONLY",
+  "findings": [],
+  "plan_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3/actual-outer-plan.json",
+    "bytes": 801,
+    "sha256": "d78b3e0d6728266fbd7d3ef8080bc2e7e8c41c621ffea27a1c1e1d8169f4d6d9"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/9e3e65fae08b44e88742b0b94f4007ff/terminal.json",
+    "bytes": 845,
+    "sha256": "2ce272dc64fca21017a5fc8330b4e3fd832aed4574c7deef3901953c0561de68"
+  },
+  "producer_command_exit_ref": {
+    "path": "evidence/actions/9e3e65fae08b44e88742b0b94f4007ff/command-exit.json",
+    "bytes": 496,
+    "sha256": "4a8ddcdaaab5ad375d93b081b7bc0953cd4f29aa0c70f8f52f175a7f824b8253"
+  },
+  "source_review_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-source-independent-review-v3/review.json",
+    "bytes": 2217,
+    "sha256": "293b92f437560d10d3fe0765d77576876d562c748f258e61f1423de7a628bdff"
+  },
+  "verified": {
+    "only_outer_delta_from_v2": "tool_ref exact V3 physical path/bytes/SHA",
+    "source_plan_sha256": "22d491b681e6db738b108faade57fb15ded3672de9378e246bbd3e27c834f281",
+    "base_sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01",
+    "codec_unchanged": true,
+    "selected_files": 1643,
+    "current_protected_hashes": 135,
+    "producer_native_and_command_headers_exit_log_sha_printed_ref_joins": true
+  },
+  "limits": [
+    "Preservation recommendation only; separate exact root execution review required. No actual SDK, lease, selected-body hash redo, mutation or reclaim.",
+    "Producer native inputs/outputs are empty; genuine provenance joins argv/headers/command exit/log SHA/printed ref, not claimed input snapshots/output membership.",
+    "Parent reports full1643 aggregate benchmark and52batch liveness success separately; these are not independently revalidated by this outer-plan delta review.",
+    "Exact-eight raw preservation has8DONE but remains pending final native/source terminal per parent; do not begin main mutation until genuine settlement and root review.",
+    "No actual remote restoration proof or headroom restoration is established; reclaim requires later all1643 proofs and separate reviews."
+  ],
+  "execution_approved": false,
+  "reclaim_approved": false
+}

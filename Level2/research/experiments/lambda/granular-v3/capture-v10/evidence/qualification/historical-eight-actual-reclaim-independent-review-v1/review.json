@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_EXACT_EIGHT_POST_RECLAIM_S3_BODIES_RETAINED_NOT_QUERY_ADMISSION",
+  "findings": [],
+  "native_action_terminal_ref": {
+    "path": "evidence/actions/00c2fb08f76544b2941395cec664503f/terminal.json",
+    "bytes": 7206,
+    "sha256": "82c1f4d76b3290838d5aef98c03f8606d8da620f744211314e1c28ac98e552ba"
+  },
+  "native_action_started_ref": {
+    "path": "evidence/actions/00c2fb08f76544b2941395cec664503f/started.json",
+    "bytes": 3013,
+    "sha256": "1cd00909a68f1ffdce49cb9e20cb346acada808e3c5ca1440f401eba11ab8f06"
+  },
+  "plan_ref": {
+    "path": "evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json",
+    "bytes": 25129,
+    "sha256": "a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7"
+  },
+  "root_reclaim_review_ref": {
+    "path": "evidence/qualification/historical-eight-s3-preservation-candidate-v2/root-reclaim-review.json",
+    "bytes": 1634,
+    "sha256": "ef1d777dcfdccf9dabe5713265aa87c7c1bdf0033ebb26a5a4f8783077dcbdc7"
+  },
+  "preservation_terminal_ref": {
+    "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/TERMINAL.json",
+    "bytes": 13343,
+    "sha256": "fc7c8927a03e17bce9de286538c89c8274d95d771339125b8129f738f1771924"
+  },
+  "preservation_action_terminal_ref": {
+    "bytes": 6371,
+    "path": "evidence/actions/1646f3bb11fe45d78ee7aeab9f73dff1/terminal.json",
+    "sha256": "c44a5bb0c8a4268f379c754371a5afff5a15d43275e47a7da12e1e6e90b87525"
+  },
+  "prior_actual_preservation_independent_review_ref": {
+    "bytes": 9542,
+    "path": "evidence/qualification/historical-eight-actual-preservation-independent-review-v1/review.json",
+    "sha256": "d1df61320c06c70abb8a5acc9cc557aea9b1146425def18a31660c770be7b531"
+  },
+  "reclaim_intent_ref": {
+    "path": "evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/INTENT.json",
+    "bytes": 27055,
+    "sha256": "1091b06bbb2c2c4018bcadea819d1864c645796ec244b2c449a709513e512fc4"
+  },
+  "reclaim_terminal_ref": {
+    "path": "evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/TERMINAL.json",
+    "bytes": 64,
+    "sha256": "f08d06782be6d7e2ec198a3a381904b3ba250068b3d389baa80df7de50726208"
+  },
+  "verified": {
+    "all_exact_eight_paths_absent": true,
+    "started": 8,
+    "done": 8,
+    "failed": 0,
+    "all_native_output_hashes_verified": true,
+    "all111_protected_refs_fresh_hash_size_match": true,
+    "ack_absent": true,
+    "eligibility_current_retained_source_build_gate_context_refs_unchanged": true,
+    "old_hash_bound_sqlparser_probe_original_still_present": {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libsqlparser-2db30e10802f9fb4.rlib",
+      "current_bytes": 23791252,
+      "current_flags": 0,
+      "historical_probe_bytes": 23802724,
+      "historical_probe_flags": 32,
+      "old_and_current_identity_equality_claimed": false
+    },
+    "all_remote_original_body_proofs_preserved": true,
+    "no_sdk_or_duplicate_get": true
+  },
+  "allocation": {
+    "nominal_selected_before_allocated_bytes": 238366720,
+    "root_reported_free_after": 49453019136,
+    "independent_current_free_observation": 49456832512,
+    "dispatch_floor": 51539607552,
+    "reclaimed_nominal_sum_claimed_equal_net_free_delta": false,
+    "query_admission": false
+  },
+  "limits": [
+    "No SDK/lock/restore/selectedbodyhash or filesystemmutation. Selectedfilesareabsent; beforeunlinkfullSHA/lsof/sourcechecks relyon genuinehashboundactualnativeSUCCEEDEDaction andpreservedperfilejournals.",
+    "Nominalallocationandnetfreeareseparateobservations; no exactnetrecoveryclaim. Rootreportedfreebelowdispatchfloor, so no invocationadmission.",
+    "Excludedhistoricalsqlparserprobepathstillpresent,butcurrent23,791,252B/flags0 differsfromhistorical23,802,724B/flags32. Itisnotselectedortouchedbythissourcebound8-pathreclaim; nofreshpre-operationidentityforthatextrafilewassupplied,sohistoricalbodyequalitynotproved orcausallyattributed.",
+    "Originalsource/qualifiedpackages/ledgers/gates unchanged; metadata/SHAcontextreviewdoesnotrerun fullnativeproof.",
+    "SeparatefutureS3restoration usespreservedexactobjectSHA/size/versionlocators; no remote deletion or new availability guarantee."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "action_id": "aab347938b934c599445115efa3f0868",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/additional.py",
+    "--prepare-plan",
+    "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/actual-outer-plan.json"
+  ],
+  "completed_utc_ns": 1793558148444040000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 78612917,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793558148363849000,
+  "status": "SUCCEEDED",
+  "why": "Prepare fresh additional147 V2 outer with actual relative-producer identity correction; no SDK, lease, selected-body read or original mutation."
+}

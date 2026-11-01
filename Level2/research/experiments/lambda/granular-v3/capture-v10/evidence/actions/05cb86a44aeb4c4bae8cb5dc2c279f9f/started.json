@@ -1,0 +1,15 @@
+{
+  "action_id": "05cb86a44aeb4c4bae8cb5dc2c279f9f",
+  "argv": [
+    "python3",
+    "-B",
+    "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/host-compiler-backup-eta-v2/compute.py"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793558606333238000,
+  "status": "STARTED",
+  "why": "Consistent host-backup ETA snapshot, no research-data use"
+}

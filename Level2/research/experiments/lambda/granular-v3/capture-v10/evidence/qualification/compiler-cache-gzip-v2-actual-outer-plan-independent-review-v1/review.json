@@ -1,0 +1,53 @@
+{
+  "schema": "BOUNDED_ACTUAL_OUTER_PLAN_REVIEW_V1",
+  "status": "INDEPENDENTLY_VERIFIED_EXACT_GZIP_V2_OUTER_PLAN_FOR_ROOT_PRESERVATION_REVIEW_ONLY",
+  "findings": [],
+  "plan_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v2/actual-outer-plan.json",
+    "bytes": 801,
+    "sha256": "8eef622b271ebcac7bafa8f66f871cffd86a6eea99d916b1ee13ccf6d8911118"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/814b0b3fcc404f8590c0da605e0324cf/terminal.json",
+    "bytes": 854,
+    "sha256": "a94d2d5e172b53416839cde6b27ec6a30bbad175c4245b0c212ed6f2d968737a"
+  },
+  "producer_command_exit_ref": {
+    "path": "evidence/actions/814b0b3fcc404f8590c0da605e0324cf/command-exit.json",
+    "bytes": 496,
+    "sha256": "cd9a40063c4e628b3cd49bdcc549d3694797d09c3786049ad8677174f1eb6964"
+  },
+  "source_review_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-source-independent-review-v2/review.json",
+    "bytes": 3067,
+    "sha256": "4f38049a477e29e4c2db9cd8f8672b5f337602fb2a7bf31c1c7ca2b373d9d414"
+  },
+  "verified": {
+    "outer_exact_recomputed_metadata_binding": true,
+    "tool_sha256": "f7a9e3de2383c98d0459cd623484fcaf8fd653a88ca469b6d448979fe7ddff7a",
+    "base_sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01",
+    "source_plan_sha256": "22d491b681e6db738b108faade57fb15ded3672de9378e246bbd3e27c834f281",
+    "format": {
+      "codec": "gzip",
+      "content_encoding": null,
+      "content_type": "application/gzip",
+      "level": 1,
+      "members": 1,
+      "mtime": 0,
+      "version": 1
+    },
+    "selected_cache_files": 1643,
+    "logical_bytes": 4839490950,
+    "protected_refs_current_hash_verified": 135,
+    "native_started_terminal_command_exit_log_hash_and_printed_ref_joins": true
+  },
+  "provenance_limit": "Producer native inputs and outputs are empty; this review binds independently checked current source/plan refs and genuine argv, headers, terminal, command log SHA and printed output reference. It does not claim native output membership or recorded input snapshots.",
+  "limitations": [
+    "No selected compiler-body hash redo, SDK, operational lease, preservation, unlink or full native source validator performed.",
+    "No actual remote restoration proof, compression aggregate benefit, speed or dispatch-floor restoration is established.",
+    "Root must await aggregate gzip benchmark terminal and exact-eight preservation settlement before main mutation, then issue distinct exact execution review.",
+    "Actual preservation must freshly enforce source/protected/liveness and allocation-aware full-body checks. Reclaim remains separately reviewed only after all1643 genuine remote restoration proofs."
+  ],
+  "execution_approved": false,
+  "reclaim_approved": false
+}

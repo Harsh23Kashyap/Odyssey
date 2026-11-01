@@ -1,0 +1,37 @@
+{
+  "schema": "BOUNDED_SOURCE_INDEPENDENT_REVIEW_V1",
+  "status": "BOUNDED_GO_FOR_EXACT_ADDITIONAL147_GZIP_SOURCE_NOT_EXECUTION_OR_RECLAIM_APPROVAL",
+  "findings": [],
+  "inventory_ref": {
+    "path": "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/inventory.json",
+    "bytes": 675,
+    "sha256": "15d44acca1dfb54176e713bd30f80a2273df66abc21d90b9c5efc7cdb2659e6e"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/additional.py",
+    "bytes": 18574,
+    "sha256": "a703c4b95028e8f79ab9c161440d8b140f100d335b29ed673885dd45296a7601"
+  },
+  "test_result": {
+    "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1 -p 'test_*.py'",
+    "tests": 8,
+    "exit_code": 0,
+    "observed_seconds": 1.358
+  },
+  "verified": [
+    "Read complete additional.py, README and tests; all four inventory members match bytes/SHA.",
+    "Separate exact147 eligibility/provenance pins and44ee producer native STARTED/terminal/command/log/manifest joins, with safe header/log paths; no substitution of MAIN22d population schema.",
+    "Exact147 unique manifest-derived rows; original mode+nlink normalization, flags0, own regular nonexec singlelink base validation, only allocation gauge excluded, full payload SHA checks preserved; prior8 and SQL-parser probe excluded.",
+    "Own context validator checks current+4e+8e source/build refs, source logical/archive paths and hashes/inodes, protected111 paths/hashes/inodes/noACK, exact current ordinary gate membership/receipt joins and input/output exclusions. Full source authority and per-file quiet checks remain genuine production calls.",
+    "Pinned reviewed MAIN345 codec full encoded/decoded SHA/length/EOF/CRC plus spool reserve and conditional PUT/full fresh GET reused without modifying MAIN. All147 native action-bound STARTED/DONE outputs, exact tool/plan inputs/argv/intent/terminal and distinct root reclaim review required.",
+    "Independent tiny full147 fakeS3 native-action/temp-flock preservation and actual proof-consumer roundtrip passed; rehashed local DONE tamper rejected, originals retained and own spools removed."
+  ],
+  "limits": [
+    "No actual SDK, operational lease, existing selected payload hash, preservation/reclaim or protected-data access performed.",
+    "Positive full147 test explicitly seams eligibility/source/context/protected/liveness; it proves consumer mechanics, not current actual campaign admission.",
+    "Fresh actual outer plan and root review plus live context/source/liveness/body validation remain mandatory. Sequential execution only after MAIN and other mutators settled; native lock guards mutation.",
+    "No compression ratio, throughput, remote proof or restored dispatch-floor claim. Reclaim requires actual all147 proofs and separate root approval; partial failure requires manual reconciliation."
+  ],
+  "execution_approved": false,
+  "reclaim_approved": false
+}

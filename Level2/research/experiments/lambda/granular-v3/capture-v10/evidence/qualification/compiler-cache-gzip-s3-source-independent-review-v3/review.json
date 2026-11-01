@@ -1,0 +1,34 @@
+{
+  "schema": "BOUNDED_SOURCE_INDEPENDENT_REVIEW_V1",
+  "status": "BOUNDED_GO_FOR_EXACT_MAIN_GZIP_BATCHED_INITIAL_LIVENESS_SOURCE_NOT_EXECUTION_APPROVAL",
+  "findings": [],
+  "inventory_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3/inventory.json",
+    "bytes": 674,
+    "sha256": "d1dd2e298bcae74775d267c151f9d0a6864285ca6ab55c218b34060238b15c06"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3/gzip_cache.py",
+    "bytes": 18980,
+    "sha256": "3457956a55993642e443ecf59bf96400d8c07d8cf9562baeeccec4fc599e6ede"
+  },
+  "test_result": {
+    "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3 -p 'test_*.py'",
+    "tests": 20,
+    "exit_code": 0,
+    "observed_seconds": 1.661
+  },
+  "verified": [
+    "All frozen inventory members match declared hashes and sizes.",
+    "Full source diff and normalized AST parity show only subprocess import, quiet_batched helper and two initial population calls changed from V2. Per-file base.quiet, full source/body/protected validation, allocation protocol, codec, SDK and reclaim proof authority unchanged.",
+    "Compiler ps command/denylist and error refusal match base. Exact ordered path coverage in batches at most32; every lsof must return1 with empty stdout AND stderr. A successful open-file match, CLI error or ambiguous output refuses.",
+    "Independent execution of genuine temporary closed-files positive and open first/middle/last batch negatives passed, together with exact argv coverage and injected ps/compiler/lsof error tests."
+  ],
+  "limitations": [
+    "No actual1643-file liveness run, SDK, operational campaign lock, selected payload hash or mutation performed.",
+    "Liveness is a checkpoint rather than an atomic guarantee against unrelated processes opening files later; original per-file liveness checks remain unchanged.",
+    "No aggregate performance, remote proof, preservation/reclaim approval or headroom restoration claim. Fresh V3 outer plan and distinct root execution review remain required."
+  ],
+  "execution_approved": false,
+  "reclaim_approved": false
+}

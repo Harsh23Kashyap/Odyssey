@@ -1,0 +1,2395 @@
+{
+  "candidate_count": 1508,
+  "exclusions": [
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libsqlparser-2db30e10802f9fb4.rlib",
+      "reason": "PRIOR8_OR_HASH_BOUND_PROBE"
+    }
+  ],
+  "notes": [
+    "Exact old a796 target only; no source/qualified executable/dataset/cache policy change.",
+    "Allocation is a current observed gauge, not immutable file identity."
+  ],
+  "prior8_manifest_ref": {
+    "bytes": 16209,
+    "path": "evidence/qualification/historical-eight-intermediate-eligibility-v1/manifest.json",
+    "sha256": "a6468f13a3a0f6179549feeeacf6945deb4f5c51f813057a9a66c70c846088a1"
+  },
+  "selected_allocated_bytes": 1074610176,
+  "selected_count": 147,
+  "selection": [
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libchrono_tz-448624fb7d9eda33.rlib",
+      "stat": {
+        "allocated_bytes": 19406848,
+        "bytes": 19403432,
+        "ctime_ns": 1793247244112920013,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944671,
+        "mode": 33188,
+        "mtime_ns": 1793247244110467659,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libdatafusion_expr-47f4d7bce9a0c3a6.rlib",
+      "stat": {
+        "allocated_bytes": 18948096,
+        "bytes": 18944576,
+        "ctime_ns": 1793247305147757294,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947864,
+        "mode": 33188,
+        "mtime_ns": 1793247305142821294,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_physical_plan-05eccd4973e46d38.rlib",
+      "stat": {
+        "allocated_bytes": 18714624,
+        "bytes": 18711846,
+        "ctime_ns": 1793247347281881631,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949426,
+        "mode": 33188,
+        "mtime_ns": 1793247347281596711,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_physical_plan-2481a48607c31d68.rlib",
+      "stat": {
+        "allocated_bytes": 18681856,
+        "bytes": 18679162,
+        "ctime_ns": 1793216566228653159,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127832805,
+        "mode": 33188,
+        "mtime_ns": 1793216566226246978,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libchrono_tz-b498b8fc6fabad53.rlib",
+      "stat": {
+        "allocated_bytes": 18636800,
+        "bytes": 18634808,
+        "ctime_ns": 1793247232866048287,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127943769,
+        "mode": 33188,
+        "mtime_ns": 1793247232863139679,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libchrono_tz-b498b8fc6fabad53.rmeta",
+      "stat": {
+        "allocated_bytes": 17805312,
+        "bytes": 17801777,
+        "ctime_ns": 1793247232715158791,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127943754,
+        "mode": 33188,
+        "mtime_ns": 1793247232714763120,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libchrono_tz-448624fb7d9eda33.rmeta",
+      "stat": {
+        "allocated_bytes": 17784832,
+        "bytes": 17781975,
+        "ctime_ns": 1793247244025115097,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944665,
+        "mode": 33188,
+        "mtime_ns": 1793247244024667135,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions-0480da4a367db2a7.rlib",
+      "stat": {
+        "allocated_bytes": 16920576,
+        "bytes": 16918208,
+        "ctime_ns": 1793216559273412900,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127832399,
+        "mode": 33188,
+        "mtime_ns": 1793216559273052107,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions-3a59b69b4e4548b6.rlib",
+      "stat": {
+        "allocated_bytes": 16879616,
+        "bytes": 16877428,
+        "ctime_ns": 1793247340144762990,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949194,
+        "mode": 33188,
+        "mtime_ns": 1793247340144539614,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libsqlparser-2db30e10802f9fb4.rmeta",
+      "stat": {
+        "allocated_bytes": 16326656,
+        "bytes": 16323342,
+        "ctime_ns": 1793247272136971305,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946146,
+        "mode": 33188,
+        "mtime_ns": 1793247272135014913,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion-53a3785cfaf99bb8.rlib",
+      "stat": {
+        "allocated_bytes": 15773696,
+        "bytes": 15770022,
+        "ctime_ns": 1793247417950549867,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951351,
+        "mode": 33188,
+        "mtime_ns": 1793247417950191822,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion-c5dca1519b3795bb.rlib",
+      "stat": {
+        "allocated_bytes": 15765504,
+        "bytes": 15761414,
+        "ctime_ns": 1793222963001155542,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127885817,
+        "mode": 33188,
+        "mtime_ns": 1793222962995321106,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_expr-ad762234eab14064.rlib",
+      "stat": {
+        "allocated_bytes": 15732736,
+        "bytes": 15732354,
+        "ctime_ns": 1793216530320442814,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127830356,
+        "mode": 33188,
+        "mtime_ns": 1793216530312692811,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_expr-ee08f49593e9a9db.rlib",
+      "stat": {
+        "allocated_bytes": 15720448,
+        "bytes": 15718142,
+        "ctime_ns": 1793247308837196667,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127948061,
+        "mode": 33188,
+        "mtime_ns": 1793247308836873872,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libarrow_cast-2ef704b96f578a68.rlib",
+      "stat": {
+        "allocated_bytes": 15536128,
+        "bytes": 15532400,
+        "ctime_ns": 1793247278521529145,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946334,
+        "mode": 33188,
+        "mtime_ns": 1793247278518627620,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libzerocopy-ca48b9fee30340e6.rlib",
+      "stat": {
+        "allocated_bytes": 15175680,
+        "bytes": 15172618,
+        "ctime_ns": 1793247226576803761,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127943224,
+        "mode": 33188,
+        "mtime_ns": 1793247226576533092,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libzerocopy-ca48b9fee30340e6.rmeta",
+      "stat": {
+        "allocated_bytes": 15171584,
+        "bytes": 15169575,
+        "ctime_ns": 1793247226549577070,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127943194,
+        "mode": 33188,
+        "mtime_ns": 1793247226549003273,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libzerocopy-f3d723b4e081e48b.rlib",
+      "stat": {
+        "allocated_bytes": 14532608,
+        "bytes": 14529720,
+        "ctime_ns": 1793247232442651047,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127943730,
+        "mode": 33188,
+        "mtime_ns": 1793247232442420545,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libdatafusion_common-878e6d44b2657b6a.rlib",
+      "stat": {
+        "allocated_bytes": 14336000,
+        "bytes": 14334656,
+        "ctime_ns": 1793247295746777410,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947237,
+        "mode": 33188,
+        "mtime_ns": 1793247295744445015,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libzerocopy-f3d723b4e081e48b.rmeta",
+      "stat": {
+        "allocated_bytes": 14278656,
+        "bytes": 14278524,
+        "ctime_ns": 1793247232410053478,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127943715,
+        "mode": 33188,
+        "mtime_ns": 1793247232409148636,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_physical_expr-1f0492c752179e49.rlib",
+      "stat": {
+        "allocated_bytes": 13074432,
+        "bytes": 13070746,
+        "ctime_ns": 1793247317897631852,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127948559,
+        "mode": 33188,
+        "mtime_ns": 1793247317897347058,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_physical_expr-8eb46ffff1cc7ec7.rlib",
+      "stat": {
+        "allocated_bytes": 13058048,
+        "bytes": 13055798,
+        "ctime_ns": 1793216537902848866,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127830998,
+        "mode": 33188,
+        "mtime_ns": 1793216537895917159,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_sql-8da3f601d9843676.rlib",
+      "stat": {
+        "allocated_bytes": 13033472,
+        "bytes": 13033292,
+        "ctime_ns": 1793216570590286549,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127833094,
+        "mode": 33188,
+        "mtime_ns": 1793216570581896543,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_sql-408dd935c01c4941.rlib",
+      "stat": {
+        "allocated_bytes": 13025280,
+        "bytes": 13022168,
+        "ctime_ns": 1793247347342401731,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949434,
+        "mode": 33188,
+        "mtime_ns": 1793247347342128353,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_optimizer-a5104b95b027d8ae.rlib",
+      "stat": {
+        "allocated_bytes": 12853248,
+        "bytes": 12851306,
+        "ctime_ns": 1793247397265547898,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951054,
+        "mode": 33188,
+        "mtime_ns": 1793247397265295479,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_optimizer-2a9270a78f1337af.rlib",
+      "stat": {
+        "allocated_bytes": 12840960,
+        "bytes": 12839170,
+        "ctime_ns": 1793216630786709815,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127836201,
+        "mode": 33188,
+        "mtime_ns": 1793216630780455321,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libarrow_ord-54e7a8b7bb9494e2.rlib",
+      "stat": {
+        "allocated_bytes": 12640256,
+        "bytes": 12640000,
+        "ctime_ns": 1793247287831869421,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946958,
+        "mode": 33188,
+        "mtime_ns": 1793247287831358667,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libarrow_cast-d527b4d539a8858d.rlib",
+      "stat": {
+        "allocated_bytes": 12414976,
+        "bytes": 12413306,
+        "ctime_ns": 1793247266232767774,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945961,
+        "mode": 33188,
+        "mtime_ns": 1793247266232481313,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_common-403733213539171c.rlib",
+      "stat": {
+        "allocated_bytes": 11866112,
+        "bytes": 11864636,
+        "ctime_ns": 1793216508715279855,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127829076,
+        "mode": 33188,
+        "mtime_ns": 1793216508713876306,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_common-2bb5701f866fa8a2.rlib",
+      "stat": {
+        "allocated_bytes": 11849728,
+        "bytes": 11847036,
+        "ctime_ns": 1793247284416862100,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946683,
+        "mode": 33188,
+        "mtime_ns": 1793247284416587056,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libsqlparser-fe69a77930d1a93d.rmeta",
+      "stat": {
+        "allocated_bytes": 11546624,
+        "bytes": 11543951,
+        "ctime_ns": 1793247291341283216,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947132,
+        "mode": 33188,
+        "mtime_ns": 1793247291340886087,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libarrow_select-497d748ec248931a.rlib",
+      "stat": {
+        "allocated_bytes": 10952704,
+        "bytes": 10951040,
+        "ctime_ns": 1793247254492790004,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945531,
+        "mode": 33188,
+        "mtime_ns": 1793247254492499419,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libtokio-e3a57749e9d5a489.rlib",
+      "stat": {
+        "allocated_bytes": 10698752,
+        "bytes": 10695538,
+        "ctime_ns": 1793247223666618541,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942973,
+        "mode": 33188,
+        "mtime_ns": 1793247223666410997,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libparquet-d4a4f496c8fd4851.rmeta",
+      "stat": {
+        "allocated_bytes": 10465280,
+        "bytes": 10462536,
+        "ctime_ns": 1793247271227738167,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946084,
+        "mode": 33188,
+        "mtime_ns": 1793247271227413039,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libparquet-ab3ff2efc11f6e23.rmeta",
+      "stat": {
+        "allocated_bytes": 10440704,
+        "bytes": 10437414,
+        "ctime_ns": 1793216496855531895,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127828437,
+        "mode": 33188,
+        "mtime_ns": 1793216496854785725,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libarrow_ord-b5ec3aab848711db.rlib",
+      "stat": {
+        "allocated_bytes": 10321920,
+        "bytes": 10318932,
+        "ctime_ns": 1793247274841200975,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946211,
+        "mode": 33188,
+        "mtime_ns": 1793247274840964681,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libsyn-168813deff03f9f8.rlib",
+      "stat": {
+        "allocated_bytes": 9801728,
+        "bytes": 9797992,
+        "ctime_ns": 1793247219316283692,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942319,
+        "mode": 33188,
+        "mtime_ns": 1793247219316088149,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libtokio-e3a57749e9d5a489.rmeta",
+      "stat": {
+        "allocated_bytes": 9388032,
+        "bytes": 9387615,
+        "ctime_ns": 1793247222153308746,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942726,
+        "mode": 33188,
+        "mtime_ns": 1793247222151193186,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libsyn-8247d21a3d0d81af.rlib",
+      "stat": {
+        "allocated_bytes": 9097216,
+        "bytes": 9093768,
+        "ctime_ns": 1793247219202782806,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942291,
+        "mode": 33188,
+        "mtime_ns": 1793247219202582346,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libarrow_array-d227451ebc581acc.rlib",
+      "stat": {
+        "allocated_bytes": 8978432,
+        "bytes": 8975792,
+        "ctime_ns": 1793247245716813164,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944773,
+        "mode": 33188,
+        "mtime_ns": 1793247245716580954,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/build/aws-lc-sys-cd4808b7633a4dbc/out/f8e4fd781484bd36-bcm.o",
+      "stat": {
+        "allocated_bytes": 8237056,
+        "bytes": 8233720,
+        "ctime_ns": 1793247359548678731,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127950197,
+        "mode": 33188,
+        "mtime_ns": 1793247359538675687,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/librustls-3d4f29b07414fec7.rlib",
+      "stat": {
+        "allocated_bytes": 7778304,
+        "bytes": 7774432,
+        "ctime_ns": 1793247411005770577,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951282,
+        "mode": 33188,
+        "mtime_ns": 1793247411005493366,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_nested-43ad8ee7d89dc96d.rlib",
+      "stat": {
+        "allocated_bytes": 7774208,
+        "bytes": 7771076,
+        "ctime_ns": 1793216613468608529,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127835318,
+        "mode": 33188,
+        "mtime_ns": 1793216613461970824,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_nested-ae090b0d4b025cc5.rlib",
+      "stat": {
+        "allocated_bytes": 7761920,
+        "bytes": 7758488,
+        "ctime_ns": 1793247387528380310,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127950859,
+        "mode": 33188,
+        "mtime_ns": 1793247387528027307,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libarrow_arith-c1cba3a62ee0ccd5.rlib",
+      "stat": {
+        "allocated_bytes": 7680000,
+        "bytes": 7679744,
+        "ctime_ns": 1793247286685494051,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946889,
+        "mode": 33188,
+        "mtime_ns": 1793247286685175674,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_datasource_parquet-c8cb44134fb01271.rlib",
+      "stat": {
+        "allocated_bytes": 7516160,
+        "bytes": 7515118,
+        "ctime_ns": 1793247377611681482,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127950602,
+        "mode": 33188,
+        "mtime_ns": 1793247377611160644,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_datasource_parquet-425bc9934bbbc864.rlib",
+      "stat": {
+        "allocated_bytes": 7512064,
+        "bytes": 7511466,
+        "ctime_ns": 1793216604243283669,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127834869,
+        "mode": 33188,
+        "mtime_ns": 1793216604232640942,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libobject-79ecdaddc5f607ea.rlib",
+      "stat": {
+        "allocated_bytes": 7487488,
+        "bytes": 7485792,
+        "ctime_ns": 1793247241036372790,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944387,
+        "mode": 33188,
+        "mtime_ns": 1793247241034159937,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libregex_automata-a5b9a3dd0b30ec6c.rlib",
+      "stat": {
+        "allocated_bytes": 7462912,
+        "bytes": 7459584,
+        "ctime_ns": 1793247241689248447,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944427,
+        "mode": 33188,
+        "mtime_ns": 1793247241688732401,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libregex_syntax-219b81f100cdf2df.rlib",
+      "stat": {
+        "allocated_bytes": 7180288,
+        "bytes": 7179488,
+        "ctime_ns": 1793247270459902195,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946113,
+        "mode": 33188,
+        "mtime_ns": 1793247270458099055,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libzstd_sys-6d253c91d96dd0d8.rlib",
+      "stat": {
+        "allocated_bytes": 7065600,
+        "bytes": 7065518,
+        "ctime_ns": 1793247247213457817,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944866,
+        "mode": 33188,
+        "mtime_ns": 1793247247213130106,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libobject-79ecdaddc5f607ea.rmeta",
+      "stat": {
+        "allocated_bytes": 6897664,
+        "bytes": 6895785,
+        "ctime_ns": 1793247240919448541,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944356,
+        "mode": 33188,
+        "mtime_ns": 1793247240918974871,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_sdk_sts-cdce2d3c3b05bd2b.rlib",
+      "stat": {
+        "allocated_bytes": 6787072,
+        "bytes": 6784598,
+        "ctime_ns": 1793247415983429198,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951330,
+        "mode": 33188,
+        "mtime_ns": 1793247415983116570,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libarrow_array-3f075f8adcec02f1.rlib",
+      "stat": {
+        "allocated_bytes": 6684672,
+        "bytes": 6681314,
+        "ctime_ns": 1793247236890545020,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944049,
+        "mode": 33188,
+        "mtime_ns": 1793247236889840639,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libregex_syntax-68f5e90cdc0c950e.rlib",
+      "stat": {
+        "allocated_bytes": 6664192,
+        "bytes": 6662872,
+        "ctime_ns": 1793247237748284593,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944192,
+        "mode": 33188,
+        "mtime_ns": 1793247237747603296,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libregex_automata-a596e4d320b7792b.rlib",
+      "stat": {
+        "allocated_bytes": 6520832,
+        "bytes": 6519448,
+        "ctime_ns": 1793247272149368702,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946194,
+        "mode": 33188,
+        "mtime_ns": 1793247272148919532,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libhyper-eac8ffcde34c3034.rlib",
+      "stat": {
+        "allocated_bytes": 6504448,
+        "bytes": 6503272,
+        "ctime_ns": 1793247351508206045,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949701,
+        "mode": 33188,
+        "mtime_ns": 1793247351507932876,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libfutures_util-766592b5a520ba3d.rlib",
+      "stat": {
+        "allocated_bytes": 6500352,
+        "bytes": 6500266,
+        "ctime_ns": 1793247221977969499,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942737,
+        "mode": 33188,
+        "mtime_ns": 1793247221975757814,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libfutures_util-766592b5a520ba3d.rmeta",
+      "stat": {
+        "allocated_bytes": 6459392,
+        "bytes": 6459330,
+        "ctime_ns": 1793247221921852312,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942728,
+        "mode": 33188,
+        "mtime_ns": 1793247221921053263,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libarrow_arith-0ebc396575c15eba.rlib",
+      "stat": {
+        "allocated_bytes": 6316032,
+        "bytes": 6315664,
+        "ctime_ns": 1793247268813445847,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946038,
+        "mode": 33188,
+        "mtime_ns": 1793247268813169387,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_config-0956ace3605a1a5c.rlib",
+      "stat": {
+        "allocated_bytes": 6295552,
+        "bytes": 6291658,
+        "ctime_ns": 1793247420930115596,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951371,
+        "mode": 33188,
+        "mtime_ns": 1793247420929835427,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libh2-a25c5af8e13fec23.rlib",
+      "stat": {
+        "allocated_bytes": 6230016,
+        "bytes": 6226628,
+        "ctime_ns": 1793247312876417234,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127948329,
+        "mode": 33188,
+        "mtime_ns": 1793247312875163015,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libarrow_select-e20fbc847bd9e104.rlib",
+      "stat": {
+        "allocated_bytes": 6225920,
+        "bytes": 6224334,
+        "ctime_ns": 1793247247430244126,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944878,
+        "mode": 33188,
+        "mtime_ns": 1793247247429010157,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_smithy_http_client-507ebcc905d3fbce.rlib",
+      "stat": {
+        "allocated_bytes": 6168576,
+        "bytes": 6165286,
+        "ctime_ns": 1793247415310932915,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951321,
+        "mode": 33188,
+        "mtime_ns": 1793247415310599829,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libh2-fc8e8b1857dd73c0.rlib",
+      "stat": {
+        "allocated_bytes": 6164480,
+        "bytes": 6164240,
+        "ctime_ns": 1793247349727321925,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949614,
+        "mode": 33188,
+        "mtime_ns": 1793247349725191323,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libdatafusion_functions_aggregate_common-f768e8e6365e41bd.rlib",
+      "stat": {
+        "allocated_bytes": 5672960,
+        "bytes": 5672496,
+        "ctime_ns": 1793247301706729250,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947712,
+        "mode": 33188,
+        "mtime_ns": 1793247301706431706,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libhyper-eac8ffcde34c3034.rmeta",
+      "stat": {
+        "allocated_bytes": 5505024,
+        "bytes": 5503868,
+        "ctime_ns": 1793247350697189871,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949641,
+        "mode": 33188,
+        "mtime_ns": 1793247350696871035,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_smithy_runtime-ee9392fe26e71b35.rlib",
+      "stat": {
+        "allocated_bytes": 5419008,
+        "bytes": 5415470,
+        "ctime_ns": 1793247411423797187,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951293,
+        "mode": 33188,
+        "mtime_ns": 1793247411423536935,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_sdk_ssooidc-4ed0c47c86192748.rlib",
+      "stat": {
+        "allocated_bytes": 5324800,
+        "bytes": 5324758,
+        "ctime_ns": 1793247416682171413,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951338,
+        "mode": 33188,
+        "mtime_ns": 1793247416681912411,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_datasource-2cc7fb43a5a52872.rlib",
+      "stat": {
+        "allocated_bytes": 5287936,
+        "bytes": 5284626,
+        "ctime_ns": 1793216574719661237,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127833467,
+        "mode": 33188,
+        "mtime_ns": 1793216574715047752,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_datasource-1309daf14054615e.rlib",
+      "stat": {
+        "allocated_bytes": 5275648,
+        "bytes": 5273750,
+        "ctime_ns": 1793247354277401395,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949794,
+        "mode": 33188,
+        "mtime_ns": 1793247354277170185,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libtime-99b3f5acb3f44eca.rlib",
+      "stat": {
+        "allocated_bytes": 5271552,
+        "bytes": 5267602,
+        "ctime_ns": 1793247290466438872,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947124,
+        "mode": 33188,
+        "mtime_ns": 1793247290466160953,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libtime-99b3f5acb3f44eca.rmeta",
+      "stat": {
+        "allocated_bytes": 5160960,
+        "bytes": 5160311,
+        "ctime_ns": 1793247290239642144,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947113,
+        "mode": 33188,
+        "mtime_ns": 1793247290239260891,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_aggregate_common-60f172997bd4cbf7.rlib",
+      "stat": {
+        "allocated_bytes": 5156864,
+        "bytes": 5154426,
+        "ctime_ns": 1793216515931497605,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127829428,
+        "mode": 33188,
+        "mtime_ns": 1793216515929989180,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_aggregate_common-dcef7c160fa78a6f.rlib",
+      "stat": {
+        "allocated_bytes": 5148672,
+        "bytes": 5145902,
+        "ctime_ns": 1793247296683349448,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947279,
+        "mode": 33188,
+        "mtime_ns": 1793247296683106529,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libserde_core-8fc11c3bcb7a0aa3.rlib",
+      "stat": {
+        "allocated_bytes": 5050368,
+        "bytes": 5047050,
+        "ctime_ns": 1793247222832690671,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942824,
+        "mode": 33188,
+        "mtime_ns": 1793247222832512211,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libregex_automata-a5b9a3dd0b30ec6c.rmeta",
+      "stat": {
+        "allocated_bytes": 5033984,
+        "bytes": 5030082,
+        "ctime_ns": 1793247238536833409,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944239,
+        "mode": 33188,
+        "mtime_ns": 1793247238536436155,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libh2-a25c5af8e13fec23.rmeta",
+      "stat": {
+        "allocated_bytes": 5009408,
+        "bytes": 5008434,
+        "ctime_ns": 1793247311843903544,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127948292,
+        "mode": 33188,
+        "mtime_ns": 1793247311843537083,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libserde_core-8fc11c3bcb7a0aa3.rmeta",
+      "stat": {
+        "allocated_bytes": 4972544,
+        "bytes": 4971744,
+        "ctime_ns": 1793247222803994676,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942816,
+        "mode": 33188,
+        "mtime_ns": 1793247222803703674,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libbrotli-02f692bbbcfe5070.rlib",
+      "stat": {
+        "allocated_bytes": 4964352,
+        "bytes": 4963350,
+        "ctime_ns": 1793247256116809869,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945568,
+        "mode": 33188,
+        "mtime_ns": 1793247256116553242,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libtokio-bf0adba81a13afe8.rlib",
+      "stat": {
+        "allocated_bytes": 4956160,
+        "bytes": 4952632,
+        "ctime_ns": 1793247287113041868,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946920,
+        "mode": 33188,
+        "mtime_ns": 1793247287112553822,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libh2-fc8e8b1857dd73c0.rmeta",
+      "stat": {
+        "allocated_bytes": 4943872,
+        "bytes": 4941406,
+        "ctime_ns": 1793247348758979491,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949564,
+        "mode": 33188,
+        "mtime_ns": 1793247348758649280,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libsyn-168813deff03f9f8.rmeta",
+      "stat": {
+        "allocated_bytes": 4935680,
+        "bytes": 4935563,
+        "ctime_ns": 1793247218681623357,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942214,
+        "mode": 33188,
+        "mtime_ns": 1793247218681024769,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libserde_core-97c61014a7e58824.rlib",
+      "stat": {
+        "allocated_bytes": 4874240,
+        "bytes": 4872568,
+        "ctime_ns": 1793247256930250855,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945578,
+        "mode": 33188,
+        "mtime_ns": 1793247256930040770,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_catalog-c2dca34b75f09cf3.rlib",
+      "stat": {
+        "allocated_bytes": 4870144,
+        "bytes": 4870036,
+        "ctime_ns": 1793216587167124224,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127834167,
+        "mode": 33188,
+        "mtime_ns": 1793216587161617859,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_catalog-b1644dba4515e652.rlib",
+      "stat": {
+        "allocated_bytes": 4866048,
+        "bytes": 4862092,
+        "ctime_ns": 1793247364635312949,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127950290,
+        "mode": 33188,
+        "mtime_ns": 1793247364635005988,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libregex_syntax-68f5e90cdc0c950e.rmeta",
+      "stat": {
+        "allocated_bytes": 4866048,
+        "bytes": 4863084,
+        "ctime_ns": 1793247236370878292,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944025,
+        "mode": 33188,
+        "mtime_ns": 1793247236370489997,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_physical_plan-05eccd4973e46d38.rmeta",
+      "stat": {
+        "allocated_bytes": 4857856,
+        "bytes": 4855830,
+        "ctime_ns": 1793247327246665584,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127948868,
+        "mode": 33188,
+        "mtime_ns": 1793247327246305206,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_physical_plan-2481a48607c31d68.rmeta",
+      "stat": {
+        "allocated_bytes": 4833280,
+        "bytes": 4831736,
+        "ctime_ns": 1793216546091980260,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127831630,
+        "mode": 33188,
+        "mtime_ns": 1793216546089105702,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libedinburgh_granular_v3-542489d840adff4b.rlib",
+      "stat": {
+        "allocated_bytes": 4771840,
+        "bytes": 4769522,
+        "ctime_ns": 1793247436269847600,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951412,
+        "mode": 33188,
+        "mtime_ns": 1793247436269652238,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libedinburgh_granular_v3-e102bea2bbe899a2.rlib",
+      "stat": {
+        "allocated_bytes": 4767744,
+        "bytes": 4766894,
+        "ctime_ns": 1793222958697092552,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127885799,
+        "mode": 33188,
+        "mtime_ns": 1793222958691569283,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libserde_core-97c61014a7e58824.rmeta",
+      "stat": {
+        "allocated_bytes": 4751360,
+        "bytes": 4750379,
+        "ctime_ns": 1793247256898333125,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945572,
+        "mode": 33188,
+        "mtime_ns": 1793247256897785995,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/librustix-e8cb6012dab9e537.rlib",
+      "stat": {
+        "allocated_bytes": 4710400,
+        "bytes": 4709600,
+        "ctime_ns": 1793247299464180063,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947508,
+        "mode": 33188,
+        "mtime_ns": 1793247299463909686,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libcrc_fast-02d45be8aa6e42e4.rlib",
+      "stat": {
+        "allocated_bytes": 4677632,
+        "bytes": 4675324,
+        "ctime_ns": 1793247357708352644,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127950145,
+        "mode": 33188,
+        "mtime_ns": 1793247357708107684,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/librustls-3d4f29b07414fec7.rmeta",
+      "stat": {
+        "allocated_bytes": 4669440,
+        "bytes": 4667588,
+        "ctime_ns": 1793247407952382759,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951238,
+        "mode": 33188,
+        "mtime_ns": 1793247407951991964,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libregex_syntax-219b81f100cdf2df.rmeta",
+      "stat": {
+        "allocated_bytes": 4612096,
+        "bytes": 4608528,
+        "ctime_ns": 1793247270142228567,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946086,
+        "mode": 33188,
+        "mtime_ns": 1793247270141578978,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libpetgraph-590e8d51977734f8.rlib",
+      "stat": {
+        "allocated_bytes": 4599808,
+        "bytes": 4597228,
+        "ctime_ns": 1793247299539438664,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947515,
+        "mode": 33188,
+        "mtime_ns": 1793247299539230787,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libarrow_string-57aabcd9fce11042.rlib",
+      "stat": {
+        "allocated_bytes": 4591616,
+        "bytes": 4588048,
+        "ctime_ns": 1793247285338825638,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946781,
+        "mode": 33188,
+        "mtime_ns": 1793247285338576344,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libpetgraph-590e8d51977734f8.rmeta",
+      "stat": {
+        "allocated_bytes": 4526080,
+        "bytes": 4523174,
+        "ctime_ns": 1793247299422378832,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947501,
+        "mode": 33188,
+        "mtime_ns": 1793247299421992495,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/librustls-f654a1fe48c44b6b.rlib",
+      "stat": {
+        "allocated_bytes": 4460544,
+        "bytes": 4457048,
+        "ctime_ns": 1793247345611410119,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949350,
+        "mode": 33188,
+        "mtime_ns": 1793247345611094700,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/librustix-e8cb6012dab9e537.rmeta",
+      "stat": {
+        "allocated_bytes": 4435968,
+        "bytes": 4433486,
+        "ctime_ns": 1793247299213541299,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947498,
+        "mode": 33188,
+        "mtime_ns": 1793247299213190796,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libderanged-c6d079665a7ec2a6.rlib",
+      "stat": {
+        "allocated_bytes": 4362240,
+        "bytes": 4360290,
+        "ctime_ns": 1793247289291250172,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947077,
+        "mode": 33188,
+        "mtime_ns": 1793247289288685859,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libderanged-c6d079665a7ec2a6.rmeta",
+      "stat": {
+        "allocated_bytes": 4358144,
+        "bytes": 4357244,
+        "ctime_ns": 1793247289273049434,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947069,
+        "mode": 33188,
+        "mtime_ns": 1793247289272687555,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_sql-8da3f601d9843676.rmeta",
+      "stat": {
+        "allocated_bytes": 4313088,
+        "bytes": 4312704,
+        "ctime_ns": 1793216559670869631,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127832381,
+        "mode": 33188,
+        "mtime_ns": 1793216559670382461,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_sql-408dd935c01c4941.rmeta",
+      "stat": {
+        "allocated_bytes": 4304896,
+        "bytes": 4303776,
+        "ctime_ns": 1793247336866739630,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949120,
+        "mode": 33188,
+        "mtime_ns": 1793247336866035207,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libsyn-8247d21a3d0d81af.rmeta",
+      "stat": {
+        "allocated_bytes": 4231168,
+        "bytes": 4230101,
+        "ctime_ns": 1793247218549734273,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942202,
+        "mode": 33188,
+        "mtime_ns": 1793247218549055725,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libring-6255093418f55df3.rlib",
+      "stat": {
+        "allocated_bytes": 4222976,
+        "bytes": 4220134,
+        "ctime_ns": 1793247236961801587,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944057,
+        "mode": 33188,
+        "mtime_ns": 1793247236961480001,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/liblibc-4597ea358967242e.rlib",
+      "stat": {
+        "allocated_bytes": 4210688,
+        "bytes": 4207180,
+        "ctime_ns": 1793247217944047227,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942156,
+        "mode": 33188,
+        "mtime_ns": 1793247217943842808,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/liblibc-4597ea358967242e.rmeta",
+      "stat": {
+        "allocated_bytes": 4198400,
+        "bytes": 4196653,
+        "ctime_ns": 1793247217934284560,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942144,
+        "mode": 33188,
+        "mtime_ns": 1793247217933997724,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libbrotli-02f692bbbcfe5070.rmeta",
+      "stat": {
+        "allocated_bytes": 4112384,
+        "bytes": 4111572,
+        "ctime_ns": 1793247255771498629,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945561,
+        "mode": 33188,
+        "mtime_ns": 1793247255771163376,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_expr-ad762234eab14064.rmeta",
+      "stat": {
+        "allocated_bytes": 4112384,
+        "bytes": 4111190,
+        "ctime_ns": 1793216514914211748,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127829325,
+        "mode": 33188,
+        "mtime_ns": 1793216514912604823,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_expr-ee08f49593e9a9db.rmeta",
+      "stat": {
+        "allocated_bytes": 4100096,
+        "bytes": 4099193,
+        "ctime_ns": 1793247293346756421,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947167,
+        "mode": 33188,
+        "mtime_ns": 1793247293346414168,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_sdk_sso-536dbc0f38a0c4a6.rlib",
+      "stat": {
+        "allocated_bytes": 4075520,
+        "bytes": 4073176,
+        "ctime_ns": 1793247418662929573,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951362,
+        "mode": 33188,
+        "mtime_ns": 1793247418662270651,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_common-403733213539171c.rmeta",
+      "stat": {
+        "allocated_bytes": 4022272,
+        "bytes": 4019693,
+        "ctime_ns": 1793216499416747244,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127828743,
+        "mode": 33188,
+        "mtime_ns": 1793216499415361653,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_common-2bb5701f866fa8a2.rmeta",
+      "stat": {
+        "allocated_bytes": 4005888,
+        "bytes": 4005464,
+        "ctime_ns": 1793247273959556573,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946198,
+        "mode": 33188,
+        "mtime_ns": 1793247273959250362,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libclap_builder-4b047fcedccfc39e.rlib",
+      "stat": {
+        "allocated_bytes": 3846144,
+        "bytes": 3842764,
+        "ctime_ns": 1793247368006847899,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127950440,
+        "mode": 33188,
+        "mtime_ns": 1793247368006626564,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_smithy_runtime-ee9392fe26e71b35.rmeta",
+      "stat": {
+        "allocated_bytes": 3813376,
+        "bytes": 3813249,
+        "ctime_ns": 1793247410070381883,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951268,
+        "mode": 33188,
+        "mtime_ns": 1793247410070009171,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libarrow_array-3f075f8adcec02f1.rmeta",
+      "stat": {
+        "allocated_bytes": 3801088,
+        "bytes": 3798670,
+        "ctime_ns": 1793247233835542481,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127943878,
+        "mode": 33188,
+        "mtime_ns": 1793247233835228645,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libtokio-bf0adba81a13afe8.rmeta",
+      "stat": {
+        "allocated_bytes": 3710976,
+        "bytes": 3710172,
+        "ctime_ns": 1793247286885604385,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946895,
+        "mode": 33188,
+        "mtime_ns": 1793247286885293799,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libtypenum-cadb7d900c504c14.rlib",
+      "stat": {
+        "allocated_bytes": 3674112,
+        "bytes": 3670542,
+        "ctime_ns": 1793247220277702150,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942568,
+        "mode": 33188,
+        "mtime_ns": 1793247220274523165,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libtypenum-cadb7d900c504c14.rmeta",
+      "stat": {
+        "allocated_bytes": 3665920,
+        "bytes": 3663204,
+        "ctime_ns": 1793247220262233685,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127942543,
+        "mode": 33188,
+        "mtime_ns": 1793247220261997308,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libarrow_ipc-e355e3e01bed5e88.rlib",
+      "stat": {
+        "allocated_bytes": 3461120,
+        "bytes": 3459360,
+        "ctime_ns": 1793247285215296958,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946770,
+        "mode": 33188,
+        "mtime_ns": 1793247285215086665,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions-0480da4a367db2a7.rmeta",
+      "stat": {
+        "allocated_bytes": 3354624,
+        "bytes": 3353870,
+        "ctime_ns": 1793216540998514520,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127831207,
+        "mode": 33188,
+        "mtime_ns": 1793216540994676873,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libicu_properties-ae25d05b57ecd4fb.rlib",
+      "stat": {
+        "allocated_bytes": 3334144,
+        "bytes": 3333986,
+        "ctime_ns": 1793247239601326538,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944343,
+        "mode": 33188,
+        "mtime_ns": 1793247239601105703,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions-3a59b69b4e4548b6.rmeta",
+      "stat": {
+        "allocated_bytes": 3325952,
+        "bytes": 3322901,
+        "ctime_ns": 1793247321077144330,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127948627,
+        "mode": 33188,
+        "mtime_ns": 1793247321076133113,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libregex_automata-a596e4d320b7792b.rmeta",
+      "stat": {
+        "allocated_bytes": 3313664,
+        "bytes": 3310108,
+        "ctime_ns": 1793247271644012721,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127946166,
+        "mode": 33188,
+        "mtime_ns": 1793247271643684052,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libarrow_ipc-786a63e7f2cf693e.rlib",
+      "stat": {
+        "allocated_bytes": 3284992,
+        "bytes": 3282212,
+        "ctime_ns": 1793247253942804017,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945477,
+        "mode": 33188,
+        "mtime_ns": 1793247253942600640,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libdatafusion_expr-47f4d7bce9a0c3a6.rmeta",
+      "stat": {
+        "allocated_bytes": 3268608,
+        "bytes": 3267961,
+        "ctime_ns": 1793247303190393833,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947762,
+        "mode": 33188,
+        "mtime_ns": 1793247303189969913,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_window-984c637c912a7b28.rlib",
+      "stat": {
+        "allocated_bytes": 3256320,
+        "bytes": 3254488,
+        "ctime_ns": 1793216609057768232,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127835076,
+        "mode": 33188,
+        "mtime_ns": 1793216609055879846,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_window-8a406b2a245ca1b0.rlib",
+      "stat": {
+        "allocated_bytes": 3252224,
+        "bytes": 3250244,
+        "ctime_ns": 1793247381085076218,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127950650,
+        "mode": 33188,
+        "mtime_ns": 1793247381084849550,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libtracing_subscriber-ffdb0739296115fe.rlib",
+      "stat": {
+        "allocated_bytes": 3215360,
+        "bytes": 3214926,
+        "ctime_ns": 1793247360128649391,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127950209,
+        "mode": 33188,
+        "mtime_ns": 1793247360128428722,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libobject_store-725d057c663d500b.rlib",
+      "stat": {
+        "allocated_bytes": 3198976,
+        "bytes": 3196392,
+        "ctime_ns": 1793247257486644772,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945602,
+        "mode": 33188,
+        "mtime_ns": 1793247257486386145,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_physical_optimizer-dc20791217f540f4.rlib",
+      "stat": {
+        "allocated_bytes": 3190784,
+        "bytes": 3187392,
+        "ctime_ns": 1793216586533899354,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127834118,
+        "mode": 33188,
+        "mtime_ns": 1793216586531014046,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_physical_optimizer-977c1b25ffbb2827.rlib",
+      "stat": {
+        "allocated_bytes": 3182592,
+        "bytes": 3179264,
+        "ctime_ns": 1793247364403550720,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127950256,
+        "mode": 33188,
+        "mtime_ns": 1793247364403347552,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libnum_bigint-dc8750d488f1c803.rlib",
+      "stat": {
+        "allocated_bytes": 3137536,
+        "bytes": 3136918,
+        "ctime_ns": 1793247227941641788,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127943343,
+        "mode": 33188,
+        "mtime_ns": 1793247227941263118,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libarrow_string-51cc025cd2882dc6.rlib",
+      "stat": {
+        "allocated_bytes": 3125248,
+        "bytes": 3121294,
+        "ctime_ns": 1793247263632284906,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945800,
+        "mode": 33188,
+        "mtime_ns": 1793247263632065112,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_sdk_sts-cdce2d3c3b05bd2b.rmeta",
+      "stat": {
+        "allocated_bytes": 3104768,
+        "bytes": 3103969,
+        "ctime_ns": 1793247412607623586,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951295,
+        "mode": 33188,
+        "mtime_ns": 1793247412606981997,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libitertools-d6bb1268309b14f2.rlib",
+      "stat": {
+        "allocated_bytes": 3018752,
+        "bytes": 3017860,
+        "ctime_ns": 1793247253655285771,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945442,
+        "mode": 33188,
+        "mtime_ns": 1793247253655085144,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libchrono-35a75a3ea293ab09.rlib",
+      "stat": {
+        "allocated_bytes": 3014656,
+        "bytes": 3012490,
+        "ctime_ns": 1793247229934524010,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127943566,
+        "mode": 33188,
+        "mtime_ns": 1793247229933024997,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libchrono-c76166e545eab927.rlib",
+      "stat": {
+        "allocated_bytes": 3010560,
+        "bytes": 3008352,
+        "ctime_ns": 1793247241628542053,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944418,
+        "mode": 33188,
+        "mtime_ns": 1793247241628331093,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libitertools-d6bb1268309b14f2.rmeta",
+      "stat": {
+        "allocated_bytes": 3010560,
+        "bytes": 3006883,
+        "ctime_ns": 1793247253618113204,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127945431,
+        "mode": 33188,
+        "mtime_ns": 1793247253617635824,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libcrypto_bigint-cdab221b6e9532af.rlib",
+      "stat": {
+        "allocated_bytes": 2887680,
+        "bytes": 2887076,
+        "ctime_ns": 1793247340875077017,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127949219,
+        "mode": 33188,
+        "mtime_ns": 1793247340874871932,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libarrow_array-d227451ebc581acc.rmeta",
+      "stat": {
+        "allocated_bytes": 2883584,
+        "bytes": 2883134,
+        "ctime_ns": 1793247245008571035,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127944682,
+        "mode": 33188,
+        "mtime_ns": 1793247245006265348,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libdatafusion_common-878e6d44b2657b6a.rmeta",
+      "stat": {
+        "allocated_bytes": 2879488,
+        "bytes": 2878445,
+        "ctime_ns": 1793247294445974055,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127947204,
+        "mode": 33188,
+        "mtime_ns": 1793247294445682302,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libedinburgh_granular_v3-542489d840adff4b.rmeta",
+      "stat": {
+        "allocated_bytes": 2879488,
+        "bytes": 2877048,
+        "ctime_ns": 1793247427425702631,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127951384,
+        "mode": 33188,
+        "mtime_ns": 1793247427423619822,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libedinburgh_granular_v3-e102bea2bbe899a2.rmeta",
+      "stat": {
+        "allocated_bytes": 2875392,
+        "bytes": 2875113,
+        "ctime_ns": 1793222949184446918,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127885758,
+        "mode": 33188,
+        "mtime_ns": 1793222949183681415,
+        "nlink": 1,
+        "uid": 501
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libgranular_trace-b5972bcad3e64579.rlib",
+      "stat": {
+        "allocated_bytes": 2818048,
+        "bytes": 2814882,
+        "ctime_ns": 1793214531235769490,
+        "dev": 16777230,
+        "flags": 0,
+        "gid": 20,
+        "inode": 127806214,
+        "mode": 33188,
+        "mtime_ns": 1793214531235480489,
+        "nlink": 1,
+        "uid": 501
+      }
+    }
+  ],
+  "status": "METADATA_ONLY_CAPACITY_SIZING_NOT_RECLAIM_AUTHORITY",
+  "target_bytes": 1073741824,
+  "target_reached": true,
+  "top_capacity": {
+    "128": {
+      "cumulative_allocated_bytes": 1016668160,
+      "files": 128
+    },
+    "256": {
+      "cumulative_allocated_bytes": 1288683520,
+      "files": 256
+    },
+    "32": {
+      "cumulative_allocated_bytes": 481284096,
+      "files": 32
+    },
+    "64": {
+      "cumulative_allocated_bytes": 728186880,
+      "files": 64
+    }
+  }
+}

@@ -11,10 +11,10 @@
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
 - **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; zero-dispatch readiness/stress, platform and full qualification renewals remain pending.
-- **Next dependencies:** retained-calibration deployment adoption passed. Offline readiness inspection passed40of40cells with zero work. Its guarded zero-dispatch gate renewal returned PAUSED_LOCAL_ARCHIVE_CACHE with zero attempts and remains failed. Stress offline inspection also passed14completed plus2separately infeasible cells. The readiness-first queued recovery order was incorrect because the disk guard applies even to zero work; both dependent queues stopped before mutation. The combined compression transaction completed and its full reconciliation passed. The subsequent closed-text transaction stopped after 215 replacements; full partial reconciliation passed and only its verified redundant temporary stage was removed. Actual available space remains below the dispatch floor. Read-only compiler-cache plan action `734dba4ccc7f47328d9e292e9e61630b` succeeded. Actual preservation action `80ca612f37774be1b4a664f0dd37770a` then failed on expired AWS authentication before any object upload or local cache deletion. A fresh login is pending. Its reviewed scope excludes executable, qualified-source, dataset and measurement files. Separately verified S3 preservation and exact reclaim must precede any renewal retry. Their platform gates, operator mapping, zero-query calibration renewal and corrected platform-calibration collection follow. Overhead/fault capture and full qualification still precede auxiliary/main capture. Disk recovery must restore the unchanged dispatch floor before any benchmark invocation. The generic and calibration worker identities remain distinct.
+- **Next dependencies:** AWS access is verified and the goal is ACTIVE. The exact eight historical cache bodies have been preserved on S3, independently reviewed and reclaimed under a separate root review. Main gzip preservation action38ca657f7112491593afa7d4948e2d67 is running for1,643 compiler intermediates; its originals remain intact. A separate147-file eligibility/outer package is reviewed for additional headroom, with no SDK execution yet. Actual measured free space remains below the unchanged48GiB dispatch floor. Complete and independently review preservation before any further exact cache reclaim, check actual headroom, then renew zero-dispatch readiness/stress, platform and operator/calibration gates. Full overhead/fault qualification still precedes auxiliary/discovery/model/confirmation/reserve work. No query admission follows from host-cache progress.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
-Updated from current evidence at 2026-11-01T15:49:16.755645+00:00. This panel summarizes checkpoints; it grants no new admission.
+Updated from current evidence at 2026-11-01T18:38:18.105655+00:00. This panel summarizes checkpoints; it grants no new admission.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -126825,6 +126825,20 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 80ca612f37774be1b4a664f0dd37770a | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/80ca612f37774be1b4a664f0dd37770a/terminal.json) |
 | 41302e961933444faf67fd095d21867f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/41302e961933444faf67fd095d21867f/terminal.json) |
 | 5983008d142f491494c662bd03501b29 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/5983008d142f491494c662bd03501b29/terminal.json) |
+| 1646f3bb11fe45d78ee7aeab9f73dff1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1646f3bb11fe45d78ee7aeab9f73dff1/terminal.json) |
+| b3d6f1d3307a46ae89f3e2c8559c3e56 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b3d6f1d3307a46ae89f3e2c8559c3e56/terminal.json) |
+| 18e96d7447c44285968e463ca31abe7c | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/18e96d7447c44285968e463ca31abe7c/terminal.json) |
+| e41453a8393247f3b8fe05348e9de9eb | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e41453a8393247f3b8fe05348e9de9eb/terminal.json) |
+| 814b0b3fcc404f8590c0da605e0324cf | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/814b0b3fcc404f8590c0da605e0324cf/terminal.json) |
+| f665d6f79b944e09951a62ad055a0b76 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f665d6f79b944e09951a62ad055a0b76/terminal.json) |
+| 35b2fadf941640f3879b372ba667b544 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/35b2fadf941640f3879b372ba667b544/terminal.json) |
+| 9e3e65fae08b44e88742b0b94f4007ff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9e3e65fae08b44e88742b0b94f4007ff/terminal.json) |
+| 00c2fb08f76544b2941395cec664503f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/00c2fb08f76544b2941395cec664503f/terminal.json) |
+| 44eef29ec0734915950722f776feb7f5 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/44eef29ec0734915950722f776feb7f5/terminal.json) |
+| 38ca657f7112491593afa7d4948e2d67 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/38ca657f7112491593afa7d4948e2d67/started.json) |
+| 4f9391be8b194bcfbf6069952c398929 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/4f9391be8b194bcfbf6069952c398929/terminal.json) |
+| aab347938b934c599445115efa3f0868 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aab347938b934c599445115efa3f0868/terminal.json) |
+| 05cb86a44aeb4c4bae8cb5dc2c279f9f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/05cb86a44aeb4c4bae8cb5dc2c279f9f/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -235448,6 +235462,429 @@ python3 -B evidence/qualification/historical-eight-s3-preservation-candidate-v2/
 [Machine receipt](capture-v10/evidence/actions/5983008d142f491494c662bd03501b29/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 1646f3bb11fe45d78ee7aeab9f73dff1</summary>
+
+**Why:** Exact8 historical compiler intermediates preserve originals onS3 or separately root-reviewed reclaim; no query/source changes.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpALORqZ/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --plan-ref '{"bytes":25129,"path":"evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json","sha256":"a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7"}' --execute-preserve --transaction-relative evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T17:58:53.171337+00:00 · **UTC completion:** 2026-11-01T18:19:20.048738+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "EXACT_ALL_EIGHT_PUT_OR_EXISTING_FULL_GET_SHA_VERIFIED_NO_RECLAIM"
+}
+```
+
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/INTENT.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/INTENT.json) · SHA-256 `b1be2e29a3fd031ecc5fe917a20c8a5906c7e3b639688d06046130c715c99bc4`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/5.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/5.DONE.json) · SHA-256 `b9af97e73622b709a1aa821ce5f816b43019d190bd66f97eec9cf263d595f271`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/3.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/3.STARTED.json) · SHA-256 `22ed3d1134ca5a80257fa6c9f0ddb578ecef2d2e7bf6f8b99868837a2c25e81a`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/4.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/4.STARTED.json) · SHA-256 `ebf903cf8aef22e790f6ceb06c228c98db0738ce7a4252ef36d9e54009940f83`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/5.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/5.STARTED.json) · SHA-256 `6dbd08ea2d278dd3e9d44d8278dbc41ea4d2677e64d1be977e7f1a8da7bdf741`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/2.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/2.STARTED.json) · SHA-256 `7068d7b64ed2d2324bcb589a08b3749c96d82386725b20f90de71825609f8134`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/3.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/3.DONE.json) · SHA-256 `2e91d7795400087150ae21d3d0372f36bb679bcccf1faad741e4b9da11d37ad5`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/AWS_IDENTITY.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/AWS_IDENTITY.json) · SHA-256 `ddd90f996f07ad065676c76b50a114229c9a46be6f680db3ce6ef827ffbc1748`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/4.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/4.DONE.json) · SHA-256 `84cca569dc52a0d9053b6fb71fb604c1524febd8e58383af40478a974fc0a8f6`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/2.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/2.DONE.json) · SHA-256 `868a154e1f4d23fb9efdbc69a330fda450a358412ca636a1cc24b5cd0d181f64`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/7.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/7.DONE.json) · SHA-256 `1279685c0f25efa76404264606c16d9f1ac3544e54574601162ca945814462d7`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/1.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/1.DONE.json) · SHA-256 `49bf1e64ce1845ebe6f013fc083239d3c5d5b456bd1cb084322fd10fa79faaae`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/TERMINAL.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/TERMINAL.json) · SHA-256 `fc7c8927a03e17bce9de286538c89c8274d95d771339125b8129f738f1771924`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/0.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/0.STARTED.json) · SHA-256 `f41c803a9ae84652b6a82e498dee8f66e3b42d13b4c9397625037cb3125ecd34`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/7.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/7.STARTED.json) · SHA-256 `53c04a8067cc9de2fcc8b8a9250059522916340eb75091e84ae2da22e2364702`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/6.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/6.DONE.json) · SHA-256 `ae6584b295cc2ee0a046093adc6db56e432541a606790b029e0880c88d8a9d4c`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/0.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/0.DONE.json) · SHA-256 `704200789cf1d168f24a65b134884d65cff682e813ea7633de83eae18cd13141`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/6.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/6.STARTED.json) · SHA-256 `2885f023b920a7e67cdbe1806d69621e9c32f4534f56274a0e7b81581039b116`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/1.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/1.STARTED.json) · SHA-256 `6b44f5553a6b0c09339ad8077ed9ed01d608fe73562cbc92200978de4c6fb160`
+
+[Machine receipt](capture-v10/evidence/actions/1646f3bb11fe45d78ee7aeab9f73dff1/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · b3d6f1d3307a46ae89f3e2c8559c3e56</summary>
+
+**Why:** Fresh read-only main compiler cache S3 plan after allocation-only drift; exact same producer/V3 source/V4 provenance, no SDK, lease or reclaim; old plan and failed action preserved.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-s3-actual-plan-v2/prepare.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T17:59:04.495896+00:00 · **UTC completion:** 2026-11-01T18:04:35.277879+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b3d6f1d3307a46ae89f3e2c8559c3e56/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 18e96d7447c44285968e463ca31abe7c</summary>
+
+**Why:** Read-only exact8 row0 gzip1 count/hash roundtrip benchmark; no SDK or spool; refuse if DONE before open
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/exact-eight-file-zero-compressibility-benchmark-v1/benchmark.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:04:10.626781+00:00 · **UTC completion:** 2026-11-01T18:04:10.657338+00:00
+
+**Actual status:** FAILED; **exit code:** 2
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/exact-eight-file-zero-compressibility-benchmark-v1/benchmark.py']' returned non-zero exit status 2.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/18e96d7447c44285968e463ca31abe7c/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e41453a8393247f3b8fe05348e9de9eb</summary>
+
+**Why:** Read-only exact8 row0 gzip1 count/hash roundtrip benchmark corrected script location; no SDK/spool; refuse if DONE before open
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/exact-eight-file-zero-compressibility-benchmark-v1/benchmark.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:04:18.367595+00:00 · **UTC completion:** 2026-11-01T18:04:19.171857+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e41453a8393247f3b8fe05348e9de9eb/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 814b0b3fcc404f8590c0da605e0324cf</summary>
+
+**Why:** Prepare reviewed gzip V2 outer plan binding exact22d source plan and f208 base; read-only references, no SDK/lease/original mutation.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v2/gzip_cache.py --prepare-plan evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v2/actual-outer-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:13:53.469125+00:00 · **UTC completion:** 2026-11-01T18:13:53.551224+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/814b0b3fcc404f8590c0da605e0324cf/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f665d6f79b944e09951a62ad055a0b76</summary>
+
+**Why:** Actual read-only exact1643 gzip1 size forecast and streaming SHA roundtrip, disjoint exact8 live paths, no SDK/lease/spool
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/main-compiler-gzip-transfer-benchmark-v1/benchmark.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:14:06.007712+00:00 · **UTC completion:** 2026-11-01T18:15:05.308532+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f665d6f79b944e09951a62ad055a0b76/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 35b2fadf941640f3879b372ba667b544</summary>
+
+**Why:** Authorized isolated read-only exact1643 batched lsof timing; no source-body hashes/SDK/lease
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/main-compiler-batched-liveness-timing-v1/check.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:17:28.130279+00:00 · **UTC completion:** 2026-11-01T18:17:35.072614+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/35b2fadf941640f3879b372ba667b544/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 9e3e65fae08b44e88742b0b94f4007ff</summary>
+
+**Why:** Prepare reviewed gzip V3 outer binding after validated initial-lsof batching; reference-only, no SDK/lease/source mutation.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3/gzip_cache.py --prepare-plan evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3/actual-outer-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:17:58.034623+00:00 · **UTC completion:** 2026-11-01T18:17:58.152926+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/9e3e65fae08b44e88742b0b94f4007ff/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 00c2fb08f76544b2941395cec664503f</summary>
+
+**Why:** Exact8 historical compiler intermediates preserve originals onS3 or separately root-reviewed reclaim; no query/source changes.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpvvQ2Gu/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --plan-ref '{"path":"evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json","bytes":25129,"sha256":"a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7"}' --execute-reclaim --transaction-relative evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1 --preservation-ref '{"path":"evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/TERMINAL.json","bytes":13343,"sha256":"fc7c8927a03e17bce9de286538c89c8274d95d771339125b8129f738f1771924"}' --review-ref '{"path":"evidence/qualification/historical-eight-s3-preservation-candidate-v2/root-reclaim-review.json","bytes":1634,"sha256":"ef1d777dcfdccf9dabe5713265aa87c7c1bdf0033ebb26a5a4f8783077dcbdc7"}'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:21:06.970565+00:00 · **UTC completion:** 2026-11-01T18:22:47.412988+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "EXACT_EIGHT_RECLAIMED_S3_BODIES_RETAINED"
+}
+```
+
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/INTENT.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/INTENT.json) · SHA-256 `1091b06bbb2c2c4018bcadea819d1864c645796ec244b2c449a709513e512fc4`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/5.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/5.DONE.json) · SHA-256 `6feb05cb9d6e50a7d33c64b78b30ea057c16ee4180c469a8203d24e38c99be31`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/3.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/3.STARTED.json) · SHA-256 `22ed3d1134ca5a80257fa6c9f0ddb578ecef2d2e7bf6f8b99868837a2c25e81a`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/4.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/4.STARTED.json) · SHA-256 `ebf903cf8aef22e790f6ceb06c228c98db0738ce7a4252ef36d9e54009940f83`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/5.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/5.STARTED.json) · SHA-256 `6dbd08ea2d278dd3e9d44d8278dbc41ea4d2677e64d1be977e7f1a8da7bdf741`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/2.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/2.STARTED.json) · SHA-256 `7068d7b64ed2d2324bcb589a08b3749c96d82386725b20f90de71825609f8134`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/3.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/3.DONE.json) · SHA-256 `3da4986f6f8e44c73722b50671aa2f2739fcaebdd742558dad38858086fabff9`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/4.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/4.DONE.json) · SHA-256 `d7de580cda247889f77ebffb132455f378df6e58a4e7b688ee3c867b5d9d23f5`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/2.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/2.DONE.json) · SHA-256 `28b5e152f3775b63c10db625b76d5f7c4c8987f67ddb1a0112da4a506414309c`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/7.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/7.DONE.json) · SHA-256 `c50f13f97ccc73bc25b37a1d5ac036c6036dcba685639e42d8ed77d22d591420`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/1.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/1.DONE.json) · SHA-256 `7999251b898c86b2bab8248d928fcc68b7ff129eb23dc5778262e31d1726e420`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/TERMINAL.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/TERMINAL.json) · SHA-256 `f08d06782be6d7e2ec198a3a381904b3ba250068b3d389baa80df7de50726208`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/0.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/0.STARTED.json) · SHA-256 `f41c803a9ae84652b6a82e498dee8f66e3b42d13b4c9397625037cb3125ecd34`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/7.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/7.STARTED.json) · SHA-256 `53c04a8067cc9de2fcc8b8a9250059522916340eb75091e84ae2da22e2364702`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/6.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/6.DONE.json) · SHA-256 `0ecda984a221320f10a05a383451db160c7ebb4824a9dac4b0c7464a83ef02a8`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/0.DONE.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/0.DONE.json) · SHA-256 `5e97efdf92326f9be236241b7adc08a74c72c01e16dd7e36bd4d3699a3f9faa5`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/6.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/6.STARTED.json) · SHA-256 `2885f023b920a7e67cdbe1806d69621e9c32f4534f56274a0e7b81581039b116`
+- [Artifact: evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/1.STARTED.json](capture-v10/evidence/qualification/historical-eight-s3-transactions/actual-reclaim-v2-1/1.STARTED.json) · SHA-256 `6b44f5553a6b0c09339ad8077ed9ed01d608fe73562cbc92200978de4c6fb160`
+
+[Machine receipt](capture-v10/evidence/actions/00c2fb08f76544b2941395cec664503f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 44eef29ec0734915950722f776feb7f5</summary>
+
+**Why:** Authorized exact historical a796 nonexec compiler metadata sizing and minimal >=1GiB subset fullSHA/stat/batchedlsof/source-build-gate-protected eligibility; noSDK/lease/deletion
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/historical-additional-intermediate-eligibility-v1/prepare.py
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:25:48.827796+00:00 · **UTC completion:** 2026-11-01T18:25:59.771036+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/44eef29ec0734915950722f776feb7f5/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 38ca657f7112491593afa7d4948e2d67</summary>
+
+**Why:** Finite lossless gzip compiler-cache backup or separately root-reviewed reclaim; host maintenance only.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpYbJoVz/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3/gzip_cache.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --plan-ref '{"bytes":801,"path":"evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v3/actual-outer-plan.json","sha256":"d78b3e0d6728266fbd7d3ef8080bc2e7e8c41c621ffea27a1c1e1d8169f4d6d9"}' --execute-preserve --transaction-relative evidence/qualification/compiler-cache-gzip-s3-transactions/actual-preserve-v3-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:28:29.425804+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/38ca657f7112491593afa7d4948e2d67/started.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 4f9391be8b194bcfbf6069952c398929</summary>
+
+**Why:** Prepare reviewed additional147 gzip outer plan from actual frozen eligibility and producer proof; reference-only, no SDK/lease/original mutation.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/additional.py --prepare-plan evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/actual-outer-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:31:56.253671+00:00 · **UTC completion:** 2026-11-01T18:31:56.336151+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['python3', '-B', 'evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/additional.py', '--prepare-plan', 'evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/actual-outer-plan.json']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/4f9391be8b194bcfbf6069952c398929/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · aab347938b934c599445115efa3f0868</summary>
+
+**Why:** Prepare fresh additional147 V2 outer with actual relative-producer identity correction; no SDK, lease, selected-body read or original mutation.
+
+**Command:**
+
+~~~sh
+python3 -B evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/additional.py --prepare-plan evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/actual-outer-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:35:48.363849+00:00 · **UTC completion:** 2026-11-01T18:35:48.444040+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/aab347938b934c599445115efa3f0868/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 05cb86a44aeb4c4bae8cb5dc2c279f9f</summary>
+
+**Why:** Consistent host-backup ETA snapshot, no research-data use
+
+**Command:**
+
+~~~sh
+python3 -B '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/host-compiler-backup-eta-v2/compute.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T18:43:26.333238+00:00 · **UTC completion:** 2026-11-01T18:43:26.457091+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/05cb86a44aeb4c4bae8cb5dc2c279f9f/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -240919,3 +241356,68 @@ The study sheet's current checkpoint now distinguishes completed canonical/deplo
 The same expired AWS authentication condition has persisted across three consecutive goal turns. The native CLI login process is confirmed live and awaiting the browser flow; the browser reached the correct IAM account/user but requires the owner password and possibly MFA. No successful login has been observed. All three independent local review tasks are terminal and their recovery packages, worksheet, journal and study-sheet changes are pushed at0697f7458. No preservation/build/query process remains active. There is no remaining independent local task on the immediate critical path that can substitute for the required S3 proof.
 
 The goal is therefore genuinely blocked on owner authentication, not completed or voluntarily paused. The full scope is unchanged. Keep the current login process open; after owner sign-in, verify actual account identity, perform the reviewed new preservation transaction, separately verify and approve reclaim, check actual disk headroom, then renew gates before any query. Old failures and reserve protections remain unchanged. No credential, password or authentication URL is recorded here.
+
+
+### Owner retry: native AWS authentication recovered — 2026-11-01T18:00:08.164784+00:00
+
+The owner requested another access check. The first STS call still reported expired credentials. A fresh native CLI flow was started and the browser offered the correct existing active account/user session. Continuing that session succeeded: the CLI updated edinburgh-shyam for arn:aws:iam::356764711652:user/harsh. A fresh STS call then verified the same account and principal. No password was read or entered, no permission was expanded, and no authentication URL or token is stored here. The application goal tracker still says Blocked; its resume control requires the owner because the goal API cannot resume and computer use is restricted from operating Codex itself. Authorized engineering work is continuing in this manual turn.
+
+Fresh larger-plan metadata checks found34 allocated-byte changes among1,643 selected compressed compiler files; all other recorded stat fields were unchanged. Those changing block counts are new filesystem observations, not a reason to rewrite the original90f4 plan. New read-only plan action `b3d6f1d3307a46ae89f3e2c8559c3e56` is running from an exact byte copy of the original preparation script in a new V2 output namespace. It uses the same reviewed f208 tool, V4 DONE/reconciliation provenance and source/qualified-artifact exclusions. A new actual-plan review will be required; the earlier90f4 root authorization is not relabelled.
+
+The separate eight-file V2 plan passed fresh source, metadata, protected and active-gate checks. Actual native preservation action `1646f3bb11fe45d78ee7aeab9f73dff1` is STARTED in `historical-eight-s3-transactions/actual-preserve-v2-1`, execution handle26845. The callback freshly verifies source, uploads each full body and performs complete GET/SHA verification; it cannot unlink local files. At the last observation its transaction had not yet produced a remote proof. No uploaded-body success, reclaimed space or query admission is claimed yet.
+
+
+### Fresh larger plan and measured lossless-backup decision
+
+Read-only main-plan action `b3d6f1d3307a46ae89f3e2c8559c3e56` succeeded. Fresh plan SHA `22d491b681e6db738b108faade57fb15ded3672de9378e246bbd3e27c834f281` preserves exactly the same1,643 paths,4,839,490,950 logical bytes, content hashes, identity fields, provenance, ordering and135 protected references. Only34 allocated-byte observations changed; current aggregate allocated bytes were1,614,925,824. The exact delta SHA is `d28bb9d0d7a2b47b7f5662b0a962faf24d5348a7645826ac43f04de54022057a`. Independent actual-delta review SHA `32e8d46e9580f5f92ca55adc20b776aef91b8682afe46588c27c9e27cbc1a806` passed. The previous plan and failed preservation action remain historical. No larger-cache upload has started.
+
+The separate real eight-file preservation action has produced complete S3 readback proofs for some objects and remains live; full transaction success is not yet established. The first66,792,820-byte body took several minutes to obtain its PUT/full-GET proof. That makes the larger4.84GB raw backup a material transfer cost. Rather than discard any original byte or weaken proof requirements, root measured a lossless encoding alternative on that exact first old-cache body, outside the larger plan's liveness checks. Genuine benchmark action `e41453a8393247f3b8fe05348e9de9eb` succeeded: gzip level1 produced21,560,572bytes (32.28% of the original), and a complete streaming decode reproduced its exact original length and SHA with valid gzip EOF/trailer. Encoding, decoding and hashes together took0.766seconds with1MiB buffers and no disk spool. This one-file result is not a measured aggregate compression ratio or network forecast. The author's initial wrong-script-path attempt failed before input opening and remains retained.
+
+A bounded compressed-backup wrapper is therefore being prepared for the larger compiler cache. It preserves the exact reviewed population and all source/body/protected checks, adds separate encoded and original byte/SHA identities, uses conditional writes to distinct gzip keys, and requires a complete remote GET plus lossless reconstruction verification. Originals remain untouched until a separate actual-proof review and root reclaim approval. Only one encoded spool is allowed, with bounded buffers, size and free-space guards. These are host compiler-backup operations, not query timings or runtime trace compression; the frozen Lambda worker, instrumentation and campaign controls remain unchanged.
+
+V1 wrapper source passed independent review SHA `753e8c89f65a69ae3d921b1bd71f2fa0f26d4a584c4763af4507d85ea0812a51` with13 focused tests. Before any actual main execution, V2 separates allocation observations from file identity because allocation-only drift has actually occurred. The pinned raw base and archived22d plan are not modified. V2 explicitly retains the base validator's other schema, scope, bounds, V4 provenance/DONE, protection, owner/link/mode/size/inode/device/time/flags and full-SHA checks; it does not falsely claim the old stricter base validation passed. Current allocation is recorded separately at initial validation, encoding, readback and reclaim. Every other identity change remains a refusal. V2 source is frozen for independent review, with16 focused tests; a new outer plan and distinct root review remain required before execution.
+
+
+### Active goal, complete eight-file preservation and main-backup readiness
+
+The owner clicked Resume; get_goal verified status ACTIVE. The full original objective is unchanged and remains incomplete. Native eight-file preservation action `1646f3bb11fe45d78ee7aeab9f73dff1` has now genuinely SUCCEEDED with exit0. Its transaction contains8STARTED/8DONE and a terminal, with no failure. Every body has an actual complete S3 GET and SHA proof. Independent actual-settlement review is running before any original-cache unlink.
+
+The complete main-cache local benchmark also succeeded as action `f665d6f79b944e09951a62ad055a0b76`: all1,643 source hashes and gzip round trips matched. Original4,839,490,950bytes produced1,521,108,057gzip bytes (31.4312% encoded fraction;68.5688% reduction). Whole elapsed time was59.233seconds; the sum of per-file read/hash/encode/decode intervals was58.455seconds. It used no spool, SDK or lease and changed no selected original. This validates actual aggregate payload reduction; it does not measure network speed. Summary SHA is `8e6d407dd4cf5c7f0ffbe114c6a3fc3a92d64e94474de6964346df734cc5eca4`, all-file JSONL SHA `734431a0303c6cbea99bd4d1bd6069abe12c0acb1e6e3eb097dc88191a8c78cb`.
+
+Gzip V2 passed independent source review SHA `4f38049a477e29e4c2db9cd8f8672b5f337602fb2a7bf31c1c7ca2b373d9d414`; its actual outer plan8eef was independently checked in reviewb118d4db. A final narrowly scoped V3 performance change batches only the two initial population lsof checks into at most32 paths per invocation. Every path and the same compiler denylist still pass fail-closed checks, while every per-file liveness check before PUT or unlink is unchanged. Real temporary open-file fixtures in first/middle/last batches refuse. All20 focused tests passed independently; source review SHA is `293b92f437560d10d3fe0765d77576876d562c748f258e61f1423de7a628bdff`. Actual isolated check action `35b2fadf941640f3879b372ba667b544` covered all1,643 paths in52batches in6.538seconds, with all return codes/output checks passing. This is a point-in-time liveness check, not full preservation admission or a measured full-operation speedup.
+
+Fresh V3 outer-plan action `9e3e65fae08b44e88742b0b94f4007ff` succeeded. The801-byte outer plan SHA is `d78b3e0d6728266fbd7d3ef8080bc2e7e8c41c621ffea27a1c1e1d8169f4d6d9`; it binds source22d, basef208 and V3 helper `3457956a55993642e443ecf59bf96400d8c07d8cf9562baeeccec4fc599e6ede`. Independent actual outer-plan review SHA `8c07df4da94205159ebafaa78ab4db5885344da2adfb7eacc0e26fc412a33b91` passed. Its comparison found only the tool reference changed from V2; all135 protected hashes matched. A distinct root preservation review is still required before actual main gzip SDK execution. No main-cache remote body or reclaimed capacity is claimed yet.
+
+
+### First reviewed cache reclamation completed; main gzip backup started
+
+Independent actual eight-file preservation review SHA `d1df61320c06c70abb8a5acc9cc557aea9b1146425def18a31660c770be7b531` passed. Root then issued exact reclaim review SHA `ef1d777dcfdccf9dabe5713265aa87c7c1bdf0033ebb26a5a4f8783077dcbdc7`, after running the actual proof consumer and fresh metadata/protected/liveness checks. Native reclaim action `00c2fb08f76544b2941395cec664503f` genuinely SUCCEEDED with8STARTED/8DONE. Independent post-reclaim review SHA `71ec1038911644160e7506e11823d6ca3af8f602a695c12c25b79b992220e6a6` verified the exact eight paths are absent and111 protected hashes/source/build/gate context remain intact. Their complete S3 body proofs remain retained. Nominal selected allocation238,366,720bytes is not asserted to equal net physical recovery.
+
+Actual observed free space after this step was49,453,019,136bytes, still2,086,588,416bytes below the fixed51,539,607,552-byte dispatch floor. Other filesystem activity and allocation accounting prevent treating selected block sums as net recovery. Even the main cohort's current nominal1,614,925,824bytes would not by itself cover that measured gap; no query gate was weakened.
+
+Main V3 root preservation-only review SHA `2b379cf0c6a36dcd7af8ce27c40493c941258eb4d6daabb3c763f36687dc76de` binds the exact d78 outer,345 helper,f208 base,22d population, independent source/outer reviews, actual round-trip benchmark and settled eight-file actions. Native main gzip preservation action `38ca657f7112491593afa7d4948e2d67` is STARTED in `compiler-cache-gzip-s3-transactions/actual-preserve-v3-1`, execution handle91604. It is producing actual complete encoded-and-original S3 reconstruction proofs. Originals remain local until all1,643 proofs, terminal success, independent settlement review and a distinct reclaim approval. Only verified encoded spools are removed during preservation. This is host maintenance, not a query/model observation or Lambda invocation.
+
+### Bounded additional capacity selected without touching scientific inputs
+
+Read-only eligibility action `44eef29ec0734915950722f776feb7f5` selected the smallest descending-size subset reaching at least1GiB:147 same-capture historical compiler intermediates totaling1,074,610,176allocated bytes. All147 received full hashes, stable metadata and two batched liveness checks. Current/retained source/build, active-gate and protected111 path/inode/SHA exclusions passed; the prior eight files and bound SQL-parser probe are excluded. Manifest SHA is `1a51e88fd817c8ef3787289c5c741a7d8f527e10160d95a64f0fdbb7edcd95ae`; provenance SHA `2215ca229dfdffb020cfb46d05a05c01f52d370b76bb61460ea360d0834e05dd`. This is eligibility only. It does not delete datasets, measurements, source, qualified binaries or another worktree's files, and does not promise net free space.
+
+A separate147-file gzip helper reuses the pinned main codec but has its own exact eligibility and context validator; it does not pretend these historical files satisfy the main22d schema. V1 outer preparation `4f9391be8b194bcfbf6069952c398929` failed before output/SDK because its producer-script comparison assumed an absolute operand, while the genuine44ee command stores a relative operand. V2 normalizes only that comparison against the genuine ROOT cwd with safe-path and exact source-hash checks. The actual three recorded argv vectors remain unchanged. V1, its review and the failure remain historical. Ten focused tests and an actual small public-provenance check passed. Independent V2 source review SHA is `cf236b98ca16dd05b79892d4e6e306ec559389437eda05bf1ecc03e0e954e42e`.
+
+Fresh actual V2 outer-plan action `aab347938b934c599445115efa3f0868` succeeded:1,246bytes,SHA `e3f8e40249a7ec0b8d9c928b4bff0962838e51c13394c9f99136478ca2869af6`. Independent actual outer review SHA `125f53dafcb59257c68d6eae2b85bb42ee3748eb377a5a2757e9e1e8d468682d` passed current147 metadata,111 protected hashes and context joins without rehashing payloads. Actual additional147 preservation is not started. It remains sequenced after main settlement and requires its own root execution review, complete remote restoration proofs and separately reviewed reclaim before gate renewals.
+
+### Historical probe limitation retained honestly
+
+The excluded SQL-parser probe still exists and was not selected or unlinked, but its current size/flags do not match an older filesystem-compression probe observation. Bounded reconciliation SHA `2facc5335d22ac5c911870ce87a628aa424cda557902eb62c855e874b5a8abf9` found no exact old23,802,724-byte copy in the inspected public source-object/native-snapshot/staging locations. The old SHA is `ef598ef8ed3214564dc75054ec7651aa1059ae0d3a2a4fee25bd85e722e4665a`. This is not global absence, a claim that the eight-file reclaim caused the difference, or a current scientific-gate failure. The historical byte-closure limitation remains explicit for final archival accounting; it must not be described as a recovered exact original. No rebuild or overwrite was attempted.
+
+
+### Consistent host-backup runtime diagnostic, not the research predictor
+
+The requested Luna-light agent analyzed only public host-backup receipts. Its initial V1 analysis read311 completed records but compared314 later-arriving records in a separate benchmark check; that provisional cohort race is retained and is not presented as one consistent snapshot. V2 froze a single359-file list at2026-11-01T18:43:26.379716Z and finished capture at18:43:26.444257Z. All359 parsed without skips and matched the static local benchmark by path, encoded length and SHA. It used no source bodies, SDK, lock, discovery, confirmation or reserve data. Genuine recorded action `05cb86a44aeb4c4bae8cb5dc2c279f9f` succeeded.
+
+For that captured prefix, actual verified encoded bytes were92,738,680; summed encode/PUT/GET-decode durations were3.80/256.44/413.44seconds. A nonnegative intercept-plus-encoded-size fit to359 adjacent STARTED filesystem-wall intervals gave a conditional remaining main-backup scenario of8,367.5seconds (139.5minutes). The0.5x and2x cost sensitivities were4,183.8 and16,735.0seconds. These are not confidence bounds, guaranteed transfer times or a full research ETA: filesystem clock behavior, prefix/suffix size differences and changing transfer conditions can invalidate the extrapolation. The source script, frozen snapshot and analysis are retained under `host-compiler-backup-eta-v2`; analysis SHA `230b287634d3508d56883ad3b468df05f54e9268eb79f1570801a41e7dc1d422`. This diagnostic is never used as a Lambda resource selector or model-validation result.
+
+### Additional147 actual-plan preparation corrected before SDK execution
+
+The separate additional147 V2 actual outer plan is1,246bytes,SHA `e3f8e40249a7ec0b8d9c928b4bff0962838e51c13394c9f99136478ca2869af6`, produced by successful action `aab347938b934c599445115efa3f0868`. Source helper SHA is `de0cc37e9f86c9fe2d4769cdb014bed9bc67490fc048f5ac3026954085172f02`; source review SHA `cf236b98ca16dd05b79892d4e6e306ec559389437eda05bf1ecc03e0e954e42e`. Actual outer-plan review SHA `125f53dafcb59257c68d6eae2b85bb42ee3748eb377a5a2757e9e1e8d468682d` passed the genuine producer/header/log/manifest joins and permitted current metadata/context checks. It makes no full body-rehash or S3-success claim. No additional147 SDK action or reclaim is started; its future root execution decision must follow main settlement and fresh checks.
+
+The study sheet checkpoint is updated for2November with actual authentication recovery, active goal, successful reviewed eight-file reclaim, live main gzip backup and the additional measured capacity requirement. Structural HTML checks passed; no visual-rendering claim is made. No scientific input, source, qualified binary or measurement file is selected by this compiler-cache maintenance.

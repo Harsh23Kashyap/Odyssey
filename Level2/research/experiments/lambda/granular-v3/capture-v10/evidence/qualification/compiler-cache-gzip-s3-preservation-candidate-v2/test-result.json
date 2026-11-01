@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "tests": 16,
+  "command": "python3 -B -W error -m unittest discover -s <packet> -p test_*.py",
+  "scope": "13 inherited tiny fakeS3 tests plus gauge-only observation/identity/explicit validator tests; genuine native temp action/flock fixture, provenance/flags/source/selection/protected/liveness seams explicit. No actual SDK/rootlease/bodyhash/reclaim."
+}

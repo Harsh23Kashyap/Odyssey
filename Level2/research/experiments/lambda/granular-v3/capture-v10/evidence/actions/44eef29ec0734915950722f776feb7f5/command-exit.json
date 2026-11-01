@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/historical-additional-intermediate-eligibility-v1/prepare.py"
+  ],
+  "completed_utc_ns": 1793557559769865000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b96456aa72917fe629c98119a6de8d436b324f308d1d3609fb9a291bbe911b54"
+}

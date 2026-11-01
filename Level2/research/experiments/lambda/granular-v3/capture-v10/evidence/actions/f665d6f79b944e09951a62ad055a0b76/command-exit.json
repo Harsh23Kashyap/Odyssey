@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/main-compiler-gzip-transfer-benchmark-v1/benchmark.py"
+  ],
+  "completed_utc_ns": 1793556905307424000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "17e376ca93544895662cf7fb6925beb4bac0d22395b295e9d48aa6962d1558b5"
+}

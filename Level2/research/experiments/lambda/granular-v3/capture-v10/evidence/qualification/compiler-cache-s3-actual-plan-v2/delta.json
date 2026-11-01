@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "status": "ACTUAL_FRESH_PLAN_DELTA_ONLY_NOT_UPLOAD_OR_RECLAIM_APPROVAL",
+  "old_plan_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v1/plan.json",
+    "bytes": 1985474,
+    "sha256": "90f4e78ab9f49e3cd211e175c1f18197a02356408d78f3764b1fc2aec539e07e"
+  },
+  "new_plan_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v2/plan.json",
+    "bytes": 1985474,
+    "sha256": "22d491b681e6db738b108faade57fb15ded3672de9378e246bbd3e27c834f281"
+  },
+  "selected_files": 1643,
+  "logical_bytes": 4839490950,
+  "allocated_bytes": 1614925824,
+  "allocated_only_drift_rows": 34,
+  "per_row_changes": [
+    {
+      "path": "target/debug/deps/datafusion_expr-e07cfac372c9ca92.datafusion_expr.abbccda623dd2831-cgu.04.rcgu.o",
+      "changes": {
+        "allocated_bytes": {
+          "before": 589824,
+          "after": 532480
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/datafusion_functions-f36a66facec0d3d8.datafusion_functions.31a42516adbe8a23-cgu.04.rcgu.o",
+      "changes": {
+        "allocated_bytes": {
+          "before": 581632,
+          "after": 573440
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/datafusion_functions-f36a66facec0d3d8.datafusion_functions.31a42516adbe8a23-cgu.08.rcgu.o",
+      "changes": {
+        "allocated_bytes": {
+          "before": 708608,
+          "after": 700416
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/datafusion_functions_aggregate_common-c7ec6e2b9dcbb46b.datafusion_functions_aggregate_common.1a35902ec2cd345f-cgu.01.rcgu.o",
+      "changes": {
+        "allocated_bytes": {
+          "before": 839680,
+          "after": 819200
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/datafusion_functions_nested-cb6c20052b1d00d7.datafusion_functions_nested.aaeb8ce671d8173b-cgu.07.rcgu.o",
+      "changes": {
+        "allocated_bytes": {
+          "before": 589824,
+          "after": 561152
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libarrow_array-1458b13c6bf2b55d.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 5255168,
+          "after": 4968448
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libarrow_array-59d04f067e03545d.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 5263360,
+          "after": 4968448
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libarrow_cast-4cb8500db3872b5a.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 8433664,
+          "after": 8249344
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libarrow_cast-e43f7c342554e5a2.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 8433664,
+          "after": 8257536
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libarrow_string-43c21df8f8091f64.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 3190784,
+          "after": 2838528
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libarrow_string-7e1ff733bfa6aba7.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 3186688,
+          "after": 2834432
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libaws_sdk_ssooidc-2ce4e313e110ea24.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 4259840,
+          "after": 3960832
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libaws_sdk_sts-f490fa2ce1be4116.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 6340608,
+          "after": 5484544
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libaws_smithy_xml-f80fc5587ab57388.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 1048576,
+          "after": 1015808
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libchrono_tz-8b10dfd58a2dc7be.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 7344128,
+          "after": 6508544
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libchrono_tz-cd3c26cb2a085fc4.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 7405568,
+          "after": 6508544
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libdatafusion_catalog_listing-998d6906b3342d8f.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 2129920,
+          "after": 1863680
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libdatafusion_datasource-ed733bb8170d68fe.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 5292032,
+          "after": 5185536
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libicu_properties_data-238be9ae1e96a480.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 688128,
+          "after": 671744
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libicu_properties_data-238be9ae1e96a480.rmeta",
+      "changes": {
+        "allocated_bytes": {
+          "before": 712704,
+          "after": 667648
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/liblambda_runtime-2f2cc61342cb6c7a.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 1073152,
+          "after": 1036288
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libminiz_oxide-761d9cb34326e874.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 667648,
+          "after": 626688
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libobject_store-34d416f7dcdecc29.rmeta",
+      "changes": {
+        "allocated_bytes": {
+          "before": 753664,
+          "after": 692224
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libparquet-9a292f560d791b1a.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 20983808,
+          "after": 20369408
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libpetgraph-518054d50f1fe243.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 2162688,
+          "after": 1880064
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libpetgraph-518054d50f1fe243.rmeta",
+      "changes": {
+        "allocated_bytes": {
+          "before": 2162688,
+          "after": 1556480
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libregex_automata-33810f1c6f0cebc7.rmeta",
+      "changes": {
+        "allocated_bytes": {
+          "before": 2117632,
+          "after": 1875968
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libregex_syntax-d717e287122564da.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 4235264,
+          "after": 3850240
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/librustix-caae595753c94a6f.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 2129920,
+          "after": 1486848
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libsecurity_framework-58ef965333d31df7.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 2121728,
+          "after": 2097152
+        }
+      }
+    },
+    {
+      "path": "target/debug/deps/libserde_core-6eeceec9363fe05d.rlib",
+      "changes": {
+        "allocated_bytes": {
+          "before": 2162688,
+          "after": 1691648
+        }
+      }
+    },
+    {
+      "path": "target/debug/incremental/bootstrap-2792k77tk4yv8/s-hnr7mw2h40-1bgbcmy-1rulelt00r2vaqmenhhd8ypgk/dep-graph.bin",
+      "changes": {
+        "allocated_bytes": {
+          "before": 23134208,
+          "after": 22274048
+        }
+      }
+    },
+    {
+      "path": "target/debug/incremental/edinburgh_granular_v3-0lo1via38rj4t/s-hnr7mtd2tc-03u06wn-8pashcgvm7adurxda9mep8yzn/query-cache.bin",
+      "changes": {
+        "allocated_bytes": {
+          "before": 5296128,
+          "after": 4620288
+        }
+      }
+    },
+    {
+      "path": "target/debug/incremental/edinburgh_granular_v3-22t1y9yz0rcut/s-hnr7n2em7a-1im7n1a-9jf1i30r4uuked7nkdyui6tkw/dep-graph.bin",
+      "changes": {
+        "allocated_bytes": {
+          "before": 22069248,
+          "after": 22003712
+        }
+      }
+    }
+  ],
+  "protected_ref_delta": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "all_other_plan_fields_identical": true,
+  "producer_bytes_identical": true
+}

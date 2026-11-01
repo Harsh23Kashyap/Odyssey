@@ -1,0 +1,41 @@
+{
+  "schema": "BOUNDED_SOURCE_INDEPENDENT_REVIEW_V1",
+  "status": "BOUNDED_GO_FOR_EXACT_MAIN_GZIP_ALLOCATION_GAUGE_SOURCE_NOT_ACTUAL_EXECUTION_APPROVAL",
+  "findings": [],
+  "inventory_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v2/inventory.json",
+    "bytes": 673,
+    "sha256": "5cdf3aa0d142ba2dd17e3c6d1149692653317ef166f38d832040fba5a305a227"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v2/gzip_cache.py",
+    "bytes": 18283,
+    "sha256": "f7a9e3de2383c98d0459cd623484fcaf8fd653a88ca469b6d448979fe7ddff7a"
+  },
+  "base_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+    "bytes": 23294,
+    "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+  },
+  "test_result": {
+    "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/compiler-cache-gzip-s3-preservation-candidate-v2 -p 'test_*.py'",
+    "exit_code": 0,
+    "tests": 16,
+    "elapsed_seconds_observed": 0.039
+  },
+  "verified": [
+    "All four frozen inventory members match their declared SHA256 and byte counts.",
+    "Compared complete V1-to-V2 source diff and explicit validate_source_plan against pinned base.validate_plan lines128-141: schema/AWS, bounds, duplicate path, genuine original provenance, protected path/inode exclusions, exact remote refs, scope/SHA syntax, original/DONE joins, safe path, fresh metadata and full body hash remain. Only allocated_bytes equality is removed; post-body identity checking is additionally retained.",
+    "identity_equal compares complete metadata maps excluding exactly allocated_bytes. Base.metadata continues own regular nonexecutable nlink1, flags and size enforcement. Missing/extra other identity keys refuse.",
+    "Original archived plan22d491 and rows are unchanged. Initial observations, encoding before/after, GET-after and pre-unlink allocation gauges are separate artifacts/fields; STARTED preserves archived row.",
+    "Prior gzip encoded+decoded SHA/length/EOF/CRC, no trailing/concatenated member, bounded spool/reserve, conditional PUT/full fresh GET, original-body rechecks, native action/tool/plan/all-file proof joins and distinct root reclaim review are unchanged."
+  ],
+  "limitations": [
+    "Source-only review, not actual plan/preservation/reclaim approval. No SDK, operational lock, selected payload reads/hashes, actual source validator or deletion was performed.",
+    "Tiny tests use explicit source/provenance/protected/liveness fixtures and fake S3; no complete production1643-file proof-consumer execution is claimed.",
+    "No predicted allocation recovery, gzip ratio, upload speed or dispatch-floor restoration. Allocation observations do not normalize or overwrite immutable history.",
+    "Actual fresh source/protected/liveness checks and all1643 remote restoration proofs remain required before a separate exact root-reviewed reclaim."
+  ],
+  "actual_execution_approved": false,
+  "reclaim_approved": false
+}

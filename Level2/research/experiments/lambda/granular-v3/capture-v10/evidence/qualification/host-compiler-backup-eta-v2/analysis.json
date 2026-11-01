@@ -1,0 +1,84 @@
+{
+  "capture_utc": {
+    "start": "2026-11-01T18:43:26.377934+00:00",
+    "filename_list_frozen": "2026-11-01T18:43:26.379716+00:00",
+    "end": "2026-11-01T18:43:26.444257+00:00"
+  },
+  "scope": "conditional estimate for active MAIN HOST COMPILER GZIP BACKUP only",
+  "receipt_snapshot": {
+    "frozen_filename_count": 359,
+    "valid_parsed_count": 359,
+    "partial_or_invalid_skips": [],
+    "later_arrivals_ignored": true,
+    "verified_encoded_bytes_sum": 92738680,
+    "encode_ns_sum": 3796701004,
+    "put_ns_sum": 256435460126,
+    "get_decode_ns_sum": 413440828242,
+    "benchmark_path_identity_matches": 359
+  },
+  "population": {
+    "approved_count": 1643,
+    "benchmark_encoded_bytes": 1521108057,
+    "remaining_count": 1284,
+    "remaining_encoded_bytes": 1428369377
+  },
+  "cycle_model": {
+    "eligible_sample_count": 359,
+    "excluded_missing_or_nonpositive_intervals": 0,
+    "clock": "filesystem UTC wall mtime, not monotonic",
+    "cycle_seconds_min_median_p90_max": [
+      1.0901048183441162,
+      1.7148540019989014,
+      3.905270576477051,
+      12.354822158813477
+    ],
+    "candidate_models": {
+      "intercept_plus_size": {
+        "intercept_seconds_per_object": 0.948440226273223,
+        "slope_seconds_per_decimal_MB": 5.005511315700818,
+        "sse_seconds_squared": 199.09476859722758
+      },
+      "intercept_only": {
+        "intercept_seconds_per_object": 2.241489006616279,
+        "slope_seconds_per_decimal_MB": 0,
+        "sse_seconds_squared": 801.6375151011325
+      },
+      "size_only": {
+        "intercept_seconds_per_object": 0,
+        "slope_seconds_per_decimal_MB": 6.837745213444312,
+        "sse_seconds_squared": 360.8712499943505
+      }
+    },
+    "selected_model": "intercept_plus_size",
+    "coefficient_units": {
+      "intercept": "seconds per object",
+      "slope": "seconds per decimal MB encoded"
+    },
+    "residual_seconds_min_median_p90_max": [
+      -2.1733483056938923,
+      -0.1454351473844704,
+      0.9751693471942653,
+      3.4296423791246147
+    ],
+    "estimated_remaining_seconds": 8367.516330108845,
+    "cost_sensitivity_seconds": {
+      "half_rate": 4183.7581650544225,
+      "base": 8367.516330108845,
+      "double_rate": 16735.03266021769
+    },
+    "extrapolation": "prefix-only samples extrapolated to suffix; assumes similar per-object and size cost; no statistical confidence interval"
+  },
+  "benchmark": {
+    "all_files": 1643,
+    "original_bytes": 4839490950,
+    "encoded_bytes": 1521108057,
+    "local_pass_elapsed_ns": 59232869334,
+    "scope_note": "One sequential local pass; includes read/hash/encode/decode and metadata checks, not pure codec speed or measured network throughput. No cache flushing or production transfer success claim."
+  },
+  "limitations": [
+    "filesystem wall-clock mtimes can jump and are not monotonic durations",
+    "prefix conditions may differ from suffix or future transfer conditions",
+    "backup only, no full research ETA",
+    "no archive completion or original-file deletion assertion"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "captured_utc": "2026-11-01T18:41:35.149779+00:00",
+  "scope": "conditional coarse estimate for active MAIN HOST COMPILER GZIP BACKUP only",
+  "receipt_counts": {
+    "DONE_files": 311,
+    "valid_completed_samples": 311,
+    "invalid_or_missing_fields": 0,
+    "eligible_positive_adjacent_START_interval_cycles": 310,
+    "missing_adjacent_START_pairs": 1,
+    "nonpositive_intervals_excluded_UTC_clock_nonmonotonicity": 0,
+    "benchmark_identity_matches": 314,
+    "benchmark_identity_match_basis": "source path keyed; encoded byte count and encoded SHA256"
+  },
+  "completed_totals": {
+    "verified_encoded_bytes": 80130611,
+    "encode_ns": 3287341670,
+    "put_ns": 224224552497,
+    "get_decode_ns": 354341470490,
+    "combined_object_durations_ns": 581853364657
+  },
+  "population": {
+    "approved_files": 1643,
+    "benchmark_encoded_bytes": 1521108057,
+    "remaining_objects_using_all_DONE_count": 1332,
+    "remaining_encoded_bytes_using_valid_receipts": 1440977446
+  },
+  "cycle_model": {
+    "n": 310,
+    "model_choice": "both",
+    "candidate_models": {
+      "both": {
+        "intercept_s": 1.6326125964525664,
+        "seconds_per_encoded_MB": 2.341831132633425,
+        "sse_s2": 495.20725300988323
+      },
+      "intercept_only": {
+        "intercept_s": 2.2390369146100935,
+        "seconds_per_encoded_MB": 0,
+        "sse_s2": 591.6722447992679
+      },
+      "slope_only": {
+        "intercept_s": 0,
+        "seconds_per_encoded_MB": 5.75683897233521,
+        "sse_s2": 873.9221562069541
+      }
+    },
+    "cycle_seconds_min": 1.1153037548065186,
+    "median": 1.7251911163330078,
+    "p90": 3.959235429763794,
+    "cycle_seconds_max": 12.354822158813477,
+    "estimated_remaining_seconds": 5549.165822940218,
+    "caveat": "filesystem mtime deltas approximate whole file cycle; UTC wall clock can jump; last incomplete object absent; model conditional and may be unstable under drift/concurrency."
+  },
+  "benchmark": {
+    "local_elapsed_ns_all": 59232869334,
+    "encoded_bytes": 1521108057,
+    "original_bytes": 4839490950
+  },
+  "invalid_details": []
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_GO_ALL_EIGHT_ACTUALLY_PRESERVED_FULL_GET_PROOFS_NOT_RECLAIM_APPROVAL",
+  "findings": [],
+  "native_action_started_ref": {
+    "path": "evidence/actions/1646f3bb11fe45d78ee7aeab9f73dff1/started.json",
+    "bytes": 1896,
+    "sha256": "4496323d107aa8f0d9fe0af3f36e6f0d7bf88289cf54c90c25ee8b6ce4fd90d6"
+  },
+  "native_action_terminal_ref": {
+    "path": "evidence/actions/1646f3bb11fe45d78ee7aeab9f73dff1/terminal.json",
+    "bytes": 6371,
+    "sha256": "c44a5bb0c8a4268f379c754371a5afff5a15d43275e47a7da12e1e6e90b87525"
+  },
+  "plan_ref": {
+    "path": "evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json",
+    "bytes": 25129,
+    "sha256": "a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py",
+    "bytes": 15224,
+    "sha256": "5e6d34ab4f8211069e9c95a59349233b59a3c41351996a6958de539cb8886195"
+  },
+  "base_tool_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+    "bytes": 23294,
+    "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+  },
+  "eligibility_ref": {
+    "path": "evidence/qualification/historical-eight-intermediate-eligibility-v1/manifest.json",
+    "bytes": 16209,
+    "sha256": "a6468f13a3a0f6179549feeeacf6945deb4f5c51f813057a9a66c70c846088a1"
+  },
+  "preservation_intent_ref": {
+    "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/INTENT.json",
+    "bytes": 25191,
+    "sha256": "b1be2e29a3fd031ecc5fe917a20c8a5906c7e3b639688d06046130c715c99bc4"
+  },
+  "preservation_terminal_ref": {
+    "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/TERMINAL.json",
+    "bytes": 13343,
+    "sha256": "fc7c8927a03e17bce9de286538c89c8274d95d771339125b8129f738f1771924"
+  },
+  "aws_identity_ref": {
+    "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/AWS_IDENTITY.json",
+    "bytes": 124,
+    "sha256": "ddd90f996f07ad065676c76b50a114229c9a46be6f680db3ce6ef827ffbc1748"
+  },
+  "verified": {
+    "files": 8,
+    "logical_bytes": 238355272,
+    "allocated_bytes": 238366720,
+    "put_http200_full_object_checksum": 8,
+    "put_retry_attempts": 0,
+    "full_get_sha_length_proofs": 8,
+    "all8_current_stats_unchanged_originals_present": true,
+    "all111_protected_refs_fresh_full_hash_size_match": true,
+    "ack_absent": true,
+    "exact_plan_tool_native_input_output_started_joins": true,
+    "source_freeze_and_active_gate_nonoverlap_context_rechecked": true,
+    "sdk_readback_not_repeated": true,
+    "native_metadata_output_files": 19
+  },
+  "per_file": [
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_sdk_s3-543c258a8c896d11.rlib",
+      "bytes": 66792820,
+      "sha256": "3cf3cd63f551d09ceafc8b75f7ff8c95c27077411ccb5a307746976d31aa5b2f",
+      "put_request_id": "H5DEWY32J6D7CWYN",
+      "get_request_id": "TA09QKG7A35Z3WY1",
+      "version_id": null,
+      "current_stat_matches_original": true,
+      "done_ref": {
+        "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/0.DONE.json",
+        "bytes": 1619,
+        "sha256": "704200789cf1d168f24a65b134884d65cff682e813ea7633de83eae18cd13141"
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_sdk_s3-543c258a8c896d11.rmeta",
+      "bytes": 40571670,
+      "sha256": "a7625a5fef3f0f10d6886c61748e5beda851312215541748cabceaf550a258ce",
+      "put_request_id": "MW5EX45W88WKT4CW",
+      "get_request_id": "9KJCGW8PSERNQFQ6",
+      "version_id": null,
+      "current_stat_matches_original": true,
+      "done_ref": {
+        "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/1.DONE.json",
+        "bytes": 1641,
+        "sha256": "49bf1e64ce1845ebe6f013fc083239d3c5d5b456bd1cb084322fd10fa79faaae"
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libaws_lc_sys-b212c2507ed78ffa.rlib",
+      "bytes": 23673694,
+      "sha256": "7e46b3752a9cc509900008a090794f9a2a803dfcba65253b4664dae46431ee52",
+      "put_request_id": "3METF9KSZYXAZHWG",
+      "get_request_id": "FR7YEJF63V0X1ATQ",
+      "version_id": null,
+      "current_stat_matches_original": true,
+      "done_ref": {
+        "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/2.DONE.json",
+        "bytes": 1619,
+        "sha256": "868a154e1f4d23fb9efdbc69a330fda450a358412ca636a1cc24b5cd0d181f64"
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/release/deps/libsqlparser-fe69a77930d1a93d.rlib",
+      "bytes": 22646176,
+      "sha256": "ca3e834b333a69f4f7c2ac231f0b7646d71b27757a1118747e9b3c1371e8642c",
+      "put_request_id": "0V2W3BTSF4G693VZ",
+      "get_request_id": "Z484CMTBCE6BG276",
+      "version_id": null,
+      "current_stat_matches_original": true,
+      "done_ref": {
+        "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/3.DONE.json",
+        "bytes": 1614,
+        "sha256": "2e91d7795400087150ae21d3d0372f36bb679bcccf1faad741e4b9da11d37ad5"
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libparquet-d4a4f496c8fd4851.rlib",
+      "bytes": 22239442,
+      "sha256": "e3bb267e18041a6b2183d25b75a2eb7e16d28a06ad500233022be230e4ac7fa4",
+      "put_request_id": "2FQPA1FBPSG2A9MD",
+      "get_request_id": "GBG7D2BWVK5JBRQ6",
+      "version_id": null,
+      "current_stat_matches_original": true,
+      "done_ref": {
+        "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/4.DONE.json",
+        "bytes": 1616,
+        "sha256": "84cca569dc52a0d9053b6fb71fb604c1524febd8e58383af40478a974fc0a8f6"
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libparquet-ab3ff2efc11f6e23.rlib",
+      "bytes": 22207034,
+      "sha256": "fa43059b441f5e1ff7bf66252a3b8ee1c490b2460407720a71a8d4273a8f299a",
+      "put_request_id": "GSAXZ9YZZK6ZEPGR",
+      "get_request_id": "R1ZWYAYQPVCZB3X3",
+      "version_id": null,
+      "current_stat_matches_original": true,
+      "done_ref": {
+        "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/5.DONE.json",
+        "bytes": 1616,
+        "sha256": "b9af97e73622b709a1aa821ce5f816b43019d190bd66f97eec9cf263d595f271"
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_aggregate-2fd43f12eb3990f1.rlib",
+      "bytes": 20118436,
+      "sha256": "7795404cdd36f007b642bf459c6c4a4d041036833208bf8344d8b20a5aea63fe",
+      "put_request_id": "9XSA6MAYB9CCQ78K",
+      "get_request_id": "CT0T9SN4MRQ6XAWW",
+      "version_id": null,
+      "current_stat_matches_original": true,
+      "done_ref": {
+        "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/6.DONE.json",
+        "bytes": 1660,
+        "sha256": "ae6584b295cc2ee0a046093adc6db56e432541a606790b029e0880c88d8a9d4c"
+      }
+    },
+    {
+      "path": "evidence/build/output-role-candidate/a796dff3405a03e1bb96571604716621f306135f97da89aa98d93b5a7c4b1482/attempt-1/cargo-target/x86_64-unknown-linux-gnu/release/deps/libdatafusion_functions_aggregate-fd9d294496283792.rlib",
+      "bytes": 20106000,
+      "sha256": "16a8be9b25bf5afe69b34e7179db4f3c46e7df166864e97aa7d9c5f796ed8e12",
+      "put_request_id": "N74G458EX2CG2AD2",
+      "get_request_id": "RC0Z94T6WMJYESGT",
+      "version_id": null,
+      "current_stat_matches_original": true,
+      "done_ref": {
+        "path": "evidence/qualification/historical-eight-s3-transactions/actual-preserve-v2-1/7.DONE.json",
+        "bytes": 1639,
+        "sha256": "1279685c0f25efa76404264606c16d9f1ac3544e54574601162ca945814462d7"
+      }
+    }
+  ],
+  "source_order": "Hashbound8tool executes STARTED\u2192singleconditionalPut\u2192fullGETSHA/length\u2192sourcefullSHA/statrecheck\u2192DONE; afterall8, freshprotected+source_authority beforeTERMINAL/nativeSUCCEEDED. Nativeactualoutputsbindall19transactionmetadatafiles; no inventedchildlogs forSDKcallback.",
+  "limits": [
+    "No duplicateS3GET/SDK/lock/GBselectedbodyhash, no compression/reclaim/unlink. FullGET/originalbeforeafterhashes relyonactualhashboundgenuineproductionaction; independentselectedchecksarestatonly.",
+    "UnversionedS3objects version_idNone observed; no ObjectLock/universal futureavailability guarantee. ETags documentaryonly.",
+    "Alllocal8originalsstillpresent. Separateexactrootreclaimreview andfreshnative source/liveness/bytevalidation remainmandatory. No queryadmission or dispatchfloorclaim."
+  ]
+}

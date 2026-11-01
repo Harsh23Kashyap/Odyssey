@@ -1,0 +1,24 @@
+{
+  "action_id": "4f9391be8b194bcfbf6069952c398929",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/additional.py",
+    "--prepare-plan",
+    "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/actual-outer-plan.json"
+  ],
+  "completed_utc_ns": 1793557916336151000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 81051875,
+  "error": {
+    "message": "Command '['python3', '-B', 'evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/additional.py', '--prepare-plan', 'evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/actual-outer-plan.json']' returned non-zero exit status 1.",
+    "type": "CalledProcessError"
+  },
+  "exit_code": 1,
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793557916253671000,
+  "status": "FAILED",
+  "why": "Prepare reviewed additional147 gzip outer plan from actual frozen eligibility and producer proof; reference-only, no SDK/lease/original mutation."
+}

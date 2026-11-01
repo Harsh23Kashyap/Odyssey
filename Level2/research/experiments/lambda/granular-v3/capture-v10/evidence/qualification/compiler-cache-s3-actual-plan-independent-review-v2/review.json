@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_ACTUAL_FRESH_COMPILER_S3_PLAN_DELTA_RECOMMENDATION_NOT_ROOT_APPROVAL",
+  "findings": [],
+  "plan_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v2/plan.json",
+    "bytes": 1985474,
+    "sha256": "22d491b681e6db738b108faade57fb15ded3672de9378e246bbd3e27c834f281"
+  },
+  "prior_plan_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v1/plan.json",
+    "bytes": 1985474,
+    "sha256": "90f4e78ab9f49e3cd211e175c1f18197a02356408d78f3764b1fc2aec539e07e"
+  },
+  "delta_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v2/delta.json",
+    "bytes": 8403,
+    "sha256": "d28bb9d0d7a2b47b7f5662b0a962faf24d5348a7645826ac43f04de54022057a"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/b3d6f1d3307a46ae89f3e2c8559c3e56/terminal.json",
+    "bytes": 763,
+    "sha256": "4d9d76a12a711519715fad582192bff6b15d4e2c137776b6c6fb99e2e194d8d0"
+  },
+  "producer_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-v2/prepare.py",
+    "bytes": 2337,
+    "sha256": "c8534a6d57080f2ed119c98a9d3fa11c551f36bda5f464edc432ea5ea0f5d43d"
+  },
+  "tool_ref": {
+    "bytes": 23294,
+    "path": "evidence/qualification/compiler-cache-s3-preservation-candidate-v3/cache_s3.py",
+    "sha256": "f208a9fad9c9410d207e1a649ad895d3cddf31cbffedd933c5d073c4d03fca01"
+  },
+  "prior_actual_review_ref": {
+    "path": "evidence/qualification/compiler-cache-s3-actual-plan-independent-review-v1/review.json",
+    "bytes": 2709,
+    "sha256": "f4dd2133ad94b740e2382b83dbd7bcd4cb49f8881c5b52dedcb6296c4e028bef"
+  },
+  "selected_files": 1643,
+  "logical_bytes": 4839490950,
+  "current_allocated_bytes": 1614925824,
+  "changed_row_count": 34,
+  "only_changed_field": "row.stat.allocated_bytes",
+  "all_other_plan_fields_provenance_headers_rows_order_paths_payloadSHA_identity_metadata_identical": true,
+  "all135_protected_refs_identical_and_fresh_SHA_verified": true,
+  "all1643_current_stat_matches_new_plan": true,
+  "genuine_producer_argv_logs_stdout_ref_joined": true,
+  "recommendation": "Root mayseparatelyreviewnew22d491plan/V3source/protectedstate forPRESERVATIONONLY. Old90f4plan/failed80ca stayhistorical; nooldattemptresumeorrootreviewreuse. Reclaimstillrequiresactualall-objectfullGETproof/independentactualreview/distinctrootapproval.",
+  "limits": [
+    "No4.8GBselectedbodyhashredo; actualproducerperformedfullsource/SHA/stat/lsof330s; reviewchecksdelta/currentmetadata/protectedhashes/nativeprovenance.",
+    "Allocatedbytesisgauge; freshplanrecordsobserved34changes WITHOUTpretendingoldvaluesunchanged. Furtherdriftmustbehandledhonestlybycurrentstrictguards, notnormalizedinplace.",
+    "NoSDK/rootlease/preservation/reclaim/mutation/queryadmission. Allocatedgrossnotfloorrestorationpromise."
+  ],
+  "actual_preservation_or_reclaim_approval": false,
+  "sdk_calls": 0,
+  "locks": 0
+}

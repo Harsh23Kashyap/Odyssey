@@ -1,0 +1,41 @@
+{
+  "schema": "BOUNDED_ACTUAL_OUTER_PLAN_REVIEW_V1",
+  "status": "INDEPENDENTLY_VERIFIED_ADDITIONAL147_GZIP_V2_OUTER_PLAN_FOR_ROOT_PRESERVATION_REVIEW_ONLY",
+  "findings": [],
+  "plan_ref": {
+    "path": "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v2/actual-outer-plan.json",
+    "bytes": 1246,
+    "sha256": "e3f8e40249a7ec0b8d9c928b4bff0962838e51c13394c9f99136478ca2869af6"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/aab347938b934c599445115efa3f0868/terminal.json",
+    "bytes": 864,
+    "sha256": "b59a64576d3537a844aaa7c34853a98f579a36f73f5d58120378fe2976efa2ba"
+  },
+  "producer_command_exit_ref": {
+    "path": "evidence/actions/aab347938b934c599445115efa3f0868/command-exit.json",
+    "bytes": 496,
+    "sha256": "a301b50227619645cd4e78bc753246743ef687db26a145d6ed5cb025de828444"
+  },
+  "source_review_ref": {
+    "path": "evidence/qualification/additional-147-gzip-s3-source-independent-review-v2/review.json",
+    "bytes": 2573,
+    "sha256": "cf236b98ca16dd05b79892d4e6e306ec559389437eda05bf1ecc03e0e954e42e"
+  },
+  "verified": [
+    "Exact1246B e3f8 outer matches actual de0 tool/345 codec/f208 base/1a51 eligibility/2215 producer provenance and unchanged gzip format.",
+    "Native aab347 STARTED/terminal/command argv/cwd/time/exit/log SHA and printed output ref join; no stderr.",
+    "Actual metadata-only validate(full=False) succeeded:147 unique exact original rows,111 protected refs and147 allocation observations; no selected payload SHA rerun or full source validator.",
+    "Metadata validation checks exact44ee relative producer provenance, current/4e/8e freeze/build refs and source path/hash/inode exclusions, current ordinary gate membership/receipt IO exclusions, protected111 current hashes/noACK and own nonexec singlelink flags0 row identities excluding allocation only."
+  ],
+  "producer_recorded_inputs": 0,
+  "producer_recorded_outputs": 0,
+  "limits": [
+    "Empty native input/output membership, if present, is not represented as snapshots/output artifacts; provenance uses independently checked exact refs plus native headers and command/log/printed-ref joins.",
+    "Preservation recommendation only AFTER MAIN settlement and separate root review. No SDK, operational lease, selected-body hashing, mutation, execution approval or reclaim performed.",
+    "V1 outer failure remains historical and is not reused. Actual production preservation must perform fresh full source, selected-body, protected/context and liveness checks.",
+    "No remote proof, aggregate compression benefit or restored floor is established. All147 real restoration proofs and later separate root reclaim review required; no gate renewals inferred."
+  ],
+  "execution_approved": false,
+  "reclaim_approved": false
+}

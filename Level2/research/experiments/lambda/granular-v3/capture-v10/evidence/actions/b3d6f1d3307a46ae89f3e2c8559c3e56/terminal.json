@@ -1,0 +1,20 @@
+{
+  "action_id": "b3d6f1d3307a46ae89f3e2c8559c3e56",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/compiler-cache-s3-actual-plan-v2/prepare.py"
+  ],
+  "completed_utc_ns": 1793556275277879000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 330780062791,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793555944495896000,
+  "status": "SUCCEEDED",
+  "why": "Fresh read-only main compiler cache S3 plan after allocation-only drift; exact same producer/V3 source/V4 provenance, no SDK, lease or reclaim; old plan and failed action preserved."
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "archived_path": "evidence/actions/1646f3bb11fe45d78ee7aeab9f73dff1/input-snapshots/5e6d34ab4f8211069e9c95a59349233b59a3c41351996a6958de539cb8886195",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-eight-s3-preservation-candidate-v2/eight.py",
+    "sha256": "5e6d34ab4f8211069e9c95a59349233b59a3c41351996a6958de539cb8886195"
+  },
+  {
+    "archived_path": "evidence/actions/1646f3bb11fe45d78ee7aeab9f73dff1/input-snapshots/a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/historical-eight-s3-preservation-candidate-v2/actual-plan.json",
+    "sha256": "a18ddeb73551418a805a6c25df5e1c0b796bb800c40573974f617762b8856ab7"
+  }
+]

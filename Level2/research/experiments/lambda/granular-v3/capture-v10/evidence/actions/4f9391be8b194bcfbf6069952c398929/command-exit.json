@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/additional.py",
+    "--prepare-plan",
+    "evidence/qualification/additional-147-gzip-s3-preservation-candidate-v1/actual-outer-plan.json"
+  ],
+  "completed_utc_ns": 1793557916335141000,
+  "exit_code": 1,
+  "stderr_sha256": "c765cf45e9bd930a60113cdb6e96263db7dffbf53b1b4aa4cc2259fbf04597fe",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

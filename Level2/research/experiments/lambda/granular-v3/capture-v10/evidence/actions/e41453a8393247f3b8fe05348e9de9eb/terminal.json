@@ -1,0 +1,20 @@
+{
+  "action_id": "e41453a8393247f3b8fe05348e9de9eb",
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/exact-eight-file-zero-compressibility-benchmark-v1/benchmark.py"
+  ],
+  "completed_utc_ns": 1793556259171857000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 802798042,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793556258367595000,
+  "status": "SUCCEEDED",
+  "why": "Read-only exact8 row0 gzip1 count/hash roundtrip benchmark corrected script location; no SDK/spool; refuse if DONE before open"
+}

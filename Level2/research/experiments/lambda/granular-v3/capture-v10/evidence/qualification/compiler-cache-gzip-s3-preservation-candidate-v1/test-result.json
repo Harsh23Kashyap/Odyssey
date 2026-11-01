@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "tests": 13,
+  "command": "python3 -B -W error -m unittest discover -s <packet> -p test_*.py",
+  "scope": "Tiny fake S3/gzip fixtures, actual native run_action/temporary native flock positive with explicit source/selection/protected/liveness seams. No actual campaign proof, SDK, original body hash or reclaim.",
+  "initial_development_failure": "tool reference outside synthetic fixture root; fixed isolated tool-reference seam in negative test, production unchanged"
+}

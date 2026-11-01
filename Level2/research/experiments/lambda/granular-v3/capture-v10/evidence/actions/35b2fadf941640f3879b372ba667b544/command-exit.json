@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/qualification/main-compiler-batched-liveness-timing-v1/check.py"
+  ],
+  "completed_utc_ns": 1793557055071385000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b22d2189f4c09bcc8c32901c1a04eef895612afce84d07158e69ba7979334b14"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_READ_ONLY_ELIGIBILITY_PRODUCER_SUCCEEDED_NOT_PRESERVATION_APPROVAL",
+  "tool_ref": {
+    "path": "evidence/qualification/historical-additional-intermediate-eligibility-v1/prepare.py",
+    "bytes": 9282,
+    "sha256": "6401473b86864b1eb6e2cf10cdb72922bf07e34ef89240fa9aa500e5fa4878cd"
+  },
+  "native_terminal_ref": {
+    "path": "evidence/actions/44eef29ec0734915950722f776feb7f5/terminal.json",
+    "bytes": 776,
+    "sha256": "f1f52ab18a693f88ffd12baa12377d55f141951c96a6f8d2f1c2e7067dbccaf3"
+  },
+  "command_started_ref": {
+    "path": "evidence/actions/44eef29ec0734915950722f776feb7f5/command-started.json",
+    "bytes": 332,
+    "sha256": "686e2b171a5e3e273462667e9a67b05261cbf5b39af8ebf4b42a46c8ed0d9fc0"
+  },
+  "command_exit_ref": {
+    "path": "evidence/actions/44eef29ec0734915950722f776feb7f5/command-exit.json",
+    "bytes": 370,
+    "sha256": "c5cfb60d83b49f604cd89e51a1be6454469c0b074fb7fc5d9f838298cda60bbf"
+  },
+  "manifest_ref": {
+    "path": "evidence/qualification/historical-additional-intermediate-eligibility-v1/manifest.json",
+    "bytes": 117612,
+    "sha256": "1a51e88fd817c8ef3787289c5c741a7d8f527e10160d95a64f0fdbb7edcd95ae"
+  },
+  "sizing_ref": {
+    "path": "evidence/qualification/historical-additional-intermediate-eligibility-v1/sizing.json",
+    "bytes": 82066,
+    "sha256": "58d30abe0e5be93896a0e909573deb871b4964d2e6e9f81d09a1be9a8fff82ef"
+  },
+  "files": 147,
+  "all_originals_retained": true,
+  "no_sdk_or_native_lease": true
+}
