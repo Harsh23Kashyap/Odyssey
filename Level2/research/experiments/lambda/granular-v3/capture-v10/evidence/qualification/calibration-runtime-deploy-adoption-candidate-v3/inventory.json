@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "bytes": 6340,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/README.md",
+      "sha256": "097d5039d8565f2b8c69610c418e5d2e6110c6a8f260c4f621e24e2643eed818"
+    },
+    {
+      "bytes": 499,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/TESTS.json",
+      "sha256": "f60832e857aa2a09ef28f33357423feda58fc255e8c51b95187fd25c5bed1bc1"
+    },
+    {
+      "bytes": 67215,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/actual-subject.json",
+      "sha256": "1b1f41c0d859b27c4c7aa10c409b6034c32b80a2c904a2a627ab6f4014c803ce"
+    },
+    {
+      "bytes": 206,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/actual-subject.ref.json",
+      "sha256": "e38c9c5966b6f36c0337ca15d9883fc75fa4731ba89a0c640a961e61a6406907"
+    },
+    {
+      "bytes": 12573,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py",
+      "sha256": "1370f2790301894913198e89bdc0a037c4c820dfab005808e799627a9fad71d2"
+    },
+    {
+      "bytes": 4155,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py.diff",
+      "sha256": "7d5574e8d37f3c18bdec4c339910aaec93dbe83abc571e758fa5c888faa64def"
+    },
+    {
+      "bytes": 1299,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/root-review.json",
+      "sha256": "60bf55654c4f014dc6c979b16585a05ee3de747c3527256825c1cc8a2250180e"
+    },
+    {
+      "bytes": 202,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/root-review.ref.json",
+      "sha256": "1a93b775a4b238d576af37ce8b631a7edfb5ad112a07bb7a6255d8ea82c0f855"
+    },
+    {
+      "bytes": 1715,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/source-identities.json",
+      "sha256": "4cbf1cedc7f5ccba304632ee9fbdf3693f0202c0a5d5aad02c57b099bd8a1386"
+    },
+    {
+      "bytes": 9079,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/test_adopt.py",
+      "sha256": "cf26db7841f07b31dc86ea51d0900ee00bb7df3fa585d11989ba27acd99aba28"
+    },
+    {
+      "bytes": 2934,
+      "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/test_adopt.py.diff",
+      "sha256": "57c6dd4f441eb1254339ae5229e0e93896828b798fc46ffde198dd6d9c59b51f"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_ACTUAL_DEPLOY_ADOPTION_OR_QUERY_ADMISSION"
+}

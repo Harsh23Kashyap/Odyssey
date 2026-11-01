@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_ACTUAL_READONLY_CALIBRATION_ADOPTION_SUBJECT_RECOMMENDATION_NOT_ROOT_APPROVAL",
+  "findings": [],
+  "subject_ref": {
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/actual-subject-current-v3.json",
+    "bytes": 67215,
+    "sha256": "d9e06d36019008a8812915c81752f6370e6d225198181ab52fb344f506cef617"
+  },
+  "tool_ref": {
+    "bytes": 12573,
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py",
+    "sha256": "1370f2790301894913198e89bdc0a037c4c820dfab005808e799627a9fad71d2"
+  },
+  "producer_terminal_ref": {
+    "path": "evidence/actions/ca328394b23e467b8e0519a32905f99f/terminal.json",
+    "bytes": 1118,
+    "sha256": "682659d5f4ddc223196e0105ad1c9a15ae9b83783974f029f403494ca726bede"
+  },
+  "checked_context_refs": 10,
+  "protected_entries_checked": 14,
+  "ordinary_ledgers": 7,
+  "audit_ledgers": 4,
+  "stop_and_indexes": 3,
+  "ack_absent": true,
+  "generation": {
+    "build_manifest_sha256": "227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e",
+    "function_prefix": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33",
+    "source_freeze_sha256": "4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74",
+    "telemetry_layer_sha256": "613d82e995075e5712363269d3f56a577908a34fa0ee6edb7a8dbbe7faa29db7",
+    "worker_package_sha256": "8c5f42192fa57cb3315b9f027ca2a239bd6ae3eaf01c09c0f9ad3b2a2f6a20ea"
+  },
+  "current_controller_source": "03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25",
+  "current_controller_build": "e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5",
+  "prior_generic_terminal_ref": {
+    "bytes": 4456551,
+    "path": "evidence/actions/be7a35ca2b2c4e5ba15f649c4bf33198/terminal.json",
+    "sha256": "bdadb7c3cea0234120f819c3ca9b17d60bcf80486d13a7e17f7053b06dc0dfb3"
+  },
+  "prior_generic_index_ref": {
+    "bytes": 17441,
+    "path": "evidence/deployment/generations/8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f/223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8/index.json",
+    "sha256": "115868ff5590cc9ac94bcd90aa439bf17c075095fbf3423726ee14a9612b039d"
+  },
+  "resource_read_count": 10,
+  "resource_read_operations": [
+    {
+      "service": "sts",
+      "operation": "GetCallerIdentity",
+      "request": {}
+    },
+    {
+      "service": "lambda",
+      "operation": "GetLayerVersion",
+      "request": {
+        "LayerName": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-telemetry",
+        "VersionNumber": 1
+      }
+    },
+    {
+      "service": "lambda",
+      "operation": "GetFunctionConfiguration",
+      "request": {
+        "FunctionName": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769",
+        "Qualifier": "1"
+      }
+    },
+    {
+      "service": "lambda",
+      "operation": "ListTags",
+      "request": {
+        "Resource": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m1769"
+      }
+    },
+    {
+      "service": "lambda",
+      "operation": "GetFunctionConfiguration",
+      "request": {
+        "FunctionName": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m3072",
+        "Qualifier": "1"
+      }
+    },
+    {
+      "service": "lambda",
+      "operation": "ListTags",
+      "request": {
+        "Resource": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m3072"
+      }
+    },
+    {
+      "service": "lambda",
+      "operation": "GetFunctionConfiguration",
+      "request": {
+        "FunctionName": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m6144",
+        "Qualifier": "1"
+      }
+    },
+    {
+      "service": "lambda",
+      "operation": "ListTags",
+      "request": {
+        "Resource": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m6144"
+      }
+    },
+    {
+      "service": "lambda",
+      "operation": "GetFunctionConfiguration",
+      "request": {
+        "FunctionName": "harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m10240",
+        "Qualifier": "1"
+      }
+    },
+    {
+      "service": "lambda",
+      "operation": "ListTags",
+      "request": {
+        "Resource": "arn:aws:lambda:us-west-1:356764711652:function:harsh-lambda-granular-v3-r10-g4e8948db357c-227b0c33-m10240"
+      }
+    }
+  ],
+  "bounded_native_auth_scope": "AtmostoneexactCreateOAuth2Token refresh_token request beforeSTSresult/resourceproof includingnestedSTSrefresh. Nativeoriginalresponseunchanged; ONLYseparateauthservice/op/status/requestID/retrymetadata/redactionnamespersisted, neverrequest/token/key/DPoP values/hash.",
+  "lineage_note": "V3packetcontainscopiedV2operationalmetadataasHISTORICALfiles; ONLYfreshactual-subject-current-v3.json exactrefhereisreviewed. OldV2tool_ref/approvalcannotapproveV3execution.",
+  "recommendation": "Root may separatelyissueexactfreshV3subject/toolapproval afterreadingthisreview; unchangednativecallback/genuineaction/SDKguards/protectedbeforeafterchecks apply. No query/cloudwrite authorized.",
+  "scope_limits": [
+    "Metadataandsavedledgerbytebindingchecks only; noheavyfullsource/nativevalidator rerun.",
+    "Actualproducerperformedfullcontextpreparation; reviewdoesnotreplaceexecutionrevalidation.",
+    "No SDK/client/readAPI/rootlock/gate/ACK/source mutation byreviewer.",
+    "NativeapprovalmustuseNEWV3subjectref andcurrenttool, notcopiedoldfilename."
+  ],
+  "root_approval": false,
+  "sdk_calls": 0,
+  "locks": 0,
+  "gates_written": false
+}

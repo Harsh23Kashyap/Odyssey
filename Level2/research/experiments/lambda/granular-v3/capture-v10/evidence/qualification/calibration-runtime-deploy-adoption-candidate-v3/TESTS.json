@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_ACTUAL_READBACK",
+  "passed": 8,
+  "command": "python3 -B -Werror -m unittest discover -s evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3 -p 'test_*.py'",
+  "scope": "tinyfakeSDK/nativecontrollerproofseams withactualnativeactions/tempflock; noactualrootproof/SDK/locks; layerpresignedlocatorredactionbeforepersist/nativeoriginalobjectunchanged; nativecredentialrefreshnestedbeforeSTS exactshape/once/redactionfixtures"
+}

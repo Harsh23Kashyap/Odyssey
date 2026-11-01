@@ -1,0 +1,23 @@
+{
+  "independent_actual_subject_review_ref": {
+    "bytes": 3562,
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-actual-subject-independent-review-v2/review.json",
+    "sha256": "bccfd017356faafaa073d9602dec2efa24aa26433da0a064e6952ce30ca2f5cb"
+  },
+  "new_query_calls_authorized": 0,
+  "reviewed_utc": "2026-11-01T13:31:33.524935+00:00",
+  "reviewer": "Root agent after direct full-reference and protected-byte review",
+  "scope": "Native retained4e/227b calibration configuration adoption; preserve actual generic8e/223b lineage; only exact10logicalreadAPIs; no query/create/update/indexrewrite or new runtime qualification.",
+  "signed_download_locator_retention": "Redacted from persistedcopy only; original native validation unchanged.",
+  "status": "ROOT_APPROVED_EXACT_READONLY_CALIBRATION_RUNTIME_DEPLOY_ADOPTION",
+  "subject_ref": {
+    "bytes": 67215,
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v2/actual-subject.json",
+    "sha256": "1b1f41c0d859b27c4c7aa10c409b6034c32b80a2c904a2a627ab6f4014c803ce"
+  },
+  "tool_ref": {
+    "bytes": 10960,
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v2/adopt.py",
+    "sha256": "dd1ab7546b5959d63843a56ead1c5243553ea67c2547b73d8f143403ac8f946a"
+  }
+}

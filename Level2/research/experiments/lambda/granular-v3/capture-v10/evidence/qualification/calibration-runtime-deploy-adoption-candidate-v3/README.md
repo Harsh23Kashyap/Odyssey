@@ -1,0 +1,33 @@
+# Native retained calibration runtime deploy adoption — source only
+
+This externalwrapper calls UNCHANGED native controller.deploy(...purpose='calibration') under genuine campaignlock/run_action. Existingruntimebinding causes controller.resolve_controller_generation to return retained4e/227b andcurrent03ce/e313bridge; nativebridgebranch doesNOTcreatefunction/layer/index. Root'sgeneric8e/223b deploysuccess remainshistoricalpriorprovenance. Currentcanonical797/source03ce/build e313/controller e97 areexactlypinned. No freshcalibrationepochcreation proposed.
+
+Preparation isOFFLINE butexpensivefullnativecontext/sourceverification; notrunbyauthor. Requiresgenuinelaunchpreconditions, existinggenericdeploygate/outputindex, actual4eruntimebinding/context/index andnativegenericpreviousbridge source. Currentfunctionsindex musthave4rows. Preparedsubject binds7ordinaryqueryledgers+4analysisledgers, STOP,noACK,bothindices, currentfinitecontract/pointer/source/build/canonical/config/bindings andtoolsource. No reservebodyread; exactfrozenfe7count-onlyreserveguard. Sourceprep neverauthorizesexecution. No fake combinedbridge/result: actualdeployreceipt willcarry exactcalbridge requiredbyexistingzeroV4/V5 fresh_deploy_required; oldgenericreceipt/index preservedasoutputs.
+
+Actual root must first independentlyreviewthissource/testinventory. Then prepareunderactualnativecampaignlock withnewexclusivefilename underthispacket:
+
+python -B evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py --prepare evidence/qualification/calibration-runtime-deploy-adoption-candidate-v1/ACTUAL_UNIQUE_SUBJECT.json
+
+PreparationwritesONLYproposedsubjectandprintsitsref. Rootindependentlyreviewsactualsubject/ref+currentprotectedstate, thencreatesdistinctrootreview withstatus ROOT_APPROVED_EXACT_READONLY_CALIBRATION_RUNTIME_DEPLOY_ADOPTION, subject_ref exactactualsubject, tool_ref exactadopt.py. Storeseparaterefdocuments forsubject/review, not the documents themselves asflags:
+
+python -B evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py --execute --subject-ref SUBJECT_REF_DOC --review-ref REVIEW_REF_DOC
+
+Wrapper reacquiresgenuinelock/reconstructsactualsubject/refjoins beforeaction. Nativeaction operationdeploy invokesactualcontrollerdeploy, SDKguard enforcesone STS GetCallerIdentity(Accountexact) and ONLY4qualifiedGetFunctionConfiguration/4ListTags/1GetLayerVersion boundtoexactindexparams. AllInvoke/Create/Update/ListVersions/S3andotherAWSdenied; missing/duplicatecallsrefuse. NativecontrollerperformsfullactualLambda/layerconfig/code/tagsvalidation; successfulHTTP200request/responseevidence with redactedlayerdownloadlocator persistedasnativeactionoutputs. STSreadisnecessarybecausenativesession_clients doesit; nopermission/IAMmodification. No SDKmonkeypatch to fabricate replies: theguardcallsrealoriginalAPIandchecksactualstatus/account.
+
+Sevenquery/fouranalysisledger bytes, STOPandbothindexhashes mustmatchbefore/after evenonfailure; ACKmuststayabsent. Sourcecontext/currentproof revalidatedbyactualnativecall, notcachegreen. Nativeactionresult mustmatchsavedcalbridge+index; oldgenericterminal/indexbytes remainoutputlineage. mark_gate/require_gate onlyaftergenuineSUCCEEDEDaction. Ifread/API/source/protectedmismatchfails, no gate fabricated or automaticretry. ActualpostactionzeroV4/V5 stillmustrevalidateallitsownnativeguards; thiswrapperdoesnotadmitqueries.
+
+8-Werrortinytests passed, withsubcases: exact10readAPIs+durableevidence; Invoke/Create/Update/S3/wrongqualifier/duplicate/missing/accountwrong denial; actualnative run_action/tempnativecampaignlock withfakecontroller/SDK/fullproofseams forsuccess/ledgerdrift/foreignbridge (failedbranchesnomark_gate); ACKrefusal. Actualrootcontext/nativevalidator/SDK/locks neverrunbyauthor. TestsareNOTactualcloudreadback. Noactualsubject/rootapproval emitted. Build/indexfunctionsneednotchange. Source-onlyguardbackendtrustisnormalprojecttrustedPython, nothostile-code sandbox.
+
+Runbookerratum: withALREADYBOUNDcalibrationRuntimeContext, --deployment-purpose calibration selectsnativeREADONLYretainedadoptionbranch, notalwaysfreshcreation. GenericcachedCLIdeploy canreturnoldgenericreceipt; thisexplicitnativeactionavoidscachedgatefastpath. No activebackendcodechanged.
+
+## V2 narrow sensitive-locator redaction
+
+V1 preserved. PersistedGetLayerVersion response is a COPY with ONLY Content.Location replacedbyREDACTED_PRESIGNED_DOWNLOAD_LOCATOR and explicitfield/reason metadata. Originalsameobjectreturneduntouchedtonativecontroller; allCodeSHA/ARN/config/nativevalidation unchanged. OriginalURLisNEVERwrittenfirst. No generalcredentialframework orotherfieldredaction introduced. ActualURL/token sentinel absentfromalltemporaryproofdiskbytes regressionpasses; nativecaller receivesoriginalresponseobject.
+
+## V3 native credential refresh seam
+
+V2 failedactualb8befbb/7d976 andallreceipts/rootreviewpreserved. Thiswasguarddenialofnative signin.CreateOAuth2Token, notownerloginfailure orLambdaquery. V3 permitsatmostONElogical signin.CreateOAuth2Token withEXACT tokenInput{clientId,refreshToken,grantType}, grantType refresh_token andnonemptystringfields, BEFOREthefirstSTSresult/resourceproof (includingnestedrefreshinsideoriginalSTS_make_api_call). NootherSigninoperation permitted. Native credentialprovider retainsprofile/endpoint/DPoPownership; wrapperdoesnotinventregion/clientIdlabelorreimplementauth. No broadAWS/credentialfilesystemallowanceadded.
+
+Nativeoriginalresponseobjectreturnedunchanged; NO tokenInput/response/token/DPoP/accesskey value iseverpersistedorhashed. Separate auth-refresh.json containsonlyservice,operation,HTTPstatus,requestID,RetryAttempts andexplicitredactionfieldnames/scope. Thatmetadataartifactisnativeoutput butNOToneofthe10resource/STSreadproofs; resultnative_auth_refresh_count isseparate0or1. AllLambdaexactreadsandInvoke/write/otherAWSdenials unchanged. LayerLocationredaction retained.
+
+8tiny-Werrortestspass; nestednativeSTS→Signinrefresh pathallowsonceandreturnsoriginalresponse, duplicates/late/wrongshape/wronggrant/emptyfieldrefuse; sentinelrefresh/client/access/secretkeyvaluesabsentfromALLproofdiskbytes. Actualauthorneverreadtoken/cache/DPoP/credentials, ranSDK/rootlocksorissuedsubject. NEWactualsubject+distinctrootreviewrequiredbeforefutureexecute; no blindrerunV2subject.

@@ -1,0 +1,47 @@
+{
+  "status": "SOURCE_ONLY",
+  "native_source_refs": [
+    {
+      "path": "python/controller.py",
+      "bytes": 179922,
+      "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+    },
+    {
+      "path": "python/campaign.py",
+      "bytes": 86417,
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "path": "python/calibration_epoch_runtime.py",
+      "bytes": 9982,
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "path": "python/deployment_generation.py",
+      "bytes": 9959,
+      "sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
+    },
+    {
+      "path": "python/actions.py",
+      "bytes": 17402,
+      "sha256": "6bdaad17db405d4195b3b068fd8e8de2f2d855501f75f0c19a800f224408a575"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py",
+      "bytes": 15929,
+      "sha256": "8f6ad6d9117983bba752650074dff2dc24b603d031dac4851e239aa3327ea2b5"
+    },
+    {
+      "path": "evidence/qualification/calibration-epoch-zero-dispatch-renewal-v2/renew_zero.py",
+      "bytes": 12534,
+      "sha256": "fe7ca888dd4f3c881771d1b3be5d28c718c17bc79b986a70bcc76d5a19045f24"
+    }
+  ],
+  "actual_root_subject_issued": false,
+  "prior_v2_inventory_ref": {
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v2/inventory.json",
+    "bytes": 1658,
+    "sha256": "9252e5e4ae8597dcfbcfbde13d9465b694618365fa7ddcc83733594f0959bbf2"
+  },
+  "auth_profile_context": "Native provider owns profile/region/DPoP; wrapper validatesfiniteoperation/shape/once, neverpersistsorhashescredentials"
+}

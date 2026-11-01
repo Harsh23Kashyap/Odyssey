@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "SOURCE_AND_TEMP_FIXTURES_ONLY_NOT_ROOT_EXECUTION_APPROVAL",
+  "predecessor_inventory_sha256": "7d5a08a50c1c307d3689f9433be3c78ce2eb76bd580aa5564e867f651df00785",
+  "test_result": {
+    "tests": 13,
+    "exit_code": 0,
+    "tool_chunk": "93ae9f"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7062,
+      "sha256": "12eaff1bfa195baac037300fe10b91b4fb775208c9206d8a17ef433edb8905d0"
+    },
+    {
+      "path": "compress.py",
+      "bytes": 10456,
+      "sha256": "33e6ccdee337a51f70338abb14d15a56f4be161b8eb060895c6dd7a4e53c946a"
+    },
+    {
+      "path": "test_compress.py",
+      "bytes": 7772,
+      "sha256": "909cf1afdf571a6619ef3a9134df190b3912d7b63198194929d8142add916044"
+    },
+    {
+      "path": "v1-to-v2.diff",
+      "bytes": 6170,
+      "sha256": "4e2a4e8f6062370def30183df675e030fc11213582fea2d184e8d4ecb8c20494"
+    }
+  ]
+}

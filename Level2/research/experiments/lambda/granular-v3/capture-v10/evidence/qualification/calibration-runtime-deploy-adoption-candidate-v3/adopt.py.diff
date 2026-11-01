@@ -1,0 +1,37 @@
+--- V2/adopt.py
++++ V3/adopt.py
+@@ -60,9 +60,21 @@
+  return rows
+ @contextlib.contextmanager
+ def read_api_guard(cfg,index,directory,baseclient):
+- allowed=allowed_calls(cfg,index);pending=list(allowed);proof=[];old=baseclient._make_api_call
++ allowed=allowed_calls(cfg,index);pending=list(allowed);proof=[];auth=[];old=baseclient._make_api_call
+  def api(client,operation,params):
+-  service=client.meta.service_model.service_name;key=(service,operation,params);need(key in pending,'AWS_CALL_OUTSIDE_EXACT_READ_SCOPE');pending.remove(key)
++  service=client.meta.service_model.service_name
++  if service=='signin'and operation=='CreateOAuth2Token':
++   need(not auth and (pending==allowed or pending==allowed[1:])and not proof,'AUTH_REFRESH_ONCE_BEFORE_STS_ONLY')
++   need(isinstance(params,dict)and set(params)=={'tokenInput'}and isinstance(params['tokenInput'],dict)and set(params['tokenInput'])=={'clientId','refreshToken','grantType'},'AUTH_REFRESH_REQUEST_SHAPE')
++   token=params['tokenInput'];need(token['grantType']=='refresh_token'and all(isinstance(token[k],str)and bool(token[k])for k in ('clientId','refreshToken')),'AUTH_REFRESH_GRANT_OR_FIELDS')
++   # Native credential provider owns profile/DPoP/endpoint context. Never read,
++   # serialize or hash its request, credentials or token response here.
++   auth.append(None);response=old(client,operation,params);metadata=response.get('ResponseMetadata',{});need(metadata.get('HTTPStatusCode')==200,'AUTH_REFRESH_NOT_HTTP200')
++   safe_auth={'service':service,'operation':operation,'http_status':metadata['HTTPStatusCode'],'request_id':metadata.get('RequestId'),'retry_attempts':metadata.get('RetryAttempts'),'redacted_fields':['tokenInput.clientId','tokenInput.refreshToken','tokenInput.grantType','tokenOutput','DPoP','access_keys','credentials'],'scope':'NATIVE_CREDENTIAL_REFRESH_ONLY_NOT_RESOURCE_OR_QUERY_READ'}
++   path=directory/'auth-refresh.json'
++   with path.open('xb')as f:f.write(encoded(safe_auth));f.flush();os.fsync(f.fileno())
++   auth[0]=path;return response
++  key=(service,operation,params);need(key in pending,'AWS_CALL_OUTSIDE_EXACT_READ_SCOPE');pending.remove(key)
+   result=old(client,operation,params);need(result.get('ResponseMetadata',{}).get('HTTPStatusCode')==200,'AWS_READ_NOT_HTTP200')
+   if service=='sts':need(result.get('Account')==cfg['aws']['account'],'AWS_ACCOUNT_CHANGED')
+   saved=result;redactions=[]
+@@ -85,8 +97,8 @@
+     try:
+      with read_api_guard(cfg,actual['index'],directory,BaseClient)as evidence:result=controller.deploy(root,cfg,purpose='calibration')
+      need(result.get('controller_generation_bridge')==actual['controller_bridge']and actual['calibration_index_ref']['path']in[str(Path(x).relative_to(root))for x in result['artifact_paths']],'NATIVE_CAL_ADOPTION_RESULT_REQUIRED');checked(root,actual['calibration_index_ref'])
+-     paths=[root/actual['prior_generic_terminal_ref']['path'],root/actual['prior_generic_index_ref']['path'],*evidence]
+-     result['artifact_paths']=[*result['artifact_paths'],*paths];result['retained_calibration_read_api_count']=len(evidence);result['query_invocations']=0;return result
++     paths=[root/actual['prior_generic_terminal_ref']['path'],root/actual['prior_generic_index_ref']['path'],*evidence];auth_path=directory/'auth-refresh.json';auth_count=int(auth_path.is_file());paths+=([auth_path]if auth_count else [])
++     result['artifact_paths']=[*result['artifact_paths'],*paths];result['retained_calibration_read_api_count']=len(evidence);result['native_auth_refresh_count']=auth_count;result['query_invocations']=0;return result
+     finally:need(snapshot(root,actual['protected'])==before,'PROTECTED_LEDGER_STOP_OR_INDEX_CHANGED')
+    inputs=[Path(__file__).resolve(),root/subject_ref['path'],root/review_ref['path'],*[root/r['path']for r in actual['context_refs']]]
+    receipt=run_action(root,'deploy',[sys.executable,str(Path(__file__).resolve()),'--execute','--subject-ref',subject_ref['path'],'--review-ref',review_ref['path']],callback,inputs=inputs,why='Read-only native adoption of existing qualified4e calibration functions, exactcurrentcontrollerbridge; no invoke/create/update.')

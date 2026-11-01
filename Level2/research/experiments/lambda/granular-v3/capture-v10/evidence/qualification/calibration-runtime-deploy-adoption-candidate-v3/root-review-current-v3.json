@@ -1,0 +1,22 @@
+{
+  "status": "ROOT_APPROVED_EXACT_READONLY_CALIBRATION_RUNTIME_DEPLOY_ADOPTION",
+  "subject_ref": {
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/actual-subject-current-v3.json",
+    "bytes": 67215,
+    "sha256": "d9e06d36019008a8812915c81752f6370e6d225198181ab52fb344f506cef617"
+  },
+  "tool_ref": {
+    "path": "evidence/qualification/calibration-runtime-deploy-adoption-candidate-v3/adopt.py",
+    "bytes": 12573,
+    "sha256": "1370f2790301894913198e89bdc0a037c4c820dfab005808e799627a9fad71d2"
+  },
+  "independent_actual_subject_review_ref": {
+    "path": "evidence/qualification/calibration-runtime-adoption-v3-actual-subject-independent-review-v1/review.json",
+    "bytes": 5562,
+    "sha256": "7323fe5c47a15facdbd4f0ff22eedb68c58808a696ec6a2f686156f1f2d43b20"
+  },
+  "reviewed_utc": "2026-11-01T13:52:10.590624+00:00",
+  "reviewer": "Root after full traversal of66 body references with zero mismatches and independent actual subject review",
+  "new_query_calls_authorized": 0,
+  "scope": "Exact ten native resource/STS reads, optional once native credential refresh with metadata-only persistence; no Invoke/create/update; preserve14 protected entries and generic lineage."
+}

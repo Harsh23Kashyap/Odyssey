@@ -1,0 +1,47 @@
+{
+  "checks": [
+    "Allfrozenmemberhashesfreshverified",
+    "Genuineschema3 completed_utc_ns terminal withstatusSUCCEEDED/FAILED/INTERRUPTED joinsstarted actionid/argv/cwd/inputs/operation andexactV4selector commandargs",
+    "Explicitrootreviewedrestoration-onlypolicy minoperationreserve>=1GiB and<=48GiB plus2filebytes+4MiB; dispatchfloor48GiB unchanged",
+    "No newselection/discovery/resume; fixed5scopes ownedregularsinglelinkflags0 sizebounds andno release",
+    "ditto compressednoclone stage fullSHA/size/modeuidgidmtime/flags32/blockreduction checked beforeatomicreplace",
+    "Rootlock/noACK/protectedbytehashes/liveness/lsof/sourcefullSHAstat/startdonefailurechecks retained",
+    "Fullapply fixture usesrealnativeactionreceipt/native tempcampaignlock/actualditto withsyntheticstatvfs/liveness/selectorcallback explicitlylabeled"
+  ],
+  "findings": [],
+  "inventory_ref": {
+    "bytes": 895,
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v2/inventory.json",
+    "sha256": "d19a65fae65258c90fb599d499609b55088727b8f80fd6cedf42dc2d071caf89"
+  },
+  "limits": [
+    "Noexistingfilehash/discovery/compression/deletion, SDK, operationalrootlock, sourcevalidator orlivechange byreviewer.",
+    "Testsuccess doesnotproveactualselectedfilesarecompressible oractualphysicalreclaim; no exactfutureplan/rootapprovalissued.",
+    "Root-controlledCLI/policy is trusted; receiptargvvalidation isfinite knownselector scope, not a sandbox againstmaliciousroot-approvedcommandprefix."
+  ],
+  "operational_requirements": [
+    "Rootmustbindactualfixedselection/planSHA/toolSHA/exactcensusstoppedterminal+argv andcompleteprotectedsource/canonical/ledger/STOP/nativepackageidentities. Toolrequiresnonemptyprotectedlist but doesnotderiveitscompletecoverage.",
+    "Explicitlystopandconfirmactualoldselectorprocess/children terminal beforeapply; source terminalguard aloneisnotkernelprocessdeathproof.",
+    "Actualfree mustbecheckedafteroperation before ANYdispatch; compressioncompletion status assertsbyte/pathoperation, notrestored48GiB orqueryadmission.",
+    "Everyoldinode/ctime/statbounddeletionproposal isstale afterreplacement; preservefailedhistory/manualreconcile, no automaticretry."
+  ],
+  "prior_revise_ref": {
+    "bytes": 2443,
+    "path": "evidence/qualification/transparent-host-cache-compression-independent-review-v1/review.json",
+    "sha256": "5395a8bca35afc6ae9379395f9c70233d73e7dda09a90a8779b1c469ef42007d"
+  },
+  "schema_version": 1,
+  "status": "BOUNDED_GO_SOURCE_ONLY_FOR_EXACT_BYTE_PRESERVING_HOST_CACHE_COMPRESSION_PLAN_NOT_APPLY_AUTHORIZATION",
+  "tests": {
+    "elapsed_seconds": 0.091,
+    "exit_code": 0,
+    "passed": 13,
+    "receipt_kind": "directlocalobservationadda62",
+    "warnings_as_errors": true
+  },
+  "tool_ref": {
+    "bytes": 10456,
+    "path": "evidence/qualification/transparent-host-cache-compression-candidate-v2/compress.py",
+    "sha256": "33e6ccdee337a51f70338abb14d15a56f4be161b8eb060895c6dd7a4e53c946a"
+  }
+}
