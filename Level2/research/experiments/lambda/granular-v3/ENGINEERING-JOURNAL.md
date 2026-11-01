@@ -126840,6 +126840,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | aab347938b934c599445115efa3f0868 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/aab347938b934c599445115efa3f0868/terminal.json) |
 | 05cb86a44aeb4c4bae8cb5dc2c279f9f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/05cb86a44aeb4c4bae8cb5dc2c279f9f/terminal.json) |
 | 8c9cf15ccb024cc984ae08c177fd2227 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/8c9cf15ccb024cc984ae08c177fd2227/terminal.json) |
+| b8db3319ce8846fbb9a597e429144697 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/b8db3319ce8846fbb9a597e429144697/terminal.json) |
+| 721b314785314e01a61a56a475107547 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/721b314785314e01a61a56a475107547/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -235913,6 +235915,60 @@ python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-p
 [Machine receipt](capture-v10/evidence/actions/8c9cf15ccb024cc984ae08c177fd2227/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · b8db3319ce8846fbb9a597e429144697</summary>
+
+**Why:** Independent synthetic admission and automatic-binding tests; no actual confirmation, reserve, native execution or SDK.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-admission-issuer-candidate-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:02:06.211747+00:00 · **UTC completion:** 2026-11-01T19:02:06.609796+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/b8db3319ce8846fbb9a597e429144697/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 721b314785314e01a61a56a475107547</summary>
+
+**Why:** Independent corrected confirmation closure Reader tests using synthetic temporary evidence only.
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-population-bridge-candidate-v2 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T19:02:16.640145+00:00 · **UTC completion:** 2026-11-01T19:02:16.805137+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/721b314785314e01a61a56a475107547/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -241470,3 +241526,10 @@ The additional147 independent reviewer prepared [the pre-execution procedure](ca
 2026-11-01T19:00:28.987455+00:00: Source inspection found that installed population assembly and the staged admission/binding generators accept discovery and auxiliary, while the installed schema-4 evaluator requires a complete confirmation_current closure. Existing prediction persistence, individual sidecar issuers and evaluate-once logic already exist. The bounded audit is linked at `capture-v10/evidence/qualification/confirmation-population-bridge-audit-v1/AUDIT.md`. No actual confirmation or reserve data were opened.
 
 The separate external `confirmation-population-bridge-candidate-v1` implements closure assembly and a native publication endpoint; the endpoint has not run. Independent root action `8c9cf15ccb024cc984ae08c177fd2227` ran `python3 -B -Werror -m unittest discover -s evidence/qualification/confirmation-population-bridge-candidate-v1 -p test_*.py`: all 10 synthetic tests passed. Those fixtures seam native model/sidecar/replay validation and do not establish native admission or end-to-end publication. Root review found that arbitrary sealed path components and bounded reference generation need tightening; the actual freeze gate spelling also needs confirmation. V1 still requires a supplied genuine confirmation-specific admission, so it is not a complete production route. A separately scoped successor is being prepared for genuine admission derivation and automatic bindings. Installed/frozen source remains unchanged.
+
+
+### Confirmation admission and automatic bindings: synthetic checks, native review pending
+
+2026-11-01T19:04:59.848636+00:00: Separate source packet `confirmation-admission-issuer-candidate-v1` (inventory SHA-256 `27b573d11d9991e62a989ca27a7d9b4787c759f5669974cfa7a43d8d7f5d3671`) adds genuine gate/model/runtime/platform-backed admission derivation and an automatic export/original-binding route. Missing original objects yield a typed recovery list and no closure spec. The corrected aggregate bridge is `confirmation-population-bridge-candidate-v2` (inventory `b67f4adc69abfbf8bee6b7ee0d526cccd6d05f4d447efeb06c8cdf12e543f133`). Root independently ran issuer/automatic tests in native engineering receipt `b8db3319ce8846fbb9a597e429144697`: 12 passed with -Werror; corrected bridge tests in `721b314785314e01a61a56a475107547`: 11 passed with -Werror. These are synthetic fixtures, not native production qualification. No actual confirmation/reserve evidence, SDK, query, fit or native publication was used. Both remain uninstalled pending separate source review and genuine future context.
+
+Root examined full issuer/automatic code and corrected an initially suspected path issue through exact metadata: current logical vendor `sealed.rs` source names have content-addressed archived paths. The issuer reads archived_path first; 13 logical sealed entries all have nonsealed archive paths. The 15 current ordinary gate input/output vectors contain no sealed-component refs. Consequently no current applicability failure was established by that concern, and no speculative path-policy relaxation was made. The installed model-freeze4 command maps to actual gate `freeze`; the earlier spelling concern is resolved. Native adapter/complete producer-to-consumer execution remains unrun.

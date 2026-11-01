@@ -1,0 +1,27 @@
+{
+  "action_id": "b8db3319ce8846fbb9a597e429144697",
+  "argv": [
+    "python3",
+    "-B",
+    "-Werror",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "evidence/qualification/confirmation-admission-issuer-candidate-v1",
+    "-p",
+    "test_*.py"
+  ],
+  "completed_utc_ns": 1793559726609796000,
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "elapsed_ns": 396715959,
+  "exit_code": 0,
+  "inputs": [],
+  "operation": "engineering-command",
+  "outputs": [],
+  "result": {},
+  "schema_version": 3,
+  "started_utc_ns": 1793559726211747000,
+  "status": "SUCCEEDED",
+  "why": "Independent synthetic admission and automatic-binding tests; no actual confirmation, reserve, native execution or SDK."
+}

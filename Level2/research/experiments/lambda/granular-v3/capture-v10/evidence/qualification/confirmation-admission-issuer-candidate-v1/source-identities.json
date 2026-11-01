@@ -1,0 +1,40 @@
+{
+  "status": "READ_ONLY_SOURCE_IDENTITIES_NOT_ACTUAL_ADMISSION",
+  "sources": [
+    {
+      "path": "python/campaign.py",
+      "bytes": 86417,
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "path": "python/controller.py",
+      "bytes": 179922,
+      "sha256": "e97ca026ee87909d97aa46e12c317d2f3439a56b85a9e34fd3dfafdf61db819a"
+    },
+    {
+      "path": "python/archive.py",
+      "bytes": 22679,
+      "sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1"
+    },
+    {
+      "path": "python/deployment_generation.py",
+      "bytes": 9959,
+      "sha256": "7c5695faa4c649b239d8f95dd6a869dc02f257842f030413008b30e203ab6871"
+    },
+    {
+      "path": "python/model_production_adapter/pipeline.py",
+      "bytes": 26817,
+      "sha256": "52544befcd32164fa68d502a408252054af01af262e5d9e93b54363766a6b419"
+    },
+    {
+      "path": "evidence/qualification/model-input-admission-issuer-candidate-v2/issue_admission.py",
+      "bytes": 13919,
+      "sha256": "c24174d783f08a5e5b4bdd0d8df98dfb2e67162bee8674a16da9e3c2de91526f"
+    },
+    {
+      "path": "evidence/qualification/model-input-binding-generator-candidate-v2/prepare_binding.py",
+      "bytes": 17257,
+      "sha256": "49833fc421d24d432edb333dd441af08e14132ee4168ce50149d1a6a0ccfa135"
+    }
+  ]
+}
