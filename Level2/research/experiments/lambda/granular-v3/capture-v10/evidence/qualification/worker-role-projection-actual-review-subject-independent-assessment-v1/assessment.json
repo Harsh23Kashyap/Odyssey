@@ -1,0 +1,96 @@
+{
+  "actual_candidate_contract_ref": {
+    "bytes": 9393,
+    "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/calibration_epoch_auditor_contract.json",
+    "sha256": "87ac82756bb5196ca208930edc95b5cd30e389565ca3ecebc7e33a7e40960c5b"
+  },
+  "actual_independent_review_refs": [
+    {
+      "bytes": 3544,
+      "path": "evidence/qualification/worker-role-fixture-pin-projection-independent-review-v1/review.json",
+      "sha256": "2efeaca8f95de4db6395c4736971031510eeeb15c55532636e043959e16c9967"
+    },
+    {
+      "bytes": 2800,
+      "path": "evidence/qualification/worker-role-projection-source-transition-independent-review-v1/review.json",
+      "sha256": "eb85f763f818f1e542b7f6ccbe811c29edabd8b1f1301e8e308e6d6818d9a119"
+    },
+    {
+      "bytes": 3700,
+      "path": "evidence/qualification/worker-role-projection-pipeline-independent-review-v2/review.json",
+      "sha256": "3be85ea3ac6f622a568a18fc327677195dd0acdd0c7233d2e172070c60e24c3e"
+    }
+  ],
+  "blocking_findings": [],
+  "checked_counts": {
+    "actual_independent_source_reviews": 3,
+    "beforeimage_refs": 78,
+    "candidate_source_rows": 78,
+    "code_changes": 2,
+    "finite_dependency_refs": 11,
+    "future_operations_with_pointer": 4,
+    "managed_hashes": 64,
+    "source_payload_changes": 3
+  },
+  "cloud_admission": false,
+  "expected_future_canonical_contract_ref": {
+    "bytes": 9393,
+    "path": "python/calibration_epoch_auditor_contract.json",
+    "sha256": "87ac82756bb5196ca208930edc95b5cd30e389565ca3ecebc7e33a7e40960c5b"
+  },
+  "genuine_source_approval_issued": false,
+  "installation_approved": false,
+  "limits": [
+    "No fresh native24413map/ZIP/fullclosure proof, generic8e compatibility proof, parser using futuregenuinepointer, installcontext or installed qualification performed.",
+    "Genuine rootreview/pointer and independent actualparser check still required before boundproof pipeline; source approval cannot substitute for those later proofs.",
+    "No SDK/campaignlock/ACK/active source/gate/canonical mutation; only this independent assessment artifact written."
+  ],
+  "pointer_issued": false,
+  "producer_refs": [
+    {
+      "bytes": 1639,
+      "path": "evidence/actions/25e87e04da6d4e908cce16c92c7f996f/terminal.json",
+      "sha256": "de0743a8471f99fd7dd11107818e70cb7e42379efc90361702764b36a639c770"
+    },
+    {
+      "bytes": 1196,
+      "path": "evidence/actions/25e87e04da6d4e908cce16c92c7f996f/command-started.json",
+      "sha256": "d7b96c16acfa570ac59659e0345714cf3a608e3bc609e18cef9cf3f715be711d"
+    },
+    {
+      "bytes": 1234,
+      "path": "evidence/actions/25e87e04da6d4e908cce16c92c7f996f/command-exit.json",
+      "sha256": "1f3a042e58afa88809058ddedcb800b59f39c2a92c2f26f025e530b3d3837478"
+    },
+    {
+      "bytes": 202,
+      "path": "evidence/actions/25e87e04da6d4e908cce16c92c7f996f/command.stdout.log",
+      "sha256": "d82516e0fa37c77ef3415dbd6a9881cd27d9e9f6f359dd954edf86e87035476b"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/25e87e04da6d4e908cce16c92c7f996f/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema_version": 1,
+  "source_inventory_ref": {
+    "bytes": 5612,
+    "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/inventory.json",
+    "sha256": "8901ea7aa1828d225a6017a2848a191b9ec3afe8a91ddc4c89243600842db644"
+  },
+  "source_scope_recommendation": "Exact proposed two-code+contract transition is consistent with the reviewed source scope; root may independently evaluate issuing genuine finite64 source-compatibility review for these exact identities. This document is not that approval or a pointer.",
+  "status": "INDEPENDENTLY_ASSESSED_ACTUAL_FINITE64_SOURCE_REVIEW_SUBJECT_NOT_APPROVAL",
+  "subject_ref": {
+    "bytes": 13159,
+    "path": "evidence/qualification/worker-role-projection-review-subjects/current-v6-1/subject.json",
+    "sha256": "29eb6bd38230f01be65e558b599ae66a2043dd43690122ce4ebe0934f96f725d"
+  },
+  "verified": [
+    "Every78before/candidate reference freshly byte/SHA checked, not merely source filename/status. All64contracthashes match actual candidate vector;64set retained and only worker_roles/admission managed hashes changed.",
+    "Allcontracthistory/policy/declared-delta fields outside managed map remain identical; existing finite11dependencies retained. Historical2aad append remains exact previously reviewed current68bf dependency, no generic code exclusion.",
+    "Proposed canonical contract identity is expected future path only; actual candidate contract exists in source-only packet. Current installed canonical contract/pointer remain oldb558/fecb.",
+    "Actualsource/current68bf/build628/pointer/priorreview beforeimages match subject/composition. Three actual independent reviews hash-match and cover fixture predicate, finite transition and pipeline authority correction.",
+    "Producer STARTED/terminal/command/logSHA/outputref joins verified; subject remains PROPOSED_NOT_APPROVED with nativeequalityfalse/cloudfalse."
+  ]
+}

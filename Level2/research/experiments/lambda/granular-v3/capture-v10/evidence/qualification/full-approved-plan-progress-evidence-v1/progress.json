@@ -1,0 +1,132 @@
+{
+  "approved_plan_ref": {
+    "bytes": 54462,
+    "path": "Level2/research/experiments/lambda/granular-v3/evidence/sources/approved-plan-f72af31df61a26f592724455aedfc366c8519bb0bd650e15928d2875f8e264ae.md",
+    "sha256": "f72af31df61a26f592724455aedfc366c8519bb0bd650e15928d2875f8e264ae"
+  },
+  "evidence_limits": [
+    "Read-onlymetadata/source/gateandordinaryledger inspection; didnotrerun nativevalidators,inspectallhistoricalbodies orderivecellcompletionview.",
+    "NoSDK/protectedreserveorconfirmationcontentread,goal/gate/source/status/automationchanges.",
+    "No ETAguarantee: remainingqualification/feasibility/runtime/cache/transport behavior notyetcharacterized sufficientlyforend-to-enddurationrange."
+  ],
+  "historical_import_observation": {
+    "normalized_operator_metric_rows": 1251536,
+    "not_new_phase_measurements": true,
+    "observations": 4222,
+    "status": "AUDITED_WITH_SCOPE_GAP_RECORDED"
+  },
+  "milestone_checklist": [
+    {
+      "approved_scope": "Phase3.1\u20133.3: phaseworkspace/journal/actionreceipts,historicalimport,sourcehistory",
+      "evidence_state": "Evidence exists; historicalimport independentlyaudited withrecordedscopegap; currentinstalledsource68bf/build628 genuinegates.",
+      "pointers": "evidence/historical-import/phase3-2-operator-audit-v4/audit.json; gates/verify-local,freeze-source,build"
+    },
+    {
+      "approved_scope": "Phase3.4\u20133.9: schema/clocks/boundedrecorder;outerS3/parquet/operator/spill/process/platform;failure/recovery",
+      "evidence_state": "Implemented/localqualified and deployedreadiness/stress evidence; do not label wholeinstrument admitted while fullqualification absent.",
+      "pointers": "installedpython/crates/vendor; currentreadiness/stress/platformgates; actualpresend+auditorsettlement receipts"
+    },
+    {
+      "approved_scope": "Phase3.10: independentreferences/preinvoke features",
+      "evidence_state": "Actualreference/input/operator-mapping gates exist. Fullcurrentphase capturetargets remain unmeasured.",
+      "pointers": "evidence/gates/references.json;inputs.json;input-heads.json;operator-mapping.json"
+    },
+    {
+      "approved_scope": "Phase3.11: deployedreadiness/stress/overhead/faultanddirectdecode qualification",
+      "evidence_state": "Readiness50D50O/stress18D18O settled,currentgates; overhead/faultcurrentcapture0 andgates absent.",
+      "pointers": "currentreadinessef3/stress67f/platforme6be/1ae914; campaign.qualify_capture820"
+    },
+    {
+      "approved_scope": "Phase3.12: admittedinstrument freeze/protocol",
+      "evidence_state": "Source/buildandlocalallocationcanonical exist; fullinstrumentationqualification gate absent. Codefreeze/localmemorycanonical is not scientificcampaignadmission.",
+      "pointers": "evidence/gates/qualification.json absent"
+    },
+    {
+      "approved_scope": "Transfercalibration48cells",
+      "evidence_state": "In progress232D230O2R ordinaryledger; nonepending. Calibration/platform-calibration gates absent. Some cells carried/complete/exhausted separately; chargedcount is not completion percentage. Latestbatch pausedcache zero newattempts.",
+      "pointers": "evidence/raw/calibration.jsonl; reviewedepochandcellassessment packets"
+    },
+    {
+      "approved_scope": "Additionalexperiment124cells:112T+12W",
+      "evidence_state": "Capturecode andexactW/Tsuccessors staged; canonicalWpending/canonicalTabsent; currentauxiliary0dispatch, noaux/platformaux gates.",
+      "pointers": "auxiliary-existing-mechanism-audit-minimal-v6/audit.json"
+    },
+    {
+      "approved_scope": "Phase4 discovery160cells\u00d710retainedtarget",
+      "evidence_state": "Not captured in currentphase: ordinarydiscovery0dispatch; historical4222observations are separate importedhistory.",
+      "pointers": "evidence/raw/discovery.jsonl absent/currentcount0; discovery/platformdiscoverygates absent"
+    },
+    {
+      "approved_scope": "ModelsA/B/C_W/C_R+historicalreference;trainingonlyfolds/nestedcrossfit/dimensionholdouts+selection/freeze",
+      "evidence_state": "Implementation/source/tests exist; no realcurrentdiscovery fit/selection/frozenmodel gate. Schema4runbookrouting is code-ready, not fittedcoefficient proof.",
+      "pointers": "evidence/models/frozen.json absent; freeze gateabsent"
+    },
+    {
+      "approved_scope": "Phase4 currentconfirmation160cells\u00d710retainedtarget",
+      "evidence_state": "No currentconfirmationdispatch; frozenpredictions/evaluation pending model+admission.",
+      "pointers": "ordinaryconfirmationcount0; confirmation/platformconfirmationgates absent"
+    },
+    {
+      "approved_scope": "Phase4 procedurallysealedreservecapture+integrity",
+      "evidence_state": "Requiredscope retained; state NOT INSPECTED. No contents,metadata,countsorperformance read for this progress task.",
+      "pointers": "Approvedplan\u00a79.4; no reserve observations made"
+    },
+    {
+      "approved_scope": "Archiveclosure/fullofflineexport/modelreuse/network-disabledreplay",
+      "evidence_state": "Many individualarchive/hash/fullGET proofs exist; finalwholephaseclosure/networkdisabledanalysisreplay not established.",
+      "pointers": "verify-archive/close acceptance evidence notpresent in inspectedgates; no fullarchivevalidator executed"
+    },
+    {
+      "approved_scope": "Finalreport/singlejournal/limitations/workedexamples/runbook usability",
+      "evidence_state": "Journal maintained andfrontdoor implemented; finalresearchreport+completejournal acceptance pending actualcapture/models/archive.",
+      "pointers": "ENGINEERING-JOURNAL.md;documentation/worked-parquet-page-v2.json;reportgate absent"
+    },
+    {
+      "approved_scope": "Scopedfinalworkercleanup+retainedarchive/inputstoragecostaccounting",
+      "evidence_state": "Localcompilerheadroomcleanup is not finalworkercleanup. Finalphaseworkerremoval mustfollowarchiveverification; not established here.",
+      "pointers": "Approvedplan\u00a711order17/\u00a715acceptance9"
+    }
+  ],
+  "observed_utc_ns": 1793509657362981000,
+  "ordinary_current_counts": {
+    "auxiliary": {
+      "dispatch": 0
+    },
+    "calibration": {
+      "dispatch": 232,
+      "outcome": 230,
+      "resolution": 2
+    },
+    "confirmation": {
+      "dispatch": 0
+    },
+    "discovery": {
+      "dispatch": 0
+    },
+    "faults": {
+      "dispatch": 0
+    },
+    "overhead": {
+      "dispatch": 0
+    },
+    "readiness": {
+      "dispatch": 50,
+      "outcome": 50
+    },
+    "stress": {
+      "dispatch": 18,
+      "outcome": 18
+    }
+  },
+  "percent_left": "Not yet verified",
+  "percent_of_total_done": "Not yet verified",
+  "reason_no_number": [
+    "Approvedplan defines12Phase3steps,17execution-orderitems and9finalacceptancegates but NOoverallpercentage/effortweights or independent remainingduration estimate. These lists overlap and are not equallysized workunits.",
+    "No documented fullscope milestone estimate found in bounded plan/journal progress search. Assigning equalweights or converting code/test/dispatch totals now would invent a number and inflate unqualified/unexecuted model/capture/archive/cleanup phases.",
+    "Current local/source/readiness achievements are evidenced but fullqualification, maincampaign, actualmodel/freeze/evaluation, archive/offlinereplay/finaldocs/cleanup remain distinct. Reserve state intentionallyuninspected.",
+    "Attemptbudgetconsumption/testpasscounts/historicalimportpopulation must not serveasoverall completion denominator. Futureestimate should only be published after documented versionedfullscope milestone weighting independently justified by engineeringeffort/evidence, not selected to yield desired percentage."
+  ],
+  "status": "OVERALL_PERCENT_NOT_YET_VERIFIED",
+  "time_left": "Estimate pending qualification",
+  "working_plan_delta": "LatestdesktopPLAN74c028 differsapprovedf72 onlyproducerwait100ms scheduling clarification; fullscope unchanged. SHYAMshortplan8ff51 is not fullapproveddenominator."
+}

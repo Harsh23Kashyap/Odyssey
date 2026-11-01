@@ -1,0 +1,9 @@
+{
+  "status": "SOURCE_ONLY_SYNTHETIC_AND_FINITE_TESTS",
+  "unittest_count": 17,
+  "passed": 17,
+  "last_tool_chunk": "67b52c",
+  "actual_native_proof": false,
+  "actual_installation": false,
+  "mock_child_map_is_synthetic_not_proof": true
+}

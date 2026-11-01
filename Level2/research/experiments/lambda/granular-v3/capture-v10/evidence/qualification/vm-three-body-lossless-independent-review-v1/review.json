@@ -1,0 +1,55 @@
+{
+  "actual_operation_approved": false,
+  "blocking_findings": [
+    {
+      "code": "VM_PATH_ONLY_HISTORICAL_REFERENCES_OMITTED",
+      "explanation": "Inherited old-host compiler-cache matcher immediately returnsfalse unless value contains target/debug. Fixed VM guest/base paths never satisfy that predicate. Regex finds filename-bearing JSON but exact VM path-only references are omitted unless the same document also independently contains a selected bodySHA. This invalidates historical-reference preservation coverage.",
+      "location": "operations.references \u2192 inherited matches_selected_reference",
+      "priority": 1,
+      "probe_ref": {
+        "bytes": 1101,
+        "path": "evidence/qualification/vm-three-body-lossless-independent-review-v1/probe.py",
+        "sha256": "2f0f299b9140018b8711ec9a9a19f147fde8c0af791ebff29feab28c3fc7c504"
+      },
+      "probe_result_ref": {
+        "bytes": 267,
+        "path": "evidence/qualification/vm-three-body-lossless-independent-review-v1/probe-result.json",
+        "sha256": "6c1388f3ebd9795e95e239e52a6b8b48313ccbe554fb97d018e66f339a07e38d"
+      },
+      "required_fix": "Separately versioned VM-specific fixed3 lexical path matcher with exact canonical/rootrelative/declaredowner semantics, no target/debug restriction. Test path-only absolute/relative/rootcontexts, false neighboring paths and exacthash joins/census drift. Keep finite known metadata exemptions; do not blanket exempt historical scopes."
+    }
+  ],
+  "cloud_admission": false,
+  "inventory_ref": {
+    "bytes": 1640,
+    "path": "evidence/qualification/vm-three-body-lossless-candidate-v1/inventory.json",
+    "sha256": "8de1c589ed8cb5443cc3387f9a9f255d56fd45970b9d6281605815d10e068882"
+  },
+  "limits": [
+    "No actualVM body stat/hash/archive/S3/lock/unlink/source/gate operation by reviewer.",
+    "Bounded JSON<=32MiB census across qualification/source/build is not universal reference discovery; actions/text/extensionless/siblingroot coverage remains explicit risk.",
+    "Unit tests do not execute complete operational stages/reclaim transaction with actualauthority and metadata recursion."
+  ],
+  "positive_source_observations": [
+    "Exact ordered two overlays+sharedbase, regularsinglelink/fullstat/body hash and header/backing chain preservation enforced; source bytes never rebased.",
+    "Streaming archive verifier validates index and each unique decoded payload SHA/size/mode/member set. Compressedspool1GiB and readspool1GiB bounded; originals retained through all archive/offload failures.",
+    "One conditional S3PUT IfNoneMatch*, SDK retries maxattempt1, explicitaccount/region/bucket; fullGET length/expectedVersion when present/SHA then decoder, not HEAD-only.",
+    "Stage-specific exact rootreviews and future genuine action/stdout/log/provenance/independentrestore reference required before reclaim; no invoke/delete_object path.",
+    "Native campaignlock/noACK/liveness/openhandles/currentprotected/gate/source/map checks retained. Each deletion has durable progress and identity checks; partial failures requiremanualreview, no automaticresume."
+  ],
+  "remaining_actual_prerequisites": [
+    "Correct census successor and independent source review first.",
+    "Actual fixed3 subject/bodyhash/stat/header/historical census under genuine stablecontext/lock; genuine perstage rootreviews.",
+    "Actual archive/fullstreamverify, conditionalPUT/fullGET/decode/nativeaction proof and independent actual restoration assessment must exist before original unlink.",
+    "Actual final protected/source postchecks and free>=48GiB remain required; no source-only test can grant dispatch."
+  ],
+  "schema_version": 1,
+  "status": "REVISE_BEFORE_ACTUAL_VM_PREPARATION_ARCHIVE_OFFLOAD_OR_UNLINK",
+  "tests": {
+    "exit_code": 0,
+    "passed": 8,
+    "scope": "tiny synthetic files/fakeS3/native streaming decoder; no actualVM bodies",
+    "seconds": 0.244
+  },
+  "unlink_approved": false
+}

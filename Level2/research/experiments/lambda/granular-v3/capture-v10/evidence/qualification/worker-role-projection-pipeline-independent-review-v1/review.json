@@ -1,0 +1,59 @@
+{
+  "actual_operations_by_reviewer": {
+    "SDK": false,
+    "active_source_or_gate_change": false,
+    "context_created": false,
+    "full_native_proof": false,
+    "install": false,
+    "root_lock": false
+  },
+  "approval": false,
+  "blocking_findings": [
+    {
+      "code": "PROVED_CANDIDATE_TO_INSTALLED_AFTER_REFERENCE_NOT_JOINED",
+      "explanation": "Projection uses candidate_source_rows, while installer derives payloads from independent changed_source_rows. load_bound only hashes supplied tool_refs and checks output namespace, never rebuilds exact changed rows from frozen composition. derive binds bound_plan SHA and exact target names, but does not establish after_ref equality to proved candidate refs. A bound plan can retain genuine reviewed worker candidate row but replace worker changed after_ref. Same target names and native maps still describe genuine candidate projection, then authority selects different install bytes.",
+      "locations": [
+        "subjects.py:load_bound",
+        "install_context.py:authority",
+        "projection.py:apply_overrides",
+        "run_proof.py:derive"
+      ],
+      "priority": 1,
+      "probe_ref": {
+        "bytes": 1985,
+        "path": "evidence/qualification/worker-role-projection-pipeline-independent-review-v1/probe.py",
+        "sha256": "a5047e06ba8881808ee77dd45e12e6bf26963bbfd4816b644d6aff5158b9cc74"
+      },
+      "probe_result_ref": {
+        "bytes": 569,
+        "path": "evidence/qualification/worker-role-projection-pipeline-independent-review-v1/probe-result.json",
+        "sha256": "fa0fdeed8f98458599a39878427a4c39ed5dea7d538bf084918ef672946420d9"
+      },
+      "probe_scope": "Pure actual authority seam with descriptor mocked explicitly; demonstrates absent crossjoin, not forged genuine action or native proof.",
+      "required_fix": "One shared strict resolver must freshly validate frozen composition/inventory and derive all78candidate rows/exact3changed before/after refs, baseline68bf/628/pointer/history/runtime/dependencies, exact required tool set and genuine review/pointer/parser joins. Every proof, descriptor and install-context consumer must call it; reject missing/extra/duplicate/swapped rows and altered afterrefs even when bound plan is rehashed. Install operations must be derived from this verified source authority, not caller-supplied independent rows."
+    }
+  ],
+  "inventory_ref": {
+    "bytes": 4683,
+    "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v1/inventory.json",
+    "sha256": "255b18547a643e493934e68deabf41c5021ca855f53e1b604f64c22b31e77871"
+  },
+  "preserved_positive_evidence": [
+    "Intended4targets/current68bf/628 binding route is explicit, no old25-op/c21 command reuse.",
+    "Actual two-pass fullnative source/ZIP/map/endguard path inherited; descriptor joins native action+child argv/loghash/output with recorded interpreter rather than current sys.executable.",
+    "Exact8fe core/full original frozen-body/archive/source namespace validation retained through partial states and preterminal snapshot wrapper.",
+    "Binding producer validates genuine-shaped finite64review/pointer/parser and allmanaged hashes; gap is downstream consumers do not prove arbitrary bound plans came from that producer."
+  ],
+  "remaining_actual_prerequisites": [
+    "Correct successor and hostile rehashed bound-plan tests before actualrootproof.",
+    "Genuine finite64review/pointer/parser, actual24413fullproof+ActionReceipt+descriptor, exact root4opcontext/review/install and normal qualification pipeline remain future."
+  ],
+  "schema_version": 1,
+  "status": "REVISE_BEFORE_ACTUAL_PROOF_OR_INSTALL_CONTEXT",
+  "tests": {
+    "exit_code": 0,
+    "passed": 17,
+    "scope": "synthetic/source fixtures; no actual native proof/context",
+    "seconds": 0.421
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_only": true,
+  "tests": 19,
+  "passed": 19,
+  "chunk": "7a3a8c",
+  "seconds": 0.622,
+  "actual_root_operations": false,
+  "prior_authority_split_review": "869de3debf7c85c46e50b17cb97b64c5fae00d796bc93be933dd84524da23ccf",
+  "unchanged_files": {
+    "guard.py": true,
+    "projection.py": true,
+    "validate.py": true,
+    "composition.json": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "path_only_VM_historical_reference_ignored": true,
+  "synthetic_metadata": {
+    "path": "evidence/qualification/memory-probe/full-system-x86-v1/run-002/guest.qcow2",
+    "status": "HISTORICAL_BODY_REFERENCE"
+  },
+  "hits": [],
+  "actual_VM_body_opened": false
+}

@@ -1,0 +1,64 @@
+{
+  "actual_proof_claimed": false,
+  "blocking_source_findings": [],
+  "cloud_admission": false,
+  "finding_closed": {
+    "call_boundaries": [
+      "bind before output publication",
+      "load_bound",
+      "resolve_candidate_subject before native proof module loading",
+      "run_proof execute",
+      "run_proof derive direct call",
+      "run_proof descriptor direct call",
+      "install_context authority direct call"
+    ],
+    "code": "PROVED_CANDIDATE_TO_INSTALLED_AFTER_REFERENCE_NOT_JOINED",
+    "resolution": "Shared resolve_composition anchors actual local pipeline inventory and hardcoded compositionSHA; derives ordered78candidate/exact3changedbeforeafter vectors and compares equality. Frozen64managed hashes, baseline/history/dependencies, exact9requiredtoolmap and genuine review/pointer/parser/runtime joins checked. Rehashed afterref/beforeref/candidate/missing/extra/tools/parser/pointer attacks refuse before consumers proceed."
+  },
+  "installation_approved": false,
+  "inventory_ref": {
+    "bytes": 5612,
+    "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/inventory.json",
+    "sha256": "8901ea7aa1828d225a6017a2848a191b9ec3afe8a91ddc4c89243600842db644"
+  },
+  "limits": [
+    "Tests prove strict source-authority composition joins and inherited tiny-fixture transaction behavior, not actual24413equality or currentrolequalification.",
+    "Procedural local review/action evidence remains hashbound provenance, not cryptographic author authentication.",
+    "No actualROOT proof/context/install/SDK/rootlock/source/gate/ACK/protected-data operations performed."
+  ],
+  "preserved": [
+    "guard.py/projection.py/validate.py/composition.json byte-identical V1; fulltwofresh24413map/nativeZIP/sourceendguard kernel preserved.",
+    "Install transaction core and original full frozen-source-body/archive/namespace guard unchanged;4operation scope remains worker/admission/contract/pointer.",
+    "Recorded original interpreter/action+childlogs/outputdescriptor validation retained; no current interpreter existence fabrication."
+  ],
+  "prior_revise_ref": {
+    "bytes": 3816,
+    "path": "evidence/qualification/worker-role-projection-pipeline-independent-review-v1/review.json",
+    "sha256": "869de3debf7c85c46e50b17cb97b64c5fae00d796bc93be933dd84524da23ccf"
+  },
+  "required_actual_next_steps": [
+    "Root issues genuine finite64review/pointer and independent parser artifacts for exactV2inventory; no such future authority was created by this review.",
+    "Bind future exact plan via reviewed producer; execute genuine fullnativeproof under required stable context/disk/lock and preserve actual ActionReceipt/logs/maps/deriveddescriptor.",
+    "Capture actualfresh4opcontext and separate exact root installation review; normal local/sourcefreeze/build/canonical/gate and operational identity renewals follow installation.",
+    "Do not reuse priorV1boundplans or historical c21/25opproof as current authority."
+  ],
+  "resolver_ref": {
+    "bytes": 6581,
+    "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/subjects.py",
+    "sha256": "fcbd5f78b1f006efe4cc87a6b0e57ffed5f9267e1036f486871c3d8323a3e530"
+  },
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_PIPELINE_V2_SOURCE_NOT_ACTUAL_PROOF_OR_INSTALL_AUTHORITY",
+  "tests": {
+    "exit_code": 0,
+    "extra_independent_context_mutations_refused": [
+      "runtime_identity",
+      "controller_only_dependency_refs",
+      "baseline_source_freeze_ref",
+      "historical_review_ref"
+    ],
+    "scope": "synthetic/source fixtures only, genuine native actions/temp outputs with mock proof child",
+    "seconds": 0.625,
+    "supplied_suite_passed": 19
+  }
+}

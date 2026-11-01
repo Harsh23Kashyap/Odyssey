@@ -1,0 +1,20 @@
+--- rejectedV1/install_context.py
++++ strictV2/install_context.py
+@@ -3,7 +3,7 @@
+ from unittest.mock import patch
+ from pathlib import Path
+ from bind import ROOT,HERE,need,checked,ref,canonical,path
+-from subjects import configure_bound,load_bound
++from subjects import configure_bound,load_bound,resolve_composition
+ import run_proof
+ PROTOCOL='evidence/qualification/prequalification-controller-repair-installation-tool-v2/protocol.py'
+ PROTOCOL_SHA='d1ce7fdb23df83d165606cf2f111f57e09a71b75ab1b4bd88593253ec98334d4'
+@@ -12,7 +12,7 @@
+  raw=path(root,PROTOCOL).read_bytes();need(hashlib.sha256(raw).hexdigest()==PROTOCOL_SHA,'EXACT_FULL_SOURCE_GUARD_PROTOCOL_CHANGED')
+  spec=importlib.util.spec_from_file_location('original_source_body_guard',root/PROTOCOL);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+ def authority(root,bound,expected,descriptor_ref):
+- configure_bound(bound,expected);plan=load_bound(root);descriptor=json.loads(checked(root,descriptor_ref))
++ configure_bound(bound,expected);plan=load_bound(root);resolve_composition(root,plan);descriptor=json.loads(checked(root,descriptor_ref))
+  need(descriptor==run_proof.descriptor(bound,expected,descriptor['action_terminal_ref']),'GENUINE_ACTUAL_PROOF_DESCRIPTOR_REQUIRED')
+  rows=[{'target':r['target'],'before_expected':r['before_ref'],'after_candidate_ref':r['after_ref'],'operation':'REPLACE'}for r in plan['changed_source_rows']]
+  rows.append({'target':'python/calibration_epoch_auditor_review.json','before_expected':plan['baseline_pointer_ref'],'after_candidate_ref':plan['genuine_pointer_ref'],'operation':'REPLACE'})

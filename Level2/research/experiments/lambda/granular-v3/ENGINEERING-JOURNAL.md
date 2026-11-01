@@ -126690,6 +126690,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 96e738de778447c5a50fe79f2953c043 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/96e738de778447c5a50fe79f2953c043/terminal.json) |
 | 7918aeec00194817ae436fdd9aa16aac | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7918aeec00194817ae436fdd9aa16aac/terminal.json) |
 | e78c8aab7b0e4c0ba99d98df5183078d | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e78c8aab7b0e4c0ba99d98df5183078d/terminal.json) |
+| ab5962a08dc84047b81bc77a589bd7de | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/ab5962a08dc84047b81bc77a589bd7de/terminal.json) |
+| ab71dc4768434b8facc56fe9c7d3a3a3 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/ab71dc4768434b8facc56fe9c7d3a3a3/started.json) |
+| dca58f2ea7d24eda97b1cb03d44b0a10 | calibration | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/dca58f2ea7d24eda97b1cb03d44b0a10/started.json) |
+| 25e87e04da6d4e908cce16c92c7f996f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/25e87e04da6d4e908cce16c92c7f996f/terminal.json) |
+| f7b6a4e57170496fb6ee2247e9850490 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/f7b6a4e57170496fb6ee2247e9850490/terminal.json) |
+| 83d52a90dedd438ab1af0be75b16f2bc | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/83d52a90dedd438ab1af0be75b16f2bc/terminal.json) |
+| 2f20902f554a4e378cdba69797f38487 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/2f20902f554a4e378cdba69797f38487/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -231275,6 +231282,195 @@ aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-c
 [Machine receipt](capture-v10/evidence/actions/e78c8aab7b0e4c0ba99d98df5183078d/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · ab5962a08dc84047b81bc77a589bd7de</summary>
+
+**Why:** Prepare fresh V5 calibration subject after completed exact 350-single-link cleanup and verified current AWS account; all native cache/gates/caps checked, no ACK or invocation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-bounded-batch-subject-builder-v5/prepare_subject.py --root . --max-new-attempts 50 --first-call-assessment evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json --previous-assessment evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json --previous-independent evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json --output evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-cache-2.json --write
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:55:55.513751+00:00 · **UTC completion:** 2026-11-01T05:02:29.625391+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ab5962a08dc84047b81bc77a589bd7de/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · ab71dc4768434b8facc56fe9c7d3a3a3</summary>
+
+**Why:** Execute exact independently reviewed V5 calibration continuation after completed cache recovery; max50 ceiling, unchanged caps and source/runtime/gates, transactional ACK and no blind retries
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-bounded-batch-resume-v5/resume_batch.py --root . --subject evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-cache-2.json --review evidence/qualification/calibration-bounded-batch-subjects-v5/minimal-v6-after-cache-2.execution-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T05:04:11.738788+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/ab71dc4768434b8facc56fe9c7d3a3a3/started.json)
+
+</details>
+
+<details><summary>calibration · STARTED / NO TERMINAL RECEIPT · dca58f2ea7d24eda97b1cb03d44b0a10</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpbenDCZ/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' calibration --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --limit 50
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T05:10:26.542938+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/dca58f2ea7d24eda97b1cb03d44b0a10/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 25e87e04da6d4e908cce16c92c7f996f</summary>
+
+**Why:** Prepare actual finite64 source review subject for reviewed narrow worker fixture correction; proposed subject only, no approval/pointer/proof/install/SDK or active-source mutation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-projection-pipeline-candidate-v2/review_subject.py --root . --inventory-sha256 8901ea7aa1828d225a6017a2848a191b9ec3afe8a91ddc4c89243600842db644 --independent-ref evidence/qualification/worker-role-projection-review-subjects/current-v6-1/predicate-review-ref.json --independent-ref evidence/qualification/worker-role-projection-review-subjects/current-v6-1/transition-review-ref.json --independent-ref evidence/qualification/worker-role-projection-review-subjects/current-v6-1/pipeline-review-ref.json --output evidence/qualification/worker-role-projection-review-subjects/current-v6-1/subject.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T05:21:14.012199+00:00 · **UTC completion:** 2026-11-01T05:21:14.175401+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/25e87e04da6d4e908cce16c92c7f996f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · f7b6a4e57170496fb6ee2247e9850490</summary>
+
+**Why:** Exercise actual candidate finite64 dependency parser against genuine staged source review/pointer and metadata tamper negatives; temporary metadata only, no install/proof/SDK or active-source mutation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-projection-pipeline-candidate-v2/check_parser.py --root . --review-ref evidence/qualification/worker-role-projection-actual-source-review-v1/review-ref.json --pointer-ref evidence/qualification/worker-role-projection-actual-source-review-v1/pointer-ref.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T05:24:15.973119+00:00 · **UTC completion:** 2026-11-01T05:24:16.145368+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/f7b6a4e57170496fb6ee2247e9850490/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 83d52a90dedd438ab1af0be75b16f2bc</summary>
+
+**Why:** Read-only one-second native stack sample of live pre-dispatch calibration controller after long validation interval; no injected code, worker timing or Lambda invocation
+
+**Command:**
+
+~~~sh
+/usr/bin/sample 59112 1 10 -file evidence/qualification/calibration-v5-live-host-diagnostic-v1/process-sample.txt
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T05:26:06.722655+00:00 · **UTC completion:** 2026-11-01T05:26:08.064676+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/83d52a90dedd438ab1af0be75b16f2bc/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 2f20902f554a4e378cdba69797f38487</summary>
+
+**Why:** Bind genuine finite64 source review, staged pointer and independently verified actual parser to exact future native proof context; no proof/install/SDK or active source change
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-projection-pipeline-candidate-v2/bind.py --root . --review-ref evidence/qualification/worker-role-projection-actual-source-review-v1/review-ref.json --pointer-ref evidence/qualification/worker-role-projection-actual-source-review-v1/pointer-ref.json --parser-ref evidence/qualification/worker-role-projection-actual-source-review-v1/parser-ref.json --output evidence/qualification/worker-role-projection-bound-contexts/current-v6-1/bound-plan.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T05:28:52.346155+00:00 · **UTC completion:** 2026-11-01T05:28:52.535164+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/2f20902f554a4e378cdba69797f38487/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -236028,3 +236224,10 @@ Read-only diagnostic action `c8b388b37a2445adba456d928f497c0e` succeeded with `D
 Recorded 2026-11-01T04:57:31.304577+00:00
 
 Checkpoint validation: the staged credential-pattern scan covered 1,810 explicit artifact/document files and found no hits. Git whitespace checking reported context whitespace inside frozen diff snapshots and one inherited transaction-test trailing space. Those reviewed snapshot bytes were preserved; this is a formatting warning, not a runtime-test or admission result. Live preparation action `ab5962a08dc84047b81bc77a589bd7de` is excluded from this checkpoint until terminal.
+
+
+### Renewed authentication and live bounded calibration check — 2026-11-01T05:40:40.329009+00:00
+
+The user confirmed browser authentication. A fresh `aws sts get-caller-identity --profile edinburgh-shyam --region us-west-1 --cli-connect-timeout 5 --cli-read-timeout 10` succeeded for account 356764711652, user harsh. The existing bounded calibration process remains live in session 54893; it was polled, not restarted. The ledger currently contains 236 dispatches, 234 outcomes and two resolution records. The four new settled outcomes are Q6/SF2/6144 MB/N1: two conditioning and two retained observations. A third retained observation is still required; no cell completion or full campaign completion is claimed. Active source and admission pointers remain unchanged.
+
+Independent source review rejected the proposed VM preservation helper V1 because its inherited reference matcher ignores VM path-only historical references. A source-only V2 correction and regression tests were delegated; no VM body was uploaded or deleted.

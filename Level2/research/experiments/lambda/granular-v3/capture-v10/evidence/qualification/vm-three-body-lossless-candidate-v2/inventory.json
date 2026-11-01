@@ -1,0 +1,48 @@
+{
+  "actual_operation_approved": false,
+  "files": [
+    {
+      "bytes": 10153,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/preserve.py",
+      "sha256": "3d27ebd8956c9fa471929dc012862fea0cec20a2cb7610d1a23651e6909a379d"
+    },
+    {
+      "bytes": 19878,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/operations.py",
+      "sha256": "8d5a2fad593d274ca358da0249dc4ceb0afe056f86da10f6335bf545bd594ba2"
+    },
+    {
+      "bytes": 3593,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/test_preserve.py",
+      "sha256": "f6e37a4c3b509b772b3c69a8ff559d16a7921324feabef7b1644408b42dbac51"
+    },
+    {
+      "bytes": 3425,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/test_operations.py",
+      "sha256": "4da1412c4f9a5a0c5d747a36a8ab72fcd34072b52254fe2353bb7290bc9177e4"
+    },
+    {
+      "bytes": 2913,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/test_vm_references.py",
+      "sha256": "6f35d3c025d2a1ef1f92df2babf7a6fa2894c9faa514092080568c9c071c85fd"
+    },
+    {
+      "bytes": 7239,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v2/README.md",
+      "sha256": "2b2fbd32d31a3100c74dce50e1275b8aff3b95c13fae73f7705188c409bff95b"
+    }
+  ],
+  "schema_version": 1,
+  "status": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "superseded_revise_ref": {
+    "bytes": 3949,
+    "path": "evidence/qualification/vm-three-body-lossless-independent-review-v1/review.json",
+    "sha256": "6ec99ef36ffd27039e6386e37e6e82047851a12822e7f3fbec565991ef03d228"
+  },
+  "tests": {
+    "passed": 11,
+    "scope": "tiny isolated fixtures, real rg synthetic census; no actual VM body access/cloud/native lock/unlink",
+    "seconds": 0.3,
+    "tool_chunk": "db9bfb"
+  }
+}

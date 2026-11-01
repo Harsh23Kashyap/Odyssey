@@ -1,0 +1,28 @@
+{
+  "created_utc_ns": 1793509447976476000,
+  "first_call_assessment_ref": {
+    "bytes": 12926,
+    "path": "evidence/qualification/calibration-first-call-independent-assessment-v1/assessment.candidate.json",
+    "sha256": "06266f3503962c6b5cfdd4f49a22177bc3ba0b1a8d24ea014cd2c36ad7e16fd7"
+  },
+  "independent_review_ref": {
+    "bytes": 10683,
+    "path": "evidence/qualification/calibration-v5-after-cache2-actual-subject-independent-review-v1/review.json",
+    "sha256": "0cf6154c721801bda0e6c9d19c4936ce7bd613e108e97a63d6cd700fbd48837a"
+  },
+  "max_new_attempts": 50,
+  "previous_batch_assessment_ref": {
+    "bytes": 5143,
+    "path": "evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json",
+    "sha256": "38a8a41fac11a00bd6371e5112ad12f16daa65aed35ee6475c64ae73640d4778"
+  },
+  "previous_batch_independent_ref": {
+    "bytes": 5143,
+    "path": "evidence/qualification/calibration-v4-cache-pause-independent-assessment-v1/assessment.json",
+    "sha256": "38a8a41fac11a00bd6371e5112ad12f16daa65aed35ee6475c64ae73640d4778"
+  },
+  "rationale": "Existing user authorization covers bounded calibration. Genuine fresh V5 producer and independent exact-subject review bind all13 real gates, unchanged settled accounting/caps, exact prior empty cache pause, restored native cache preconditions, and retained qualified runtime. Actual350cleanup and AWSidentity verified. Execution repeats all native checks before any ACK or SDK; no exhausted-cell waiver, refund, blind retry, source change, main-capture admission or reserve access.",
+  "root_execution_only": true,
+  "status": "ROOT_APPROVED_EXACT_BOUNDED_CALIBRATION_CLI_BATCH",
+  "subject_sha256": "197e66d6e999787cd04630e5b204878babc6269d4de1b815585402807bac79da"
+}

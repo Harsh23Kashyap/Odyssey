@@ -1,0 +1,45 @@
+{
+  "actual_proofs_missing": [
+    "approved fixed actual subject",
+    "independent operational source review",
+    "actual archive and complete decoded verification",
+    "conditional S3 PUT and full GET SHA/decode receipt",
+    "independent actual restoration assessment",
+    "exact reclaim authorization"
+  ],
+  "files": [
+    {
+      "bytes": 10153,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v1/preserve.py",
+      "sha256": "3d27ebd8956c9fa471929dc012862fea0cec20a2cb7610d1a23651e6909a379d"
+    },
+    {
+      "bytes": 18557,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v1/operations.py",
+      "sha256": "f37279a2db422d6ec8999678612f825f96c289b678567d50dc1771a8126dfcca"
+    },
+    {
+      "bytes": 3593,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v1/test_preserve.py",
+      "sha256": "f6e37a4c3b509b772b3c69a8ff559d16a7921324feabef7b1644408b42dbac51"
+    },
+    {
+      "bytes": 3425,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v1/test_operations.py",
+      "sha256": "4da1412c4f9a5a0c5d747a36a8ab72fcd34072b52254fe2353bb7290bc9177e4"
+    },
+    {
+      "bytes": 5940,
+      "path": "evidence/qualification/vm-three-body-lossless-candidate-v1/README.md",
+      "sha256": "89fe44bc3070d8446e5058c5f1fea111c2ac7a057b4c42eddea6f130b4a26588"
+    }
+  ],
+  "schema_version": 1,
+  "status": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "test_receipt": {
+    "result": "PASS",
+    "scope": "synthetic temp fixtures only; no actual VM body/hash/cloud/native lock/unlink",
+    "tests": 8,
+    "tool_chunk": "3fcdec"
+  }
+}

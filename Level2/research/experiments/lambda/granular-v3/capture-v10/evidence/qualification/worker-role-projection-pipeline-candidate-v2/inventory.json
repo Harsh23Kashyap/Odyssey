@@ -1,0 +1,131 @@
+{
+  "files": [
+    {
+      "bytes": 11648,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/RUNBOOK.md",
+      "sha256": "d2bcc903b3b77df511583a0f89026cc96c49548d4d3eac96ca4b030d6317276a"
+    },
+    {
+      "bytes": 366,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/TESTS.json",
+      "sha256": "51fcdcd6a503aca732f2da1c054b5488f5b73cbc2ed4cbf2b8135abec4edc046"
+    },
+    {
+      "bytes": 5927,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/bind.py",
+      "sha256": "402ed1c30b66e9b69d3a39e7adce1887ce6f40ebfbb8b5dcd225d049c718eafc"
+    },
+    {
+      "bytes": 1542,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/bind.py.from-v1.diff",
+      "sha256": "ee259d25efea19d1e0ae3713ee003c63f6058ae22c61779926719b4823ef43dc"
+    },
+    {
+      "bytes": 3978,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/check_parser.py",
+      "sha256": "c696d43e4aec1f5406160bbc145e6a115c805680b7b5bb684a9790ae9ba77978"
+    },
+    {
+      "bytes": 1823,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/check_parser.py.from-v1.diff",
+      "sha256": "20060557551a24831d0fe6f0de2fef8c3bde959a3c7fc2641a85df13921a1b24"
+    },
+    {
+      "bytes": 45214,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/composition.json",
+      "sha256": "bd8c4fb80a60d248f82efcfec1a4b11dfc220861a20fb34a7972454bdda003e0"
+    },
+    {
+      "bytes": 850,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/external-dependencies.json",
+      "sha256": "98d48aef57aa8fe706bbe5bb8f50cae17ec8a25e8b7bebdc0018dccc4e86652c"
+    },
+    {
+      "bytes": 1859,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/guard.py",
+      "sha256": "3752e1bba5fd088d5ef456da4b0450b05c93b1d7e8dd0dceaafa72e11394be85"
+    },
+    {
+      "bytes": 7177,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/install_context.py",
+      "sha256": "ff2ae19150eaa331f7f50878b62ace3487882bfeb0c15e4a975e2dfeeb72d1dc"
+    },
+    {
+      "bytes": 1625,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/install_context.py.from-v1.diff",
+      "sha256": "e6ea64f159c373cbd7b6306456bf3003f788fae36e0a47bbfdd7fbc81a6b174a"
+    },
+    {
+      "bytes": 1139,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/projection.py",
+      "sha256": "1432006a6fceb459a5cc2bb7257b5992077cd1eb26d8de28faf46ba2eea5b2e9"
+    },
+    {
+      "bytes": 2831,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/review_subject.py",
+      "sha256": "23d5bb4bab0f4849d8829a7ec45ff0fb6aaa23947f339a28ca77f09111ff8ff1"
+    },
+    {
+      "bytes": 7094,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/run_proof.py",
+      "sha256": "45c14ec0378826728e47b07f731a3f99c5342b6d45e75ac3edeb75ded9b8e3e1"
+    },
+    {
+      "bytes": 4290,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/run_proof.py.from-v1.diff",
+      "sha256": "5e00bfabcd8f5256d3a1cef8add437636b3583ad23172cd190e981178a1c1b47"
+    },
+    {
+      "bytes": 6581,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/subjects.py",
+      "sha256": "fcbd5f78b1f006efe4cc87a6b0e57ffed5f9267e1036f486871c3d8323a3e530"
+    },
+    {
+      "bytes": 6465,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/subjects.py.from-v1.diff",
+      "sha256": "44df08a745c3e5b280a1e7b8388b724f16a0e18f312bc8ad8a22cfd6265ddb5a"
+    },
+    {
+      "bytes": 5936,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/test_authority_join.py",
+      "sha256": "0e6a8da4fdd0e94f9d8ff8bf41e53c0890b04921396f8c30ae1451a9e58a0ef7"
+    },
+    {
+      "bytes": 1993,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/test_bind.py",
+      "sha256": "b19181d3299a469858f43abfd766e790ab53fb9dccf1dccb777dd8cfa5de8c38"
+    },
+    {
+      "bytes": 2823,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/test_guard.py",
+      "sha256": "2cc8c6e6e47154b358d13390d166c134f44222a7df4c8cb7efc8db80703d16cf"
+    },
+    {
+      "bytes": 4360,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/test_projection.py",
+      "sha256": "4373ff018f380320657f2291b70ca9ae8ac47dd2915818618503409303076abb"
+    },
+    {
+      "bytes": 5034,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/test_proof_action.py",
+      "sha256": "58b38f823c64aa2947651c4f72adcb231be9bd61e78440ae619f7e586711a791"
+    },
+    {
+      "bytes": 3280,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/test_source_context.py",
+      "sha256": "7949b6c0bdf986fbf7f8a9fb7702497e8df7fda23d5a9c213ac9e5c2a325d59a"
+    },
+    {
+      "bytes": 2405,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/test_subjects.py",
+      "sha256": "4e38ba8a7d8fad6b03a46bdc126f4976c829500df2b38d62bb5cd81974983b49"
+    },
+    {
+      "bytes": 10961,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/validate.py",
+      "sha256": "2ae922762073e497468becd3dfab656f139610eb2536cdcd84dae1b7e8a79236"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_ACTUAL_REVIEWS_AND_NATIVE_PROOF_REQUIRED"
+}

@@ -1,0 +1,14 @@
+--- rejectedV1/check_parser.py
++++ strictV2/check_parser.py
+@@ -4,7 +4,10 @@
+ from bind import ROOT,HERE,checked,ref,need,REVIEW_STATUS
+ 
+ def check(root,review_ref,pointer_ref):
+- root=Path(root).resolve();comp=json.loads((HERE/'composition.json').read_bytes());rows={x['active_path']:x for x in comp['source_files']};contract_raw=checked(root,rows['python/calibration_epoch_auditor_contract.json']['candidate_ref']);contract=json.loads(contract_raw);review=json.loads(checked(root,review_ref));pointer=json.loads(checked(root,pointer_ref));inventory_ref=ref(root,str((HERE/'inventory.json').relative_to(root)))
++ root=Path(root).resolve()
++ from subjects import COMPOSITION_SHA
++ import hashlib
++ raw=(HERE/'composition.json').read_bytes();need(hashlib.sha256(raw).hexdigest()==COMPOSITION_SHA,'EXACT_FROZEN_COMPOSITION_REQUIRED');comp=json.loads(raw);rows={x['active_path']:x for x in comp['source_files']};contract_raw=checked(root,rows['python/calibration_epoch_auditor_contract.json']['candidate_ref']);contract=json.loads(contract_raw);review=json.loads(checked(root,review_ref));pointer=json.loads(checked(root,pointer_ref));inventory_ref=ref(root,str((HERE/'inventory.json').relative_to(root)))
+  need(review.get('status')==REVIEW_STATUS and review.get('source_contract_ref')==dict(rows['python/calibration_epoch_auditor_contract.json']['candidate_ref'],path='python/calibration_epoch_auditor_contract.json'),'ACTUAL_REVIEW_CONTRACT_JOIN')
+  need(pointer=={'review_ref':review_ref}and review.get('source_inventory_ref')==inventory_ref,'ACTUAL_POINTER_INVENTORY_JOIN')
+  need(len(contract['managed_source_hashes'])==64 and review.get('managed_source_hashes')==contract['managed_source_hashes']and review.get('controller_only_dependency_refs')==comp['controller_only_dependency_refs'],'ACTUAL_FULL_REVIEW_SUBJECTS')

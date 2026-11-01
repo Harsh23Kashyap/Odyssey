@@ -1,0 +1,11 @@
+--- rejectedV1/bind.py
++++ strictV2/bind.py
+@@ -38,6 +38,8 @@
+  by_name={r['expected_active_path']:r['candidate_ref']for r in rows}
+  for name,h in contract['managed_source_hashes'].items():need(by_name[name]['sha256']==h,'MANAGED_CANDIDATE_CHANGED')
+  value={'schema_version':1,'status':'GENUINE_REVIEW_BOUND_SOURCE_PROOF_INPUTS_NOT_ACTUAL_PROOF','bundle_inventory_ref':inventory_ref,'candidate_source_rows':rows,'changed_source_rows':changed,'genuine_source_review_ref':review_ref,'genuine_pointer_ref':pointer_ref,'independent_parser_ref':parser_ref,'historical_review_ref':composition['historical_review_ref'],'controller_only_dependency_refs':composition['controller_only_dependency_refs'],'baseline_source_freeze_ref':composition['baseline_source_freeze_ref'],'baseline_build_ref':composition['baseline_build_ref'],'baseline_pointer_ref':composition['baseline_pointer_ref'],'output_directory':str(relative.parent/'proof'),'tool_refs':{n:ref(root,str((HERE/n).relative_to(root)))for n in ('validate.py','subjects.py','guard.py','projection.py','bind.py','run_proof.py','check_parser.py','install_context.py','review_subject.py')},'runtime_identity':json.loads(checked(root,by_name['python/calibration_epoch_runtime_binding.json']))['runtime_identity'],'future_native_proof_claimed':False}
++ from subjects import resolve_composition
++ resolve_composition(root,value)
+  out.parent.mkdir(parents=True);(out.parent/'proof').mkdir()
+  with out.open('xb')as f:f.write(canonical(value));f.flush();os.fsync(f.fileno())
+  return ref(root,output)

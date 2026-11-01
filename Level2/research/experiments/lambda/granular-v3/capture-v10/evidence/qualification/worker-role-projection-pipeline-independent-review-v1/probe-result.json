@@ -1,0 +1,15 @@
+{
+  "reviewed_projection_candidate_ref": {
+    "bytes": 24037,
+    "path": "evidence/qualification/worker-role-projection-source-transition-candidate-v1/candidate/python/worker_roles.py",
+    "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+  },
+  "installer_operation_after_ref": {
+    "path": "unreviewed-worker.py",
+    "bytes": 1,
+    "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  "authority_accepted_unjoined_ref": true,
+  "descriptor_validation_mocked": true,
+  "actual_proof_or_install": false
+}

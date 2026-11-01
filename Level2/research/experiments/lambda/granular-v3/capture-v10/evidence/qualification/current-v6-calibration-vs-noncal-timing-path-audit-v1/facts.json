@@ -1,0 +1,93 @@
+{
+  "actual_sdk_calls": 0,
+  "full_eta_estimated": false,
+  "metadata_counts": {
+    "current_source_artifacts": 45970,
+    "historical_logical_bytes_per_direct_source_paths_validation": 761977761,
+    "historical_source_refs": 21118
+  },
+  "per_calibration_admit_static_lower_bounds": {
+    "RuntimeContext.verify_current": 2,
+    "archive.verify_sources": 2,
+    "current_source_map_full_hash_loops": 3,
+    "direct_or_verify_sources_transitive_epoch_source_paths": 5,
+    "historical_binding_reconstruction": 2,
+    "previous8e_source_map_full_hash_loops": 1,
+    "retained4e_archived_source_map_full_hash_loops": 2
+  },
+  "protected_data_read": false,
+  "runtime_validators_executed": false,
+  "source_refs": [
+    {
+      "bytes": 179855,
+      "path": "python/controller.py",
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "bytes": 86417,
+      "path": "python/campaign.py",
+      "sha256": "16f43414a54d2b242930887027cc23724b254966904517387d6428039cb6cd33"
+    },
+    {
+      "bytes": 22679,
+      "path": "python/archive.py",
+      "sha256": "bd639262da94e6208fecb6b636229950ff8af8e0cb4ea935351f204e62e4bba1"
+    },
+    {
+      "bytes": 24281,
+      "path": "python/calibration_epoch_admission.py",
+      "sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37"
+    },
+    {
+      "bytes": 9982,
+      "path": "python/calibration_epoch_runtime.py",
+      "sha256": "0d1e4f5ec9e7ea539f2fa2abc4dd5f5958b2fc2805648cff896c60ad82691f87"
+    },
+    {
+      "bytes": 2993,
+      "path": "python/calibration_epoch_reference_map.py",
+      "sha256": "ea6bdf14ccbdff7ff8e6b492a1640efb8adbc4050f969c68fec2d1df56cfdd9f"
+    },
+    {
+      "bytes": 93199,
+      "path": "python/archive_auditor_session.py",
+      "sha256": "ff3e9294a77ab2f4325287e4e3a4c0ce7e103d20f25b63f7d1d20f0bcc628858"
+    },
+    {
+      "bytes": 57700,
+      "path": "python/remote_archive.py",
+      "sha256": "867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190"
+    },
+    {
+      "bytes": 20314,
+      "path": "python/input_archive.py",
+      "sha256": "c0073a90e05ceb6972b7c031ae4ce1e3ea60627debf0b04eb5e05b709b48f383"
+    },
+    {
+      "bytes": 40117,
+      "path": "python/budget_policy.py",
+      "sha256": "0b7a789120623e6b3b7673ed4a7bb0a4a2d8374af898df6d591261957bcd0e54"
+    },
+    {
+      "bytes": 10405,
+      "path": "python/presend_resolution.py",
+      "sha256": "d98b8b80f284e7cee686532e47d17b849e7ca5bf112ebfc5cc627d9b8de31c51"
+    },
+    {
+      "bytes": 17288,
+      "path": "evidence/qualification/calibration-epoch-controller-candidate-v5/epoch_candidate.py",
+      "sha256": "0afcf1fe63e80a46531128cba52e1800510d7993572c1e4863a0dbc5b42bd4b3"
+    },
+    {
+      "bytes": 806,
+      "path": "evidence/actions/83d52a90dedd438ab1af0be75b16f2bc/terminal.json",
+      "sha256": "52467b54acc9cb4bbe954afbe2740ed8dc57c37258e48f0851afb0571aca48fd"
+    },
+    {
+      "bytes": 103200,
+      "path": "evidence/qualification/calibration-v5-live-host-diagnostic-v1/process-sample.txt",
+      "sha256": "468817bc1a128058c29da0f8c7d1043004b9c7d7a1922e825159e40392486cc8"
+    }
+  ],
+  "status": "READ_ONLY_STATIC_CALL_PATH_AUDIT_NOT_TIMING_BENCHMARK"
+}

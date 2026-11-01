@@ -1,0 +1,36 @@
+--- rejectedV1/run_proof.py
++++ strictV2/run_proof.py
+@@ -1,13 +1,14 @@
+ """Root-only actual proof ActionReceipt bridge; no success before child succeeds."""
+ import argparse,hashlib,json,sys
+ from pathlib import Path
+-from subjects import configure_bound,load_bound,checked
++from subjects import configure_bound,load_bound,checked,resolve_composition
+ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+ def need(v,c):
+  if not v:raise ValueError(c)
+ def ref(path):
+  raw=path.read_bytes();return {'path':str(path.relative_to(ROOT)),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+ def derive(plan,raw,mapref):
++ resolve_composition(ROOT,plan)
+  result=json.loads(checked(ROOT,raw));native=json.loads(checked(ROOT,mapref));need(len(native)==24413 and len(result.get('passes',[]))==2,'ACTUAL_TWO_FRESH_24413_PASSES_REQUIRED')
+  h=hashlib.sha256((json.dumps(native,sort_keys=True,separators=(',',':'))+'\n').encode()).hexdigest()
+  for index,row in enumerate(result['passes'],1):need(row.get('pass')==index and row.get('native_input_files')==24413 and row.get('native_map_sha256')==h,'ACTUAL_NATIVE_MAP_BINDING')
+@@ -20,7 +21,7 @@
+  for reference in [*[r['candidate_ref']for r in plan['candidate_source_rows']],*plan['tool_refs'].values(),plan['bundle_inventory_ref'],plan['genuine_pointer_ref'],plan['genuine_source_review_ref'],plan['independent_parser_ref'],plan['baseline_source_freeze_ref'],plan['baseline_build_ref']]:checked(ROOT,reference)
+  return {'status':'DERIVED_PROJECTED_NATIVE_EQUALITY_NOT_INSTALLED_QUALIFICATION','native_input_count':24413,'native_inputs_equal':True,'composition_inventory_ref':plan['bundle_inventory_ref'],'staged_pointer_ref':plan['genuine_pointer_ref'],'source_review_ref':plan['genuine_source_review_ref'],'bound_plan_sha256':plan['bound_plan_sha256'],'raw_result_ref':raw,'native_map_ref':mapref,'two_fresh_passes':True,'cloud_admission':False}
+ def execute(bound,expected):
+- configure_bound(bound,expected);plan=load_bound(ROOT);output=ROOT/plan['output_directory'];need(output.is_dir()and not any(output.iterdir()),'EMPTY_EXCLUSIVE_PROOF_OUTPUT_REQUIRED')
++ configure_bound(bound,expected);plan=load_bound(ROOT);resolve_composition(ROOT,plan);output=ROOT/plan['output_directory'];need(output.is_dir()and not any(output.iterdir()),'EMPTY_EXCLUSIVE_PROOF_OUTPUT_REQUIRED')
+  sys.path.insert(0,str(ROOT/'python'));from actions import run_action,subprocess_checked,atomic_create_json
+  command=[sys.executable,'-B',str(HERE/'validate.py'),'--bound-plan',bound,'--bound-plan-sha256',expected]
+  def callback(directory):
+@@ -29,7 +30,7 @@
+   return {'artifact_paths':[ROOT/raw['path'],ROOT/mapref['path'],path],'proof_status':derived['status']}
+  return run_action(ROOT,'worker-role-projected-native-equality',command,callback,inputs=[ROOT/bound,*[ROOT/r['path']for r in plan['tool_refs'].values()]],why='Two fresh current/retained/projected native passes; no cloud or installed qualification')
+ def descriptor(bound,expected,terminal_ref):
+- configure_bound(bound,expected);plan=load_bound(ROOT);terminal=json.loads(checked(ROOT,terminal_ref));directory=ROOT/terminal_ref['path'];need(directory.name=='terminal.json'and directory.parent.parent==ROOT/'evidence/actions','EXACT_ACTION_TERMINAL_NAMESPACE')
++ configure_bound(bound,expected);plan=load_bound(ROOT);resolve_composition(ROOT,plan);terminal=json.loads(checked(ROOT,terminal_ref));directory=ROOT/terminal_ref['path'];need(directory.name=='terminal.json'and directory.parent.parent==ROOT/'evidence/actions','EXACT_ACTION_TERMINAL_NAMESPACE')
+  directory=directory.parent;started=json.loads((directory/'started.json').read_bytes());child=json.loads((directory/'native-proof-started.json').read_bytes());exited=json.loads((directory/'native-proof-exit.json').read_bytes())
+  command=terminal.get('argv');need(isinstance(command,list)and len(command)==7 and command[1:]==['-B',str(HERE/'validate.py'),'--bound-plan',bound,'--bound-plan-sha256',expected],'EXACT_RECORDED_PROOF_COMMAND')
+  need(terminal.get('status')=='SUCCEEDED'and terminal.get('exit_code')==0 and terminal.get('operation')=='worker-role-projected-native-equality'and started.get('argv')==child.get('argv')==exited.get('argv')==command and exited.get('exit_code')==0,'ACTUAL_SUCCESSFUL_ACTION_AND_CHILD_REQUIRED')

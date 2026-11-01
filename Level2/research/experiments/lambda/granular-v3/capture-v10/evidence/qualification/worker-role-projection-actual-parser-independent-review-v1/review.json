@@ -1,0 +1,75 @@
+{
+  "active_pointer_ref_unchanged": {
+    "bytes": 233,
+    "path": "python/calibration_epoch_auditor_review.json",
+    "sha256": "fecb4c0787b131e741f4c288bc700cc01e5407419843d6abfe365c2c9484f5f7"
+  },
+  "candidate_inventory_sha256": "8901ea7aa1828d225a6017a2848a191b9ec3afe8a91ddc4c89243600842db644",
+  "checks": [
+    "Genuine root review/status/expectedcanonicalcontract ref matches actual87accandidate,64hashes and pipeline inventory8901; finite11dependencies exact.",
+    "Actual candidate admission.review_dependency_paths accepts temporary canonical contract/pointer/genuine review; changing contract/pointer/review independently refuses.",
+    "Actual presend.dependency_paths/source_paths accepts exact11byte-verified dependencies.",
+    "Own direct python3-B checker rerun with these same actual refs exited0; no mock parser or rewritten contract used.",
+    "Installed oldpointerfecb remains unchanged; root source review records no nativeproof/cloud/install approval."
+  ],
+  "cloud_admission": false,
+  "contract_sha256": "87ac82756bb5196ca208930edc95b5cd30e389565ca3ecebc7e33a7e40960c5b",
+  "findings": [],
+  "installation_approved": false,
+  "limits": [
+    "Expected future canonical sourcecontract identity is not installed qualification.",
+    "No actual twofresh24413nativeproof/workerZIPcheck/boundcontext/install/SDK/lock/gate/source changes performed.",
+    "This is the independent finite parser review required for future binding, not root proof execution or installation approval."
+  ],
+  "native_equality_proven": false,
+  "parser_tool_ref": {
+    "bytes": 3978,
+    "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/check_parser.py",
+    "sha256": "c696d43e4aec1f5406160bbc145e6a115c805680b7b5bb684a9790ae9ba77978"
+  },
+  "pointer_ref": {
+    "bytes": 224,
+    "path": "evidence/qualification/worker-role-projection-actual-source-review-v1/staged-pointer.json",
+    "sha256": "f69d26515a5b8324abcbfb9e1af829c00fd06851f71aa20b229296c7236a7f7d"
+  },
+  "producer_evidence_refs": [
+    {
+      "bytes": 1278,
+      "path": "evidence/actions/f7b6a4e57170496fb6ee2247e9850490/terminal.json",
+      "sha256": "6788cc413ce5cc20199ea8448436ef7250d97e205eda443a6401c4612f57ebe8"
+    },
+    {
+      "bytes": 814,
+      "path": "evidence/actions/f7b6a4e57170496fb6ee2247e9850490/command-started.json",
+      "sha256": "594ed6576179931d2cd636980de8255bc73819e405a2b28072e8630af282bc36"
+    },
+    {
+      "bytes": 852,
+      "path": "evidence/actions/f7b6a4e57170496fb6ee2247e9850490/command-exit.json",
+      "sha256": "eb711e7000554c58b8c596d525b99aedd8e904b164edaafa1d5cbc281bc12a7f"
+    },
+    {
+      "bytes": 860,
+      "path": "evidence/actions/f7b6a4e57170496fb6ee2247e9850490/command.stdout.log",
+      "sha256": "f843d8f820639a91ad44365c18afaa6506d46d63127cbb90c04a1150d967550c"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/actions/f7b6a4e57170496fb6ee2247e9850490/command.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "review_ref": {
+    "bytes": 14074,
+    "path": "evidence/qualification/worker-role-projection-actual-source-review-v1/review.json",
+    "sha256": "e60b3a20f8c8680401eaf2069680458810124eba2d52971518f52c92959cb84a"
+  },
+  "schema": "FINITE_SOURCE_PARSER_REVIEW_V1",
+  "status": "GO_SOURCE_ONLY",
+  "test_result": {
+    "actual_root_action": "f7b6a4e57170496fb6ee2247e9850490",
+    "exit_code": 0,
+    "independent_direct_rerun_exit_code": 0,
+    "scope": "Actual64candidate/ref joins and actual admission/presend parser against temporary projection using genuine review/pointer; no installed mutation."
+  }
+}
