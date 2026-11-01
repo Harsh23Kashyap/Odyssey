@@ -11,7 +11,7 @@
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
 - **Local repair verification:** the genuine two-pass proof matched 24,413 native inputs; strong descriptor, context and installed 25-file transaction passed independent verification. Ordinary prepare/reference checks and all 593 Python plus offline Rust/recorder suites passed. Four unreferenced reproducible host-test debug caches were removed after testing; all qualification outputs and native artifacts were preserved and free space recovered above 48 GiB.
 - **Qualification renewal:** actual canonical issuance `9c249e6ee55d4f74a56ec67007a07525` passed; current canonical SHA is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`, preserving 1,607 original evidence entries and adding six. Input and input-head gates renewed through actual archived-evidence validators, preserving 32 full-GET proofs without fresh downloads. Current forecast action `5e73e65684c34db1afd7fc9ec7775e0c` passed. No cloud admission is implied.
-- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress inspection passed (14 complete, two confirmed infeasible); its zero-dispatch gate application is running. Platform and remaining gates must still pass before measurements. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
+- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform collection is running; platform and remaining gates must still pass before measurements. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
 
 This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T22:43:33.256273+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
@@ -126671,6 +126671,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | fedbb0030ecb467a96d93b7188530827 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/fedbb0030ecb467a96d93b7188530827/terminal.json) |
 | 7a5cb54de0744e899de46b2bfbedfced | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7a5cb54de0744e899de46b2bfbedfced/terminal.json) |
 | ef3ae902368344498382a7e56e0864c5 | readiness | SUCCEEDED | [receipt](capture-v10/evidence/actions/ef3ae902368344498382a7e56e0864c5/terminal.json) |
+| 118518ed7ff344429b5f2167a10b1d74 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/118518ed7ff344429b5f2167a10b1d74/terminal.json) |
+| 67f282a0a4554b2e8f79c33ff5b8039c | stress | SUCCEEDED | [receipt](capture-v10/evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -230685,6 +230687,72 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/ef3ae902368344498382a7e56e0864c5/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 118518ed7ff344429b5f2167a10b1d74</summary>
+
+**Why:** Apply independently reviewed stress zero-dispatch gate renewal after genuine readiness renewal and successful14complete2infeasible stress inspection
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py --block stress --pins evidence/qualification/calibration-zero-renewal-subjects-v4/actual-minimal-v6-1/pins.json --pins-sha 90cf8887ec31a66d7ca7386d671937e2fa4e0177b2277f67d498837be52d5716 --apply --review evidence/qualification/calibration-zero-actual-pins-independent-review-v6/review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T03:02:15.718911+00:00 · **UTC completion:** 2026-11-01T03:26:26.208142+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/118518ed7ff344429b5f2167a10b1d74/terminal.json)
+
+</details>
+
+<details><summary>stress · SUCCEEDED · 67f282a0a4554b2e8f79c33ff5b8039c</summary>
+
+**Why:** Execute genuine native zero-work run_block with query/auditor dispatch entrypoints disabled and before/after ledger identities checked. No timing rows or attempts are added; live configuration/archive reads remain normal validation.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpYdoHy9/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-epoch-zero-dispatch-renewal-v4/renew_zero.py' --block stress --apply --review evidence/qualification/calibration-zero-actual-pins-independent-review-v6/review.json --pins '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/calibration-zero-renewal-subjects-v4/actual-minimal-v6-1/pins.json' --pins-sha 90cf8887ec31a66d7ca7386d671937e2fa4e0177b2277f67d498837be52d5716
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T03:12:34.567837+00:00 · **UTC completion:** 2026-11-01T03:26:26.081603+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "stress",
+  "carried_complete_cells": 0,
+  "completed_cells": 14,
+  "exhausted_cells": 2,
+  "new_attempts": 0,
+  "state": "CAPTURE_COMPLETE"
+}
+```
+
+- [Artifact: evidence/raw/stress.jsonl](capture-v10/evidence/raw/stress.jsonl) · SHA-256 `e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b`
+- [Artifact: evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/ledger-before.json](capture-v10/evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/ledger-before.json) · SHA-256 `175b5d5d827c30b59e685cc5fbd1d01f873e3f000e3d420b5033b4a9ecd2c894`
+- [Artifact: evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/ledger-after.json](capture-v10/evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/ledger-after.json) · SHA-256 `175b5d5d827c30b59e685cc5fbd1d01f873e3f000e3d420b5033b4a9ecd2c894`
+- [Artifact: evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/native-preflight.json](capture-v10/evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/native-preflight.json) · SHA-256 `61456a0a9a87507c870de2a608145f476913f0149a303db7e0de23a234921006`
+- [Artifact: evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/native-result.json](capture-v10/evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/native-result.json) · SHA-256 `a38b18a8ccea157459cfda670a52af55652a6096c0dc574213abfda2985b65b1`
+
+[Machine receipt](capture-v10/evidence/actions/67f282a0a4554b2e8f79c33ff5b8039c/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -235305,3 +235373,18 @@ The actual native result under action `ef3ae902368344498382a7e56e0864c5` is dura
 ### Readiness gate genuinely renewed; stress application started — 2026-11-01T03:02:25.928259+00:00
 
 Outer readiness action `fedbb0030ecb467a96d93b7188530827` and native action `ef3ae902368344498382a7e56e0864c5` succeeded. The actual readiness gate now points to that native terminal. Its result is CAPTURE_COMPLETE, 40 completed cells, zero exhausted cells and zero new attempts; the saved guard evidence confirms unchanged query/auditor ledgers and forbidden query entry, auditor start and Lambda Invoke. All post-native context checks passed before issuance. The previously reviewed stress zero-dispatch application has now started after successful readiness and stress inspection. No stress renewal or main campaign admission is claimed yet.
+
+
+### Stress renewal reached native zero-work step — 2026-11-01T03:14:06.447565+00:00
+
+The original stress application remains live. Native action `67f282a0a4554b2e8f79c33ff5b8039c` has saved its native-preflight and protected ledger-before evidence. No native-result or terminal was present at inspection. Readiness remains genuinely renewed; stress gate success is not inferred from entering this step. Query/auditor invocation denial remains part of the reviewed wrapper.
+
+
+### Native stress returned complete with zero attempts — 2026-11-01T03:20:45.968576+00:00
+
+Native action `67f282a0a4554b2e8f79c33ff5b8039c` has durably saved CAPTURE_COMPLETE: 14 completed cells, two exhausted cells matching the previously inspected confirmed-infeasible cases, and zero new attempts. Root verified that all seven ledger-before/after snapshots are identical. The enclosing reviewed application is still performing final post-native context/deployment checks; the stress gate is not yet claimed renewed. These two infeasible cells remain explicit, rather than being turned into successful zero-duration samples.
+
+
+### Stress gate renewed and platform joins started — 2026-11-01T03:26:42.716763+00:00
+
+Stress outer action `118518ed7ff344429b5f2167a10b1d74` and native `67f282a0a4554b2e8f79c33ff5b8039c` succeeded. The actual stress gate now binds the successful native terminal: CAPTURE_COMPLETE, 14 completed cells, two exhausted confirmed-infeasible cells and zero new attempts. Guard evidence confirms unchanged query/auditor ledgers and prohibited query/auditor/Lambda invocation entry points. All final context checks passed. Ordinary readiness platform collection has started to rejoin existing AWS records; no platform gate or new measurement is yet claimed.

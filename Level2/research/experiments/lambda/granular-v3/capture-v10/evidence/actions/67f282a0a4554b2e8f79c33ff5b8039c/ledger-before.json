@@ -1,0 +1,51 @@
+{
+  "calibration_queries": {
+    "bytes": 31372133,
+    "dispatches": 232,
+    "exists": true,
+    "records": 464,
+    "sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb"
+  },
+  "job_ledger_path": {
+    "bytes": 85897,
+    "dispatches": 0,
+    "exists": true,
+    "records": 281,
+    "sha256": "3c06d53f67bca854c7f5ea46de6088ec5a2913dbfa45e1769beaeb81dd5bd178"
+  },
+  "job_registry_path": {
+    "bytes": 85897,
+    "dispatches": 0,
+    "exists": true,
+    "records": 281,
+    "sha256": "3c06d53f67bca854c7f5ea46de6088ec5a2913dbfa45e1769beaeb81dd5bd178"
+  },
+  "job_status_path": {
+    "bytes": 177785,
+    "dispatches": 0,
+    "exists": true,
+    "records": 280,
+    "sha256": "482f5c61b4fda0778559f9b58311ac86f4789c79b5302f24513dca71040b009d"
+  },
+  "readiness_queries": {
+    "bytes": 27262026,
+    "dispatches": 50,
+    "exists": true,
+    "records": 100,
+    "sha256": "df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8"
+  },
+  "session_ledger_path": {
+    "bytes": 107601,
+    "dispatches": 74,
+    "exists": true,
+    "records": 148,
+    "sha256": "9d4dc12f9df2fe204b08c833ff2a4f12ed3876b9b962e9998d4f9c62aa47b9ce"
+  },
+  "stress_queries": {
+    "bytes": 11739882,
+    "dispatches": 18,
+    "exists": true,
+    "records": 36,
+    "sha256": "e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b"
+  }
+}
