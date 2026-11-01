@@ -1,0 +1,13 @@
+{
+  "status": "READ_ONLY_OBSERVATION_NO_REPACK_OR_DELETE",
+  "observed_at": "2026-11-01T06:20:29.429972+00:00",
+  "command": [
+    "git",
+    "count-objects",
+    "-v"
+  ],
+  "stdout": "count: 7102\nsize: 711668\nin-pack: 180517\npacks: 4\nsize-pack: 12372950\nprune-packable: 0\ngarbage: 5\nsize-garbage: 106428\n",
+  "stderr": "warning: garbage found: .git/objects/59/tmp_obj_IjOpp5\nwarning: garbage found: .git/objects/b8/tmp_obj_UJzwOn\nwarning: garbage found: .git/objects/bf/tmp_obj_5mzhPh\nwarning: garbage found: .git/objects/c3/tmp_obj_VVKiOx\nwarning: garbage found: .git/objects/f0/tmp_obj_wMoolv\n",
+  "interpretation": "Loose-object size is reported in KiB. Existing packs and five Git-reported temporary garbage objects remain unchanged. This is a possible later space-recovery path, not proof of recoverable bytes or authorization to prune history.",
+  "next_check": "After live controller releases its lock, consider a bounded incremental repack without -a or prune; preserve refs, HEAD, worktree and all object availability. No actual repack ran."
+}
