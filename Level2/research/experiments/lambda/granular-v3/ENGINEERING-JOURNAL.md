@@ -241430,3 +241430,8 @@ Observed at 2026-11-01T18:52:44.202560+00:00. Goal tracker is active. The existi
 Completed source, review, backup benchmark, engineering journal and study-guide changes were committed as `8bb6ccf6b` and pushed successfully to `origin/codex/lambda-granular-v3-r10`. Git reported the remote advancing from `321b7f78c` to `8bb6ccf6b`. Unrelated working changes were left untouched.
 
 The additional147 independent reviewer prepared [the pre-execution procedure](capture-v10/evidence/qualification/additional-147-gzip-v2-preexecution-checklist-v1/CHECKLIST.md), SHA-256 `b5b0f2d736f34c1ddc32418aeb2e7a3dca921f1f24d4a8755c2a13b21a154ed2`. It is procedure only: MAIN must settle first, preservation requires a distinct root review, and reclaim requires complete remote restoration evidence and its own consumed review. The 15 pinned gate authorities must remain unchanged until that cohort settles.
+
+
+### Terminal-dependent backup review prepared
+
+2026-11-01T18:55:26.453370+00:00: The independent reviewer prepared `capture-v10/evidence/qualification/compiler-cache-gzip-preservation-review-tool-v1/` (inventory SHA-256 `4daddcd5637b829a8690a3d24d7378fc6e52df26485cda0277c7bb29708af0a6`). Root read its full script and README. A direct negative check, `PYTHONDONTWRITEBYTECODE=1 python3 -B evidence/qualification/compiler-cache-gzip-preservation-review-tool-v1/review.py`, from capture-v10 exited 1 with `AWAIT_GENUINE_NATIVE_TERMINAL`, before operational imports, as expected while MAIN38ca is live. This proves premature-review refusal only, not the full successful review path. The latest observed transaction had 645 DONE records and no FAILED or terminal record. Session91604 remains live. No duplicate S3 GET, cache deletion, or Lambda dispatch was performed.

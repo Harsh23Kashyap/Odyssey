@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "bytes": 1325,
+      "path": "evidence/qualification/compiler-cache-gzip-preservation-review-tool-v1/README.md",
+      "sha256": "9a57d242ed0b9e26e6f55fa19e56cbdf099f6c014fe6a8c756a8e10c39c511fc"
+    },
+    {
+      "bytes": 4372,
+      "path": "evidence/qualification/compiler-cache-gzip-preservation-review-tool-v1/review.py",
+      "sha256": "e6035628270258f7319691c751d0cf57d034cd2dcec6aed4df19428dce1ec5cd"
+    }
+  ],
+  "scope": "PREPARATION_ONLY_NOT_ACTUAL_PROOF"
+}
