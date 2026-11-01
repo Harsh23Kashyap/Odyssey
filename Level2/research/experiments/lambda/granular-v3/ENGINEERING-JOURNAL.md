@@ -11,10 +11,10 @@
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
 - **Installed repair and local qualification passed; campaign renewals pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The new source freeze and build passed as recorded below; historical runtime identities remain distinct and main campaign admission is not yet granted.
 - **Current local work:** full native local qualification `9719bcb75a4943fcb2aca8b0a20ec4a4` and outer `1c5263ba4545478d9734e2bde1c49807` succeeded. Results: 593 Python, 360 workspace Rust, 10 fixed-heap, 19 shared-ring and 84 recorder tests passed, zero failures/ignored. Independent review `worker-role-timing-platform-actual-local-qualification-independent-review-v1/review.json` checked all 57 output hashes and 20 references. Source freeze `c5d6ce7a18b346a5a094edfb8d16ea25` and build `ddb78f2bfad84c6dbf4a2c985ac715d7` succeeded. Actual source hash is `03ce4d2a44da9deacdf8cd571a3658bcfddbd048f5ce1e9b3a5c1ca77835ab25`; actual build-manifest hash is `e313a4ba2363b743d478412d5ebf9c637243aaf7d29c3616ff4b3e3a1bddf7b5`. Canonical issuance `20666dddab134720bfb220f466fbf397` succeeded with 1,619 evidence rows and SHA `797973fc7578ad735a3450904db1cd9a34ef6538b2f3c4eb8f09f712c0e4acbe`; main admission remains false. Forecast renewed and read-only AWS identity check passed. Input gates and generic retained-runtime deployment adoption passed. The V2 calibration adoption attempt failed before any successful resource read because its restrictive API guard omitted the native sign-in token-refresh operation. No query ran. V3 actual deployment adoption passed as native action `9cdd8266e7bb477f8cd9f8f740c4dbdc`: ten exact resource/identity reads, one metadata-only native authentication refresh, zero query invocations. Independent actual-settlement review passed; zero-dispatch readiness/stress, platform and full qualification renewals remain pending.
-- **Next dependencies:** Additional147 preservation/reclaim and independent checks passed; measured post-free space49,957,240,832B remained below51,539,607,552B. Original38ca and its continuationed318 are both FAILED. Independent reconciliation establishes1049 contiguous completed proofs (928original+121new), with index1049 unresolved and its12,503,174B spool retained. All1643main originals remain present and match recorded metadata. A bounded per-operation-journaled S3-only recovery version is being implemented to reconcile transient connection failures using conditional writes/full readbacks, without automatic Lambda query retries or fake PUT-success/request IDs. No main reclaim is authorized yet. After complete proof/reclaim and measured sufficient headroom, renew zero-dispatch readiness/stress/platform/operator/calibration gates and finish overhead/fault qualification before auxiliary/discovery/model/confirmation/reserve.
+- **Next dependencies:** Additional147 preservation/reclaim and independent checks passed; measured post-free space49,957,240,832B remained below51,539,607,552B. Original38ca and its continuationed318 are both FAILED. Independent reconciliation establishes1049 contiguous completed proofs (928original+121new), with index1049 unresolved and its12,503,174B spool retained. All1643main originals remain present and match recorded metadata. Bounded per-operation-journaled V4 passed16 native synthetic tests and independent source/actual-plan review. Native preservation320d64309df042f198873228762ec6a9 is live: full original preflight passed,1049historical proofs carried, identity checked, first conditional PUT and complete GET returned actualHTTP200/zeroSDKretries; six fresh files now have complete proofs, with no terminal or failure yet. This is S3-only recovery, without automatic Lambda query retries or fake PUT-success/request IDs. No main reclaim is authorized yet. After complete proof/reclaim and measured sufficient headroom, renew zero-dispatch readiness/stress/platform/operator/calibration gates and finish overhead/fault qualification before auxiliary/discovery/model/confirmation/reserve.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
-Updated from current evidence at 2026-11-01T20:37:13.812097+00:00. This panel summarizes checkpoints; it grants no new admission.
+Updated from current evidence at 2026-11-01T20:54:23.497795+00:00. This panel summarizes checkpoints; it grants no new admission.
 <!-- CURRENT ENGINEERING STATE END -->
 
 ## Read this first: the experiment in plain English
@@ -126857,6 +126857,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 9fbf1ff9fc11413cb4d89e0e1bb63261 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/9fbf1ff9fc11413cb4d89e0e1bb63261/terminal.json) |
 | 1d1ddc02692b47cea429a79a1614ea52 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/1d1ddc02692b47cea429a79a1614ea52/terminal.json) |
 | bada4bea84cf43e8a9c60aeb5f506f6b | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/bada4bea84cf43e8a9c60aeb5f506f6b/terminal.json) |
+| 320d64309df042f198873228762ec6a9 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/320d64309df042f198873228762ec6a9/started.json) |
+| e8c94690af584dd2bcbb259f017f03c0 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e8c94690af584dd2bcbb259f017f03c0/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -237284,6 +237286,60 @@ python3 -B evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/
 
 
 [Machine receipt](capture-v10/evidence/actions/bada4bea84cf43e8a9c60aeb5f506f6b/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · STARTED / NO TERMINAL RECEIPT · 320d64309df042f198873228762ec6a9</summary>
+
+**Why:** Exact1049 historical/594 bounded fresh S3 maintenance only, no Lambda/query retry.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpQc9EY1/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/continue_cache.py' --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --plan-ref '{"bytes":1759186,"path":"evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/actual-outer-plan.json","sha256":"dc73cce8ed20152cbeb97eb59795e047228ef7c9a231b58a94410f5dce343d37"}' --review-ref '{"bytes":353,"path":"evidence/qualification/compiler-cache-gzip-continuation-candidate-v4/root-preserve-review.json","sha256":"33779b1d5376c99aec21d45ac7c4a9114fd0cb4dbe208ef9a00502dbe16cb3ad"}' --preserve --transaction-relative evidence/qualification/compiler-cache-gzip-bounded-continuation-transactions/actual-preserve-v4-1
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T20:51:19.240432+00:00 · **UTC completion:** not recorded
+
+**Actual status:** STARTED / NO TERMINAL RECEIPT; **exit code:** not recorded
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/320d64309df042f198873228762ec6a9/started.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · e8c94690af584dd2bcbb259f017f03c0</summary>
+
+**Why:** Validate read-only terminal-audit refusal and complete-vector fixtures without accessing live preservation results as final
+
+**Command:**
+
+~~~sh
+python3 -B -Werror -m unittest discover -s evidence/qualification/main-bounded-preservation-review-tool-v1 -p 'test_*.py'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T20:53:45.305120+00:00 · **UTC completion:** 2026-11-01T20:53:45.401235+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/e8c94690af584dd2bcbb259f017f03c0/terminal.json)
 
 </details>
 <!-- CAPTURE-R10:END -->
