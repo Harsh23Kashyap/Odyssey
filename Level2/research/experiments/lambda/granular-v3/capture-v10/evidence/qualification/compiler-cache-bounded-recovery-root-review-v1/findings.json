@@ -1,0 +1,23 @@
+{
+  "status": "REVISE_MUTABLE_CANDIDATE_NOT_EXECUTION_APPROVAL",
+  "observed_utc": "2026-11-01T20:45:26.987526+00:00",
+  "scope": "operations.py mutable V2 snapshot before inventory publication",
+  "findings": [
+    {
+      "issue": "Every PUT exception classified as execution unknown, including nontransient errors",
+      "required": "Explicit transient transport/status classification; nontransient failure stops after durable outcome"
+    },
+    {
+      "issue": "Broad GET exception retry path can retry nontransient SDK and RuntimeError integrity failures",
+      "required": "Retry only declared transient failures and restart full GET within existing finite counters"
+    },
+    {
+      "issue": "Successful operation envelope uses literal retry zero instead of observable response metadata",
+      "required": "Retain actual observed response HTTP and retry fields; reject unexpected SDK retries"
+    }
+  ],
+  "producer_acknowledged": true,
+  "sdk_calls": 0,
+  "deletions": 0,
+  "scientific_admission": false
+}
