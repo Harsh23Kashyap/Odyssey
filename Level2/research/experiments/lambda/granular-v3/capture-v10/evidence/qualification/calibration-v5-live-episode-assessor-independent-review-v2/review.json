@@ -1,0 +1,40 @@
+{
+  "actual_execution_approved": false,
+  "assessor_ref": {
+    "bytes": 11044,
+    "path": "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/assess.py",
+    "sha256": "50930c3a0120d8c490730e7cf8730c1a9b9cca7b1e7999ab9c6316df4fab74ef"
+  },
+  "candidate_inventory_ref": {
+    "bytes": 1031,
+    "path": "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/inventory.json",
+    "sha256": "c49f9392c6920c477cd6ea0818b9b6502761a443f6e76762ab6b3bf0bd36c40c"
+  },
+  "checks": [
+    "Exact original prefix bytes/hash, every original proofref SHA and historical charge-count joins checked before overlay",
+    "Each unique carried cell joins eligible IDs to original charged IDs and same-cell DISPATCH/OUTCOME; benchmark eligibility and retained3 checked",
+    "Raw current state/cap/allcharges preserved; carried scientific status plus historical retained metadata distinct",
+    "Actual original binding metadata shape matches expected complete_cells/eligible_attempt_ids/retained and proofrefs; no actual proofpayload validation executed by reviewer",
+    "No global/shared budget/admission claim; original newID/8flags/STOP/ACK/action/prefix guards unchanged"
+  ],
+  "findings": [],
+  "limits": [
+    "Full successful assess path and actual fixedtransaction terminal still pending; sourceGO not actual episode certification",
+    "Original201 proof refs checked by future assessor, not independently replayed or revalidated by this review",
+    "Historical scientific overlay does not qualify new observations or replace current fatal/budget/source checks",
+    "No SDK,lock,live mutation,rawledger/protectedbody read or nextbatch authorization"
+  ],
+  "prior_revise_ref": {
+    "bytes": 2368,
+    "path": "evidence/qualification/calibration-v5-live-episode-assessor-independent-review-v1/review.json",
+    "sha256": "4f99e9a83e4b4e6aea4b4873ddb1cbe2d95110ba61f480b21a0c87016fbced0e"
+  },
+  "resolved_prior_finding": "Current-runtime-only native states now separately named; scientific carried overlay derives only from hashbound original binding exactprefix/proofrefs/eligible IDs and admitted epoch status. No current-only states overwritten.",
+  "schema_version": 1,
+  "status": "GO_SOURCE_ONLY_ACTUAL_TERMINAL_PATH_NOT_YET_EXECUTED",
+  "tests": {
+    "passed": 5,
+    "scope": "earlyrefusal and synthetic carried-overlay/tamper fixtures; no full successful assess fixture or actual episode run",
+    "warnings_as_errors": true
+  }
+}

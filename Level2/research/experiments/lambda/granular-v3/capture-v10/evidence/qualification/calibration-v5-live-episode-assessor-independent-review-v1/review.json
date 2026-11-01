@@ -1,0 +1,40 @@
+{
+  "actual_execution_approved": false,
+  "assessor_ref": {
+    "bytes": 9028,
+    "path": "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v1/assess.py",
+    "sha256": "e7f87865cdaf50917c139ff8208da0c7e6a583640b5dd68119111d5bfe382461"
+  },
+  "candidate_inventory_ref": {
+    "bytes": 853,
+    "path": "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v1/inventory.json",
+    "sha256": "da92754b144852d5ff3addf82269a14a59446d45fa784313ed616ce30f44170e"
+  },
+  "findings": [
+    {
+      "evidence": "assess calls native cell_terminal_states(definition,order,rows,current) without epoch_view; native controller2839-2846 applies COMPLETE_CARRIED_ORIGINAL_PROOF only when epoch_view supplied",
+      "impact": "Actual37historical scientifically complete cells may be reported INCOMPLETE/CAP_EXHAUSTED because currentIDs excludes original charged IDs. New-outcome/prefix checks still useful; returned states are not correct full48 scientific completeness.",
+      "priority": "P2",
+      "requested_change": "Separate current-only raw native states from scientific states, or explicitly overlay only exact hashbound original carried proofs from original binding. Do not call a caller boolean or generic historical success proof. Add meaningful complete assess fixture with carried/current/new outcomes.",
+      "synthetic_reproduction": {
+        "same_native_functions": true,
+        "with_verified_carried_overlay": "COMPLETE_CARRIED_ORIGINAL_PROOF",
+        "without_epoch_view": "INCOMPLETE"
+      },
+      "title": "Returned cell states omit historical carried-complete overlay"
+    }
+  ],
+  "nonblocking_scope_limits": [
+    "No global/shared budget validation in assessor itself; actual native per-dispatch guard/action provenance remains authority. Report counts as ledger accounting, not new budget admission.",
+    "Only first3 early refusal tests exist; no complete successful assess/action/ledger fixture.",
+    "No SDK/locks/live source or ledger mutation by reviewer; actualepisode terminal not assumed"
+  ],
+  "schema_version": 1,
+  "status": "REVISE_SOURCE_ONLY_NOT_ACTUAL_EPISODE_ASSESSMENT",
+  "tests": {
+    "author_tiny_tests_independently_passed": 3,
+    "full_successful_assess_path_executed": false,
+    "scope": "temporary missing-terminal/ACK/protected-path tests only",
+    "tool_chunk": "57e515"
+  }
+}

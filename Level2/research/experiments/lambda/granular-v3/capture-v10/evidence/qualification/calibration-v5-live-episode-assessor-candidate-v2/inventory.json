@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "bytes": 2288,
+      "path": "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/README.md",
+      "sha256": "cfa7f358c24599ba317cdc4493bdff5bbfd4e18af6e5a6c5a04752d74ad97b9a"
+    },
+    {
+      "bytes": 11044,
+      "path": "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/assess.py",
+      "sha256": "50930c3a0120d8c490730e7cf8730c1a9b9cca7b1e7999ab9c6316df4fab74ef"
+    },
+    {
+      "bytes": 2799,
+      "path": "evidence/qualification/calibration-v5-live-episode-assessor-candidate-v2/test_assess.py",
+      "sha256": "55dbf7b595bd940e2ea128d01427c1f90806ae68f85e4215a25453199138c6e7"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_TERMINAL_ASSESSMENT",
+  "supersedes_v1_review": "4f99e9a83e4b4e6aea4b4873ddb1cbe2d95110ba61f480b21a0c87016fbced0e",
+  "tests": {
+    "passed": 5,
+    "scope": "three early refusal fixtures and two positive/adversarial carried overlay tests; no full assess positive fixture or actual terminal run"
+  }
+}
