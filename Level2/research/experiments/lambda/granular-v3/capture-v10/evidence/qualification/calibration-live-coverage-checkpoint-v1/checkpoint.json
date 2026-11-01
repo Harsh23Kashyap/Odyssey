@@ -1,0 +1,1507 @@
+{
+  "cell_status_counts": {
+    "CAP_EXHAUSTED": 1,
+    "COMPLETE": 5,
+    "COMPLETE_CARRIED_ORIGINAL_PROOF": 37,
+    "INCOMPLETE": 5
+  },
+  "cells": {
+    "Q3-sf1-m10240-n1": {
+      "attempts": 0,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": null,
+      "current_runtime_retained": 0,
+      "failure_counts": {},
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf1-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "INCOMPLETE"
+    },
+    "Q3-sf1-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "8f9a923e-6fb1-4cf5-8019-91e7d1a11735",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "6a3e6045-ae9c-477a-96cf-d83d2845e526",
+        "d187e1b6-1af2-412e-9081-369d70f79057",
+        "a252844e-807d-4ee6-b9ee-52f986aa2c91",
+        "ee52c18a-4a3a-49e2-8dd5-3a11321c584a",
+        "f743d96e-7546-4ad8-82f8-0fabac91886a"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf1-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q3",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf1-m3072-n1": {
+      "attempts": 8,
+      "cap": 9,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "36621db5-ed3f-47cf-aaeb-52baa0bab658",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 7
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "85ad469a-9f4e-4918-a935-c83afe77d035",
+        "b0d6b53a-aec2-47ad-8609-35c4d02f8025",
+        "df98acfd-eb3d-4818-b4db-fb69c5630c87",
+        "02dfaac4-5208-487a-90f7-6d7361bb6e72",
+        "b947eeac-d38b-4f5a-abf6-fbeeb64631f7",
+        "f8617907-4ba9-4729-a428-ac17d7973504",
+        "0dcf762f-35aa-4525-8069-4e40d0bbcc51"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf1-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q3",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf1-m6144-n1": {
+      "attempts": 6,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "2c4d15fa-1582-4194-b02f-e886ce1f0e4c",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 6
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "f3c7b052-a658-4c60-9a31-5c7aca28761b",
+        "4236efb0-a59b-48b2-9eea-6f6778c69be8",
+        "69422cd2-f141-4834-9cb6-633f1d7958c6",
+        "b5c16da8-5be4-4ca4-88ed-422968cca7d8",
+        "456df1f6-a1d2-4d83-8873-40171bc8caaf",
+        "cc122e80-ea96-4de2-9edb-f596e0db510a"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf1-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q3",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf10-m10240-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "832fcabd-42eb-4937-aa6c-a742a508ccdb",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "33e3c432-d7ca-4cf6-a528-67602ce11a7d",
+        "77d26d24-2f7c-4bd0-8a7e-b60eae3c952a",
+        "89af1b10-6971-471b-ac5b-0814dcdb8dd0",
+        "1b1ea023-7e99-49b0-a3cc-c347c215838a",
+        "2691f7bf-47fa-46f5-a579-e6272ab551c0"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf10-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf10-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "f5cfef9e-4b1d-43e3-b156-9d37852a49cb",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "fac41db0-aab0-4624-98b8-66585a03ff2a",
+        "aeeecfae-6ecc-457f-9543-6e1fba044854",
+        "49d9538f-bafc-4a58-84f4-7f7520c4d428",
+        "f8970d22-5d98-42a7-ac7b-1e8c744f9498",
+        "3f706bc9-f32e-4a8c-903a-e869036f9c0b"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf10-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q3",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf10-m3072-n1": {
+      "attempts": 7,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "cc03b542-e999-4043-9e86-e2f15ad7ffcd",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 7
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "a1356ecf-899b-4c3d-a3ea-e039e5412a19",
+        "33c1391d-2c03-429a-a422-a07a8056e03b",
+        "f61e329e-6f3f-42c8-a980-98aa6cd9f691",
+        "b50fbfac-ab45-47a3-889f-a9f50d8c38d4",
+        "a2878300-4a29-41e1-92d8-d876ecdcaa37",
+        "abe313e6-c787-43d4-abd2-3e404dd3fc1e",
+        "d987e728-7e84-4cb9-9aaa-17d5e33d3a27"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf10-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q3",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf10-m6144-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "2c4d15fa-1582-4194-b02f-e886ce1f0e4c",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "a6d45744-e078-4628-a383-ee8d3255c925",
+        "763ca9a2-2a44-485e-98a6-4949d11256d3",
+        "de3117fb-3059-4824-8868-f3e7a26aa1e4",
+        "e0959446-436d-49e1-8c0c-a0046679e8bf",
+        "43738d3f-ea11-4641-b551-3acfa1143b0b"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf10-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q3",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf2-m10240-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "a46c9f98-5607-4ffb-b499-e59f8263143f",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "c6c0700f-ddee-4ff2-864d-c8a6c7c2b973",
+        "23eb57fe-fe42-45e5-b6d3-b12edcfaa36d",
+        "3a02b028-9f0f-4962-999a-da3c20e54ff9",
+        "f3947a7d-6b5d-4c19-8cd6-61b050e23db5",
+        "b044540f-bf4a-4b8d-9aa8-508fbc008938"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf2-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf2-m1769-n1": {
+      "attempts": 0,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": null,
+      "current_runtime_retained": 0,
+      "failure_counts": {},
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf2-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q3",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "INCOMPLETE"
+    },
+    "Q3-sf2-m3072-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "2d6202f0-cf4f-4ad2-8994-982e5a14687a",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "9b7319f1-24a0-4d19-9223-006f030d6ad3",
+        "e0a93346-d3ba-4de4-ac43-4d9819a84424",
+        "28a031ef-e07a-4da7-99b0-fcbe6193688e",
+        "10111fd8-a313-49ed-9831-0d4e35fbb9b9",
+        "9bef1ab6-b5c4-4ffa-a0d2-dce88bd5b26d"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf2-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q3",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf2-m6144-n1": {
+      "attempts": 6,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "42cf3ce9-59a1-4620-8bcd-0100b88fdb74",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 6
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "2407909b-c2c8-4059-96e3-acc21b95896c",
+        "ce09d705-01d1-43ed-9fe3-22209c754b24",
+        "ecb45e8d-7fa3-4c60-8d42-c6732d6f7fc9",
+        "f2510e5d-540b-4c5d-a89f-308fecf9ee6a",
+        "8da537d1-ea60-4b47-8849-d1830be69c47",
+        "172edcba-df04-4763-b1c6-1c2117e15206"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf2-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q3",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf5-m10240-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "d8f8fca6-a035-4bb2-a024-d257c66d6226",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "1947d684-0471-41df-b79c-0dcfefcfd292",
+        "465eb601-7da0-4708-9d83-30b0229a2a9f",
+        "f2de53d9-a4c0-475a-9ee0-6448ce7f57cd",
+        "cf6609f9-4be3-4f7a-b9dd-578c7bca2da3",
+        "92de9104-6f60-47de-8166-5c34414ea992"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf5-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q3",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf5-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "8f9a923e-6fb1-4cf5-8019-91e7d1a11735",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "9602e9ad-d752-4c28-b724-8e046ab6f5ba",
+        "12a7b77b-f98f-47c7-8dea-ac4e72c1cd57",
+        "3f251c81-a075-4373-ace9-5d43435cf7ec",
+        "281b9f77-91cb-4995-802b-894d45c191e9",
+        "a52b3bd6-b2de-42cf-95a4-9394d9d2fa52"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf5-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q3",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf5-m3072-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "aad9bc95-08be-4942-9774-35e69cd6a7f1",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "978e1549-9e72-4503-92c1-ccded4140902",
+        "bedf8e50-3fa1-4a3c-8f8b-6c305424a585",
+        "87da6e3a-4df5-45ac-8767-32238b67e2ad",
+        "5d63c0f6-fe30-4f52-b7ac-f327c860ea3f",
+        "2b48d16f-6127-4773-ad1a-ea93a180d1c8"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf5-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q3",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q3-sf5-m6144-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "42cf3ce9-59a1-4620-8bcd-0100b88fdb74",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "99f48f50-7ccc-4546-8739-20a1ba5c1fd9",
+        "98556950-6aab-459f-b100-942b6b7114bd",
+        "2c845f8c-ad7b-477a-a25e-b8206af546b9",
+        "c0b3a172-cb30-4410-9d75-49531583b90f",
+        "73de8eea-66f6-4059-b0ff-b7ced1f3ffe7"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q3-sf5-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q3",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q6-sf1-m10240-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "f462ad7a-7afa-4a2c-b0a3-e74bb217a987",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "766ce016-660f-43e5-bb3b-efe356866ba3",
+        "dc955211-1c63-4507-87f4-bcc5807a7e2c",
+        "14ac43f1-d4dc-4159-9b09-5e18a77c49a1",
+        "88220576-4e90-400d-baf3-c8e0ac628d60",
+        "692d32b6-0912-478a-97f7-dcdf85632f5d"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf1-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q6-sf1-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "0dc2ac3d-7e1d-4b67-ab98-ea7b889b4939",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "1ab18032-f4d9-4015-add4-91d0d711e6bc",
+        "6446e813-9b2e-4827-ac1e-6bf95ab72eb5",
+        "8be14957-b5c0-4950-bbfa-01ba16b1379e",
+        "47745d9a-bcef-4a49-8181-f33987d3df58",
+        "a6f1a2dd-2907-4dd7-bf47-c818b97d843b"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf1-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q6",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q6-sf1-m3072-n1": {
+      "attempts": 8,
+      "cap": 8,
+      "current_conditioning_streak": 2,
+      "current_generation_attempts": 5,
+      "current_process_uuid": "09aa9cda-d9ae-4620-ac4f-6c048580b9fc",
+      "current_runtime_retained": 2,
+      "failure_counts": {
+        "RUNTIME_FAILURE_UNCLASSIFIED": 1,
+        "UNKNOWN": 7
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 2,
+      "spec": {
+        "cell_id": "Q6-sf1-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q6",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "CAP_EXHAUSTED"
+    },
+    "Q6-sf1-m6144-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "2c4d15fa-1582-4194-b02f-e886ce1f0e4c",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "f952b6a5-5824-43c3-bd1d-636b665836e4",
+        "45232a02-3407-48aa-bb72-c0ac5012f8ad",
+        "e591ccb1-fbe7-42da-8411-8750dc51364d",
+        "c5bc9ce1-120e-4e49-9dc9-bf4ffc197c66",
+        "731f9b37-580c-42b8-b4a4-0c30749fc9e6"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf1-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q6",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q6-sf10-m10240-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 2,
+      "current_generation_attempts": 5,
+      "current_process_uuid": "9e3bd476-4cf6-4a64-85fa-1a04cc33f936",
+      "current_runtime_retained": 3,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "spec": {
+        "cell_id": "Q6-sf10-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf10-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "557ea308-7d39-47ac-b402-56060bcd6870",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "412faa39-d559-47e4-9007-cf0eeaa19680",
+        "6f2431a7-80e1-4f8e-a1a3-cc39531cda4a",
+        "afd23ef8-c525-47a7-9e27-5ea802a00d8a",
+        "71c21139-8b53-4f40-8f32-aea3fbd848f5",
+        "34ab3c02-10e8-4c78-974b-aa04119eba28"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf10-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q6",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q6-sf10-m3072-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "a4352f5f-d1ef-41fc-9887-416c6b231f0a",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "da22fe0c-b6f3-41c3-ace9-5d566f49ea12",
+        "e0c8ad9f-719b-4ceb-a023-f311d8d63cfe",
+        "c014db06-3df9-43e7-875b-96aa1c6f0230",
+        "01fd4394-2eb0-4622-a7b0-496bd1233190",
+        "ae86cf26-fbf9-4b23-b505-5e54429b2be7"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf10-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q6",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q6-sf10-m6144-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 2,
+      "current_generation_attempts": 5,
+      "current_process_uuid": "13fdd04d-6fb1-4c73-b5be-aa8e6d2be203",
+      "current_runtime_retained": 3,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "spec": {
+        "cell_id": "Q6-sf10-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q6",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf2-m10240-n1": {
+      "attempts": 0,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": null,
+      "current_runtime_retained": 0,
+      "failure_counts": {},
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf2-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "INCOMPLETE"
+    },
+    "Q6-sf2-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 2,
+      "current_generation_attempts": 5,
+      "current_process_uuid": "304dba52-df65-4d87-a3ca-ea8c122b3b2d",
+      "current_runtime_retained": 3,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "spec": {
+        "cell_id": "Q6-sf2-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q6",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf2-m3072-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "6ccf4adc-8fce-4749-809a-8fa08b31bf0c",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "7a189d07-f781-4af4-8db5-4634ec72be68",
+        "98aa084d-f473-4bf2-ab02-0809ad720bb3",
+        "39922478-d723-4d7b-9494-082fdf143dbd",
+        "7afeef58-f4c4-48ce-96e5-7463068941d1",
+        "897b6d67-6eb0-4f10-8f84-5b49da339b4a"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf2-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q6",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q6-sf2-m6144-n1": {
+      "attempts": 7,
+      "cap": 8,
+      "current_conditioning_streak": 2,
+      "current_generation_attempts": 6,
+      "current_process_uuid": "720dc485-3274-433c-a3bd-0f8b85a0383f",
+      "current_runtime_retained": 3,
+      "failure_counts": {
+        "UNKNOWN": 6
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "spec": {
+        "cell_id": "Q6-sf2-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q6",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q6-sf5-m10240-n1": {
+      "attempts": 0,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": null,
+      "current_runtime_retained": 0,
+      "failure_counts": {},
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf5-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q6",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "INCOMPLETE"
+    },
+    "Q6-sf5-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "0aa4cc7e-ca50-413f-95a9-7b22839f0f03",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "376a1cfa-ed5d-4ee0-8d96-f62792f9d04d",
+        "65e3ac4b-67e7-4d35-8946-eaf4d6a2e0da",
+        "f4d885ca-d7ef-4999-a3f0-8d94fd047993",
+        "0bdca5cc-8216-4c76-b298-c8df1314d64a",
+        "0cc9ed33-2d69-47e0-9b18-78c47f586196"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf5-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q6",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q6-sf5-m3072-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "cc03b542-e999-4043-9e86-e2f15ad7ffcd",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "1422fc47-0c90-4dc6-9e2e-e62220d9a22a",
+        "6f5504ad-38d5-4754-8684-19d6d8ca0058",
+        "cb1f7519-8e15-4513-9537-a84fe941d4fc",
+        "e7e073b2-4809-4a0e-a00d-eaefd6318791",
+        "31898fac-9def-403b-90b5-3a1c0a9e791d"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf5-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q6",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q6-sf5-m6144-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "0ff47b9b-ce2a-4887-84b6-646cb53546a7",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "42784fed-d218-40c9-b189-b2cfb25cba91",
+        "fc2c8632-89db-40ea-9835-d7ee91a2489f",
+        "9bc2c4f8-fdc0-490e-9fcc-877d13ef5af4",
+        "52ea381b-c2d5-44cc-ba9a-661018834ae2",
+        "d03cd95b-25c3-4ed3-9977-9a1d9ab72439"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q6-sf5-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q6",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf1-m10240-n1": {
+      "attempts": 7,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "f462ad7a-7afa-4a2c-b0a3-e74bb217a987",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 7
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "12e9b9c0-11eb-4888-aa60-84bb3974e341",
+        "6f0912be-1ab3-4101-9ea5-1413364a866f",
+        "186875f6-d09f-46cb-b74f-5946a8222125",
+        "9dbeb2c8-8c63-4ff9-848b-045109007cc7",
+        "0c5e4c8d-0e0f-46e3-87b9-62c2c799b508",
+        "7bc857f7-86d7-48e5-9e0e-763dec562f10",
+        "ab0c96e8-d461-46eb-b945-f1012a62f377"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf1-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf1-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "8f9a923e-6fb1-4cf5-8019-91e7d1a11735",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "6f15c05d-3e99-4666-af0d-77aa4fbd8f4f",
+        "a6b64595-241b-4a0b-bf49-d81eb81f15c8",
+        "00787149-9133-41fc-aac5-39fe223e167f",
+        "4f01b771-beff-44d5-8f12-020cfdf1fd05",
+        "df5eb993-e4ac-47a8-b4e8-c7175dd020fd"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf1-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q9",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf1-m3072-n1": {
+      "attempts": 7,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "0de74ae6-5fa4-43a7-bac3-2421d21bb0dc",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 7
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "8bdd5f2a-fcd1-4037-abaf-616c1cedbab2",
+        "8cb13d05-628c-4920-b172-efaedb05142b",
+        "62ab8808-ef78-46ce-85a6-9fc2fc2bb0bd",
+        "d9be07c6-0ba5-41d6-924d-dc9c526b9c9f",
+        "e7c83baf-6d46-4287-99b6-cc89ef1161ee",
+        "21e292d3-954c-49d5-9cf9-4ddbf95cc92c",
+        "30ad822f-1b80-4bb2-be21-575e139b997a"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf1-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q9",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf1-m6144-n1": {
+      "attempts": 0,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": null,
+      "current_runtime_retained": 0,
+      "failure_counts": {},
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf1-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q9",
+        "scale_factor": 1,
+        "target_partitions": 1
+      },
+      "terminal_status": "INCOMPLETE"
+    },
+    "Q9-sf10-m10240-n1": {
+      "attempts": 7,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "d8c84292-f83b-4217-98e5-9d2bbb6a9193",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 7
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "c97811de-9e04-4972-9e35-ade60c731db1",
+        "c0219fa1-a49a-4d11-ad64-ae9e58e9e4f4",
+        "99390c9f-7f51-4026-87a1-242481f8487c",
+        "21a72d7a-cce1-43bf-bd93-4ac6b66a967a",
+        "16deb600-e8e7-4492-a4ae-37610d8dbc41",
+        "e8eab40f-3d6a-43a1-b933-1ce5cb739acc",
+        "3907ac7b-99f9-48f2-b4fb-366de109850a"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf10-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf10-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "8c43d7b2-b391-4ad6-b9e7-25093afc8a74",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "5200b869-e1b8-42f1-b5d4-ea0a0a0be487",
+        "ba47e67c-24e8-4a7a-b015-b02c2f8713c8",
+        "d05f4996-64c3-465d-89ed-e76bba6b8fc3",
+        "ab42e1b7-e272-49eb-8595-5372bc20b9f1",
+        "b7d82333-bc45-4b18-95a0-271ee0683709"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf10-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q9",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf10-m3072-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "f475091b-d521-49d9-98bc-d9f7344d3be1",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "f99c9cb1-37c1-4f07-b2b0-7b231bc8d5b5",
+        "83934c34-e61d-4a0b-83b2-9ddbffc780e6",
+        "8a6155af-cda1-4e0a-af88-354dbb8a35b1",
+        "3c0af429-0902-4d75-864c-2448683a38ef",
+        "6b6e61e2-f89e-4a42-a16d-388f704e2fcf"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf10-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q9",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf10-m6144-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "14eb8386-af13-40c1-9902-74fa1427ffa1",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "50f821f8-d98c-4fbe-964c-5dde9f2b4694",
+        "b9f9e55c-f1db-474e-9c55-d53e36dcc51f",
+        "cd1f8115-bd4e-42cb-85d0-d666ae2f421e",
+        "b8290113-b7c6-4104-bfd5-47f34e1eac79",
+        "5d47c8c2-02cf-4615-a7a6-f93ba37a59de"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf10-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q9",
+        "scale_factor": 10,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf2-m10240-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 2,
+      "current_generation_attempts": 5,
+      "current_process_uuid": "8e0c4f0d-379c-464a-9f72-16e5378db360",
+      "current_runtime_retained": 3,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "FEASIBLE_COMPLETE",
+      "historical_carried_complete": false,
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 3,
+      "spec": {
+        "cell_id": "Q9-sf2-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE"
+    },
+    "Q9-sf2-m1769-n1": {
+      "attempts": 7,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "3acbecf9-5cec-4c1e-a0db-bd8df4633ff7",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 7
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "d9b51a23-fe47-44e4-9cee-e47dec1b55b8",
+        "cbfe6838-dae4-46d5-8ee0-b84aa1f505a0",
+        "bf38de92-85b0-40c4-aeb3-f1acea0ce7c9",
+        "a4464430-3453-4bb9-8d76-8cbe3647eef8",
+        "11ebfde1-bbd0-412a-a669-a2998d2f03a1",
+        "9a9a13b0-b249-4811-a0aa-95c0f02b0609",
+        "8d2933e8-1531-4eee-9be4-fae3526c4ea5"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf2-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q9",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf2-m3072-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "c5f8eb25-3ec3-430e-b692-7640cb76ce1a",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "91721c52-1f26-44ea-bb77-35dba06bf6c9",
+        "64bc3f4a-feaa-4513-97f3-87cad9d16b64",
+        "d6cc8a62-bbac-4014-bfc6-1336763c7989",
+        "a7bf111d-b5ea-438a-9dfa-e4a436b770ef",
+        "1f87f281-b2a0-4903-a9e2-0c040ccbdb05"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf2-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q9",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf2-m6144-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "a439b18b-84fa-48a3-92c4-8b4a8b05de6e",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "708655d7-b89e-499f-a907-84ca7e7ef92e",
+        "d5855f67-02ac-4532-af4d-6211886c1757",
+        "7f06cb70-a7b1-4236-8d9d-26fd17ef78e4",
+        "e3ae4308-d83c-4ece-bacc-95cd862cbfde",
+        "8372386c-9505-4057-92a6-a637e6cf9d51"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf2-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q9",
+        "scale_factor": 2,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf5-m10240-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "a455cc1b-84a4-4f75-a677-dbd844de0541",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "bf8bda44-9888-4c28-8892-0c83b28e781e",
+        "4770aa90-e656-4e7d-85f2-b12a620732f4",
+        "356084e5-47fe-436d-9ed0-33e09d89e1e1",
+        "7a07f440-58ce-4018-ae34-838aad993d9e",
+        "ef75476c-c11b-4c57-9335-cb5af3f57375"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf5-m10240-n1",
+        "memory_mb": 10240,
+        "query": "Q9",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf5-m1769-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "1e64c315-6747-485f-824b-49dd4ef7af0f",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "52267d8c-fe25-43bf-b15c-b16f2ffffc46",
+        "9f82af0f-4249-48ad-9e9b-323a901279b8",
+        "4fd7e241-024c-4bff-8dcb-a4de98a14502",
+        "d122d91a-c49e-4b7b-a587-541d548425f8",
+        "ffe2c210-fbeb-4974-a4f5-ca8f0ccf9991"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf5-m1769-n1",
+        "memory_mb": 1769,
+        "query": "Q9",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf5-m3072-n1": {
+      "attempts": 5,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "6ccf4adc-8fce-4749-809a-8fa08b31bf0c",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 5
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "d31a0682-a7d5-43d8-ab6d-63b7cdac40a4",
+        "b9488473-21cd-4776-8cf8-a61af470606b",
+        "65b88e2a-3c40-4251-b477-ffcb60eafc52",
+        "d66ffd4c-b745-4bab-b582-18f8ab9ac92a",
+        "7a6f2494-abf1-4e86-ae84-c467d36b2ae1"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf5-m3072-n1",
+        "memory_mb": 3072,
+        "query": "Q9",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    },
+    "Q9-sf5-m6144-n1": {
+      "attempts": 7,
+      "cap": 8,
+      "current_conditioning_streak": 0,
+      "current_generation_attempts": 0,
+      "current_process_uuid": "c4546df1-88e4-4aa2-a665-66041f965042",
+      "current_runtime_retained": 0,
+      "failure_counts": {
+        "UNKNOWN": 7
+      },
+      "feasibility_status": "UNKNOWN",
+      "historical_carried_complete": true,
+      "historical_eligible_attempt_ids": [
+        "2a04dd93-210e-4c66-b72d-c7e501338cfe",
+        "833f4100-b326-4ff3-ac7e-034febed803a",
+        "b6fccab4-20a3-4719-b03a-06b2a32c97c3",
+        "dbe1e675-fda7-4410-b17e-439bd5e2eee0",
+        "530dda10-4201-45b7-81bb-6170ea4be758",
+        "9e00d830-d946-4d8d-b643-0e08913bd3d9",
+        "8123aef5-7f2f-467a-8cc2-3147fe47a63e"
+      ],
+      "limitation": "Observed frozen settings only; missing data never implies infeasibility.",
+      "pending_attempt_ids": [],
+      "retained": 0,
+      "spec": {
+        "cell_id": "Q9-sf5-m6144-n1",
+        "memory_mb": 6144,
+        "query": "Q9",
+        "scale_factor": 5,
+        "target_partitions": 1
+      },
+      "terminal_status": "COMPLETE_CARRIED_ORIGINAL_PROOF"
+    }
+  },
+  "complete_prefix": {
+    "bytes": 31717270,
+    "compressed_snapshot_ref": {
+      "bytes": 5404584,
+      "path": "evidence/qualification/calibration-live-coverage-checkpoint-v1/calibration-prefix.jsonl.gz",
+      "sha256": "602fe1868eaf9189a35b45280197d9d73689ba741d9129e9f43e620f3a8fa181"
+    },
+    "original_path": "evidence/raw/calibration.jsonl",
+    "rows": 474,
+    "sha256": "c806d6ca5e0432ae20dca2770ef20ad1a3265a532ba613d93a7f6b314a302512",
+    "trailing_incomplete_bytes_excluded": 0
+  },
+  "completed_at_utc": "2026-11-01T05:43:41.016678+00:00",
+  "current_runtime_outcome_cohort_counts": {
+    "conditioning": 14,
+    "retained": 17
+  },
+  "current_runtime_terminal_attempts": 32,
+  "historical_charged_attempts": 205,
+  "limits": [
+    "Prefix only: live ledger may append after observation.",
+    "Installed CellState/terminal-state/derive_current_ids exact AST bodies executed; existing admitted historical binding projected, full source/admission/remote proofs not rerun.",
+    "Historical carried complete cells and current runtime retained are distinct; all dispatches remain charged.",
+    "No whole calibration or platform gate marked passed; no SDK, ACK, gate or source mutation."
+  ],
+  "live_ledger_observed_bytes": 31717270,
+  "observed_at_utc": "2026-11-01T05:43:40.293413+00:00",
+  "record_counts": {
+    "DISPATCH": 237,
+    "OUTCOME": 235,
+    "RESOLUTION": 2
+  },
+  "required_cells": 48,
+  "required_conditioning_per_process": 2,
+  "required_retained_per_cell": 3,
+  "schema_version": 1,
+  "source_refs": [
+    {
+      "bytes": 179855,
+      "path": "python/controller.py",
+      "sha256": "9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15"
+    },
+    {
+      "bytes": 15689,
+      "path": "evidence/qualification/calibration-epoch-controller-candidate-v4/epoch_candidate.py",
+      "sha256": "e60ea10eec2ae14857a672ef918b2d42b53de09c3efa6309315234d28e1960b1"
+    },
+    {
+      "bytes": 24281,
+      "path": "python/calibration_epoch_admission.py",
+      "sha256": "00eff5f22bdcf3db7946282195dce5a5c70bbfc2ef35b9cb1295283f6c04ad37"
+    },
+    {
+      "bytes": 11084,
+      "path": "config/campaign.json",
+      "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+    },
+    {
+      "bytes": 6531,
+      "path": "evidence/orders/calibration.json",
+      "sha256": "928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839"
+    },
+    {
+      "bytes": 89021,
+      "path": "evidence/qualification/calibration-prefix-native-review-v1/actual-cell-prefix-bindings-v1.json",
+      "sha256": "3cc01e658fe89ed540c16a430384e318ff8e9a87b31ecb5acac6b1ba82b13e5c"
+    },
+    {
+      "bytes": 57003,
+      "path": "evidence/deployment/generations/4e8948db357c6e29fa2fbd9aa475eb16279c967c7cf1ee48d98bcabcc3b2df74/227b0c339735577ad80aeee187f54f04adf05dbfa7d442afd5715105976b382e/index.json",
+      "sha256": "92205dedef61205332cb570acd2370b990d5b1f3a18c350bfb66330c030ef366"
+    },
+    {
+      "bytes": 7218,
+      "path": "python/calibration_epoch_runtime_binding.json",
+      "sha256": "15315429e16621f07ee1284a37e5d9de20f8aa3c499764136fc99bd67b99210e"
+    }
+  ],
+  "status": "IMMUTABLE_COMPLETE_PREFIX_COVERAGE_CHECKPOINT_NOT_GATE_ADMISSION"
+}
