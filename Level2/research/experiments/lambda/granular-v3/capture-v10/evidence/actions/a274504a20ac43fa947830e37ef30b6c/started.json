@@ -1,0 +1,28 @@
+{
+  "action_id": "a274504a20ac43fa947830e37ef30b6c",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "python/campaign.py",
+    "operator-mapping"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793505919843443000,
+  "status": "STARTED",
+  "why": "Revalidate operator metric mapping using current completed readiness cohort and pinned native vendor definitions after current platform gate renewals; no Lambda invocation"
+}

@@ -11,7 +11,7 @@
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
 - **Local repair verification:** the genuine two-pass proof matched 24,413 native inputs; strong descriptor, context and installed 25-file transaction passed independent verification. Ordinary prepare/reference checks and all 593 Python plus offline Rust/recorder suites passed. Four unreferenced reproducible host-test debug caches were removed after testing; all qualification outputs and native artifacts were preserved and free space recovered above 48 GiB.
 - **Qualification renewal:** actual canonical issuance `9c249e6ee55d4f74a56ec67007a07525` passed; current canonical SHA is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`, preserving 1,607 original evidence entries and adding six. Input and input-head gates renewed through actual archived-evidence validators, preserving 32 full-GET proofs without fresh downloads. Current forecast action `5e73e65684c34db1afd7fc9ec7775e0c` passed. No cloud admission is implied.
-- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform renewal also passed and its gate points to current1ae. Operator mapping is running; actual bounded-resume subject/admission checks still precede calibration. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
+- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform renewal also passed and its gate points to current1ae. Operator mapping passed through current native action `3c7048c6ce89487abafe14be840e6fc2`; actual bounded-resume subject preparation is running and independent review still precedes calibration. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
 
 This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T22:43:33.256273+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
@@ -126677,6 +126677,8 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e6be378abf4343b8bee778364c1c42ca | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/e6be378abf4343b8bee778364c1c42ca/terminal.json) |
 | 56bc46d6c8724a1a9ec42ad23218aeee | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/56bc46d6c8724a1a9ec42ad23218aeee/terminal.json) |
 | 1ae914962742444d8536c45d9eb294ed | platform | SUCCEEDED | [receipt](capture-v10/evidence/actions/1ae914962742444d8536c45d9eb294ed/terminal.json) |
+| a274504a20ac43fa947830e37ef30b6c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a274504a20ac43fa947830e37ef30b6c/terminal.json) |
+| 3c7048c6ce89487abafe14be840e6fc2 | operator-mapping | SUCCEEDED | [receipt](capture-v10/evidence/actions/3c7048c6ce89487abafe14be840e6fc2/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -230893,6 +230895,65 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/1ae914962742444d8536c45d9eb294ed/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · a274504a20ac43fa947830e37ef30b6c</summary>
+
+**Why:** Revalidate operator metric mapping using current completed readiness cohort and pinned native vendor definitions after current platform gate renewals; no Lambda invocation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B python/campaign.py operator-mapping
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:05:19.843443+00:00 · **UTC completion:** 2026-11-01T04:08:12.133037+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a274504a20ac43fa947830e37ef30b6c/terminal.json)
+
+</details>
+
+<details><summary>operator-mapping · SUCCEEDED · 3c7048c6ce89487abafe14be840e6fc2</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpBFtk3A/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' operator-mapping
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:05:20.053251+00:00 · **UTC completion:** 2026-11-01T04:08:12.070184+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+- [Artifact: evidence/actions/3c7048c6ce89487abafe14be840e6fc2/readiness.jsonl](capture-v10/evidence/actions/3c7048c6ce89487abafe14be840e6fc2/readiness.jsonl) · SHA-256 `8413db046295823e2bf04ce8825788044de7c9cb768c55df96871fff2257d835`
+- [Artifact: evidence/actions/3c7048c6ce89487abafe14be840e6fc2/readiness.cells.json](capture-v10/evidence/actions/3c7048c6ce89487abafe14be840e6fc2/readiness.cells.json) · SHA-256 `aa5b2f5e6d52b73f122e3cd820b4f959ab7a0b3a44a998cc50ff243d953917c5`
+- [Artifact: evidence/actions/3c7048c6ce89487abafe14be840e6fc2/readiness.provenance.json](capture-v10/evidence/actions/3c7048c6ce89487abafe14be840e6fc2/readiness.provenance.json) · SHA-256 `11fe8239f928f614cc3edeeec934469641cea34eb3435a27d9ee108950bb703e`
+- [Artifact: evidence/actions/3c7048c6ce89487abafe14be840e6fc2/operator-mapping-input.jsonl](capture-v10/evidence/actions/3c7048c6ce89487abafe14be840e6fc2/operator-mapping-input.jsonl) · SHA-256 `3d90a489dc2984301ac449c95126194bc17f8aa24c4f3a4c75d2424e4e9d7f89`
+- [Artifact: evidence/validation/operator-mapping.json](capture-v10/evidence/validation/operator-mapping.json) · SHA-256 `ca5c942df4c02b5490aac9c77d20309ed5b59f6b393b4bbea5ab4c1e25f3c158`
+
+[Machine receipt](capture-v10/evidence/actions/3c7048c6ce89487abafe14be840e6fc2/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -235578,3 +235639,8 @@ Current native action `1ae914962742444d8536c45d9eb294ed` is SUCCEEDED, SHA-256 `
 ### Stress platform gate renewed; operator mapping started — 2026-11-01T04:05:33.434909+00:00
 
 Current outer stress platform action `56bc46d6c8724a1a9ec42ad23218aeee` completed SUCCEEDED. Root verified that the actual platform-stress gate points exactly to current native `1ae914962742444d8536c45d9eb294ed`, with eligible current-cohort platform/runtime evidence, 18 joins and zero missing joins. Historical saved indexes are not substituted for this proof. Ordinary operator-mapping validation has started using the current readiness cohort and pinned vendor metric sources. It invokes no Lambda and is not yet reported as passed. Bounded resume subject preparation still waits for that actual result.
+
+
+### Current operator mapping passed; exact resume subject preparation started — 2026-11-01T04:10:58.664274+00:00
+
+Ordinary outer action `a274504a20ac43fa947830e37ef30b6c` and native `3c7048c6ce89487abafe14be840e6fc2` succeeded. The actual gate points to that native receipt. The report `capture-v10/evidence/validation/operator-mapping.json` has status `VALIDATED_NATIVE_EXTRACTION` and SHA-256 `ca5c942df4c02b5490aac9c77d20309ed5b59f6b393b4bbea5ab4c1e25f3c158`. Unknown nodes remain visible; native work timings overlap and are neither OS CPU measurements nor an additive query-wall decomposition. No Lambda was invoked by validation. Action `d6d0769c11aa4aeba96a4af5634d69be` is now preparing the exact V4 resume subject with a maximum of 50 new attempts as a ceiling, while all existing per-cell/shared/global caps remain unchanged. Subject preparation creates no ACK or invocation; its result and independent review must pass before root execution.
