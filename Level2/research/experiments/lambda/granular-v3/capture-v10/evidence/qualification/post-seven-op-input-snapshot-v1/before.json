@@ -1,0 +1,152 @@
+[
+  {
+    "bytes": 1166061,
+    "path": "config/auxiliary-preinvoke-catalog.json",
+    "sha256": "9d354cbd1cbb665194192941d2a8cb7a1d3da000354d19425c6c76d1dae774a3"
+  },
+  {
+    "bytes": 2800,
+    "path": "config/build-toolchain.json",
+    "sha256": "f220ef2cc2482f98621dc9f1fe2987ffef5cd075a1b8340ea38db6e424d4f258"
+  },
+  {
+    "bytes": 11084,
+    "path": "config/campaign.json",
+    "sha256": "68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da"
+  },
+  {
+    "bytes": 22282,
+    "path": "config/dataset-manifest.json",
+    "sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b"
+  },
+  {
+    "bytes": 288714,
+    "path": "config/historical-v2-frozen.json",
+    "sha256": "626311e4ebee4bb9b148470b50427457a70e6eba75dfde7459eec0b56b308c73"
+  },
+  {
+    "bytes": 4430,
+    "path": "config/historical-v2-transfer.json",
+    "sha256": "5f72da9eb6e598c246da58ba8895b60925802f1a69d7b7cb39a3cc7ced44923d"
+  },
+  {
+    "bytes": 2507,
+    "path": "config/measurement-contract.json",
+    "sha256": "bdcd9b02b964aa66040d33396963994b06d30b4630d767d642c6266c8d55de52"
+  },
+  {
+    "bytes": 10989,
+    "path": "config/model-protocol.json",
+    "sha256": "6c450bbdbfe7b71713254f62d32d48a416f43a9159a63a7f6e23a09c9dc95fb9"
+  },
+  {
+    "bytes": 9609729,
+    "path": "config/preinvoke-catalog.json",
+    "sha256": "447ee53f35f3a9ce2c23cbdb1b26691c2000703fc5cb1d399b1466378d882ffd"
+  },
+  {
+    "bytes": 789,
+    "path": "config/sql/Q1.sql",
+    "sha256": "6452b172b09e4166c199b26c380e170da0060e5d02774f3bc40aa6a4dcc54494"
+  },
+  {
+    "bytes": 492,
+    "path": "config/sql/Q18.sql",
+    "sha256": "15b6f49c73a4902fc22b84514d2c95b672dd6a36b0376bb12ab8f7c550eedb4e"
+  },
+  {
+    "bytes": 441,
+    "path": "config/sql/Q3.sql",
+    "sha256": "3fca65939a0d0ed74dee1addf39b74657c017da11cd404eaf8fc147c14e61ecd"
+  },
+  {
+    "bytes": 226,
+    "path": "config/sql/Q6.sql",
+    "sha256": "08d412f408760cb22ca7cc22c8af85b5df19380400f1b77944d2c1410fe216cc"
+  },
+  {
+    "bytes": 792,
+    "path": "config/sql/Q9.sql",
+    "sha256": "6ec3ab90991f72b44b1aa74440371a2289181cfaddb6be90c3fa34fce7637efe"
+  },
+  {
+    "bytes": 5098,
+    "path": "config/telemetry-allocation-contract-v2.json",
+    "sha256": "a3cc3cc9d0dc5da17849b20e0453ecb0b8ca1e46b5c36492497269a5062b130d"
+  },
+  {
+    "bytes": 5223,
+    "path": "config/telemetry-memory-pool-v1.json",
+    "sha256": "bb71f8c9a3c66ad68ee869759c439dea02d03bab7be4bb4f06cd811b3aa5a4ff"
+  },
+  {
+    "bytes": 53282,
+    "path": "config/worker-measurement-catalog.json",
+    "sha256": "ba6cae6f294959070a7ae7ec07c584544f1ce4f58233e840cf56f4e0c2c50d90"
+  },
+  {
+    "bytes": 29695,
+    "path": "config/workloads.json",
+    "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+  },
+  {
+    "bytes": 1103,
+    "path": "evidence/budget/attempt-plan.json",
+    "sha256": "2d4a59a9cacfa3928c345b129ad92fb4b27db014161bda58f0dd89d48ab08e4f"
+  },
+  {
+    "bytes": 27805,
+    "path": "evidence/orders/auxiliary.json",
+    "sha256": "8d3a97ed0633c3c3dd18191c22d2cb1006095a55253c5d9baea78373d489ad2a"
+  },
+  {
+    "bytes": 2604,
+    "path": "evidence/orders/calibration-storage-guard.json",
+    "sha256": "5ca29e330e6165521e2b128db81decefec490302523a7c9857f90075ee8d5de4"
+  },
+  {
+    "bytes": 6531,
+    "path": "evidence/orders/calibration.json",
+    "sha256": "928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839"
+  },
+  {
+    "bytes": 21827,
+    "path": "evidence/orders/confirmation.json",
+    "sha256": "15f4ce264ef7ea1eaf4a2bfbcfdb7053d19e39c62d6b6f5fc6f04e64d52890e0"
+  },
+  {
+    "bytes": 21827,
+    "path": "evidence/orders/discovery.json",
+    "sha256": "bd9fda6ca256d38dbc7bcc0f29d1b34d7eb689646003034c2fbe1162e907319d"
+  },
+  {
+    "bytes": 2967,
+    "path": "evidence/orders/faults.json",
+    "sha256": "e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d"
+  },
+  {
+    "bytes": 64995,
+    "path": "evidence/orders/overhead.json",
+    "sha256": "18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb"
+  },
+  {
+    "bytes": 543,
+    "path": "evidence/orders/readiness-storage-guard.json",
+    "sha256": "64dbcaa7d4f0adacc52d397c27123f15bf5f581cb9e7254d66c12450e674ce77"
+  },
+  {
+    "bytes": 5519,
+    "path": "evidence/orders/readiness.json",
+    "sha256": "3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c"
+  },
+  {
+    "bytes": 2460,
+    "path": "evidence/orders/stress-storage-guard.json",
+    "sha256": "52a881da95295d7cd93e107c76766ffefa685b5c3450c8f6c8749430b5e7c4a0"
+  },
+  {
+    "bytes": 2187,
+    "path": "evidence/orders/stress.json",
+    "sha256": "1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c"
+  }
+]

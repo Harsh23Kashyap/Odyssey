@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import pathlib,json,hashlib; r=pathlib.Path(\".\"); paths=sorted(set(list(r.glob(\"config/*.json\"))+list(r.glob(\"config/sql/*\"))+[r/\"evidence/budget/attempt-plan.json\"]+[p for p in r.glob(\"evidence/orders/*.json\") if p.name!=\"reserve.json\"])); rows=[{\"path\":str(p),\"bytes\":p.stat().st_size,\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths if p.is_file()]; out=r/\"evidence/qualification/post-seven-op-input-snapshot-v1/before.json\";out.parent.mkdir(parents=True,exist_ok=True); b=(json.dumps(rows,indent=2,sort_keys=True)+\"\\n\").encode();f=out.open(\"xb\");f.write(b);f.close();print(out,len(rows),hashlib.sha256(b).hexdigest())"
+  ],
+  "completed_utc_ns": 1793537033477787000,
+  "exit_code": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "03f7de10e42dec57a8d65a765836b993b9f52996242aabebe5c5f66c85146818"
+}

@@ -9,9 +9,9 @@
 - **Last verified accounting:** the terminal calibration prefix has265dispatches,263outcomes and2resolutions, all settled. Shared calibration usage is515of634including250historical charges. All17new outcomes passed the eight saved native eligibility flags. Native archive-audit closure isCLOSED; this panel does not guess updated analysis job/session totals. Counts are not completion percentages.
 - **The exhausted cell stays capped.** Q6/SF1/3,072 MB/N1 used eight attempts and has two retained observations. Feasibility is UNKNOWN. No extra attempt, invented third repetition or zero-time sample is authorized.
 - **Archive recovery passed.** One in-region Lambda verification checked the complete S3 archive hash, all three decoded original VM files and three failed-artifact reconstruction hashes. Independent actual-proof and accounting review passed. The exact three original files and three current local spools were reclaimed under fresh checks, with six STARTED/DONE pairs. Independent post-reclaim review passed. Measured post-reclaim free space was 54,159,011,840 bytes, above the unchanged 51,539,607,552-byte floor. All raw preservation evidence remains on S3; old failed GET/range attempts remain failed and charged where applicable.
-- **Scientific source is unchanged.** Minimal V6 source freeze is `68bf377ede264fbcdc77e3013b244ca868d2c3b116cbc7f10f813d61dcf3ea69`; build is `628c29f31b101dd8794b207b656f2da362cc925f01c5e9c30049764b2dadab2a`; canonical manifest is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`. Calibration runtime has its separate admitted identity. Existing readiness, stress, platform and operator-mapping gates retain their recorded scope.
-- **Current local work:** the actual V3 projected-native proof passed both fresh 24,413-input passes, ZIP checks and source-stability checks. Native action `6a0c0ee498d34829afc0381f863a998a`, outer `e1fceeec894d4d709f1fdf6530152eb9` and descriptor action `0422883fdae847ddbebc0144585956cd` succeeded; independent actual-proof review passed. The install-context capture is now running in handle `58281`, PID `36346`. Installation, installed qualification and the platform gate remain pending.
-- **Next dependencies:** platform collection terminated FAILED (outerfa8d215e96104266b2b813ec140db4ea/native3f6a854d39ca46228e858c978a87ab74), with EPOCH_CURRENT_ENVIRONMENT_IDENTITY_MISSING and no index/gate. Its one current missing environment is positively proven pre-send nonexecution3af82…, not an unexplained Lambda execution. A minimal source-only correction passed independent tests and actual saved-proof witness. Prepare one early combined seven-operation source window for this fix plus the queued W/T and timing repairs, under the existing13prior-gate prequalification protocol; then genuine proof/install/freeze/build and affected gate renewal. Calibration/platform and overhead/fault/full qualification must pass after repair before main capture. No false gate or environment will be created. Existing six-op/V7 packets remain historical and cannot authorize the new composition.
+- **Installed repair, qualification pending.** Seven reviewed local source replacements are installed. Transaction `91d3b1ad15f64d10b936c97fab9d106d` and engineering action `a54c867f670a4620941579a7ba4c3c20` succeeded. Independent review `capture-v10/evidence/qualification/worker-role-timing-platform-actual-install-independent-review-v1/review.json` verified all seven installed bytes/modes, sealed before-images and 48 protected hashes. The old source freeze/build retain their historical scope; no new freeze/build or cloud admission is claimed.
+- **Current local work:** native prepare and references succeeded after installation (outer actions `72da29710c8647c782b78a1fa8816737` and `25020d1ff19e48c789e59790e7177df4`). All snapshotted ordinary configuration/SQL/order/budget inputs remained unchanged. Full serial local qualification is running in handle `36762`; its outcome is pending.
+- **Next dependencies:** finish actual local qualification, source freeze and identical-worker build validation; then canonical renewal and affected native gates. Corrected platform calibration and overhead/fault qualification remain required before main capture. No environment, successful gate, or missing sample will be fabricated.
 - **Model implementation versus results:** source audits cover planned candidates, preprocessing, grouped nested cross-fitting and refit/replay. Actual qualified discovery data, fitting, model selection and once-only confirmation remain required. No new model accuracy is claimed.
 
 Updated from current evidence at 2026-11-01T12:04:09.055203+00:00. This panel summarizes checkpoints; it grants no new admission.
@@ -126754,6 +126754,13 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | e1fceeec894d4d709f1fdf6530152eb9 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/e1fceeec894d4d709f1fdf6530152eb9/terminal.json) |
 | 6a0c0ee498d34829afc0381f863a998a | worker-role-projected-native-equality | SUCCEEDED | [receipt](capture-v10/evidence/actions/6a0c0ee498d34829afc0381f863a998a/terminal.json) |
 | 0422883fdae847ddbebc0144585956cd | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/0422883fdae847ddbebc0144585956cd/terminal.json) |
+| 7877f0a45c234601b5f4f82af26b6d18 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/7877f0a45c234601b5f4f82af26b6d18/terminal.json) |
+| a54c867f670a4620941579a7ba4c3c20 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a54c867f670a4620941579a7ba4c3c20/terminal.json) |
+| 4b41487176894aed89d15692e95f43b3 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4b41487176894aed89d15692e95f43b3/terminal.json) |
+| 72da29710c8647c782b78a1fa8816737 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/72da29710c8647c782b78a1fa8816737/terminal.json) |
+| 705de0e22ebb416aab24d04da7d4811f | prepare | SUCCEEDED | [receipt](capture-v10/evidence/actions/705de0e22ebb416aab24d04da7d4811f/terminal.json) |
+| 25020d1ff19e48c789e59790e7177df4 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/25020d1ff19e48c789e59790e7177df4/terminal.json) |
+| 6edd4194fdc8413798e93abc1d7c69b1 | references | SUCCEEDED | [receipt](capture-v10/evidence/actions/6edd4194fdc8413798e93abc1d7c69b1/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -233270,6 +233277,231 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/0422883fdae847ddbebc0144585956cd/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 7877f0a45c234601b5f4f82af26b6d18</summary>
+
+**Why:** Capture actual protected state, budgets,13 prerequisite gates and full beforeimage/source checks for exact seven-operation repair after independently verified genuine native proof; context is not install approval
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-timing-platform-composition-candidate-v3/install_context.py --root . --bound-plan evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/bound-plan.json --bound-plan-sha256 b9636406e0694f61534f72ccec08b82fe387297b52002b0a6aede623f4ba3b34 --proof-descriptor-ref evidence/qualification/worker-role-timing-platform-bound-contexts/actual-2/proof/installer-descriptor.ref.json --output evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/context.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:20:52.502291+00:00 · **UTC completion:** 2026-11-01T12:29:13.178720+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/7877f0a45c234601b5f4f82af26b6d18/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · a54c867f670a4620941579a7ba4c3c20</summary>
+
+**Why:** Apply exactly seven independently reviewed local source replacements under genuine native lock, fresh full-body/namespace/protected-budget checks and durable recovery transaction; no cloud or gate admission
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/worker-role-timing-platform-composition-candidate-v3/install_context.py --root . --apply --context-ref evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/context.ref.json --root-review-ref evidence/qualification/worker-role-timing-platform-install-contexts/actual-1/root-review.ref.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:37:13.211135+00:00 · **UTC completion:** 2026-11-01T12:38:52.690868+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/a54c867f670a4620941579a7ba4c3c20/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 4b41487176894aed89d15692e95f43b3</summary>
+
+**Why:** Snapshot immutable campaign inputs before normal post-install prepare; exclude reserve evidence bodies
+
+**Command:**
+
+~~~sh
+python3 -B -c 'import pathlib,json,hashlib; r=pathlib.Path("."); paths=sorted(set(list(r.glob("config/*.json"))+list(r.glob("config/sql/*"))+[r/"evidence/budget/attempt-plan.json"]+[p for p in r.glob("evidence/orders/*.json") if p.name!="reserve.json"])); rows=[{"path":str(p),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths if p.is_file()]; out=r/"evidence/qualification/post-seven-op-input-snapshot-v1/before.json";out.parent.mkdir(parents=True,exist_ok=True); b=(json.dumps(rows,indent=2,sort_keys=True)+"\n").encode();f=out.open("xb");f.write(b);f.close();print(out,len(rows),hashlib.sha256(b).hexdigest())'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:43:53.424302+00:00 · **UTC completion:** 2026-11-01T12:43:53.478764+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4b41487176894aed89d15692e95f43b3/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 72da29710c8647c782b78a1fa8816737</summary>
+
+**Why:** Run native idempotent prepare on independently verified installed seven-source repair; existing inputs must match
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B python/campaign.py prepare --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:43:58.145327+00:00 · **UTC completion:** 2026-11-01T12:43:58.625655+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/72da29710c8647c782b78a1fa8816737/terminal.json)
+
+</details>
+
+<details><summary>prepare · SUCCEEDED · 705de0e22ebb416aab24d04da7d4811f</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpXqYOP7/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' prepare --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:43:58.539896+00:00 · **UTC completion:** 2026-11-01T12:43:58.600017+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "PREPARED_NOT_EXECUTED"
+}
+```
+
+- [Artifact: config/workloads.json](capture-v10/config/workloads.json) · SHA-256 `74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa`
+- [Artifact: evidence/orders/auxiliary.json](capture-v10/evidence/orders/auxiliary.json) · SHA-256 `8d3a97ed0633c3c3dd18191c22d2cb1006095a55253c5d9baea78373d489ad2a`
+- [Artifact: evidence/orders/calibration.json](capture-v10/evidence/orders/calibration.json) · SHA-256 `928ec441fc58e6fa49545aa7e1d0a3ed69bc58d1bbc0753c8c48d0c8b1baf839`
+- [Artifact: evidence/orders/confirmation.json](capture-v10/evidence/orders/confirmation.json) · SHA-256 `15f4ce264ef7ea1eaf4a2bfbcfdb7053d19e39c62d6b6f5fc6f04e64d52890e0`
+- [Artifact: evidence/orders/discovery.json](capture-v10/evidence/orders/discovery.json) · SHA-256 `bd9fda6ca256d38dbc7bcc0f29d1b34d7eb689646003034c2fbe1162e907319d`
+- [Artifact: evidence/orders/faults.json](capture-v10/evidence/orders/faults.json) · SHA-256 `e7ba249728744be50affa4b6107cdd8848548fa3d350720c71b15e54deecc75d`
+- [Artifact: evidence/orders/overhead.json](capture-v10/evidence/orders/overhead.json) · SHA-256 `18af53544847420220311d7370438f1a7b041e243018bdff068b3eac26b560eb`
+- [Artifact: evidence/orders/readiness.json](capture-v10/evidence/orders/readiness.json) · SHA-256 `3d047a3504f28fe562931ad181c6e20d2c3faec53360c7d5edccb876a591176c`
+- [Artifact: evidence/orders/reserve.json](capture-v10/evidence/orders/reserve.json) · SHA-256 `87ab1dd6a47e55f273f331da8ce7a9d88573bc0b87aad94078130f490172c72d`
+- [Artifact: evidence/orders/stress.json](capture-v10/evidence/orders/stress.json) · SHA-256 `1a3a0379da7e5c36d919a2a1c7d3af64eaa8e30aa144d188e4bf449193923f1c`
+- [Artifact: evidence/budget/attempt-plan.json](capture-v10/evidence/budget/attempt-plan.json) · SHA-256 `2d4a59a9cacfa3928c345b129ad92fb4b27db014161bda58f0dd89d48ab08e4f`
+
+[Machine receipt](capture-v10/evidence/actions/705de0e22ebb416aab24d04da7d4811f/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · SUCCEEDED · 25020d1ff19e48c789e59790e7177df4</summary>
+
+**Why:** Verify existing independent correctness references under installed repair before local qualification
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B python/campaign.py references --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:44:03.497649+00:00 · **UTC completion:** 2026-11-01T12:44:03.745791+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/25020d1ff19e48c789e59790e7177df4/terminal.json)
+
+</details>
+
+<details><summary>references · SUCCEEDED · 6edd4194fdc8413798e93abc1d7c69b1</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpGFrwIk/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' references --root .
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T12:44:03.670618+00:00 · **UTC completion:** 2026-11-01T12:44:03.723160+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "status": "VERIFIED_EXISTING_INDEPENDENT_REFERENCE_ARTIFACTS"
+}
+```
+
+- [Artifact: evidence/references/coverage.json](capture-v10/evidence/references/coverage.json) · SHA-256 `0a87330711c824c08fccaede5e587ca19a22b6b6b705e661ce16c9fdb9945caf`
+- [Artifact: evidence/references/Q1-SF1.json](capture-v10/evidence/references/Q1-SF1.json) · SHA-256 `464ca379b837526dcf4adabd78031a04a7ae03854a7c595b66b2ef7dba0a5739`
+- [Artifact: evidence/references/Q3-SF1.json](capture-v10/evidence/references/Q3-SF1.json) · SHA-256 `288acc21c36b005ea0d113450ccfd67ebd7737cb3b045d4f710daa6f9cca4c00`
+- [Artifact: evidence/references/Q6-SF1.json](capture-v10/evidence/references/Q6-SF1.json) · SHA-256 `763e2183922d5396feca627a8bd81a19a542352dceb6640499150fb0661d7173`
+- [Artifact: evidence/references/Q9-SF1.json](capture-v10/evidence/references/Q9-SF1.json) · SHA-256 `6771422b69766256d300dccefb0f5854798514e4751060cb9cc58bf49498a21a`
+- [Artifact: evidence/references/Q18-SF1.json](capture-v10/evidence/references/Q18-SF1.json) · SHA-256 `b3f7ec187ed324506d1b02183408814a9a071e1f15d808d046910659225652e4`
+- [Artifact: evidence/references/Q1-SF2.json](capture-v10/evidence/references/Q1-SF2.json) · SHA-256 `c38deafd4535113c9aebb3808961090d1ef83e9599de900252b5d55753aa95c7`
+- [Artifact: evidence/references/Q3-SF2.json](capture-v10/evidence/references/Q3-SF2.json) · SHA-256 `e60a42c48a12589c81746bf35721a6071cd1c380590ff169b54f8b6a39251527`
+- [Artifact: evidence/references/Q6-SF2.json](capture-v10/evidence/references/Q6-SF2.json) · SHA-256 `6aa0ed1aa685f91ea3a51613fa79db2ba3a80cd3637059cbc2e89282e92ee8c1`
+- [Artifact: evidence/references/Q9-SF2.json](capture-v10/evidence/references/Q9-SF2.json) · SHA-256 `f7efe1e10a6b43bd8a14aef4b161268399fbcb1ce8d8999a75ca29478e54df3a`
+- [Artifact: evidence/references/Q18-SF2.json](capture-v10/evidence/references/Q18-SF2.json) · SHA-256 `845ac5d4148fed91cd50679c11487ef88662df430f19931e2a0d614981880c41`
+- [Artifact: evidence/references/Q1-SF5.json](capture-v10/evidence/references/Q1-SF5.json) · SHA-256 `7e56282ff7578634839739f77e7b11a0991a947901b0b5697adff621ff81d06d`
+- [Artifact: evidence/references/Q3-SF5.json](capture-v10/evidence/references/Q3-SF5.json) · SHA-256 `cccf968100c8276aff171dab06a83e4c6da191a5b03d8405c73009110580c443`
+- [Artifact: evidence/references/Q6-SF5.json](capture-v10/evidence/references/Q6-SF5.json) · SHA-256 `4a2e3f5d20e0856278b67b94325c484d5ddd5897a3335d1927df4d8c8c110787`
+- [Artifact: evidence/references/Q9-SF5.json](capture-v10/evidence/references/Q9-SF5.json) · SHA-256 `deb72eb2b928ec23dc9243a428e44063ad41295c050af861b7ebe8aab066e4aa`
+- [Artifact: evidence/references/Q18-SF5.json](capture-v10/evidence/references/Q18-SF5.json) · SHA-256 `b1548ac5daeb5b921bae65b632001e7a835ed795bb93a891914864936d3c23dd`
+- [Artifact: evidence/references/Q1-SF10.json](capture-v10/evidence/references/Q1-SF10.json) · SHA-256 `6526e0d23e7eaa9a495dc54206d67e0780c9afa51bb9bf0b2bdce4ad919816a3`
+- [Artifact: evidence/references/Q3-SF10.json](capture-v10/evidence/references/Q3-SF10.json) · SHA-256 `a8a3b10728a3b6527a1b9caa11d612e7a8b767ff7b6666341cca23ff3115d35c`
+- [Artifact: evidence/references/Q6-SF10.json](capture-v10/evidence/references/Q6-SF10.json) · SHA-256 `da03be595dc64911888438b89bd90dd91d353318060a7e12e5206d0b9f103224`
+- [Artifact: evidence/references/Q9-SF10.json](capture-v10/evidence/references/Q9-SF10.json) · SHA-256 `720dd18635501118bb0a6f44eb6a45aba78f66f9ebf88e17948e3cee6667e646`
+- [Artifact: evidence/references/Q18-SF10.json](capture-v10/evidence/references/Q18-SF10.json) · SHA-256 `155d92823103f023f62a7ce4be71c744a937322990dddb672ffda026cf3a2a92`
+
+[Machine receipt](capture-v10/evidence/actions/6edd4194fdc8413798e93abc1d7c69b1/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -238532,3 +238764,9 @@ Actual descriptor action `0422883fdae847ddbebc0144585956cd` succeeded. Its 948-b
 Why this matters: the consumer repairs should preserve the already qualified native worker binaries. The projection has now verified that expectation, while a real post-install freeze/build and its checks remain necessary. Root started the separate protected installation-context capture through the pinned interpreter and engineering recorder, handle `58281`/PID `36346`. It rechecks the 13 prerequisite gates, all settled ledgers, actual budgets, original STOP/no ACK, full source before-images and exact seven operations. No installation approval or completed context is claimed until that action succeeds.
 
 The source-only [post-install runbook](capture-v10/evidence/qualification/post-seven-op-renewal-runbook-audit-v1/RUNBOOK.md), SHA-256 `046d791ad240ac8b694fe3396f17dab46fd22834d88028b5f53fc8c1f12c81e5`, was read in full. It derives the normal prepare/reference/verification/freeze/binary-reuse path, canonical V10 and subsequent gate dependencies from current code. Existing workload/order/input bytes must stay identical; a mismatch stops the transition. No runbook command is being represented as already executed.
+
+## Verified seven-source installation and post-install checks
+
+At 2026-11-01T12:44:21.378389+00:00, recovered the actual terminal installation receipt rather than restarting the missing process handle. Transaction and command both succeeded; independent review SHA-256 is `219416a1f831f4e49ee936947d1ae318f301a2fc5a16a2e30c34c51118083cae`. Preparation and correctness-reference validation passed. Input snapshot and unchanged check are under `capture-v10/evidence/qualification/post-seven-op-input-snapshot-v1/`. Local qualification is pending; no new query or deployment occurred in these steps.
+
+Capacity audits under `pre-main-capacity-existing-options-inventory-v1` and `full-campaign-controller-storage-scaling-audit-v1` identify limited disk headroom and growing controller-ledger costs. They authorize no deletion or extra source edits; resolve capacity before the main campaign.

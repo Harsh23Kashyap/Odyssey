@@ -1,0 +1,48 @@
+# Bounded full-campaign controller/storage scaling audit
+
+Read-only observation UTC 2026-11-01T12:31:38.865711+00:00. No SDK, operational lock, source validator, protected ledger reads, ledger mutation, cleanup or admission. Only ordinary readiness/stress/calibration JSONL was streamed once; timing sizes are metadata from those ordinary outcome-referenced attempt directories. Source may later change during separately owned installation. 7,980 is the requested nominal workload scenario, not a claim every cell can succeed, nor a cap/global-charge forecast.
+
+## Actual retained ordinary ledger evidence
+
+| Block | Complete prefix bytes | Dispatch / outcome / resolution | Mean outcome bytes | Max outcome bytes | Mean recursive Python outcome footprint |
+|---|---:|---:|---:|---:|---:|
+| readiness | 27,262,026 | 50 / 50 / 0 | 544,452 | 1,467,449 | 1,962,678 |
+| stress | 11,739,882 | 18 / 18 / 0 | 651,439 | 1,487,932 | 2,331,768 |
+| calibration | 34,558,087 | 265 / 263 / 2 | 130,469 | 243,936 | 362,547 |
+
+Prefix SHA256 respectively `df5df1e3859e14ea9194d4b07489582772c8e60fd367de76d9d83fa107b279d8`, `e9c78b6374e2d5fd363a73d103bd326e8eb559ed7687e15f0dff54ba0960683b`, `414dc7b2f8dfc6d2cf5a0150bed8f7fb3d36f1aa836496b173404eaa6ee6c16a`. Prefixes are observation evidence, not frozen constraints on later lawful suffixes. DISPATCH means ~776–790 bytes; OUTCOME dominates. Last outcome observation alone serialized to727,208 /612,627 /85,641 bytes respectively, far larger than its qualification/platform fields. Recursive sys.getsizeof sums are Python object payload estimates, not measured RSS and can overcount repeated references; native overhead, allocator arenas and duplicate transformations are excluded.
+
+Current statvfs/df observation available51,611,676KiB (52,850,356,224 bytes) against unchanged48GiB floor51,539,607,552: ~1.31GB margin. Physical RAM sysctl25,769,803,776 bytes (24GiB). Free can fluctuate; no operation admission based on this note.
+
+## Projection, not fitted prediction
+
+Multiplying mean outcome plus ~790-byte DISPATCH by7,980 yields ~1.05GB at calibration composition, ~4.35GB readiness-like, ~5.20GB stress-like. Repeating the largest observed stress outcome gives ~11.88GB, an observed-envelope scenario rather than a proven bound. These exclude additional readiness/calibration failures, analysis/session/job ledgers, request/response/index copies, platform pages, source snapshots, journal/action logs and trace-cache occupancy. A flat per-call projection does not represent different input/query/spill/auxiliary sizes; it establishes a concrete risk, not exact remaining disk requirement.
+
+Controller timings currently total2,957,366B/50 readiness attempts,434,013B/18 stress,6,081,226B/263 calibration: means59,147/24,111/23,122 bytes. At7,980 those means imply~0.47/~0.19/~0.18GB additional timing metadata, plus started/sealed/invoke timing and retries. Files183/57/792 show many small inode/fsync operations. These are retained controller records, not managed raw trace cache.
+
+A single1,920-call discovery or confirmation block (160cells×12nominal conditioning+retained calls) at observed deep mean would hold~0.70GB calibration-like /3.77GB readiness-like /4.48GB stress-like outcomes, before other structures. 3,840cap calls could approach8.95GB stress-like; a hypothetical4,800-row single load~11.19GB. Across7,980 all held together~2.89–18.61GB by these averages, but run_block normally loads only its block. Therefore no evidence immediate OOM at nominalblock size on24GiB solely from this projection; there is concrete amplification and limited room for duplicate eager loads/model joins/native analysis. Actual main outcomes may be larger. No RSS or heavy synthetic benchmark was run.
+
+## Actual code paths and asymptotic implications
+
+- controller.py156–166 read_records fully parses every JSON line into an eagerly retained list. run_block2435+ loads once, constructs per-cell states by repeatedly filtering records, then retains states through the operation. It does NOT eagerly re-read the entire query ledger on each normal iteration. Initial per-cell filtering O(cells×rows), state rows reference parsed objects rather than deep-copy all observations. Restarting many short bounded batches repeats the whole parse.
+- controller.py921–941 `_dispatch_count` explicitly caches inode/byteoffset/count and parses only appended bytes within a process, invalidating truncation/inode and same-length mtime changes. Thus shared query-budget checking is NOT necessarily a fresh full query-JSON parse per attempt. Fresh process first scan remains full.
+- controller.py944+ analysis session count and983+ BOTH job budget/registry rebuild typed rows on each shared-budget check. run_block calls budget before execute, execute repeats under shared budget lock, auditor admission adds its own calls. Job checks are linear in growing assignments; summed over calls there is quadratic cumulative work. Rows are compact compared with outcomes, but no count-only incremental optimization is present there. No protected/reserve data was read to quantify those families.
+- remote_archive.py301–320 `register_attempt` scans and JSON-decodes its ENTIRE block ledger from byte0 through EOF to locate and reject duplicates of the settled OUTCOME. It does not stop at the found row. This runs after every settled attempt (controller.py1673+). Therefore cumulative ledger parsing is genuinely O(N²) within a block, even though query budget counts are incremental. At1,920attempts and stress-mean ~652KB/call, this single registration pass entails ~1.20TB cumulative input bytes; calibration-mean~0.24TB. This is logical parsing volume, often OS-cached, NOT network traffic or measured physical disk IO/time. At3,840cap stress scenario~4.81TB. No runtime estimate invented.
+- remote_archive.py616+ active-manifest maintenance rereads registry, skips known-absent cache entries early, then hashes/loads active manifests and seeks exact bound outcome offset rather than reparsing whole ledger for each manifest. Active-only skip is an existing mitigation, not a guarantee constant work: registry grows, active set depends trace size, incomplete traces pin entries. Cache enforcement also checks/restores durable eviction transactions.
+- remote_archive.py479–484 explicitly limits scope to trace payload cache: compact analysis records and incomplete traces remain local. `_local_usage` includes registered local/pinned files and dataset payloads; it does not globally cap raw OUTCOME ledgers, controller timing dirs, platform captures, action logs or core native metric observations. A16GiB cache max is not a whole-project disk bound. `enforce_cache`862+ can evict registered, verified complete traces oldest-first to meet both cap and48GiBfree; if noncache/pinned storage consumes margin it PAUSES rather than deletes unknown evidence. No scientific/budget correction follows a pause.
+
+## Existing choices before changes
+
+1. Preserve current controls: ordinary `remote_archive.enforce_cache`/normal native predispatch cache maintenance can evict only registered fully verified trace copies with durable local intents and exact S3 full-read/hash restoration identity. Input archive external references and bounded rehydration already exist. These do not cover raw OUTCOME or timing ledgers. This audit did not call them.
+2. The completed finite in-region VM preservation/reclaim produced actual headroom under separate reviewed scope; its metadata/proof is not blanket authority to remove core ledgers. Previously reviewed exact compiler-intermediate subsets remain finite historical selections; no generic target-directory or evidence deletion is authorized by them.
+3. Core ledger offload is NOT currently implemented as transparent ledger_path/read_records external storage, and ledger offsets/SHA/length are referenced by cache manifests, native gates and closure. Removing/truncating/rewriting/compressing in place would break those contracts. Existing final archive/export/composite mechanisms preserve history but do not make operational ledger readers remote-aware. Therefore there is no existing approved automatic ledger eviction option demonstrated here.
+4. Practical unchanged-code mitigation is monitor real noncache/free trend between finite batches and let existing cache guard pause; longer genuine admitted batches amortize initial eager loads but do not remove registration O(N²). Disk cushion after VM recovery is not a full7,980-call storage guarantee. Before large main/overhead capture, source owner should decide whether available extra verified reclaim and measured actual raw/core growth suffice. If not, a separately reviewed identity-preserving ledger reader/registration change or more physical storage is needed; not silently widen budgets/floor or evict evidence. No new architecture or source patch proposed in this audit.
+
+The concrete blockers are eventual noncache disk growth exceeding present~1.31GB margin under readiness/stress-like outcome sizes, and proven quadratic JSON registration scans. Current data does not establish an inevitable memory failure, an exact wall-clock ETA, or permission to change source while installation context is live.
+
+## Source identities at observation
+
+- `python/controller.py` 179,855 bytes SHA256 `9b75ca536d8f524139267d5e64b420710cbc41cb7ef39193a096e09a0b796c15`.
+- `python/remote_archive.py` 57,700 bytes SHA256 `867895bab330f64cc7cedccf553a36288969e2db4ce007023996272a693d9190`.
+- `python/operations.py` 25,103 bytes SHA256 `c163a9c82294f011e5458ac0eb34e1f876a32d3988a0358a3f18afffdded713d`.
+- `config/campaign.json` 11,084 bytes SHA256 `68d26e8c6a005fe9054bf40c4bb4b0dccb923c082979c867f2401735563e43da`.
