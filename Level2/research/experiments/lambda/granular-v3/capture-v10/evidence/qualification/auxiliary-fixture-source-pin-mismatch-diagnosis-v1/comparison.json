@@ -1,0 +1,86 @@
+{
+  "active_changes": false,
+  "actual_action": "6ae6df5f5a5a46949ed33fc685650730",
+  "aws_calls": 0,
+  "catalog_keys": [
+    "dataset_manifest_sha256",
+    "workload_catalog_sha256"
+  ],
+  "current_source_hashes_equal": {
+    "dataset_manifest": true,
+    "workload_catalog": true
+  },
+  "error": "OUTPUT_ROLE_FIXTURE_SOURCE_PINS_MISMATCH",
+  "historical_native_binary": {
+    "exists_metadata_only": false,
+    "expected_sha256": "7dd5fb770b4525863bd5b00685ec19ac7b90d0593bce1a895c96dc01c203150b",
+    "path": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/target/debug/local-run"
+  },
+  "manifest_file_sha_matches_catalog": true,
+  "manifest_keys": [
+    "dataset_manifest_path",
+    "dataset_manifest_sha256",
+    "generator_path",
+    "generator_sha256",
+    "native_binary_path",
+    "native_binary_sha256",
+    "workload_catalog_path",
+    "workload_catalog_sha256"
+  ],
+  "projected_two_hash_equality": true,
+  "references": [
+    {
+      "bytes": 23713,
+      "path": "python/worker_roles.py",
+      "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
+    },
+    {
+      "bytes": 13258,
+      "path": "python/output_fixture_contract.py",
+      "sha256": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d"
+    },
+    {
+      "bytes": 7577,
+      "path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+      "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+    },
+    {
+      "bytes": 9249,
+      "path": "evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json",
+      "sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7"
+    },
+    {
+      "bytes": 22282,
+      "path": "config/dataset-manifest.json",
+      "sha256": "378aa63a88b12a968e2ac336cd841928a449cc3e3bb9e2b8c53966417c3b296b"
+    },
+    {
+      "bytes": 29695,
+      "path": "config/workloads.json",
+      "sha256": "74fb35a643f77f79411c88e1f2e81087713c872d80f426bc922e1d1da96a64fa"
+    },
+    {
+      "bytes": 9189,
+      "path": "evidence/qualification/fixture-archive-publisher-v2/publish_fixtures.py",
+      "sha256": "d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069"
+    },
+    {
+      "bytes": 17786,
+      "path": "evidence/qualification/output-fixture-preparation-v1/prepare_fixtures.py",
+      "sha256": "044db291ac3cf55debbbfdcde3469cc969b0604518e5422c74206144a28985dc"
+    },
+    {
+      "bytes": 1068,
+      "path": "evidence/qualification/output-fixture-preparation-v1/verify_r3.py",
+      "sha256": "560d657e5336ad7b4af5a986b6c353b6ad067b15eda78d30d91becd95b77bbe4"
+    },
+    {
+      "bytes": 2432,
+      "path": "evidence/actions/6ae6df5f5a5a46949ed33fc685650730/terminal.json",
+      "sha256": "a6b5fa53383041070a46cc62be028161ad0cc2350e2e66681959bf39ea657b3e"
+    }
+  ],
+  "status": "READ_ONLY_EXACT_SCHEMA_MISMATCH_NOT_ROLE_QUALIFICATION",
+  "validators_executed": false,
+  "whole_dict_equality": false
+}

@@ -1,0 +1,33 @@
+{
+  "action_id": "848503b0b434489bb2baf11b2bda7d8f",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "evidence/qualification/calibration-bounded-batch-resume-v4/resume_batch.py",
+    "--root",
+    ".",
+    "--subject",
+    "evidence/qualification/calibration-bounded-batch-subjects-v4/minimal-v6-batch-1.json",
+    "--review",
+    "evidence/qualification/calibration-bounded-batch-subjects-v4/minimal-v6-batch-1.execution-review.json"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793506657682535000,
+  "status": "STARTED",
+  "why": "Execute independently reviewed exact V4 calibration continuation under root review; max50 ceiling with unchanged cell/shared/global caps, native preflight and transactional ACK cleanup"
+}

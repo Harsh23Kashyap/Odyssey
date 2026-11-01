@@ -1,0 +1,12 @@
+{
+  "ack_removed": true,
+  "after_dispatch_count": 232,
+  "after_ledger_sha256": "51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb",
+  "before_dispatch_count": 232,
+  "completed_utc_ns": 1793507457255203000,
+  "error": null,
+  "new_attempt_ids": [],
+  "status": "COMPLETED",
+  "stop_request_unchanged": true,
+  "subject_sha256": "ada79e488963c4e6e55ee05c6edd2f5dc20a5c12cd7943a21d17147e74f1c437"
+}

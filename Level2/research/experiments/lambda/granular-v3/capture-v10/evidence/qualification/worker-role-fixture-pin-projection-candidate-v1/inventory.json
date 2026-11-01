@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "bytes": 3526,
+      "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/README.md",
+      "sha256": "8c50c5e6ebe93f724bc7cf65f91b96e2953a0827b9790fdbf27bbefa9597ae73"
+    },
+    {
+      "bytes": 1076,
+      "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/before-references.json",
+      "sha256": "0c643d8ea1d557cf5731f6cc3fd5d19485014888a7a49a09a8ef209a70f48a19"
+    },
+    {
+      "bytes": 4509,
+      "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/test_projection.py",
+      "sha256": "387ac1ba9259a0beb57dd9062ed22360379dee44875763cb20aa013b162851fb"
+    },
+    {
+      "bytes": 1047,
+      "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/worker_roles.diff",
+      "sha256": "c083db4146c7f588088e7d34ef84d3bb0183c3efde0df91351628ba2d1436c09"
+    },
+    {
+      "bytes": 24037,
+      "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/worker_roles.py",
+      "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_NOT_QUALIFIED"
+}

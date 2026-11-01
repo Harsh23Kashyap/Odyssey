@@ -11,7 +11,7 @@
 - **Performance comparison:** repeated local action `4bb0cb0d3b1a4d4ea4b31c05bd0f15a5` succeeded with equal current-source bindings and 20 stable references. One profiled pair measured 362.379 s baseline versus 194.867 s candidate. This is not a statistical, historical-runtime or whole-campaign speedup; the optimization is not installed.
 - **Local repair verification:** the genuine two-pass proof matched 24,413 native inputs; strong descriptor, context and installed 25-file transaction passed independent verification. Ordinary prepare/reference checks and all 593 Python plus offline Rust/recorder suites passed. Four unreferenced reproducible host-test debug caches were removed after testing; all qualification outputs and native artifacts were preserved and free space recovered above 48 GiB.
 - **Qualification renewal:** actual canonical issuance `9c249e6ee55d4f74a56ec67007a07525` passed; current canonical SHA is `c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398`, preserving 1,607 original evidence entries and adding six. Input and input-head gates renewed through actual archived-evidence validators, preserving 32 full-GET proofs without fresh downloads. Current forecast action `5e73e65684c34db1afd7fc9ec7775e0c` passed. No cloud admission is implied.
-- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform renewal also passed and its gate points to current1ae. Operator mapping passed through current native action `3c7048c6ce89487abafe14be840e6fc2`; exact bounded-resume subject preparation and independent review passed. Root reviewed the exact subject and actual continuation action `848503b0b434489bb2baf11b2bda7d8f` is running through execution-time native checks; no completion is claimed. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
+- **Primary next dependencies:** retained-runtime deployment readback passed for all four existing functions and the outstanding auditor session is accounted as charged PARTIAL. Readiness gate renewal passed with 40 complete cells, zero new attempts and unchanged protected ledgers. Stress gate renewal also passed (14 complete, two confirmed infeasible, zero new attempts and unchanged ledgers). Readiness platform renewal passed and its gate points to the new e6be receipt. Stress platform renewal also passed and its gate points to current1ae. Operator mapping passed through current native action `3c7048c6ce89487abafe14be840e6fc2`; exact bounded-resume subject preparation and independent review passed. Actual continuation `848503b0b434489bb2baf11b2bda7d8f` ended with native `PAUSED_LOCAL_ARCHIVE_CACHE`, zero new attempts, unchanged 232-dispatch ledger, ACK removed, and original stop unchanged. Disk headroom recovery is required before another dispatch. Optional capsule optimization remains separate. Discovery, new model fit, confirmation and sealed reserve have not started.
 
 This is a current-state guide, not a replacement for the raw receipts or scientific acceptance gates. Updated from current local evidence at 2026-10-31T22:43:33.256273+00:00.
 <!-- CURRENT ENGINEERING STATE END -->
@@ -126680,6 +126680,9 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | a274504a20ac43fa947830e37ef30b6c | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/a274504a20ac43fa947830e37ef30b6c/terminal.json) |
 | 3c7048c6ce89487abafe14be840e6fc2 | operator-mapping | SUCCEEDED | [receipt](capture-v10/evidence/actions/3c7048c6ce89487abafe14be840e6fc2/terminal.json) |
 | d6d0769c11aa4aeba96a4af5634d69be | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/d6d0769c11aa4aeba96a4af5634d69be/terminal.json) |
+| 848503b0b434489bb2baf11b2bda7d8f | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/848503b0b434489bb2baf11b2bda7d8f/terminal.json) |
+| 889269e64bcb41e19fff388b5a161421 | calibration | SUCCEEDED | [receipt](capture-v10/evidence/actions/889269e64bcb41e19fff388b5a161421/terminal.json) |
+| 6ae6df5f5a5a46949ed33fc685650730 | engineering-command | FAILED | [receipt](capture-v10/evidence/actions/6ae6df5f5a5a46949ed33fc685650730/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -230982,6 +230985,96 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/d6d0769c11aa4aeba96a4af5634d69be/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 848503b0b434489bb2baf11b2bda7d8f</summary>
+
+**Why:** Execute independently reviewed exact V4 calibration continuation under root review; max50 ceiling with unchanged cell/shared/global caps, native preflight and transactional ACK cleanup
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B evidence/qualification/calibration-bounded-batch-resume-v4/resume_batch.py --root . --subject evidence/qualification/calibration-bounded-batch-subjects-v4/minimal-v6-batch-1.json --review evidence/qualification/calibration-bounded-batch-subjects-v4/minimal-v6-batch-1.execution-review.json
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:17:37.682535+00:00 · **UTC completion:** 2026-11-01T04:30:57.344794+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/848503b0b434489bb2baf11b2bda7d8f/terminal.json)
+
+</details>
+
+<details><summary>calibration · SUCCEEDED · 889269e64bcb41e19fff388b5a161421</summary>
+
+**Why:** Execute the approved granular capture plan with durable, independently checkable evidence.
+
+**Command:**
+
+~~~sh
+/Users/harshkashyap/.cache/uv/builds-v0/.tmpRRdUPD/bin/python '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10/python/campaign.py' calibration --root '/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10' --limit 50
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:23:45.053955+00:00 · **UTC completion:** 2026-11-01T04:30:57.081402+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{
+  "block": "calibration",
+  "new_attempts": 0,
+  "reason": "VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY",
+  "retry_allowed": false,
+  "state": "PAUSED_LOCAL_ARCHIVE_CACHE"
+}
+```
+
+- [Artifact: evidence/raw/calibration.jsonl](capture-v10/evidence/raw/calibration.jsonl) · SHA-256 `51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb`
+
+[Machine receipt](capture-v10/evidence/actions/889269e64bcb41e19fff388b5a161421/terminal.json)
+
+</details>
+
+<details><summary>engineering-command · FAILED · 6ae6df5f5a5a46949ed33fc685650730</summary>
+
+**Why:** Read-only actual strict W/T pair loader prerequisite check through reviewed V2 helper while calibration owns lock; no AWS API, role promotion, gate or ACK mutation
+
+**Command:**
+
+~~~sh
+uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with numpy==2.4.4 --with boto3==1.43.103 --with 'botocore[crt]==1.43.103' -- python -B -c 'import importlib.util,json; from pathlib import Path; root=Path.cwd(); p=root/"evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/promote.py"; spec=importlib.util.spec_from_file_location("actual_readonly_pair_check",p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); output,role,identity,bridge,index=m.load_pair(root); print(json.dumps({"status":"ACTUAL_STRICT_PAIR_LOADER_PASS_ONLY","w_cells":len(output["catalog"]),"t_cells":len(role["cells"]),"parent_identity":identity,"runtime_index_ref":index,"aws_calls":0,"promotion":False},sort_keys=True))'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T04:27:18.423397+00:00 · **UTC completion:** 2026-11-01T04:28:51.918715+00:00
+
+**Actual status:** FAILED; **exit code:** 1
+
+**Outcome:**
+
+```json
+{}
+```
+
+**Recorded failure:** {"message": "Command '['uv', 'run', '--offline', '--python', '/opt/homebrew/opt/python@3.14/bin/python3.14', '--with', 'numpy==2.4.4', '--with', 'boto3==1.43.103', '--with', 'botocore[crt]==1.43.103', '--', 'python', '-B', '-c', 'import importlib.util,json; from pathlib import Path; root=Path.cwd(); p=root/\"evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/promote.py\"; spec=importlib.util.spec_from_file_location(\"actual_readonly_pair_check\",p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); output,role,identity,bridge,index=m.load_pair(root); print(json.dumps({\"status\":\"ACTUAL_STRICT_PAIR_LOADER_PASS_ONLY\",\"w_cells\":len(output[\"catalog\"]),\"t_cells\":len(role[\"cells\"]),\"parent_identity\":identity,\"runtime_index_ref\":index,\"aws_calls\":0,\"promotion\":False},sort_keys=True))']' returned non-zero exit status 1.", "type": "CalledProcessError"}
+
+
+[Machine receipt](capture-v10/evidence/actions/6ae6df5f5a5a46949ed33fc685650730/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -235700,3 +235793,10 @@ Parallel source-only auxiliary preparation produced `auxiliary-two-manifest-prom
 V2 packet inventory `aa7a7f0c096182e7e6de2e81926990404402e258a08b1fa2ee6cfe50049911cf` passed independent source review (`auxiliary-two-manifest-promotion-independent-review-v2/review.json`, SHA `bd8d042b7666b60df84591653a7d65a4cdbff1a50146b0db82e06a9d4997add8`) and 13 tests. Independent probes used genuine native action records and the real configuration verifier; they rejected foreign qualified ARN, stale request order, missing STARTED, changed producer, and changed context. This does not establish actual strict pair qualification, AWS readback, promotion or auxiliary admission. V1 remains rejected and preserved.
 
 Root started read-only action `6ae6df5f5a5a46949ed33fc685650730` to call the reviewed helper’s actual installed strict `load_pair` prerequisite, recording the exact command. This operation performs no AWS API or promotion and does not acquire or modify the live calibration transaction/ACK. The reviewed actual AWS readback producer owns the genuine campaign lock and cannot run concurrently with calibration; it remains deferred. Loader outcome is pending, and any historical package/catalog/witness/source incompatibility will remain a blocker rather than be rewritten.
+
+
+### Actual bounded continuation stopped on cache policy, without dispatch — 2026-11-01T04:32:25.251245+00:00
+
+Outer action `848503b0b434489bb2baf11b2bda7d8f` exited 0 because the ordinary controller returned an explicit pause result, not because calibration finished. Native `889269e64bcb41e19fff388b5a161421` reports `PAUSED_LOCAL_ARCHIVE_CACHE`, reason `VERIFIED_ARCHIVE_OR_LOCAL_HEADROOM_REQUIRES_RECOVERY`, retry_allowed false, zero new attempts. Transaction `e2fb142fe93b4fd8a670d7d3cbb65613` completed cleanup: before/after dispatch counts 232, empty new-attempt list, temporary ACK removed and original stop bytes unchanged. Ledger stays 31,372,133 bytes, SHA `51c65bc20298754a4f3cf2c0aabf828ef6286be37b3ae064dc487a4689e4a5bb`. No timing sample or refund was produced. The native cache manager exhausted its eligible managed-cache recovery and could not establish the unchanged 48 GiB free-space floor. Subsequent df observed 50,312,264 KiB available, slightly below that floor. Read-only phase-owned cache/reclamation audit is underway; no unrelated file deletion or floor reduction is authorized or performed.
+
+Read-only actual auxiliary loader command `6ae6df5f5a5a46949ed33fc685650730` failed before any API call with `OUTPUT_ROLE_FIXTURE_SOURCE_PINS_MISMATCH`. Diagnosis found the catalog intentionally has two source hash keys while the preserved original manifest has eight provenance fields; the current whole-dictionary comparison rejects matching shared hash values. Original manifest SHA and current dataset/workload hashes match. A source-only single-predicate correction is prepared, awaiting independent review and normal managed installation/qualification. Historical debug binary absence affects the obsolete original preparation-verifier rerun, not the current role loader path. No original fixture manifest, publisher proof or canonical role was rewritten.

@@ -1,0 +1,28 @@
+{
+  "action_id": "6ae6df5f5a5a46949ed33fc685650730",
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "-c",
+    "import importlib.util,json; from pathlib import Path; root=Path.cwd(); p=root/\"evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/promote.py\"; spec=importlib.util.spec_from_file_location(\"actual_readonly_pair_check\",p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); output,role,identity,bridge,index=m.load_pair(root); print(json.dumps({\"status\":\"ACTUAL_STRICT_PAIR_LOADER_PASS_ONLY\",\"w_cells\":len(output[\"catalog\"]),\"t_cells\":len(role[\"cells\"]),\"parent_identity\":identity,\"runtime_index_ref\":index,\"aws_calls\":0,\"promotion\":False},sort_keys=True))"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793507238423397000,
+  "status": "STARTED",
+  "why": "Read-only actual strict W/T pair loader prerequisite check through reviewed V2 helper while calibration owns lock; no AWS API, role promotion, gate or ACK mutation"
+}

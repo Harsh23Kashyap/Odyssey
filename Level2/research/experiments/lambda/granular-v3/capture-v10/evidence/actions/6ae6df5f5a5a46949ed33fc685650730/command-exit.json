@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--with",
+    "numpy==2.4.4",
+    "--with",
+    "boto3==1.43.103",
+    "--with",
+    "botocore[crt]==1.43.103",
+    "--",
+    "python",
+    "-B",
+    "-c",
+    "import importlib.util,json; from pathlib import Path; root=Path.cwd(); p=root/\"evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/promote.py\"; spec=importlib.util.spec_from_file_location(\"actual_readonly_pair_check\",p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); output,role,identity,bridge,index=m.load_pair(root); print(json.dumps({\"status\":\"ACTUAL_STRICT_PAIR_LOADER_PASS_ONLY\",\"w_cells\":len(output[\"catalog\"]),\"t_cells\":len(role[\"cells\"]),\"parent_identity\":identity,\"runtime_index_ref\":index,\"aws_calls\":0,\"promotion\":False},sort_keys=True))"
+  ],
+  "completed_utc_ns": 1793507331917847000,
+  "exit_code": 1,
+  "stderr_sha256": "1c17121275c1c52ce951636c0a83bb2fba10e12b5b4ab1efb01547db29bbf1ad",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

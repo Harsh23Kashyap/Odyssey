@@ -1,0 +1,30 @@
+{
+  "source_refs": [
+    {
+      "path": "python/worker_roles.py",
+      "bytes": 23713,
+      "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
+    },
+    {
+      "path": "python/output_fixture_contract.py",
+      "bytes": 13258,
+      "sha256": "ff93ea83aaa49213357dd81c76988f101a0b4f5f9301b288965c30285485542d"
+    },
+    {
+      "path": "evidence/qualification/output-only-deployment-v2/source-candidates/output-digest-windowed-r1/config/output-fixture-catalog.json",
+      "bytes": 7577,
+      "sha256": "a80844a2f4a4978a8c16933e04c3d31cedc23f7b85e1cbb29f52539b5dcf6c62"
+    },
+    {
+      "path": "evidence/qualification/output-fixture-preparation-v1/actual-fixtures-r3/manifest.json",
+      "bytes": 9249,
+      "sha256": "f1794dfab98c34c5b246f3119e79d0b4636d544fad4d26238d4926d8d9903ea7"
+    },
+    {
+      "path": "evidence/qualification/fixture-archive-publisher-v2/publish_fixtures.py",
+      "bytes": 9189,
+      "sha256": "d1eb7f7d717d34be33d84b010004e9fea4d99035bb61922aedbc444cfe4f9069"
+    }
+  ],
+  "actual_loader_executed": false
+}

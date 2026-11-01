@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "bytes": 3497,
+      "path": "evidence/qualification/auxiliary-fixture-source-pin-mismatch-diagnosis-v1/DIAGNOSIS.md",
+      "sha256": "e3382b78550efaa09b70705d7a8f5c88566732d80b4a8d13145b53fdf74266f8"
+    },
+    {
+      "bytes": 3091,
+      "path": "evidence/qualification/auxiliary-fixture-source-pin-mismatch-diagnosis-v1/comparison.json",
+      "sha256": "c5c39f89fe0bb976d3c2547561eb403d996462d895af71f6b5fd2fee190a7e1e"
+    }
+  ],
+  "schema_version": 1
+}

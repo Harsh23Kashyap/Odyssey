@@ -1,0 +1,47 @@
+{
+  "blocking_findings": [],
+  "candidate_ref": {
+    "bytes": 24037,
+    "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/worker_roles.py",
+    "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+  },
+  "checks": [
+    "All frozen packet members and five exact before/provenance references match bytes and SHA.",
+    "Independent fulltext equality proves the sole executable delta is the one conditional replacement; everything else in worker_roles.py is byte-identical.",
+    "Exact two-key published projection matches installed output_fixture_contract.py schema. Both values must match hash-bound original manifest AND freshly computed current dataset/workload identities.",
+    "Original eight-field source manifest and its existing file-hash/status checks remain intact. Extra provenance fields are preserved, not substituted or relabelled.",
+    "Following exact publisher identity, perfixture schema/digests/reference/config/full-object-GET receipt checks, package/build/index/role checks remain byte-identical."
+  ],
+  "cloud_admission": false,
+  "installation_approved": false,
+  "installed_before_ref": {
+    "bytes": 23713,
+    "path": "python/worker_roles.py",
+    "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
+  },
+  "inventory_ref": {
+    "bytes": 1196,
+    "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/inventory.json",
+    "sha256": "0fe3b0703ae38feca3db8e9c361b0915bd5a7eeaaef1d9c2b796571634a98fde"
+  },
+  "limits": [
+    "No SDK, role qualification, full native source proof, install, contract/gate/ACK/ledger changes or protected data access.",
+    "Malformed source_pins nonmapping values may raise TypeError/AttributeError, which remains fail-closed; no claim of normalized error classes.",
+    "Tests validate projection schema and identity refusal; they do not prove the remainder of an actual W/T qualification succeeds."
+  ],
+  "required_normal_managed_source_pipeline": [
+    "Compose separately reviewed successor with changed worker_roles.py managed hash and exact affected source pins derived from actual references; current auditor contract directly includes this path. Preserve original catalog/manifest/publisher evidence and historical reviews.",
+    "Issue genuine finite source compatibility review/pointer; perform reversible source installation only under separate root review and actual operational preconditions. Candidate is not an in-process substitute for installed source.",
+    "Run normal local qualification, source freeze, worker/native equality and reuse/build qualification, canonical/gate and operational tool identity renewals as required by the resulting source delta. Do not reuse old green source identities.",
+    "Run actual strict W/T loaders on qualified installed context; further package/catalog/witness/role qualification errors remain possible. Then actual reviewed qualified configuration readbacks and separate two-manifest promotion plan/root approval are still required."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_SOURCE_ONLY_FIXTURE_PIN_PROJECTION_NOT_INSTALL_OR_ROLE_QUALIFICATION",
+  "tests": {
+    "command": "python3 -B -m unittest discover -s evidence/qualification/worker-role-fixture-pin-projection-candidate-v1 -p 'test_*.py'",
+    "exit_code": 0,
+    "passed": 4,
+    "scope": "Exact contiguous loader block with finite providers plus actual metadata SHA/current-file checks; not full load_output_role.",
+    "seconds": 0.017
+  }
+}
