@@ -1,0 +1,25 @@
+--- v2/source-pins.json
++++ v3/source-pins.json
+@@ -1,9 +1,9 @@
+ {
+   "references": [
+     {
+-      "bytes": 23713,
++      "bytes": 24037,
+       "path": "python/worker_roles.py",
+-      "sha256": "ee1707208ede62238f4678843650a4f3afbde16472d500531f53f75d7ee66567"
++      "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+     },
+     {
+       "bytes": 11066,
+--- v2/promote.py
++++ v3/promote.py
+@@ -6,7 +6,7 @@
+ T='evidence/qualification/auxiliary-controller-integration-v1/auxiliary-t-role.json'
+ PAIR='evidence/qualification/auxiliary-archived-role-pair-v1'
+ GENERIC='8e9c080bdedb0feed15c9400cd94d2e94f19cda382f839e90c15acccd2489f4f'
+-PINS_SHA='69b0bffc00300d52efbce0a1087d761b7d170551acc74220bd5ab92ac37a3458'
++PINS_SHA='3b72b7ab56f81e8f72e89e977b9b2ce8226d035d8859319ee04ddb4978f54a00'
+ CORE_SHA='7e5a4ae4a8c0430305b85c7340a9f9ebbdb33b00fec93cadf3aeddb9c0fec438'
+ BUILD='223b10ea12568c382b55c5ee08c471abd0ba25364c66916b037688c1d6cf90f8'
+ def sha(raw):return hashlib.sha256(raw).hexdigest()

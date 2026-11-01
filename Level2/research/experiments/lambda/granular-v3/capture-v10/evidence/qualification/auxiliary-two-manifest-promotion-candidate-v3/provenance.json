@@ -1,0 +1,41 @@
+{
+  "future_source_build_gate_identities": "Not invented: actual future context is derived by original producer; all current admissions remain enforced.",
+  "inputs": [
+    {
+      "bytes": 1196,
+      "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/inventory.json",
+      "sha256": "0fe3b0703ae38feca3db8e9c361b0915bd5a7eeaaef1d9c2b796571634a98fde"
+    },
+    {
+      "bytes": 24037,
+      "path": "evidence/qualification/worker-role-fixture-pin-projection-candidate-v1/worker_roles.py",
+      "sha256": "b0637306574b442bee352dfb2eb3931a744e1b36dc74ec118bdb2c2919dc8ec5"
+    },
+    {
+      "bytes": 5612,
+      "path": "evidence/qualification/worker-role-projection-pipeline-candidate-v2/inventory.json",
+      "sha256": "8901ea7aa1828d225a6017a2848a191b9ec3afe8a91ddc4c89243600842db644"
+    },
+    {
+      "bytes": 14074,
+      "path": "evidence/qualification/worker-role-projection-actual-source-review-v1/review.json",
+      "sha256": "e60b3a20f8c8680401eaf2069680458810124eba2d52971518f52c92959cb84a"
+    },
+    {
+      "bytes": 2067,
+      "path": "evidence/qualification/auxiliary-two-manifest-promotion-candidate-v2/inventory.json",
+      "sha256": "aa7a7f0c096182e7e6de2e81926990404402e258a08b1fa2ee6cfe50049911cf"
+    }
+  ],
+  "status": "SOURCE_ONLY_PROSPECTIVE_EXACT_WORKER_ROLE_PIN_NOT_INSTALL_OR_ROLE_QUALIFICATION",
+  "test_receipt": {
+    "limits": "13 inherited synthetic readback/transaction tests plus 2 pin/delta tests; no real root strict qualification or SDK. New-pin acceptance stops at explicit campaign import sentinel after all exact pin checks; does not claim genuine loader completion.",
+    "passed": 15,
+    "seconds": 0.409,
+    "tool_chunk": "aa53d6"
+  },
+  "unchanged_operational_files": [
+    "readback.py",
+    "transaction_core.py"
+  ]
+}
