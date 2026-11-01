@@ -1,0 +1,43 @@
+{
+  "actual_current_prior_ref": {
+    "bytes": 1002953,
+    "path": "evidence/qualification/telemetry-allocation-x86.json",
+    "sha256": "c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398"
+  },
+  "actual_renewal_plan_created": false,
+  "blocking_source_findings": [],
+  "canonical_issuance_approved": false,
+  "cloud_admission": false,
+  "inventory_ref": {
+    "bytes": 3383,
+    "path": "evidence/qualification/calibration-epoch-canonical-renewal-v6/inventory.json",
+    "sha256": "698cbf8a75f12d98ff953a81afd0230b39e76e25a4dded272d9128a5cd5c0a19"
+  },
+  "limits": [
+    "17tests are bounded fixtures, not actual installation chain/native24413/fullsource proof or production canonical issuance.",
+    "Sharedresolver and historicalprojectedaction validated by source path and fixtures; actual future end-to-end records remain missing.",
+    "No SDK, campaignlock, source/gate/canonical/ACK/reserve operations performed; currentcanonical inspected read-only."
+  ],
+  "required_actual_prerequisites": [
+    "Genuine four-op installcontext/rootreview/action/intent-terminal with exact sourcebody guards must exist before renewal plan preparation.",
+    "Actually run normal localqualification/newfreeze/buildreuse then prepare actualnewcontext/compatibility and separate reviewed renewalplan.",
+    "Produce fresh actual postfreeze fullsource/native/build/readiness compatibility proof; prepare candidate preserving1613rows, independently inspect, disposable production validation, separate root issuance review.",
+    "No current canonical or gates are renewed merely by this source review; futurehashes/statuses must come from actual outputs."
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_GO_FOR_FUTURE_FOUR_OPERATION_CANONICAL_RENEWAL_SOURCE_NOT_ISSUANCE",
+  "tests": {
+    "exit_code": 0,
+    "passed": 17,
+    "scope": "synthetic metadata/installation-format/lineage/purecontract tests; installation tests mock shared source-plan verification explicitly",
+    "seconds": 0.112
+  },
+  "verified": [
+    "Exact currentc806/1613 ancestor pinned in plan/preparer/issuer; prior evidence rows remain verbatim and existing six-row append semantics preserved, producing1619 only after genuine future candidate. Accepted40readiness IDs/history joins unchanged.",
+    "New installation validator requires genuine engineering-command STARTED/child/terminal argv/actionID/logSHA, exact4op apply context/rootreview/source_authority and8feintent/terminal operation/auth joins plus installedafterbytes. Noop/dryrun/failed/context/transaction/target substitutions refuse in tests.",
+    "Historicalcontext source vector is freshly revalidated through exact8901pipeline inventory/subjects shared78/exact3resolver, genuine review/pointer/parser/runtime/tool identities. Context operations rederived into exact3+pointer4, guardprotocol exactSHA.",
+    "Historical projectedproof descriptor/action/artifact/rawmap/log references and recordedinterpreter exactcommand checked as historical installation provenance; never claimed fresh postfreeze proof. Synthetic tests refuse wrongsubject/count/output/childexit.",
+    "Fresh --verify-postfreeze remains actual original bridge.verify_postfreeze producer; laterpreparer/issuer still bind currentfreeze/build/sourcecompat/effectiveDelta/proof/readiness facts. Historical projected equality cannot replace it.",
+    "New exact87ac64contract pinned; actual future installation action supplied explicitly, not old25-op/c21 action."
+  ]
+}

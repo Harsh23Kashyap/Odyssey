@@ -1,0 +1,11 @@
+--- frozenV5/issue_epoch_qualification.py
++++ future4opV6/issue_epoch_qualification.py
+@@ -60,7 +60,7 @@
+     issuer_sha=sha(Path(__file__))
+     if c.get('preparation',{}).get('epoch_contract_sha256')!=sha(HERE/'renewal_contract.py'):
+         raise ValueError('EPOCH_RENEWAL_CONTRACT_SOURCE_CHANGED')
+-    if oldsha != '90f8e7b1b1561cc70328054d12ed8b21a6fc9fcdab35926b46cea62647f1dfbf' or len(old.get('evidence', [])) != 1607:
++    if oldsha != 'c8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398' or len(old.get('evidence', [])) != 1613:
+         raise ValueError('V15_PRIOR_CANONICAL_PRECONDITION_CHANGED')
+     preparer=HERE/'prepare_epoch_renewal.py'
+     if c.get('preparation',{}).get('epoch_renewal_preparer_sha256') != sha(preparer):

@@ -1,0 +1,37 @@
+# Canonical c806/1613 → genuine future four-operation worker-source renewal
+
+SOURCEONLY, currentcanonical/source/gates/roles/runtime/ACK untouched. No actualnewplan/rootreview/postfreezeproof/disposablevalidation/issuance/SDK/lock/fullsource-map read. ExistingV5 andsourceGO19dd retained; V5pinsold90/1607/b558/25oprepairV2 and isnotvalidforupcoming4optransition. ThisfiniteV6 pinsactualc8069a53147310424afa50ccd5422716cbd0374d0ee4628b813a0a7f3a176398/1613priorrows, proposed87ac82756bb5196ca208930edc95b5cd30e389565ca3ecebc7e33a7e40960c5b64managedcontract, andEXACTworker-role-projection-pipeline-candidate-v2 inventory8901ea7aa1828d225a6017a2848a191b9ec3afe8a91ddc4c89243600842db644. Thatpipelineitselfstillrequiresactualindependentreview/genuinefutureauthority/proof; thispacketgrantsnone. Ifpipelineor3payload/4operation scopechanges, failclosedandversionasuccessor—noautomaticlatest/unknownhashacceptance.
+
+## Historical installation provenance adapted, not weakened
+
+prepare_plan --installation-action ACTUAL_ID nowjoinsreal schema3engineering-command STARTED/childstarted/exit/terminalargv+actionid+operation+stdout/stderrhashes toexactpipelineV2 install_context.py --apply --context-ref REF_JSON --root-review-ref REF_JSON (RELATIVEpaths only). No noop/dryrun/old25toolaccepted. It readsactualrefdocuments→context/rootreviewbytes; requires capturedfourcontextscope/no scientificwaiver, actualROOT_APPROVED_EXACT_FOUR_SOURCE_REPAIR_CONTEXT matchingcontext_ref/tool_ref/source_authority. Exactfrozenpipelineinventory/subjects/toolbytes rechecked; SINGLEsharedresolve_composition reconstructsALL78candidate+exact3before/aftervectors, genuine64review/pointer/parser/runtime joins. Derives4rows byaddingexactpointer; requirescontextoperationssame. No independentchangedpayloadvector.
+
+Historicalnativeprojectiondescriptor mustmatchsameinventory/pointer/boundSHA; nativeSUCCEEDED24413/twofreshpass derivedartifact mustbeactualnativeActionReceiptoutput withraw/maprefs andsuccessfulrecordedvalidate.pychildargv/exit/loghashes. Thischecks originalPROJECTIONprovenance WITHOUT rerunningheavyproof andWITHOUTwronglyrequiringoriginalmutable68bffreeze/currentgatefiles stillmatchafteractualnewfreeze. It isnotanewpostfreezeproof. Nativepostfreezeproducerbelowfreshlychecksnewcurrentclosure/native/artifacts separately.
+
+Actualinstalledtransactionstdout mustexactlyequal real8fecoreterminal+transactionpath, statusINSTALLED_SOURCE_BYTES_ONLY_NOT_GATE_ADMISSION/operations4/invariantsunchanged; intent+terminalauthorization join actualreview/context/sourceauthority; intentoperationssame4rows; ALLcurrentactivepayloadbytes/sizes freshmatchreviewedafterrefs. Guardprotocol exactd1ce7/8fecorepipeline chain preserved. No fabricatedfutureactionIDs/context/proofs. Existingpostwriteproductionvalidation+rollback issuersemantics unchanged.
+
+## Actual future root sequence
+
+Only aftergenuinepipelineV2sourceapproval/proof/rootreview/four-opinstall andnormalinstalled verify-local→freeze-source→build --reuse-identical-worker SUCCESS. Usepinneduv/Python3.14/numpy2.4.4/boto3+botocore1.43.103 environment for allscripts. DoNOTrunthese againstcurrentlivecalibration/source68bf: exact87acinstalledcontractcheckwillcorrectlyrefuse.
+
+```
+python -B evidence/qualification/calibration-epoch-canonical-renewal-v6/prepare_plan.py --output-directory evidence/qualification/calibration-canonical-contexts/UNIQUE --installation-action ACTUAL_FOUR_OP_INSTALL_ACTION_ID
+```
+ProducespreparedNOTREVIEWEDplan, exactactual68subjectsource snapshots, actualnewfreeze/build/currentgenericbridge/effectivedelta/currentc806ref. Rootmustreviewactualplan andsource/toolrefs, preservingtheexisting ROOT_REVIEWED_EPOCH_CANONICAL_RENEWAL_PLAN workflow; noautomaticapprovalhere.
+
+```
+python -B evidence/qualification/calibration-epoch-canonical-renewal-v6/prepare_epoch_renewal.py --plan ACTUAL_REVIEWED_PLAN --plan-sha256 ACTUAL_SHA --verify-stage
+python -B evidence/qualification/calibration-epoch-canonical-renewal-v6/prepare_epoch_renewal.py --plan ACTUAL_REVIEWED_PLAN --plan-sha256 ACTUAL_SHA --verify-postfreeze ACTUAL_SIDECAR_COMPATIBILITY_RECEIPT UNIQUE_NEW_PROOF evidence/qualification/telemetry-allocation-x86.json
+python -B evidence/qualification/calibration-epoch-canonical-renewal-v6/prepare_epoch_renewal.py --plan ACTUAL_REVIEWED_PLAN --plan-sha256 ACTUAL_SHA --prepare-candidate UNIQUE_NEW_PROOF UNIQUE_NEW_CANDIDATE
+python -B evidence/qualification/calibration-epoch-canonical-renewal-v6/issue_epoch_qualification.py --candidate UNIQUE_NEW_CANDIDATE --inspect
+python -B evidence/qualification/calibration-epoch-canonical-renewal-v6/issue_epoch_qualification.py --candidate UNIQUE_NEW_CANDIDATE --validate-disposable
+python -B evidence/qualification/calibration-epoch-canonical-renewal-v6/issue_epoch_qualification.py --candidate UNIQUE_NEW_CANDIDATE --issue ACTUAL_NEW_ROOT_REVIEW ACTUAL_SHA ACTUAL_ACTION_DIR
+```
+
+--verify-postfreeze isactualproducer throughunchangedfrozenpromotion-rebindrecipe afterexactactivefullsubject/effectivedelta configuration; it freshvalidatescurrentnewsource/build/nativegenericbridge/ZIP/hardidentities/40acceptedreadiness andcreatesactualimmutableinputs/proof. Oldprojection731/newfutureprojectedresult NEVERsubstitutesforthisactualpostfreezeproof. Genuineexisting sidecar-compatible receipt staysbyteidentical whereallowedbyactualnative sourcecontract; anymismatchisblocker, notrewriteoldreceipt. Parentcapturequalification gate remains separate from allocatorqualification; no freshreadinessquery/runtimeorcaptureclaim.
+
+All1613priorcanonicalrowobjects andoldrebind/issuance/historyremainpreserved; exactly6newactualproof/snapshot refs appended (prospective1619ONLYafteractualgeneration/validation, notachievedhere). Original40readiness IDs andmain_campaign_admittedfalse unchanged. Originalnative worker/helper/layer/config/data/plan/trace hardidentityguards andsamefrozenoldruntimebridge remain. Newsource/buildhashesderivedatrootexecution, notembeddednow. Canonicalissuancehistory/atomicpostwritevalidation+rollbackunchanged. Rootnormalinput/deployreadback/zero-work/platform/operator/gates/exactrunneridentityrenewalfollowsactualcanonicalsuccess. ExternalW/Treadback/promotiontoolpinscurrentlyoldworker ee170 mustalsohaveaseparatelyreviewedcurrentb063source-onlysuccessoraftercontrolledinstall; don'tsilentlypatchfrozenroletools.
+
+## Verification coverage and limits
+
+17testsPASS4fccf4 .106s: actualcurrentc806ancestry/1613metadata check, originalsubject/effectivedelta/tamper/review/rollback/protectednamespace guards; exact87ac+a808catalogfixture; actualfuturefour-opCLI/contextref/rootreview/8feterminalserialization fixture withexplicitMOCKONLYsharedpipeline-sourcejoin (thatresolveriscoveredbyitsown19tests); no-op/dryrun/failed/context/transaction/targetrefusal. SynthetichistoricalprojectionnativeActionReceipt/raw/map/derived/recordedexpiredinterpreter shape accepted, wrongsubject/count/output/childexit refused. Thosefixtures areNOTactualfutureproofs orinstallvalidation. No actualsourcebody/24413proof/SDK/gates/rootapprovals. All--help routes pass. No gianttest suite rerun ornewframework/moduleinstalled.

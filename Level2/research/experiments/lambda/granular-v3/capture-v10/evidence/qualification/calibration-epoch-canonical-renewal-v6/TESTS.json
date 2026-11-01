@@ -1,0 +1,10 @@
+{
+  "source_only": true,
+  "tests": 17,
+  "passed": 17,
+  "tool_chunk": "4fccf4",
+  "elapsed_seconds": 0.106,
+  "actual_installation_or_native_proof": false,
+  "actual_future_contexts": false,
+  "mocked_source_join_in_installation_serialization_fixture": true
+}
