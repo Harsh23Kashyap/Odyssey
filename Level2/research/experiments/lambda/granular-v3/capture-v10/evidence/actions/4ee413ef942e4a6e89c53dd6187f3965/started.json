@@ -1,0 +1,16 @@
+{
+  "action_id": "4ee413ef942e4a6e89c53dd6187f3965",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib,sys,collections\nsys.path.insert(0,\"python\")\nfrom trace_reader import events\nbase=Path(\"evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53\")\nresult=[]\nfor name in (\"trace-plain-true\",\"trace-snappy-true\"):\n directory=base/name\n path=directory/\"trace-index.json\"\n index=json.loads(path.read_bytes())\n counts=collections.Counter(); total=0\n for event in events(directory,index):\n  total+=1\n  if event[\"kind\"]==4 and event[\"boundary\"] in (\"parquet.pruning.statistics.decision\",\"parquet.pruning.page.decision\",\"parquet.pruning.bloom.decision\"):\n   counts[(event[\"boundary\"],event[\"value_b\"])]+=1\n assert total==index[\"written_events\"]\n result.append({\"index_path\":str(path),\"index_sha256\":hashlib.sha256(path.read_bytes()).hexdigest(),\"verified_events\":total,\"decision_value_counts\":[{\"boundary\":k[0],\"value_b\":k[1],\"count\":v} for k,v in sorted(counts.items())],\"scope\":\"existing local fixture only; full chunk hashes/lengths/counts checked by frozen reader\"})\nprint(json.dumps({\"results\":result},sort_keys=True))\n"
+  ],
+  "cwd": "/Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10",
+  "inputs": [],
+  "operation": "engineering-command",
+  "schema_version": 3,
+  "started_utc_ns": 1793519457552232000,
+  "status": "STARTED",
+  "why": "Inspect existing local pruning decision values with full chunk identity checks; no query or SDK"
+}

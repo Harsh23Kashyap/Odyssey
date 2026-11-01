@@ -126708,6 +126708,7 @@ STARTED without a terminal receipt means interrupted or still running; it is not
 | 6183f0f31c544eb8baa8528178825fc4 | engineering-command | STARTED / NO TERMINAL RECEIPT | [receipt](capture-v10/evidence/actions/6183f0f31c544eb8baa8528178825fc4/started.json) |
 | 4cfe3002cbcc48ff985eb2b79977beff | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4cfe3002cbcc48ff985eb2b79977beff/terminal.json) |
 | 45b3a07e2028439182569217520ed5f1 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/45b3a07e2028439182569217520ed5f1/terminal.json) |
+| 4ee413ef942e4a6e89c53dd6187f3965 | engineering-command | SUCCEEDED | [receipt](capture-v10/evidence/actions/4ee413ef942e4a6e89c53dd6187f3965/terminal.json) |
 
 <details><summary>correct-shared-budget-derivation · SUCCEEDED · da936ef57ab74bfaa05742605c5ccb14</summary>
 
@@ -231763,6 +231764,51 @@ uv run --offline --python /opt/homebrew/opt/python@3.14/bin/python3.14 --with nu
 [Machine receipt](capture-v10/evidence/actions/45b3a07e2028439182569217520ed5f1/terminal.json)
 
 </details>
+
+<details><summary>engineering-command · SUCCEEDED · 4ee413ef942e4a6e89c53dd6187f3965</summary>
+
+**Why:** Inspect existing local pruning decision values with full chunk identity checks; no query or SDK
+
+**Command:**
+
+~~~sh
+/opt/homebrew/opt/python@3.14/bin/python3.14 -B -c 'from pathlib import Path
+import json,hashlib,sys,collections
+sys.path.insert(0,"python")
+from trace_reader import events
+base=Path("evidence/actions/c35b1af9c68f4f9a9d311c1c2bb9955c/fixtures/granular-source-qualification-8133-02369787-aad5-4c74-84da-2314cedb6f53")
+result=[]
+for name in ("trace-plain-true","trace-snappy-true"):
+ directory=base/name
+ path=directory/"trace-index.json"
+ index=json.loads(path.read_bytes())
+ counts=collections.Counter(); total=0
+ for event in events(directory,index):
+  total+=1
+  if event["kind"]==4 and event["boundary"] in ("parquet.pruning.statistics.decision","parquet.pruning.page.decision","parquet.pruning.bloom.decision"):
+   counts[(event["boundary"],event["value_b"])]+=1
+ assert total==index["written_events"]
+ result.append({"index_path":str(path),"index_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"verified_events":total,"decision_value_counts":[{"boundary":k[0],"value_b":k[1],"count":v} for k,v in sorted(counts.items())],"scope":"existing local fixture only; full chunk hashes/lengths/counts checked by frozen reader"})
+print(json.dumps({"results":result},sort_keys=True))
+'
+~~~
+
+**Working directory:** /Users/harshkashyap/Projects/Research/University of Edinburgh/Level2/research/experiments/lambda/granular-v3/capture-v10
+
+**UTC start:** 2026-11-01T07:50:57.552232+00:00 · **UTC completion:** 2026-11-01T07:50:57.670929+00:00
+
+**Actual status:** SUCCEEDED; **exit code:** 0
+
+**Outcome:**
+
+```json
+{}
+```
+
+
+[Machine receipt](capture-v10/evidence/actions/4ee413ef942e4a6e89c53dd6187f3965/terminal.json)
+
+</details>
 <!-- CAPTURE-R10:END -->
 
 ## Recorder allocation migration notes — 2026-10-20
@@ -236677,3 +236723,10 @@ Precision correction to the earlier finite matrix: projection has an inclusive p
 Remaining limits: dictionary names alone do not prove positive page/Bloom pruning; actual values and input metadata or evidence of non-applicability are needed. The scenario matrix still marks checksum failure, storage pressure and upload failure pending. The planned actual fault qualification remains necessary. No source change is justified simply because an existing evidence join had not yet been written.
 
 Evidence: [conditional local coverage join](capture-v10/evidence/qualification/conditional-path-existing-local-coverage-join-v1/AUDIT.md), 14,245 bytes, SHA-256 c9d28beab97bfc86133e531fd18b0b2eba270118fb500be4168f4ed0019d1e02.
+
+
+## Actual saved pruning-event inspection — 2026-11-01T07:51:20.552998+00:00
+
+Recorded action 4ee413ef942e4a6e89c53dd6187f3965 completed successfully. Its exact command and stdout are retained under capture-v10/evidence/actions/4ee413ef942e4a6e89c53dd6187f3965. The action used the existing integer-exact trace reader to consume every record in the saved plain/Snappy pushdown-enabled local fixtures, checking chunk SHA-256, byte length and record count at EOF. No query, SDK, source change or admission operation ran.
+
+Actual results: plain 15,908 events; Snappy 16,510 events. Each contained 16 statistics decisions with value 1 (keep), 64 page decisions with value 1 (keep), and 16 Bloom decisions with value 2 (no Bloom metadata at those evaluations). Thus these saved fixtures exercise decision recording but do not demonstrate positive page/row-group/Bloom pruning. This resolves the dictionary-only ambiguity without turning an absent positive case into a zero-time sample. Applicability to production inputs remains a separate metadata/configuration join.
